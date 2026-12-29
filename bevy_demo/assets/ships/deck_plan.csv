@@ -839,7 +839,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 23EK10,Lookout,Equator gallery,23,0,corner,6.2,6.0,2,shell
 23EM01,Air handling room,Equator gallery,23,0,service,10.2,10.0,0,shell
 23EM02,Electrical room,Equator gallery,23,0,service,10.0,5.7,0,shell
-23EM03,Telecom room,Equator gallery,23,0,service,10.0,4.7,0,shell
+23EM03,Telecom room,Equator gallery,23,0,service,10.0,3.6,0,shell
 23EM04,Pump room,Equator gallery,23,0,service,10.0,5.7,0,shell
 23EM05,Washroom,Equator gallery,23,0,service,10.0,4.7,0,shell
 23EM06,Air handling room,Equator gallery,23,0,service,10.2,10.0,0,shell

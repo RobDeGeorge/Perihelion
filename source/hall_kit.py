@@ -3,7 +3,7 @@ from interior_kit import *
 col = Sec('Collision'); UP = V((0, 0, 1)); TEAL = (.06, .30, .32)
 def solid(s, lo, hi, mat=HULL, c=OFF, ch=0., coll=True):
     lo, hi = V(map(min, lo, hi)), V(map(max, lo, hi)); box(s, (lo+hi)/2, hi-lo, mat, c, ch)
-    if coll: col.mat(s.M); box(col, (lo+hi)/2, hi-lo); col.mat(M())
+    if coll: old = col.M; col.mat(s.M); box(col, (lo+hi)/2, hi-lo); col.mat(old)
 def lathe(s, o, prof, n=32, mat=HULL, c=OFF, smooth=True, coll=False):
     """turns a profile [(radius, height)], bottom to top, about a vertical axis; seen from outside. Reverse the list to see it from inside"""
     o = V(o)
@@ -56,4 +56,8 @@ def handwheel(s, o, n, r, c=RED):
     o, n = V(o), V(n).normalized(); u = n.orthogonal().normalized(); w = n.cross(u); P = [o+n*.18+(u*math.cos(math.pi*i/6)+w*math.sin(math.pi*i/6))*r for i in range(12)]; cyl(s, o, o+n*.2, .03, None, 6, MECH, STEEL)
     for i in range(12): cyl(s, P[i], P[(i+1) % 12], .022, None, 5, PAINT, (.6, .05, .03), False)
     for i in (0, 4, 8): cyl(s, o+n*.18, P[i], .016, None, 4, PAINT, (.6, .05, .03), False)
-
+def place(s, m, fn):
+    """fn(sec, collision) models a prop round its own origin; m puts it, collision and screens included, into section s"""
+    p, c = proto('p'), proto('c'); fn(p, c)
+    for q, t in ((p, s), (c, col)):
+        b, n = len(t.v), len(t.f); t.v += [m @ v for v in q.v]; t.f += [[b+i for i in f] for f in q.f]; t.m += q.m; t.c += q.c; t.s += q.s; t.uvs.update({n+k: u for k, u in q.uvs.items()})

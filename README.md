@@ -337,6 +337,7 @@ The current plan has 965 rooms of 56 types and 1,962 windows. Rooms of one type 
 
 - **It reads** `deck_plan.json`, `rooms.json`, `interiors.json`, `space_plan.json` (big spaces: amber outline while planned, green once `built`), every `.glb` that is not a collider, `cad/pdf`, `cad/dxf` and `cad/step`. New rooms and new room types appear by themselves. A new model that is not listed in those files needs a line in `web/src/viewer.js`.
 - **It relies on** the node names described here (`Setting_*`, `Shutter_*`, `DoorPanel`, `Spin_*`, `Swing_*`, `RoomDoor_*`, `Socket_Light_*`), `Pane_<room id>` for the glass that goes once a room is loaded, and `shells.json`.
+- **Behind the walls**: `cad/routes/<letter>.json` holds steel, ducts, pipes and cables as straight lengths; each file becomes a layer in the viewer.
 - **Size**: `web/models.mjs` shrinks the models about eightfold and leaves the originals alone.
 - **Build it here**: `cd web && npm ci && node build.mjs`, then serve `web/dist` (`python3 -m http.server -d dist`). `SKIP_MODELS=1 node build.mjs` redoes only the pages and data.
 

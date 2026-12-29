@@ -139,6 +139,6 @@ OPEN = [('Decks 23, 24, 35 and 36 stop at the undesigned middle of the ship', 'T
  ('Beams 170 mm into the ceiling void', 'Beams DB5 over long rooms leave 130 mm of clear height above the ceiling. Ducts must run between them. Clash check with set M follows.', 'Mechanical'),
  ('Pillars in rooms', 'Some rooms are too deep even for DB5 and get pillars. They have not been placed in the furnished 3D models.', 'Architecture')]
 if __name__ == '__main__':
-    load(); prep(); write_csv('open_S', ['item', 'why', 'decision'], OPEN); [(FR.frame(z), tonnage(z)) for z in DK]
+    load(); prep(); FR.lines(); write_csv('open_S', ['item', 'why', 'decision'], OPEN); [(FR.frame(z), tonnage(z)) for z in DK]
     sec = ('line', (-30., 203.), (30., 203.))
     K.run('S', 'Structural', [('S-001', checks, ()), ('S-002', calculation, ()), *[(n, framing_plan, (n, z, nm, c)) for n, z, nm, c in deck_sheets('S')], ('S-301', wall_sheet, ('S-301', 'Hull wall of the tower', 'Section at a window, decks 3 to 13', .275, sec)), ('S-302', wall_sheet, ('S-302', 'Hull wall, decks 23 and 24', 'Section at a window', 0., ('line', (-90., 240.), (90., 240.)))), ('S-303', joints, ()), ('S-304', sections, ()), ('S-501', schedule, ())], procs=2)

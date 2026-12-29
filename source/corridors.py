@@ -90,6 +90,8 @@ def layout(rooms, trench=None, env=None, windows=None):
             for sx in (1, -1):
                 paths += [([(sx*g['way_x'], LOBBY), (sx*g['way_x'], g['y0']-.3)], W, False), ([(0, g['tunnel_y']), (sx*(g['mouth']-.3), g['tunnel_y'])], W, False)]
                 doors += [dict(p=(sx*g['way_x'], g['y0']-.3), kind='open', w=1.6, label='GARDEN'), dict(p=(sx*(g['mouth']-.3), g['tunnel_y']), kind='open', w=1.6, label='GARDEN')]
+            g = halls.HOLD                  # two short ways into the cargo wells
+            for sx in (1, -1): paths.append(([(0, g['way_y']), (sx*(g['mouth']-.3), g['way_y'])], W, False)); doors.append(dict(p=(sx*(g['mouth']-.3), g['way_y']), kind='open', w=1.6, label='CARGO HOLD'))
         d = deck('equator', z, paths, doors, skips); corners('E', 'Equator gallery', z, d, sbox(-200, 158.7, 200, 382.3)); riser_rooms(z, 'E', False)
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3

@@ -223,8 +223,8 @@ for (const b of document.querySelectorAll('[data-lift]')) { b.onpointerdown = e 
 
 // ---- light: indoors only the lamps of the room or corridor you are in
 let flood = false; 
-// a big hall comes before the corridors round it; the main corridor runs under the garden's ridge
-const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = Math.abs(p.x) < 8.9 && p.y < 3; return inside.find(h => h.file.startsWith('interior_') && !(h.file === 'interior_garden' && under)) ?? inside[0]; };
+// a big hall comes before the corridors round it; the main corridor runs under the garden's ridge and the cargo hold's road
+const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7 }; return inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; };
 function light() {
   const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
   const lampsOf = r => { if (r.lamps) for (const l of r.lamps) spots.push([V3(...l), 9, 11, WARM]); if (!r.at) return; const t = ship.templates[r.type], q = new T.Quaternion().setFromAxisAngle(Y, r.yaw), o = V3(...r.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); };
@@ -288,6 +288,31 @@ function mark(x, y) {
   if (!half) { half = p; note(touch ? 'Now tap the second point' : 'Now click the second point'); return; } marks.push([half, p]); const d = p.clone().sub(half); half = null; $('clear').hidden = false;
   note(`${m2(d.length())}   across ${Math.abs(d.x).toFixed(2)}   up ${Math.abs(d.y).toFixed(2)}   along ${Math.abs(d.z).toFixed(2)}`); noteTill += 5000;
 }
+
+// ---- steel and services as straight lengths, from the drawings
+const LAYERS = { S: ['Structure', '#d2553c'], M: ['Air', '#5fa8e0'], P: ['Water', '#2fa37c'], F: ['Fire', '#e02f55'], E: ['Power', '#e8a628'], T: ['Data', '#a778e0'], C: ['Controls', '#7fc9c4'] }, layers = new Map();
+async function layer(k) {
+  const { sys, v } = await fetch(`layers/${k}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), g = new T.Group(), m = new T.Matrix4(), x = V3(), y = V3(), z = V3(), a = V3(), b = V3(), mat = new T.MeshLambertMaterial({ color: LAYERS[k][1], emissive: LAYERS[k][1], emissiveIntensity: .25 });
+  for (const round of [true, false]) {
+    const at = []; for (let i = 0; i < v.length; i += 11) if ((v[i + 7] === 0) === round) at.push(i); if (!at.length) continue;
+    const mesh = new T.InstancedMesh(round ? new T.CylinderGeometry(.5, .5, 1, 8).rotateX(Math.PI / 2) : new T.BoxGeometry(1, 1, 1), mat, at.length);
+    at.forEach((i, n) => {
+      const q = v.slice(i, i + 10).map(e => e / 1000); a.set(q[0], q[2], -q[1]); b.set(q[3], q[5], -q[4]); z.subVectors(b, a); const far = Math.max(z.length(), .001); z.divideScalar(far);
+      if (q[8] || q[9]) y.set(q[8], 0, -q[9]); else y.set(0, 1, 0); if (Math.abs(y.dot(z)) > .99) y.set(1, 0, 0); x.crossVectors(y, z).normalize(); y.crossVectors(z, x);
+      m.makeBasis(x.multiplyScalar(q[6]), y.multiplyScalar(q[7] || q[6]), z.multiplyScalar(far)).setPosition(a.add(b).multiplyScalar(.5)); mesh.setMatrixAt(n, m);
+    });
+    mesh.frustumCulled = false; g.add(mesh);
+  }
+  g.userData.sys = sys; return g;
+}
+async function showLayer(k, on) {
+  $('layers').querySelector(`[value=${k}]`)?.setAttribute('aria-pressed', on); if (!on) return void (layers.has(k) && (layers.get(k).visible = false));
+  if (!open()) { st.hull = 'ghost'; press('hull', 'ghost'); applyCut(); }      // behind a solid hull there would be nothing to see
+  if (!layers.has(k)) try { const g = await layer(k); if (layers.has(k)) return; layers.set(k, g); S.add(g); } catch { note(`${LAYERS[k][0]} did not load`); return void $('layers').querySelector(`[value=${k}]`)?.setAttribute('aria-pressed', false); }
+  layers.get(k).visible = $('layers').querySelector(`[value=${k}]`).getAttribute('aria-pressed') === 'true';
+}
+fetch('layers/index.json').then(r => r.json()).then(q => { for (const k of Object.keys(LAYERS).filter(k => q[k])) { const b = document.createElement('button'), i = document.createElement('i'); b.value = k; b.setAttribute('aria-pressed', false); i.style.setProperty('--c', LAYERS[k][1]); b.append(i, LAYERS[k][0]); $('layers').append(b); } $('layerset').hidden = !$('layers').children.length; }).catch(() => {});
+$('layers').onclick = e => { const b = e.target.closest('button'); if (b) showLayer(b.value, b.getAttribute('aria-pressed') !== 'true'); };
 
 // ---- controls
 const press = (id, v) => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === v); };

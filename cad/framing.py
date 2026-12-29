@@ -86,6 +86,17 @@ def aligned(z):
     """part of the web frames that stand within 0.4 m of a web frame one deck down, measured along the wall"""
     if z-4 not in DK: return None
     lo = [(np.array(p), o) for k, p, o, r in frame(z-4)['frames'] if k == 'WF1']; up = [(np.array(p), o) for k, p, o, r in frame(z)['frames'] if k == 'WF1']; g = lambda p, o: min((abs(float(np.dot(q-p, (-o[1], o[0])))) for q, o2 in lo if np.linalg.norm(q-p) < 3 and np.dot(o, o2) > .95), default=9); return sum(g(p, o) < .4 for p, o in up)/max(1, len(up))
+def lines():
+    """the steel as straight lengths in 3D for the website, in the form of route.run"""
+    import route; out = []; H_ = {b.name: (b.h/1000, max(.1, getattr(b, 'bf', 150)/1000)) for b in Q.DB}
+    for z in DK:
+        f = frame(z); up = unary_union([Polygon(p.exterior) for p in polys(G.hull(z+4))]) if z < 88 else None
+        for k, p, o, r in f['frames']:
+            p, o = np.array(p), np.array(o); d = hits(p-o*.01, o, up, 1.6) if up is not None else None; a = p+o*.285; b = a+o*(d or 0); out.append(route.run('Hull frame '+k, r, [(*a, z), (*b, z+4)], .25 if k == 'WF1' else .15, .32, n=[round(float(v), 3) for v in o]))
+        for m, a, b, r, s in f['beams']: out.append(route.run('Deck beam '+m, r, [(*a, z-Q.FINISH-H_[m][0]/2), (*b, z-Q.FINISH-H_[m][0]/2)], H_[m][1], H_[m][0]))
+        for m, a, b, r in f['girders']: out.append(route.run('Girder under pillars', r, [(*a, z-Q.FINISH-.2), (*b, z-Q.FINISH-.2)], .28, .4))
+        for p, r in f['pillars']: out.append(route.run('Pillar', r, [(*p, z-4), (*p, z-.6)], dia=.22))
+    return route.write('S', out)
 if __name__ == '__main__':
     load()
     for z in sorted(DK, reverse=True): f = frame(z); print(DK[z].no, 'frames', len(f['frames']), 'WF1', sum(q[0] == 'WF1' for q in f['frames']), 'beams', {m: sum(b[0] == m for b in f['beams']) for m in ('DB1', 'DB2', 'DB3', 'DB4', 'DB5')}, 'pillars', len(f['pillars']), 'girders', len(f['girders']), 'edge', round(sum(math.dist(*e) for e in f['edge'])), 'odd', f['odd'], 'tie', round(tie(z), 2), 'aligned', aligned(z))

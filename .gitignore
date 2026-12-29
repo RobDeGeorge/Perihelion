@@ -7,3 +7,4 @@ cad/pdf/*_part.*
 cad/.*.pkl
 cad/pdf/_*
 cad/schedules/.*.pkl
+cad/pdf/*_part*

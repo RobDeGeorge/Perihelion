@@ -35,14 +35,18 @@ def wallrun(o, t, n, L, m, holes=()):
             if z0 == F: col_ = b+UP*8+n*dp/2; box(col, col_, a*wd+k*dp+UP*16)
         box(sh, b+UP*2+n*1.73, a*1.0+k*.06+UP*3.2, PAINT, YEL); box(sh, b+UP*2+n*1.77, a*.24+k*.03+UP*3.0, PAINT, BLK)
         for z in (-19, -5, 17): box(sh, b+UP*(z-F)+n*(1.74 if z < -14 or z > 12 else 1.24), a*.22+k*.08+UP*5, BAY)
-wallrun((-X, YA, F), (0, 1, 0), (1, 0, 0), 80, 8); wallrun((X, YA, F), (0, 1, 0), (-1, 0, 0), 80, 8); wallrun((-X, YA, F), (1, 0, 0), (0, 1, 0), 68, 6); wallrun((-X, YB, F), (1, 0, 0), (0, -1, 0), 68, 6, [(X-WX, .96), (X+WX, .96)])
+wallrun((-X, YA, F), (0, 1, 0), (1, 0, 0), 80, 8); wallrun((X, YA, F), (0, 1, 0), (-1, 0, 0), 80, 8); EX = halls.ENGINE['way_x']; wallrun((-X, YA, F), (1, 0, 0), (0, 1, 0), 68, 6, [(X-EX, .96), (X+EX, .96)]); wallrun((-X, YB, F), (1, 0, 0), (0, -1, 0), 68, 6, [(X-WX, .96), (X+WX, .96)])
 for sx in (-1, 1): col.face([(sx*X, YA, F), (sx*X, YB, F), (sx*X, YB, 6), (sx*X, YA, 6)][::-sx])
-col.face([(-X, YA, F), (X, YA, F), (X, YA, 6), (-X, YA, 6)][::-1])
+for a, b, z0, z1 in ((-X, -EX-.96, F, 6), (-EX+.96, EX-.96, F, 6), (EX+.96, X, F, 6), (-EX-.96, -EX+.96, F, 0), (EX-.96, EX+.96, F, 0), (-EX-.96, -EX+.96, 2.6, 6), (EX-.96, EX+.96, 2.6, 6)): col.face([(a, YA, z0), (b, YA, z0), (b, YA, z1), (a, YA, z1)][::-1])
 for a, b, z0, z1 in ((-X, -WX-.96, F, 6), (-WX+.96, WX-.96, F, 6), (WX+.96, X, F, 6), (-WX-.96, -WX+.96, F, 0), (WX-.96, WX+.96, F, 0), (-WX-.96, -WX+.96, 2.6, 6), (WX-.96, WX+.96, 2.6, 6)): col.face([(a, YB, z0), (b, YB, z0), (b, YB, z1), (a, YB, z1)])
 for sx in (-1, 1):                                                                       # the two ways in
     x = sx*WX; quad(sh, x-.96, YB-.12, x+.96, YB+.02, G, FLOOR, STEEL); col.face([(x-.96, YB-.2, G), (x+.96, YB-.2, G), (x+.96, YB+.05, G), (x-.96, YB+.05, G)])
     for a, b, z0, z1 in ((-1.3, -.96, 0, 2.9), (.96, 1.3, 0, 2.9), (-.96, .96, 2.6, 2.9)): box(sh, (x+(a+b)/2, YB-.16, (z0+z1)/2), (b-a, .32, z1-z0), PAINT, OCH)
     box(sh, (x, YB-.16, 3.3), (3.2, .2, .6), PAINT, NAVY); label(sh, 'WAY OUT  LIFTS AND STAIRS', .2, (x, YB-.27, 3.3), (1, 0, 0), WHT); box(sh, (x, YB-.3, 3.72), (1.4, .12, .12), GREEN)
+for sx in (-1, 1):                                                                       # doors to the engine halls
+    x = sx*EX; quad(sh, x-.96, YA-.02, x+.96, YA+.12, G, FLOOR, STEEL)
+    for a, b, z0, z1 in ((-1.3, -.96, 0, 2.9), (.96, 1.3, 0, 2.9), (-.96, .96, 2.6, 2.9)): box(sh, (x+(a+b)/2, YA+.16, (z0+z1)/2), (b-a, .32, z1-z0), PAINT, OCH)
+    box(sh, (x, YA+.16, 3.3), (3.2, .2, .6), PAINT, NAVY); label(sh, 'ENGINE ONE' if sx > 0 else 'ENGINE TWO', .3, (x, YA+.27, 3.3), (-1, 0, 0), WHT)
 # ceiling: slab, trusses, lamps, ducts
 for i in range(8):
     for j in range(8): a, b = -X+8.5*i, YA+10*j; sh.face([(a, b, C), (a, b+10, C), (a+8.5, b+10, C), (a+8.5, b, C)], HULL if (i+j) % 3 else MECH, shade(STEEL, R.uniform(.5, .7)))
@@ -235,7 +239,7 @@ for i in range(20): a, b = math.pi*i/20, math.pi*(i+1)/20; line(6.6*math.cos(a),
 box(pr, hoop+V((0, .48, .4)), (1.8, .05, 1.1), PAINT, WHT); box(pr, hoop+V((0, .45, .25)), (.62, .02, .46), PAINT, ORANGE); box(pr, hoop+V((0, .445, .25)), (.52, .02, .36), PAINT, WHT); box(pr, hoop+V((0, .75, .3)), (.2, .8, .2), HULL, DARK)
 for i in range(14): a, b = 2*math.pi*i/14, 2*math.pi*(i+1)/14; p, q = hoop+V((.23*math.cos(a), .23*math.sin(a), 0)), hoop+V((.23*math.cos(b), .23*math.sin(b), 0)); cyl(pr, p, q, .012, None, 4, PAINT, ORANGE, False); cyl(pr, p, hoop+V((.13*math.cos(b), .13*math.sin(b), -.4)), .005, None, 3, PAINT, WHT, False)
 lathe(pr, (3.1, -312.2, F+.121), [(.12*math.sin(math.pi*i/8), -.12*math.cos(math.pi*i/8)) for i in range(9)], 14, PAINT, ORANGE); label(pr, 'ENGINEERS 41  CABLES 38', .1, (0, YB-1.8, F+4.4), (1, 0, 0), WHT)
-pr.mat(M.Translation((12.4, -374, F))); col.mat(pr.M); deep.truck(pr, col, 0, 0, .5); pr.mat(M()); col.mat(M())
+place(pr, M.Translation((12.4, -374, F)), lambda s, c: deep.truck(s, c, 0, 0, .5))
 def crate(x, y, w, d, h, c, t='', z=F): solid(pr, (x-w/2, y-d/2, z), (x+w/2, y+d/2, z+h), HULL, c, .06); [box(pr, (x+k*w*.38, y, z+h/2), (.12, d+.06, h+.04), PAINT, shade(c, .6)) for k in (-1, 1)]; t and label(pr, t, .24, (x, y-d/2-.012, z+h*.55), (1, 0, 0), WHT)
 crate(-3, -381.5, 3, 2.4, 2.4, ORANGE, 'SPARE BLADES'); crate(.6, -381.5, 3, 2.4, 2.4, TEAL, 'BOLTS, HUGE'); crate(-1.4, -381.5, 2.6, 2.2, 2.0, NAVY, 'MORE BOLTS', F+2.4); crate(4, -381.6, 2.2, 2.2, 1.6, CREAM, 'GASKETS')
 for i in range(5): x = 15+.95*i; cyl(pr, (x, YB-1.1, F), (x, YB-1.1, F+1.15), .4, None, 14, PAINT, (ORANGE, TEAL, YEL, TEAL, ORANGE)[i]); [cyl(pr, (x, YB-1.1, F+z), (x, YB-1.1, F+z+.05), .42, None, 14, PAINT, DARK) for z in (.05, .4, .75, 1.09)]

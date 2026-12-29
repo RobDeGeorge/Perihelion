@@ -59,6 +59,17 @@ async function drawings() {
   await writeFile(join(out, 'cad/sheets.json'), JSON.stringify({ sets, dxf: await size('dxf'), step: await size('step'), schedules: await size('schedules') }));
 }
 
+// Steel, ducts, pipes and cable ways as straight lengths, for the layers in the viewer: whole millimetres, [start xyz, end xyz, width, height, facing xy, system] each
+async function layers() {
+  await mkdir(join(out, 'layers'), { recursive: true }); const dir = join(cad, 'routes'), sizes = {};
+  for (const f of (await readdir(dir).catch(() => [])).filter(f => /^[A-Z]\.json$/.test(f))) {
+    const sys = [], v = [], mm = x => Math.round(x * 1000);
+    for (const r of await json(join(dir, f))) { let i = sys.indexOf(r.sys); if (i < 0) i = sys.push(r.sys) - 1; for (let k = 1; k < r.pts.length; k++) v.push(...r.pts[k - 1].map(mm), ...r.pts[k].map(mm), mm(r.d ?? r.w), r.d ? 0 : mm(r.h), ...(r.n ?? [0, 0]).map(mm), i); }
+    await writeFile(join(out, 'layers', f), JSON.stringify({ sys, v })); sizes[f[0]] = v.length / 11;
+  }
+  await writeFile(join(out, 'layers/index.json'), JSON.stringify(sizes)); console.log('layers', sizes);
+}
+
 async function pages() {
   await esbuild.build({ entryPoints: [join(here, 'src/viewer.js'), join(here, 'src/drawings.js'), join(here, 'src/style.css')], bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: out, loader: { '.woff2': 'file', '.woff': 'empty' }, assetNames: 'fonts/[name]' });
   await cp(join(here, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'), join(out, 'pdf.worker.min.mjs'));
@@ -70,4 +81,4 @@ async function pages() {
 }
 
 if (!skip) await models();
-await Promise.all([data(), drawings(), pages()]);
+await Promise.all([data(), drawings(), layers(), pages()]);

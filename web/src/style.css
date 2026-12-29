@@ -36,6 +36,11 @@ button { cursor: pointer }
 .seg button[aria-pressed=true], .act[aria-pressed=true] { background: var(--ink); color: #fff }
 .cut { display: grid; gap: 2px; padding-top: 9px }
 .cut input { width: 100%; height: 28px; accent-color: var(--red); margin: 0 }
+.chips { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px }
+.chips button { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 0; background: none; border: 0; font-size: 13px; text-align: left }
+.chips i { width: 13px; height: 13px; flex: none; border: 2px solid var(--c) }
+.chips button[aria-pressed=true] i { background: var(--c) }
+.chips button[aria-pressed=true] { font-weight: 700 }
 .acts { display: grid; grid-template-columns: 1fr 1fr }
 .act { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 38px; padding: 0 11px; background: none; border: 0; border-top: 1px solid var(--rule); text-align: left; font-size: 13px }
 .act:nth-child(odd) { border-right: 1px solid var(--rule) }
@@ -120,7 +125,7 @@ button { cursor: pointer }
   #lift button { width: 56px; height: 56px; background: #ffffffd9; border: 1.5px solid var(--ink); font-size: 20px; touch-action: none }
   .space { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none }
   .space input { -webkit-user-select: auto; user-select: auto }
-  .seg button, .zoom button, .act { min-height: 44px }
+  .seg button, .zoom button, .act, .chips button { min-height: 44px }
   .cut input { height: 44px }
 }
 /* tablets: the title block moves up so that the stick and the buttons stay free */
