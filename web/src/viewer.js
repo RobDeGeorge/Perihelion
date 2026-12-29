@@ -62,6 +62,8 @@ for (const r of ship.rooms) {
 }
 const DECKS = [...new Set(ship.rooms.map(r => r.deck))].sort((a, b) => a - b), floorOf = n => 92 - 4 * n;
 const inPoly = (fp, x, z) => { let c = false; for (let i = 0, j = fp.length - 1; i < fp.length; j = i++) { const [a, , b] = fp[i], [d, , e] = fp[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
+const spaceAt = p => ship.spaces.find(q => p.y > q.y && p.y < q.top && inPoly(q.fp, p.x, p.z));
+for (const q of ship.spaces) { const b = new T.Box3().setFromPoints(q.fp.map(p => V3(...p))), z = b.getSize(V3()); q.mid = b.getCenter(V3()); q.size = `${z.z.toFixed(0)} m long, ${z.x.toFixed(0)} m wide, ${q.top - q.y} m high`; q.reach = Math.max(z.x, z.z) / 2; }
 const roomAt = p => ship.rooms.find(r => p.y > r.y - (r.deck === 1 ? 1.6 : .3) && p.y < r.y + r.top && inPoly(r.fp, p.x, p.z));
 
 // ---- state
@@ -79,12 +81,17 @@ async function setHull(name) { const h = await fetchModel(name); if (hull) { S.r
 // ---- corridors and hangar
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
 halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
-const doors = [], turning = new Set();
+const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
+/** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name> */
+function movers(root) {
+  const list = []; root.traverse(o => { const m = /^(Spin|Swing)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !/^S(pin|wing)_/.test(o.parent?.name ?? '')) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone() }); }); return list;
+}
 async function loadHall(k) {
   const h = halls[k]; h.busy = true;
   try {
     h.node = await fetchModel(h.file); S.add(h.node); h.node.updateMatrixWorld(true);
-    h.node.traverse(o => { if (o.userData.room && o.userData.slide) doors.push({ o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), o.name.includes('_Bay_') ? 900 : 45]); });
+    h.node.traverse(o => { if (o.userData.room && o.userData.slide) doors.push({ o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
+    h.node.userData.moving = movers(h.node); if (h.node.userData.moving.length) turning.add(h.node);
     if (k === 'hangar_in') dress();
   } catch (e) { console.warn(e); h.retry = performance.now() + 8000; } h.busy = false;
 }
@@ -97,13 +104,12 @@ function kind(type) {
   fetchModel(ship.templates[type].file).then(n => { k.node = n; }, e => { console.warn(e); setTimeout(() => kinds.delete(type), 8000); }).finally(() => fetching--); return k;
 }
 function stand(r) {
-  const t = ship.templates[r.type], n = kinds.get(r.type).node.clone(true), gone = [], moving = []; n.position.set(...r.at); n.rotation.y = r.yaw;
+  const t = ship.templates[r.type], n = kinds.get(r.type).node.clone(true), gone = []; n.position.set(...r.at); n.rotation.y = r.yaw;
   n.traverse(o => {
     const v = t.variants.indexOf(o.name), s = /^Shutter_(\d+)$/.exec(o.name); if (v >= 0 && v !== r.variant % t.variants.length || s && !r.shut.includes(+s[1])) gone.push(o);
     if (o.name === 'DoorPanel') o.position.x = r.slide;
-    const m = /^(Spin|Swing)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !/^S(pin|wing)_/.test(o.parent?.name ?? '')) moving.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone() });
   });
-  for (const o of gone) o.removeFromParent(); n.userData.moving = moving; S.add(n); standing.set(r.id, n); if (moving.length) turning.add(n); n.updateMatrixWorld(true);
+  for (const o of gone) o.removeFromParent(); const moving = movers(n); n.userData.moving = moving; S.add(n); standing.set(r.id, n); if (moving.length) turning.add(n); n.updateMatrixWorld(true);
 }
 function unstand(id) { const n = standing.get(id); S.remove(n); turning.delete(n); standing.delete(id); }
 
@@ -136,6 +142,12 @@ const plan = new T.Group(); plan.visible = false; S.add(plan);
   const l = new T.BufferGeometry(); l.setAttribute('position', new T.Float32BufferAttribute(line, 3)); const e = new T.LineSegments(l, new T.LineBasicMaterial({ color: '#c8d6e2', transparent: true, opacity: .35 })); e.raycast = () => {}; plan.add(e);
 }
 
+{ // big spaces: green outlines are modelled, amber ones are only planned
+  const pos = [], col = [], c = new T.Color();
+  for (const q of ship.spaces) { c.set(q.built ? '#8fd3a2' : '#f0b45c'); q.fp.forEach((p, i) => { const n = q.fp[(i + 1) % q.fp.length]; for (const y of [q.y, q.top]) pos.push(p[0], y, p[2], n[0], y, n[2]); const l = q.fp.at(i - 1), turn = Math.abs(Math.atan2(n[2] - p[2], n[0] - p[0]) - Math.atan2(p[2] - l[2], p[0] - l[0])), corner = Math.min(turn, 6.2832 - turn) > .35; if (corner) pos.push(p[0], q.y, p[2], p[0], q.top, p[2]); for (let k = 0; k < (corner ? 6 : 4); k++) col.push(c.r, c.g, c.b); }); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); const e = new T.LineSegments(g, new T.LineBasicMaterial({ vertexColors: true })); e.raycast = () => {}; plan.add(e);
+}
+
 // ---- cutting
 function applyCut() {
   const a = st.at, input = $('cutat'), n = $('cutname'); $('cutrow').hidden = st.cut === 'none'; let on = [];
@@ -150,14 +162,15 @@ function setCut(c, move = true) {
   if (c === 'long') jump(V3(430, 60, -215), V3(st.at.long, 20, -215));
   if (c === 'cross') jump(V3(0, 40, st.at.cross - 230), V3(0, 15, st.at.cross));
 }
+function visit(q) { picked = q; if (st.cut !== 'none') setCut('none', false); if (!q.built && st.hull === 'solid') { st.hull = 'ghost'; press('hull', 'ghost'); applyCut(); } const h = (q.top - q.y) / 2, m = q.mid.clone().setY(q.y + h); jump(q.built ? m.clone().add(V3(q.reach * .55, h * .3, q.reach * .55)) : m.clone().add(V3(q.mid.x < 0 ? -q.reach * 1.6 - 60 : q.reach * 1.6 + 60, q.reach * .7 + 50, -q.reach - 60)), m); if (matchMedia('(max-width: 760px)').matches) toggleRooms(false); }
 function deckView() { const d = DECKS[st.at.deck], b = new T.Box3(); for (const r of ship.rooms) if (r.deck === d) for (const p of r.fp) if (d > 6 || r.mid.z < 0) b.expandByPoint(V3(...p)); const m = b.getCenter(V3()), s = b.getSize(V3()), h = clamp(Math.max(s.z * .8, s.x * .9 / Math.min(cam.aspect, 1.6)), 45, 260); jump(V3(m.x, floorOf(d) + h, m.z + h * .42), V3(m.x, floorOf(d), m.z)); }
 
 // ---- flying
-const keys = new Set(), vel = V3(), stick = { x: 0, y: 0, up: 0 }; let yaw = 0, pitch = 0, gear = 1, here = null, indoors = false, moved = 0;
+const keys = new Set(), vel = V3(), stick = { x: 0, y: 0, up: 0 }; let yaw = 0, pitch = 0, gear = 1, here = null, zone = null, picked = null, indoors = false, moved = 0;
 const face = t => { const d = t.clone().sub(cam.position).normalize(); yaw = Math.atan2(-d.x, -d.z); pitch = Math.asin(clamp(d.y, -1, 1)); };
 function jump(p, t) { cam.position.copy(p); face(t); vel.set(0, 0, 0); cam.rotation.set(pitch, yaw, 0); cam.updateMatrixWorld(true); stream(); }
-const home = () => { if (st.cut !== 'none') setCut('none', false); jump(V3(455, 235, -720).multiplyScalar(Math.max(1, 1.25 / cam.aspect)), V3(5, 5, -25)); };
-function enter(r) {
+const home = () => { picked = null; if (st.cut !== 'none') setCut('none', false); jump(V3(455, 235, -720).multiplyScalar(Math.max(1, 1.25 / cam.aspect)), V3(5, 5, -25)); };
+function enter(r) { picked = null;
   if (st.cut !== 'none') setCut('none', false); const eye = r.y + 1.65, m = r.mid.clone().setY(eye - .25), p = r.door ? V3(...r.door).setY(eye) : V3(...r.fp[0]).setY(eye).lerp(m, .2);
   if (r.door) p.lerp(m, Math.min(.35, .9 / Math.max(.1, p.distanceTo(m)))); jump(p, m); if (matchMedia('(max-width: 760px)').matches) toggleRooms(false);
 }
@@ -199,9 +212,9 @@ for (const b of document.querySelectorAll('[data-lift]')) { b.onpointerdown = ()
 // ---- light: indoors only the lamps of the room or corridor you are in
 let flood = false;
 function light() {
-  const p = cam.position; here = roomAt(p); const spots = []; let hall = null;
+  const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
   if (here?.at) { const t = ship.templates[here.type], q = new T.Quaternion().setFromAxisAngle(Y, here.yaw), o = V3(...here.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); }
-  else { hall = Object.values(halls).find(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)); if (hall) for (const [x, y, z, k] of hall.lights) spots.push([V3(x, y, z), k ?? 9, k > 100 ? 60 : k ? 18 : 15, [1, .9, .77]]); }
+  else { hall = Object.values(halls).find(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)); if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
   indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
   lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); } });
@@ -238,6 +251,13 @@ function overlay() {
     const d = DECKS[st.at.deck], used = []; pen.font = '12px B612, sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
     for (const r of ship.rooms) if (r.deck === d) { const v = toView(r.mid.clone().setY(r.y + .1)); if (v.z > -1) continue; const [x, y] = toScreen(v), px = r.reach * 2 * H / (-v.z * 2 * Math.tan(cam.fov * Math.PI / 360)); if (px < 44 || x < 0 || x > W || y < 0 || y > H) continue; const w = pen.measureText(r.type).width / 2 + 5; if (used.some(u => Math.abs(u[0] - x) < u[2] + w && Math.abs(u[1] - y) < 18)) continue; used.push([x, y, w]); pen.fillStyle = '#ffffffe6'; pen.fillRect(x - w, y - 9, w * 2, 18); pen.fillStyle = '#25303b'; pen.fillText(r.type, x, y + 1); }
   }
+  if (open()) { // names of the big spaces, nearest first
+    const y = floorOf(DECKS[st.at.deck]), used = []; pen.font = '12px B612, sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+    for (const [q, m] of ship.spaces.filter(q => st.cut !== 'deck' || q.y <= y && q.top > y).map(q => [q, q.mid.clone().setY(st.cut === 'deck' ? y : (q.y + q.top) / 2)]).filter(([, m]) => R.clippingPlanes.every(p => p.distanceToPoint(m) > -.6)).sort((a, b) => a[1].distanceToSquared(cam.position) - b[1].distanceToSquared(cam.position))) {
+      const v = toView(m); if (v.z > -1) continue; const [x, u] = toScreen(v), w = pen.measureText(q.name).width / 2 + 5; if (x < 0 || x > W || u < 0 || u > H || used.some(k => Math.abs(k[0] - x) < k[2] + w && Math.abs(k[1] - u) < 20)) continue;
+      used.push([x, u, w]); pen.fillStyle = q.built ? '#cdeed6' : '#f7dcae'; pen.fillRect(x - w, u - 9, w * 2, 18); pen.fillStyle = '#25303b'; pen.fillText(q.name, x, u + 1);
+    }
+  }
   for (const [a, b] of marks) line(a, b, m2(a.distanceTo(b)), '#ff8a70');
   if (half) { const v = toView(half); if (v.z < -.05) { const [x, y] = toScreen(v); pen.strokeStyle = '#ff8a70'; pen.lineWidth = 2; pen.strokeRect(x - 5, y - 5, 10, 10); } }
   if (performance.now() < noteTill) tag(W / 2, H * .72, noteText);
@@ -268,6 +288,7 @@ $('copy').onclick = async () => { const u = address(); history.replaceState(null
 
 const rows = [];
 for (const d of DECKS) { const li = document.createElement('li'), h = document.createElement('h2'); h.textContent = `Deck ${d}${ship.decks[d] ? `, ${ship.decks[d]}` : ''}`; li.append(h); for (const r of ship.rooms) if (r.deck === d) { const b = document.createElement('button'); for (const t of [r.id, r.type, `${r.w.toFixed(1)} × ${r.d.toFixed(1)} m`]) { const s = document.createElement('span'); s.textContent = t; b.append(s); } b.firstChild.className = 'mono'; b.onclick = () => enter(r); li.append(b); rows.push([b, li, `${r.id} ${r.type} deck ${d} ${r.area} ${r.side}`.toLowerCase()]); } $('rows').append(li); }
+if (ship.spaces.length) { const li = document.createElement('li'), h = document.createElement('h2'); h.textContent = 'Big spaces'; li.append(h); for (const q of ship.spaces) { const b = document.createElement('button'); for (const t of [q.id, q.name, q.built ? 'built' : 'planned']) { const s = document.createElement('span'); s.textContent = t; b.append(s); } b.firstChild.className = 'mono'; b.onclick = () => visit(q); li.append(b); rows.push([b, li, `${q.id} ${q.name} ${q.kind} ${q.use} ${q.built ? 'built' : 'planned'} big space`.toLowerCase()]); } $('rows').prepend(li); }
 $('find').oninput = e => { const w = e.target.value.toLowerCase().split(/\s+/).filter(Boolean), some = new Set(); for (const [b, li, t] of rows) { b.hidden = !w.every(q => t.includes(q)); if (!b.hidden) some.add(li); } for (const li of $('rows').children) li.hidden = !some.has(li); };
 function toggleRooms(on = $('rooms').hidden) { if ($('rooms').hidden !== on) return; $('rooms').hidden = !on; $('list').setAttribute('aria-pressed', on); if (on) { document.exitPointerLock?.(); keys.clear(); $('find').focus(); } }
 $('list').onclick = () => toggleRooms(); $('shut').onclick = () => toggleRooms(false);
@@ -277,8 +298,9 @@ let sheets = []; fetch('cad/sheets.json').then(r => r.json()).then(s => { sheets
 let shown = null; const built = new Date(ship.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 function readout() {
   const p = cam.position, n1 = v => (Math.round(v * 10) / 10 + 0).toFixed(1); $('px').textContent = n1(p.x); $('py').textContent = n1(p.y); $('pz').textContent = n1(-p.z);
-  const deck = st.cut === 'deck' ? DECKS[st.at.deck] : here?.deck ?? (indoors ? DECKS.find(d => p.y > floorOf(d) - .3 && p.y < floorOf(d) + 3.7) : null), key = `${here?.id}|${deck}|${sheets.length}`; if (key === shown) return; shown = key;
+  const deck = st.cut === 'deck' ? DECKS[st.at.deck] : here?.deck ?? (indoors ? DECKS.find(d => p.y > floorOf(d) - .3 && p.y < floorOf(d) + 3.7) : null), key = `${here?.id}|${zone?.id}|${deck}|${sheets.length}`; if (key === shown) return; shown = key;
   if (here) { $('where').textContent = `${here.type} ${here.id}`; $('what').textContent = `Deck ${here.deck}, ${here.area.toLowerCase()}. ${here.w.toFixed(2)} × ${here.d.toFixed(2)} × ${here.h.toFixed(2)} m${here.win && here.type !== 'Bridge' ? `, ${here.win} window${here.win > 1 ? 's' : ''}` : ''}.`; }
+  else if (zone && st.cut !== 'deck') { $('where').textContent = zone.name; $('what').textContent = `${zone.built ? 'Built' : 'Planned, not modelled yet'}. ${zone.size}. ${zone.use}`; }
   else if (deck) { const n = ship.rooms.filter(r => r.deck === deck); $('where').textContent = `Deck ${deck}${ship.decks[deck] ? `, ${ship.decks[deck]}` : ''}`; $('what').textContent = `${n.length} room${n.length > 1 ? 's' : ''}. Floor at ${floorOf(deck)} m.`; }
   else { $('where').textContent = 'ISV Perihelion'; $('what').textContent = `${ship.rooms.length} rooms. Model as of ${built} (${ship.commit}).`; }
   const s = here && sheets.find(q => q.title === here.type) || deck && sheets.find(q => new RegExp(`^Deck ${deck}\\b`).test(q.title)); $('sheet').textContent = s ? `Drawing ${s.no}` : 'All drawings'; $('sheet').href = `drawings.html${s ? `#${s.no}` : ''}`;
@@ -306,6 +328,6 @@ function frame(now) {
   if (!document.hidden && raw < 1) { slow += raw; if (++frames === 90) { if (slow / 90 > .034) { if (ratio > 1) { ratio = Math.max(1, ratio - .35); size(); } else if (bloom.enabled) bloom.enabled = false; else if (ratio > .7) { ratio = .7; size(); } } frames = slow = 0; } }
 }
 const q0 = new T.Quaternion(); R.setAnimationLoop(frame);
-window.perihelion = { cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching, get here() { return here; }, get marks() { return marks; } };   // for the console and check.mjs
+window.perihelion = { cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching, get here() { return here; }, get marks() { return marks; }, get zone() { return zone; } };   // for the console and check.mjs
 // something to look at quickly, then the full hull
 setHull('perihelion_lod2').then(() => setHull(touch ? 'perihelion_lod1' : 'perihelion_lod0')).catch(e => { console.error(e); status('The hull did not load. Reload the page to try again.'); });

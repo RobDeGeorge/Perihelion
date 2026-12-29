@@ -34,10 +34,13 @@ async function data() {
   const files = new Set((await readdir(ships)).map(f => f.replace('.glb.gz', '')));
   const templates = Object.fromEntries(Object.entries(rooms.templates).map(([k, t]) => [k, { ...t, file: t.file.replace('.glb', ''), collider: undefined }]));
   for (const [k, t] of Object.entries(templates)) if (!files.has(t.file)) throw new Error(`${k}: no model ${t.file}`);
+  const spaces = await json(join(src, 'space_plan.json')).catch(() => []);
   await writeFile(join(out, 'ship.json'), JSON.stringify({
     commit: git('rev-parse', '--short', 'HEAD'), date: git('log', '-1', '--format=%cI'), window: plan.window, templates, decks: interiors.decks,
     sections: interiors.sections.map(s => ({ ...s, file: s.file.replace('.glb', ''), collider: undefined })),
     rooms: plan.rooms.map(r => { const p = place.get(r.id); return { id: r.id, type: r.type, area: r.area, deck: r.deck, y: r.floor_y, side: r.side, w: r.width, d: r.depth, h: r.height, fp: r.footprint, win: r.windows.length, door: r.door, at: p?.at, yaw: p?.yaw, slide: p?.door, variant: p?.variant, shut: p?.shut }; }),
+    // outlines come as metres to starboard and towards the bow; the viewer has the bow towards -z
+    spaces: spaces.map(s => ({ id: s.id, name: s.name + (s.side ? s.side === 'S' ? ', starboard' : ', port' : ''), kind: s.kind, use: s.use, built: s.built, y: s.floor, top: s.top, area: s.area, volume: s.volume, fp: s.outline.map(([x, y]) => [x, s.floor, -y]) })),
   }));
 }
 
