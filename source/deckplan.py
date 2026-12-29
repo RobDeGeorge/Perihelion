@@ -34,13 +34,8 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
     p = [V(q) for q in p]; zlo, zhi = min(p[0].z, p[1].z), max(p[2].z, p[3].z); L = lambda z: _edge(p[0], p[3], z); Rr = lambda z: _edge(p[1], p[2], z)
     e = p[1]-p[0]+p[2]-p[3]; e.z = 0; e.normalize(); out = e.cross(V((0, 0, 1))); O = (p[0]+p[1])/2
     zs = [max(p[0].z, p[1].z)]+[z for z in range(-200, 200, 4) if max(p[0].z, p[1].z) < z < min(p[2].z, p[3].z)]+[min(p[2].z, p[3].z)]
-    nc = 1 if LOD == 2 else 6
-    if abs(p[0].z-p[1].z) > .01: s.face([p[0], p[1], Rr(zs[0]), L(zs[0])], WIN, col)
-    for a, b in zip(zs, zs[1:]):
-        la, ra, lb, rb = L(a), Rr(a), L(b), Rr(b)
-        for i in range(nc): s.face([la.lerp(ra, i/nc), la.lerp(ra, (i+1)/nc), lb.lerp(rb, (i+1)/nc), lb.lerp(rb, i/nc)], WIN, col)
     def at(u, z, d=0.): l, r = L(z), Rr(z); k = (u-(l-O).dot(e))/max(1e-6, (r-l).dot(e)); return l.lerp(r, k)+nrm*d
-    m = (p[1]-p[0]).cross(p[3]-p[0]).normalized(); nrm = m
+    m = (p[1]-p[0]).cross(p[3]-p[0]).normalized(); nrm = m; wall = dict(s=s, M=s.M.copy(), p=p, L=L, R=Rr, zs=zs, at=at, e=e, out=out, O=O, nrm=nrm, col=col, wins={}, blocked=blocked, skip=skip, zlo=zlo, zhi=zhi, area=area); WALLS.append(wall)      # drawn by draw_walls once every room is known
     def fill(u0, u1, z, seq):
         n = int((u1-u0)/MOD)
         if n < 2: return
@@ -68,21 +63,65 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
                 BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (-10.2, -6.2, -3.0, 3.0, 6.2, 10.2))); [pod_port(s, at((a+b)/2+k_*q, z+1.30), e, nrm, n_) for n_, (k_, q) in enumerate(((-r_, 7.7), (-r_, 4.7), (r_, 4.7), (r_, 7.7)))]
             if kind == 'EVA prep':
                 r_ = 1 if BAYSIDE(s, e, out) > 0 else -1; AIRLOCKS.append(rid); air_port(s, at((a+b)/2+r_*7.40, z), e, nrm, len(AIRLOCKS)); BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (-9.75, -5.35, 5.35, 9.75)))
-            def pane(x0, x1, d, m_, cell=None, pad=0.):
-                q = [at(x0-pad, z+SILL-pad, d), at(x1+pad, z+SILL-pad, d), at(x1+pad, z+HEAD+pad, d), at(x0-pad, z+HEAD+pad, d)]; s.face(q, m_, DARK if m_ == PAINTED else OFF)
-                if cell is not None: s.uvs[len(s.f)-1] = [((cell+x)/8, y) for x, y in ((.06, .06), (.94, .06), (.94, .94), (.06, .94))][::1]
-            def cell(): return (6+rg.randrange(2)) if not lit or rg.random() < .08 else (4+rg.randrange(2) if tone else rg.randrange(4))
-            if LOD == 2:
-                pane(wins[0][0]-WW/2, wins[-1][0]+WW/2, .1, RWIN, (7 if not lit else 5 if tone else 1)); continue
-            for q, _ in wins:
-                if LOD == 0: pane(q-WW/2, q+WW/2, .05, PAINTED, None, .16)
-                pane(q-WW/2, q+WW/2, .09, RWIN, cell())
+            wall['wins'].setdefault(z, []).append((rid, [q for q, _ in wins], lit, tone, rg))
     for z, seq in DECKS[area].items():
         if z < zlo-.5 or z+4 > zhi+.6: continue
         ends = [((L(q)-O).dot(e), (Rr(q)-O).dot(e)) for q in (z+.1, min(z+3.9, zhi))]
         u0 = max(q[0] for q in ends)+(DEPTH+SKIN)*math.tan(math.radians(turn[0]/2))+.3; u1 = min(q[1] for q in ends)-(DEPTH+SKIN)*math.tan(math.radians(turn[1]/2))-.3
         for u0, u1 in ([(u0, -gap), (gap, u1)] if gap else [(u0, u1)]): fill(u0, u1, z, seq)
 PAINTED = HULL
+WALLS = []
+def shaped_windows(r):
+    """windows in every wall of a corner room that lies along the hull -> how many"""
+    fp = [q.xy for q in r['fp']]; z = r['floor']; r['reveals'] = []; rg = _r.Random(r['id']); lit = rg.random() < .7; tone = rg.choice((0, 0, 0, 1))
+    for w in WALLS:
+        if z < w['zlo']-.5 or z+4 > w['zhi']+.6: continue
+        m3 = w['M'].to_3x3(); O, e, out = (w['M'] @ w['O']).xy, (m3 @ w['e']).xy.normalized(), (m3 @ w['out']).xy.normalized(); inner = min((w['M'] @ w['at'](0, q)).xy.dot(out) for q in (z, z+3.4))-SKIN
+        for a, b in zip(fp, fp[1:]+fp[:1]):
+            L = (b-a).length
+            if L < 2.2 or abs((b-a).normalized().dot(e)) < .9995 or abs(((a+b)/2).dot(out)-inner) > .12: continue
+            u0, u1 = sorted(((a-O).dot(e), (b-O).dot(e)))
+            if u1 < (w['L'](z)-w['O']).dot(w['e']) or u0 > (w['R'](z)-w['O']).dot(w['e']): continue
+            n = int((L-1.9)/PITCH+1e-6)+1; got = []
+            for k in range(n):
+                q = (u0+u1)/2+(k-(n-1)/2)*PITCH; pts = [w['at'](q+i*WW/2, z+h) for i in (-1, 1) for h in (SILL, HEAD)]
+                if any(w['blocked'](x) for x in pts) or w['skip'](w['at'](q, z+2)): continue
+                got.append(q); r['wins'].append(w['M'] @ (sum(pts, V())/4)); r['reveals'].append((V((*(O+e*q+out*(inner-O.dot(out))), z)), V((*e, 0)), V((*out, 0))))
+            if got: w['wins'].setdefault(z, []).append((r['id'], got, lit, tone, rg))
+    return len(r['wins'])
+def draw_walls():
+    """the plating between the windows, the window frames, and one pane object per room (`Pane_<room id>`): hide it once the room behind is loaded and you look straight in"""
+    panes = {}
+    for w in WALLS:
+        s, at, L, Rr, zs, col, p = (w[k] for k in ('s', 'at', 'L', 'R', 'zs', 'col', 'p')); s.mat(w['M']); nc = 1 if LOD == 2 else 6; e, O = w['e'], w['O']
+        def strip(a, b, n=nc):
+            la, ra, lb, rb = L(a), Rr(a), L(b), Rr(b)
+            for i in range(n): s.face([la.lerp(ra, i/n), la.lerp(ra, (i+1)/n), lb.lerp(rb, (i+1)/n), lb.lerp(rb, i/n)], WIN, col)
+        if abs(p[0].z-p[1].z) > .01: s.face([p[0], p[1], Rr(zs[0]), L(zs[0])], WIN, col)
+        for a, b in zip(zs, zs[1:]):
+            row = [(z, r) for z, r in w['wins'].items() if a-.6 <= z < b and z+HEAD < b+.01 and z+SILL > a-.01]
+            if LOD or not row: strip(a, b); continue
+            z = row[0][0]; us = sorted(q for r in row[0][1] for q in r[1]); lo, hi = z+SILL, z+HEAD; strip(a, lo); strip(hi, b)
+            U = [None, *us, None]
+            for i, (u, v) in enumerate(zip(U, U[1:])):
+                x = [at(u+WW/2, h) if u is not None else L(h) for h in (lo, hi)]; y = [at(v-WW/2, h) if v is not None else Rr(h) for h in (lo, hi)]; k = max(1, int((y[0]-x[0]).length/9))
+                for j in range(k): s.face([x[0].lerp(y[0], j/k), x[0].lerp(y[0], (j+1)/k), x[1].lerp(y[1], (j+1)/k), x[1].lerp(y[1], j/k)], WIN, col)
+        for z, rows in w['wins'].items():
+            for rid, us, lit, tone, rg in rows:
+                if LOD == 0:
+                    if rid not in panes: panes[rid] = Sec(f'Pane_{rid}')
+                    g = panes[rid]; g.mat(w['M'])
+                else: g = s
+                def pane(x0, x1, d, cell):
+                    g.face([at(x0, z+SILL, d), at(x1, z+SILL, d), at(x1, z+HEAD, d), at(x0, z+HEAD, d)], RWIN, OFF); g.uvs[len(g.f)-1] = [((cell+x)/8, y) for x, y in ((.06, .06), (.94, .06), (.94, .94), (.06, .94))]
+                cell = lambda: (6+rg.randrange(2)) if not lit or rg.random() < .08 else (4+rg.randrange(2) if tone else rg.randrange(4))
+                if LOD == 2: pane(us[0]-WW/2, us[-1]+WW/2, .1, (7 if not lit else 5 if tone else 1)); continue
+                for q in us:
+                    pane(q-WW/2, q+WW/2, .03 if LOD == 0 else .09, cell())
+                    if LOD: continue
+                    c = lambda k, d: [at(q-k-WW/2, z+SILL-k, d), at(q+k+WW/2, z+SILL-k, d), at(q+k+WW/2, z+HEAD+k, d), at(q-k-WW/2, z+HEAD+k, d)]; A, B, C, D = c(.16, 0.), c(.16, .06), c(0., .06), c(0., -.08)
+                    for P, Q in ((A, B), (B, C), (C, D)): [s.face([P[i], P[(i+1) % 4], Q[(i+1) % 4], Q[i]], PAINTED, DARK) for i in range(4)]      # raised frame and the reveal behind it
+        s.mat(M())
 
 BAYSIDE = lambda s, e, out: (s.M.to_3x3() @ out).cross(V((0, 0, 1))).dot(s.M.to_3x3() @ e)
 AIRLOCKS = []
@@ -138,12 +177,12 @@ def finish(outdir, plan=()):
                 if max(pa) <= min(pb)+.05*ln or max(pb) <= min(pa)+.05*ln: return True
         return False
     from itertools import combinations
-    by = {}
+    from shapely.geometry import Polygon; SP = lambda r: Polygon([q.xy for q in r['fp']]); by = {}
     for r in ROOMS: by.setdefault(r['floor'], []).append(r)
     for rs in by.values():
         for a, b in combinations(rs, 2):
-            if not sep(a['fp'], b['fp']): bad.append((a['id'], b['id']))
-    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], status=r['status'], **({'door': B(r['door'])} if 'door' in r else {})) for r in ROOMS]
+            if not sep(a['fp'], b['fp']) if not (a.get('shaped') or b.get('shaped')) else SP(a).intersection(SP(b)).area > .05: bad.append((a['id'], b['id']))
+    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], status=r['status'], **({'door': B(r['door'])} if 'door' in r else {}), **({'shaped': True} if r.get('shaped') else {})) for r in ROOMS]
     halls = [dict(section=d['section'], deck=deck_no(d['floor']), floor_y=d['floor'], paths=[dict(points=[B(V((*q, d['floor']))) for q in p], width=w, loop=c) for p, w, c in d['paths']]) for d in plan]
     json.dump(dict(units='metres, ship space, Bevy axes (x starboard, y up, -z bow)', window=dict(width=WW, sill=SILL, head=HEAD), rooms=out, corridors=halls), open(f'{outdir}/deck_plan.json', 'w'), indent=1)
     with open(f'{outdir}/deck_plan.csv', 'w') as f:
@@ -163,7 +202,12 @@ def hollow_tier(A, B, skin=.5):
     VOLUMES.append((pl, [V(q) for q in list(A)+list(B)]))
 def hollow_rooms():
     for r in ROOMS:
-        if r['area'] in ('Hangar', 'Bridge') or r['side'] == 'core': continue
+        if r['area'] in ('Hangar', 'Bridge') or (r['side'] == 'core' and r['area'] != 'Reactor housing'): continue
+        if r.get('shaped'):                               # hollow_tier needs convex pieces
+            from shapely.ops import triangulate; from shapely.geometry import Polygon; p = Polygon([q.xy for q in r['fp']]).buffer(.05, join_style=2)
+            for t in ([p] if p.convex_hull.area-p.area < .05 else [t for t in triangulate(p) if p.contains(t.centroid)]): q = list(t.exterior.coords)[:-1]; hollow_tier([(*k, r['floor']-.045) for k in q], [(*k, r['floor']+3.5) for k in q], 0.)
+            for o_, e_, n_ in r.get('reveals', ()): q = [o_-e_*.6, o_+e_*.6, o_+e_*.6+n_*.54, o_-e_*.6+n_*.54]; hollow_tier([p_+V((0, 0, 1.1)) for p_ in q], [p_+V((0, 0, 2.75)) for p_ in q], 0.)
+            continue
         lo = [q+V((0, 0, -.045)) for q in r['fp']]; hi = [q+V((0, 0, 3.5)) for q in r['fp']]; hollow_tier(lo, hi, 0.)
         if r['type'] == 'Escape pods': a, b, d = r['fp'][0], r['fp'][1], r['fp'][3]; o = (a-d).normalized()*.54; hollow_tier([q+V((0, 0, .05)) for q in (a, b, b+o, a+o)], [q+V((0, 0, 2.75)) for q in (a, b, b+o, a+o)], 0.)
         if r['status'] == 'modelled':                      # keep the window reveals clear, short of the hull plating itself

@@ -74,17 +74,17 @@ if LOD < 2:
     cmd.mat(M())
 
 # ------------------------------------------------------------------ SUPERSTRUCTURE + BRIDGE
-sup = Sec('Bridge')
+sup = Sec('Bridge'); ENV = []                       # outlines of the blocks with rooms in them: (area, bottom corners, top corners)
 def tier(s, y0, y1, wr, wf, z0, z1, inset=5, front=14, col=OFF, kind='W', roof=True, cut=7):
     """stepped deckhouse: chamfered footprint, sloped front"""
     def ring(i, f, z): a, b, w, v = y0+i*.6, y1-f, wr-i, wf-i; return [(w-cut, a, z), (w, a+cut, z), (v, b-cut*1.6, z), (v-cut*1.2, b, z), (-v+cut*1.2, b, z), (-v, b-cut*1.6, z), (-w, a+cut, z), (-w+cut, a, z)]
-    A, B = ring(0, 0, z0), ring(inset, front, z1); hollow_tier(A, B)
+    A, B = ring(0, 0, z0), ring(inset, front, z1); hollow_tier(A, B); kind == 'W' and ENV.append(('T', A, B))
     for i in range(8):
         j = (i+1) % 8; p = [A[i], A[j], B[j], B[i]]
         if kind == 'W':
             # port walls run in reverse so both sides of the ship match
             side = 'SSSFPPPA'[i]; ang = lambda q: (lambda a, b, c: math.degrees((V(b)-V(a)).xy.angle((V(c)-V(b)).xy)))(A[(q-1) % 8], A[q % 8], A[(q+1) % 8])
-            window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7, col)
+            window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 65 and (q.x-36)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
         else: plate(s, p, col, 9, .5)
     if roof:
         s.face(B, HULL, shade(col, .8))
@@ -209,6 +209,7 @@ for y in (-430, -350, -275):                                        # structural
 # dorsal reactor housing + heat-exchanger fins
 B = [(-34, -440), (34, -440), (26, -232), (-26, -232)]
 lo = [(x, y, 58 if y < -300 else 52) for x, y in B]; hi = [(x*.72, y+(8 if y < -300 else -26), 84) for x, y in B]
+_k = [(66.-l_[2])/(h_[2]-l_[2]) for l_, h_ in zip(lo, hi)]; ENV.append(('R', [V(l_).lerp(V(h_), k_) for l_, h_, k_ in zip(lo, hi, _k)], hi))
 for i in range(4):
     j = (i+1) % 4; q = [lo[i], lo[j], hi[j], hi[i]]
     if i == 0: machinery(en, q)
@@ -363,8 +364,14 @@ ROOMS.append(dict(id='01BF01', type='Bridge', area='Bridge', deck=1, floor=88, s
 for sx in (-1, 1): hollow_tier(*[[(sx*x, y, z) for x, y in ((3.5, 213.4), (11.7, 213.4), (11.7, 230.6), (3.5, 230.6))] for z in (86.6, 88.4)], 0.)      # the bridge's sunken crew pits (bridge.py)
 for n, t, z, (x0, x1, y0, y1), hh in (('38HS01', 'Hangar bay A', -60, (8, 41.6, 186, 248), 18), ('38HP01', 'Hangar bay B', -60, (-41.6, -8, 186, 248), 18), ('38HC01', 'Ready room', -60, (-7.6, 7.6, 188.5, 211.5), 3.6), ('38HC02', 'Drive-through', -60, (-7.6, 7.6, 212, 222), 6.4), ('38HC03', 'Hangar workshop', -60, (-7.6, 7.6, 222.5, 245.5), 5.4), ('36HC01', 'Flight control', -52, (-7.6, 7.6, 203.4, 230.6), 3.5)):
     ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], wins=[], status='modelled'))
-PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)])
+def env(area, z):
+    """clear space inside the hull skin, floor to ceiling, on one deck of one block"""
+    from shapely.geometry import Polygon
+    if area == 'E': q = [(x, y) for x, (y, _) in zip(TRX, st)]; return Polygon(q+[(-x, y) for x, y in q[::-1]]).buffer(-SKIN, join_style=2)
+    A, B = next((a, b) for k, a, b in ENV if k == area and a[0][2]-.1 <= z < b[0][2]-.1); at = lambda h: Polygon([V(a).lerp(V(b), (h-a[2])/(b[2]-a[2])).xy for a, b in zip(A, B)]); return at(z).intersection(at(z+3.4)).buffer(-SKIN, join_style=2)
+PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
+if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls; h_ = halls.HALL; hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.2, h_['y0']-.2), (h_['hx']+.2, h_['y0']-.2), (h_['hx']+.2, h_['y1']+.2), (-h_['hx']-.2, h_['y1']+.2))] for z in (h_['z0']-.4, h_['z1']+.2)], 0.)      # the reactor hall
 clip_all()
@@ -423,12 +430,14 @@ sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 # ambient occlusion baked into the vertex colours
 if not HULLONLY:
     w = bpy.data.worlds.new('w'); sc.world = w; w.light_settings.distance = 35; sc.cycles.samples = 24 if LOD else 32
+    whole = obs; obs = [o for o in obs if not o.name.startswith('Pane_')]      # lit panes need no shading
     for ob in obs: ob.data.color_attributes.new('AO', 'FLOAT_COLOR', 'CORNER'); ob.data.color_attributes.active_color = ob.data.color_attributes['AO']; ob.select_set(True)
     bpy.context.view_layer.objects.active = obs[0]; sc.render.bake.target = 'VERTEX_COLORS'; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
     import numpy as np
     for ob in obs:
         A = ob.data.color_attributes['AO']; C = ob.data.color_attributes['Color']; n = len(A.data); a = np.empty(n*4, 'f'); c = np.empty(n*4, 'f'); A.data.foreach_get('color', a); C.data.foreach_get('color', c)
         a = a.reshape(-1, 4); c = c.reshape(-1, 4); c[:, :3] *= (.22+.78*np.clip(a[:, :1], 0, 1)**.8); C.data.foreach_set('color', c.ravel()); ob.data.color_attributes.remove(A); ob.data.color_attributes.active_color = ob.data.color_attributes['Color']; ob.select_set(False)
+    obs = whole
 if blade:                                    # instances share one mesh; rest pose = fully open
     from mathutils import Quaternion as Q
     for name, (x, y, z) in list(SOCK):

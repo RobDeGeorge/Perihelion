@@ -5,7 +5,7 @@ from mathutils import Vector as V
 from shapely.geometry import LineString, LinearRing, Polygon, Point, box as sbox
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
-import inner, halls
+import inner, halls, shaping
 W, HW = 2.6, 1.3                # corridor width
 WALL = .3                       # wall between a corridor and a room, lift or stair
 H = 2.6                         # corridor height
@@ -25,8 +25,9 @@ def meet(a, b):
     (p, d), (q, e) = a, b; k = d.x*e.y-d.y*e.x; t = ((q.x-p.x)*e.y-(q.y-p.y)*e.x)/k; return (p.x+d.x*t, p.y+d.y*t)
 def at_y(l, y): p, d = l; return (p.x+d.x*(y-p.y)/d.y, y)
 
-def layout(rooms, trench=None):
-    """-> list of decks: section, floor, paths [(points, width, closed)], doors [dict(p, n, kind, w, label, room)], skips [(p, q)]"""
+def layout(rooms, trench=None, env=None, windows=None):
+    """-> list of decks: section, floor, paths [(points, width, closed)], doors [dict(p, n, kind, w, label, room)], skips [(p, q)]
+    env(area, z) -> clear space inside the hull skin (polygon); windows(room) puts windows in a shaped room and returns how many"""
     def line(area, side, z, off=WALL+HW):
         rs = [r for r in rooms if r['floor'] == z and r['id'][2:4] == area+side]
         if not rs: return None
@@ -36,6 +37,20 @@ def layout(rooms, trench=None):
         o = max((q.xy.dot(inw) for r in rs for q in r['fp'][2:])); a = mid[0]; return (a+inw*(o-a.dot(inw)+off), t)
     D = []
     def deck(section, z, paths, extra=(), skips=()): D.append(dict(section=section, floor=z, paths=[(list(p), w, c) for p, w, c in paths], doors=list(extra), skips=list(skips))); return D[-1]
+    def shaped(i, kind, area, z, side, f): p = Polygon(f); b = p.minimum_rotated_rectangle.exterior.coords; w_, d_ = sorted((math.dist(b[0], b[1]), math.dist(b[1], b[2])))[::-1]; return dict(id=i, type=kind, area=area, deck=round((92-z)/4), floor=z, side=side, width=round(w_, 2), depth=round(d_, 2), height=3.4, fp=[V((*q, z)) for q in f], wins=[], shaped=True, status='to model')
+    def corners(area, name, z, d, clip=None):
+        """rooms round the corners of the hull, between the straight rooms"""
+        e = env(area, z); e = e.intersection(clip) if clip is not None else e; hall = shape(d); loop = Polygon(hall.exterior); mine = [Polygon([q.xy for q in r['fp']]) for r in rooms if r['floor'] == z and r['id'][2] == area and r['side'] != 'core']
+        got, left = shaping.ring(e, loop, hall, mine); d['shafts'] = d.get('shafts', [])+left; got.sort(key=lambda p: (-round(p.centroid.y/6), -p.centroid.x))
+        for k, p in enumerate(got):
+            r = shaped(f'{round((92-z)/4):02d}{area}K{k+1:02d}', '', name, z, 'corner', shaping.footprint(p, hall)); r['type'] = shaping.corner(z, p, windows(r) > 1); rooms.append(r)
+    def riser_rooms(z, area, only):
+        for i, (n, b) in enumerate(shaping.risers(z)):
+            if (n == 'Aft riser') == only: x0, y0, x1, y1 = b.bounds; rooms.append(shaped(f'{round((92-z)/4):02d}{area}V{i+1:02d}', n[:-2] if n[-2] == ' ' else n, {'T': 'Command tower', 'E': 'Equator gallery', 'H': 'Hangar block', 'R': 'Reactor housing', 'S': 'Spine'}[area], z, 'riser', [(x0, y1), (x1, y1), (x1, y0), (x0, y0)]))
+        if only: return
+        hall = shape(D[-1]); k = 0
+        for zs, n, x0, y0, x1, y1 in shaping.FIXED:
+            if z in zs: k += 1; rooms.append(shaped(f'{round((92-z)/4):02d}{area}M{k:02d}', n, {'E': 'Equator gallery', 'H': 'Hangar block'}[area], z, 'service', shaping.footprint(sbox(x0, y0, x1, y1), hall)))
     def core(name, z):
         c = CORES[name]; y = c['y']
         return [dict(p=(c['stair'], y), kind='stair', w=1.1, label=c.get('label', 'STAIRS'))]+[dict(p=(x, y), kind='lift', w=1.3, label=f'LIFT {k+1}', lift=f'{name}_{k+1}') for k, x in enumerate(c['lifts'])]
@@ -46,15 +61,18 @@ def layout(rooms, trench=None):
         if not F: F = (V((0, max(r['fp'][k].y for r in rooms if r['id'][2:4] == 'TS' and r['floor'] == z for k in (2, 3))-HW)), V((1, 0)))      # no forward room on the top decks
         paths = [([meet(A, S), meet(S, F), meet(F, P), meet(P, A)], W, True), ([at_y(P, LOBBY), at_y(S, LOBBY)], W, False)]; yf = meet(S, F)[1]; doors = core('Fore', z)+core('Mid', z); x, ym, yb = CORES['Mid']['stair'], CORES['Mid']['y']+HW, CORES['Bow']['y']+HW
         if z >= 72: paths += [([(x, yf), (x, ym-HW)], W, False)] if yf-ym > .5 else []          # small decks: a short way in from the forward corridor
+        if z >= 72: paths.append(([(-5.2, ym), (x+HW, ym)], W, False))
         else:
             paths += [([(0, LOBBY), (0, yf)], W, False), ([at_y(P, ym), at_y(S, ym)], W, False)]
             if z < 68:
                 doors += core('Bow', z)
                 if yf-yb > 14: paths.append(([at_y(P, yb), at_y(S, yb)], W, False))
-                elif yf-yb > .5: paths.append(([(0, yb), (x+HW, yb)], W, False))
-        d = deck('tower', z, paths, doors); shafts = [sbox(*b) for n, b, z0, z1 in core_boxes() if z0-.5 <= z <= z1+.5]
-        def make(k, kind, f, z=z): w_ = (f[1]-f[0]).length; return dict(id=f'{round((92-z)/4):02d}TC{k:02d}', type=kind, area='Command tower', deck=round((92-z)/4), floor=z, side='core', width=round(w_, 2), depth=round((f[0]-f[3]).length, 2), height=3.4, fp=[V((*q, z)) for q in f], wins=[], status='modelled')
-        d['shafts'] = inner.fill(z, shape(d), shafts, rooms, make)
+                elif yf-yb > .5: paths.append(([(-5.2, yb), (x+HW, yb)], W, False))
+        d = deck('tower', z, paths, doors); shafts = [sbox(*b) for n, b, z0, z1 in core_boxes() if z0-.5 <= z <= z1+.5]+[b for _, b in shaping.risers(z)]
+        def make(k, kind, f, odd=False, z=z):
+            if odd: return shaped(f'{round((92-z)/4):02d}TC{k:02d}', kind, 'Command tower', z, 'core', f)
+            w_ = (f[1]-f[0]).length; return dict(id=f'{round((92-z)/4):02d}TC{k:02d}', type=kind, area='Command tower', deck=round((92-z)/4), floor=z, side='core', width=round(w_, 2), depth=round((f[0]-f[3]).length, 2), height=3.4, fp=[V((*q, z)) for q in f], wins=[], status='modelled')
+        d['shafts'] = inner.fill(z, shape(d), shafts, rooms, make); corners('T', 'Command tower', z, d); riser_rooms(z, 'T', False)
     # equator decks: follow the trench wall, 8.2 m in
     o = .6+6+WALL+HW; T = [V((x, y)) for x, y in trench]; ln = [(a+V((-(b-a).y, (b-a).x)).normalized()*o, (b-a).normalized()) for a, b in zip(T, T[1:])]
     side = [at_y(ln[0], 160.)]+[meet(a, b) for a, b in zip(ln, ln[1:])]+[at_y(ln[-1], 381.)]
@@ -64,34 +82,49 @@ def layout(rooms, trench=None):
     port = [(-x, y) for x, y in side]
     for z in (0, -4):
         paths = [(port[::-1]+side, W, True), ([(-side_x(LOBBY), LOBBY), (side_x(LOBBY), LOBBY)], W, False), ([(0, LOBBY), (0, 381)], W, False), ([(6.2, LOBBY), (6.2, 183), (0, 183), (0, 160)], W, False)]
-        paths += [([(0, CORES[n]['y']+HW), (CORES[n]['stair']+HW, CORES[n]['y']+HW)], W, False) for n in ('Mid', 'Bow')]; doors = core('Fore', z)+core('Mid', z)+core('Bow', z); skips = []
+        paths += [([(-5.2, CORES[n]['y']+HW), (CORES[n]['stair']+HW, CORES[n]['y']+HW)], W, False) for n in ('Mid', 'Bow')]; doors = core('Fore', z)+core('Mid', z)+core('Bow', z); skips = []
         if z == 0:
             paths += [([(0, 160.), (0, 146.)], SPINE_W, False)]; skips = [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))]
             for sx in (1, -1): paths.append(([(sx*side_x(240), 240), (sx*(side_x(240)+3.4), 240)], W, False)); doors.append(dict(p=(sx*(side_x(240)+3.4), 240), kind='sealed', w=1.6, label='DOCKING PORT '+('STARBOARD' if sx > 0 else 'PORT')))
-        deck('equator', z, paths, doors, skips)
+        d = deck('equator', z, paths, doors, skips); corners('E', 'Equator gallery', z, d, sbox(-200, 158.7, 200, 382.3)); riser_rooms(z, 'E', False)
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
     deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (hx+HW, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])
+    riser_rooms(0, 'S', True)
     for z in range(80, 64, -4):
         S, P, F = (line('R', s, z) for s in 'SPF'); F = F or (V((0, AFT_LOBBY)), V((1, 0))); y = -420.; aft = [at_y(S, y), at_y(P, y)]
         ring = [aft[1], aft[0], meet(S, F), meet(F, P)]
-        deck('reactor', z, [(ring, W, True), ([at_y(P, AFT_LOBBY), at_y(S, AFT_LOBBY)], W, False)], core('Aft', z))
+        d = deck('reactor', z, [(ring, W, True), ([at_y(P, AFT_LOBBY), at_y(S, AFT_LOBBY)], W, False)], core('Aft', z)); corners('R', 'Reactor housing', z, d); riser_rooms(z, 'R', True); hall = shape(d); odd = []
+        solid = unary_union([shaping.sq(sbox(*b), WALL) for n, b, z0, z1 in core_boxes() if 'Aft' in n]+[shaping.sq(b, WALL) for _, b in shaping.risers(z)])
+        for h in hall.interiors:
+            free = shaping.sq(Polygon(h), -WALL).difference(solid); y0, y1 = free.bounds[1], free.bounds[3]
+            if y1-y0 > 40:                              # the long middle: bays of 14.4 m either side of the centre line, their bulkheads one above the other on all four decks
+                n = 0; Y = [y1+1]
+                while -276.-14.4*n > y0+9: Y.append(-276.-14.4*n); n += 1
+                free = [free.intersection(sbox(*b)) for u, v in zip(Y, Y[1:]+[y0-1]) for b in ((-60, v+(WALL/2 if v > y0 else 0), -WALL/2, u-WALL/2), (WALL/2, v+(WALL/2 if v > y0 else 0), 60, u-WALL/2))]
+            else: free = [free]
+            for p in [q for f in free for q in shaping.polys(f)]: a, b = shaping.split(p, hall, 330. if y1-y0 > 40 else 170.); odd += a; d["shafts"] += b
+        for k, (n, p) in enumerate(shaping.program_aft(odd)): rooms.append(shaped(f'{round((92-z)/4):02d}RC{k+1:02d}', n, 'Reactor housing', z, 'core', shaping.footprint(p, hall)))
     # hangar block
     for z in (-48, -52):
         A, F = line('H', 'A', z), line('H', 'F', z, WALL+1.2); ya, yf = 183.8, F[0].y; xa = max(abs(q.x) for r in rooms if r['id'][2:4] == 'HA' and r['floor'] == z for q in r['fp'])-1; xf = max(abs(q.x) for r in rooms if r['id'][2:4] == 'HF' and r['floor'] == z for q in r['fp'])-1
-        fwd = ([(-xf, yf), (xf, yf)], 2.4, False); paths = [([(-xa, ya), (xa, ya)], W, False), ([(6.1, ya), (6.1, LOBBY)], W, False), ([(-5.5, LOBBY), (7.3, LOBBY)], W, False)]; doors = core('Fore', z)+core('Hangar', z)
+        fwd = ([(-xf, yf), (xf, yf)], 2.4, False); paths = [([(-xa, ya), (xa, ya)], W, False), ([(6.1, ya), (6.1, LOBBY)], W, False), ([(-7.4, LOBBY), (7.3, LOBBY)], W, False)]; doors = core('Fore', z)+core('Hangar', z)
         if z == -48: paths += [fwd, ([(0, LOBBY), (0, yf)], W, False)]
         else:                                   # flight control lies between the aft and forward halves of this deck
             doors.append(dict(p=(6.1, LOBBY+HW), kind='open', w=1.6, label='FLIGHT CONTROL')); deck('hangar', z, [fwd, ([(6.1, 231.3), (6.1, yf)], W, False)], [dict(p=(6.1, 231.3), kind='open', w=1.6, label='FLIGHT CONTROL')])
-        deck('hangar', z, paths, doors)
+        deck('hangar', z, paths, doors); riser_rooms(z, 'H', False)
     deck('hangar', -60, [([(-21.3, 183.8), (21.3, 183.8)], W, False)]+[([(sx*20, 183.8), (sx*20, 185.7)], W, False) for sx in (1, -1)], core('Hangar', -60)+[dict(p=(sx*20, 185.7), kind='open', w=1.6, label='BAY '+('A' if sx > 0 else 'B')) for sx in (1, -1)])
     deck('hangar', -60, [([(-19.3, 249.9), (19.3, 249.9)], 2.4, False)], [dict(p=(sx*18, 248.7), kind='open', w=1.6, label='BAY '+('A' if sx > 0 else 'B')) for sx in (1, -1)])
     for d in D:
         d['poly'] = poly = shape(d)
         # one door per room, as near the middle of its inner wall as the corridor allows
         for r in rooms:
-            if r['floor'] != d['floor']: continue
-            if r['type'] == 'Bridge': cand = [V((0, LOBBY+HW+.4))]; w = 1.6; inw = V((0, -1))
+            if r['floor'] != d['floor'] or 'door' in r: continue
+            if r.get('shaped'):
+                n_, a, b = shaping.touch(Polygon([q.xy for q in r['fp']]), poly)
+                if n_ < 1.2: continue
+                a, b = V(a), V(b); L = (b-a).length; t = (b-a)/L; c0 = V(poly.boundary.interpolate(poly.boundary.project(Point(*((a+b)/2)))).coords[0]); inw = (c0-(a+b)/2).normalized(); w = 1.1 if L > 1.7 else .8; cand = [a.lerp(b, .5+s*k/L) for k in [q*.1 for q in range(int((L/2-w/2-.08)/.1)+1)] for s in (1, -1)]
+            elif r['type'] == 'Bridge': cand = [V((0, LOBBY+HW+.4))]; w = 1.6; inw = V((0, -1))
             elif r['id'][2] in 'TERH' and r['area'] != 'Hangar':
                 a, b = r['fp'][3].xy, r['fp'][2].xy; inw = (r['fp'][3]-r['fp'][0]).xy.normalized(); L = (b-a).length; w = 1.1; cand = [a.lerp(b, .5+s*k/L) for k in [q*.25 for q in range(int((L/2-1)/.25)+1)] for s in (1, -1)]
             else: continue
@@ -100,8 +133,8 @@ def layout(rooms, trench=None):
                 near = lambda q: V(poly.boundary.interpolate(poly.boundary.project(Point(*q))).coords[0])
                 c = near(m_); g = (c-m_).dot(inw)
                 if not .1 < g < 1.6 or abs((c-m_).dot(t)) > .15: continue
-                if all(poly.boundary.distance(Point(*(c+t*u))) < .06 for u in (-1, 0, 1)) and all((V(q['p'])-c).length > 1.6 for q in d['doors']):
-                    d['doors'].append(dict(p=tuple(c), kind='room', w=w, depth=round(g, 2), label=r['type'].upper(), room=r['id'])); r['door'] = V((*m_, r['floor'])); break
+                if all(poly.boundary.distance(Point(*(c+t*u))) < .06 for u in ((-w/2-.05, 0, w/2+.05) if r.get('shaped') else (-1, 0, 1))) and all((V(q['p'])-c).length > (.55+w/2+q['w']/2-.4 if r.get('shaped') else 1.6) for q in d['doors']):
+                    d['doors'].append(dict(p=tuple(c), kind='room', w=w, depth=round(g, 2), label=r['type'].upper(), room=r['id'], n=[round(v, 5) for v in -inw])); r['door'] = V((*m_, r['floor'])); break
     return D
 
 def shape(d):
@@ -119,7 +152,7 @@ def volumes(D):
     """convex spaces the hull must leave empty: (corners at the bottom, corners at the top)"""
     for d in D:
         z = d['floor']
-        if d.get('shafts') is not None: q = d['poly'].exterior.buffer(.35, join_style=2); q = list(Polygon(q.exterior).simplify(.01).exterior.coords)[:-1]; yield [(*k, z-.35) for k in q], [(*k, z+3.6) for k in q]; continue      # tower decks: everything inside the outer corridor
+        if d['section'] == 'tower' and d.get('shafts') is not None: q = d['poly'].exterior.buffer(.35, join_style=2); q = list(Polygon(q.exterior).simplify(.01).exterior.coords)[:-1]; yield [(*k, z-.35) for k in q], [(*k, z+3.6) for k in q]; continue      # tower decks: everything inside the outer corridor
         for p, w, c in d['paths']:
             p = p+p[:1] if c else p
             for a, b in zip(p, p[1:]):

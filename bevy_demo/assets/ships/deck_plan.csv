@@ -1,6 +1,36 @@
 id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 01BF01,Bridge,Bridge,1,88,forward,40.2,36.2,1,modelled
+03RC01,Electrical room,Reactor housing,3,80,core,6.25,5.53,0,to model
+03RC02,Telecom room,Reactor housing,3,80,core,6.25,3.03,0,to model
+03RC03,Pump room,Reactor housing,3,80,core,14.1,9.96,0,to model
+03RC04,Washroom,Reactor housing,3,80,core,14.1,9.96,0,to model
+03RC05,Air handling room,Reactor housing,3,80,core,14.1,10.44,0,to model
+03RC06,Washroom,Reactor housing,3,80,core,14.1,10.44,0,to model
+03RC07,Air handling room,Reactor housing,3,80,core,14.1,13.33,0,to model
+03RC08,Plant room,Reactor housing,3,80,core,14.1,10.92,0,to model
+03RC09,Plant room,Reactor housing,3,80,core,14.1,10.92,0,to model
+03RC10,Plant room,Reactor housing,3,80,core,14.1,11.4,0,to model
+03RC11,Plant room,Reactor housing,3,80,core,14.1,11.4,0,to model
+03RC12,Plant room,Reactor housing,3,80,core,14.1,11.89,0,to model
+03RC13,Plant room,Reactor housing,3,80,core,14.1,11.89,0,to model
+03RC14,Plant room,Reactor housing,3,80,core,14.1,12.37,0,to model
+03RC15,Plant room,Reactor housing,3,80,core,14.1,12.37,0,to model
+03RC16,Plant room,Reactor housing,3,80,core,14.1,12.85,0,to model
+03RC17,Plant room,Reactor housing,3,80,core,14.1,12.85,0,to model
+03RC18,Plant room,Reactor housing,3,80,core,14.1,13.33,0,to model
+03RC19,Plant room,Reactor housing,3,80,core,14.1,13.81,0,to model
+03RC20,Plant room,Reactor housing,3,80,core,14.1,13.81,0,to model
+03RC21,Plant room,Reactor housing,3,80,core,14.25,12.65,0,to model
+03RC22,Plant room,Reactor housing,3,80,core,14.25,12.65,0,to model
 03RF01,Office,Reactor housing,3,80,forward,14.1,6.0,5,modelled
+03RK01,Corner lounge,Reactor housing,3,80,corner,8.78,7.79,5,to model
+03RK02,Corner lounge,Reactor housing,3,80,corner,13.58,7.79,8,to model
+03RK03,Long store,Reactor housing,3,80,corner,9.98,9.42,0,to model
+03RK04,Long store,Reactor housing,3,80,corner,9.98,6.95,0,to model
+03RK05,Long store,Reactor housing,3,80,corner,9.98,6.95,0,to model
+03RK06,Long store,Reactor housing,3,80,corner,9.98,5.53,0,to model
+03RK07,Long store,Reactor housing,3,80,corner,9.98,8.37,0,to model
+03RK08,Long store,Reactor housing,3,80,corner,9.98,9.42,0,to model
 03RP01,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
 03RP02,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
 03RP03,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
@@ -13,15 +43,61 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 03RS04,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
 03RS05,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
 03RS06,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
+03RV04,Aft riser,Reactor housing,3,80,riser,4.55,1.8,0,to model
 03TA01,Office,Command tower,3,80,aft,14.1,6.0,5,modelled
-03TC01,Power room,Command tower,3,80,core,9.3,9.0,0,modelled
-03TC02,Power room,Command tower,3,80,core,9.3,9.0,0,modelled
+03TC01,Vault,Command tower,3,80,core,9.3,6.0,0,modelled
+03TC02,Vault,Command tower,3,80,core,9.3,6.0,0,modelled
+03TC03,Power room,Command tower,3,80,core,9.3,9.0,0,modelled
+03TC04,Air handling room,Command tower,3,80,core,11.75,5.7,0,to model
+03TC05,Electrical room,Command tower,3,80,core,7.26,3.95,0,to model
+03TC06,Telecom room,Command tower,3,80,core,5.26,2.41,0,to model
+03TC07,Pump room,Command tower,3,80,core,5.95,2.45,0,to model
+03TC08,Washroom,Command tower,3,80,core,5.95,5.85,0,to model
+03TK01,Corner lounge,Command tower,3,80,corner,16.24,9.94,8,to model
+03TK02,Long store,Command tower,3,80,corner,12.03,9.42,0,to model
+03TK03,Corner lounge,Command tower,3,80,corner,16.1,8.85,8,to model
+03TK04,Corner lounge,Command tower,3,80,corner,17.38,11.04,11,to model
+03TK05,Corner lounge,Command tower,3,80,corner,16.14,8.49,8,to model
 03TP01,Operations room,Command tower,3,80,port,23.7,6.0,11,modelled
 03TP02,Stores,Command tower,3,80,port,9.3,6.0,1,modelled
 03TS01,Operations room,Command tower,3,80,starboard,23.7,6.0,11,modelled
 03TS02,Stores,Command tower,3,80,starboard,9.3,6.0,1,modelled
+03TV01,Wet riser,Command tower,3,80,riser,4.55,2.7,0,to model
+03TV02,Power riser,Command tower,3,80,riser,4.55,1.3,0,to model
+03TV03,Data riser,Command tower,3,80,riser,4.55,1.3,0,to model
+04RC01,Electrical room,Reactor housing,4,76,core,20.78,2.34,0,to model
+04RC02,Telecom room,Reactor housing,4,76,core,6.63,6.25,0,to model
+04RC03,Pump room,Reactor housing,4,76,core,6.25,4.13,0,to model
+04RC04,Washroom,Reactor housing,4,76,core,14.1,11.09,0,to model
+04RC05,Air handling room,Reactor housing,4,76,core,14.1,11.09,0,to model
+04RC06,Washroom,Reactor housing,4,76,core,14.1,11.61,0,to model
+04RC07,Air handling room,Reactor housing,4,76,core,14.69,14.1,0,to model
+04RC08,Plant room,Reactor housing,4,76,core,14.1,11.61,0,to model
+04RC09,Plant room,Reactor housing,4,76,core,14.1,12.12,0,to model
+04RC10,Plant room,Reactor housing,4,76,core,14.1,12.12,0,to model
+04RC11,Plant room,Reactor housing,4,76,core,14.1,12.64,0,to model
+04RC12,Plant room,Reactor housing,4,76,core,14.1,12.64,0,to model
+04RC13,Plant room,Reactor housing,4,76,core,14.1,13.15,0,to model
+04RC14,Plant room,Reactor housing,4,76,core,14.1,13.15,0,to model
+04RC15,Plant room,Reactor housing,4,76,core,14.1,13.66,0,to model
+04RC16,Plant room,Reactor housing,4,76,core,14.1,13.66,0,to model
+04RC17,Plant room,Reactor housing,4,76,core,14.18,14.1,0,to model
+04RC18,Plant room,Reactor housing,4,76,core,14.18,14.1,0,to model
+04RC19,Plant room,Reactor housing,4,76,core,14.69,14.1,0,to model
+04RC20,Plant room,Reactor housing,4,76,core,15.21,14.1,0,to model
+04RC21,Plant room,Reactor housing,4,76,core,15.21,14.1,0,to model
+04RC22,Plant room,Reactor housing,4,76,core,15.67,12.65,0,to model
+04RC23,Plant room,Reactor housing,4,76,core,15.67,12.65,0,to model
 04RF01,Crew cabin,Reactor housing,4,76,forward,9.3,6.0,4,modelled
 04RF02,Crew cabin,Reactor housing,4,76,forward,9.3,6.0,4,modelled
+04RK01,Winter garden,Reactor housing,4,76,corner,7.68,7.25,8,to model
+04RK02,Winter garden,Reactor housing,4,76,corner,12.1,7.64,11,to model
+04RK03,Winter garden,Reactor housing,4,76,corner,11.22,10.01,4,to model
+04RK04,Long store,Reactor housing,4,76,corner,11.22,7.39,0,to model
+04RK05,Long store,Reactor housing,4,76,corner,11.22,7.39,0,to model
+04RK06,Long store,Reactor housing,4,76,corner,11.22,7.39,0,to model
+04RK07,Long store,Reactor housing,4,76,corner,11.22,7.39,0,to model
+04RK08,Winter garden,Reactor housing,4,76,corner,11.22,10.01,4,to model
 04RP01,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
 04RP02,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
 04RP03,Office,Reactor housing,4,76,port,14.1,6.0,5,modelled
@@ -52,18 +128,67 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 04RS13,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
 04RS14,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
 04RS15,Stores,Reactor housing,4,76,starboard,9.3,6.0,1,modelled
+04RV04,Aft riser,Reactor housing,4,76,riser,4.55,1.8,0,to model
 04TA01,Office,Command tower,4,76,aft,14.1,6.0,5,modelled
 04TA02,Stores,Command tower,4,76,aft,9.3,6.0,1,modelled
-04TC01,Power room,Command tower,4,76,core,9.3,9.0,0,modelled
+04TC01,Laundry,Command tower,4,76,core,9.3,6.0,0,modelled
 04TC02,Laundry,Command tower,4,76,core,9.3,6.0,0,modelled
 04TC03,Air plant,Command tower,4,76,core,14.1,9.0,0,modelled
-04TC04,Laundry,Command tower,4,76,core,9.3,6.0,0,modelled
+04TC04,Air handling room,Command tower,4,76,core,7.46,6.55,0,to model
+04TC05,Electrical room,Command tower,4,76,core,4.27,3.32,0,to model
+04TC06,Telecom room,Command tower,4,76,core,4.45,2.76,0,to model
+04TC07,Pump room,Command tower,4,76,core,6.55,4.06,0,to model
+04TC08,Washroom,Command tower,4,76,core,6.85,4.05,0,to model
+04TC09,Washroom,Command tower,4,76,core,6.19,3.97,0,to model
+04TC10,Cleaners room,Command tower,4,76,core,4.42,2.59,0,to model
+04TC11,Study,Command tower,4,76,core,10.71,6.83,0,to model
+04TK01,Winter garden,Command tower,4,76,corner,16.3,10.44,10,to model
+04TK02,Long store,Command tower,4,76,corner,12.07,10.36,0,to model
+04TK03,Winter garden,Command tower,4,76,corner,16.8,9.25,10,to model
+04TK04,Winter garden,Command tower,4,76,corner,15.25,8.17,7,to model
+04TK05,Winter garden,Command tower,4,76,corner,15.25,8.17,7,to model
 04TP01,Observation room,Command tower,4,76,port,28.5,6.0,17,modelled
 04TP02,Stores,Command tower,4,76,port,9.3,6.0,1,modelled
 04TS01,Observation room,Command tower,4,76,starboard,28.5,6.0,17,modelled
 04TS02,Stores,Command tower,4,76,starboard,9.3,6.0,1,modelled
+04TV01,Wet riser,Command tower,4,76,riser,4.55,2.7,0,to model
+04TV02,Power riser,Command tower,4,76,riser,4.55,1.3,0,to model
+04TV03,Data riser,Command tower,4,76,riser,4.55,1.3,0,to model
+05RC01,Electrical room,Reactor housing,5,72,core,7.68,6.25,0,to model
+05RC02,Telecom room,Reactor housing,5,72,core,6.25,5.18,0,to model
+05RC03,Pump room,Reactor housing,5,72,core,22.85,5.59,0,to model
+05RC04,Washroom,Reactor housing,5,72,core,14.1,12.18,0,to model
+05RC05,Air handling room,Reactor housing,5,72,core,14.1,12.18,0,to model
+05RC06,Washroom,Reactor housing,5,72,core,14.1,12.72,0,to model
+05RC07,Air handling room,Reactor housing,5,72,core,16.0,14.1,0,to model
+05RC08,Plant room,Reactor housing,5,72,core,14.1,12.72,0,to model
+05RC09,Plant room,Reactor housing,5,72,core,14.1,13.27,0,to model
+05RC10,Plant room,Reactor housing,5,72,core,14.1,13.27,0,to model
+05RC11,Plant room,Reactor housing,5,72,core,14.1,13.81,0,to model
+05RC12,Plant room,Reactor housing,5,72,core,14.1,13.81,0,to model
+05RC13,Plant room,Reactor housing,5,72,core,14.36,14.1,0,to model
+05RC14,Plant room,Reactor housing,5,72,core,14.36,14.1,0,to model
+05RC15,Plant room,Reactor housing,5,72,core,14.9,14.1,0,to model
+05RC16,Plant room,Reactor housing,5,72,core,14.9,14.1,0,to model
+05RC17,Plant room,Reactor housing,5,72,core,15.45,14.1,0,to model
+05RC18,Plant room,Reactor housing,5,72,core,15.45,14.1,0,to model
+05RC19,Plant room,Reactor housing,5,72,core,16.0,14.1,0,to model
+05RC20,Plant room,Reactor housing,5,72,core,16.54,14.1,0,to model
+05RC21,Plant room,Reactor housing,5,72,core,16.54,14.1,0,to model
+05RC22,Plant room,Reactor housing,5,72,core,17.03,12.65,0,to model
+05RC23,Plant room,Reactor housing,5,72,core,17.03,12.65,0,to model
 05RF01,Office,Reactor housing,5,72,forward,14.1,6.0,5,modelled
 05RF02,Stores,Reactor housing,5,72,forward,9.3,6.0,1,modelled
+05RK01,Reading room,Reactor housing,5,72,corner,8.22,7.49,4,to model
+05RK02,Reading room,Reactor housing,5,72,corner,8.22,7.49,4,to model
+05RK03,Long store,Reactor housing,5,72,corner,12.45,7.73,0,to model
+05RK04,Long store,Reactor housing,5,72,corner,12.45,2.48,0,to model
+05RK05,Long store,Reactor housing,5,72,corner,12.45,6.96,0,to model
+05RK06,Long store,Reactor housing,5,72,corner,12.45,6.96,0,to model
+05RK07,Long store,Reactor housing,5,72,corner,12.45,2.48,0,to model
+05RK08,Long store,Reactor housing,5,72,corner,12.45,7.73,0,to model
+05RK09,Long store,Reactor housing,5,72,corner,12.45,8.79,0,to model
+05RK10,Long store,Reactor housing,5,72,corner,12.45,8.79,0,to model
 05RP01,Reactor control,Reactor housing,5,72,port,28.5,6.0,14,modelled
 05RP02,Computer room,Reactor housing,5,72,port,18.9,6.0,2,modelled
 05RP03,Machinery room,Reactor housing,5,72,port,23.7,6.0,3,modelled
@@ -80,18 +205,72 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 05RS06,Machinery room,Reactor housing,5,72,starboard,23.7,6.0,3,modelled
 05RS07,Office,Reactor housing,5,72,starboard,14.1,6.0,5,modelled
 05RS08,Stores,Reactor housing,5,72,starboard,9.3,6.0,1,modelled
+05RV04,Aft riser,Reactor housing,5,72,riser,4.55,1.8,0,to model
 05TA01,Senior cabin,Command tower,5,72,aft,18.9,6.0,9,modelled
-05TC01,Power room,Command tower,5,72,core,9.3,9.0,0,modelled
+05TC01,Vault,Command tower,5,72,core,9.3,6.0,0,modelled
 05TC02,Vault,Command tower,5,72,core,9.3,6.0,0,modelled
 05TC03,Air plant,Command tower,5,72,core,14.1,9.0,0,modelled
-05TC04,Air plant,Command tower,5,72,core,14.1,9.0,0,modelled
+05TC04,Air handling room,Command tower,5,72,core,8.54,7.15,0,to model
+05TC05,Electrical room,Command tower,5,72,core,6.96,5.64,0,to model
+05TC06,Telecom room,Command tower,5,72,core,4.7,2.9,0,to model
+05TC07,Pump room,Command tower,5,72,core,7.15,5.14,0,to model
+05TC08,Washroom,Command tower,5,72,core,7.73,5.09,0,to model
+05TC09,Washroom,Command tower,5,72,core,6.43,6.19,0,to model
+05TC10,Cleaners room,Command tower,5,72,core,3.24,2.74,0,to model
+05TC11,Locker room,Command tower,5,72,core,9.19,6.75,0,to model
+05TC12,Locker room,Command tower,5,72,core,10.0,4.88,0,to model
+05TC13,Small store,Command tower,5,72,core,7.74,3.49,0,to model
+05TC14,Small store,Command tower,5,72,core,7.74,4.5,0,to model
+05TK01,Reading room,Command tower,5,72,corner,13.99,10.79,9,to model
+05TK02,Long store,Command tower,5,72,corner,13.99,2.58,1,to model
+05TK03,Reading room,Command tower,5,72,corner,13.99,8.04,4,to model
+05TK04,Reading room,Command tower,5,72,corner,13.99,9.51,8,to model
+05TK05,Reading room,Command tower,5,72,corner,17.03,8.71,10,to model
+05TK06,Reading room,Command tower,5,72,corner,12.29,8.71,7,to model
 05TP01,Senior cabin,Command tower,5,72,port,18.9,6.0,9,modelled
 05TP02,Officer cabin,Command tower,5,72,port,14.1,6.0,6,modelled
 05TP03,Office,Command tower,5,72,port,14.1,6.0,5,modelled
 05TS01,Senior cabin,Command tower,5,72,starboard,18.9,6.0,9,modelled
 05TS02,Officer cabin,Command tower,5,72,starboard,14.1,6.0,6,modelled
 05TS03,Office,Command tower,5,72,starboard,14.1,6.0,5,modelled
+05TV01,Wet riser,Command tower,5,72,riser,4.55,2.7,0,to model
+05TV02,Power riser,Command tower,5,72,riser,4.55,1.3,0,to model
+05TV03,Data riser,Command tower,5,72,riser,4.55,1.3,0,to model
+06RC01,Electrical room,Reactor housing,6,68,core,8.75,6.25,0,to model
+06RC02,Telecom room,Reactor housing,6,68,core,6.25,6.25,0,to model
+06RC03,Pump room,Reactor housing,6,68,core,8.84,8.16,0,to model
+06RC04,Washroom,Reactor housing,6,68,core,16.49,8.84,0,to model
+06RC05,Air handling room,Reactor housing,6,68,core,14.1,13.28,0,to model
+06RC06,Washroom,Reactor housing,6,68,core,14.1,13.28,0,to model
+06RC07,Air handling room,Reactor housing,6,68,core,17.3,14.1,0,to model
+06RC08,Plant room,Reactor housing,6,68,core,14.1,13.85,0,to model
+06RC09,Plant room,Reactor housing,6,68,core,14.1,13.85,0,to model
+06RC10,Plant room,Reactor housing,6,68,core,14.43,14.1,0,to model
+06RC11,Plant room,Reactor housing,6,68,core,14.43,14.1,0,to model
+06RC12,Plant room,Reactor housing,6,68,core,15.0,14.1,0,to model
+06RC13,Plant room,Reactor housing,6,68,core,15.0,14.1,0,to model
+06RC14,Plant room,Reactor housing,6,68,core,15.58,14.1,0,to model
+06RC15,Plant room,Reactor housing,6,68,core,15.58,14.1,0,to model
+06RC16,Plant room,Reactor housing,6,68,core,16.15,14.1,0,to model
+06RC17,Plant room,Reactor housing,6,68,core,16.15,14.1,0,to model
+06RC18,Plant room,Reactor housing,6,68,core,16.73,14.1,0,to model
+06RC19,Plant room,Reactor housing,6,68,core,16.73,14.1,0,to model
+06RC20,Plant room,Reactor housing,6,68,core,17.3,14.1,0,to model
+06RC21,Plant room,Reactor housing,6,68,core,17.88,14.1,0,to model
+06RC22,Plant room,Reactor housing,6,68,core,17.88,14.1,0,to model
+06RC23,Plant room,Reactor housing,6,68,core,18.39,12.65,0,to model
+06RC24,Plant room,Reactor housing,6,68,core,18.39,12.65,0,to model
 06RF01,Machinery room,Reactor housing,6,68,forward,23.7,6.0,3,modelled
+06RK01,Corner lounge,Reactor housing,6,68,corner,7.36,6.7,3,to model
+06RK02,Corner lounge,Reactor housing,6,68,corner,11.54,7.34,6,to model
+06RK03,Long store,Reactor housing,6,68,corner,13.68,2.62,0,to model
+06RK04,Long store,Reactor housing,6,68,corner,13.68,8.17,0,to model
+06RK05,Long store,Reactor housing,6,68,corner,13.68,7.35,0,to model
+06RK06,Long store,Reactor housing,6,68,corner,13.68,7.35,0,to model
+06RK07,Long store,Reactor housing,6,68,corner,13.68,8.17,0,to model
+06RK08,Long store,Reactor housing,6,68,corner,13.68,2.62,0,to model
+06RK09,Long store,Reactor housing,6,68,corner,13.68,9.28,0,to model
+06RK10,Long store,Reactor housing,6,68,corner,13.68,9.28,0,to model
 06RP01,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
 06RP02,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
 06RP03,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
@@ -110,18 +289,40 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 06RS07,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
 06RS08,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
 06RS09,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
+06RV04,Aft riser,Reactor housing,6,68,riser,4.55,1.8,0,to model
 06TA01,Office,Command tower,6,68,aft,14.1,6.0,5,modelled
 06TA02,Briefing room,Command tower,6,68,aft,18.9,6.0,8,modelled
 06TC01,Storm shelter,Command tower,6,68,core,14.1,12.0,0,modelled
 06TC02,Storm shelter,Command tower,6,68,core,14.1,12.0,0,modelled
-06TC03,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
+06TC03,Vault,Command tower,6,68,core,9.3,6.0,0,modelled
 06TC04,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
-06TC05,Tank room,Command tower,6,68,core,14.1,12.0,0,modelled
+06TC05,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
 06TC06,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
 06TC07,Vault,Command tower,6,68,core,9.3,6.0,0,modelled
 06TC08,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
 06TC09,Vault,Command tower,6,68,core,9.3,6.0,0,modelled
+06TC10,Air handling room,Command tower,6,68,core,8.47,7.11,0,to model
+06TC11,Electrical room,Command tower,6,68,core,9.19,4.94,0,to model
+06TC12,Telecom room,Command tower,6,68,core,4.15,2.26,0,to model
+06TC13,Pump room,Command tower,6,68,core,7.35,4.07,0,to model
+06TC14,Washroom,Command tower,6,68,core,8.98,2.97,0,to model
+06TC15,Washroom,Command tower,6,68,core,7.35,4.3,0,to model
+06TC16,Cleaners room,Command tower,6,68,core,4.15,2.26,0,to model
+06TC17,Small store,Command tower,6,68,core,8.99,1.76,0,to model
+06TC18,Small store,Command tower,6,68,core,8.99,5.59,0,to model
+06TC19,Quiet room,Command tower,6,68,core,7.35,6.18,0,to model
+06TC20,Quiet room,Command tower,6,68,core,9.19,4.87,0,to model
+06TC21,Study,Command tower,6,68,core,8.47,7.11,0,to model
+06TC22,Study,Command tower,6,68,core,8.81,2.9,0,to model
+06TC23,Locker room,Command tower,6,68,core,7.48,6.25,0,to model
+06TC24,Locker room,Command tower,6,68,core,7.52,6.37,0,to model
+06TC25,Small store,Command tower,6,68,core,6.27,6.25,0,to model
+06TC26,Small store,Command tower,6,68,core,6.37,6.3,0,to model
 06TF01,Stores,Command tower,6,68,forward,9.3,6.0,1,modelled
+06TK01,Corner lounge,Command tower,6,68,corner,19.36,7.3,10,to model
+06TK02,Corner lounge,Command tower,6,68,corner,19.36,7.3,10,to model
+06TK03,Corner lounge,Command tower,6,68,corner,16.8,10.71,10,to model
+06TK04,Corner lounge,Command tower,6,68,corner,15.54,7.95,7,to model
 06TP01,Office,Command tower,6,68,port,14.1,6.0,5,modelled
 06TP02,Briefing room,Command tower,6,68,port,18.9,6.0,8,modelled
 06TP03,Computer room,Command tower,6,68,port,18.9,6.0,2,modelled
@@ -130,21 +331,37 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 06TS02,Briefing room,Command tower,6,68,starboard,18.9,6.0,8,modelled
 06TS03,Computer room,Command tower,6,68,starboard,18.9,6.0,2,modelled
 06TS04,Office,Command tower,6,68,starboard,14.1,6.0,5,modelled
+06TV01,Wet riser,Command tower,6,68,riser,4.55,2.7,0,to model
+06TV02,Power riser,Command tower,6,68,riser,4.55,1.3,0,to model
+06TV03,Data riser,Command tower,6,68,riser,4.55,1.3,0,to model
 07TA01,Officer cabin,Command tower,7,64,aft,14.1,6.0,6,modelled
 07TA02,Officer cabin,Command tower,7,64,aft,14.1,6.0,6,modelled
 07TA03,Office,Command tower,7,64,aft,14.1,6.0,5,modelled
 07TC01,Storm shelter,Command tower,7,64,core,14.1,12.0,0,modelled
 07TC02,Storm shelter,Command tower,7,64,core,14.1,12.0,0,modelled
-07TC03,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
-07TC04,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC03,Power room,Command tower,7,64,core,9.3,9.0,0,modelled
+07TC04,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
 07TC05,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
-07TC06,Tank room,Command tower,7,64,core,14.1,12.0,0,modelled
-07TC07,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
-07TC08,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
-07TC09,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
-07TC10,Vault,Command tower,7,64,core,9.3,6.0,0,modelled
-07TC11,Vault,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC06,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC07,Vault,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC08,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC09,Vault,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC10,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC11,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC12,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC13,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC14,Air handling room,Command tower,7,64,core,8.47,7.9,0,to model
+07TC15,Air handling room,Command tower,7,64,core,8.45,7.75,0,to model
+07TC16,Electrical room,Command tower,7,64,core,4.75,3.87,0,to model
+07TC17,Telecom room,Command tower,7,64,core,4.75,3.87,0,to model
+07TC18,Quiet room,Command tower,7,64,core,9.52,9.27,0,to model
+07TC19,Small store,Command tower,7,64,core,24.62,3.75,0,to model
+07TC20,Small store,Command tower,7,64,core,24.76,3.72,0,to model
 07TF01,Stores,Command tower,7,64,forward,9.3,6.0,1,modelled
+07TK01,Winter garden,Command tower,7,64,corner,24.51,8.8,10,to model
+07TK02,Winter garden,Command tower,7,64,corner,24.51,8.8,10,to model
+07TK03,Winter garden,Command tower,7,64,corner,11.08,10.69,6,to model
+07TK04,Winter garden,Command tower,7,64,corner,11.08,10.69,6,to model
 07TP01,Officer cabin,Command tower,7,64,port,14.1,6.0,6,modelled
 07TP02,Officer cabin,Command tower,7,64,port,14.1,6.0,6,modelled
 07TP03,Gym,Command tower,7,64,port,23.7,6.0,10,modelled
@@ -153,25 +370,51 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 07TS02,Officer cabin,Command tower,7,64,starboard,14.1,6.0,6,modelled
 07TS03,Gym,Command tower,7,64,starboard,23.7,6.0,10,modelled
 07TS04,Officer cabin,Command tower,7,64,starboard,14.1,6.0,6,modelled
+07TV01,Wet riser,Command tower,7,64,riser,4.55,2.7,0,to model
+07TV02,Power riser,Command tower,7,64,riser,4.55,1.3,0,to model
+07TV03,Data riser,Command tower,7,64,riser,4.55,1.3,0,to model
+07TV04,Power riser,Command tower,7,64,riser,4.55,1.3,0,to model
+07TV05,Data riser,Command tower,7,64,riser,4.55,1.3,0,to model
 08TA01,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
 08TA02,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
 08TA03,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
 08TA04,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
 08TC01,Storm shelter,Command tower,8,60,core,14.1,12.0,0,modelled
 08TC02,Storm shelter,Command tower,8,60,core,14.1,12.0,0,modelled
-08TC03,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC03,Power room,Command tower,8,60,core,9.3,9.0,0,modelled
 08TC04,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
-08TC05,Vault,Command tower,8,60,core,9.3,6.0,0,modelled
-08TC06,Vault,Command tower,8,60,core,9.3,6.0,0,modelled
-08TC07,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
-08TC08,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
-08TC09,Tank room,Command tower,8,60,core,14.1,12.0,0,modelled
+08TC05,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC06,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC07,Vault,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC08,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC09,Vault,Command tower,8,60,core,9.3,6.0,0,modelled
 08TC10,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
 08TC11,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
-08TC12,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC12,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
 08TC13,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
-08TC14,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC14,Air handling room,Command tower,8,60,core,11.49,6.03,0,to model
+08TC15,Air handling room,Command tower,8,60,core,13.15,5.54,0,to model
+08TC16,Electrical room,Command tower,8,60,core,9.79,4.79,0,to model
+08TC17,Telecom room,Command tower,8,60,core,7.11,2.98,0,to model
+08TC18,Pump room,Command tower,8,60,core,9.1,3.22,0,to model
+08TC19,Electrical room,Command tower,8,60,core,3.65,3.25,0,to model
+08TC20,Washroom,Command tower,8,60,core,9.79,4.79,0,to model
+08TC21,Washroom,Command tower,8,60,core,6.19,3.27,0,to model
+08TC22,Cleaners room,Command tower,8,60,core,3.65,2.87,0,to model
+08TC23,Small store,Command tower,8,60,core,13.4,2.06,0,to model
+08TC24,Small store,Command tower,8,60,core,16.46,4.83,0,to model
+08TC25,Locker room,Command tower,8,60,core,9.19,2.7,0,to model
+08TC26,Locker room,Command tower,8,60,core,9.19,2.85,0,to model
+08TC27,Small store,Command tower,8,60,core,7.11,2.88,0,to model
+08TC28,Small store,Command tower,8,60,core,17.1,3.18,0,to model
+08TC29,Small store,Command tower,8,60,core,17.1,3.18,0,to model
+08TC30,Quiet room,Command tower,8,60,core,9.4,4.35,0,to model
+08TC31,Study,Command tower,8,60,core,9.65,5.58,0,to model
 08TF01,Crew cabin,Command tower,8,60,forward,9.3,6.0,4,modelled
+08TK01,Reading room,Command tower,8,60,corner,19.17,8.0,12,to model
+08TK02,Reading room,Command tower,8,60,corner,19.17,8.0,12,to model
+08TK03,Reading room,Command tower,8,60,corner,16.42,9.04,10,to model
+08TK04,Reading room,Command tower,8,60,corner,14.38,7.18,9,to model
 08TP01,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
 08TP02,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
 08TP03,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
@@ -186,20 +429,49 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 08TS05,Lounge,Command tower,8,60,starboard,23.7,6.0,13,modelled
 08TS06,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
 08TS07,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+08TV01,Wet riser,Command tower,8,60,riser,4.55,2.7,0,to model
+08TV02,Power riser,Command tower,8,60,riser,4.55,1.3,0,to model
+08TV03,Data riser,Command tower,8,60,riser,4.55,1.3,0,to model
+08TV04,Power riser,Command tower,8,60,riser,4.55,1.3,0,to model
+08TV05,Data riser,Command tower,8,60,riser,4.55,1.3,0,to model
 09TA01,Hydroponics,Command tower,9,56,aft,28.5,6.0,16,modelled
 09TA02,Office,Command tower,9,56,aft,14.1,6.0,5,modelled
 09TC01,Storm shelter,Command tower,9,56,core,14.1,12.0,0,modelled
 09TC02,Storm shelter,Command tower,9,56,core,14.1,12.0,0,modelled
 09TC03,Tank room,Command tower,9,56,core,14.1,12.0,0,modelled
-09TC04,Tank room,Command tower,9,56,core,14.1,12.0,0,modelled
-09TC05,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
-09TC06,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
-09TC07,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
-09TC08,Power room,Command tower,9,56,core,9.3,9.0,0,modelled
-09TC09,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
-09TC10,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
-09TC11,Vault,Command tower,9,56,core,9.3,6.0,0,modelled
+09TC04,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC05,Power room,Command tower,9,56,core,9.3,9.0,0,modelled
+09TC06,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC07,Vault,Command tower,9,56,core,9.3,6.0,0,modelled
+09TC08,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC09,Vault,Command tower,9,56,core,9.3,6.0,0,modelled
+09TC10,Tank room,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC11,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC12,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC13,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC14,Air handling room,Command tower,9,56,core,9.28,6.7,0,to model
+09TC15,Air handling room,Command tower,9,56,core,9.28,6.7,0,to model
+09TC16,Electrical room,Command tower,9,56,core,7.11,4.12,0,to model
+09TC17,Telecom room,Command tower,9,56,core,9.19,3.75,0,to model
+09TC18,Pump room,Command tower,9,56,core,9.15,4.49,0,to model
+09TC19,Electrical room,Command tower,9,56,core,6.08,5.35,0,to model
+09TC20,Washroom,Command tower,9,56,core,7.11,4.01,0,to model
+09TC21,Washroom,Command tower,9,56,core,9.15,3.12,0,to model
+09TC22,Cleaners room,Command tower,9,56,core,3.3,3.05,0,to model
+09TC23,Locker room,Command tower,9,56,core,9.19,3.75,0,to model
+09TC24,Small store,Command tower,9,56,core,14.22,3.03,0,to model
+09TC25,Small store,Command tower,9,56,core,14.22,3.03,0,to model
+09TC26,Small store,Command tower,9,56,core,14.25,3.86,0,to model
+09TC27,Small store,Command tower,9,56,core,14.25,3.83,0,to model
+09TC28,Small store,Command tower,9,56,core,3.75,3.1,0,to model
+09TC29,Study,Command tower,9,56,core,7.66,5.45,0,to model
+09TC30,Study,Command tower,9,56,core,6.93,5.35,0,to model
+09TC31,Locker room,Command tower,9,56,core,6.8,5.45,0,to model
 09TF01,Office,Command tower,9,56,forward,14.1,6.0,5,modelled
+09TK01,Corner lounge,Command tower,9,56,corner,18.64,6.88,10,to model
+09TK02,Corner lounge,Command tower,9,56,corner,18.64,6.88,10,to model
+09TK03,Corner lounge,Command tower,9,56,corner,15.16,7.86,7,to model
+09TK04,Corner lounge,Command tower,9,56,corner,15.16,7.86,8,to model
 09TP01,Hydroponics,Command tower,9,56,port,28.5,6.0,16,modelled
 09TP02,Laboratory,Command tower,9,56,port,18.9,6.0,7,modelled
 09TP03,Office,Command tower,9,56,port,14.1,6.0,5,modelled
@@ -210,6 +482,11 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 09TS03,Office,Command tower,9,56,starboard,14.1,6.0,5,modelled
 09TS04,Office,Command tower,9,56,starboard,14.1,6.0,5,modelled
 09TS05,Stores,Command tower,9,56,starboard,9.3,6.0,1,modelled
+09TV01,Wet riser,Command tower,9,56,riser,4.55,2.7,0,to model
+09TV02,Power riser,Command tower,9,56,riser,4.55,1.3,0,to model
+09TV03,Data riser,Command tower,9,56,riser,4.55,1.3,0,to model
+09TV04,Power riser,Command tower,9,56,riser,4.55,1.3,0,to model
+09TV05,Data riser,Command tower,9,56,riser,4.55,1.3,0,to model
 10TA01,Medbay,Command tower,10,52,aft,23.7,6.0,8,modelled
 10TA02,Laboratory,Command tower,10,52,aft,18.9,6.0,7,modelled
 10TA03,Crew cabin,Command tower,10,52,aft,9.3,6.0,4,modelled
@@ -220,19 +497,51 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 10TC04,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC05,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC06,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC07,Laundry,Command tower,10,52,core,9.3,6.0,0,modelled
-10TC08,Laundry,Command tower,10,52,core,9.3,6.0,0,modelled
-10TC09,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC10,Power room,Command tower,10,52,core,9.3,9.0,0,modelled
-10TC11,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC12,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC13,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC14,Vault,Command tower,10,52,core,9.3,6.0,0,modelled
-10TC15,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC16,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC17,Air plant,Command tower,10,52,core,14.1,9.0,0,modelled
-10TC18,Air plant,Command tower,10,52,core,14.1,9.0,0,modelled
+10TC07,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC08,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC09,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC10,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC11,Laundry,Command tower,10,52,core,9.3,6.0,0,modelled
+10TC12,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC13,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC14,Air plant,Command tower,10,52,core,14.1,9.0,0,modelled
+10TC15,Air plant,Command tower,10,52,core,14.1,9.0,0,modelled
+10TC16,Air handling room,Command tower,10,52,core,11.08,6.16,0,to model
+10TC17,Air handling room,Command tower,10,52,core,8.15,5.97,0,to model
+10TC18,Electrical room,Command tower,10,52,core,7.34,2.9,0,to model
+10TC19,Telecom room,Command tower,10,52,core,7.34,3.16,0,to model
+10TC20,Pump room,Command tower,10,52,core,7.02,4.11,0,to model
+10TC21,Electrical room,Command tower,10,52,core,8.15,4.52,0,to model
+10TC22,Washroom,Command tower,10,52,core,6.98,6.09,0,to model
+10TC23,Washroom,Command tower,10,52,core,6.93,6.92,0,to model
+10TC24,Cleaners room,Command tower,10,52,core,3.25,2.9,0,to model
+10TC25,Small store,Command tower,10,52,core,6.93,6.92,0,to model
+10TC26,Small store,Command tower,10,52,core,6.92,5.5,0,to model
+10TC27,Quiet room,Command tower,10,52,core,6.92,5.5,0,to model
+10TC28,Quiet room,Command tower,10,52,core,7.78,4.11,0,to model
+10TC29,Study,Command tower,10,52,core,8.23,4.26,0,to model
+10TC30,Study,Command tower,10,52,core,7.19,4.11,0,to model
+10TC31,Locker room,Command tower,10,52,core,8.41,4.26,0,to model
+10TC32,Locker room,Command tower,10,52,core,7.78,4.11,0,to model
+10TC33,Small store,Command tower,10,52,core,7.93,5.07,0,to model
+10TC34,Small store,Command tower,10,52,core,7.93,5.33,0,to model
+10TC35,Small store,Command tower,10,52,core,3.96,3.44,0,to model
+10TC36,Quiet room,Command tower,10,52,core,3.96,3.7,0,to model
+10TC37,Study,Command tower,10,52,core,7.54,6.98,0,to model
+10TC38,Study,Command tower,10,52,core,7.54,7.47,0,to model
+10TC39,Locker room,Command tower,10,52,core,7.47,6.0,0,to model
+10TC40,Locker room,Command tower,10,52,core,14.1,4.65,0,to model
+10TC41,Small store,Command tower,10,52,core,15.23,4.46,0,to model
+10TC42,Small store,Command tower,10,52,core,3.3,3.05,0,to model
+10TC43,Small store,Command tower,10,52,core,10.41,2.54,0,to model
+10TC44,Small store,Command tower,10,52,core,10.41,2.54,0,to model
+10TC45,Study,Command tower,10,52,core,9.02,5.3,0,to model
+10TC46,Study,Command tower,10,52,core,8.99,5.14,0,to model
 10TF01,Office,Command tower,10,52,forward,14.1,6.0,5,modelled
+10TK01,Winter garden,Command tower,10,52,corner,18.53,6.86,10,to model
+10TK02,Winter garden,Command tower,10,52,corner,18.53,6.86,10,to model
+10TK03,Winter garden,Command tower,10,52,corner,13.99,6.86,7,to model
+10TK04,Winter garden,Command tower,10,52,corner,13.99,6.86,7,to model
 10TP01,Medbay,Command tower,10,52,port,23.7,6.0,8,modelled
 10TP02,Laboratory,Command tower,10,52,port,18.9,6.0,7,modelled
 10TP03,Crew cabin,Command tower,10,52,port,9.3,6.0,4,modelled
@@ -247,6 +556,11 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 10TS05,Stores,Command tower,10,52,starboard,9.3,6.0,1,modelled
 10TS06,Medbay,Command tower,10,52,starboard,23.7,6.0,8,modelled
 10TS07,Stores,Command tower,10,52,starboard,9.3,6.0,1,modelled
+10TV01,Wet riser,Command tower,10,52,riser,4.55,2.7,0,to model
+10TV02,Power riser,Command tower,10,52,riser,4.55,1.3,0,to model
+10TV03,Data riser,Command tower,10,52,riser,4.55,1.3,0,to model
+10TV04,Power riser,Command tower,10,52,riser,4.55,1.3,0,to model
+10TV05,Data riser,Command tower,10,52,riser,4.55,1.3,0,to model
 11TA01,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
 11TA02,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
 11TA03,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
@@ -259,24 +573,59 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 11TC04,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
 11TC05,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
 11TC06,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC07,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
-11TC08,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
-11TC09,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC10,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC07,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC08,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC09,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC10,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
 11TC11,Laundry,Command tower,11,48,core,9.3,6.0,0,modelled
-11TC12,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC13,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC14,Laundry,Command tower,11,48,core,9.3,6.0,0,modelled
-11TC15,Vault,Command tower,11,48,core,9.3,6.0,0,modelled
-11TC16,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC17,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC18,Vault,Command tower,11,48,core,9.3,6.0,0,modelled
-11TC19,Laundry,Command tower,11,48,core,9.3,6.0,0,modelled
-11TC20,Air plant,Command tower,11,48,core,14.1,9.0,0,modelled
-11TC21,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
-11TC22,Air plant,Command tower,11,48,core,14.1,9.0,0,modelled
-11TC23,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC12,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC13,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC14,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC15,Air plant,Command tower,11,48,core,14.1,9.0,0,modelled
+11TC16,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC17,Air plant,Command tower,11,48,core,14.1,9.0,0,modelled
+11TC18,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC19,Air handling room,Command tower,11,48,core,8.96,7.47,0,to model
+11TC20,Air handling room,Command tower,11,48,core,11.27,6.0,0,to model
+11TC21,Electrical room,Command tower,11,48,core,7.34,2.9,0,to model
+11TC22,Telecom room,Command tower,11,48,core,7.34,3.05,0,to model
+11TC23,Pump room,Command tower,11,48,core,8.13,4.11,0,to model
+11TC24,Electrical room,Command tower,11,48,core,5.35,2.9,0,to model
+11TC25,Washroom,Command tower,11,48,core,5.94,5.55,0,to model
+11TC26,Washroom,Command tower,11,48,core,7.71,5.94,0,to model
+11TC27,Cleaners room,Command tower,11,48,core,3.45,2.89,0,to model
+11TC28,Quiet room,Command tower,11,48,core,14.5,7.56,0,to model
+11TC29,Small store,Command tower,11,48,core,23.38,2.16,0,to model
+11TC30,Small store,Command tower,11,48,core,28.57,2.16,0,to model
+11TC31,Study,Command tower,11,48,core,12.19,6.13,0,to model
+11TC32,Locker room,Command tower,11,48,core,7.71,5.94,0,to model
+11TC33,Locker room,Command tower,11,48,core,6.52,5.94,0,to model
+11TC34,Small store,Command tower,11,48,core,6.52,5.94,0,to model
+11TC35,Small store,Command tower,11,48,core,8.2,4.11,0,to model
+11TC36,Quiet room,Command tower,11,48,core,8.13,4.26,0,to model
+11TC37,Quiet room,Command tower,11,48,core,8.13,4.11,0,to model
+11TC38,Study,Command tower,11,48,core,8.13,4.26,0,to model
+11TC39,Study,Command tower,11,48,core,8.2,4.11,0,to model
+11TC40,Locker room,Command tower,11,48,core,6.47,5.95,0,to model
+11TC41,Locker room,Command tower,11,48,core,6.62,5.95,0,to model
+11TC42,Small store,Command tower,11,48,core,5.95,5.28,0,to model
+11TC43,Small store,Command tower,11,48,core,5.95,5.44,0,to model
+11TC44,Quiet room,Command tower,11,48,core,6.74,5.94,0,to model
+11TC45,Quiet room,Command tower,11,48,core,7.48,7.47,0,to model
+11TC46,Study,Command tower,11,48,core,6.58,5.5,0,to model
+11TC47,Study,Command tower,11,48,core,5.5,5.48,0,to model
+11TC48,Locker room,Command tower,11,48,core,4.38,3.52,0,to model
+11TC49,Small store,Command tower,11,48,core,3.8,3.51,0,to model
+11TC50,Small store,Command tower,11,48,core,6.19,2.63,0,to model
+11TC51,Small store,Command tower,11,48,core,9.19,3.19,0,to model
+11TC52,Small store,Command tower,11,48,core,19.71,4.3,0,to model
+11TC53,Small store,Command tower,11,48,core,19.71,4.3,0,to model
 11TF01,Crew cabin,Command tower,11,48,forward,9.3,6.0,4,modelled
+11TK01,Reading room,Command tower,11,48,corner,12.9,6.0,8,to model
+11TK02,Reading room,Command tower,11,48,corner,23.2,8.41,10,to model
+11TK03,Reading room,Command tower,11,48,corner,14.73,6.08,4,to model
+11TK04,Reading room,Command tower,11,48,corner,16.68,9.24,10,to model
+11TK05,Reading room,Command tower,11,48,corner,14.61,7.34,7,to model
 11TP01,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
 11TP02,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
 11TP03,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
@@ -299,6 +648,11 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 11TS09,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
 11TS10,Stores,Command tower,11,48,starboard,9.3,6.0,1,modelled
 11TS11,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TV01,Wet riser,Command tower,11,48,riser,4.55,2.7,0,to model
+11TV02,Power riser,Command tower,11,48,riser,4.55,1.3,0,to model
+11TV03,Data riser,Command tower,11,48,riser,4.55,1.3,0,to model
+11TV04,Power riser,Command tower,11,48,riser,4.55,1.3,0,to model
+11TV05,Data riser,Command tower,11,48,riser,4.55,1.3,0,to model
 12TA01,Mess hall,Command tower,12,44,aft,33.3,6.0,19,modelled
 12TA02,Galley,Command tower,12,44,aft,14.1,6.0,3,modelled
 12TA03,Office,Command tower,12,44,aft,14.1,6.0,5,modelled
@@ -309,24 +663,63 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 12TC05,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
 12TC06,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
 12TC07,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC08,Air plant,Command tower,12,44,core,14.1,9.0,0,modelled
-12TC09,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC10,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
-12TC11,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC12,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC13,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC08,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC09,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC10,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC11,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
+12TC12,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC13,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
 12TC14,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
-12TC15,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
-12TC16,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC17,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC18,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
-12TC19,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
-12TC20,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
-12TC21,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC22,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
-12TC23,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC24,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
+12TC15,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC16,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
+12TC17,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC18,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
+12TC19,Air handling room,Command tower,12,44,core,8.75,7.43,0,to model
+12TC20,Air handling room,Command tower,12,44,core,10.13,6.64,0,to model
+12TC21,Electrical room,Command tower,12,44,core,7.34,2.9,0,to model
+12TC22,Telecom room,Command tower,12,44,core,7.34,2.93,0,to model
+12TC23,Pump room,Command tower,12,44,core,8.47,4.11,0,to model
+12TC24,Electrical room,Command tower,12,44,core,5.35,2.9,0,to model
+12TC25,Washroom,Command tower,12,44,core,6.8,5.94,0,to model
+12TC26,Washroom,Command tower,12,44,core,7.43,6.65,0,to model
+12TC27,Cleaners room,Command tower,12,44,core,3.45,3.08,0,to model
+12TC28,Study,Command tower,12,44,core,7.25,4.35,0,to model
+12TC29,Small store,Command tower,12,44,core,15.02,12.62,0,to model
+12TC30,Locker room,Command tower,12,44,core,15.17,7.87,0,to model
+12TC31,Locker room,Command tower,12,44,core,7.43,7.33,0,to model
+12TC32,Small store,Command tower,12,44,core,7.43,5.24,0,to model
+12TC33,Small store,Command tower,12,44,core,8.51,4.11,0,to model
+12TC34,Quiet room,Command tower,12,44,core,8.41,4.26,0,to model
+12TC35,Quiet room,Command tower,12,44,core,8.49,4.11,0,to model
+12TC36,Study,Command tower,12,44,core,8.43,4.26,0,to model
+12TC37,Study,Command tower,12,44,core,8.51,4.11,0,to model
+12TC38,Locker room,Command tower,12,44,core,7.57,5.95,0,to model
+12TC39,Locker room,Command tower,12,44,core,7.61,5.95,0,to model
+12TC40,Small store,Command tower,12,44,core,6.44,5.95,0,to model
+12TC41,Small store,Command tower,12,44,core,6.47,5.95,0,to model
+12TC42,Quiet room,Command tower,12,44,core,7.94,5.94,0,to model
+12TC43,Quiet room,Command tower,12,44,core,9.0,4.86,0,to model
+12TC44,Study,Command tower,12,44,core,9.0,4.9,0,to model
+12TC45,Study,Command tower,12,44,core,8.36,4.35,0,to model
+12TC46,Locker room,Command tower,12,44,core,7.65,6.01,0,to model
+12TC47,Locker room,Command tower,12,44,core,7.51,4.35,0,to model
+12TC48,Small store,Command tower,12,44,core,6.66,5.85,0,to model
+12TC49,Small store,Command tower,12,44,core,5.85,5.54,0,to model
+12TC50,Quiet room,Command tower,12,44,core,6.19,3.78,0,to model
+12TC51,Quiet room,Command tower,12,44,core,9.19,4.5,0,to model
+12TC52,Small store,Command tower,12,44,core,11.44,2.7,0,to model
+12TC53,Small store,Command tower,12,44,core,11.44,2.7,0,to model
+12TC54,Small store,Command tower,12,44,core,13.96,2.88,0,to model
+12TC55,Small store,Command tower,12,44,core,13.98,2.89,0,to model
+12TC56,Small store,Command tower,12,44,core,9.19,4.1,0,to model
+12TC57,Small store,Command tower,12,44,core,9.19,4.11,0,to model
 12TF01,Office,Command tower,12,44,forward,14.1,6.0,5,modelled
+12TK01,Corner lounge,Command tower,12,44,corner,17.97,6.7,9,to model
+12TK02,Corner lounge,Command tower,12,44,corner,21.58,9.8,12,to model
+12TK03,Long store,Command tower,12,44,corner,14.16,6.15,0,to model
+12TK04,Long store,Command tower,12,44,corner,14.16,6.15,0,to model
+12TK05,Corner lounge,Command tower,12,44,corner,15.16,9.2,9,to model
+12TK06,Corner lounge,Command tower,12,44,corner,13.52,6.69,6,to model
 12TP01,Mess hall,Command tower,12,44,port,33.3,6.0,19,modelled
 12TP02,Lounge,Command tower,12,44,port,23.7,6.0,13,modelled
 12TP03,Stores,Command tower,12,44,port,9.3,6.0,1,modelled
@@ -335,6 +728,11 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 12TS02,Lounge,Command tower,12,44,starboard,23.7,6.0,13,modelled
 12TS03,Stores,Command tower,12,44,starboard,9.3,6.0,1,modelled
 12TS04,Mess hall,Command tower,12,44,starboard,33.3,6.0,19,modelled
+12TV01,Wet riser,Command tower,12,44,riser,4.55,2.7,0,to model
+12TV02,Power riser,Command tower,12,44,riser,4.55,1.3,0,to model
+12TV03,Data riser,Command tower,12,44,riser,4.55,1.3,0,to model
+12TV04,Power riser,Command tower,12,44,riser,4.55,1.3,0,to model
+12TV05,Data riser,Command tower,12,44,riser,4.55,1.3,0,to model
 13TA01,Stores,Command tower,13,40,aft,9.3,6.0,1,modelled
 13TA02,Workshop,Command tower,13,40,aft,23.7,6.0,6,modelled
 13TA03,Stores,Command tower,13,40,aft,9.3,6.0,1,modelled
@@ -345,35 +743,110 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 13TC04,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
 13TC05,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
 13TC06,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC07,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
-13TC08,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
-13TC09,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
-13TC10,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC11,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
-13TC12,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC13,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC14,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC15,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC16,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
-13TC17,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC18,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC19,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC20,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC21,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC22,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
-13TC23,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC24,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC25,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
-13TC26,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC27,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
-13TC28,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC29,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
+13TC07,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC08,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC09,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC10,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC11,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC12,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC13,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC14,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC15,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC16,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC17,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
+13TC18,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC19,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
+13TC20,Air handling room,Command tower,13,40,core,8.15,7.77,0,to model
+13TC21,Air handling room,Command tower,13,40,core,8.35,6.92,0,to model
+13TC22,Electrical room,Command tower,13,40,core,7.34,2.9,0,to model
+13TC23,Telecom room,Command tower,13,40,core,7.34,3.16,0,to model
+13TC24,Pump room,Command tower,13,40,core,8.58,4.11,0,to model
+13TC25,Electrical room,Command tower,13,40,core,5.35,2.9,0,to model
+13TC26,Washroom,Command tower,13,40,core,8.08,4.5,0,to model
+13TC27,Washroom,Command tower,13,40,core,7.69,5.88,0,to model
+13TC28,Cleaners room,Command tower,13,40,core,3.45,3.08,0,to model
+13TC29,Locker room,Command tower,13,40,core,7.25,6.1,0,to model
+13TC30,Locker room,Command tower,13,40,core,9.6,5.62,0,to model
+13TC31,Small store,Command tower,13,40,core,15.53,10.11,0,to model
+13TC32,Small store,Command tower,13,40,core,7.69,7.26,0,to model
+13TC33,Small store,Command tower,13,40,core,8.58,1.77,0,to model
+13TC34,Quiet room,Command tower,13,40,core,15.68,6.38,0,to model
+13TC35,Study,Command tower,13,40,core,8.22,7.69,0,to model
+13TC36,Study,Command tower,13,40,core,8.58,4.26,0,to model
+13TC37,Locker room,Command tower,13,40,core,8.83,4.11,0,to model
+13TC38,Locker room,Command tower,13,40,core,8.58,4.26,0,to model
+13TC39,Small store,Command tower,13,40,core,8.15,4.34,0,to model
+13TC40,Small store,Command tower,13,40,core,8.15,4.34,0,to model
+13TC41,Quiet room,Command tower,13,40,core,8.15,4.55,0,to model
+13TC42,Quiet room,Command tower,13,40,core,8.15,4.39,0,to model
+13TC43,Study,Command tower,13,40,core,8.15,7.51,0,to model
+13TC44,Study,Command tower,13,40,core,8.08,4.35,0,to model
+13TC45,Locker room,Command tower,13,40,core,7.58,4.94,0,to model
+13TC46,Locker room,Command tower,13,40,core,9.6,5.04,0,to model
+13TC47,Small store,Command tower,13,40,core,8.95,4.94,0,to model
+13TC48,Small store,Command tower,13,40,core,8.1,4.44,0,to model
+13TC49,Quiet room,Command tower,13,40,core,7.1,6.83,0,to model
+13TC50,Quiet room,Command tower,13,40,core,7.28,4.44,0,to model
+13TC51,Study,Command tower,13,40,core,6.19,5.22,0,to model
+13TC52,Study,Command tower,13,40,core,9.93,5.99,0,to model
+13TC53,Locker room,Command tower,13,40,core,8.49,4.24,0,to model
+13TC54,Locker room,Command tower,13,40,core,8.61,4.24,0,to model
+13TC55,Small store,Command tower,13,40,core,5.46,2.71,0,to model
+13TC56,Small store,Command tower,13,40,core,5.54,2.69,0,to model
+13TC57,Quiet room,Command tower,13,40,core,6.0,4.72,0,to model
+13TC58,Quiet room,Command tower,13,40,core,6.86,3.6,0,to model
+13TC59,Study,Command tower,13,40,core,6.77,5.94,0,to model
+13TC60,Study,Command tower,13,40,core,8.44,3.63,0,to model
+13TC61,Locker room,Command tower,13,40,core,12.14,3.67,0,to model
+13TC62,Locker room,Command tower,13,40,core,4.12,3.65,0,to model
+13TC63,Small store,Command tower,13,40,core,7.14,3.8,0,to model
 13TF01,Stores,Command tower,13,40,forward,9.3,6.0,1,modelled
 13TF02,Stores,Command tower,13,40,forward,9.3,6.0,1,modelled
+13TK01,Winter garden,Command tower,13,40,corner,18.51,7.0,10,to model
+13TK02,Winter garden,Command tower,13,40,corner,18.51,7.0,10,to model
+13TK03,Long store,Command tower,13,40,corner,14.31,6.07,0,to model
+13TK04,Long store,Command tower,13,40,corner,14.31,6.07,0,to model
+13TK05,Long store,Command tower,13,40,corner,14.31,6.1,0,to model
+13TK06,Long store,Command tower,13,40,corner,14.31,6.1,0,to model
+13TK07,Plant room,Command tower,13,40,corner,14.36,6.13,0,to model
+13TK08,Plant room,Command tower,13,40,corner,14.36,6.13,0,to model
+13TK09,Plant room,Command tower,13,40,corner,14.43,6.16,0,to model
+13TK10,Plant room,Command tower,13,40,corner,14.43,6.16,0,to model
+13TK11,Plant room,Command tower,13,40,corner,19.33,6.21,0,to model
+13TK12,Plant room,Command tower,13,40,corner,19.33,6.21,0,to model
+13TK13,Plant room,Command tower,13,40,corner,12.79,6.24,0,to model
+13TK14,Plant room,Command tower,13,40,corner,12.79,6.24,0,to model
+13TK15,Winter garden,Command tower,13,40,corner,19.67,10.31,7,to model
+13TK16,Winter garden,Command tower,13,40,corner,19.67,10.31,7,to model
 13TP01,Stores,Command tower,13,40,port,9.3,6.0,1,modelled
 13TP02,Stores,Command tower,13,40,port,9.3,6.0,1,modelled
 13TS01,Stores,Command tower,13,40,starboard,9.3,6.0,1,modelled
 13TS02,Stores,Command tower,13,40,starboard,9.3,6.0,1,modelled
+13TV01,Wet riser,Command tower,13,40,riser,4.55,2.7,0,to model
+13TV02,Power riser,Command tower,13,40,riser,4.55,1.3,0,to model
+13TV03,Data riser,Command tower,13,40,riser,4.55,1.3,0,to model
+13TV04,Power riser,Command tower,13,40,riser,4.55,1.3,0,to model
+13TV05,Data riser,Command tower,13,40,riser,4.55,1.3,0,to model
+23EK01,Lookout,Equator gallery,23,0,corner,6.12,6.0,5,to model
+23EK02,Lookout,Equator gallery,23,0,corner,6.12,6.0,5,to model
+23EK03,Reading room,Equator gallery,23,0,corner,14.91,6.0,6,to model
+23EK04,Reading room,Equator gallery,23,0,corner,14.91,6.0,6,to model
+23EK05,Long store,Equator gallery,23,0,corner,18.08,6.0,0,to model
+23EK06,Long store,Equator gallery,23,0,corner,18.08,6.0,0,to model
+23EK07,Reading room,Equator gallery,23,0,corner,18.91,6.57,5,to model
+23EK08,Reading room,Equator gallery,23,0,corner,18.91,6.57,5,to model
+23EK09,Lookout,Equator gallery,23,0,corner,6.2,6.0,2,to model
+23EK10,Lookout,Equator gallery,23,0,corner,6.2,6.0,2,to model
+23EM01,Air handling room,Equator gallery,23,0,service,10.2,10.0,0,to model
+23EM02,Electrical room,Equator gallery,23,0,service,10.0,5.7,0,to model
+23EM03,Telecom room,Equator gallery,23,0,service,10.0,4.7,0,to model
+23EM04,Pump room,Equator gallery,23,0,service,10.0,5.7,0,to model
+23EM05,Washroom,Equator gallery,23,0,service,10.0,4.7,0,to model
+23EM06,Air handling room,Equator gallery,23,0,service,10.2,10.0,0,to model
+23EM07,Locker room,Equator gallery,23,0,service,10.0,5.7,0,to model
+23EM08,Washroom,Equator gallery,23,0,service,10.0,4.7,0,to model
+23EM09,Electrical room,Equator gallery,23,0,service,10.0,5.7,0,to model
+23EM10,Small store,Equator gallery,23,0,service,10.0,4.7,0,to model
 23EP01,EVA prep,Equator gallery,23,0,port,18.9,6.0,2,modelled
 23EP02,Escape pods,Equator gallery,23,0,port,18.9,6.0,4,modelled
 23EP03,EVA prep,Equator gallery,23,0,port,18.9,6.0,3,modelled
@@ -400,6 +873,34 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 23ES11,Crew cabin,Equator gallery,23,0,starboard,9.3,6.0,3,modelled
 23ES12,Crew cabin,Equator gallery,23,0,starboard,9.3,6.0,4,modelled
 23ES13,Stores,Equator gallery,23,0,starboard,9.3,6.0,1,modelled
+23EV01,Wet riser,Equator gallery,23,0,riser,4.55,2.7,0,to model
+23EV02,Power riser,Equator gallery,23,0,riser,4.55,1.3,0,to model
+23EV03,Data riser,Equator gallery,23,0,riser,4.55,1.3,0,to model
+23EV04,Power riser,Equator gallery,23,0,riser,4.55,1.3,0,to model
+23EV05,Data riser,Equator gallery,23,0,riser,4.55,1.3,0,to model
+23SV06,Aft riser,Spine,23,0,riser,4.55,1.8,0,to model
+24EK01,Lookout,Equator gallery,24,-4,corner,6.12,6.0,5,to model
+24EK02,Lookout,Equator gallery,24,-4,corner,6.12,6.0,5,to model
+24EK03,Small store,Equator gallery,24,-4,corner,6.0,3.06,1,to model
+24EK04,Small store,Equator gallery,24,-4,corner,6.0,3.06,1,to model
+24EK05,Long store,Equator gallery,24,-4,corner,11.79,6.0,0,to model
+24EK06,Long store,Equator gallery,24,-4,corner,11.79,6.0,0,to model
+24EK07,Long store,Equator gallery,24,-4,corner,11.73,6.0,1,to model
+24EK08,Long store,Equator gallery,24,-4,corner,11.73,6.0,1,to model
+24EK09,Corner lounge,Equator gallery,24,-4,corner,20.07,7.56,5,to model
+24EK10,Corner lounge,Equator gallery,24,-4,corner,20.07,7.56,5,to model
+24EK11,Corner lounge,Equator gallery,24,-4,corner,10.72,7.14,3,to model
+24EK12,Corner lounge,Equator gallery,24,-4,corner,10.72,7.14,3,to model
+24EM01,Air handling room,Equator gallery,24,-4,service,10.2,10.0,0,to model
+24EM02,Electrical room,Equator gallery,24,-4,service,10.0,5.7,0,to model
+24EM03,Telecom room,Equator gallery,24,-4,service,10.0,4.7,0,to model
+24EM04,Pump room,Equator gallery,24,-4,service,10.0,5.7,0,to model
+24EM05,Washroom,Equator gallery,24,-4,service,10.0,4.7,0,to model
+24EM06,Air handling room,Equator gallery,24,-4,service,10.2,10.0,0,to model
+24EM07,Locker room,Equator gallery,24,-4,service,10.0,5.7,0,to model
+24EM08,Washroom,Equator gallery,24,-4,service,10.0,4.7,0,to model
+24EM09,Electrical room,Equator gallery,24,-4,service,10.0,5.7,0,to model
+24EM10,Small store,Equator gallery,24,-4,service,10.0,4.7,0,to model
 24EP01,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
 24EP02,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
 24EP03,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
@@ -422,6 +923,11 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 24ES09,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
 24ES10,Machinery room,Equator gallery,24,-4,starboard,23.7,6.0,1,modelled
 24ES11,Office,Equator gallery,24,-4,starboard,14.1,6.0,3,modelled
+24EV01,Wet riser,Equator gallery,24,-4,riser,4.55,2.7,0,to model
+24EV02,Power riser,Equator gallery,24,-4,riser,4.55,1.3,0,to model
+24EV03,Data riser,Equator gallery,24,-4,riser,4.55,1.3,0,to model
+24EV04,Power riser,Equator gallery,24,-4,riser,4.55,1.3,0,to model
+24EV05,Data riser,Equator gallery,24,-4,riser,4.55,1.3,0,to model
 35HA01,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
 35HA02,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
 35HA03,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
@@ -437,6 +943,10 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 35HF05,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
 35HF06,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
 35HF07,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+35HM01,Air handling room,Hangar block,35,-48,service,9.5,7.4,0,to model
+35HM02,Electrical room,Hangar block,35,-48,service,4.6,4.4,0,to model
+35HM03,Telecom room,Hangar block,35,-48,service,4.6,4.4,0,to model
+35HV01,Wet riser,Hangar block,35,-48,riser,4.55,2.7,0,to model
 36HA01,Lounge,Hangar block,36,-52,aft,23.7,6.0,13,modelled
 36HA02,Office,Hangar block,36,-52,aft,14.1,6.0,5,modelled
 36HA03,Lounge,Hangar block,36,-52,aft,23.7,6.0,13,modelled
@@ -445,6 +955,10 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 36HF01,Lounge,Hangar block,36,-52,forward,23.7,6.0,13,modelled
 36HF02,Briefing room,Hangar block,36,-52,forward,18.9,6.0,8,modelled
 36HF03,Office,Hangar block,36,-52,forward,14.1,6.0,5,modelled
+36HM01,Air handling room,Hangar block,36,-52,service,9.5,7.4,0,to model
+36HM02,Electrical room,Hangar block,36,-52,service,4.6,4.4,0,to model
+36HM03,Telecom room,Hangar block,36,-52,service,4.6,4.4,0,to model
+36HV01,Wet riser,Hangar block,36,-52,riser,4.55,2.7,0,to model
 38HC01,Ready room,Hangar,38,-60,centre,23.0,15.2,0,modelled
 38HC02,Drive-through,Hangar,38,-60,centre,10,15.2,0,modelled
 38HC03,Hangar workshop,Hangar,38,-60,centre,23.0,15.2,0,modelled

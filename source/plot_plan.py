@@ -1,7 +1,7 @@
 """Draws deck_plan.png: every deck with rooms, corridors, lifts, stairs and doors.   usage: python plot_plan.py <outdir>"""
 import json, sys, bpy
 from PIL import Image, ImageDraw, ImageFont
-from shapely.geometry import LineString, LinearRing
+from shapely.geometry import LineString, LinearRing, Polygon as SP
 from shapely.ops import unary_union
 import corridors as K
 OUT = sys.argv[1]; P = json.load(open(f'{OUT}/deck_plan.json')); D = json.load(open(f'{OUT}/layout.json'))
@@ -26,7 +26,7 @@ def sheet(title, items, fn, w=2400):
         for r in P['rooms']:
             fp = [(q[0], -q[2]) for q in r['footprint']]
             if r['floor_y'] != z or not all(inb(q) for q in fp): continue
-            d.polygon([T(q) for q in fp], fill=col(r['type']), outline='#333'); c = T((sum(q[0] for q in fp)/4, sum(q[1] for q in fp)/4))
+            d.polygon([T(q) for q in fp], fill=col(r['type']), outline='#333'); c = T(SP(fp).representative_point().coords[0] if r.get('shaped') else (sum(q[0] for q in fp)/4, sum(q[1] for q in fp)/4))
             wpx = max(abs(T(a)[0]-T(b)[0]) for a in fp for b in fp); s = 17 if k > 5 else 13
             t = r['type'].replace(' ', '\n') if wpx < len(r['type'])*s*.55 else r['type']; d.multiline_text(c, t, fill='#111', font=F(s), anchor='mm', align='center')
         for n, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
@@ -44,4 +44,4 @@ if __name__ == '__main__':
     sheet('Command tower, decks 8 to 13', [(name(z), z, tower(z), 9) for z in (60, 56, 52, 48, 44, 40)], f'{OUT}/plan_tower_lower.png', 1480)
     sheet('Main decks', [(name(0), 0, (-280, 392, -110, 110), 3.4), (name(-4), -4, (148, 392, -110, 110), 7)], f'{OUT}/plan_main.png', 2420)
     sheet('Hangar block', [(name(z), z, (174, 259, -44, 44), 14) for z in (-48, -52, -60)], f'{OUT}/plan_hangar.png', 1320)
-    sheet('Reactor housing', [(name(z), z, (-432, -236, -30, 30), 9) for z in (80, 76, 72, 68)], f'{OUT}/plan_reactor.png', 1900)
+    sheet('Reactor housing', [(name(z), z, (-446, -236, -30, 30), 9) for z in (80, 76, 72, 68)], f'{OUT}/plan_reactor.png', 1900)

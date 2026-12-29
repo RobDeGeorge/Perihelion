@@ -21,7 +21,11 @@ def load(src):
         return DECKS[z]
     for r in D['rooms']:
         q = Room(); q.id, q.type, q.area, q.h, q.side = r['id'], r['type'], r['area'], r['height'], r['side']; q.fp = Polygon([(p[0], -p[2]) for p in r['footprint']]); q.wins = [(p[0], -p[2]) for p in r['windows']] if q.area != 'Bridge' else []; q.at = at.get(q.id); q.deck = dk(r['floor_y'])
-        c = [np.array(p) for p in list(q.fp.exterior.coords)[:4]]; q.out = (c[0]-c[3])/np.linalg.norm(c[0]-c[3]); q.along = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); q.deck.rooms.append(q); q.door = None
+        q.shaped = bool(r.get('shaped')); q.c = q.fp.centroid if q.fp.buffer(-.8).contains(q.fp.centroid) else q.fp.buffer(-min(1., .4*math.sqrt(q.fp.area)/2)).representative_point() if not q.fp.buffer(-min(1., .4*math.sqrt(q.fp.area)/2)).is_empty else q.fp.representative_point()
+        c = [np.array(p) for p in list(q.fp.exterior.coords)[:4]]; q.edges = [(np.array(a), np.array(b)) for a, b in zip(q.fp.exterior.coords, list(q.fp.exterior.coords)[1:])]
+        if q.shaped:                                         # its first wall is the one to the corridor; `out` points away from the corridor
+            q.along = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); n = np.array((-q.along[1], q.along[0])); m = (c[0]+c[1])/2; q.out = n if q.fp.distance(Point(m+n*.05)) < 1e-6 else -n; q.deck.rooms.append(q); q.door = None; continue
+        q.out = (c[0]-c[3])/np.linalg.norm(c[0]-c[3]); q.along = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); q.deck.rooms.append(q); q.door = None
     for d in L:
         k = dk(d['floor'])
         for p, w, c in d['paths']: k.paths.append((p, w, c)); k.halls.append((LinearRing(p) if c else LineString(p)).buffer(w/2, cap_style=2, join_style=2))
@@ -31,7 +35,7 @@ def load(src):
         by = {r.id: r for r in d.rooms}; d.hall = unary_union(d.halls) if d.halls else Polygon(); d.shaft = [(n, k, b) for n, k, b, a, e, st in shafts() if a-.1 <= d.z <= e+.1]; d.stops = {n for n, k, b, a, e, st in shafts() if d.z in st}; d.cut = []; d.glaz = []; d.holes = []
         for q in d.doors:
             p = np.array(q['p']); w = q['w']
-            if q['kind'] == 'room': r = by[q['room']]; n = r.out; dep = q['depth']+.06; r.door = (p, w)
+            if q['kind'] == 'room': r = by[q['room']]; n = np.array(q['n']) if 'n' in q else r.out; dep = q['depth']+.06; r.door = (p, w)
             elif q['kind'] in ('stair', 'lift'): n = np.array((0, -1.)); dep = .36
             else: n = None
             if q['kind'] == 'open': g = box(p[0]-w/2, p[1]-1.0, p[0]+w/2, p[1]+1.0); d.cut.append(g); d.holes.append((g, 0, 2.4))
@@ -40,6 +44,10 @@ def load(src):
             t = np.array((-n[1], n[0])); a = p-n*.04; b = p+n*dep; q['poly'] = Polygon([a-t*w/2, a+t*w/2, b+t*w/2, b-t*w/2]); q['n'] = n; q['t'] = t; q['dep'] = dep; d.cut.append(q['poly']); d.holes.append((q['poly'], 0, DOOR_H))
         for r in d.rooms:
             f = np.array(r.fp.exterior.coords[0])
+            if r.shaped:
+                for w in r.wins:
+                    a, b = min(r.edges, key=lambda e: LineString(e).distance(Point(w))+(0 if abs(np.dot(np.subtract(w, (e[0]+e[1])/2), (e[1]-e[0])/np.linalg.norm(e[1]-e[0]))) < np.linalg.norm(e[1]-e[0])/2 else 9)); t = (b-a)/np.linalg.norm(b-a); o = np.array((-t[1], t[0])); o = o if np.dot(np.array(w)-a, o) > 0 else -o; m = np.array(w)-o*np.dot(np.array(w)-a, o); d.glaz.append(Polygon([m-t*WINW/2-o*.05, m+t*WINW/2-o*.05, m+t*WINW/2+o*(SKIN+.02), m-t*WINW/2+o*(SKIN+.02)]))
+                continue
             for w in r.wins: w = np.array(w); k = (f-w).dot(r.out); m = w+r.out*k; d.glaz.append(Polygon([m-r.along*WINW/2-r.out*.05, m+r.along*WINW/2-r.out*.05, m+r.along*WINW/2+r.out*(SKIN+.02), m-r.along*WINW/2+r.out*(SKIN+.02)]))
         d.holes += [(g, SILL, HEAD) for g in d.glaz]; d.bay_walls = Polygon()
         for sx in (1, -1):                                       # openings in the hangar island and bay ends, as in source/build_hangar.py
@@ -50,7 +58,7 @@ def load(src):
                 for y0, y1, a0, a1 in ((185.5, 186., 29, 38), (248., 248.5, 23, 32)): a, _, b, _ = X(8, 41.6-(y0-186)*.1); d.bay_walls = unary_union([d.bay_walls, box(a, y0, b, y1)]); hole(a0, a1, y0-.05, y1+.05, 0, 6)
             if d.z == -52: hole(7.4, 8.1, 205.2, 206.8, 0, 2.4); hole(7.4, 8.1, 208.5, 229.5, .95, 2.9, True)
         sp = [r.fp for r in d.rooms if r.area != 'Hangar' or r.h < 7]+[d.hall]+[b for _, _, b in d.shaft]; d.space = unary_union(sp)
-        ex = [Polygon([*(np.array(r.fp.exterior.coords[i])+(0 if i in (2, 3) else 1)*r.out*(SKIN-.3) for i in range(4))]) for r in d.rooms if r.area not in ('Hangar', 'Bridge') and r.side != 'core']
+        ex = [Polygon([*(np.array(r.fp.exterior.coords[i])+(0 if i in (2, 3) else 1)*r.out*(SKIN-.3) for i in range(4))]) for r in d.rooms if r.area not in ('Hangar', 'Bridge') and r.side != 'core' and not r.shaped]+[r.fp.buffer(SKIN-.3, join_style=2) for r in d.rooms if r.side == 'corner']
         d.plate = unary_union([unary_union([d.space, *ex]).buffer(.9, join_style=2).buffer(-.6, join_style=2)]).simplify(.002); d.wall = unary_union([d.plate, d.bay_walls]).difference(unary_union([d.space, *[r.fp.buffer(-.01) for r in d.rooms if r.area == 'Hangar']])); d.wall = unary_union([p for p in polys(d.wall) if p.area > .02])
         d.duct = unary_union(d.ducts).difference(d.plate).buffer(-.05).buffer(.05) if d.ducts else Polygon()
         d.wall_cut = d.wall.difference(unary_union(d.cut+d.glaz))

@@ -1,6 +1,6 @@
 """The inside of the command tower: rooms without windows in the space between its corridors. Pure plan, called by corridors.py.
 Each space enclosed by corridors is filled greedily with the largest room that fits against one of its walls, port and starboard alike where possible.
-What is left over (narrow wedges, corners) is recorded as service shafts for ducts and cables."""
+The tapering space beside them is cut into rooms that follow the corridor walls (shaping.py). What is still left over is recorded as service shafts."""
 from mathutils import Vector as V
 from shapely.geometry import Polygon, box as sbox
 from shapely.ops import unary_union
@@ -19,7 +19,7 @@ def pack(court, solid):
     """-> [(footprint, size)] for one space; solid = shafts inside it"""
     free = court.buffer(-WALL, join_style=2).difference(solid.buffer(WALL, join_style=2)) if not solid.is_empty else court.buffer(-WALL, join_style=2); out = []; P = [V(q) for q in list(Polygon(court.exterior).exterior.coords)[:-1]]
     if not court.exterior.is_ccw: P = P[::-1]
-    edges = [(a, (b-a).normalized(), (b-a).length) for a, b in zip(P, P[1:]+P[:1]) if (b-a).length > 9.6]
+    edges = [(a, (b-a).normalized(), (b-a).length) for a, b in zip(P, P[1:]+P[:1]) if (b-a).length > 9.6 and min(abs(b.x-a.x), abs(b.y-a.y)) < .02]      # never at an angle to the ship
     def fits(f): return free.contains(Polygon(f).buffer(-.02))
     for w, d in SHAPES:
         for sym in (True, False):
@@ -42,11 +42,14 @@ def pack(court, solid):
                         if f: out.append((f, (w, d))); free = free.difference(Polygon(f).buffer(WALL, join_style=2))
     return out, free
 def fill(z, poly, shafts, rooms, make):
-    """adds the inner rooms of one deck; make(id, type, footprint) builds a room record. Returns the leftover shafts (polygons)"""
-    k = 0; left = []; seen = {}
+    """adds the inner rooms of one deck; make(id, type, footprint) builds a room record.
+    Standard rooms first, square to the ship, then rooms cut to the shape of what is left. Returns the leftover shafts (polygons)"""
+    import shaping
+    k = 0; left = []; seen = {}; odd = []
     for h in sorted(poly.interiors, key=lambda h: h.centroid.y):
         got, free = pack(Polygon(h), unary_union([q for q in shafts if Polygon(h).intersects(q)] or [Polygon()]))
         for f, size in sorted(got, key=lambda g: (-g[1][0]*g[1][1], round(sum(q.y for q in g[0])/4), -sum(q.x for q in g[0]))):
             use = USE[size](z); i = seen.get(size, 0); seen[size] = i+1; k += 1; rooms.append(make(k, use[i//2 % len(use)], f))
-        q = free.buffer(-.4).buffer(.4, join_style=2); left += [g for g in getattr(q, 'geoms', [q]) if g.area > 1.5]
+        for p in shaping.polys(shaping.sq(shaping.sq(free, -.3), .3)): a, b = shaping.split(p, poly, 62.); odd += a; left += b
+    for kind, p in shaping.program(z, odd): k += 1; rooms.append(make(k, kind, shaping.footprint(p, poly), True))
     return left

@@ -2,6 +2,7 @@
 usage: python check_plan.py <outdir> [texdir]"""
 import bpy, sys, json
 from collections import Counter
+from shapely.geometry import Polygon, LineString, Point
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
 OUT = sys.argv[1]; P = json.load(open(f'{OUT}/deck_plan.json'))
@@ -16,20 +17,32 @@ for o in bpy.data.objects:
 T = BVHTree.FromPolygons(v, f); B = lambda q: V((q[0], -q[2], q[1])); blocked = []; outside = []; missing = []
 for r in P['rooms']:
     if r['area'] in ('Hangar', 'Bridge'): continue
-    fp = [B(q) for q in r['footprint']]; c = sum(fp, V())/4; e = (fp[1]-fp[0]).normalized(); out = e.cross(V((0, 0, 1)))
+    fp = [B(q) for q in r['footprint']]; c = sum(fp, V())/len(fp); e = (fp[1]-fp[0]).normalized(); out = e.cross(V((0, 0, 1))); odd = r.get('shaped')
     if out.dot((fp[0]+fp[1])/2-c) < 0: out = -out
     for w in r['windows']:
-        w = B(w); q, n, i, d = T.ray_cast(w+out*2, -out, 4)
+        w = B(w)
+        if odd:                                   # the wall this window is in
+            a, b = min(zip(fp, fp[1:]+fp[:1]), key=lambda s: abs((w-s[0]).xy.dot(V((-(s[1]-s[0]).y, (s[1]-s[0]).x)).normalized()))+max(0, (w-(s[0]+s[1])/2).xy.length-(s[1]-s[0]).length/2)); e = (b-a).normalized(); out = e.cross(V((0, 0, 1))); out = out if out.dot(w-a) > 0 else -out
+        q, n, i, d = T.ray_cast(w+out*2, -out, 4)
         near = T.ray_cast(w+out*.6, -out, 1.2)
         if near[2] is None or not own[near[2]][1].startswith('RoomWindow'): missing.append((r['id'], own[near[2]] if near[2] is not None else None))
         q, n, i, d = T.ray_cast(w+out*.35, out, 25)
         if i is not None and d < 3: blocked.append((r['id'], own[i], round(d, 1)))
-    pts = [c+(q-c)*.96+V((0, 0, h)) for h in (.15, 3.3) for q in fp]; m = sum(pts, V())/8; cut = Counter()
-    segs = [(a, b) for k, a in enumerate(pts) for b in pts[k+1:]]
+    if odd: P2 = Polygon([q.xy for q in fp]); g = P2.representative_point(); c = V((g.x, g.y, fp[0].z)); ins = list(P2.buffer(-.12, join_style=2).exterior.coords)[:-1] if P2.buffer(-.12, join_style=2).geom_type == 'Polygon' else []; pts = [V((*q, fp[0].z+h)) for h in (.15, 3.3) for q in ins]; m = c+V((0, 0, 1.7)); cut = Counter()
+    else: pts = [c+(q-c)*.96+V((0, 0, h)) for h in (.15, 3.3) for q in fp]; m = sum(pts, V())/8; cut = Counter()
+    segs = [(a, b) for k, a in enumerate(pts) for b in pts[k+1:] if not odd or P2.buffer(-.1).contains(LineString([a.xy, b.xy])) or (a-b).xy.length < .01]
     for a, b in segs:
         q, n, i, d = T.ray_cast(a, (b-a).normalized(), (b-a).length)
         if i is not None: cut[own[i]] += 1
     up = [T.ray_cast(m, V(d)) for d in ((.01, .02, 1), (.02, .01, -1), (*(-out).xy, .01))]
+    if odd:
+        x0, y0, x1, y1 = P2.bounds; n_ = lambda a, b: max(2, int((b-a)/.8))
+        for i in range(1, n_(x0, x1)):
+            for j in range(1, n_(y0, y1)):
+                q = V((x0+(x1-x0)*i/n_(x0, x1), y0+(y1-y0)*j/n_(y0, y1), fp[0].z))
+                if P2.contains(Point(*q.xy)) and (h := T.ray_cast(q+V((0, 0, .3)), V((0, 0, -1)), .305))[2] is not None: cut['on the floor', own[h[2]]] += 1
+        if cut: outside.append((r['id'], r['type'], dict(cut)))
+        continue
     a, b, f_, e_ = fp; nx = int(r['width']/.4)
     for i in range(1, nx):
         for j in range(1, 15):                  # nothing may lie on the floor either

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 target/
 .DS_Store
+cad/.areas_*
+cad/pdf/*_part.*
