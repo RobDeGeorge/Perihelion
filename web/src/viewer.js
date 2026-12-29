@@ -1,0 +1,311 @@
+// Free-flying viewer. Everything stands in its real place in metres: x starboard, y up, bow towards -z.
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { MeshoptDecoder } from 'meshoptimizer/decoder';
+
+const $ = id => document.getElementById(id), V3 = (...a) => new T.Vector3(...a), clamp = T.MathUtils.clamp;
+const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = $('view'), over = $('over'), pen = over.getContext('2d');
+
+// ---- picture
+const R = new T.WebGLRenderer({ canvas: view, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
+R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+const S = new T.Scene(); S.background = new T.Color('#04060a');
+const cam = new T.PerspectiveCamera(62, 1, .05, 40000); cam.rotation.order = 'YXZ';
+const sun = new T.DirectionalLight('#fff0dc', 4), fill = new T.DirectionalLight('#6f95ff', .7), aft = new T.DirectionalLight('#8fb6ff', 1.4), sky = new T.HemisphereLight('#a9b8cf', '#2a2c33', 1.1);
+sun.position.set(.6, .75, -.35); fill.position.set(-.7, -.35, .5); aft.position.set(.35, .5, 1); S.add(sun, fill, aft, sky);
+const LAMPS = touch ? 5 : 10, lamps = Array.from({ length: LAMPS }, () => { const l = new T.PointLight('#fff', 0, 8, 2); S.add(l); return l; });   // a fixed number: changing it would rebuild every shader
+{ // stars ride with the camera and ignore the cutting planes
+  const p = []; for (let i = 0; i < 1500; i++) { const y = Math.random() * 2 - 1, a = Math.random() * 6.283, r = Math.sqrt(1 - y * y); p.push(r * Math.cos(a), y, r * Math.sin(a)); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
+  const s = new T.Points(g, new T.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: 'varying float b;void main(){b=fract(position.x*917.);gl_Position=(projectionMatrix*vec4(mat3(viewMatrix)*position*100.,1.)).xyzw;gl_PointSize=b>.93?2.:1.;}', fragmentShader: 'varying float b;void main(){gl_FragColor=vec4(vec3(.62,.68,.78)*(.12+.88*b*b*b),1.);}' }));
+  s.frustumCulled = false; s.renderOrder = -10; s.raycast = () => {}; S.add(s);
+}
+const E = new EffectComposer(R, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: touch ? 0 : 4 })), bloom = new UnrealBloomPass(new T.Vector2(1, 1), .2, .5, 1.1);
+E.addPass(new RenderPass(S, cam)); E.addPass(bloom); E.addPass(new OutputPass());
+let W = 1, H = 1, ratio = Math.min(devicePixelRatio, touch ? 1.25 : 1.75);
+function size() { W = view.clientWidth; H = view.clientHeight; R.setPixelRatio(ratio); R.setSize(W, H, false); E.setPixelRatio(ratio); E.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); const d = Math.min(devicePixelRatio, 2); const o = view.getBoundingClientRect(); $('aim').style.left = `${o.left + W / 2}px`; $('aim').style.top = `${o.top + H / 2}px`; over.width = W * d; over.height = H * d; pen.setTransform(d, 0, 0, d, 0, 0); }
+new ResizeObserver(size).observe(view); size();
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--foot', `${Math.ceil(e.borderBoxSize[0].blockSize)}px`)).observe(document.querySelector('.block'));
+
+// ---- models: gzipped .glb files whose pictures are shared between them
+const pictures = new Map(), TL = new T.TextureLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).register(parser => ({
+  name: 'shared_pictures',
+  loadTexture(i) {
+    const uri = parser.json.images[parser.json.textures[i].source ?? 0].uri;
+    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${uri}`).then(t => { t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
+    return pictures.get(uri);
+  },
+}));
+let loading = 0;
+const status = m => { $('load').hidden = !m; $('load').textContent = m ?? ''; };
+async function fetchModel(name) {
+  loading++; status(loading > 1 ? `Loading ${loading} models` : 'Loading model');
+  try {
+    const r = await fetch(`ships/${name}.glb.gz`); if (!r.ok) throw Error(`${name}: ${r.status}`);
+    const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    return (await loader.parseAsync(b, 'ships/')).scene;
+  } finally { loading--; status(loading ? `Loading ${loading} models` : null); }
+}
+const drop = o => o.traverse(m => { m.geometry?.dispose(); if (m.material) m.material.dispose(); });
+
+const ship = await fetch('ship.json').then(r => r.json()).catch(e => { $('what').textContent = 'The ship plan did not load. Reload the page to try again.'; throw e; });
+const byId = new Map(ship.rooms.map(r => [r.id, r]));
+for (const r of ship.rooms) {
+  r.mid = r.fp.reduce((a, p) => a.add(V3(...p)), V3()).divideScalar(r.fp.length); r.reach = Math.max(...r.fp.map(p => r.mid.distanceTo(V3(...p))));
+  r.top = r.type.startsWith('Hangar bay') ? 23 : r.h;
+}
+const DECKS = [...new Set(ship.rooms.map(r => r.deck))].sort((a, b) => a - b), floorOf = n => 92 - 4 * n;
+const inPoly = (fp, x, z) => { let c = false; for (let i = 0, j = fp.length - 1; i < fp.length; j = i++) { const [a, , b] = fp[i], [d, , e] = fp[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
+const roomAt = p => ship.rooms.find(r => p.y > r.y - (r.deck === 1 ? 1.6 : .3) && p.y < r.y + r.top && inPoly(r.fp, p.x, p.z));
+
+// ---- state
+const st = { hull: 'solid', cut: 'none', at: { deck: DECKS.indexOf(12), long: 0, cross: -212 }, dims: false, measure: false }, open = () => st.hull !== 'solid' || st.cut !== 'none';
+const planes = [new T.Plane(), new T.Plane()]; let box = new T.Box3(V3(-196, -73, -500), V3(196, 132, 500));
+
+// ---- hull
+let hull; const ghost = new T.MeshBasicMaterial({ color: '#86b7dc', transparent: true, opacity: .032, depthWrite: false, side: T.DoubleSide });
+function dress() {
+  if (!hull) return; hull.visible = st.hull !== 'off';
+  hull.traverse(m => { if (m.name === 'HangarDressing') m.visible = !halls.hangar_in?.node; if (!m.isMesh) return; m.userData.own ??= m.material; m.material = st.hull === 'ghost' ? ghost : m.userData.own; m.userData.own.side = st.cut === 'none' ? T.FrontSide : T.DoubleSide; });
+}
+async function setHull(name) { const h = await fetchModel(name); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); h.updateMatrixWorld(true); const b = new T.Box3().setFromObject(h); if (!b.isEmpty()) box = b; dress(); document.body.dataset.ready = name; }
+
+// ---- corridors and hangar
+const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
+halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
+const doors = [], turning = new Set();
+async function loadHall(k) {
+  const h = halls[k]; h.busy = true;
+  try {
+    h.node = await fetchModel(h.file); S.add(h.node); h.node.updateMatrixWorld(true);
+    h.node.traverse(o => { if (o.userData.room && o.userData.slide) doors.push({ o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), o.name.includes('_Bay_') ? 900 : 45]); });
+    if (k === 'hangar_in') dress();
+  } catch (e) { console.warn(e); h.retry = performance.now() + 8000; } h.busy = false;
+}
+
+// ---- rooms: one model per type, a copy in each place near the camera
+const kinds = new Map(), standing = new Map(); let fetching = 0;
+function kind(type) {
+  let k = kinds.get(type); if (k) { k.used = performance.now(); return k; }
+  k = { used: performance.now(), retry: 0 }; kinds.set(type, k); fetching++;
+  fetchModel(ship.templates[type].file).then(n => { k.node = n; }, e => { console.warn(e); setTimeout(() => kinds.delete(type), 8000); }).finally(() => fetching--); return k;
+}
+function stand(r) {
+  const t = ship.templates[r.type], n = kinds.get(r.type).node.clone(true), gone = [], moving = []; n.position.set(...r.at); n.rotation.y = r.yaw;
+  n.traverse(o => {
+    const v = t.variants.indexOf(o.name), s = /^Shutter_(\d+)$/.exec(o.name); if (v >= 0 && v !== r.variant % t.variants.length || s && !r.shut.includes(+s[1])) gone.push(o);
+    if (o.name === 'DoorPanel') o.position.x = r.slide;
+    const m = /^(Spin|Swing)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !/^S(pin|wing)_/.test(o.parent?.name ?? '')) moving.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone() });
+  });
+  for (const o of gone) o.removeFromParent(); n.userData.moving = moving; S.add(n); standing.set(r.id, n); if (moving.length) turning.add(n); n.updateMatrixWorld(true);
+}
+function unstand(id) { const n = standing.get(id); S.remove(n); turning.delete(n); standing.delete(id); }
+
+const look = V3(), focus = V3(), tmp = V3();
+function stream() {
+  const p = cam.position; cam.getWorldDirection(look); let near = 42, most = touch ? 5 : 12, deck = null; focus.copy(p);
+  if (st.cut === 'deck') { // what matters is the spot on the deck you are looking at
+    deck = DECKS[st.at.deck]; const y = floorOf(deck); if (p.y > y + 3 && look.y < -.05) focus.addScaledVector(look, Math.min(400, (p.y - y) / -look.y)); focus.y = y; near = 75; most = touch ? 8 : 26;
+  } else if (open()) { near = 70; most = touch ? 6 : 20; }
+  for (const [k, h] of Object.entries(halls)) if (!h.node && !h.busy && !(h.retry > performance.now()) && loading < 4 && (deck ? h.box.min.y < floorOf(deck) + 3 && h.box.max.y > floorOf(deck) - 1 : open() || h.box.distanceToPoint(p) < 60)) loadHall(k);
+  const flat = r => { tmp.copy(focus).sub(r.mid); if (!deck) tmp.y *= 3; return tmp.length() - r.reach; };
+  const cutaway = r => st.cut === 'long' && r.mid.x - r.reach > st.at.long || st.cut === 'cross' && r.mid.z + r.reach < st.at.cross;
+  const want = ship.rooms.filter(r => r.at && (!deck || r.deck === deck) && !cutaway(r)).map(r => [flat(r), r]).filter(([d]) => d < near).sort((a, b) => a[0] - b[0]).slice(0, most), ids = new Set(want.map(q => q[1].id));
+  let placed = 0;
+  for (const [, r] of want) { if (standing.has(r.id)) { kind(r.type); continue; } if (!kinds.has(r.type) && fetching >= 3) continue; if (kind(r.type).node && placed++ < 3) stand(r); }
+  for (const id of standing.keys()) if (!ids.has(id)) { const r = byId.get(id); if ((deck && r.deck !== deck) || standing.size > most + 4 || flat(r) > near * 1.35) unstand(id); }
+  // forget room models that nobody has been near for a while
+  const loaded = [...kinds].filter(([, k]) => k.node).sort((a, b) => a[1].used - b[1].used), limit = touch ? 7 : 18;
+  for (const [t, k] of loaded.slice(0, Math.max(0, loaded.length - limit))) if (![...standing.keys()].some(id => byId.get(id).type === t)) { drop(k.node); kinds.delete(t); }
+}
+
+// ---- plan: a coloured floor for every room, shown whenever the ship is opened up
+const FAMILY = [['Sleeping', '#7aa6c9', /cabin/i], ['Living', '#d9a35c', /mess|galley|lounge|gym|observation|laundry/i], ['Working', '#8fae7c', /office|brief|operat|bridge|comput|laborat|workshop|control$|ready|drive/i], ['Health and safety', '#c9695a', /medbay|shelter|pods|eva/i], ['Plant', '#a08bbd', /reactor|machin|power|air|tank|hydro/i], ['Storage', '#a99f8c', /./]];
+const family = r => FAMILY.find(f => f[2].test(r.type));
+const plan = new T.Group(); plan.visible = false; S.add(plan);
+{
+  const pos = [], col = [], line = [], c = new T.Color();
+  for (const r of ship.rooms) { c.set(family(r)[1]); const y = r.y - .04; for (let i = 1; i < r.fp.length - 1; i++) for (const p of [r.fp[0], r.fp[i], r.fp[i + 1]]) { pos.push(p[0], y, p[2]); col.push(c.r, c.g, c.b); } r.fp.forEach((p, i) => { const q = r.fp[(i + 1) % r.fp.length]; for (const h of [0, r.top]) line.push(p[0], y + h, p[2], q[0], y + h, q[2]); line.push(p[0], y, p[2], p[0], y + r.top, p[2]); }); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); plan.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })));
+  const l = new T.BufferGeometry(); l.setAttribute('position', new T.Float32BufferAttribute(line, 3)); const e = new T.LineSegments(l, new T.LineBasicMaterial({ color: '#c8d6e2', transparent: true, opacity: .35 })); e.raycast = () => {}; plan.add(e);
+}
+
+// ---- cutting
+function applyCut() {
+  const a = st.at, input = $('cutat'), n = $('cutname'); $('cutrow').hidden = st.cut === 'none'; let on = [];
+  if (st.cut === 'deck') { const d = DECKS[a.deck], y = floorOf(d); planes[0].set(V3(0, -1, 0), y + 2.45); planes[1].set(V3(0, 1, 0), -(y - (d === 1 ? 1.7 : .5))); on = planes; Object.assign(input, { min: 0, max: DECKS.length - 1, step: 1, value: a.deck }); n.textContent = `Deck ${d}${ship.decks[d] ? `, ${ship.decks[d]}` : ''}`; }
+  if (st.cut === 'long') { planes[0].set(V3(-1, 0, 0), a.long); on = [planes[0]]; Object.assign(input, { min: Math.floor(box.min.x), max: Math.ceil(box.max.x), step: .5, value: a.long }); n.textContent = `${Math.abs(a.long).toFixed(1)} m ${a.long > 0 ? 'starboard' : a.long < 0 ? 'port' : 'centre line'}`; }
+  if (st.cut === 'cross') { planes[0].set(V3(0, 0, 1), -a.cross); on = [planes[0]]; Object.assign(input, { min: Math.floor(box.min.z), max: Math.ceil(box.max.z), step: .5, value: a.cross }); n.textContent = `${Math.abs(a.cross).toFixed(1)} m ${a.cross < 0 ? 'towards the bow' : 'towards the stern'}`; }
+  R.clippingPlanes = on; plan.visible = open(); dress();
+}
+function setCut(c, move = true) {
+  st.cut = c; press('cut', c); applyCut(); if (!move) return;
+  if (c === 'deck') deckView();
+  if (c === 'long') jump(V3(430, 60, -215), V3(st.at.long, 20, -215));
+  if (c === 'cross') jump(V3(0, 40, st.at.cross - 230), V3(0, 15, st.at.cross));
+}
+function deckView() { const d = DECKS[st.at.deck], b = new T.Box3(); for (const r of ship.rooms) if (r.deck === d) for (const p of r.fp) if (d > 6 || r.mid.z < 0) b.expandByPoint(V3(...p)); const m = b.getCenter(V3()), s = b.getSize(V3()), h = clamp(Math.max(s.z * .8, s.x * .9 / Math.min(cam.aspect, 1.6)), 45, 260); jump(V3(m.x, floorOf(d) + h, m.z + h * .42), V3(m.x, floorOf(d), m.z)); }
+
+// ---- flying
+const keys = new Set(), vel = V3(), stick = { x: 0, y: 0, up: 0 }; let yaw = 0, pitch = 0, gear = 1, here = null, indoors = false, moved = 0;
+const face = t => { const d = t.clone().sub(cam.position).normalize(); yaw = Math.atan2(-d.x, -d.z); pitch = Math.asin(clamp(d.y, -1, 1)); };
+function jump(p, t) { cam.position.copy(p); face(t); vel.set(0, 0, 0); cam.rotation.set(pitch, yaw, 0); cam.updateMatrixWorld(true); stream(); }
+const home = () => { if (st.cut !== 'none') setCut('none', false); jump(V3(455, 235, -720).multiplyScalar(Math.max(1, 1.25 / cam.aspect)), V3(5, 5, -25)); };
+function enter(r) {
+  if (st.cut !== 'none') setCut('none', false); const eye = r.y + 1.65, m = r.mid.clone().setY(eye - .25), p = r.door ? V3(...r.door).setY(eye) : V3(...r.fp[0]).setY(eye).lerp(m, .2);
+  if (r.door) p.lerp(m, Math.min(.35, .9 / Math.max(.1, p.distanceTo(m)))); jump(p, m); if (matchMedia('(max-width: 760px)').matches) toggleRooms(false);
+}
+const dist = V3(), want = V3(), Y = V3(0, 1, 0);
+function fly(dt) {
+  const k = c => +keys.has(c), f = k('KeyW') + k('ArrowUp') - k('KeyS') - k('ArrowDown') - stick.y, s = k('KeyD') + k('ArrowRight') - k('KeyA') - k('ArrowLeft') + stick.x, u = k('KeyE') + k('Space') - k('KeyQ') + stick.up;
+  const away = box.distanceToPoint(cam.position), pace = (indoors ? 4 : clamp(away * .6, 26, 420)) * gear * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 4 : 1);
+  cam.rotation.set(pitch, yaw, 0); want.set(clamp(s, -1, 1), 0, -clamp(f, -1, 1)).applyEuler(cam.rotation).addScaledVector(Y, clamp(u, -1, 1)); if (want.length() > 1) want.normalize();
+  vel.lerp(want.multiplyScalar(pace), 1 - Math.exp(-dt * 9)); if (vel.length() < .002) vel.set(0, 0, 0); else moved = performance.now();
+  cam.position.addScaledVector(vel, dt); if (cam.position.length() > 9000) cam.position.setLength(9000);
+}
+const steer = (dx, dy, k = .0022) => { yaw -= dx * k; pitch = clamp(pitch - dy * k, -1.55, 1.55); moved = performance.now(); };
+const typing = e => e.target.matches?.('input[type=search], textarea') || $('help').open;
+addEventListener('keydown', e => {
+  if (typing(e)) { if (e.code === 'Escape') { toggleRooms(false); view.focus(); } return; } if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^(Key[WASDQE]|Space|Arrow\w+)$/.test(e.code) && !(e.target.closest?.('button, a, input') && /^(Space|Arrow)/.test(e.code))) { keys.add(e.code); e.preventDefault(); } if (e.key === 'Shift') keys.add(e.code); if (e.repeat) return;
+  ({ KeyM: () => $('measure').click(), KeyN: () => $('dims').click(), KeyR: () => { toggleRooms(); e.preventDefault(); }, KeyH: () => help(), KeyO: home, Escape: () => { if (st.measure) $('measure').click(); toggleRooms(false); } })[e.code]?.();
+});
+addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
+const locked = () => document.pointerLockElement === view, fingers = new Map(); let ring;
+document.addEventListener('pointerlockchange', () => document.body.classList.toggle('locked', locked()));
+document.addEventListener('mousemove', e => { if (locked()) steer(clamp(e.movementX, -300, 300), clamp(e.movementY, -300, 300)); });
+view.addEventListener('wheel', e => { e.preventDefault(); gear = clamp(gear * Math.exp(-Math.sign(e.deltaY) * .16), .05, 12); note(`Speed ×${gear < 1 ? gear.toFixed(2) : gear.toFixed(1)}`); }, { passive: false });
+view.addEventListener('pointerdown', e => {
+  view.focus({ preventScroll: true }); if (locked()) return void (st.measure && mark(W / 2, H / 2)); view.setPointerCapture(e.pointerId);
+  const move = e.pointerType === 'touch' && e.offsetX < W * .42 && ![...fingers.values()].some(f => f.move); fingers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, x0: e.offsetX, y0: e.offsetY, far: 0, move });
+  if (move) { ring = document.createElement('i'); ring.className = 'stick'; ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`; document.body.append(ring); }
+});
+view.addEventListener('pointermove', e => {
+  const f = fingers.get(e.pointerId); if (!f) return; const dx = e.offsetX - f.x, dy = e.offsetY - f.y; f.x = e.offsetX; f.y = e.offsetY; f.far += Math.abs(dx) + Math.abs(dy);
+  if (f.move) { stick.x = clamp((f.x - f.x0) / 50, -1, 1); stick.y = clamp((f.y - f.y0) / 50, -1, 1); } else steer(dx, dy, .0034);
+});
+for (const t of ['pointerup', 'pointercancel']) view.addEventListener(t, e => {
+  const f = fingers.get(e.pointerId); fingers.delete(e.pointerId); if (!f) return; if (f.move) { stick.x = stick.y = 0; ring?.remove(); }
+  if (t === 'pointerup' && f.far < 6) { if (st.measure) mark(f.x, f.y); else if (e.pointerType === 'mouse') { try { view.requestPointerLock()?.catch?.(() => {}); } catch { /* dragging still works */ } } }
+});
+for (const b of document.querySelectorAll('[data-lift]')) { b.onpointerdown = () => { stick.up = +b.dataset.lift; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { stick.up = 0; }; }
+
+// ---- light: indoors only the lamps of the room or corridor you are in
+let flood = false;
+function light() {
+  const p = cam.position; here = roomAt(p); const spots = []; let hall = null;
+  if (here?.at) { const t = ship.templates[here.type], q = new T.Quaternion().setFromAxisAngle(Y, here.yaw), o = V3(...here.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); }
+  else { hall = Object.values(halls).find(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)); if (hall) for (const [x, y, z, k] of hall.lights) spots.push([V3(x, y, z), k ?? 9, k > 100 ? 60 : k ? 18 : 15, [1, .9, .77]]); }
+  indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
+  spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
+  lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); } });
+  sun.intensity = work ? 1.1 : indoors ? 0 : 4; fill.intensity = work ? .5 : indoors ? 0 : .7; aft.intensity = work || indoors ? 0 : 1.4; sky.intensity = work ? 4 : indoors ? 1.5 : 1.1;
+}
+
+// ---- overlay: dimensions, measurements and room names, drawn like a drawing's dimension lines
+const marks = []; let half = null, noteText = '', noteTill = 0; const note = t => { noteText = t; noteTill = performance.now() + 1400; };
+const toView = p => p.clone().applyMatrix4(cam.matrixWorldInverse), toScreen = v => { const q = v.clone().applyMatrix4(cam.projectionMatrix); return [(q.x + 1) * W / 2, (1 - q.y) * H / 2]; };
+function line(a, b, text, c = '#fff') {
+  let p = toView(a), q = toView(b); const n = -.06; if (p.z > n && q.z > n) return; if (p.z > n) p.lerp(q, (p.z - n) / (p.z - q.z)); else if (q.z > n) q.lerp(p, (q.z - n) / (q.z - p.z));
+  const [x, y] = toScreen(p), [u, v] = toScreen(q), L = Math.hypot(u - x, v - y); if (L < 2) return; const i = (u - x) / L, j = (v - y) / L;
+  pen.lineWidth = 3.5; pen.strokeStyle = '#04060ab0'; for (let k = 0; k < 2; k++) { pen.beginPath(); pen.moveTo(x, y); pen.lineTo(u, v); for (const [e, f] of [[x, y], [u, v]]) { pen.moveTo(e - j * 6 - i * 3, f + i * 6 - j * 3); pen.lineTo(e + j * 6 + i * 3, f - i * 6 + j * 3); } pen.stroke(); pen.lineWidth = 1.4; pen.strokeStyle = c; }
+  // the label sits on the part of the line that is on screen
+  let t0 = 0, t1 = 1; for (const [o, d, m] of [[x, u - x, W], [y, v - y, H]]) if (Math.abs(d) > 1e-6) { const s = [(24 - o) / d, (m - 24 - o) / d].sort((a, b) => a - b); t0 = Math.max(t0, s[0]); t1 = Math.min(t1, s[1]); } else if (o < 0 || o > m) return;
+  if (t1 <= t0) return;
+  // and clear of the panels
+  let t = (t0 + t1) / 2; for (let k = 0; k < 13; k++) { const c = (t0 + t1) / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (t1 - t0) / 13, a0 = x + (u - x) * c, b0 = y + (v - y) * c; if (!covers.some(r => a0 > r[0] - 45 && a0 < r[1] + 45 && b0 > r[2] - 14 && b0 < r[3] + 14)) { t = c; break; } }
+  tag(x + (u - x) * t, y + (v - y) * t, text);
+}
+function tag(x, y, text, fg = '#25303b', bg = '#fff') { pen.font = "13px 'B612 Mono', monospace"; const w = pen.measureText(text).width + 12; pen.fillStyle = bg; pen.fillRect(x - w / 2, y - 10, w, 20); pen.fillStyle = fg; pen.textAlign = 'center'; pen.textBaseline = 'middle'; pen.fillText(text, x, y + 1); }
+let covers = []; const measureCovers = () => { const o = view.getBoundingClientRect(); covers = ['.tools', '.block', '.rooms'].map(q => document.querySelector(q)).filter(e => !e.hidden).map(e => e.getBoundingClientRect()).map(b => [b.left - o.left, b.right - o.left, b.top - o.top, b.bottom - o.top]); };
+const m2 = n => `${n.toFixed(2)} m`;
+function overlay() {
+  pen.clearRect(0, 0, W, H);
+  if (st.dims) {
+    if (here) {
+      const f = here.fp.map(p => V3(...p).lerp(here.mid, .02).setY(here.y + .04)), n = f.length, real = i => V3(...here.fp[i]).distanceTo(V3(...here.fp[(i + 1) % n]));
+      if (n === 4) { line(f[0], f[1], m2(here.w)); line(f[2], f[3], m2(here.w)); line(f[1], f[2], m2(here.d)); line(f[3], f[0], m2(here.d)); } else f.forEach((p, i) => line(p, f[(i + 1) % n], m2(real(i))));
+      for (const i of [1, 3]) if (f[i]) line(f[i], f[i].clone().setY(here.y + here.h), m2(here.h));
+    } else if (!indoors) { const a = box.min, b = box.max, x = b.x + 14, y = a.y; line(V3(x, y, a.z), V3(x, y, b.z), m2(b.z - a.z)); line(V3(a.x, y, a.z - 14), V3(b.x, y, a.z - 14), m2(b.x - a.x)); line(V3(x, y, a.z - 14), V3(x, b.y, a.z - 14), m2(b.y - y)); }
+  }
+  if (st.cut === 'deck') { // names of the rooms that are big enough on screen
+    const d = DECKS[st.at.deck], used = []; pen.font = '12px B612, sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+    for (const r of ship.rooms) if (r.deck === d) { const v = toView(r.mid.clone().setY(r.y + .1)); if (v.z > -1) continue; const [x, y] = toScreen(v), px = r.reach * 2 * H / (-v.z * 2 * Math.tan(cam.fov * Math.PI / 360)); if (px < 44 || x < 0 || x > W || y < 0 || y > H) continue; const w = pen.measureText(r.type).width / 2 + 5; if (used.some(u => Math.abs(u[0] - x) < u[2] + w && Math.abs(u[1] - y) < 18)) continue; used.push([x, y, w]); pen.fillStyle = '#ffffffe6'; pen.fillRect(x - w, y - 9, w * 2, 18); pen.fillStyle = '#25303b'; pen.fillText(r.type, x, y + 1); }
+  }
+  for (const [a, b] of marks) line(a, b, m2(a.distanceTo(b)), '#ff8a70');
+  if (half) { const v = toView(half); if (v.z < -.05) { const [x, y] = toScreen(v); pen.strokeStyle = '#ff8a70'; pen.lineWidth = 2; pen.strokeRect(x - 5, y - 5, 10, 10); } }
+  if (performance.now() < noteTill) tag(W / 2, H * .72, noteText);
+}
+const ray = new T.Raycaster(); ray.near = .05;
+function mark(x, y) {
+  ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), cam); const seen = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const things = [...Object.values(halls).map(h => h.node), ...standing.values(), plan, st.hull === 'solid' ? hull : null].filter(Boolean);
+  const hit = ray.intersectObjects(things, true).find(h => seen(h.object) && R.clippingPlanes.every(p => p.distanceToPoint(h.point) >= 0)); if (!hit) return note('Nothing there to measure');
+  // snap to a corner of the surface if one is within 14 pixels
+  const p = hit.point.clone(); let best = 14; if (hit.face) for (const i of [hit.face.a, hit.face.b, hit.face.c]) { const v = V3().fromBufferAttribute(hit.object.geometry.attributes.position, i).applyMatrix4(hit.object.matrixWorld), s = toScreen(toView(v)), d = Math.hypot(s[0] - x, s[1] - y); if (d < best) { best = d; p.copy(v); } }
+  if (!half) { half = p; note('Now click the second point'); return; } marks.push([half, p]); const d = p.clone().sub(half); half = null; $('clear').hidden = false;
+  note(`${m2(d.length())}   across ${Math.abs(d.x).toFixed(2)}   up ${Math.abs(d.y).toFixed(2)}   along ${Math.abs(d.z).toFixed(2)}`); noteTill += 5000;
+}
+
+// ---- controls
+const press = (id, v) => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === v); };
+$('hull').onclick = e => { const v = e.target.value; if (!v) return; st.hull = v; press('hull', v); applyCut(); };
+$('cut').onclick = e => { if (e.target.value) setCut(e.target.value); };
+$('cutat').oninput = e => { const was = floorOf(DECKS[st.at.deck]); st.at[st.cut] = +e.target.value; applyCut(); if (st.cut === 'deck') { cam.position.y += floorOf(DECKS[st.at.deck]) - was; moved = performance.now(); } };
+$('dims').onclick = () => { st.dims = !st.dims; $('dims').setAttribute('aria-pressed', st.dims); };
+$('measure').onclick = () => { st.measure = !st.measure; half = null; $('measure').setAttribute('aria-pressed', st.measure); document.body.classList.toggle('measuring', st.measure); if (st.measure) note('Click the first point'); };
+$('clear').onclick = () => { marks.length = 0; half = null; $('clear').hidden = true; };
+const help = () => { document.exitPointerLock?.(); keys.clear(); if (!$('help').open) $('help').showModal(); };
+$('helpb').onclick = help; $('go').onclick = () => { $('help').close(); view.focus(); };
+$('help').addEventListener('close', () => { try { localStorage.setItem('perihelion-help', '1'); } catch { /* private window */ } });
+$('copy').onclick = async () => { const u = address(); history.replaceState(null, '', u); try { await navigator.clipboard.writeText(location.href); note('Link copied'); } catch { note('The link is in the address bar'); } };
+
+const rows = [];
+for (const d of DECKS) { const li = document.createElement('li'), h = document.createElement('h2'); h.textContent = `Deck ${d}${ship.decks[d] ? `, ${ship.decks[d]}` : ''}`; li.append(h); for (const r of ship.rooms) if (r.deck === d) { const b = document.createElement('button'); for (const t of [r.id, r.type, `${r.w.toFixed(1)} × ${r.d.toFixed(1)} m`]) { const s = document.createElement('span'); s.textContent = t; b.append(s); } b.firstChild.className = 'mono'; b.onclick = () => enter(r); li.append(b); rows.push([b, li, `${r.id} ${r.type} deck ${d} ${r.area} ${r.side}`.toLowerCase()]); } $('rows').append(li); }
+$('find').oninput = e => { const w = e.target.value.toLowerCase().split(/\s+/).filter(Boolean), some = new Set(); for (const [b, li, t] of rows) { b.hidden = !w.every(q => t.includes(q)); if (!b.hidden) some.add(li); } for (const li of $('rows').children) li.hidden = !some.has(li); };
+function toggleRooms(on = $('rooms').hidden) { if ($('rooms').hidden !== on) return; $('rooms').hidden = !on; $('list').setAttribute('aria-pressed', on); if (on) { document.exitPointerLock?.(); keys.clear(); $('find').focus(); } }
+$('list').onclick = () => toggleRooms(); $('shut').onclick = () => toggleRooms(false);
+
+// ---- readout
+let sheets = []; fetch('cad/sheets.json').then(r => r.json()).then(s => { sheets = s.sheets; }, () => {});
+let shown = null; const built = new Date(ship.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function readout() {
+  const p = cam.position, n1 = v => (Math.round(v * 10) / 10 + 0).toFixed(1); $('px').textContent = n1(p.x); $('py').textContent = n1(p.y); $('pz').textContent = n1(-p.z);
+  const deck = st.cut === 'deck' ? DECKS[st.at.deck] : here?.deck ?? (indoors ? DECKS.find(d => p.y > floorOf(d) - .3 && p.y < floorOf(d) + 3.7) : null), key = `${here?.id}|${deck}|${sheets.length}`; if (key === shown) return; shown = key;
+  if (here) { $('where').textContent = `${here.type} ${here.id}`; $('what').textContent = `Deck ${here.deck}, ${here.area.toLowerCase()}. ${here.w.toFixed(2)} × ${here.d.toFixed(2)} × ${here.h.toFixed(2)} m${here.win && here.type !== 'Bridge' ? `, ${here.win} window${here.win > 1 ? 's' : ''}` : ''}.`; }
+  else if (deck) { const n = ship.rooms.filter(r => r.deck === deck); $('where').textContent = `Deck ${deck}${ship.decks[deck] ? `, ${ship.decks[deck]}` : ''}`; $('what').textContent = `${n.length} room${n.length > 1 ? 's' : ''}. Floor at ${floorOf(deck)} m.`; }
+  else { $('where').textContent = 'ISV Perihelion'; $('what').textContent = `${ship.rooms.length} rooms. Model as of ${built} (${ship.commit}).`; }
+  const s = here && sheets.find(q => q.title === here.type) || deck && sheets.find(q => new RegExp(`^Deck ${deck}\\b`).test(q.title)); $('sheet').textContent = s ? `Drawing ${s.no}` : 'All drawings'; $('sheet').href = `drawings.html${s ? `#${s.no}` : ''}`;
+}
+function address() { const p = cam.position, n = v => +v.toFixed(2), q = [`at=${[p.x, p.y, p.z, yaw, pitch].map(n)}`]; if (st.hull !== 'solid') q.push(`hull=${st.hull}`); if (st.cut !== 'none') q.push(`cut=${st.cut},${st.cut === 'deck' ? DECKS[st.at.deck] : st.at[st.cut]}`); return `#${q.join('&')}`; }
+function arrive() {
+  const q = new URLSearchParams(location.hash.slice(1)), at = q.get('at')?.split(',').map(Number), [c, v] = (q.get('cut') ?? (q.has('deck') ? `deck,${q.get('deck')}` : '')).split(',');
+  if (['ghost', 'off'].includes(q.get('hull'))) { st.hull = q.get('hull'); press('hull', st.hull); }
+  if (['deck', 'long', 'cross'].includes(c) && Number.isFinite(+v)) { if (c === 'deck') { const i = DECKS.indexOf(+v); if (i >= 0) st.at.deck = i; } else st.at[c] = +v; setCut(c, !at); } else applyCut();
+  if (at?.length === 5 && at.every(Number.isFinite)) { cam.position.set(at[0], at[1], at[2]); [, , , yaw, pitch] = at; } else if (byId.has(q.get('room'))) enter(byId.get(q.get('room'))); else if (!c) home();
+  return location.hash.length > 1;
+}
+addEventListener('hashchange', arrive);
+
+// ---- every frame
+const linked = arrive(); let seen = false; try { seen = !!localStorage.getItem('perihelion-help'); } catch { /* private window */ } if (!linked && !seen) help();
+let then = performance.now(), tick = 0, slow = 0, frames = 0;
+function frame(now) {
+  const raw = (now - then) / 1e3, dt = Math.min(.05, raw); then = now; fly(dt); cam.updateMatrixWorld(true);
+  if (now > tick) { tick = now + 200; stream(); light(); readout(); measureCovers(); }
+  for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < 10 && standing.has(d.room), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); } }
+  if (!still) for (const n of turning) for (const m of n.userData.moving) m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531));
+  E.render(); overlay();
+  // drop picture quality step by step if this computer cannot keep up
+  if (!document.hidden && raw < 1) { slow += raw; if (++frames === 90) { if (slow / 90 > .034) { if (ratio > 1) { ratio = Math.max(1, ratio - .35); size(); } else if (bloom.enabled) bloom.enabled = false; else if (ratio > .7) { ratio = .7; size(); } } frames = slow = 0; } }
+}
+const q0 = new T.Quaternion(); R.setAnimationLoop(frame);
+window.perihelion = { cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching, get here() { return here; }, get marks() { return marks; } };   // for the console and check.mjs
+// something to look at quickly, then the full hull
+setHull('perihelion_lod2').then(() => setHull(touch ? 'perihelion_lod1' : 'perihelion_lod0')).catch(e => { console.error(e); status('The hull did not load. Reload the page to try again.'); });

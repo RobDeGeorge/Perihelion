@@ -329,6 +329,14 @@ The current plan has 451 rooms of 36 types and 1,441 room windows. Rooms of one 
 - **What is missing**: rooms, corridors, stairs and lifts fill about 2.4% of the floor area the hull could hold. The rest is marked "nothing designed yet", with a proposed use on sheet A-030. There is no structure, no services, and the duct shafts between the tower rooms are empty. The bridge and the reactor housing still have one stair each. There is no furniture for flight control or the hangar rooms. The bridge's window band is not cut in the STEP file. This is a concept set, not one to build from.
 - **Rebuild**: `pip install -r cad/requirements.txt`, then `python cad/drawings.py bevy_demo/assets/ships cad` and `python cad/solids.py bevy_demo/assets/ships cad`.
 
+## Website
+`web/` is the ship viewer and drawing browser at https://robdegeorge.com/Perihelion/. Every push to `main` that touches the models, the drawings or `web/` rebuilds it (`.github/workflows/website.yml`, published from the `gh-pages` branch).
+
+- **It reads** `deck_plan.json`, `rooms.json`, `interiors.json`, every `.glb` that is not a collider, `cad/*.pdf`, `cad/dxf` and `cad/step`. New rooms and new room types appear by themselves. A new model that is not listed in those files needs a line in `web/src/viewer.js`.
+- **It relies on** the node names described here (`Setting_*`, `Shutter_*`, `DoorPanel`, `Spin_*`, `Swing_*`, `RoomDoor_*`, `Socket_Light_*`) and on the title block layout of the sheets in `cad/drawings.py`.
+- **Size**: `web/models.mjs` shrinks the models about eightfold and leaves the originals alone.
+- **Build it here**: `cd web && npm ci && node build.mjs`, then serve `web/dist` (`python3 -m http.server -d dist`). `SKIP_MODELS=1 node build.mjs` redoes only the pages and data.
+
 ## Nodes
 Meshes: CommandHull, Bridge, Spine, CargoModules, Hangar, HangarDressing, Engineering, Nacelle_L, Nacelle_R, Details.
 Empties for attaching gameplay: `Socket_Thruster_*`, `Socket_Turret_*`, `Socket_Dock_L/R`, `Socket_Hangar_L/R`, `Socket_Hangar_Deck`, `Socket_Bridge_View`.
