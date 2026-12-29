@@ -63,6 +63,7 @@ fn find_parts(mut commands: Commands, names: Query<(Entity, &Name, &Transform), 
                 Some("Sun") => (2.2e7, 80.0, Color::srgb(1.0, 0.95, 0.85)), // the garden
                 Some("Hall") => (2.6e7, 75.0, warm), // the reactor hall, 64 m high
                 Some("Core") => (2.6e7, 70.0, Color::srgb(0.16, 0.45, 1.0)), // the reactor
+                Some("Hot") => (1.6e6, 26.0, Color::srgb(1.0, 0.45, 0.15)), // glowing steel in the fabrication hall
                 Some("Room") => (4.5e5, 20.0, warm),
                 _ => (1.6e5, 18.0, warm), // control room, kept dim so the bays read through the glass
             };

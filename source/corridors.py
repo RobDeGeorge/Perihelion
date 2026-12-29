@@ -90,8 +90,8 @@ def layout(rooms, trench=None, env=None, windows=None):
             for sx in (1, -1):
                 paths += [([(sx*g['way_x'], LOBBY), (sx*g['way_x'], g['y0']-.3)], W, False), ([(0, g['tunnel_y']), (sx*(g['mouth']-.3), g['tunnel_y'])], W, False)]
                 doors += [dict(p=(sx*g['way_x'], g['y0']-.3), kind='open', w=1.6, label='GARDEN'), dict(p=(sx*(g['mouth']-.3), g['tunnel_y']), kind='open', w=1.6, label='GARDEN')]
-            g = halls.HOLD                  # two short ways into the cargo wells
-            for sx in (1, -1): paths.append(([(0, g['way_y']), (sx*(g['mouth']-.3), g['way_y'])], W, False)); doors.append(dict(p=(sx*(g['mouth']-.3), g['way_y']), kind='open', w=1.6, label='CARGO HOLD'))
+            for g, n in ((halls.FAB, 'FABRICATION'), (halls.HOLD, 'CARGO HOLD')):      # two short ways each into the pits of the fabrication hall and the cargo wells
+                for sx in (1, -1): paths.append(([(0, g['way_y']), (sx*(g['mouth']-.3), g['way_y'])], W, False)); doors.append(dict(p=(sx*(g['mouth']-.3), g['way_y']), kind='open', w=1.6, label=n))
         d = deck('equator', z, paths, doors, skips); corners('E', 'Equator gallery', z, d, sbox(-200, 158.7, 200, 382.3)); riser_rooms(z, 'E', False)
     m = halls.VEH['x0']-.3          # lift lobby between the two halves of the vehicle hold
     deck('core_fore', -24, [([(-m, LOBBY), (m, LOBBY)], W, False)], core('Fore', -24)+[dict(p=(sx*m, LOBBY), kind='open', w=1.6, label='FIGHTER SPARES' if sx < 0 else 'GROUND VEHICLES') for sx in (1, -1)])

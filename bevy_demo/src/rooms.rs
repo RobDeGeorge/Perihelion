@@ -48,7 +48,7 @@ impl Plugin for RoomPlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(read())
             .init_resource::<InRoom>()
-            .add_systems(Update, (stream, arrange, wash_doors, spin, swing, find_panes, panes))
+            .add_systems(Update, (stream, arrange, wash_doors, spin, swing, slide, find_panes, panes))
             .add_systems(Update, corridor_doors.after(crate::interior::lift_doors).before(WalkSet))
             .add_systems(Update, room_lamps.after(corridor_doors));
     }
@@ -122,6 +122,10 @@ fn stream(mut commands: Commands, assets: Res<AssetServer>, rooms: Res<Rooms>, w
 fn arrange(mut commands: Commands, rooms: Res<Rooms>, loaded: Query<&LoadedRoom>, parents: Query<&ChildOf>, mut new: Query<(Entity, &Name, &mut Transform, Has<Mesh3d>), Added<Name>>) {
     for (entity, name, mut transform, primitive) in &mut new {
         if primitive { continue } // mesh primitives repeat the name of their node
+        // moving parts, in rooms and big halls alike
+        if let Some(rate) = spin_rate(name) { commands.entity(entity).insert(Spin(rate)); }
+        if let Some(slide) = slide_rate(name) { commands.entity(entity).insert((slide, Rest(*transform))); }
+        if let Some(swing) = swing_rate(name) { commands.entity(entity).insert((swing, Rest(*transform))); }
         let Some(l) = parents.iter_ancestors(entity).find_map(|a| loaded.get(a).ok()) else { continue };
         let room = &rooms.rooms[l.index];
         let variants = &rooms.templates[&room.kind].variants;
@@ -129,8 +133,6 @@ fn arrange(mut commands: Commands, rooms: Res<Rooms>, loaded: Query<&LoadedRoom>
             else if let Some(n) = name.strip_prefix("Shutter_") { !n.parse().is_ok_and(|n: usize| room.shut.contains(&n)) }
             else { false };
         if hide { commands.entity(entity).insert(Visibility::Hidden); }
-        if let Some(rate) = spin_rate(name) { commands.entity(entity).insert(Spin(rate)); }
-        if let Some(swing) = swing_rate(name) { commands.entity(entity).insert(swing); }
         if name.as_str() == "DoorPanel" { transform.translation.x = room.door }
         if name.as_str() == "WashDoor" { commands.entity(entity).insert(WashDoor { shut: transform.translation, slide: -0.8, open: 0.0 }); }
     }
@@ -155,6 +157,24 @@ fn spin(time: Res<Time>, mut parts: Query<(&mut Transform, &Spin)>) {
 #[derive(Component, Debug, PartialEq)]
 struct Swing { axis: Vec3, rate: f32, reach: f32 }
 
+/// Travels to and fro along its own axis, about the place it was modelled in.
+#[derive(Component, Debug, PartialEq)]
+struct Slide { axis: Vec3, rate: f32, reach: f32 }
+
+/// Where a moving part stood when it was loaded.
+#[derive(Component)]
+struct Rest(Transform);
+
+/// `Slide_Z_2_560_Gantry` travels 5.6 m each way along Z, at 0.2 radians per second. Written like a swing, with centimetres for the reach.
+fn slide_rate(name: &str) -> Option<Slide> {
+    let s = swing_rate(&format!("Swing_{}", name.strip_prefix("Slide_")?))?;
+    Some(Slide { axis: s.axis, rate: s.rate, reach: s.reach })
+}
+
+fn slide(time: Res<Time>, mut parts: Query<(&mut Transform, &Slide, &Rest)>) {
+    for (mut transform, s, rest) in &mut parts { transform.translation = rest.0.translation + s.axis * s.reach * (time.elapsed_secs() * s.rate).sin(); }
+}
+
 /// `Swing_X_17_6_Bag` sways 0.06 radians each way about X, at 1.7 radians per second.
 fn swing_rate(name: &str) -> Option<Swing> {
     let (axis, rest) = name.strip_prefix("Swing_")?.split_once('_')?;
@@ -163,8 +183,8 @@ fn swing_rate(name: &str) -> Option<Swing> {
     Some(Swing { axis, rate: parts.next()?.parse::<f32>().ok()? / 10.0, reach: parts.next()?.parse::<f32>().ok()? / 100.0 })
 }
 
-fn swing(time: Res<Time>, mut parts: Query<(&mut Transform, &Swing)>) {
-    for (mut transform, s) in &mut parts { transform.rotation = Quat::from_axis_angle(s.axis, s.reach * (time.elapsed_secs() * s.rate).sin()); }
+fn swing(time: Res<Time>, mut parts: Query<(&mut Transform, &Swing, &Rest)>) {
+    for (mut transform, s, rest) in &mut parts { transform.rotation = rest.0.rotation * Quat::from_axis_angle(s.axis, s.reach * (time.elapsed_secs() * s.rate).sin()); }
 }
 
 fn corridor_doors(time: Res<Time>, rooms: Res<Rooms>, walker: Option<Single<&Walker>>, loaded: Query<&LoadedRoom>, mut solids: ResMut<DynamicSolids>, mut inside: ResMut<InRoom>, mut doors: Query<(&mut Transform, &mut RoomDoor)>) {
@@ -236,6 +256,21 @@ fn room_lamps(rooms: Res<Rooms>, walker: Option<Single<&Walker>>, doors: Query<&
 mod tests {
     use super::*;
 
+    /// Parts of the big halls belong to no room, and still move from where they were modelled.
+    #[test]
+    fn hall_parts_move() {
+        let mut app = App::new();
+        app.add_plugins(MinimalPlugins).insert_resource(read()).add_systems(Update, (arrange, spin, swing, slide).chain())
+            .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(std::time::Duration::from_millis(100)));
+        let at = Transform::from_xyz(3.0, 2.0, 1.0).with_rotation(Quat::from_rotation_y(1.0));
+        let [slide, swing, spin] = ["Slide_Z_10_200_Gantry", "Swing_X_10_50_Arm", "Spin_Y_10_Wheel"].map(|n| app.world_mut().spawn((Name::new(n), at)).id());
+        for _ in 0..11 { app.update(); }
+        let now = |e| *app.world().get::<Transform>(e).unwrap();
+        assert!(now(slide).translation.z > 2.0 && now(slide).translation.x == 3.0);
+        assert!(now(swing).rotation.angle_between(at.rotation) < 0.51 && now(swing).rotation != at.rotation);
+        assert!(now(spin).rotation.angle_between(at.rotation) > 0.8);
+    }
+
     #[test]
     fn moving_parts_are_read_from_their_names() {
         assert_eq!(spin_rate("Spin_X_22_Fan"), Some(Vec3::X * 2.2));
@@ -245,6 +280,8 @@ mod tests {
         assert_eq!(swing_rate("Swing_X_17_6_Bag1"), Some(Swing { axis: Vec3::X, rate: 1.7, reach: 0.06 }));
         assert_eq!(swing_rate("Spin_X_22_Fan"), None);
         assert_eq!(swing_rate("Swing_X_17"), None);
+        assert_eq!(slide_rate("Slide_Z_2_560_Gantry"), Some(Slide { axis: Vec3::Z, rate: 0.2, reach: 5.6 }));
+        assert_eq!(slide_rate("Swing_Z_2_560_Gantry"), None);
         assert_eq!(spin_rate("Spin_Q_70_Pump1"), None);
     }
 

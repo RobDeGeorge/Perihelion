@@ -85,10 +85,10 @@ async function setHull(name) { const h = await fetchModel(name); if (hull) { S.r
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
 for (const s of ship.shells) { halls[s.name] = { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: [], shell: true }; for (const id of s.rooms) if (byId.has(id)) byId.get(id).shell = s.name; }
 halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
-const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
-/** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name> */
+const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Hot: [260, 26, [1, .4, .12]], Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
+/** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name>, Slide_ the same with the reach in cm. A part's own pieces repeat its name with a number after it */
 function movers(root) {
-  const list = []; root.traverse(o => { const m = /^(Spin|Swing)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !/^S(pin|wing)_/.test(o.parent?.name ?? '')) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone() }); }); return list;
+  const list = []; root.traverse(o => { const m = /^(Spin|Swing|Slide)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !(/^S(pin|wing|lide)_/.test(o.parent?.name ?? '') && o.name.startsWith(o.parent.name))) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone(), from: m[1] === 'Slide' && o.position.clone() }); }); return list;
 }
 async function loadHall(k) {
   const h = halls[k]; h.busy = true;
@@ -224,7 +224,7 @@ for (const b of document.querySelectorAll('[data-lift]')) { b.onpointerdown = e 
 // ---- light: indoors only the lamps of the room or corridor you are in
 let flood = false; 
 // a big hall comes before the corridors round it; the main corridor runs under the garden's ridge and the cargo hold's road
-const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7, interior_vehicle: 6.9 }; return inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; };
+const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7, interior_fab: 1.7, interior_vehicle: 6.9 }; return inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; };
 function light() {
   const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
   const lampsOf = r => { if (r.lamps) for (const l of r.lamps) spots.push([V3(...l), 9, 11, WARM]); if (!r.at) return; const t = ship.templates[r.type], q = new T.Quaternion().setFromAxisAngle(Y, r.yaw), o = V3(...r.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); };
@@ -371,7 +371,7 @@ function frame(now) {
   const raw = (now - then) / 1e3, dt = Math.min(.05, raw); then = now; fly(dt); cam.updateMatrixWorld(true);
   if (now > tick) { tick = now + 200; stream(); light(); readout(); measureCovers(); }
   for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < 10 && present(d.room), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); } }
-  if (!still) for (const n of turning) for (const m of n.userData.moving) m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531));
+  if (!still) for (const n of turning) for (const m of n.userData.moving) if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531));
   E.render(); overlay();
   // drop picture quality step by step if this computer cannot keep up
   if (!document.hidden && raw < 1) { slow += raw; if (++frames === 90) { if (slow / 90 > .034) { if (ratio > 1) { ratio = Math.max(1, ratio - .35); size(); } else if (bloom.enabled) bloom.enabled = false; else if (ratio > .7) { ratio = .7; size(); } } frames = slow = 0; } }
