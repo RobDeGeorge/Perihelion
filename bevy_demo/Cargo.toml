@@ -1,0 +1,12 @@
+[package]
+name = "starship_demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20"
+serde_json = "1"
+
+# Keeps Bevy fast in dev builds
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,181 @@
+"""Walkable corridors, lifts and stairs, one GLB per section, all sharing the ship's origin. Reads layout.json from build_ship.py.
+Writes corridors_<section>.glb, corridors_<section>_collider.glb and interiors.json.   usage: python build_corridors.py <texdir> <outdir> 0"""
+from interior_kit import *
+import corridors as K, json
+from mathutils.geometry import tessellate_polygon
+DECKS = json.load(open(f'{OUT}/layout.json')); PLAN = json.load(open(f'{OUT}/deck_plan.json'))
+H, DOOR_H = K.H, 2.15
+STRIPE = dict(tower=BLUE, equator=OCH, spine=RUST, reactor=(.55, .07, .05), hangar=YEL, core=(.25, .30, .33))
+PROFILE = [(.06, 0), (.06, .30), (0, .36), (0, 1.16), (0, 1.30), (0, 1.92), (.30, 2.40), (.30, H)]      # (inset from the wall line, height)
+for m in (HULL, FLOOR): SCALE[m] = 4.              # finer plating than the hangar
+R.seed(11); _text = text
+def text(*a): _text(*a, res=1)               # small signs need few triangles
+TWO = lambda q, z: V((q[0], q[1], z))
+class Section:
+    def __init__(s, name): s.name = name; s.vis = []; s.col = []; s.items = []; s.lights = []; s.pts = []
+SECT = {n: Section(n) for n in ('tower', 'equator', 'spine', 'reactor', 'hangar', 'core_fore', 'core_mid', 'core_bow', 'core_aft')}
+
+def leafmesh(name, w, c):
+    s = proto(name); box(s, (0, 0, DOOR_H/2), (w, .09, DOOR_H), HULL, c, .015)
+    for d in (.052, -.052):
+        box(s, (0, d, 1.25), (w*.92, .02, .10), PAINT, YEL); box(s, (0, d, .32), (w*.8, .02, .34), PAINT, DARK)
+        for x in (-w*.36, w*.36): box(s, (x, d, 1.7), (.05, .025, .55), PAINT, STEEL)
+    return s
+ROOM_LEAF, WIDE_LEAF, LIFT_LEAF = leafmesh('RoomLeaf', 1.1, GREY), leafmesh('WideLeaf', .8, GREY), leafmesh('LiftLeaf', .66, (.42, .33, .12))
+
+def wall_run(s, c, poly, z, doors, skips, stripe):
+    """dress every edge of the corridor outline with panels, ribs and light strips, leaving door openings"""
+    for ring in [poly.exterior]+list(poly.interiors):
+        P = [V(q) for q in list(ring.coords)[:-1]]; n = len(P)
+        nor = [V((-(b-a).y, (b-a).x)).normalized() for a, b in zip(P, P[1:]+P[:1])]; mit = [(nor[i-1]+nor[i])/(1+nor[i-1].dot(nor[i])) for i in range(n)]
+        for i in range(n):
+            A, B = P[i], P[(i+1) % n]; L = (B-A).length; t = (B-A)/L; N_ = nor[i]
+            if L < .02 or any((A+B-V(p)-V(q)).length < .1 for p, q in skips): continue
+            def pt(u, d, zz): q = A+mit[i]*d if u <= 0 else B+mit[(i+1) % n]*d if u >= L else A+t*u+N_*d; return TWO(q, z+zz)
+            here = sorted((((V(q['p'])-A).dot(t), q) for q in doors if abs((V(q['p'])-A).dot(N_)) < .08 and -.01 < (V(q['p'])-A).dot(t) < L+.01), key=lambda e: e[0])
+            cuts = [0.]+[u+k*(q['w']/2+.16) for u, q in here for k in (-1, 1)]+[L]
+            for a, b in zip(cuts[::2], cuts[1::2]):
+                if b-a < .01: continue
+                m = max(1, round((b-a)/2.4))
+                for k in range(m):
+                    u0, u1 = a+(b-a)*k/m, a+(b-a)*(k+1)/m; lit = k % 2 == 0 and u1-u0 > .8; tint = R.uniform(.9, 1.05)
+                    for j, ((d0, z0), (d1, z1)) in enumerate(zip(PROFILE, PROFILE[1:])):
+                        mat, cc = [(MECH, DARK), (PAINT, STEEL), (HULL, shade(WARM, .78*tint)), (PAINT, stripe), (HULL, shade(WARM, tint)), (HULL, shade(STEEL, .9)), (HULL, STEEL)][j]
+                        s.face([pt(u0, d0, z0), pt(u1, d0, z0), pt(u1, d1, z1), pt(u0, d1, z1)][::-1], mat, cc)
+                    if lit:                                    # light strip set into the upper chamfer
+                        g = lambda u, f: (lambda q: q+(TWO(N_*.848, 0)*1.+V((0, 0, -.53)))*.012)(pt(u, .30*f, 1.92+.48*f)); s.face([g(u0+.3, .3), g(u1-.3, .3), g(u1-.3, .7), g(u0+.3, .7)][::-1], BAY)
+                    if k: rib(s, pt, u0)
+                q = [pt(a, .06, 0), pt(b, .06, 0), pt(b, .06, 2.7), pt(a, .06, 2.7)]; c.face(q[::-1])
+            for u, q in here: doorway(s, c, A+t*u, t, N_, z, q)
+def rib(s, pt, u, w=.11, e=.07):
+    f = [(d+e*(1 if zz < 1.92 or d >= .3 else .9), zz) for d, zz in PROFILE]
+    for (d0, z0), (d1, z1), (b0, _), (b1, _) in zip(f, f[1:], PROFILE, PROFILE[1:]):
+        s.face([pt(u-w, d1, z1), pt(u+w, d1, z1), pt(u+w, d0, z0), pt(u-w, d0, z0)], HULL, GUN)
+        s.face([pt(u-w, b0, z0), pt(u-w, d0, z0), pt(u-w, d1, z1), pt(u-w, b1, z1)][::-1], HULL, GUN); s.face([pt(u+w, d0, z0), pt(u+w, b0, z0), pt(u+w, b1, z1), pt(u+w, d1, z1)][::-1], HULL, GUN)
+
+OPEN = {r['id'] for r in PLAN['rooms'] if r['status'] == 'modelled'}    # rooms you can walk into
+def doorway(s, c, p, t, n, z, q):
+    """hatch frame that runs from the corridor face through the wall behind it"""
+    w, dep, kind = q['w'], q.get('depth', .3), q['kind']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); shut = kind in ('room', 'sealed') and q.get('room') not in OPEN; col_ = YEL if kind in ('stair', 'lift') else OCH if kind == 'open' else GUN
+    mid, half = (.34-dep)/2, (.34+dep)/2
+    for k in (-1, 1): obox(s, o+T*k*(w/2+.08)+N_*mid, T, N_, up, .08, half, H, PAINT, col_)
+    obox(s, o+N_*mid+up*DOOR_H, T, N_, up, w/2, half, H-DOOR_H, PAINT, col_, 0, True)
+    s.face([o-T*w/2-N_*dep, o+T*w/2-N_*dep, o+T*w/2+N_*.07, o-T*w/2+N_*.07][::1], FLOOR, STEEL); c.face([o-T*(w/2+.16)-N_*dep, o+T*(w/2+.16)-N_*dep, o+T*(w/2+.16)+N_*.07, o-T*(w/2+.16)+N_*.07])
+    for k in (-1, 1):                            # outer sides of the frame
+        a, b = o+T*k*(w/2+.16)+N_*.05, o+T*k*(w/2+.16)+N_*.34; g = [a, b, b+up*2.7, a+up*2.7]; c.face(g if k > 0 else g[::-1])
+    for k in (-1, 1):
+        a, b = o+T*k*w/2-N_*dep, o+T*k*w/2+N_*.34; f_ = [a, b, b+up*2.7, a+up*2.7]; c.face(f_ if k < 0 else f_[::-1]); c.face([o+T*k*w/2+N_*.34, o+T*k*(w/2+.16)+N_*.34, o+T*k*(w/2+.16)+N_*.34+up*2.7, o+T*k*w/2+N_*.34+up*2.7][::(1 if k < 0 else -1)])
+    f = o+N_*.352; right = -T                    # reading direction for someone facing the wall
+    name = q['label']; big = kind in ('stair', 'lift', 'open')
+    if q.get('room') and q['room'] != '01BF01': text(s, q['room'], .15, f+up*2.47, right, up, PAINT, WHT); text(s, name, min(.13, 1.15/max(1, len(name))*1.45), f+up*2.28, right, up, PAINT, WHT)
+    else: text(s, name, min(.2, (w+.1)/len(name)*1.45), f+up*2.375, right, up, PAINT, BLK if big else WHT)
+    b = o+T*(w/2+.08)+N_*.34+up*1.35; obox(s, b, up, T, N_, .11, .045, .02, RED if shut else GREEN, OFF)
+    if shut or kind == 'room':                  # doors to unbuilt rooms are solid; the others slide aside (rooms.rs)
+        if shut: c.face([o-T*(w/2+.16), o+T*(w/2+.16), o+T*(w/2+.16)+up*2.7, o-T*(w/2+.16)+up*2.7][::-1])
+        rot = M(((T.x, N_.x, 0, 0), (T.y, N_.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))); ex = dict(room=q.get('room', ''), slide=0. if shut else w-.02, type=q['label'].capitalize(), width=w); tag = q.get('room') or q['label'].title().replace(' ', '')
+        if w > 1.2: [cur.items.append((f'RoomDoor_{tag}_{i+1}', WIDE_LEAF, M.Translation(o+T*k*w/4-N_*.12) @ rot, dict(ex, slide=k*(w/2-.02) if ex['slide'] else 0.))) for i, k in enumerate((1, -1))]
+        else: cur.items.append((f'RoomDoor_{tag}', ROOM_LEAF, M.Translation(o-N_*.12) @ rot, ex))
+
+def junction(q, n, w, poly):
+    """true where a side corridor opens, so a frame would stand in the way"""
+    return any(poly.boundary.distance(K.Point(*(q+n*k*w/2+V((-n.y, n.x))*e))) > .05 for k in (-1, 1) for e in (-.4, 0, .4))
+def flat(s, poly, z, up, mat, c):
+    poly = poly.segmentize(15)                   # no needle-shaped triangles on the long decks
+    rings = [[TWO(q, z) for q in list(r.coords)[:-1]] for r in [poly.exterior]+list(poly.interiors)]; pts = [q for r in rings for q in r]
+    for a, b, d in tessellate_polygon(rings):
+        f = [pts[a], pts[b], pts[d]]; nz = (f[1]-f[0]).cross(f[2]-f[0]).z
+        if abs(nz) > .005*max((q-w).length for q in f for w in f): s.face(f if (nz > 0) == up else f[::-1], mat, c)
+
+for d in DECKS:
+    cur = SECT[d['section']]; z = d['floor']; poly = K.shape(d); k = f"{K.math.floor((92-z)/4):02d}{len(cur.vis)}"; s = proto(f'Deck{k}'); c = proto(f'DeckCollision{k}'); stripe = STRIPE[d['section']]
+    flat(s, poly, z, True, FLOOR, WARM); flat(c, poly, z, True, HULL, OFF); flat(s, poly, z+H, False, HULL, shade(STEEL, .55)); wall_run(s, c, poly, z, d['doors'], d['skips'], stripe)
+    cur.pts += [TWO(q, z+h) for q in poly.exterior.coords for h in (0, H)]
+    for p, w, loop in d['paths']:
+        p = [V(q) for q in (p+p[:1] if loop else p)]
+        for a, b in zip(p, p[1:]):
+            L = (b-a).length; t = (b-a)/L; n = V((-t.y, t.x)); T, N_, up = TWO(t, 0), TWO(n, 0), V((0, 0, 1)); m = max(1, round(L/6.5))
+            for i in range(m): cur.lights.append(TWO(a+t*L*(i+.5)/m, z+2.1))
+            box_ = TWO((a+b)/2, z+H-.14); obox(s, box_, T, N_, up, L/2, .24, .14, HULL, GUN, 0, True)           # cable duct
+            for off, r, cc in ((.36, .055, RUST), (.49, .04, OCH), (-.36, .055, STEEL)): cyl(s, TWO(a+n*off, z+H-r-.02), TWO(b+n*off, z+H-r-.02), r, None, 6, PAINT, cc, False)
+            u = 11.                                # pressure frames every 22 m
+            while u < L-4:
+                q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']]+[(x-q).length for x in p]+[9.])
+                if near > w/2+1.2 and not junction(q, n, w, poly):
+                    o = TWO(q, z)
+                    for k_ in (-1, 1): obox(s, o+N_*k_*(w/2-.17), T, N_, up, .16, .19, H, HULL, OCH, .0); obox(s, o+N_*k_*(w/2-.385), T, N_, up, .10, .03, H, PAINT, BLK)
+                    side_ = 1 if len(s.f) % 2 else -1; display(s, ('life', 'log', 'reactor', 'comms', 'radar', 'planet')[round(q.x*7+q.y*3) % 6], o+N_*side_*(w/2-.415)+up*1.58, T*side_, up, .22, .22, 4, .014); keys(s, o+N_*side_*(w/2-.415)+up*1.27, T*side_, up, .15, .12, 3, 3, .3)      # wall terminal
+                    obox(s, o+up*(H-.24), T, N_, up, .16, w/2, .24, HULL, OCH, 0, True)
+                    for k_ in (-1, 1): e = [o+N_*k_*(w/2-.41)-T*.2, o+N_*k_*(w/2-.41)+T*.2]; g = [e[0], e[1], e[1]+up*2.7, e[0]+up*2.7]; c.face(g if k_ > 0 else g[::-1])
+                    s.face([o-T*.16-N_*(w/2-.4)+up*.012, o+T*.16-N_*(w/2-.4)+up*.012, o+T*.16+N_*(w/2-.4)+up*.012, o-T*.16+N_*(w/2-.4)+up*.012], PAINT, YEL)
+                u += 22
+    # deck sign opposite the lifts
+    for nm, core in K.CORES.items():
+        if nm == 'Hangar' or not any(q.get('lift', '').startswith(nm) for q in d['doors']): continue
+        y = core['y']+K.W
+        if poly.boundary.distance(K.Point(-4.35, y)) < .02 and poly.boundary.distance(K.Point(-3.4, y)) < .02: o = V((-4.35, y-.10, z+1.62)); box(s, (-4.35, y-.045, z+1.62), (2.1, .09, .62), PAINT, GREY); text(s, f'DECK {round((92-z)/4)}', .42, o, (1, 0, 0), (0, 0, 1), PAINT, DARK); z in K.NAMES and text(s, K.NAMES[z].upper(), .13, o-V((0, 0, .85)), (1, 0, 0), (0, 0, 1), PAINT, BLK)
+    cur.vis.append(s); cur.col.append(c)
+
+# ================================================================== STAIRS AND LIFTS
+car = proto('LiftCar'); q = 1.0
+box(car, (0, -1.08, -.09), (2.06, 2.06, .18), FLOOR, WARM); box(car, (0, -1.08, 2.45), (2.06, 2.06, .1), HULL, STEEL); box(car, (0, -2.08, 1.2), (2.06, .08, 2.4), HULL, WARM)
+for x in (-1, 1):
+    box(car, (x*1.0, -1.08, 1.2), (.08, 2.06, 2.4), HULL, WARM); cyl(car, (x*.9, -1.9, 1.0), (x*.9, -.3, 1.0), .025, None, 6, PAINT, STEEL); box(car, (x*.955, -1.08, .15), (.02, 1.9, .3), PAINT, DARK); box(car, (x*.75, -.09, 1.2), (.42, .06, 2.4), HULL, STEEL)
+box(car, (0, -1.08, 2.385), (1.3, 1.3, .03), BAY); display(car, 'decks', (.955, -.62, 1.55), (0, -1, 0), (0, 0, 1), .42, .42); keys(car, (.955, -.62, 1.17), (0, -1, 0), (0, 0, 1), .30, .22, 5, 3, .6); display(car, 'ship', (-.955, -1.1, 1.6), (0, 1, 0), (0, 0, 1), .92, .46); box(car, (0, -.09, 2.27), (1.1, .06, .26), HULL, STEEL)
+for x in (-.35, .35): box(car, (x, -2.035, 1.25), (.5, .02, 1.7), PAINT, shade(BLUE, 1.3))
+for name, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
+    kind, cn = name.split('_')[:2]; stops = K.CORES[cn]['stops']; cur = SECT['hangar' if cn == 'Hangar' else 'core_'+cn.lower()]; s, c = proto(name), proto(name+'_Collision'); top = z1+2.75; xc = (x0+x1)/2
+    cur.pts += [V((x0, y0, z0)), V((x1, y1, top))]; w = 1.1 if kind == 'Stairs' else 1.3; lv = list(range(z0, z1+1, 4))
+    def face(pts, mat=HULL, cc=OFF, solid=True):
+        s.face(pts, mat, cc)
+        if solid: c.face(pts)
+    m_, tint = (HULL, shade(WARM, .85)) if kind == 'Stairs' else (MECH, STEEL); bot = z0-.6 if kind == 'Lift' else z0
+    for z in lv:
+        a, b = (bot if z == z0 else z), (top if z == z1 else z+4)
+        face([(x0, y0, a), (x0, y1, a), (x0, y1, b), (x0, y0, b)], m_, tint); face([(x1, y0, a), (x1, y1, a), (x1, y1, b), (x1, y0, b)][::-1], m_, tint); face([(x1, y0, a), (x0, y0, a), (x0, y0, b), (x1, y0, b)], m_, tint)
+        gaps = [(x0, xc-w/2, a, b), (xc+w/2, x1, a, b), (xc-w/2, xc+w/2, z+DOOR_H, b)]+([(xc-w/2, xc+w/2, a, z)] if a < z else []) if z in stops else [(x0, x1, a, b)]
+        for p, q, e, f in gaps: face([(p, y1, e), (q, y1, e), (q, y1, f), (p, y1, f)], m_, tint)
+        if kind == 'Lift':
+            for x in (x0+.12, x1-.12): box(s, (x, y0+.7, (a+b)/2), (.1, .1, b-a), PAINT, STEEL)
+            box(s, (xc, y0+.04, z+3.4), (.5, .05, .08), RED)
+    face([(x0, y0, bot), (x1, y0, bot), (x1, y1, bot), (x0, y1, bot)], FLOOR, WARM); s.face([(x0, y1, top), (x1, y1, top), (x1, y0, top), (x0, y0, top)], HULL, STEEL)
+    if kind == 'Lift':
+        cur.items.append((name, car, M.Translation((xc, y1, max(z for z in stops if z <= 0))), dict(stops=sorted(stops))))
+        for z in stops:
+            for k in (-1, 1): cur.items.append((f'LiftDoor_{cn}_{name[-1]}_{round((92-z)/4)}_{"R" if k > 0 else "L"}', LIFT_LEAF, M.Translation((xc+k*.325, y1+.15, z)), dict(lift=name, slide=.63*k)))
+        continue
+    ld = 1.05; dv = .05                         # landing depth, half thickness of the wall between flights
+    for z in lv:
+        up_ = z < z1; ya, yb = y1-ld, y0+ld
+        if z > z0: box(s, (xc, (ya+y1)/2, z-.08), (x1-x0, ld, .16), FLOOR, STEEL)
+        c.face([(x0, ya, z), (x1, ya, z), (x1, y1, z), (x0, y1, z)])
+        text(s, str(round((92-z)/4)), .5, (x1-.012, y1-.52, z+1.7), (0, -1, 0), (0, 0, 1), PAINT, DARK); box(s, (xc, y1-.05, z+2.45), (1.2, .08, .1), BAY); cur.lights.append(V((xc, y1-.6, z+2.2)))
+        if not up_: continue
+        box(s, (xc, (y0+yb)/2, z+2-.08), (x1-x0, ld, .16), FLOOR, STEEL); c.face([(x0, y0, z+2), (x1, y0, z+2), (x1, yb, z+2), (x0, yb, z+2)]); box(s, (xc, y0+.05, z+4.3), (1.2, .08, .1), BAY)
+        for (xa, xb), (p, q), za in (((xc+dv, x1), (ya, yb), z), ((x0, xc-dv), (yb, ya), z+2)):
+            n = 10
+            for i in range(n): y = p+(q-p)*(i+.5)/n; box(s, ((xa+xb)/2, y, za+.2*(i+1)-.03), (xb-xa, abs(q-p)/n+.03, .06), FLOOR, STEEL); f_ = p+(q-p)*i/n; g = [(xa, f_, za+.2*i-.06), (xb, f_, za+.2*i-.06), (xb, f_, za+.2*(i+1)), (xa, f_, za+.2*(i+1))]; s.face(g if q > p else g[::-1], PAINT, YEL if i in (0,) else DARK); s.face(g[::-1] if q > p else g, PAINT, DARK)
+            r = [(xa, p, za), (xb, p, za), (xb, q, za+2), (xa, q, za+2)]; c.face(r if q > p else r[::-1])
+            for x in (xa+.07, xb-.07): cyl(s, (x, p, za+.95), (x, q, za+2.95), .025, None, 6, PAINT, YEL)
+        g = [(xc-dv, yb, z), (xc-dv, ya, z), (xc-dv, ya, z+4), (xc-dv, yb, z+4)]; face(g[::-1], HULL, GREY); g = [(xc+dv, yb, z), (xc+dv, ya, z), (xc+dv, ya, z+4), (xc+dv, yb, z+4)]; face(g, HULL, GREY)
+        for y, f in ((ya, 1), (yb, -1)): g = [(xc-dv, y, z), (xc+dv, y, z), (xc+dv, y, z+4), (xc-dv, y, z+4)]; face(g[::-1] if f > 0 else g, PAINT, YEL)
+    box(s, (xc, (y1-ld+y0+ld)/2, z1+.45), (.1, y1-y0-2*ld, .9), HULL, GREY)
+    # guard on the top landing, over the drop beside the last flight
+    ya = y1-ld
+    for h in (1.05, .6): cyl(s, (xc, ya, z1+h), (x1, ya, z1+h), .03, None, 6, PAINT, YEL)
+    g = [(xc, ya, z1), (x1, ya, z1), (x1, ya, z1+2), (xc, ya, z1+2)]; c.face(g); c.face(g[::-1])
+    cur.vis.append(s); cur.col.append(c)
+
+# ================================================================== EXPORT
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+B = lambda v: [round(v.x, 2), round(v.z, 2), round(-v.y, 2)]; info = []; total = 0
+for n, sec in SECT.items():
+    cache = {}; root = add('Corridors_'+n, None); obs = [root]+[add(s.name, mesh(s), root) for s in sec.vis]
+    for nm, s, m, ex in sec.items:
+        if s.name not in cache: cache[s.name] = mesh(s)
+        obs.append(add(nm, cache[s.name], root, m, ex))
+    export(f'{OUT}/corridors_{n}.glb', obs, export_tangents=True); T = sum(len(o.data.polygons) for o in obs if o.data); total += T
+    croot = add('CorridorCollision_'+n, None); cs = [croot]+[add(s.name, mesh(s, True), croot) for s in sec.col]; export(f'{OUT}/corridors_{n}_collider.glb', cs, export_materials='NONE')
+    lo, hi = V(map(min, *sec.pts)), V(map(max, *sec.pts)); a, b = B(lo), B(hi); info.append(dict(name=n, file=f'corridors_{n}.glb', collider=f'corridors_{n}_collider.glb', min=[a[0], a[1], b[2]], max=[b[0], b[1], a[2]], lights=[B(q) for q in sec.lights]))
+    print(n, 'tris', T, 'nodes', len(obs), 'lights', len(sec.lights), 'collider', sum(len(o.data.polygons) for o in cs if o.data))
+    for o in obs+cs: bpy.data.objects.remove(o)
+json.dump(dict(sections=info, decks={round((92-z)/4): n for z, n in K.NAMES.items()}), open(f'{OUT}/interiors.json', 'w')); print('total tris', total)

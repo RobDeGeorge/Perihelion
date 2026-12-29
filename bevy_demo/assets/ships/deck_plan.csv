@@ -1,0 +1,452 @@
+id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
+01BF01,Bridge,Bridge,1,88,forward,40.2,36.2,1,modelled
+03RF01,Office,Reactor housing,3,80,forward,14.1,6.0,5,modelled
+03RP01,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
+03RP02,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
+03RP03,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
+03RP04,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
+03RP05,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
+03RP06,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
+03RS01,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
+03RS02,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
+03RS03,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
+03RS04,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
+03RS05,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
+03RS06,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
+03TA01,Office,Command tower,3,80,aft,14.1,6.0,5,modelled
+03TC01,Power room,Command tower,3,80,core,9.3,9.0,0,modelled
+03TC02,Power room,Command tower,3,80,core,9.3,9.0,0,modelled
+03TP01,Operations room,Command tower,3,80,port,23.7,6.0,11,modelled
+03TP02,Stores,Command tower,3,80,port,9.3,6.0,1,modelled
+03TS01,Operations room,Command tower,3,80,starboard,23.7,6.0,11,modelled
+03TS02,Stores,Command tower,3,80,starboard,9.3,6.0,1,modelled
+04RF01,Crew cabin,Reactor housing,4,76,forward,9.3,6.0,4,modelled
+04RF02,Crew cabin,Reactor housing,4,76,forward,9.3,6.0,4,modelled
+04RP01,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP02,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP03,Office,Reactor housing,4,76,port,14.1,6.0,5,modelled
+04RP04,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP05,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP06,Office,Reactor housing,4,76,port,14.1,6.0,5,modelled
+04RP07,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP08,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP09,Office,Reactor housing,4,76,port,14.1,6.0,5,modelled
+04RP10,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP11,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP12,Office,Reactor housing,4,76,port,14.1,6.0,5,modelled
+04RP13,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP14,Crew cabin,Reactor housing,4,76,port,9.3,6.0,4,modelled
+04RP15,Stores,Reactor housing,4,76,port,9.3,6.0,1,modelled
+04RS01,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS02,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS03,Office,Reactor housing,4,76,starboard,14.1,6.0,5,modelled
+04RS04,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS05,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS06,Office,Reactor housing,4,76,starboard,14.1,6.0,5,modelled
+04RS07,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS08,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS09,Office,Reactor housing,4,76,starboard,14.1,6.0,5,modelled
+04RS10,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS11,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS12,Office,Reactor housing,4,76,starboard,14.1,6.0,5,modelled
+04RS13,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS14,Crew cabin,Reactor housing,4,76,starboard,9.3,6.0,4,modelled
+04RS15,Stores,Reactor housing,4,76,starboard,9.3,6.0,1,modelled
+04TA01,Office,Command tower,4,76,aft,14.1,6.0,5,modelled
+04TA02,Stores,Command tower,4,76,aft,9.3,6.0,1,modelled
+04TC01,Power room,Command tower,4,76,core,9.3,9.0,0,modelled
+04TC02,Laundry,Command tower,4,76,core,9.3,6.0,0,modelled
+04TC03,Air plant,Command tower,4,76,core,14.1,9.0,0,modelled
+04TC04,Laundry,Command tower,4,76,core,9.3,6.0,0,modelled
+04TP01,Observation room,Command tower,4,76,port,28.5,6.0,17,modelled
+04TP02,Stores,Command tower,4,76,port,9.3,6.0,1,modelled
+04TS01,Observation room,Command tower,4,76,starboard,28.5,6.0,17,modelled
+04TS02,Stores,Command tower,4,76,starboard,9.3,6.0,1,modelled
+05RF01,Office,Reactor housing,5,72,forward,14.1,6.0,5,modelled
+05RF02,Stores,Reactor housing,5,72,forward,9.3,6.0,1,modelled
+05RP01,Reactor control,Reactor housing,5,72,port,28.5,6.0,14,modelled
+05RP02,Computer room,Reactor housing,5,72,port,18.9,6.0,2,modelled
+05RP03,Machinery room,Reactor housing,5,72,port,23.7,6.0,3,modelled
+05RP04,Reactor control,Reactor housing,5,72,port,28.5,6.0,14,modelled
+05RP05,Computer room,Reactor housing,5,72,port,18.9,6.0,2,modelled
+05RP06,Machinery room,Reactor housing,5,72,port,23.7,6.0,3,modelled
+05RP07,Office,Reactor housing,5,72,port,14.1,6.0,5,modelled
+05RP08,Stores,Reactor housing,5,72,port,9.3,6.0,1,modelled
+05RS01,Reactor control,Reactor housing,5,72,starboard,28.5,6.0,14,modelled
+05RS02,Computer room,Reactor housing,5,72,starboard,18.9,6.0,2,modelled
+05RS03,Machinery room,Reactor housing,5,72,starboard,23.7,6.0,3,modelled
+05RS04,Reactor control,Reactor housing,5,72,starboard,28.5,6.0,14,modelled
+05RS05,Computer room,Reactor housing,5,72,starboard,18.9,6.0,2,modelled
+05RS06,Machinery room,Reactor housing,5,72,starboard,23.7,6.0,3,modelled
+05RS07,Office,Reactor housing,5,72,starboard,14.1,6.0,5,modelled
+05RS08,Stores,Reactor housing,5,72,starboard,9.3,6.0,1,modelled
+05TA01,Senior cabin,Command tower,5,72,aft,18.9,6.0,9,modelled
+05TC01,Power room,Command tower,5,72,core,9.3,9.0,0,modelled
+05TC02,Vault,Command tower,5,72,core,9.3,6.0,0,modelled
+05TC03,Air plant,Command tower,5,72,core,14.1,9.0,0,modelled
+05TC04,Air plant,Command tower,5,72,core,14.1,9.0,0,modelled
+05TP01,Senior cabin,Command tower,5,72,port,18.9,6.0,9,modelled
+05TP02,Officer cabin,Command tower,5,72,port,14.1,6.0,6,modelled
+05TP03,Office,Command tower,5,72,port,14.1,6.0,5,modelled
+05TS01,Senior cabin,Command tower,5,72,starboard,18.9,6.0,9,modelled
+05TS02,Officer cabin,Command tower,5,72,starboard,14.1,6.0,6,modelled
+05TS03,Office,Command tower,5,72,starboard,14.1,6.0,5,modelled
+06RF01,Machinery room,Reactor housing,6,68,forward,23.7,6.0,3,modelled
+06RP01,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
+06RP02,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
+06RP03,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
+06RP04,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
+06RP05,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
+06RP06,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
+06RP07,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
+06RP08,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
+06RP09,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
+06RS01,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
+06RS02,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
+06RS03,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
+06RS04,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
+06RS05,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
+06RS06,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
+06RS07,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
+06RS08,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
+06RS09,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
+06TA01,Office,Command tower,6,68,aft,14.1,6.0,5,modelled
+06TA02,Briefing room,Command tower,6,68,aft,18.9,6.0,8,modelled
+06TC01,Storm shelter,Command tower,6,68,core,14.1,12.0,0,modelled
+06TC02,Storm shelter,Command tower,6,68,core,14.1,12.0,0,modelled
+06TC03,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
+06TC04,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
+06TC05,Tank room,Command tower,6,68,core,14.1,12.0,0,modelled
+06TC06,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
+06TC07,Vault,Command tower,6,68,core,9.3,6.0,0,modelled
+06TC08,Power room,Command tower,6,68,core,9.3,9.0,0,modelled
+06TC09,Vault,Command tower,6,68,core,9.3,6.0,0,modelled
+06TF01,Stores,Command tower,6,68,forward,9.3,6.0,1,modelled
+06TP01,Office,Command tower,6,68,port,14.1,6.0,5,modelled
+06TP02,Briefing room,Command tower,6,68,port,18.9,6.0,8,modelled
+06TP03,Computer room,Command tower,6,68,port,18.9,6.0,2,modelled
+06TP04,Office,Command tower,6,68,port,14.1,6.0,5,modelled
+06TS01,Office,Command tower,6,68,starboard,14.1,6.0,5,modelled
+06TS02,Briefing room,Command tower,6,68,starboard,18.9,6.0,8,modelled
+06TS03,Computer room,Command tower,6,68,starboard,18.9,6.0,2,modelled
+06TS04,Office,Command tower,6,68,starboard,14.1,6.0,5,modelled
+07TA01,Officer cabin,Command tower,7,64,aft,14.1,6.0,6,modelled
+07TA02,Officer cabin,Command tower,7,64,aft,14.1,6.0,6,modelled
+07TA03,Office,Command tower,7,64,aft,14.1,6.0,5,modelled
+07TC01,Storm shelter,Command tower,7,64,core,14.1,12.0,0,modelled
+07TC02,Storm shelter,Command tower,7,64,core,14.1,12.0,0,modelled
+07TC03,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC04,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC05,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC06,Tank room,Command tower,7,64,core,14.1,12.0,0,modelled
+07TC07,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC08,Laundry,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC09,Air plant,Command tower,7,64,core,14.1,9.0,0,modelled
+07TC10,Vault,Command tower,7,64,core,9.3,6.0,0,modelled
+07TC11,Vault,Command tower,7,64,core,9.3,6.0,0,modelled
+07TF01,Stores,Command tower,7,64,forward,9.3,6.0,1,modelled
+07TP01,Officer cabin,Command tower,7,64,port,14.1,6.0,6,modelled
+07TP02,Officer cabin,Command tower,7,64,port,14.1,6.0,6,modelled
+07TP03,Gym,Command tower,7,64,port,23.7,6.0,10,modelled
+07TP04,Officer cabin,Command tower,7,64,port,14.1,6.0,6,modelled
+07TS01,Officer cabin,Command tower,7,64,starboard,14.1,6.0,6,modelled
+07TS02,Officer cabin,Command tower,7,64,starboard,14.1,6.0,6,modelled
+07TS03,Gym,Command tower,7,64,starboard,23.7,6.0,10,modelled
+07TS04,Officer cabin,Command tower,7,64,starboard,14.1,6.0,6,modelled
+08TA01,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
+08TA02,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
+08TA03,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
+08TA04,Crew cabin,Command tower,8,60,aft,9.3,6.0,4,modelled
+08TC01,Storm shelter,Command tower,8,60,core,14.1,12.0,0,modelled
+08TC02,Storm shelter,Command tower,8,60,core,14.1,12.0,0,modelled
+08TC03,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC04,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC05,Vault,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC06,Vault,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC07,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC08,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC09,Tank room,Command tower,8,60,core,14.1,12.0,0,modelled
+08TC10,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC11,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC12,Laundry,Command tower,8,60,core,9.3,6.0,0,modelled
+08TC13,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TC14,Air plant,Command tower,8,60,core,14.1,9.0,0,modelled
+08TF01,Crew cabin,Command tower,8,60,forward,9.3,6.0,4,modelled
+08TP01,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
+08TP02,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
+08TP03,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
+08TP04,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
+08TP05,Lounge,Command tower,8,60,port,23.7,6.0,13,modelled
+08TP06,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
+08TP07,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
+08TS01,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+08TS02,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+08TS03,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+08TS04,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+08TS05,Lounge,Command tower,8,60,starboard,23.7,6.0,13,modelled
+08TS06,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+08TS07,Crew cabin,Command tower,8,60,starboard,9.3,6.0,4,modelled
+09TA01,Hydroponics,Command tower,9,56,aft,28.5,6.0,16,modelled
+09TA02,Office,Command tower,9,56,aft,14.1,6.0,5,modelled
+09TC01,Storm shelter,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC02,Storm shelter,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC03,Tank room,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC04,Tank room,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC05,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC06,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC07,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC08,Power room,Command tower,9,56,core,9.3,9.0,0,modelled
+09TC09,Deep store,Command tower,9,56,core,14.1,12.0,0,modelled
+09TC10,Air plant,Command tower,9,56,core,14.1,9.0,0,modelled
+09TC11,Vault,Command tower,9,56,core,9.3,6.0,0,modelled
+09TF01,Office,Command tower,9,56,forward,14.1,6.0,5,modelled
+09TP01,Hydroponics,Command tower,9,56,port,28.5,6.0,16,modelled
+09TP02,Laboratory,Command tower,9,56,port,18.9,6.0,7,modelled
+09TP03,Office,Command tower,9,56,port,14.1,6.0,5,modelled
+09TP04,Office,Command tower,9,56,port,14.1,6.0,5,modelled
+09TP05,Stores,Command tower,9,56,port,9.3,6.0,1,modelled
+09TS01,Hydroponics,Command tower,9,56,starboard,28.5,6.0,16,modelled
+09TS02,Laboratory,Command tower,9,56,starboard,18.9,6.0,7,modelled
+09TS03,Office,Command tower,9,56,starboard,14.1,6.0,5,modelled
+09TS04,Office,Command tower,9,56,starboard,14.1,6.0,5,modelled
+09TS05,Stores,Command tower,9,56,starboard,9.3,6.0,1,modelled
+10TA01,Medbay,Command tower,10,52,aft,23.7,6.0,8,modelled
+10TA02,Laboratory,Command tower,10,52,aft,18.9,6.0,7,modelled
+10TA03,Crew cabin,Command tower,10,52,aft,9.3,6.0,4,modelled
+10TA04,Crew cabin,Command tower,10,52,aft,9.3,6.0,4,modelled
+10TC01,Storm shelter,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC02,Storm shelter,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC03,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC04,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC05,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC06,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC07,Laundry,Command tower,10,52,core,9.3,6.0,0,modelled
+10TC08,Laundry,Command tower,10,52,core,9.3,6.0,0,modelled
+10TC09,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC10,Power room,Command tower,10,52,core,9.3,9.0,0,modelled
+10TC11,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC12,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC13,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC14,Vault,Command tower,10,52,core,9.3,6.0,0,modelled
+10TC15,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC16,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC17,Air plant,Command tower,10,52,core,14.1,9.0,0,modelled
+10TC18,Air plant,Command tower,10,52,core,14.1,9.0,0,modelled
+10TF01,Office,Command tower,10,52,forward,14.1,6.0,5,modelled
+10TP01,Medbay,Command tower,10,52,port,23.7,6.0,8,modelled
+10TP02,Laboratory,Command tower,10,52,port,18.9,6.0,7,modelled
+10TP03,Crew cabin,Command tower,10,52,port,9.3,6.0,4,modelled
+10TP04,Crew cabin,Command tower,10,52,port,9.3,6.0,4,modelled
+10TP05,Stores,Command tower,10,52,port,9.3,6.0,1,modelled
+10TP06,Medbay,Command tower,10,52,port,23.7,6.0,8,modelled
+10TP07,Stores,Command tower,10,52,port,9.3,6.0,1,modelled
+10TS01,Medbay,Command tower,10,52,starboard,23.7,6.0,8,modelled
+10TS02,Laboratory,Command tower,10,52,starboard,18.9,6.0,7,modelled
+10TS03,Crew cabin,Command tower,10,52,starboard,9.3,6.0,4,modelled
+10TS04,Crew cabin,Command tower,10,52,starboard,9.3,6.0,4,modelled
+10TS05,Stores,Command tower,10,52,starboard,9.3,6.0,1,modelled
+10TS06,Medbay,Command tower,10,52,starboard,23.7,6.0,8,modelled
+10TS07,Stores,Command tower,10,52,starboard,9.3,6.0,1,modelled
+11TA01,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
+11TA02,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
+11TA03,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
+11TA04,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
+11TA05,Stores,Command tower,11,48,aft,9.3,6.0,1,modelled
+11TA06,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
+11TC01,Storm shelter,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC02,Storm shelter,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC03,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC04,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC05,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC06,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC07,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC08,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC09,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC10,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC11,Laundry,Command tower,11,48,core,9.3,6.0,0,modelled
+11TC12,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC13,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC14,Laundry,Command tower,11,48,core,9.3,6.0,0,modelled
+11TC15,Vault,Command tower,11,48,core,9.3,6.0,0,modelled
+11TC16,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC17,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC18,Vault,Command tower,11,48,core,9.3,6.0,0,modelled
+11TC19,Laundry,Command tower,11,48,core,9.3,6.0,0,modelled
+11TC20,Air plant,Command tower,11,48,core,14.1,9.0,0,modelled
+11TC21,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TC22,Air plant,Command tower,11,48,core,14.1,9.0,0,modelled
+11TC23,Power room,Command tower,11,48,core,9.3,9.0,0,modelled
+11TF01,Crew cabin,Command tower,11,48,forward,9.3,6.0,4,modelled
+11TP01,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP02,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP03,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP04,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP05,Stores,Command tower,11,48,port,9.3,6.0,1,modelled
+11TP06,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP07,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP08,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP09,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TP10,Stores,Command tower,11,48,port,9.3,6.0,1,modelled
+11TP11,Crew cabin,Command tower,11,48,port,9.3,6.0,4,modelled
+11TS01,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS02,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS03,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS04,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS05,Stores,Command tower,11,48,starboard,9.3,6.0,1,modelled
+11TS06,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS07,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS08,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS09,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+11TS10,Stores,Command tower,11,48,starboard,9.3,6.0,1,modelled
+11TS11,Crew cabin,Command tower,11,48,starboard,9.3,6.0,4,modelled
+12TA01,Mess hall,Command tower,12,44,aft,33.3,6.0,19,modelled
+12TA02,Galley,Command tower,12,44,aft,14.1,6.0,3,modelled
+12TA03,Office,Command tower,12,44,aft,14.1,6.0,5,modelled
+12TC01,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC02,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC03,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC04,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC05,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC06,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC07,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC08,Air plant,Command tower,12,44,core,14.1,9.0,0,modelled
+12TC09,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC10,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC11,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC12,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC13,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC14,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC15,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC16,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC17,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC18,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC19,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC20,Vault,Command tower,12,44,core,9.3,6.0,0,modelled
+12TC21,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC22,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
+12TC23,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC24,Power room,Command tower,12,44,core,9.3,9.0,0,modelled
+12TF01,Office,Command tower,12,44,forward,14.1,6.0,5,modelled
+12TP01,Mess hall,Command tower,12,44,port,33.3,6.0,19,modelled
+12TP02,Lounge,Command tower,12,44,port,23.7,6.0,13,modelled
+12TP03,Stores,Command tower,12,44,port,9.3,6.0,1,modelled
+12TP04,Mess hall,Command tower,12,44,port,33.3,6.0,19,modelled
+12TS01,Mess hall,Command tower,12,44,starboard,33.3,6.0,19,modelled
+12TS02,Lounge,Command tower,12,44,starboard,23.7,6.0,13,modelled
+12TS03,Stores,Command tower,12,44,starboard,9.3,6.0,1,modelled
+12TS04,Mess hall,Command tower,12,44,starboard,33.3,6.0,19,modelled
+13TA01,Stores,Command tower,13,40,aft,9.3,6.0,1,modelled
+13TA02,Workshop,Command tower,13,40,aft,23.7,6.0,6,modelled
+13TA03,Stores,Command tower,13,40,aft,9.3,6.0,1,modelled
+13TA04,Workshop,Command tower,13,40,aft,23.7,6.0,6,modelled
+13TC01,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC02,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC03,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC04,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC05,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC06,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC07,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC08,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC09,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC10,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC11,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
+13TC12,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC13,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC14,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC15,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC16,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC17,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC18,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC19,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC20,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC21,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC22,Power room,Command tower,13,40,core,9.3,9.0,0,modelled
+13TC23,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC24,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC25,Vault,Command tower,13,40,core,9.3,6.0,0,modelled
+13TC26,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC27,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
+13TC28,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC29,Air plant,Command tower,13,40,core,14.1,9.0,0,modelled
+13TF01,Stores,Command tower,13,40,forward,9.3,6.0,1,modelled
+13TF02,Stores,Command tower,13,40,forward,9.3,6.0,1,modelled
+13TP01,Stores,Command tower,13,40,port,9.3,6.0,1,modelled
+13TP02,Stores,Command tower,13,40,port,9.3,6.0,1,modelled
+13TS01,Stores,Command tower,13,40,starboard,9.3,6.0,1,modelled
+13TS02,Stores,Command tower,13,40,starboard,9.3,6.0,1,modelled
+23EP01,EVA prep,Equator gallery,23,0,port,18.9,6.0,2,modelled
+23EP02,Escape pods,Equator gallery,23,0,port,18.9,6.0,4,modelled
+23EP03,EVA prep,Equator gallery,23,0,port,18.9,6.0,3,modelled
+23EP04,Stores,Equator gallery,23,0,port,9.3,6.0,1,modelled
+23EP05,EVA prep,Equator gallery,23,0,port,18.9,6.0,4,modelled
+23EP06,Escape pods,Equator gallery,23,0,port,18.9,6.0,3,modelled
+23EP07,Crew cabin,Equator gallery,23,0,port,9.3,6.0,3,modelled
+23EP08,Crew cabin,Equator gallery,23,0,port,9.3,6.0,4,modelled
+23EP09,EVA prep,Equator gallery,23,0,port,18.9,6.0,4,modelled
+23EP10,Escape pods,Equator gallery,23,0,port,18.9,6.0,3,modelled
+23EP11,Crew cabin,Equator gallery,23,0,port,9.3,6.0,3,modelled
+23EP12,Crew cabin,Equator gallery,23,0,port,9.3,6.0,4,modelled
+23EP13,Stores,Equator gallery,23,0,port,9.3,6.0,1,modelled
+23ES01,EVA prep,Equator gallery,23,0,starboard,18.9,6.0,2,modelled
+23ES02,Escape pods,Equator gallery,23,0,starboard,18.9,6.0,4,modelled
+23ES03,EVA prep,Equator gallery,23,0,starboard,18.9,6.0,3,modelled
+23ES04,Stores,Equator gallery,23,0,starboard,9.3,6.0,1,modelled
+23ES05,EVA prep,Equator gallery,23,0,starboard,18.9,6.0,4,modelled
+23ES06,Escape pods,Equator gallery,23,0,starboard,18.9,6.0,3,modelled
+23ES07,Crew cabin,Equator gallery,23,0,starboard,9.3,6.0,3,modelled
+23ES08,Crew cabin,Equator gallery,23,0,starboard,9.3,6.0,4,modelled
+23ES09,EVA prep,Equator gallery,23,0,starboard,18.9,6.0,4,modelled
+23ES10,Escape pods,Equator gallery,23,0,starboard,18.9,6.0,3,modelled
+23ES11,Crew cabin,Equator gallery,23,0,starboard,9.3,6.0,3,modelled
+23ES12,Crew cabin,Equator gallery,23,0,starboard,9.3,6.0,4,modelled
+23ES13,Stores,Equator gallery,23,0,starboard,9.3,6.0,1,modelled
+24EP01,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP02,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
+24EP03,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP04,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
+24EP05,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP06,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
+24EP07,Machinery room,Equator gallery,24,-4,port,23.7,6.0,1,modelled
+24EP08,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP09,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
+24EP10,Machinery room,Equator gallery,24,-4,port,23.7,6.0,1,modelled
+24EP11,Office,Equator gallery,24,-4,port,14.1,6.0,3,modelled
+24ES01,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES02,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
+24ES03,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES04,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
+24ES05,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES06,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
+24ES07,Machinery room,Equator gallery,24,-4,starboard,23.7,6.0,1,modelled
+24ES08,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES09,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
+24ES10,Machinery room,Equator gallery,24,-4,starboard,23.7,6.0,1,modelled
+24ES11,Office,Equator gallery,24,-4,starboard,14.1,6.0,3,modelled
+35HA01,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
+35HA02,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
+35HA03,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
+35HA04,Stores,Hangar block,35,-48,aft,9.3,6.0,1,modelled
+35HA05,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
+35HA06,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
+35HA07,Pilot cabin,Hangar block,35,-48,aft,9.3,6.0,4,modelled
+35HA08,Stores,Hangar block,35,-48,aft,9.3,6.0,1,modelled
+35HF01,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+35HF02,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+35HF03,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+35HF04,Stores,Hangar block,35,-48,forward,9.3,6.0,1,modelled
+35HF05,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+35HF06,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+35HF07,Pilot cabin,Hangar block,35,-48,forward,9.3,6.0,4,modelled
+36HA01,Lounge,Hangar block,36,-52,aft,23.7,6.0,13,modelled
+36HA02,Office,Hangar block,36,-52,aft,14.1,6.0,5,modelled
+36HA03,Lounge,Hangar block,36,-52,aft,23.7,6.0,13,modelled
+36HA04,Office,Hangar block,36,-52,aft,14.1,6.0,5,modelled
+36HC01,Flight control,Hangar,36,-52,centre,27.2,15.2,0,modelled
+36HF01,Lounge,Hangar block,36,-52,forward,23.7,6.0,13,modelled
+36HF02,Briefing room,Hangar block,36,-52,forward,18.9,6.0,8,modelled
+36HF03,Office,Hangar block,36,-52,forward,14.1,6.0,5,modelled
+38HC01,Ready room,Hangar,38,-60,centre,23.0,15.2,0,modelled
+38HC02,Drive-through,Hangar,38,-60,centre,10,15.2,0,modelled
+38HC03,Hangar workshop,Hangar,38,-60,centre,23.0,15.2,0,modelled
+38HP01,Hangar bay B,Hangar,38,-60,port,62,33.6,0,modelled
+38HS01,Hangar bay A,Hangar,38,-60,starboard,62,33.6,0,modelled

@@ -1,0 +1,9 @@
+ezdxf
+numpy
+scipy
+shapely
+matplotlib
+trimesh
+networkx
+pymupdf
+cadquery-ocp

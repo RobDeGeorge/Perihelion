@@ -1,0 +1,208 @@
+"""The deck plan: single source of truth for rooms and windows.
+Every exterior window belongs to a room recorded here, and every room is a real, non-overlapping space behind the wall.
+Change the tables below and rebuild: the shell's windows and deck_plan.json/.csv follow.
+
+Deck number n has its floor at height 92-4n (deck 1 = bridge at 88, deck 38 = hangar at -60). Rooms sit in a ring along the
+outer wall; the space inside the ring on each deck is corridor, lifts and services, and has no windows."""
+from kit import *
+import json, random as _r
+RWIN = 16
+MOD = 4.8; PITCH = 1.6; DEPTH = 6.; SKIN = .6          # room width module, window spacing, room depth, wall thickness
+WW, SILL, HEAD = .9, 1.25, 2.6                       # window width, sill and head above the floor
+# type: (width in modules, windows). Same type = same interior template, so a type is modelled once and reused.
+TYPES = {'Crew cabin': (2, 4), 'Officer cabin': (3, 6), 'Senior cabin': (4, 9), 'Mess hall': (7, 19), 'Galley': (3, 3), 'Lounge': (5, 13), 'Gym': (5, 10), 'Medbay': (5, 8), 'Laboratory': (4, 7),
+         'Hydroponics': (6, 16), 'Office': (3, 5), 'Briefing room': (4, 8), 'Operations room': (5, 11), 'Computer room': (4, 2), 'Stores': (2, 1), 'Workshop': (5, 6), 'EVA prep': (4, 5), 'Escape pods': (4, 4), 'Reactor control': (6, 14), 'Machinery room': (5, 3), 'Observation room': (6, 17), 'Pilot cabin': (2, 4)}
+from inner import SIZE as CORE                          # rooms inside the ring, without windows (inner.py)
+MODELLED = {'Crew cabin', 'Mess hall', 'Reactor control', 'Medbay', 'Hydroponics', 'Lounge', 'Machinery room', 'Gym', 'Office', 'Workshop', 'Galley', 'Observation room', 'Stores', 'Escape pods', 'EVA prep', 'Laboratory', 'Computer room', 'Pilot cabin', 'Officer cabin', 'Briefing room', 'Operations room', 'Senior cabin', *CORE}                              # types with a furnished interior (build_rooms.py, build_room.py); their corridor doors open
+# rooms in order along each wall, repeated until the wall is full
+DECKS = {'T': {40: ['Stores', 'Workshop'], 44: ['Mess hall', 'Galley', 'Lounge', 'Stores'], 48: ['Crew cabin']*4+['Stores'], 52: ['Medbay', 'Laboratory', 'Crew cabin', 'Crew cabin', 'Stores'],
+               56: ['Hydroponics', 'Laboratory', 'Office'], 60: ['Crew cabin']*4+['Lounge'], 64: ['Officer cabin', 'Officer cabin', 'Gym'], 68: ['Office', 'Briefing room', 'Computer room'],
+               72: ['Senior cabin', 'Officer cabin'], 76: ['Observation room', 'Briefing room'], 80: ['Operations room', 'Computer room', 'Office']},
+         'E': {0: ['EVA prep', 'Escape pods', 'Crew cabin', 'Crew cabin', 'Stores'], -4: ['Workshop', 'Stores', 'Machinery room', 'Escape pods']},
+         'H': {-44: ['Office', 'Stores'], -48: ['Pilot cabin']*3+['Stores'], -52: ['Lounge', 'Briefing room']},
+         'R': {68: ['Machinery room', 'Workshop', 'Stores'], 72: ['Reactor control', 'Computer room', 'Machinery room'], 76: ['Crew cabin', 'Crew cabin', 'Office'], 80: ['Machinery room', 'Observation room']}}
+AREA = {'T': 'Command tower', 'E': 'Equator gallery', 'H': 'Hangar block', 'R': 'Reactor housing', 'B': 'Bridge'}
+ROOMS = []; _n = {}
+deck_no = lambda z: round((92-z)/4)
+def _edge(a, b, z):
+    a, b = V(a), V(b); t = max(0, min(1, (z-a.z)/(b.z-a.z))); return a.lerp(b, t)
+
+def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: False, col=OFF, skip=lambda q: False, gap=0.):
+    """p: bottom-left, bottom-right, top-right, top-left seen from outside. Draws the wall and, for each deck in the plan, its rooms' windows.
+    gap: half-width kept free of rooms in the middle of the wall (for stairs).
+    turn: exterior angle (deg) to the neighbouring walls, used to keep corner rooms from overlapping."""
+    p = [V(q) for q in p]; zlo, zhi = min(p[0].z, p[1].z), max(p[2].z, p[3].z); L = lambda z: _edge(p[0], p[3], z); Rr = lambda z: _edge(p[1], p[2], z)
+    e = p[1]-p[0]+p[2]-p[3]; e.z = 0; e.normalize(); out = e.cross(V((0, 0, 1))); O = (p[0]+p[1])/2
+    zs = [max(p[0].z, p[1].z)]+[z for z in range(-200, 200, 4) if max(p[0].z, p[1].z) < z < min(p[2].z, p[3].z)]+[min(p[2].z, p[3].z)]
+    nc = 1 if LOD == 2 else 6
+    if abs(p[0].z-p[1].z) > .01: s.face([p[0], p[1], Rr(zs[0]), L(zs[0])], WIN, col)
+    for a, b in zip(zs, zs[1:]):
+        la, ra, lb, rb = L(a), Rr(a), L(b), Rr(b)
+        for i in range(nc): s.face([la.lerp(ra, i/nc), la.lerp(ra, (i+1)/nc), lb.lerp(rb, (i+1)/nc), lb.lerp(rb, i/nc)], WIN, col)
+    def at(u, z, d=0.): l, r = L(z), Rr(z); k = (u-(l-O).dot(e))/max(1e-6, (r-l).dot(e)); return l.lerp(r, k)+nrm*d
+    m = (p[1]-p[0]).cross(p[3]-p[0]).normalized(); nrm = m
+    def fill(u0, u1, z, seq):
+        n = int((u1-u0)/MOD)
+        if n < 2: return
+        u0 += (u1-u0-n*MOD)/2; k = 0; i = 0
+        while k < n:
+            kind = seq[i % len(seq)]; i += 1; w = TYPES[kind][0]
+            if w > n-k: kind = next((t for t in ('Office' if area != 'H' else 'Office', 'Stores') if TYPES[t][0] <= n-k), None); w = TYPES[kind][0] if kind else 0
+            if not kind: break
+            a, b = (u1-(u1-u0-n*MOD)-(k+w)*MOD, u1-(u1-u0-n*MOD)-k*MOD) if rev else (u0+k*MOD, u0+(k+w)*MOD); k += w
+            if any(skip(at(lerp(a, b, q/8), z+2)) for q in range(9)): continue
+            nw = TYPES[kind][1]; slots = round((b-a)/PITCH)
+            # windows sit on a 1.6 m grid, grouped about the middle of the room, never on a party wall
+            c = [a+PITCH*(q+.5) for q in range(slots)]; c = sorted(c, key=lambda q: abs(q-(a+b)/2))[:min(nw, slots)]; wins = []
+            for q in sorted(c):
+                pts = [at(q-WW/2, z+SILL), at(q+WW/2, z+SILL), at(q+WW/2, z+HEAD), at(q-WW/2, z+HEAD)]; mid = sum(pts, V())/4
+                if any(blocked(x) for x in pts): continue
+                wins.append((q, mid))
+            if not wins: continue                              # nothing visible from outside: not an outer room
+            inner = min((at((a+b)/2, zz)-O).dot(out) for zz in (z, z+3.4))-SKIN; g = lambda u, d: O+e*(u-0)+out*(inner-d)
+            fp = [s.M @ V((*g(u, d).xy, z)) for u, d in ((a+.15, 0), (b-.15, 0), (b-.15, DEPTH), (a+.15, DEPTH))]
+            key = f'{deck_no(z):02d}{area}{side}'; _n[key] = _n.get(key, 0)+1; rid = f'{key}{_n[key]:02d}'; rg = _r.Random(rid); lit = rg.random() < .7; tone = rg.choice((0, 0, 0, 1))
+            ROOMS.append(dict(id=rid, type=kind, area=AREA[area], deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'F': 'forward', 'A': 'aft'}[side], width=round(b-a-.3, 2), depth=DEPTH, height=3.4, fp=fp, wins=[s.M @ m_ for _, m_ in wins], status='modelled' if kind in MODELLED else 'to model'))
+            if kind == 'Escape pods':
+                r_ = 1 if BAYSIDE(s, e, out) > 0 else -1           # pods are numbered from the left as seen inside
+                BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (-10.2, -6.2, -3.0, 3.0, 6.2, 10.2))); [pod_port(s, at((a+b)/2+k_*q, z+1.30), e, nrm, n_) for n_, (k_, q) in enumerate(((-r_, 7.7), (-r_, 4.7), (r_, 4.7), (r_, 7.7)))]
+            if kind == 'EVA prep':
+                r_ = 1 if BAYSIDE(s, e, out) > 0 else -1; AIRLOCKS.append(rid); air_port(s, at((a+b)/2+r_*7.40, z), e, nrm, len(AIRLOCKS)); BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (-9.75, -5.35, 5.35, 9.75)))
+            def pane(x0, x1, d, m_, cell=None, pad=0.):
+                q = [at(x0-pad, z+SILL-pad, d), at(x1+pad, z+SILL-pad, d), at(x1+pad, z+HEAD+pad, d), at(x0-pad, z+HEAD+pad, d)]; s.face(q, m_, DARK if m_ == PAINTED else OFF)
+                if cell is not None: s.uvs[len(s.f)-1] = [((cell+x)/8, y) for x, y in ((.06, .06), (.94, .06), (.94, .94), (.06, .94))][::1]
+            def cell(): return (6+rg.randrange(2)) if not lit or rg.random() < .08 else (4+rg.randrange(2) if tone else rg.randrange(4))
+            if LOD == 2:
+                pane(wins[0][0]-WW/2, wins[-1][0]+WW/2, .1, RWIN, (7 if not lit else 5 if tone else 1)); continue
+            for q, _ in wins:
+                if LOD == 0: pane(q-WW/2, q+WW/2, .05, PAINTED, None, .16)
+                pane(q-WW/2, q+WW/2, .09, RWIN, cell())
+    for z, seq in DECKS[area].items():
+        if z < zlo-.5 or z+4 > zhi+.6: continue
+        ends = [((L(q)-O).dot(e), (Rr(q)-O).dot(e)) for q in (z+.1, min(z+3.9, zhi))]
+        u0 = max(q[0] for q in ends)+(DEPTH+SKIN)*math.tan(math.radians(turn[0]/2))+.3; u1 = min(q[1] for q in ends)-(DEPTH+SKIN)*math.tan(math.radians(turn[1]/2))-.3
+        for u0, u1 in ([(u0, -gap), (gap, u1)] if gap else [(u0, u1)]): fill(u0, u1, z, seq)
+PAINTED = HULL
+
+BAYSIDE = lambda s, e, out: (s.M.to_3x3() @ out).cross(V((0, 0, 1))).dot(s.M.to_3x3() @ e)
+AIRLOCKS = []
+BAYS = []                                              # escape pod rooms: middle of the outer wall at the floor, direction along it, outward, floor height
+def pod_port(s, c, e, n, k):
+    """outside end of one escape pod (see pods.py): hazard ring, bolts and an orange nose cap with a porthole. c = centre on the hull, e along it, n outward"""
+    up = n.cross(e) if n.cross(e).z > 0 else e.cross(n); P = lambda r, t, d: c+(e*math.cos(t)+up*math.sin(t))*r+n*d; N = (24, 16, 10)[LOD]; T = [2*math.pi*i/N for i in range(N+1)]; ccw = e.cross(up).dot(n) > 0
+    def turn(prof, col, m_=IRISM):
+        for (r0, d0), (r1, d1) in zip(prof, prof[1:]):
+            for i, (t, u) in enumerate(zip(T, T[1:])):
+                q = [P(r0, t, d0), P(r0, u, d0), P(r1, u, d1), P(r1, t, d1)] if r1 > 1e-6 else [P(r0, t, d0), P(r0, u, d0), P(0, 0, d1)]; s.face(q if ccw else q[::-1], m_, col[i % len(col)], len(col) == 1)
+    BK = (.03, .03, .035); Y = (.95, .60, .05); OR = (.95, .26, .03); CR = (.85, .80, .68)
+    if LOD == 2: turn([(1.25, .05), (1.25, .25), (0, .45)], (OR,)); return
+    turn([(1.42, 0), (1.42, .14)], (GREY,)); turn([(1.42, .14), (1.18, .14)], (Y, BK) if LOD else (Y, Y, BK, BK)); turn([(1.18, .14), (1.15, .06)], (BK,)); turn([(1.15, .06), (1.08, .06)], (OFF,), BAY); turn([(1.08, .06), (1.06, .30), (.94, .46), (.62, .58), (.60, .56)], (OR,)); turn([(.60, .56), (0, .57)], (CR,))
+    disc_ = lambda o, r, d, m_, col, n_=16: s.face([o+(e*math.cos(t)+up*math.sin(t))*r+n*d for t in [2*math.pi*i/n_ for i in range(n_)]][::1 if ccw else -1], m_, col)
+    o = c+up*.50; q = o-c; disc_(o-up*.16, .24, .585, IRISM, BK); b = len(s.f); disc_(o-up*.16, .17, .600, RWIN, OFF, 12); s.uvs[b] = [((1+.5+.40*math.cos(2*math.pi*i/12))/8, .5+.40*math.sin(2*math.pi*i/12)) for i in range(12)][::1 if ccw else -1]
+    if LOD: return
+    for i in range(6): p = P(1.30, math.pi*(i+.5)/3, .13); cyl(s, p, p+n*.06, .05, None, 5, MECH, GUN)
+    for i in range(4): t = math.pi*(i+.5)/2; w = P(.90, t, .44); cyl(s, w, w+n*.10+(w-c-n*.44)*.10, .07, .10, 6, MECH, GUN)       # small steering jets
+    hull_text(s, str(k+1), .44, c-up*.20+n*.585, e, up, n)
+def hull_text(s, txt, size, o, e, up, n, col=(.03, .03, .035)):
+    import bpy
+    cu = bpy.data.curves.new('t', 'FONT'); cu.body = txt; cu.size = size; cu.align_x = cu.align_y = 'CENTER'; cu.resolution_u = 1; ob = bpy.data.objects.new('t', cu); bpy.context.collection.objects.link(ob); me = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); flip = s.M.determinant() < 0
+    r = (e if e.cross(up).dot(n) > 0 else -e)*(-1 if flip else 1)
+    for p in me.polygons: s.face([o+r*me.vertices[i].co.x+up*me.vertices[i].co.y for i in p.vertices][::-1 if flip else 1], IRISM, col)
+    bpy.data.objects.remove(ob)
+def air_port(s, c, e, n, k):
+    """outside of one airlock (see eva.py): hatch in a striped frame with a porthole, lamps, hand rails and a ledge to stand on. c = foot of the hatch on the hull"""
+    up = n.cross(e) if n.cross(e).z > 0 else e.cross(n); ccw = e.cross(up).dot(n) > 0; N = (32, 16, 8)[LOD]; BK = (.03, .03, .035); Y = (.95, .60, .05); OR = (.95, .26, .03); CR = (.85, .80, .68); m = c+up*1.12
+    O = lambda i, w, h, d: (lambda t: (lambda q: m+e*q*math.cos(t)+up*q*math.sin(t)+n*d)((abs(math.cos(t)/w)**5+abs(math.sin(t)/h)**5)**-.2))(2*math.pi*(i % N)/N); put = lambda q, m_, col, sm=False: s.face(q if ccw else q[::-1], m_, col, sm)
+    def band(a, b, col, m_=IRISM): [put([O(i, *a), O(i+1, *a), O(i+1, *b), O(i, *b)], m_, col[i*len(col)//4 % len(col)] if len(col) > 2 else col[i % len(col)]) for i in range(N)]
+    A, B, C_, D = (.86, 1.30, 0), (.86, 1.30, .16), (.66, 1.10, .16), (.66, 1.10, .05); E_ = (.56, 1.0, .05); F = (.54, .98, .13)
+    if LOD == 2: band(A, B, (GREY,)); put([O(i, *B) for i in range(N)], IRISM, OR); return
+    ob = lambda o, a, b, d, col, m_=HULL: obox(s, o, e if ccw else -e, up, n, a, b, d, m_, col, .0, True)
+    band(A, B, (GREY,)); band(B, C_, (Y, Y, BK, BK) if not LOD else (Y, BK)); band(C_, D, (BK,)); band(D, E_, (OFF,), BAY); band(E_, F, (BK,)); put([O(i, *F) for i in range(N)], IRISM, OR)
+    dk = lambda o, r, m_, col, q=16: put([o+(e*math.cos(t)+up*math.sin(t))*r for t in [2*math.pi*i/q for i in range(q)]], m_, col)
+    p = m+up*.50; dk(p+n*.140, .27, IRISM, BK); b = len(s.f); dk(p+n*.150, .20, RWIN, OFF, 12); s.uvs[b] = [((1+.5+.40*math.cos(2*math.pi*i/12))/8, .5+.40*math.sin(2*math.pi*i/12)) for i in range(12)][::1 if ccw else -1]
+    ob(c-up*.16+n*.75, 1.20, .07, 1.5, GREY); [ob(c-up*.085+n*(.2+.3*i), 1.12, .012, .10, DARK) for i in range(5) if not LOD]; ob(c-up*.16+n*1.50, 1.20, .075, .03, (.95, .60, .05), IRISM)
+    if LOD: return
+    for q in (-1, 1):
+        x = c+e*q*1.08; tube_ = [x+up*.35, x+up*.35+n*.16, x+up*1.95+n*.16, x+up*1.95]; [cyl(s, a, b, .035, None, 6, IRISM, Y) for a, b in zip(tube_, tube_[1:])]; x = c+e*q*1.14; [cyl(s, x+n*d, x+n*d+up*1.0, .03, None, 6, IRISM, Y) for d in (.75, 1.42)]; cyl(s, x+n*.10+up*1.0, x+n*1.45+up*1.0, .03, None, 6, IRISM, Y); cyl(s, x+n*.10+up*.5, x+n*1.45+up*.5, .025, None, 6, IRISM, Y)
+        lx = c+e*q*.55+up*2.62; ob(lx, .20, .10, .12, GREY); ob(lx+n*.12, .15, .06, .02, OFF, (GREEN, BAY)[q > 0])
+    w = m-up*.15+n*.20; [cyl(s, w, w+(e*math.sin(t)+up*math.cos(t))*.24, .025, None, 6, MECH, GUN) for t in (0, 2.0944, 4.1888)]; cyl(s, w-n*.08, w+n*.03, .06, None, 8, MECH, GUN)
+    ob(c+up*2.95, .62, .16, .05, CR, IRISM); hull_text(s, f'AIRLOCK {k}', .20, c+up*2.95+n*.056, e, up, n)
+
+def finish(outdir, plan=()):
+    """validate the plan and write it out in Bevy coordinates (x, y up, -z = bow)"""
+    B = lambda v: [round(v.x, 2), round(v.z, 2), round(-v.y, 2)]; bad = []
+    def sep(a, b):
+        for poly in (a, b):
+            for i in range(4):
+                d = poly[(i+1) % 4]-poly[i]; ax = V((-d.y, d.x)); pa = [ax.dot(q.xy) for q in a]; pb = [ax.dot(q.xy) for q in b]; ln = ax.length
+                if max(pa) <= min(pb)+.05*ln or max(pb) <= min(pa)+.05*ln: return True
+        return False
+    from itertools import combinations
+    by = {}
+    for r in ROOMS: by.setdefault(r['floor'], []).append(r)
+    for rs in by.values():
+        for a, b in combinations(rs, 2):
+            if not sep(a['fp'], b['fp']): bad.append((a['id'], b['id']))
+    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], status=r['status'], **({'door': B(r['door'])} if 'door' in r else {})) for r in ROOMS]
+    halls = [dict(section=d['section'], deck=deck_no(d['floor']), floor_y=d['floor'], paths=[dict(points=[B(V((*q, d['floor']))) for q in p], width=w, loop=c) for p, w, c in d['paths']]) for d in plan]
+    json.dump(dict(units='metres, ship space, Bevy axes (x starboard, y up, -z bow)', window=dict(width=WW, sill=SILL, head=HEAD), rooms=out, corridors=halls), open(f'{outdir}/deck_plan.json', 'w'), indent=1)
+    with open(f'{outdir}/deck_plan.csv', 'w') as f:
+        f.write('id,type,area,deck,floor_y,side,width_m,depth_m,windows,status\n')
+        for r in sorted(out, key=lambda r: (r['deck'], r['id'])): f.write(f"{r['id']},{r['type']},{r['area']},{r['deck']},{r['floor_y']},{r['side']},{r['width']},{r['depth']},{len(r['windows'])},{r['status']}\n")
+    if plan:
+        json.dump([dict(section=d['section'], floor=d['floor'], paths=d['paths'], doors=d['doors'], skips=d['skips'], **({'shafts': [[[round(v, 3) for v in q] for q in g.exterior.coords[:-1]] for g in d['shafts']]} if 'shafts' in d else {})) for d in plan], open(f'{outdir}/layout.json', 'w'))
+        import corridors; probs = corridors.check(plan, ROOMS); print('PLAN corridors', round(sum((V(b)-V(a)).length for d in plan for p, w, c in d['paths'] for a, b in zip(p, p[1:]+(p[:1] if c else [])))), 'm, doors', sum(len(d['doors']) for d in plan), 'problems', len(probs)); [print('PLAN  ', q) for q in probs]
+    from collections import Counter
+    print('PLAN rooms', len(ROOMS), 'windows', sum(len(r['wins']) for r in ROOMS), 'types', len({r['type'] for r in ROOMS}), 'overlaps', len(bad), bad[:8]); print('PLAN by area', dict(Counter(r['area'] for r in ROOMS))); print('PLAN by type', dict(Counter(r['type'] for r in ROOMS).most_common()))
+
+VOLUMES = []                                           # convex spaces that must be empty: lists of (point, outward normal)
+def hollow_tier(A, B, skin=.5):
+    c = sum((V(q) for q in list(A)+list(B)), V())/(len(A)*2); pl = [(V((0, 0, A[0][2]+.03)), V((0, 0, -1))), (V((0, 0, B[0][2]-.03)), V((0, 0, 1)))]
+    for i in range(len(A)):
+        j = (i+1) % len(A); a, b, d = V(A[i]), V(A[j]), V(B[i]); n = (b-a).cross(d-a).normalized(); n = n if n.dot(a-c) > 0 else -n; pl.append((n*(min(n.dot(V(q)) for q in (A[i], A[j], B[i], B[j]))-skin), n))      # walls can be twisted: stay inside all four corners
+    VOLUMES.append((pl, [V(q) for q in list(A)+list(B)]))
+def hollow_rooms():
+    for r in ROOMS:
+        if r['area'] in ('Hangar', 'Bridge') or r['side'] == 'core': continue
+        lo = [q+V((0, 0, -.045)) for q in r['fp']]; hi = [q+V((0, 0, 3.5)) for q in r['fp']]; hollow_tier(lo, hi, 0.)
+        if r['type'] == 'Escape pods': a, b, d = r['fp'][0], r['fp'][1], r['fp'][3]; o = (a-d).normalized()*.54; hollow_tier([q+V((0, 0, .05)) for q in (a, b, b+o, a+o)], [q+V((0, 0, 2.75)) for q in (a, b, b+o, a+o)], 0.)
+        if r['status'] == 'modelled':                      # keep the window reveals clear, short of the hull plating itself
+            a, b, d = r['fp'][0], r['fp'][1], r['fp'][3]; o = (a-d).normalized()*.54; hollow_tier([q+V((0, 0, 1.1)) for q in (a, b, b+o, a+o)], [q+V((0, 0, 2.75)) for q in (a, b, b+o, a+o)], 0.)
+def clip_all():
+    """cut every hull face back to the outside of the hollow volumes, so no plating or framing sticks into a room"""
+    hollow_rooms(); cut = 0
+    vols = [(pl, V(map(min, *pts)), V(map(max, *pts))) for pl, pts in VOLUMES]
+    for s in Sec.all:
+        v = s.v; F = [[] for _ in range(5)]; keep = []
+        def emit(poly, i, whole):
+            if whole: idx = s.f[i]
+            else: idx = list(range(len(v), len(v)+len(poly))); v.extend(tuple(q) for q in poly)
+            if i in s.uvs and whole: uv[len(F[0])] = s.uvs[i]
+            F[0].append(idx); F[1].append(s.m[i]); F[2].append(s.c[i]); F[3].append(s.s[i])
+        uv = {}
+        for i, f in enumerate(s.f):
+            P = [V(v[k]) for k in f]; lo, hi = V(map(min, *P)), V(map(max, *P)); pieces = [P]; touched = False
+            for pl, a, b in vols:
+                if any(lo[k] > b[k] or hi[k] < a[k] for k in range(3)): continue
+                new = []
+                for poly in pieces:
+                    rest, out = poly, []
+                    for p0, n in pl:
+                        d = [n.dot(q-p0) for q in rest]
+                        if max(d) < 1e-4: continue
+                        if min(d) > -1e-4: out.append(rest); rest = None; break
+                        ins, ous = [], []
+                        for k in range(len(rest)):
+                            q, r, dq, dr = rest[k], rest[(k+1) % len(rest)], d[k], d[(k+1) % len(rest)]
+                            (ins if dq <= 0 else ous).append(q)
+                            if (dq <= 0) != (dr <= 0): x = q.lerp(r, dq/(dq-dr)); ins.append(x); ous.append(x)
+                        if len(ous) > 2: out.append(ous)
+                        rest = ins
+                    if rest is None and len(out) == 1 and out[0] is poly: new.append(poly)
+                    elif rest is None: new.append(poly)        # misses the volume after all: leave it uncut
+                    else: new += out; touched = True
+                pieces = new
+            cut += touched
+            for poly in pieces: emit(poly, i, not touched)
+        s.f, s.m, s.c, s.s, s.uvs = F[0], F[1], F[2], F[3], uv
+    print('PLAN hull faces cut back from rooms', cut)

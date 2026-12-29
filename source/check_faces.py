@@ -1,0 +1,34 @@
+"""Engines draw one side of a face. From places a person can stand, every surface in sight must show its front.
+usage: python check_faces.py <outdir>"""
+import bpy, sys, json, glob, math, random
+from collections import Counter
+from mathutils import Vector as V
+from mathutils.bvhtree import BVHTree
+OUT = sys.argv[1]; L = json.load(open(f'{OUT}/layout.json')); R = random.Random(4); worst = 0
+spots = [(V((*V(a).lerp(V(b), t), d['floor']))) for d in L for p, w, loop in d['paths'] for a, b in zip(p, p[1:]+(p[:1] if loop else [])) for t in [(i+.5)/max(1, int((V(b)-V(a)).length/6)) for i in range(max(1, int((V(b)-V(a)).length/6)))]]
+import corridors as K
+for n, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
+    if n.startswith('Stairs'): spots += [V(((x0+x1)/2+s*.65, y, z)) for z in range(z0, z1+1, 4) for s in (-1, 1) for y in (y1-.5,)]
+spots += [V((x, y, z)) for x, y, z in ((14, 208, -60), (36, 226, -60), (26, 222, -60), (-26, 217, -60), (0, 200, -60), (0, 217, -60), (5.5, 234, -60), (0, 217, -52), (9.4, 192, -52), (20, 250-3, -52))]
+import placing
+base = len(spots); ONE = {}; [ONE.setdefault((r['type'], r['variant'], tuple(r['shut'])), r['id']) for r, t, m in placing.placements(OUT)]; ONE = set(ONE.values())      # what is seen: one of each room, setting and set of shutters; the rest are copies
+spots += [(r['id'], m @ V(q)) for i, (r, t, m) in enumerate(placing.placements(OUT)) for q in placing.SPOTS[r['type']].values()]
+for kind, sel in (('collision', '_collider.glb'), ('visible', '')):
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    for f in glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_hangar*.glb'):
+        if f.endswith('_collider.glb') == bool(sel): bpy.ops.import_scene.gltf(filepath=f)
+    bpy.context.view_layer.update(); v, f, own = [], [], []
+    from placing import room_meshes, placements
+    for r, n, q, g in room_meshes(OUT, not sel):
+        if n != 'WashDoor' and (sel or r['id'] in ONE): k = len(v); v += q; f += [[k+i for i in p] for p in g]; own += ['room '+n]*len(g)
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or 'Containment' in o.name: continue
+        k = len(v); v += [o.matrix_world @ q.co for q in o.data.vertices]; f += [[k+i for i in p.vertices] for p in o.data.polygons]; own += [o.name]*len(o.data.polygons)
+    T = BVHTree.FromPolygons(v, f); bad = Counter(); miss = Counter(); where = {}; n = 0
+    for s in spots[:base]+[q for i, q in spots[base:] if sel or i in ONE]:
+        for _ in range(90):
+            a, b = R.uniform(0, 2*math.pi), R.uniform(-.95, .95) if not sel else R.uniform(-.9, -.1); d = V((math.cos(a)*math.sqrt(1-b*b), math.sin(a)*math.sqrt(1-b*b), b)); q, m, i, _ = T.ray_cast(s+V((0, 0, 1.55)), d); n += 1
+            if i is None: miss['space'] += 1
+            elif m.dot(d) > 1e-4 and not any(e[1].dot(d) < 0 for e in T.find_nearest_range(q, 2e-3)): bad[own[i]] += 1; where[own[i]] = ([round(x, 2) for x in q], [round(x, 2) for x in m], [round(x, 1) for x in s])
+    print(kind, 'rays', n, 'show a back face', sum(bad.values()), [(k, c, where[k]) for k, c in bad.most_common(8)], 'see out', sum(miss.values())); worst += sum(bad.values()) > n/2000      # glass, cloth and rails are modelled as two faces back to back and are not counted
+sys.exit(bool(worst))

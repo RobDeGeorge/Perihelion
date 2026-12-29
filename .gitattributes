@@ -1,0 +1,5 @@
+*.glb binary
+*.png binary
+*.pdf binary
+*.step -diff
+*.dxf -diff

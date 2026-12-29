@@ -1,0 +1,48 @@
+"""Walks a 1.8 m person over the hangar and corridor collision meshes, stairs only, starting on the hangar floor (same rules as walk.rs) and reports which places can be reached."""
+import bpy, sys, math
+from collections import deque
+from mathutils import Vector as V
+from mathutils.bvhtree import BVHTree
+OUT = sys.argv[1]
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+import glob, json, os
+for fn in glob.glob(f'{OUT}/interior_hangar_collider.glb')+glob.glob(f'{OUT}/corridors_*_collider.glb'): bpy.ops.import_scene.gltf(filepath=fn)
+bpy.context.view_layer.update()
+v, f = [], []
+for o in bpy.data.objects:
+    if o.type == 'MESH': k = len(v); v += [o.matrix_world @ q.co for q in o.data.vertices]; f += [[k+i for i in p.vertices] for p in o.data.polygons]
+from placing import room_meshes, placements, SPOTS
+for r, n, q, g in room_meshes(OUT): k = len(v); v += q; f += [[k+i for i in p] for p in g]
+T = BVHTree.FromPolygons(v, f); G = .36; up = V((0, 0, 1)); key = lambda p: (round(p.x/G), round(p.y/G), round(p.z/1.5))
+start = V((14, 208, -60)); seen = {key(start)}; Q = deque([start]); pts = []; fell = 0
+while Q:
+    p = Q.popleft(); pts.append(p)
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        d = V((dx, dy, 0))
+        if any(T.ray_cast(p+up*h, d, .35+G)[0] for h in (.62, 1.5)): continue
+        q = V((round((p.x+dx*G)/G)*G, round((p.y+dy*G)/G)*G, p.z)); g = T.ray_cast(q+up*.95, -up, 60)[0]
+        if g is None: fell += 1; continue
+        if g.z > p.z+.45: continue
+        if g.z < p.z-.45: fell += 1; continue
+        if T.ray_cast(g+up*.1, up, 1.75)[0]: continue            # head room
+        q.z = g.z
+        if key(q) not in seen: seen.add(key(q)); Q.append(q)
+bad = 0
+for n, (x, y, z) in {'pad 1': (17, 199, -60), 'pad 3': (20, 235, -60), 'cargo alcove aft': (33, 184, -60), 'ready room': (4, 196, -60), 'passage': (0, 217, -60), 'workshop': (4, 232, -60), 'bay B': (-14, 217, -60), 'bay B pad 6': (-20, 235, -60), 'stair landing A': (18.4, 187.8, -56), 'gallery A': (9.4, 200, -52), 'gallery A forward': (28, 246.6, -52), 'control room': (0, 212, -52), 'gallery B': (-9.4, 220, -52), 'gallery B forward': (-28, 246.6, -52)}.items():
+    d = min((V((x, y, z))-p).length for p in pts); ok = d < .8; bad += not ok; print(f'{"ok  " if ok else "FAIL"} {n:20s} nearest {d:.2f} m')
+P = json.load(open(f'{OUT}/deck_plan.json')); grid = {}
+for p in pts: grid.setdefault((round(p.x/2), round(p.y/2), round(p.z/4)), []).append(p)
+far = []
+for r in P['rooms']:
+    if 'door' not in r: continue
+    q = V((r['door'][0], -r['door'][2], r['door'][1])); c = [p for i in (-1, 0, 1) for j in (-1, 0, 1) for p in grid.get((round(q.x/2)+i, round(q.y/2)+j, round(q.z/4)), [])]
+    d = min(((p-q).length for p in c), default=99)
+    if d > 1.75: far.append((r['id'], r['type'], round(d, 1)))
+bad += len(far); print('room doors reached on foot', sum('door' in r for r in P['rooms'])-len(far), 'not reached', len(far), far[:20])
+shut_in = []
+for r, t, m in placements(OUT):
+    for n, q in SPOTS[r['type']].items():
+        q = m @ V(q); c = [p for i in (-1, 0, 1) for j in (-1, 0, 1) for p in grid.get((round(q.x/2)+i, round(q.y/2)+j, round(q.z/4)), [])]
+        if min(((p-q).length for p in c), default=99) > .45: shut_in.append((r['id'], n))
+bad += len(shut_in); print('places inside furnished rooms not reached', len(shut_in), shut_in[:8])
+print('cells', len(pts), 'x', round(min(p.x for p in pts), 1), round(max(p.x for p in pts), 1), 'z', sorted({round(p.z) for p in pts}), 'steps over a drop', fell); sys.exit(bad > 0)

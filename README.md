@@ -1,1 +1,377 @@
-# Perihelion
+# ISV Perihelion
+
+1000 m deep-space vessel for Bevy. Exterior shell, a walkable bridge and hangar, 77 furnished crew cabins, five mess halls, the main galley, eight observation rooms, seven lounges, 21 machinery rooms, two gyms, 54 store rooms, six escape pod rooms, eight EVA prep rooms, five laboratories, six computer rooms, 12 pilot cabins, 10 officer cabins, four briefing rooms, two operations rooms, three senior cabins, 13 laundries, 25 vaults, 21 power rooms, 22 air plants, 21 tank rooms, 27 deep stores, 20 storm shelters, 36 offices, 16 workshops, five medbays, three hydroponics bays, four reactor control rooms, and 9 km of walkable corridors with stairs and lifts. Every window on the shell belongs to a room in the deck plan.
+
+| File (`bevy_demo/assets/ships/`) | Triangles | Use |
+|---|---|---|
+| `perihelion_lod0.glb` | 157k | under 2.5 km |
+| `perihelion_lod1.glb` | 69k | 2.5 to 7 km |
+| `perihelion_lod2.glb` | 15k | beyond 7 km |
+| `perihelion_collider.glb` | 10k | static trimesh collision, no textures |
+| `interior_hangar.glb` | 186k | hangar interior with four fighters, load when the player is near |
+| `interior_hangar_collider.glb` | 2k | hangar floors, ramps and walls for collision |
+| `corridors_<section>.glb` | 10k to 330k | tower, equator, spine, reactor, hangar, core_fore, core_mid, core_bow, core_aft: load near the player |
+| `corridors_<section>_collider.glb` | under 5k each | corridor, stair and shaft collision |
+| `room_crew_cabin.glb` | 21k shown | the crew cabin, used for all 77 (collider: `room_crew_cabin_collider.glb`) |
+| `room_bridge.glb` | 115k | the bridge (collider: `room_bridge_collider.glb`) |
+| `room_mess_hall.glb` | 81k to 88k shown | the mess hall, used for all five (collider: `room_mess_hall_collider.glb`) |
+| `room_reactor_control.glb` | 82k to 84k shown | reactor control, used for all four (collider: `room_reactor_control_collider.glb`) |
+| `room_medbay.glb` | 64k to 67k shown | the medbay, used for all five (collider: `room_medbay_collider.glb`) |
+| `room_hydroponics.glb` | 151k to 166k shown | hydroponics, used for all three (collider: `room_hydroponics_collider.glb`) |
+| `room_lounge.glb` | 79k to 89k shown | crew lounge, used for all seven (collider: `room_lounge_collider.glb`) |
+| `room_machinery.glb` | 73k to 75k shown | machinery room, used for all 21 (collider: `room_machinery_collider.glb`) |
+| `room_gym.glb` | 57k to 63k shown | gym, used for both (collider: `room_gym_collider.glb`) |
+| `room_office.glb` | 48k to 51k shown | office, used for all 36 (collider: `room_office_collider.glb`) |
+| `room_laboratory.glb` | 95k to 110k shown | laboratory, used for all 5 (collider: `room_laboratory_collider.glb`) |
+| `room_computer.glb` | 116k to 134k shown | computer room, used for all 6 (collider: `room_computer_collider.glb`) |
+| `room_pilot_cabin.glb` | 52k to 55k shown | pilot cabin, used for all 12 (collider: `room_pilot_cabin_collider.glb`) |
+| `room_officer_cabin.glb` | 70k to 83k shown | officer cabin, used for all 10 (collider: `room_officer_cabin_collider.glb`) |
+| `room_briefing.glb` | 59k to 74k shown | briefing room, used for all 4 (collider: `room_briefing_collider.glb`) |
+| `room_operations.glb` | 95k to 103k shown | operations room, used for both (collider: `room_operations_collider.glb`) |
+| `room_senior_cabin.glb` | 83k to 99k shown | senior cabin, used for all three (collider: `room_senior_cabin_collider.glb`) |
+| `room_eva_prep.glb` | 95k to 101k shown | EVA prep room, used for all 8 (collider: `room_eva_prep_collider.glb`) |
+| `room_escape_pods.glb` | 61k to 68k shown | escape pod room, used for all 6 (collider: `room_escape_pods_collider.glb`) |
+| `room_stores.glb` | 85k to 101k shown | store room, used for all 54 (collider: `room_stores_collider.glb`) |
+| `room_observation.glb` | 82k to 94k shown | observation room, used for all 8 (collider: `room_observation_collider.glb`) |
+| `room_galley.glb` | 130k to 131k shown | main galley, there is one (collider: `room_galley_collider.glb`) |
+| `room_workshop.glb` | 69k to 74k shown | workshop, used for all 16 (collider: `room_workshop_collider.glb`) |
+| `room_<laundry, vault, power_room, air_plant, tank_room, deep_store, storm_shelter>.glb` | 25k to 77k shown | the rooms without windows inside the command tower (each has a `_collider.glb`) |
+| `textures/` | | 14 pictures shared by all interior models. Keep the folder beside them |
+| `rooms.json` | | where each furnished room stands and how it is dressed |
+| `interiors.json` | | each section's files, bounds and lamp positions |
+| `deck_plan.json`, `.csv` | | every room: type, deck, size, footprint, window positions |
+
+1 unit = 1 m. The bow faces -Z (Bevy forward), +Y is up, and the origin is amidships.
+
+Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for throttle, F to walk inside with WASD, mouse and Shift; in a lift, E goes up and Q goes down). Tested on Bevy 0.20.1.
+
+## Things to know in Bevy
+- **Far plane**: Bevy's default is 1000 m, which clips the ship. Set `far` on the camera's `PerspectiveProjection`.
+- **Bloom**: engines, windows and lights are emissive. Add `Bloom::NATURAL` to the camera to make them glow.
+- **Mipmaps**: Bevy doesn't generate them for PNG textures. Copy `src/mipmaps.rs`, or the hull shimmers at range.
+- **Collider**: the shape is concave, so use a trimesh for a static or kinematic ship. For a dynamic body, use convex decomposition.
+
+## Iris thrusters
+Each of the 7 thrusters has 14 leaves (`Iris_<thruster>_<00-13>`) that work like a camera diaphragm (LOD0 and LOD1).
+Copy `src/thrusters.rs`, add `ThrusterPlugin`, and set the `Throttle` resource from 0 (shut) to 1 (open).
+It moves the leaves and scales the core glow and engine lights. Remove `throttle_keys` once your own controls set it.
+Without the script the irises stay fully open.
+
+## Turrets
+14 turrets: `Turret_<name>_Yaw` > `Turret_<name>_Guns` > `Turret_<name>_Muzzle_A/B` (local -Z is forward).
+Copy `src/turrets.rs`, add `TurretPlugin`, and put `TurretTarget` on enemies (needs `serde_json`).
+Each turret tracks the nearest target it can hit. Spawn shots from the muzzles when `Turret::aligned` is true.
+The yaw nodes carry an `arc` list: the lowest safe elevation for every 10 degrees, measured against the hull.
+It ignores the other turrets, moving objects, and target lead.
+
+## Hangar
+Spawn `interior_hangar.glb` as a child of the ship with no offset: it shares the ship's origin.
+Copy `src/hangar.rs`: it swaps the shell's stand-in (`HangarDressing`) for the interior, adds lights at the `Socket_Light_*` nodes, opens doors and moves the cranes.
+`src/walk.rs` is a small ray-cast walker for testing. Replace it with your own character controller.
+
+- Two bays (A starboard, B port), pads 1 to 6, four fighters as separate nodes (`Fighter_1` to `4`), pads 2 and 6 empty.
+- Between the bays: ready room, drive-through and workshop at Y -60; flight control at Y -52, reached by the stairs and galleries.
+- Moving nodes: `Door_*` (slide 0.76 m along local +Z), `Crane_A/B`, `CraneTrolley_A/B`, `ContainmentField_A/B`.
+- `Link_*` sockets mark the four doors to the corridors. Flight control has two more.
+- The collider also blocks the bay openings. Fighter collision is separate (`FighterCollider_1` to `4`), so remove it when one takes off.
+
+## Fighter
+12.6 m long, 10.6 m across the wings, 8 m tall, built by `source/fighter.py`. All four share one mesh (about 22k triangles) and one material set.
+A ball cockpit and hexagonal solar wings on a rocket body: orange tank, strapped-on boosters, main engine, landing legs.
+The legs, guns and engines are part of the mesh, so nothing on it moves yet.
+
+## Corridors, stairs and lifts
+Spawn each section with no offset, like the hangar. Copy `src/interior.rs` and `src/walk.rs`: they load sections within 60 m of the walker, drop them beyond 120 m, light the 14 nearest lamps and run the lifts.
+
+- **Size**: 2.6 m wide and 2.6 m high; the spine is 4.2 m wide. Doors are 2.15 m high.
+- **Route**: every deck in the plan has a corridor past all its rooms. The spine on deck 23 joins the bow half to the reactor.
+- **Fore core** (y 200): stairs and two lifts from the bridge to flight control. **Middle and bow cores** (y 220 and 260): one stair each, from deck 3 and deck 7 down to deck 13. **Aft core**: stairs and two lifts from deck 23 to the reactor decks. **Hangar stairs**: decks 35, 36 and 38.
+- **Lifts**: `Lift_<core>_<n>` with its `stops` heights, and `LiftDoor_*` leaves. Waiting at a door calls the car.
+- **Room doors**: `RoomDoor_<room id>`, one per room (two leaves on wide ones), shut and solid while the room is not built. Doors to built rooms have a green light, no collision of their own, and a `slide` distance along their local X; `src/rooms.rs` moves them.
+- **Lamps**: positions are in `interiors.json`. They cast no shadows.
+- **Moving ship**: `interior.rs` assumes the ship stands still while someone walks inside. Parent the walker and the sections to the ship before you fly it.
+- **Plans**: `plans/*.png` show every deck.
+
+## Bridge
+Deck 1, through the double doors opposite the fore core's lifts and stairs. 40 m wide, 36 m long, 5 m to the raised roof.
+
+- **Windows**: the frames stand behind the mullions of the shell's glazing band, so inside and outside match. The view is the real one.
+- **Layout**: the captain's chair on a dais; helm and navigation at the bow, with a throttle pedestal between them; two crew pits 1.1 m down, starboard for gunnery and sensors, port for engineering and flight; consoles and seats along the side windows; a hologram table and a chart table aft.
+- **Code**: `src/rooms.rs` loads and lights it like a cabin. `rooms.json` holds its position and 11 lamps.
+- **Change it**: `source/bridge.py` is the model. `python build_bridge.py tex out 0 renders door,helm` also draws pictures of it, and it stops if any part would poke through the glass.
+
+## Crew cabins
+Four berths, a washroom, galley counter, lockers, table and window bench, in the plan's 9.3 x 6 m with real windows that look out past the hull.
+Copy `src/rooms.rs` as well as the corridor files. It loads each room about 20 m before you reach it and drops it about 30 m after you leave, slides the corridor and washroom doors, and lights a cabin only while you are in it or its door is open.
+
+- **One model, 77 cabins**: `rooms.json` gives each one's position, yaw, corridor-door offset (`DoorPanel` moves with it), and one of three sets of belongings (`Belongings_A/B/C`, hide the other two).
+- **Blinds**: `Shutter_1` to `4` cover windows the hull blocks. Four cabins use one; hide the rest.
+- **Another room type**: model it in the same room space, add it to `source/build_rooms.py` and to `MODELLED` in `source/deckplan.py`, then rebuild. Its doors open by themselves.
+
+## Mess halls
+Five on deck 12, each 33 m long with 19 windows: a servery and open kitchen at one end, window booths and long tables in the middle, a round table and big screen at the other end.
+
+- **Seats**: 68 in each hall: 5 booths for six, 3 long tables for ten, and 8 at the round table.
+- **Settings**: `Setting_A` supper, `Setting_B` a birthday, `Setting_C` between meals. `rooms.json` picks one per hall as `variant`; hide the other two.
+- **Change it**: `source/mess.py` is the model. `python build_room.py tex out 0 mess renders hall,serve` also draws pictures of it.
+
+## Reactor control
+Four on deck 5 in the reactor housing, each 28.5 m long with 14 windows.
+
+- **Layout**: status boards either side of the door (core map to port, coolant loops to starboard), six operators' desks facing them, a raised supervisor's desk under the windows, the glowing core sight at one end, and rod switchgear, relay cabinets, valves, hot suits and the SCRAM lever at the other.
+- **Settings**: `Setting_A` steady running (green beacons), `Setting_B` a drill (red), `Setting_C` maintenance (amber). `rooms.json` picks one per room as `variant`; hide the other two.
+- **Change it**: `source/reactor.py` is the model. `python build_room.py tex out 0 reactor renders left,core` also draws pictures of it. Its walls, windows and ceiling come from `source/mess.py`, which can shell any room on the hull.
+
+## Medbays
+Five on deck 10, each 23.7 m long with 8 windows.
+
+- **Layout**: a ward of three curtained beds with a pharmacy and blood store at one end, triage desk and autodoc pod by the door, and a glass-walled operating theatre with robot arms at the other. Blue and red floor lines lead to each.
+- **Settings**: `Setting_A` a quiet watch, `Setting_B` an emergency (autodoc open, patient trolley, theatre in use), `Setting_C` quarantine (sealed tent, specimen jar). `rooms.json` picks one per room as `variant`; hide the other two. The autodoc's glass lid is part of the setting.
+- **Change it**: `source/medbay.py` is the model. `python build_room.py tex out 0 medbay renders ward,theatre` also draws pictures of it.
+
+## Hydroponics
+Three on deck 9, each 28.5 m long with 16 windows. The heaviest rooms aboard, because of the leaves.
+
+- **Layout**: two lit racks of leaf crops, tomatoes along the windows and nutrient tanks at one end; an orange tree with a bench round it opposite the door; and wheat, maize and vegetable beds, berry pipes, algae columns, a potting bench, seed drawers, a fish tank and a beehive at the other.
+- **Settings**: `Setting_A` harvest, `Setting_B` overgrown, `Setting_C` trials (pollinating drones, a plant under a dome). `rooms.json` picks one per room as `variant`; hide the other two.
+- **Materials**: `LightGrow` is the pink grow light and `Water` the surface of the fish tank.
+- **Change it**: `source/hydro.py` is the model. `python build_room.py tex out 0 hydro renders racks,beds` also draws pictures of it. Each crop is its own small function, so they can be reused elsewhere.
+
+## Lounges
+Seven: two each on decks 8 and 12, three on deck 36 by the hangar. Each is 23.7 m long with 13 windows.
+
+- **Layout**: a film corner with a big screen and a library wall at one end; a glass hearth with curved sofas opposite the door; piano, chess table, jukebox and three arcade machines; a pool table and dartboard; and a bar at the other end. A padded seat runs under the windows and there is a telescope at the middle one.
+- **Settings**: `Setting_A` quiet evening, `Setting_B` the morning after a party, `Setting_C` film night with a blanket fort. `rooms.json` picks one per room as `variant`; hide the other two.
+- **Materials**: `LightFlame` and `LightEmber` are the fire; vary their emission to make it flicker.
+- **Change it**: `source/lounge.py` is the model. `python build_room.py tex out 0 lounge renders bar,films` also draws pictures of it.
+
+## Machinery rooms
+Twenty-one: 17 in the reactor housing and four in the equator gallery. Each is 23.7 m long with three windows; the equator ones have only one that sees out, so the other two are shuttered (`Shutter_1` to `Shutter_3`, listed per room as `shut`).
+
+- **Layout**: a turbine and generator behind a rail, with a pipe wall, control panel and switch cabinets facing it; four pumps, two coolers and parts shelves at the other end, and a 2.3 m air fan in the end wall. A workbench sits under the windows.
+- **Moving parts**: `Spin_<axis>_<speed>_<name>` nodes turn about their own axis (X, Y or Z in Bevy's axes), speed in tenths of a radian per second: `Spin_X_22_Fan` is 2.2 rad/s about X. The fan, the turbine shaft and the four pump couplings use it. `rooms.rs` turns any node named this way, so other rooms can use it too.
+- **Settings**: `Setting_A` all well, `Setting_B` a rotor stripped down for repair, `Setting_C` a leaking cooler and a hidden hammock.
+- **Change it**: `source/mach.py` is the model. `python build_room.py tex out 0 mach renders turbine,fan` also draws pictures of it.
+
+## Gyms
+Two, port and starboard on deck 7. Each is 23.7 m long with ten windows.
+
+- **Layout**: climbing wall and boxing ring at one end, punch bags, a pull-up frame opposite the door, running machines, bikes and a rower facing the windows, then dumbbells, a squat rack and a bench press.
+- **Moving parts**: `Swing_<axis>_<speed>_<reach>_<name>` nodes sway about the point they hang from, speed in tenths and reach in hundredths of a radian: `Swing_X_17_7_Bag1` goes 0.07 rad each way at 1.7 rad/s. The bags, rings and speed ball use it. Two ceiling fans and one exercise bike use `Spin_` (see Machinery rooms). `rooms.rs` moves any node named either way.
+- **Settings**: `Setting_A` training day (starboard), `Setting_B` fight night (port). There is no third, as there are only two gyms.
+- **Change it**: `source/gym.py` is the model. `python build_room.py tex out 0 gym renders ring,fight` also draws pictures of it.
+
+## Offices
+Thirty-six, in the command tower, reactor housing, hangar block and equator gallery. Each is 14.1 m long with five windows; the two on the equator have three that see out, and the other two are shuttered.
+
+- **Layout**: four desks, files, copier and coffee at one end, a meeting table under the windows, and the head of section's office behind glass at the other end. A post tube runs along the corridor wall between the two.
+- **Door**: the `DoorPanel` node holds the doorway and slides along the corridor wall to meet doors that are off centre (`door` in `rooms.json`), as in the crew cabins.
+- **Moving parts**: the clock's second hand, a desk fan and a model of the planets (`Spin_`), and a drinking bird (`Swing_`).
+- **Settings**: `Setting_A` working day, `Setting_B` deadline night, `Setting_C` leaving party.
+- **Change it**: `source/office.py` is the model. `python build_room.py tex out 0 office renders desks,boss` also draws pictures of it.
+
+## Workshops
+Sixteen, in the equator gallery, command tower and reactor housing. Each is 23.7 m long. The hull gives them four to six windows out of seven places; the rest are shuttered.
+
+- **Layout**: a welding bay behind orange curtains, then lathe, milling machine, drill and band saw along the corridor wall, with a fighter engine on its stand opposite. Past the door are the tool wall, part drawers, bar stock and a large printer. Work benches run under the windows.
+- **Lift table**: the project on it belongs to the setting. `Setting_A` hover bike, `Setting_B` robot league, `Setting_C` a boat that is wider than the door.
+- **Moving parts**: lathe chuck, drill, milling cutter, bench grinder and print bed (`Spin_`); welding arm and hanging engine bell (`Swing_`).
+- **Change it**: `source/shop.py` is the model. `python build_room.py tex out 0 shop renders bike,boat` also draws pictures of it.
+
+## Galley
+One, on command tower deck 12 (`12TA02`), beside the mess hall. It is 14.1 m long with three windows. The five mess halls also have their own small serving kitchens.
+
+- **Layout**: a cooking island under a copper hood in the middle, with gas rings, a hot plate and the serving counter. Cold room, glass fridge and wash-up at one end; brick bread oven, pastry table and herb rack at the other. Prep benches run under the windows, and a food lift goes down to the mess halls.
+- **Settings**: `Setting_A` dinner rush, `Setting_B` baking night, `Setting_C` an experiment that got out of its pot. With one galley, `rooms.json` starts it on A (`variant` 0); change `variant` to 1 or 2 in the game for the others. `SETTING=B cargo run` shows B in every room of the demo.
+- **Moving parts**: stew spoon, mixer whisk and clock hand (`Spin_`); chef arm and ladles (`Swing_`).
+- **Change it**: `source/galley.py` is the model. `python build_room.py tex out 0 galley renders island,bake,colin` also draws pictures of it.
+
+## Senior cabins
+Three on deck 5 of the command tower (starboard, port and aft), 18.9 m wide with nine windows each, for the most senior officers.
+
+- **Rooms**: a bed built like a boat behind a round doorway, a sitting room with a 2 m screen, a lemon tree with a bench round it, a fish tank from floor to ceiling, a dinner table for five, a desk, a hat shelf, a parrot on a swing, and a tiled bathroom with a shower. The openings have no doors.
+- **Settings**: `Setting_A` the jigsaw, `Setting_B` the kittens, `Setting_C` pirates. Each cabin has a different one, picked in `rooms.json` as `variant`; hide the other two. Kittens, the cannon and the biscuit chest have no collision.
+- **Moving parts**: three rings of fish, the hanging planets and a clock hand (`Spin_`); the parrot's swing (`Swing_`).
+- **Change it**: `source/senior.py` is the model. `kitten()` and `phat()` in it make kittens and pirate hats for any room. `python build_room.py tex out 0 senior renders door,boat,tank` also draws pictures of it.
+
+## Operations rooms
+Two rooms on deck 3, one each side of the ship, 23.7 m wide with eleven windows each.
+
+- **Rooms**: two rows of three consoles face a wall of screens, with a raised desk behind them for whoever is in charge. By the door are a table with the ship floating over it in light, a switchboard with patch leads and a message tube station. At the far end are an alarm panel, look-out consoles, a tea counter, a sofa and a 5 m map of the ship in lights.
+- **Settings**: `Setting_A` a quiet watch (starboard), `Setting_C` crazy golf (port), `Setting_B` the smoke was toast. There are only two rooms, so nothing uses `Setting_B` until you change a `variant` in `rooms.json`. Golf greens, extinguishers and paper have no collision.
+- **Moving parts**: the ship over the table, the radar sweep, the alarm beacon, a desk fan and a clock hand (`Spin_`); a nodding dog (`Swing_`). The beacon turns all the time; hide it when nothing is wrong.
+- **Change it**: `source/ops.py` is the model. `console()` in it makes a console for any room. `python build_room.py tex out 0 ops renders door,map,golf2` also draws pictures of it.
+
+## Briefing rooms
+Three on deck 6 and one on deck 36 beside the hangar, 18.9 m wide with eight windows each.
+
+- **Rooms**: 24 folding seats on four levels face a stage with curtains, a lectern and a 4 m screen. Behind the seats are a film projector, a planning table with a landscape on it, a coffee counter, chart drawers, prizes and a pin board. Each level is 0.18 m higher than the one in front, and there are steps beside the door.
+- **Settings**: `Setting_A` about to start, `Setting_B` plan B to plan Z, `Setting_C` the captain practises a speech on the toys. `rooms.json` picks one per room as `variant`; hide the other two. Toys, flip charts and paper have no collision.
+- **Moving parts**: the hanging planet, its moon, two film reels and a clock hand (`Spin_`); the drinking bird on the chart drawers (`Swing_`).
+- **Change it**: `source/brief.py` is the model. `hgt()` in it is the shape of the landscape. `python build_room.py tex out 0 brief renders door,plan,toys` also draws pictures of it.
+
+## Officer cabins
+Ten suites on decks 5 and 7, 14.1 m wide, one officer each: bedroom, sitting room, dressing room and bathroom.
+
+- **Windows**: every cabin has six windows. The model has places for seven, because the row of six sits further left in some cabins and further right in others. `rooms.json` lists the unused place in `shut`; show that `Shutter_n` and hide the rest.
+- **Rooms**: a bed with a shell-shaped headboard, a wall of books, a sofa and dining table, a desk with a big screen, a drinks cabinet, a wardrobe, and a copper bath under the window. The openings between them have no doors. `cap()`, `garment()` and `shoe()` in `source/officer.py` make officers' clothes for any room.
+- **Settings**: `Setting_A` evening off, `Setting_B` model railway, `Setting_C` the bath ran over. `rooms.json` picks one per room as `variant`; hide the other two. The railway, the foam and the ducks have no collision. The trains stand still.
+- **Moving parts**: the ceiling fan, record, clock hand and goldfish (`Spin_`); the clock's pendulum and an empty rocking chair (`Swing_`).
+- **Change it**: `source/officer.py` is the model. `python build_room.py tex out 0 officer renders door,rail,foam` also draws pictures of it.
+
+## Pilot cabins
+Twelve rooms on deck 35, above the hangar, 9.3 m wide with four windows each. Two pilots share: Magpie and Biscuit.
+
+- **Room**: rocket-shaped bunk beds, a washroom (the one from the crew cabins), lockers with flying suits, a model desk, a runway painted on the floor. `mini()`, `plane()` and `suit()` in `source/pilot.py` make toy fighters, paper planes and flying suits for any room.
+- **Pole**: a pole in the floor marks the quick way down to the hangar. The hatch is modelled shut and has no way through yet; a game can move the player to the hangar floor from there.
+- **Simulator**: `Swing_X_7_7_Sim` is a cockpit that rocks from side to side in front of a big screen. Its pivot is in the middle of the ball, looking along the room's +X.
+- **Settings**: `Setting_A` model night, `Setting_B` paper plane championships, `Setting_C` a fighter made of cardboard. `rooms.json` picks one per room as `variant`; hide the other two. The planes and the cardboard have no collision.
+- **Moving parts**: the ships hanging over the table, a model on a stand and a clock hand (`Spin_`); the simulator and a nodding dog (`Swing_`).
+- **Change it**: `source/pilot.py` is the model. `python build_room.py tex out 0 pilot renders door,sim,card` also draws pictures of it.
+
+## Computer rooms
+Six rooms: two in the command tower (deck 6) and four beside the reactor (deck 5), 18.9 m long with two windows each.
+
+- **Computer**: 14 cabinets of lights and cables either side of an aisle, six tape machines, an operator's desk under a wall of screens, a big cooler, a printer and a window seat. `rack()` and `drive()` in `source/comp.py` make cabinets and tape machines for any room.
+- **NORA**: behind a round doorway is a chamber lined with lamps where the ship's computer looks back at you. The eye is one node, `Swing_Y_4_32_Eye`, with its pivot in the middle and looking along the room's +X, so a game can turn it to follow the player (remove the `Swing` component first).
+- **Settings**: `Setting_A` night shift, `Setting_B` one cabinet is far too hot, `Setting_C` NORA has learned to knit. `rooms.json` picks one per room as `variant`; hide the other two. The ice, the scarf and the wool have no collision.
+- **Moving parts**: tape reels, cooler fan, the ring of lamps round the eye and a clock hand (`Spin_`); the eye (`Swing_`).
+- **Change it**: `source/comp.py` is the model. `python build_room.py tex out 0 comp renders door,nora,knit` also draws pictures of it.
+
+## Laboratories
+Five rooms in the command tower (decks 9 and 10), 18.9 m long with seven windows each.
+
+- **Lab**: chemistry island with a working-looking still, long bench under the windows (sink, microscopes, dishes, spinner, robot arm), fume cupboard, backlit sample jars, two fridges, whiteboard, electron microscope, emergency shower, and a rock on a scanner. `flask()`, `beaker()`, `bulb()`, `tubes()` and `scope()` in `source/lab.py` make glassware and microscopes for any room.
+- **Gerald**: behind a glass wall at one end is a tall tank with somebody in it. You can walk in and all the way round.
+- **Settings**: `Setting_A` a normal day (Gerald is winning at noughts and crosses), `Setting_B` the foam got out of the sink, `Setting_C` somebody left the gravity off. `rooms.json` picks one per room as `variant`; hide the other two. The foam and the floating things have no collision.
+- **Moving parts**: rock, DNA ladder, spinner, stirrer and a clock hand (`Spin_`); Gerald, the scanner hoop and the robot arm (`Swing_`).
+- **Change it**: `source/lab.py` is the model. `python build_room.py tex out 0 lab renders door,gerald,foam` also draws pictures of it.
+
+## EVA prep
+Eight rooms on the main deck (deck 23), four each side, 18.9 m long with two to four of six windows. This is where people get into spacesuits and go outside.
+
+- **Suits**: five on stands, a sixth half on in the dressing frame with its top on a hoist, nine helmets, glove dryer. `legs()`, `torso()`, `helm()` and `suit()` in `source/eva.py` build them, so other rooms can use them too.
+- **Airlock**: a real chamber at the end of the room. The inner hatch is folded back and you can walk in; two jet packs, tether reels, padded walls. The outer hatch is shut, with a porthole you can see out of. It does not open yet.
+- **On the hull**: each airlock shows as an orange hatch with a striped frame, a ledge, rails, a pair of lamps and its number (AIRLOCK 1 to 8). `HA` in `source/eva.py` and `air_port()` in `source/deckplan.py` must agree.
+- **Settings**: `Setting_A` two people about to go out, `Setting_B` mending day, `Setting_C` a small visitor has come in and parked. `rooms.json` picks one per room as `variant`; hide the other two.
+- **Moving parts**: beacon, polishing wheel, dryer fan and a clock hand (`Spin_`); the hanging suit top (`Swing_`).
+- **Change it**: `source/eva.py` is the model. `python build_room.py tex out 0 eva renders door,lock,guest` also draws pictures of it.
+
+## Escape pods
+Six rooms on the main deck (deck 23), three each side, 18.9 m long with three or four windows. Four pods in each, six seats a pod: 144 seats aboard.
+
+- **Pods**: 2.3 m across, two each side of the windows, with their noses through the hull. On the shell each one shows as an orange cap with a porthole, a hazard ring and its number, exactly outside the pod it belongs to. The trench ribs there are slimmer and stand between the caps. `PODX` and `AX` in `source/pods.py` and `pod_port()` in `source/deckplan.py` must agree.
+- **Pod 2 is open** and can be walked into: step up, seats, console, porthole with a view out. The other hatches are shut and do not open yet; no pod launches yet.
+- **Along the corridor wall**: survival suits in three sizes and one for the cat, launch desk, roll-call board, instructions in three pictures, ration shelf, spare air and a cutaway model.
+- **Settings**: `Setting_A` a practice drill with test dummies, `Setting_B` somebody has moved into pod 2, `Setting_C` pod 4 came back. `rooms.json` picks one per room as `variant`; hide the other two.
+- **Moving parts**: two beacons, the model and a clock hand (`Spin_`); dice in pod 2 (`Swing_`).
+- **Change it**: `source/pods.py` is the model. `python build_room.py tex out 0 pods renders door,inside,back` also draws pictures of it.
+
+## Stores
+Fifty-four, spread over the command tower, equator gallery, hangar block and reactor housing. Each is 9.3 x 6 m with one window; the hull puts it in one of two places and the other is shuttered.
+
+- **Layout**: a pallet rack with a rolling ladder across the port end; two rolling stacks on floor rails and a fixed one to starboard, with one aisle wound open; a storekeeper's counter with stock screen and key board by the door; a packing table; a low shelf under the windows; and Tally, a stock robot that has been counting for some time.
+- **Settings**: four here. `Setting_A` spare parts, `Setting_B` food, `Setting_C` linen and kit, `Setting_D` lost property. The shelves are part of the room and what stands on them is the setting. `rooms.json` picks one per room as `variant`; hide the other three.
+- **Moving parts**: ceiling fan and clock hand (`Spin_`); Tally's head and the two hand wheels (`Swing_`). The stacks themselves do not roll.
+- **Change it**: `source/stores.py` is the model; `fill()` lists what goes on each shelf. `python build_room.py tex out 0 stores renders door,doorB,doorD` also draws pictures of it.
+
+## Observation rooms
+Eight: two in the command tower on deck 4 and six in the reactor housing on deck 3. Each is 28.5 m long with 17 windows out of 18 places; the last is shuttered.
+
+- **Layout**: an orrery in the middle, loungers and pier binoculars along the glass, stargazing steps at the port end, a great telescope and a window seat to starboard. On the corridor wall: the sightings board and chart cabinet, star finder, meteorite cases and cocoa bar. Five constellations on the ceiling.
+- **Settings**: `Setting_A` quiet watch, `Setting_B` meteor night, `Setting_C` something looked back. `rooms.json` picks one per room as `variant`; hide the other two. In C the visitor is modelled just outside the glass, about 5 cm thick, inside the hull wall.
+- **Moving parts**: five planets (`Spin_`) and the telescope (`Swing_`).
+- **Change it**: `source/observe.py` is the model. `python build_room.py tex out 0 observe renders orrery,scope,eye` also draws pictures of it.
+
+The displays now need two pictures. `screens_emissive.png` is 2048 x 8192, the largest size most graphics cards take, and is full. `screens2_emissive.png` holds rows 16 and up; raise `MORE` in `source/screens.py` to add rows.
+
+## Displays
+`source/screens.py` draws 91 displays (helm, gunnery, core map, alarms, vital signs, body scan, crops, turbine, a film, arcade games, menu, ship status, star chart, radar and so on) into two pictures, the first 2048 x 8192 texture shared by every screen aboard. Edit the text there and run `python screens.py tex`.
+`display`, `screen` and `keys` in `source/interior_kit.py` place a housed display, a bare one, or a block of keys. The pictures are still images.
+
+## Deck plan: rooms and windows
+`source/deckplan.py` is the single source for rooms and windows. It lists the rooms on each deck, and the shell build places the windows from it.
+The current plan has 451 rooms of 36 types and 1,441 room windows. Rooms of one type can share an interior.
+
+- **Deck grid**: a floor at every multiple of 4 m. Deck n is at Y = 92 - 4n, so deck 1 is the bridge and deck 38 the hangar.
+- **Rooms**: a multiple of 4.8 m wide (less 0.3 m for the wall between), 6 m deep, 3.4 m high, starting 0.6 m inside the hull.
+- **Windows**: 0.9 m wide, 1.6 m apart, sill 1.25 m and head 2.6 m above the floor. The room type sets how many.
+- **Inside the ring of rooms**: corridors, lifts and services, laid out by `source/corridors.py`. These have no windows.
+- **Bridge**: its glazing is one continuous band, so it is listed with a single window. Its footprint has six corners, not four, and follows the glass.
+- **When you model a room**: use its `footprint` and `windows` from `deck_plan.json`, then add its type to `MODELLED`. `door` is the middle of its doorway on the room side.
+- **Glass**: outside panes are lit pictures on the hull wall, which has no inside face. From a room you look straight out through it, so the hull needs no cutting. From outside you still see the picture, not the room.
+
+`python check_plan.py out` confirms every window has a pane and a clear view, and that no hull part cuts through a room or corridor or pokes up through a floor. It also looks out of every furnished room's windows.
+`python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 445 room doors using only the stairs, and can walk into every furnished room.
+`python check_faces.py out` confirms no surface shows its invisible back to someone inside.
+
+## Rooms inside the command tower
+149 rooms fill the middle of decks 3 to 13, inside the ring corridor. They have no windows. `source/inner.py` sets their sizes and packs them; what is left over is closed duct shaft.
+
+| Room | Number | Inside size | Settings A, B, C | Source |
+|---|---|---|---|---|
+| Laundry | 13 | 9.3 x 6 m | wash day, foam flood, everything went pink | `laundry.py` |
+| Vault | 25 | 9.3 x 6 m | shut, door open, poker night | `vault.py` |
+| Power room | 21 | 9.3 x 9 m | normal, repairs, picnic in a power cut | `power.py` |
+| Air plant | 22 | 14.1 x 9 m | normal, dusty filters, kites | `air.py` |
+| Tank room | 21 | 14.1 x 12 m | normal, a leak, goldfish in the drinking water | `tankroom.py` |
+| Deep store | 27 | 14.1 x 12 m | quiet, an avalanche of rubber ducks, the opened crate | `deep.py` |
+| Storm shelter | 20 | 14.1 x 12 m | ready, storm, party | `shelter.py` |
+
+`rooms.json` picks one setting per room as `variant`. `python build_room.py tex out 0 <source name> renders door` draws one. Moving parts are `Spin_` as elsewhere; a minus sign (`Spin_Z_-31_AirFan2`) turns the other way.
+
+## Drawings and CAD
+`cad/` holds a concept drawing set and solid models, all made from the same plan as the game.
+
+- `perihelion_drawings.pdf`: 56 A1 sheets, true to scale when printed at A1. Cover with areas and open points, outside views, long section, proposed use of space, every deck, and one sheet per room type.
+- `dxf/deck_NN.dxf`: one per deck, in metres, layers `S-HULL`, `A-WALL`, `A-DOOR`, `A-GLAZ`, `A-FURN`, `A-ROOM`, `A-CORR`, `A-STAIR`, `A-DUCT`, `A-ZONE`, `A-ANNO`. The bow points along +X.
+- `step/deck_NN.step`: floor plates, walls with their openings, glazing and door leaves as solids, in millimetres, x starboard, y bow, z up. All decks share one origin, so they stack. `hull_massing.step` is the hull as 4 m steps, not its real surface.
+- **What is missing**: rooms, corridors, stairs and lifts fill about 2.4% of the floor area the hull could hold. The rest is marked "nothing designed yet", with a proposed use on sheet A-030. There is no structure, no services, and the duct shafts between the tower rooms are empty. The bridge and the reactor housing still have one stair each. There is no furniture for flight control or the hangar rooms. The bridge's window band is not cut in the STEP file. This is a concept set, not one to build from.
+- **Rebuild**: `pip install -r cad/requirements.txt`, then `python cad/drawings.py bevy_demo/assets/ships cad` and `python cad/solids.py bevy_demo/assets/ships cad`.
+
+## Nodes
+Meshes: CommandHull, Bridge, Spine, CargoModules, Hangar, HangarDressing, Engineering, Nacelle_L, Nacelle_R, Details.
+Empties for attaching gameplay: `Socket_Thruster_*`, `Socket_Turret_*`, `Socket_Dock_L/R`, `Socket_Hangar_L/R`, `Socket_Hangar_Deck`, `Socket_Bridge_View`.
+
+## Rebuild
+Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
+
+    cd source
+    python textures.py tex
+    python build_ship.py tex out 0      # or 1, 2, hull. 0 also writes the deck plan
+    python build_hangar.py tex out 0
+    python build_corridors.py tex out 0
+    python build_rooms.py tex out 0
+    python build_bridge.py tex out 0
+    python build_room.py tex out 0 mess
+    python build_room.py tex out 0 reactor
+    python build_room.py tex out 0 medbay
+    python build_room.py tex out 0 hydro
+    python build_room.py tex out 0 lounge
+    python build_room.py tex out 0 mach
+    python build_room.py tex out 0 gym
+    python build_room.py tex out 0 office
+    python build_room.py tex out 0 shop
+    python build_room.py tex out 0 galley
+    python build_room.py tex out 0 observe
+    python build_room.py tex out 0 stores
+    python build_room.py tex out 0 pods
+    python build_room.py tex out 0 eva
+    python build_room.py tex out 0 lab
+    python build_room.py tex out 0 comp
+    python build_room.py tex out 0 pilot
+    python build_room.py tex out 0 officer
+    python build_room.py tex out 0 brief
+    python build_room.py tex out 0 ops
+    python build_room.py tex out 0 senior
+    python build_room.py tex out 0 laundry
+    python build_room.py tex out 0 vault
+    python build_room.py tex out 0 power
+    python build_room.py tex out 0 air
+    python build_room.py tex out 0 tankroom
+    python build_room.py tex out 0 deep
+    python build_room.py tex out 0 shelter
+    python share_textures.py out ../bevy_demo/assets/ships   # last: copies interiors, pictures shared
+    python plot_plan.py out             # deck plan pictures
+
+The shipped LOD1 uses the textures at half size; LOD2 and the collider build use quarter size.
