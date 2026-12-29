@@ -4,6 +4,7 @@ the hull and round everything already there, in this order, so the sizes here ar
 kind: 'hall' people work in it, 'tank' sealed, 'plant' machinery with crawlways only. built: a model exists."""
 HALL = dict(hx=34., y0=-384., y1=-304., z0=-32., z1=32., gallery=0., way=8., way_y=-268.)      # reactor hall: half width, aft and forward wall, floor, ceiling, entrance deck, x of the two ways in
 GARDEN = dict(hx=47., y0=205., y1=265.2, z0=0., z1=28., way_x=30., tunnel_y=232., mouth=9.)      # the garden: half width, aft and forward wall, floor, ceiling, x of the aft doors, y and x of the tunnels under the ridge
+HOLD = dict(hx=46., y0=266., y1=360., z0=4., z1=20., well=-4., wx0=4., wx1=40.5, wy=(281., 309.5, 317.5, 346.), way_y=313.5, mouth=4.)      # main cargo hold: half width, aft and forward wall, floor, ceiling, floor of the wells, x and y of the wells, y and x of the two ways in from the main corridor on deck 23
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
@@ -18,7 +19,9 @@ SPACES = [
     h('Lower oxidiser tank', -39, 39, -300, -278, -36, -4, 'tank', 'Oxidiser, forward of the reactor.'),
     h('Nacelle drive', 134, 192, -440, -90, -36, 4, 'plant', 'Coils and power for one nacelle. No air inside.', True),
     h('Spine cargo bay', 4, 24, -180, 140, -12, 12, 'plant', 'Pipes, cables and container clamps beside the main walkway.', True),
-    h('Main cargo hold', -46, 46, 266, 368, 4, 20, 'hall', 'Heavy cargo and spare hull plates.'),
+    h('Main cargo hold', -46, 46, 266, 360, 4, 20, 'hall', 'Containers, heavy cargo and spare hull plates under two travelling cranes.', built=True),
+    h('Cargo wells', 4, 41, 281, 346, -4, 4, 'hall', 'Sunken container bays of the main cargo hold, with the way in from the main corridor.', True, True),
+    h('Freight lift', 16, 30, 268, 278, -24, 4, 'plant', 'Brings cargo up from the vehicle hold.'),
     h('Water tank', 50, 100, 172, 306, 4, 18, 'tank', 'Drinking water. It also shields the crew decks from the side.', True),
     h('Garden', 0, 47, 205, 265.2, 0, 28, 'hall', 'One valley across the ship: a park with a pond to starboard, food crops to port, and the main corridor under the ridge between them.', True, True),
     h('Fabrication hall', -47, 47, 154, 191, 4, 24, 'hall', 'Machine tools big enough to make a hull plate.'),

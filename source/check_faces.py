@@ -13,6 +13,7 @@ spots += [V((x, y, z)) for x, y, z in ((14, 208, -60), (36, 226, -60), (26, 222,
 spots += [V(p) for p in ((8, -306, 0), (-32, -330, 0), (0, -328.4, 0), (0, -359.6, 0), (0, -381.4, 0), (5.5, -378, 0), (28.6, -350, -16), (-12, -378, -32), (0, -308, -32), (15.5, -321, -32), (30.5, -330, -32), (-18, -308, -32), (-14.5, -366, -32), (26.5, -364, -32)) for _ in range(5)]
 spots += [V(p) for p in ((30, 207, 0), (-30, 207, 0), (12, 232, 0), (-12, 232, 0), (25, 239, .3), (39.6, 257.6, 4.7), (-2.6, 208, 3.7), (-2.6, 240, 3.7), (20.6, 212.6, .7), (-23.1, 217, .1), (-24, 246, .1), (-30, 262, .1), (-39.4, 213, .1), (20, 246, .3), (34, 224, .4)) for _ in range(5)]
 import placing
+spots += [V(p) for p in ((0, 270, 4), (0, 320, 4), (3, 347, 4), (-25.4, 271, 4), (23, 276, 4), (43, 300, 4), (-43, 330, 4), (9, 313, 0), (-9, 313, 0), (8, 314, -4), (18.3, 285, -4), (18.3, 332, -4), (-18.3, 295, -4), (-13.1, 299, -3.9), (-30, 349, 4), (26, 313.5, 2)) for _ in range(5)]
 base = len(spots); ONE = {}; [ONE.setdefault((r['type'], r['variant'], tuple(r['shut'])), r['id']) for r, t, m in placing.placements(OUT)]; ONE = set(ONE.values())      # what is seen: one of each room, setting and set of shutters; the rest are copies
 spots += [(r['id'], m @ V(q)) for i, (r, t, m) in enumerate(placing.placements(OUT)) for q in placing.SPOTS[r['type']].values()]
 for kind, sel in (('collision', '_collider.glb'), ('visible', '')):

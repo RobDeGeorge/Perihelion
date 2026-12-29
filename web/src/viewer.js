@@ -214,8 +214,8 @@ let flood = false;
 function light() {
   const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
   if (here?.at) { const t = ship.templates[here.type], q = new T.Quaternion().setFromAxisAngle(Y, here.yaw), o = V3(...here.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); }
-  // a big hall comes before the corridors round it; the main corridor runs under the garden's ridge
-  else { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = Math.abs(p.x) < 8.9 && p.y < 3; hall = inside.find(h => h.file.startsWith('interior_') && !(h.file === 'interior_garden' && under)) ?? inside[0]; if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
+  // a big hall comes before the corridors round it; the main corridor runs under the garden's ridge and the cargo hold's road
+  else { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7 }; hall = inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
   indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
   lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); } });

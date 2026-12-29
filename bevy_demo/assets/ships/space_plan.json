@@ -3315,27 +3315,27 @@
   "name": "Main cargo hold",
   "side": "",
   "kind": "hall",
-  "use": "Heavy cargo and spare hull plates.",
-  "built": false,
+  "use": "Containers, heavy cargo and spare hull plates under two travelling cranes.",
+  "built": true,
   "floor": 4,
   "top": 20,
-  "area": 9384,
-  "volume": 150144,
+  "area": 8648,
+  "volume": 138368,
   "outline": [
    [
     -46.0,
-    368.0
-   ],
-   [
-    46.0,
-    368.0
-   ],
-   [
-    46.0,
     266.0
    ],
    [
     -46.0,
+    360.0
+   ],
+   [
+    46.0,
+    360.0
+   ],
+   [
+    46.0,
     266.0
    ]
   ],
@@ -3343,6 +3343,131 @@
  },
  {
   "id": "V19",
+  "name": "Cargo wells",
+  "side": "S",
+  "kind": "hall",
+  "use": "Sunken container bays of the main cargo hold, with the way in from the main corridor.",
+  "built": true,
+  "floor": -4,
+  "top": 4,
+  "area": 2398,
+  "volume": 19186,
+  "outline": [
+   [
+    4.0,
+    310.7
+   ],
+   [
+    5.2,
+    310.7
+   ],
+   [
+    5.2,
+    316.3
+   ],
+   [
+    4.0,
+    316.3
+   ],
+   [
+    4.0,
+    346.0
+   ],
+   [
+    41.0,
+    346.0
+   ],
+   [
+    41.0,
+    281.0
+   ],
+   [
+    4.0,
+    281.0
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V20",
+  "name": "Cargo wells",
+  "side": "P",
+  "kind": "hall",
+  "use": "Sunken container bays of the main cargo hold, with the way in from the main corridor.",
+  "built": true,
+  "floor": -4,
+  "top": 4,
+  "area": 2398,
+  "volume": 19186,
+  "outline": [
+   [
+    -5.2,
+    316.3
+   ],
+   [
+    -5.2,
+    310.7
+   ],
+   [
+    -4.0,
+    310.7
+   ],
+   [
+    -4.0,
+    281.0
+   ],
+   [
+    -41.0,
+    281.0
+   ],
+   [
+    -41.0,
+    346.0
+   ],
+   [
+    -4.0,
+    346.0
+   ],
+   [
+    -4.0,
+    316.3
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V21",
+  "name": "Freight lift",
+  "side": "",
+  "kind": "plant",
+  "use": "Brings cargo up from the vehicle hold.",
+  "built": false,
+  "floor": -24,
+  "top": 4,
+  "area": 140,
+  "volume": 3920,
+  "outline": [
+   [
+    16.0,
+    268.0
+   ],
+   [
+    16.0,
+    278.0
+   ],
+   [
+    30.0,
+    278.0
+   ],
+   [
+    30.0,
+    268.0
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V22",
   "name": "Water tank",
   "side": "S",
   "kind": "tank",
@@ -3597,7 +3722,7 @@
   "holes": []
  },
  {
-  "id": "V20",
+  "id": "V23",
   "name": "Water tank",
   "side": "P",
   "kind": "tank",
@@ -3808,7 +3933,7 @@
   "holes": []
  },
  {
-  "id": "V21",
+  "id": "V24",
   "name": "Garden",
   "side": "S",
   "kind": "hall",
@@ -3895,7 +4020,7 @@
   "holes": []
  },
  {
-  "id": "V22",
+  "id": "V25",
   "name": "Garden",
   "side": "P",
   "kind": "hall",
@@ -3958,7 +4083,7 @@
   "holes": []
  },
  {
-  "id": "V23",
+  "id": "V26",
   "name": "Fabrication hall",
   "side": "",
   "kind": "hall",
@@ -3989,7 +4114,7 @@
   "holes": []
  },
  {
-  "id": "V24",
+  "id": "V27",
   "name": "Vehicle hold",
   "side": "S",
   "kind": "hall",
@@ -4020,7 +4145,7 @@
   "holes": []
  },
  {
-  "id": "V25",
+  "id": "V28",
   "name": "Vehicle hold",
   "side": "P",
   "kind": "hall",
@@ -4051,7 +4176,7 @@
   "holes": []
  },
  {
-  "id": "V26",
+  "id": "V29",
   "name": "Cold store",
   "side": "",
   "kind": "hall",
@@ -4059,8 +4184,8 @@
   "built": false,
   "floor": -20,
   "top": -8,
-  "area": 8561,
-  "volume": 102733,
+  "area": 8345,
+  "volume": 100135,
   "outline": [
    [
     -50.0,
@@ -4103,6 +4228,22 @@
     266.0
    ],
    [
+    31.2,
+    266.0
+   ],
+   [
+    31.2,
+    279.2
+   ],
+   [
+    14.8,
+    279.2
+   ],
+   [
+    14.8,
+    266.0
+   ],
+   [
     -50.0,
     266.0
    ]
@@ -4110,7 +4251,7 @@
   "holes": []
  },
  {
-  "id": "V27",
+  "id": "V30",
   "name": "Fore stores",
   "side": "",
   "kind": "hall",
@@ -4157,7 +4298,7 @@
   "holes": []
  },
  {
-  "id": "V28",
+  "id": "V31",
   "name": "Sensor bay",
   "side": "S",
   "kind": "plant",
@@ -4224,7 +4365,7 @@
   "holes": []
  },
  {
-  "id": "V29",
+  "id": "V32",
   "name": "Sensor bay",
   "side": "P",
   "kind": "plant",

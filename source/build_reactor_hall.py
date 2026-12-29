@@ -235,7 +235,7 @@ for i in range(20): a, b = math.pi*i/20, math.pi*(i+1)/20; line(6.6*math.cos(a),
 box(pr, hoop+V((0, .48, .4)), (1.8, .05, 1.1), PAINT, WHT); box(pr, hoop+V((0, .45, .25)), (.62, .02, .46), PAINT, ORANGE); box(pr, hoop+V((0, .445, .25)), (.52, .02, .36), PAINT, WHT); box(pr, hoop+V((0, .75, .3)), (.2, .8, .2), HULL, DARK)
 for i in range(14): a, b = 2*math.pi*i/14, 2*math.pi*(i+1)/14; p, q = hoop+V((.23*math.cos(a), .23*math.sin(a), 0)), hoop+V((.23*math.cos(b), .23*math.sin(b), 0)); cyl(pr, p, q, .012, None, 4, PAINT, ORANGE, False); cyl(pr, p, hoop+V((.13*math.cos(b), .13*math.sin(b), -.4)), .005, None, 3, PAINT, WHT, False)
 lathe(pr, (3.1, -312.2, F+.121), [(.12*math.sin(math.pi*i/8), -.12*math.cos(math.pi*i/8)) for i in range(9)], 14, PAINT, ORANGE); label(pr, 'ENGINEERS 41  CABLES 38', .1, (0, YB-1.8, F+4.4), (1, 0, 0), WHT)
-pr.mat(M.Translation((12.4, -374, F))); col.mat(pr.M); deep.truck(pr, col, 0, 0, .5); pr.mat(M()); col.mat(M())
+place(pr, M.Translation((12.4, -374, F)), lambda s, c: deep.truck(s, c, 0, 0, .5))
 def crate(x, y, w, d, h, c, t='', z=F): solid(pr, (x-w/2, y-d/2, z), (x+w/2, y+d/2, z+h), HULL, c, .06); [box(pr, (x+k*w*.38, y, z+h/2), (.12, d+.06, h+.04), PAINT, shade(c, .6)) for k in (-1, 1)]; t and label(pr, t, .24, (x, y-d/2-.012, z+h*.55), (1, 0, 0), WHT)
 crate(-3, -381.5, 3, 2.4, 2.4, ORANGE, 'SPARE BLADES'); crate(.6, -381.5, 3, 2.4, 2.4, TEAL, 'BOLTS, HUGE'); crate(-1.4, -381.5, 2.6, 2.2, 2.0, NAVY, 'MORE BOLTS', F+2.4); crate(4, -381.6, 2.2, 2.2, 1.6, CREAM, 'GASKETS')
 for i in range(5): x = 15+.95*i; cyl(pr, (x, YB-1.1, F), (x, YB-1.1, F+1.15), .4, None, 14, PAINT, (ORANGE, TEAL, YEL, TEAL, ORANGE)[i]); [cyl(pr, (x, YB-1.1, F+z), (x, YB-1.1, F+z+.05), .42, None, 14, PAINT, DARK) for z in (.05, .4, .75, 1.09)]

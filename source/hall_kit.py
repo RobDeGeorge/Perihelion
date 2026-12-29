@@ -56,4 +56,8 @@ def handwheel(s, o, n, r, c=RED):
     o, n = V(o), V(n).normalized(); u = n.orthogonal().normalized(); w = n.cross(u); P = [o+n*.18+(u*math.cos(math.pi*i/6)+w*math.sin(math.pi*i/6))*r for i in range(12)]; cyl(s, o, o+n*.2, .03, None, 6, MECH, STEEL)
     for i in range(12): cyl(s, P[i], P[(i+1) % 12], .022, None, 5, PAINT, (.6, .05, .03), False)
     for i in (0, 4, 8): cyl(s, o+n*.18, P[i], .016, None, 4, PAINT, (.6, .05, .03), False)
-
+def place(s, m, fn):
+    """fn(sec, collision) models a prop round its own origin; m puts it, collision and screens included, into section s"""
+    p, c = proto('p'), proto('c'); fn(p, c)
+    for q, t in ((p, s), (c, col)):
+        b, n = len(t.v), len(t.f); t.v += [m @ v for v in q.v]; t.f += [[b+i for i in f] for f in q.f]; t.m += q.m; t.c += q.c; t.s += q.s; t.uvs.update({n+k: u for k, u in q.uvs.items()})
