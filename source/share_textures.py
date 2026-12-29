@@ -2,7 +2,7 @@
 the pictures as shared files in <to>/textures, which Bevy loads once.   usage: python share_textures.py <from> <to>"""
 import sys, os, glob, json, struct, hashlib
 SRC, DST = sys.argv[1:3]; os.makedirs(f'{DST}/textures', exist_ok=True); pad = lambda b, c=b'\0': b+c*(-len(b) % 4); names = {}; role = {}; before = after = 0
-for f in sorted(glob.glob(f'{SRC}/room_*.glb')+glob.glob(f'{SRC}/corridors_*.glb')+glob.glob(f'{SRC}/interior_*.glb')):
+for f in sorted(glob.glob(f'{SRC}/room_*.glb')+glob.glob(f'{SRC}/corridors_*.glb')+glob.glob(f'{SRC}/interior_*.glb')+glob.glob(f'{SRC}/shells_*.glb')):
     d = open(f, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20+n]); b = d[28+n:]; before += len(d); gone = set()
     for i in j.get('images', []):
         if 'bufferView' not in i: continue

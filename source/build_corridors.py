@@ -53,7 +53,7 @@ def rib(s, pt, u, w=.11, e=.07):
         s.face([pt(u-w, d1, z1), pt(u+w, d1, z1), pt(u+w, d0, z0), pt(u-w, d0, z0)], HULL, GUN)
         s.face([pt(u-w, b0, z0), pt(u-w, d0, z0), pt(u-w, d1, z1), pt(u-w, b1, z1)][::-1], HULL, GUN); s.face([pt(u+w, d0, z0), pt(u+w, b0, z0), pt(u+w, b1, z1), pt(u+w, d1, z1)][::-1], HULL, GUN)
 
-OPEN = {r['id'] for r in PLAN['rooms'] if r['status'] == 'modelled'}    # rooms you can walk into
+OPEN = {r['id'] for r in PLAN['rooms'] if r['status'] in ('modelled', 'shell')}    # rooms you can walk into
 def doorway(s, c, p, t, n, z, q):
     """hatch frame that runs from the corridor face through the wall behind it"""
     w, dep, kind = q['w'], q.get('depth', .3), q['kind']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); shut = kind in ('room', 'sealed') and q.get('room') not in OPEN; col_ = YEL if kind in ('stair', 'lift') else OCH if kind == 'open' else GUN
@@ -179,4 +179,5 @@ for n, sec in SECT.items():
     print(n, 'tris', T, 'nodes', len(obs), 'lights', len(sec.lights), 'collider', sum(len(o.data.polygons) for o in cs if o.data))
     for o in obs+cs: bpy.data.objects.remove(o)
 info += [json.load(open(f)) for f in [f'{OUT}/hall_reactor.json'] if os.path.exists(f)]      # the reactor hall streams in like a corridor section (build_reactor_hall.py)
+if os.path.exists(f'{OUT}/interiors.json'): info += [q for q in json.load(open(f'{OUT}/interiors.json'))['sections'] if q['name'].startswith('shells_')]      # kept until build_shells.py renews them
 json.dump(dict(sections=info, decks={round((92-z)/4): n for z, n in K.NAMES.items()}), open(f'{OUT}/interiors.json', 'w')); print('total tris', total)

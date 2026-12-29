@@ -70,7 +70,7 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
         u0 = max(q[0] for q in ends)+(DEPTH+SKIN)*math.tan(math.radians(turn[0]/2))+.3; u1 = min(q[1] for q in ends)-(DEPTH+SKIN)*math.tan(math.radians(turn[1]/2))-.3
         for u0, u1 in ([(u0, -gap), (gap, u1)] if gap else [(u0, u1)]): fill(u0, u1, z, seq)
 PAINTED = HULL
-WALLS = []
+WALLS = []; GLASS_AT = {}                              # GLASS_AT: room id -> the four corners of every window, in ship space, for build_shells.py
 def shaped_windows(r):
     """windows in every wall of a corner room that lies along the hull -> how many"""
     fp = [q.xy for q in r['fp']]; z = r['floor']; r['reveals'] = []; rg = _r.Random(r['id']); lit = rg.random() < .7; tone = rg.choice((0, 0, 0, 1))
@@ -117,6 +117,7 @@ def draw_walls():
                 cell = lambda: (6+rg.randrange(2)) if not lit or rg.random() < .08 else (4+rg.randrange(2) if tone else rg.randrange(4))
                 if LOD == 2: pane(us[0]-WW/2, us[-1]+WW/2, .1, (7 if not lit else 5 if tone else 1)); continue
                 for q in us:
+                    if LOD == 0: GLASS_AT.setdefault(rid, []).append([w['M'] @ at(q+i*WW/2, z+h, -.08) for i, h in ((-1, SILL), (1, SILL), (1, HEAD), (-1, HEAD))])
                     pane(q-WW/2, q+WW/2, .03 if LOD == 0 else .09, cell())
                     if LOD: continue
                     c = lambda k, d: [at(q-k-WW/2, z+SILL-k, d), at(q+k+WW/2, z+SILL-k, d), at(q+k+WW/2, z+HEAD+k, d), at(q-k-WW/2, z+HEAD+k, d)]; A, B, C, D = c(.16, 0.), c(.16, .06), c(0., .06), c(0., -.08)
@@ -182,7 +183,7 @@ def finish(outdir, plan=()):
     for rs in by.values():
         for a, b in combinations(rs, 2):
             if not sep(a['fp'], b['fp']) if not (a.get('shaped') or b.get('shaped')) else SP(a).intersection(SP(b)).area > .05: bad.append((a['id'], b['id']))
-    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], status=r['status'], **({'door': B(r['door'])} if 'door' in r else {}), **({'shaped': True} if r.get('shaped') else {})) for r in ROOMS]
+    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], status='shell' if r.get('shaped') else r['status'], **({'door': B(r['door'])} if 'door' in r else {}), **({'shaped': True} if r.get('shaped') else {})) for r in ROOMS]
     halls = [dict(section=d['section'], deck=deck_no(d['floor']), floor_y=d['floor'], paths=[dict(points=[B(V((*q, d['floor']))) for q in p], width=w, loop=c) for p, w, c in d['paths']]) for d in plan]
     json.dump(dict(units='metres, ship space, Bevy axes (x starboard, y up, -z bow)', window=dict(width=WW, sill=SILL, head=HEAD), rooms=out, corridors=halls), open(f'{outdir}/deck_plan.json', 'w'), indent=1)
     with open(f'{outdir}/deck_plan.csv', 'w') as f:

@@ -75,8 +75,7 @@ button { cursor: pointer }
 .help dd { margin: 0; color: var(--soft) }
 .help button { min-height: 42px; padding: 0 20px; background: var(--ink); color: #fff; border: 0 }
 #load { position: fixed; left: 50%; bottom: 18px; translate: -50%; z-index: 2; padding: 6px 12px; background: var(--paper); border: 1.5px solid var(--ink); font-size: 13px }
-#lift { display: none }
-.stick { position: fixed; width: 110px; height: 110px; margin: -55px; border: 1.5px solid #fff9; border-radius: 50%; pointer-events: none }
+#lift, #pad, .dock, .help .taps { display: none }
 
 /* drawings */
 .set { position: fixed; inset: var(--bar) 0 0; display: grid; grid-template-columns: 300px 1fr }
@@ -99,30 +98,73 @@ button { cursor: pointer }
 .zoom button:hover { background: var(--sand) }
 #wait { position: absolute; left: 14px; top: 12px; padding: 5px 10px; background: var(--paper); border: 1px solid var(--ink); font-size: 13px }
 
-@media (max-width: 760px) {
-  .nav a { padding: 0 11px; font-size: 13px }
-  .nav a:first-child { font-size: 14px }
-  .nav .site, .nav .gap ~ a:not(.site) { display: none }
-  .tools { left: 0; right: 0; top: var(--bar); width: auto; border-width: 0 0 1.5px; display: flex; overflow-x: auto }
-  .tools fieldset { flex: none; padding: 6px 8px; border: 0; border-right: 1px solid var(--rule) }
-  .tools { height: 48px }
-  .space canvas { top: calc(var(--bar) + 48px); height: calc(100% - var(--bar) - 48px - var(--foot, 150px)) }
-  .tools legend { display: none }
-  .tools fieldset:has(.cut:not([hidden])) { display: flex; gap: 10px }
-  .cut { padding: 0; min-width: 230px; grid-template-columns: auto 1fr; align-items: center; gap: 10px; white-space: nowrap }
-  .acts { display: flex; flex: none }
-  .act { flex: none }
-  .block p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .act { border: 0 !important; border-right: 1px solid var(--rule) !important; min-height: 44px }
-  .act kbd { display: none }
-  .block { left: 0; right: 0; bottom: 0; width: auto; border-width: 1.5px 0 0 }
-  .block h1 { font-size: 15px }
-  .block .cells span { padding: 4px 11px }
-  #load { bottom: auto; top: calc(var(--bar) + 60px) }
-  .set { grid-template-columns: 1fr; grid-template-rows: 150px 1fr }
-  .index { border-right: 0; border-bottom: 1.5px solid var(--ink) }
-}
+/* where the sheet is on the ship */
+.map { position: absolute; right: 12px; top: 12px; width: 268px; margin: 0; background: var(--paper); border: 1.5px solid var(--ink); cursor: crosshair }
+.map svg { display: block; width: 100% }
+.map .hull { fill: #e6eaee; stroke: #8a959f; stroke-width: 2 }
+.map .here { fill: #d0301c55; stroke: #d0301c; stroke-width: 5 }
+.map .place { fill: #d0301c22; stroke: none }
+.map figcaption { padding: 5px 9px 6px; border-top: 1px solid var(--rule); font: 11.5px 'B612 Mono', monospace; min-height: 27px }
+.strip select { border: 1px solid var(--ink); background: none; min-height: 32px; max-width: 190px; font-size: 13px }
+.strip label { font-size: 13px; color: var(--soft) }
+#sheets { display: none }
+.index details > summary { padding: 11px 14px; cursor: pointer; font-weight: 700; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--sand) }
+.index summary span { float: right; font-weight: 400; color: var(--soft) }
+
+/* touch: a stick to fly, two buttons for up and down */
 @media (pointer: coarse) {
-  #lift { display: grid; gap: 8px; position: fixed; right: 14px; bottom: calc(var(--foot, 150px) + 16px); z-index: 3 }
-  #lift button { width: 48px; height: 48px; background: #ffffffd9; border: 1.5px solid var(--ink); font-size: 18px }
+  .help .keys { display: none } .help .taps { display: grid }
+  #pad { display: block; position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(var(--dock, 0px) + 20px); z-index: 3; width: 124px; height: 124px; border-radius: 50%; border: 1.5px solid #ffffffa6; background: #04060a59; touch-action: none }
+  #pad i { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: #ffffffd9; border: 1.5px solid var(--ink) }
+  #lift { display: grid; gap: 10px; position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--dock, 0px) + 20px); z-index: 3 }
+  #lift button { width: 56px; height: 56px; background: #ffffffd9; border: 1.5px solid var(--ink); font-size: 20px; touch-action: none }
+  .space { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none }
+  .space input { -webkit-user-select: auto; user-select: auto }
+  .seg button, .zoom button, .act { min-height: 44px }
+  .cut input { height: 44px }
+}
+/* tablets: the title block moves up so that the stick and the buttons stay free */
+@media (pointer: coarse) and (min-width: 761px) and (min-height: 521px) { .block { bottom: auto; top: calc(var(--bar) + 12px) } }
+
+@media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
+  :root { --bar: 44px }
+  body { font-size: 15px }
+  .nav a { padding: 0 13px; font-size: 14px }
+  .nav a:first-child, .nav .site, .nav .gap ~ a:not(.site) { display: none }
+  .space { --dock: calc(52px + env(safe-area-inset-bottom)) }
+  .space canvas { height: calc(100% - var(--bar) - var(--dock)) }
+  .dock { display: flex; position: fixed; inset: auto 0 0; z-index: 5; height: var(--dock); padding-bottom: env(safe-area-inset-bottom); background: var(--paper); border-top: 1.5px solid var(--ink) }
+  .dock button { flex: 1 1 auto; border: 0; border-left: 1px solid var(--rule); background: none; padding: 0 4px; font-size: 14px; white-space: nowrap }
+  .dock button:first-child { border-left: 0 }
+  .dock button[aria-expanded=true] { background: var(--ink); color: #fff }
+  .tools { display: none; left: 0; right: 0; top: auto; bottom: var(--dock); width: auto; border-width: 1.5px 0 0; max-height: 70%; overflow: auto }
+  .tools-open .tools { display: block }
+  .tools-open :is(#pad, #lift) { display: none }
+  .act kbd, #list, #helpb { display: none }
+  .block { left: 0; right: 0; top: var(--bar); bottom: auto; width: auto; border-width: 0 0 1.5px; background: #fffffff0 }
+  .block > div { padding: 6px 12px; border: 0 }
+  .block h1 { font-size: 15px; display: flex; justify-content: space-between } .block h1::after { content: '▾'; color: var(--soft) } .block-open .block h1::after { content: '▴' }
+  .block p, .block .cells, .block .links { display: none }
+  .block-open .block p { display: block } .block-open .block .cells { display: grid; border-top: 1px solid var(--rule) } .block-open .block .links { display: flex; border-top: 1px solid var(--rule) }
+  .links a, .links button { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px }
+  #load { bottom: auto; top: calc(var(--bar) + 46px); white-space: nowrap }
+  .rooms { width: 100%; border: 0; bottom: var(--dock) }
+  .rooms input { height: 44px; font-size: 16px } .rooms li > button { padding: 13px 12px; font-size: 14px } .rooms header button { min-width: 64px }
+  .help { max-height: calc(100% - 24px); padding: 18px }
+  .set { display: block }
+  .index { display: none; position: absolute; inset: 0 0 var(--stripe, 96px); z-index: 4; background: var(--paper); border: 0 }
+  .index-open .index { display: block }
+  .index a.sheet { padding: 13px 14px; font-size: 14px }
+  .desk { position: absolute; inset: 0 }
+  #sheets { display: block; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); background: none } #sheets[aria-expanded=true] { background: var(--ink); color: #fff }
+  .strip { gap: 6px 10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) }
+  .strip strong { flex: 1 1 40%; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .strip select { min-height: 44px; font-size: 16px; max-width: 150px } .strip #files { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap }
+  .map { width: 172px; right: 8px; top: 8px } .map figcaption { font-size: 10.5px; padding: 3px 6px; min-height: 0 }
+}
+@media (max-height: 520px) and (pointer: coarse) {
+  .space { --dock: calc(44px + env(safe-area-inset-bottom)) }
+  .block { right: auto; width: min(330px, 50%); border-width: 0 1.5px 1.5px 0 }
+  .tools-open .tools { display: flex; align-items: center; flex-wrap: wrap } .tools fieldset { border: 0; flex: 1 1 260px } .acts { flex: 1 1 300px }
+  #pad { width: 108px; height: 108px }
 }

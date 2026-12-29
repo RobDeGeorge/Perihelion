@@ -4,7 +4,7 @@ use crate::interior::{RoomDoor, unlit_unless};
 use crate::walk::{DynamicSolids, Solid, WalkCollider, WalkSet, Walker};
 use bevy::prelude::*;
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 /// Distances from a room's edge, roughly: a big room loads from further off.
 const LOAD_WITHIN: f32 = 17.5;
@@ -26,7 +26,7 @@ struct Lamp { at: Vec3, strength: f32, range: f32, colour: Vec3 }
 struct Room { id: String, kind: String, place: Transform, door: f32, variant: usize, shut: Vec<usize> }
 
 #[derive(Resource)]
-struct Rooms { templates: HashMap<String, Template>, rooms: Vec<Room> }
+struct Rooms { templates: HashMap<String, Template>, rooms: Vec<Room>, in_place: HashSet<String> }
 
 /// The room the walker stands in: how far its corridor door is open (0 to 1), and its name.
 #[derive(Resource, Default)]
@@ -48,7 +48,7 @@ impl Plugin for RoomPlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(read())
             .init_resource::<InRoom>()
-            .add_systems(Update, (stream, arrange, wash_doors, spin, swing))
+            .add_systems(Update, (stream, arrange, wash_doors, spin, swing, find_panes, panes))
             .add_systems(Update, corridor_doors.after(crate::interior::lift_doors).before(WalkSet))
             .add_systems(Update, room_lamps.after(corridor_doors));
     }
@@ -76,7 +76,10 @@ fn read() -> Rooms {
         variant: setting().unwrap_or(r["variant"].as_u64().unwrap_or_default() as usize),
         shut: list(&r["shut"]).iter().filter_map(|v| v.as_u64()).map(|v| v as usize).collect(),
     }).collect();
-    Rooms { templates, rooms }
+    // rooms that take the shape of the hull are built in place and stream in with the corridors (interior.rs)
+    let shells: Value = serde_json::from_str(include_str!("../assets/ships/shells.json")).expect("shells.json");
+    let in_place = shells.as_object().into_iter().flatten().flat_map(|(_, s)| s["rooms"].as_object().into_iter().flatten().map(|(id, _)| id.clone())).collect();
+    Rooms { templates, rooms, in_place }
 }
 
 impl Rooms {
@@ -172,7 +175,7 @@ fn corridor_doors(time: Res<Time>, rooms: Res<Rooms>, walker: Option<Single<&Wal
     let Some(walker) = walker else { return };
     for (mut transform, mut door) in &mut doors {
         if door.slide == 0.0 { continue }
-        let ready = loaded.iter().any(|l| l.ready >= 5 && rooms.rooms[l.index].id == door.room);
+        let ready = rooms.in_place.contains(&door.room) || loaded.iter().any(|l| l.ready >= 5 && rooms.rooms[l.index].id == door.room);
         let d = walker.feet - door.shut;
         let near = ready && d.xz().length() < DOOR_OPENS_AT && d.y.abs() < 1.5;
         let open = (door.open + if near { 2.2 } else { -1.6 } * time.delta_secs().min(0.05)).clamp(0.0, 1.0);
@@ -182,6 +185,25 @@ fn corridor_doors(time: Res<Time>, rooms: Res<Rooms>, walker: Option<Single<&Wal
         }
         if door.open < 0.7 { solids.boxes.push(Solid { centre: door.shut + Vec3::Y * 1.2, rotation: transform.rotation, half: Vec3::new(0.56, 1.2, 0.06) }) }
         if now.is_some_and(|r| r.id == door.room) { inside.door = Some(door.open) }
+    }
+}
+
+/// The glass of one room's windows in the hull model: `Pane_08TK01`. It shows a lit window from afar.
+#[derive(Component)]
+struct Pane(String);
+
+fn find_panes(mut commands: Commands, new: Query<(Entity, &Name, Has<Mesh3d>), Added<Name>>) {
+    for (entity, name, primitive) in &new {
+        if let (false, Some(id)) = (primitive, name.strip_prefix("Pane_")) { commands.entity(entity).insert(Pane(id.to_string())); }
+    }
+}
+
+/// Once a room is there, its painted glass goes, so that you see in and out.
+fn panes(rooms: Res<Rooms>, walker: Option<Single<&Walker>>, loaded: Query<&LoadedRoom>, mut panes: Query<(&Pane, &mut Visibility)>) {
+    let there: HashSet<&str> = loaded.iter().filter(|l| l.ready >= 5).map(|l| rooms.rooms[l.index].id.as_str()).collect();
+    for (pane, mut visible) in &mut panes {
+        let open = walker.is_some() && rooms.in_place.contains(&pane.0) || there.contains(pane.0.as_str());
+        visible.set_if_neq(if open { Visibility::Hidden } else { Visibility::Inherited });
     }
 }
 
@@ -230,6 +252,7 @@ mod tests {
     fn every_room_has_a_model_and_its_own_space() {
         let r = read();
         assert!(!r.rooms.is_empty());
+        assert!(!r.in_place.is_empty() && r.rooms.iter().all(|q| !r.in_place.contains(&q.id)));
         for (i, a) in r.rooms.iter().enumerate() {
             assert!(r.contains(a, a.place.translation));
             for b in &r.rooms[i + 1..] { assert!(!r.contains(a, b.place.translation), "{} and {} overlap", a.id, b.id); }

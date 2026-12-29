@@ -3,6 +3,7 @@ The glTF export (Y-up) turns that into bow = -Z, i.e. Bevy's forward.
 DECK GRID: floors are at every multiple of 4 m in height (z = 4N here, y = 4N in Bevy). Keep new parts on it.
 usage: python build_ship.py <texdir> <outdir> <lod 0|1|2|hull> [render_dir]"""
 from kit import *
+import json
 from deckplan import *
 import deckplan, corridors
 
@@ -371,6 +372,7 @@ def env(area, z):
     A, B = next((a, b) for k, a, b in ENV if k == area and a[0][2]-.1 <= z < b[0][2]-.1); at = lambda h: Polygon([V(a).lerp(V(b), (h-a[2])/(b[2]-a[2])).xy for a, b in zip(A, B)]); return at(z).intersection(at(z+3.4)).buffer(-SKIN, join_style=2)
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
+if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))
 if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls; h_ = halls.HALL; hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.2, h_['y0']-.2), (h_['hx']+.2, h_['y0']-.2), (h_['hx']+.2, h_['y1']+.2), (-h_['hx']-.2, h_['y1']+.2))] for z in (h_['z0']-.4, h_['z1']+.2)], 0.)      # the reactor hall

@@ -1,28 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>ISV Perihelion: ship viewer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fly freely through the ISV Perihelion, a 1000 m ship with 451 rooms, corridors, dimensions and a full drawing set.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Perihelion"><link rel="manifest" href="app.webmanifest">
+<meta name="description" content="Fly freely through the ISV Perihelion, a 1000 m ship with every room, corridors, dimensions and a full drawing set.">
 <link rel="canonical" href="https://robdegeorge.com/Perihelion/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2325303b'/%3E%3Cpath d='M16 4 24 28 16 23 8 28z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?{v}"></head>
 <body class="space">
 <nav class="nav" aria-label="Site"><a href="./">Perihelion</a><a href="./" aria-current="page">Viewer</a><a href="drawings.html">CAD drawings</a><span class="gap"></span><a href="https://github.com/RobDeGeorge/Perihelion/commits/main">Latest changes</a><a class="site" href="https://robdegeorge.com/">robdegeorge.com</a></nav>
 <canvas id="view" tabindex="0" aria-label="3D view of the ship. Drag to look, W A S D to fly."></canvas><canvas id="over" aria-hidden="true"></canvas><i id="aim"></i>
-<section class="tools" aria-label="View tools">
+<section class="tools" id="tools" aria-label="View tools">
   <fieldset><legend>Hull</legend><div class="seg" id="hull"><button value="solid" aria-pressed="true">Solid</button><button value="ghost" aria-pressed="false">See-through</button><button value="off" aria-pressed="false">Off</button></div></fieldset>
   <fieldset><legend>Cut the ship open</legend><div class="seg" id="cut"><button value="none" aria-pressed="true">None</button><button value="deck" aria-pressed="false">Deck</button><button value="long" aria-pressed="false">Length</button><button value="cross" aria-pressed="false">Across</button></div>
     <label class="cut" id="cutrow" hidden><output id="cutname" class="mono"></output><input id="cutat" type="range"></label></fieldset>
   <div class="acts"><button class="act" id="dims" aria-pressed="false">Dimensions <kbd>N</kbd></button><button class="act" id="measure" aria-pressed="false">Measure <kbd>M</kbd></button><button class="act" id="list" aria-pressed="false">Rooms <kbd>R</kbd></button><button class="act" id="helpb">Controls <kbd>H</kbd></button></div>
 </section>
 <section class="block" aria-label="Where you are">
-  <div><h1 id="where">ISV Perihelion</h1><p id="what">Loading the ship</p></div>
+  <div id="title"><h1 id="where">ISV Perihelion</h1><p id="what">Loading the ship</p></div>
   <div class="cells"><span><small>Starboard +</small><b id="px">0</b></span><span><small>Height</small><b id="py">0</b></span><span><small>Bow +</small><b id="pz">0</b></span></div>
   <div class="links"><button id="copy">Copy link to this view</button><a id="sheet" href="drawings.html">Drawings</a><button id="clear" hidden>Clear measurements</button></div>
 </section>
 <aside class="rooms" id="rooms" hidden aria-label="Rooms"><header><input id="find" type="search" placeholder="Find a room, type or deck" aria-label="Find a room, type or deck"><button id="shut">Close</button></header><ol id="rows"></ol></aside>
+<div id="pad" aria-label="Move stick"><i></i></div>
+<nav class="dock" aria-label="Viewer"><button id="dview" aria-expanded="false" aria-controls="tools">View</button><button id="drooms">Rooms</button><button id="dhome">Outside</button><button id="dspeed">Speed ×1</button><button id="dhelp">Help</button></nav>
 <div id="lift"><button aria-label="Go up" data-lift="1">↑</button><button aria-label="Go down" data-lift="-1">↓</button></div>
 <p id="load" role="status" hidden></p>
 <dialog class="help" id="help"><h2>Fly anywhere, through anything</h2>
-<dl><dt>Click</dt><dd>Take the controls. Esc lets go. You can also just drag to look.</dd><dt>W A S D</dt><dd>Fly forward, left, back, right</dd><dt>E or Space, Q</dt><dd>Up, down</dd><dt>Shift</dt><dd>Four times faster</dd><dt>Wheel</dt><dd>Change speed. It also slows by itself indoors.</dd><dt>M, then click twice</dt><dd>Measure between two points. It snaps to corners.</dd><dt>N</dt><dd>Show real dimensions of the ship or the room you are in</dd><dt>R</dt><dd>List of every room</dd><dt>O</dt><dd>Back outside</dd></dl>
-<p>On a phone, drag on the left side to move and on the right side to look.</p><button id="go">Start flying</button></dialog>
+<dl class="keys"><dt>Click</dt><dd>Take the controls. Esc lets go. You can also just drag to look.</dd><dt>W A S D</dt><dd>Fly forward, left, back, right</dd><dt>E or Space, Q</dt><dd>Up, down</dd><dt>Shift</dt><dd>Four times faster</dd><dt>Wheel</dt><dd>Change speed. It also slows by itself indoors.</dd><dt>M, then click twice</dt><dd>Measure between two points. It snaps to corners.</dd><dt>N</dt><dd>Show real dimensions of the ship or the room you are in</dd><dt>R</dt><dd>List of every room</dd><dt>O</dt><dd>Back outside</dd></dl>
+<dl class="taps"><dt>Stick</dt><dd>Fly. Push further to go faster.</dd><dt>One finger</dt><dd>Look around</dd><dt>Two fingers</dt><dd>Pinch to move in or out, drag to slide sideways or up and down</dd><dt>↑ ↓</dt><dd>Straight up, straight down</dd><dt>View</dt><dd>See through the hull, cut the ship open, show dimensions, measure</dd><dt>Rooms</dt><dd>Find any room and go there</dd></dl>
+<button id="go">Start flying</button></dialog>
 <script type="module" src="viewer.js?{v}"></script></body></html>

@@ -34,34 +34,29 @@ async function data() {
   const files = new Set((await readdir(ships)).map(f => f.replace('.glb.gz', '')));
   const templates = Object.fromEntries(Object.entries(rooms.templates).map(([k, t]) => [k, { ...t, file: t.file.replace('.glb', ''), collider: undefined }]));
   for (const [k, t] of Object.entries(templates)) if (!files.has(t.file)) throw new Error(`${k}: no model ${t.file}`);
-  const spaces = await json(join(src, 'space_plan.json')).catch(() => []);
+  const spaces = await json(join(src, 'space_plan.json')).catch(() => []), shells = await json(join(src, 'shells.json')).catch(() => ({})), lampsOf = Object.assign({}, ...Object.values(shells).map(s => s.rooms));
   await writeFile(join(out, 'ship.json'), JSON.stringify({
     commit: git('rev-parse', '--short', 'HEAD'), date: git('log', '-1', '--format=%cI'), window: plan.window, templates, decks: interiors.decks,
-    sections: interiors.sections.map(s => ({ ...s, file: s.file.replace('.glb', ''), collider: undefined })),
-    rooms: plan.rooms.map(r => { const p = place.get(r.id); return { id: r.id, type: r.type, area: r.area, deck: r.deck, y: r.floor_y, side: r.side, w: r.width, d: r.depth, h: r.height, fp: r.footprint, win: r.windows.length, door: r.door, at: p?.at, yaw: p?.yaw, slide: p?.door, variant: p?.variant, shut: p?.shut }; }),
+    sections: interiors.sections.filter(s => !s.name.startsWith('shells_')).map(s => ({ ...s, file: s.file.replace('.glb', ''), collider: undefined })),
+    shells: Object.entries(shells).map(([name, s]) => ({ name, file: s.file.replace('.glb', ''), min: s.min, max: s.max, rooms: Object.keys(s.rooms) })),
+    rooms: plan.rooms.map(r => { const p = place.get(r.id); return { id: r.id, type: r.type, area: r.area, deck: r.deck, y: r.floor_y, side: r.side, w: r.width, d: r.depth, h: r.height, fp: r.footprint, win: r.windows.length, door: r.door, at: p?.at, yaw: p?.yaw, slide: p?.door, variant: p?.variant, shut: p?.shut, lamps: lampsOf[r.id] }; }),
     // outlines come as metres to starboard and towards the bow; the viewer has the bow towards -z
     spaces: spaces.map(s => ({ id: s.id, name: s.name + (s.side ? s.side === 'S' ? ', starboard' : ', port' : ''), kind: s.kind, use: s.use, built: s.built, y: s.floor, top: s.top, area: s.area, volume: s.volume, fp: s.outline.map(([x, y]) => [x, s.floor, -y]) })),
   }));
 }
 
 async function drawings() {
-  await cp(join(cad, 'perihelion_drawings.pdf'), join(out, 'cad/perihelion_drawings.pdf'));
-  await cp(join(cad, 'dxf'), join(out, 'cad/dxf'), { recursive: true });
+  // one PDF and one .json (sheet list with the place and scale of every view) per discipline, as cad/sheet.py writes them
   await mkdir(join(out, 'cad/step'), { recursive: true });
+  const order = 'GASMPFETC', names = (await readdir(join(cad, 'pdf'))).filter(f => /^[A-Z]\.json$/.test(f)).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
+  const sets = await Promise.all(names.map(async n => { const s = await json(join(cad, 'pdf', n)), file = `${s.id}.pdf`; await cp(join(cad, 'pdf', file), join(out, 'cad', file)); return { ...s, file, size: (await stat(join(out, 'cad', file))).size }; }));
+  if (!sets.length) throw new Error('no drawing sets in cad/pdf');
+  for (const d of ['dxf', 'schedules']) await cp(join(cad, d), join(out, 'cad', d), { recursive: true }).catch(e => { if (e.code !== 'ENOENT') throw e; });
+  await cp(join(cad, 'keyplan.json'), join(out, 'cad/keyplan.json'));
   const steps = (await readdir(join(cad, 'step'))).filter(f => f.endsWith('.step'));
   if (!skip) await Promise.all(steps.map(f => new Promise((ok, bad) => spawn('zip', ['-jq9', join(out, 'cad/step', `${f}.zip`), join(cad, 'step', f)]).on('error', bad).on('exit', c => c ? bad(new Error(`zip ${f}`)) : ok()))));
-  // sheet list, read from the title block of each page (positions in mm, as cad/drawings.py writes them)
-  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const pdf = await getDocument({ data: new Uint8Array(await readFile(join(cad, 'perihelion_drawings.pdf'))), verbosity: 0 }).promise, sheets = [];
-  for (let n = 1; n <= pdf.numPages; n++) {
-    const page = await pdf.getPage(n), { items } = await page.getTextContent(), mm = 72 / 25.4;
-    const cell = (x0, x1, y0, y1) => items.filter(i => i.str?.trim() && i.transform[4] / mm >= x0 && i.transform[4] / mm < x1 && i.transform[5] / mm >= y0 && i.transform[5] / mm < y1).sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join('').trim();
-    const no = cell(689, 736, 31, 40), title = cell(689, 829, 62, 72);
-    if (!/^[A-Z]-\d+/.test(no) || !title) throw new Error(`page ${n}: title block not found ("${no}", "${title}")`);
-    sheets.push({ page: n, no, title, sub: cell(689, 829, 51, 60), scale: cell(736, 782, 31, 40) });
-  }
-  const size = async d => Object.fromEntries(await Promise.all((await readdir(join(out, 'cad', d))).map(async f => [f, (await stat(join(out, 'cad', d, f))).size])));
-  await writeFile(join(out, 'cad/sheets.json'), JSON.stringify({ sheets, pdf: (await stat(join(out, 'cad/perihelion_drawings.pdf'))).size, dxf: await size('dxf'), step: await size('step') }));
+  const size = async d => Object.fromEntries(await Promise.all((await readdir(join(out, 'cad', d)).catch(() => [])).map(async f => [f, (await stat(join(out, 'cad', d, f))).size])));
+  await writeFile(join(out, 'cad/sheets.json'), JSON.stringify({ sets, dxf: await size('dxf'), step: await size('step'), schedules: await size('schedules') }));
 }
 
 async function pages() {
@@ -69,6 +64,8 @@ async function pages() {
   await cp(join(here, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'), join(out, 'pdf.worker.min.mjs'));
   const v = Date.now().toString(36);                            // new address for scripts on every build, so nobody runs yesterday's
   for (const f of ['index.html', 'drawings.html']) await writeFile(join(out, f), (await readFile(join(here, 'src', f), 'utf8')).replaceAll('{v}', v));
+  await writeFile(join(out, 'app.webmanifest'), JSON.stringify({ name: 'ISV Perihelion', short_name: 'Perihelion', start_url: './', display: 'fullscreen', background_color: '#04060a', theme_color: '#ffffff', icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }] }));
+  await writeFile(join(out, 'icon.svg'), "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='#25303b'/><path d='M16 4 24 28 16 23 8 28z' fill='#fff'/></svg>");
   await writeFile(join(out, '.nojekyll'), '');
 }
 

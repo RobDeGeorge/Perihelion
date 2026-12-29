@@ -9,4 +9,8 @@ def dxf(z):
     for r in d.rooms:
         put(T2(r.fp), 'A-ROOM'); W_, F = G.items(r); [put(T2(p), 'A-WALL') for p in W_]; [put(T2(p), 'A-FURN') for p in F]; c = t2(r.fp.centroid.coords[0]); v = t2(r.along); an = (math.degrees(math.atan2(v[1], v[0]))+90) % 180-90; txt(c, f'{r.id} {r.type}', .35, 'A-ANNO', an)
     for n, b in G.zone_boxes(z): g = G.hull(z).intersection(b).difference(d.plate); [(put(T2(p), 'A-ZONE'), txt(t2(p.representative_point().coords[0]), 'PROPOSED: '+G.ZONES[n][0].upper(), 1.2, 'A-ZONE')) for p in polys(g) if p.area > 300]
-    doc.saveas(f'{OUT}/dxf/deck_{d.no:02d}.dxf'); a = doc.audit(); return len(ms), len(a.errors)
+    doc.saveas(f'{HERE}/dxf/deck_{d.no:02d}.dxf'); a = doc.audit(); return len(ms), len(a.errors)
+if __name__ == '__main__':
+    import multiprocessing as mp; load(); os.makedirs(f'{HERE}/dxf', exist_ok=True)
+    with mp.get_context('fork').Pool(3) as p: r = p.map(dxf, sorted(DK), chunksize=1)
+    print('dxf files', len(r), 'entities', sum(q[0] for q in r), 'errors', sum(q[1] for q in r))
