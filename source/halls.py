@@ -6,6 +6,7 @@ HALL = dict(hx=34., y0=-384., y1=-304., z0=-32., z1=32., gallery=0., way=8., way
 GARDEN = dict(hx=47., y0=205., y1=265.2, z0=0., z1=28., way_x=30., tunnel_y=232., mouth=9.)      # the garden: half width, aft and forward wall, floor, ceiling, x of the aft doors, y and x of the tunnels under the ridge
 HOLD = dict(hx=46., y0=266., y1=360., z0=4., z1=20., well=-4., wx0=4., wx1=40.5, wy=(281., 309.5, 317.5, 346.), way_y=313.5, mouth=4.)      # main cargo hold: half width, aft and forward wall, floor, ceiling, floor of the wells, x and y of the wells, y and x of the two ways in from the main corridor on deck 23
 ENGINE = dict(x0=6., x1=78., y0=-425., y1=-388., z0=-28., z1=28., way_x=17., cross_y=-390.5, axis=(36., 5.))      # engine halls: inboard and outboard wall, aft and forward wall, floor, ceiling, x of the door from the reactor hall, y of the passage between the two halls, x and z of the thruster's axis
+VEH = dict(x0=7., x1=70., y0=176., y1=262., z0=-24., z1=-8., way_y=201.4, cross=(226., 238.), cross_h=8., lift=(16., 30., 268., 278.), gate_y=265.6, gate_h=7., top=4.)      # vehicle hold: inboard and outboard wall, aft and forward wall, floor, ceiling, y of the way in from the lift lobby on deck 29, y and height of the road between the halves; freight lift: x0, x1, y0, y1 of the shaft, y and height of its lower gate, upper floor
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
@@ -22,11 +23,11 @@ SPACES = [
     h('Spine cargo bay', 4, 24, -180, 140, -12, 12, 'plant', 'Pipes, cables and container clamps beside the main walkway.', True),
     h('Main cargo hold', -46, 46, 266, 360, 4, 20, 'hall', 'Containers, heavy cargo and spare hull plates under two travelling cranes.', built=True),
     h('Cargo wells', 4, 41, 281, 346, -4, 4, 'hall', 'Sunken container bays of the main cargo hold, with the way in from the main corridor.', True, True),
-    h('Freight lift', 16, 30, 268, 278, -24, 4, 'plant', 'Brings cargo up from the vehicle hold.'),
+    h('Freight lift', 16, 30, 268, 278, -24, 4, 'plant', 'An open platform, 14 x 10 m, between the vehicle hold and the main cargo hold.', built=True),
     h('Water tank', 50, 100, 172, 306, 4, 18, 'tank', 'Drinking water. It also shields the crew decks from the side.', True),
     h('Garden', 0, 47, 205, 265.2, 0, 28, 'hall', 'One valley across the ship: a park with a pond to starboard, food crops to port, and the main corridor under the ridge between them.', True, True),
     h('Fabrication hall', -47, 47, 154, 191, 4, 24, 'hall', 'Machine tools big enough to make a hull plate.'),
-    h('Vehicle hold', 7, 70, 176, 262, -24, -8, 'hall', 'Ground vehicles and fighter spares, above the hangar.', True),
+    h('Vehicle hold', 7, 70, 176, 262, -24, -8, 'hall', 'Ground vehicles to starboard, fighter spares to port, above the hangar. Reached from the lift lobby on deck 29.', True, True),
     h('Cold store', -50, 50, 266, 352, -20, -8, 'hall', 'Frozen food and seed stock.'),
     h('Fore stores', -50, 50, 156, 172, -28, -8, 'hall', 'Spare parts for the hangar and the spine.'),
     h('Sensor bay', 12, 50, 396, 476, -8, 8, 'plant', 'Radar, telescopes and docking gear in one bow prong.', True)]

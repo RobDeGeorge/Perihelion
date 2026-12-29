@@ -51900,6 +51900,29 @@
    ]
   },
   {
+   "section": "core_fore",
+   "deck": 29,
+   "floor_y": -24,
+   "paths": [
+    {
+     "points": [
+      [
+       -6.7,
+       -24.0,
+       -201.4
+      ],
+      [
+       6.7,
+       -24.0,
+       -201.4
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    }
+   ]
+  },
+  {
    "section": "spine",
    "deck": 23,
    "floor_y": 0,

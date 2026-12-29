@@ -14,12 +14,12 @@ LOBBY = 201.4                   # y of the fore lift lobby on every deck
 AFT_LOBBY = -268.               # y of the aft lift lobby
 STAIR_W, STAIR_L, LIFT = 2.6, 4.55, 2.2
 CORES = {                       # x of stair and lifts, y of the lobby wall they open onto, floors served
-    'Fore': dict(stair=2.5, lifts=(-.6, -3.1), y=LOBBY-HW, stops=[88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4, -48, -52], label='STAIRS A'),
+    'Fore': dict(stair=2.5, lifts=(-.6, -3.1), y=LOBBY-HW, stops=[88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4, -24, -48, -52], label='STAIRS A'),
     'Mid': dict(stair=3.2, lifts=(), y=219.9, stops=[80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4], label='STAIRS B'),      # second and third ways out of the tower
     'Bow': dict(stair=3.2, lifts=(), y=260.2, stops=[64, 60, 56, 52, 48, 44, 40, 0, -4], label='STAIRS C'),
     'Aft': dict(stair=2.5, lifts=(-.6, -3.1), y=AFT_LOBBY-HW, stops=[80, 76, 72, 68, 0]),
     'Hangar': dict(stair=0., lifts=(), y=182.5, stops=[-48, -52, -60])}
-NAMES = {88: 'Bridge', 0: 'Main deck', -4: 'Lower main deck', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
+NAMES = {88: 'Bridge', 0: 'Main deck', -4: 'Lower main deck', -24: 'Vehicle hold', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
 
 def meet(a, b):
     (p, d), (q, e) = a, b; k = d.x*e.y-d.y*e.x; t = ((q.x-p.x)*e.y-(q.y-p.y)*e.x)/k; return (p.x+d.x*t, p.y+d.y*t)
@@ -93,6 +93,8 @@ def layout(rooms, trench=None, env=None, windows=None):
             g = halls.HOLD                  # two short ways into the cargo wells
             for sx in (1, -1): paths.append(([(0, g['way_y']), (sx*(g['mouth']-.3), g['way_y'])], W, False)); doors.append(dict(p=(sx*(g['mouth']-.3), g['way_y']), kind='open', w=1.6, label='CARGO HOLD'))
         d = deck('equator', z, paths, doors, skips); corners('E', 'Equator gallery', z, d, sbox(-200, 158.7, 200, 382.3)); riser_rooms(z, 'E', False)
+    m = halls.VEH['x0']-.3          # lift lobby between the two halves of the vehicle hold
+    deck('core_fore', -24, [([(-m, LOBBY), (m, LOBBY)], W, False)], core('Fore', -24)+[dict(p=(sx*m, LOBBY), kind='open', w=1.6, label='FIGHTER SPARES' if sx < 0 else 'GROUND VEHICLES') for sx in (1, -1)])
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
     deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (hx+HW, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])

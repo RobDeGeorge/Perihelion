@@ -21,7 +21,7 @@ def hazard(s, a, b, n, z0, z1, off=.02, w=.6):
     for i in range(m): p, q = a+d*i+n*off, a+d*(i+1)+n*off; fc(s, [p+UP*z0, q+UP*z0, q+UP*z1, p+UP*z1], n, PAINT, YEL if i % 2 else BLK)
 
 # ------------------------------------------------------------------ SHELL OF THE HOLD
-tiles(sh, -X, YA, X, A0, F); tiles(sh, -X, B1, X, YB, F); tiles(sh, -X0, A0, X0, B1, F, shade(CONC, .85))
+L0, L1, M0, M1 = halls.VEH['lift']; [tiles(sh, *q, F) for q in ((-X, YA, X, M0), (-X, M0, L0, M1), (L1, M0, X, M1), (-X, M1, X, A0))]; tiles(sh, -X, B1, X, YB, F); tiles(sh, -X0, A0, X0, B1, F, shade(CONC, .85))
 for sx in (-1, 1): tiles(sh, min(sx*X1, sx*X), A0, max(sx*X1, sx*X), B1, F); tiles(sh, min(sx*RX1, sx*X1), S0, max(sx*RX1, sx*X1), S1, F)
 CH = 4.                                                                                  # the roof slopes in over the side walls
 LV = [(F, .35, MECH, DARK), (F+1.0, .35, PAINT, YEL), (F+1.25, .1, HULL, shade(NAVY, 3.2)), (F+4.2, .1, HULL, CREAM), (F+8., .1, PAINT, ORANGE), (F+8.4, .1, HULL, shade(CREAM, .82)), (C-CH, .1, HULL, shade(STEEL, .8)), (C, .1, HULL, GREY)]
@@ -196,16 +196,12 @@ for sx in (-1, 1):
 
 # ------------------------------------------------------------------ APRON: freight lift, dispatch, lost property
 lx0, lx1, ly0, ly1 = 16., 30., 268., 278.
-quad(pr, lx0, ly0, lx1, ly1, F+.01, MECH, GUN); hz_ = .5
-for a, b, c, d in ((lx0, ly0, lx1, ly0+hz_), (lx0, ly1-hz_, lx1, ly1), (lx0, ly0, lx0+hz_, ly1), (lx1-hz_, ly0, lx1, ly1)):
-    n = round(max(b*0+c-a, d-b)/1.0); long_x = c-a > d-b
-    for q in range(n): (paint(a+(c-a)*q/n, b, a+(c-a)*(q+1)/n, d, YEL if q % 2 else BLK, F, .016) if long_x else paint(a, b+(d-b)*q/n, c, b+(d-b)*(q+1)/n, YEL if q % 2 else BLK, F, .016))
-text(pr, 'FREIGHT LIFT', 1.4, (23, 273.6, F+.02), (-1, 0, 0), (0, -1, 0), PAINT, YEL, 2); text(pr, 'TO VEHICLE HOLD.  DO NOT DANCE', .55, (23, 271.8, F+.02), (-1, 0, 0), (0, -1, 0), PAINT, YEL, 2)
+rail(pr, (lx0, ly0-.1, F), (lx1, ly0-.1, F))                                                # the platform and its gates are in build_freight_lift.py
 for x in (lx0-.4, lx1+.4):
     for y in (ly0+.3, ly1-.3): solid(pr, (x-.3, y-.3, F), (x+.3, y+.3, F+7.5), HULL, ORANGE, .05); box(pr, (x+(.32 if x < 23 else -.32), y, F+3.7), (.06, .2, 7), MECH, STEEL); box(pr, (x, y, F+7.65), (.3, .3, .3), RED)
     box(pr, (x, 273, F+7.2), (.5, 9.4, .5), HULL, ORANGE, .05); rail(pr, (x, ly0+.6, F), (x, ly1-.6, F))
 box(pr, (23, ly0+.3, F+7.2), (14.8, .5, .5), HULL, ORANGE, .05); box(pr, (23, ly0+.3, F+6.3), (9, .16, 1.2), PAINT, NAVY); text(pr, 'FREIGHT LIFT', .75, (23, ly0+.4, F+6.3), (-1, 0, 0), UP, PAINT, WHT, 2)
-solid(pr, (31.6, 278.1, F), (32.2, 278.6, F+1.3), HULL, YEL, .04); display(pr, 'jobs', (31.9, 278.62, F+1.55), (-1, 0, 0), (0, -.3, .95), .7, .45, 6, .04); label(pr, 'DOWN IS THE ONE THAT ISN\'T UP', .07, (31.9, 278.615, F+1.0), (-1, 0, 0), BLK)
+solid(pr, (31.6, 275.1, F), (32.2, 275.6, F+1.3), HULL, YEL, .04); display(pr, 'jobs', (31.9, 275.62, F+1.55), (-1, 0, 0), (0, -.3, .95), .7, .45, 6, .04); label(pr, 'DOWN IS THE ONE THAT ISN\'T UP', .07, (31.9, 275.615, F+1.0), (-1, 0, 0), BLK)
 # dispatch office
 ox0, ox1, oy0, oy1, oz = -34., -19., YA+.12, YA+6.5, F+3.1
 quad(pr, ox0, oy0, ox1, oy1, F+.012, CLOTH, shade(NAVY, 2.)); solid(pr, (ox0-.2, oy0, oz), (ox1+.2, oy1+.4, oz+.3), HULL, shade(NAVY, 3.2), .06)

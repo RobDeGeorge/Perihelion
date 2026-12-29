@@ -306,6 +306,13 @@ The current plan has 965 rooms of 56 types and 1,962 windows. Rooms of one type 
 `python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 959 room doors using only the stairs, and can walk into every furnished room.
 `python check_faces.py out` confirms no surface shows its invisible back to someone inside.
 
+## Big halls
+Reactor hall, garden, cargo hold, two engine halls, vehicle hold and freight lift: one file each (`interior_<hall>.glb` and its collider), streamed from `interiors.json` like the corridors. `source/halls.py` holds their sizes, `source/hall_kit.py` the shared parts. `Light_*` sockets carry the lamps.
+
+- **Vehicle hold** (deck 29, Y -24 to -8): two halls, 63 x 86 m each, either side of the fore core's lift lobby, joined by a 12 m road. Ground vehicles to starboard, fighter spares to port. The vehicles are separate nodes from `source/vehicles.py`; none of them drives yet.
+- **Freight lift**: `Lift_Freight_1`, a 14 x 10 m platform between the vehicle hold and the cargo hold on deck 22. It works like the other lifts (E up, Q down). Its node carries `half` and `depth`, the size of the platform; lifts without them are ordinary cars.
+- **Change them**: `python build_vehicle_hold.py tex out 0 renders enter,rovers` also draws pictures. Build the halls before `build_corridors.py`, which lists them in `interiors.json`.
+
 ## Rooms inside the command tower
 127 furnished rooms fill the middle of decks 3 to 13, inside the ring corridor. They have no windows. `source/inner.py` sets their sizes and packs them; what is left over is closed duct shaft.
 
@@ -352,6 +359,13 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     python textures.py tex
     python build_ship.py tex out 0      # or 1, 2, hull. 0 also writes the deck plan
     python build_hangar.py tex out 0
+    python garden_textures.py tex
+    python build_reactor_hall.py tex out 0
+    python build_garden.py tex out 0
+    python build_cargo_hold.py tex out 0
+    SIDE=S python build_engine_hall.py tex out 0    # and SIDE=P
+    python build_vehicle_hold.py tex out 0
+    python build_freight_lift.py tex out 0
     python build_corridors.py tex out 0
     python build_shells.py tex out 0    # rooms that take the shape of the hull
     python build_rooms.py tex out 0

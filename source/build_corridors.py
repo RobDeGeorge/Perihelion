@@ -5,7 +5,7 @@ import corridors as K, json, glob
 from mathutils.geometry import tessellate_polygon
 DECKS = json.load(open(f'{OUT}/layout.json')); PLAN = json.load(open(f'{OUT}/deck_plan.json'))
 H, DOOR_H = K.H, 2.15
-STRIPE = dict(tower=BLUE, equator=OCH, spine=RUST, reactor=(.55, .07, .05), hangar=YEL, core=(.25, .30, .33))
+STRIPE = dict(tower=BLUE, equator=OCH, spine=RUST, reactor=(.55, .07, .05), hangar=YEL, core=(.25, .30, .33), core_fore=(.17, .38, .20))
 PROFILE = [(.06, 0), (.06, .30), (0, .36), (0, 1.16), (0, 1.30), (0, 1.92), (.30, 2.40), (.30, H)]      # (inset from the wall line, height)
 for m in (HULL, FLOOR): SCALE[m] = 4.              # finer plating than the hangar
 R.seed(11); _text = text

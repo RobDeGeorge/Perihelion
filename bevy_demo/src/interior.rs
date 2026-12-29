@@ -14,7 +14,7 @@ const LAMPS: usize = 14;
 const LAMP_LUMENS: f32 = 7.0e4;
 const LIFT_SPEED: f32 = 6.0;
 const LIFT_ACCEL: f32 = 2.0;
-/// Inside half-width and depth of a lift car.
+/// Inside half-width and depth of an ordinary lift car. A lift node can give its own as `half` and `depth`.
 const CAR: Vec2 = Vec2::new(1.0, 2.1);
 
 struct Section { file: String, bounds: (Vec3, Vec3), lamps: Vec<Vec3> }
@@ -38,10 +38,10 @@ pub struct RoomDoor { pub room: String, pub kind: String, pub shut: Vec3, pub sl
 
 /// A lift car. Heights are floor levels in ship space. `open` runs from 0 to 1.
 #[derive(Component)]
-pub struct Lift { pub name: String, pub stops: Vec<f32>, pub target: f32, pub speed: f32, pub open: f32 }
+pub struct Lift { pub name: String, pub size: Vec2, pub stops: Vec<f32>, pub target: f32, pub speed: f32, pub open: f32 }
 
 #[derive(Component)]
-pub struct LiftDoor { lift: String, shut: Vec3, slide: f32 }
+pub struct LiftDoor { lift: String, shut: Vec3, slide: f32, half: f32 }
 
 pub struct InteriorPlugin;
 
@@ -104,18 +104,19 @@ fn find_parts(mut commands: Commands, new: Query<(Entity, &Name, &Transform, &Gl
         if name.starts_with("RoomDoor_") {
             commands.entity(entity).insert(RoomDoor { room: text("room"), kind: text("type"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, open: 0.0 });
         } else if name.starts_with("LiftDoor_") {
-            commands.entity(entity).insert(LiftDoor { lift: text("lift"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32 });
+            commands.entity(entity).insert(LiftDoor { lift: text("lift"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, half: x["half"].as_f64().unwrap_or(0.34) as f32 });
         } else if name.starts_with("Lift_") {
             let stops = x["stops"].as_array().into_iter().flatten().filter_map(|v| v.as_f64()).map(|v| v as f32).collect();
-            commands.entity(entity).insert(Lift { name: name.to_string(), stops, target: transform.translation.y, speed: 0.0, open: 0.0 });
+            let size = Vec2::new(x["half"].as_f64().map_or(CAR.x, |v| v as f32), x["depth"].as_f64().map_or(CAR.y, |v| v as f32));
+            commands.entity(entity).insert(Lift { name: name.to_string(), size, stops, target: transform.translation.y, speed: 0.0, open: 0.0 });
         }
     }
 }
 
 /// Position of `p` relative to a car's front edge: x across, z into the car.
-fn in_car(p: Vec3, car: Vec3) -> bool {
+fn in_car(p: Vec3, car: Vec3, size: Vec2) -> bool {
     let d = p - car;
-    d.x.abs() < CAR.x && d.z > 0.0 && d.z < CAR.y && d.y.abs() < 0.5
+    d.x.abs() < size.x && d.z > 0.0 && d.z < size.y && d.y.abs() < 0.5
 }
 
 fn lifts(time: Res<Time>, keys: Res<ButtonInput<KeyCode>>, walker: Option<Single<&Walker>>, mut lifts: Query<(&mut Transform, &mut Lift)>) {
@@ -124,7 +125,11 @@ fn lifts(time: Res<Time>, keys: Res<ButtonInput<KeyCode>>, walker: Option<Single
     for (mut transform, mut lift) in &mut lifts {
         let car = transform.translation;
         let d = walker.feet - car;
-        let inside = in_car(walker.feet, car);
+        let inside = in_car(walker.feet, car, lift.size);
+        // a car this wide is an open platform with gates on both sides; people wait up to 5 m from either
+        let platform = lift.size.x > 2.0;
+        let size = lift.size;
+        let near = |ahead: f32, behind: f32| if platform { d.x.abs() < size.x + 0.5 && d.z > -5.0 && d.z < size.y + 6.5 } else { d.x.abs() < 1.2 && d.z > -ahead && d.z < behind };
         if inside {
             // each press picks the next deck in that direction, so several presses go further
             let from = lift.target;
@@ -132,12 +137,12 @@ fn lifts(time: Res<Time>, keys: Res<ButtonInput<KeyCode>>, walker: Option<Single
                 else if keys.just_pressed(KeyCode::KeyQ) { lift.stops.iter().copied().filter(|s| *s < from - 0.1).max_by(f32::total_cmp) }
                 else { None };
             if let Some(s) = next { lift.target = s }
-        } else if d.x.abs() < 1.2 && d.z < 0.5 && d.z > -2.6 && lift.speed == 0.0
+        } else if near(2.6, 0.5) && lift.speed == 0.0
             && let Some(s) = lift.stops.iter().copied().find(|s| (s - walker.feet.y).abs() < 1.0) {
             lift.target = s; // waiting at a landing calls the car
         }
         let gap = lift.target - car.y;
-        let waiting = !inside && d.x.abs() < 1.2 && d.z.abs() < 2.8 && d.y.abs() < 1.0;
+        let waiting = !inside && near(2.8, 2.8) && d.y.abs() < 1.0;
         if gap.abs() < 0.002 {
             lift.speed = 0.0;
             if car.y != lift.target { transform.translation.y = lift.target }
@@ -153,16 +158,16 @@ fn lifts(time: Res<Time>, keys: Res<ButtonInput<KeyCode>>, walker: Option<Single
 
 pub fn lift_doors(lifts: Query<(&Transform, &Lift), Without<LiftDoor>>, mut doors: Query<(&mut Transform, &LiftDoor)>, mut solids: ResMut<DynamicSolids>) {
     solids.boxes.clear();
-    for (t, _) in &lifts {
+    for (t, l) in &lifts {
         // car floor, reaching just past the sill
-        solids.boxes.push(Solid { centre: t.translation + Vec3::new(0.0, -0.1, CAR.y / 2.0 - 0.015), rotation: Quat::IDENTITY, half: Vec3::new(1.1, 0.1, CAR.y / 2.0 + 0.015) });
+        solids.boxes.push(Solid { centre: t.translation + Vec3::new(0.0, -0.1, l.size.y / 2.0 - 0.015), rotation: Quat::IDENTITY, half: Vec3::new(l.size.x + 0.1, 0.1, l.size.y / 2.0 + 0.015) });
     }
     for (mut transform, door) in &mut doors {
         let car = lifts.iter().find(|(_, l)| l.name == door.lift);
         let open = car.map_or(0.0, |(t, l)| if (t.translation.y - door.shut.y).abs() < 0.01 { l.open } else { 0.0 });
         let place = door.shut + Vec3::X * door.slide * open * open * (3.0 - 2.0 * open);
         if transform.translation != place { transform.translation = place }
-        if open < 0.7 { solids.boxes.push(Solid { centre: door.shut + Vec3::Y * 1.2, rotation: Quat::IDENTITY, half: Vec3::new(0.34, 1.2, 0.06) }) }
+        if open < 0.7 { solids.boxes.push(Solid { centre: door.shut + Vec3::Y * 1.2, rotation: Quat::IDENTITY, half: Vec3::new(door.half, 1.2, 0.06) }) }
     }
 }
 
@@ -205,7 +210,7 @@ fn hud(walker: Option<Single<&Walker>>, room: Res<InRoom>, interiors: Res<Interi
     let line = walker.map_or_else(|| "F  walk inside".to_string(), |w| {
         let n = deck(w.feet.y);
         let mut s = format!("Deck {n}  {}", interiors.decks[n.to_string()].as_str().unwrap_or_default());
-        if let Some((t, l)) = lifts.iter().find(|(t, _)| in_car(w.feet, t.translation)) {
+        if let Some((t, l)) = lifts.iter().find(|(t, l)| in_car(w.feet, t.translation, l.size)) {
             s = if (t.translation.y - l.target).abs() > 0.01 { format!("{s}\nLift to deck {}   E  higher   Q  lower", deck(l.target)) } else { format!("{s}\nE  up   Q  down") };
         } else if room.door.is_some() {
             s = format!("{s}\n{}", room.label);
@@ -229,7 +234,7 @@ mod tests {
         let mut app = App::new();
         app.add_plugins(MinimalPlugins).insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(16)))
             .init_resource::<ButtonInput<KeyCode>>().init_resource::<DynamicSolids>().add_systems(Update, (lifts, lift_doors).chain());
-        let car = app.world_mut().spawn((Transform::from_xyz(0.0, -52.0, 0.0), Lift { name: "Lift_T_1".into(), stops: vec![-52.0, -48.0, 0.0], target: -52.0, speed: 0.0, open: 0.0 })).id();
+        let car = app.world_mut().spawn((Transform::from_xyz(0.0, -52.0, 0.0), Lift { name: "Lift_T_1".into(), size: CAR, stops: vec![-52.0, -48.0, 0.0], target: -52.0, speed: 0.0, open: 0.0 })).id();
         let me = app.world_mut().spawn(Walker { feet: Vec3::new(0.0, -52.0, 1.0), yaw: 0.0, pitch: 0.0 }).id();
         for _ in 0..80 { app.update(); }
         assert_eq!(app.world().get::<Lift>(car).unwrap().open, 1.0);
@@ -248,10 +253,32 @@ mod tests {
         assert_eq!(app.world().get::<Lift>(car).unwrap().open, 1.0);
     }
 
+    /// The freight platform is called from either side, by the shaft as well as across it, and carries someone standing anywhere on it.
+    #[test]
+    fn freight_platform_comes_and_carries() {
+        let mut app = App::new();
+        app.add_plugins(MinimalPlugins).insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(16)))
+            .init_resource::<ButtonInput<KeyCode>>().init_resource::<DynamicSolids>().add_systems(Update, (lifts, lift_doors).chain());
+        let car = app.world_mut().spawn((Transform::from_xyz(0.0, 4.0, 0.0), Lift { name: "Lift_F".into(), size: Vec2::new(6.8, 9.8), stops: vec![-24.0, 4.0], target: 4.0, speed: 0.0, open: 0.0 })).id();
+        let me = app.world_mut().spawn(Walker { feet: Vec3::new(5.0, -24.0, 14.0), yaw: 0.0, pitch: 0.0 }).id();
+        for _ in 0..1000 { app.update(); }
+        assert_eq!(app.world().get::<Transform>(car).unwrap().translation.y, -24.0);
+        assert_eq!(app.world().get::<Lift>(car).unwrap().open, 1.0);
+        app.world_mut().get_mut::<Walker>(me).unwrap().feet = Vec3::new(-6.0, -24.0, 9.0);
+        app.world_mut().resource_mut::<ButtonInput<KeyCode>>().press(KeyCode::KeyE);
+        for _ in 0..1000 {
+            app.update();
+            app.world_mut().resource_mut::<ButtonInput<KeyCode>>().clear();
+            let y = app.world().get::<Transform>(car).unwrap().translation.y;
+            app.world_mut().get_mut::<Walker>(me).unwrap().feet.y = y;
+        }
+        assert_eq!(app.world().get::<Transform>(car).unwrap().translation.y, 4.0);
+    }
+
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 18);
+        assert_eq!(i.sections.len(), 20);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));
