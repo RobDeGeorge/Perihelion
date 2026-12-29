@@ -28,11 +28,11 @@ STACK = _stack()
 def calculation(pdf):
     prep(); s = Sheet('S-002', 'Structural calculation', 'No scale', 'Step by step, so that it can be checked'); x, y = 30, 560
     for m in Q.LINES:
-        hd = m.startswith('#'); L = textwrap.wrap(m.lstrip('#'), 92); h = len(L)*4.9+(3 if hd else 2)
-        if y-h-(12 if hd else 0) < 22: x += 325; y = 560
+        hd = m.startswith('#'); L = textwrap.wrap(m.lstrip('#'), 88); h = len(L)*7.4+(3 if hd else 2)
+        if y-h-(30 if hd else 0) < 22: x += 325; y = 560
         if hd: y -= 4
-        for l in L: s.t(x, y, l, 10 if hd else 8.6, w='bold' if hd else 'normal', va='top'); y -= 6 if hd else 4.9
-        y -= 2
+        for l in L: s.t(x, y, l, 16 if hd else 13, w='bold' if hd else 'normal', va='top'); y -= 9 if hd else 7.4
+        y -= 3
     if x > 360: print('CALCULATION OFF THE SHEET')
     s.notes(['#Symbols', 'p pressure, b spacing of frames, t plate thickness, w load per metre, L span, D plate stiffness, Z section modulus, I second moment of area, A area.', '#Sources', 'Plate and beam formulas: Roark. Column curves and slenderness limits: EN 1993-1-1. Load factors: EN 1990. Glass pane factor 0.485 for sides 1 : 1.5, all edges simply held.', '#Program', 'cad/struct_calc.py makes this text and the table on S-001 from the same numbers, and stops if a member is overloaded.']); s.save(pdf)
 def framing_plan(no, z, nm, c, pdf):
@@ -85,7 +85,7 @@ def wall_sheet(no, title, sub, lean, where, pdf):
     s = Sheet(no, title, 10, sub, where=where); W_, H_ = 645, 555; ox, oy = -1.6, -.95; ax = s.view(30, 20, W_, H_, ox, oy, 10); ax.set_clip_on(True); X, room = wall_section(ax, lean)
     tx = -1.45
     for y, tip, m in ((4.35, (X(.003, 4.35), 4.35), 'Debris shield, 6 mm aluminium'), (4.15, (X(.05, 4.2), 4.2), 'Gap 94 mm, blanket insulation'), (3.85, (X(.112, 3.9), 3.9), 'Pressure plate HP25, 25 mm S690QL'), (3.45, (X(.3, 3.4), 3.4), 'Frame F1 every 1.60 m\nT 300 x 12 + 150 x 20'), (2.95, (X(.3, 2.8), 2.8), 'Bracket against tipping'), (2.45, (X(.16, 2.63), 2.63), 'Coaming W1, flat 150 x 60\nwelded all round'), (2.05, (X(.03, 2.05), 2.05), 'Outer pane 20 mm, no pressure'), (1.7, (X(.125, 1.7), 1.7), 'Two panes of 50 mm: each\nholds the pressure alone'), (.45, (X(.52, .06), .06), 'Bracket 250 x 250 x 15\nabove and below the deck'), (-.45, (X(.112, -.4), -.4), 'Full strength weld, plate to\ndeck edge, 100 % tested')): leader(ax, tip, (tx, y), m, 2.6, ha='left')
-    for tip, at, m in (((2.85, -.025), (2.0, .55), 'Deck plate DP10, 10 mm S355J2, ties the two sides of the ship'), ((2.2, -.2), (2.0, .38), 'Deck beam on the frame line where it can be, every 1.60 m'), ((1.54, -.09), (2.0, .21), 'Stiffeners, bulb flat 110 x 10 every 533 mm'), ((X(.49, .85), .85), (2.0, .95), 'Insulation 90 mm and vapour barrier, lining 25 mm'), ((2.4, 3.39), (2.0, 3.15), 'Ceiling at 3.40 m, void of 300 mm for branch ducts and cables')): leader(ax, tip, at, m, 2.6, ha='left')
+    for tip, at, m in (((1.2, -.025), (2.0, .55), 'Deck plate DP10, 10 mm S355J2, ties the two sides of the ship'), ((1.33, -.2), (2.0, .38), 'Deck beam on the frame line where it can be, every 1.60 m'), ((1.54, -.09), (2.0, .21), 'Stiffeners, bulb flat 110 x 10 every 533 mm'), ((X(.49, .85), .85), (2.0, .95), 'Insulation 90 mm and vapour barrier, lining 25 mm'), ((2.4, 3.39), (2.0, 3.15), 'Ceiling at 3.40 m, void of 300 mm for branch ducts and cables')): leader(ax, tip, at, m, 2.6, ha='left')
     dim(ax, (3.45, 0), (3.45, ROOM_H), -4, 8); dim(ax, (3.45, ROOM_H), (3.45, 3.7), -4, 8); dim(ax, (3.45, 3.7), (3.45, 4.), -4, 8); dim(ax, (3.45, 0), (3.45, 4.), -16, 8); dim(ax, (room+.25, 0), (room+.25, SILL_), -2, 8); dim(ax, (room+.25, SILL_), (room+.25, HEAD_), -2, 8)
     y = 1.0; [dim(ax, (X(a, y), y), (X(b, y), y), -3-5*i, 7, m) for i, (a, b, m) in enumerate(((0, .1, '100'), (.1, .125, '25'), (.125, .445, '320')))]
     dim(ax, (X(0, ROOM_H), ROOM_H), (room, ROOM_H), 5, 8, f'{(room-X(0, ROOM_H))*1000:.0f}'); dim(ax, (X(0, 0), 0), (room, 0), -8, 8, f'{(room-X(0, 0))*1000:.0f}')
