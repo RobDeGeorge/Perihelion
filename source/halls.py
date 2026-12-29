@@ -1,0 +1,27 @@
+"""The big spaces of the ship: what fills the hull apart from the ordinary rooms. Plain data, no imports, used by the models and by cad/space.py.
+x0..x1 is starboard; pair=True puts the same space to port as well. z0 is the floor and z1 the top, both on the 4 m deck grid. cad/space.py trims each one to
+the hull and round everything already there, in this order, so the sizes here are the most a space may take.
+kind: 'hall' people work in it, 'tank' sealed, 'plant' machinery with crawlways only. built: a model exists."""
+HALL = dict(hx=34., y0=-384., y1=-304., z0=-32., z1=32., gallery=0., way=8., way_y=-268.)      # reactor hall: half width, aft and forward wall, floor, ceiling, entrance deck, x of the two ways in
+def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
+SPACES = [
+    h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
+    h('Engine hall', 6, 78, -442, -388, -28, 28, 'hall', 'Pumps and mounts for one main thruster.', True),
+    h('Upper engine plant', -50, 50, -442, -388, 32, 52, 'plant', 'Feed pumps for the upper thruster.'),
+    h('Lower engine plant', -50, 50, -442, -388, -52, -32, 'plant', 'Feed pumps for the two lower thrusters.'),
+    h('Heat exchanger hall', 37, 90, -384, -304, -24, 24, 'hall', 'Takes heat from the reactor out to the fins and pylons.', True),
+    h('Shield tank', -60, 60, -384, -304, 36, 56, 'tank', 'Water between the reactor and the crew rooms above it.'),
+    h('Coolant tank', -60, 60, -384, -304, -52, -36, 'tank', 'Reserve coolant, drained to here in an emergency.'),
+    h('Propellant tank', 42, 88, -300, -212, -36, 36, 'tank', 'Main propellant.', True),
+    h('Upper oxidiser tank', -39, 39, -300, -278, 8, 36, 'tank', 'Oxidiser, forward of the reactor.'),
+    h('Lower oxidiser tank', -39, 39, -300, -278, -36, -4, 'tank', 'Oxidiser, forward of the reactor.'),
+    h('Nacelle drive', 134, 192, -440, -90, -36, 4, 'plant', 'Coils and power for one nacelle. No air inside.', True),
+    h('Spine cargo bay', 4, 24, -180, 140, -12, 12, 'plant', 'Pipes, cables and container clamps beside the main walkway.', True),
+    h('Main cargo hold', -46, 46, 266, 368, 4, 24, 'hall', 'Heavy cargo and spare hull plates.'),
+    h('Water tank', 50, 100, 172, 306, 4, 28, 'tank', 'Drinking water. It also shields the crew decks from the side.', True),
+    h('Garden', 7, 47, 206, 258, 4, 28, 'hall', 'Trees, grass and a pond to starboard, food crops to port.', True),
+    h('Fabrication hall', -47, 47, 154, 191, 4, 24, 'hall', 'Machine tools big enough to make a hull plate.'),
+    h('Vehicle hold', 7, 70, 176, 262, -28, -8, 'hall', 'Ground vehicles and fighter spares, above the hangar.', True),
+    h('Cold store', -50, 50, 266, 352, -28, -8, 'hall', 'Frozen food and seed stock.'),
+    h('Fore stores', -50, 50, 152, 172, -28, -8, 'hall', 'Spare parts for the hangar and the spine.'),
+    h('Sensor bay', 12, 50, 396, 476, -8, 8, 'plant', 'Radar, telescopes and docking gear in one bow prong.', True)]
