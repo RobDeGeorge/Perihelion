@@ -119,7 +119,22 @@ def bake_ao(objs, hide=(), dist=7, samples=48, low=.30):
         A = o.data.color_attributes['AO']; C = o.data.color_attributes['Color']; n = len(A.data); a = np.empty(n*4, 'f'); c = np.empty(n*4, 'f'); A.data.foreach_get('color', a); C.data.foreach_get('color', c); a = a.reshape(-1, 4); c = c.reshape(-1, 4)
         c[:, :3] *= low+(1-low)*np.clip(a[:, :1], 0, 1); C.data.foreach_set('color', c.ravel()); o.data.color_attributes.remove(A); o.data.color_attributes.active_color = o.data.color_attributes['Color']; o.select_set(False)
     for o in hide: o.hide_render = False
+def tidy(fn):
+    """mends what the exporter leaves behind: tangents of zero length (slivers in letters) and vertex colours above 1"""
+    import json, struct, numpy as np
+    d = bytearray(open(fn, 'rb').read()); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20+n]); base = 28+n; seen = 0
+    def arr(i, k):
+        a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]
+        return np.ndarray((a['count'], k), '<f4', d, base+v.get('byteOffset', 0)+a.get('byteOffset', 0), (v.get('byteStride', 4*k), 4)) if a['componentType'] == 5126 else None
+    for m in j.get('meshes', []):
+        for p in m['primitives']:
+            q = p['attributes']; c = q.get('COLOR_0'); t = q.get('TANGENT')
+            if c is not None and (v := arr(c, {'VEC3': 3, 'VEC4': 4}[j['accessors'][c]['type']])) is not None and v.max() > 1: np.clip(v, 0, 1, v); a = j['accessors'][c]; assert 'max' not in a; seen = 1
+            if t is not None:
+                v = arr(t, 4); i = np.flatnonzero(np.linalg.norm(v[:, :3], axis=1) < .5)
+                if len(i): N = arr(q['NORMAL'], 3)[i]; e = np.where(abs(N[:, :1]) < .7, [[1., 0, 0]], [[0, 1., 0]]); u = np.cross(N, e); v[i, :3] = u/np.linalg.norm(u, axis=1, keepdims=True); v[i, 3] = 1; seen = 1
+    if seen: open(fn, 'wb').write(d)
 def export(fn, sel, **kw):
     bpy.ops.object.select_all(action='DESELECT')
     for o in sel: o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=fn, export_format='GLB', export_yup=True, export_animations=False, export_extras=True, use_selection=True, **kw); print(fn, os.path.getsize(fn)//1024, 'KB')
+    bpy.ops.export_scene.gltf(filepath=fn, export_format='GLB', export_yup=True, export_animations=False, export_extras=True, use_selection=True, **kw); tidy(fn); print(fn, os.path.getsize(fn)//1024, 'KB')

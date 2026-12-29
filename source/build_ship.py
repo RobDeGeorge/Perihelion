@@ -366,7 +366,8 @@ for n, t, z, (x0, x1, y0, y1), hh in (('38HS01', 'Hangar bay A', -60, (8, 41.6, 
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)])
 if not HULLONLY: deckplan.finish(OUT, PLAN)
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
-import halls; h_ = halls.HALL; hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.2, h_['y0']-.2), (h_['hx']+.2, h_['y0']-.2), (h_['hx']+.2, h_['y1']+.2), (-h_['hx']-.2, h_['y1']+.2))] for z in (h_['z0']-.4, h_['z1']+.2)], 0.)      # the reactor hall
+import halls
+for h_, z0, z1 in ((halls.HALL, halls.HALL['z0']-.4, halls.HALL['z1']+.2), (halls.GARDEN, -1.7, halls.GARDEN['z1']+.3)): hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.3, h_['y0']-.2), (h_['hx']+.3, h_['y0']-.2), (h_['hx']+.3, h_['y1']+.3), (-h_['hx']-.3, h_['y1']+.3))] for z in (z0, z1)], 0.)      # the reactor hall and the garden
 clip_all()
 
 # ------------------------------------------------------------------ -> BLENDER

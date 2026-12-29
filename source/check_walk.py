@@ -27,8 +27,16 @@ while Q:
         if T.ray_cast(g+up*.1, up, 1.75)[0]: continue            # head room
         q.z = g.z
         if key(q) not in seen: seen.add(key(q)); Q.append(q)
-bad = 0
-for n, (x, y, z) in {'pad 1': (17, 199, -60), 'pad 3': (20, 235, -60), 'cargo alcove aft': (33, 184, -60), 'ready room': (4, 196, -60), 'passage': (0, 217, -60), 'workshop': (4, 232, -60), 'bay B': (-14, 217, -60), 'bay B pad 6': (-20, 235, -60), 'stair landing A': (18.4, 187.8, -56), 'gallery A': (9.4, 200, -52), 'gallery A forward': (28, 246.6, -52), 'control room': (0, 212, -52), 'gallery B': (-9.4, 220, -52), 'gallery B forward': (-28, 246.6, -52), 'reactor gallery': (8, -306, 0), 'reactor gallery port': (-32, -330, 0), 'round the core': (0, -328.6, 0), 'behind the core': (0, -359.4, 0), 'watch cabin': (0, -381.6, 0), 'starboard stairs, half way': (28.6, -350.0, -16), 'port stairs, half way': (-28.6, -350.0, -16), 'reactor floor aft': (-6, -377, -32), 'reactor floor forward': (0, -308, -32), 'turbine 1': (15.8, -321, -32), 'cabinets': (31.5, -330, -32), 'lockers': (-18, -308, -32)}.items():
+bad = 0; shut = []                      # every corridor must be clear from end to end
+for d in json.load(open(f'{OUT}/layout.json')):
+    for p, w, loop in d['paths']:
+        for a, b in zip(p, p[1:]+(p[:1] if loop else [])):
+            a, b = V((*a, d['floor'])), V((*b, d['floor'])); t = (b-a).normalized(); s_ = V((-t.y, t.x, 0)); L = (b-a).length
+            for m in range(int((L-.8)/2)+1):                    # 2 m at a time, something in the way is fine if there is room beside it
+                n_ = min(2., L-.8-2*m); lanes = [i*(w/2-.4)/3 for i in range(-3, 4)]; hit = [next((q for h in (.5, 1.2, 2.0) for q in [T.ray_cast(a+t*(.4+2*m)+s_*off+up*h, t, n_)[0]] if q), None) for off in lanes]
+                if n_ > .1 and all(hit): shut.append((d['section'], d['floor'], [round(e, 1) for e in hit[3]]))
+bad += len(shut); print('corridors blocked', len(shut), shut[:6])
+for n, (x, y, z) in {'pad 1': (17, 199, -60), 'pad 3': (20, 235, -60), 'cargo alcove aft': (33, 184, -60), 'ready room': (4, 196, -60), 'passage': (0, 217, -60), 'workshop': (4, 232, -60), 'bay B': (-14, 217, -60), 'bay B pad 6': (-20, 235, -60), 'stair landing A': (18.4, 187.8, -56), 'gallery A': (9.4, 200, -52), 'gallery A forward': (28, 246.6, -52), 'control room': (0, 212, -52), 'gallery B': (-9.4, 220, -52), 'gallery B forward': (-28, 246.6, -52), 'reactor gallery': (8, -306, 0), 'reactor gallery port': (-32, -330, 0), 'round the core': (0, -328.6, 0), 'behind the core': (0, -359.4, 0), 'watch cabin': (0, -381.6, 0), 'starboard stairs, half way': (28.6, -350.0, -16), 'port stairs, half way': (-28.6, -350.0, -16), 'reactor floor aft': (-6, -377, -32), 'reactor floor forward': (0, -308, -32), 'turbine 1': (15.8, -321, -32), 'cabinets': (31.5, -330, -32), 'lockers': (-18, -308, -32), 'garden, starboard door': (30, 207, 0), 'garden, port door': (-30, 207, 0), 'garden tunnel starboard': (12, 232, 0), 'garden tunnel port': (-12, 232, 0), 'jetty': (25, 239, .3), 'lookout': (39.6, 258, 4.7), 'top of the ridge': (-2.6, 240, 3.6), 'bandstand': (20.6, 212.6, .7), 'greenhouse': (-23.1, 217, .1), 'orchard': (-24, 246, 0), 'behind the wheat': (-30, 262, 0)}.items():
     d = min((V((x, y, z))-p).length for p in pts); ok = d < .8; bad += not ok; print(f'{"ok  " if ok else "FAIL"} {n:20s} nearest {d:.2f} m')
 P = json.load(open(f'{OUT}/deck_plan.json')); grid = {}
 for p in pts: grid.setdefault((round(p.x/2), round(p.y/2), round(p.z/4)), []).append(p)

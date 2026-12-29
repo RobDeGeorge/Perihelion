@@ -60,6 +60,7 @@ fn find_parts(mut commands: Commands, names: Query<(Entity, &Name, &Transform), 
             let warm = Color::srgb(1.0, 0.9, 0.77);
             let (intensity, range, color) = match kind.split('_').next() {
                 Some("Bay") => (8.0e6, 48.0, warm),
+                Some("Sun") => (2.2e7, 80.0, Color::srgb(1.0, 0.95, 0.85)), // the garden
                 Some("Hall") => (2.6e7, 75.0, warm), // the reactor hall, 64 m high
                 Some("Core") => (2.6e7, 70.0, Color::srgb(0.16, 0.45, 1.0)), // the reactor
                 Some("Room") => (4.5e5, 20.0, warm),

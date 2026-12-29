@@ -81,7 +81,7 @@ async function setHull(name) { const h = await fetchModel(name); if (hull) { S.r
 // ---- corridors and hangar
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
 halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
-const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
+const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
 /** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name> */
 function movers(root) {
   const list = []; root.traverse(o => { const m = /^(Spin|Swing)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !/^S(pin|wing)_/.test(o.parent?.name ?? '')) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone() }); }); return list;
@@ -214,7 +214,8 @@ let flood = false;
 function light() {
   const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
   if (here?.at) { const t = ship.templates[here.type], q = new T.Quaternion().setFromAxisAngle(Y, here.yaw), o = V3(...here.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); }
-  else { hall = Object.values(halls).find(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)); if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
+  // a big hall comes before the corridors round it; the main corridor runs under the garden's ridge
+  else { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = Math.abs(p.x) < 8.9 && p.y < 3; hall = inside.find(h => h.file.startsWith('interior_') && !(h.file === 'interior_garden' && under)) ?? inside[0]; if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
   indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
   lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); } });

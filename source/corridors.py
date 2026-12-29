@@ -68,6 +68,10 @@ def layout(rooms, trench=None):
         if z == 0:
             paths += [([(0, 160.), (0, 146.)], SPINE_W, False)]; skips = [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))]
             for sx in (1, -1): paths.append(([(sx*side_x(240), 240), (sx*(side_x(240)+3.4), 240)], W, False)); doors.append(dict(p=(sx*(side_x(240)+3.4), 240), kind='sealed', w=1.6, label='DOCKING PORT '+('STARBOARD' if sx > 0 else 'PORT')))
+            g = halls.GARDEN                # two doors into the garden from the lift lobby, two tunnels under its ridge from the main corridor
+            for sx in (1, -1):
+                paths += [([(sx*g['way_x'], LOBBY), (sx*g['way_x'], g['y0']-.3)], W, False), ([(0, g['tunnel_y']), (sx*(g['mouth']-.3), g['tunnel_y'])], W, False)]
+                doors += [dict(p=(sx*g['way_x'], g['y0']-.3), kind='open', w=1.6, label='GARDEN'), dict(p=(sx*(g['mouth']-.3), g['tunnel_y']), kind='open', w=1.6, label='GARDEN')]
         deck('equator', z, paths, doors, skips)
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
