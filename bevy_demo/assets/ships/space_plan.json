@@ -67,16 +67,16 @@
   "name": "Engine hall",
   "side": "S",
   "kind": "hall",
-  "use": "Pumps and mounts for one main thruster.",
-  "built": false,
+  "use": "The front end of one main thruster with its pumps and mounts. Reached from the reactor hall on deck 23.",
+  "built": true,
   "floor": -28,
   "top": 28,
-  "area": 3888,
-  "volume": 217728,
+  "area": 2664,
+  "volume": 149184,
   "outline": [
    [
     6.0,
-    -442.0
+    -425.0
    ],
    [
     6.0,
@@ -88,7 +88,7 @@
    ],
    [
     78.0,
-    -442.0
+    -425.0
    ]
   ],
   "holes": []
@@ -98,16 +98,16 @@
   "name": "Engine hall",
   "side": "P",
   "kind": "hall",
-  "use": "Pumps and mounts for one main thruster.",
-  "built": false,
+  "use": "The front end of one main thruster with its pumps and mounts. Reached from the reactor hall on deck 23.",
+  "built": true,
   "floor": -28,
   "top": 28,
-  "area": 3888,
-  "volume": 217728,
+  "area": 2664,
+  "volume": 149184,
   "outline": [
    [
     -78.0,
-    -442.0
+    -425.0
    ],
    [
     -78.0,
@@ -119,7 +119,7 @@
    ],
    [
     -6.0,
-    -442.0
+    -425.0
    ]
   ],
   "holes": []

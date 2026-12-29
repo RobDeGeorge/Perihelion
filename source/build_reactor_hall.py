@@ -35,14 +35,18 @@ def wallrun(o, t, n, L, m, holes=()):
             if z0 == F: col_ = b+UP*8+n*dp/2; box(col, col_, a*wd+k*dp+UP*16)
         box(sh, b+UP*2+n*1.73, a*1.0+k*.06+UP*3.2, PAINT, YEL); box(sh, b+UP*2+n*1.77, a*.24+k*.03+UP*3.0, PAINT, BLK)
         for z in (-19, -5, 17): box(sh, b+UP*(z-F)+n*(1.74 if z < -14 or z > 12 else 1.24), a*.22+k*.08+UP*5, BAY)
-wallrun((-X, YA, F), (0, 1, 0), (1, 0, 0), 80, 8); wallrun((X, YA, F), (0, 1, 0), (-1, 0, 0), 80, 8); wallrun((-X, YA, F), (1, 0, 0), (0, 1, 0), 68, 6); wallrun((-X, YB, F), (1, 0, 0), (0, -1, 0), 68, 6, [(X-WX, .96), (X+WX, .96)])
+wallrun((-X, YA, F), (0, 1, 0), (1, 0, 0), 80, 8); wallrun((X, YA, F), (0, 1, 0), (-1, 0, 0), 80, 8); EX = halls.ENGINE['way_x']; wallrun((-X, YA, F), (1, 0, 0), (0, 1, 0), 68, 6, [(X-EX, .96), (X+EX, .96)]); wallrun((-X, YB, F), (1, 0, 0), (0, -1, 0), 68, 6, [(X-WX, .96), (X+WX, .96)])
 for sx in (-1, 1): col.face([(sx*X, YA, F), (sx*X, YB, F), (sx*X, YB, 6), (sx*X, YA, 6)][::-sx])
-col.face([(-X, YA, F), (X, YA, F), (X, YA, 6), (-X, YA, 6)][::-1])
+for a, b, z0, z1 in ((-X, -EX-.96, F, 6), (-EX+.96, EX-.96, F, 6), (EX+.96, X, F, 6), (-EX-.96, -EX+.96, F, 0), (EX-.96, EX+.96, F, 0), (-EX-.96, -EX+.96, 2.6, 6), (EX-.96, EX+.96, 2.6, 6)): col.face([(a, YA, z0), (b, YA, z0), (b, YA, z1), (a, YA, z1)][::-1])
 for a, b, z0, z1 in ((-X, -WX-.96, F, 6), (-WX+.96, WX-.96, F, 6), (WX+.96, X, F, 6), (-WX-.96, -WX+.96, F, 0), (WX-.96, WX+.96, F, 0), (-WX-.96, -WX+.96, 2.6, 6), (WX-.96, WX+.96, 2.6, 6)): col.face([(a, YB, z0), (b, YB, z0), (b, YB, z1), (a, YB, z1)])
 for sx in (-1, 1):                                                                       # the two ways in
     x = sx*WX; quad(sh, x-.96, YB-.12, x+.96, YB+.02, G, FLOOR, STEEL); col.face([(x-.96, YB-.2, G), (x+.96, YB-.2, G), (x+.96, YB+.05, G), (x-.96, YB+.05, G)])
     for a, b, z0, z1 in ((-1.3, -.96, 0, 2.9), (.96, 1.3, 0, 2.9), (-.96, .96, 2.6, 2.9)): box(sh, (x+(a+b)/2, YB-.16, (z0+z1)/2), (b-a, .32, z1-z0), PAINT, OCH)
     box(sh, (x, YB-.16, 3.3), (3.2, .2, .6), PAINT, NAVY); label(sh, 'WAY OUT  LIFTS AND STAIRS', .2, (x, YB-.27, 3.3), (1, 0, 0), WHT); box(sh, (x, YB-.3, 3.72), (1.4, .12, .12), GREEN)
+for sx in (-1, 1):                                                                       # doors to the engine halls
+    x = sx*EX; quad(sh, x-.96, YA-.02, x+.96, YA+.12, G, FLOOR, STEEL)
+    for a, b, z0, z1 in ((-1.3, -.96, 0, 2.9), (.96, 1.3, 0, 2.9), (-.96, .96, 2.6, 2.9)): box(sh, (x+(a+b)/2, YA+.16, (z0+z1)/2), (b-a, .32, z1-z0), PAINT, OCH)
+    box(sh, (x, YA+.16, 3.3), (3.2, .2, .6), PAINT, NAVY); label(sh, 'ENGINE ONE' if sx > 0 else 'ENGINE TWO', .3, (x, YA+.27, 3.3), (-1, 0, 0), WHT)
 # ceiling: slab, trusses, lamps, ducts
 for i in range(8):
     for j in range(8): a, b = -X+8.5*i, YA+10*j; sh.face([(a, b, C), (a, b+10, C), (a+8.5, b+10, C), (a+8.5, b, C)], HULL if (i+j) % 3 else MECH, shade(STEEL, R.uniform(.5, .7)))

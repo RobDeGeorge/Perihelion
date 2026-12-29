@@ -5,10 +5,11 @@ kind: 'hall' people work in it, 'tank' sealed, 'plant' machinery with crawlways 
 HALL = dict(hx=34., y0=-384., y1=-304., z0=-32., z1=32., gallery=0., way=8., way_y=-268.)      # reactor hall: half width, aft and forward wall, floor, ceiling, entrance deck, x of the two ways in
 GARDEN = dict(hx=47., y0=205., y1=265.2, z0=0., z1=28., way_x=30., tunnel_y=232., mouth=9.)      # the garden: half width, aft and forward wall, floor, ceiling, x of the aft doors, y and x of the tunnels under the ridge
 HOLD = dict(hx=46., y0=266., y1=360., z0=4., z1=20., well=-4., wx0=4., wx1=40.5, wy=(281., 309.5, 317.5, 346.), way_y=313.5, mouth=4.)      # main cargo hold: half width, aft and forward wall, floor, ceiling, floor of the wells, x and y of the wells, y and x of the two ways in from the main corridor on deck 23
+ENGINE = dict(x0=6., x1=78., y0=-425., y1=-388., z0=-28., z1=28., way_x=17., cross_y=-390.5, axis=(36., 5.))      # engine halls: inboard and outboard wall, aft and forward wall, floor, ceiling, x of the door from the reactor hall, y of the passage between the two halls, x and z of the thruster's axis
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
-    h('Engine hall', 6, 78, -442, -388, -28, 28, 'hall', 'Pumps and mounts for one main thruster.', True),
+    h('Engine hall', 6, 78, -425, -388, -28, 28, 'hall', 'The front end of one main thruster with its pumps and mounts. Reached from the reactor hall on deck 23.', True, True),
     h('Upper engine plant', -50, 50, -442, -388, 32, 52, 'plant', 'Feed pumps for the upper thruster.'),
     h('Lower engine plant', -50, 50, -442, -388, -48, -32, 'plant', 'Feed pumps for the two lower thrusters.'),
     h('Heat exchanger hall', 37, 83, -384, -304, -24, 24, 'hall', 'Takes heat from the reactor out to the fins and pylons.', True),
