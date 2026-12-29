@@ -85,12 +85,13 @@ def raw(x, y):
         h = lerp(h, .12, sm(1.35, 1.08, e))-1.35*sm(1.04, .72, e)
     if a > MX-.01 and abs(y-TY) < NOTCH+.01: h = 0.
     return h
-TOWERS = [(1.2, 214.4, 5.2, 220.3), (1.2, 254.7, 5.2, 260.6)]                             # stairs B and C: nothing of the garden may cross them
+RISERS = [(-4.8, 214.75, -1.3, 219.9), (-4.8, 255.05, -1.3, 260.2)]                       # closed shafts for pipes and cables, no doors
+TOWERS = [(1.2, 214.4, 5.2, 220.3), (1.2, 254.7, 5.2, 260.6)]+RISERS                      # stairs B and C and the risers: nothing of the garden may cross them
 def steps(a, b, d, must):
     q = sorted({a, b, *must}); out = []
     for u, v in zip(q, q[1:]): n = max(1, round((v-u)/d)); out += [lerp(u, v, i/n) for i in range(n)]
     return out+[b]
-XS = steps(-X, X, 1.05, [s*v for s in (1, -1) for v in (MX-.04, MX)]+[1.3, 5.1]); YS = steps(YA, YB, 1.05, [TY-NOTCH-.04, TY-NOTCH, TY+NOTCH, TY+NOTCH+.04]+[v for t in TOWERS for v in (t[1]+.1, t[3]-.1)]); HT = [[raw(x, y) for y in YS] for x in XS]
+XS = steps(-X, X, 1.05, [s*v for s in (1, -1) for v in (MX-.04, MX)]+[1.3, 5.1, -4.7, -1.4]); YS = steps(YA, YB, 1.05, [TY-NOTCH-.04, TY-NOTCH, TY+NOTCH, TY+NOTCH+.04]+[v for t in TOWERS for v in (t[1]+.1, t[3]-.1)]); HT = [[raw(x, y) for y in YS] for x in XS]
 import bisect
 def gz(x, y):
     i = max(0, min(len(XS)-2, bisect.bisect_right(XS, x)-1)); j = max(0, min(len(YS)-2, bisect.bisect_right(YS, y)-1)); u = (x-XS[i])/(XS[i+1]-XS[i]); v = (y-YS[j])/(YS[j+1]-YS[j]); a, b, c, d = HT[i][j], HT[i+1][j], HT[i+1][j+1], HT[i][j+1]
@@ -113,7 +114,7 @@ def strip(s, pts, w, mat, c, lift=.045, d=.7, uv=None):
         t = (Q[min(i+1, len(Q)-1)]-Q[max(i-1, 0)]).normalized(); n = V((-t.y, t.x, 0)); vv += [V((e.x, e.y, gz(max(-X, min(X, e.x)), max(YA, min(YB, e.y)))+lift-(.05 if k in (0, m) else 0))) for k in range(m+1) for e in [q+n*w*(.5-k/m)]]
     s.shared(vv, [(i*(m+1)+k, i*(m+1)+k+1, (i+1)*(m+1)+k+1, (i+1)*(m+1)+k) for i in range(len(Q)-1) for k in range(m)], mat, c); return Q
 SAND = (.95, .82, .62); PATHS = [([(WX, YA+.02), (WX, 211), (27, 218), (20.5, 225), (19, 232)], 2.2), ([(MX+.06, TY), (13, TY), (19, TY), (18.6, 239), (19, 246), (24, 251.5), (31, 254.6), (35.5, 256), (38.2, 256.6)], 1.9), ([(WX, 210), (37, 216.5) if False else (34, 213.5), (41.5, 222), (44, 231), (43.5, 241), (42.5, 248), (40.6, 253.6)], 1.7),
-    ([(18.8, 241), (13.5, 240.2), (8, 239.5), (-2.4, 239), (-8, 239.5), (-13.5, 240.2), (-18, 238), (-18.6, TY)], 1.7), ([(-2.6, YA+1.5), (-2.4, 222), (-2.8, 239), (-2.4, 252), (-2.6, YB-1.5)], 2.0), ([(-WX, YA+.02), (-WX, 218), (-WX, TY), (-WX, 247), (-WX, YB-2)], 2.4), ([(-MX-.06, TY), (-14, TY), (-20, TY), (-WX, TY), (-45.5, TY)], 2.0)]
+    ([(18.8, 241), (13.5, 240.2), (8, 239.5), (-2.4, 239), (-8, 239.5), (-13.5, 240.2), (-18, 238), (-18.6, TY)], 1.7), ([(-2.6, YA+1.5), (-3.3, 210), (-6.2, 213.8), (-6.3, 217.3), (-6.2, 220.9), (-3.3, 225.5), (-2.8, 239), (-3.3, 249.4), (-6.2, 254), (-6.3, 257.6), (-6.2, 260.9), (-5.2, YB-1.6)], 2.0), ([(-WX, YA+.02), (-WX, 218), (-WX, TY), (-WX, 247), (-WX, YB-2)], 2.4), ([(-MX-.06, TY), (-14, TY), (-20, TY), (-WX, TY), (-45.5, TY)], 2.0)]
 LINES = [strip(gr, p, w, SOIL, SAND, .045+.004*i) for i, (p, w) in enumerate(PATHS)]
 def off_path(x, y): return min((V((x, y, 0))-q).length-w/2 for L, (p, w) in zip(LINES, PATHS) for q in L)
 # stones along the paths, rocks round the pond
@@ -217,20 +218,34 @@ for nme, y0, y1 in (('B', 214.4, 220.3), ('C', 254.7, 260.6)):
         for i in range(int(L/.9)+1): p = A+t*(.2+(L-.4)*i/int(L/.9))+n_*.07; box(lf, p+UP*14.5, V((.07, .07, 21.5)), PAINT, WOOD)
         for zz in range(5, 26, 2): box(lf, (A+B)/2+n_*.10+UP*zz, V([abs(v) for v in t*L])+V((.05, .05, .07)), PAINT, WOOD)
         nme == 'B' and n == (0, -1, 0) or ivy(A, B, UP, n, RIDGE, 24, 2.3 if nme == 'C' else 1.7)
-    box(lf, (x0-.14, (y0+y1)/2, 7.4), (.10, 3.6, 3.6), PAINT, (.05, .16, .07), .04); text(lf, nme, 3.0, (x0-.20, (y0+y1)/2, 7.5), (0, -1, 0), UP, PAINT, WHT, 3); text(lf, 'STAIRS', .42, (x0-.20, (y0+y1)/2, 6.0), (0, -1, 0), UP, PAINT, WHT, 2)
+    ys, k = (y1, 1) if nme == 'B' else (y0, -1); xm = (x0+x1)/2                                # the sign faces the middle of the ridge
+    box(lf, (xm, ys+k*.34, 7.4), (3.2, .10, 3.6), PAINT, (.05, .16, .07), .04); text(lf, nme, 3.0, (xm, ys+k*.40, 7.5), (-k, 0, 0), UP, PAINT, WHT, 3); text(lf, 'STAIRS', .42, (xm, ys+k*.40, 6.0), (-k, 0, 0), UP, PAINT, WHT, 2)
+for no, (x0, y0, x1, y1) in enumerate(RISERS, 1):                                          # the risers: plain walls, banded, with their contents painted outside
+    w = .22
+    for lo, hi in (((x0, y0), (x1, y0+w)), ((x0, y1-w), (x1, y1)), ((x0, y0+w), (x0+w, y1-w)), ((x1-w, y0+w), (x1, y1-w))): solid(lf, (*lo, 2.98), (*hi, C+.04), HULL, shade(STONE, 1.1))
+    for zz in (9.5, 15.5, 21.5): box(lf, ((x0+x1)/2, (y0+y1)/2, zz), (x1-x0+.10, y1-y0+.10, .22), HULL, GREY)
+    for i, c in enumerate((TEAL, ORANGE, (.72, .30, .12), YEL, (.08, .24, .42))):              # pipe colours, floor to sky
+        y = (y0+y1)/2-1.5+.75*i; cyl(lf, (x0-.13, y, RIDGE-.3), (x0-.13, y, C), .09, None, 10, PAINT, c, False)
+        for zz in (6.2, 12.5, 18.5, 24.5): box(lf, (x0-.07, y, zz), (.16, .28, .07), PAINT, STEEL)
+    for a, b, n in (((x0, y0), (x1, y0), (0, -1, 0)), ((x1, y0), (x1, y1), (1, 0, 0)), ((x1, y1), (x0, y1), (0, 1, 0))):
+        A, B, n_ = V((*a, 0)), V((*b, 0)), V(n); L = (B-A).length; t = (B-A)/L
+        for i in range(5): box(lf, A+t*(.2+(L-.4)*i/4)+n_*.07+UP*14.5, V((.07, .07, 21.5)), PAINT, WOOD)
+        ivy(A, B, UP, n, RIDGE, 24, 1.9)
+    box(lf, (x0-.30, (y0+y1)/2, 6.1), (.08, 3.4, 1.5), PAINT, (.05, .16, .07), .04); [text(lf, t, sz, (x0-.35, (y0+y1)/2, z), (0, -1, 0), UP, PAINT, WHT, 2) for t, sz, z in ((f'RISER {no}', .5, 6.42), (('NO STAIRS IN HERE. WE CHECKED.', 'HUMMING IS NORMAL. JOIN IN.')[no-1], .15, 5.85))]
 for i in range(95): p = V((R.uniform(1.4, 5.0), 214.24, R.uniform(4.0, 22))); lathe(lf, p, [(.0, -.09), (.10, -.05), (.12, 0), (.07, .08), (0, .09)], 6, PAINT, ((.75, .08, .06), YEL, (.08, .30, .62), (.10, .45, .16), ORANGE)[i % 5], False)                # climbing wall
 box(lf, (3.2, 214.2, 24.3), (2.6, .1, .7), PAINT, NAVY); label(lf, 'WELL DONE. NOW GET DOWN.', .15, (3.2, 214.13, 24.3), (1, 0, 0), WHT); cyl(lf, (3.2, 213.9, 23.6), (3.2, 213.9, 4.2), .015, None, 4, PAINT, ORANGE, False); solid(lf, (1.2, 211.8, 3.3), (5.2, 214.3, 3.86), CLOTH, (.08, .24, .42), .05)
 for i, y in enumerate((209, 224.5, 230.5 if False else 227.5, 233.6, 244.5, 250, 263)):
-    for x in ((-6.6,) if y in (227.5, 250) else (-6.6, 6.9)): plant_('Cherry', x, y, R.uniform(.9, 1.2), trunk=.22)
+    for x in ((-6.6,) if y in (227.5, 250) else (-8.7, 6.9) if y == 263 else (-6.6, 6.9)): plant_('Cherry', x, y, R.uniform(.9, 1.2), trunk=.22)
 def bench(s, x, y, a, c=PLANK, z=None):
     z = gz(x, y)-.02 if z is None else z; m = M.Translation((x, y, z)) @ M.Rotation(a, 4, 'Z'); s.mat(m); col.mat(m)
     for i in range(4): box(s, (0, -.18+.13*i, .46), (1.8, .11, .04), PAINT, c)
     for i in range(3): box(s, (0, .30+.03*i, .60+.14*i), (1.8, .03, .11), PAINT, c)
     for k in (-.7, .7): box(s, (k, 0, .22), (.06, .44, .44), PAINT, BLK); box(s, (k, .30, .68), (.06, .04, .60), PAINT, BLK)
     s.mat(M()); box(col, (0, .05, .35), (1.8, .6, .7)); col.mat(M())
-for y, a in ((216, -1.5708), (246, -1.5708), (229, -1.5708), (258, -1.5708)): bench(lf, -4.4 if a < 0 else 4, y, 1.5708)
+for y in (217, 257.6): bench(lf, -7.75, y, -1.5708)                                       # look out over the farm
+for y, a in ((246, -1.5708), (229, -1.5708)): bench(lf, -4.4 if a < 0 else 4, y, 1.5708)
 def lamp(s, x, y): z = gz(x, y); cyl(s, (x, y, z-.1), (x, y, z+2.7), .05, .04, 8, PAINT, BLK); cyl(s, (x, y, z), (x, y, z+.3), .11, .06, 8, PAINT, BLK); cyl(s, (x, y, z+2.7), (x, y, z+3.0), .09, .15, 8, BAY, OFF); cyl(s, (x, y, z+3.0), (x, y, z+3.14), .22, .03, 8, PAINT, BLK); box(col, (x, y, z+1.2), (.16, .16, 2.6))
-for x, y in ((27.4, 214), (17.2, 226), (16.6, 244), (27.5, 255), (42.9, 226), (41.3, 243.5), (-28.3, 215), (-28.3, 243), (-31.7, 229.5), (-31.7, 257), (-4.2, 222), (-4.3, 251)): lamp(lf, x, y)
+for x, y in ((27.4, 214), (17.2, 226), (16.6, 244), (27.5, 255), (42.9, 226), (41.3, 243.5), (-28.3, 215), (-28.3, 243), (-31.7, 229.5), (-31.7, 257), (-3.4, 221.8), (-3.4, 253.2)): lamp(lf, x, y)
 
 # ------------------------------------------------------------------ PARK
 for n, x, y, k, t in (('Oak', 35.4, 219.7, 1.05, .6), ('Oak', 14.3, 249.5, .85, .5), ('Lime', 43.6, 209.5, 1., .3), ('Maple', 22.6, 256.6, 1.1, .35), ('Maple', 45.8, 237.8, .85, .3), ('Lime', 13.4, 209, 1., .35), ('Maple', 17.0, 219.6, .8, .3), ('Willow', 40.2, 231.6, 1., .42), ('Birch', 44.8, 217.5, 1., .2), ('Birch', 45.0, 222.4, .9, .2), ('Birch', 24.8, 207.6, 1.05, .2), ('Birch', 19.6, 262, 1., .2), ('Birch', 41.4, 212, .9, .2)): plant_(n, x, y, k, trunk=t)
@@ -382,7 +397,7 @@ for a, b, n in ivy_:
         w = R.uniform(1.0, 1.6); IVY.add(p+n_*R.uniform(.08, .35)+UP*z, n_+rdir()*.35, UP, w, w, 3 if i % 4 else 0, tint((.24, .44, .12) if i % 7 else OLIVE, R.uniform(.5, 1.)), n_+UP*.5)
     for i in range(int(L/1.0)): p = A.lerp(B, (i+R.random())/L); IVY.add(p+n_*.45+UP*(4.9), n_+UP*.3, UP, 1.2, 1.0, (4, 0, 7)[i % 3], tint((.42, .66, .18), .95) if i % 3 != 2 else (1, 1, 1), UP); i % 2 or IVY.add(p+n_*.62+UP*3.95, n_, UP, 1.0, 1.7, 3, tint((.36, .58, .16), .9), n_+UP*.4)
 BLOCK = [(-45.6, -32.8, 208.8, 229.4), (-27.2, -18.8, 208, 227), (-46.3, -32.7, 235, 263), (kx0, kx1, ky0, ky1), (-46.5, -40.8, 233, 235)]
-def free(x, y, m=.2): e = math.hypot((x-POND[0])/POND[2], (y-POND[1])/POND[3]); return e > 1.10 and off_path(x, y) > m and not any(a-.2 < x < b+.2 and c-.2 < y < d+.2 for a, b, c, d in BLOCK) and not (1 < x < 5.5 and (211 < y < 220.6 or 254.4 < y < 261)) and not (abs(x) < 17.5 and abs(y-TY) < 2.4 and abs(x) > 8.5) and math.hypot(x-bx, y-by) > 3.9 and math.hypot(x-px, y-py) > 1.9 and not (33 < x < 37 and 244 < y < 254.2) and not (hx-2.4 < x < hx+2.4 and hy-1.8 < y < hy+2)
+def free(x, y, m=.2): e = math.hypot((x-POND[0])/POND[2], (y-POND[1])/POND[3]); return e > 1.10 and off_path(x, y) > m and not any(a-.2 < x < b+.2 and c-.2 < y < d+.2 for a, b, c, d in BLOCK) and not (1 < x < 5.5 and (211 < y < 220.6 or 254.4 < y < 261)) and not any(a-.4 < x < c+.4 and b-.4 < y < d+.4 for a, b, c, d in RISERS) and not (abs(x) < 17.5 and abs(y-TY) < 2.4 and abs(x) > 8.5) and math.hypot(x-bx, y-by) > 3.9 and math.hypot(x-px, y-py) > 1.9 and not (33 < x < 37 and 244 < y < 254.2) and not (hx-2.4 < x < hx+2.4 and hy-1.8 < y < hy+2)
 TUFT = {}; quad_ = lambda x, y: TUFT.setdefault((0 if x < -9 else 1 if x < 9 else 2, int(y > 236)), Cards())
 def tuft(x, y, h, w, cell, c, n=2, z=None): a = R.uniform(0, 3.14); z = gz(x, y)-.04 if z is None else z; [quad_(x, y).add((x, y, z), (math.cos(a+3.1416*k/n), math.sin(a+3.1416*k/n), 0), UP, w, h, cell, c, UP+rdir()*.15, True) for k in range(n)]
 cnt = 0
@@ -439,5 +454,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 15000; l.color = (1, .95, .85); l.shadow_soft_size = 1.; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .4
     e = lambda x, y, h=1.65: (x, y, gz(x, y)+h)
-    VW = {'enter': (e(30, 206), (28, 240, 3), 17), 'pond': (e(18.8, 244), (34, 236, 1.5), 17), 'hill': (e(39.5, 256.5), (10, 225, 1), 16), 'ridge': (e(-2.6, 208), (0, 250, 5.5), 16), 'farm': (e(-30, 206.4), (-32, 240, 1.5), 16), 'over': ((-9, 224, 13), (-38, 246, 0), 17), 'tunnel': (e(20, 232.6), (8, 231.8, 2.4), 18), 'high': ((44, 208, 22), (0, 245, 0), 14), 'oak': (e(30.5, 222.5), (38, 216, 4.5), 17), 'hens': (e(-24, 253.3), (-24.6, 261, .9), 20), 'beds': (e(-32.4, 219), (-42, 216, .8), 17), 'glass': (e(-23.1, 207.6), (-23.1, 226, 1.6), 18)}
+    VW = {'signs': (e(-1.5, 238), (1, 222, 6), 16), 'signc': (e(-1.5, 238), (0, 254, 6), 16), 'riser': (e(-7.2, 209), (-4.5, 220, 7), 16), 'riser2': (e(-5.6, 248.5), (-5.5, 258, 6.5), 16), 'enter': (e(30, 206), (28, 240, 3), 17), 'pond': (e(18.8, 244), (34, 236, 1.5), 17), 'hill': (e(39.5, 256.5), (10, 225, 1), 16), 'ridge': (e(-2.6, 208), (0, 250, 5.5), 16), 'farm': (e(-30, 206.4), (-32, 240, 1.5), 16), 'over': ((-9, 224, 13), (-38, 246, 0), 17), 'tunnel': (e(20, 232.6), (8, 231.8, 2.4), 18), 'high': ((44, 208, 22), (0, 245, 0), 14), 'oak': (e(30.5, 222.5), (38, 216, 4.5), 17), 'hens': (e(-24, 253.3), (-24.6, 261, .9), 20), 'beds': (e(-32.4, 219), (-42, 216, .8), 17), 'glass': (e(-23.1, 207.6), (-23.1, 226, 1.6), 18)}
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/gd_{k}.png'; bpy.ops.render.render(write_still=True)
