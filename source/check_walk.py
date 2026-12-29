@@ -6,7 +6,7 @@ from mathutils.bvhtree import BVHTree
 OUT = sys.argv[1]
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 import glob, json, os
-for fn in glob.glob(f'{OUT}/interior_hangar_collider.glb')+glob.glob(f'{OUT}/corridors_*_collider.glb'): bpy.ops.import_scene.gltf(filepath=fn)
+for fn in glob.glob(f'{OUT}/interior_*_collider.glb')+glob.glob(f'{OUT}/corridors_*_collider.glb'): bpy.ops.import_scene.gltf(filepath=fn)
 bpy.context.view_layer.update()
 v, f = [], []
 for o in bpy.data.objects:
@@ -28,7 +28,7 @@ while Q:
         q.z = g.z
         if key(q) not in seen: seen.add(key(q)); Q.append(q)
 bad = 0
-for n, (x, y, z) in {'pad 1': (17, 199, -60), 'pad 3': (20, 235, -60), 'cargo alcove aft': (33, 184, -60), 'ready room': (4, 196, -60), 'passage': (0, 217, -60), 'workshop': (4, 232, -60), 'bay B': (-14, 217, -60), 'bay B pad 6': (-20, 235, -60), 'stair landing A': (18.4, 187.8, -56), 'gallery A': (9.4, 200, -52), 'gallery A forward': (28, 246.6, -52), 'control room': (0, 212, -52), 'gallery B': (-9.4, 220, -52), 'gallery B forward': (-28, 246.6, -52)}.items():
+for n, (x, y, z) in {'pad 1': (17, 199, -60), 'pad 3': (20, 235, -60), 'cargo alcove aft': (33, 184, -60), 'ready room': (4, 196, -60), 'passage': (0, 217, -60), 'workshop': (4, 232, -60), 'bay B': (-14, 217, -60), 'bay B pad 6': (-20, 235, -60), 'stair landing A': (18.4, 187.8, -56), 'gallery A': (9.4, 200, -52), 'gallery A forward': (28, 246.6, -52), 'control room': (0, 212, -52), 'gallery B': (-9.4, 220, -52), 'gallery B forward': (-28, 246.6, -52), 'reactor gallery': (8, -306, 0), 'reactor gallery port': (-32, -330, 0), 'round the core': (0, -328.6, 0), 'behind the core': (0, -359.4, 0), 'watch cabin': (0, -381.6, 0), 'starboard stairs, half way': (28.6, -350.0, -16), 'port stairs, half way': (-28.6, -350.0, -16), 'reactor floor aft': (-6, -377, -32), 'reactor floor forward': (0, -308, -32), 'turbine 1': (15.8, -321, -32), 'cabinets': (31.5, -330, -32), 'lockers': (-18, -308, -32)}.items():
     d = min((V((x, y, z))-p).length for p in pts); ok = d < .8; bad += not ok; print(f'{"ok  " if ok else "FAIL"} {n:20s} nearest {d:.2f} m')
 P = json.load(open(f'{OUT}/deck_plan.json')); grid = {}
 for p in pts: grid.setdefault((round(p.x/2), round(p.y/2), round(p.z/4)), []).append(p)

@@ -178,4 +178,5 @@ for n, sec in SECT.items():
     lo, hi = V(map(min, *sec.pts)), V(map(max, *sec.pts)); a, b = B(lo), B(hi); info.append(dict(name=n, file=f'corridors_{n}.glb', collider=f'corridors_{n}_collider.glb', min=[a[0], a[1], b[2]], max=[b[0], b[1], a[2]], lights=[B(q) for q in sec.lights]))
     print(n, 'tris', T, 'nodes', len(obs), 'lights', len(sec.lights), 'collider', sum(len(o.data.polygons) for o in cs if o.data))
     for o in obs+cs: bpy.data.objects.remove(o)
+info += [json.load(open(f)) for f in [f'{OUT}/hall_reactor.json'] if os.path.exists(f)]      # the reactor hall streams in like a corridor section (build_reactor_hall.py)
 json.dump(dict(sections=info, decks={round((92-z)/4): n for z, n in K.NAMES.items()}), open(f'{OUT}/interiors.json', 'w')); print('total tris', total)

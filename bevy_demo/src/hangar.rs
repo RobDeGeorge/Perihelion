@@ -57,12 +57,15 @@ fn find_parts(mut commands: Commands, names: Query<(Entity, &Name, &Transform), 
         } else if name.starts_with("Crane_") {
             commands.entity(entity).insert(Crane { rest, phase: if name.ends_with('A') { 0.0 } else { 2.1 }, trolley: false });
         } else if let Some(kind) = name.strip_prefix("Socket_Light_") {
-            let (intensity, range) = match kind.split('_').next() {
-                Some("Bay") => (8.0e6, 48.0),
-                Some("Room") => (4.5e5, 20.0),
-                _ => (1.6e5, 18.0), // control room, kept dim so the bays read through the glass
+            let warm = Color::srgb(1.0, 0.9, 0.77);
+            let (intensity, range, color) = match kind.split('_').next() {
+                Some("Bay") => (8.0e6, 48.0, warm),
+                Some("Hall") => (2.6e7, 75.0, warm), // the reactor hall, 64 m high
+                Some("Core") => (2.6e7, 70.0, Color::srgb(0.16, 0.45, 1.0)), // the reactor
+                Some("Room") => (4.5e5, 20.0, warm),
+                _ => (1.6e5, 18.0, warm), // control room, kept dim so the bays read through the glass
             };
-            commands.entity(entity).with_child(PointLight { color: Color::srgb(1.0, 0.9, 0.77), intensity, range, radius: 0.4, ..default() });
+            commands.entity(entity).with_child(PointLight { color, intensity, range, radius: 0.4, ..default() });
         }
     }
 }

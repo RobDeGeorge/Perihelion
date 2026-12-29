@@ -251,8 +251,10 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 9);
-        assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all() && !s.lamps.is_empty()));
+        assert_eq!(i.sections.len(), 10);
+        assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
+        // The reactor hall carries its own lights as `Socket_Light_` nodes, everything else is lit from this list.
+        assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.ends_with("interior_reactor.glb")));
         assert_eq!(i.decks["38"], "Hangar");
     }
 }

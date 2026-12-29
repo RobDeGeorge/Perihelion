@@ -10,12 +10,13 @@ import corridors as K
 for n, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
     if n.startswith('Stairs'): spots += [V(((x0+x1)/2+s*.65, y, z)) for z in range(z0, z1+1, 4) for s in (-1, 1) for y in (y1-.5,)]
 spots += [V((x, y, z)) for x, y, z in ((14, 208, -60), (36, 226, -60), (26, 222, -60), (-26, 217, -60), (0, 200, -60), (0, 217, -60), (5.5, 234, -60), (0, 217, -52), (9.4, 192, -52), (20, 250-3, -52))]
+spots += [V(p) for p in ((8, -306, 0), (-32, -330, 0), (0, -328.4, 0), (0, -359.6, 0), (0, -381.4, 0), (5.5, -378, 0), (28.6, -350, -16), (-12, -378, -32), (0, -308, -32), (15.5, -321, -32), (30.5, -330, -32), (-18, -308, -32), (-14.5, -366, -32), (26.5, -364, -32)) for _ in range(5)]
 import placing
 base = len(spots); ONE = {}; [ONE.setdefault((r['type'], r['variant'], tuple(r['shut'])), r['id']) for r, t, m in placing.placements(OUT)]; ONE = set(ONE.values())      # what is seen: one of each room, setting and set of shutters; the rest are copies
 spots += [(r['id'], m @ V(q)) for i, (r, t, m) in enumerate(placing.placements(OUT)) for q in placing.SPOTS[r['type']].values()]
 for kind, sel in (('collision', '_collider.glb'), ('visible', '')):
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-    for f in glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_hangar*.glb'):
+    for f in glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_*.glb'):
         if f.endswith('_collider.glb') == bool(sel): bpy.ops.import_scene.gltf(filepath=f)
     bpy.context.view_layer.update(); v, f, own = [], [], []
     from placing import room_meshes, placements

@@ -5,7 +5,7 @@ from mathutils import Vector as V
 from shapely.geometry import LineString, LinearRing, Polygon, Point, box as sbox
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
-import inner
+import inner, halls
 W, HW = 2.6, 1.3                # corridor width
 WALL = .3                       # wall between a corridor and a room, lift or stair
 H = 2.6                         # corridor height
@@ -69,8 +69,9 @@ def layout(rooms, trench=None):
             paths += [([(0, 160.), (0, 146.)], SPINE_W, False)]; skips = [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))]
             for sx in (1, -1): paths.append(([(sx*side_x(240), 240), (sx*(side_x(240)+3.4), 240)], W, False)); doors.append(dict(p=(sx*(side_x(240)+3.4), 240), kind='sealed', w=1.6, label='DOCKING PORT '+('STARBOARD' if sx > 0 else 'PORT')))
         deck('equator', z, paths, doors, skips)
-    # spine and aft lobby
-    deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-6, AFT_LOBBY), (6, AFT_LOBBY)], W, False)], core('Aft', 0), [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])
+    # spine, aft lobby and the two ways into the reactor hall
+    hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
+    deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (hx+HW, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])
     for z in range(80, 64, -4):
         S, P, F = (line('R', s, z) for s in 'SPF'); F = F or (V((0, AFT_LOBBY)), V((1, 0))); y = -420.; aft = [at_y(S, y), at_y(P, y)]
         ring = [aft[1], aft[0], meet(S, F), meet(F, P)]
