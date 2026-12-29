@@ -3,6 +3,7 @@ x0..x1 is starboard; pair=True puts the same space to port as well. z0 is the fl
 the hull and round everything already there, in this order, so the sizes here are the most a space may take.
 kind: 'hall' people work in it, 'tank' sealed, 'plant' machinery with crawlways only. built: a model exists."""
 HALL = dict(hx=34., y0=-384., y1=-304., z0=-32., z1=32., gallery=0., way=8., way_y=-268.)      # reactor hall: half width, aft and forward wall, floor, ceiling, entrance deck, x of the two ways in
+GARDEN = dict(hx=47., y0=205., y1=265.2, z0=0., z1=28., way_x=30., tunnel_y=232., mouth=9.)      # the garden: half width, aft and forward wall, floor, ceiling, x of the aft doors, y and x of the tunnels under the ridge
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
@@ -19,7 +20,7 @@ SPACES = [
     h('Spine cargo bay', 4, 24, -180, 140, -12, 12, 'plant', 'Pipes, cables and container clamps beside the main walkway.', True),
     h('Main cargo hold', -46, 46, 266, 368, 4, 20, 'hall', 'Heavy cargo and spare hull plates.'),
     h('Water tank', 50, 100, 172, 306, 4, 18, 'tank', 'Drinking water. It also shields the crew decks from the side.', True),
-    h('Garden', 7, 47, 206, 258, 4, 28, 'hall', 'Trees, grass and a pond to starboard, food crops to port.', True),
+    h('Garden', 0, 47, 205, 265.2, 0, 28, 'hall', 'One valley across the ship: a park with a pond to starboard, food crops to port, and the main corridor under the ridge between them.', True, True),
     h('Fabrication hall', -47, 47, 154, 191, 4, 24, 'hall', 'Machine tools big enough to make a hull plate.'),
     h('Vehicle hold', 7, 70, 176, 262, -24, -8, 'hall', 'Ground vehicles and fighter spares, above the hangar.', True),
     h('Cold store', -50, 50, 266, 352, -20, -8, 'hall', 'Frozen food and seed stock.'),

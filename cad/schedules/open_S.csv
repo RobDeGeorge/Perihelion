@@ -1,0 +1,9 @@
+item,why,decision
+"Decks 23, 24, 35 and 36 stop at the undesigned middle of the ship","The hull sides are pushed apart with 608 kN per metre at every deck. The deck plate must run right across, but nothing is drawn there, and no line is tied today.",Architecture
+Web frames seldom stand on each other,"Only then can the hull survive the loss of one deck joint. On most decks fewer than one in four line up (S-501). Either party walls move to a common grid, or a deep ring beam at every deck takes over.",Architecture
+Where the pressure bulkheads go,"An ordinary deck cannot hold pressure on one side, so upright bulkheads must divide the ship. They need doors that shut by themselves and a stair on both sides. Size PB1 is ready.","Architecture, fire"
+"Structure of the garden, reactor hall and hangar bays","Rooms 28 to 64 m high have no deck to tie their walls. They need their own deep frames or curved walls, and the garden ceiling a pressure floor above or full pressure on both sides.",Structure
+The ship as one beam,"Bending and twisting under thrust, and the mounts of the four thrusters, have not been checked. The spine is the narrowest part.",Structure
+Fatigue and cracks in S690 steel,"Every loss and return of cabin pressure is a load cycle. Needs a number of cycles, a crack growth check and inspection intervals for the deck edge weld.",Owner
+Beams 170 mm into the ceiling void,Beams DB5 over long rooms leave 130 mm of clear height above the ceiling. Ducts must run between them. Clash check with set M follows.,Mechanical
+Pillars in rooms,Some rooms are too deep even for DB5 and get pillars. They have not been placed in the furnished 3D models.,Architecture

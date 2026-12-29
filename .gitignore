@@ -4,3 +4,6 @@ target/
 .DS_Store
 cad/.areas_*
 cad/pdf/*_part.*
+cad/.*.pkl
+cad/pdf/_*
+cad/schedules/.*.pkl

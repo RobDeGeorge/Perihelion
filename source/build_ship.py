@@ -375,7 +375,8 @@ if not HULLONLY: deckplan.finish(OUT, PLAN)
 if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))
 if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
-import halls; h_ = halls.HALL; hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.2, h_['y0']-.2), (h_['hx']+.2, h_['y0']-.2), (h_['hx']+.2, h_['y1']+.2), (-h_['hx']-.2, h_['y1']+.2))] for z in (h_['z0']-.4, h_['z1']+.2)], 0.)      # the reactor hall
+import halls
+for h_, z0, z1 in ((halls.HALL, halls.HALL['z0']-.4, halls.HALL['z1']+.2), (halls.GARDEN, -1.7, halls.GARDEN['z1']+.3)): hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.3, h_['y0']-.2), (h_['hx']+.3, h_['y0']-.2), (h_['hx']+.3, h_['y1']+.3), (-h_['hx']-.3, h_['y1']+.3))] for z in (z0, z1)], 0.)      # the reactor hall and the garden
 clip_all()
 
 # ------------------------------------------------------------------ -> BLENDER

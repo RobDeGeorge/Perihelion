@@ -1,0 +1,144 @@
+"""Structural drawings S: basis and checks, the written calculation, a framing plan of every deck, wall and joint details, steel by deck.   python steel.py [S-108 ...]"""
+import sheet as K; from sheet import *; import struct_calc as Q, framing as FR; from basis import *
+BLUE, RED, GRN, ORA = '#1f5fa8', '#c0301c', '#2b7a45', '#c7761a'; COL = {'DB1': '#7d8b97', 'DB2': GRN, 'DB3': ORA, 'DB4': '#8e3fa0', 'DB5': RED}; LWT = {'DB1': .18, 'DB2': .25, 'DB3': .3, 'DB4': .35, 'DB5': .4}
+def tower(z):
+    p = max(polys(G.hull(z).intersection(box(-300, 0, 300, 600))), key=lambda q: q.area); return p.area, p.exterior.length
+def worst():
+    return max((Q.membrane(*tower(z)), z) for z in DK if 38 < z < 86)
+def prep():
+    if not any(c[0] == 'W1 coaming' for c in Q.CHECKS): Q.finish(worst()[0])
+def checks(pdf):
+    prep(); s = Sheet('S-001', 'Structural basis and checks', 'No scale', 'What holds, with how much to spare')
+    y = s.table(30, 548, [('Member', 48, 'l'), ('Check', 78, 'l'), ('Found', 20, 'r'), ('Limit', 20, 'r'), ('Unit', 14, 'l'), ('Use', 16, 'r')], [(a, b, f'{d:,.1f}', f'{c:,.1f}', u, f'{d/c:.0%}') for a, b, d, c, u in Q.CHECKS], 7, head='Checks')
+    s.table(30, y-20, [('Load', 58, 'l'), ('Value', 60, 'l'), ('Factor', 78, 'l')], [('Cabin pressure, working', f'{P_IN} kPa', 'deflection, one deck lost'), ('Cabin pressure, design', f'{P_DESIGN:.0f} kPa', '1.5 x working, included'), ('Floor, own weight', f'{Q.G_K} kPa: '+' + '.join(f'{q:g}' for _, q in Q.G_FLOOR), '1.35'), ('Live load', 'by room, G-002', '1.5; walls take 70 % of it'), ('Thrust, sideways', f'{THRUST} m/s², 5 % of gravity', 'fixings 1.0 m/s²')], 7, head='Loads')
+    y = s.table(255, 548, [('Mark', 16, 'l'), ('Part', 44, 'l'), ('Size, mm', 72, 'l'), ('Steel', 22, 'l'), ('Spacing', 30, 'l'), ('kg/m', 16, 'r')], MEMBERS(), 7, head='Members')
+    s.table(255, y-20, [('Steel', 26, 'l'), ('Yield, MPa', 26, 'r'), ('Factor', 20, 'r'), ('Used for', 90, 'l')], [('S690QL', 690, '1.10', 'pressure hull, frames, roofs, coamings'), ('S355J2', 355, '1.00', 'decks, beams, bulkheads, pillars')], 7, head='Steel')
+    s.table(480, 548, [('From outside to inside', 78, 'l'), ('mm', 18, 'r'), ('Sum', 18, 'r')], STACK, 7, head=f'Hull zone, {SKIN*1000:.0f} mm')
+    y = 400; s.t(480, y, 'How it stands up', 10, w='bold'); T = ['Cabin air pushes outwards with ten tonnes on every square metre. In a vacuum that is the load that sizes the hull; floor loads come second.', 'Plate carries it to frames, frames carry it up and down to the decks, and every deck ties one side of the ship to the other.', 'Floors rest on the corridor walls and party walls of the deck below. The tower leans in 1.1 m a deck, so those walls do not line up; the party walls work as deep beams and bring the load across.', 'Steel gets brittle in the cold. The pressure plate is therefore inside the insulation, with the debris shield outside, and stays near cabin temperature.']
+    for m in T: L = textwrap.wrap(m, 88); [s.t(480, y-6-i*4.6, l, 8, va='top') for i, l in enumerate(L)]; y -= len(L)*4.6+3
+    s.notes(['#Reading this', 'The working is on S-002, step by step.', 'First-order hand calculation. No finite element model, no fatigue, no weld design yet.', '#Not covered', 'The hull below the tower and along the spine, the hangar bays, the thruster mounts and the reactor hall have no structure drawn. So the ship as a whole beam has not been checked.', 'Open points are on G-003.']); s.save(pdf)
+def MEMBERS():
+    f = lambda b: f'T {b.hw} x {b.tw} + {b.bf} x {b.tf}'
+    return [('HP25', 'Hull plate', '25', 'S690QL', '-', f'{25*7.85:.0f}/m²'), ('F1', 'Frame', f(Q.F1), 'S690QL', '1.60 m', f'{Q.F1.kg:.0f}'), ('WF1', 'Web frame', f(Q.WF1), 'S690QL', 'party walls, 4.8 m', f'{Q.WF1.kg:.0f}'), ('RB1', 'Roof beam', f(Q.RB), 'S690QL', '1.60 m', f'{Q.RB.kg:.0f}'), ('DP10', 'Deck plate', '10', 'S355J2', '-', f'{78.5:.0f}/m²'), ('ST1', 'Deck stiffener', 'bulb flat 110 x 10', 'S355J2', '533 mm', f'{Q.ST.kg:.0f}')]+[(b.name, 'Deck beam', f(b), 'S355J2', '1.60 m', f'{b.kg:.0f}') for b in Q.DB]+[('PG1', 'Girder', 'as DB4, flush', 'S355J2', 'on pillars', f'{Q.DB[3].kg:.0f}'), ('PL1', 'Pillar', 'tube 168.3 x 10', 'S355J2', '3.20 m', '39'), ('LB1', 'Corridor bulkhead', f'8 + {f(Q.LB)}', 'S355J2', '533 mm', f'{8*7.85+Q.LB.kg/.533:.0f}/m²'), ('PW1', 'Party wall', 'as LB1', 'S355J2', 'room walls', f'{8*7.85+Q.LB.kg/.533:.0f}/m²'), ('W1', 'Window coaming', 'flat 150 x 60', 'S690QL', 'each window', f'{150*60*7.85e-3:.0f}'), ('PB1', 'Pressure bulkhead', 'as HP25 and F1', 'S690QL', 'open point', '-')]
+def _stack():
+    q = [('Debris shield, aluminium', 6), ('Gap with blanket insulation', 94), ('Pressure plate HP25', 25), ('Frame F1 (WF1 is 60 deeper)', 320), ('Insulation and vapour barrier', 90), ('Lining', 25), ('Allowance for building', 40)]; t = 0; out = []
+    for a, b in q: t += b; out.append((a, b, t))
+    assert t == SKIN*1000 and Q.F1.h == 25+320 and 100+Q.WF1.h+25+40 <= 600, (t, Q.F1.h, Q.WF1.h); return out
+STACK = _stack()
+def calculation(pdf):
+    prep(); s = Sheet('S-002', 'Structural calculation', 'No scale', 'Step by step, so that it can be checked'); x, y = 30, 560
+    for m in Q.LINES:
+        hd = m.startswith('#'); L = textwrap.wrap(m.lstrip('#'), 92); h = len(L)*4.9+(3 if hd else 2)
+        if y-h-(12 if hd else 0) < 22: x += 325; y = 560
+        if hd: y -= 4
+        for l in L: s.t(x, y, l, 10 if hd else 8.6, w='bold' if hd else 'normal', va='top'); y -= 6 if hd else 4.9
+        y -= 2
+    if x > 360: print('CALCULATION OFF THE SHEET')
+    s.notes(['#Symbols', 'p pressure, b spacing of frames, t plate thickness, w load per metre, L span, D plate stiffness, Z section modulus, I second moment of area, A area.', '#Sources', 'Plate and beam formulas: Roark. Column curves and slenderness limits: EN 1993-1-1. Load factors: EN 1990. Glass pane factor 0.485 for sides 1 : 1.5, all edges simply held.', '#Program', 'cad/struct_calc.py makes this text and the table on S-001 from the same numbers, and stops if a member is overloaded.']); s.save(pdf)
+def framing_plan(no, z, nm, c, pdf):
+    d = DK[z]; s, ax, sc = deck_view(no, f'Framing plan, deck {d.no}', z, nm, c, tags=False); f = FR.frame(z); m = sc/1000; IN = lambda p: c.contains(Point(p)); cnt = {}
+    for k, a, b, r, L in f['beams']:
+        if not IN((a+b)/2): continue
+        line(ax, [t2(a), t2(b)], COL[k], LWT[k], 5); cnt[k] = cnt.get(k, 0)+1
+    # one name per group of equal neighbours
+    G_ = {}
+    for k, a, b, r, L in f['beams']: r and IN((a+b)/2) and G_.setdefault((r, k), []).append(((a+b)/2, L, b-a))
+    for (r, k), P in G_.items():
+        q = P[len(P)//2]; L = max(p[1] for p in P); v = t2(q[2]); an = (math.degrees(math.atan2(v[1], v[0]))+90) % 180-90
+        if L/m > 17: label(ax, *t2(q[0]), f'{len(P)} {k}  L {L:.1f}', 1.8, COL[k] if k != 'DB1' else SOFT, 9, rotation=an, rotation_mode='anchor')
+    for k, a, b, r in f['girders']: IN((a+b)/2) and line(ax, [t2(a), t2(b)], BLUE, .5, 6)
+    np_ = 0
+    for p, r in f['pillars']:
+        if IN(p): q = t2(p); w = 1.0*m; ax.add_patch(plt.Rectangle((q[0]-w, q[1]-w), 2*w, 2*w, fc=BLUE, ec='w', lw=.3, zorder=8)); np_ += 1
+    n1 = nw = 0; last = None
+    for k, p, o, r in f['frames']:
+        if not IN(p): continue
+        a, b = np.array(p)-0*o, np.array(p)+o*(.42 if k == 'WF1' else .35)*max(1, sc/200); line(ax, [t2(a), t2(b)], INK if k == 'WF1' else BLUE, .6 if k == 'WF1' else .3, 7); nw += k == 'WF1'; n1 += k == 'F1'
+        if k == 'WF1' and (last is None or math.dist(last, p) > 15*m*1.0): label(ax, *t2(np.array(p)-o*2.6*m), 'W', 1.8, INK, 9); last = p
+    draw(ax, T2(G.hull(z).intersection(c)), 'none', INK, .5, 6.5)
+    for sid in f['odd']: r = next(q for q in d.rooms if q.id == sid); IN(r.fp.centroid.coords[0]) and label(ax, *t2(r.c.coords[0]), f'{sid} {r.type}\nfloor structure open', 2.2, RED)
+    t = FR.tie(z); al = FR.aligned(z); y = s.key([('line', INK, '-', 'Hull plate HP25', .6), ('line', BLUE, '-', f'Frame F1: {n1}', .4), ('line', INK, '-', f'Web frame WF1, marked W: {nw}', .7)]+[('line', COL[b.name], '-', f'{b.name} T {b.hw} x {b.tw} + {b.bf} x {b.tf}: {cnt[b.name]}', LWT[b.name]) for b in Q.DB if b.name in cnt]+([('line', BLUE, '-', 'Girder PG1 on pillars', .6), (BLUE, 'w', None, f'Pillar PL1 under the floor: {np_}')] if np_ else []), 566)
+    s.notes(['#Notes', 'Steel of the floor of this deck, and the hull frames that stand on it.', 'Beams rest on the walls of the deck below'+('. Nothing is designed below this deck, so its own walls are taken to go on downwards.' if f['own'] else f' (deck {d.no+1}), which are not the walls shown in grey.'), 'Beams every 1.60 m. "4 DB1 L 6.0": four beams of 6.0 m span. Deck plate 10 mm with stiffeners every 533 mm across the beams.', f'Of the lines across the ship, {t:.0%} run through deck steel without a break. '+('The middle of this deck is not designed: the deck plate has to go right across it.' if t < .1 else 'The others go round shafts and open courts.')]+([f'{al:.0%} of the web frames stand on one below. For the loss of a deck all of them should.'] if al is not None else [])+(['Red beams hang 170 mm into the ceiling void of the room below.'] if 'DB5' in cnt else []), y-6, 8.2); s.save(pdf)
+# ------------------------------------------------ details
+def rect(ax, x0, y0, x1, y1, fc='#39454f', ec=INK, lw=.18, z=4, **k): ax.add_patch(plt.Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fc=fc, ec=ec, lw=lw/.3528, zorder=z, **k))
+def quad(ax, P, fc='#39454f', ec=INK, lw=.18, z=4, **k): ax.add_patch(plt.Polygon(P, fc=fc, ec=ec, lw=lw/.3528, zorder=z, **k))
+def wall_section(ax, lean):
+    """hull wall of one storey, outside to the left; x = 0 outside of the shield at the middle of the window, y = 0 finished floor. lean = metres it moves inwards per metre of height"""
+    X = lambda x, y: x+(y-1.925)*lean; lo, hi = -1.0, 4.75
+    def layer(a, b, fc, y0, y1, z=4, **k): quad(ax, [(X(a, y0), y0), (X(b, y0), y0), (X(b, y1), y1), (X(a, y1), y1)], fc, z=z, **k)
+    room = X(.6, HEAD_) if lean else .6; room = .6+(ROOM_H-1.925)*lean if lean else .6
+    for y0, y1 in ((lo, SILL_), (HEAD_, hi)):
+        layer(0, .006, '#8fa3b3', y0, y1); layer(.006, .1, '#f7e7c0', y0, y1, 3, hatch='xx'); layer(.1, .125, INK, y0, y1)
+    for y0, y1 in ((lo, -.30), (0, 3.70), (4.0, hi)): layer(.125, .425, '#dbe3ea', y0, y1, 2.5); layer(.425, .445, '#39454f', y0, y1)
+    for y0 in (0., 4.):                                              # deck: plate, beam, finish, stiffeners; ends at the pressure plate
+        xe = X(.125, y0-.02); rect(ax, xe, y0-.03, 3.3, y0-.02, INK); rect(ax, xe, y0-.02, 3.3, y0, '#d8c9a8', z=3.5); rect(ax, xe, y0-.265, 3.3, y0-.03, '#c9d6e2', z=3); rect(ax, xe, y0-.277, 3.3, y0-.265, '#39454f'); [rect(ax, u, y0-.13, u+.01, y0-.03, INK, z=5) for u in np.arange(1.0, 3.2, .533)]
+        for sg in (1, -1): q = y0-(0 if sg > 0 else .277); a = X(.445, q); quad(ax, [(a, q), (a+.25, q), (X(.445, q+sg*.25), q+sg*.25)], '#8fa3b3', z=5)
+    for y in (1.05, 2.8): quad(ax, [(X(.125, y), y-.006), (X(.445, y), y-.006), (X(.445, y), y+.006), (X(.125, y), y+.006)], INK, z=5)
+    # window: coaming, two panes, outer pane
+    for y in (SILL_, HEAD_): sg = -1 if y == SILL_ else 1; quad(ax, [(X(.085, y), y), (X(.235, y), y), (X(.235, y+sg*.06), y+sg*.06), (X(.085, y+sg*.06), y+sg*.06)], INK, z=6)
+    layer(.02, .04, '#a9d4ee', SILL_, HEAD_, 6); layer(.10, .15, '#7fbfe6', SILL_, HEAD_, 6); layer(.165, .215, '#7fbfe6', SILL_, HEAD_, 6)
+    for y in (SILL_, HEAD_): line(ax, [(X(.235, y), y), (room, y+(0 if not lean else 0))], '#8a6d3b', .35, 6)
+    for y0, y1 in ((0, SILL_), (HEAD_, ROOM_H)): rect(ax, room-.025, y0, room, y1, '#b9a27a'); layer(.445, .535, '#f7e7c0', y0, min(y1, 3.38), 3.2, hatch='xx')
+    rect(ax, room, 3.38, 3.3, 3.40, '#cfd6dc'); return X, room
+SILL_, HEAD_ = G.SILL, G.HEAD
+def wall_sheet(no, title, sub, lean, where, pdf):
+    s = Sheet(no, title, 10, sub, where=where); W_, H_ = 645, 555; ox, oy = -1.6, -.95; ax = s.view(30, 20, W_, H_, ox, oy, 10); ax.set_clip_on(True); X, room = wall_section(ax, lean)
+    tx = -1.45
+    for y, tip, m in ((4.35, (X(.003, 4.35), 4.35), 'Debris shield, 6 mm aluminium'), (4.15, (X(.05, 4.2), 4.2), 'Gap 94 mm, blanket insulation'), (3.85, (X(.112, 3.9), 3.9), 'Pressure plate HP25, 25 mm S690QL'), (3.45, (X(.3, 3.4), 3.4), 'Frame F1 every 1.60 m\nT 300 x 12 + 150 x 20'), (2.95, (X(.3, 2.8), 2.8), 'Bracket against tipping'), (2.45, (X(.16, 2.63), 2.63), 'Coaming W1, flat 150 x 60\nwelded all round'), (2.05, (X(.03, 2.05), 2.05), 'Outer pane 20 mm, no pressure'), (1.7, (X(.125, 1.7), 1.7), 'Two panes of 50 mm: each\nholds the pressure alone'), (.45, (X(.52, .06), .06), 'Bracket 250 x 250 x 15\nabove and below the deck'), (-.45, (X(.112, -.4), -.4), 'Full strength weld, plate to\ndeck edge, 100 % tested')): leader(ax, tip, (tx, y), m, 2.6, ha='left')
+    for tip, at, m in (((2.85, -.025), (2.0, .55), 'Deck plate DP10, 10 mm S355J2, ties the two sides of the ship'), ((2.2, -.2), (2.0, .38), 'Deck beam on the frame line where it can be, every 1.60 m'), ((1.54, -.09), (2.0, .21), 'Stiffeners, bulb flat 110 x 10 every 533 mm'), ((X(.49, .85), .85), (2.0, .95), 'Insulation 90 mm and vapour barrier, lining 25 mm'), ((2.4, 3.39), (2.0, 3.15), 'Ceiling at 3.40 m, void of 300 mm for branch ducts and cables')): leader(ax, tip, at, m, 2.6, ha='left')
+    dim(ax, (3.45, 0), (3.45, ROOM_H), -4, 8); dim(ax, (3.45, ROOM_H), (3.45, 3.7), -4, 8); dim(ax, (3.45, 3.7), (3.45, 4.), -4, 8); dim(ax, (3.45, 0), (3.45, 4.), -16, 8); dim(ax, (room+.25, 0), (room+.25, SILL_), -2, 8); dim(ax, (room+.25, SILL_), (room+.25, HEAD_), -2, 8)
+    y = 1.0; [dim(ax, (X(a, y), y), (X(b, y), y), -3-5*i, 7, m) for i, (a, b, m) in enumerate(((0, .1, '100'), (.1, .125, '25'), (.125, .445, '320')))]
+    dim(ax, (X(0, ROOM_H), ROOM_H), (room, ROOM_H), 5, 8, f'{(room-X(0, ROOM_H))*1000:.0f}'); dim(ax, (X(0, 0), 0), (room, 0), -8, 8, f'{(room-X(0, 0))*1000:.0f}')
+    s.bar(560, 24, 10); s.notes(['#Section through a window', 'Outside is to the left. Whole numbers are millimetres, decimals are metres. The outside line is the hull you see in the 3D model.', f'Hull zone {SKIN*1000:.0f} mm at the ceiling'+(f'. The wall leans {math.degrees(math.atan(lean)):.0f} degrees, so at the floor the zone is {(room-X(0, 0))*1000:.0f} mm deep. The lining is upright; the space behind it takes sill heaters and pipes.' if lean else ', the same at the floor.'), '#Order of work', '1. Pressure plate, frames and deck edge.', '2. Test at 152 kPa from inside.', '3. Blanket insulation and shield from outside.', '4. Inner insulation, services and lining.', '#Sums', 'S-002, steps 1 to 5 and 9.']); s.save(pdf)
+def joints(pdf):
+    s = Sheet('S-303', 'Window and deck joints', 5, 'Plan at a window, and the beam end at the hull'); a1 = s.view(30, 330, 645, 235, -1.62, -.42, 5)
+    # plan cut through window at y=1.9; X along the wall, Y inwards
+    a = a1; W2 = .45
+    for x0, x1 in ((-1.6, -W2), (W2, 1.6)): rect(a, x0, 0, x1, .006, '#8fa3b3'); rect(a, x0, .006, x1, .1, '#f7e7c0', z=3, hatch='xx'); rect(a, x0, .1, x1, .125, INK); rect(a, x0, .575 if False else .535, x1, .56, '#b9a27a'); rect(a, x0, .445, x1, .535, '#f7e7c0', 'none', 0, 2, hatch='xx')
+    for sg in (-1, 1): rect(a, sg*W2, .085, sg*(W2+.06), .235, INK, z=6); rect(a, sg*.8-.006, .125, sg*.8+.006, .425, '#39454f', z=6); rect(a, sg*.8-.075, .425, sg*.8+.075, .445, '#39454f', z=6); line(a, [(sg*W2, .235), (sg*(W2+.0), .56)], '#8a6d3b', .35, 6)
+    for y0, y1, c in ((.02, .04, '#a9d4ee'), (.10, .15, '#7fbfe6'), (.165, .215, '#7fbfe6')): rect(a, -W2, y0, W2, y1, c, z=5)
+    for sg in (-1, 1): [rect(a, sg*W2, y, sg*(W2-.012), y+.05, '#c0301c', z=6) for y in (.10, .165)]
+    dim(a, (-W2, .56), (W2, .56), 6, 8); dim(a, (-.8, .56), (.8, .56), 14, 8); dim(a, (.45, .56), (.8, .56), 6, 8); dim(a, (1.45, 0), (1.45, .1), -4, 7, '100'); dim(a, (1.45, .125), (1.45, .445), -4, 7, '320'); dim(a, (1.3, .0), (1.3, .56), 4, 7, '560')
+    for tip, at, m in (((-.79, .3), (-1.5, .35), 'Frame F1'), ((-.48, .1), (-1.2, -.12), 'Coaming W1 60 x 150, fillet welds 15 mm both sides'), ((-.44, .12), (-.35, -.2), 'Double seals: metal C ring and silicone, leak test port between'), ((.2, .125), (.55, -.12), 'Pressure panes 2 x 50 mm'), ((.1, .03), (.55, -.2), 'Debris pane 20 mm, changed from outside')): leader(a, tip, at, m, 2.4, ha='left')
+    s.t(30, 566, 'Plan through a window  1:5', 10, w='bold')
+    b = s.view(30, 22, 400, 285, -.12, -.9, 5); s.t(30, 310, 'Beam end at an upright hull  1:5', 10, w='bold')
+    rect(b, 0, -.9, .006, .5, '#8fa3b3'); rect(b, .006, -.9, .1, .5, '#f7e7c0', z=3, hatch='xx'); rect(b, .1, -.9, .125, .5, INK)
+    for y0, y1 in ((-.9, -.30), (0-.02, .5)): rect(b, .125, y0, .425, y1, '#dbe3ea', z=2.5); rect(b, .425, y0, .445, y1, '#39454f')
+    rect(b, .125, -.03, 1.85, -.02, INK); rect(b, .125, -.02, 1.85, 0, '#d8c9a8'); rect(b, .125, -.265, 1.85, -.03, '#c9d6e2', z=3); rect(b, .125, -.277, 1.85, -.265, '#39454f'); rect(b, .125, -.30, .445, -.277, '#39454f', z=5)
+    quad(b, [(.445, -.02), (.695, -.02), (.445, .23)], '#8fa3b3', z=5); quad(b, [(.445, -.277), (.695, -.277), (.445, -.527)], '#8fa3b3', z=5); [rect(b, u, -.13, u+.01, -.03, INK, z=6) for u in (.95, 1.483)]
+    b.add_patch(plt.Circle((1.2, -.15), .05, fc='w', ec=INK, lw=.8, zorder=7))
+    for tip, at, m in (((.125, -.025), (.85, .38), 'Deck plate to hull plate: full strength weld, both sides'), ((.55, .05), (.85, .28), 'Bracket 250 x 250 x 15, both sides of the deck'), ((.3, -.29), (.85, -.62), 'Closing plate 25 mm in line with the beam flange'), ((1.2, -.15), (.85, -.45), 'Holes up to 100 mm, in the middle of the web and the middle third of the span'), ((.435, -.7), (.85, -.75), 'Frame of the deck below')): leader(b, tip, at, m, 2.4, ha='left')
+    s.notes(['#Sizes', 'Whole numbers are millimetres, decimals are metres.', '#Load at this joint', f'Deck pulls {Q.Nt:.0f} kN per metre at design pressure. The frame above and the one below each bring {Q.V/1e3:.0f} kN.', 'The weld of deck to hull is the most important one in the ship: if it opens, two storeys of wall are held by the web frames alone.', '#Glass', 'Either 50 mm pane holds full cabin pressure. The gap between them is watched by a pressure sensor (see set C).', '#Movement', 'The plate bows 6 mm between frames when the ship is filled with air. Lining and window trims have sliding joints of 10 mm.']); s.save(pdf)
+def sections(pdf):
+    s = Sheet('S-304', 'Steel sections', 5, 'Every frame and beam, cut across'); L = [Q.F1, Q.WF1, Q.RB, Q.LB, Q.ST, *Q.DB]; x, y = 40, 330
+    for i, b in enumerate(L):
+        w = 150 if b.bp >= 600 else 92; 
+        if x+w > 680: x, y = 40, 60
+        a = s.view(x, y, w, 200, -w*.005/2, -.05, 5); c = '#39454f' if b.steel is STEEL_HULL else '#5b7488'; k = 1/1000; bp = min(b.bp, 640)*k/2
+        rect(a, -bp, 0, bp, -b.tp*k, c); rect(a, -b.tw*k/2, 0, b.tw*k/2, b.hw*k, c); rect(a, -b.bf*k/2, b.hw*k, b.bf*k/2, (b.hw+b.tf)*k, c); dim(a, (-max(b.bf/2, 40)*k, 0), (-max(b.bf/2, 40)*k, (b.hw+b.tf)*k), 5, 7, f'{b.hw+b.tf:.0f}'); dim(a, (-b.bf*k/2, (b.hw+b.tf)*k), (b.bf*k/2, (b.hw+b.tf)*k), 4, 7, f'{b.bf:.0f}')
+        s.t(x+w/2, y+192, b.name, 11, w='bold', ha='center'); s.t(x+w/2, y+186, f'T {b.hw} x {b.tw} + {b.bf} x {b.tf} on {b.tp:.0f}', 6.6, ha='center'); s.t(x+w/2, y+2, f'I {b.I/1e6:.0f} x 10⁶ mm⁴', 6.6, ha='center'); s.t(x+w/2, y-3, f'Z {b.Zf/1e3:.0f} x 10³ mm³, {b.kg:.0f} kg/m', 6.6, ha='center'); x += w+5
+    s.notes(['#Notes', 'Sizes in millimetres. Drawn with the plate at the bottom.', 'Plate width shown is the part that works with the section: what is left between windows for hull frames, 400 mm for deck beams.', 'Dark: S690QL. Light: S355J2.', 'All are welded from plate, so sizes can change without new rolls.', 'Values of I and Z include the plate.']); s.save(pdf)
+@functools.lru_cache(None)
+def tonnage(z):
+    d = DK[z]; f = FR.frame(z); lean = 1/math.cos(math.atan(.275)) if 38 < z < 86 else 1.; e = sum(math.dist(*q) for q in f['edge']); pl = unary_union([d.plate, *[r.fp for r in d.rooms if r.h < 5]]).area; kg = {b.name: b.kg for b in Q.DB}; nf = {k: sum(q[0] == k for q in f['frames']) for k in ('F1', 'WF1')}
+    hull = e*4*lean*25*7.85; fr = (nf['F1']*Q.F1.kg+nf['WF1']*Q.WF1.kg)*4*lean; deck = pl*(78.5+Q.ST.kg/.533); bm = sum(kg[b[0]]*math.dist(b[1], b[2]) for b in f['beams'])+sum(math.dist(g[1], g[2])*kg['DB4'] for g in f['girders'])+len(f['pillars'])*39*3.7; wl = d.wall.area/.3*ROOM_H*(8*7.85+Q.LB.kg/.533); nw = sum(len(r.wins) for r in d.rooms); win = nw*(4.5*150*60*7.85e-3+.9*1.35*(.12*2480))
+    return dict(deck=d.no, plate=pl, wall=e, F1=nf['F1'], WF1=nf['WF1'], **{b.name: sum(q[0] == b.name for q in f['beams']) for b in Q.DB}, pillars=len(f['pillars']), windows=nw, hull=hull/1000, frames=fr/1000, decks=deck/1000, beams=bm/1000, walls=wl/1000, glass=win/1000, total=(hull+fr+deck+bm+wl+win)/1000, tie=FR.tie(z), aligned=FR.aligned(z))
+def schedule(pdf):
+    s = Sheet('S-501', 'Steel by deck', 'No scale', 'Counts and weights, from the framing plans'); T = [tonnage(z) for z in sorted(DK, reverse=True)]; H = [('Deck', 12, 'c'), ('Floor m²', 20, 'r'), ('Outer wall m', 24, 'r'), *[(k, 13, 'r') for k in ('F1', 'WF1', 'DB1', 'DB2', 'DB3', 'DB4', 'DB5')], ('Pillars', 16, 'r'), ('Windows', 18, 'r')]; H2 = [('Deck', 12, 'c'), *[(k, 21, 'r') for k in ('Hull plate', 'Frames', 'Deck plate', 'Beams', 'Bulkheads', 'Windows')], ('Total t', 22, 'r'), ('kg/m² floor', 25, 'r')]; H3 = [('Deck', 12, 'c'), ('Lines tied', 24, 'r'), ('WF1 on WF1', 26, 'r')]
+    k1 = ['deck', 'plate', 'wall', 'F1', 'WF1', 'DB1', 'DB2', 'DB3', 'DB4', 'DB5', 'pillars', 'windows']; k2 = ['deck', 'hull', 'frames', 'decks', 'beams', 'walls', 'glass', 'total']; tot = {k: sum(t[k] for t in T) for k in (*k1, *k2)}; tot['deck'] = 'All'; n = lambda v: f'{v:,.0f}' if not isinstance(v, str) else v
+    s.table(30, 545, H, [[n(t[k]) for k in k1] for t in (*T, tot)], 7.5, head='Members'); s.table(30, 400, H2, [[n(t[k]) for k in k2]+[n(t['total']*1000/t['plate'])] for t in (*T, tot)], 7.5, head='Weight, tonnes'); s.table(250, 400, H3, [[t['deck'], f"{t['tie']:.0%}", '-' if t['aligned'] is None else f"{t['aligned']:.0%}"] for t in T], 7.5, head='Load paths')
+    s.t(330, 393, 'Lines tied: how many lines across the ship meet no gap in the deck.\nThe target is that every line is tied, straight or round an opening.\n\nWF1 on WF1: web frames that stand on a web frame of the deck below.\nThe target is 100 %, so that the hull survives the loss of a deck.', 8, va='top')
+    s.notes(['#Notes', 'Weights are of steel and glass in the parts of the ship that have rooms, with no allowance for welds, brackets and waste. Add 8 %.', 'The big hangar rooms, the reactor hall, the garden and the 34 levels without rooms are not in it.', 'The same table: cad/schedules/steel.csv.']); s.save(pdf)
+    write_csv('steel', list(T[0]), [[round(v, 2) if isinstance(v, float) else v for v in t.values()] for t in T])
+OPEN = [('Decks 23, 24, 35 and 36 stop at the undesigned middle of the ship', 'The hull sides are pushed apart with 608 kN per metre at every deck. The deck plate must run right across, but nothing is drawn there, and no line is tied today.', 'Architecture'),
+ ('Web frames seldom stand on each other', 'Only then can the hull survive the loss of one deck joint. On most decks fewer than one in four line up (S-501). Either party walls move to a common grid, or a deep ring beam at every deck takes over.', 'Architecture'),
+ ('Where the pressure bulkheads go', 'An ordinary deck cannot hold pressure on one side, so upright bulkheads must divide the ship. They need doors that shut by themselves and a stair on both sides. Size PB1 is ready.', 'Architecture, fire'),
+ ('Structure of the garden, reactor hall and hangar bays', 'Rooms 28 to 64 m high have no deck to tie their walls. They need their own deep frames or curved walls, and the garden ceiling a pressure floor above or full pressure on both sides.', 'Structure'),
+ ('The ship as one beam', 'Bending and twisting under thrust, and the mounts of the four thrusters, have not been checked. The spine is the narrowest part.', 'Structure'),
+ ('Fatigue and cracks in S690 steel', 'Every loss and return of cabin pressure is a load cycle. Needs a number of cycles, a crack growth check and inspection intervals for the deck edge weld.', 'Owner'),
+ ('Beams 170 mm into the ceiling void', 'Beams DB5 over long rooms leave 130 mm of clear height above the ceiling. Ducts must run between them. Clash check with set M follows.', 'Mechanical'),
+ ('Pillars in rooms', 'Some rooms are too deep even for DB5 and get pillars. They have not been placed in the furnished 3D models.', 'Architecture')]
+if __name__ == '__main__':
+    load(); prep(); write_csv('open_S', ['item', 'why', 'decision'], OPEN); [(FR.frame(z), tonnage(z)) for z in DK]
+    sec = ('line', (-30., 203.), (30., 203.))
+    K.run('S', 'Structural', [('S-001', checks, ()), ('S-002', calculation, ()), *[(n, framing_plan, (n, z, nm, c)) for n, z, nm, c in deck_sheets('S')], ('S-301', wall_sheet, ('S-301', 'Hull wall of the tower', 'Section at a window, decks 3 to 13', .275, sec)), ('S-302', wall_sheet, ('S-302', 'Hull wall, decks 23 and 24', 'Section at a window', 0., ('line', (-90., 240.), (90., 240.)))), ('S-303', joints, ()), ('S-304', sections, ()), ('S-501', schedule, ())], procs=2)

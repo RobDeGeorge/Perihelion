@@ -291,49 +291,52 @@ The displays now need two pictures. `screens_emissive.png` is 2048 x 8192, the l
 
 ## Deck plan: rooms and windows
 `source/deckplan.py` is the single source for rooms and windows. It lists the rooms on each deck, and the shell build places the windows from it.
-The current plan has 451 rooms of 36 types and 1,441 room windows. Rooms of one type can share an interior.
+The current plan has 965 rooms of 56 types and 1,962 windows. Rooms of one type can share an interior.
 
 - **Deck grid**: a floor at every multiple of 4 m. Deck n is at Y = 92 - 4n, so deck 1 is the bridge and deck 38 the hangar.
 - **Rooms**: a multiple of 4.8 m wide (less 0.3 m for the wall between), 6 m deep, 3.4 m high, starting 0.6 m inside the hull.
 - **Windows**: 0.9 m wide, 1.6 m apart, sill 1.25 m and head 2.6 m above the floor. The room type sets how many.
 - **Inside the ring of rooms**: corridors, lifts and services, laid out by `source/corridors.py`. These have no windows.
+- **Shaped rooms**: 536 rooms fill what the standard rooms leave over, right up to the hull and the corridor corners (`source/shaping.py`). They have `shaped: true` and a footprint of any number of corners. `source/build_shells.py` builds them in place, many to a file (`shells_*.glb`), with simple furniture. `shells.json` lists them and `interiors.json` streams them.
 - **Bridge**: its glazing is one continuous band, so it is listed with a single window. Its footprint has six corners, not four, and follows the glass.
 - **When you model a room**: use its `footprint` and `windows` from `deck_plan.json`, then add its type to `MODELLED`. `door` is the middle of its doorway on the room side.
-- **Glass**: outside panes are lit pictures on the hull wall, which has no inside face. From a room you look straight out through it, so the hull needs no cutting. From outside you still see the picture, not the room.
+- **Glass**: each room has its own glass in the hull model, `Pane_<room id>`, a lit picture for the far view. Hide it once the room behind is loaded and you see straight in; `rooms.rs` and the website do that.
 
 `python check_plan.py out` confirms every window has a pane and a clear view, and that no hull part cuts through a room or corridor or pokes up through a floor. It also looks out of every furnished room's windows.
-`python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 445 room doors using only the stairs, and can walk into every furnished room.
+`python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 959 room doors using only the stairs, and can walk into every furnished room.
 `python check_faces.py out` confirms no surface shows its invisible back to someone inside.
 
 ## Rooms inside the command tower
-149 rooms fill the middle of decks 3 to 13, inside the ring corridor. They have no windows. `source/inner.py` sets their sizes and packs them; what is left over is closed duct shaft.
+127 furnished rooms fill the middle of decks 3 to 13, inside the ring corridor. They have no windows. `source/inner.py` sets their sizes and packs them; what is left over is closed duct shaft.
 
 | Room | Number | Inside size | Settings A, B, C | Source |
 |---|---|---|---|---|
-| Laundry | 13 | 9.3 x 6 m | wash day, foam flood, everything went pink | `laundry.py` |
-| Vault | 25 | 9.3 x 6 m | shut, door open, poker night | `vault.py` |
-| Power room | 21 | 9.3 x 9 m | normal, repairs, picnic in a power cut | `power.py` |
-| Air plant | 22 | 14.1 x 9 m | normal, dusty filters, kites | `air.py` |
-| Tank room | 21 | 14.1 x 12 m | normal, a leak, goldfish in the drinking water | `tankroom.py` |
-| Deep store | 27 | 14.1 x 12 m | quiet, an avalanche of rubber ducks, the opened crate | `deep.py` |
+| Laundry | 10 | 9.3 x 6 m | wash day, foam flood, everything went pink | `laundry.py` |
+| Vault | 15 | 9.3 x 6 m | shut, door open, poker night | `vault.py` |
+| Power room | 16 | 9.3 x 9 m | normal, repairs, picnic in a power cut | `power.py` |
+| Air plant | 23 | 14.1 x 9 m | normal, dusty filters, kites | `air.py` |
+| Tank room | 18 | 14.1 x 12 m | normal, a leak, goldfish in the drinking water | `tankroom.py` |
+| Deep store | 25 | 14.1 x 12 m | quiet, an avalanche of rubber ducks, the opened crate | `deep.py` |
 | Storm shelter | 20 | 14.1 x 12 m | ready, storm, party | `shelter.py` |
 
 `rooms.json` picks one setting per room as `variant`. `python build_room.py tex out 0 <source name> renders door` draws one. Moving parts are `Spin_` as elsewhere; a minus sign (`Spin_Z_-31_AirFan2`) turns the other way.
 
 ## Drawings and CAD
-`cad/` holds a concept drawing set and solid models, all made from the same plan as the game.
+`cad/` holds the drawing set. Every sheet is A1, true vector, and made from the same plan as the models. A small key plan above the title block marks in red where on the ship a sheet is.
 
-- `perihelion_drawings.pdf`: 56 A1 sheets, true to scale when printed at A1. Cover with areas and open points, outside views, long section, proposed use of space, every deck, and one sheet per room type.
-- `dxf/deck_NN.dxf`: one per deck, in metres, layers `S-HULL`, `A-WALL`, `A-DOOR`, `A-GLAZ`, `A-FURN`, `A-ROOM`, `A-CORR`, `A-STAIR`, `A-DUCT`, `A-ZONE`, `A-ANNO`. The bow points along +X.
-- `step/deck_NN.step`: floor plates, walls with their openings, glazing and door leaves as solids, in millimetres, x starboard, y bow, z up. All decks share one origin, so they stack. `hull_massing.step` is the hull as 4 m steps, not its real surface.
-- **What is missing**: rooms, corridors, stairs and lifts fill about 2.4% of the floor area the hull could hold. The rest is marked "nothing designed yet", with a proposed use on sheet A-030. There is no structure, no services, and the duct shafts between the tower rooms are empty. The bridge and the reactor housing still have one stair each. There is no furniture for flight control or the hangar rooms. The bridge's window band is not cut in the STEP file. This is a concept set, not one to build from.
-- **Rebuild**: `pip install -r cad/requirements.txt`, then `python cad/drawings.py bevy_demo/assets/ships cad` and `python cad/solids.py bevy_demo/assets/ships cad`.
+- **Sets** in `cad/pdf/`, one PDF per discipline: G general, A architectural, S structural. Services follow: M mechanical, P plumbing, F fire, E electrical, T telecom, C building automation.
+- **One basis**: `cad/basis.py` holds the numbers every set works from (pressure, loads, air, water, power, clear heights, service lanes). It is printed on G-002. `cad/BRIEF.md` has the rules for a new sheet. `cad/schedules/` has the tables as csv, and `open_*.csv` the open points shown on G-003.
+- **Structure**: `cad/struct_calc.py` is the written calculation and stops if a member is overloaded. `cad/framing.py` places every frame and beam from the plan. `cad/steel.py` draws the sheets. Cabin pressure against vacuum sizes the hull: 25 mm plate, frames every 1.60 m between the windows, a deck tie every 4 m.
+- **DXF** `cad/dxf/deck_NN.dxf`: one per deck, in metres, bow along +X.
+- **STEP** `cad/step/deck_NN.step`: floor plates, walls, glazing and doors as solids, in millimetres, x starboard, y bow, z up. All decks share one origin. `hull_massing.step` is the hull as 4 m steps, not its real surface.
+- **What is missing** is on G-003. This is a concept set, not one to build from.
+- **Rebuild**: `pip install -r cad/requirements.txt`, then in `cad/`: `python arch.py`, `python steel.py`, `python general.py` (last, it lists the others), `python dxf.py`, `python solids.py ../bevy_demo/assets/ships .`. A sheet number after a script draws only that sheet.
 
 ## Website
 `web/` is the ship viewer and drawing browser at https://robdegeorge.com/Perihelion/. Every push to `main` that touches the models, the drawings or `web/` rebuilds it (`.github/workflows/website.yml`, published from the `gh-pages` branch).
 
-- **It reads** `deck_plan.json`, `rooms.json`, `interiors.json`, `space_plan.json` (big spaces: amber outline while planned, green once `built`), every `.glb` that is not a collider, `cad/*.pdf`, `cad/dxf` and `cad/step`. New rooms and new room types appear by themselves. A new model that is not listed in those files needs a line in `web/src/viewer.js`.
-- **It relies on** the node names described here (`Setting_*`, `Shutter_*`, `DoorPanel`, `Spin_*`, `Swing_*`, `RoomDoor_*`, `Socket_Light_*`) and on the title block layout of the sheets in `cad/drawings.py`.
+- **It reads** `deck_plan.json`, `rooms.json`, `interiors.json`, `space_plan.json` (big spaces: amber outline while planned, green once `built`), every `.glb` that is not a collider, `cad/pdf`, `cad/dxf` and `cad/step`. New rooms and new room types appear by themselves. A new model that is not listed in those files needs a line in `web/src/viewer.js`.
+- **It relies on** the node names described here (`Setting_*`, `Shutter_*`, `DoorPanel`, `Spin_*`, `Swing_*`, `RoomDoor_*`, `Socket_Light_*`), `Pane_<room id>` for the glass that goes once a room is loaded, and `shells.json`.
 - **Size**: `web/models.mjs` shrinks the models about eightfold and leaves the originals alone.
 - **Build it here**: `cd web && npm ci && node build.mjs`, then serve `web/dist` (`python3 -m http.server -d dist`). `SKIP_MODELS=1 node build.mjs` redoes only the pages and data.
 
@@ -349,6 +352,7 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     python build_ship.py tex out 0      # or 1, 2, hull. 0 also writes the deck plan
     python build_hangar.py tex out 0
     python build_corridors.py tex out 0
+    python build_shells.py tex out 0    # rooms that take the shape of the hull
     python build_rooms.py tex out 0
     python build_bridge.py tex out 0
     python build_room.py tex out 0 mess

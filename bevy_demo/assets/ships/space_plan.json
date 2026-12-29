@@ -3812,28 +3812,84 @@
   "name": "Garden",
   "side": "S",
   "kind": "hall",
-  "use": "Trees, grass and a pond to starboard, food crops to port.",
-  "built": false,
-  "floor": 4,
+  "use": "One valley across the ship: a park with a pond to starboard, food crops to port, and the main corridor under the ridge between them.",
+  "built": true,
+  "floor": 0,
   "top": 28,
-  "area": 2080,
-  "volume": 49920,
+  "area": 2527,
+  "volume": 70743,
   "outline": [
    [
-    7.0,
-    206.0
-   ],
-   [
-    7.0,
-    258.0
+    6.0,
+    264.8
    ],
    [
     47.0,
-    258.0
+    264.8
    ],
    [
     47.0,
-    206.0
+    205.0
+   ],
+   [
+    32.8,
+    205.0
+   ],
+   [
+    32.8,
+    206.2
+   ],
+   [
+    27.2,
+    206.2
+   ],
+   [
+    27.2,
+    205.0
+   ],
+   [
+    2.8,
+    205.0
+   ],
+   [
+    2.8,
+    213.55
+   ],
+   [
+    6.0,
+    213.55
+   ],
+   [
+    6.0,
+    224.0
+   ],
+   [
+    2.8,
+    224.0
+   ],
+   [
+    2.8,
+    229.2
+   ],
+   [
+    10.2,
+    229.2
+   ],
+   [
+    10.2,
+    234.8
+   ],
+   [
+    2.8,
+    234.8
+   ],
+   [
+    2.8,
+    253.85
+   ],
+   [
+    6.0,
+    253.85
    ]
   ],
   "holes": []
@@ -3843,28 +3899,60 @@
   "name": "Garden",
   "side": "P",
   "kind": "hall",
-  "use": "Trees, grass and a pond to starboard, food crops to port.",
-  "built": false,
-  "floor": 4,
+  "use": "One valley across the ship: a park with a pond to starboard, food crops to port, and the main corridor under the ridge between them.",
+  "built": true,
+  "floor": 0,
   "top": 28,
-  "area": 2080,
-  "volume": 49920,
+  "area": 2595,
+  "volume": 72660,
   "outline": [
    [
-    -47.0,
-    206.0
+    -32.8,
+    205.0
    ],
    [
     -47.0,
-    258.0
+    205.0
    ],
    [
-    -7.0,
-    258.0
+    -47.0,
+    264.8
    ],
    [
-    -7.0,
-    206.0
+    -2.8,
+    264.8
+   ],
+   [
+    -2.8,
+    234.8
+   ],
+   [
+    -10.2,
+    234.8
+   ],
+   [
+    -10.2,
+    229.2
+   ],
+   [
+    -2.8,
+    229.2
+   ],
+   [
+    -2.8,
+    205.0
+   ],
+   [
+    -27.2,
+    205.0
+   ],
+   [
+    -27.2,
+    206.2
+   ],
+   [
+    -32.8,
+    206.2
    ]
   ],
   "holes": []

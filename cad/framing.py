@@ -1,0 +1,91 @@
+"""Where every frame, beam and pillar stands: worked out from the plan, so it follows the rooms. frame(z) -> one deck's steel. Used by steel.py for the sheets, the schedule and the 3D lines."""
+import functools; from sheet import *; import struct_calc as Q; from shapely.strtree import STRtree
+def hits(p, o, g, far):
+    """distance from p along o to the first edge of g, or None"""
+    x = LineString([p, np.add(p, np.multiply(o, far))]).intersection(g.boundary); return None if x.is_empty else Point(p).distance(x)
+def chord(p, o, g):
+    """the part of the line through p along o that lies in g and holds p"""
+    L = LineString([np.subtract(p, np.multiply(o, 200)), np.add(p, np.multiply(o, 200))]).intersection(g); L = [q for q in getattr(L, 'geoms', [L]) if q.geom_type == 'LineString']; q = min(L, key=lambda q: q.distance(Point(p)), default=None); return None if q is None or q.distance(Point(p)) > .02 else [np.array(c) for c in (q.coords[0], q.coords[-1])]
+def live(r): return TYPES[r.type]['live'] if r.type in TYPES else 5.
+from basis import TYPES
+@functools.lru_cache(None)
+def frame(z):
+    """dict(frames=[(kind, point on the hull, inward direction, room)], beams=[(mark, a, b, room, span)], girders, pillars, edge=[(a, b)] outer wall lines, short=[rooms no beam can span])"""
+    d = DK[z]; H = G.hull(z); hull = unary_union([Polygon(p.exterior) for p in polys(H)]); out = dict(frames=[], beams=[], girders=[], pillars=[], edge=[], odd=[])
+    for r in d.rooms:
+        if r.area in ('Hangar', 'Bridge') and r.h > 5: out['odd'].append(r.id); continue
+        ext = []
+        for a, b in r.edges:
+            n = math.dist(a, b)
+            if n < .9: continue
+            t = (b-a)/n; o = np.array((-t[1], t[0])); m = (a+b)/2; o = -o if r.fp.contains(Point(m+o*.05)) else o; g = hits(m+o*.02, o, hull, 3.2)
+            if g is None or d.hall.distance(Point(m+o*.4)) < .15 or any(q is not r and q.fp.contains(Point(m+o*.7)) for q in d.rooms): continue
+            ext.append((a, b, t, o, n))
+        lv = live(r)
+        for a, b, t, o, n in ext:
+            W = sorted(float(np.dot(np.array(w)-a, t)) for w in r.wins if LineString([a, b]).distance(Point(w)) < 1.9 and -.1 < np.dot(np.array(w)-a, t) < n+.1); ph = (W[0]-.8) % 1.6 if W else (n/2) % 1.6; ks = [ph+1.6*i for i in range(int((n-ph)/1.6)+1) if .25 < ph+1.6*i < n-.25]; end = [-.15, n+.15]
+            for i, u in enumerate([end[0], *ks, end[1]]):
+                p = a+t*u+o*.02; g = hits(p, o, hull, 3.6)
+                if g is not None: out['frames'].append(('WF1' if u in end or (n > 6.5 and i % 3 == 0) else 'F1', p+o*g, -o, r.id))
+            out['edge'].append((a+o*.3, b+o*.3))
+    # The floor rests on the walls of the deck BELOW: beams span its rooms. Where nothing is designed below, the walls of this deck are repeated underneath
+    base = DK.get(z-4); own = base is None; base = base or d; pl = unary_union([d.plate, *[r.fp for r in d.rooms if r.h < 5]]); T_ = STRtree([r.fp for r in d.rooms]); room_ = hull.buffer(-.12).difference(unary_union([b for _, _, b in d.shaft] or [Polygon()]))
+    for r in base.rooms:
+        if r.area in ('Hangar', 'Bridge') and r.h > 5 and own: continue
+        if r.fp.intersection(pl).area < .5: continue
+        lv = max([live(d.rooms[i]) for i in T_.query(r.fp) if d.rooms[i].fp.intersection(r.fp).area > .1*r.fp.area] or [5.])
+        W = r.wins; L_ = [(a, b) for a, b in r.edges if math.dist(a, b) > .9]
+        if W: e = min(L_, key=lambda e: LineString(e).distance(Point(W[0])))
+        else: q = r.fp.minimum_rotated_rectangle.exterior.coords; k = max(range(2), key=lambda i: math.dist(q[i], q[i+1])); e = (np.array(q[k]), np.array(q[k+1]))
+        t = (e[1]-e[0])/math.dist(*e); o = np.array((-t[1], t[0])); c = np.array(r.fp.centroid.coords[0]); us = [float(np.dot(np.array(q)-c, t)) for q in r.fp.exterior.coords]; lo, hi = min(us), max(us); ph = float(np.dot(np.array(W[0])-c, t))-.8 if W else (lo+hi)/2
+        for u in [ph+1.6*k for k in range(-60, 61) if lo+.25 < ph+1.6*k < hi-.25]:
+            L = LineString([c+t*u-o*80, c+t*u+o*80]).intersection(r.fp.buffer(.15, join_style=2)).intersection(room_)
+            for q in getattr(L, 'geoms', [L]):
+                if q.geom_type != 'LineString' or q.length < .9 or q.intersection(pl).length < .4: continue
+                a, b = (np.array(x) for x in (q.coords[0], q.coords[-1])); s = q.length; B = Q.pick_beam(s, lv); n = 1
+                while B is None: n += 1; B = Q.pick_beam(s/n, lv)
+                out['beams'].append((B.name, a, b, r.id, s/n)); [out['pillars'].append((a+(b-a)*k/n, r.id, n)) for k in range(1, n)]
+    out['own'] = own
+    # one frame where two rooms meet; pillars only at every second beam, girders between them
+    F = []; pts = {}
+    for f in sorted(out['frames'], key=lambda f: f[0] != 'WF1'):
+        k = (round(f[1][0]/.5), round(f[1][1]/.5))
+        if any(math.dist(f[1], q[1]) < .55 for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2) for q in pts.get((k[0]+i, k[1]+j), [])): continue
+        pts.setdefault(k, []).append(f); F.append(f)
+    out['frames'] = F; by = {}
+    for p, r, n in out['pillars']: by.setdefault(r, []).append(p)
+    out['pillars'] = []
+    for r, P in by.items():
+        P = np.array(P); used = np.zeros(len(P), bool)
+        for i in range(len(P)):                                       # follow each line of points 1.6 m apart
+            if used[i]: continue
+            ln_ = [i]; used[i] = True
+            while True:
+                d_ = np.linalg.norm(P-P[ln_[-1]], axis=1); d_[used] = 9; j = int(d_.argmin())
+                if d_[j] > 2.3: break
+                ln_.append(j); used[j] = True
+            out['pillars'] += [(P[j], r) for j in ln_[::2]]; len(ln_) > 1 and out['girders'].append(('PG1', P[ln_[0]], P[ln_[-1]], r))
+    # beams under corridors, across them
+    for p, w, c in base.paths:
+        q = list(p)+(p[:1] if c else [])
+        for a, b in zip(q, q[1:]):
+            a, b = np.array(a, float), np.array(b, float); n = np.linalg.norm(b-a)
+            if n < 1: continue
+            t = (b-a)/n; o = np.array((-t[1], t[0]))
+            for i in range(int(n/1.6)): u = a+t*(1.6*i+.8+(n % 1.6)/2); pl.contains(Point(u)) and room_.contains(LineString([u-o*w/2, u+o*w/2])) and out['beams'].append(('DB1', u-o*(w/2+.15), u+o*(w/2+.15), '', w+.3))
+    return out
+def tie(z):
+    """of the lines square to the hull at the frames, the part that runs through deck steel to the other side without a break"""
+    d = DK[z]; pl = unary_union([d.plate, *[r.fp for r in d.rooms]]).difference(unary_union([b for _, _, b in d.shaft] or [Polygon()])).buffer(.02); n = ok = 0; hull = unary_union([Polygon(p.exterior) for p in polys(G.hull(z))])
+    for k, p, o, r in frame(z)['frames'][::3]:
+        a = np.array(p)+o*1.9; q = LineString([a, a+o*400]).intersection(hull); q = min(getattr(q, 'geoms', [q]), key=lambda g: g.distance(Point(a)), default=None)
+        if q is None or q.length < 4: continue
+        n += 1; e = np.array(q.coords[-1]); full = LineString([a, a+o*max(1, q.length-4)]); ok += full.difference(pl).length < .5
+    return ok/max(1, n)
+def aligned(z):
+    """part of the web frames that stand within 0.4 m of a web frame one deck down, measured along the wall"""
+    if z-4 not in DK: return None
+    lo = [(np.array(p), o) for k, p, o, r in frame(z-4)['frames'] if k == 'WF1']; up = [(np.array(p), o) for k, p, o, r in frame(z)['frames'] if k == 'WF1']; g = lambda p, o: min((abs(float(np.dot(q-p, (-o[1], o[0])))) for q, o2 in lo if np.linalg.norm(q-p) < 3 and np.dot(o, o2) > .95), default=9); return sum(g(p, o) < .4 for p, o in up)/max(1, len(up))
+if __name__ == '__main__':
+    load()
+    for z in sorted(DK, reverse=True): f = frame(z); print(DK[z].no, 'frames', len(f['frames']), 'WF1', sum(q[0] == 'WF1' for q in f['frames']), 'beams', {m: sum(b[0] == m for b in f['beams']) for m in ('DB1', 'DB2', 'DB3', 'DB4', 'DB5')}, 'pillars', len(f['pillars']), 'girders', len(f['girders']), 'edge', round(sum(math.dist(*e) for e in f['edge'])), 'odd', f['odd'], 'tie', round(tie(z), 2), 'aligned', aligned(z))

@@ -1,7 +1,7 @@
 """Walkable corridors, lifts and stairs, one GLB per section, all sharing the ship's origin. Reads layout.json from build_ship.py.
 Writes corridors_<section>.glb, corridors_<section>_collider.glb and interiors.json.   usage: python build_corridors.py <texdir> <outdir> 0"""
 from interior_kit import *
-import corridors as K, json
+import corridors as K, json, glob
 from mathutils.geometry import tessellate_polygon
 DECKS = json.load(open(f'{OUT}/layout.json')); PLAN = json.load(open(f'{OUT}/deck_plan.json'))
 H, DOOR_H = K.H, 2.15
@@ -178,6 +178,6 @@ for n, sec in SECT.items():
     lo, hi = V(map(min, *sec.pts)), V(map(max, *sec.pts)); a, b = B(lo), B(hi); info.append(dict(name=n, file=f'corridors_{n}.glb', collider=f'corridors_{n}_collider.glb', min=[a[0], a[1], b[2]], max=[b[0], b[1], a[2]], lights=[B(q) for q in sec.lights]))
     print(n, 'tris', T, 'nodes', len(obs), 'lights', len(sec.lights), 'collider', sum(len(o.data.polygons) for o in cs if o.data))
     for o in obs+cs: bpy.data.objects.remove(o)
-info += [json.load(open(f)) for f in [f'{OUT}/hall_reactor.json'] if os.path.exists(f)]      # the reactor hall streams in like a corridor section (build_reactor_hall.py)
+info += [json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/hall_*.json'))]      # the big halls stream in like corridor sections (build_reactor_hall.py, build_garden.py)
 if os.path.exists(f'{OUT}/interiors.json'): info += [q for q in json.load(open(f'{OUT}/interiors.json'))['sections'] if q['name'].startswith('shells_')]      # kept until build_shells.py renews them
 json.dump(dict(sections=info, decks={round((92-z)/4): n for z, n in K.NAMES.items()}), open(f'{OUT}/interiors.json', 'w')); print('total tris', total)

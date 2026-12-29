@@ -104,8 +104,10 @@ def program_aft(odd):
     if rest: out.append(('Air handling room', rest.pop(len(rest)*2//3)))
     return out+[('Plant room', p) for p in rest]
 # service rooms on the decks that have no tapering courts: (deck heights, type, x0, y0, x1, y1)
-FIXED = [((0, -4), 'Air handling room', -11.6, 222.8, -1.6, 233.), ((0, -4), 'Electrical room', -11.6, 233.3, -1.6, 239.), ((0, -4), 'Telecom room', -11.6, 239.3, -1.6, 244.), ((0, -4), 'Pump room', -11.6, 244.3, -1.6, 250.), ((0, -4), 'Washroom', -11.6, 250.3, -1.6, 255.),
-         ((0, -4), 'Air handling room', 1.6, 222.8, 11.6, 233.), ((0, -4), 'Locker room', 1.6, 233.3, 11.6, 239.), ((0, -4), 'Washroom', 1.6, 239.3, 11.6, 244.), ((0, -4), 'Electrical room', 1.6, 244.3, 11.6, 250.), ((0, -4), 'Small store', 1.6, 250.3, 11.6, 255.),
+FIXED = [((0,), 'Air handling room', -11.6, 266.3, -1.6, 276.5), ((0,), 'Electrical room', -11.6, 276.8, -1.6, 282.5), ((0,), 'Telecom room', -11.6, 282.8, -1.6, 287.5), ((0,), 'Pump room', -11.6, 287.8, -1.6, 293.5), ((0,), 'Washroom', -11.6, 293.8, -1.6, 298.5),
+         ((0,), 'Air handling room', 1.6, 266.3, 11.6, 276.5), ((0,), 'Locker room', 1.6, 276.8, 11.6, 282.5), ((0,), 'Washroom', 1.6, 282.8, 11.6, 287.5), ((0,), 'Electrical room', 1.6, 287.8, 11.6, 293.5), ((0,), 'Small store', 1.6, 293.8, 11.6, 298.5),      # deck 23: forward of the garden, which stands over the middle of the main corridor
+         ((-4,), 'Air handling room', -11.6, 222.8, -1.6, 233.), ((-4,), 'Electrical room', -11.6, 233.3, -1.6, 239.), ((-4,), 'Telecom room', -11.6, 239.3, -1.6, 244.), ((-4,), 'Pump room', -11.6, 244.3, -1.6, 250.), ((-4,), 'Washroom', -11.6, 250.3, -1.6, 255.),
+         ((-4,), 'Air handling room', 1.6, 222.8, 11.6, 233.), ((-4,), 'Locker room', 1.6, 233.3, 11.6, 239.), ((-4,), 'Washroom', 1.6, 239.3, 11.6, 244.), ((-4,), 'Electrical room', 1.6, 244.3, 11.6, 250.), ((-4,), 'Small store', 1.6, 250.3, 11.6, 255.),
          ((-48, -52), 'Air handling room', -7.6, 185.4, -.2, 194.9), ((-48, -52), 'Electrical room', .1, 185.4, 4.5, 190.), ((-48, -52), 'Telecom room', .1, 190.3, 4.5, 194.9)]
 def corner(z, p, light):
     """use of a room at a corner of the hull. light = it has windows"""
