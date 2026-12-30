@@ -73,6 +73,14 @@ for dk in range(0, n, 64):
     for _ in range(14):                                      # small vents and access panels, kept off the window line
         a, b = rng.integers(10, 40), rng.integers(4, 9); x = rng.integers(0, n-a); s = np.s_[dk+50:dk+50+b, x:x+a]; h[s] += rng.choice([-2, 1.5]); base[s] *= rng.uniform(.65, 1)
 save('windows', base, h, np.clip(ro, .1, .95), me, .55)
+# ---- the same walls seen from outside the ship: 1024px = 16 bays x 16 decks (64 m). Panels all alike, a joint at every deck and every bay, so the pattern runs on round the bends (deckplan.gores)
+rng = np.random.default_rng(12); base = np.full((n, n), .80); h = np.zeros((n, n)); ro = np.full((n, n), .55); me = np.full((n, n), .05)
+for i in range(16):
+    for j in range(16):
+        s = np.s_[i*64:i*64+64, j*64:j*64+64]; base[s] *= 1+rng.uniform(-.018, .018); ro[s] += rng.uniform(-.03, .03)
+        if rng.random() < .22: a, b = rng.choice((14, 22)), 5; x = j*64+32-a//2; s = np.s_[i*64+52:i*64+52+b, x:x+a]; h[s] -= 1.5; base[s] *= .72      # vents, in the middle of a bay and off the window line
+for k in range(0, n, 64): h[k:k+2] -= 1.6; base[k:k+2] *= .55; h[:, k:k+1] -= 1.2; h[:, k-1] -= 1.2; base[:, k:k+1] *= .62; base[:, k-1] *= .62
+save('walls', base, h, np.clip(ro, .1, .95), me, .5)
 # ---- what shows in one window: 8 cells = 4 warm, 2 cool, 2 dark
 rng = np.random.default_rng(5); em = np.zeros((96, 512, 3)); yy = np.linspace(1, 0, 96)[:, None]
 for c in range(8):
@@ -124,6 +132,13 @@ save('ifloor', base, h, np.clip(ro, .2, .95), me, .6)
 # ---- displays
 import screens; screens.draw(f'{out}/screens_emissive.png')
 for f in sorted(os.listdir(out)): print(f, os.path.getsize(f'{out}/{f}')//1024, 'KB')
+
+# ---- bulkheads and other bare structure outside: 1024 px = 38.4 m = 8 frame bays. Orthogrid as milled into tank walls and thrust structures: a frame every 4.8 m, four ribs between, skin set back
+rng = np.random.default_rng(13); n = 1024; base = np.full((n, n), .46); h = np.zeros((n, n)); ro = np.full((n, n), .55); me = np.full((n, n), .75)
+for k in range(0, n, 32): h[k:k+4] = 2.5; h[:, k:k+4] = 2.5; base[k:k+4] = .56; base[:, k:k+4] = .56
+for k in range(0, n, 128):
+    for a in range(-4, 5): h[(k+a) % n] = 5; h[:, (k+a) % n] = 5; base[(k+a) % n] = .62; base[:, (k+a) % n] = .62
+base *= 1+.05*noise(rng, n, 60); save('bulkhead', base, h, np.clip(ro, .2, .95), me, .5)
 
 # ---- outside skin of the hull: 2048 px = 115.2 m = 24 web frames of 4.8 m. Shield panels all alike, one joint per frame, bolt heads at the standoffs, hardly any dirt: nothing rains or rusts in space
 rng = np.random.default_rng(11); n = 2048; base = np.full((n, n), .90); h = np.zeros((n, n)); ro = np.full((n, n), .60); me = np.full((n, n), .02); e = np.round(np.arange(25)*n/24).astype(int)
