@@ -21,6 +21,15 @@ LANES = dict(             # name: (u0, u1, z0, z1). Nothing may leave its lane e
     data=(.70, 1.28, 2.86, 3.04),         # below: data and controls tray, 80 under power with an earthed steel divider
     lights=(-1.28, 1.28, 2.60, 2.80))     # lights, sprinkler heads, detectors, speakers and the lift-out ceiling
 BRANCH_CROSS = 3.42       # pipes and cables cross into rooms at 3.42 to 3.66 between the branch ducts
+# ---- layers and slots, 30 December: they go before the heights in LANES and BRANCH_CROSS where the two differ. Rules and reasons: cad/COORDINATION.md. Check: python clash.py
+LAYER = dict(top=(3.60, 3.695),           # pipes, sprinkler branches, conduit and cable ladders on their way into rooms, and cables where corridors cross. Outside size with insulation at most 95
+             duct=(3.38, 3.58),           # supply and return branches, exhaust. Nothing else
+             supply=(3.28, 3.58), ret=(3.06, 3.26),      # the two mains in the middle, u -.65 to .65; the supply main at most .90 wide where a return branch leaves
+             dive=(2.80, 3.04))           # pipes under the ducts where corridors cross: runs along the ship at 2.92 to 3.04, across the ship at 2.80 to 2.91
+SHOE = (.47, .65)                         # u of the upright piece that takes the return branch from its main past the side of the supply main, up to the duct layer
+SLOT = {                                  # m from the middle of the room's door along its corridor wall, positive to starboard, or to the bow (route.u_side of the wall). Centre of the service where it goes through the wall
+    'supply': .35, 'return': -.35, 'exhaust': -.85,      # duct layer: widest .60, .60, .30
+    'chw flow': -.15, 'chw return': -.27, 'hhw flow': -.39, 'hhw return': -.51, 'sprinkler': 0., 'cw': .13, 'hw': .25, 'hwr': .36, 'drain': .47, 'gas': -.62, 'power a': .60, 'power b': .70, 'data': .82, 'controls': .92}      # top layer
 # ---- risers: rooms of type Wet riser, Power riser, Data riser and Aft riser (source/shaping.py gives their boxes and the decks they reach)
 RISER_USE = {'Wet riser': 'chilled water, heating, domestic hot and cold, drains, vents, sprinkler and mist mains, make-up oxygen and nitrogen', 'Power riser': 'A side in the middle core, B side in the bow core: 480 V busway, essential feeders', 'Data riser': 'A side in the middle core, B side in the bow core: fibre and copper backbone, controls trunk, public address, fire alarm loop', 'Aft riser': 'all services for the reactor housing, steel divider between wet and electrical halves'}
 # ---- structure

@@ -35,3 +35,12 @@ The other modelling session built the fabrication hall over deck 23 (|x| up to 4
 The same session is about to add two heat exchanger halls: |x| 37 to 83, y -384 to -304, z -24 to 24, entered from the reactor hall on deck 23 by passages at y -369 and -329.
 
 **Wet riser**: beside the vehicle hold (z -24 to -8) the shaft is 2.2 m wide, x -6.7 to -4.5, not 2.7. `python source/check_halls.py <assets folder>` tests rooms, corridors, stairs and risers against every hall.
+
+## Added 30 Dec, 01:25 UTC: four more halls, no change to any room
+
+Built by the other modelling session; sizes in source/halls.py (HEAT, COLD, FORE). Rooms, doors, corridors and stairs are exactly as before.
+
+- **Heat exchanger halls** (2): |x| 37 to 83, y -384 to -304, z -24 to 24. Doors from the reactor hall on deck 23 at y -369 and -329.
+- **Cold store** (deck 29): x -50 to 50, y 266 to 284, then x -42 to 42, y 284 to 326, z -24 to -8. Ways in from the vehicle hold at x 44.5 and -44.5. The freight lift shaft stands inside it.
+- **Seed vault**: x -20 to 20, y 328 to 352, z -20 to -8, behind the cold store.
+- **Fore stores** (deck 29): x -46 to 46, y 156 to 172, z -24 to -8, upper floor at z -18.5 for x 12 to 46, y 156 to 162.5. Ways in from the vehicle hold at x 38.5 and -38.5.
