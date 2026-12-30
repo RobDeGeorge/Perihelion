@@ -105,7 +105,7 @@ def vessel(x, face, name, sub):
         for j in range(12):
             u = i*.62+(j % 2)*.31; w = 4.7-j*.54
             if u*u+w*w < 4.72**2 and seen.setdefault((i, j % 2), 0) < 2: seen[(i, j % 2)] += 1; q = V((x, VY+u, 0))+d*w; [cyl(ma, q+UP*za, q+UP*zb, (.15, .17)[seen[(i, j % 2)]-1], None, 7, m if seen[(i, j % 2)] == 1 and j % 2 == 0 else H3 if m == H2 else H2 if m == H1 else PAINT, (.20, .08, .05), False) for za, zb, m in ((OZ0, -9, H3), (-9, 1.5, H2), (1.5, OZ1, H1))]
-    for z in [OZ0+3.6+3.6*i for i in range(7)]: lathe(ma, o, [(4.72, z-.09), (4.86, z-.09), (4.86, z+.09), (4.72, z+.09)], 32, MECH, GUN, False); [fc(ma, [(x, VY-4.7, z+e), (x+face*4.4, VY-2.6, z+e), (x+face*4.4, VY+2.6, z+e), (x, VY+4.7, z+e)], UP*e, MECH, GUN) for e in (.09, -.09)]
+    for z in [OZ0+3.6+3.6*i for i in range(7)]: lathe(ma, o, [(4.72, z-.09), (4.86, z-.09), (4.86, z+.09), (4.72, z+.09)], 32, MECH, GUN, False); [fc(ma, [(x, VY-4.7, z+e), (x+face*4.4, VY-2.6, z+e), (x+face*4.4, VY+2.6, z+e), (x, VY+4.7, z+e)], UP*e, MECH, GUN) for e in (.09, -.09)]; pts = [(x, VY-4.7), (x+face*4.4, VY-2.6), (x+face*4.4, VY+2.6), (x, VY+4.7)]; [fc(ma, [(*p, z-.09), (*q, z-.09), (*q, z+.09), (*p, z+.09)], (face, (p[1]+q[1])/2-VY, 0), PAINT, GUN) for p, q in zip(pts, pts[1:])]
     for z in (-14.6, -8., 2.5, 9.): arc(ma, o, RV+.05, z-.14, z+.14, a0+HW, a0+2*math.pi-HW, 30, PAINT, ORANGE)
     cyl(col, (x, VY, F), (x, VY, 12), 6.1, None, 16)
     for y, t, z in ((VY-RV-.02, -YV, 5.8), (VY+RV+.02, YV, 5.8)): sign(ma, (x, y+t.y*.05, z), t, 5.6, 2.2, [(name, .8, .35), (sub, .3, -.6, YEL)], RUST)
