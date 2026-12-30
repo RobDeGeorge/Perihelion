@@ -1,0 +1,9 @@
+conduit,hall,size,fibre,speaker loops,telephone lines,fire loop,24 V pair,cables mm2,fill %
+CF-PRS-A,"Propellant hall, starboard",2 in. rigid steel,1,1,5,2,1,602,28
+CF-PRS-B,"Propellant hall, starboard",2 in. rigid steel,1,1,4,2,1,563,26
+CF-PRP-A,"Propellant hall, port",2 in. rigid steel,1,1,5,2,1,602,28
+CF-PRP-B,"Propellant hall, port",2 in. rigid steel,1,2,4,2,1,642,30
+CF-OXU-A,"Oxygen room, upper",2 in. rigid steel,1,1,3,1,1,446,21
+CF-OXU-B,"Oxygen room, upper",2 in. rigid steel,1,1,3,1,1,446,21
+CF-OXL-A,"Oxygen room, lower",2 in. rigid steel,1,1,2,1,1,408,19
+CF-OXL-B,"Oxygen room, lower",2 in. rigid steel,1,1,1,1,1,369,17

@@ -712,3 +712,33 @@ LCP-25,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-15,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-30,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-14,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+52-HC-A,"Tank cooling, starboard and oxygen: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-HC-A,"Tank cooling, starboard and oxygen: request to run",DI,,from the operator or the plant controls
+52-HC-A,"Tank cooling, starboard and oxygen: free to close",DO,,given to one of the three groups at a time; no signal means open
+52-HC-B,"Tank cooling, port: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-HC-B,"Tank cooling, port: request to run",DI,,from the operator or the plant controls
+52-HC-B,"Tank cooling, port: free to close",DO,,given to one of the three groups at a time; no signal means open
+52-AF,Arc furnace FAB-23-AF1: breaker closed,DI,,two contacts: hard-wired to the interlock and to the power management
+52-AF,Arc furnace FAB-23-AF1: request to run,DI,,from the operator or the plant controls
+52-AF,Arc furnace FAB-23-AF1: free to close,DO,,given to one of the three groups at a time; no signal means open
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: request to run",DI,,from the operator or the plant controls
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: free to close",DO,,given to one of the three groups at a time; no signal means open
+IL-23-1,"Interlock of tank cooling, arc furnace and hangar pumps: healthy",DI,,"relays in TSG-B and in both cooling switches, two wires on two ways; a broken wire opens the cooling breakers"
+IL-23-1,Interlock: which group has the turn,network,,"cooling, furnace, hangar pumps or none"
+LMV-29,Vehicle charging: sum of all chargers,network,kW,"load manager, limit 40 % of the connected load"
+LMV-29,Vehicle charging: limit,network,%,"40 % in normal operation, 0 in step 0"
+LMV-29,Vehicle charging: shed,DO,,"step 0, opens VEH-29-CH1 and CH2 if the manager does not obey in 2 s"
+EPO-32-S,"Propellant hall, starboard: power off",DI,,"hard-wired from GA-06-1 at 1.0 % hydrogen, two of three sensors, and from the push buttons"
+EPO-32-S,"Propellant hall, starboard: all named breakers open",DI,,proof of the trip within 1 s
+PTW-32-S,"Propellant hall, starboard: sockets live",DI,,permit key turned and hydrogen under 0.4 %
+EPO-32-P,"Propellant hall, port: power off",DI,,"hard-wired from GA-06-1 at 1.0 % hydrogen, two of three sensors, and from the push buttons"
+EPO-32-P,"Propellant hall, port: all named breakers open",DI,,proof of the trip within 1 s
+PTW-32-P,"Propellant hall, port: sockets live",DI,,permit key turned and hydrogen under 0.4 %
+EPO-21-O,"Oxygen room, upper: normal lights and pump motors off",DO,,"at 23.5 % oxygen, two of three, from GA-06-2"
+EPO-32-O,"Oxygen room, lower: normal lights and pump motors off",DO,,"at 23.5 % oxygen, two of three, from GA-06-2"
+PTW-35,Cistern: permit key turned,DI,,lights and fans live
+PTW-35,Cistern: power off,DO,,"normal lights, tools and fans, as soon as a dump valve of the reactor leaves its shut stop; emergency lights stay until the key is out"
+BM-32-S,"Bond at the fill coupling, starboard",AI,ohm,over 10 ohm: XV-32-15 and 17 stay shut
+BM-32-P,"Bond at the fill coupling, port",AI,ohm,over 10 ohm: XV-32-16 and 18 stay shut
+BM-32-O,"Bond at the fill coupling, oxygen",AI,ohm,over 10 ohm: XV-32-33 and 34 stay shut

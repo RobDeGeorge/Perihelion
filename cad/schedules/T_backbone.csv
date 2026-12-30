@@ -157,6 +157,16 @@ BB-SPB-P1-A,TR-23,ZC-SPB-P1,OS2 single mode,"riser, wall of the hall",261,6,12
 BB-SPB-P1-B,TR-24,ZC-SPB-P1,OS2 single mode,"riser, wall of the hall",238,6,12
 BB-SPB-P2-A,TR-23,ZC-SPB-P2,OS2 single mode,"riser, wall of the hall",411,6,12
 BB-SPB-P2-B,TR-24,ZC-SPB-P2,OS2 single mode,"riser, wall of the hall",388,6,12
+BB-PRS-A,TR-06R,ZC-PRS,OS2 single mode,"riser, wall of the hall",200,6,12
+BB-PRS-B,TR-05R,ZC-PRS,OS2 single mode,"riser, wall of the hall",204,6,12
+BB-PRP-A,TR-06R,ZC-PRP,OS2 single mode,"riser, wall of the hall",181,6,12
+BB-PRP-B,TR-05R,ZC-PRP,OS2 single mode,"riser, wall of the hall",185,6,12
+BB-OXY-A,TR-06R,ZC-OXY,OS2 single mode,"riser, wall of the hall",149,6,12
+BB-OXY-B,TR-05R,ZC-OXY,OS2 single mode,"riser, wall of the hall",153,6,12
+BB-SHT-A,TR-06R,ZC-SHT,OS2 single mode,"riser, wall of the hall",203,6,12
+BB-SHT-B,TR-05R,ZC-SHT,OS2 single mode,"riser, wall of the hall",206,6,12
+BB-CIS-A,TR-06R,ZC-CIS,OS2 single mode,"riser, wall of the hall",259,6,12
+BB-CIS-B,TR-05R,ZC-CIS,OS2 single mode,"riser, wall of the hall",263,6,12
 BB-VEH1-A,TR-24,ZC-VEH1,OS2 single mode,"riser, wall of the hall",153,6,12
 BB-VEH1-B,TR-35,ZC-VEH1,OS2 single mode,"riser, wall of the hall",152,6,12
 BB-VEH2-A,TR-24,ZC-VEH2,OS2 single mode,"riser, wall of the hall",86,6,12

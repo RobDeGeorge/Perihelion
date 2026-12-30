@@ -1,0 +1,10 @@
+area,extent,class I division,group
+"Propellant halls V10, V11: roof","top 3.0 m, z +33 to +36",Division 1,B
+"Propellant halls: flanges, valves, vents","1.5 m round each, all levels",Division 1,B
+Propellant halls: pumps and tank covers,"1.5 m round each, on the floor",Division 1,B
+Propellant halls: the rest,"whole hall, z -36 to +33",Division 2,B
+Inside pipes of the relief valves and vents,inside,Division 1,B
+"Locks to the oxygen rooms, decks 17 and 32",held 10 Pa over both sides,none,-
+"Heat halls V06, V07 at the doors",hall behind them is 25 Pa lower,none,-
+"Oxygen rooms V12, V13",whole room,no Division,oxygen
+"Shield tank tunnel, cistern",whole hall,none,wet

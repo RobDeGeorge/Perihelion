@@ -1,0 +1,9 @@
+tag,side,from,to,x,y,z,seal
+SF-23-1,A,"Heat hall, hot bay",Propellant hall starboard,56.2,-300.0,5.2,"poured seal in each conduit, within 3 m of the wall on the hall side; wall 2 h"
+SF-23-2,B,"Heat hall, hot bay",Propellant hall starboard,56.5,-300.0,5.2,"poured seal in each conduit, within 3 m of the wall on the hall side; wall 2 h"
+SF-23-3,A,"Heat hall, hot bay",Propellant hall port,-56.2,-300.0,5.2,"poured seal in each conduit, within 3 m of the wall on the hall side; wall 2 h"
+SF-23-4,B,"Heat hall, hot bay",Propellant hall port,-56.5,-300.0,5.2,"poured seal in each conduit, within 3 m of the wall on the hall side; wall 2 h"
+SF-21-5,A,Reactor hall,"Oxygen room, upper",12.0,-300.0,20.0,gas-tight seal without oil or grease; wall 2 h; over the level of spilled liquid
+SF-21-6,B,Reactor hall,"Oxygen room, upper",12.3,-300.0,20.0,gas-tight seal without oil or grease; wall 2 h; over the level of spilled liquid
+SF-32-7,A,Reactor hall,"Oxygen room, lower",-12.0,-300.0,-6.5,gas-tight seal without oil or grease; wall 2 h; over the level of spilled liquid
+SF-32-8,B,Reactor hall,"Oxygen room, lower",-12.3,-300.0,-6.5,gas-tight seal without oil or grease; wall 2 h; over the level of spilled liquid

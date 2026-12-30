@@ -422,6 +422,21 @@ ZC-SPB-P1,Power supply fault,BI,,from the switches
 ZC-SPB-P2,Inside temperature,AI,degC,alarm at 32
 ZC-SPB-P2,Door open,BI,,alarm after 5 min
 ZC-SPB-P2,Power supply fault,BI,,from the switches
+ZC-PRS,Inside temperature,AI,degC,alarm at 32
+ZC-PRS,Door open,BI,,alarm after 5 min
+ZC-PRS,Power supply fault,BI,,from the switches
+ZC-PRP,Inside temperature,AI,degC,alarm at 32
+ZC-PRP,Door open,BI,,alarm after 5 min
+ZC-PRP,Power supply fault,BI,,from the switches
+ZC-OXY,Inside temperature,AI,degC,alarm at 32
+ZC-OXY,Door open,BI,,alarm after 5 min
+ZC-OXY,Power supply fault,BI,,from the switches
+ZC-SHT,Inside temperature,AI,degC,alarm at 32
+ZC-SHT,Door open,BI,,alarm after 5 min
+ZC-SHT,Power supply fault,BI,,from the switches
+ZC-CIS,Inside temperature,AI,degC,alarm at 32
+ZC-CIS,Door open,BI,,alarm after 5 min
+ZC-CIS,Power supply fault,BI,,from the switches
 ZC-VEH1,Inside temperature,AI,degC,alarm at 32
 ZC-VEH1,Door open,BI,,alarm after 5 min
 ZC-VEH1,Power supply fault,BI,,from the switches
@@ -458,3 +473,32 @@ ZC-HX2H,Power supply fault,BI,,from the switches
 ZC-HX2C,Inside temperature,AI,degC,alarm at 32
 ZC-HX2C,Door open,BI,,alarm after 5 min
 ZC-HX2C,Power supply fault,BI,,from the switches
+GR-PRS-1,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRS-2,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRS-3,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRS-4,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRP-1,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-PRP-2,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-PRP-3,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-PRP-4,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-OXU-1,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-2,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-3,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-4,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXL-1,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+GR-OXL-2,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+GR-SHD-1,Gas alarm repeater: healthy,network,,Shield tank tunnel: shows the level and the words of GA-06-2
+GR-SHD-2,Gas alarm repeater: healthy,network,,Shield tank tunnel: shows the level and the words of GA-06-2
+GR-CST-1,Gas alarm repeater: healthy,network,,Cistern: shows the level and the words of GA-06-2
+GR-CST-2,Gas alarm repeater: healthy,network,,Cistern: shows the level and the words of GA-06-2
+GR-PRS-5,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRP-5,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-OXU-5,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-6,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXL-3,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+GR-OXL-4,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+RR-PRS,Radio repeater: fault,BI,,"Heat exchanger hall starboard, at the door of the propellant hall"
+RR-PRP,Radio repeater: fault,BI,,"Heat exchanger hall port, at the door of the propellant hall"
+RR-OXY,Radio repeater: fault,BI,,"Reactor hall, forward wall"
+RR-SHT,Radio repeater: fault,BI,,"Upper engine plant, at the door of the tunnel"
+RR-CIS,Radio repeater: fault,BI,,"Lower engine plant, at a door of the cistern"

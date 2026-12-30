@@ -48,7 +48,8 @@ def fire(pts=()): return _fire(json.dumps([list(p) for p in pts]))
 # ---------------------------------------------------------------- stairs, lifts, refuges
 def stair_list(): return [P(name=n, label=c.get('label', 'STAIRS AFT'), x=c['stair'], y=c['y'], stops=sorted(c['stops'], reverse=True), turn=c.get('turn', 0)) for n, c in CORES.items()]
 def lift_list(): return [P(tag=f"{'F' if n == 'Fore' else 'A' if n == 'Aft' else n}{i+1}", core=n, x=x, y=c['y'], stops=c['stops']) for n, c in CORES.items() for i, x in enumerate(c['lifts'])]
-def refuges(): return [P(hall=q['hall'], p=q['p'], n=q['n'], room=q['room'], tag=f'R{i+1}') for i, q in enumerate(getattr(HL, 'REFUGES', []))]
+def refuges(): return [P(hall=q['hall'], p=q['p'], n=q['n'], room=q['room'], tag=f'R{i+1}') for i, q in refuge_list()]
+from elec_refuges import refuge_list
 # ---------------------------------------------------------------- halls
 @functools.lru_cache(None)
 def halls():
@@ -95,6 +96,7 @@ def extra(M):
     for h in halls():
         pts, lv, need, w_ = horns(h.code); M['horn'][h.code] = (len(pts), lv, need, w_)
         for i, p in enumerate(pts): add('sp', h.z, p, net='pa', w=w_, side='AB'[i % 2], tag=f'SP-{h.code}-{i+1}', level=lv, need=need-LINE_DB, zone=h.name, horn=h.code)
+    import telecom_prop; telecom_prop.add(M, P)
     for r in refuges(): add('etel', r.p[2], r.p, m=r.n, net='fire', tag=f'ET-RFG-{r.tag}', refuge=r.hall)
     for z, d in list(DK.items()):
         for r in d.rooms:
@@ -110,7 +112,7 @@ def zones(M):
     for q in D:
         if not q.get('zone'): q.zone = own(q) or nm(F['room'].get(q.room))
         ZN[('-', 'all', q.zone) if q.get('stair') or q.get('lift') or q.get('horn') else (DK[q.z].no, blk(q.p[1]), q.zone)].append(q)
-    S = M['S']; T = [s for s in S.values() if s.kind == 'TR']; H = {h.name: h.tr for h in halls()}; out = []
+    S = M['S']; T = [s for s in S.values() if s.kind == 'TR']; H = {h.name: h.tr for h in halls()}; import telecom_prop; H.update({v[0]: 'TR-06R' for v in telecom_prop.H.values()}); out = []
     for (n, b, z), q in ZN.items():
         c = np.mean([x.p for x in q], axis=0); dz = q[0].z
         if n == '-': t = H.get(z) or min((t for t in T if t.part == blk(c[1])), key=lambda t: (min(abs(t.z-x.z) for x in q), math.dist(room(t.room).c.coords[0], c))).tag

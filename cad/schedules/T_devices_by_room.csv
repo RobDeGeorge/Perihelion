@@ -1210,7 +1210,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 36HF01,Lounge,6,,1,1,,,1,,6,0.5,85,61,TR-36
 36HF02,Briefing room,8,,1,,,,1,,5,0.5,85,56,TR-36
 36HF03,Office,12,,1,,,,,,4,0.5,85,70,TR-36
-36HC01,Flight control,40,,2,,,1,1,1,16,0.5,85,59,TR-36
+36HC01,Flight control,40,,2,,2,1,1,1,16,0.5,85,59,TR-36
 36HV01,Wet riser,,,,,,,,,,,,0,
 36HV02,Power riser,,,,,1,,,,,,,35,TR-36
 36HV03,Data riser,,,,,1,,,,,,,34,TR-36

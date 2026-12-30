@@ -116,6 +116,9 @@ def model():
                 for i, p in enumerate(ceiling(z, r.id, m, 'cam')): add('cam', z, r, p, net='safety', ports=1, tag=f'CAM-{r.id}'+(f'-{i+1}' if m > 1 else ''))
             if r.door is not None and ((q['power'] == 1 or r.type in READ or r.type == 'Machinery room') and r.type not in OPEN_):
                 p = np.array(r.door[0]); t = r.along if not r.shaped else L.frame(r)[0]; e = min(r.edges, key=lambda e: LineString(e).distance(Point(p))); t = np.subtract(e[1], e[0]); t = t/np.linalg.norm(t); o = np.array((-t[1], t[0])); o = o if not r.fp.contains(Point(p+o*.6)) else -o; g = LineString(e).distance(Point(p)); add('read', z, r, p+t*(r.door[1]/2+.25)-o*0., m=tuple(o), net='door', ports=1, tag=f'CR-{r.id}')
+            if r.door is None and r.type == 'Flight control':      # its two doors stand free in the wall of the corridor, D-36-22 and 23
+                for i, o_ in enumerate(o_ for o_ in DK[z].doors if r.fp.distance(Point(o_['p'][:2])) < 1.):
+                    p = np.array(o_['p'][:2], float); e = min(r.edges, key=lambda e: LineString(e).distance(Point(p))); t = np.subtract(e[1], e[0]); t = t/np.linalg.norm(t); o = np.array((-t[1], t[0])); o = o if not r.fp.contains(Point(p+o*1.2)) else -o; add('read', z, r, p-t*(o_['w']/2+.25), m=tuple(o), net='door', ports=1, tag=f'CR-{r.id}-{i+1}')
             for kd, T, ru in (('icom', ICOM, lambda q: q['power'] == 1), ('clock', CLOCK, lambda q: q['people'] >= 8)):
                 if L.value(r.type, T, ru): (p, m), = L.wall_points(r, 1, .08 if kd == 'icom' else .5); add(kd, z, r, p, m=m, net='safety', ports=1, tag=f"{'IC' if kd == 'icom' else 'CL'}-{r.id}")
             if 'riser' in r.type: continue
@@ -169,6 +172,7 @@ def model():
                 if q.kind == 'phone': continue
                 l = [(far(q, s), s) for s in src]; ok = [t for t in l if t[0] <= LIM] or l; q.L, s = min(ok, key=lambda t: t[0]*(1 if t[1].kind == 'TR' else ZC_W.get(z, 1.8) if pt_ == 'fwd' else 1.8)); q.site = s.tag
     for t, nm, n, pt_, sd in HALLS: s = P(tag=f'ZC-{t}', kind='HALL', room=None, z={'PLU': 32, 'PLL': -48}.get(t, 0), pt=None, code='23' if pt_ == 'fwd' else '23S', part=pt_, name=nm, n=n); S.append(s)
+    import telecom_prop; telecom_prop.sites(S, P)
     V = HL.VEH; zv = int(V['z0']); xm, yv = (V['x0']+V['x1'])/2, (V['y0'], V['y1']); i = 0
     for sx in (1, -1):                                                      # the vehicle hold: every enclosure serves its half of a hall
         for y0, inn in ((yv[0], 1), (yv[1], -1)):

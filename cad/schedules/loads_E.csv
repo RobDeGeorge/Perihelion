@@ -3371,14 +3371,35 @@ NAC-32-LT4,"Nacelle drive, port: lights and sockets B, allowance",06RC01,6,13.2,
 SPB-26-LT3,"Spine cargo bays, port: lights and sockets A, allowance",23EM02,23,10.45,480,3,normal,A,no
 SPB-26-LT4,"Spine cargo bays, port: lights and sockets B, allowance",23EM02,23,10.45,480,3,normal,B,no
 SPB-26-TR2,"Cargo tram, port, allowance",23EM02,23,30.0,480,3,normal,A,no
-RFG-06R-A1,"Refuges R27, R55, R57, R31, R47, R49, R87, R95: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A2,"Refuges R91, R51, R53, R89, R97, R93, R71, R25: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A3,"Refuges R33, R39, R41, R37, R29, R75, R83, R79: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A4,"Refuges R35, R43, R45, R77, R85, R81, R67: light, fan and scrubber",,6,0.7,277,1,life safety,A,no
+PRH-32-LN1,"Propellant hall, starboard: normal lights, off at 1.0 % hydrogen, allowance",06RC01,6,7.2,480,3,normal,A,no
+PRH-32-LN2,"Propellant hall, port: normal lights, off at 1.0 % hydrogen, allowance",06RC01,6,7.2,480,3,normal,B,no
+PRH-32-SO1,"Propellant hall, starboard: sockets and welding outlets, live only with a permit, allowance",06RC01,6,10.0,480,3,normal,A,no
+PRH-32-SO2,"Propellant hall, port: sockets and welding outlets, live only with a permit, allowance",06RC01,6,10.0,480,3,normal,B,no
+PRH-32-LE1,"Propellant hall, starboard: emergency lights and signs A, allowance",06RC01,6,1.9,277,1,life safety,A,no
+PRH-32-LE2,"Propellant hall, starboard: emergency lights and signs B, allowance",06RC01,6,1.9,277,1,life safety,B,no
+PRH-32-LE3,"Propellant hall, port: emergency lights and signs A, allowance",06RC01,6,1.9,277,1,life safety,A,no
+PRH-32-LE4,"Propellant hall, port: emergency lights and signs B, allowance",06RC01,6,1.9,277,1,life safety,B,no
+OXR-21-LN1,"Oxygen room, upper: normal lights, allowance",06RC01,6,4.0,480,3,normal,A,no
+OXR-32-LN2,"Oxygen room, lower: normal lights, allowance",06RC01,6,4.8,480,3,normal,B,no
+OXR-21-LE1,"Oxygen rooms: emergency lights and signs A, allowance",06RC01,6,1.1,277,1,life safety,A,no
+OXR-21-LE2,"Oxygen rooms: emergency lights and signs B, allowance",06RC01,6,1.1,277,1,life safety,B,no
+SHT-13-LN1,"Shield tank, tunnel and dome: normal lights, allowance",06RC01,6,1.1,480,3,normal,A,no
+SHT-13-LE1,"Shield tank, tunnel and dome: emergency lights and signs A, allowance",06RC01,6,0.25,277,1,life safety,A,no
+SHT-13-LE2,"Shield tank, tunnel and dome: emergency lights and signs B, allowance",06RC01,6,0.25,277,1,life safety,B,no
+CIS-35-LN1,"Cistern: normal lights, live only with a permit, allowance",06RC01,6,3.6,480,3,normal,A,no
+CIS-35-LE1,"Cistern: emergency lights and signs A, live only with a permit, allowance",06RC01,6,1.6,277,1,life safety,A,no
+CIS-35-LE2,"Cistern: emergency lights and signs B, live only with a permit, allowance",06RC01,6,1.6,277,1,life safety,B,no
+RFG-06R-A1,"Refuges R27, R55, R57, R31, R47, R49, R131, R129: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
+RFG-06R-A2,"Refuges R87, R95, R91, R127, R51, R53, R117, R119: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
+RFG-06R-A3,"Refuges R121, R89, R97, R93, R71, R25, R33, R39: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
+RFG-06R-A4,"Refuges R41, R37, R29, R75, R83, R79, R35, R43: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
+RFG-06R-A5,"Refuges R45, R111, R113, R115, R77, R85, R81, R67: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
 RFG-06R-B1,"Refuges R86, R90, R94, R28, R46, R48, R36, R30: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B2,"Refuges R50, R52, R88, R96, R92, R70, R62, R74: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B3,"Refuges R54, R56, R78, R82, R26, R32, R38, R40: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B4,"Refuges R34, R42, R44, R76, R84, R80, R66, R58: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B2,"Refuges R50, R52, R124, R116, R118, R120, R88, R96: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B3,"Refuges R92, R70, R62, R74, R54, R56, R78, R82: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B4,"Refuges R26, R32, R38, R40, R130, R126, R128, R34: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B5,"Refuges R42, R44, R110, R112, R114, R76, R84, R80: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B6,"Refuges R66, R58: light, fan and scrubber",,6,0.2,277,1,life safety,B,no
 RFG-23-A1,"Refuges R9, R101, R3, R99, R1, R5: light, fan and scrubber",,23,0.6,277,1,life safety,A,no
 RFG-23-B1,"Refuges R100, R4, R8, R98, R102, R2: light, fan and scrubber",,23,0.6,277,1,life safety,B,no
 RFG-23F-A1,"Refuges R59, R69: light, fan and scrubber",,23,0.2,277,1,life safety,A,no
