@@ -1,0 +1,12 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+Rim 1,1,carbon fibre,1600.0,44.532,71.25,71.3,-0.000,0.000,-0.000
+Rim 2,1,carbon fibre,1600.0,44.532,71.25,71.3,-0.000,-0.000,-0.000
+Rim 3,1,carbon fibre,1600.0,44.532,71.25,71.3,-0.000,0.000,-0.000
+Rim 4,1,carbon fibre,1600.0,44.532,71.25,71.3,0.000,-0.000,-0.000
+Spoke,6,carbon fibre,1600.0,0.312,0.50,3.0,-0.000,-0.000,0.000
+Shaft,1,steel S690QL,7850.0,1.535,12.05,12.1,0.350,-0.000,-0.000
+"Magnetic bearing, inboard",1,winding pack,7000.0,1.354,9.48,9.5,-3.050,-0.000,-0.000
+"Frame FW1, inboard",1,steel S690QL,7850.0,0.304,2.38,2.4,-3.050,0.000,0.371
+"Magnetic bearing, outboard",1,winding pack,7000.0,1.354,9.48,9.5,4.250,-0.000,-0.000
+"Frame FW1, outboard",1,steel S690QL,7850.0,0.304,2.38,2.4,4.250,0.000,0.371
+TOTAL,,,,,,323.8,0.057,0.000,0.005

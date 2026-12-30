@@ -1,0 +1,36 @@
+"""One flywheel of the energy stores as solids, with its bearings and frame, and all sixteen in place. Sizes from halls.ENERGY; wheel from S-142 (cad/struct_jump.py).
+Drawn at the origin with its axis along x, inboard to -x as on the starboard side.      usage: python flywheel.py      writes step/flywheel.step and flywheel_mass.csv"""
+from kit import *
+H = halls.ENERGY; RO, RI, W = H['R'], 2.6, 4.5; XW = 8.6; E, G = 145e9, 9.81               # rim: outer and inner radius, width; distance of the wheel outboard of the nacelle axis; energy
+S0, S1 = -3.9, 4.6; B0, B1 = 5.3-XW, 12.6-XW; RS, TS = .60, .05; BAY, HB = H['bay'], 6-H['slab']      # ends of the shaft and the two bearing frames, along the axis from the wheel; shaft; half the bay along the ship and upright
+X = (1, 0, 0); O = (0, 0, 0)
+def ringx(r0, r1, a, b): return revolve([(a, r0, 0), (b, r0, 0), (b, r1, 0), (a, r1, 0)], O, X)
+def build():
+    L = []; n = 4; cuts = [math.sqrt(RI**2+(RO**2-RI**2)*i/n) for i in range(n+1)]          # four rims of equal mass, pressed over each other
+    for i, (a, b) in enumerate(zip(cuts, cuts[1:])): L.append(Part(f'Rim {i+1}', ringx(a, b, -W/2, W/2), 'carbon fibre', col=(.10+.05*(i % 2),)*3))
+    t = .04; r0, r1 = RS, RI; o = lambda g, x: box((x-.25+g, -.28+g, r0-.0), (x+.25-g, .28-g, r1)); core = cyl((-3, 0, 0), (3, 0, 0), RS); rim = cyl((-3, 0, 0), (3, 0, 0), RI)
+    sp = lambda x: common(cut(cut(o(0, x), o(t, x)), core), rim); L.append(Part('Spoke', compound([sp(-1.45), sp(1.45)]), 'carbon fibre', [rot(O, X, pi*i/3) for i in range(6)], (.30, .32, .36)))
+    L.append(Part('Shaft', ringx(RS-TS, RS, S0, S1), 'steel S690QL', col=(.62, .66, .70)))
+    for nm, x in (('inboard', B0), ('outboard', B1)):
+        L.append(Part(f'Magnetic bearing, {nm}', cut(prism([(x-.05, math.cos(pi*k/3)*1/math.cos(pi/6), math.sin(pi*k/3)*1/math.cos(pi/6)) for k in range(6)], (.6, 0, 0)), cyl((x-1, 0, 0), (x+1, 0, 0), RS+.02)), 'winding pack')); ends = [(0, -HB), (BAY, BAY*math.tan(pi/6)), (-BAY, BAY*math.tan(pi/6))]; legs = []
+        for y, z in ends: l = math.hypot(y, z); legs.append(tube((x+.25, y/l, z/l), (x+.25, y*1.1, z*1.1), .17, .02))      # from a flat of the housing to the wall of the bay
+        inside = box((x-1, -BAY, -HB), (x+1.5, BAY, HB)); L.append(Part(f'Frame FW1, {nm}', compound([common(s, inside) for s in legs]), 'steel S690QL', col=(.85, .42, .12)))
+    return L
+def places():
+    out = []
+    for k, nm in ((1, 'ENS'), (-1, 'ENP')):
+        for l, z0 in enumerate((H['z0'], H['levels'][0])):
+            for b, y in enumerate(H['bays']): t = move((k*(H['x']+XW), y, z0+6)); out.append((f'{nm} wheel {4*l+b+1}', t if k > 0 else t.Multiplied(rot(O, (0, 0, 1), pi))))
+    return out
+if __name__ == '__main__':
+    L = build(); print('Flywheel'); schedule('flywheel', L); turn = [p for p in L if p.name.startswith(('Rim', 'Spoke', 'Shaft'))]; m = total(turn)[0]; from OCP.gp import gp_Ax1 as _A
+    J = sum(props(p.shape).MomentOfInertia(_A(pt(O), gp_Dir(*X)))/K**5*p.rho*len(p.at) for p in turn); om = math.sqrt(2*E/J); bad = []
+    def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value); ok or bad.append(what)
+    check('turning mass against 300 t', f'{m:.1f} t', abs(m/300-1) < .02); print(f'   inertia {J/1e6:.3f} million kg m2, {om*30/pi:.0f} rev/min and {om*RO:.0f} m/s at the rim for 145 GJ')
+    I0 = 300e3*(RO**2+RI**2)/2; print(f'   the basis takes all 300 t in the rim: {I0/1e6:.3f}, {math.sqrt(2*E/I0)*30/pi:.0f} rev/min; pull in the fibre {100*(I0/J-1):+.1f} %')
+    c = total(turn)[1]; print('   centre of gravity of the turning part along the axis', round(c[0], 3)); still = compound([p.all() for p in L if p not in turn]); g = gap(compound([p.all() for p in turn]), still); check('turning part clear of bearings and frame', f'{g*1e3:.0f} mm', g > .015)
+    sx, by, bz = H['half']-H['front'], BAY, HB; room = box((H['front']+1.2-XW, -by, -bz), (H['half']-.1-XW, by, bz)); over = {p.name: vol(p.all())-vol(common(p.all(), room)) for p in L}; over = {k: round(v, 4) for k, v in over.items() if v > 1e-4}; check('everything inside its armoured bay', over or 'yes', not over)
+    g = gap(compound([p.all() for p in turn[:4]]), box((-9, -by-1, -bz-1), (9, by+1, -bz))); print(f'   rim to the floor of the bay {g:.2f} m')
+    print('As in source/build_energy.py:'); print(f'   shaft runs from {-2.95:.2f} to {2.6:.2f}; bearings at {B0:.2f} to {B0+.3:.2f} and {B1-.3:.2f} to {B1+.3:.2f}: gaps {-2.95-(B0+.3):.2f} m and {B1-.3-2.6:.2f} m'); print(f'   upper struts end {BAY-5.45*math.cos(pi/6):.2f} m short of the walls of the bay')
+    old = 7.85*(pi*.8**2*5.3+12*1.9*.56*.5)+1.6*pi*(RO**2-RI**2)*W; print(f'   solid steel shaft and spokes would make the turning part {old:.0f} t')
+    print(write('flywheel', L, places())); sys.exit(bool(bad))
