@@ -113,6 +113,9 @@ FACP-36,fault,network,,
 FACP-36,zone clear,network,,for lifts and doors
 FACP-36,common alarm,DI,,hardwired
 FACP-36,battery,AI,V,
+ZV-01-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-01-1,valve not open,DI,,over the fire alarm panel
+ZV-01-1,shut (key),DO,,over the fire alarm panel
 ZV-03-1,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-03-1,valve not open,DI,,over the fire alarm panel
 ZV-03-1,shut (key),DO,,over the fire alarm panel
@@ -461,6 +464,18 @@ ZV-38-4,shut (key),DO,,over the fire alarm panel
 ZV-38-5,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-38-5,valve not open,DI,,over the fire alarm panel
 ZV-38-5,shut (key),DO,,over the fire alarm panel
+ZV-38-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-6,valve not open,DI,,over the fire alarm panel
+ZV-38-6,shut (key),DO,,over the fire alarm panel
+ZV-38-7,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-7,valve not open,DI,,over the fire alarm panel
+ZV-38-7,shut (key),DO,,over the fire alarm panel
+ZV-38-8,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-8,valve not open,DI,,over the fire alarm panel
+ZV-38-8,shut (key),DO,,over the fire alarm panel
+ZV-38-9,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-9,valve not open,DI,,over the fire alarm panel
+ZV-38-9,shut (key),DO,,over the fire alarm panel
 ZV-07R-1,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-07R-1,valve not open,DI,,over the fire alarm panel
 ZV-07R-1,shut (key),DO,,over the fire alarm panel

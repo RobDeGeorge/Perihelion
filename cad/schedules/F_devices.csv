@@ -7914,12 +7914,12 @@ FA-38-1-066,ST,corridor,"15 cd, corridor",20.00,184.75,FACP-36
 FA-38-1-067,ST,corridor,"15 cd, corridor",-20.00,184.75,FACP-36
 FA-38-1-068,ST,corridor,"15 cd, corridor",-9.65,249.90,FACP-36
 FA-38-1-069,ST,corridor,"15 cd, corridor",9.65,249.90,FACP-36
-FA-38-1-070,WF,36HV01,flow switch of ZV-38-1,-6.35,197.97,FACP-36
-FA-38-1-071,TS,36HV01,position of ZV-38-1,-5.35,197.97,FACP-36
-FA-38-1-072,CM,36HV01,motor of ZV-38-1,-5.85,197.97,FACP-36
-FA-38-1-073,WF,36HV01,flow switch of ZV-38-2,-6.35,197.07,FACP-36
-FA-38-1-074,TS,36HV01,position of ZV-38-2,-5.35,197.07,FACP-36
-FA-38-1-075,CM,36HV01,motor of ZV-38-2,-5.85,197.07,FACP-36
+FA-38-1-070,WF,36HV01,flow switch of ZV-38-1,-7.50,197.97,FACP-36
+FA-38-1-071,TS,36HV01,position of ZV-38-1,-6.50,197.97,FACP-36
+FA-38-1-072,CM,36HV01,motor of ZV-38-1,-7.00,197.97,FACP-36
+FA-38-1-073,WF,36HV01,flow switch of ZV-38-2,-7.50,197.07,FACP-36
+FA-38-1-074,TS,36HV01,position of ZV-38-2,-6.50,197.07,FACP-36
+FA-38-1-075,CM,36HV01,motor of ZV-38-2,-7.00,197.07,FACP-36
 FA-38-1-076,WF,"corridor, deck 36",flow switch of ZV-38-3,4.50,197.40,FACP-36
 FA-38-1-077,TS,"corridor, deck 36",position of ZV-38-3,5.50,197.40,FACP-36
 FA-38-1-078,CM,"corridor, deck 36",motor of ZV-38-3,5.00,197.40,FACP-36

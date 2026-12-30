@@ -1,11 +1,10 @@
 item,why,decision needed from
-Overlaps with other sets,424 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
+Overlaps with other sets,411 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
 Hangar: dry pipe case,"If the bays became plain dry pipes, 6,515 L/min for 90 min = 586 m³ would be needed. The tanks hold 553 m³ and last 85 min.",Fire engineer
 Hangar: preaction valves,"Room for them in 36HV01, compressor, pressure switch, drains and a slope of 2 to 4 mm/m are not drawn; the 3D pipes are level. The filling time needs a test.",Fire
-Hangar: main pipe to the bay grids,The grids of bays A and B have no pipe from the riser in 36HV01 in the 3D model. The calculation takes 35 m of DN 150; the way to the outer end of bay A is about 75 m.,Fire
+Hangar: supports of the main to bay A,"It crosses the closed space over the ceiling of deck 35. No steel is drawn there to hang it on, and no hatch to reach it.","Structural, Architect"
 Fire pipes in stairs feed other rooms,"Stairs EP, ES, HP, HS, KP, KS, L. NFPA 101 lets a stair hold only what serves the stair: to be checked against NFPA 101, or a shaft of their own.","Fire, Architect, lead"
-Hose stations FH-01-1 to 4,"No pipe in the model. FH-01-1 and 4 could hang on SP-01, but with both open only 4.1 bar are left, 4.5 needed.",Fire
-Hoses in the hangar bays,"Dry pipe DN 100, 476 L in each bay, full after about 75 s with one hose. With both open 4.54 bar are left, 4.5 needed: no reserve.",Fire
+Hoses in the hangar bays,"Dry pipe DN 100, 493 L in each bay, full after about 78 s with one hose. Two hoses open leave 5.2 bar, 4.5 needed.",Fire
 Valve pieces in the riser rooms,"The pieces between riser and deck main, 4 to 5 m, are drawn on F-501 but are not in the 3D model.",Fire
 Feed pipes in stairs,"Pipes DN 65 to DN 100 stand in a corner of stairs E, H, K and L, F-215. The corner beside the door must stay free, and each floor needs a hole.","Architect, Structure"
 Cargo hold: water supply,"10,685 L/min for 90 min = 962 m³. Taken from the ship water tanks. F-213 proposes the pump rooms in the tank galleries; pumps and mains are not in the 3D model.","Lead, Architect"

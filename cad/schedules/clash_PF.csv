@@ -1,5 +1,4 @@
 deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
-13,S,Deck beam DB5,13TC06,F,sprinkler,SP-13TC06,114,-14.7,199.86,43.53,"pipe through a deep beam near its end, or through a girder or wall frame: no hole after rule 4 fits there","Structure, sleeve"
 13,F,sprinkler,FP riser,F,fire refill,Refill riser,109,-6.98,195.58,40.27,"the refill pipe starts here from the fire riser: a tee, no overlap",nobody
 12,M,supply air,12TC10-S,F,fire reserve transfer,LV-12-4,107,-0.77,242.75,47.43,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 24,P,vacuum drain,VD-24,F,sprinkler,SP-24,95,5.16,200.19,-1.07,the drain keeps its fall: the other pipe is offset on site,Fire
@@ -27,7 +26,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 13,P,domestic hot water,HW-13,P,compressed air,CA-13,75,-31.54,200.62,42.88,at a crossing or corner the row changes its height: offset on site,on site
 3,M,supply air,DOAS-03-2,P,domestic hot water,IV-03RK01,74,9.97,-265.74,83.4,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 3,M,return air,DOAS-03-2,P,domestic hot water,IV-03RK01,74,9.97,-265.74,83.11,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
-23,M,supply air,DOAS-23-8,F,sprinkler,SP-23EN03,74,24.65,363.0,3.51,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
+23,M,supply air,DOAS-23-8,F,sprinkler,SP-23EN03,74,24.95,363.0,3.51,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 23,M,supply air,DOAS-23-6,F,sprinkler,SP-23EN88,74,30.0,189.75,3.51,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 23,M,supply air,DOAS-23-6,F,sprinkler,SP-23EN108,74,30.0,179.3,3.51,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 24,M,supply air,TD-24-16,F,sprinkler,SP-24EN89,74,89.78,201.4,-0.49,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
@@ -60,11 +59,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 24,P,domestic hot water,IV-24EP08,F,sprinkler,SP-24EP08,60,-65.22,332.41,-0.38,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,domestic hot water,IV-24ES01,F,sprinkler,SP-24ES01,60,78.43,163.58,-0.38,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,vacuum drain,VD-24,F,sprinkler,SP-24,60,-1.19,200.34,-1.2,the drain keeps its fall: the other pipe is offset on site,Fire
-13,S,Deck beam DB5,13TC06,F,sprinkler,SP-13TC06,60,-14.76,199.85,43.53,"pipe through a deep beam near its end, or through a girder or wall frame: no hole after rule 4 fits there","Structure, sleeve"
 24,P,vacuum drain,VD-24,P,hot water return,HWR-24,60,-1.06,200.64,-1.06,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,domestic hot water,HW-24,F,sprinkler,SP-24,60,28.81,200.55,-1.11,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 8,P,domestic hot water,IV-08TS03,F,sprinkler,SP-08TS03,60,19.79,202.96,63.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
-23,M,supply air,DOAS-23-5,F,sprinkler,SP-23EN69,59,-68.1,231.48,3.52,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 24,M,supply air,DOAS-24-1,F,sprinkler,SP-24EN99,59,-15.22,201.4,-0.48,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 24,M,supply air,DOAS-24-1,F,sprinkler,SP-24EN97,59,-0.0,208.68,-0.48,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 6,M,supply air,DOAS-06-3,F,sprinkler,SP-06RS08,58,14.53,-277.7,71.52,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
@@ -143,7 +140,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 29,P,vacuum drain,SD riser,P,"soil, pumped",SD-29,54,-6.34,196.07,-21.03,the drain keeps its fall: the other pipe is offset on site,Plumbing
 13,P,hot water return,HWR-13,P,domestic hot water,HW-13,53,1.54,220.28,42.82,at a crossing or corner the row changes its height: offset on site,on site
 24,M,supply air,24EM03-S,F,sprinkler,SP-24EM04,53,-0.73,246.49,-0.57,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
-23,P,domestic hot water,IV-23EN70,F,sprinkler,SP-23EN70,53,-69.65,232.13,3.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 9,P,domestic hot water,IV-09TS02,F,sprinkler,SP-09TS02,53,21.05,216.8,59.64,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 23,P,domestic cold water,CW-23,P,hot water return,HWR-23,53,-0.96,362.24,2.62,at a crossing or corner the row changes its height: offset on site,on site
 24,M,chilled water flow,CHW-24,P,condensate,CD-24,53,13.97,200.62,-1.0,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
@@ -152,7 +148,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 24,P,hot water return,HWR-24,P,"soil, pumped",SD-24,52,5.45,200.4,-1.32,at a crossing or corner the row changes its height: offset on site,on site
 11,M,heating water return,HHW-11,F,fire reserve transfer,LV-12-3,52,-8.29,172.31,51.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",Fire
 4,P,domestic cold water,CW-04,P,hot water return,HWR-04,52,16.73,-421.02,78.87,at a crossing or corner the row changes its height: offset on site,on site
-10,P,vacuum drain,VD-10,F,sprinkler,SP-10TP02,52,-27.5,206.43,54.95,the drain keeps its fall: the other pipe is offset on site,Fire
 24,P,domestic cold water,CW-24,P,hot water return,HWR-24,52,29.23,159.0,-1.1,at a crossing or corner the row changes its height: offset on site,on site
 23,P,hot water return,HWR-23,P,domestic cold water,CW-23,51,-69.35,200.4,2.92,at a crossing or corner the row changes its height: offset on site,on site
 23,P,vacuum drain,VD-23,F,sprinkler,SP-23,51,-54.22,361.78,2.95,the drain keeps its fall: the other pipe is offset on site,Fire
@@ -194,7 +189,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 8,M,exhaust air,DOAS-08-1,P,domestic cold water,IV-08TS03,48,19.84,200.84,63.07,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 8,M,supply air,DOAS-08-2,P,domestic cold water,IV-08TF01,48,-1.01,266.55,63.28,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 8,M,return air,DOAS-08-2,P,domestic cold water,IV-08TF01,48,-1.01,266.55,63.07,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
-12,M,supply air,12TP01-S,F,sprinkler,SP-12TC26,48,-32.44,189.48,47.43,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 10,P,hot water return,HWR-10,P,domestic cold water,CW-10,48,-0.04,260.47,54.65,at a crossing or corner the row changes its height: offset on site,on site
 13,P,domestic cold water,CW-13,P,hot water return,HWR-13,48,-12.13,169.19,42.77,at a crossing or corner the row changes its height: offset on site,on site
 23,P,vacuum drain,IV-23EN62,F,sprinkler,SP-23EN62,48,-69.65,252.22,3.61,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
@@ -212,7 +206,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 7,P,domestic hot water,IV-07TS02,F,sprinkler,SP-07TS02,43,20.77,203.15,67.64,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 3,M,supply air,03RC06-S,F,sprinkler,SP-03RC06,43,10.39,-297.25,83.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 9,M,supply air,09TC04-S,F,sprinkler,SP-09TC04,43,11.69,199.91,59.51,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
-12,M,supply air,12TP01-S,F,sprinkler,SP-12TP01,42,-33.29,189.42,47.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
+23,M,supply air,23EN74-S,F,sprinkler,SP-23EN74,43,89.33,202.95,3.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 11,P,domestic cold water,CW-11,P,fire reserve transfer,FR-11,42,-29.77,200.41,50.97,at a crossing or corner the row changes its height: offset on site,on site
 10,P,hot water return,HWR-10,F,sprinkler,SP-10,42,-24.71,220.04,54.8,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 7,M,chilled water return,CHW-07,F,sprinkler,SP-07TC05,42,-12.19,200.41,67.21,the upright of a branch passes the inner pipe of Mechanical in the lane,Fire
@@ -231,6 +225,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,hot water return,HWR-23,F,sprinkler,SP-23,42,67.1,318.0,2.99,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 12,P,hot water return,IV-12TC25,F,sprinkler,SP-12TC25,41,-22.22,232.81,47.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,M,chilled water flow,CHW-24,F,sprinkler,SP-24EN106,41,-89.22,200.63,-0.4,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",Fire
+23,M,return air,23EN70-R,F,sprinkler,SP-23EN70,41,-69.65,231.72,3.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 23,M,return air,23EN82-R,F,sprinkler,SP-23EN82,41,-69.65,208.53,3.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 8,M,return air,08TP05-R,F,sprinkler,SP-08TP05,41,-18.02,228.45,63.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 12,M,return air,12TK02-R,F,sprinkler,SP-12TK02,41,-9.86,294.95,47.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
@@ -280,6 +275,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 4,M,supply air,04RS05-S,F,sprinkler,SP-04RS05,36,17.51,-377.43,79.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 7,M,supply air,07TC13-S,F,sprinkler,SP-07TC13,36,-1.55,242.4,67.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 7,M,supply air,07TK03-S,F,sprinkler,SP-07TK03,36,24.84,179.31,67.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
+10,M,supply air,10TP02-S,F,sprinkler,SP-10TP02,36,-27.84,206.89,55.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 11,M,supply air,11TA01-S,F,sprinkler,SP-11TA01,36,-26.05,169.66,51.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 35,M,supply air,35HM01-S,F,sprinkler,SP-35HM01,36,-1.55,208.85,-44.46,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 23,P,condensate,CD-23,P,hot water return,HWR-23,36,-68.87,203.29,2.78,at a crossing or corner the row changes its height: offset on site,on site
@@ -292,7 +288,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 24,P,hot water return,HWR-24,P,condensate,CD-24,36,-0.77,239.19,-1.14,at a crossing or corner the row changes its height: offset on site,on site
 24,P,hot water return,HWR-24,P,condensate,CD-24,36,-0.77,243.08,-1.14,at a crossing or corner the row changes its height: offset on site,on site
 23,M,supply air,23EN73-S,F,sprinkler,SP-23EN73,36,-60.42,219.65,3.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
-23,M,supply air,23ES05-S,F,sprinkler,SP-23ES05,36,87.2,269.88,3.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 24,M,supply air,24EN87-S,F,sprinkler,SP-24EN87,36,61.13,219.65,-0.46,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 4,P,condensate,CD-04,P,domestic hot water,HW-04,36,-12.99,-268.94,78.86,at a crossing or corner the row changes its height: offset on site,on site
 3,P,domestic cold water,CW-03,P,hot water return,HWR-03,36,-8.43,220.19,82.89,at a crossing or corner the row changes its height: offset on site,on site
@@ -329,13 +324,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,condensate,CD-23,P,domestic hot water,IV-23EN04,33,14.96,362.15,3.02,at a crossing or corner the row changes its height: offset on site,on site
 23,P,condensate,CD-23,P,hot water return,HWR-23,33,-69.11,200.26,3.02,at a crossing or corner the row changes its height: offset on site,on site
 23,P,condensate,IV-23EN62,F,sprinkler,SP-23EN62,33,-69.65,252.22,3.66,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
-23,P,condensate,IV-23EN70,F,sprinkler,SP-23EN70,33,-69.65,232.54,3.66,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 23,P,condensate,IV-23EN86,F,sprinkler,SP-23EN86,33,66.55,190.82,3.66,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 36,P,hot water return,HWR-36,P,domestic cold water,CW-36,33,5.09,248.13,-49.14,at a crossing or corner the row changes its height: offset on site,on site
 24,M,chilled water flow,CHW-24,P,condensate,CD-24,33,55.42,220.38,-0.98,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
 24,P,condensate,CD-24,P,vacuum drain,VD-24,33,51.92,361.97,-1.08,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,condensate,CD-24,F,sprinkler,SP-24,33,-69.28,200.47,-0.99,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
-13,P,condensate,IV-13TC06,F,sprinkler,SP-13TC06,33,-14.29,199.93,43.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,M,chilled water return,CHW-24,P,condensate,CD-24,33,-90.1,178.48,-0.98,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
 24,M,chilled water flow,CHW-24,P,condensate,CD-24,33,-89.97,178.48,-0.98,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
 24,P,condensate,IV-24EN134,F,sprinkler,SP-24EN134,33,1.55,171.12,-0.4,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
@@ -368,7 +361,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 6,P,hot water return,HWR-06,P,domestic cold water,IV-06RS08,33,13.78,-277.59,70.87,at a crossing or corner the row changes its height: offset on site,on site
 23,P,condensate,IV-23EN14,F,sprinkler,SP-23EN14,33,15.49,361.45,3.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,vacuum drain,IV-24EN120,F,sprinkler,SP-24EN120,33,-48.58,199.85,-0.38,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
-24,P,vacuum drain,IV-24EN63,F,sprinkler,SP-24EN63,33,15.5,259.95,-0.38,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 3,P,hot water return,HWR-03,P,domestic cold water,CW-03,32,-8.42,220.19,82.87,at a crossing or corner the row changes its height: offset on site,on site
 24,P,condensate,IV-24EN120,F,sprinkler,SP-24EN120,32,-48.58,199.85,-0.34,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,condensate,IV-24EP01,F,sprinkler,SP-24EP01,32,-78.59,163.73,-0.34,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
@@ -409,7 +401,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 6,M,chilled water flow,CHW-06,P,vacuum drain,IV-06RC04,30,-4.05,-266.73,71.64,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",Plumbing
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RP07,29,-16.25,-301.39,70.87,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC05,29,-15.52,-283.04,70.87,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
-10,M,heating water flow,HHW-10,F,sprinkler,SP-10TP02,29,-27.51,206.43,55.27,the upright of a branch passes the inner pipe of Mechanical in the lane,Fire
 10,P,condensate,CD-10,P,hot water return,HWR-10,29,14.55,260.6,54.86,at a crossing or corner the row changes its height: offset on site,on site
 13,P,hot water return,HWR-13,P,domestic hot water,HW-13,29,19.3,260.59,42.86,at a crossing or corner the row changes its height: offset on site,on site
 23,P,condensate,CD-23,P,hot water return,HWR-23,29,67.31,199.45,2.83,at a crossing or corner the row changes its height: offset on site,on site
@@ -437,6 +428,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 10,P,medical vacuum,MV-10,P,domestic cold water,IV-10TP02,28,-27.43,206.42,55.03,at a crossing or corner the row changes its height: offset on site,on site
 13,P,hot water return,HWR-13,F,sprinkler,SP-13,28,-2.93,200.23,42.98,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 6,M,supply air,06RC06-S,F,sprinkler,SP-06RC06,28,14.0,-284.21,71.43,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
+12,P,domestic hot water,IV-12TP01,F,sprinkler,SP-12TP01,28,-33.36,189.05,47.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 10,P,domestic hot water,HW-10,P,medical vacuum,MV-10,28,22.69,220.29,54.88,at a crossing or corner the row changes its height: offset on site,on site
 23,P,hot water return,HWR-23,P,compressed air,CA-23,28,-66.66,200.67,2.7,at a crossing or corner the row changes its height: offset on site,on site
 23,P,domestic cold water,CW-23,P,hot water return,HWR-23,28,67.09,190.34,2.89,at a crossing or corner the row changes its height: offset on site,on site
@@ -499,12 +491,13 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 12,M,heating water return,HHW-12,F,sprinkler,SP-12TK06,25,-37.17,166.52,47.66,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",Fire
 24,P,irrigation water,IR-24,P,condensate,CD-24,24,-30.93,200.39,-0.98,at a crossing or corner the row changes its height: offset on site,on site
 23,M,supply air,23EN86-S,F,sprinkler,SP-23EN85,24,67.36,190.93,3.43,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
+10,P,medical vacuum,MV-10,F,sprinkler,SP-10TP02,24,-27.42,207.21,55.03,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 24,P,domestic hot water,HW-24,P,hot water return,HWR-24,24,-89.74,260.6,-1.04,at a crossing or corner the row changes its height: offset on site,on site
 4,P,domestic cold water,CW-04,P,hot water return,HWR-04,24,-13.06,-267.47,78.9,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-16.12,177.74,70.94,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-11.59,177.74,70.94,at a crossing or corner the row changes its height: offset on site,on site
 8,M,exhaust air,DOAS-08-1,F,sprinkler,SP-08TS03,24,19.64,200.82,63.07,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
-6,P,condensate,CD-06,P,hot water return,HWR-06,24,1.94,220.43,70.76,at a crossing or corner the row changes its height: offset on site,on site
+6,P,condensate,CD-06,P,hot water return,HWR-06,24,1.4,220.43,70.76,at a crossing or corner the row changes its height: offset on site,on site
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC14,24,-17.84,-341.67,70.79,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC10,24,-16.67,-312.45,70.79,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC08,24,-16.1,-298.05,70.79,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
@@ -518,16 +511,13 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,263.42,2.86,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,207.87,70.95,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,219.33,70.86,at a crossing or corner the row changes its height: offset on site,on site
-23,P,domestic hot water,IV-23EN70,F,sprinkler,SP-23EN70,24,-69.65,232.1,3.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,vacuum drain,VD-24,P,domestic cold water,CW-24,24,28.95,158.99,-1.17,the drain keeps its fall: the other pipe is offset on site,Plumbing
 6,P,hot water return,HWR-06,P,domestic cold water,IV-06RS05,24,16.04,-334.96,70.87,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,21.26,180.39,70.8,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,F,sprinkler,SP-06RC18,23,-19.37,-369.55,71.02,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 10,P,domestic cold water,CW-10,P,medical vacuum,MV-10,23,-24.74,220.11,54.95,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,F,sprinkler,SP-06RC07,23,-19.95,-383.95,71.02,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
-12,P,condensate,IV-12TP04,F,sprinkler,SP-12TP04,23,-18.56,270.11,47.6,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 6,P,"soil, pumped",SD-06,P,vacuum drain,IV-06RC04,23,-4.05,-269.11,71.01,the drain keeps its fall: the other pipe is offset on site,Plumbing
-13,M,supply air,13TC06-S,F,sprinkler,SP-13TC06,23,-14.31,199.96,43.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 10,P,domestic cold water,CW-10,P,hot water return,HWR-10,23,26.46,200.65,54.66,at a crossing or corner the row changes its height: offset on site,on site
 23,M,chilled water flow,CHW-23,P,condensate,IV-23EN93,23,0.0,182.07,2.93,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
 8,P,hot water return,HWR-08,P,domestic cold water,CW-08,23,16.73,220.18,62.86,at a crossing or corner the row changes its height: offset on site,on site
@@ -576,7 +566,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,domestic cold water,CW-23,P,hot water return,HWR-23,22,67.14,220.41,2.64,at a crossing or corner the row changes its height: offset on site,on site
 24,P,domestic hot water,HW-24,P,hot water return,HWR-24,22,40.54,220.27,-1.06,at a crossing or corner the row changes its height: offset on site,on site
 24,P,domestic hot water,HW-24,P,hot water return,HWR-24,22,54.92,220.27,-1.06,at a crossing or corner the row changes its height: offset on site,on site
-24,P,"garden and crop drain, pumped",IV-24EN63,F,sprinkler,SP-24EN63,21,15.5,259.95,-0.33,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,condensate,CD-24,F,sprinkler,SP-24,21,-47.75,379.97,-1.16,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 12,P,vacuum drain,VD-12,P,fire reserve transfer,FR-12,21,-30.55,200.26,46.82,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,irrigation water,IR-24,P,compressed air,CA-24,21,-1.0,200.54,-0.98,at a crossing or corner the row changes its height: offset on site,on site
@@ -592,6 +581,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 24,P,vacuum drain,IV-24ES01,F,sprinkler,SP-24ES01,21,78.59,163.73,-0.38,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 3,P,condensate,CD-03,P,domestic hot water,HW-03,20,-8.31,220.26,82.88,at a crossing or corner the row changes its height: offset on site,on site
 12,P,vacuum drain,IV-12TA01,F,sprinkler,SP-12TA01,20,-16.33,169.14,47.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
+12,P,vacuum drain,IV-12TP01,F,sprinkler,SP-12TP01,20,-33.27,189.53,47.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 12,P,vacuum drain,IV-12TP04,F,sprinkler,SP-12TP04,20,-18.62,269.81,47.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 3,P,condensate,CD-03,P,domestic hot water,HW-03,20,-10.23,-266.66,82.74,at a crossing or corner the row changes its height: offset on site,on site
 24,M,chilled water return,CHW-24,P,condensate,CD-24,20,-0.77,222.96,-1.07,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
@@ -608,7 +598,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 10,P,medical vacuum,MV-10,P,vacuum drain,VD-10,20,14.54,260.39,54.86,the drain keeps its fall: the other pipe is offset on site,Plumbing
 12,P,hot water return,HWR-12,P,domestic hot water,IV-12TC31,20,29.65,196.29,47.0,at a crossing or corner the row changes its height: offset on site,on site
 9,P,vacuum drain,IV-09TP01,F,sprinkler,SP-09TP01,20,-24.56,193.48,59.65,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
-23,P,vacuum drain,IV-23EN70,F,sprinkler,SP-23EN70,20,-69.65,232.54,3.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,condensate,IV-24EN117,P,domestic hot water,IV-24EN99,20,-14.78,200.63,-0.34,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,M,chilled water return,CHW-24,P,condensate,CD-24,19,90.16,178.48,-1.17,"at a crossing or corner the pipe of Mechanical stands at 2.92, across both halves, or goes down through the row of plumbing and fire",Mechanical
 9,M,supply air,09TC10-S,F,sprinkler,SP-09TC10,19,1.42,229.99,59.46,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
@@ -638,12 +627,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 4,P,domestic hot water,HW-04,P,condensate,CD-04,18,-13.03,-268.94,78.88,at a crossing or corner the row changes its height: offset on site,on site
 6,P,hot water return,HWR-06,P,condensate,CD-06,18,21.75,177.74,70.78,at a crossing or corner the row changes its height: offset on site,on site
 23,P,domestic cold water,IV-23EN61,F,sprinkler,SP-23EN61,18,-66.55,251.88,3.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
-23,P,domestic cold water,IV-23EN74,F,sprinkler,SP-23EN74,18,88.98,200.68,3.62,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 23,P,domestic cold water,IV-23EN83,F,sprinkler,SP-23EN83,18,-88.98,200.68,3.65,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 24,P,condensate,CD-24,P,hot water return,HWR-24,18,28.13,220.42,-1.26,at a crossing or corner the row changes its height: offset on site,on site
 24,P,compressed air,CA-24,F,sprinkler,SP-24,18,66.84,200.44,-1.11,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
-23,P,domestic hot water,HW-23,F,sprinkler,SP-23,18,67.17,319.0,2.78,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 23,P,domestic hot water,HW-23,F,sprinkler,SP-23,18,67.18,318.84,2.78,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
+23,P,domestic hot water,HW-23,F,sprinkler,SP-23,18,67.17,319.0,2.78,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 24,P,vacuum drain,VD-24,P,"soil, pumped",SD-24,18,-1.06,200.32,-1.0,the drain keeps its fall: the other pipe is offset on site,Plumbing
 23,P,product water,PF riser,F,sprinkler,SP-23EN93,18,-5.27,196.07,3.42,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 24,P,domestic hot water,HW-24,P,condensate,CD-24,18,-30.92,159.08,-1.16,at a crossing or corner the row changes its height: offset on site,on site
@@ -678,7 +666,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,vacuum drain,VD-23,P,condensate,CD-23,16,97.37,192.94,2.95,the drain keeps its fall: the other pipe is offset on site,Plumbing
 13,P,domestic hot water,HW-13,P,condensate,CD-13,16,-31.39,201.57,42.88,at a crossing or corner the row changes its height: offset on site,on site
 23,P,hot water return,HWR-23,P,domestic hot water,IV-23EN72,16,60.84,220.42,3.0,at a crossing or corner the row changes its height: offset on site,on site
-6,M,supply air,06RC04-S,F,sprinkler,SP-06RC04,16,-4.3,-266.61,71.54,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 38,P,condensate,CD-38,P,domestic cold water,IV-38HC03,16,-7.24,233.99,-57.05,at a crossing or corner the row changes its height: offset on site,on site
 24,M,supply air,24EM01-S,F,sprinkler,SP-24EM01,16,-1.55,228.25,-0.46,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 13,M,supply air,13TK07-S,F,sprinkler,SP-13TK07,16,26.13,235.64,43.56,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
@@ -713,8 +700,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 24,P,vacuum drain,VD-24,P,hot water return,HWR-24,15,98.17,200.4,-1.01,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,compressed air,IV-24EP08,F,sprinkler,SP-24EP08,15,-65.1,332.75,-0.4,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 35,M,heating water flow,HHW-35,P,vacuum drain,IV-35HM05,15,-1.12,228.04,-44.74,the upright of a branch passes the inner pipe of Mechanical in the lane,Plumbing
-8,P,hot water return,HWR-08,P,domestic hot water,IV-08TC12,15,-0.77,231.01,63.0,at a crossing or corner the row changes its height: offset on site,on site
 8,P,hot water return,HWR-08,P,domestic hot water,IV-08TC10,15,-0.77,230.09,63.0,at a crossing or corner the row changes its height: offset on site,on site
+8,P,hot water return,HWR-08,P,domestic hot water,IV-08TC12,15,-0.77,231.01,63.0,at a crossing or corner the row changes its height: offset on site,on site
 23,P,oxygen,O2-23,P,domestic hot water,HW-23,15,85.87,266.2,2.9,at a crossing or corner the row changes its height: offset on site,on site
 23,P,oxygen,O2-23,P,hot water return,HWR-23,15,85.84,266.31,2.9,at a crossing or corner the row changes its height: offset on site,on site
 23,P,oxygen,O2-23,P,domestic hot water,IV-23EN88,15,29.08,190.59,3.04,at a crossing or corner the row changes its height: offset on site,on site
@@ -801,7 +788,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 12,P,domestic hot water,HW-12,P,condensate,CD-12,14,25.14,220.26,46.89,at a crossing or corner the row changes its height: offset on site,on site
 4,P,hot water return,HWR-04,P,domestic hot water,IV-04RS04,14,15.49,-387.22,79.0,at a crossing or corner the row changes its height: offset on site,on site
 6,P,condensate,CD-06,P,domestic cold water,IV-06RK01,14,12.71,-256.96,71.02,at a crossing or corner the row changes its height: offset on site,on site
-23,P,condensate,IV-23EK05,F,sprinkler,SP-23EK05,14,94.85,233.25,3.07,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 35,P,domestic cold water,IV-35HM05,F,sprinkler,SP-35HM05,14,-1.17,228.34,-44.35,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 10,P,domestic cold water,CW-10,P,hot water return,HWR-10,14,-25.09,218.1,55.0,at a crossing or corner the row changes its height: offset on site,on site
 13,P,domestic cold water,CW-13,P,condensate,CD-13,14,-1.01,220.25,42.9,at a crossing or corner the row changes its height: offset on site,on site
@@ -849,16 +835,17 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 24,P,condensate,CD-24,F,sprinkler,SP-24,12,5.25,200.13,-1.09,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 6,P,condensate,CD-06,F,sprinkler,SP-06RP06,12,-17.34,-318.27,71.02,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 8,P,hot water return,HWR-08,P,domestic hot water,IV-08TS01,12,22.8,183.63,63.0,at a crossing or corner the row changes its height: offset on site,on site
+10,M,chilled water return,CHW-10,F,sprinkler,SP-10TP02,12,-27.21,207.16,55.25,the upright of a branch passes the inner pipe of Mechanical in the lane,Fire
 9,P,vacuum drain,VD-09,P,hot water return,HWR-09,12,24.54,175.91,58.95,the drain keeps its fall: the other pipe is offset on site,Plumbing
 5,M,supply air,05RC20-S,F,sprinkler,SP-05RC20,12,16.6,-397.8,75.53,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 4,M,chilled water return,main,F,sprinkler,SP-04RC05,12,11.5,-283.3,79.12,the upright of a branch passes the inner pipe of Mechanical in the lane,Fire
-24,P,hot water return,HWR-24,P,vacuum drain,IV-24EN102,12,-48.39,200.65,-1.14,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,hot water return,HWR-24,P,vacuum drain,IV-24EN120,12,-48.39,200.65,-1.14,the drain keeps its fall: the other pipe is offset on site,Plumbing
+24,P,hot water return,HWR-24,P,vacuum drain,IV-24EN102,12,-48.39,200.65,-1.14,the drain keeps its fall: the other pipe is offset on site,Plumbing
 13,M,supply air,13TC18-S,P,domestic cold water,IV-13TC18,12,-0.79,270.93,43.43,duct in the duct layer where a pipe rises to the top layer or dips under a beam,"Mechanical, or the pipe on site"
 7,P,domestic hot water,IV-07TC04,F,sprinkler,SP-07TC04,12,12.27,200.57,67.64,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 13,P,tested water,TW-13,P,compressed air,CA-13,12,-36.85,169.26,42.98,at a crossing or corner the row changes its height: offset on site,on site
-23,P,condensate,CD-23,F,sprinkler,SP-23EN100,12,-88.87,200.25,3.02,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 23,P,condensate,CD-23,F,sprinkler,SP-23EN83,12,-88.86,200.25,3.02,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
+23,P,condensate,CD-23,F,sprinkler,SP-23EN100,12,-88.87,200.25,3.02,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 23,P,vacuum drain,VD-23,F,sprinkler,SP-23,12,28.93,158.91,2.88,the drain keeps its fall: the other pipe is offset on site,Fire
 23,P,nitrogen,N2-23,P,condensate,CD-23,12,-69.03,200.59,2.88,at a crossing or corner the row changes its height: offset on site,on site
 4,P,hot water return,HWR-04,P,domestic cold water,IV-04RK01,12,10.85,-263.48,78.95,at a crossing or corner the row changes its height: offset on site,on site
