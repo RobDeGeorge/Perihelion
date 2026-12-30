@@ -104,19 +104,27 @@ for l, z0 in enumerate((F, ZG)):
         for i in (-1, 1): bx(mc, FR-.7, yc-3.9, zc+i*1.5-.35, FR, yc-4.45, zc+i*1.5+.35, MECH, GUN, .05, False)                    # hinges and the bolt
         bx(mc, FR-.75, yc+3.6, zc-.5, FR-.1, yc+4.5, zc+.5, PAINT, YEL, .06, False); bx(mc, FR-.95, yc+3.9, zc-.12, FR-.7, yc+4.2, zc+1.2, PAINT, DRED, .04, False)
         w = rotor(k); ITEMS.append((f'Wheel{k}', w, M.Translation(P3(RM, yc, zc))))
-        for r in (5.8, 13.1):                                                              # bearings, each pair of bays on one frame
-            ring3(mc, yc, zc, r+.3, [(1.1, 0), (1.1, .6), (.85, .6)] if r > 9 else [(.95, 0), (.95, .3), (.6, .3)], 24, HULL, ORANGE); [cyl(mc, P3(r, yc+.9*math.cos(t), zc+.9*math.sin(t)), P3(r, yc+(BAY_-.03)*math.cos(t)/max(abs(math.cos(t)), abs(math.sin(t))), zc+(6-SL)*math.sin(t)/max(abs(math.cos(t)), abs(math.sin(t)))), .17, None, 10, HULL, ORANGE) for t in (-pi/2, pi/6, 5*pi/6)]
-        b % 2 or (bx(mc, FR-.35, yc-1.5, z0+11.05, FR, yc+13.7, z0+11.6, HULL, ORANGE, .05, False), sign(mc, P3(FR-.35, yc+6.1, z0+11.32), IN, 6.6, .44, [('ONE FRAME FOR TWO.  THEY TURN AGAINST EACH OTHER', .2, 0)], ORANGE, WHT, .02))
+        out_ = lambda q: [(y_+(RC_-q)*math.cos(t), z_+(RC_-q)*math.sin(t)) for y_, z_, t0 in ((d-RC_, h-RC_, 0), (a+RC_, h-RC_, pi/2), (a+RC_, e+RC_, pi), (d-RC_, e+RC_, 1.5*pi)) for t in [t0+pi/2*i/4 for i in range(5)]]; o0, o1 = out_(.02), out_(.42)      # cage FW1 of each wheel, sheet S-142, solids in cad/equipment/flywheel.py
+        for r in (5.75, 13.05):
+            for i in range(20):
+                p0, p1, q0, q1 = o0[i], o0[(i+1) % 20], o1[i], o1[(i+1) % 20]; n = V((0, yc-(q0[0]+q1[0])/2, zc-(q0[1]+q1[1])/2)); fc(mc, [P3(r, *q0), P3(r, *q1), P3(r+.6, *q1), P3(r+.6, *q0)], n, HULL, ORANGE); [fc(mc, [P3(x, *p0), P3(x, *p1), P3(x, *q1), P3(x, *q0)], n, HULL, ORANGE) for x, n in ((r, IN), (r+.6, OUT_))]
+            ring3(mc, yc, zc, r+.6, [(1.04, 0), (1.04, .6), (.62, .6), (.62, 0)], 8, HULL, COPPER)
+            for i in range(4): L_ = (BAY_ if i % 2 == 0 else 6-SL)-.42; u = V((0, math.cos(i*pi/2), math.sin(i*pi/2))); cyl(mc, P3(r+.3, yc, zc)+u*1.0, P3(r+.3, yc, zc)+u*L_, .203, None, 14, HULL, ORANGE)
+        cd = math.hypot(BAY_-RC_, 6-SL-RC_); cy, cz = (BAY_-RC_)/cd, (6-SL-RC_)/cd; cd += RC_-.285
+        for i in (-1, 1):
+            for j in (-1, 1): u = V((0, i*cy, j*cz)); obox(mc, P3(9.7, yc, zc)+u*cd, XV, u.cross(XV).normalized(), u, 3.35, .225, .225, HULL, ORANGE)      # corner beams between the two rings
+        for r in (RM-2.28, RM+2.48): ring3(mc, yc, zc, r, [(RW, 0), (RW, .2), (2.65, .2), (2.65, 0), (RW, 0)], 36, MECH, COPPER)      # discs of the motor
+        b % 2 or sign(mc, P3(FR, yc+5.975, z0+10.6), IN, 3.4, .62, [('THEY TURN AGAINST EACH OTHER', .15, .12), ('IT IS NOT PERSONAL', .13, -.13, YEL)], TINT, WHT, .03)
         yd = yc-5.; sign(wk, P3(FR, yd, z0+3.0), IN, 1.75, 1.15, [(NAMES[k], .30, .3), (f'WHEEL {k+1}   300 TONNES', .12, .02, YEL), (SUBS[k], .12, -.2), ('WALL BEHIND THE SCREEN: 2.2 M', .1, -.42, YEL)], TINT)
         bx(wk, FR-.32, yd-.7, z0+.9, FR, yd+.7, z0+2.2, PAINT, CREAM, .04); bx(wk, FR-.345, yd-.55, z0+1.45, FR-.315, yd+.15, z0+2.05, (SCREEN, SCREEN2)[k % 2], OFF, 0, False)
         for i in range(4): o = P3(FR-.32, yd+.42, z0+2.02-.15*i); cyl(wk, o, o+IN*.04, .05, None, 12, (GREEN, WHITE, ARC, GREEN)[i], OFF)
         o = P3(FR-.32, yd, z0+1.2); cyl(wk, o, o+IN*.06, .17, None, 20, MECH, STEEL); obox(wk, o+IN*.06, YV, UP, IN, .03, .15, .05, PAINT, DRED); text(wk, ('MORE', 'STOP', 'HUM', 'WASH')[k % 4], .1, P3(FR-.335, yd-.42*sx, z0+1.2), UP.cross(IN), UP, PAINT, NAVY, 2)
-    leads.duct(mc, [P3(1.5, YB-.6, z0+11.2), P3(1.5, YA+1.6, z0+11.2)], .42, False, 9., ('JUMP LEADS', '190,000 AMPERES')) if l == 0 else None
+    leads.duct(mc, [P3(1.5, YB-.6, z0+11.2), P3(1.5, H['switch'][1], z0+11.2)], .42, False, 9., ('JUMP LEADS', '190,000 AMPERES')) if l == 0 else None
     for yc in YB_: bx(mc, 1.1, yc-.3, z0+10.1, FR, yc+.3, z0+10.8, MECH, COPPER, .04, False) if l == 0 else None
 GR, GY = H['switch']; BAR = ('TO THE SWITCH', '190,000 AMPERES')
-leads.duct(mc, [P3(1.5, YB-.6, ZT-.8), P3(1.5, YA+1.6, ZT-.8), P3(1.5, YA+1.6, F+1.8), P3(GR+1.95, YA+1.6, F+1.8)], .42, True, 9., BAR)
-leads.lead(mc, [P3(GR-1., YA+2.9, F+2.95), P3(GR-1., YA+2.9, ZT-2.4), P3(-17, YA+2.9, ZT-2.4), P3(-17, YA-.4, ZT-2.4)], (0, -1, 0), 2.9)
-put(GR, GY, F, pi, lambda s, c: leads.switch(s, c, 'SWITCH ROOM ONE', -sx*.75), mc)
+leads.duct(mc, [P3(1.5, YB-.6, ZT-.8), P3(1.5, GY, ZT-.8), P3(1.5, GY, F+1.8), P3(GR+1.95, GY, F+1.8)], .42, True, 9., BAR)
+leads.lead(mc, [P3(GR-1., GY, F+2.95), P3(GR-1., GY, ZT-2.4), P3(-17, GY, ZT-2.4), P3(-17, YA-2.9, ZT-2.4)], (0, -1, 0), GY-YA)
+put(GR, GY, F, pi, lambda s, c: leads.switch(s, c, 'SWITCH ROOM ONE', -sx*.8, 1, sx), mc)
 for yc in YB_: bx(mc, 1.1, yc-.3, ZG+9.6, FR, yc+.3, ZG+10.9, MECH, COPPER, .04, False)
 
 # ================================================================== GALLERIES AND STAIRS

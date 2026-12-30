@@ -70,7 +70,64 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
         u0 = max(q[0] for q in ends)+(DEPTH+SKIN)*math.tan(math.radians(turn[0]/2))+.3; u1 = min(q[1] for q in ends)-(DEPTH+SKIN)*math.tan(math.radians(turn[1]/2))-.3
         for u0, u1 in ([(u0, -gap), (gap, u1)] if gap else [(u0, u1)]): fill(u0, u1, z, seq)
 PAINTED = HULL
-WALLS = []; GLASS_AT = {}                              # GLASS_AT: room id -> the four corners of every window, in ship space, for build_shells.py
+WALLS = []; GLASS_AT = {}; EDGE = .5; STRIP_W = .32      # no window nearer than EDGE to a bend in the wall; half width of the strip that closes the joint there
+def flush(w, side):
+    """does this wall run straight on into the next one? (under 2 degrees)"""
+    f = w['M'] @ w[side](w['zlo']); return any(v is not w and (v['M'] @ v['LR'[side == 'L']](v['zlo'])-f).length < .05 and (v['M'].to_3x3() @ v['e']).angle(w['M'].to_3x3() @ w['e']) < math.radians(2) for v in WALLS if (v['M'].determinant() < 0) == (w['M'].determinant() < 0))
+def margin(w, q, z):
+    """distance from a window to the nearest end of its wall, at the sill and at the head: the ends lean"""
+    if 'ease' not in w: w['ease'] = [EDGE+.02 if flush(w, k) else 0 for k in 'LR']
+    return min(min(q-WW/2-(w['L'](z+h)-w['O']).dot(w['e'])+w['ease'][0], (w['R'](z+h)-w['O']).dot(w['e'])-q-WW/2+w['ease'][1]) for h in (SILL, HEAD))
+def gores(w):
+    """texture of a wall: a whole number of bays from bend to bend at every height, like the gores of a nose cone, so there is a joint on each bend and the pattern runs on round it. Heights are true, a joint at every deck"""
+    I = w['M'].inverted(); O, e, L, R = w['O'], w['e'], w['L'], w['R']; zm = (w['zlo']+w['zhi'])/2; n = max(1, round((R(zm)-L(zm)).dot(e)/MOD))
+    def at(p): q = I @ p; l, r = (L(q.z)-O).dot(e), (R(q.z)-O).dot(e); return ((q-O).dot(e)-l)/max(1e-6, r-l)*n/16, p.z/64
+    return at
+RIM = .25; CLEAR = WW/2+.16+.12                       # how far the row of window cut-outs reaches past sill and head; nearest a joint may come to the middle of a window
+def ends(w, z): return (w['L'](z)-w['O']).dot(w['e']), (w['R'](z)-w['O']).dot(w['e'])
+def bays(w): l, r = ends(w, (w['zlo']+w['zhi'])/2); return max(1, round((r-l)/MOD))
+def joints(w, z, us, a, b):
+    """panel joints of one deck of a wall, each a function of height: on the gores of the whole wall where those are clear of the windows, or beside them; along a row of windows upright in the gap between two; else left out and the panel is wider"""
+    n = bays(w); H = (a, z+SILL, z+HEAD, b); J = []; end = [[ends(w, h)[k] for h in H] for k in (0, 1)]
+    def slant(t): return lambda h: (lambda l, r: l+(r-l)*t)(*ends(w, h))
+    def fits(f, gap=2.):
+        x = [f(h) for h in H]; last = [J[-1](h) for h in H] if J else end[0]
+        return all(min(x[1:3])-q >= CLEAR or q-max(x[1:3]) >= CLEAR for q in us) and all(p-l > (gap if J else .5) for p, l in zip(x, last)) and all(r-p > .5 for p, r in zip(x, end[1]))
+    for k in range(1, n):
+        m = slant(k/n)(z+2); f = [slant((k+s*d*.03)/n) for d in range(11) for s in (1, -1)]+[lambda h, u=u: u for u in sorted((q+s*PITCH/2 for q in us for s in (-1, 1)), key=lambda u: abs(u-m)) if abs(u-m) < .6*MOD]
+        f = next((g for g in f if fits(g)), None)
+        if f: J.append(f)
+    return J
+def draw_deck(w, col, z, us, a, b):
+    """one deck of a wall: panels a deck high with the windows cut out of them"""
+    s, at, e, O = w['s'], w['at'], w['e'], w['O']; J = joints(w, z, us, a, b); K = [lambda h: ends(w, h)[0], *J, lambda h: ends(w, h)[1]]; lo, hi = z+SILL, z+HEAD; bl, bh = max(a, lo-RIM), min(b, hi+RIM); I = w['M'].inverted()
+    def put(A, B, h0, h1, i):
+        def tex(p): q = I @ p; l, r = K[i](q.z), K[i+1](q.z); return (i+((q-O).dot(e)-l)/max(1e-6, r-l))/16, p.z/64
+        s.face([at(A(h0), h0), at(B(h0), h0), at(B(h1), h1), at(A(h1), h1)], WIN, Skin(col, tex))
+    for i, (A, B) in enumerate(zip(K, K[1:])):
+        m = z+(SILL+HEAD)/2; x0, x1 = A(m), B(m)
+        for h0, h1 in ((a, bl), (bh, b)):
+            if h1 > h0+.01: put(A, B, h0, h1, i)
+        for q in (q for q in us if x0 < q < x1): C, D = (lambda h, u=q+g*WW/2: u for g in (-1, 1)); put(A, C, bl, bh, i); put(C, D, bl, lo, i); put(C, D, hi, bh, i); A = D
+        put(A, B, bl, bh, i)
+    m = z+2; BELTS.append((min((abs(f(h)-q)-WW/2-.16 for f in J for q in us for h in (lo, hi)), default=9), max(g(m)-f(m) for f, g in zip(K, K[1:])), len(J), bays(w)-1))
+BELTS = []
+def closeouts():
+    """a strip bent over the joint where two walls meet, one length per deck"""
+    E = [(w, *(w['M'] @ f(z) for z in (w['zlo'], w['zhi'])), sg) for w in WALLS for f, sg in ((w['L'], 1), (w['R'], -1))]; n = 0
+    for i, (w, a, b, sg) in enumerate(E):
+        for v, c, d, sh in E[i+1:]:
+            if sg == sh or (a-c).length > .05 or (b-d).length > .05: continue
+            m = [x['M'].to_3x3() for x in (w, v)]; N = [(m[k] @ x['nrm']).normalized()*(-1 if m[k].determinant() < 0 else 1) for k, x in enumerate((w, v))]; ax = (b-a).normalized(); s = w['s']; s.mat(M())
+            if N[0].angle(N[1]) < math.radians(2): continue
+            N = [k if k.dot(m[j] @ (w, v)[j]['out']) > 0 else -k for j, k in enumerate(N)]; F = [(N[j].cross(ax)).normalized() for j in (0, 1)]; F = [f if f.dot(m[j] @ (w, v)[j]['e'])*(sg, sh)[j] > 0 else -f for j, f in enumerate(F)]
+            n += 1; tip = (N[0]+N[1])/(1+N[0].dot(N[1]))*.09; k = max(1, round((b.z-a.z)/4)); at = lambda p, a=a, f=F[0]: ((.4+(p-a).dot(f)/MOD)/24, p.z/4/24); col = Skin(shade(w['col'], .9), at)
+            def quad(q, nn): s.face(q if (q[1]-q[0]).cross(q[3]-q[0]).dot(nn) > 0 else q[::-1], HULL, col)
+            for j in range(k):
+                p, q = a.lerp(b, j/k), a.lerp(b, (j+1)/k)
+                for f, nn in zip(F, N): g, h = f*STRIP_W, nn*.09; quad([p+tip, p+g+h, q+g+h, q+tip], nn); quad([p+g+h, p+g, q+g, q+g+h], f)
+    print('PLAN bends closed out', n)
+# GLASS_AT: room id -> the four corners of every window, in ship space, for build_shells.py
 def shaped_windows(r):
     """windows in every wall of a corner room that lies along the hull -> how many"""
     fp = [q.xy for q in r['fp']]; z = r['floor']; r['reveals'] = []; rg = _r.Random(r['id']); lit = rg.random() < .7; tone = rg.choice((0, 0, 0, 1))
@@ -85,7 +142,7 @@ def shaped_windows(r):
             n = int((L-1.9)/PITCH+1e-6)+1; got = []
             for k in range(n):
                 q = (u0+u1)/2+(k-(n-1)/2)*PITCH; pts = [w['at'](q+i*WW/2, z+h) for i in (-1, 1) for h in (SILL, HEAD)]
-                if any(w['blocked'](x) for x in pts) or w['skip'](w['at'](q, z+2)): continue
+                if margin(w, q, z) < EDGE or any(w['blocked'](x) for x in pts) or w['skip'](w['at'](q, z+2)): continue
                 got.append(q); r['wins'].append(w['M'] @ (sum(pts, V())/4)); r['reveals'].append((V((*(O+e*q+out*(inner-O.dot(out))), z)), V((*e, 0)), V((*out, 0))))
             if got: w['wins'].setdefault(z, []).append((r['id'], got, lit, tone, rg))
     return len(r['wins'])
@@ -93,7 +150,7 @@ def draw_walls():
     """the plating between the windows, the window frames, and one pane object per room (`Pane_<room id>`): hide it once the room behind is loaded and you look straight in"""
     panes = {}
     for w in WALLS:
-        s, at, L, Rr, zs, col, p = (w[k] for k in ('s', 'at', 'L', 'R', 'zs', 'col', 'p')); s.mat(w['M']); nc = 1 if LOD == 2 else 6; e, O = w['e'], w['O']
+        s, at, L, Rr, zs, col, p = (w[k] for k in ('s', 'at', 'L', 'R', 'zs', 'col', 'p')); col = Skin(col, gores(w)); s.mat(w['M']); nc = 1 if LOD == 2 else 6; e, O = w['e'], w['O']
         def strip(a, b, n=nc):
             la, ra, lb, rb = L(a), Rr(a), L(b), Rr(b)
             for i in range(n): s.face([la.lerp(ra, i/n), la.lerp(ra, (i+1)/n), lb.lerp(rb, (i+1)/n), lb.lerp(rb, i/n)], WIN, col)
@@ -101,11 +158,7 @@ def draw_walls():
         for a, b in zip(zs, zs[1:]):
             row = [(z, r) for z, r in w['wins'].items() if a-.6 <= z < b and z+HEAD < b+.01 and z+SILL > a-.01]
             if LOD or not row: strip(a, b); continue
-            z = row[0][0]; us = sorted(q for r in row[0][1] for q in r[1]); lo, hi = z+SILL, z+HEAD; strip(a, lo); strip(hi, b)
-            U = [None, *us, None]
-            for i, (u, v) in enumerate(zip(U, U[1:])):
-                x = [at(u+WW/2, h) if u is not None else L(h) for h in (lo, hi)]; y = [at(v-WW/2, h) if v is not None else Rr(h) for h in (lo, hi)]; k = max(1, int((y[0]-x[0]).length/9))
-                for j in range(k): s.face([x[0].lerp(y[0], j/k), x[0].lerp(y[0], (j+1)/k), x[1].lerp(y[1], (j+1)/k), x[1].lerp(y[1], j/k)], WIN, col)
+            z = row[0][0]; us = sorted(q for r in row[0][1] for q in r[1]); draw_deck(w, col, z, us, a, b)
         for z, rows in w['wins'].items():
             for rid, us, lit, tone, rg in rows:
                 if LOD == 0:
@@ -123,6 +176,8 @@ def draw_walls():
                     c = lambda k, d: [at(q-k-WW/2, z+SILL-k, d), at(q+k+WW/2, z+SILL-k, d), at(q+k+WW/2, z+HEAD+k, d), at(q-k-WW/2, z+HEAD+k, d)]; A, B, C, D = c(.16, 0.), c(.16, .06), c(0., .06), c(0., -.08)
                     for P, Q in ((A, B), (B, C), (C, D)): [s.face([P[i], P[(i+1) % 4], Q[(i+1) % 4], Q[i]], PAINTED, DARK) for i in range(4)]      # raised frame and the reveal behind it
         s.mat(M())
+    if LOD < 2: closeouts()
+    if BELTS: print('PLAN decks with windows', len(BELTS), 'nearest joint to a window frame', round(min(b[0] for b in BELTS), 2), 'm, widest panel', round(max(b[1] for b in BELTS), 1), 'm, joints', sum(b[2] for b in BELTS), 'of', sum(b[3] for b in BELTS)); assert min(b[0] for b in BELTS) > .1, 'a joint runs into a window'
 
 BAYSIDE = lambda s, e, out: (s.M.to_3x3() @ out).cross(V((0, 0, 1))).dot(s.M.to_3x3() @ e)
 AIRLOCKS = []
