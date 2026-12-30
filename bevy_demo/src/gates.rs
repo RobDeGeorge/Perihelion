@@ -1,15 +1,14 @@
 //! Pressure doors of the big halls. Two leaves close every doorway; they slide into the wall as you walk up and shut again behind you.
-//! All of them are in one small model, `interior_gates.glb`: `Gate_<number>_<A|B>`, each leaf with `slide` and `width` in its extras. source/build_gates.py makes it.
+//! All of them are in one small model, `interior_gates.glb`: `Gate_<number>_<A|B>`, each leaf with `slide`, `width` and `height` in its extras. source/build_gates.py makes it.
 use crate::walk::{DynamicSolids, Solid, WalkSet, Walker};
 use bevy::{gltf::GltfExtras, prelude::*, world_serialization::WorldAssetRoot};
 use serde_json::Value;
 
 const OPENS_AT: f32 = 3.4;
-const LEAF_HEIGHT: f32 = 2.44;
 
 /// A leaf stands with its lower inner corner at `shut` and slides along its own X.
 #[derive(Component)]
-struct Leaf { shut: Vec3, slide: f32, width: f32, open: f32 }
+struct Leaf { shut: Vec3, slide: f32, width: f32, height: f32, open: f32 }
 
 #[derive(Component)]
 struct Gates;
@@ -34,7 +33,7 @@ fn find_leaves(mut commands: Commands, new: Query<(Entity, &Name, &Transform, &G
         if !name.starts_with("Gate_") { continue }
         let Ok(x) = serde_json::from_str::<Value>(&extras.value) else { continue };
         let number = |k: &str| x[k].as_f64().unwrap_or_default() as f32;
-        commands.entity(entity).insert(Leaf { shut: transform.translation, slide: number("slide"), width: number("width"), open: 0.0 });
+        commands.entity(entity).insert(Leaf { shut: transform.translation, slide: number("slide"), width: number("width"), height: number("height"), open: 0.0 });
     }
 }
 
@@ -49,8 +48,8 @@ fn gates(time: Res<Time>, walker: Option<Single<&Walker>>, mut solids: ResMut<Dy
             transform.translation = leaf.shut + transform.rotation * Vec3::X * leaf.slide * open * open * (3.0 - 2.0 * open);
         }
         if leaf.open < 0.8 {
-            let centre = transform.translation + transform.rotation * Vec3::X * leaf.width / 2.0 + Vec3::Y * LEAF_HEIGHT / 2.0;
-            solids.boxes.push(Solid { centre, rotation: transform.rotation, half: Vec3::new(leaf.width / 2.0, LEAF_HEIGHT / 2.0, 0.07) });
+            let centre = transform.translation + transform.rotation * Vec3::X * leaf.width / 2.0 + Vec3::Y * leaf.height / 2.0;
+            solids.boxes.push(Solid { centre, rotation: transform.rotation, half: Vec3::new(leaf.width / 2.0, leaf.height / 2.0, 0.07) });
         }
     }
 }
@@ -67,7 +66,7 @@ mod tests {
         app.add_plugins(MinimalPlugins).insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(16))).init_resource::<DynamicSolids>()
             .add_systems(Update, ((|mut s: ResMut<DynamicSolids>| s.boxes.clear()), gates).chain());
         let turned = Transform::from_xyz(5.0, 8.0, 0.0).with_rotation(Quat::from_rotation_y(std::f32::consts::PI));
-        let [a, b] = [Transform::from_xyz(5.0, 8.0, 0.0), turned].map(|t| app.world_mut().spawn((t, Leaf { shut: t.translation, slide: 0.9, width: 0.95, open: 0.0 })).id());
+        let [a, b] = [Transform::from_xyz(5.0, 8.0, 0.0), turned].map(|t| app.world_mut().spawn((t, Leaf { shut: t.translation, slide: 0.9, width: 0.95, height: 2.44, open: 0.0 })).id());
         let me = app.world_mut().spawn(Walker { feet: Vec3::new(5.0, 8.0, 9.0), yaw: 0.0, pitch: 0.0 }).id();
         let x = |app: &App, e| app.world().get::<Transform>(e).unwrap().translation.x;
         for (z, y, open) in [(9.0, 8.0, false), (3.0, 8.0, true), (0.0, 8.0, true), (-3.0, 8.0, true), (-9.0, 8.0, false), (1.0, 4.0, false)] {
