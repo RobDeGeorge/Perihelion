@@ -122,7 +122,30 @@ Flight control|8|6|0|70|8|300|30|+|MIST|1|office||40
 Hangar workshop|8|8|1500|50|12|500|55|-|OH2|2|plant|SK1 EW1 FD4|8
 Drive-through|2|8|1200|10|10|300|60|-|OH2|3|hangar|FD4|2
 Hangar bay A|20|4|0|20|12|300|60|-|EH1|2|hangar|FD12|12
-Hangar bay B|20|4|0|20|12|300|60|-|EH1|2|hangar|FD12|12'''
+Hangar bay B|20|4|0|20|12|300|60|-|EH1|2|hangar|FD12|12
+Crop hall|2|4|0|300|4|300|55|0|OH1|2|store|HB4 FD2|6
+Harvest room|8|8|400|60|12|500|50|-|OH1|3|plant|SK4 FD2|6
+Cold room|1|2|0|40|5|200|60|0|OH2|2|store|FD1|2
+Water plant|2|6|200|50|7|300|65|-|OH1|1|plant|SK1 FD3 EW1|8
+Recycling plant|3|10|800|70|7|300|65|-|OH2|2|plant|SK1 FD3 EW1|8
+Chiller room|1|6|0|60|7|300|70|-|OH1|1|plant|FD2|6
+Switchgear room|0|4|0|80|6|300|60|0|AGENT|1|plant||6
+Battery room|0|8|300|30|6|300|50|-|AGENT|1|plant|EW1|4
+Warehouse|2|1|0|2|5|200|50|0|EH1|4|store||4
+Parts store|1|1|0|2|5|200|45|0|OH2|4|store||2
+Freight lobby|4|4|0|10|7|200|60|0|OH2|3|plant||4
+Quarantine room|6|12|600|15|9|300|40|-|LH|2|office|WC1 LAV2 SK1 EW1|8
+Muster hall|190|8|0|8|9|300|35|+|LH|1|public|DF1|8
+Market hall|60|6|0|20|10|300|40|0|OH1|3|public|SK4|10
+Sports hall|30|6|0|5|10|300|45|-|LH|4|public|DF1|4
+Club room|24|5|0|10|8|200|35|0|LH|4|public|SK1|6
+Music room|20|5|0|10|8|300|20|0|LH|4|public||8
+Training room|24|6|0|20|9|500|30|0|LH|3|office||16
+Repair shop|6|8|600|40|12|500|55|-|OH2|3|plant|SK1 EW1 FD1|6
+Pilot mess|16|8|0|20|9|200|40|0|LH|3|public|SK2|4
+Simulator room|4|6|0|200|6|200|40|0|LH|3|office||16
+Suit room|12|8|200|15|8|300|45|-|LH|2|public|LAV2 SK1|6
+Fitness room|8|8|0|10|9|300|45|-|LH|4|public|DF1|4'''
 TYPES = {}
 for _l in _T.splitlines():
     _v = _l.split('|'); _q = dict(zip(_C, _v[1:])); [_q.__setitem__(k, float(_q[k])) for k in ('people', 'ach', 'exhaust', 'equip', 'light', 'lux', 'nc', 'data')]; _q['power'] = int(_q['power']); _q['live'] = LIVE[_q['live']]

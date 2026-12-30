@@ -20,8 +20,9 @@ spots += [V(q) for q in ((6, 170, 0), (-6, 170, 0), (0, 162, 4), (-20.5, 156.6, 
 base = len(spots); ONE = {}; [ONE.setdefault((r['type'], r['variant'], tuple(r['shut'])), r['id']) for r, t, m in placing.placements(OUT)]; ONE = set(ONE.values())      # what is seen: one of each room, setting and set of shutters; the rest are copies
 spots += [(r['id'], m @ V(q)) for i, (r, t, m) in enumerate(placing.placements(OUT)) for q in placing.SPOTS[r['type']].values()]
 for kind, sel in (('collision', '_collider.glb'), ('visible', '')):
+    if len(sys.argv) > 2 and sys.argv[2] != kind: continue      # 'collision' or 'visible' alone, to run the two side by side
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-    for f in glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_*.glb'):
+    for f in glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_*.glb')+glob.glob(f'{OUT}/shells_*.glb'):
         if f.endswith('_collider.glb') == bool(sel): bpy.ops.import_scene.gltf(filepath=f)
     bpy.context.view_layer.update(); v, f, own = [], [], []
     from placing import room_meshes, placements

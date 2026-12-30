@@ -74,9 +74,16 @@ def frame(z):
             t = (b-a)/n; o = np.array((-t[1], t[0]))
             for i in range(int(n/1.6)): u = a+t*(1.6*i+.8+(n % 1.6)/2); pl.contains(Point(u)) and room_.contains(LineString([u-o*w/2, u+o*w/2])) and out['beams'].append(('DB1', u-o*(w/2+.15), u+o*(w/2+.15), '', w+.3))
     return out
+def slab(z):
+    """the deck plate where it runs on under walls and ducts: decks 23 and 24 are one plate from ring to ring, with the garden's floor in it, less the cargo wells and the freight lift"""
+    d = DK[z]; pl = unary_union([d.plate, *[r.fp for r in d.rooms if r.h < 5]])
+    if z not in (0, -4): return pl
+    import halls as HA; h = HA.HOLD; ring = [Polygon(q.exterior) for q in polys(d.hall) if q.centroid.y > 100]; f = next(q for q in HA.SPACES if q['name'] == 'Freight lift')
+    cut = [box(*sorted((s*h['wx0'], s*h['wx1']))[:1], h['wy'][0], sorted((s*h['wx0'], s*h['wx1']))[1], h['wy'][3]) for s in (1, -1)] if z == 0 else []
+    return unary_union([pl, *ring]).difference(unary_union([*cut, box(f['x'][0], f['y'][0], f['x'][1], f['y'][1])]))
 def tie(z):
     """of the lines square to the hull at the frames, the part that runs through deck steel to the other side without a break"""
-    d = DK[z]; pl = unary_union([d.plate, *[r.fp for r in d.rooms]]).difference(unary_union([b for _, _, b in d.shaft] or [Polygon()])).buffer(.02); n = ok = 0; hull = unary_union([Polygon(p.exterior) for p in polys(G.hull(z))])
+    d = DK[z]; pl = slab(z).difference(unary_union([b for _, _, b in d.shaft] or [Polygon()])).buffer(.02); n = ok = 0; hull = unary_union([Polygon(p.exterior) for p in polys(G.hull(z))])
     for k, p, o, r in frame(z)['frames'][::3]:
         a = np.array(p)+o*1.9; q = LineString([a, a+o*400]).intersection(hull); q = min(getattr(q, 'geoms', [q]), key=lambda g: g.distance(Point(a)), default=None)
         if q is None or q.length < 4: continue

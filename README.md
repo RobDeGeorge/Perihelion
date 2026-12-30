@@ -291,20 +291,22 @@ The displays now need two pictures. `screens_emissive.png` is 2048 x 8192, the l
 
 ## Deck plan: rooms and windows
 `source/deckplan.py` is the single source for rooms and windows. It lists the rooms on each deck, and the shell build places the windows from it.
-The current plan has 965 rooms of 56 types and 1,962 windows. Rooms of one type can share an interior.
+The current plan has 1,226 rooms of 79 types and 1,962 windows. Rooms of one type can share an interior.
 
 - **Deck grid**: a floor at every multiple of 4 m. Deck n is at Y = 92 - 4n, so deck 1 is the bridge and deck 38 the hangar.
 - **Rooms**: a multiple of 4.8 m wide (less 0.3 m for the wall between), 6 m deep, 3.4 m high, starting 0.6 m inside the hull.
 - **Windows**: 0.9 m wide, 1.6 m apart, sill 1.25 m and head 2.6 m above the floor. The room type sets how many.
 - **Inside the ring of rooms**: corridors, lifts and services, laid out by `source/corridors.py`. These have no windows.
-- **Shaped rooms**: 536 rooms fill what the standard rooms leave over, right up to the hull and the corridor corners (`source/shaping.py`). They have `shaped: true` and a footprint of any number of corners. `source/build_shells.py` builds them in place, many to a file (`shells_*.glb`), with simple furniture. `shells.json` lists them and `interiors.json` streams them.
+- **Shaped rooms**: 797 rooms fill what the standard rooms leave over, right up to the hull and the corridor corners (`source/shaping.py`). They have `shaped: true` and a footprint of any number of corners. `source/build_shells.py` builds them in place, many to a file (`shells_*.glb`), with simple furniture. `shells.json` lists them and `interiors.json` streams them.
+- **Middle of decks 23, 24, 35 and 36**: 272 of the shaped rooms, laid out on a grid by `middle()` in `source/shaping.py`: crop halls, water and recycling plant, chillers, switchgear and batteries on deck 24; workshops, clubs, sports and a market round the garden on deck 23; warehouses beside the cargo wells on both. The longest walk from a door to a stair is about 60 m. `BULKHEAD` there holds the lines of the pressure bulkheads. The hangar bays take the middle of decks 35 and 36, so only the island between them has rooms. `cad/MIDDLE.md` has the details.
 - **Bridge**: its glazing is one continuous band, so it is listed with a single window. Its footprint has six corners, not four, and follows the glass.
 - **When you model a room**: use its `footprint` and `windows` from `deck_plan.json`, then add its type to `MODELLED`. `door` is the middle of its doorway on the room side.
 - **Glass**: each room has its own glass in the hull model, `Pane_<room id>`, a lit picture for the far view. Hide it once the room behind is loaded and you see straight in; `rooms.rs` and the website do that.
 
 `python check_plan.py out` confirms every window has a pane and a clear view, and that no hull part cuts through a room or corridor or pokes up through a floor. It also looks out of every furnished room's windows.
-`python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 959 room doors using only the stairs, and can walk into every furnished room.
-`python check_faces.py out` confirms no surface shows its invisible back to someone inside.
+`python check_halls.py out` takes seconds and confirms that no room, corridor, stair or riser stands inside a big hall. Run it before you push a change to `halls.py`, `corridors.py` or `shaping.py`.
+`python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 1,220 room doors using only the stairs, and can walk into every furnished room.
+`python check_faces.py out` confirms no surface shows its invisible back to someone inside. Add `collision` or `visible` to run one half; the two can run side by side.
 
 ## Big halls
 Reactor hall, garden, cargo hold, two engine halls, vehicle hold, freight lift and fabrication hall: one file each (`interior_<hall>.glb` and its collider), streamed from `interiors.json` like the corridors. `source/halls.py` holds their sizes, `source/hall_kit.py` the shared parts. `Light_*` sockets carry the lamps.

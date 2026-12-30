@@ -13,7 +13,7 @@ def text(*a): _text(*a, res=1)               # small signs need few triangles
 TWO = lambda q, z: V((q[0], q[1], z))
 class Section:
     def __init__(s, name): s.name = name; s.vis = []; s.col = []; s.items = []; s.lights = []; s.pts = []
-SECT = {n: Section(n) for n in ('tower', 'equator', 'spine', 'reactor', 'hangar', 'core_fore', 'core_mid', 'core_bow', 'core_aft')}
+SECT = {n: Section(n) for n in ('tower', 'equator', 'spine', 'reactor', 'hangar', 'core_fore', 'core_mid', 'core_bow', 'core_low', 'core_aft')}
 
 def leafmesh(name, w, c):
     s = proto(name); box(s, (0, 0, DOOR_H/2), (w, .09, DOOR_H), HULL, c, .015)
@@ -72,7 +72,7 @@ def doorway(s, c, p, t, n, z, q):
     b = o+T*(w/2+.08)+N_*.34+up*1.35; obox(s, b, up, T, N_, .11, .045, .02, RED if shut else GREEN, OFF)
     if shut or kind == 'room':                  # doors to unbuilt rooms are solid; the others slide aside (rooms.rs)
         if shut: c.face([o-T*(w/2+.16), o+T*(w/2+.16), o+T*(w/2+.16)+up*2.7, o-T*(w/2+.16)+up*2.7][::-1])
-        rot = M(((T.x, N_.x, 0, 0), (T.y, N_.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))); ex = dict(room=q.get('room', ''), slide=0. if shut else w-.02, type=q['label'].capitalize(), width=w); tag = q.get('room') or q['label'].title().replace(' ', '')
+        rot = M(((T.x, N_.x, 0, 0), (T.y, N_.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))); ex = dict(room=q.get('room', ''), slide=0. if shut else w-.02, type=q['label'].capitalize(), width=w); tag = q.get('room', '')+('B' if q.get('second') else '') or q['label'].title().replace(' ', '')
         if w > 1.2: [cur.items.append((f'RoomDoor_{tag}_{i+1}', WIDE_LEAF, M.Translation(o+T*k*w/4-N_*.12) @ rot, dict(ex, slide=k*(w/2-.02) if ex['slide'] else 0.))) for i, k in enumerate((1, -1))]
         else: cur.items.append((f'RoomDoor_{tag}', ROOM_LEAF, M.Translation(o-N_*.12) @ rot, ex))
 
@@ -123,7 +123,7 @@ for x in (-1, 1):
 box(car, (0, -1.08, 2.385), (1.3, 1.3, .03), BAY); display(car, 'decks', (.955, -.62, 1.55), (0, -1, 0), (0, 0, 1), .42, .42); keys(car, (.955, -.62, 1.17), (0, -1, 0), (0, 0, 1), .30, .22, 5, 3, .6); display(car, 'ship', (-.955, -1.1, 1.6), (0, 1, 0), (0, 0, 1), .92, .46); box(car, (0, -.09, 2.27), (1.1, .06, .26), HULL, STEEL)
 for x in (-.35, .35): box(car, (x, -2.035, 1.25), (.5, .02, 1.7), PAINT, shade(BLUE, 1.3))
 for name, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
-    kind, cn = name.split('_')[:2]; stops = K.CORES[cn]['stops']; cur = SECT['hangar' if cn == 'Hangar' else 'core_'+cn.lower()]; s, c = proto(name), proto(name+'_Collision'); top = z1+2.75; xc = (x0+x1)/2
+    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = K.CORES[cn]['stops']; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else 'core_'+cn.lower()]; s, c = proto(name), proto(name+'_Collision'); top = z1+2.75; xc = (x0+x1)/2
     cur.pts += [V((x0, y0, z0)), V((x1, y1, top))]; w = 1.1 if kind == 'Stairs' else 1.3; lv = list(range(z0, z1+1, 4))
     def face(pts, mat=HULL, cc=OFF, solid=True):
         s.face(pts, mat, cc)
