@@ -42477,29 +42477,29 @@
    "deck": 23,
    "floor_y": 0,
    "side": "service",
-   "width": 10.2,
+   "width": 11.7,
    "depth": 10.0,
    "height": 3.4,
    "footprint": [
     [
      -1.6,
      0.0,
-     -276.5
+     -280.4
     ],
     [
      -1.6,
      0.0,
-     -266.3
+     -268.7
     ],
     [
      -11.6,
      0.0,
-     -266.3
+     -268.7
     ],
     [
      -11.6,
      0.0,
-     -276.5
+     -280.4
     ]
    ],
    "windows": [],
@@ -42507,7 +42507,7 @@
    "door": [
     -1.6,
     0.0,
-    -271.4
+    -274.55
    ],
    "shaped": true
   },
@@ -42518,29 +42518,29 @@
    "deck": 23,
    "floor_y": 0,
    "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
+   "width": 11.7,
+   "depth": 5.8,
    "height": 3.4,
    "footprint": [
     [
      1.6,
      0.0,
-     -266.3
+     -268.7
     ],
     [
      1.6,
      0.0,
-     -272.0
+     -280.4
     ],
     [
-     11.6,
+     7.4,
      0.0,
-     -272.0
+     -280.4
     ],
     [
-     11.6,
+     7.4,
      0.0,
-     -266.3
+     -268.7
     ]
    ],
    "windows": [],
@@ -42548,7 +42548,7 @@
    "door": [
     1.6,
     0.0,
-    -269.15
+    -274.55
    ],
    "shaped": true
   },
@@ -42559,29 +42559,275 @@
    "deck": 23,
    "floor_y": 0,
    "side": "service",
-   "width": 10.0,
-   "depth": 3.6,
+   "width": 11.7,
+   "depth": 5.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     13.4,
+     0.0,
+     -268.7
+    ],
+    [
+     7.7,
+     0.0,
+     -268.7
+    ],
+    [
+     7.7,
+     0.0,
+     -280.4
+    ],
+    [
+     13.4,
+     0.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    10.55,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN01",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 7.73,
+   "height": 3.4,
+   "footprint": [
+    [
+     45.09,
+     0.0,
+     -379.4
+    ],
+    [
+     50.38,
+     0.0,
+     -364.6
+    ],
+    [
+     42.65,
+     0.0,
+     -364.6
+    ],
+    [
+     42.65,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    47.74,
+    0.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN02",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     42.35,
+     0.0,
+     -364.6
+    ],
+    [
+     31.15,
+     0.0,
+     -364.6
+    ],
+    [
+     31.15,
+     0.0,
+     -379.4
+    ],
+    [
+     42.35,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    36.75,
+    0.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN03",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     30.85,
+     0.0,
+     -364.6
+    ],
+    [
+     19.65,
+     0.0,
+     -364.6
+    ],
+    [
+     19.65,
+     0.0,
+     -379.4
+    ],
+    [
+     30.85,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    25.25,
+    0.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN04",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.35,
+     0.0,
+     -364.6
+    ],
+    [
+     10.7,
+     0.0,
+     -364.6
+    ],
+    [
+     10.7,
+     0.0,
+     -379.4
+    ],
+    [
+     19.35,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    0.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN05",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     0.0,
+     -364.6
+    ],
+    [
+     1.6,
+     0.0,
+     -379.4
+    ],
+    [
+     10.4,
+     0.0,
+     -379.4
+    ],
+    [
+     10.4,
+     0.0,
+     -364.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    0.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN06",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.8,
    "height": 3.4,
    "footprint": [
     [
      -1.6,
      0.0,
-     -280.4
+     -379.4
     ],
     [
      -1.6,
      0.0,
-     -276.8
+     -364.6
     ],
     [
-     -11.6,
+     -10.4,
      0.0,
-     -276.8
+     -364.6
     ],
     [
-     -11.6,
+     -10.4,
      0.0,
-     -280.4
+     -379.4
     ]
    ],
    "windows": [],
@@ -42589,40 +42835,378 @@
    "door": [
     -1.6,
     0.0,
-    -278.6
+    -372.0
    ],
    "shaped": true
   },
   {
-   "id": "23EM04",
-   "type": "Pump room",
+   "id": "23EN07",
+   "type": "Repair shop",
    "area": "Equator gallery",
    "deck": 23,
    "floor_y": 0,
-   "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -10.7,
+     0.0,
+     -364.6
+    ],
+    [
+     -19.35,
+     0.0,
+     -364.6
+    ],
+    [
+     -19.35,
+     0.0,
+     -379.4
+    ],
+    [
+     -10.7,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    0.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN08",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.65,
+     0.0,
+     -364.6
+    ],
+    [
+     -30.85,
+     0.0,
+     -364.6
+    ],
+    [
+     -30.85,
+     0.0,
+     -379.4
+    ],
+    [
+     -19.65,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -25.25,
+    0.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN09",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.15,
+     0.0,
+     -364.6
+    ],
+    [
+     -42.35,
+     0.0,
+     -364.6
+    ],
+    [
+     -42.35,
+     0.0,
+     -379.4
+    ],
+    [
+     -31.15,
+     0.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -36.75,
+    0.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN10",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 7.73,
+   "height": 3.4,
+   "footprint": [
+    [
+     -50.38,
+     0.0,
+     -364.6
+    ],
+    [
+     -45.09,
+     0.0,
+     -379.4
+    ],
+    [
+     -42.65,
+     0.0,
+     -379.4
+    ],
+    [
+     -42.65,
+     0.0,
+     -364.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -47.74,
+    0.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN11",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 14.07,
+   "height": 3.4,
+   "footprint": [
+    [
+     51.52,
+     0.0,
+     -361.4
+    ],
+    [
+     56.72,
+     0.0,
+     -346.85
+    ],
+    [
+     42.65,
+     0.0,
+     -346.85
+    ],
+    [
+     42.65,
+     0.0,
+     -356.55
+    ],
+    [
+     46.6,
+     0.0,
+     -356.55
+    ],
+    [
+     46.6,
+     0.0,
+     -361.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    54.12,
+    0.0,
+    -354.12
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN12",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.15,
+     0.0,
+     -361.4
+    ],
+    [
+     42.35,
+     0.0,
+     -361.4
+    ],
+    [
+     42.35,
+     0.0,
+     -346.85
+    ],
+    [
+     31.15,
+     0.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    36.75,
+    0.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN13",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.65,
+     0.0,
+     -361.4
+    ],
+    [
+     30.85,
+     0.0,
+     -361.4
+    ],
+    [
+     30.85,
+     0.0,
+     -346.85
+    ],
+    [
+     19.65,
+     0.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    25.25,
+    0.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN14",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     10.7,
+     0.0,
+     -361.4
+    ],
+    [
+     19.35,
+     0.0,
+     -361.4
+    ],
+    [
+     19.35,
+     0.0,
+     -346.85
+    ],
+    [
+     10.7,
+     0.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    0.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN15",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.8,
    "height": 3.4,
    "footprint": [
     [
      1.6,
      0.0,
-     -272.3
+     -346.85
     ],
     [
      1.6,
      0.0,
-     -278.0
+     -361.4
     ],
     [
-     11.6,
+     10.4,
      0.0,
-     -278.0
+     -361.4
     ],
     [
-     11.6,
+     10.4,
      0.0,
-     -272.3
+     -346.85
     ]
    ],
    "windows": [],
@@ -42630,81 +43214,40 @@
    "door": [
     1.6,
     0.0,
-    -275.15
+    -354.12
    ],
    "shaped": true
   },
   {
-   "id": "23EM05",
-   "type": "Washroom",
+   "id": "23EN16",
+   "type": "Warehouse",
    "area": "Equator gallery",
    "deck": 23,
    "floor_y": 0,
-   "side": "service",
-   "width": 10.0,
-   "depth": 4.7,
-   "height": 3.4,
-   "footprint": [
-    [
-     1.6,
-     0.0,
-     -352.6
-    ],
-    [
-     1.6,
-     0.0,
-     -357.3
-    ],
-    [
-     11.6,
-     0.0,
-     -357.3
-    ],
-    [
-     11.6,
-     0.0,
-     -352.6
-    ]
-   ],
-   "windows": [],
-   "status": "shell",
-   "door": [
-    1.6,
-    0.0,
-    -354.95
-   ],
-   "shaped": true
-  },
-  {
-   "id": "23EM06",
-   "type": "Air handling room",
-   "area": "Equator gallery",
-   "deck": 23,
-   "floor_y": 0,
-   "side": "service",
-   "width": 10.2,
-   "depth": 10.0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.8,
    "height": 3.4,
    "footprint": [
     [
      -1.6,
      0.0,
-     -356.8
+     -361.4
     ],
     [
      -1.6,
      0.0,
-     -346.6
+     -346.85
     ],
     [
-     -11.6,
+     -10.4,
      0.0,
-     -346.6
+     -346.85
     ],
     [
-     -11.6,
+     -10.4,
      0.0,
-     -356.8
+     -361.4
     ]
    ],
    "windows": [],
@@ -42712,122 +43255,3281 @@
    "door": [
     -1.6,
     0.0,
-    -351.7
+    -354.12
    ],
    "shaped": true
   },
   {
-   "id": "23EM07",
-   "type": "Locker room",
+   "id": "23EN17",
+   "type": "Warehouse",
    "area": "Equator gallery",
    "deck": 23,
    "floor_y": 0,
-   "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.65,
    "height": 3.4,
    "footprint": [
     [
-     1.6,
+     -19.35,
      0.0,
-     -346.6
+     -361.4
     ],
     [
-     1.6,
+     -10.7,
      0.0,
-     -352.3
+     -361.4
     ],
     [
-     11.6,
+     -10.7,
      0.0,
-     -352.3
+     -346.85
     ],
     [
-     11.6,
+     -19.35,
      0.0,
-     -346.6
+     -346.85
     ]
    ],
    "windows": [],
    "status": "shell",
    "door": [
-    1.6,
+    -15.02,
     0.0,
-    -349.45
+    -361.4
    ],
    "shaped": true
   },
   {
-   "id": "23EM08",
-   "type": "Washroom",
+   "id": "23EN18",
+   "type": "Warehouse",
    "area": "Equator gallery",
    "deck": 23,
    "floor_y": 0,
-   "side": "service",
-   "width": 10.0,
-   "depth": 4.7,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
    "height": 3.4,
    "footprint": [
     [
-     1.6,
+     -30.85,
      0.0,
-     -357.6
+     -361.4
     ],
     [
-     1.6,
+     -19.65,
      0.0,
-     -362.3
+     -361.4
     ],
     [
-     11.6,
+     -19.65,
      0.0,
-     -362.3
+     -346.85
     ],
     [
-     11.6,
+     -30.85,
      0.0,
-     -357.6
+     -346.85
     ]
    ],
    "windows": [],
    "status": "shell",
    "door": [
-    1.6,
+    -25.25,
     0.0,
-    -359.95
+    -361.4
    ],
    "shaped": true
   },
   {
-   "id": "23EM09",
+   "id": "23EN19",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -42.35,
+     0.0,
+     -361.4
+    ],
+    [
+     -31.15,
+     0.0,
+     -361.4
+    ],
+    [
+     -31.15,
+     0.0,
+     -346.85
+    ],
+    [
+     -42.35,
+     0.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -36.75,
+    0.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN20",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 14.07,
+   "height": 3.4,
+   "footprint": [
+    [
+     -56.72,
+     0.0,
+     -346.85
+    ],
+    [
+     -51.52,
+     0.0,
+     -361.4
+    ],
+    [
+     -46.6,
+     0.0,
+     -361.4
+    ],
+    [
+     -46.6,
+     0.0,
+     -356.55
+    ],
+    [
+     -42.65,
+     0.0,
+     -356.55
+    ],
+    [
+     -42.65,
+     0.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -54.12,
+    0.0,
+    -354.12
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN21",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     56.93,
+     0.0,
+     -346.25
+    ],
+    [
+     60.0,
+     0.0,
+     -337.65
+    ],
+    [
+     41.8,
+     0.0,
+     -337.65
+    ],
+    [
+     41.8,
+     0.0,
+     -346.25
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    58.47,
+    0.0,
+    -341.95
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN22",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -60.0,
+     0.0,
+     -337.65
+    ],
+    [
+     -56.93,
+     0.0,
+     -346.25
+    ],
+    [
+     -41.8,
+     0.0,
+     -346.25
+    ],
+    [
+     -41.8,
+     0.0,
+     -337.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -58.47,
+    0.0,
+    -341.95
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN23",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 21.6,
+   "depth": 9.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     60.11,
+     0.0,
+     -337.35
+    ],
+    [
+     63.4,
+     0.0,
+     -328.15
+    ],
+    [
+     41.8,
+     0.0,
+     -328.15
+    ],
+    [
+     41.8,
+     0.0,
+     -337.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    61.75,
+    0.0,
+    -332.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN24",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 21.6,
+   "depth": 9.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -63.4,
+     0.0,
+     -328.15
+    ],
+    [
+     -60.11,
+     0.0,
+     -337.35
+    ],
+    [
+     -41.8,
+     0.0,
+     -337.35
+    ],
+    [
+     -41.8,
+     0.0,
+     -328.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -61.75,
+    0.0,
+    -332.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN25",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 9.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     63.5,
+     0.0,
+     -327.85
+    ],
+    [
+     66.5,
+     0.0,
+     -319.46
+    ],
+    [
+     66.5,
+     0.0,
+     -318.45
+    ],
+    [
+     41.8,
+     0.0,
+     -318.45
+    ],
+    [
+     41.8,
+     0.0,
+     -327.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    65.0,
+    0.0,
+    -323.66
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN26",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 9.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -319.46
+    ],
+    [
+     -63.5,
+     0.0,
+     -327.85
+    ],
+    [
+     -41.8,
+     0.0,
+     -327.85
+    ],
+    [
+     -41.8,
+     0.0,
+     -318.45
+    ],
+    [
+     -66.5,
+     0.0,
+     -318.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -65.0,
+    0.0,
+    -323.66
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN27",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -318.15
+    ],
+    [
+     66.5,
+     0.0,
+     -306.9
+    ],
+    [
+     63.5,
+     0.0,
+     -306.9
+    ],
+    [
+     63.5,
+     0.0,
+     -305.45
+    ],
+    [
+     41.8,
+     0.0,
+     -305.45
+    ],
+    [
+     41.8,
+     0.0,
+     -318.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -312.52
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN28",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -306.9
+    ],
+    [
+     -66.5,
+     0.0,
+     -318.15
+    ],
+    [
+     -41.8,
+     0.0,
+     -318.15
+    ],
+    [
+     -41.8,
+     0.0,
+     -305.45
+    ],
+    [
+     -63.5,
+     0.0,
+     -305.45
+    ],
+    [
+     -63.5,
+     0.0,
+     -306.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -312.52
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN29",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -298.85
+    ],
+    [
+     66.5,
+     0.0,
+     -292.9
+    ],
+    [
+     41.8,
+     0.0,
+     -292.9
+    ],
+    [
+     41.8,
+     0.0,
+     -305.15
+    ],
+    [
+     63.5,
+     0.0,
+     -305.15
+    ],
+    [
+     63.5,
+     0.0,
+     -298.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -295.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN30",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -292.9
+    ],
+    [
+     -66.5,
+     0.0,
+     -298.85
+    ],
+    [
+     -63.5,
+     0.0,
+     -298.85
+    ],
+    [
+     -63.5,
+     0.0,
+     -305.15
+    ],
+    [
+     -41.8,
+     0.0,
+     -305.15
+    ],
+    [
+     -41.8,
+     0.0,
+     -292.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -295.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN31",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 22.55,
+   "depth": 10.21,
+   "height": 3.4,
+   "footprint": [
+    [
+     72.02,
+     0.0,
+     -303.7
+    ],
+    [
+     79.91,
+     0.0,
+     -281.15
+    ],
+    [
+     69.7,
+     0.0,
+     -281.15
+    ],
+    [
+     69.7,
+     0.0,
+     -303.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    75.97,
+    0.0,
+    -292.42
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN32",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -292.6
+    ],
+    [
+     66.5,
+     0.0,
+     -281.15
+    ],
+    [
+     41.8,
+     0.0,
+     -281.15
+    ],
+    [
+     41.8,
+     0.0,
+     -292.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -286.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN33",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -281.15
+    ],
+    [
+     -66.5,
+     0.0,
+     -292.6
+    ],
+    [
+     -41.8,
+     0.0,
+     -292.6
+    ],
+    [
+     -41.8,
+     0.0,
+     -281.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -286.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN34",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 22.55,
+   "depth": 10.21,
+   "height": 3.4,
+   "footprint": [
+    [
+     -79.91,
+     0.0,
+     -281.15
+    ],
+    [
+     -72.02,
+     0.0,
+     -303.7
+    ],
+    [
+     -69.7,
+     0.0,
+     -303.7
+    ],
+    [
+     -69.7,
+     0.0,
+     -281.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -75.97,
+    0.0,
+    -292.42
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN35",
    "type": "Electrical room",
    "area": "Equator gallery",
    "deck": 23,
    "floor_y": 0,
-   "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -280.85
+    ],
+    [
+     66.5,
+     0.0,
+     -271.8
+    ],
+    [
+     55.05,
+     0.0,
+     -271.8
+    ],
+    [
+     55.05,
+     0.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -276.33
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN36",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -271.8
+    ],
+    [
+     -66.5,
+     0.0,
+     -280.85
+    ],
+    [
+     -55.05,
+     0.0,
+     -280.85
+    ],
+    [
+     -55.05,
+     0.0,
+     -271.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -276.33
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN37",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.78,
+   "depth": 3.99,
+   "height": 3.4,
+   "footprint": [
+    [
+     80.05,
+     0.0,
+     -280.76
+    ],
+    [
+     84.27,
+     0.0,
+     -268.7
+    ],
+    [
+     80.05,
+     0.0,
+     -268.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    82.16,
+    0.0,
+    -274.73
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN38",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.15,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -268.7
+    ],
+    [
+     69.7,
+     0.0,
+     -280.85
+    ],
+    [
+     79.75,
+     0.0,
+     -280.85
+    ],
+    [
+     79.75,
+     0.0,
+     -268.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    0.0,
+    -274.78
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN39",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 2.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -268.7
+    ],
+    [
+     55.05,
+     0.0,
+     -268.7
+    ],
+    [
+     55.05,
+     0.0,
+     -271.5
+    ],
+    [
+     66.5,
+     0.0,
+     -271.5
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN40",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.15,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     0.0,
+     -268.7
+    ],
+    [
+     43.35,
+     0.0,
+     -268.7
+    ],
+    [
+     43.35,
+     0.0,
+     -280.85
+    ],
+    [
+     54.75,
+     0.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN41",
+   "type": "Quarantine room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.55,
+   "depth": 11.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     43.05,
+     0.0,
+     -268.7
+    ],
+    [
+     30.5,
+     0.0,
+     -268.7
+    ],
+    [
+     30.5,
+     0.0,
+     -280.4
+    ],
+    [
+     43.05,
+     0.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    36.78,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN42",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.7,
+   "depth": 1.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     15.5,
+     0.0,
+     -268.7
+    ],
+    [
+     13.7,
+     0.0,
+     -268.7
+    ],
+    [
+     13.7,
+     0.0,
+     -280.4
+    ],
+    [
+     15.5,
+     0.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    14.6,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN43",
+   "type": "Freight lobby",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.7,
+   "depth": 7.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -11.9,
+     0.0,
+     -268.7
+    ],
+    [
+     -19.35,
+     0.0,
+     -268.7
+    ],
+    [
+     -19.35,
+     0.0,
+     -280.4
+    ],
+    [
+     -11.9,
+     0.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.62,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN44",
+   "type": "Freight lobby",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.7,
+   "depth": 10.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.65,
+     0.0,
+     -268.7
+    ],
+    [
+     -29.85,
+     0.0,
+     -268.7
+    ],
+    [
+     -29.85,
+     0.0,
+     -280.4
+    ],
+    [
+     -19.65,
+     0.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -24.75,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN45",
+   "type": "Quarantine room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.9,
+   "depth": 11.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     -30.15,
+     0.0,
+     -268.7
+    ],
+    [
+     -43.05,
+     0.0,
+     -268.7
+    ],
+    [
+     -43.05,
+     0.0,
+     -280.4
+    ],
+    [
+     -30.15,
+     0.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -36.6,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN46",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.15,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -43.35,
+     0.0,
+     -268.7
+    ],
+    [
+     -54.75,
+     0.0,
+     -268.7
+    ],
+    [
+     -54.75,
+     0.0,
+     -280.85
+    ],
+    [
+     -43.35,
+     0.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN47",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 2.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     -55.05,
+     0.0,
+     -268.7
+    ],
+    [
+     -66.5,
+     0.0,
+     -268.7
+    ],
+    [
+     -66.5,
+     0.0,
+     -271.5
+    ],
+    [
+     -55.05,
+     0.0,
+     -271.5
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    0.0,
+    -268.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN48",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.15,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     0.0,
+     -280.85
+    ],
+    [
+     -69.7,
+     0.0,
+     -268.7
+    ],
+    [
+     -79.75,
+     0.0,
+     -268.7
+    ],
+    [
+     -79.75,
+     0.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    0.0,
+    -274.78
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN49",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 12.78,
+   "depth": 3.99,
+   "height": 3.4,
+   "footprint": [
+    [
+     -84.27,
+     0.0,
+     -268.7
+    ],
+    [
+     -80.05,
+     0.0,
+     -280.76
+    ],
+    [
+     -80.05,
+     0.0,
+     -268.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -82.16,
+    0.0,
+    -274.73
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN50",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 6.41,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     80.05,
+     0.0,
+     -265.5
+    ],
+    [
+     85.39,
+     0.0,
+     -265.5
+    ],
+    [
+     86.46,
+     0.0,
+     -262.45
+    ],
+    [
+     80.05,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    82.72,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN51",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 10.05,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -265.5
+    ],
+    [
+     79.75,
+     0.0,
+     -265.5
+    ],
+    [
+     79.75,
+     0.0,
+     -262.45
+    ],
+    [
+     69.7,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    74.72,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN52",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     55.05,
+     0.0,
+     -265.5
+    ],
+    [
+     66.5,
+     0.0,
+     -265.5
+    ],
+    [
+     66.5,
+     0.0,
+     -262.45
+    ],
+    [
+     55.05,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN53",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 7.15,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     47.6,
+     0.0,
+     -265.5
+    ],
+    [
+     54.75,
+     0.0,
+     -265.5
+    ],
+    [
+     54.75,
+     0.0,
+     -262.45
+    ],
+    [
+     47.6,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    51.17,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN54",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 7.15,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -54.75,
+     0.0,
+     -265.5
+    ],
+    [
+     -47.6,
+     0.0,
+     -265.5
+    ],
+    [
+     -47.6,
+     0.0,
+     -262.45
+    ],
+    [
+     -54.75,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -51.17,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN55",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -265.5
+    ],
+    [
+     -55.05,
+     0.0,
+     -265.5
+    ],
+    [
+     -55.05,
+     0.0,
+     -262.45
+    ],
+    [
+     -66.5,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN56",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 10.05,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -79.75,
+     0.0,
+     -265.5
+    ],
+    [
+     -69.7,
+     0.0,
+     -265.5
+    ],
+    [
+     -69.7,
+     0.0,
+     -262.45
+    ],
+    [
+     -79.75,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -74.72,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN57",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 6.41,
+   "depth": 3.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -85.39,
+     0.0,
+     -265.5
+    ],
+    [
+     -80.05,
+     0.0,
+     -265.5
+    ],
+    [
+     -80.05,
+     0.0,
+     -262.45
+    ],
+    [
+     -86.46,
+     0.0,
+     -262.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -82.72,
+    0.0,
+    -265.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN58",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 20.2,
+   "depth": 11.94,
+   "height": 3.4,
+   "footprint": [
+    [
+     87.6,
+     0.0,
+     -259.19
+    ],
+    [
+     91.99,
+     0.0,
+     -241.65
+    ],
+    [
+     80.05,
+     0.0,
+     -241.65
+    ],
+    [
+     80.05,
+     0.0,
+     -261.85
+    ],
+    [
+     86.67,
+     0.0,
+     -261.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    89.79,
+    0.0,
+    -250.42
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN59",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 20.2,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -241.65
+    ],
+    [
+     69.7,
+     0.0,
+     -261.85
+    ],
+    [
+     79.75,
+     0.0,
+     -261.85
+    ],
+    [
+     79.75,
+     0.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    0.0,
+    -251.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN60",
+   "type": "Muster hall",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 20.2,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -261.85
+    ],
+    [
+     66.5,
+     0.0,
+     -241.65
+    ],
+    [
+     55.05,
+     0.0,
+     -241.65
+    ],
+    [
+     55.05,
+     0.0,
+     -261.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -251.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN61",
+   "type": "Sports hall",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 20.2,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -241.65
+    ],
+    [
+     -66.5,
+     0.0,
+     -261.85
+    ],
+    [
+     -55.05,
+     0.0,
+     -261.85
+    ],
+    [
+     -55.05,
+     0.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -251.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN62",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 20.2,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     0.0,
+     -261.85
+    ],
+    [
+     -69.7,
+     0.0,
+     -241.65
+    ],
+    [
+     -79.75,
+     0.0,
+     -241.65
+    ],
+    [
+     -79.75,
+     0.0,
+     -261.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    0.0,
+    -251.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN63",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 20.2,
+   "depth": 11.94,
+   "height": 3.4,
+   "footprint": [
+    [
+     -91.99,
+     0.0,
+     -241.65
+    ],
+    [
+     -87.6,
+     0.0,
+     -259.19
+    ],
+    [
+     -86.67,
+     0.0,
+     -261.85
+    ],
+    [
+     -80.05,
+     0.0,
+     -261.85
+    ],
+    [
+     -80.05,
+     0.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -89.79,
+    0.0,
+    -250.42
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN64",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 16.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     92.06,
+     0.0,
+     -241.35
+    ],
+    [
+     96.7,
+     0.0,
+     -222.8
+    ],
+    [
+     80.05,
+     0.0,
+     -222.8
+    ],
+    [
+     80.05,
+     0.0,
+     -241.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    94.38,
+    0.0,
+    -232.08
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN65",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -222.8
+    ],
+    [
+     69.7,
+     0.0,
+     -241.35
+    ],
+    [
+     79.75,
+     0.0,
+     -241.35
+    ],
+    [
+     79.75,
+     0.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    0.0,
+    -232.08
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN66",
+   "type": "Sports hall",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -241.35
+    ],
+    [
+     66.5,
+     0.0,
+     -222.8
+    ],
+    [
+     55.05,
+     0.0,
+     -222.8
+    ],
+    [
+     55.05,
+     0.0,
+     -241.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -232.08
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN67",
+   "type": "Sports hall",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 7.15,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     0.0,
+     -222.8
+    ],
+    [
+     47.6,
+     0.0,
+     -222.8
+    ],
+    [
+     47.6,
+     0.0,
+     -241.35
+    ],
+    [
+     54.75,
+     0.0,
+     -241.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    51.64,
+    0.0,
+    -222.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN68",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 7.15,
+   "height": 3.4,
+   "footprint": [
+    [
+     -47.6,
+     0.0,
+     -222.8
+    ],
+    [
+     -54.75,
+     0.0,
+     -222.8
+    ],
+    [
+     -54.75,
+     0.0,
+     -241.35
+    ],
+    [
+     -47.6,
+     0.0,
+     -241.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -51.64,
+    0.0,
+    -222.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN69",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -222.8
+    ],
+    [
+     -66.5,
+     0.0,
+     -241.35
+    ],
+    [
+     -55.05,
+     0.0,
+     -241.35
+    ],
+    [
+     -55.05,
+     0.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -232.08
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN70",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     0.0,
+     -241.35
+    ],
+    [
+     -69.7,
+     0.0,
+     -222.8
+    ],
+    [
+     -79.75,
+     0.0,
+     -222.8
+    ],
+    [
+     -79.75,
+     0.0,
+     -241.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    0.0,
+    -232.08
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN71",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.55,
+   "depth": 16.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -96.7,
+     0.0,
+     -222.8
+    ],
+    [
+     -92.06,
+     0.0,
+     -241.35
+    ],
+    [
+     -80.05,
+     0.0,
+     -241.35
+    ],
+    [
+     -80.05,
+     0.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -94.38,
+    0.0,
+    -232.08
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN72",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 4.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     55.05,
+     0.0,
+     -219.6
+    ],
+    [
+     66.5,
+     0.0,
+     -219.6
+    ],
+    [
+     66.5,
+     0.0,
+     -214.95
+    ],
+    [
+     55.05,
+     0.0,
+     -214.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    0.0,
+    -219.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN73",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 4.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -219.6
+    ],
+    [
+     -55.05,
+     0.0,
+     -219.6
+    ],
+    [
+     -55.05,
+     0.0,
+     -214.95
+    ],
+    [
+     -66.5,
+     0.0,
+     -214.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    0.0,
+    -219.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN74",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.02,
+   "depth": 16.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     97.92,
+     0.0,
+     -203.0
+    ],
+    [
+     80.05,
+     0.0,
+     -203.0
+    ],
+    [
+     80.05,
+     0.0,
+     -219.6
+    ],
+    [
+     97.5,
+     0.0,
+     -219.6
+    ],
+    [
+     99.07,
+     0.0,
+     -213.33
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    88.98,
+    0.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN75",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -203.0
+    ],
+    [
+     69.7,
+     0.0,
+     -214.75
+    ],
+    [
+     72.7,
+     0.0,
+     -214.75
+    ],
+    [
+     72.7,
+     0.0,
+     -219.6
+    ],
+    [
+     79.75,
+     0.0,
+     -219.6
+    ],
+    [
+     79.75,
+     0.0,
+     -203.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    0.0,
+    -208.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN76",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 5.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -203.0
+    ],
+    [
+     55.05,
+     0.0,
+     -203.0
+    ],
+    [
+     55.05,
+     0.0,
+     -208.25
+    ],
+    [
+     66.5,
+     0.0,
+     -208.25
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    0.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN77",
+   "type": "Telecom room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -214.65
+    ],
+    [
+     66.5,
+     0.0,
+     -208.55
+    ],
+    [
+     55.05,
+     0.0,
+     -208.55
+    ],
+    [
+     55.05,
+     0.0,
+     -214.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -211.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN78",
+   "type": "Market hall",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 7.15,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     0.0,
+     -203.0
+    ],
+    [
+     47.6,
+     0.0,
+     -203.0
+    ],
+    [
+     47.6,
+     0.0,
+     -219.6
+    ],
+    [
+     54.75,
+     0.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    51.17,
+    0.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN79",
+   "type": "Muster hall",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 7.15,
+   "height": 3.4,
+   "footprint": [
+    [
+     -47.6,
+     0.0,
+     -203.0
+    ],
+    [
+     -54.75,
+     0.0,
+     -203.0
+    ],
+    [
+     -54.75,
+     0.0,
+     -219.6
+    ],
+    [
+     -47.6,
+     0.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -51.17,
+    0.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN80",
+   "type": "Telecom room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -208.55
+    ],
+    [
+     -66.5,
+     0.0,
+     -214.65
+    ],
+    [
+     -55.05,
+     0.0,
+     -214.65
+    ],
+    [
+     -55.05,
+     0.0,
+     -208.55
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -211.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN81",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 5.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     -55.05,
+     0.0,
+     -203.0
+    ],
+    [
+     -66.5,
+     0.0,
+     -203.0
+    ],
+    [
+     -66.5,
+     0.0,
+     -208.25
+    ],
+    [
+     -55.05,
+     0.0,
+     -208.25
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    0.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN82",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     0.0,
+     -214.75
+    ],
+    [
+     -69.7,
+     0.0,
+     -203.0
+    ],
+    [
+     -79.75,
+     0.0,
+     -203.0
+    ],
+    [
+     -79.75,
+     0.0,
+     -219.6
+    ],
+    [
+     -72.7,
+     0.0,
+     -219.6
+    ],
+    [
+     -72.7,
+     0.0,
+     -214.75
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    0.0,
+    -208.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN83",
+   "type": "Club room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.02,
+   "depth": 16.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -80.05,
+     0.0,
+     -203.0
+    ],
+    [
+     -97.92,
+     0.0,
+     -203.0
+    ],
+    [
+     -99.07,
+     0.0,
+     -213.33
+    ],
+    [
+     -97.5,
+     0.0,
+     -219.6
+    ],
+    [
+     -80.05,
+     0.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -88.98,
+    0.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN84",
+   "type": "Music room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 17.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     80.05,
+     0.0,
+     -199.8
+    ],
+    [
+     97.56,
+     0.0,
+     -199.8
+    ],
+    [
+     95.68,
+     0.0,
+     -182.87
+    ],
+    [
+     93.43,
+     0.0,
+     -180.9
+    ],
+    [
+     80.05,
+     0.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    88.81,
+    0.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN85",
+   "type": "Music room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -180.9
+    ],
+    [
+     69.7,
+     0.0,
+     -199.8
+    ],
+    [
+     79.75,
+     0.0,
+     -199.8
+    ],
+    [
+     79.75,
+     0.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    0.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN86",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -199.8
+    ],
+    [
+     66.5,
+     0.0,
+     -180.9
+    ],
+    [
+     55.05,
+     0.0,
+     -180.9
+    ],
+    [
+     55.05,
+     0.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN87",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     43.35,
+     0.0,
+     -199.8
+    ],
+    [
+     54.75,
+     0.0,
+     -199.8
+    ],
+    [
+     54.75,
+     0.0,
+     -180.9
+    ],
+    [
+     43.35,
+     0.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    0.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN88",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.6,
+     0.0,
+     -180.9
+    ],
+    [
+     31.6,
+     0.0,
+     -199.8
+    ],
+    [
+     43.05,
+     0.0,
+     -199.8
+    ],
+    [
+     43.05,
+     0.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    0.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN89",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     28.4,
+     0.0,
+     -199.8
+    ],
+    [
+     28.4,
+     0.0,
+     -181.6
+    ],
+    [
+     19.65,
+     0.0,
+     -181.6
+    ],
+    [
+     19.65,
+     0.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    0.0,
+    -190.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN90",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     10.7,
+     0.0,
+     -199.8
+    ],
+    [
+     19.35,
+     0.0,
+     -199.8
+    ],
+    [
+     19.35,
+     0.0,
+     -181.6
+    ],
+    [
+     10.7,
+     0.0,
+     -181.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    0.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN91",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 2.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     7.8,
+     0.0,
+     -181.6
+    ],
+    [
+     7.8,
+     0.0,
+     -199.8
+    ],
+    [
+     10.4,
+     0.0,
+     -199.8
+    ],
+    [
+     10.4,
+     0.0,
+     -181.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    7.8,
+    0.0,
+    -190.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN92",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 10.35,
+   "depth": 4.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     4.6,
+     0.0,
+     -194.95
+    ],
+    [
+     4.6,
+     0.0,
+     -184.6
+    ],
+    [
+     0.15,
+     0.0,
+     -184.6
+    ],
+    [
+     0.15,
+     0.0,
+     -194.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    4.6,
+    0.0,
+    -189.77
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN93",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 10.25,
    "height": 3.4,
    "footprint": [
     [
      -1.6,
      0.0,
-     -362.8
+     -184.6
     ],
     [
      -1.6,
      0.0,
-     -357.1
+     -181.6
     ],
     [
-     -11.6,
+     -10.4,
      0.0,
-     -357.1
+     -181.6
     ],
     [
-     -11.6,
+     -10.4,
      0.0,
-     -362.8
+     -199.8
+    ],
+    [
+     -7.5,
+     0.0,
+     -199.8
+    ],
+    [
+     -7.5,
+     0.0,
+     -194.95
+    ],
+    [
+     -4.2,
+     0.0,
+     -194.95
+    ],
+    [
+     -4.2,
+     0.0,
+     -197.3
+    ],
+    [
+     -0.15,
+     0.0,
+     -197.3
+    ],
+    [
+     -0.15,
+     0.0,
+     -184.6
     ]
    ],
    "windows": [],
@@ -42835,48 +46537,893 @@
    "door": [
     -1.6,
     0.0,
-    -359.95
+    -183.1
    ],
    "shaped": true
   },
   {
-   "id": "23EM10",
-   "type": "Small store",
+   "id": "23EN94",
+   "type": "Training room",
    "area": "Equator gallery",
    "deck": 23,
    "floor_y": 0,
-   "side": "service",
-   "width": 10.0,
-   "depth": 4.7,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.65,
    "height": 3.4,
    "footprint": [
     [
-     1.6,
+     -19.35,
      0.0,
-     -362.6
+     -199.8
     ],
     [
-     1.6,
+     -10.7,
      0.0,
-     -367.3
+     -199.8
     ],
     [
-     11.6,
+     -10.7,
      0.0,
-     -367.3
+     -181.6
     ],
     [
-     11.6,
+     -19.35,
      0.0,
-     -362.6
+     -181.6
     ]
    ],
    "windows": [],
    "status": "shell",
    "door": [
-    1.6,
+    -15.02,
     0.0,
-    -364.95
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN95",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     0.0,
+     -181.6
+    ],
+    [
+     -28.4,
+     0.0,
+     -199.8
+    ],
+    [
+     -19.65,
+     0.0,
+     -199.8
+    ],
+    [
+     -19.65,
+     0.0,
+     -181.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    0.0,
+    -190.7
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN96",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     0.0,
+     -199.8
+    ],
+    [
+     -31.6,
+     0.0,
+     -180.9
+    ],
+    [
+     -43.05,
+     0.0,
+     -180.9
+    ],
+    [
+     -43.05,
+     0.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    0.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN97",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -54.75,
+     0.0,
+     -199.8
+    ],
+    [
+     -43.35,
+     0.0,
+     -199.8
+    ],
+    [
+     -43.35,
+     0.0,
+     -180.9
+    ],
+    [
+     -54.75,
+     0.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    0.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN98",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -180.9
+    ],
+    [
+     -66.5,
+     0.0,
+     -199.8
+    ],
+    [
+     -55.05,
+     0.0,
+     -199.8
+    ],
+    [
+     -55.05,
+     0.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN99",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     0.0,
+     -199.8
+    ],
+    [
+     -69.7,
+     0.0,
+     -180.9
+    ],
+    [
+     -79.75,
+     0.0,
+     -180.9
+    ],
+    [
+     -79.75,
+     0.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    0.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN100",
+   "type": "Training room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 17.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     -97.56,
+     0.0,
+     -199.8
+    ],
+    [
+     -80.05,
+     0.0,
+     -199.8
+    ],
+    [
+     -80.05,
+     0.0,
+     -180.9
+    ],
+    [
+     -93.43,
+     0.0,
+     -180.9
+    ],
+    [
+     -95.68,
+     0.0,
+     -182.87
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -88.81,
+    0.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN101",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 9.72,
+   "depth": 8.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     89.77,
+     0.0,
+     -177.7
+    ],
+    [
+     80.05,
+     0.0,
+     -169.19
+    ],
+    [
+     80.05,
+     0.0,
+     -177.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    84.91,
+    0.0,
+    -173.45
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN102",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.57,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -180.6
+    ],
+    [
+     66.5,
+     0.0,
+     -171.02
+    ],
+    [
+     55.05,
+     0.0,
+     -171.02
+    ],
+    [
+     55.05,
+     0.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    0.0,
+    -175.81
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN103",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.57,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     0.0,
+     -171.02
+    ],
+    [
+     -66.5,
+     0.0,
+     -180.6
+    ],
+    [
+     -55.05,
+     0.0,
+     -180.6
+    ],
+    [
+     -55.05,
+     0.0,
+     -171.02
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    0.0,
+    -175.81
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN104",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 9.72,
+   "depth": 8.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     -80.05,
+     0.0,
+     -169.19
+    ],
+    [
+     -89.77,
+     0.0,
+     -177.7
+    ],
+    [
+     -80.05,
+     0.0,
+     -177.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -84.91,
+    0.0,
+    -173.45
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN105",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 16.1,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     0.0,
+     -161.6
+    ],
+    [
+     69.7,
+     0.0,
+     -172.85
+    ],
+    [
+     72.7,
+     0.0,
+     -172.85
+    ],
+    [
+     72.7,
+     0.0,
+     -177.7
+    ],
+    [
+     79.75,
+     0.0,
+     -177.7
+    ],
+    [
+     79.75,
+     0.0,
+     -168.93
+    ],
+    [
+     71.37,
+     0.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    0.0,
+    -167.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN106",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.12,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     0.0,
+     -161.6
+    ],
+    [
+     55.05,
+     0.0,
+     -161.6
+    ],
+    [
+     55.05,
+     0.0,
+     -170.73
+    ],
+    [
+     66.5,
+     0.0,
+     -170.73
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    0.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN107",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     0.0,
+     -161.6
+    ],
+    [
+     43.35,
+     0.0,
+     -161.6
+    ],
+    [
+     43.35,
+     0.0,
+     -180.6
+    ],
+    [
+     54.75,
+     0.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    0.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN108",
+   "type": "Repair shop",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.6,
+     0.0,
+     -161.6
+    ],
+    [
+     31.6,
+     0.0,
+     -180.6
+    ],
+    [
+     43.05,
+     0.0,
+     -180.6
+    ],
+    [
+     43.05,
+     0.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    0.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN109",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     28.4,
+     0.0,
+     -180.6
+    ],
+    [
+     28.4,
+     0.0,
+     -161.6
+    ],
+    [
+     20.3,
+     0.0,
+     -161.6
+    ],
+    [
+     20.3,
+     0.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    0.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN114",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     0.0,
+     -161.6
+    ],
+    [
+     -28.4,
+     0.0,
+     -180.6
+    ],
+    [
+     -20.3,
+     0.0,
+     -180.6
+    ],
+    [
+     -20.3,
+     0.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    0.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN115",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     0.0,
+     -180.6
+    ],
+    [
+     -31.6,
+     0.0,
+     -161.6
+    ],
+    [
+     -43.05,
+     0.0,
+     -161.6
+    ],
+    [
+     -43.05,
+     0.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    0.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN116",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -43.35,
+     0.0,
+     -161.6
+    ],
+    [
+     -54.75,
+     0.0,
+     -161.6
+    ],
+    [
+     -54.75,
+     0.0,
+     -180.6
+    ],
+    [
+     -43.35,
+     0.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    0.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN117",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.12,
+   "height": 3.4,
+   "footprint": [
+    [
+     -55.05,
+     0.0,
+     -161.6
+    ],
+    [
+     -66.5,
+     0.0,
+     -161.6
+    ],
+    [
+     -66.5,
+     0.0,
+     -170.73
+    ],
+    [
+     -55.05,
+     0.0,
+     -170.73
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    0.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "23EN118",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 23,
+   "floor_y": 0,
+   "side": "middle",
+   "width": 16.1,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     0.0,
+     -172.85
+    ],
+    [
+     -69.7,
+     0.0,
+     -161.6
+    ],
+    [
+     -71.37,
+     0.0,
+     -161.6
+    ],
+    [
+     -79.75,
+     0.0,
+     -168.93
+    ],
+    [
+     -79.75,
+     0.0,
+     -177.7
+    ],
+    [
+     -72.7,
+     0.0,
+     -177.7
+    ],
+    [
+     -72.7,
+     0.0,
+     -172.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    0.0,
+    -167.23
    ],
    "shaped": true
   },
@@ -43719,6 +48266,88 @@
     [
      -4.5,
      -4.0,
+     -239.6
+    ],
+    [
+     -3.2,
+     -4.0,
+     -239.6
+    ],
+    [
+     -3.2,
+     -4.0,
+     -235.05
+    ],
+    [
+     -4.5,
+     -4.0,
+     -235.05
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -3.85,
+    -4.0,
+    -239.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EV05",
+   "type": "Data riser",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "riser",
+   "width": 4.55,
+   "depth": 1.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     -2.9,
+     -4.0,
+     -239.6
+    ],
+    [
+     -1.6,
+     -4.0,
+     -239.6
+    ],
+    [
+     -1.6,
+     -4.0,
+     -235.05
+    ],
+    [
+     -2.9,
+     -4.0,
+     -235.05
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -237.33
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EV06",
+   "type": "Power riser",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "riser",
+   "width": 4.55,
+   "depth": 1.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     -4.5,
+     -4.0,
      -259.9
     ],
     [
@@ -43747,7 +48376,7 @@
    "shaped": true
   },
   {
-   "id": "24EV05",
+   "id": "24EV07",
    "type": "Data riser",
    "area": "Equator gallery",
    "deck": 24,
@@ -43830,170 +48459,6 @@
   },
   {
    "id": "24EM02",
-   "type": "Electrical room",
-   "area": "Equator gallery",
-   "deck": 24,
-   "floor_y": -4,
-   "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
-   "height": 3.4,
-   "footprint": [
-    [
-     -1.6,
-     -4.0,
-     -239.0
-    ],
-    [
-     -1.6,
-     -4.0,
-     -233.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -233.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -239.0
-    ]
-   ],
-   "windows": [],
-   "status": "shell",
-   "door": [
-    -1.6,
-    -4.0,
-    -236.15
-   ],
-   "shaped": true
-  },
-  {
-   "id": "24EM03",
-   "type": "Telecom room",
-   "area": "Equator gallery",
-   "deck": 24,
-   "floor_y": -4,
-   "side": "service",
-   "width": 10.0,
-   "depth": 4.7,
-   "height": 3.4,
-   "footprint": [
-    [
-     -1.6,
-     -4.0,
-     -244.0
-    ],
-    [
-     -1.6,
-     -4.0,
-     -239.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -239.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -244.0
-    ]
-   ],
-   "windows": [],
-   "status": "shell",
-   "door": [
-    -1.6,
-    -4.0,
-    -241.65
-   ],
-   "shaped": true
-  },
-  {
-   "id": "24EM04",
-   "type": "Pump room",
-   "area": "Equator gallery",
-   "deck": 24,
-   "floor_y": -4,
-   "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
-   "height": 3.4,
-   "footprint": [
-    [
-     -1.6,
-     -4.0,
-     -250.0
-    ],
-    [
-     -1.6,
-     -4.0,
-     -244.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -244.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -250.0
-    ]
-   ],
-   "windows": [],
-   "status": "shell",
-   "door": [
-    -1.6,
-    -4.0,
-    -247.15
-   ],
-   "shaped": true
-  },
-  {
-   "id": "24EM05",
-   "type": "Washroom",
-   "area": "Equator gallery",
-   "deck": 24,
-   "floor_y": -4,
-   "side": "service",
-   "width": 10.0,
-   "depth": 4.7,
-   "height": 3.4,
-   "footprint": [
-    [
-     -1.6,
-     -4.0,
-     -255.0
-    ],
-    [
-     -1.6,
-     -4.0,
-     -250.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -250.3
-    ],
-    [
-     -11.6,
-     -4.0,
-     -255.0
-    ]
-   ],
-   "windows": [],
-   "status": "shell",
-   "door": [
-    -1.6,
-    -4.0,
-    -252.65
-   ],
-   "shaped": true
-  },
-  {
-   "id": "24EM06",
    "type": "Air handling room",
    "area": "Equator gallery",
    "deck": 24,
@@ -44034,76 +48499,76 @@
    "shaped": true
   },
   {
-   "id": "24EM07",
-   "type": "Locker room",
-   "area": "Equator gallery",
-   "deck": 24,
-   "floor_y": -4,
-   "side": "service",
-   "width": 10.0,
-   "depth": 5.7,
-   "height": 3.4,
-   "footprint": [
-    [
-     1.6,
-     -4.0,
-     -233.3
-    ],
-    [
-     1.6,
-     -4.0,
-     -239.0
-    ],
-    [
-     11.6,
-     -4.0,
-     -239.0
-    ],
-    [
-     11.6,
-     -4.0,
-     -233.3
-    ]
-   ],
-   "windows": [],
-   "status": "shell",
-   "door": [
-    1.6,
-    -4.0,
-    -236.15
-   ],
-   "shaped": true
-  },
-  {
-   "id": "24EM08",
+   "id": "24EM03",
    "type": "Washroom",
    "area": "Equator gallery",
    "deck": 24,
    "floor_y": -4,
    "side": "service",
    "width": 10.0,
-   "depth": 4.7,
+   "depth": 6.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -249.0
+    ],
+    [
+     -1.6,
+     -4.0,
+     -242.9
+    ],
+    [
+     -11.6,
+     -4.0,
+     -242.9
+    ],
+    [
+     -11.6,
+     -4.0,
+     -249.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -245.95
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EM04",
+   "type": "Pump room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "service",
+   "width": 10.0,
+   "depth": 6.1,
    "height": 3.4,
    "footprint": [
     [
      1.6,
      -4.0,
-     -239.3
+     -242.9
     ],
     [
      1.6,
      -4.0,
-     -244.0
+     -249.0
     ],
     [
      11.6,
      -4.0,
-     -244.0
+     -249.0
     ],
     [
      11.6,
      -4.0,
-     -239.3
+     -242.9
     ]
    ],
    "windows": [],
@@ -44111,12 +48576,12 @@
    "door": [
     1.6,
     -4.0,
-    -241.65
+    -245.95
    ],
    "shaped": true
   },
   {
-   "id": "24EM09",
+   "id": "24EM05",
    "type": "Electrical room",
    "area": "Equator gallery",
    "deck": 24,
@@ -44127,50 +48592,50 @@
    "height": 3.4,
    "footprint": [
     [
-     1.6,
+     -1.6,
      -4.0,
-     -244.3
+     -255.0
     ],
     [
-     1.6,
+     -1.6,
      -4.0,
-     -250.0
+     -249.3
     ],
     [
-     11.6,
+     -11.6,
      -4.0,
-     -250.0
+     -249.3
     ],
     [
-     11.6,
+     -11.6,
      -4.0,
-     -244.3
+     -255.0
     ]
    ],
    "windows": [],
    "status": "shell",
    "door": [
-    1.6,
+    -1.6,
     -4.0,
-    -247.15
+    -252.15
    ],
    "shaped": true
   },
   {
-   "id": "24EM10",
-   "type": "Small store",
+   "id": "24EM06",
+   "type": "Telecom room",
    "area": "Equator gallery",
    "deck": 24,
    "floor_y": -4,
    "side": "service",
    "width": 10.0,
-   "depth": 4.7,
+   "depth": 5.7,
    "height": 3.4,
    "footprint": [
     [
      1.6,
      -4.0,
-     -250.3
+     -249.3
     ],
     [
      1.6,
@@ -44185,7 +48650,7 @@
     [
      11.6,
      -4.0,
-     -250.3
+     -249.3
     ]
    ],
    "windows": [],
@@ -44193,7 +48658,6038 @@
    "door": [
     1.6,
     -4.0,
-    -252.65
+    -252.15
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN01",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 7.73,
+   "height": 3.4,
+   "footprint": [
+    [
+     45.09,
+     -4.0,
+     -379.4
+    ],
+    [
+     50.38,
+     -4.0,
+     -364.6
+    ],
+    [
+     42.65,
+     -4.0,
+     -364.6
+    ],
+    [
+     42.65,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    47.74,
+    -4.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN02",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     42.35,
+     -4.0,
+     -364.6
+    ],
+    [
+     31.15,
+     -4.0,
+     -364.6
+    ],
+    [
+     31.15,
+     -4.0,
+     -379.4
+    ],
+    [
+     42.35,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    36.75,
+    -4.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN03",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     30.85,
+     -4.0,
+     -364.6
+    ],
+    [
+     19.65,
+     -4.0,
+     -364.6
+    ],
+    [
+     19.65,
+     -4.0,
+     -379.4
+    ],
+    [
+     30.85,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    25.25,
+    -4.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN04",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.35,
+     -4.0,
+     -364.6
+    ],
+    [
+     10.7,
+     -4.0,
+     -364.6
+    ],
+    [
+     10.7,
+     -4.0,
+     -379.4
+    ],
+    [
+     19.35,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN05",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -4.0,
+     -364.6
+    ],
+    [
+     1.6,
+     -4.0,
+     -379.4
+    ],
+    [
+     10.4,
+     -4.0,
+     -379.4
+    ],
+    [
+     10.4,
+     -4.0,
+     -364.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -4.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN06",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -379.4
+    ],
+    [
+     -1.6,
+     -4.0,
+     -364.6
+    ],
+    [
+     -10.4,
+     -4.0,
+     -364.6
+    ],
+    [
+     -10.4,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN07",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -10.7,
+     -4.0,
+     -364.6
+    ],
+    [
+     -19.35,
+     -4.0,
+     -364.6
+    ],
+    [
+     -19.35,
+     -4.0,
+     -379.4
+    ],
+    [
+     -10.7,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN08",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.65,
+     -4.0,
+     -364.6
+    ],
+    [
+     -30.85,
+     -4.0,
+     -364.6
+    ],
+    [
+     -30.85,
+     -4.0,
+     -379.4
+    ],
+    [
+     -19.65,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -25.25,
+    -4.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN09",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.15,
+     -4.0,
+     -364.6
+    ],
+    [
+     -42.35,
+     -4.0,
+     -364.6
+    ],
+    [
+     -42.35,
+     -4.0,
+     -379.4
+    ],
+    [
+     -31.15,
+     -4.0,
+     -379.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -36.75,
+    -4.0,
+    -364.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN10",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.8,
+   "depth": 7.73,
+   "height": 3.4,
+   "footprint": [
+    [
+     -50.38,
+     -4.0,
+     -364.6
+    ],
+    [
+     -45.09,
+     -4.0,
+     -379.4
+    ],
+    [
+     -42.65,
+     -4.0,
+     -379.4
+    ],
+    [
+     -42.65,
+     -4.0,
+     -364.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -47.74,
+    -4.0,
+    -372.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN11",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 14.07,
+   "height": 3.4,
+   "footprint": [
+    [
+     51.52,
+     -4.0,
+     -361.4
+    ],
+    [
+     56.72,
+     -4.0,
+     -346.85
+    ],
+    [
+     42.65,
+     -4.0,
+     -346.85
+    ],
+    [
+     42.65,
+     -4.0,
+     -356.55
+    ],
+    [
+     46.6,
+     -4.0,
+     -356.55
+    ],
+    [
+     46.6,
+     -4.0,
+     -361.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    54.12,
+    -4.0,
+    -354.12
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN12",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.15,
+     -4.0,
+     -361.4
+    ],
+    [
+     42.35,
+     -4.0,
+     -361.4
+    ],
+    [
+     42.35,
+     -4.0,
+     -346.85
+    ],
+    [
+     31.15,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    36.75,
+    -4.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN13",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.65,
+     -4.0,
+     -361.4
+    ],
+    [
+     30.85,
+     -4.0,
+     -361.4
+    ],
+    [
+     30.85,
+     -4.0,
+     -346.85
+    ],
+    [
+     19.65,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    25.25,
+    -4.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN14",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     10.7,
+     -4.0,
+     -361.4
+    ],
+    [
+     19.35,
+     -4.0,
+     -361.4
+    ],
+    [
+     19.35,
+     -4.0,
+     -346.85
+    ],
+    [
+     10.7,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN15",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -4.0,
+     -346.85
+    ],
+    [
+     1.6,
+     -4.0,
+     -361.4
+    ],
+    [
+     10.4,
+     -4.0,
+     -361.4
+    ],
+    [
+     10.4,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -4.0,
+    -354.12
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN16",
+   "type": "Parts store",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -361.4
+    ],
+    [
+     -1.6,
+     -4.0,
+     -346.85
+    ],
+    [
+     -10.4,
+     -4.0,
+     -346.85
+    ],
+    [
+     -10.4,
+     -4.0,
+     -361.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -354.12
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN17",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.35,
+     -4.0,
+     -361.4
+    ],
+    [
+     -10.7,
+     -4.0,
+     -361.4
+    ],
+    [
+     -10.7,
+     -4.0,
+     -346.85
+    ],
+    [
+     -19.35,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN18",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -30.85,
+     -4.0,
+     -361.4
+    ],
+    [
+     -19.65,
+     -4.0,
+     -361.4
+    ],
+    [
+     -19.65,
+     -4.0,
+     -346.85
+    ],
+    [
+     -30.85,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -25.25,
+    -4.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN19",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 11.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -42.35,
+     -4.0,
+     -361.4
+    ],
+    [
+     -31.15,
+     -4.0,
+     -361.4
+    ],
+    [
+     -31.15,
+     -4.0,
+     -346.85
+    ],
+    [
+     -42.35,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -36.75,
+    -4.0,
+    -361.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN20",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 14.55,
+   "depth": 14.07,
+   "height": 3.4,
+   "footprint": [
+    [
+     -56.72,
+     -4.0,
+     -346.85
+    ],
+    [
+     -51.52,
+     -4.0,
+     -361.4
+    ],
+    [
+     -46.6,
+     -4.0,
+     -361.4
+    ],
+    [
+     -46.6,
+     -4.0,
+     -356.55
+    ],
+    [
+     -42.65,
+     -4.0,
+     -356.55
+    ],
+    [
+     -42.65,
+     -4.0,
+     -346.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -54.12,
+    -4.0,
+    -354.12
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN21",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     56.93,
+     -4.0,
+     -346.25
+    ],
+    [
+     60.0,
+     -4.0,
+     -337.65
+    ],
+    [
+     41.8,
+     -4.0,
+     -337.65
+    ],
+    [
+     41.8,
+     -4.0,
+     -346.25
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    58.47,
+    -4.0,
+    -341.95
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN22",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.2,
+   "depth": 8.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -60.0,
+     -4.0,
+     -337.65
+    ],
+    [
+     -56.93,
+     -4.0,
+     -346.25
+    ],
+    [
+     -41.8,
+     -4.0,
+     -346.25
+    ],
+    [
+     -41.8,
+     -4.0,
+     -337.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -58.47,
+    -4.0,
+    -341.95
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN23",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 21.6,
+   "depth": 9.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     60.11,
+     -4.0,
+     -337.35
+    ],
+    [
+     63.4,
+     -4.0,
+     -328.15
+    ],
+    [
+     41.8,
+     -4.0,
+     -328.15
+    ],
+    [
+     41.8,
+     -4.0,
+     -337.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    61.75,
+    -4.0,
+    -332.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN24",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 21.6,
+   "depth": 9.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -63.4,
+     -4.0,
+     -328.15
+    ],
+    [
+     -60.11,
+     -4.0,
+     -337.35
+    ],
+    [
+     -41.8,
+     -4.0,
+     -337.35
+    ],
+    [
+     -41.8,
+     -4.0,
+     -328.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -61.75,
+    -4.0,
+    -332.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN25",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 9.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     63.5,
+     -4.0,
+     -327.85
+    ],
+    [
+     66.5,
+     -4.0,
+     -319.46
+    ],
+    [
+     66.5,
+     -4.0,
+     -318.45
+    ],
+    [
+     41.8,
+     -4.0,
+     -318.45
+    ],
+    [
+     41.8,
+     -4.0,
+     -327.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    65.0,
+    -4.0,
+    -323.66
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN26",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 9.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -319.46
+    ],
+    [
+     -63.5,
+     -4.0,
+     -327.85
+    ],
+    [
+     -41.8,
+     -4.0,
+     -327.85
+    ],
+    [
+     -41.8,
+     -4.0,
+     -318.45
+    ],
+    [
+     -66.5,
+     -4.0,
+     -318.45
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -65.0,
+    -4.0,
+    -323.66
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN27",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -318.15
+    ],
+    [
+     66.5,
+     -4.0,
+     -306.9
+    ],
+    [
+     63.5,
+     -4.0,
+     -306.9
+    ],
+    [
+     63.5,
+     -4.0,
+     -305.45
+    ],
+    [
+     41.8,
+     -4.0,
+     -305.45
+    ],
+    [
+     41.8,
+     -4.0,
+     -318.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -312.52
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN28",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.7,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -306.9
+    ],
+    [
+     -66.5,
+     -4.0,
+     -318.15
+    ],
+    [
+     -41.8,
+     -4.0,
+     -318.15
+    ],
+    [
+     -41.8,
+     -4.0,
+     -305.45
+    ],
+    [
+     -63.5,
+     -4.0,
+     -305.45
+    ],
+    [
+     -63.5,
+     -4.0,
+     -306.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -312.52
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN29",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -298.85
+    ],
+    [
+     66.5,
+     -4.0,
+     -292.9
+    ],
+    [
+     41.8,
+     -4.0,
+     -292.9
+    ],
+    [
+     41.8,
+     -4.0,
+     -305.15
+    ],
+    [
+     63.5,
+     -4.0,
+     -305.15
+    ],
+    [
+     63.5,
+     -4.0,
+     -298.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -295.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN30",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 12.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -292.9
+    ],
+    [
+     -66.5,
+     -4.0,
+     -298.85
+    ],
+    [
+     -63.5,
+     -4.0,
+     -298.85
+    ],
+    [
+     -63.5,
+     -4.0,
+     -305.15
+    ],
+    [
+     -41.8,
+     -4.0,
+     -305.15
+    ],
+    [
+     -41.8,
+     -4.0,
+     -292.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -295.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN31",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 22.55,
+   "depth": 10.21,
+   "height": 3.4,
+   "footprint": [
+    [
+     72.02,
+     -4.0,
+     -303.7
+    ],
+    [
+     79.91,
+     -4.0,
+     -281.15
+    ],
+    [
+     69.7,
+     -4.0,
+     -281.15
+    ],
+    [
+     69.7,
+     -4.0,
+     -303.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    75.97,
+    -4.0,
+    -292.42
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN32",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -292.6
+    ],
+    [
+     66.5,
+     -4.0,
+     -281.15
+    ],
+    [
+     41.8,
+     -4.0,
+     -281.15
+    ],
+    [
+     41.8,
+     -4.0,
+     -292.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -286.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN33",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 24.7,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -281.15
+    ],
+    [
+     -66.5,
+     -4.0,
+     -292.6
+    ],
+    [
+     -41.8,
+     -4.0,
+     -292.6
+    ],
+    [
+     -41.8,
+     -4.0,
+     -281.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -286.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN34",
+   "type": "Warehouse",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 22.55,
+   "depth": 10.21,
+   "height": 3.4,
+   "footprint": [
+    [
+     -79.91,
+     -4.0,
+     -281.15
+    ],
+    [
+     -72.02,
+     -4.0,
+     -303.7
+    ],
+    [
+     -69.7,
+     -4.0,
+     -303.7
+    ],
+    [
+     -69.7,
+     -4.0,
+     -281.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -75.97,
+    -4.0,
+    -292.42
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN35",
+   "type": "Pump room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -280.85
+    ],
+    [
+     66.5,
+     -4.0,
+     -274.65
+    ],
+    [
+     55.05,
+     -4.0,
+     -274.65
+    ],
+    [
+     55.05,
+     -4.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -277.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN36",
+   "type": "Pump room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -274.65
+    ],
+    [
+     -66.5,
+     -4.0,
+     -280.85
+    ],
+    [
+     -55.05,
+     -4.0,
+     -280.85
+    ],
+    [
+     -55.05,
+     -4.0,
+     -274.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -277.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN37",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.71,
+   "depth": 5.84,
+   "height": 3.4,
+   "footprint": [
+    [
+     80.05,
+     -4.0,
+     -280.76
+    ],
+    [
+     86.23,
+     -4.0,
+     -263.1
+    ],
+    [
+     80.05,
+     -4.0,
+     -263.1
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    83.14,
+    -4.0,
+    -271.93
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN38",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.75,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     -4.0,
+     -263.1
+    ],
+    [
+     69.7,
+     -4.0,
+     -280.85
+    ],
+    [
+     79.75,
+     -4.0,
+     -280.85
+    ],
+    [
+     79.75,
+     -4.0,
+     -263.1
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    -4.0,
+    -271.98
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN39",
+   "type": "Telecom room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -274.35
+    ],
+    [
+     66.5,
+     -4.0,
+     -268.15
+    ],
+    [
+     55.05,
+     -4.0,
+     -268.15
+    ],
+    [
+     55.05,
+     -4.0,
+     -274.35
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -271.25
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN40",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.75,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     -4.0,
+     -263.1
+    ],
+    [
+     43.35,
+     -4.0,
+     -263.1
+    ],
+    [
+     43.35,
+     -4.0,
+     -280.85
+    ],
+    [
+     54.75,
+     -4.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN41",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 12.9,
+   "height": 3.4,
+   "footprint": [
+    [
+     43.05,
+     -4.0,
+     -263.1
+    ],
+    [
+     30.15,
+     -4.0,
+     -263.1
+    ],
+    [
+     30.15,
+     -4.0,
+     -268.4
+    ],
+    [
+     30.5,
+     -4.0,
+     -268.4
+    ],
+    [
+     30.5,
+     -4.0,
+     -280.4
+    ],
+    [
+     43.05,
+     -4.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    36.6,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN42",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.35,
+     -4.0,
+     -263.1
+    ],
+    [
+     10.7,
+     -4.0,
+     -263.1
+    ],
+    [
+     10.7,
+     -4.0,
+     -280.4
+    ],
+    [
+     15.5,
+     -4.0,
+     -280.4
+    ],
+    [
+     15.5,
+     -4.0,
+     -268.4
+    ],
+    [
+     19.35,
+     -4.0,
+     -268.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN43",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -4.0,
+     -263.1
+    ],
+    [
+     1.6,
+     -4.0,
+     -280.4
+    ],
+    [
+     10.4,
+     -4.0,
+     -280.4
+    ],
+    [
+     10.4,
+     -4.0,
+     -263.1
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -4.0,
+    -271.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN44",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -280.4
+    ],
+    [
+     -1.6,
+     -4.0,
+     -263.1
+    ],
+    [
+     -10.4,
+     -4.0,
+     -263.1
+    ],
+    [
+     -10.4,
+     -4.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -271.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN45",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -10.7,
+     -4.0,
+     -263.1
+    ],
+    [
+     -19.35,
+     -4.0,
+     -263.1
+    ],
+    [
+     -19.35,
+     -4.0,
+     -280.4
+    ],
+    [
+     -10.7,
+     -4.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN46",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 10.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.65,
+     -4.0,
+     -263.1
+    ],
+    [
+     -29.85,
+     -4.0,
+     -263.1
+    ],
+    [
+     -29.85,
+     -4.0,
+     -280.4
+    ],
+    [
+     -19.65,
+     -4.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -24.75,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN47",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.3,
+   "depth": 12.9,
+   "height": 3.4,
+   "footprint": [
+    [
+     -30.15,
+     -4.0,
+     -263.1
+    ],
+    [
+     -43.05,
+     -4.0,
+     -263.1
+    ],
+    [
+     -43.05,
+     -4.0,
+     -280.4
+    ],
+    [
+     -30.15,
+     -4.0,
+     -280.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -36.6,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN48",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.75,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -43.35,
+     -4.0,
+     -263.1
+    ],
+    [
+     -54.75,
+     -4.0,
+     -263.1
+    ],
+    [
+     -54.75,
+     -4.0,
+     -280.85
+    ],
+    [
+     -43.35,
+     -4.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN49",
+   "type": "Telecom room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.2,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -268.15
+    ],
+    [
+     -66.5,
+     -4.0,
+     -274.35
+    ],
+    [
+     -55.05,
+     -4.0,
+     -274.35
+    ],
+    [
+     -55.05,
+     -4.0,
+     -268.15
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -271.25
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN50",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.75,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     -4.0,
+     -280.85
+    ],
+    [
+     -69.7,
+     -4.0,
+     -263.1
+    ],
+    [
+     -79.75,
+     -4.0,
+     -263.1
+    ],
+    [
+     -79.75,
+     -4.0,
+     -280.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    -4.0,
+    -271.98
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN51",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.71,
+   "depth": 5.84,
+   "height": 3.4,
+   "footprint": [
+    [
+     -86.23,
+     -4.0,
+     -263.1
+    ],
+    [
+     -80.05,
+     -4.0,
+     -280.76
+    ],
+    [
+     -80.05,
+     -4.0,
+     -263.1
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -83.14,
+    -4.0,
+    -271.93
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN52",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 4.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -263.1
+    ],
+    [
+     55.05,
+     -4.0,
+     -263.1
+    ],
+    [
+     55.05,
+     -4.0,
+     -267.85
+    ],
+    [
+     66.5,
+     -4.0,
+     -267.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN53",
+   "type": "Cold room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 10.2,
+   "depth": 5.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     29.85,
+     -4.0,
+     -263.1
+    ],
+    [
+     19.65,
+     -4.0,
+     -263.1
+    ],
+    [
+     19.65,
+     -4.0,
+     -268.4
+    ],
+    [
+     29.85,
+     -4.0,
+     -268.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    24.75,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN54",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 4.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -55.05,
+     -4.0,
+     -263.1
+    ],
+    [
+     -66.5,
+     -4.0,
+     -263.1
+    ],
+    [
+     -66.5,
+     -4.0,
+     -267.85
+    ],
+    [
+     -55.05,
+     -4.0,
+     -267.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    -4.0,
+    -263.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN55",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 5.6,
+   "depth": 4.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     4.8,
+     -4.0,
+     -259.9
+    ],
+    [
+     10.4,
+     -4.0,
+     -259.9
+    ],
+    [
+     10.4,
+     -4.0,
+     -255.3
+    ],
+    [
+     4.8,
+     -4.0,
+     -255.3
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    7.6,
+    -4.0,
+    -259.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN56",
+   "type": "Long store",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 5.6,
+   "depth": 4.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -10.4,
+     -4.0,
+     -259.9
+    ],
+    [
+     -4.8,
+     -4.0,
+     -259.9
+    ],
+    [
+     -4.8,
+     -4.0,
+     -255.3
+    ],
+    [
+     -10.4,
+     -4.0,
+     -255.3
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -7.6,
+    -4.0,
+    -259.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN57",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.86,
+   "height": 3.4,
+   "footprint": [
+    [
+     87.6,
+     -4.0,
+     -259.19
+    ],
+    [
+     91.91,
+     -4.0,
+     -241.95
+    ],
+    [
+     80.05,
+     -4.0,
+     -241.95
+    ],
+    [
+     80.05,
+     -4.0,
+     -259.9
+    ],
+    [
+     87.35,
+     -4.0,
+     -259.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    89.76,
+    -4.0,
+    -250.57
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN58",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     -4.0,
+     -241.95
+    ],
+    [
+     69.7,
+     -4.0,
+     -259.9
+    ],
+    [
+     79.75,
+     -4.0,
+     -259.9
+    ],
+    [
+     79.75,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN59",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -259.9
+    ],
+    [
+     66.5,
+     -4.0,
+     -241.95
+    ],
+    [
+     55.05,
+     -4.0,
+     -241.95
+    ],
+    [
+     55.05,
+     -4.0,
+     -259.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN60",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     43.35,
+     -4.0,
+     -259.9
+    ],
+    [
+     54.75,
+     -4.0,
+     -259.9
+    ],
+    [
+     54.75,
+     -4.0,
+     -241.95
+    ],
+    [
+     43.35,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    -4.0,
+    -259.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN61",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.45,
+   "height": 2.6,
+   "footprint": [
+    [
+     31.6,
+     -4.0,
+     -241.95
+    ],
+    [
+     31.6,
+     -4.0,
+     -259.9
+    ],
+    [
+     43.05,
+     -4.0,
+     -259.9
+    ],
+    [
+     43.05,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN62",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 8.75,
+   "height": 2.6,
+   "footprint": [
+    [
+     28.4,
+     -4.0,
+     -259.9
+    ],
+    [
+     28.4,
+     -4.0,
+     -241.95
+    ],
+    [
+     19.65,
+     -4.0,
+     -241.95
+    ],
+    [
+     19.65,
+     -4.0,
+     -259.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN63",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     10.7,
+     -4.0,
+     -259.9
+    ],
+    [
+     19.35,
+     -4.0,
+     -259.9
+    ],
+    [
+     19.35,
+     -4.0,
+     -241.95
+    ],
+    [
+     11.9,
+     -4.0,
+     -241.95
+    ],
+    [
+     11.9,
+     -4.0,
+     -255.3
+    ],
+    [
+     10.7,
+     -4.0,
+     -255.3
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -259.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN64",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.35,
+     -4.0,
+     -259.9
+    ],
+    [
+     -10.7,
+     -4.0,
+     -259.9
+    ],
+    [
+     -10.7,
+     -4.0,
+     -255.3
+    ],
+    [
+     -11.9,
+     -4.0,
+     -255.3
+    ],
+    [
+     -11.9,
+     -4.0,
+     -241.95
+    ],
+    [
+     -19.35,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -259.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN65",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     -4.0,
+     -241.95
+    ],
+    [
+     -28.4,
+     -4.0,
+     -259.9
+    ],
+    [
+     -19.65,
+     -4.0,
+     -259.9
+    ],
+    [
+     -19.65,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN66",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     -4.0,
+     -259.9
+    ],
+    [
+     -31.6,
+     -4.0,
+     -241.95
+    ],
+    [
+     -43.05,
+     -4.0,
+     -241.95
+    ],
+    [
+     -43.05,
+     -4.0,
+     -259.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN67",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -54.75,
+     -4.0,
+     -259.9
+    ],
+    [
+     -43.35,
+     -4.0,
+     -259.9
+    ],
+    [
+     -43.35,
+     -4.0,
+     -241.95
+    ],
+    [
+     -54.75,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    -4.0,
+    -259.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN68",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -241.95
+    ],
+    [
+     -66.5,
+     -4.0,
+     -259.9
+    ],
+    [
+     -55.05,
+     -4.0,
+     -259.9
+    ],
+    [
+     -55.05,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN69",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     -4.0,
+     -259.9
+    ],
+    [
+     -69.7,
+     -4.0,
+     -241.95
+    ],
+    [
+     -79.75,
+     -4.0,
+     -241.95
+    ],
+    [
+     -79.75,
+     -4.0,
+     -259.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    -4.0,
+    -250.92
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN70",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 17.95,
+   "depth": 11.86,
+   "height": 3.4,
+   "footprint": [
+    [
+     -91.91,
+     -4.0,
+     -241.95
+    ],
+    [
+     -87.6,
+     -4.0,
+     -259.19
+    ],
+    [
+     -87.35,
+     -4.0,
+     -259.9
+    ],
+    [
+     -80.05,
+     -4.0,
+     -259.9
+    ],
+    [
+     -80.05,
+     -4.0,
+     -241.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -89.76,
+    -4.0,
+    -250.57
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN71",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 8.35,
+   "depth": 5.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     4.8,
+     -4.0,
+     -233.3
+    ],
+    [
+     4.8,
+     -4.0,
+     -241.65
+    ],
+    [
+     10.4,
+     -4.0,
+     -241.65
+    ],
+    [
+     10.4,
+     -4.0,
+     -233.3
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    4.8,
+    -4.0,
+    -240.58
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN72",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 8.35,
+   "depth": 5.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -5.5,
+     -4.0,
+     -241.65
+    ],
+    [
+     -5.5,
+     -4.0,
+     -239.6
+    ],
+    [
+     -4.8,
+     -4.0,
+     -239.6
+    ],
+    [
+     -4.8,
+     -4.0,
+     -233.3
+    ],
+    [
+     -10.4,
+     -4.0,
+     -233.3
+    ],
+    [
+     -10.4,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -5.5,
+    -4.0,
+    -240.62
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN73",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 16.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     91.99,
+     -4.0,
+     -241.65
+    ],
+    [
+     96.7,
+     -4.0,
+     -222.8
+    ],
+    [
+     80.05,
+     -4.0,
+     -222.8
+    ],
+    [
+     80.05,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    94.34,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN74",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     -4.0,
+     -222.8
+    ],
+    [
+     69.7,
+     -4.0,
+     -241.65
+    ],
+    [
+     79.75,
+     -4.0,
+     -241.65
+    ],
+    [
+     79.75,
+     -4.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN75",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -241.65
+    ],
+    [
+     66.5,
+     -4.0,
+     -222.8
+    ],
+    [
+     55.05,
+     -4.0,
+     -222.8
+    ],
+    [
+     55.05,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN76",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     -4.0,
+     -222.8
+    ],
+    [
+     43.35,
+     -4.0,
+     -222.8
+    ],
+    [
+     43.35,
+     -4.0,
+     -241.65
+    ],
+    [
+     54.75,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    -4.0,
+    -222.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN77",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 11.45,
+   "height": 2.6,
+   "footprint": [
+    [
+     31.6,
+     -4.0,
+     -222.8
+    ],
+    [
+     31.6,
+     -4.0,
+     -241.65
+    ],
+    [
+     43.05,
+     -4.0,
+     -241.65
+    ],
+    [
+     43.05,
+     -4.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN78",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 8.75,
+   "height": 2.6,
+   "footprint": [
+    [
+     28.4,
+     -4.0,
+     -241.65
+    ],
+    [
+     28.4,
+     -4.0,
+     -222.8
+    ],
+    [
+     19.65,
+     -4.0,
+     -222.8
+    ],
+    [
+     19.65,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN79",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.35,
+     -4.0,
+     -222.8
+    ],
+    [
+     11.9,
+     -4.0,
+     -222.8
+    ],
+    [
+     11.9,
+     -4.0,
+     -233.3
+    ],
+    [
+     10.7,
+     -4.0,
+     -233.3
+    ],
+    [
+     10.7,
+     -4.0,
+     -241.65
+    ],
+    [
+     19.35,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.62,
+    -4.0,
+    -222.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN80",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -11.9,
+     -4.0,
+     -222.8
+    ],
+    [
+     -19.35,
+     -4.0,
+     -222.8
+    ],
+    [
+     -19.35,
+     -4.0,
+     -241.65
+    ],
+    [
+     -10.7,
+     -4.0,
+     -241.65
+    ],
+    [
+     -10.7,
+     -4.0,
+     -233.3
+    ],
+    [
+     -11.9,
+     -4.0,
+     -233.3
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.62,
+    -4.0,
+    -222.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN81",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     -4.0,
+     -222.8
+    ],
+    [
+     -28.4,
+     -4.0,
+     -241.65
+    ],
+    [
+     -19.65,
+     -4.0,
+     -241.65
+    ],
+    [
+     -19.65,
+     -4.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN82",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     -4.0,
+     -241.65
+    ],
+    [
+     -31.6,
+     -4.0,
+     -222.8
+    ],
+    [
+     -43.05,
+     -4.0,
+     -222.8
+    ],
+    [
+     -43.05,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN83",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -43.35,
+     -4.0,
+     -222.8
+    ],
+    [
+     -54.75,
+     -4.0,
+     -222.8
+    ],
+    [
+     -54.75,
+     -4.0,
+     -241.65
+    ],
+    [
+     -43.35,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    -4.0,
+    -222.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN84",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -222.8
+    ],
+    [
+     -66.5,
+     -4.0,
+     -241.65
+    ],
+    [
+     -55.05,
+     -4.0,
+     -241.65
+    ],
+    [
+     -55.05,
+     -4.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN85",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     -4.0,
+     -241.65
+    ],
+    [
+     -69.7,
+     -4.0,
+     -222.8
+    ],
+    [
+     -79.75,
+     -4.0,
+     -222.8
+    ],
+    [
+     -79.75,
+     -4.0,
+     -241.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN86",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.85,
+   "depth": 16.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -96.7,
+     -4.0,
+     -222.8
+    ],
+    [
+     -91.99,
+     -4.0,
+     -241.65
+    ],
+    [
+     -80.05,
+     -4.0,
+     -241.65
+    ],
+    [
+     -80.05,
+     -4.0,
+     -222.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -94.34,
+    -4.0,
+    -232.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN87",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 4.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     55.05,
+     -4.0,
+     -219.6
+    ],
+    [
+     66.5,
+     -4.0,
+     -219.6
+    ],
+    [
+     66.5,
+     -4.0,
+     -214.95
+    ],
+    [
+     55.05,
+     -4.0,
+     -214.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    -4.0,
+    -219.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN88",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 4.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -219.6
+    ],
+    [
+     -55.05,
+     -4.0,
+     -219.6
+    ],
+    [
+     -55.05,
+     -4.0,
+     -214.95
+    ],
+    [
+     -66.5,
+     -4.0,
+     -214.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    -4.0,
+    -219.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN89",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.02,
+   "depth": 16.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     97.92,
+     -4.0,
+     -203.0
+    ],
+    [
+     80.05,
+     -4.0,
+     -203.0
+    ],
+    [
+     80.05,
+     -4.0,
+     -219.6
+    ],
+    [
+     97.5,
+     -4.0,
+     -219.6
+    ],
+    [
+     99.07,
+     -4.0,
+     -213.33
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    88.98,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN90",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     -4.0,
+     -203.0
+    ],
+    [
+     69.7,
+     -4.0,
+     -214.75
+    ],
+    [
+     72.7,
+     -4.0,
+     -214.75
+    ],
+    [
+     72.7,
+     -4.0,
+     -219.6
+    ],
+    [
+     79.75,
+     -4.0,
+     -219.6
+    ],
+    [
+     79.75,
+     -4.0,
+     -203.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    -4.0,
+    -208.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN91",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 5.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -203.0
+    ],
+    [
+     55.05,
+     -4.0,
+     -203.0
+    ],
+    [
+     55.05,
+     -4.0,
+     -208.25
+    ],
+    [
+     66.5,
+     -4.0,
+     -208.25
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN92",
+   "type": "Telecom room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -214.65
+    ],
+    [
+     66.5,
+     -4.0,
+     -208.55
+    ],
+    [
+     55.05,
+     -4.0,
+     -208.55
+    ],
+    [
+     55.05,
+     -4.0,
+     -214.65
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -211.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN93",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     -4.0,
+     -203.0
+    ],
+    [
+     43.35,
+     -4.0,
+     -203.0
+    ],
+    [
+     43.35,
+     -4.0,
+     -219.6
+    ],
+    [
+     54.75,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN94",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.6,
+     -4.0,
+     -203.0
+    ],
+    [
+     31.6,
+     -4.0,
+     -219.6
+    ],
+    [
+     43.05,
+     -4.0,
+     -219.6
+    ],
+    [
+     43.05,
+     -4.0,
+     -203.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    -4.0,
+    -211.3
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN95",
+   "type": "Harvest room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     28.4,
+     -4.0,
+     -219.6
+    ],
+    [
+     28.4,
+     -4.0,
+     -203.0
+    ],
+    [
+     19.65,
+     -4.0,
+     -203.0
+    ],
+    [
+     19.65,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    -4.0,
+    -211.3
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN96",
+   "type": "Harvest room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.35,
+     -4.0,
+     -203.0
+    ],
+    [
+     10.7,
+     -4.0,
+     -203.0
+    ],
+    [
+     10.7,
+     -4.0,
+     -219.6
+    ],
+    [
+     19.35,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN97",
+   "type": "Harvest room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -4.0,
+     -203.0
+    ],
+    [
+     1.6,
+     -4.0,
+     -214.75
+    ],
+    [
+     4.8,
+     -4.0,
+     -214.75
+    ],
+    [
+     4.8,
+     -4.0,
+     -219.6
+    ],
+    [
+     10.4,
+     -4.0,
+     -219.6
+    ],
+    [
+     10.4,
+     -4.0,
+     -203.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -4.0,
+    -208.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN98",
+   "type": "Harvest room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -214.75
+    ],
+    [
+     -1.6,
+     -4.0,
+     -203.0
+    ],
+    [
+     -10.4,
+     -4.0,
+     -203.0
+    ],
+    [
+     -10.4,
+     -4.0,
+     -219.6
+    ],
+    [
+     -4.8,
+     -4.0,
+     -219.6
+    ],
+    [
+     -4.8,
+     -4.0,
+     -214.75
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -208.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN99",
+   "type": "Harvest room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -10.7,
+     -4.0,
+     -203.0
+    ],
+    [
+     -19.35,
+     -4.0,
+     -203.0
+    ],
+    [
+     -19.35,
+     -4.0,
+     -219.6
+    ],
+    [
+     -10.7,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN100",
+   "type": "Harvest room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     -4.0,
+     -203.0
+    ],
+    [
+     -28.4,
+     -4.0,
+     -219.6
+    ],
+    [
+     -19.65,
+     -4.0,
+     -219.6
+    ],
+    [
+     -19.65,
+     -4.0,
+     -203.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    -4.0,
+    -211.3
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN101",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     -4.0,
+     -219.6
+    ],
+    [
+     -31.6,
+     -4.0,
+     -203.0
+    ],
+    [
+     -43.05,
+     -4.0,
+     -203.0
+    ],
+    [
+     -43.05,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    -4.0,
+    -211.3
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN102",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -43.35,
+     -4.0,
+     -203.0
+    ],
+    [
+     -54.75,
+     -4.0,
+     -203.0
+    ],
+    [
+     -54.75,
+     -4.0,
+     -219.6
+    ],
+    [
+     -43.35,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN103",
+   "type": "Telecom room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 6.1,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -208.55
+    ],
+    [
+     -66.5,
+     -4.0,
+     -214.65
+    ],
+    [
+     -55.05,
+     -4.0,
+     -214.65
+    ],
+    [
+     -55.05,
+     -4.0,
+     -208.55
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -211.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN104",
+   "type": "Electrical room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 5.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     -55.05,
+     -4.0,
+     -203.0
+    ],
+    [
+     -66.5,
+     -4.0,
+     -203.0
+    ],
+    [
+     -66.5,
+     -4.0,
+     -208.25
+    ],
+    [
+     -55.05,
+     -4.0,
+     -208.25
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN105",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.6,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     -4.0,
+     -214.75
+    ],
+    [
+     -69.7,
+     -4.0,
+     -203.0
+    ],
+    [
+     -79.75,
+     -4.0,
+     -203.0
+    ],
+    [
+     -79.75,
+     -4.0,
+     -219.6
+    ],
+    [
+     -72.7,
+     -4.0,
+     -219.6
+    ],
+    [
+     -72.7,
+     -4.0,
+     -214.75
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    -4.0,
+    -208.88
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN106",
+   "type": "Crop hall",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.02,
+   "depth": 16.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -80.05,
+     -4.0,
+     -203.0
+    ],
+    [
+     -97.92,
+     -4.0,
+     -203.0
+    ],
+    [
+     -99.07,
+     -4.0,
+     -213.33
+    ],
+    [
+     -97.5,
+     -4.0,
+     -219.6
+    ],
+    [
+     -80.05,
+     -4.0,
+     -219.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -88.98,
+    -4.0,
+    -203.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN107",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 17.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     80.05,
+     -4.0,
+     -199.8
+    ],
+    [
+     97.56,
+     -4.0,
+     -199.8
+    ],
+    [
+     95.68,
+     -4.0,
+     -182.87
+    ],
+    [
+     93.43,
+     -4.0,
+     -180.9
+    ],
+    [
+     80.05,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    88.81,
+    -4.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN108",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     -4.0,
+     -180.9
+    ],
+    [
+     69.7,
+     -4.0,
+     -199.8
+    ],
+    [
+     79.75,
+     -4.0,
+     -199.8
+    ],
+    [
+     79.75,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN109",
+   "type": "Chiller room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -199.8
+    ],
+    [
+     66.5,
+     -4.0,
+     -180.9
+    ],
+    [
+     55.05,
+     -4.0,
+     -180.9
+    ],
+    [
+     55.05,
+     -4.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN110",
+   "type": "Chiller room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     43.35,
+     -4.0,
+     -199.8
+    ],
+    [
+     54.75,
+     -4.0,
+     -199.8
+    ],
+    [
+     54.75,
+     -4.0,
+     -180.9
+    ],
+    [
+     43.35,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    -4.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN111",
+   "type": "Switchgear room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.6,
+     -4.0,
+     -180.9
+    ],
+    [
+     31.6,
+     -4.0,
+     -199.8
+    ],
+    [
+     43.05,
+     -4.0,
+     -199.8
+    ],
+    [
+     43.05,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN112",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     28.4,
+     -4.0,
+     -199.8
+    ],
+    [
+     28.4,
+     -4.0,
+     -180.9
+    ],
+    [
+     19.65,
+     -4.0,
+     -180.9
+    ],
+    [
+     19.65,
+     -4.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN113",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     10.7,
+     -4.0,
+     -199.8
+    ],
+    [
+     19.35,
+     -4.0,
+     -199.8
+    ],
+    [
+     19.35,
+     -4.0,
+     -180.9
+    ],
+    [
+     10.7,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN114",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 2.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     7.8,
+     -4.0,
+     -180.9
+    ],
+    [
+     7.8,
+     -4.0,
+     -199.8
+    ],
+    [
+     10.4,
+     -4.0,
+     -199.8
+    ],
+    [
+     10.4,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    7.8,
+    -4.0,
+    -190.56
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN115",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 10.35,
+   "depth": 4.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     4.6,
+     -4.0,
+     -194.95
+    ],
+    [
+     4.6,
+     -4.0,
+     -184.6
+    ],
+    [
+     0.15,
+     -4.0,
+     -184.6
+    ],
+    [
+     0.15,
+     -4.0,
+     -194.95
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    4.6,
+    -4.0,
+    -189.77
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN116",
+   "type": "Recycling plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 10.25,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -184.6
+    ],
+    [
+     -1.6,
+     -4.0,
+     -180.9
+    ],
+    [
+     -10.4,
+     -4.0,
+     -180.9
+    ],
+    [
+     -10.4,
+     -4.0,
+     -199.8
+    ],
+    [
+     -7.5,
+     -4.0,
+     -199.8
+    ],
+    [
+     -7.5,
+     -4.0,
+     -194.95
+    ],
+    [
+     -4.2,
+     -4.0,
+     -194.95
+    ],
+    [
+     -4.2,
+     -4.0,
+     -197.3
+    ],
+    [
+     -0.15,
+     -4.0,
+     -197.3
+    ],
+    [
+     -0.15,
+     -4.0,
+     -184.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -182.75
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN117",
+   "type": "Recycling plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -19.35,
+     -4.0,
+     -199.8
+    ],
+    [
+     -10.7,
+     -4.0,
+     -199.8
+    ],
+    [
+     -10.7,
+     -4.0,
+     -180.9
+    ],
+    [
+     -19.35,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN118",
+   "type": "Recycling plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     -4.0,
+     -180.9
+    ],
+    [
+     -28.4,
+     -4.0,
+     -199.8
+    ],
+    [
+     -19.65,
+     -4.0,
+     -199.8
+    ],
+    [
+     -19.65,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN119",
+   "type": "Switchgear room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     -4.0,
+     -199.8
+    ],
+    [
+     -31.6,
+     -4.0,
+     -180.9
+    ],
+    [
+     -43.05,
+     -4.0,
+     -180.9
+    ],
+    [
+     -43.05,
+     -4.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN120",
+   "type": "Chiller room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -54.75,
+     -4.0,
+     -199.8
+    ],
+    [
+     -43.35,
+     -4.0,
+     -199.8
+    ],
+    [
+     -43.35,
+     -4.0,
+     -180.9
+    ],
+    [
+     -54.75,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    -4.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN121",
+   "type": "Chiller room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -180.9
+    ],
+    [
+     -66.5,
+     -4.0,
+     -199.8
+    ],
+    [
+     -55.05,
+     -4.0,
+     -199.8
+    ],
+    [
+     -55.05,
+     -4.0,
+     -180.9
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN122",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     -4.0,
+     -199.8
+    ],
+    [
+     -69.7,
+     -4.0,
+     -180.9
+    ],
+    [
+     -79.75,
+     -4.0,
+     -180.9
+    ],
+    [
+     -79.75,
+     -4.0,
+     -199.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    -4.0,
+    -190.35
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN123",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 18.9,
+   "depth": 17.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     -97.56,
+     -4.0,
+     -199.8
+    ],
+    [
+     -80.05,
+     -4.0,
+     -199.8
+    ],
+    [
+     -80.05,
+     -4.0,
+     -180.9
+    ],
+    [
+     -93.43,
+     -4.0,
+     -180.9
+    ],
+    [
+     -95.68,
+     -4.0,
+     -182.87
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -88.81,
+    -4.0,
+    -199.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN124",
+   "type": "Battery room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 9.72,
+   "depth": 8.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     89.77,
+     -4.0,
+     -177.7
+    ],
+    [
+     80.05,
+     -4.0,
+     -169.19
+    ],
+    [
+     80.05,
+     -4.0,
+     -177.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    84.91,
+    -4.0,
+    -173.45
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN125",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.57,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -180.6
+    ],
+    [
+     66.5,
+     -4.0,
+     -171.02
+    ],
+    [
+     55.05,
+     -4.0,
+     -171.02
+    ],
+    [
+     55.05,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    66.5,
+    -4.0,
+    -175.81
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN126",
+   "type": "Washroom",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.57,
+   "height": 3.4,
+   "footprint": [
+    [
+     -66.5,
+     -4.0,
+     -171.02
+    ],
+    [
+     -66.5,
+     -4.0,
+     -180.6
+    ],
+    [
+     -55.05,
+     -4.0,
+     -180.6
+    ],
+    [
+     -55.05,
+     -4.0,
+     -171.02
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -66.5,
+    -4.0,
+    -175.81
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN127",
+   "type": "Battery room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 9.72,
+   "depth": 8.51,
+   "height": 3.4,
+   "footprint": [
+    [
+     -80.05,
+     -4.0,
+     -169.19
+    ],
+    [
+     -89.77,
+     -4.0,
+     -177.7
+    ],
+    [
+     -80.05,
+     -4.0,
+     -177.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -84.91,
+    -4.0,
+    -173.45
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN128",
+   "type": "Battery room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.1,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     69.7,
+     -4.0,
+     -161.6
+    ],
+    [
+     69.7,
+     -4.0,
+     -172.85
+    ],
+    [
+     72.7,
+     -4.0,
+     -172.85
+    ],
+    [
+     72.7,
+     -4.0,
+     -177.7
+    ],
+    [
+     79.75,
+     -4.0,
+     -177.7
+    ],
+    [
+     79.75,
+     -4.0,
+     -168.93
+    ],
+    [
+     71.37,
+     -4.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    69.7,
+    -4.0,
+    -167.23
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN129",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.12,
+   "height": 3.4,
+   "footprint": [
+    [
+     66.5,
+     -4.0,
+     -161.6
+    ],
+    [
+     55.05,
+     -4.0,
+     -161.6
+    ],
+    [
+     55.05,
+     -4.0,
+     -170.73
+    ],
+    [
+     66.5,
+     -4.0,
+     -170.73
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    60.78,
+    -4.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN130",
+   "type": "Switchgear room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     54.75,
+     -4.0,
+     -161.6
+    ],
+    [
+     43.35,
+     -4.0,
+     -161.6
+    ],
+    [
+     43.35,
+     -4.0,
+     -180.6
+    ],
+    [
+     54.75,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    49.05,
+    -4.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN131",
+   "type": "Chiller room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     31.6,
+     -4.0,
+     -161.6
+    ],
+    [
+     31.6,
+     -4.0,
+     -180.6
+    ],
+    [
+     43.05,
+     -4.0,
+     -180.6
+    ],
+    [
+     43.05,
+     -4.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    31.6,
+    -4.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN132",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     28.4,
+     -4.0,
+     -180.6
+    ],
+    [
+     28.4,
+     -4.0,
+     -161.6
+    ],
+    [
+     19.65,
+     -4.0,
+     -161.6
+    ],
+    [
+     19.65,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    28.4,
+    -4.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN133",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     19.35,
+     -4.0,
+     -161.6
+    ],
+    [
+     10.7,
+     -4.0,
+     -161.6
+    ],
+    [
+     10.7,
+     -4.0,
+     -180.6
+    ],
+    [
+     19.35,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    15.02,
+    -4.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN134",
+   "type": "Water plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -4.0,
+     -161.6
+    ],
+    [
+     1.6,
+     -4.0,
+     -180.6
+    ],
+    [
+     10.4,
+     -4.0,
+     -180.6
+    ],
+    [
+     10.4,
+     -4.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -4.0,
+    -171.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN135",
+   "type": "Recycling plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.8,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -4.0,
+     -180.6
+    ],
+    [
+     -1.6,
+     -4.0,
+     -161.6
+    ],
+    [
+     -10.4,
+     -4.0,
+     -161.6
+    ],
+    [
+     -10.4,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -4.0,
+    -171.1
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN136",
+   "type": "Recycling plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.65,
+   "height": 3.4,
+   "footprint": [
+    [
+     -10.7,
+     -4.0,
+     -161.6
+    ],
+    [
+     -19.35,
+     -4.0,
+     -161.6
+    ],
+    [
+     -19.35,
+     -4.0,
+     -180.6
+    ],
+    [
+     -10.7,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -15.02,
+    -4.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN137",
+   "type": "Recycling plant",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 8.75,
+   "height": 3.4,
+   "footprint": [
+    [
+     -28.4,
+     -4.0,
+     -161.6
+    ],
+    [
+     -28.4,
+     -4.0,
+     -180.6
+    ],
+    [
+     -19.65,
+     -4.0,
+     -180.6
+    ],
+    [
+     -19.65,
+     -4.0,
+     -161.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -28.4,
+    -4.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN138",
+   "type": "Chiller room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.45,
+   "height": 3.4,
+   "footprint": [
+    [
+     -31.6,
+     -4.0,
+     -180.6
+    ],
+    [
+     -31.6,
+     -4.0,
+     -161.6
+    ],
+    [
+     -43.05,
+     -4.0,
+     -161.6
+    ],
+    [
+     -43.05,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -31.6,
+    -4.0,
+    -179.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN139",
+   "type": "Switchgear room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 19.0,
+   "depth": 11.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     -43.35,
+     -4.0,
+     -161.6
+    ],
+    [
+     -54.75,
+     -4.0,
+     -161.6
+    ],
+    [
+     -54.75,
+     -4.0,
+     -180.6
+    ],
+    [
+     -43.35,
+     -4.0,
+     -180.6
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -49.05,
+    -4.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN140",
+   "type": "Air handling room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 11.45,
+   "depth": 9.12,
+   "height": 3.4,
+   "footprint": [
+    [
+     -55.05,
+     -4.0,
+     -161.6
+    ],
+    [
+     -66.5,
+     -4.0,
+     -161.6
+    ],
+    [
+     -66.5,
+     -4.0,
+     -170.73
+    ],
+    [
+     -55.05,
+     -4.0,
+     -170.73
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -60.78,
+    -4.0,
+    -161.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "24EN141",
+   "type": "Battery room",
+   "area": "Equator gallery",
+   "deck": 24,
+   "floor_y": -4,
+   "side": "middle",
+   "width": 16.1,
+   "depth": 10.05,
+   "height": 3.4,
+   "footprint": [
+    [
+     -69.7,
+     -4.0,
+     -172.85
+    ],
+    [
+     -69.7,
+     -4.0,
+     -161.6
+    ],
+    [
+     -71.37,
+     -4.0,
+     -161.6
+    ],
+    [
+     -79.75,
+     -4.0,
+     -168.93
+    ],
+    [
+     -79.75,
+     -4.0,
+     -177.7
+    ],
+    [
+     -72.7,
+     -4.0,
+     -177.7
+    ],
+    [
+     -72.7,
+     -4.0,
+     -172.85
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -69.7,
+    -4.0,
+    -167.23
    ],
    "shaped": true
   },
@@ -50147,7 +60643,417 @@
    "shaped": true
   },
   {
+   "id": "35HV02",
+   "type": "Power riser",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "riser",
+   "width": 4.55,
+   "depth": 1.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     -4.5,
+     -48.0,
+     -239.6
+    ],
+    [
+     -3.2,
+     -48.0,
+     -239.6
+    ],
+    [
+     -3.2,
+     -48.0,
+     -235.05
+    ],
+    [
+     -4.5,
+     -48.0,
+     -235.05
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -3.85,
+    -48.0,
+    -239.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HV03",
+   "type": "Data riser",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "riser",
+   "width": 4.55,
+   "depth": 1.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     -2.9,
+     -48.0,
+     -239.6
+    ],
+    [
+     -1.6,
+     -48.0,
+     -239.6
+    ],
+    [
+     -1.6,
+     -48.0,
+     -235.05
+    ],
+    [
+     -2.9,
+     -48.0,
+     -235.05
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -48.0,
+    -237.33
+   ],
+   "shaped": true
+  },
+  {
    "id": "35HM01",
+   "type": "Pilot mess",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 11.0,
+   "depth": 6.0,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -48.0,
+     -214.0
+    ],
+    [
+     -1.6,
+     -48.0,
+     -203.0
+    ],
+    [
+     -7.6,
+     -48.0,
+     -203.0
+    ],
+    [
+     -7.6,
+     -48.0,
+     -214.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -48.0,
+    -208.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM02",
+   "type": "Simulator room",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 11.0,
+   "depth": 6.0,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -48.0,
+     -203.0
+    ],
+    [
+     1.6,
+     -48.0,
+     -214.0
+    ],
+    [
+     7.6,
+     -48.0,
+     -214.0
+    ],
+    [
+     7.6,
+     -48.0,
+     -203.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -48.0,
+    -208.5
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM03",
+   "type": "Suit room",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 9.2,
+   "depth": 6.0,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -48.0,
+     -223.5
+    ],
+    [
+     -1.6,
+     -48.0,
+     -214.3
+    ],
+    [
+     -7.6,
+     -48.0,
+     -214.3
+    ],
+    [
+     -7.6,
+     -48.0,
+     -223.5
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -48.0,
+    -218.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM04",
+   "type": "Fitness room",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 11.2,
+   "depth": 6.0,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -48.0,
+     -214.3
+    ],
+    [
+     1.6,
+     -48.0,
+     -225.5
+    ],
+    [
+     7.6,
+     -48.0,
+     -225.5
+    ],
+    [
+     7.6,
+     -48.0,
+     -214.3
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -48.0,
+    -219.9
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM05",
+   "type": "Washroom",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 9.2,
+   "depth": 6.0,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -48.0,
+     -233.0
+    ],
+    [
+     -1.6,
+     -48.0,
+     -223.8
+    ],
+    [
+     -7.6,
+     -48.0,
+     -223.8
+    ],
+    [
+     -7.6,
+     -48.0,
+     -233.0
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -48.0,
+    -228.4
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM06",
+   "type": "Training room",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 8.7,
+   "depth": 6.0,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -48.0,
+     -225.8
+    ],
+    [
+     1.6,
+     -48.0,
+     -234.5
+    ],
+    [
+     7.6,
+     -48.0,
+     -234.5
+    ],
+    [
+     7.6,
+     -48.0,
+     -225.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -48.0,
+    -230.15
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM07",
+   "type": "Electrical room",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 6.0,
+   "depth": 5.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.6,
+     -48.0,
+     -248.4
+    ],
+    [
+     -1.6,
+     -48.0,
+     -242.8
+    ],
+    [
+     -7.6,
+     -48.0,
+     -242.8
+    ],
+    [
+     -7.6,
+     -48.0,
+     -248.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -1.6,
+    -48.0,
+    -245.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM08",
+   "type": "Telecom room",
+   "area": "Hangar block",
+   "deck": 35,
+   "floor_y": -48,
+   "side": "service",
+   "width": 6.0,
+   "depth": 5.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     1.6,
+     -48.0,
+     -242.8
+    ],
+    [
+     1.6,
+     -48.0,
+     -248.4
+    ],
+    [
+     7.6,
+     -48.0,
+     -248.4
+    ],
+    [
+     7.6,
+     -48.0,
+     -242.8
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.6,
+    -48.0,
+    -245.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "35HM09",
    "type": "Air handling room",
    "area": "Hangar block",
    "deck": 35,
@@ -50188,7 +61094,7 @@
    "shaped": true
   },
   {
-   "id": "35HM02",
+   "id": "35HM10",
    "type": "Electrical room",
    "area": "Hangar block",
    "deck": 35,
@@ -50229,7 +61135,7 @@
    "shaped": true
   },
   {
-   "id": "35HM03",
+   "id": "35HM11",
    "type": "Telecom room",
    "area": "Hangar block",
    "deck": 35,
@@ -50311,7 +61217,212 @@
    "shaped": true
   },
   {
+   "id": "36HV02",
+   "type": "Power riser",
+   "area": "Hangar block",
+   "deck": 36,
+   "floor_y": -52,
+   "side": "riser",
+   "width": 4.55,
+   "depth": 1.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     -4.5,
+     -52.0,
+     -239.6
+    ],
+    [
+     -3.2,
+     -52.0,
+     -239.6
+    ],
+    [
+     -3.2,
+     -52.0,
+     -235.05
+    ],
+    [
+     -4.5,
+     -52.0,
+     -235.05
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -3.85,
+    -52.0,
+    -239.6
+   ],
+   "shaped": true
+  },
+  {
+   "id": "36HV03",
+   "type": "Data riser",
+   "area": "Hangar block",
+   "deck": 36,
+   "floor_y": -52,
+   "side": "riser",
+   "width": 4.55,
+   "depth": 1.3,
+   "height": 3.4,
+   "footprint": [
+    [
+     -2.9,
+     -52.0,
+     -239.6
+    ],
+    [
+     -1.6,
+     -52.0,
+     -239.6
+    ],
+    [
+     -1.6,
+     -52.0,
+     -235.05
+    ],
+    [
+     -2.9,
+     -52.0,
+     -235.05
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -2.25,
+    -52.0,
+    -239.6
+   ],
+   "shaped": true
+  },
+  {
    "id": "36HM01",
+   "type": "Washroom",
+   "area": "Hangar block",
+   "deck": 36,
+   "floor_y": -52,
+   "side": "service",
+   "width": 6.6,
+   "depth": 4.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     -1.0,
+     -52.0,
+     -242.8
+    ],
+    [
+     -7.6,
+     -52.0,
+     -242.8
+    ],
+    [
+     -7.6,
+     -52.0,
+     -247.4
+    ],
+    [
+     -1.0,
+     -52.0,
+     -247.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    -3.29,
+    -52.0,
+    -242.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "36HM02",
+   "type": "Electrical room",
+   "area": "Hangar block",
+   "deck": 36,
+   "floor_y": -52,
+   "side": "service",
+   "width": 5.2,
+   "depth": 4.6,
+   "height": 3.4,
+   "footprint": [
+    [
+     4.5,
+     -52.0,
+     -242.8
+    ],
+    [
+     -0.7,
+     -52.0,
+     -242.8
+    ],
+    [
+     -0.7,
+     -52.0,
+     -247.4
+    ],
+    [
+     4.5,
+     -52.0,
+     -247.4
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    1.9,
+    -52.0,
+    -242.8
+   ],
+   "shaped": true
+  },
+  {
+   "id": "36HM03",
+   "type": "Telecom room",
+   "area": "Hangar block",
+   "deck": 36,
+   "floor_y": -52,
+   "side": "service",
+   "width": 12.1,
+   "depth": 3.4,
+   "height": 3.4,
+   "footprint": [
+    [
+     4.5,
+     -52.0,
+     -234.7
+    ],
+    [
+     4.5,
+     -52.0,
+     -231.3
+    ],
+    [
+     -7.6,
+     -52.0,
+     -231.3
+    ],
+    [
+     -7.6,
+     -52.0,
+     -234.7
+    ]
+   ],
+   "windows": [],
+   "status": "shell",
+   "door": [
+    4.5,
+    -52.0,
+    -233.0
+   ],
+   "shaped": true
+  },
+  {
+   "id": "36HM04",
    "type": "Air handling room",
    "area": "Hangar block",
    "deck": 36,
@@ -50352,7 +61463,7 @@
    "shaped": true
   },
   {
-   "id": "36HM02",
+   "id": "36HM05",
    "type": "Electrical room",
    "area": "Hangar block",
    "deck": 36,
@@ -50393,7 +61504,7 @@
    "shaped": true
   },
   {
-   "id": "36HM03",
+   "id": "36HM06",
    "type": "Telecom room",
    "area": "Hangar block",
    "deck": 36,
@@ -51765,6 +62876,198 @@
      ],
      "width": 2.6,
      "loop": false
+    },
+    {
+     "points": [
+      [
+       68.1,
+       0.0,
+       -160.0
+      ],
+      [
+       68.1,
+       0.0,
+       -319.8
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       63.8,
+       0.0,
+       -305.3
+      ],
+      [
+       73.16,
+       0.0,
+       -305.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       30.0,
+       0.0,
+       -160.0
+      ],
+      [
+       30.0,
+       0.0,
+       -201.4
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       48.9,
+       0.0,
+       -221.2
+      ],
+      [
+       98.75,
+       0.0,
+       -221.2
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       68.1,
+       0.0,
+       -179.3
+      ],
+      [
+       94.03,
+       0.0,
+       -179.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -68.1,
+       0.0,
+       -160.0
+      ],
+      [
+       -68.1,
+       0.0,
+       -319.8
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -63.8,
+       0.0,
+       -305.3
+      ],
+      [
+       -73.16,
+       0.0,
+       -305.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -30.0,
+       0.0,
+       -160.0
+      ],
+      [
+       -30.0,
+       0.0,
+       -201.4
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -48.9,
+       0.0,
+       -221.2
+      ],
+      [
+       -98.75,
+       0.0,
+       -221.2
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -68.1,
+       0.0,
+       -179.3
+      ],
+      [
+       -94.03,
+       0.0,
+       -179.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -86.53,
+       0.0,
+       -267.1
+      ],
+      [
+       86.53,
+       0.0,
+       -267.1
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -52.65,
+       0.0,
+       -363.0
+      ],
+      [
+       52.65,
+       0.0,
+       -363.0
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
     }
    ]
   },
@@ -51924,6 +63227,198 @@
        4.5,
        -4.0,
        -261.5
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       68.1,
+       -4.0,
+       -160.0
+      ],
+      [
+       68.1,
+       -4.0,
+       -319.8
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       63.8,
+       -4.0,
+       -305.3
+      ],
+      [
+       73.16,
+       -4.0,
+       -305.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       30.0,
+       -4.0,
+       -160.0
+      ],
+      [
+       30.0,
+       -4.0,
+       -261.5
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       68.1,
+       -4.0,
+       -179.3
+      ],
+      [
+       94.03,
+       -4.0,
+       -179.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -68.1,
+       -4.0,
+       -160.0
+      ],
+      [
+       -68.1,
+       -4.0,
+       -319.8
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -63.8,
+       -4.0,
+       -305.3
+      ],
+      [
+       -73.16,
+       -4.0,
+       -305.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -30.0,
+       -4.0,
+       -160.0
+      ],
+      [
+       -30.0,
+       -4.0,
+       -261.5
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -68.1,
+       -4.0,
+       -179.3
+      ],
+      [
+       -94.03,
+       -4.0,
+       -179.3
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -88.49,
+       -4.0,
+       -261.5
+      ],
+      [
+       88.49,
+       -4.0,
+       -261.5
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -52.65,
+       -4.0,
+       -363.0
+      ],
+      [
+       52.65,
+       -4.0,
+       -363.0
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -98.75,
+       -4.0,
+       -221.2
+      ],
+      [
+       98.75,
+       -4.0,
+       -221.2
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -5.2,
+       -4.0,
+       -241.2
+      ],
+      [
+       4.5,
+       -4.0,
+       -241.2
       ]
      ],
      "width": 2.6,
@@ -52305,6 +63800,22 @@
      ],
      "width": 2.6,
      "loop": false
+    },
+    {
+     "points": [
+      [
+       -5.2,
+       -48.0,
+       -241.2
+      ],
+      [
+       4.5,
+       -48.0,
+       -241.2
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
     }
    ]
   },
@@ -52340,6 +63851,22 @@
        6.1,
        -52.0,
        -249.15
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    },
+    {
+     "points": [
+      [
+       -5.2,
+       -52.0,
+       -241.2
+      ],
+      [
+       6.1,
+       -52.0,
+       -241.2
       ]
      ],
      "width": 2.6,

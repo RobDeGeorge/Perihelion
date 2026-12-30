@@ -70,6 +70,7 @@ def footprint(p, hall):
 # ---- risers: straight shafts for pipes and cables beside the stairs and lifts, one closet with a door on every deck they pass
 RISERS = {   # name: (x0, x1, y1, top floor, bottom floor, area letter). y1 is the wall to the lift lobby
     'Wet riser': (-7.2, -4.5, 199.8, 80, -52), 'Power riser A': (-4.5, -3.2, 219.6, 80, -4), 'Data riser A': (-2.9, -1.6, 219.6, 80, -4),
+    'Power riser C': (-4.5, -3.2, 239.6, -4, -52), 'Data riser C': (-2.9, -1.6, 239.6, -4, -52),      # down to the hangar decks, beside stairs D
     'Power riser B': (-4.5, -3.2, 259.9, 64, -4), 'Data riser B': (-2.9, -1.6, 259.9, 64, -4), 'Aft riser': (-6.3, -4.5, -269.6, 80, 0)}
 RISER_L = 4.55
 def risers(z):
@@ -104,11 +105,61 @@ def program_aft(odd):
     if rest: out.append(('Air handling room', rest.pop(len(rest)*2//3)))
     return out+[('Plant room', p) for p in rest]
 # service rooms on the decks that have no tapering courts: (deck heights, type, x0, y0, x1, y1)
-FIXED = [((0,), 'Air handling room', -11.6, 266.3, -1.6, 276.5), ((0,), 'Electrical room', 1.6, 266.3, 11.6, 272.), ((0,), 'Telecom room', -11.6, 276.8, -1.6, 280.4), ((0,), 'Pump room', 1.6, 272.3, 11.6, 278.), ((0,), 'Washroom', 1.6, 352.6, 11.6, 357.3),
-         ((0,), 'Air handling room', -11.6, 346.6, -1.6, 356.8), ((0,), 'Locker room', 1.6, 346.6, 11.6, 352.3), ((0,), 'Washroom', 1.6, 357.6, 11.6, 362.3), ((0,), 'Electrical room', -11.6, 357.1, -1.6, 362.8), ((0,), 'Small store', 1.6, 362.6, 11.6, 367.3),      # deck 23: between the garden and the wells of the cargo hold, and forward of the hold
-         ((-4,), 'Air handling room', -11.6, 222.8, -1.6, 233.), ((-4,), 'Electrical room', -11.6, 233.3, -1.6, 239.), ((-4,), 'Telecom room', -11.6, 239.3, -1.6, 244.), ((-4,), 'Pump room', -11.6, 244.3, -1.6, 250.), ((-4,), 'Washroom', -11.6, 250.3, -1.6, 255.),
-         ((-4,), 'Air handling room', 1.6, 222.8, 11.6, 233.), ((-4,), 'Locker room', 1.6, 233.3, 11.6, 239.), ((-4,), 'Washroom', 1.6, 239.3, 11.6, 244.), ((-4,), 'Electrical room', 1.6, 244.3, 11.6, 250.), ((-4,), 'Small store', 1.6, 250.3, 11.6, 255.),
+FIXED = [((0,), 'Air handling room', -11.6, 268.7, -1.6, 280.4), ((0,), 'Electrical room', 1.6, 268.7, 7.4, 280.4), ((0,), 'Telecom room', 7.7, 268.7, 13.4, 280.4),      # deck 23: between the garden and the cargo wells
+         ((-4,), 'Air handling room', -11.6, 222.8, -1.6, 233.), ((-4,), 'Air handling room', 1.6, 222.8, 11.6, 233.), ((-4,), 'Washroom', -11.6, 242.9, -1.6, 249.), ((-4,), 'Pump room', 1.6, 242.9, 11.6, 249.), ((-4,), 'Electrical room', -11.6, 249.3, -1.6, 255.), ((-4,), 'Telecom room', 1.6, 249.3, 11.6, 255.),
+         # deck 35, on the island between the hangar bays
+         ((-48,), 'Pilot mess', -7.6, 203., -1.6, 214.), ((-48,), 'Simulator room', 1.6, 203., 7.6, 214.), ((-48,), 'Suit room', -7.6, 214.3, -1.6, 223.5), ((-48,), 'Fitness room', 1.6, 214.3, 7.6, 225.5), ((-48,), 'Washroom', -7.6, 223.8, -1.6, 233.), ((-48,), 'Training room', 1.6, 225.8, 7.6, 234.5),
+         ((-48,), 'Electrical room', -7.6, 242.8, -1.6, 248.4), ((-48,), 'Telecom room', 1.6, 242.8, 7.6, 248.4),
+         # deck 36, forward of flight control
+         ((-52,), 'Washroom', -7.6, 242.8, -1., 247.4), ((-52,), 'Electrical room', -.7, 242.8, 4.5, 247.4), ((-52,), 'Telecom room', -7.6, 231.3, 4.5, 234.7),
          ((-48, -52), 'Air handling room', -7.6, 185.4, -.2, 194.9), ((-48, -52), 'Electrical room', .1, 185.4, 4.5, 190.), ((-48, -52), 'Telecom room', .1, 190.3, 4.5, 194.9)]
 def corner(z, p, light):
     """use of a room at a corner of the hull. light = it has windows"""
     return (('Corner lounge', 'Winter garden', 'Reading room')[round((92-z)/4) % 3] if p.area > 45 else 'Lookout') if light else ('Plant room' if p.area > 60 and z == 40 and p.centroid.y < 240 else 'Long store' if p.area > 25 else 'Small store')      # deck 13 has no outlook beside the hull: the tower's main plant stands there
+
+# ---- the middle of decks 23 and 24, between the ring of rooms along the hull, the garden and the cargo hold
+AISLE, FAR, STUB = 30., 68.1, 305.3                        # x of the two long corridors on each side; y of the short corridor to stairs G beside the cargo wells
+CROSS = {0: (221.2, 267.1, 363.), -4: (221.2, 261.5, 363.)}      # y of the corridors across the ship; the lift lobby at 201.4 is one more
+BULKHEAD = dict(y=(202.85, 280.85, 346.55), x=(66.65,))    # pressure bulkheads PB1, the same lines on both decks: y right across the ship; x to port and starboard, between y 202.85 and the ring
+COLS = (0, 10.55, 19.5, AISLE, 43.2, 54.9, FAR, 79.9, 200.)      # party walls at these x, 11.73 m apart at most: as far as a deck beam DB5 carries plant (S-002)
+ROWS = {0: ((161., 180.75, 201.), (202., 221.2), (221.2, 241.5, 262.), (262.3, 281.)), -4: ((161., 180.75, 201.), (202., 221.2), (221.2, 241.8, 261.5), (261.5, 281.))}
+SIDE = (281., 292.75, 305.3, 318.3, 328., 337.5, 346.4)    # the strips beside the cargo wells, cut across
+BOW = (346.7, 363., 380.)
+TWO_DOORS = ('Muster hall', 'Sports hall', 'Market hall', 'Club room', 'Music room', 'Training room', 'Crop hall', 'Switchgear room', 'Battery room')      # many people, or a way out past a fault
+SERVICE = {   # (row start, column at x) -> small service rooms one behind the other, starting at the corridor at FAR
+    0: {(202., 60.): ('Electrical room', 'Telecom room', 'Washroom'), (161., 60.): ('Air handling room', 'Washroom'), (262.3, 60.): ('Air handling room', 'Electrical room')},
+    -4: {(202., 60.): ('Electrical room', 'Telecom room', 'Washroom'), (161., 60.): ('Air handling room', 'Washroom'), (261.5, 60.): ('Electrical room', 'Telecom room', 'Pump room')}}
+def use(z, x, y, a):
+    """what a room of the middle is for. Public life on deck 23 round the garden, crops, plant and stores on deck 24"""
+    s, X = x > 0, abs(x)
+    if z == 0 and y > 364 and X < 31: return 'Repair shop'          # next to the sensor bays in the bow
+    if a < 30: return 'Small store' if a < 14 else 'Long store'
+    if z == 0:
+        if y < 201: return ('Training room' if y > 181 else 'Parts store') if X < 30 else ('Repair shop' if s else 'Parts store') if X < 69 else ('Music room' if s else 'Training room') if y > 181 else 'Parts store'
+        if y < 262: return (('Market hall' if s else 'Muster hall') if y < 221.2 else ('Sports hall' if s else 'Club room') if y < 241.5 else ('Muster hall' if s else 'Sports hall')) if X < 69 else 'Club room' if y < 241 else 'Repair shop'
+        if y < 281: return 'Freight lobby' if X < 30 else 'Quarantine room' if X < 45 else 'Parts store'
+        return 'Warehouse'
+    if y < 201: return ('Water plant' if s else 'Recycling plant') if X < 30 else ('Chiller room' if X < 44 else 'Switchgear room' if X < 56 else 'Battery room') if y < 181 else ('Switchgear room' if X < 44 else 'Chiller room') if X < 69 else 'Water plant'
+    if y < 281: return ('Harvest room' if y < 221.2 else 'Cold room' if y > 261 else 'Crop hall') if X < 30 else 'Crop hall' if X < 69 else 'Crop hall' if y < 262 else 'Cold room'
+    return 'Warehouse' if y < 346.6 or X > 10.5 else 'Parts store'
+def middle(z, hall, taken):
+    """-> (rooms [(type, polygon)], shafts). hall = the corridors of this deck, taken = everything else that stands there"""
+    loop = Polygon(hall.exterior); free = sq(loop, -WALL).difference(sq(hall, WALL)).difference(unary_union([sq(t, WALL) for t in taken])); out, left = [], []
+    def cell(x0, x1, y0, y1): return sbox(x0+WALL/2, y0+WALL/2, x1-WALL/2, y1-WALL/2).intersection(free)
+    def add(g, small=None):
+        for p in polys(sq(sq(g, -.9), .9).intersection(g)):
+            p = clean(Polygon(p.exterior)) if not p.interiors else p
+            if not p.interiors and p.area >= SMALL and touch(p, hall)[0] >= 1.7: out.append((small or use(z, p.centroid.x, p.centroid.y, p.area), p))
+            else: a, b = split(p, hall, 230.); out.extend((small or use(z, q.centroid.x, q.centroid.y, q.area), q) for q in a); left.extend(b)
+    for row in ROWS[z]:
+        for y0, y1 in zip(row, row[1:]):
+            for x0, x1 in zip(COLS, COLS[1:]):
+                for s in (1, -1):
+                    a, b = sorted((s*x0, s*x1)); k = SERVICE[z].get((y0, 60.)) if x0 == 54.9 else None
+                    if k: h = (y1-y0)/len(k); [add(cell(a, b, y0+i*h, y0+(i+1)*h), n) for i, n in enumerate(k)]
+                    else: add(cell(a, b, y0, y1))
+    for y0, y1 in zip(SIDE, SIDE[1:]): [add(cell(*sorted((s*41.4, s*200.)), y0, y1).intersection(sbox(-FAR, 0, FAR, 500) if y1 < 306 else sbox(-200, 0, 200, 500))) for s in (1, -1)]
+    for y0, y1 in ((SIDE[0], SIDE[2]-1.),): [add(cell(*sorted((s*FAR, s*200.)), y0, y1)) for s in (1, -1)]
+    for y0, y1 in zip(BOW, BOW[1:]):
+        for x0, x1 in zip((0, 10.55, 19.5, 31., 42.5), (10.55, 19.5, 31., 42.5, 200.)): [add(cell(*sorted((s*x0, s*x1)), y0, y1)) for s in (1, -1)]
+    return out, left

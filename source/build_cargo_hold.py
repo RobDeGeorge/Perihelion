@@ -195,11 +195,11 @@ for sx in (-1, 1):
         q = container('ContainerHung', (.66, .40, .07), 'FRAGILE', 1., False, False, 'FRAGILE, PROBABLY'); hang.v += [v+V((0, 0, -drop-CHT-.3)) for v in q.v]; b = len(hang.v)-len(q.v); hang.f += [[b+j for j in f] for f in q.f]; hang.m += q.m; hang.c += q.c; hang.s += q.s
 
 # ------------------------------------------------------------------ APRON: freight lift, dispatch, lost property
-lx0, lx1, ly0, ly1 = 16., 30., 268., 278.
+lx0, lx1, ly0, ly1 = halls.VEH['lift']
 rail(pr, (lx0, ly0-.1, F), (lx1, ly0-.1, F))                                                # the platform and its gates are in build_freight_lift.py
 for x in (lx0-.4, lx1+.4):
     for y in (ly0+.3, ly1-.3): solid(pr, (x-.3, y-.3, F), (x+.3, y+.3, F+7.5), HULL, ORANGE, .05); box(pr, (x+(.32 if x < 23 else -.32), y, F+3.7), (.06, .2, 7), MECH, STEEL); box(pr, (x, y, F+7.65), (.3, .3, .3), RED)
-    box(pr, (x, 273, F+7.2), (.5, 9.4, .5), HULL, ORANGE, .05); rail(pr, (x, ly0+.6, F), (x, ly1-.6, F))
+    box(pr, (x, (ly0+ly1)/2, F+7.2), (.5, 9.4, .5), HULL, ORANGE, .05); rail(pr, (x, ly0+.6, F), (x, ly1-.6, F))
 box(pr, (23, ly0+.3, F+7.2), (14.8, .5, .5), HULL, ORANGE, .05); box(pr, (23, ly0+.3, F+6.3), (9, .16, 1.2), PAINT, NAVY); text(pr, 'FREIGHT LIFT', .75, (23, ly0+.4, F+6.3), (-1, 0, 0), UP, PAINT, WHT, 2)
 solid(pr, (31.6, 275.1, F), (32.2, 275.6, F+1.3), HULL, YEL, .04); display(pr, 'jobs', (31.9, 275.62, F+1.55), (-1, 0, 0), (0, -.3, .95), .7, .45, 6, .04); label(pr, 'DOWN IS THE ONE THAT ISN\'T UP', .07, (31.9, 275.615, F+1.0), (-1, 0, 0), BLK)
 # dispatch office

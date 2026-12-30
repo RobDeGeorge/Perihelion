@@ -1,6 +1,6 @@
 """Structural drawings S: basis and checks, the written calculation, a framing plan of every deck, wall and joint details, steel by deck.   python steel.py [S-108 ...]"""
 import sheet as K; from sheet import *; import struct_calc as Q, framing as FR; from basis import *
-BLUE, RED, GRN, ORA = '#1f5fa8', '#c0301c', '#2b7a45', '#c7761a'; COL = {'DB1': '#7d8b97', 'DB2': GRN, 'DB3': ORA, 'DB4': '#8e3fa0', 'DB5': RED}; LWT = {'DB1': .18, 'DB2': .25, 'DB3': .3, 'DB4': .35, 'DB5': .4}
+BLUE, RED, GRN, ORA = '#1f5fa8', '#c0301c', '#2b7a45', '#c7761a'; PB = '#b0127b'; COL = {'DB1': '#7d8b97', 'DB2': GRN, 'DB3': ORA, 'DB4': '#8e3fa0', 'DB5': RED}; LWT = {'DB1': .18, 'DB2': .25, 'DB3': .3, 'DB4': .35, 'DB5': .4}
 def tower(z):
     p = max(polys(G.hull(z).intersection(box(-300, 0, 300, 600))), key=lambda q: q.area); return p.area, p.exterior.length
 def worst():
@@ -35,6 +35,13 @@ def calculation(pdf):
         y -= 3
     if x > 360: print('CALCULATION OFF THE SHEET')
     s.notes(['#Symbols', 'p pressure, b spacing of frames, t plate thickness, w load per metre, L span, D plate stiffness, Z section modulus, I second moment of area, A area.', '#Sources', 'Plate and beam formulas: Roark. Column curves and slenderness limits: EN 1993-1-1. Load factors: EN 1990. Glass pane factor 0.485 for sides 1 : 1.5, all edges simply held.', '#Program', 'cad/struct_calc.py makes this text and the table on S-001 from the same numbers, and stops if a member is overloaded.']); s.save(pdf)
+def bulkheads(z):
+    """pressure bulkheads that stand on this deck, from source/shaping.py"""
+    if z not in (0, -4): return []
+    import shaping as SH; H = unary_union([Polygon(p.exterior) for p in polys(G.hull(z))]); B = SH.BULKHEAD; y0 = min(B['y']); out = []
+    for q in [LineString([(-200, y), (200, y)]) for y in B['y']]+[LineString([(k*x, y0), (k*x, 400)]) for x in B['x'] for k in (1, -1)]:
+        g = q.intersection(H); g = max(getattr(g, 'geoms', [g]), key=lambda e: e.length); out.append(g)
+    return out
 def framing_plan(no, z, nm, c, pdf):
     d = DK[z]; s, ax, sc = deck_view(no, f'Framing plan, deck {d.no}', z, nm, c, tags=False); f = FR.frame(z); m = sc/1000; IN = lambda p: c.contains(Point(p)); cnt = {}
     for k, a, b, r, L in f['beams']:
@@ -55,10 +62,17 @@ def framing_plan(no, z, nm, c, pdf):
         if not IN(p): continue
         a, b = np.array(p)-0*o, np.array(p)+o*(.42 if k == 'WF1' else .35)*max(1, sc/200); line(ax, [t2(a), t2(b)], INK if k == 'WF1' else BLUE, .6 if k == 'WF1' else .3, 7); nw += k == 'WF1'; n1 += k == 'F1'
         if k == 'WF1' and (last is None or math.dist(last, p) > 15*m*1.0): label(ax, *t2(np.array(p)-o*2.6*m), 'W', 1.8, INK, 9); last = p
-    draw(ax, T2(G.hull(z).intersection(c)), 'none', INK, .5, 6.5)
+    draw(ax, T2(G.hull(z).intersection(c)), 'none', INK, .5, 6.5); pb = bulkheads(z)
+    if z == -24:                                    # the vehicle hold round the lobby: outline only, its steel is an open point
+        import halls as HA; v = HA.VEH; h_ = unary_union([box(k*v['x0'] if k > 0 else -v['x1'], v['y0'], v['x1'] if k > 0 else -v['x0'], v['y1']) for k in (1, -1)]+[box(-v['x0'], v['cross'][0], v['x0'], v['cross'][1])]); draw(ax, T2(h_.intersection(c)), '#eef1f4', INK, .35, .5)
+        for k, n_ in ((1, 'Vehicle hold, starboard half'), (-1, 'Vehicle hold, port half')): label(ax, *t2((k*(v['x0']+6), 212)), n_, 2.6, INK, 9)
+    for q in pb:
+        w_ = q.intersection(c)
+        for g in getattr(w_, 'geoms', [w_]):
+            if g.length > 1: e_ = list(g.coords); line(ax, [t2(e) for e in e_], PB, 1.1, 8, ls=(0, (7, 2))); label(ax, *t2(np.array(g.interpolate(min(9., g.length/2)).coords[0])+(0, 1.2*m)), 'PB1', 2.2, PB, 9)
     for sid in f['odd']: r = next(q for q in d.rooms if q.id == sid); IN(r.fp.centroid.coords[0]) and label(ax, *t2(r.c.coords[0]), f'{sid} {r.type}\nfloor structure open', 2.2, RED)
-    t = FR.tie(z); al = FR.aligned(z); y = s.key([('line', INK, '-', 'Hull plate HP25', .6), ('line', BLUE, '-', f'Frame F1: {n1}', .4), ('line', INK, '-', f'Web frame WF1, marked W: {nw}', .7)]+[('line', COL[b.name], '-', f'{b.name} T {b.hw} x {b.tw} + {b.bf} x {b.tf}: {cnt[b.name]}', LWT[b.name]) for b in Q.DB if b.name in cnt]+([('line', BLUE, '-', 'Girder PG1 on pillars', .6), (BLUE, 'w', None, f'Pillar PL1 under the floor: {np_}')] if np_ else []), 566)
-    s.notes(['#Notes', 'Steel of the floor of this deck, and the hull frames that stand on it.', 'Beams rest on the walls of the deck below'+('. Nothing is designed below this deck, so its own walls are taken to go on downwards.' if f['own'] else f' (deck {d.no+1}), which are not the walls shown in grey.'), 'Beams every 1.60 m. "4 DB1 L 6.0": four beams of 6.0 m span. Deck plate 10 mm with stiffeners every 533 mm across the beams.', f'Of the lines across the ship, {t:.0%} run through deck steel without a break. '+('The middle of this deck is not designed: the deck plate has to go right across it.' if t < .1 else 'The others go round shafts and open courts.')]+([f'{al:.0%} of the web frames stand on one below. For the loss of a deck all of them should.'] if al is not None else [])+(['Red beams hang 170 mm into the ceiling void of the room below.'] if 'DB5' in cnt else []), y-6, 8.2); s.save(pdf)
+    t = FR.tie(z); al = FR.aligned(z); y = s.key([('line', INK, '-', 'Hull plate HP25', .6), ('line', BLUE, '-', f'Frame F1: {n1}', .4), ('line', INK, '-', f'Web frame WF1, marked W: {nw}', .7)]+[('line', COL[b.name], '-', f'{b.name} T {b.hw} x {b.tw} + {b.bf} x {b.tf}: {cnt[b.name]}', LWT[b.name]) for b in Q.DB if b.name in cnt]+([('line', PB, '--', 'Pressure bulkhead PB1, deck to deck', 1.1)] if pb else [])+([('line', BLUE, '-', 'Girder PG1 on pillars', .6), (BLUE, 'w', None, f'Pillar PL1 under the floor: {np_}')] if np_ else []), 566)
+    s.notes(['#Notes', 'Steel of the floor of this deck, and the hull frames that stand on it.', 'Beams rest on the walls of the deck below'+('. Nothing is designed below this deck, so its own walls are taken to go on downwards.' if f['own'] else f' (deck {d.no+1}), which are not the walls shown in grey.'), 'Beams every 1.60 m. "4 DB1 L 6.0": four beams of 6.0 m span. Deck plate 10 mm with stiffeners every 533 mm across the beams.', f'Of the lines across the ship, {t:.0%} run through deck steel without a break. '+('The hangar bays take the rest of the width on this deck. Ring frames round the bays have to tie the hull there; they are not designed.' if t < .1 and z in (-48, -52, -56) else 'The vehicle hold takes the rest of this deck. It is 16 m high and up to 63 m wide, and its roof and floor have no steel yet (G-003).' if z == -24 else 'Halls and shafts cut the rest.' if t < .1 else 'The others go round shafts and open courts.')]+([f'{al:.0%} of the web frames stand on one below. For the loss of a deck all of them should.'] if al is not None else [])+(['Red beams hang 170 mm into the ceiling void of the room below.'] if 'DB5' in cnt else []), y-6, 8.2); s.save(pdf)
 # ------------------------------------------------ details
 def rect(ax, x0, y0, x1, y1, fc='#39454f', ec=INK, lw=.18, z=4, **k): ax.add_patch(plt.Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fc=fc, ec=ec, lw=lw/.3528, zorder=z, **k))
 def quad(ax, P, fc='#39454f', ec=INK, lw=.18, z=4, **k): ax.add_patch(plt.Polygon(P, fc=fc, ec=ec, lw=lw/.3528, zorder=z, **k))
@@ -130,10 +144,13 @@ def schedule(pdf):
     s.t(330, 393, 'Lines tied: how many lines across the ship meet no gap in the deck.\nThe target is that every line is tied, straight or round an opening.\n\nWF1 on WF1: web frames that stand on a web frame of the deck below.\nThe target is 100 %, so that the hull survives the loss of a deck.', 8, va='top')
     s.notes(['#Notes', 'Weights are of steel and glass in the parts of the ship that have rooms, with no allowance for welds, brackets and waste. Add 8 %.', 'The big hangar rooms, the reactor hall, the garden and the 34 levels without rooms are not in it.', 'The same table: cad/schedules/steel.csv.']); s.save(pdf)
     write_csv('steel', list(T[0]), [[round(v, 2) if isinstance(v, float) else v for v in t.values()] for t in T])
-OPEN = [('Decks 23, 24, 35 and 36 stop at the undesigned middle of the ship', 'The hull sides are pushed apart with 608 kN per metre at every deck. The deck plate must run right across, but nothing is drawn there, and no line is tied today.', 'Architecture'),
+OPEN = [('Hangar bays cut decks 35 and 36', 'Bays A and B are 18 m high, so these two decks exist only at the ends and on the island between the bays. The hull sides there have no deck to tie them. Deep ring frames round the bays, joined by a girder at the bay ceiling, have to do it. Not designed.', 'Structure'),
+ ('The pond of the garden cuts deck 23', 'The basin is 1.25 m deep and about 170 m² (x 20.5 to 38.7 starboard, y 233.4 to 245.5). No deck beam can cross it. Its bottom needs its own shallow beams, 170 mm from the ceiling of the four crop halls below, and carries 200 t of water.', 'Structure'),
+ ('Cargo wells cut deck 23', 'Between y 281 and 346 deck 23 is a strip beside the wells and cannot tie the hull. Deck 24 and the floor of the hold, 4 m above and below, take its share: twice the load in 10 mm plate, 122 MPa. The strip has to span between them, 65 m of edge.', 'Structure'),
+ ('Pressure bulkheads on decks 23 and 24', 'Their lines are fixed now: across the ship at y 202.85, 280.85 and 346.55, and along it 66.65 m to each side (source/shaping.py, BULKHEAD). The doors where corridors cross them are not in the 3D model.', 'Modeller'),
  ('Web frames seldom stand on each other', 'Only then can the hull survive the loss of one deck joint. On most decks fewer than one in four line up (S-501). Either party walls move to a common grid, or a deep ring beam at every deck takes over.', 'Architecture'),
- ('Where the pressure bulkheads go', 'An ordinary deck cannot hold pressure on one side, so upright bulkheads must divide the ship. They need doors that shut by themselves and a stair on both sides. Size PB1 is ready.', 'Architecture, fire'),
- ('Structure of the garden, reactor hall and hangar bays', 'Rooms 28 to 64 m high have no deck to tie their walls. They need their own deep frames or curved walls, and the garden ceiling a pressure floor above or full pressure on both sides.', 'Structure'),
+ ('Where the pressure bulkheads go in the tower and the reactor housing', 'An ordinary deck cannot hold pressure on one side, so upright bulkheads must divide the ship. They need doors that shut by themselves and a stair on both sides. Size PB1 is ready.', 'Architecture, fire'),
+ ('Structure of the garden, reactor hall, cargo hold, vehicle hold, engine halls and hangar bays', 'Rooms 16 to 64 m high have no deck to tie their walls. They need their own deep frames or curved walls, and the garden ceiling a pressure floor above or full pressure on both sides.', 'Structure'),
  ('The ship as one beam', 'Bending and twisting under thrust, and the mounts of the four thrusters, have not been checked. The spine is the narrowest part.', 'Structure'),
  ('Fatigue and cracks in S690 steel', 'Every loss and return of cabin pressure is a load cycle. Needs a number of cycles, a crack growth check and inspection intervals for the deck edge weld.', 'Owner'),
  ('Beams 170 mm into the ceiling void', 'Beams DB5 over long rooms leave 130 mm of clear height above the ceiling. Ducts must run between them. Clash check with set M follows.', 'Mechanical'),

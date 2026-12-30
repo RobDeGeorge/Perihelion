@@ -81,7 +81,7 @@ for sx in (1, -1):
     for y in (CA+.5, CB-.5): paint(0, y-.08, X1-1.4, y+.08, WHT)
     for x in range(1, 68, 4): 31 < x < 41 or paint(x, (CA+CB)/2-.08, x+2, (CA+CB)/2+.08)
     for x in (31, 41): paint(x-.08, YA+1.5, x+.08, CA+.5, WHT); paint(x-.08, CB-.5, x+.08, YB-1.5, WHT)
-    for y in list(range(179, 224, 4))+list(range(240, 254, 4)): paint(35.92, y, 36.08, y+2)
+    for y in list(range(179, 218, 4))+list(range(236, 254, 4)): paint(35.92, y, 36.08, y+2)
     for i in range(8): paint(32+1.2*i, CA-1.6, 32.6+1.2*i, CA+.2, WHT, .012); paint(32+1.2*i, CB-.2, 32.6+1.2*i, CB+1.6, WHT, .012)
 side(1)
 def bay(x0, y0, x1, y1, t='', c=YEL, d=1): [paint(*q, c) for q in ((x0, y0, x1, y0+.12), (x0, y1-.12, x1, y1), (x0, y0, x0+.12, y1))]; t and ftxt(t, .5, (x0+x1)/2, y0+.55 if d > 0 else y1-.55, c, d)
@@ -207,7 +207,7 @@ for i in range(12):
     for j in range(2): paint(-(31.4+.8*i), 243+.8*j, -(32.2+.8*i), 243.8+.8*j, BLK if (i+j) % 2 else WHT, .014)
 park(bug['Red'], -34, 247.6, .05, BB, F, 'RacerOne'); park(bug['Green'], -38.2, 249.0, -.04, BB, F, 'RacerTwo')
 def cone(x, y): put(x, y, F, 0, lambda s, c: [s.mat(M.Translation((x, y, F)) @ M.Scale(1.8, 4)), mach.cone(s, 0, 0)])
-[cone(x, y) for x, y in ((-31.6, 222), (-41, 222.4), (30, 224.6), (42.4, 224.4), (17, 249.6), (28.6, 249.4), (44.8, 188.9), (8.8, 181), (-42.6, 243.6), (-30.2, 251))]
+[cone(x, y) for x, y in ((-31.6, 218), (-41, 218.4), (30, 220.6), (42.4, 220.4), (17, 249.6), (28.6, 249.4), (44.8, 188.9), (8.8, 181), (-42.6, 243.6), (-30.2, 251))]
 benches(-20.6, 178.0, 4, math.pi) if False else benches(-10.0, 214, 4, -math.pi/2)
 for x, y in ((9.4, 219.5), (-9.4, 206)): solid(pr, (x-.5, y-.35, F), (x+.5, y+.35, F+2), HULL, DRED, .04); text(pr, 'COLA 2', .2, (x+(.505 if x > 0 else .505)-0*x, y, F+1.6), (0, 1, 0), UP, PAINT, WHT, 2) if x > 0 else None
 # lookout chairs on the galleries
