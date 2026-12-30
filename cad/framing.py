@@ -107,6 +107,9 @@ def lines():
         for m, a, b, r, s in f['beams']: out.append(route.run('Deck beam '+m, r, [(*a, z-Q.FINISH-H_[m][0]/2), (*b, z-Q.FINISH-H_[m][0]/2)], H_[m][1], H_[m][0]))
         for m, a, b, r in f['girders']: out.append(route.run('Girder under pillars', r, [(*a, z-Q.FINISH-.2), (*b, z-Q.FINISH-.2)], .28, .4))
         for p, r in f['pillars']: out.append(route.run('Pillar', r, [(*p, z-4), (*p, z-.6)], dia=.22))
+    import struct_out as SO
+    for z0, z1 in (SO.O['low'], SO.O['up']):
+        for x, k in SO.frames(): g = SO.OW1 if k == 'OW1' else SO.OW2; y = SO.YW+g.h/2e3; out.append(route.run('Wall frame '+k, 'OXY', [(x, y, z0), (x, y, z1)], g.bf/1e3, g.h/1e3, n=[0., 1.]))
     return route.write('S', out)
 if __name__ == '__main__':
     load()

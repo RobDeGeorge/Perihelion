@@ -52,3 +52,34 @@ def energy(pdf):
     y = s.table(24, 238, [('Mark', 14, 'l'), ('Part', 52, 'l'), ('Size', 104, 'l')], [('Wheel', f'8 a side', f'ring of carbon fibre, radius {W.ri} to {W.ro} m, {W.hw} m wide, {W.OM*30/math.pi:,.0f} turns a minute'), ('FW1', 'Frame of two wheels', 'both bearings of both wheels, tied across the two bays; not sized yet'), ('AP1', 'Armour round each bay', 'S690QL, 1.2 m in all, in layers'), ('Panel', 'Outboard end of each bay', 'opens to space by itself; holds the cabin pressure before')], 6.6, head='Parts')
     SB.CH_(24, 188, s, mine(('Flywheel', 'Bearing', 'Armour', 'Nacelle'))); SB.working(s, 330, 372, ['17'], 150)
     s.notes(['#What this is', 'Sixteen flywheels hold the energy for one jump, 2.3 TJ. They stand in the noses of the nacelles, far from the hydrogen.', '#For the owner', f'The armour weighs {round(W.MA_, -2):,.0f} t a side, {W.MA_/2400:.0f} times the wheels. {W.tm:.1f} m of steel is the least, with nothing to spare. More, smaller wheels do not help: thinner armour, but more bays. A decision for the owner.', '#Compared with the 3D model', 'Same places and sizes. The model shows a wheel as one ring; it has to be several rims.', '#Assumed', '300 t and 145 GJ a wheel, 60 s to empty, fibre that breaks at 3,500 MPa.', '#Not covered', 'The hot gas and the push of a burst wheel, what the next bay feels, frame FW1, vacuum in the bays, the pylons of the nacelles.']); s.save(pdf)
+def bow_wall(pdf):
+    import struct_out as T; O = H.OXY; hx = O['hx']; yw, d1 = T.YW, T.OW1.h/1e3; MG = '#b0219a'; (sx0, sx1), (sy0, sy1) = T.SHX, T.SHY; FR = T.frames()
+    s = Sheet('S-143', 'Bow wall of the oxygen rooms, stairs P', '250, 75', 'Lower room -36 to -4, upper room +8 to +36', where=(-36, box(-hx, -300, hx, -269)))
+    a = s.view(24, 262, 316, 290, -39.5, -36.25, 250); s.t(26, 555, 'A  Bow wall seen from the bow side, port to the right, 1:250', 10, w='bold'); X = lambda x: -x
+    for z0, z1 in (O['low'], O['up']):
+        draw(a, box(-hx, z0, hx, z1), '#f1f2f4', INK, .5, 1); [line(a, [(-hx, z), (hx, z)], SOFT, .05, 2) for z in np.arange(z0+.6, z1, .6)]
+        for x, k in FR: w = (T.OW1 if k == 'OW1' else T.OW2).bf/2e3; draw(a, box(X(x)-w, z0, X(x)+w, z1), STL if k == 'OW1' else '#5f93bd', BLUE, .1, 4)
+    for z0, z1 in T.DOORS:
+        draw(a, box(X(T.DX[1]), z0, X(T.DX[0]), z1), 'w', MG, .5, 6); [draw(a, box(X(T.GX[1])+.33, z-.15, X(T.GX[0])-.33, z+.15), '#e39a4d', INK, .1, 5) for z in (z0-.2, z1+.2)]
+        label(a, X(4.2), (z0+z1)/2, 'door', 2.2, MG, 9)
+    [label(a, *q) for q in ((X(-20), 20, 'Upper room, frames OW1 every 1.6 m', 2.6, BLUE, 9), (X(-20), -18, 'Lower room, frames OW1 every 1.6 m', 2.6, BLUE, 9), (X(12.4), 18, 'OW2', 2.4, INK, 9), (X(12.4), -20, 'OW2', 2.4, INK, 9), (X(4.2), 14, 'OH1', 2.2, '#a55a12', 9), (0, 2, 'between the rooms: jump leads and pipes, not on this sheet', 2.4, SOFT, 9))]
+    dim(a, (X(hx)+1.5, O['low'][0]), (X(hx)+1.5, O['low'][1]), 0, 7); dim(a, (X(hx)+1.5, O['up'][0]), (X(hx)+1.5, O['up'][1]), 0, 7)
+    c = s.view(352, 262, 142, 290, -301., -36.25, 250); s.t(354, 555, 'B  Section at x 8.3, bow to the right, 1:250', 10, w='bold')
+    for z0, z1 in (O['low'], O['up']):
+        draw(c, box(-300, z0, -278, z1), '#eef4fa', INK, .4, 1); draw(c, box(-278, z0, yw, z1), '#59656f', INK, .1, 4); draw(c, box(yw, z0, yw+d1, z1), STL, BLUE, .2, 3); label(c, -289, (z0+z1)/2, 'Upper oxygen\nroom' if z0 > 0 else 'Lower oxygen\nroom', 2.4, SOFT, 9)
+    draw(c, box(sy0-.3, -36, sy1+.3, 0), '#f7e4f4', MG, .3, 3); [line(c, [(sy0, z), (sy1, z)], MG, .2, 4) for z in range(-32, 0, 4)]; line(c, [(sy0-.3, 0), (sy0-.3, 36)], SOFT, .2, 3); line(c, [(sy1+.3, 0), (sy1+.3, 36)], SOFT, .2, 3)
+    for z0, z1 in T.DOORS: draw(c, box(-278.1, z0, yw+d1+.1, z1), 'w', MG, .3, 6)
+    label(c, (sy0+sy1)/2, -10, 'new\nshaft', 2.2, MG, 9); label(c, (sy0+sy1)/2, 14, 'stairs P,\nas now', 2., SOFT, 9); label(c, -268.4, 1.6, 'deck 23', 2., INK, 9)
+    b = s.view(505, 392, 150, 160, 5.2, -278.9, 75); s.t(505, 555, 'C  Plan at a door, bow up, 1:75', 10, w='bold'); draw(b, box(5.3, -278, 12.8, yw+.015), '#59656f', INK, .1, 3)
+    for x, k in FR:
+        if 5.4 < x < 12.8: g = T.OW1 if k == 'OW1' else T.OW2; f, t, w = g.bf/2e3, g.tf/1e3, g.tw/2e3; [draw(b, q, BLUE, 'none', .1, 5) for q in (box(x-f, yw, x+f, yw+t), box(x-w, yw, x+w, yw+g.h/1e3), box(x-f, yw+g.h/1e3-t, x+f, yw+g.h/1e3))]; label(b, x, yw+g.h/1e3+.3, k, 2.2, BLUE, 9)
+    draw(b, box(T.DX[0], -278.05, T.DX[1], yw+.05), 'w', MG, .3, 4)
+    pw = unary_union([box(T.DX[0], yw, T.DX[1], sy1+1.9), box(T.DX[0], sy1+.3, sx1, sy1+1.9)]); sh = box(sx0, sy0, sx1, sy1); draw(b, unary_union([pw.buffer(.3, join_style=2), sh.buffer(.3, join_style=2)]).intersection(box(0, yw, 20, 0)).difference(unary_union([pw, sh])), '#e8b9e0', MG, .2, 4)
+    for x in (sx0-.02, sx1-.21):
+        for y in (sy0-.02, sy1-.21): draw(b, box(x, y, x+.23, y+.23).difference(box(x+.02 if x < sx0 else x, y+.02 if y < sy0 else y, x+.23 if x < sx0 else x+.21, y+.23 if y < sy0 else y+.21)), INK, 'none', .1, 6)
+    label(b, 8.3, -272.6, 'way with\nlock', 2.4, MG, 9); label(b, 10.95, -271.9, 'shaft', 2.6, MG, 9); label(b, 10., -268.5, 'lobby', 2.4, MG, 9)
+    dim(b, (T.GX[0], -277), (T.GX[1], -277), 0, 8); dim(b, (T.DX[0], -270.6), (T.DX[1], -270.6), 0, 7); dim(b, (sx0, -273.2), (sx1, -273.2), 0, 7); s.bar(40, 252, 250)
+    G = lambda g: f'{g.h*1:,.0f} deep, web {g.tw}, flanges {g.bf} x {g.tf}'; L = lambda g: f'plate {g.tp}, web {g.hw} x {g.tw}, flange {g.bf} x {g.tf}'
+    s.table(24, 238, [('Mark', 14, 'l'), ('Part', 62, 'l'), ('Size, mm', 88, 'l'), ('Steel', 22, 'l')], [('OW1', 'Frame of the wall, every 1.6 m', G(T.OW1), 'S690QL'), ('OW2', 'Frame beside the doors', G(T.OW2), 'S690QL'), ('OS1', 'Stiffener of the wall, every 0.60 m', L(T.OS1), 'S690QL'), ('OH1', 'Bar over and under a door', L(T.OH1), 'S690QL'), ('SS1', 'Stiffener of the shaft, every 0.60 m', L(T.SS1), 'S690QL'), ('Post', 'Corner posts of the shaft', 'angle 230 x 230 x 20', 'S690QL')], 6.6, head='Parts')
+    SB.CH_(24, 170, s, T.MYC); SB.working(s, 330, 238, ['18'], 150)
+    s.notes(['#What this is', 'The wall that holds the air between the oxygen rooms and the rooms in front of them, and the steel of the new way out to stairs P. Magenta is proposed.', '#For the owner', 'The frames are needed with or without the doors. The doors add little steel; the new shaft weighs about 110 t.', '#Compared with the 3D model', f'The model has a wall of 0.4 m and nothing behind it. The frames take {d1:.1f} m on the bow side, y {yw} to {yw+d1:.1f}. No pipe, duct or cable of the other sets runs there.', '#Assumed', f'{T.P:.0f} kPa on one side, nothing on the other. Frames stand free from floor to roof.', '#Not covered', 'Aft wall and side walls of the rooms, floors and roofs under this pull, joints, brackets that keep the frames upright, cold liquid that splashes on the steel above the basin.']); s.save(pdf)
