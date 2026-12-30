@@ -52,7 +52,7 @@ def sights(r, t):
                 for z in (1.5, 1.95, 2.4): yield i+1, V((x-.5 if x > 0 else x+.5, .6, 1.7)), V((x, 3.5, z))
 def placements(out):
     D = json.load(open(f'{out}/rooms.json'))
-    for r in D['rooms']: x, y, z = r['at']; yield r, D['templates'][r['type']], M.Translation((x, -z, y)) @ M.Rotation(r['yaw'], 4, 'Z')
+    for r in D['rooms']: x, y, z = r['at']; t = D['templates'][r['type']]; yield {**r, 'type': r['type'].removesuffix(' '+r['id'])}, t, M.Translation((x, -z, y)) @ M.Rotation(r['yaw'], 4, 'Z')
 def room_meshes(out, visible=False):
     """yields (room, object name, world vertices, faces) for each part actually present in each room"""
     parts = {}

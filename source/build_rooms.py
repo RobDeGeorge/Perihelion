@@ -1,6 +1,7 @@
 """Furnished rooms. One model per room type, placed in every room of that type by rooms.json.
 Writes room_<type>.glb, room_<type>_collider.glb and rooms.json.   usage: python build_rooms.py <texdir> <outdir> 0 [render_dir [views]]"""
 from interior_kit import *
+import door_move
 import json, cabin, bridge, mess, reactor, medbay, hydro, lounge, mach, gym, office, shop, galley, observe, stores, pods, eva, lab, comp, pilot, officer, brief, ops, senior, laundry, vault, power, air, tankroom, deep, shelter
 REN = sys.argv[4] if len(sys.argv) > 4 else None
 PLAN = json.load(open(f'{OUT}/deck_plan.json')); W = lambda q: V((q[0], -q[2], q[1])); B = lambda v: [round(v.x, 3), round(v.z, 3), round(-v.y, 3)]
@@ -56,12 +57,14 @@ for n, (f, m) in CORE.items(): templates[n] = dict(file=f'room_{f}.glb', collide
 
 count = {}; GRID = {**{n: ((), .06) for n in CORE}, 'Senior cabin': (senior.WINX, .06), 'Operations room': (ops.WINX, .06), 'Briefing room': (brief.WINX, .06), 'Officer cabin': (officer.WINX, .06), 'Pilot cabin': (pilot.WINX, .06), 'Computer room': (comp.WINX, .06), 'Laboratory': (lab.WINX, .06), 'EVA prep': (eva.WINX, .06), 'Escape pods': (pods.WINX, .06), 'Stores': (stores.WINX, .06), 'Observation room': (observe.WINX, .06), 'Galley': (galley.WINX, .06), 'Workshop': (shop.WINX, .06), 'Office': (office.WINX, .6), 'Gym': (gym.WINX, .06), 'Machinery room': (mach.WINX, .06), 'Lounge': (lounge.WINX, .06), 'Hydroponics': (hydro.WINX, .06), 'Medbay': (medbay.WINX, .06), 'Reactor control': (reactor.WINX, .06), 'Crew cabin': (cabin.WINX, .8), 'Mess hall': (mess.WINX, .06)}       # window positions, and how far the corridor door may be off centre
 for r in PLAN['rooms']:
-    if r['type'] not in GRID: continue
+    if r['type'] not in GRID or r['status'] == 'shell': continue      # a shell has a shape of its own (build_shells.py)
     WINX, slack = GRID[r['type']]; k = count.get(r['type'], 0); count[r['type']] = k+1
     a, b, c, d = (W(q) for q in r['footprint']); out = ((a+b)-(c+d)).normalized(); right = out.cross(V((0, 0, 1))); o = (a+b+c+d)/4; loc = lambda p: (p-o).dot(right)
     have = [loc(W(w)) for w in r['windows']]; miss = [i for i, x in enumerate(WINX) if min(abs(x-h) for h in have) > .3]; off = max((min(abs(x-h) for x in WINX) for h in have), default=0)
-    door = loc(W(r['door'])); assert off < .06 and (r['type'] not in CORE or abs((a-b).length/2-CORE[r['type']][1].HX) < .01 and abs((a-d).length/2-CORE[r['type']][1].HY) < .01) and abs(door) < slack, (r['id'], off, door)
-    place.append(dict(id=r['id'], type=r['type'], at=B(o), yaw=round(math.atan2(out.y, out.x)-math.pi/2, 5), door=round(door, 3), variant=(2*k if r['type'] == 'Operations room' else k) % max(3, len(templates[r['type']]['variants'])), shut=[i+1 for i in miss]))
+    door = loc(W(r['door'])); assert off < .06 and (r['type'] not in CORE or abs((a-b).length/2-CORE[r['type']][1].HX) < .01 and abs((a-d).length/2-CORE[r['type']][1].HY) < .01) and (abs(door) < slack or abs(door-door_move.MOVES[r['id']][1]) < .06), (r['id'], off, door)
+    kind = r['type']; mv = door_move.MOVES.get(r['id'])
+    if mv and mv[0]: t = templates[kind]; kind += ' '+r['id']; templates[kind] = {**t, 'file': t['file'][:-4]+f"_{r['id'].lower()}.glb", 'collider': t['file'][:-4]+f"_{r['id'].lower()}_collider.glb", 'variants': [f'Setting_{mv[2]}']}      # a model of its own, made by build_room.py with DOOR=<room id>
+    place.append(dict(id=r['id'], type=kind, at=B(o), yaw=round(math.atan2(out.y, out.x)-math.pi/2, 5), door=round(door, 3), variant=(2*k if r['type'] == 'Operations room' else k) % max(3, len(templates[r['type']]['variants'])) if kind == r['type'] else 0, shut=[i+1 for i in miss]))
 json.dump(dict(templates=templates, rooms=place), open(f'{OUT}/rooms.json', 'w')); print('rooms placed', len(place), 'shuttered windows', sum(len(p['shut']) for p in place), 'doors off centre', [(p['id'], p['door']) for p in place if abs(p['door']) > .1])
 
 if REN:

@@ -285,6 +285,8 @@ def ladle(h, z):
 c1 = crane('CraneEast', 1, 700, 12.5, '40 T'); trolley(c1, 'TrolleyEast', -2.4, 5.2, plateload); c2 = crane('CraneWest', 1, 250, -30.6, '39 T'); trolley(c2, 'TrolleyWest', 9.6, 4.4, ladle)
 SOCK += [(f'Light_Bay_{i}', V((x, y, C-3.6))) for i, (x, y) in enumerate((x, y) for x in (-37, -13, 13, 37) for y in (164.5, 181))]+[('Light_Room_Control', V((0, 188.6, K+2.7)))]+[('Light_Hot_Furnace', V((-36.5, 178.4, F+4.5))), ('Light_Hot_Mill', V((-36.4, 163, F+3.6)))]+[(f'Light_Room_Pit{k}', V((k*11, 170, 3.4))) for k in (-1, 1)]
 
+import escape; escape.fit('fab', [sh, pr], SOCK)      # doors to the stairs, and the refuges
+
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 sh.fine = (24, 6); root = add('FabricationHall', None); obs = [add(s.name, mesh(s), root) for s in (sh, pr)]; cache = {}; made = {}
@@ -302,4 +304,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 5000 if 'Bay' in n else 900 if 'Hot' in n else 200; l.color = (1, .45, .15) if 'Hot' in n else (1, .92, .8); l.shadow_soft_size = 1. if 'Bay' in n else .2; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     E = F+1.7; VW = {'pit': ((4.6, 170, 1.7), (20, 173, 4.5), 14), 'pitp': ((-4.6, 170, 1.7), (-20, 172, 5), 14), 'west': ((-2, 158, E), (-40, 172, F+4), 14), 'east': ((2, 158, E), (40, 172, F+4), 14), 'furnace': ((-33.2, 173, E), (-40, 183, F+4), 15), 'mill': ((-32.8, 158, E+.6), (-40, 168, F+2.5), 14), 'press': ((-20.4, 181.4, E), (-26, 169, F+6), 13), 'library': ((-20, 181.6, E), (-24, 188, F+3), 14), 'reject': ((-13.4, 181.2, E), (-13.6, 189, F+2.4), 15), 'gantry': ((22, 178.6, E), (32, 166, F+3), 14), 'weld': ((26, 178.8, E), (33, 186, F+2.6), 14), 'duck': ((40.4, 168, E), (43.6, 162, F+2.6), 15), 'lathe': ((9, 181.6, E), (14.4, 186, F+3), 14), 'cab': ((0, 190, K+1.65), (2, 170, F+3), 13), 'cabin': ((-7.5, 187.6, K+1.65), (4, 189.6, K+1.3), 14), 'stair': ((0, 160.5, E), (0, 185, F+6), 14), 'door': ((0, 172, E), (0, 154, F+5), 14), 'top': ((-46, 155, F+13), (10, 180, F), 14)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/fb_{k}.png'; bpy.ops.render.render(write_still=True)

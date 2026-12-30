@@ -281,6 +281,8 @@ for x in (sx0+.3, sx0+.8): cyl(pr, (x, sy1+.1, F), (x, sy1+.1, F+5.2), .028, Non
 box(col, ((sx0+sx1)/2, (sy0+sy1)/2, F+1.2), (sx1-sx0+.1, sy1-sy0+.4, 2.4)); box(pr, (sx0+1, sy0+1.2, F+4.66), (.6, .35, .26), PAINT, (.6, .05, .03)); cabin.mug(pr, sx0+1.3, sy0+2.4, F+4.525, TEAL); label(pr, 'MIND THE CASING', .22, (sx1+.06, (sy0+sy1)/2, F+5.0) if False else (sx1+.05, sy0+1.8, F+5.25), (0, 1, 0), YEL)
 for sx in (-1, 1): SOCK += [(f'Light_Hall_{"R" if sx > 0 else "L"}{k}', (sx*23, YC+y, z)) for k, (y, z) in enumerate(((-26, 15), (26, 15), (-26, -14), (26, -14)))]
 
+import escape; escape.fit('reactor', [sh, re, tu, pr, gal], SOCK)      # doors to the stairs, and the refuges
+
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 for s in (sh, re, tu, pr, gal): s.fine = (22, 5.5) if s in (sh, gal) else (0, 0)
@@ -300,4 +302,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 8500 if 'Hall' in n else 26000 if 'Core' in n else 250; l.color = (1, .9, .76) if 'Core' not in n else (.12, .42, 1); l.shadow_soft_size = 1.5 if 'Core' not in n else 4.; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     VW = {'enter': ((8, YB-1.2, 1.7), (-2, YC, 1), 15), 'down': ((29, -310, 1.7), (-8, -356, -26), 15), 'floor': ((26, -307, F+1.7), (-2, -346, F+15), 14), 'turbine': ((13.5, -308, F+1.7), (22, -330, F+4), 18), 'open': ((-12, -379, F+1.7), (-22, -362, F+7), 15), 'cabin': ((6.8, YA+1, 1.7), (-5, YC-10, 1.2), 16), 'court': ((-6, -319, F+1.7), (2, YB, F+4.5), 15), 'side': ((25.5, -352, F+1.7), (33, -337, F+4), 15), 'exit': ((0, -329, 1.7), (0, YB, 5), 15), 'up': ((16.6, -322, F+1.7), (0, YC, 12), 13), 'aft': ((-1, -327.8 if False else -308.5, 1.7), (0, YA, 5), 18)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/rh_{k}.png'; bpy.ops.render.render(write_still=True)

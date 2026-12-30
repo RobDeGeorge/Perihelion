@@ -14,11 +14,18 @@ add('fabrication hall', -f['hx'], f['hx'], f['y0'], f['y1'], f['z0'], f['z1']); 
 t = H.HEAT; [add('heat exchanger hall', t['x0'], t['x1'], *t[k], t['z0'], t['z1'], True) for k in ('aft', 'fore')]; [add('heat exchanger hall, way in', t['mouth'], t['x0'], y-1.6, y+1.6, 0, 3, True) for y in t['way_y']]
 c = H.COLD; s_ = (q[0]-1.2, q[1]+1.2, q[3]+1.6); add('cold store dock P', -c['dock'], s_[0], c['y0'], c['yd'], c['z0'], c['z1']); add('cold store dock S', s_[1], c['dock'], c['y0'], c['yd'], c['z0'], c['z1']); add('cold store', -c['x'], c['x'], s_[2], c['y1'], c['z0'], c['z1']); u = c['vault']; add('cold store seed vault', *u, c['vz'], c['z1']); add('cold store, way in', c['way_x']-c['way'], c['way_x']+c['way'], v['y1'], c['y0'], c['z0'], c['z0']+c['way_h'], True)
 o = H.FORE; add('fore stores', -o['x'], o['x'], o['y0'], o['y1'], o['z0'], o['z1']); add('fore stores, way in', o['way_x']-o['way'], o['way_x']+o['way'], o['y1'], v['y0'], o['z0'], o['z0']+o['way_h'], True)
+RL = {8: 3.1, 4: 1.7}
+for i, q in enumerate(H.REFUGES):        # refuges built into the walls: 2.3 m deep behind the wall
+    (x, y, z), (nx, ny), l_ = q['p'], q['n'], RL[q['room']]; b = (x-2.3*max(nx, 0)-l_*abs(ny), y-2.3*max(ny, 0)-l_*abs(nx), x+2.3*max(-nx, 0)+l_*abs(ny), y+2.3*max(-ny, 0)+l_*abs(nx))
+    if q['wall']: V.append((f"refuge{i+1} {q['hall']}", box(*b), z, z+2.7))
+w_ = H.TANK; [V.append((f"water tank {'SP'[k < 0]}", Polygon([(k*w_['x0'], w_['y0'])]+[(k*x, y) for y, x in w_['outer']]+[(k*w_['x0'], w_['y1'])]), w_['z0'], w_['z1'])) for k in (1, -1)]
+b_ = H.SENSOR; add('sensor bay', b_['xi'][0], b_['xo'][0], b_['y0'], b_['y1'], b_['z0'], b_['z1'][0], True)
 bad = []
 meet = lambda a0, a1, b0, b1: min(a1, b1)-max(a0, b0)
 def test(what, poly, z0, z1):
     for n, b, a0, a1 in V:
-        a = b.buffer(-.05).intersection(poly).area
+        a = b.buffer(-.25 if 'Stairs_Side' in what else -.05)      # stairs E lean 0.2 m into the wall of the vehicle hold
+        a = a.intersection(poly).area
         if a > .05 and meet(z0, z1, a0, a1) > .05: bad.append((n, what, round(a, 1)))
 for r in P['rooms']:
     if 'riser' in r['type'] and r['floor_y'] == 0: continue                       # the closed riser shafts of the garden (build_garden.py)

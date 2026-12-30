@@ -396,7 +396,7 @@ for a, b, n in ivy_:
         if n[1] == 1 and abs(abs(p.x)-WX) < 3.0 and z < 4.6 or z < g-.3: continue
         w = R.uniform(1.0, 1.6); IVY.add(p+n_*R.uniform(.08, .35)+UP*z, n_+rdir()*.35, UP, w, w, 3 if i % 4 else 0, tint((.24, .44, .12) if i % 7 else OLIVE, R.uniform(.5, 1.)), n_+UP*.5)
     for i in range(int(L/1.0)): p = A.lerp(B, (i+R.random())/L); IVY.add(p+n_*.45+UP*(4.9), n_+UP*.3, UP, 1.2, 1.0, (4, 0, 7)[i % 3], tint((.42, .66, .18), .95) if i % 3 != 2 else (1, 1, 1), UP); i % 2 or IVY.add(p+n_*.62+UP*3.95, n_, UP, 1.0, 1.7, 3, tint((.36, .58, .16), .9), n_+UP*.4)
-BLOCK = [(-45.6, -32.8, 208.8, 229.4), (-27.2, -18.8, 208, 227), (-46.3, -32.7, 235, 263), (kx0, kx1, ky0, ky1), (-46.5, -40.8, 233, 235)]
+BLOCK = [(-45.6, -32.8, 208.8, 229.4), (-27.2, -18.8, 208, 227), (-46.3, -32.7, 235, 263), (kx0, kx1, ky0, ky1), (-46.5, -40.8, 233, 235), (5.2, 9.7, 255.6, 262), (-33.8, -27.4, 233.8, 238.2)]      # the last two are the refuges
 def free(x, y, m=.2): e = math.hypot((x-POND[0])/POND[2], (y-POND[1])/POND[3]); return e > 1.10 and off_path(x, y) > m and not any(a-.2 < x < b+.2 and c-.2 < y < d+.2 for a, b, c, d in BLOCK) and not (1 < x < 5.5 and (211 < y < 220.6 or 254.4 < y < 261)) and not any(a-.4 < x < c+.4 and b-.4 < y < d+.4 for a, b, c, d in RISERS) and not (abs(x) < 17.5 and abs(y-TY) < 2.4 and abs(x) > 8.5) and math.hypot(x-bx, y-by) > 3.9 and math.hypot(x-px, y-py) > 1.9 and not (33 < x < 37 and 244 < y < 254.2) and not (hx-2.4 < x < hx+2.4 and hy-1.8 < y < hy+2)
 TUFT = {}; quad_ = lambda x, y: TUFT.setdefault((0 if x < -9 else 1 if x < 9 else 2, int(y > 236)), Cards())
 def tuft(x, y, h, w, cell, c, n=2, z=None): a = R.uniform(0, 3.14); z = gz(x, y)-.04 if z is None else z; [quad_(x, y).add((x, y, z), (math.cos(a+3.1416*k/n), math.sin(a+3.1416*k/n), 0), UP, w, h, cell, c, UP+rdir()*.15, True) for k in range(n)]
@@ -418,6 +418,8 @@ fly = proto('Butterflies')
 for k in range(9): a, r = k*2.2, 1.0+.35*(k % 4); p = V((r*math.cos(a), r*math.sin(a), .25*math.sin(k*1.9))); c_ = ((.95, .55, .08), (.30, .45, .90), WHT)[k % 3]; [(fly.face(f, CLOTH, c_), fly.face(f[::-1], CLOTH, c_)) for sg in (-1, 1) for f in [[p, p+V((.05, sg*.09, .05)), p+V((-.06, sg*.08, .06))]]]
 for i, (x, y) in enumerate(((14, 224), (33, 229.5), (11, 256), (-13, 226))): ITEMS.append((f'Spin_Y_{7+2*i}_Butterflies{i+1}', fly, M.Translation((x, y, gz(x, y)+1.2))))
 SOCK += [(f'Light_Sun_{i+1}', p) for i, p in enumerate(((SUN, 232, C-4.), (31, 217, 19), (31, 251, 20), (-14, 232, 20), (-34, 218, 18), (-34, 250, 18)))]
+
+import escape; escape.fit('garden', [sh, gr, pk, cr, lf], SOCK)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -455,4 +457,5 @@ if REN:
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .4
     e = lambda x, y, h=1.65: (x, y, gz(x, y)+h)
     VW = {'signs': (e(-1.5, 238), (1, 222, 6), 16), 'signc': (e(-1.5, 238), (0, 254, 6), 16), 'riser': (e(-7.2, 209), (-4.5, 220, 7), 16), 'riser2': (e(-5.6, 248.5), (-5.5, 258, 6.5), 16), 'enter': (e(30, 206), (28, 240, 3), 17), 'pond': (e(18.8, 244), (34, 236, 1.5), 17), 'hill': (e(39.5, 256.5), (10, 225, 1), 16), 'ridge': (e(-2.6, 208), (0, 250, 5.5), 16), 'farm': (e(-30, 206.4), (-32, 240, 1.5), 16), 'over': ((-9, 224, 13), (-38, 246, 0), 17), 'tunnel': (e(20, 232.6), (8, 231.8, 2.4), 18), 'high': ((44, 208, 22), (0, 245, 0), 14), 'oak': (e(30.5, 222.5), (38, 216, 4.5), 17), 'hens': (e(-24, 253.3), (-24.6, 261, .9), 20), 'beds': (e(-32.4, 219), (-42, 216, .8), 17), 'glass': (e(-23.1, 207.6), (-23.1, 226, 1.6), 18)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/gd_{k}.png'; bpy.ops.render.render(write_still=True)

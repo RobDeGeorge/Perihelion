@@ -85,7 +85,11 @@ Spawn each section with no offset, like the hangar. Copy `src/interior.rs` and `
 
 - **Size**: 2.6 m wide and 2.6 m high; the spine is 4.2 m wide. Doors are 2.15 m high.
 - **Route**: every deck in the plan has a corridor past all its rooms. The spine on deck 23 joins the bow half to the reactor.
-- **Fore core** (y 200): stairs and two lifts from the bridge to flight control. **Middle and bow cores** (y 220 and 260): one stair each, from deck 3 and deck 7 down to deck 13. **Aft core**: stairs and two lifts from deck 23 to the reactor decks. **Hangar stairs**: decks 35, 36 and 38.
+- **Fore core** (y 200): stairs and two lifts from the bridge to flight control. **Middle and bow cores** (y 220 and 260): one stair each, from deck 3 and deck 7 down to deck 13. **Aft core**: stairs and two lifts from deck 23 to the reactor decks. **Hangar stairs** (F): decks 29, 35, 36 and 38.
+- **Ways out of the big halls**: stairs E go down to the vehicle hold, F and A serve the fore stores, A the fabrication hall and, along the corridor on deck 22, both water tanks. Stairs K climb from the cold store to an escape gallery on deck 25, which leads to stairs H. Stairs L join both engine halls with decks 3 to 7.
+- **Extra stairs**: M and N serve the engine house on decks 3 to 7, P goes from deck 7 down to the aft lobby on deck 23, and Q stands at the aft end of the command tower on decks 10 to 14. Seven rooms at that end have their door nearer to the stairs; `source/door_move.py` lists them and slides the wall, and five of them have a model of their own (`DOOR=09TA01 python build_room.py tex out 0 hydro`).
+- **Columns**: 20 in the vehicle hold and 12 in the cold store, 0.90 m square, carry the decks above. `COLS` in `halls.py` lists them. The cranes run between the two rows.
+- **Refuges**: 65 small safe rooms with air for 24 hours, 55 of them built into the walls of the halls. Nobody in a hall has to walk more than 60 m to a stair or a refuge. `halls.py` lists them (`WAYS`, `REFUGES`) and `escape.py` builds them.
 - **Lifts**: `Lift_<core>_<n>` with its `stops` heights, and `LiftDoor_*` leaves. Waiting at a door calls the car.
 - **Room doors**: `RoomDoor_<room id>`, one per room (two leaves on wide ones), shut and solid while the room is not built. Doors to built rooms have a green light, no collision of their own, and a `slide` distance along their local X; `src/rooms.rs` moves them.
 - **Lamps**: positions are in `interiors.json`. They cast no shadows.
@@ -306,16 +310,20 @@ The current plan has 1,226 rooms of 79 types and 1,962 windows. Rooms of one typ
 `python check_plan.py out` confirms every window has a pane and a clear view, and that no hull part cuts through a room or corridor or pokes up through a floor. It also looks out of every furnished room's windows.
 `python check_halls.py out` takes seconds and confirms that no room, corridor, stair or riser stands inside a big hall. Run it before you push a change to `halls.py`, `corridors.py` or `shaping.py`.
 `python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 1,220 room doors using only the stairs, and can walk into every furnished room.
+
+`python check_walk.py out walk.pkl` also saves the walk. `python check_routes.py out walk.pkl` then measures how far it is from every place in every hall to the nearest stair or refuge, and fails above 60 m. It also lists the rooms that are farther than that from a stair.
 `python check_faces.py out` confirms no surface shows its invisible back to someone inside. Add `collision` or `visible` to run one half; the two can run side by side.
 
 ## Big halls
-Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, cold store, fore stores, vehicle hold, freight lift and fabrication hall: one file each (`interior_<hall>.glb` and its collider), streamed from `interiors.json` like the corridors. `source/halls.py` holds their sizes, `source/hall_kit.py` the shared parts. `Light_*` sockets carry the lamps.
+Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, sensor bays, cold store, fore stores, vehicle hold, freight lift, fabrication hall and two water tanks: one file each (`interior_<hall>.glb` and its collider), streamed from `interiors.json` like the corridors. `source/halls.py` holds their sizes, `source/hall_kit.py` the shared parts. `Light_*` sockets carry the lamps.
 
 - **Vehicle hold** (deck 29, Y -24 to -8): two halls, 63 x 86 m each, either side of the fore core's lift lobby, joined by a 12 m road. Ground vehicles to starboard, fighter spares to port. The vehicles are separate nodes from `source/vehicles.py`; none of them drives yet.
 - **Freight lift**: `Lift_Freight_1`, a 14 x 10 m platform between the vehicle hold and the cargo hold on deck 22. It works like the other lifts (E up, Q down). Its node carries `half` and `depth`, the size of the platform; lifts without them are ordinary cars.
 - **Fabrication hall** (deck 22, Y 4 to 24): 94 x 37 m above the main corridor. Two sunken pits on deck 23 are the way in, with stairs up to the shop floor. Plates go from the furnace through the rolling mill, press, gantry mill and welding robots; a control room stands over the middle.
+- **Sensor bays** (deck 23, Y 394.7 to 470): one in each bow prong, 75 m long and narrowing from 29 to 10 m, with a floor two decks below the gallery. Starboard is the listening bay with a horn 53 m long, port is the observatory with the big telescope. A short corridor leads to each through a pressure door in the front plate of the main hull, and each has a refuge for 8 people near its nose, as the nearest stairs are more than 100 m away. One file, `interior_sensors.glb`.
 - **Fore stores** (deck 29, Y -24 to -8): 92 x 16 m of spare parts aft of the vehicle hold, one way in from each half of it, with an upper floor at the starboard end. One file, `interior_stores.glb`.
 - **Cold store and seed vault** (deck 29, Y -24 to -8): 100 x 60 m of frozen food forward of the vehicle hold, one way in from each half of it. Three stacker cranes run between six racks. Stairs at the forward end lead to a round door and the seed vault, 40 x 24 m, on deck 28. One file, `interior_cold.glb`.
+- **Water tanks** (deck 22, Y 4 to 18): one each side, 134 m long, between the garden and the hull, about 36,000 tonnes of drinking water each in four cells. A corridor from stairs A on deck 22 leads to a dry gallery with pumps, filters and windows into the water; stairs go up to walkways over the surface and a diving platform. To starboard cell 2 is drained for cleaning and you can walk in; to port every cell is full. The hull side of the cells is the `outer` line in `halls.TANK`. Water depth is drawn with see-through sheets (`WaterDepth`), so nothing needs a special shader. `SIDE=S python build_water_tank.py tex out 0`; `interior_water_s.glb` and `interior_water_p.glb`.
 - **Heat exchanger halls** (deck 23 galleries, floor on deck 29, Y -24 to 24): one each side of the reactor, 46 x 80 m, reached through doors on the reactor gallery. The spar of the aft pylon parts each into a hot bay, with two cut-away tube exchangers, and a cold bay, with four plate exchangers under a cold drum. `interior_heat_s.glb` and `interior_heat_p.glb`.
 - **Moving parts**: halls use `Spin_` and `Swing_` nodes like the rooms, and `Slide_<axis>_<speed>_<reach>_<name>`, which travels to and fro: speed in tenths of a radian per second, reach in centimetres. `Slide_Z_2_560_Gantry` goes 5.6 m each way. `rooms.rs` moves them all. They have no collision of their own.
 - **Change them**: `python build_vehicle_hold.py tex out 0 renders enter,rovers` also draws pictures. Build the halls before `build_corridors.py`, which lists them in `interiors.json`.
@@ -374,6 +382,7 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     python build_vehicle_hold.py tex out 0
     python build_freight_lift.py tex out 0
     python build_fab_hall.py tex out 0
+    python build_sensor_bays.py tex out 0
     python build_fore_stores.py tex out 0
     python build_cold_hall.py tex out 0
     SIDE=S python build_heat_hall.py tex out 0    # and SIDE=P
@@ -409,6 +418,11 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     python build_room.py tex out 0 tankroom
     python build_room.py tex out 0 deep
     python build_room.py tex out 0 shelter
+    DOOR=09TA01 python build_room.py tex out 0 hydro        # the rooms with a moved door, see door_move.py
+    DOOR=09TC02 python build_room.py tex out 0 shelter
+    DOOR=08TC03 python build_room.py tex out 0 power
+    DOOR=07TC03 python build_room.py tex out 0 power
+    DOOR=07TA02 python build_room.py tex out 0 officer
     python share_textures.py out ../bevy_demo/assets/ships   # last: copies interiors, pictures shared
     python plot_plan.py out             # deck plan pictures
 

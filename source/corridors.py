@@ -1,5 +1,6 @@
 """Corridor, lift and stair layout. Pure plan: build_ship.py uses it to hollow the hull, build_corridors.py to model it.
 Coordinates are Blender ship space (y = towards the bow, z = up). Floors are the 4 m deck grid."""
+import door_move
 import math
 from mathutils import Vector as V
 from shapely.geometry import LineString, LinearRing, Polygon, Point, box as sbox
@@ -14,14 +15,20 @@ LOBBY = 201.4                   # y of the fore lift lobby on every deck
 AFT_LOBBY = -268.               # y of the aft lift lobby
 STAIR_W, STAIR_L, LIFT = 2.6, 4.55, 2.2
 CORES = {                       # x of stair and lifts, y of the lobby wall they open onto, floors served
-    'Fore': dict(stair=2.5, lifts=(-.6, -3.1), y=LOBBY-HW, stops=[88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4, -24, -48, -52], label='STAIRS A'),
+    'Fore': dict(stair=2.5, lifts=(-.6, -3.1), y=LOBBY-HW, stops=[88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 36, 4, 0, -4, -24, -48, -52], label='STAIRS A'),
     'Mid': dict(stair=3.2, lifts=(), y=219.9, stops=[80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4], label='STAIRS B'),      # second and third ways out of the tower
     'Bow': dict(stair=3.2, lifts=(), y=260.2, stops=[64, 60, 56, 52, 48, 44, 40, 0, -4], label='STAIRS C'),
     'Low': dict(stair=3.2, lifts=(), y=239.9, stops=[-4, -48, -52], label='STAIRS D'),      # second way out of the hangar decks
-    **{f'{n}_{s}': dict(stair=x*k, lifts=(), y=y, stops=[0, -4], label=f'STAIRS {l}{s}') for n, l, x, y in (('Side', 'E', 71.1, 219.9), ('Well', 'G', 65.1, 304.), ('Prow', 'H', 45., 361.7), ('Stern', 'J', 71.1, 178.)) for s, k in (('S', 1), ('P', -1))},      # between decks 23 and 24, so that nobody walks more than 60 m
+    **{f'{n}_{s}': dict(stair=x*k, lifts=(), y=y, stops=[0, -4]+low, label=f'STAIRS {l}{s}') for n, l, x, y, low in (('Side', 'E', 71.1, 219.9, [-24]), ('Well', 'G', 65.1, 304., []), ('Prow', 'H', 45., 361.7, [-8]), ('Stern', 'J', 71.1, 178., [])) for s, k in (('S', 1), ('P', -1))},      # between decks 23 and 24, so that nobody walks more than 60 m
+    **{f'Store_{s}': dict(stair=31.*k, lifts=(), y=333.2, stops=[-8, -24], label=f'STAIRS K{s}') for s, k in (('S', 1), ('P', -1))},      # out of the cold store, up to the escape gallery and on to stairs H
+    'Engine': dict(stair=1.6, lifts=(), y=-421.3, stops=[80, 76, 72, 68, 64, 0, -28], label='STAIRS L'),      # out of the engine halls and the aft end of the reactor decks
+    **{f'House{i}': dict(stair=x, lifts=(), y=-350.25, stops=[80, 76, 72, 68, 64], label=f'STAIRS {l}') for i, x, l in ((1, -10.4, 'M'), (2, 10.6, 'N'))},      # middle of the reactor decks, down to the passage on deck 7
+    'Down': dict(stair=10.95, lifts=(), y=AFT_LOBBY-HW, stops=[64, 0], label='STAIRS P'),      # from that passage straight to the aft lift lobby
+    'Court': dict(stair=-12.84, lifts=(), y=173.02, turn=180, stops=[52, 48, 44, 40, 36], label='STAIRS Q'),      # aft end of the lower tower decks; its door faces aft
     'Aft': dict(stair=2.5, lifts=(-.6, -3.1), y=AFT_LOBBY-HW, stops=[80, 76, 72, 68, 0]),
-    'Hangar': dict(stair=0., lifts=(), y=182.5, stops=[-48, -52, -60])}
-NAMES = {88: 'Bridge', 0: 'Main deck', -4: 'Lower main deck', -24: 'Vehicle hold', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
+    'Hangar': dict(stair=0., lifts=(), y=182.5, stops=[-24, -48, -52, -60], label='STAIRS F')}
+NW = 2.1                        # width of the escape passages: 1.5 m between the wall panels
+NAMES = {88: 'Bridge', 36: 'Escape passage', 0: 'Main deck', 4: 'Fabrication hall', -4: 'Lower main deck', -8: 'Escape gallery', -28: 'Engine rooms', -24: 'Vehicle hold', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
 
 def meet(a, b):
     (p, d), (q, e) = a, b; k = d.x*e.y-d.y*e.x; t = ((q.x-p.x)*e.y-(q.y-p.y)*e.x)/k; return (p.x+d.x*t, p.y+d.y*t)
@@ -46,6 +53,15 @@ def layout(rooms, trench=None, env=None, windows=None):
         got, left = shaping.ring(e, loop, hall, mine); d['shafts'] = d.get('shafts', [])+left; got.sort(key=lambda p: (-round(p.centroid.y/6), -p.centroid.x))
         for k, p in enumerate(got):
             r = shaped(f'{round((92-z)/4):02d}{area}K{k+1:02d}', '', name, z, 'corner', shaping.footprint(p, hall)); r['type'] = shaping.corner(z, p, windows(r) > 1); rooms.append(r)
+    def make_way(d, ways, doors, shafts):
+        """adds stairs and the way to them to a deck whose rooms are already laid out: the rooms there give up the space and keep their numbers"""
+        z = d['floor']; d['paths'] += [(list(p), w, c) for p, w, c in ways]; d['doors'] += doors; gone = unary_union([LineString(p).buffer(w/2, cap_style=2, join_style=2) for p, w, c in ways]+[sbox(*b) for n, b, *_ in core_boxes() if n[7:] in shafts and n.startswith('Stairs')]).buffer(WALL, join_style=2)
+        for r in rooms:
+            if r['floor'] != z or r['side'] not in ('core', 'corner'): continue
+            f = Polygon([q.xy for q in r['fp']])
+            if f.intersection(gone).area < .02: continue
+            q = f.difference(gone); q = q.buffer(-.75, join_style=2).buffer(.75, join_style=2).intersection(q); q = max(getattr(q, 'geoms', [q]), key=lambda g: g.area); print('PLAN   makes way', r['id'], r['type'], round(f.area), '->', round(q.area), 'm2')
+            w_ = shaped(r['id'], r['type'], r['area'], z, r['side'], shaping.footprint(q, shape(d))); r.update({k: w_[k] for k in ('fp', 'width', 'depth', 'shaped', 'status')})
     def riser_rooms(z, area, only):
         for i, (n, b) in enumerate(shaping.risers(z)):
             if (n == 'Aft riser') == only: x0, y0, x1, y1 = b.bounds; rooms.append(shaped(f'{round((92-z)/4):02d}{area}V{i+1:02d}', n[:-2] if n[-2] == ' ' else n, {'T': 'Command tower', 'E': 'Equator gallery', 'H': 'Hangar block', 'R': 'Reactor housing', 'S': 'Spine'}[area], z, 'riser', [(x0, y1), (x1, y1), (x1, y0), (x0, y0)]))
@@ -70,11 +86,12 @@ def layout(rooms, trench=None, env=None, windows=None):
                 doors += core('Bow', z)
                 if yf-yb > 14: paths.append(([at_y(P, yb), at_y(S, yb)], W, False))
                 elif yf-yb > .5: paths.append(([(-5.2, yb), (x+HW, yb)], W, False))
-        d = deck('tower', z, paths, doors); shafts = [sbox(*b) for n, b, z0, z1 in core_boxes() if z0-.5 <= z <= z1+.5]+[b for _, b in shaping.risers(z)]
+        d = deck('tower', z, paths, doors); shafts = [sbox(*b) for n, b, z0, z1 in core_boxes() if z0-.5 <= z <= z1+.5 and n != 'Stairs_Court']+[b for _, b in shaping.risers(z)]
         def make(k, kind, f, odd=False, z=z):
             if odd: return shaped(f'{round((92-z)/4):02d}TC{k:02d}', kind, 'Command tower', z, 'core', f)
             w_ = (f[1]-f[0]).length; return dict(id=f'{round((92-z)/4):02d}TC{k:02d}', type=kind, area='Command tower', deck=round((92-z)/4), floor=z, side='core', width=round(w_, 2), depth=round((f[0]-f[3]).length, 2), height=3.4, fp=[V((*q, z)) for q in f], wins=[], status='modelled')
         d['shafts'] = inner.fill(z, shape(d), shafts, rooms, make); corners('T', 'Command tower', z, d); riser_rooms(z, 'T', False)
+        if z in CORES['Court']['stops']: c = CORES['Court']; ya = meet(P, A)[1]; way = [([(c['stair'], ya), (c['stair'], c['y'])], NW, False)] if c['y']-ya > HW+.1 else []; make_way(d, way, core('Court', z), ['Court'])
     # equator decks: follow the trench wall, 8.2 m in
     o = .6+6+WALL+HW; T = [V((x, y)) for x, y in trench]; ln = [(a+V((-(b-a).y, (b-a).x)).normalized()*o, (b-a).normalized()) for a, b in zip(T, T[1:])]
     side = [at_y(ln[0], 160.)]+[meet(a, b) for a, b in zip(ln, ln[1:])]+[at_y(ln[-1], 381.)]
@@ -94,6 +111,7 @@ def layout(rooms, trench=None, env=None, windows=None):
                 doors += [dict(p=(sx*g['way_x'], g['y0']-.3), kind='open', w=1.6, label='GARDEN'), dict(p=(sx*(g['mouth']-.3), g['tunnel_y']), kind='open', w=1.6, label='GARDEN')]
             for g, n in ((halls.FAB, 'FABRICATION'), (halls.HOLD, 'CARGO HOLD')):      # two short ways each into the pits of the fabrication hall and the cargo wells
                 for sx in (1, -1): paths.append(([(0, g['way_y']), (sx*(g['mouth']-.3), g['way_y'])], W, False)); doors.append(dict(p=(sx*(g['mouth']-.3), g['way_y']), kind='open', w=1.6, label=n))
+            for sx in (1, -1): b_ = halls.SENSOR; paths.append(([(sx*b_['way_x'], 381), (sx*b_['way_x'], b_['y0']-.3)], W, False)); doors.append(dict(p=(sx*b_['way_x'], b_['y0']-.3), kind='open', w=1.6, label='LISTENING BAY' if sx > 0 else 'OBSERVATORY'))      # through the hull's front plate into the bow prongs
         c1, c2, c3 = shaping.CROSS[z]; A_, F_, B_ = shaping.AISLE, shaping.FAR, shaping.STUB; yq = next(y/10 for y in range(3000, 3810) if side_x(y/10) < F_)
         for sx in (1, -1):
             paths += [([(sx*F_, 160), (sx*F_, yq)], W, False), ([(sx*(F_-HW-3.), B_), (sx*side_x(B_), B_)], W, False), ([(sx*A_, 160), (sx*A_, LOBBY if z == 0 else c2)], W, False)]
@@ -113,15 +131,26 @@ def layout(rooms, trench=None, env=None, windows=None):
             rooms.append(shaped(f'{round((92-z)/4):02d}EN{k+1:02d}', n, 'Equator gallery', z, 'middle', shaping.footprint(p, shape(d))))
             if z == -4 and p.intersects(sbox(*g['pond'])): rooms[-1]['height'] = H      # under the pond of the garden the ceiling is as low as in the corridors
     m = halls.VEH['x0']-.3          # lift lobby between the two halves of the vehicle hold
-    deck('core_fore', -24, [([(-m, LOBBY), (m, LOBBY)], W, False)], core('Fore', -24)+[dict(p=(sx*m, LOBBY), kind='open', w=1.6, label='FIGHTER SPARES' if sx < 0 else 'GROUND VEHICLES') for sx in (1, -1)])
+    deck('core_fore', -24, [([(-m, LOBBY), (m, LOBBY)], W, False), ([(5.4, LOBBY), (5.4, halls.FORE['y1']+.3)], W, False), ([(-HW, 183.8), (5.4, 183.8)], W, False)], core('Fore', -24)+core('Hangar', -24)+[dict(p=(sx*m, LOBBY), kind='open', w=1.6, label='FIGHTER SPARES' if sx < 0 else 'GROUND VEHICLES') for sx in (1, -1)]+[dict(p=(5.4, halls.FORE['y1']+.3), kind='open', w=1.6, label='FORE STORES')])
+    # escape routes of the big halls. Their doors in the hall walls are in halls.WAYS
+    yf = halls.FAB['y1']+.3; xt = halls.TANK['x0']-.3; deck('core_fore', 4, [([(-xt, LOBBY), (xt, LOBBY)], W, False)]+[([(x, LOBBY), (x, yf)], W, False) for x in (9.2, -8.9)], core('Fore', 4)+[dict(p=(x, yf), kind='open', w=1.6, label='FABRICATION') for x in (9.2, -8.9)]+[dict(p=(sx*xt, LOBBY), kind='open', w=1.6, label='WATER TANK') for sx in (1, -1)])
+    for n, sx in (('S', 1), ('P', -1)):
+        x0, y0, yk, yh = halls.VEH['x1']+.3, halls.COLD['y1']+.3, CORES['Store_S']['y']+HW, CORES['Prow_S']['y']+HW
+        deck('equator', -24, [([(sx*x0, 221.2), (sx*72.4, 221.2)], W, False)], core('Side_'+n, -24)+[dict(p=(sx*x0, 221.2), kind='open', w=1.6, label='VEHICLE HOLD')])
+        deck('equator', -24, [([(sx*34.6, y0), (sx*34.6, yk), (sx*29.7, yk)], W, False)], core('Store_'+n, -24)+[dict(p=(sx*34.6, y0), kind='open', w=1.6, label='COLD STORE')])
+        deck('equator', -8, [([(sx*29.7, yk), (sx*41, yk), (sx*41, yh), (sx*46.3, yh)], W, False)], core('Store_'+n, -8)+core('Prow_'+n, -8))
+    for z in (0, -28): xe = halls.ENGINE['x0']-.3; deck('core_engine', z, [([(-xe, -420.), (xe, -420.)], W, False)], core('Engine', z)+[dict(p=(sx*xe, -420.), kind='open', w=1.6, label='ENGINE '+('ONE' if sx > 0 else 'TWO')) for sx in (1, -1)])
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
-    deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (hx+HW, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])
+    deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (12.5, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+core('Down', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])
     riser_rooms(0, 'S', True)
+    yh, ye = CORES['House1']['y']+NW/2, CORES['Engine']['y']+NW/2      # the passage on deck 7, above the shield tank: joins stairs L, M, N and P
+    deck('core_house', 64, [([(CORES['House1']['stair']-1.3, yh), (CORES['House2']['stair']+1.3, yh)], NW, False), ([(7., AFT_LOBBY), (7., ye), (.3, ye)], NW, False), ([(7.-NW/2, AFT_LOBBY), (12.5, AFT_LOBBY)], W, False)], [q for n in ('House1', 'House2', 'Engine', 'Down') for q in core(n, 64)])
     for z in range(80, 64, -4):
         S, P, F = (line('R', s, z) for s in 'SPF'); F = F or (V((0, AFT_LOBBY)), V((1, 0))); y = -420.; aft = [at_y(S, y), at_y(P, y)]
         ring = [aft[1], aft[0], meet(S, F), meet(F, P)]
-        d = deck('reactor', z, [(ring, W, True), ([at_y(P, AFT_LOBBY), at_y(S, AFT_LOBBY)], W, False)], core('Aft', z)); corners('R', 'Reactor housing', z, d); riser_rooms(z, 'R', True); hall = shape(d); odd = []
+        d = deck('reactor', z, [(ring, W, True), ([at_y(P, AFT_LOBBY), at_y(S, AFT_LOBBY)], W, False)], core('Aft', z)); corners('R', 'Reactor housing', z, d)
+        riser_rooms(z, 'R', True); hall = shape(d); odd = []
         solid = unary_union([shaping.sq(sbox(*b), WALL) for n, b, z0, z1 in core_boxes() if 'Aft' in n]+[shaping.sq(b, WALL) for _, b in shaping.risers(z)])
         for h in hall.interiors:
             free = shaping.sq(Polygon(h), -WALL).difference(solid); y0, y1 = free.bounds[1], free.bounds[3]
@@ -132,6 +161,9 @@ def layout(rooms, trench=None, env=None, windows=None):
             else: free = [free]
             for p in [q for f in free for q in shaping.polys(f)]: a, b = shaping.split(p, hall, 330. if y1-y0 > 40 else 170.); odd += a; d["shafts"] += b
         for k, (n, p) in enumerate(shaping.program_aft(odd)): rooms.append(shaped(f'{round((92-z)/4):02d}RC{k+1:02d}', n, 'Reactor housing', z, 'core', shaping.footprint(p, hall)))
+        yh = CORES['House1']['y']+NW/2; c1, c2 = (CORES[f'House{i}']['stair'] for i in (1, 2)); make_way(d, [([at_y(P, yh), (c1+1.3, yh)], NW, False), ([(c2-1.3, yh), at_y(S, yh)], NW, False)], core('House1', z)+core('House2', z)+core('Engine', z), ['House1', 'House2', 'Engine'])
+    # the passage on deck 14 from stairs Q to stairs A
+    c = CORES['Court']; yq = c['y']-NW/2; deck('core_fore', 36, [([(c['stair']-1.3, yq), (-9.8, yq), (-9.8, LOBBY)], NW, False), ([(-9.8-NW/2, LOBBY), (3.8, LOBBY)], W, False)], core('Court', 36)+core('Fore', 36))
     # hangar block
     for z in (-48, -52):
         A, F = line('H', 'A', z), line('H', 'F', z, WALL+1.2); ya, yf = 183.8, F[0].y; xa = max(abs(q.x) for r in rooms if r['id'][2:4] == 'HA' and r['floor'] == z for q in r['fp'])-1; xf = max(abs(q.x) for r in rooms if r['id'][2:4] == 'HF' and r['floor'] == z for q in r['fp'])-1
@@ -155,6 +187,7 @@ def layout(rooms, trench=None, env=None, windows=None):
             elif r['type'] == 'Bridge': cand = [V((0, LOBBY+HW+.4))]; w = 1.6; inw = V((0, -1))
             elif r['id'][2] in 'TERH' and r['area'] != 'Hangar':
                 a, b = r['fp'][3].xy, r['fp'][2].xy; inw = (r['fp'][3]-r['fp'][0]).xy.normalized(); L = (b-a).length; w = 1.1; cand = [a.lerp(b, .5+s*k/L) for k in [q*.25 for q in range(int((L/2-1)/.25)+1)] for s in (1, -1)]
+                if r['id'] in door_move.MOVES: cand = [(a+b)/2+V((-inw.y, inw.x))*door_move.MOVES[r['id']][1]]      # nearer to the stairs
             else: continue
             t = V((-inw.y, inw.x))
             for m_ in cand:
@@ -183,7 +216,7 @@ def shape(d):
 def core_boxes():
     """plan rectangles (x0, y0, x1, y1), z range of each stair and lift shaft"""
     for n, c in CORES.items():
-        y = c['y']-WALL; z0, z1 = min(c['stops']), max(c['stops'])
+        y = c['y']+WALL+STAIR_L if c.get('turn') else c['y']-WALL; z0, z1 = min(c['stops']), max(c['stops'])
         yield f'Stairs_{n}', (c['stair']-STAIR_W/2, y-STAIR_L, c['stair']+STAIR_W/2, y), z0, z1
         for k, x in enumerate(c['lifts']): yield f'Lift_{n}_{k+1}', (x-LIFT/2, y-LIFT, x+LIFT/2, y), z0, z1
 

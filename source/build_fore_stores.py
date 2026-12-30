@@ -126,7 +126,13 @@ rail(rk, (-4.4, 164.2, F), (7.8, 164.2, F)); rail(rk, (7.8, 164.2, F), (7.8, 157
 
 # ------------------------------------------------------------------ STARBOARD: a wall of drawers below, shelves and lost property above
 M0, MY = 12., 162.5; box(rk, ((M0+X)/2, (YA+MY)/2, UZ-.17), (X-M0, MY-YA, .3), HULL, GUN); quad(rk, M0, YA, X, MY, UZ, FLOOR, STEEL); col.face([(M0, YA, UZ), (X, YA, UZ), (X, MY, UZ), (M0, MY, UZ)]); fc(col, [(M0, YA, UZ-.32), (X, YA, UZ-.32), (X, MY, UZ-.32), (M0, MY, UZ-.32)], -UP, HULL, OFF); fc(col, [(M0, MY, UZ-.32), (X, MY, UZ-.32), (X, MY, UZ), (M0, MY, UZ)], NORTH, HULL, OFF)
-SX0, SX1 = 43.4, 45.2; flight(rk, SX0, SX1, MY, MY+8.6, UZ, F); rail(rk, (M0, MY-.05, UZ), (SX0, MY-.05, UZ)); rail(rk, (M0+.05, YA+.8, UZ), (M0+.05, MY, UZ))
+SX0, SX1 = 43.4, 45.2; LZ, LY, LX = F+2.75, MY+4.3, 1.5                                  # the stair turns on a landing half way, so that its foot is on open floor
+flight(rk, SX0, SX1, MY, LY, UZ, LZ); solid(rk, (SX0, LY, LZ-.18), (SX1, LY+LX, LZ), FLOOR, STEEL); rail(rk, (SX0, LY+LX, LZ), (SX1, LY+LX, LZ)); rail(rk, (SX1, LY+LX, LZ), (SX1, LY, LZ))
+for s in (rk, col): s.mat(M.Translation((SX0, LY+LX/2, 0)) @ M.Rotation(math.pi/2, 4, 'Z'))
+flight(rk, -LX/2+.06, LX/2-.06, 0, 4.3, LZ, F)
+for s in (rk, col): s.mat(M())
+[solid(rk, (x-.08, y-.08, F), (x+.08, y+.08, LZ-.18), HULL, ORANGE) for x in (SX0+.1, SX1-.1) for y in (LY+.1, LY+LX-.1)]
+rail(rk, (M0, MY-.05, UZ), (SX0, MY-.05, UZ)); rail(rk, (M0+.05, YA+.8, UZ), (M0+.05, MY, UZ))
 for i in range(int((X-M0)/.8)): a = M0+.8*i; fc(rk, [(a, MY+.012, UZ-.3), (a+.8, MY+.012, UZ-.3), (a+.8, MY+.012, UZ-.04), (a, MY+.012, UZ-.04)], NORTH, PAINT, YEL if i % 2 else BLK)
 for x in (12.4, 18.6, 24.8, 31, 37.2, 43): solid(rk, (x-.15, MY-.4, F), (x+.15, MY-.1, UZ-.3), HULL, ORANGE); box(rk, (x, (YA+MY)/2, UZ-.45), (.2, MY-YA, .28), HULL, ORANGE)
 for x in (15.5, 21.7, 27.9, 34.1, 40.3): box(rk, (x, 159.6, UZ-.38), (3.6, .3, .1), WHITE)
@@ -183,7 +189,7 @@ sign(pr, (0, 169.05, F+4.3), SOUTH, 10.4, 1.3, [('PARTS COUNTER', .7, .16), ('BA
 box(pr, (3.2, 169.0, F+3.2), (3., .16, .8), PAINT, BLK, .02); text(pr, 'NOW SERVING  0004', .24, (3.2, 168.9, F+3.2), (1, 0, 0), UP, EMBER, OFF, 2)
 for x, n in ((-3.6, 'log'), (1.2, 'life')): display(pr, n, (x, 169.1, F+1.42), (-1, 0, 0), UP, 1.0 if n == 'log' else .66, .56, 6, .03); keys(pr, (x, 169.32, F+1.125), (-1, 0, 0), (0, -1, 0), .5, .16, 10, 3, .3)
 put(-1.4, 169.05, F+1.115, .3, lambda s, c: cabin.cat(s, 0, 0, 0)); put(2.4, 168.95, F+1.115, 0, lambda s, c: cabin.mug(s, 0, 0, 0, YEL)); cyl(pr, (0, 168.85, F+1.115), (0, 168.85, F+1.13), .1, None, 16, PAINT, BLK); cabin.blob(pr, (0, 168.85, F+1.14), (.085, .085, .06), MECH, BRASS, 1., 14)
-sign(pr, (.0, 168.64, F+.62), SOUTH, 1.7, .5, [('RING BELL', .14, .09), ('BELL IS ALSO A SPARE', .09, -.12, YEL)], NAVY, WHT, .03); shelf(-4.6, 4.6, YB-1.0, YB-.42, F, 3, 1.0)
+sign(pr, (.0, 168.64, F+.62), SOUTH, 1.7, .5, [('RING BELL', .14, .09), ('BELL IS ALSO A SPARE', .09, -.12, YEL)], NAVY, WHT, .03); shelf(-4.6, 4.2, YB-1.0, YB-.42, F, 3, 1.0)
 solid(pr, (6.3, 167.6, F), (6.6, 167.9, F+1.1), PAINT, STEEL); box(pr, (6.45, 167.75, F+1.35), (.5, .4, .6), PAINT, DRED, .04); fc(pr, [(6.35, 167.53, F+1.0), (6.55, 167.53, F+1.0), (6.55, 167.545, F+1.22), (6.35, 167.545, F+1.22)], SOUTH, PAINT, WHT); sign(pr, (6.45, 167.75, F+2.05), SOUTH, 1.7, .7, [('TAKE A NUMBER', .15, .16), ('YOURS IS 7311', .15, -.12, YEL)], NAVY, WHT, .04)
 for i in range(3): put(8.4+1.2*i, 168.9, F, .1*(i-1), lambda s, c: mach.deckchair(s, 0, 0, 0))
 put(11.9, 169.4, F, .4, lambda s, c: cabin.plant(s, 0, 0, 0, 1.6, R)); sign(sh, (9.6, YB-.24, F+3.0), SOUTH, 3.6, .8, [('WAITING AREA', .3, .12), ('BRING A PLANT.  IT WILL GROW', .14, -.22, YEL)], SKYB)
@@ -225,6 +231,8 @@ for a, b in zip(sec, sec[1:]): [fc(pr, [pt(a, j), pt(a, j+1), pt(b, j+1), pt(b, 
 box(pr, (0, 0, 2.45), (1.1, .14, .2), PAINT, STEEL); pr.face([pt(sec[0], j) for j in range(N)][::-1], PAINT, ORANGE); text(pr, 'GLUE', .24, (0, -.475, 1.05), (1, 0, 0), V((0, .235, .97)), PAINT, DRED, 2); pr.mat(M()); cyl(col, (GLX, GLY, F), (GLX, GLY, F+3), .6, None, 8); sign(pr, (GLX, GLY-.75, F+.28), SOUTH, 1.8, .4, [('KIT IS 65 M THAT WAY', .12, 0)], NAVY, WHT, .04)
 SOCK += [(f'Light_Store_{i}', V((x, 165.5, F+11.4))) for i, x in enumerate((-39, -23.5, -8, 8, 23.5, 39))]+[(f'Light_Room_Under{i}', V((x, 160, F+4.7))) for i, x in enumerate((17, 28, 39))]+[('Light_Room_Counter', V((0, 170.3, F+3.4))), ('Light_Room_Lost', V((16.5, 160, UZ+3.8))), ('Light_Room_Kit', V((-24, 162.5, F+4)))]
 
+import escape; escape.fit('fore', [sh, rk, pr], SOCK)      # doors to the stairs, and the refuges
+
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 sh.fine = (24, 6); root = add('ForeStores', None); obs = [add(s.name, mesh(s), root) for s in (sh, rk, pr)]; cache = {}; made = {}
@@ -242,4 +250,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 3200 if 'Store' in n else 200; l.color = (1, .92, .8); l.shadow_soft_size = 1. if 'Store' in n else .2; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 6; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     E = F+1.7; G = UZ+1.7; VW = {'way': ((-KX, 173, E), (-22, 160, F+4), 13), 'kit': ((-17, 169, E), (-26, 158, F+5.4), 13), 'kit2': ((-19, 163, E), (-20, 158, F+2.4), 16), 'sun': ((-34.5, 167.5, E), (-41, 159, F+4), 14), 'reel': ((-6.4, 166, E), (-11, 158, F+2), 15), 'car': ((-5, 168, E), (1.5, 160, F+5), 13), 'arm': ((9, 167.5, E), (3, 160, F+3), 15), 'count': ((-4, 163.2+1.4, E), (1, 170, F+2), 14), 'draw': ((13.2, 158.4, E), (30, 157.4, F+2), 13), 'big': ((42, 164.6, E), (28, 160, F+1.6), 14), 'stair': ((36, 167, E), (45, 162, F+4), 13), 'lost': ((21.5, 161.8, G), (15, 157, UZ+2), 14), 'up': ((24, 161.4, G), (44, 158, UZ+1.8), 14), 'tools': ((-12, 163, E), (-24, 172, F+4.6), 13), 'pipes': ((13, 165, E), (26, 172, F+3.6), 14), 'glue': ((37.8, 166.5, E), (42, 170.6, F+1.5), 17), 'long': ((44, 166.5, F+8), (-10, 164, F+5), 13), 'long2': ((-44.5, 167, E), (0, 164, F+4.6), 14)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/fs_{k}.png'; bpy.ops.render.render(write_still=True)
