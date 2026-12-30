@@ -187,5 +187,9 @@ for n, sec in SECT.items():
     print(n, 'tris', T, 'nodes', len(obs), 'lights', len(sec.lights), 'collider', sum(len(o.data.polygons) for o in cs if o.data))
     for o in obs+cs: bpy.data.objects.remove(o)
 info += [json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/hall_*.json'))]      # the big halls stream in like corridor sections (build_reactor_hall.py, build_garden.py)
+NAMES = dict(cargo_hold=('Main cargo hold', 1.7, 3), engine_hall_s=('Engine hall, starboard', 6, 99), engine_hall_p=('Engine hall, port', 6, 99), fabrication_hall=('Fabrication hall', 1.7, 3), freight_lift=('Freight lift',), garden=('Garden', 8.9, 3),
+    heat_exchanger_hall_s=('Heat exchanger hall, starboard',), heat_exchanger_hall_p=('Heat exchanger hall, port',), reactor_hall=('Reactor hall',), vehicle_hold=('Vehicle hold', 6.9, 3))      # what the screen says there; half the width and the height of the corridor that passes under the hall
+for q in info:
+    if q['name'] in NAMES: q['label'], *u = NAMES[q['name']]; u and q.update(under=u)
 if os.path.exists(f'{OUT}/interiors.json'): info += [q for q in json.load(open(f'{OUT}/interiors.json'))['sections'] if q['name'].startswith('shells_')]      # kept until build_shells.py renews them
 json.dump(dict(sections=info, decks={round((92-z)/4): n for z, n in K.NAMES.items()}), open(f'{OUT}/interiors.json', 'w')); print('total tris', total)
