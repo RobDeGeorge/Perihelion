@@ -1,8 +1,8 @@
 """The outside of the ship, built the way flight hardware is: everything has a job and a size that follows from it. Import before `from kit import *`: it replaces kit's random armour plates and clutter for the hull build only.
 Sources of the numbers: radiator banks from cad/mech_plant.py (sheet M-224), panel pitch from the web frames in cad/basis.py, waste heat of the generators from cad/elec_model.py.
 check_outside.py measures the result."""
-import math, kit
-from kit import V, M, HULL, MECH, GLASS, WHITE, OFF, PALE, GREY, DARK, GUN, lerp, shade, frame, box, cyl, obox, LOD
+import math, kit, feet
+from kit import V, M, HULL, MECH, GLASS, WHITE, OFF, PALE, GREY, DARK, GUN, Skin, Sec, lerp, shade, frame, box, cyl, obox, LOD
 WEBF = 4.8                                   # m, web frames of the hull (basis.WEB): every shield panel ends on one, because that is where its standoffs are bolted
 PANEL = 2*WEBF*(2 if LOD else 1)
 RAD, METAL = 17, 18                          # materials: radiator coating, bare engine metal (vertex coloured)
@@ -11,25 +11,82 @@ CHECK = (0, 0, 0)                            # stands for `black and white check
 kit.SCALE[HULL] = 24*WEBF                    # the `skin` texture holds 24 x 24 frame bays
 
 # ------------------------------------------------------------------ SKIN
+def bilinear(P, u0, v0, nu, nv):
+    """texture place of a point on the quad P: its corners fall on whole frame bays, so the lines meet the joints whatever the shape of the panel"""
+    P = [V(p) for p in P]; f = lambda u, v: P[0].lerp(P[1], u).lerp(P[3].lerp(P[2], u), v)
+    ends = [((u0+u*nu)/24, (v0+v*nv)/24) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    def at(q):
+        for p, e in zip(P, ends):
+            if (q-p).length_squared < 1e-8: return e
+        u = v = .5
+        for _ in range(8):
+            r = q-f(u, v); a = f(u+.5, v)-f(u-.5, v); b = f(u, v+.5)-f(u, v-.5); aa, bb, ab = a.dot(a), b.dot(b), a.dot(b); d = max(1e-12, aa*bb-ab*ab); u += (r.dot(a)*bb-r.dot(b)*ab)/d; v += (r.dot(b)*aa-r.dot(a)*ab)/d
+        return (u0+u*nu)/24, (v0+v*nv)/24
+    return at
+def fit(x): return (0, max(1, round(x/WEBF))) if x > .75*WEBF else (.15+.7*(.5-min(.5, x/WEBF/1.4)), 2*.7*min(.5, x/WEBF/1.4))      # first bay and number of bays along a side of a part. A part shorter than a bay is one piece: it lies inside a bay, clear of the lines
+def tag(pts, col, k=24):
+    """the skin of a part: whole panels from edge to edge, so that lines end at corners and meet the lines of the next side"""
+    P = [V(p) for p in pts]
+    if len(P) == 4: (u, nu), (v, nv) = fit(max((P[1]-P[0]).length, (P[2]-P[3]).length)), fit(max((P[3]-P[0]).length, (P[2]-P[1]).length)); g = bilinear(P, u, v, nu, nv)
+    else:
+        c = sum(P, V())/len(P)
+        if max((p-c).length for p in P) > .5*WEBF: return Skin(col, None) if k == 24 else Skin(col, flat(P, k))      # big plates of other shapes: the frames of the ship (build_ship.py)
+        n = (P[1]-P[0]).cross(P[2]-P[0]); a = n.orthogonal().normalized(); b = n.normalized().cross(a); g = lambda q: ((.5+(q-c).dot(a)/WEBF*.6)/24, (.5+(q-c).dot(b)/WEBF*.6)/24)
+    return Skin(col, g if k == 24 else lambda q: tuple(x*24/k for x in g(q)))
+def flat(P, k):
+    n = (P[1]-P[0]).cross(P[2]-P[0]).normalized(); u = V((0, 1, 0)) if abs(n.z) > .93 else V((0, 0, 1)).cross(n).normalized(); w = n.cross(u); return lambda q: (q.dot(u)/WEBF/k, q.dot(w)/WEBF/k)
+GRID = 8                                     # the `bulkhead` texture holds 8 x 8 frame bays
+_face, _shared, _cyl = Sec.face, Sec.shared, cyl
+def face(s, pts, mat=HULL, col=OFF, smooth=False):
+    if mat in (HULL, MECH) and not isinstance(col, Skin) and len(pts) > 2: col = tag([s.M @ V(p) for p in pts], col, 24 if mat == HULL else GRID)
+    _face(s, pts, mat, col, smooth)
+def shared(s, pts, faces, mat, col, smooth=True):
+    i = len(s.f); _shared(s, pts, faces, mat, col, smooth)
+    if mat in (HULL, MECH): s.c[i:] = [Skin(col, bilinear([s.v[j] for j in f], .4, .4, .2, .2) if len(f) == 4 else (lambda q: (.5/24, .5/24))) for f in s.f[i:]]
+def cyl(s, p, q, r0, r1=None, n=12, mat=MECH, col=GUN, cap=True, smooth=True):
+    """kit's cylinder with whole panels round it and along it; pipes and struts under 1.5 m radius are one piece"""
+    i = len(s.f); _cyl(s, p, q, r0, r1, n, mat, col, cap, smooth); p, q = s.M @ V(p), s.M @ V(q); r = max(r0, r1 or 0); k = 24 if mat == HULL else GRID
+    if mat not in (HULL, MECH) or r < 1.5 or len(s.f) == i: return
+    w = q-p; L = w.length; w.normalize(); a = w.orthogonal().normalized(); b = w.cross(a); nb = max(4, round(2*math.pi*r/WEBF)); v0, nv = fit(L)
+    ang = lambda x: math.atan2((x-p).dot(b), (x-p).dot(a))/2/math.pi
+    for j in range(i, len(s.f)-(2 if cap else 0)):
+        c = ang(sum((s.v[m] for m in s.f[j]), V())/len(s.f[j])); s.c[j] = Skin(col, lambda x, c=c: ((c+(ang(x)-c+.5) % 1-.5)*nb/k, (v0+(x-p).dot(w)/L*nv)/k))
+Sec.face, Sec.shared, kit.cyl = face, shared, cyl
+def loft(s, st, kinds, *a, **k):
+    """kit's loft, but a strip of the hull has the same number of panel rows from end to end: the joints run on through every bend and the panels taper with the hull, as stringers do"""
+    P = lambda j, i: V((st[j][1][i][0], 0, st[j][1][i][1])); rows = [max(1, round(max((P(j, i+1)-P(j, i)).length for j in range(len(st)))/PANEL)) for i in range(len(kinds))]
+    _loft(s, st, kinds, *a, rows=rows, **k)
+_loft = kit.loft; _count = [0]
 def cuts(p, q):
     """where a run from p to q is divided: on the web frames if it goes along the ship, else into equal parts"""
     d = q-p; L = d.length
     if abs(d.y) > .8*L:
         lo, hi = sorted((p.y, q.y)); t = [(k*PANEL-p.y)/d.y for k in range(math.ceil(lo/PANEL-1e-6), math.floor(hi/PANEL+1e-6)+1)]
-        return [0.]+sorted(k for k in t if 1.2/L < k < 1-1.2/L)+[1.]
+        return [0.]+sorted(k for k in t if 3.2/L < k < 1-3.2/L)+[1.]
     n = max(1, round(L/PANEL)); return [i/n for i in range(n+1)]
-def plate(s, p, col=OFF, size=17, h=.9, gre=0, base=DARK, mat=HULL, var=0, paint=None):
+def plate(s, p, col=OFF, size=17, h=.9, gre=0, base=DARK, mat=HULL, var=0, paint=None, rows=None):
     """debris shield: thin panels on standoffs over the pressure hull, all alike, with a gap at every frame"""
     f, a, b, n, la, lb = frame(p)
     if n.length < 1e-6: return
     if LOD == 2 or min(la, lb) < 1.5: c = paint(s.M @ f(.5, .5), col) if paint else col; s.face(p, mat, col if c is CHECK else c); return
-    n.normalize(); s.face(p, HULL, DARK); P = [V(x) for x in p]; U = cuts((P[0]+P[3])/2, (P[1]+P[2])/2); W = cuts((P[0]+P[1])/2, (P[3]+P[2])/2); hh = min(h, .6); g = .09
+    n.normalize(); s.face(p, HULL, DARK); P = [V(x) for x in p]; U = cuts((P[0]+P[3])/2, (P[1]+P[2])/2); W = cuts((P[0]+P[1])/2, (P[3]+P[2])/2); W = W if rows is None else [i/rows for i in range(rows+1)]; hh = min(h, .6); g = .09; done = []
     for u0, u1 in zip(U, U[1:]):
         for iv, (v0, v1) in enumerate(zip(W, W[1:])):
             du, dv = min(g/la, (u1-u0)*.2), min(g/lb, (v1-v0)*.2); c = paint(s.M @ f((u0+u1)/2, (v0+v1)/2), col) if paint else col
             if c is CHECK: c = BLACK if (iv+int((s.M @ f((u0+u1)/2, .5)).y//PANEL)) % 2 else WHITE_PAINT
-            q = [f(u0+du, v0+dv), f(u1-du, v0+dv), f(u1-du, v1-dv), f(u0+du, v1-dv)]; t = [k+n*hh for k in q]; s.face(t, mat, c)
+            q = [f(u0+du, v0+dv), f(u1-du, v0+dv), f(u1-du, v1-dv), f(u0+du, v1-dv)]; t = [k+n*hh for k in q]; _count[0] += 7; i0 = len(s.f); bays = lambda x: max(1, round(x/WEBF)); s.face(t, mat, Skin(c, bilinear([s.M @ k for k in t], _count[0] % 24, _count[0]//24 % 24, bays((u1-u0)*la), bays((v1-v0)*lb))) if mat == HULL else c)
             for i in range(4): j = (i+1) % 4; s.face([q[i], q[j], t[j], t[i]], mat, shade(c, .7))
+            done.append((i0, len(s.f), [s.M @ k for k in q], c))
+    if mat == HULL: up = 1 if (s.M.to_3x3() @ n).z > 0 else -1; feet.FIELDS.append(feet.Field(s, [s.M @ k for k in P], hh, done, up))
+def roof(s, B, col):
+    """flat roof: panels on the web frames, cut to the outline of the roof, clear of the parapet"""
+    if LOD: return
+    z = B[0][2]; edge = feet.plan(B).buffer(-1.3, join_style=2); x0, y0, x1, y1 = edge.bounds; f = feet.Field(s, [V((x, y, z)) for x, y in list(edge.exterior.coords)[:-1]], .5, [], 1); feet.FIELDS.append(f); a = 2*WEBF; s_ = []
+    for i in range(math.floor(x0/a), math.ceil(x1/a)):
+        for j in range(math.floor(y0/a), math.ceil(y1/a)):
+            q = [V((i*a+.09, j*a+.09, z)), V((i*a+a-.09, j*a+.09, z)), V((i*a+a-.09, j*a+a-.09, z)), V((i*a+.09, j*a+a-.09, z))]
+            for p in feet.pieces(feet.plan(q).intersection(edge)): s_.append((p, q))
+    f.raw = [(p, q, col) for p, q in s_]
 def clutter(*a, **k): return
 def machinery(s, p, dens=0, hmax=0, col=GUN):
     """service trough: straight runs of pipe and cable tray, clamped at every second web frame, open for repair from outside"""
@@ -42,7 +99,7 @@ def machinery(s, p, dens=0, hmax=0, col=GUN):
     for i in range(k): v = (i+.5)/k; r = (.45, .3)[i % 2]; cyl(s, g(.01, v)+n*(r+.15), g(.99, v)+n*(r+.15), r, None, 8, METAL, WHITE_PAINT if i % 2 else NICKEL, False)
     U = cuts(g(0, .5), g(1, .5))
     for u in U[1:-1]: c = g(u, .5); d = (g(1, .5)-g(0, .5)).normalized(); obox(s, c, d, n.cross(d), n, .2, min(la, lb)*.42, 1.15, HULL, GREY)
-kit.plate, kit.clutter, kit.machinery = plate, clutter, machinery
+kit.plate, kit.clutter, kit.machinery, kit.loft = plate, clutter, machinery, loft
 def marks(*rows):
     """two rows of black and white checks round the hull, for cameras and approaching craft to measure distance and roll by, as on Saturn V. rows: y of the aft edge, a multiple of 9.6"""
     return lambda p, c: CHECK if any(y <= p.y < y+4*WEBF for y in rows) else c

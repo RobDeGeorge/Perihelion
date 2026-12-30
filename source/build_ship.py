@@ -2,7 +2,7 @@
 The glTF export (Y-up) turns that into bow = -Z, i.e. Bevy's forward.
 DECK GRID: floors are at every multiple of 4 m in height (z = 4N here, y = 4N in Bevy). Keep new parts on it.
 usage: python build_ship.py <texdir> <outdir> <lod 0|1|2|hull> [render_dir]"""
-import flight                       # first: it replaces kit's plating
+import flight, feet                 # first: it replaces kit's plating
 from kit import *
 import json
 from deckplan import *
@@ -79,12 +79,12 @@ def tier(s, y0, y1, wr, wf, z0, z1, inset=5, front=14, col=OFF, kind='W', roof=T
         if kind == 'W':
             # port walls run in reverse so both sides of the ship match
             side = 'SSSFPPPA'[i]; ang = lambda q: (lambda a, b, c: math.degrees((V(b)-V(a)).xy.angle((V(c)-V(b)).xy)))(A[(q-1) % 8], A[q % 8], A[(q+1) % 8])
+            if i == 0: feet.stand(s, [[A[k], A[(k+1) % 8], B[(k+1) % 8], B[k]] for k in range(8)], [cmd, s] if z0 < 30 else [s], .8 if z0 < 30 else .4)
             window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 65 and (q.x-36)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
         else: plate(s, p, col, 9, .5)
     if roof:
         s.face(B, HULL, shade(col, .8))
-        q = [(-wr+inset+2, y0+cut, z1), (wr-inset-2, y0+cut, z1), (wf-inset-2, y1-front-cut*1.6, z1), (-wf+inset+2, y1-front-cut*1.6, z1)]
-        plate(s, q, col, 11, .5, .2)
+        flight.roof(s, B, col)
         for i in range(8):                       # parapet rim
             j = (i+1) % 8; a, b = V(B[i]), V(B[j]); d = (b-a).normalized(); n = V((0, 0, 1)); obox(s, (a+b)/2, d, n.cross(d), n, (b-a).length/2, .5, 1.1, HULL, shade(col, .7), .1, True)
     return B
@@ -181,6 +181,7 @@ for (ya, yb) in ((y0, y0+14), (y1-14, y1)):                       # end blocks
     for sx in (1, -1):                       # rim of the block that stays visible past the interior's end wall
         q = [(sx*(hw(yi)-k-1.4), yi, zb), (sx*(hw(yi)-k), yi, zb), (sx*hw(yi), yi, zt), (sx*(hw(yi)-1.4), yi, zt)]; hg.face(q if (ya == y0) == (sx < 0) else q[::-1], HULL, OFF)
     for sx in (1, -1): box(hd, (sx*(hw(yi)-5), yi+(.4 if ya == y0 else -.4), -49), (1.2, .6, 19), BAY)
+feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, -1, .3)
 ya, yb = y0+14, y1-14; a, b = hw(ya)-9, hw(yb)-9
 for (a_, x0), (b_, x1) in (((y0+6, hw(y0)-9), (ya, a)), ((ya, a), (yb, b)), ((yb, b), (y1-8, hw(y1)-9))): plate(hg, [(-x0, a_, zb), (-x1, b_, zb), (x1, b_, zb), (x0, a_, zb)], OFF, 14, paint=lambda p, c: OCH if abs(p.y-218) < 8 else c)
 hd.face([(-a, ya, zb+5), (a, ya, zb+5), (b, yb, zb+5), (-b, yb, zb+5)], HULL, GREY)
@@ -207,6 +208,7 @@ for y in (-430, -350, -275):                                        # structural
     t = 0 if y < -330 else (y+330)/80; w, tt, bb = 101-9*t, 65-7.5*t, 59-6.5*t; loft(en, [(y-4, eng(w, tt, bb, 3)), (y+4, eng(w, tt, bb, 3))], 'PPPPPPPPP', GREY, 14, None, (HULL, HULL))
 oct9 = [(0, 43), (38.7, 43), (43, 38.7), (43, -38.7), (38.7, -43), (0, -43)]        # thrust collar: takes the push of the engines into the spine, and closes the hull over the front corners of the jump drive hall (x 38, z -36 to 40), which is wider than the hull here
 loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL))
+VX, VY = halls.JUMP['vent']; cyl(en, (VX, VY, 57.9), (VX, VY, 60.2), .2, None, 12, HULL, (.80, .50, .05)); cyl(en, (VX, VY, 58.4), (VX, VY, 58.9), .5, None, 12, HULL, GREY); cyl(en, (VX-1.1, VY, 60.1), (VX+1.1, VY, 60.1), .2, None, 12, HULL, (.80, .50, .05))      # helium vent of the jump ring: blows both ways at once, so it does not push the ship
 # dorsal reactor housing + radiators
 B = [(-34, -440), (34, -440), (26, -232), (-26, -232)]
 lo = [(x, y, 58 if y < -300 else 52) for x, y in B]; hi = [(x*.72, y+(8 if y < -300 else -26), 84) for x, y in B]
@@ -217,6 +219,7 @@ for i in range(4):
     else: window_wall(en, q, 'R', ' SFP'[i], i == 3, (90, 90), lambda p: p.z < 66.5)
 plate(en, hi, OFF, 14, 1, .3)
 flight.reactor_radiators(en)
+feet.stand(en, [[lo[i], lo[(i+1) % 4], hi[(i+1) % 4], hi[i]] for i in range(4)], [en])
 mast(en, 0, -268, 84, 30, 1.2)
 # ventral fuel tanks
 for x in (-26, 0, 26):
@@ -283,6 +286,7 @@ def nacelle(name, sx):
             C = [a.lerp(b, t) for a, b in zip(A, Bq)]
             for i in range(6): cyl(s, C[i], C[(i+1) % 6], 1.1, None, 6, HULL, GREY)
 nacelle('Nacelle_R', 1); nacelle('Nacelle_L', -1)
+if LOD == 0: feet.build()                     # before anything is cut: it goes by the numbers of the faces
 import halls, carve
 for sx in (1, -1):                           # the way down inside the aft pylon: through the side of the hull and the skin of the nacelle
     T = M(halls.nac_way(sx)); print('way to the nacelle, faces cut', carve.cut(en, T, (-4.5, 88, -5.2), (2.5, 101, 4.5)), carve.cut(next(q for q in Sec.all if q.name == ('Nacelle_R' if sx > 0 else 'Nacelle_L')), T, (-4.5, 137, -13.2), (2.5, 147, -7.1)))
@@ -399,7 +403,7 @@ def mk(name, tex=None, base=(1, 1, 1), rough=.5, metal=0., em=None, es_=0., vc=F
     if emtex: t = N('ShaderNodeTexImage'); t.image = img(emtex, False); L(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = es_
     if em: b.inputs['Emission Color'].default_value = (*em, 1); b.inputs['Emission Strength'].default_value = es_
     return m
-mats = [mk('Hull', 'skin'), mk('HullWindows', 'windows'), mk('Machinery', 'mech'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
+mats = [mk('Hull', 'skin'), mk('HullWindows', 'walls'), mk('Machinery', 'bulkhead'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
         mk('EngineCore', None, (0, 0, 0), 1, 0, (.16, .48, 1), 9), mk('FieldCoil', None, (0, 0, 0), 1, 0, (.10, .46, 1), 6), mk('BayLight', None, (0, 0, 0), 1, 0, (1, .80, .52), 8),
         mk('NavRed', None, (0, 0, 0), 1, 0, (1, .03, .02), 12), mk('NavWhite', None, (0, 0, 0), 1, 0, (1, 1, 1), 10), mk('NavGreen', None, (0, 0, 0), 1, 0, (.03, 1, .2), 10), mk('IrisBlade', None, (1, 1, 1), .42, .6, vc=True), mk('IrisEdge', None, (.55, .5, .46), .35, .8, (1, .40, .12), .55), None, None, None, None, mk('RoomWindow', None, (.02, .022, .026), .12, 0, None, 4, emtex='roomwindow_emissive'), mk('Radiator', None, (1, 1, 1), .45, 0, vc=True), mk('EngineMetal', None, (1, 1, 1), .38, .85, vc=True)]
 if HULLONLY: mats = [mk('Collider', None, (.6, .6, .6))]*1
@@ -418,7 +422,7 @@ for s in Sec.all+([blade] if blade else [])+list(tparts):
             m = s.m[p.index]; p.material_index = mp[m]; p.use_smooth = s.s[p.index]; n = p.normal
             u = V((0, 1, 0)) if abs(n.z) > .93 else V((0, 0, 1)).cross(n).normalized(); w = n.cross(u); k = SCALE.get(m, 64.); c = s.c[p.index]
             deck = m == WIN and abs(n.z) <= .93      # window rows sit on the true 4 m deck grid, even on sloped walls
-            own = s.uvs.get(p.index)
+            own = s.uvs.get(p.index); at = getattr(c, 'at', None); own = own or (at and [at(me.vertices[vi].co) for vi in p.vertices])
             for q_, vi in enumerate(p.vertices): co = me.vertices[vi].co; uvs += own[q_] if own else [co.dot(u)/k, (co.z if deck else co.dot(w))/k]; cols += [*c, 1.]
         uv.data.foreach_set('uv', uvs); ca.data.foreach_set('color', cols)
     if not HULLONLY:                        # tangents need triangles
@@ -440,6 +444,23 @@ if not HULLONLY:
     for ob in obs: ob.data.color_attributes.new('AO', 'FLOAT_COLOR', 'CORNER'); ob.data.color_attributes.active_color = ob.data.color_attributes['AO']; ob.select_set(True)
     bpy.context.view_layer.objects.active = obs[0]; sc.render.bake.target = 'VERTEX_COLORS'; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
     import numpy as np
+    # the walls between the windows get theirs from rays that start clear of the window frames: baked at the corners of the openings, under the frames, it came out black and smeared across the wall
+    from mathutils.bvhtree import BVHTree
+    V_, F_ = [], []
+    for s in Sec.all:
+        if s.name.startswith('Pane_') or s in tparts: continue
+        b = len(V_); V_ += s.v; F_ += [[b+i for i in f] for f in s.f]
+    tree = BVHTree.FromPolygons(V_, F_); rays = [(math.sqrt(t), 2.399963*i, math.sqrt(1-t)) for i in range(64) for t in ((i+.5)/64,)]; known = {}
+    def sky(p, n):
+        k = (*(round(x, 2) for x in p), *(round(x, 2) for x in n))
+        if k not in known: a = n.orthogonal().normalized(); b = n.cross(a); o = p+n*.35; known[k] = sum(tree.ray_cast(o, a*(r*math.cos(t))+b*(r*math.sin(t))+n*h, 35)[0] is None for r, t, h in rays)/64
+        return known[k]
+    for ob in obs:
+        me = ob.data; wi = [i for i, m in enumerate(me.materials) if m.name == 'HullWindows']; A = me.color_attributes['AO']
+        for p in me.polygons if wi else ():
+            if p.material_index != wi[0]: continue
+            mid = p.center
+            for l in p.loop_indices: q = me.vertices[me.loops[l].vertex_index].co; A.data[l].color = (sky(q+(mid-q)*min(.5, .3/max(.01, (mid-q).length)), p.normal),)*3+(1,)
     for ob in obs:
         A = ob.data.color_attributes['AO']; C = ob.data.color_attributes['Color']; n = len(A.data); a = np.empty(n*4, 'f'); c = np.empty(n*4, 'f'); A.data.foreach_get('color', a); C.data.foreach_get('color', c)
         a = a.reshape(-1, 4); c = c.reshape(-1, 4); c[:, :3] *= (.22+.78*np.clip(a[:, :1], 0, 1)**.8); C.data.foreach_set('color', c.ravel()); ob.data.color_attributes.remove(A); ob.data.color_attributes.active_color = ob.data.color_attributes['Color']; ob.select_set(False)

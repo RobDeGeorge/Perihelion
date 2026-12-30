@@ -115,16 +115,30 @@ for i in range(NS):
     for e in (-1, 1): obox(mc, e0+YV*e*(RC+.57)-u*.0, u, w, YV*e, .8, .12, .05, ARC, OFF); obox(mc, e0+YV*e*(RC+.55)+u*1.35, w*e*-1, u, YV*e, .55, .4, .05, PAINT, YEL); text(mc, f'{i+1:02d}', .5, e0+YV*e*(RC+.62)+u*1.35, w*(-e), u, PAINT, BLK, 2)
 for i in range(48): a, b = 2*pi*i/48, 2*pi*(i+1)/48; obox(col, P((a+b)/2, RR, -2.4), V((math.cos((a+b)/2), 0, math.sin((a+b)/2))), V((-math.sin((a+b)/2), 0, math.cos((a+b)/2))), YV, 2.4, RR*pi/48*1.1, 4.8)
 
-# saddles, and arms to the side walls
+# saddles, and arms to the side walls: sheet S-141, solids in cad/equipment/jump_ring.py. The ring grows by up to 0.25 m when it is charged, so it lies in level shoes on slide plates and jacks
+AP, SX, ARM = RC+.56, 15., 10.; GROW = 1500/165e3*RR; QS = (1.5*ST, 2.5*ST); XC_ = [(RR+AP)*math.sin(q) for q in QS]; ZS_ = [DZ-(RR+AP+.02)*math.cos(q)-.62*math.sin(q)-.35 for q in QS]; ZB_ = [z-1.06 for z in ZS_]; SO = [GROW*math.sin(q)/2 for q in QS]; XS = (XC_[0]+SO[0]+XC_[1]+SO[1])/2
 for e in (-1, 1):
-    a = -math.acos(14/RR); zb = DZ-RR*math.sin(-a); fx = e*14
-    for q in range(-3, 4):                                                                 # the saddle follows the ring
-        x = 14+q*1.3; x0, x1 = x-.66, x+.66; zt = lambda x: DZ-math.sqrt((RR+RC+.55)**2-x*x)
-        for yy in (-2.2, 0, 2.2): solid(mc, (e*x0, DY+yy-.8, F+1.), (e*x1, DY+yy+.8, min(zt(x0), zt(x1))-.02), HULL, shade((.34, .34, .40), .92+.05*(q % 2)), 0, yy == 0)
-    solid(mc, (fx-6.2, DY-4.4, F), (fx+6.2, DY+4.4, F+1.), HULL, (.24, .24, .28), .1); [beam(mc, (fx+k*3.5, DY+g*4.0, F+1), (fx+k*3.5, DY+g*2.9, F+6.5), .35, .35, YEL, PAINT) for k in (-1, 0, 1) for g in (-1, 1)]
-    for g in (-1, 1): sign(mc, (fx, DY+g*3.02, F+7.9), (0, g, 0), 5.8, 2.0, [('LEFT KNEE' if e < 0 else 'RIGHT KNEE', .75, .3), ('DO NOT ASK IT TO JUMP' if e < 0 else 'THE ONE THAT CLICKS', .3, -.55, YEL)], PLUM)
-    for q in (-1, 1):
-        z = DZ+q*10; a = math.asin(10/(RR+RC)); p = P(a*q, RR+RC+.3); p.x *= e; m_ = q*1.42*ST if e > 0 else pi-q*1.42*ST; u_ = V((math.cos(m_), 0, math.sin(m_))); obox(mc, P(m_, RR+RC+.56), YV, V((-u_.z, 0, u_.x)), u_, 1.05, 1.45, .7, HULL, PLUM); w = V((e*(HX-.1), DY, z)); beam(mc, p, w, 1.0, .7, (.34, .34, .40)); box(mc, (e*(HX-.35), DY, z), (.7, 4.6, 3.4), HULL, PLUM, .1); [cyl(mc, (e*(HX-.72), DY+k*1.8, z+g*1.2), (e*(HX-.9), DY+k*1.8, z+g*1.2), .16, None, 6, MECH, STEEL) for k in (-1, 1) for g in (-1, 1)]; cyl(mc, p+V((e*.9, 0, 0)), p+V((e*2.2, 0, 0)), 1.25, None, 20, PAINT, YEL)
+    fx = e*SX
+    for yy in (-2.2, 0, 2.2):                                                              # three boxes with a step, one height for each clamp
+        for x0, x1, z in ((SX-4.8, XS, ZB_[0]), (XS, SX+4.8, ZB_[1])): solid(mc, (e*x0, DY+yy-.8, F+1.), (e*x1, DY+yy+.8, z), HULL, (.34, .34, .40), .04, yy == 0)
+    solid(mc, (fx-6.2, DY-4.4, F), (fx+6.2, DY+4.4, F+1.), HULL, (.24, .24, .28), .1); [beam(mc, (fx+k*3.5, DY+g*4.0, F+1), (fx+k*3.5, DY+g*3., F+5.), .35, .35, YEL, PAINT) for k in (-1, 0, 1) for g in (-1, 1)]
+    for q, xc, zt, zb, so in zip(QS, XC_, ZS_, ZB_, SO):
+        for yy in (-2.2, 0, 2.2):
+            solid(mc, (e*(xc+so-.65), DY+yy-.8, zb), (e*(xc+so+.65), DY+yy+.8, zb+.1), MECH, GUN, 0, False)
+            for a in (-.3, .3): cyl(mc, (e*(xc+so+a), DY+yy, zb+.1), (e*(xc+so+a), DY+yy, zb+.88), .29, None, 18, PAINT, (.12, .32, .50)); cyl(mc, (e*(xc+so+a), DY+yy, zb+.88), (e*(xc+so+a), DY+yy, zb+1.), .21, None, 16, MECH, (.80, .82, .84))
+        solid(mc, (e*(xc-.62), DY-2.55, zt-.06), (e*(xc+.62), DY+2.55, zt), PAINT, OFF, 0, False)       # slide plate, and the shoe with its trough for the clamp
+        top = lambda x, d: DZ+(x*math.sin(q)-(RR+d))/math.cos(q); tr = [(-2.55, AP+.02-1.49), (-1.06, AP+.02), (1.06, AP+.02), (2.55, AP+.02-1.49)]; xa, xb = xc-.62, xc+.62; at = lambda x, y, z: (e*x, DY+y, z)
+        for (y0, d0), (y1, d1) in zip(tr, tr[1:]):
+            fc(mc, [at(xa, y0, top(xa, d0)), at(xb, y0, top(xb, d0)), at(xb, y1, top(xb, d1)), at(xa, y1, top(xa, d1))], (-e*math.sin(q), 0, 1), HULL, PLUM)
+            for x, n in ((xa, -e), (xb, e)): fc(mc, [at(x, y0, zt), at(x, y1, zt), at(x, y1, top(x, d1)), at(x, y0, top(x, d0))], (n, 0, 0), HULL, PLUM)
+        for g in (-1, 1): fc(mc, [at(xa, g*2.55, zt), at(xb, g*2.55, zt), at(xb, g*2.55, top(xb, tr[0][1])), at(xa, g*2.55, top(xa, tr[0][1]))], (0, g, 0), HULL, PLUM)
+    for g in (-1, 1): sign(mc, (fx, DY+g*3.02, F+6.4), (0, g, 0), 5.8, 1.9, [('LEFT KNEE' if e < 0 else 'RIGHT KNEE', .7, .38), ('DO NOT ASK IT TO JUMP' if e < 0 else 'THE ONE THAT CLICKS', .3, -.2, YEL), ('12 JACKS.  ALL CALLED JACK', .24, -.62)], PLUM)
+    for q in (-1, 1):                                                                      # arms: a shoe on the clamp, a sleeve with a jack in it, a box to the wall
+        z = DZ+q*ARM; rs = RR+AP+.02; xa = math.sqrt(rs**2-(ARM+.35)**2)+.5; a0, a1 = math.asin((ARM-.55)/(RR+AP)), 1.5*ST+.62/RR; w = [(rs*math.cos(a), DZ+q*rs*math.sin(a)) for a in (a0, a1)]; pg = [w[0], (xa, w[0][1]), (xa, w[1][1]), w[1]]; cn = V((sum(p[0] for p in pg)/4, 0, sum(p[1] for p in pg)/4))
+        for g in (-1, 1): fc(mc, [(e*x, DY+g, z_) for x, z_ in pg], (0, g, 0), HULL, PLUM)
+        for (x0, z0), (x1, z1) in zip(pg, pg[1:]+pg[:1]): n = V((z1-z0, 0, x0-x1)); n = n if n.dot(V(((x0+x1)/2, 0, (z0+z1)/2))-cn) > 0 else -n; fc(mc, [(e*x0, DY-1, z0), (e*x1, DY-1, z1), (e*x1, DY+1, z1), (e*x0, DY+1, z0)], (e*n.x, 0, n.z), HULL, PLUM)
+        solid(mc, (e*xa, DY-.57, z-.52), (e*(xa+1.4), DY+.57, z+.52), HULL, (.55, .35, .60), .03, False); solid(mc, (e*(xa+1.36), DY-.62, z-.57), (e*(xa+1.5), DY+.62, z+.57), PAINT, YEL, 0, False); solid(mc, (e*(xa+1.4), DY-.5, z-.35), (e*(HX-.7), DY+.5, z+.35), HULL, (.34, .34, .40), 0, False)
+        box(mc, (e*(HX-.35), DY, z), (.7, 4.6, 3.4), HULL, PLUM, .1); [cyl(mc, (e*(HX-.72), DY+k*1.8, z+g*1.2), (e*(HX-.9), DY+k*1.8, z+g*1.2), .16, None, 6, MECH, STEEL) for k in (-1, 1) for g in (-1, 1)]
 
 # the cage that holds the hoops in magnets, fore and aft
 HO = H['hoops']
@@ -217,8 +231,8 @@ put(3.2, CA+.45, CZ, pi, tea); put(-6.2, CA+.6, CZ, 2.6, lambda s, c: (s.mat(s.M
 # ================================================================== FLOOR, DECK 32
 GX, GY = H['switch']
 for e in (-1, 1):
-    leads.lead(wk, [(e*GX, YA, 3.6), (e*GX, GY-8, 3.6), (e*GX, GY-8, F+1.7), (e*GX, GY-1.95, F+1.7)]); put(e*GX, GY, F, -e*pi/2, lambda s, c: leads.switch(s, c, 'SWITCH ROOM TWO', -e*.85), wk)
-    leads.duct(wk, [(e*GX, GY-1, F+2.95), (e*GX, GY-1, F+11.5), (e*7.9, GY-1, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5, True, 8., ('RING, THIS WAY', 'NOT A HANDRAIL'))      # leads from the energy stores in the nacelles to the feet of the ring
+    leads.lead(wk, [(e*GX, YA, 3.6), (e*GX, GY-1, 3.6), (e*GX, GY-1, F+2.95)]); put(e*GX, GY, F, -e*pi/2, lambda s, c: leads.switch(s, c, 'SWITCH ROOM TWO', -e*.8, 1, e), wk)
+    leads.duct(wk, [(e*GX, GY+1.95, F+1.8), (e*GX, GY+2.6, F+1.8), (e*GX, GY+2.6, F+11.5), (e*7.9, GY+2.6, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5, True, 8., ('RING, THIS WAY', 'NOT A HANDRAIL'))      # lead from the energy store in through the roof of the switch room, bars out through its side and to the foot of the ring
 def golf(s, c, n, L, words, trick):
     """one hole of the golf course that stands where the energy store used to be; along y"""
     box(s, (0, 0, .03), (2.2, L, .06), CLOTH, GO); [box(s, (e*1.16, 0, .1), (.12, L+.24, .2), PAINT, WHT, .02) for e in (-1, 1)]; [box(s, (0, e*(L/2+.06), .1), (2.2, .12, .2), PAINT, WHT, .02) for e in (-1, 1)]
@@ -280,9 +294,14 @@ crane_z = C-4.4; [solid(wk, (e*(HX-1.4), YA+.2, crane_z-.9), (e*(HX-.5), YB-.2, 
 [cyl(g, (9+a*.6, b*.3, -1.9), (9+a*.5, b*.2, -4.2), .05, None, 6, MECH, GUN) for a in (-1, 0, 1) for b in (-1, 1)]; box(g, (9, 0, -4.4), (1.7, .9, .7), PAINT, YEL, .08)
 [box(g, (x, 0, -3.7), (.35, 3.9, .3), HULL, GUN) for x in (-34, -23, -12, 22, 34)]; [text(g, t, z, (-9, e*2.87, dz), -XV*e, UP, PAINT, BLK, 2) for e in (-1, 1) for t, z, dz in (('LIFTS ANYTHING ONCE', 1.5, -1.3), ('375 TONNES, OR ONE DOUGHNUT', .8, -2.9))]
 ITEMS.append(('Slide_Z_1_2400_Gantry', g, M.Translation((0, DY, crane_z+.75))))
+for e in (-1, 1): solid(wk, (e*(HX-1.4), YA+2.3, crane_z), (e*(HX-.5), YA+2.9, crane_z+.8), HULL, DRED, .04, False); box(wk, (e*(HX-.95), YA+3., crane_z+.45), (.5, .2, .4), MECH, BLK)      # stops: the crane must not reach the helium vent
+VX, VY = H['vent']; cyl(wk, (VX, VY, .9), (VX, VY, C), .137, None, 16, HULL, YEL); cyl(wk, (VX, VY, 0), (VX, VY, .9), .22, None, 16, MECH, STEEL); cyl(col, (VX, VY, 0), (VX, VY, 2.4), .25, None, 8)      # helium vent of the ring, DN 250, up through roof and hull
+for z in (.9, 1.7, *range(5, int(C), 5)): cyl(wk, (VX, VY, z-.05), (VX, VY, z+.05), .21, None, 16, MECH, STEEL, False); z > 2 and solid(wk, (VX-.07, YA, z-.3), (VX+.07, VY, z-.16), HULL, GREY, 0, False)
+cyl(wk, (VX, VY, C-.12), (VX, VY, C), .3, None, 20, HULL, GREY); stores.torus(wk, V((VX+.3, VY, 1.3)), YV, UP, .16, .025, DRED); cyl(wk, (VX, VY, 1.3), (VX+.3, VY, 1.3), .04, None, 8, MECH, STEEL)
+sign(wk, (VX+2.6, YA+.14, 2.), YV, 2.3, 1.1, [('HELIUM VENT', .24, .24, YEL), ('IF IT WHISTLES, LEAVE', .14, -.04), ('IF YOU SOUND LIKE A DUCK, LEAVE FASTER', .085, -.3)], PLUM)
 # the middle, on the floor of the corridor itself
 for k in range(12): box(pr, (-1.65+.3*k, DY-.75, .012), (.2, .12, .006), PAINT, (YEL, BLK)[k % 2]); box(pr, (-1.65+.3*k, DY+.75, .012), (.2, .12, .006), PAINT, (YEL, BLK)[k % 2])
 text(pr, 'YOU ARE HERE', .34, (0, DY+.2, .016), XV, YV, PAINT, WHT, 2); text(pr, 'AND THERE', .26, (0, DY-.3, .016), XV, YV, PAINT, YEL, 2)
 
 SOCK += [(f'Light_Bay_T{i}', V(p)) for i, p in enumerate(((-24, -250, 30), (24, -250, 30), (-24, -202, 30), (24, -202, 30), (0, -226, 36.5)))]+[(f'Light_Bay_M{i}', V((e*33, y, 7.))) for i, (e, y) in enumerate(((1, -252), (1, -216), (-1, -236), (-1, -200)))]+[(f'Light_Bay_F{i}', V((x, y, F+9.8))) for i, (x, y) in enumerate(((-30, -238), (30, -232), (-24, -207), (24, -207), (0, -241), (0, -212)))]+[('Light_Room_Cab', V((0, -257, CT-.6)))]
-E = 1.7; hall_out.finish('jump', 'Jump drive', [sh, mc, wk, pr], ITEMS, SOCK, (-HX, YA, F), (HX, YB, C), {'cab': ((-1.6, -257., CZ+1.75), (0, DY, 3.4), 15), 'gal': ((30, -253, E), (-2, -224, 2), 13), 'fore': ((-30, -198.4, E), (4, -228, 3), 13), 'switch': ((16.5, -236.5, F+1.7), (24.5, -241, F+2.6), 17), 'crane': ((-30, -198.4, 1.7), (6, -226, 33), 15), 'golf': ((-4, -248.6, F+1.7), (-17, -256, F+.8), 15), 'leads': ((14, -240, F+E), (18, -262, -14), 13), 'floor': ((18, -241, F+E), (-8, -224, F+16), 12), 'wait': ((8, -236.5, F+E), (-2, -222, F+3), 15), 'donut': ((37, -219.5, E), (28.5, -226.6, 1.8), 15), 'roo': ((-8, -213, F+E), (0, -205, F+3), 16), 'belt': ((-16.5, -211, F+E), (-23, -204, F+1), 16), 'sock': ((16.5, -211, F+E), (22, -205, F+1.8), 16), 'cells': ((2, -243, F+E), (14, -254, F+4.5), 14), 'cabin': ((6.2, -260.6, CZ+E), (-2, -254.6, CZ+1.2), 14), 'cor': ((0, -232.5, E), (2, -226, .7), 15), 'top': ((36, -194, 37), (-6, -230, -4), 13)})
+E = 1.7; hall_out.finish('jump', 'Jump drive', [sh, mc, wk, pr], ITEMS, SOCK, (-HX, YA, F), (HX, YB, C), {'cab': ((-1.6, -257., CZ+1.75), (0, DY, 3.4), 15), 'gal': ((30, -253, E), (-2, -224, 2), 13), 'fore': ((-30, -198.4, E), (4, -228, 3), 13), 'switch': ((19.4, -239., F+1.7), (24.5, -240.2, F+1.9), 17), 'crane': ((-30, -198.4, 1.7), (6, -226, 33), 15), 'golf': ((-4, -248.6, F+1.7), (-17, -256, F+.8), 15), 'leads': ((14, -246, F+E), (22, -237, -22), 13), 'knee': ((3.6, -236, F+E), (13, -227, F+8), 14), 'floor': ((18, -241, F+E), (-8, -224, F+16), 12), 'wait': ((8, -236.5, F+E), (-2, -222, F+3), 15), 'donut': ((37, -219.5, E), (28.5, -226.6, 1.8), 15), 'roo': ((-8, -213, F+E), (0, -205, F+3), 16), 'belt': ((-16.5, -211, F+E), (-23, -204, F+1), 16), 'sock': ((16.5, -211, F+E), (22, -205, F+1.8), 16), 'cells': ((2, -243, F+E), (14, -254, F+4.5), 14), 'cabin': ((6.2, -260.6, CZ+E), (-2, -254.6, CZ+1.2), 14), 'cor': ((0, -232.5, E), (2, -226, .7), 15), 'top': ((36, -194, 37), (-6, -230, -4), 13)})
