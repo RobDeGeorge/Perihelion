@@ -97,6 +97,22 @@ need = 900*TP/2; have = 60*20+40*70+20*70.; say(f'The coaming, 60 x 160 mm all r
 # ------------------------------------------------ 10 pressure bulkhead
 head('10  Holding pressure on one side only'); q1 = P*S; M1 = q1*6000**2/8/1e6; Mdb = DB[1].Zf*FD/1e6
 say(f'A bulkhead that spans deck to deck sees the same load as the hull wall, so HP25 with F1 will do (PB1). An ordinary deck will not: {q1:.0f} kN/m on a 6 m beam is {M1:.0f} kNm, and a DB2 yields at {Mdb:.0f} kNm.'); say('So the ship must be divided by upright bulkheads, and decks inside one compartment need vents that keep both sides at the same pressure. The lines on decks 23 and 24 are on the framing plans; the tower has none yet. A compartment also needs a floor and a roof that hold pressure: beams RB1 every 1.60 m in place of deck beams, up to 6 m of span. They are not placed yet.')
+# ------------------------------------------------ 11 columns under the big halls
+import basis as _B
+head('11  Columns and roof trusses of the vehicle hold and the cold store'); QH = 2*(1.35*G_K+1.5*12)+4.; HT = 3.4
+say(f'Decks 23 and 24 stand on these roofs: 2 x (1.35 x {G_K:.2f} + 1.5 x 12) and 4 for the trusses = {QH:.0f} kPa. Two rows of columns in each hall. The trusses fill the empty deck 25, {HT} m between the middles of their chords; every span is taken as simply supported.')
+def box_col(a, t, L, fy):
+    """capacity in kN of a square tube a x t mm, L mm long, buckling curve b"""
+    A = a*a-(a-2*t)**2; i = math.sqrt((a*a+(a-2*t)**2)/12); l = L/i/93.9*math.sqrt(fy/235); p = .5*(1+.34*(l-.2)+l*l); return A*fy/1e3/(p+math.sqrt(p*p-l*l)), A, l
+CC1, CA1, cl1 = box_col(600, 30, 16000., 345.)
+def _wide(v): return max((v[i+1]-v[i-1])/2 for i in range(1, len(v)-1)), max(b-a for a, b in zip(v, v[1:]))
+HALLT = {}
+for nm_, xs, ys in (('Vehicle hold', (7., *_B.HALL_COLS['Vehicle hold']['x'], 70.), (176., *_B.HALL_COLS['Vehicle hold']['y'], 262.)), ('Cold store', (-42., -8.5, 8.5, 42.), (266., *_B.HALL_COLS['Cold store']['y'], 326.)), ('Cold store, dock', (-50., -8.5, 8.5, 50.), (266., 275., 284.))):
+    (tx, sx_), (ty, sy_) = _wide(xs), _wide(ys); N_ = QH*tx*ty; w_ = QH*ty; Mh = w_*sx_**2/8; ch = {'Cold store, dock': ('HT2', 700*70)}.get(nm_, ('HT1', 550*60)); HALLT[nm_] = dict(N=N_, span=sx_, w=w_, chord=ch, M=Mh)
+    say(f'{nm_}: a column carries {tx:.1f} x {ty:.1f} m, {N_:,.0f} kN. The truss across spans {sx_:.1f} m with {w_:.0f} kN/m: {Mh:,.0f} kNm, {Mh/HT:,.0f} kN in a chord.'); check('CC1 column 600 x 600 x 30', f'buckling over 16 m, {nm_.lower()}', N_, CC1, 'kN'); check(f'{ch[0]} truss chord', f'{sx_:.1f} m, {nm_.lower()}', Mh/HT*1e3/ch[1], 650/1.1, 'MPa')
+sy_ = 16.2; w_ = QH*9.; check('HT3 truss along the ship', 'chord 250 x 40, 16.2 m, every 9 m', w_*sy_**2/8/HT*1e3/(250*40), 690/1.1, 'MPa')
+say(f'CC1: square tube 600 x 600 x 30, S355, 16 m tall, slenderness {cl1:.2f}, holds {CC1:,.0f} kN. With 90 mm of fire board, guard and cladding it is 0.90 m square. In the cold store, at -24 °C, it is S355NL, tough to -50 °C.')
+FT = max(v['N'] for v in HALLT.values()); check('CC1 base plate', '1200 x 1200 on the deck, pressure', FT*1e3/1200**2, 345., 'MPa'); say(f'The foot brings up to {FT:,.0f} kN into the floor at -24 m. What carries it further down is not designed: open point.')
 def finish(worst_membrane):
     """the lines that need the real geometry"""
     m = worst_membrane; n = COAM[0]*m/FH; i = next(k for k, l in enumerate(LINES) if '{m:.0f}' in l); LINES[i] = LINES[i].format(m=m, n=n); check('W1 coaming', 'steel put back beside the opening', n, COAM[1], 'mm²')

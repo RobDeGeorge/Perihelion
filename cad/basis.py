@@ -173,3 +173,6 @@ def loads(r):
 if __name__ == '__main__':
     import geom as G, os, sys; DK = G.load(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../bevy_demo/assets/ships')); miss = {r.type for d in DK.values() for r in d.rooms}-set(TYPES); assert not miss, miss
     for z in sorted(DK, reverse=True): L = [loads(r) for r in DK[z].rooms]; print(DK[z].no, 'rooms', len(L), 'supply %.1f m3/s' % (sum(q['supply'] for q in L)/1000), 'fresh %.2f' % (sum(q['fresh'] for q in L)/1000), 'cooling %.0f kW' % (sum(q['sensible']+q['latent'] for q in L)/1000), 'people', int(sum(q['people'] for q in L)))
+# ---- columns under decks 23 and 24 in the two widest halls: (x, y), 0.90 m square outside; each stands on both sides of the ship (x and -x)
+HALL_COL = .90
+HALL_COLS = {'Vehicle hold': dict(x=(29., 43.6), y=(190.33, 204.67, 219., 235.2, 247.67)), 'Cold store': dict(x=(8.5,), y=(275., 284., 292.4, 300.8, 309.2, 317.6))}
