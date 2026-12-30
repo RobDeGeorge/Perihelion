@@ -120,6 +120,39 @@ for nm_, xs, ys in (('Vehicle hold', (7., *_B.HALL_COLS['Vehicle hold']['x'], 70
 sy_ = 16.2; w_ = QH*9.; check('HT3 truss along the ship', 'chord 250 x 40, 16.2 m, every 9 m', w_*sy_**2/8/HT*1e3/(250*40), 690/1.1, 'MPa')
 say(f'CC1: square tube 600 x 600 x 30, S355, 16 m tall, slenderness {cl1:.2f}, holds {CC1:,.0f} kN. With 90 mm of fire board, guard and cladding it is 0.90 m square. In the cold store, at -24 °C, it is S355NL, tough to -50 °C.')
 FT = max(v['N'] for v in HALLT.values()); check('CC1 base plate', '1200 x 1200 on the deck, pressure', FT*1e3/1200**2, 345., 'MPa'); say(f'The foot brings up to {FT:,.0f} kN into the floor at -24 m. What carries it further down is not designed: open point.')
+# ------------------------------------------------ 12 floor and sides of the water tanks
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source')); import halls as _H; TKW = _H.TANK
+head('12  Water tanks, floor at +4 (S-131)'); HW = TKW['water']-TKW['z0']; WA = 9.81*HW; QW = 1.35*(WA+5.); XB = 66.65; ST_ = 4.0; W_TANK = 0.
+def tank_hull(y): o = TKW['outer']; i = next(i for i in range(len(o)-1) if y <= o[i+1][0]); (a, u), (b, v) = o[i:i+2]; return u+(v-u)*(y-a)/(b-a)
+def tank_in(y): return TKW['xg'] if y < TKW['yg'] else TKW['x0']
+_ys = [TKW['y0']+.5*(i+.5) for i in range(int((TKW['y1']-TKW['y0'])*2))]; W_TANK = sum((tank_hull(y)-tank_in(y))*.5 for y in _ys)*HW
+class Deep:
+    """welded girder from three plates, bf x tf both sides, web hw x tw, S690QL, the web held by stiffeners along it so that it does not buckle"""
+    def __init__(s, name, hw, tw, bf, tf): s.name, s.hw, s.tw, s.bf, s.tf = name, hw, tw, bf, tf; s.h = hw+2*tf; s.I = tw*hw**3/12+2*bf*tf*((hw+tf)/2)**2+2*bf*tf**3/12; s.Z = 2*s.I/s.h; s.Av = hw*tw; s.kg = (s.Av+2*bf*tf)*RHO/1e6; s.fy = (690. if max(tw, tf) <= 50 else 650.)/1.1
+TG1, TG2, TF1, TF2 = Deep('TG1', 2400, 20, 500, 40), Deep('TG2', 3400, 30, 700, 60), Deep('TF1', 1900, 20, 500, 50), Deep('TF2', 900, 16, 350, 40)
+say(f'{W_TANK:,.0f} t of water in each tank, {HW:.1f} m deep: {WA:.0f} kPa on the floor. With 5 kPa of steel and a factor of 1.35: {QW:.0f} kPa. Girders stand on the floor inside the water, every {ST_:.1f} m, from the inner wall to the hull. They rest on the wall at {XB} m and on the hull and carry the inner wall at their free end.')
+TANKG = []
+for y in (174., 190., 206., 222., 240., 250., 262., 274., 286., 298.):
+    o, i = tank_hull(y), tank_in(y); a, c = o-XB, XB-i; w_ = QW*ST_; wall = 1.35*12.*ST_            # a: outer span, c: free end, wall: weight of the inner wall, kN on one girder
+    if y < TKW['cells'][2]: Mn = w_*c*c/2+wall*c; Rh = w_*a/2-Mn/a; Mp = Rh**2/(2*w_) if Rh > 0 else 0.; Rb = w_*(a+c)+wall-Rh; Ri = 0.; Vm = max(w_*c+wall, w_*a-Rh)
+    else: s_ = 54.9; e_ = s_-i; b_ = XB-s_; m1 = w_*e_*e_/2+wall*e_; Mn = max(w_*b_*b_/8+m1/2, m1); Mp = w_*b_*b_/8; Ri = w_*e_+wall+w_*b_/2+m1/b_; Rb = w_*b_/2+Mn/b_+w_*a/2*1.25; Rh = w_*a/2; Vm = max(w_*b_/2+Mn/b_, w_*e_+wall)       # third line of support at x 54.9 where the hull comes in
+    g = TG1 if max(Mn, Mp)*1e6/TG1.Z <= .9*TG1.fy else TG2; TANKG.append(dict(y=y, inner=i, hull=o, Mn=Mn, Mp=Mp, Rh=Rh/ST_, Rb=Rb/ST_, Ri=Ri/ST_, V=Vm, g=g, util=max(Mn, Mp)*1e6/g.Z/g.fy, tau=Vm*1e3/g.Av))
+for n_ in ('TG1', 'TG2'):
+    g_ = max((q for q in TANKG if q['g'].name == n_), key=lambda q: q['util']); check(f'{n_} tank girder', f"bending, y {g_['y']:.0f}", g_['util']*g_['g'].fy, g_['g'].fy, 'MPa')
+g_ = max(TANKG, key=lambda q: q['Mn']); v_ = max(TANKG, key=lambda q: q['tau']); check(f"{v_['g'].name} tank girder", f"shear, y {v_['y']:.0f}", v_['tau'], v_['g'].fy/math.sqrt(3), 'MPa')
+say(f"Longest free end 16.65 m at y {g_['y']:.0f}: M = {g_['Mn']:,.0f} kNm. {g_['g'].name}, {g_['g'].h:.0f} deep, web {g_['g'].tw}, flanges {g_['g'].bf} x {g_['g'].tf}: {g_['Mn']*1e6/g_['g'].Z:.0f} MPa.")
+def _tip(q): c, a = (XB-q['inner'])*1e3, (q['hull']-XB)*1e3; w = (WA+5)*ST_; I = q['g'].I; return w*c**4/(8*E*I)+c*(w*c*c/2*a/3-w*a**3/24)/(E*I)
+t_ = max((q for q in TANKG if not q['Ri']), key=_tip); say(f"Free end goes down {_tip(t_):.0f} mm at y {t_['y']:.0f} when the tank fills. The girders are built {round(_tip(t_)/10)*10:.0f} mm high there."); check('Tank girder free end', 'deflection, 2 x 16.65 m / 300', _tip(t_), 2*16650/300, 'mm')
+TS1 = Sec('TS1', 400, 20, 225, 14, 200, 25, STEEL_DECK); ws = QW*.8; ms = ws*ST_**2/10; check('TS1 floor stiffener', 'bending, 4.0 m, every 0.80 m', ms*1e6/TS1.Zf, TS1.fy, 'MPa'); check('DP20 tank floor', 'bending between stiffeners', QW/1e3*800**2/(2*20**2), FD, 'MPa')
+say(f'Floor: 20 mm plate, stiffeners T 225 x 14 + 200 x 25 every 0.80 m from girder to girder: {ms*1e6/TS1.Zf:.0f} MPa.')
+qh = PD*1e3+1.35*WA; hs = TKW['z1']-TKW['z0']; tri = 1-HW/hs+2*HW/3/hs*math.sqrt(HW/3/hs); Mh_ = PD*1e3*ST_*hs**2/8+1.35*WA*ST_*HW**2/6*tri; check('HP25 beside a tank', 'bending, stringers every 0.80 m', qh/1e3*800**2/(2*TP**2)+145., FH, 'MPa'); check('F1 as stringer', '4.0 m between frames TF1', qh*.8*16/8*1e6/F1.Zf, F1.fy, 'MPa')
+check('TF1 frame on the hull side', '14 m, air and water', Mh_*1e6/TF1.Z, TF1.fy, 'MPa'); say(f'Hull side: air and water press with {qh:.0f} kPa at the floor and there is no deck for {hs:.0f} m. Stringers F1 every 0.80 m along the ship, frames TF1 every {ST_:.1f} m, 2.0 m deep, from floor to roof: {Mh_:,.0f} kNm, {Mh_*1e6/TF1.Z:.0f} MPa.')
+mw = 1.35*WA*ST_*HW**2/6*tri; check('TF2 frame on the tank walls', '14 m, one cell full, next empty', mw*1e6/TF2.Z, TF2.fy, 'MPa'); say(f'Inner wall and the walls between cells: frames TF2 every {ST_:.1f} m, {TF2.h:.0f} deep, on the dry side: {mw:,.0f} kNm, {mw*1e6/TF2.Z:.0f} MPa.')
+RB_ = max(q['Rb'] for q in TANKG); ab = 1600*TP+290*14+220*30; ib = math.sqrt(Sec('PB', 1600, TP, 290, 14, 220, 30, STEEL_HULL).I/ab); lb = 3700/ib/93.9*math.sqrt(690/235); pb = .5*(1+.49*(lb-.2)+lb*lb); PBN = ab*FH/1e3/(pb+math.sqrt(pb*pb-lb*lb))/1.6; check('PB1 under the tank', 'load per metre, buckling over 3.7 m', RB_, PBN, 'kN/m')
+RV = max(q['Rb'] for q in TANKG if q['y'] <= 262); dx, dz = 70-XB, 3.9; ns, nh = RV*math.hypot(dx, dz)/dz, RV*dx/dz; ls = math.hypot(dx, dz)*1e3/ib/93.9*math.sqrt(690/235); check('Sloping plate SB1 in deck 25', 'as PB1, thrust per metre', ns, PBN*.8, 'kN/m'); check('DP20, floor of deck 25', 'pull across the ship', nh/20, FD, 'MPa'); N7 = RV*3.2; check('CC1 in the wall at 70 m', 'every 3.20 m over 16 m', N7, CC1, 'kN')
+say(f'The wall at {XB} m takes up to {RB_:,.0f} kN per metre: 25 mm plate with F1 every 1.60 m, as PB1, holds {PBN:,.0f}. Over the vehicle hold a sloping plate SB1 in deck 25 leads {RV:,.0f} kN/m out to the hold wall at 70 m, so the roof trusses stay free of it. It pushes outwards with {nh:,.0f} kN/m, held by a 20 mm plate as floor of deck 25. The wall at 70 m gets columns CC1 every 3.20 m, {N7:,.0f} kN each.')
+R54 = max(q['Ri'] for q in TANKG); check('LB2 at 54.9 m', 'load per metre', R54, 2034., 'kN/m'); KGT = sum((tank_hull(TKW['y0']+ST_*(i+.5))-tank_in(TKW['y0']+ST_*(i+.5)))*(TG2 if TKW['yg'] <= TKW['y0']+ST_*(i+.5) < TKW['cells'][2] else TG1).kg for i in range(int((TKW['y1']-TKW['y0'])/ST_)))/1e3
+say(f'Girders alone: {KGT:,.0f} t in each tank. Not covered: waves in the tank when the ship pushes sideways, and the levels under the walls.')
 def finish(worst_membrane):
     """the lines that need the real geometry"""
     m = worst_membrane; n = COAM[0]*m/FH; i = next(k for k, l in enumerate(LINES) if '{m:.0f}' in l); LINES[i] = LINES[i].format(m=m, n=n); check('W1 coaming', 'steel put back beside the opening', n, COAM[1], 'mm²')

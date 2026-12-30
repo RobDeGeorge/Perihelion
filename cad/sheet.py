@@ -128,9 +128,10 @@ def pick(w, h, lo=50): return next(k for k in SCALES if k >= lo and w*1000/k <= 
 def deck_parts(z):
     """[(name, clip polygon)]: how one deck is divided over sheets"""
     if z == 0: return [('forward', box(-200, 142, 200, 600)), ('spine and aft lifts', box(-24, -310, 24, 160))]
-    if 66 < z < 84: return [('command tower', box(-200, 0, 200, 600)), ('reactor housing', box(-200, -600, 200, 0))]
-    if 38 < z < 66: return [('command tower', box(-200, 0, 200, 600))]
-    if z == -4: return [('forward', box(-200, 142, 200, 600))]
+    if 62 < z < 84: return [('command tower', box(-200, 0, 200, 600)), ('reactor housing', box(-200, -600, 200, 0))]
+    if 34 < z < 62: return [('command tower', box(-200, 0, 200, 600))]
+    if z in (4, -4, -8, -24): return [('forward', box(-200, 142, 200, 600))]
+    if z == -28: return [('engine halls', box(-200, -600, 200, 0))]
     return [('', box(-200, -600, 200, 600))]
 def deck_sheets(prefix, base=100):
     """one entry per plan sheet: [(number, deck height, part name, clip)], e.g. A-112, A-106A, A-106B"""
