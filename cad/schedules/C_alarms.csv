@@ -1,0 +1,33 @@
+alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+Oxygen under 19.5 or over 23.1 kPa,PZ,P1,x,x,x,,Oxygen feed shut (high) or fully open (low),Leave the zone or put masks on; look at the feed valve
+Loss of pressure,PZ,P1,x,x,x,x,"Safety chain: doors, BID, FSD shut, fans off","Leave the zone, close doors"
+"Fire, second stage",SZ,P1,x,x,x,x,"Smoke matrix, stair fans",Follow the fire plan
+CO2 over 0.5 % in the cold store,CZ,P2,x,,,,Extract fan on,Look for the leak with a portable meter
+CO2 over 1.5 % in the cold store,CZ,P1,x,x,,x,"Racks stop, liquid valves shut, extract fan runs on",Stay out; go in with breathing sets only
+Person locked in the cold store or seed vault,CZ,P1,x,x,,x,Cooler fans of the zone stop,Go to the door at once
+"Gas over 1.0 % in a battery or fuel cell room, or no extract",H2X,P1,x,x,x,x,"Battery off line or hydrogen valve shut, both fans on",Stay out until under 0.4 % for 10 min
+Bulkhead damper not shut after the order,BHD,P1,x,x,,,"Pressure doors shut, air unit off",Shut the second damper by hand
+Crop hall over 32 degC or both units off,RC,P2,x,,,,Lamps of the hall off,Look at the units
+Hydrogen over 0.4 %,"OGA, SAB",P1,x,x,x,x,"Package off, hydrogen shut, exhaust 100 %","Leave the room, measure from outside"
+Refrigerant over 200 ppm,CH,P1,x,,x,x,Purge fan on. Over 300 ppm chiller off by hard wire,Do not enter without mask
+Ammonia to the exchangers under -5 degC,RAD,P1,x,,,,Ammonia valves shut by hard wire,Open the bypass by hand; look at the panels
+Cooling of a fuel cell lost,FCL,P1,x,x,,,"Pump B, then fuel cell off",Shed load to one unit
+Ammonia pressure falls,RAD,P1,x,,,x,"All panel valves shut, search",Watch the search; plan an outside repair
+Smoke mode not proved,SZ,P1,x,x,,,None,Order by hand at the fire command panel
+Relief valve open,PZ,P1,x,x,,,Feeds shut,Find the feed that is open
+CO2 in the supply over 600 ppm,DOAS,P2,x,,,,Bed change,Look at bed and vacuum main
+Supply fan fault,DOAS,P2,x,,,,Other fans speed up,Change the fan
+Isolation damper not open,DOAS,P2,x,,,,Unit does not start,Look at air supply and end switch
+Chilled water over 8 degC,CHW,P2,x,,,,Next module starts,Look at the module
+"Leak in plant, riser, void","CH, DV",P2,x,,,,Module off or deck valves shut,Go there with the leak map
+Cold aisle over 27 degC,CRAH,P2,x,,,,Standby unit at full speed,Call telecom
+Oxygen or nitrogen store low,GAS,P2,x,x,,,None,Start the third oxygen maker
+Room temperature 3 K off,RC,P4,,,,,None,Look at the room page
+CO2 in a room over 1000 ppm,RC,P3,,,,,Flow to Vmax,Too many people?
+Drain pan full,RC,P3,,,,,Unit off,Look at the float pump
+Room pressure wrong,RC,P3,,,,,None,Door open? Look at the flows
+Fire damper not open,RC,P3,,,,,None,Look at the drive
+Filter loaded,DOAS,P4,,,,,None,Change within a week
+Flow controller under 70 %,RC,P4,,,,,None,Look at the damper
+Communication lost,all,P3,,,,,Controller goes on alone,Look at the trunk
+Panel on one feed only,CP,P2,x,,,,Change-over,Look at feed A or B

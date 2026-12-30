@@ -1,0 +1,17 @@
+item,why,decision needed from
+Cabin pressure sensors need three separate places on every deck,Two of them could sit behind the same pressure door; the zone would then react to a shut door,Architecture: position of the pressure doors
+Pressure doors must shut in 5 s with people near them,A door of 2.1 x 2.1 m moves with about 40 J in that time; more than a normal door may have,"Architecture, safety"
+Escape doors under pressure difference,Over 1.0 kPa a door leaf of 2 m2 carries more than 2 kN: nobody can open it,Architecture: small equalising valve in each door
+Loss of pressure in small rooms,"A zone is a whole deck, or a part between bulkheads. A room with a hull wall can lose its air before the sensors of the zone, which stand in the corridor, reach a limit",Architecture: airtight room doors with alarm at hull rooms
+Smoke exhaust air has nowhere to go but into the ship,It is cleaned and given to the next deck; the filters are not proved for hot smoke,Fire protection
+Low exhaust flow for smoke control,Some air units have no or little exhaust; pressure on the fire deck may not reach 12 Pa,Fire protection: door leak rates
+Pump-down of a hangar bay,The power of the pumps is more than a normal motor feeder; time and store size are not agreed,"Electrical, flight control"
+"Garden, hold and engine halls",Heat of the machines is an allowance; the sensors have no plan of their own,Owner of the halls
+Vent valves VNT have no place in the hull plating,"Two of DN600 for each pressure zone, near the hull","Structure, architecture"
+Safety integrity of the pressure chain,"SIL 2 is assumed, not calculated",Safety study
+MS/TP in long runs on decks 23 and 24,Trunks of more than 500 m with 30 devices; a second panel at the aft lobby would halve them,Telecom
+Gas from a failing battery cell,Lithium iron phosphate. Gas per cell and its lower limit are assumed; the hydrogen sensors see only half of the gas,Electrical: test report of the battery maker
+Hydrogen leak in the fuel cell rooms,"A hole of 1 mm2 at 500 kPa is assumed. The extract, the sensors and the excess flow valve hang on it",Fuel cell maker
+Lamps of the crop halls in three groups,"The plant is sized for all lamps on. If the groups are a firm rule, one chiller less is needed",Owner: crop plan
+Zones of decks 23 and 24 without their own exhaust,"A shut bulkhead damper cuts the zone from the fan. Such a zone is closed off, not held under pressure",Fire protection
+Hydrogen sensors in the rooms of the air plant,Exhaust proof stops the makers during every filter change of the air unit,Air plant

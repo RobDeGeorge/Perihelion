@@ -1,0 +1,4 @@
+tags,zone,duty,kW each,L/s each,fan kW,water kg/h
+EVS-29-1 to 4,Store,3,60,"6,990",2.56,2.9
+EVV-29-1 to 2,Seed vault,1,25,"2,990",1.10,0.0
+EVD-29-1 to 3,Loading dock,2,55,"7,100",2.60,5.1

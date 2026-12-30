@@ -1,0 +1,976 @@
+tag,point,kind,unit,note
+FACP-03,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-03,smoke mode of the deck,network,,starts M-707 step 2
+FACP-03,fault,network,,
+FACP-03,zone clear,network,,for lifts and doors
+FACP-03,common alarm,DI,,hardwired
+FACP-03,battery,AI,V,
+FACP-03R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-03R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-03R,fault,network,,
+FACP-03R,zone clear,network,,for lifts and doors
+FACP-03R,common alarm,DI,,hardwired
+FACP-03R,battery,AI,V,
+FACP-04,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-04,smoke mode of the deck,network,,starts M-707 step 2
+FACP-04,fault,network,,
+FACP-04,zone clear,network,,for lifts and doors
+FACP-04,common alarm,DI,,hardwired
+FACP-04,battery,AI,V,
+FACP-04R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-04R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-04R,fault,network,,
+FACP-04R,zone clear,network,,for lifts and doors
+FACP-04R,common alarm,DI,,hardwired
+FACP-04R,battery,AI,V,
+FACP-05,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-05,smoke mode of the deck,network,,starts M-707 step 2
+FACP-05,fault,network,,
+FACP-05,zone clear,network,,for lifts and doors
+FACP-05,common alarm,DI,,hardwired
+FACP-05,battery,AI,V,
+FACP-05R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-05R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-05R,fault,network,,
+FACP-05R,zone clear,network,,for lifts and doors
+FACP-05R,common alarm,DI,,hardwired
+FACP-05R,battery,AI,V,
+FACP-06,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-06,smoke mode of the deck,network,,starts M-707 step 2
+FACP-06,fault,network,,
+FACP-06,zone clear,network,,for lifts and doors
+FACP-06,common alarm,DI,,hardwired
+FACP-06,battery,AI,V,
+FACP-06R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-06R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-06R,fault,network,,
+FACP-06R,zone clear,network,,for lifts and doors
+FACP-06R,common alarm,DI,,hardwired
+FACP-06R,battery,AI,V,
+FACP-07,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-07,smoke mode of the deck,network,,starts M-707 step 2
+FACP-07,fault,network,,
+FACP-07,zone clear,network,,for lifts and doors
+FACP-07,common alarm,DI,,hardwired
+FACP-07,battery,AI,V,
+FACP-08,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-08,smoke mode of the deck,network,,starts M-707 step 2
+FACP-08,fault,network,,
+FACP-08,zone clear,network,,for lifts and doors
+FACP-08,common alarm,DI,,hardwired
+FACP-08,battery,AI,V,
+FACP-09,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-09,smoke mode of the deck,network,,starts M-707 step 2
+FACP-09,fault,network,,
+FACP-09,zone clear,network,,for lifts and doors
+FACP-09,common alarm,DI,,hardwired
+FACP-09,battery,AI,V,
+FACP-10,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-10,smoke mode of the deck,network,,starts M-707 step 2
+FACP-10,fault,network,,
+FACP-10,zone clear,network,,for lifts and doors
+FACP-10,common alarm,DI,,hardwired
+FACP-10,battery,AI,V,
+FACP-11,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-11,smoke mode of the deck,network,,starts M-707 step 2
+FACP-11,fault,network,,
+FACP-11,zone clear,network,,for lifts and doors
+FACP-11,common alarm,DI,,hardwired
+FACP-11,battery,AI,V,
+FACP-12,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-12,smoke mode of the deck,network,,starts M-707 step 2
+FACP-12,fault,network,,
+FACP-12,zone clear,network,,for lifts and doors
+FACP-12,common alarm,DI,,hardwired
+FACP-12,battery,AI,V,
+FACP-13,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-13,smoke mode of the deck,network,,starts M-707 step 2
+FACP-13,fault,network,,
+FACP-13,zone clear,network,,for lifts and doors
+FACP-13,common alarm,DI,,hardwired
+FACP-13,battery,AI,V,
+FACP-23,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-23,smoke mode of the deck,network,,starts M-707 step 2
+FACP-23,fault,network,,
+FACP-23,zone clear,network,,for lifts and doors
+FACP-23,common alarm,DI,,hardwired
+FACP-23,battery,AI,V,
+FACP-24,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-24,smoke mode of the deck,network,,starts M-707 step 2
+FACP-24,fault,network,,
+FACP-24,zone clear,network,,for lifts and doors
+FACP-24,common alarm,DI,,hardwired
+FACP-24,battery,AI,V,
+FACP-35,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-35,smoke mode of the deck,network,,starts M-707 step 2
+FACP-35,fault,network,,
+FACP-35,zone clear,network,,for lifts and doors
+FACP-35,common alarm,DI,,hardwired
+FACP-35,battery,AI,V,
+FACP-36,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-36,smoke mode of the deck,network,,starts M-707 step 2
+FACP-36,fault,network,,
+FACP-36,zone clear,network,,for lifts and doors
+FACP-36,common alarm,DI,,hardwired
+FACP-36,battery,AI,V,
+ZV-03-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03-1,valve not open,DI,,over the fire alarm panel
+ZV-03-1,shut (key),DO,,over the fire alarm panel
+ZV-03R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-1,valve not open,DI,,over the fire alarm panel
+ZV-03R-1,shut (key),DO,,over the fire alarm panel
+ZV-03R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-2,valve not open,DI,,over the fire alarm panel
+ZV-03R-2,shut (key),DO,,over the fire alarm panel
+ZV-03R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-3,valve not open,DI,,over the fire alarm panel
+ZV-03R-3,shut (key),DO,,over the fire alarm panel
+ZV-03R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-4,valve not open,DI,,over the fire alarm panel
+ZV-03R-4,shut (key),DO,,over the fire alarm panel
+ZV-04-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04-1,valve not open,DI,,over the fire alarm panel
+ZV-04-1,shut (key),DO,,over the fire alarm panel
+ZV-04R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-1,valve not open,DI,,over the fire alarm panel
+ZV-04R-1,shut (key),DO,,over the fire alarm panel
+ZV-04R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-2,valve not open,DI,,over the fire alarm panel
+ZV-04R-2,shut (key),DO,,over the fire alarm panel
+ZV-04R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-3,valve not open,DI,,over the fire alarm panel
+ZV-04R-3,shut (key),DO,,over the fire alarm panel
+ZV-04R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-4,valve not open,DI,,over the fire alarm panel
+ZV-04R-4,shut (key),DO,,over the fire alarm panel
+ZV-05-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05-1,valve not open,DI,,over the fire alarm panel
+ZV-05-1,shut (key),DO,,over the fire alarm panel
+ZV-05R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-1,valve not open,DI,,over the fire alarm panel
+ZV-05R-1,shut (key),DO,,over the fire alarm panel
+ZV-05R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-2,valve not open,DI,,over the fire alarm panel
+ZV-05R-2,shut (key),DO,,over the fire alarm panel
+ZV-05R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-3,valve not open,DI,,over the fire alarm panel
+ZV-05R-3,shut (key),DO,,over the fire alarm panel
+ZV-05R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-4,valve not open,DI,,over the fire alarm panel
+ZV-05R-4,shut (key),DO,,over the fire alarm panel
+ZV-06-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06-1,valve not open,DI,,over the fire alarm panel
+ZV-06-1,shut (key),DO,,over the fire alarm panel
+ZV-06R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-1,valve not open,DI,,over the fire alarm panel
+ZV-06R-1,shut (key),DO,,over the fire alarm panel
+ZV-06R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-2,valve not open,DI,,over the fire alarm panel
+ZV-06R-2,shut (key),DO,,over the fire alarm panel
+ZV-06R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-3,valve not open,DI,,over the fire alarm panel
+ZV-06R-3,shut (key),DO,,over the fire alarm panel
+ZV-06R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-4,valve not open,DI,,over the fire alarm panel
+ZV-06R-4,shut (key),DO,,over the fire alarm panel
+ZV-07-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-07-1,valve not open,DI,,over the fire alarm panel
+ZV-07-1,shut (key),DO,,over the fire alarm panel
+ZV-08-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-08-1,valve not open,DI,,over the fire alarm panel
+ZV-08-1,shut (key),DO,,over the fire alarm panel
+ZV-09-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-09-1,valve not open,DI,,over the fire alarm panel
+ZV-09-1,shut (key),DO,,over the fire alarm panel
+ZV-10-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-1,valve not open,DI,,over the fire alarm panel
+ZV-10-1,shut (key),DO,,over the fire alarm panel
+ZV-10-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-2,valve not open,DI,,over the fire alarm panel
+ZV-10-2,shut (key),DO,,over the fire alarm panel
+ZV-10-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-3,valve not open,DI,,over the fire alarm panel
+ZV-10-3,shut (key),DO,,over the fire alarm panel
+ZV-10-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-4,valve not open,DI,,over the fire alarm panel
+ZV-10-4,shut (key),DO,,over the fire alarm panel
+ZV-10-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-5,valve not open,DI,,over the fire alarm panel
+ZV-10-5,shut (key),DO,,over the fire alarm panel
+ZV-10-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-6,valve not open,DI,,over the fire alarm panel
+ZV-10-6,shut (key),DO,,over the fire alarm panel
+ZV-11-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-1,valve not open,DI,,over the fire alarm panel
+ZV-11-1,shut (key),DO,,over the fire alarm panel
+ZV-11-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-2,valve not open,DI,,over the fire alarm panel
+ZV-11-2,shut (key),DO,,over the fire alarm panel
+ZV-11-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-3,valve not open,DI,,over the fire alarm panel
+ZV-11-3,shut (key),DO,,over the fire alarm panel
+ZV-11-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-4,valve not open,DI,,over the fire alarm panel
+ZV-11-4,shut (key),DO,,over the fire alarm panel
+ZV-11-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-5,valve not open,DI,,over the fire alarm panel
+ZV-11-5,shut (key),DO,,over the fire alarm panel
+ZV-11-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-6,valve not open,DI,,over the fire alarm panel
+ZV-11-6,shut (key),DO,,over the fire alarm panel
+ZV-12-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-1,valve not open,DI,,over the fire alarm panel
+ZV-12-1,shut (key),DO,,over the fire alarm panel
+ZV-12-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-2,valve not open,DI,,over the fire alarm panel
+ZV-12-2,shut (key),DO,,over the fire alarm panel
+ZV-12-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-3,valve not open,DI,,over the fire alarm panel
+ZV-12-3,shut (key),DO,,over the fire alarm panel
+ZV-12-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-4,valve not open,DI,,over the fire alarm panel
+ZV-12-4,shut (key),DO,,over the fire alarm panel
+ZV-12-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-5,valve not open,DI,,over the fire alarm panel
+ZV-12-5,shut (key),DO,,over the fire alarm panel
+ZV-12-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-6,valve not open,DI,,over the fire alarm panel
+ZV-12-6,shut (key),DO,,over the fire alarm panel
+ZV-13-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-1,valve not open,DI,,over the fire alarm panel
+ZV-13-1,shut (key),DO,,over the fire alarm panel
+ZV-13-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-2,valve not open,DI,,over the fire alarm panel
+ZV-13-2,shut (key),DO,,over the fire alarm panel
+ZV-13-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-3,valve not open,DI,,over the fire alarm panel
+ZV-13-3,shut (key),DO,,over the fire alarm panel
+ZV-13-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-4,valve not open,DI,,over the fire alarm panel
+ZV-13-4,shut (key),DO,,over the fire alarm panel
+ZV-13-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-5,valve not open,DI,,over the fire alarm panel
+ZV-13-5,shut (key),DO,,over the fire alarm panel
+ZV-13-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-6,valve not open,DI,,over the fire alarm panel
+ZV-13-6,shut (key),DO,,over the fire alarm panel
+ZV-23-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-1,valve not open,DI,,over the fire alarm panel
+ZV-23-1,shut (key),DO,,over the fire alarm panel
+ZV-23-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-2,valve not open,DI,,over the fire alarm panel
+ZV-23-2,shut (key),DO,,over the fire alarm panel
+ZV-23-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-3,valve not open,DI,,over the fire alarm panel
+ZV-23-3,shut (key),DO,,over the fire alarm panel
+ZV-23-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-4,valve not open,DI,,over the fire alarm panel
+ZV-23-4,shut (key),DO,,over the fire alarm panel
+ZV-23-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-5,valve not open,DI,,over the fire alarm panel
+ZV-23-5,shut (key),DO,,over the fire alarm panel
+ZV-23-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-6,valve not open,DI,,over the fire alarm panel
+ZV-23-6,shut (key),DO,,over the fire alarm panel
+ZV-23-7,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-7,valve not open,DI,,over the fire alarm panel
+ZV-23-7,shut (key),DO,,over the fire alarm panel
+ZV-23-8,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-8,valve not open,DI,,over the fire alarm panel
+ZV-23-8,shut (key),DO,,over the fire alarm panel
+ZV-23-9,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-9,valve not open,DI,,over the fire alarm panel
+ZV-23-9,shut (key),DO,,over the fire alarm panel
+ZV-23-10,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-10,valve not open,DI,,over the fire alarm panel
+ZV-23-10,shut (key),DO,,over the fire alarm panel
+ZV-23-11,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-11,valve not open,DI,,over the fire alarm panel
+ZV-23-11,shut (key),DO,,over the fire alarm panel
+ZV-23-12,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-12,valve not open,DI,,over the fire alarm panel
+ZV-23-12,shut (key),DO,,over the fire alarm panel
+ZV-23-13,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-13,valve not open,DI,,over the fire alarm panel
+ZV-23-13,shut (key),DO,,over the fire alarm panel
+ZV-23-14,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-14,valve not open,DI,,over the fire alarm panel
+ZV-23-14,shut (key),DO,,over the fire alarm panel
+ZV-23-15,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-15,valve not open,DI,,over the fire alarm panel
+ZV-23-15,shut (key),DO,,over the fire alarm panel
+ZV-23-16,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-16,valve not open,DI,,over the fire alarm panel
+ZV-23-16,shut (key),DO,,over the fire alarm panel
+ZV-23-17,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-17,valve not open,DI,,over the fire alarm panel
+ZV-23-17,shut (key),DO,,over the fire alarm panel
+ZV-23-18,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-18,valve not open,DI,,over the fire alarm panel
+ZV-23-18,shut (key),DO,,over the fire alarm panel
+ZV-23-19,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-19,valve not open,DI,,over the fire alarm panel
+ZV-23-19,shut (key),DO,,over the fire alarm panel
+ZV-23-20,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-20,valve not open,DI,,over the fire alarm panel
+ZV-23-20,shut (key),DO,,over the fire alarm panel
+ZV-23-21,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-21,valve not open,DI,,over the fire alarm panel
+ZV-23-21,shut (key),DO,,over the fire alarm panel
+ZV-23-22,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-22,valve not open,DI,,over the fire alarm panel
+ZV-23-22,shut (key),DO,,over the fire alarm panel
+ZV-23-23,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-23,valve not open,DI,,over the fire alarm panel
+ZV-23-23,shut (key),DO,,over the fire alarm panel
+ZV-23-24,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-24,valve not open,DI,,over the fire alarm panel
+ZV-23-24,shut (key),DO,,over the fire alarm panel
+ZV-23-25,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-25,valve not open,DI,,over the fire alarm panel
+ZV-23-25,shut (key),DO,,over the fire alarm panel
+ZV-23-26,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-26,valve not open,DI,,over the fire alarm panel
+ZV-23-26,shut (key),DO,,over the fire alarm panel
+ZV-23-27,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-27,valve not open,DI,,over the fire alarm panel
+ZV-23-27,shut (key),DO,,over the fire alarm panel
+ZV-23-28,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-28,valve not open,DI,,over the fire alarm panel
+ZV-23-28,shut (key),DO,,over the fire alarm panel
+ZV-23-29,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-29,valve not open,DI,,over the fire alarm panel
+ZV-23-29,shut (key),DO,,over the fire alarm panel
+ZV-23-30,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-30,valve not open,DI,,over the fire alarm panel
+ZV-23-30,shut (key),DO,,over the fire alarm panel
+ZV-24-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-1,valve not open,DI,,over the fire alarm panel
+ZV-24-1,shut (key),DO,,over the fire alarm panel
+ZV-24-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-2,valve not open,DI,,over the fire alarm panel
+ZV-24-2,shut (key),DO,,over the fire alarm panel
+ZV-24-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-3,valve not open,DI,,over the fire alarm panel
+ZV-24-3,shut (key),DO,,over the fire alarm panel
+ZV-24-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-4,valve not open,DI,,over the fire alarm panel
+ZV-24-4,shut (key),DO,,over the fire alarm panel
+ZV-24-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-5,valve not open,DI,,over the fire alarm panel
+ZV-24-5,shut (key),DO,,over the fire alarm panel
+ZV-24-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-6,valve not open,DI,,over the fire alarm panel
+ZV-24-6,shut (key),DO,,over the fire alarm panel
+ZV-24-7,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-7,valve not open,DI,,over the fire alarm panel
+ZV-24-7,shut (key),DO,,over the fire alarm panel
+ZV-24-8,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-8,valve not open,DI,,over the fire alarm panel
+ZV-24-8,shut (key),DO,,over the fire alarm panel
+ZV-24-9,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-9,valve not open,DI,,over the fire alarm panel
+ZV-24-9,shut (key),DO,,over the fire alarm panel
+ZV-24-10,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-10,valve not open,DI,,over the fire alarm panel
+ZV-24-10,shut (key),DO,,over the fire alarm panel
+ZV-24-11,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-11,valve not open,DI,,over the fire alarm panel
+ZV-24-11,shut (key),DO,,over the fire alarm panel
+ZV-24-12,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-12,valve not open,DI,,over the fire alarm panel
+ZV-24-12,shut (key),DO,,over the fire alarm panel
+ZV-24-13,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-13,valve not open,DI,,over the fire alarm panel
+ZV-24-13,shut (key),DO,,over the fire alarm panel
+ZV-24-14,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-14,valve not open,DI,,over the fire alarm panel
+ZV-24-14,shut (key),DO,,over the fire alarm panel
+ZV-24-15,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-15,valve not open,DI,,over the fire alarm panel
+ZV-24-15,shut (key),DO,,over the fire alarm panel
+ZV-24-16,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-16,valve not open,DI,,over the fire alarm panel
+ZV-24-16,shut (key),DO,,over the fire alarm panel
+ZV-24-17,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-17,valve not open,DI,,over the fire alarm panel
+ZV-24-17,shut (key),DO,,over the fire alarm panel
+ZV-24-18,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-18,valve not open,DI,,over the fire alarm panel
+ZV-24-18,shut (key),DO,,over the fire alarm panel
+ZV-24-19,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-19,valve not open,DI,,over the fire alarm panel
+ZV-24-19,shut (key),DO,,over the fire alarm panel
+ZV-24-20,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-20,valve not open,DI,,over the fire alarm panel
+ZV-24-20,shut (key),DO,,over the fire alarm panel
+ZV-24-21,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-21,valve not open,DI,,over the fire alarm panel
+ZV-24-21,shut (key),DO,,over the fire alarm panel
+ZV-24-22,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-22,valve not open,DI,,over the fire alarm panel
+ZV-24-22,shut (key),DO,,over the fire alarm panel
+ZV-24-23,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-23,valve not open,DI,,over the fire alarm panel
+ZV-24-23,shut (key),DO,,over the fire alarm panel
+ZV-24-24,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-24,valve not open,DI,,over the fire alarm panel
+ZV-24-24,shut (key),DO,,over the fire alarm panel
+ZV-24-25,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-25,valve not open,DI,,over the fire alarm panel
+ZV-24-25,shut (key),DO,,over the fire alarm panel
+ZV-24-26,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-26,valve not open,DI,,over the fire alarm panel
+ZV-24-26,shut (key),DO,,over the fire alarm panel
+ZV-24-27,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-27,valve not open,DI,,over the fire alarm panel
+ZV-24-27,shut (key),DO,,over the fire alarm panel
+ZV-24-28,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-28,valve not open,DI,,over the fire alarm panel
+ZV-24-28,shut (key),DO,,over the fire alarm panel
+ZV-24-29,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-29,valve not open,DI,,over the fire alarm panel
+ZV-24-29,shut (key),DO,,over the fire alarm panel
+ZV-24-30,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-30,valve not open,DI,,over the fire alarm panel
+ZV-24-30,shut (key),DO,,over the fire alarm panel
+ZV-24-31,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-31,valve not open,DI,,over the fire alarm panel
+ZV-24-31,shut (key),DO,,over the fire alarm panel
+ZV-24-32,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-32,valve not open,DI,,over the fire alarm panel
+ZV-24-32,shut (key),DO,,over the fire alarm panel
+ZV-35-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-35-1,valve not open,DI,,over the fire alarm panel
+ZV-35-1,shut (key),DO,,over the fire alarm panel
+ZV-36-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-36-1,valve not open,DI,,over the fire alarm panel
+ZV-36-1,shut (key),DO,,over the fire alarm panel
+ZV-38-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-1,valve not open,DI,,over the fire alarm panel
+ZV-38-1,shut (key),DO,,over the fire alarm panel
+ZV-38-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-2,valve not open,DI,,over the fire alarm panel
+ZV-38-2,shut (key),DO,,over the fire alarm panel
+ZV-38-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-3,valve not open,DI,,over the fire alarm panel
+ZV-38-3,shut (key),DO,,over the fire alarm panel
+ZV-38-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-4,valve not open,DI,,over the fire alarm panel
+ZV-38-4,shut (key),DO,,over the fire alarm panel
+ZV-38-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-5,valve not open,DI,,over the fire alarm panel
+ZV-38-5,shut (key),DO,,over the fire alarm panel
+ZV-07R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-07R-1,valve not open,DI,,over the fire alarm panel
+ZV-07R-1,shut (key),DO,,over the fire alarm panel
+ZV-14-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-14-1,valve not open,DI,,over the fire alarm panel
+ZV-14-1,shut (key),DO,,over the fire alarm panel
+ZV-15-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-15-1,valve not open,DI,,over the fire alarm panel
+ZV-15-1,shut (key),DO,,over the fire alarm panel
+ZV-22-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-22-1,valve not open,DI,,over the fire alarm panel
+ZV-22-1,shut (key),DO,,over the fire alarm panel
+ZV-23R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23R-1,valve not open,DI,,over the fire alarm panel
+ZV-23R-1,shut (key),DO,,over the fire alarm panel
+ZV-25-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-25-1,valve not open,DI,,over the fire alarm panel
+ZV-25-1,shut (key),DO,,over the fire alarm panel
+ZV-25-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-25-2,valve not open,DI,,over the fire alarm panel
+ZV-25-2,shut (key),DO,,over the fire alarm panel
+ZV-29-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-1,valve not open,DI,,over the fire alarm panel
+ZV-29-1,shut (key),DO,,over the fire alarm panel
+ZV-29-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-2,valve not open,DI,,over the fire alarm panel
+ZV-29-2,shut (key),DO,,over the fire alarm panel
+ZV-29-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-3,valve not open,DI,,over the fire alarm panel
+ZV-29-3,shut (key),DO,,over the fire alarm panel
+ZV-29-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-4,valve not open,DI,,over the fire alarm panel
+ZV-29-4,shut (key),DO,,over the fire alarm panel
+ZV-29-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-5,valve not open,DI,,over the fire alarm panel
+ZV-29-5,shut (key),DO,,over the fire alarm panel
+ZV-30-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-30-1,valve not open,DI,,over the fire alarm panel
+ZV-30-1,shut (key),DO,,over the fire alarm panel
+ZV-35R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-35R-1,valve not open,DI,,over the fire alarm panel
+ZV-35R-1,shut (key),DO,,over the fire alarm panel
+ZR-23EN27,valve not open,DI,,over the fire alarm panel
+ZR-23EN27,shut (key),DO,,over the fire alarm panel
+ZR-23EN28,valve not open,DI,,over the fire alarm panel
+ZR-23EN28,shut (key),DO,,over the fire alarm panel
+ZR-23EN29,valve not open,DI,,over the fire alarm panel
+ZR-23EN29,shut (key),DO,,over the fire alarm panel
+ZR-23EN30,valve not open,DI,,over the fire alarm panel
+ZR-23EN30,shut (key),DO,,over the fire alarm panel
+ZR-23EN32,valve not open,DI,,over the fire alarm panel
+ZR-23EN32,shut (key),DO,,over the fire alarm panel
+ZR-23EN33,valve not open,DI,,over the fire alarm panel
+ZR-23EN33,shut (key),DO,,over the fire alarm panel
+ZR-23EN60,valve not open,DI,,over the fire alarm panel
+ZR-23EN60,shut (key),DO,,over the fire alarm panel
+ZR-23EN61,valve not open,DI,,over the fire alarm panel
+ZR-23EN61,shut (key),DO,,over the fire alarm panel
+ZR-23EN66,valve not open,DI,,over the fire alarm panel
+ZR-23EN66,shut (key),DO,,over the fire alarm panel
+ZR-23EN69,valve not open,DI,,over the fire alarm panel
+ZR-23EN69,shut (key),DO,,over the fire alarm panel
+ZR-23EN74,valve not open,DI,,over the fire alarm panel
+ZR-23EN74,shut (key),DO,,over the fire alarm panel
+ZR-23EN78,valve not open,DI,,over the fire alarm panel
+ZR-23EN78,shut (key),DO,,over the fire alarm panel
+ZR-23EN79,valve not open,DI,,over the fire alarm panel
+ZR-23EN79,shut (key),DO,,over the fire alarm panel
+ZR-23EN83,valve not open,DI,,over the fire alarm panel
+ZR-23EN83,shut (key),DO,,over the fire alarm panel
+ZR-24EN27,valve not open,DI,,over the fire alarm panel
+ZR-24EN27,shut (key),DO,,over the fire alarm panel
+ZR-24EN28,valve not open,DI,,over the fire alarm panel
+ZR-24EN28,shut (key),DO,,over the fire alarm panel
+ZR-24EN29,valve not open,DI,,over the fire alarm panel
+ZR-24EN29,shut (key),DO,,over the fire alarm panel
+ZR-24EN30,valve not open,DI,,over the fire alarm panel
+ZR-24EN30,shut (key),DO,,over the fire alarm panel
+ZR-24EN32,valve not open,DI,,over the fire alarm panel
+ZR-24EN32,shut (key),DO,,over the fire alarm panel
+ZR-24EN33,valve not open,DI,,over the fire alarm panel
+ZR-24EN33,shut (key),DO,,over the fire alarm panel
+ZR-24EN35,valve not open,DI,,over the fire alarm panel
+ZR-24EN35,shut (key),DO,,over the fire alarm panel
+ZR-24EN36,valve not open,DI,,over the fire alarm panel
+ZR-24EN36,shut (key),DO,,over the fire alarm panel
+ZR-24EN59,valve not open,DI,,over the fire alarm panel
+ZR-24EN59,shut (key),DO,,over the fire alarm panel
+ZR-24EN68,valve not open,DI,,over the fire alarm panel
+ZR-24EN68,shut (key),DO,,over the fire alarm panel
+ZR-24EN75,valve not open,DI,,over the fire alarm panel
+ZR-24EN75,shut (key),DO,,over the fire alarm panel
+ZR-24EN84,valve not open,DI,,over the fire alarm panel
+ZR-24EN84,shut (key),DO,,over the fire alarm panel
+ZR-24EN89,valve not open,DI,,over the fire alarm panel
+ZR-24EN89,shut (key),DO,,over the fire alarm panel
+ZR-24EN93,valve not open,DI,,over the fire alarm panel
+ZR-24EN93,shut (key),DO,,over the fire alarm panel
+ZR-24EN96,valve not open,DI,,over the fire alarm panel
+ZR-24EN96,shut (key),DO,,over the fire alarm panel
+ZR-24EN99,valve not open,DI,,over the fire alarm panel
+ZR-24EN99,shut (key),DO,,over the fire alarm panel
+ZR-24EN102,valve not open,DI,,over the fire alarm panel
+ZR-24EN102,shut (key),DO,,over the fire alarm panel
+ZR-24EN106,valve not open,DI,,over the fire alarm panel
+ZR-24EN106,shut (key),DO,,over the fire alarm panel
+FP-12-1,run,DI,,from the controller
+FP-12-1,power lost,DI,,from the controller
+FP-12-1,phase wrong,DI,,from the controller
+FP-12-1,pressure,AI,bar,
+FP-12-2,run,DI,,from the controller
+FP-12-2,power lost,DI,,from the controller
+FP-12-2,phase wrong,DI,,from the controller
+FP-12-2,pressure,AI,bar,
+JP-12-1,run,DI,,from the controller
+JP-12-1,power lost,DI,,from the controller
+JP-12-1,phase wrong,DI,,from the controller
+JP-12-1,pressure,AI,bar,
+MP-12-1A,run,DI,,from the controller
+MP-12-1A,power lost,DI,,from the controller
+MP-12-1A,phase wrong,DI,,from the controller
+MP-12-1A,pressure,AI,bar,
+MP-12-1B,run,DI,,from the controller
+MP-12-1B,power lost,DI,,from the controller
+MP-12-1B,phase wrong,DI,,from the controller
+MP-12-1B,pressure,AI,bar,
+FP-03-1,run,DI,,from the controller
+FP-03-1,power lost,DI,,from the controller
+FP-03-1,phase wrong,DI,,from the controller
+FP-03-1,pressure,AI,bar,
+FP-03-2,run,DI,,from the controller
+FP-03-2,power lost,DI,,from the controller
+FP-03-2,phase wrong,DI,,from the controller
+FP-03-2,pressure,AI,bar,
+JP-03-1,run,DI,,from the controller
+JP-03-1,power lost,DI,,from the controller
+JP-03-1,phase wrong,DI,,from the controller
+JP-03-1,pressure,AI,bar,
+T-12-03,fire tank level,AI,m,alarm 100 mm under full
+T-12-04,fire tank level,AI,m,alarm 100 mm under full
+T-11-03,fire tank level,AI,m,alarm 100 mm under full
+T-11-04,fire tank level,AI,m,alarm 100 mm under full
+T-10-03,fire tank level,AI,m,alarm 100 mm under full
+T-10-04,fire tank level,AI,m,alarm 100 mm under full
+T-10-10,fire tank level,AI,m,alarm 100 mm under full
+XV-12-1,shut,DO,,hardwired from LS-12
+XV-12-1,position,DI,,
+XV-12-2,shut,DO,,hardwired from LS-12
+XV-12-2,position,DI,,
+XV-12-3,shut,DO,,hardwired from LS-12
+XV-12-3,position,DI,,
+XV-12-4,shut,DO,,hardwired from LS-12
+XV-12-4,position,DI,,
+LS-12-1,level 100 mm over full,DI,,alarm; shuts the XV of 12TC03
+LS-12-2,level 100 mm over full,DI,,alarm; shuts the XV of 12TC04
+FV-03A,open,DO,,hardwired: FP-03-1 or FP-03-2 runs; the same signal starts FP-12-1
+FV-03A,position,DI,,
+FT-03-1,fire tank level,AI,m,
+FT-03-2,fire tank level,AI,m,
+AG-03TS01,gas released,DI,,
+AG-03TS01,cylinder pressure low,DI,,
+AG-03TP01,gas released,DI,,
+AG-03TP01,cylinder pressure low,DI,,
+AG-03TC01,gas released,DI,,
+AG-03TC01,cylinder pressure low,DI,,
+AG-03TC02,gas released,DI,,
+AG-03TC02,cylinder pressure low,DI,,
+AG-03TC03,gas released,DI,,
+AG-03TC03,cylinder pressure low,DI,,
+AG-03TC05,gas released,DI,,
+AG-03TC05,cylinder pressure low,DI,,
+AG-03TC06,gas released,DI,,
+AG-03TC06,cylinder pressure low,DI,,
+AG-03TV02,gas released,DI,,
+AG-03TV02,cylinder pressure low,DI,,
+AG-03TV03,gas released,DI,,
+AG-03TV03,cylinder pressure low,DI,,
+AG-03RC01,gas released,DI,,
+AG-03RC01,cylinder pressure low,DI,,
+AG-03RC02,gas released,DI,,
+AG-03RC02,cylinder pressure low,DI,,
+AG-04TC05,gas released,DI,,
+AG-04TC05,cylinder pressure low,DI,,
+AG-04TC06,gas released,DI,,
+AG-04TC06,cylinder pressure low,DI,,
+AG-04TV02,gas released,DI,,
+AG-04TV02,cylinder pressure low,DI,,
+AG-04TV03,gas released,DI,,
+AG-04TV03,cylinder pressure low,DI,,
+AG-04RC01,gas released,DI,,
+AG-04RC01,cylinder pressure low,DI,,
+AG-04RC02,gas released,DI,,
+AG-04RC02,cylinder pressure low,DI,,
+AG-05RS01,gas released,DI,,
+AG-05RS01,cylinder pressure low,DI,,
+AG-05RS02,gas released,DI,,
+AG-05RS02,cylinder pressure low,DI,,
+AG-05RS04,gas released,DI,,
+AG-05RS04,cylinder pressure low,DI,,
+AG-05RS05,gas released,DI,,
+AG-05RS05,cylinder pressure low,DI,,
+AG-05RP01,gas released,DI,,
+AG-05RP01,cylinder pressure low,DI,,
+AG-05RP02,gas released,DI,,
+AG-05RP02,cylinder pressure low,DI,,
+AG-05RP04,gas released,DI,,
+AG-05RP04,cylinder pressure low,DI,,
+AG-05RP05,gas released,DI,,
+AG-05RP05,cylinder pressure low,DI,,
+AG-05TC01,gas released,DI,,
+AG-05TC01,cylinder pressure low,DI,,
+AG-05TC02,gas released,DI,,
+AG-05TC02,cylinder pressure low,DI,,
+AG-05TC05,gas released,DI,,
+AG-05TC05,cylinder pressure low,DI,,
+AG-05TC06,gas released,DI,,
+AG-05TC06,cylinder pressure low,DI,,
+AG-05TV02,gas released,DI,,
+AG-05TV02,cylinder pressure low,DI,,
+AG-05TV03,gas released,DI,,
+AG-05TV03,cylinder pressure low,DI,,
+AG-05RC01,gas released,DI,,
+AG-05RC01,cylinder pressure low,DI,,
+AG-05RC02,gas released,DI,,
+AG-05RC02,cylinder pressure low,DI,,
+AG-06TS03,gas released,DI,,
+AG-06TS03,cylinder pressure low,DI,,
+AG-06TP03,gas released,DI,,
+AG-06TP03,cylinder pressure low,DI,,
+AG-06TC03,gas released,DI,,
+AG-06TC03,cylinder pressure low,DI,,
+AG-06TC04,gas released,DI,,
+AG-06TC04,cylinder pressure low,DI,,
+AG-06TC05,gas released,DI,,
+AG-06TC05,cylinder pressure low,DI,,
+AG-06TC06,gas released,DI,,
+AG-06TC06,cylinder pressure low,DI,,
+AG-06TC07,gas released,DI,,
+AG-06TC07,cylinder pressure low,DI,,
+AG-06TC08,gas released,DI,,
+AG-06TC08,cylinder pressure low,DI,,
+AG-06TC09,gas released,DI,,
+AG-06TC09,cylinder pressure low,DI,,
+AG-06TC11,gas released,DI,,
+AG-06TC11,cylinder pressure low,DI,,
+AG-06TC12,gas released,DI,,
+AG-06TC12,cylinder pressure low,DI,,
+AG-06TV02,gas released,DI,,
+AG-06TV02,cylinder pressure low,DI,,
+AG-06TV03,gas released,DI,,
+AG-06TV03,cylinder pressure low,DI,,
+AG-06RC01,gas released,DI,,
+AG-06RC01,cylinder pressure low,DI,,
+AG-06RC02,gas released,DI,,
+AG-06RC02,cylinder pressure low,DI,,
+AG-07TC03,gas released,DI,,
+AG-07TC03,cylinder pressure low,DI,,
+AG-07TC07,gas released,DI,,
+AG-07TC07,cylinder pressure low,DI,,
+AG-07TC09,gas released,DI,,
+AG-07TC09,cylinder pressure low,DI,,
+AG-07TC16,gas released,DI,,
+AG-07TC16,cylinder pressure low,DI,,
+AG-07TC17,gas released,DI,,
+AG-07TC17,cylinder pressure low,DI,,
+AG-07TV02,gas released,DI,,
+AG-07TV02,cylinder pressure low,DI,,
+AG-07TV03,gas released,DI,,
+AG-07TV03,cylinder pressure low,DI,,
+AG-07TV04,gas released,DI,,
+AG-07TV04,cylinder pressure low,DI,,
+AG-07TV05,gas released,DI,,
+AG-07TV05,cylinder pressure low,DI,,
+AG-08TC03,gas released,DI,,
+AG-08TC03,cylinder pressure low,DI,,
+AG-08TC07,gas released,DI,,
+AG-08TC07,cylinder pressure low,DI,,
+AG-08TC09,gas released,DI,,
+AG-08TC09,cylinder pressure low,DI,,
+AG-08TC16,gas released,DI,,
+AG-08TC16,cylinder pressure low,DI,,
+AG-08TC17,gas released,DI,,
+AG-08TC17,cylinder pressure low,DI,,
+AG-08TC19,gas released,DI,,
+AG-08TC19,cylinder pressure low,DI,,
+AG-08TV02,gas released,DI,,
+AG-08TV02,cylinder pressure low,DI,,
+AG-08TV03,gas released,DI,,
+AG-08TV03,cylinder pressure low,DI,,
+AG-08TV04,gas released,DI,,
+AG-08TV04,cylinder pressure low,DI,,
+AG-08TV05,gas released,DI,,
+AG-08TV05,cylinder pressure low,DI,,
+AG-09TC05,gas released,DI,,
+AG-09TC05,cylinder pressure low,DI,,
+AG-09TC07,gas released,DI,,
+AG-09TC07,cylinder pressure low,DI,,
+AG-09TC09,gas released,DI,,
+AG-09TC09,cylinder pressure low,DI,,
+AG-09TC16,gas released,DI,,
+AG-09TC16,cylinder pressure low,DI,,
+AG-09TC17,gas released,DI,,
+AG-09TC17,cylinder pressure low,DI,,
+AG-09TC19,gas released,DI,,
+AG-09TC19,cylinder pressure low,DI,,
+AG-09TV02,gas released,DI,,
+AG-09TV02,cylinder pressure low,DI,,
+AG-09TV03,gas released,DI,,
+AG-09TV03,cylinder pressure low,DI,,
+AG-09TV04,gas released,DI,,
+AG-09TV04,cylinder pressure low,DI,,
+AG-09TV05,gas released,DI,,
+AG-09TV05,cylinder pressure low,DI,,
+AG-10TC18,gas released,DI,,
+AG-10TC18,cylinder pressure low,DI,,
+AG-10TC19,gas released,DI,,
+AG-10TC19,cylinder pressure low,DI,,
+AG-10TC21,gas released,DI,,
+AG-10TC21,cylinder pressure low,DI,,
+AG-10TV02,gas released,DI,,
+AG-10TV02,cylinder pressure low,DI,,
+AG-10TV03,gas released,DI,,
+AG-10TV03,cylinder pressure low,DI,,
+AG-10TV04,gas released,DI,,
+AG-10TV04,cylinder pressure low,DI,,
+AG-10TV05,gas released,DI,,
+AG-10TV05,cylinder pressure low,DI,,
+AG-11TC14,gas released,DI,,
+AG-11TC14,cylinder pressure low,DI,,
+AG-11TC16,gas released,DI,,
+AG-11TC16,cylinder pressure low,DI,,
+AG-11TC18,gas released,DI,,
+AG-11TC18,cylinder pressure low,DI,,
+AG-11TC21,gas released,DI,,
+AG-11TC21,cylinder pressure low,DI,,
+AG-11TC22,gas released,DI,,
+AG-11TC22,cylinder pressure low,DI,,
+AG-11TC24,gas released,DI,,
+AG-11TC24,cylinder pressure low,DI,,
+AG-11TV02,gas released,DI,,
+AG-11TV02,cylinder pressure low,DI,,
+AG-11TV03,gas released,DI,,
+AG-11TV03,cylinder pressure low,DI,,
+AG-11TV04,gas released,DI,,
+AG-11TV04,cylinder pressure low,DI,,
+AG-11TV05,gas released,DI,,
+AG-11TV05,cylinder pressure low,DI,,
+AG-12TC11,gas released,DI,,
+AG-12TC11,cylinder pressure low,DI,,
+AG-12TC14,gas released,DI,,
+AG-12TC14,cylinder pressure low,DI,,
+AG-12TC16,gas released,DI,,
+AG-12TC16,cylinder pressure low,DI,,
+AG-12TC18,gas released,DI,,
+AG-12TC18,cylinder pressure low,DI,,
+AG-12TC21,gas released,DI,,
+AG-12TC21,cylinder pressure low,DI,,
+AG-12TC22,gas released,DI,,
+AG-12TC22,cylinder pressure low,DI,,
+AG-12TC24,gas released,DI,,
+AG-12TC24,cylinder pressure low,DI,,
+AG-12TV02,gas released,DI,,
+AG-12TV02,cylinder pressure low,DI,,
+AG-12TV03,gas released,DI,,
+AG-12TV03,cylinder pressure low,DI,,
+AG-12TV04,gas released,DI,,
+AG-12TV04,cylinder pressure low,DI,,
+AG-12TV05,gas released,DI,,
+AG-12TV05,cylinder pressure low,DI,,
+AG-13TC11,gas released,DI,,
+AG-13TC11,cylinder pressure low,DI,,
+AG-13TC12,gas released,DI,,
+AG-13TC12,cylinder pressure low,DI,,
+AG-13TC15,gas released,DI,,
+AG-13TC15,cylinder pressure low,DI,,
+AG-13TC22,gas released,DI,,
+AG-13TC22,cylinder pressure low,DI,,
+AG-13TC23,gas released,DI,,
+AG-13TC23,cylinder pressure low,DI,,
+AG-13TC25,gas released,DI,,
+AG-13TC25,cylinder pressure low,DI,,
+AG-13TV02,gas released,DI,,
+AG-13TV02,cylinder pressure low,DI,,
+AG-13TV03,gas released,DI,,
+AG-13TV03,cylinder pressure low,DI,,
+AG-13TV04,gas released,DI,,
+AG-13TV04,cylinder pressure low,DI,,
+AG-13TV05,gas released,DI,,
+AG-13TV05,cylinder pressure low,DI,,
+AG-23EV02,gas released,DI,,
+AG-23EV02,cylinder pressure low,DI,,
+AG-23EV03,gas released,DI,,
+AG-23EV03,cylinder pressure low,DI,,
+AG-23EV04,gas released,DI,,
+AG-23EV04,cylinder pressure low,DI,,
+AG-23EV05,gas released,DI,,
+AG-23EV05,cylinder pressure low,DI,,
+AG-23EM02,gas released,DI,,
+AG-23EM02,cylinder pressure low,DI,,
+AG-23EM03,gas released,DI,,
+AG-23EM03,cylinder pressure low,DI,,
+AG-23EN35,gas released,DI,,
+AG-23EN35,cylinder pressure low,DI,,
+AG-23EN36,gas released,DI,,
+AG-23EN36,cylinder pressure low,DI,,
+AG-23EN76,gas released,DI,,
+AG-23EN76,cylinder pressure low,DI,,
+AG-23EN77,gas released,DI,,
+AG-23EN77,cylinder pressure low,DI,,
+AG-23EN80,gas released,DI,,
+AG-23EN80,cylinder pressure low,DI,,
+AG-23EN81,gas released,DI,,
+AG-23EN81,cylinder pressure low,DI,,
+AG-24EV02,gas released,DI,,
+AG-24EV02,cylinder pressure low,DI,,
+AG-24EV03,gas released,DI,,
+AG-24EV03,cylinder pressure low,DI,,
+AG-24EV04,gas released,DI,,
+AG-24EV04,cylinder pressure low,DI,,
+AG-24EV05,gas released,DI,,
+AG-24EV05,cylinder pressure low,DI,,
+AG-24EV06,gas released,DI,,
+AG-24EV06,cylinder pressure low,DI,,
+AG-24EV07,gas released,DI,,
+AG-24EV07,cylinder pressure low,DI,,
+AG-24EM05,gas released,DI,,
+AG-24EM05,cylinder pressure low,DI,,
+AG-24EM06,gas released,DI,,
+AG-24EM06,cylinder pressure low,DI,,
+AG-24EN39,gas released,DI,,
+AG-24EN39,cylinder pressure low,DI,,
+AG-24EN49,gas released,DI,,
+AG-24EN49,cylinder pressure low,DI,,
+AG-24EN52,gas released,DI,,
+AG-24EN52,cylinder pressure low,DI,,
+AG-24EN54,gas released,DI,,
+AG-24EN54,cylinder pressure low,DI,,
+AG-24EN91,gas released,DI,,
+AG-24EN91,cylinder pressure low,DI,,
+AG-24EN92,gas released,DI,,
+AG-24EN92,cylinder pressure low,DI,,
+AG-24EN103,gas released,DI,,
+AG-24EN103,cylinder pressure low,DI,,
+AG-24EN104,gas released,DI,,
+AG-24EN104,cylinder pressure low,DI,,
+AG-24EN111,gas released,DI,,
+AG-24EN111,cylinder pressure low,DI,,
+AG-24EN119,gas released,DI,,
+AG-24EN119,cylinder pressure low,DI,,
+AG-24EN124,gas released,DI,,
+AG-24EN124,cylinder pressure low,DI,,
+AG-24EN127,gas released,DI,,
+AG-24EN127,cylinder pressure low,DI,,
+AG-24EN128,gas released,DI,,
+AG-24EN128,cylinder pressure low,DI,,
+AG-24EN130,gas released,DI,,
+AG-24EN130,cylinder pressure low,DI,,
+AG-24EN139,gas released,DI,,
+AG-24EN139,cylinder pressure low,DI,,
+AG-24EN141,gas released,DI,,
+AG-24EN141,cylinder pressure low,DI,,
+AG-35HV02,gas released,DI,,
+AG-35HV02,cylinder pressure low,DI,,
+AG-35HV03,gas released,DI,,
+AG-35HV03,cylinder pressure low,DI,,
+AG-35HM07,gas released,DI,,
+AG-35HM07,cylinder pressure low,DI,,
+AG-35HM08,gas released,DI,,
+AG-35HM08,cylinder pressure low,DI,,
+AG-35HM10,gas released,DI,,
+AG-35HM10,cylinder pressure low,DI,,
+AG-35HM11,gas released,DI,,
+AG-35HM11,cylinder pressure low,DI,,
+AG-36HV02,gas released,DI,,
+AG-36HV02,cylinder pressure low,DI,,
+AG-36HV03,gas released,DI,,
+AG-36HV03,cylinder pressure low,DI,,
+AG-36HM02,gas released,DI,,
+AG-36HM02,cylinder pressure low,DI,,
+AG-36HM03,gas released,DI,,
+AG-36HM03,cylinder pressure low,DI,,
+AG-36HM05,gas released,DI,,
+AG-36HM05,cylinder pressure low,DI,,
+AG-36HM06,gas released,DI,,
+AG-36HM06,cylinder pressure low,DI,,
+FM-23-1,open,network,,
+FM-23-1,aim,network,,
+FM-23-1,fault,network,,
+FM-23-2,open,network,,
+FM-23-2,aim,network,,
+FM-23-2,fault,network,,
+FM-23-3,open,network,,
+FM-23-3,aim,network,,
+FM-23-3,fault,network,,
+FM-23-4,open,network,,
+FM-23-4,aim,network,,
+FM-23-4,fault,network,,
+FM-23-5,open,network,,
+FM-23-5,aim,network,,
+FM-23-5,fault,network,,
+FM-23-6,open,network,,
+FM-23-6,aim,network,,
+FM-23-6,fault,network,,
+FM-23-7,open,network,,
+FM-23-7,aim,network,,
+FM-23-7,fault,network,,
+FM-23-8,open,network,,
+FM-23-8,aim,network,,
+FM-23-8,fault,network,,
+ZM-01BF01,flow,DI,,water mist
+ZM-01BF01,valve not open,DI,,water mist
+ZM-36HC01,flow,DI,,water mist
+ZM-36HC01,valve not open,DI,,water mist

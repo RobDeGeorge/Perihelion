@@ -7,13 +7,6 @@ from sheet import DK, HERE, load
 # ---- stairs: geom reads CORES of source/corridors.py itself and turns the shaft and the door of Q. Here only their letters
 MODEL = G._cores(); TURN = G.TURN
 STAIRS = {n: c.get('label', 'STAIRS R').split()[1] for n, c in MODEL.items()}          # letters as on the walls of the model; it has none for the stairs at the aft lift lobby: R is ours
-def side_openings():
-    """openings without a leaf in a wall along the ship (the cargo bays of the spine): geom cuts them 2.00 m long for every width, because it takes them to stand across the ship"""
-    d = DK[0]
-    for q in d.doors:
-        if q['kind'] == 'open' and 'CARGO BAY' in q.get('label', '') and not q.get('cut_right'):
-            p, w = q['p'], q['w']; old = box(p[0]-w/2, p[1]-1., p[0]+w/2, p[1]+1.); new = box(p[0]-1., p[1]-w/2, p[0]+1., p[1]+w/2); n = len(d.cut); d.cut = [new if g.symmetric_difference(old).area < 1e-6 else g for g in d.cut]; d.holes = [(new, *h[1:]) if h[0].symmetric_difference(old).area < 1e-6 else h for h in d.holes]; q['cut_right'] = True
-    d.wall_cut = d.wall.difference(unary_union(d.cut+d.glaz))
 ROOMS = lambda: [r for z in sorted(DK, reverse=True) for r in DK[z].rooms]
 people = lambda r: int(B.TYPES[r.type]['people'])
 # ---- walls. Layers from one face to the other: (what, mm, kg/m3, W/mK)
@@ -51,7 +44,6 @@ def spikes(z):
     d = DK[z]; o = d.plate.difference(d.space.buffer(SPIKE)); e = unary_union([Polygon(p.exterior).exterior for p in polys(d.plate)]).buffer(.02); return unary_union([p.buffer(.01) for p in polys(o) if p.area > .02 and p.intersects(e)]) if z != -60 else Polygon()
 def trim():
     """cut the spikes off the plates. Called once after load(), in memory only"""
-    side_openings()
     for z, d in DK.items():
         if getattr(d, 'trimmed', False): continue
         p = spikes(z); d.trimmed = True
