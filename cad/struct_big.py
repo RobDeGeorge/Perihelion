@@ -9,7 +9,7 @@ def box(b, t, L):
     """square box of S690QL b x t, L m long: area mm2, tension kN, compression kN (buckling curve b); the plates are held by ribs inside"""
     A = b*b-(b-2*t)**2; fy = (690. if t <= 50 else 650.)/1.1; i = math.sqrt((b*b+(b-2*t)**2)/12); l = L*1e3/i/93.9*math.sqrt(fy*1.1/235); p = .5*(1+.34*(l-.2)+l*l); return A, A*fy/1e3, A*fy/1e3/max(1., p+math.sqrt(max(0, p*p-l*l)))
 # ------------------------------------------------ 13 shield tank
-S = _H.SHIELD; HX, Y0, Y1, F, C, TX = (S[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'x')); DY, DR = S['dome']; WL = C-1.2; HW = WL-F; NDK = 4
+S = _H.SHIELD; HX, Y0, Y1, F, C, TX = (S[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'x')); DY, DR = S['dome']; WL = 55.5; HW = WL-F; NDK = 4
 XS = 35.5; XN = (0., XS/3, 2*XS/3, XS, (XS+HX)/2, HX)                                       # the double wall between reactor hall and heat exchanger halls, x 34 to 37; posts of the trusses
 WA = 9.81*HW; QF = 1.35*(WA+12.); QR = NDK*(1.35*G_K+1.5*5*.7)+1.35*4.; TONS = 2*HX*(Y1-Y0)*HW
 head('13  Shield tank, floor at +36 (S-132)')

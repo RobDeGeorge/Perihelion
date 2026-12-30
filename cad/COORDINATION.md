@@ -83,4 +83,4 @@ Basis, all of it assumed until the owner says otherwise:
 - Energy halls: nobody in while charged; blow-out panels outboard; a burst wheel is 145 GJ.
 Tags: jump hall JMP, energy halls ENS and ENP. Sheet numbers follow the last hall sheets of each set.
 Leftovers of round 2: see the lists above (fuel line to the fuel cells, LP-32, 24 V supply, sensor cables, CHW-24, fire mains of the engine halls, lockers and radios).
-Order: A refuges, ways and plans; then M, P, F with routes; then E, T with routes (13.8 kV B and fibre BB-S-B go under the corridor floor in the tube); then C; last run of A; S by the lead (S-134 jump hall, S-135 energy halls).
+Order: A refuges, ways and plans; then M, P, F with routes; then E, T with routes (13.8 kV B and fibre BB-S-B go under the corridor floor in the tube); then C; last run of A; S by the lead (S-141 jump hall, S-142 energy halls).
