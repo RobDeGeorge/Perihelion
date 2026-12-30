@@ -69,6 +69,13 @@ for t_, sp_, w_, h_ in (('Water plant', 10.05, 3.4, 2.6), ('Recycling plant', 8.
 b_, e_ = pick_beam(12.3, 30); u_ = beam_util(b_, 12.3, 30, every=e_); check(f'{b_.name} every {e_:.2f} m, tank room', 'worst of stress and deflection, 12.3 m, 30 kPa', max(u_)*100, 100, '%'); qt = (1.35*(.77+.60)+1.5*30)/1000; check('DP10 under a tank', 'bending, 30 kPa, with tie', qt*sp**2/(2*TD**2)+tie, FD, 'MPa'); check('ST1 under a tank', 'bending, 30 kPa', qt*sp*S**2/10/ST.Zf, ST.fy, 'MPa')
 Ap = math.pi*(168.3**2-(168.3-20)**2)/4; ip = math.sqrt(168.3**2+148.3**2)/4; lam = 3700/ip/93.9*math.sqrt(355/235); ph = .5*(1+.21*(lam-.2)+lam**2); NPL = Ap*FD/1e3/(ph+math.sqrt(ph**2-lam**2));
 say(f'DB5 and DB6 are {DB5.h:.0f} mm deep and hang {DB5.h-DMAX:.0f} mm into the ceiling void of long rooms; ducts there run beside them. Beams every 0.80 m carry the long spans, so no room on a designed deck has a pillar.'); say(f'The longest beam, DB5 over 17 m, swings at {freq(DB5, 17., .8):.1f} Hz with 1 kPa on it; the aim is 3 Hz or more, so that walking is not felt.')
+# holes for pipes in the web: shear on what is left of it, and the bending of the two halves beside a round hole (0.45 of the diameter counts), at the end of the beam and at its longest span. Under tanks (30 kPa) the end would be at 138 %, so holes there only in the middle half, where the shear is half
+HOLE = 110; HWEB = dict(DB1=(235, 8, 100, 12), DB2=(230, 10, 150, 16), DB3=(225, 12, 200, 25), DB4=(220, 15, 280, 32), DB5=(410, 14, 260, 30), DB6=(390, 22, 460, 50)); hole_ = []
+for b, e in CHOICE:
+    hw, tw, bf, tf = HWEB[b.name]; r_ = (hw-HOLE)/2
+    for q in (2.5, 5, 10, 12, 30):
+        L_ = max_span(b, q, every=e); V_ = (1.35*G_K+1.5*q)*e*L_/2*1e3*(.5 if q == 30 else 1); tau = V_/(2*r_*tw); mv = V_/2*.45*HOLE/2; w_t = tw*r_**2/6; hole_.append((math.sqrt((mv/w_t)**2+3*tau**2)/b.fy*100, b.name, e, q, L_, tau))
+h_ = max(hole_); check('Hole 110 in a beam web', f'{h_[1]} every {h_[2]:.2f} m, {h_[3]:g} kPa, {h_[4]:.1f} m', h_[0], 100, '%')
 def pillar(q, span, n):
     """PL1 and PG1 for the few pillars that are left: q live load kPa, span of the room and number of parts it is cut into"""
     N = (1.35*G_K+1.5*q)*span/n*1.25*3.2; check('PL1 pillar, tube 168.3 x 10', f'buckling, {span:.1f} m in {n} parts, {q:g} kPa', N, NPL, 'kN'); check('PG1 girder (DB4)', 'bending over 3.2 m, same place', N*3.2/8*1e6/DB[3].Zf, DB[3].fy, 'MPa')      # 1.25: middle support of a beam that runs through
