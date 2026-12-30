@@ -74,6 +74,7 @@ DOOR_CLEAR = 1.10
 # hazard: sprinkler design (mm/min, m2 worked, m2 per head at most), or a clean agent
 HAZARD = {'LH': (4.1, 139, 20.9), 'OH1': (6.1, 139, 12.1), 'OH2': (8.1, 139, 12.1), 'EH1': (12.2, 232, 9.3), 'AGENT': 'Novec 1230, 4.5 %, 10 s', 'MIST': 'high pressure water mist'}
 
+LUX_OTHER = dict(corridor=100., stair=150., lobby=150., emergency_mean=10., emergency_min=1.)      # lux on the floor of ways out, normal and emergency
 # ---- rooms: people, setC cooling, air changes at least, exhaust?, equipment W/m2, lighting W/m2, lux, NC (noise), pressure, hazard, power class, live load, fixtures, data outlets
 _C = ('people', 'ach', 'exhaust', 'equip', 'light', 'lux', 'nc', 'press', 'hazard', 'power', 'live', 'fixtures', 'data')
 _T = '''Crew cabin|4|2|50|8|6|150|25|0|LH|3|cabin|WC1 LAV1 SH1 SK1|4

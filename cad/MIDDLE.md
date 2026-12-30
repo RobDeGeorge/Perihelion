@@ -44,3 +44,7 @@ Built by the other modelling session; sizes in source/halls.py (HEAT, COLD, FORE
 - **Cold store** (deck 29): x -50 to 50, y 266 to 284, then x -42 to 42, y 284 to 326, z -24 to -8. Ways in from the vehicle hold at x 44.5 and -44.5. The freight lift shaft stands inside it.
 - **Seed vault**: x -20 to 20, y 328 to 352, z -20 to -8, behind the cold store.
 - **Fore stores** (deck 29): x -46 to 46, y 156 to 172, z -24 to -8, upper floor at z -18.5 for x 12 to 46, y 156 to 162.5. Ways in from the vehicle hold at x 38.5 and -38.5.
+
+## For the next issue, not this one: sensor bays
+
+On main since 30 Dec, 02:10 UTC, not in the working folder yet. Sizes in source/halls.py (SENSOR). |x| 16 to 45, y 394.7 to 470, z -8 to 12; one passage each at x 26 and -26 from deck 23, pressure door at y 392, refuge for 8 near the nose. Do not draw them in this issue; name them as a known gap in the general notes.

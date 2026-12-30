@@ -152,6 +152,7 @@ def stairs(ax, d, clip, scale, c=INK):
             for i in range(1, 12): u = y0+(y1-1.2-y0)*i/11; ax.plot(*zip(t2((x0, u)), t2((x1, u))), c=c, lw=.35, zorder=3.2)
             ax.plot(*zip(t2(((x0+x1)/2, y0)), t2(((x0+x1)/2, y1-1.2))), c=c, lw=.7, zorder=3.3)
         else: [ax.plot(*zip(t2(a), t2(q)), c=c, lw=.35, zorder=3.2) for a, q in (((x0, y0), (x1, y1)), ((x0, y1), (x1, y0)))]
+        if k == 'stair' and scale <= 300 and any(r.fp.intersects(LineString([((x0+x1)/2, y0-.5), ((x0+x1)/2, y0-.5-.0056*scale)])) for r in d.rooms): ax.text(*t2(((x0+x1)/2, (y0+y1)/2)), 'STAIR', fontsize=5, ha='center', va='center', color=c, zorder=9, bbox=dict(fc='w', ec='none', pad=.3)); continue          # a room beside the stair: the word goes on the stair
         scale <= 300 and ax.text(*t2(((x0+x1)/2, y0-.5)), 'STAIR' if k == 'stair' else k.upper().replace('LIFT', 'L'), fontsize=5, ha='right', va='center', color=c, zorder=9)
 def background(ax, d, clip, scale, tags=True):
     """the deck in pale grey, for services to be drawn over"""
