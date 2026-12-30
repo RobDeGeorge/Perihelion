@@ -36,4 +36,4 @@ SPACES = [
     h('Cold store', -50, 50, 266, 326, -24, -8, 'hall', 'Frozen food in high racks with stacker cranes. Reached from both halves of the vehicle hold on deck 29.', built=True),
     h('Seed vault', -20, 20, 328, 352, -20, -8, 'hall', 'Seeds of everything the crew may ever want to plant again, behind a round door at the forward end of the cold store.', built=True),
     h('Fore stores', -FORE['x'], FORE['x'], FORE['y0'], FORE['y1'], int(FORE['z0']), int(FORE['z1']), 'hall', 'Spare parts for the hangar and the spine, and a spare fighter still on its frame. Reached from both halves of the vehicle hold on deck 29.', built=True),
-    h('Sensor bay', 16, 45, 394.7, 470, -8, 12, 'plant', 'Starboard listens: a horn 53 m long, radar and radio. Port looks: the big telescope and its workshop. Each is reached from the forward corridor on deck 23.', True, True)]
+    h('Sensor bay', 16, 45, 394.7, 470, -8, 12, 'plant', 'Starboard listens: a horn 53 m long, radar and radio. Port looks: the big telescope and its workshop. Each is reached from the forward corridor on deck 23 through a pressure door, and has a refuge for 8 near the nose.', True, True)]
