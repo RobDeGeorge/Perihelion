@@ -72,7 +72,7 @@ def jobs():
         F = {s: free(s, Lo/2) for s in (1, -1)}; s = max(F, key=F.get); p['free'] = F[s]+Lo/2; p['back'] = F[-s]; k = 'FP-22' if tag[3:5] == '22' else tag[:5]; o.append((k, tag, (lambda p=p, t=tag: fire(p, t)), (*c, p['z']), math.atan2(-s*u[1], -s*u[0]), (-Lo/2, Lo/2, math.dist(p['body'][0], p['body'][1])*0+b.area/Lo/2, p['h'])))
     for sx, n in ((1, 0), (-1, 3)):
         for i, (x, y, k) in enumerate(D['PUMP']): o.append(('LP-32' if k == 1 else 'LP-32_small', f'LP-32-{n+i+1}', hydrogen if k == 1 else small, (sx*x, y, -36.), 0 if sx > 0 else pi, (-2.3*k, 2.3*k, 1.1*k, 2.6*k)))
-    for sx, n in ((1, 1), (-1, 2)): o.append(('OP-32', f'OP-32-{n}', oxygen, (sx*21.75, -294.4, -36.), pi/2, (-.9, 1.25, .8, 9.)))
+    for sx, n in ((1, 1), (-1, 2)): o.append(('OP-32', f'OP-32-{n}', oxygen, (sx*24.6, -295.2, -36.), pi if sx > 0 else 0, (-.9, 1.25, .8, 9.)))
     return o
 if __name__ == '__main__':
     KEEP, wr = {}, {}; FEET, CONN, ENV, MASS, HIT = [], [], [], [], []
