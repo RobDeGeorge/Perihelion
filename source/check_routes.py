@@ -38,6 +38,7 @@ hall('garden', 9, g['hx'], g['y0'], g['y1'], g['z0'], g['z1'], True); hall('carg
 hall('vehicle hold', v['x0'], v['x1'], v['y0'], v['y1'], v['z0'], v['z1'], True); hall('fabrication hall', -f['hx'], f['hx'], f['y0'], f['y1'], f['z0'], f['z1']); hall('fabrication pit', f['px0'], f['px1'], *f['py'], f['pit'], f['z0']-1, True); [hall(f'heat exchanger hall {k}', t['x0'], t['x1'], *t[k], t['z0'], t['z1'], True) for k in ('aft', 'fore')]
 hall('cold store', -c['dock'], c['dock'], c['y0'], c['y1'], c['z0'], c['z1']); q = c['vault']; hall('seed vault', *q, c['vz'], c['z1']); hall('fore stores', -o['x'], o['x'], o['y0'], o['y1'], o['z0'], o['z1']); hall('sensor bay', b_['xi'][0], b_['xo'][0], b_['y0'], b_['y1'], b_['z0'], b_['z1'][0], True)
 p_ = H.PLANT; [hall(f'{n} engine plant', -p_['hx'], p_['hx'], p_['y0'], p_['y1'], *p_[k]) for n, k in (('upper', 'up'), ('lower', 'low'))]
+s_ = H.SPINE; hall('spine cargo bays', s_['x0'], s_['x1'], s_['y0'], s_['y1'], s_['z0'], s_['z1'], True)
 w_ = H.TANK; hall('water tank, gallery', w_['x0'], w_['xg'], w_['y0'], w_['yg'], w_['z0'], w_['deck']-1, True); hall('water tank, walkways', w_['x0'], 90., w_['y0'], w_['y1'], w_['deck'], w_['z1'], True); hall('water tank, cell 2', w_['xg'], 90., w_['cells'][0], w_['cells'][1], w_['z0'], w_['water']-3)
 bad = 0
 for n, (x0, x1, y0, y1, z0, z1) in halls_.items():
