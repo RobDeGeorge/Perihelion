@@ -81,7 +81,7 @@ for i, y in enumerate(RY):
             for q in (-.9, 0, .9): cyl(mc, P3(e*19.25, y+q, ZC-.6), P3(e*12.9, y+q, ZC-.6), .2, None, 10, MECH, COPPER); [cyl(mc, P3(e*(14.6+1.1*k), y+q, ZC-.6), P3(e*(14.8+1.1*k), y+q, ZC-.6), .38, None, 14, PAINT, CREAM) for k in range(4)]
             box(mc, P3(e*18.9, y, ZC-.6), (.6, 3.4, 1.8), HULL, ORANGE, .08)
 # forward end: the intake fan. Aft end: the back of the thruster
-ly(mc, YB, [(11.4, 0), (11.4, -1.4), (12.6, -1.4), (12.6, 0)][::-1], 48, HULL, YEL); ly(mc, YB, [(11.4, -.03), (0, -.03)], 48, PAINT, BLK); fan = proto('Fan')
+ly(mc, YB, [(11.4, 0), (11.4, -1.4), (12.6, -1.4), (12.6, 0)], 48, HULL, YEL); ly(mc, YB, [(11.4, -.03), (0, -.03)], 48, PAINT, BLK); fan = proto('Fan')
 for i in range(18): a = 2*math.pi*i/18; u, t = V((math.cos(a), 0, math.sin(a))), V((-math.sin(a), .55, math.cos(a))).normalized(); q = [u*2.6-t*.5, u*11-t*1.5, u*11+t*1.5, u*2.6+t*.5]; fan.face(q, MECH, STEEL); fan.face(q[::-1], MECH, STEEL)
 fan.mat(M.Rotation(math.pi/2, 4, 'X')); lathe(fan, (0, 0, 0), [(2.8, -.5), (2.8, .5), (2.2, 1.1), (1.2, 1.5), (0, 1.6)], 32, PAINT, DRED); fan.mat(M()); ITEMS.append(('Spin_Z_-9_Fan', fan, M.Translation(P3(0, YB-1.1, ZC))))
 for i in range(7): r = 2.2+1.5*i; ly(mc, YB-2.4, [(r, -.04), (r+.1, -.04), (r+.1, .04), (r, .04), (r, -.04)], 40, MECH, GUN)
