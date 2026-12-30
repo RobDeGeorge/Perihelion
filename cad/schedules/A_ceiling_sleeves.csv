@@ -1,0 +1,13 @@
+Deck,Place,x,y,"Pipes, mm",Set,What
+3,corridor,5.40,200.78,114,F,SP-01 corridor
+23,corridor,8.00,-302.00,100,E,MV-RA-A
+35,35HV01,-7.00,197.08,168,F,SP-38 main of bay B
+35,35HV01,-7.00,197.98,168,F,SP-38 main of bay A
+38,corridor,-4.80,182.54,73,F,SP-38 aft corridor
+38,38HC01,-4.87,195.48,2 x 134,P,"GC riser, GR riser"
+38,38HC01,-4.74,196.07,114,P,GH riser
+38,38HC01,-5.82,196.07,76,P,CA riser
+38,38HC01,-6.34,196.07,54,P,SD riser
+38,38HC01,-5.94,199.35,3 x 139,M,riser fwd
+38,38HC01,-5.09,199.35,110,M,riser fwd
+38,corridor,-7.20,248.82,73,F,SP-38 forward corridor

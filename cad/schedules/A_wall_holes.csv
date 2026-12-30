@@ -1,4 +1,18 @@
 Hall,Side,x,y,z,"Pipes, mm",Set,What
+Bridge,aft wall,5.85,203.30,91.50,114,F,SP-01 hoses
+Hangar bay A,aft wall,40.00,186.00,-49.20,114,F,SP-38 hoses of bay A
+Hangar bay A,port wall,8.00,200.15,-42.60,168,F,SP-38 main of bay A
+Hangar bay A,port wall,8.00,216.38,-56.31,15,P,IV-38HS01
+Hangar bay A,port wall,8.00,217.47,-48.38,33,P,IV-36HC01
+Hangar bay A,port wall,8.00,217.69,-56.33,2 x 54,P,IV-38HS01
+Hangar bay A,port wall,8.00,247.95,-49.08,114,F,SP-36
+Hangar bay A,forward wall,19.20,248.00,-48.94,73,F,SP-36HF01
+Hangar bay B,aft wall,-40.00,186.00,-49.20,114,F,SP-38 hoses of bay B
+Hangar bay B,starboard wall,-8.00,197.07,-42.15,168,F,SP-38 main of bay B
+Hangar bay B,starboard wall,-8.00,216.46,-56.38,2 x 33,P,IV-38HP01
+Hangar bay B,starboard wall,-8.00,217.47,-56.37,54,P,IV-38HP01
+Hangar bay B,starboard wall,-8.00,247.95,-49.08,114,F,SP-36
+Hangar bay B,forward wall,-19.20,248.00,-49.08,60,F,SP-36HF03
 "Heat exchanger hall, port",port wall,-83.00,-367.72,3.60,2 x 139,M,CHW NAC
 "Heat exchanger hall, starboard",starboard wall,83.00,-367.72,3.60,2 x 139,M,CHW NAC
 Lower engine plant,roof,-3.24,-422.95,-32.00,2 x 126,M,CHW aft plants
