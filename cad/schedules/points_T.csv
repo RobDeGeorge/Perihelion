@@ -491,6 +491,23 @@ GR-SHD-1,Gas alarm repeater: healthy,network,,Shield tank tunnel: shows the leve
 GR-SHD-2,Gas alarm repeater: healthy,network,,Shield tank tunnel: shows the level and the words of GA-06-2
 GR-CST-1,Gas alarm repeater: healthy,network,,Cistern: shows the level and the words of GA-06-2
 GR-CST-2,Gas alarm repeater: healthy,network,,Cistern: shows the level and the words of GA-06-2
+GR-JMP-1,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-2,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-3,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-4,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-5,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-6,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-7,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-8,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-9,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-ENS-1,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENS-2,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENS-3,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENS-4,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-1,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-2,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-3,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-4,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
 GR-PRS-5,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
 GR-PRP-5,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
 GR-OXU-5,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
@@ -502,3 +519,33 @@ RR-PRP,Radio repeater: fault,BI,,"Heat exchanger hall port, at the door of the p
 RR-OXY,Radio repeater: fault,BI,,"Reactor hall, forward wall"
 RR-SHT,Radio repeater: fault,BI,,"Upper engine plant, at the door of the tunnel"
 RR-CIS,Radio repeater: fault,BI,,"Lower engine plant, at a door of the cistern"
+PC-D-23-229,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-229,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-229,Counters differ or fault,BI,,no permit to charge
+PC-D-23-230,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-230,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-230,Counters differ or fault,BI,,no permit to charge
+PC-D-23-231,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-231,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-231,Counters differ or fault,BI,,no permit to charge
+PC-D-23-232,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-232,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-232,Counters differ or fault,BI,,no permit to charge
+PC-HD-23-5,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-23-5,"People inside, counter 2",network,,compared with counter 1
+PC-HD-23-5,Counters differ or fault,BI,,no permit to charge
+PC-HD-23-6,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-23-6,"People inside, counter 2",network,,compared with counter 1
+PC-HD-23-6,Counters differ or fault,BI,,no permit to charge
+PC-HD-26-1,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-26-1,"People inside, counter 2",network,,compared with counter 1
+PC-HD-26-1,Counters differ or fault,BI,,no permit to charge
+PC-HD-26-2,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-26-2,"People inside, counter 2",network,,compared with counter 1
+PC-HD-26-2,Counters differ or fault,BI,,no permit to charge
+PC-HD-32-3,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-32-3,"People inside, counter 2",network,,compared with counter 1
+PC-HD-32-3,Counters differ or fault,BI,,no permit to charge
+PC-HD-32-4,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-32-4,"People inside, counter 2",network,,compared with counter 1
+PC-HD-32-4,Counters differ or fault,BI,,no permit to charge

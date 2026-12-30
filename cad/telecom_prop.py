@@ -44,13 +44,17 @@ def layout():
     s = hashlib.sha1(open(__file__, 'rb').read().split(b'# ==== end of the layout')[0]); s.update(open(f'{Q.HERE}/fire_prop.py', 'rb').read()); s.update(Q.key().encode()); f = os.path.join(os.environ.get('TMPDIR', '/tmp'), f'telecom_prop_{s.hexdigest()[:12]}.pkl')
     if os.path.exists(f): _L.update(pickle.load(open(f, 'rb'))); return _L
     for h, v in H.items():
-        for a, k in v[1]: _L[h, a] = lay(h, a, k)
+        for a, k in v[1] if h not in ('JMP', 'ENS', 'ENP') else (): _L[h, a] = lay(h, a, k)
     pickle.dump(dict(_L), open(f, 'wb')); return _L
 # ==== end of the layout
+def everything():
+    """layout() of these halls and of the jump drive and energy halls, telecom_jump.py"""
+    import telecom_jump as TJ; H.update(TJ.H); SITE.update(TJ.SITE); ENC2.update(TJ.ENC); return {**layout(), **TJ.layout()}
+ENC2 = {}
 def near_dk(z): from sheet import DK; return min(DK, key=lambda k: abs(k-z))
 def fibre_m(site, p):
     """m of cable from the enclosure along the walls"""
-    x, y = ENC[site][1]; return abs(p[0]-x)+abs(p[1]-y)+abs(p[2]-ENC[site][2])+18.
+    e = {**ENC2, **ENC}[site]; x, y = e[1]; return abs(p[0]-x)+abs(p[1]-y)+abs(p[2]-e[2])+18.
 def ways():
     """conduits from the aft riser on deck 23 to the propellant halls and oxygen rooms, sides A and B: fibre, speaker loops and telephone lines, beside those of set E: [(system, tag, points, w, h)]"""
     o = []; E = HL.HEAT; Y = HL.HALL['y1']; D = .06
@@ -64,7 +68,7 @@ PRE = dict(sp='SP', etel='ET', cam='CAM', ant='RA', rep='GR')
 def devices():
     """[(kind, tag, hall, x, y, z, area)] with one number series for each hall"""
     o = []; c = collections.Counter()
-    for (h, a), q in layout().items():
+    for (h, a), q in everything().items():
         for kd, x, y, z in q.dev: c[h, kd] += 1; o.append((kd, f'{PRE[kd]}-{h}-{c[h, kd]}', h, x, y, z, a))
     for h, x, y, z in OUT: c[h, 'rep'] += 1; o.append(('rep', f'GR-{h}-{c[h, "rep"]}', h, x, y, z+2.6, None))
     return o
@@ -76,17 +80,17 @@ def add(M, P):
     n = collections.Counter()
     for kd, t, h, x, y, z, a in devices():
         q = dict(kind=kd, z=near_dk(z-2.), room=None, p=(x, y), hold=True, m=(0., -1.), tag=t, zp=z)
-        if kd == 'sp': n[h] += 1; W = H[h][3]; q.update(net='pa', w=W, side='AB'[n[h] % 2], level=min(v.level for (g, _), v in layout().items() if g == h), need=next(v.need for (g, _), v in layout().items() if g == h)-LINE, zone=H[h][0], horn=h)
+        if kd == 'sp': n[h] += 1; W = H[h][3]; q.update(net='pa', w=W, side='AB'[n[h] % 2], level=min(v.level for (g, _), v in everything().items() if g == h), need=next(v.need for (g, _), v in everything().items() if g == h)-LINE, zone=H[h][0], horn=h)
         elif kd == 'etel': q.update(net='fire', hall='prop')
-        else: q.update(net='safety', hall='prop', ports=1, site=SITE[h], L=0., fibre=round(fibre_m(SITE[h], (x, y, z)), 1))
+        else: q.update(net='safety', hall='prop', ports=1, site=SITE[h], L=0., fibre=round(fibre_m(SITE[h], (x, y, z)), 1), own=h in ('JMP', 'ENS', 'ENP'))      # own: power from the circuits JMP-, ENS-, ENP- of set E, not over the network cable
         M['dev'].append(P(**q))
-    for h in H: v = [q for (g, _), q in layout().items() if g == h]; M['horn'][h] = (n[h], min(q.level for q in v), v[0].need, H[h][3])
+    for h in H: v = [q for (g, _), q in everything().items() if g == h]; M['horn'][h] = (n[h], min(q.level for q in v), v[0].need, H[h][3])
 def files(write_csv):
     write_csv('T_prop_conduits', ['conduit', 'hall', 'size', 'fibre', 'speaker loops', 'telephone lines', 'fire loop', '24 V pair', 'cables mm2', 'fill %'], [[t, H[h][0], '2 in. rigid steel', *n.values(), round(a), round(100*f)] for t, h, n, a, f in conduits()])
-    write_csv('T_prop_devices', ['tag', 'kind', 'hall', 'made for', 'x', 'y', 'z', 'fibre m'], [[t, dict(sp='horn speaker', etel='emergency telephone', cam='camera', ant='radio antenna', rep='gas alarm repeater')[kd], H[h][0], H[h][6], x, y, round(z, 2), round(fibre_m(SITE[h], (x, y, z))) if kd not in ('sp', 'etel') else ''] for kd, t, h, x, y, z, a in devices()]); write_csv('T_prop_check', ['hall', 'area', 'deck', 'free floor m2', 'horns', 'sound at the worst point dBA', 'needed dBA', 'telephones', 'cameras', 'floor that a camera sees %', 'antennas', 'radio at the worst point dBm'], [[H[h][0], q.name, q.deck, round(q.area), sum(d[0] == 'sp' for d in q.dev), round(q.level, 1), q.need, sum(d[0] == 'etel' for d in q.dev), sum(d[0] == 'cam' for d in q.dev), round(100*q.seen, 1), sum(d[0] == 'ant' for d in q.dev), round(q.radio)] for (h, a), q in layout().items()])
+    write_csv('T_prop_devices', ['tag', 'kind', 'hall', 'made for', 'x', 'y', 'z', 'fibre m'], [[t, dict(sp='horn speaker', etel='emergency telephone', cam='camera', ant='radio antenna', rep='gas alarm repeater')[kd], H[h][0], H[h][6], x, y, round(z, 2), round(fibre_m(SITE[h], (x, y, z))) if kd not in ('sp', 'etel') else ''] for kd, t, h, x, y, z, a in devices()]); write_csv('T_prop_check', ['hall', 'area', 'deck', 'free floor m2', 'horns', 'sound at the worst point dBA', 'needed dBA', 'telephones', 'cameras', 'floor that a camera sees %', 'antennas', 'radio at the worst point dBm'], [[H[h][0], q.name, q.deck, round(q.area), sum(d[0] == 'sp' for d in q.dev), round(q.level, 1), q.need, sum(d[0] == 'etel' for d in q.dev), sum(d[0] == 'cam' for d in q.dev), round(100*q.seen, 1), sum(d[0] == 'ant' for d in q.dev), round(q.radio)] for (h, a), q in everything().items()])
 def points():
     """points for the controls set"""
-    return [[t, 'Gas alarm repeater: healthy', 'network', '', H[h][0]+': shows the level and the words of '+('GA-06-1' if h[:2] == 'PR' else 'GA-06-2')] for kd, t, h, *_ in devices() if kd == 'rep']+[[f'RR-{t[3:]}', 'Radio repeater: fault', 'BI', '', nm] for t, (nm, *_) in ENC.items()]
+    return [[t, 'Gas alarm repeater: healthy', 'network', '', H[h][0]+': shows the level and the words of '+('GA-06-1' if h[:2] == 'PR' else 'GA-06-2' if h not in ('JMP', 'ENS', 'ENP') else 'the oxygen detectors of set F')] for kd, t, h, *_ in devices() if kd == 'rep']+[[f'RR-{t[3:]}', 'Radio repeater: fault', 'BI', '', nm] for t, (nm, *_) in ENC.items()]
 # ---- what lies in the conduits of ways(), with the fire loops of set F
 CID, FILL_ = 52.5, .40                                 # inside of a 2 in. rigid conduit, mm; NEC fill for three cables and more
 CAB = dict(fibre=('Fibre to the enclosure', 10.), sp=('Speaker loop 2 x 2.5', 10.), tel=('Telephone line', 7.), loop=('Fire loop 2 x 2.5, screened', 10.), v24=('24 V for detectors 2 x 4', 11.))
@@ -108,9 +112,9 @@ def conduits():
 def checks(ok):
     for t, h, n, a, f in conduits(): ok(f <= FILL_, f'{t}: conduit {100*f:.0f} % full')
     for h in ('OXU', 'OXL'): n, g = fire_loop(h); ok(n <= LOOP_MAX/(1+Q.B.SPARE), f'{h}: {n} addresses on the fire loop'); ok(g >= 27, f'{h}: {g} oxygen detectors in the list of set F')
-    for (h, a), q in layout().items(): ok(q.level >= q.need, f'{h} {a}: sound {q.level:.1f}'); ok(q.seen >= .95, f'{h} {a}: cameras'); ok(q.radio >= -95, f'{h} {a}: radio {q.radio:.0f}')
-    for kd, t, h, x, y, z, a in devices(): ok(h[:2] != 'PR' or z < Q.ZTOP, f'{t} in the roof zone'); a and ok(all(math.dist((x, y), d[:2]) >= .95+1.61 for d in Q.doors_at(Q.AREA[a][1])), f'{t} beside a door')
+    for (h, a), q in everything().items(): ok(q.level >= q.need, f'{h} {a}: sound {q.level:.1f}'); ok(q.seen >= .95, f'{h} {a}: cameras'); ok(q.radio >= -95, f'{h} {a}: radio {q.radio:.0f}')
+    for kd, t, h, x, y, z, a in devices(): ok(h[:2] != 'PR' or z < Q.ZTOP, f'{t} in the roof zone'); a and h not in ('JMP', 'ENS', 'ENP') and ok(all(math.dist((x, y), d[:2]) >= .95+1.61 for d in Q.doors_at(Q.AREA[a][1])), f'{t} beside a door')
 if __name__ == '__main__':
     print(collections.Counter((h, kd) for kd, t, h, *_ in devices()))
-    for k, q in layout().items(): print(k, f'level {q.level:.1f}/{q.need} seen {q.seen:.3f} radio {q.radio:.0f}', dict(collections.Counter(d[0] for d in q.dev)))
+    for k, q in everything().items(): print(k, f'level {q.level:.1f}/{q.need} seen {q.seen:.3f} radio {q.radio:.0f}', dict(collections.Counter(d[0] for d in q.dev)))
     print({h: round(max(fibre_m(SITE[h], d[3:6]) for d in devices() if d[2] == h)) for h in H}); b = []; checks(lambda c, m: c or b.append(m)); print('bad', b)

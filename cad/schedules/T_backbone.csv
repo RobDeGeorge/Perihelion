@@ -8,7 +8,7 @@ BB-DIST-A,DIST-R-A,BB-R-A,OS2 single mode,"Data ladder to the Aft riser, splice"
 BB-F-B,TR-03,TR-24,"OS2 single mode, 2 h","Data riser B, bow core; on decks 3 to 6 riser A in a 2 h duct",105,40,96
 BB-H-B,TR-24,TR-36,"OS2 single mode, 2 h","Data riser C, decks 24 to 36, 2 h duct",90,12,48
 BB-R-B,TR-03R,TR-06R,"OS2 single mode, 2 h","Aft riser, 2 h duct",40,14,48
-BB-S-B,BB-R-B,BB-F-B,OS2 single mode,Port cargo bay beside the spine,540,12,48
+BB-S-B,BB-R-B,BB-F-B,OS2 single mode,Port cargo bay beside the spine; under the corridor floor in the jump drive hall,540,12,48
 BB-CORE-B,CORE-B,BB-F-B,OS2 single mode,"Data ladder to Data riser B, splice",31,22,96
 BB-DIST-B,DIST-R-B,BB-R-B,OS2 single mode,"Data ladder to the Aft riser, splice",67,16,48
 BB-CORE-X,CORE-A,BB-F-B,OS2 single mode,"Second link between the cores, side B",32,4,48

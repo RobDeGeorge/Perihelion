@@ -1,0 +1,6 @@
+board,feeds,kW,A,breaker,copper a phase,m,drop %
+JDP-JMP,"Jump hall: helium, air, lights, cab",304,385,500 A,2 x 400 kcmil,275,2.9
+JDP-ENS,"Energy hall starb., JCP-29-S2",144,183,250 A,2 x 300 kcmil,460,2.9
+JDP-ENP,"Energy hall port, JCP-29-P2",141,178,225 A,2 x 300 kcmil,460,2.8
+JDP-HXS,"Pumps in the heat hall, starboard",107,135,175 A,2/0 AWG,130,2.3
+JDP-HXP,"Pumps in the heat hall, port",107,135,175 A,2/0 AWG,130,2.3

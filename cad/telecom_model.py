@@ -219,11 +219,11 @@ def size(M):
         for q in D:
             if q.kind not in ('sp', 'etel') and q.net in s.n: s.n[q.net] += q.ports
         s.doors = s.count['read']; s.dc = math.ceil(s.doors*(1+B.SPARE)/16); s.n['safety'] += s.dc                # one port for each door controller
-        if hall: s.n.update(ship=round(hall*.5), safety=round(hall*.25), bas=hall-round(hall*.5)-round(hall*.25)); s.count['data'] = hall
+        if hall: s.n.update(ship=round(hall*.5), safety=round(hall*.25)+s.n['safety'], bas=hall-round(hall*.5)-round(hall*.25)); s.count['data'] = hall
         s.sw = {}
         for k, n in s.n.items():
             m = n*(1+B.SPARE); big, r_ = divmod(m, 48); big = int(big); s.sw[k] = dict(n48=big+(1 if r_ > 24 else 0), n24=1 if 0 < r_ <= 24 else 0)
-        s.poe = sum(POE[q.kind][0] for q in D if q.kind in POE)+ph[t]*POE['phone'][0]+hall*3.; s.poe_max = sum(POE[q.kind][1] for q in D if q.kind in POE)+ph[t]*POE['phone'][1]+hall*4.; s.phones = ph[t]; n48 = sum(v['n48'] for v in s.sw.values()); n24 = sum(v['n24'] for v in s.sw.values()); s.budget = n48*1440+n24*740
+        s.poe = sum(POE[q.kind][0] for q in D if q.kind in POE and not q.get('own'))+ph[t]*POE['phone'][0]+hall*3.; s.poe_max = sum(POE[q.kind][1] for q in D if q.kind in POE and not q.get('own'))+ph[t]*POE['phone'][1]+hall*4.; s.phones = ph[t]; n48 = sum(v['n48'] for v in s.sw.values()); n24 = sum(v['n24'] for v in s.sw.values()); s.budget = n48*1440+n24*740
         s.ports = sum(s.n.values()); s.panels = math.ceil((s.ports-s.dc)*(1+B.SPARE)/48); s.core = [a for a in 'AB' if t == {'A': 'TR-12', 'B': 'TR-13'}[a]]
         s.elec = n48*.16+n24*.07+(.35 if s.kind == 'TR' else .04)+.9*len(s.core)+.05*s.dc
 def power(M):
