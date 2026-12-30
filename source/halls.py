@@ -8,13 +8,14 @@ HOLD = dict(hx=46., y0=266., y1=360., z0=4., z1=20., well=-4., wx0=4., wx1=40.5,
 ENGINE = dict(x0=6., x1=78., y0=-425., y1=-388., z0=-28., z1=28., way_x=17., cross_y=-390.5, axis=(36., 5.))      # engine halls: inboard and outboard wall, aft and forward wall, floor, ceiling, x of the door from the reactor hall, y of the passage between the two halls, x and z of the thruster's axis
 VEH = dict(x0=7., x1=70., y0=176., y1=262., z0=-24., z1=-8., way_y=201.4, cross=(226., 238.), cross_h=8., lift=(16., 30., 268., 278.), gate_y=265.6, gate_h=7., top=4.)      # vehicle hold: inboard and outboard wall, aft and forward wall, floor, ceiling, y of the way in from the lift lobby on deck 29, y and height of the road between the halves; freight lift: x0, x1, y0, y1 of the shaft, y and height of its lower gate, upper floor
 FAB = dict(hx=47., y0=154., y1=191., z0=4., z1=24., pit=0., px0=4., px1=20., py=(162.5, 181.3), way_y=170., mouth=4.)      # fabrication hall: half width, aft and forward wall, floor, ceiling, floor of the two entry pits, their x and y, y and x of the ways in from the main corridor on deck 23
+HEAT = dict(x0=37., x1=83., z0=-24., z1=24., aft=(-384., -354.4), fore=(-345.6, -304.), way_y=(-369., -329.), mouth=34.)      # heat exchanger halls: inboard and outboard wall, floor, ceiling, y of the aft (cold) and forward (hot) bay either side of the pylon spar, y of their doors from the reactor gallery, x of the reactor hall's wall
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
     h('Engine hall', 6, 78, -425, -388, -28, 28, 'hall', 'The front end of one main thruster with its pumps and mounts. Reached from the reactor hall on deck 23.', True, True),
     h('Upper engine plant', -50, 50, -442, -388, 32, 52, 'plant', 'Feed pumps for the upper thruster.'),
     h('Lower engine plant', -50, 50, -442, -388, -48, -32, 'plant', 'Feed pumps for the two lower thrusters.'),
-    h('Heat exchanger hall', 37, 83, -384, -304, -24, 24, 'hall', 'Takes heat from the reactor out to the fins and pylons.', True),
+    h('Heat exchanger hall', 37, 83, -384, -304, -24, 24, 'hall', 'Takes heat from the reactor out to the fins and pylons. The spar of the aft pylon parts it into a hot and a cold bay, each reached from the reactor gallery on deck 23.', True, True),
     h('Shield tank', -60, 60, -384, -304, 36, 56, 'tank', 'Water between the reactor and the crew rooms above it.'),
     h('Coolant tank', -60, 60, -384, -304, -48, -36, 'tank', 'Reserve coolant, drained to here in an emergency.'),
     h('Propellant tank', 42, 88, -300, -212, -36, 36, 'tank', 'Main propellant.', True),

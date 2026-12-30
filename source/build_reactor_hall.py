@@ -35,8 +35,13 @@ def wallrun(o, t, n, L, m, holes=()):
             if z0 == F: col_ = b+UP*8+n*dp/2; box(col, col_, a*wd+k*dp+UP*16)
         box(sh, b+UP*2+n*1.73, a*1.0+k*.06+UP*3.2, PAINT, YEL); box(sh, b+UP*2+n*1.77, a*.24+k*.03+UP*3.0, PAINT, BLK)
         for z in (-19, -5, 17): box(sh, b+UP*(z-F)+n*(1.74 if z < -14 or z > 12 else 1.24), a*.22+k*.08+UP*5, BAY)
-wallrun((-X, YA, F), (0, 1, 0), (1, 0, 0), 80, 8); wallrun((X, YA, F), (0, 1, 0), (-1, 0, 0), 80, 8); EX = halls.ENGINE['way_x']; wallrun((-X, YA, F), (1, 0, 0), (0, 1, 0), 68, 6, [(X-EX, .96), (X+EX, .96)]); wallrun((-X, YB, F), (1, 0, 0), (0, -1, 0), 68, 6, [(X-WX, .96), (X+WX, .96)])
-for sx in (-1, 1): col.face([(sx*X, YA, F), (sx*X, YB, F), (sx*X, YB, 6), (sx*X, YA, 6)][::-sx])
+HY = halls.HEAT['way_y']; HH = [(y-YA, .96) for y in HY]; wallrun((-X, YA, F), (0, 1, 0), (1, 0, 0), 80, 8, HH); wallrun((X, YA, F), (0, 1, 0), (-1, 0, 0), 80, 8, HH); EX = halls.ENGINE['way_x']; wallrun((-X, YA, F), (1, 0, 0), (0, 1, 0), 68, 6, [(X-EX, .96), (X+EX, .96)]); wallrun((-X, YB, F), (1, 0, 0), (0, -1, 0), 68, 6, [(X-WX, .96), (X+WX, .96)])
+for sx in (-1, 1):                                                                       # side walls, with the doors to the heat exchanger halls
+    for a, b, z0, z1 in ((YA, HY[0]-.96, F, 6), (HY[0]+.96, HY[1]-.96, F, 6), (HY[1]+.96, YB, F, 6), *((y-.96, y+.96, *z) for y in HY for z in ((F, 0), (2.6, 6)))): col.face([(sx*X, a, z0), (sx*X, b, z0), (sx*X, b, z1), (sx*X, a, z1)][::-sx])
+    for y, t, c in zip(HY, ('HEAT EXCHANGERS  COLD SIDE', 'HEAT EXCHANGERS  HOT SIDE'), ((.12, .32, .50), ORANGE)):
+        quad(sh, min(sx*X, sx*(X-.12))-.02, y-.96, max(sx*X, sx*(X-.12))+.02, y+.96, G, FLOOR, STEEL); quad(col, min(sx*X, sx*(X-.2))-.05, y-.96, max(sx*X, sx*(X-.2))+.05, y+.96, G, HULL, OFF)
+        for a, b, z0, z1 in ((-1.3, -.96, 0, 2.9), (.96, 1.3, 0, 2.9), (-.96, .96, 2.6, 2.9)): box(sh, (sx*(X-.16), y+(a+b)/2, (z0+z1)/2), (.32, b-a, z1-z0), PAINT, OCH)
+        box(sh, (sx*(X-.16), y, 3.3), (.2, 4.4, .6), PAINT, c); label(sh, t, .24, (sx*(X-.27), y, 3.3), (0, -sx, 0), WHT); box(sh, (sx*(X-.3), y, 3.72), (.12, 1.4, .12), BAY)
 for a, b, z0, z1 in ((-X, -EX-.96, F, 6), (-EX+.96, EX-.96, F, 6), (EX+.96, X, F, 6), (-EX-.96, -EX+.96, F, 0), (EX-.96, EX+.96, F, 0), (-EX-.96, -EX+.96, 2.6, 6), (EX-.96, EX+.96, 2.6, 6)): col.face([(a, YA, z0), (b, YA, z0), (b, YA, z1), (a, YA, z1)][::-1])
 for a, b, z0, z1 in ((-X, -WX-.96, F, 6), (-WX+.96, WX-.96, F, 6), (WX+.96, X, F, 6), (-WX-.96, -WX+.96, F, 0), (WX-.96, WX+.96, F, 0), (-WX-.96, -WX+.96, 2.6, 6), (WX-.96, WX+.96, 2.6, 6)): col.face([(a, YB, z0), (b, YB, z0), (b, YB, z1), (a, YB, z1)])
 for sx in (-1, 1):                                                                       # the two ways in
