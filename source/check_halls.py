@@ -19,6 +19,7 @@ for i, q in enumerate(H.REFUGES):        # refuges built into the walls: 2.3 m d
     (x, y, z), (nx, ny), l_ = q['p'], q['n'], RL[q['room']]; b = (x-2.3*max(nx, 0)-l_*abs(ny), y-2.3*max(ny, 0)-l_*abs(nx), x+2.3*max(-nx, 0)+l_*abs(ny), y+2.3*max(-ny, 0)+l_*abs(nx))
     if q['wall']: V.append((f"refuge{i+1} {q['hall']}", box(*b), z, z+2.7))
 p_ = H.PLANT; [V.append((f'{n} engine plant', Polygon([(-p_['hx'], p_['y0']), (p_['hx'], p_['y0']), (p_['hx'], p_['y1']), (-p_['hx'], p_['y1'])]).difference(Polygon([(-p_['block_x'], p_['y0']), (p_['block_x'], p_['y0']), (p_['block_x'], p_['block_y']), (-p_['block_x'], p_['block_y'])])), *p_[k])) for n, k in (('upper', 'up'), ('lower', 'low'))]
+s_ = H.SPINE; [V.append((f"spine cargo bays {'SP'[k < 0]}", Polygon([(k*s_['x0'], s_['y0']), (k*s_['x1'], s_['y0']), (k*s_['x1'], s_['y1']), (k*s_['x0'], s_['y1'])]), s_['z0'], s_['z1'])) for k in (1, -1)]
 w_ = H.TANK; [V.append((f"water tank {'SP'[k < 0]}", Polygon([(k*w_['x0'], w_['y0'])]+[(k*x, y) for y, x in w_['outer']]+[(k*w_['x0'], w_['y1'])]), w_['z0'], w_['z1'])) for k in (1, -1)]
 b_ = H.SENSOR; add('sensor bay', b_['xi'][0], b_['xo'][0], b_['y0'], b_['y1'], b_['z0'], b_['z1'][0], True)
 bad = []

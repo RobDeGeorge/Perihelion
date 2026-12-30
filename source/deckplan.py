@@ -190,7 +190,7 @@ def finish(outdir, plan=()):
         f.write('id,type,area,deck,floor_y,side,width_m,depth_m,windows,status\n')
         for r in sorted(out, key=lambda r: (r['deck'], r['id'])): f.write(f"{r['id']},{r['type']},{r['area']},{r['deck']},{r['floor_y']},{r['side']},{r['width']},{r['depth']},{len(r['windows'])},{r['status']}\n")
     if plan:
-        json.dump([dict(section=d['section'], floor=d['floor'], paths=d['paths'], doors=d['doors'], skips=d['skips'], **({'shafts': [[[round(v, 3) for v in q] for q in g.exterior.coords[:-1]] for g in d['shafts']]} if 'shafts' in d else {})) for d in plan], open(f'{outdir}/layout.json', 'w'))
+        json.dump([dict(section=d['section'], floor=d['floor'], paths=d['paths'], doors=d['doors'], skips=d['skips'], **({'windows': d['windows']} if 'windows' in d else {}), **({'shafts': [[[round(v, 3) for v in q] for q in g.exterior.coords[:-1]] for g in d['shafts']]} if 'shafts' in d else {})) for d in plan], open(f'{outdir}/layout.json', 'w'))
         import corridors; probs = corridors.check(plan, ROOMS); print('PLAN corridors', round(sum((V(b)-V(a)).length for d in plan for p, w, c in d['paths'] for a, b in zip(p, p[1:]+(p[:1] if c else [])))), 'm, doors', sum(len(d['doors']) for d in plan), 'problems', len(probs)); [print('PLAN  ', q) for q in probs]
     from collections import Counter
     print('PLAN rooms', len(ROOMS), 'windows', sum(len(r['wins']) for r in ROOMS), 'types', len({r['type'] for r in ROOMS}), 'overlaps', len(bad), bad[:8]); print('PLAN by area', dict(Counter(r['area'] for r in ROOMS))); print('PLAN by type', dict(Counter(r['type'] for r in ROOMS).most_common()))

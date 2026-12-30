@@ -46,7 +46,7 @@ def wall_run(s, c, poly, z, doors, skips, stripe):
                         g = lambda u, f: (lambda q: q+(TWO(N_*.848, 0)*1.+V((0, 0, -.53)))*.012)(pt(u, .30*f, 1.92+.48*f)); s.face([g(u0+.3, .3), g(u1-.3, .3), g(u1-.3, .7), g(u0+.3, .7)][::-1], BAY)
                     if k: rib(s, pt, u0)
                 q = [pt(a, .06, 0), pt(b, .06, 0), pt(b, .06, 2.7), pt(a, .06, 2.7)]; c.face(q[::-1])
-            for u, q in here: doorway(s, c, A+t*u, t, N_, z, q)
+            for u, q in here: (pane if q['kind'] == 'window' else doorway)(s, c, A+t*u, t, N_, z, q)
 def rib(s, pt, u, w=.11, e=.07):
     f = [(d+e*(1 if zz < 1.92 or d >= .3 else .9), zz) for d, zz in PROFILE]
     for (d0, z0), (d1, z1), (b0, _), (b1, _) in zip(f, f[1:], PROFILE, PROFILE[1:]):
@@ -54,6 +54,14 @@ def rib(s, pt, u, w=.11, e=.07):
         s.face([pt(u-w, b0, z0), pt(u-w, d0, z0), pt(u-w, d1, z1), pt(u-w, b1, z1)][::-1], HULL, GUN); s.face([pt(u+w, d0, z0), pt(u+w, b0, z0), pt(u+w, b1, z1), pt(u+w, d1, z1)][::-1], HULL, GUN)
 
 OPEN = {r['id'] for r in PLAN['rooms'] if r['status'] in ('modelled', 'shell')}    # rooms you can walk into
+def pane(s, c, p, t, n, z, q):
+    """window through the corridor wall into a hall"""
+    w, dep, (a, b) = q['w'], q['depth'], q['z']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); mid, half = (.34-dep)/2, (.34+dep)/2
+    for k in (-1, 1): obox(s, o+T*k*(w/2+.08)+N_*mid, T, N_, up, .08, half, H, PAINT, OCH)
+    for z0, z1 in ((0, a), (b, H)): obox(s, o+N_*mid+up*z0, T, N_, up, w/2, half, z1-z0, PAINT, shade(WARM, .8), 0, bool(z0))
+    for d, e in ((.02, 1), (-.02, -1)): f = [o+T*x+N_*d+up*y for x, y in ((-w/2, a), (w/2, a), (w/2, b), (-w/2, b))]; s.face(f if (f[1]-f[0]).cross(f[2]-f[0]).dot(N_)*e > 0 else f[::-1], GLASS, OFF)
+    obox(s, o+up*a, T, N_, up, .05, .05, b-a, PAINT, OCH)
+    g = [o-T*(w/2+.16)+N_*.34, o+T*(w/2+.16)+N_*.34, o+T*(w/2+.16)+N_*.34+up*2.7, o-T*(w/2+.16)+N_*.34+up*2.7]; c.face(g if (g[1]-g[0]).cross(g[2]-g[0]).dot(N_) > 0 else g[::-1])
 def doorway(s, c, p, t, n, z, q):
     """hatch frame that runs from the corridor face through the wall behind it"""
     w, dep, kind = q['w'], q.get('depth', .3), q['kind']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); shut = kind in ('room', 'sealed') and q.get('room') not in OPEN; col_ = YEL if kind in ('stair', 'lift') else OCH if kind == 'open' else GUN
@@ -88,7 +96,7 @@ def flat(s, poly, z, up, mat, c):
 
 for d in DECKS:
     cur = SECT[d['section']]; z = d['floor']; poly = K.shape(d); k = f"{K.math.floor((92-z)/4):02d}{len(cur.vis)}"; s = proto(f'Deck{k}'); c = proto(f'DeckCollision{k}'); stripe = STRIPE[d['section']]
-    flat(s, poly, z, True, FLOOR, WARM); flat(c, poly, z, True, HULL, OFF); flat(s, poly, z+H, False, HULL, shade(STEEL, .55)); wall_run(s, c, poly, z, d['doors'], d['skips'], stripe)
+    flat(s, poly, z, True, FLOOR, WARM); flat(c, poly, z, True, HULL, OFF); flat(s, poly, z+H, False, HULL, shade(STEEL, .55)); wall_run(s, c, poly, z, d['doors']+[dict(q, kind='window') for q in d.get('windows', [])], d['skips'], stripe)
     cur.pts += [TWO(q, z+h) for q in poly.exterior.coords for h in (0, H)]
     for p, w, loop in d['paths']:
         p = [V(q) for q in (p+p[:1] if loop else p)]
@@ -99,7 +107,7 @@ for d in DECKS:
             for off, r, cc in ((.36, .055, RUST), (.49, .04, OCH), (-.36, .055, STEEL)): cyl(s, TWO(a+n*off, z+H-r-.02), TWO(b+n*off, z+H-r-.02), r, None, 6, PAINT, cc, False)
             u = 11.                                # pressure frames every 22 m
             while u < L-4:
-                q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']]+[(x-q).length for x in p]+[9.])
+                q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']+d.get('windows', [])]+[(x-q).length for x in p]+[9.])
                 if near > w/2+1.2 and not junction(q, n, w, poly):
                     o = TWO(q, z)
                     for k_ in (-1, 1): obox(s, o+N_*k_*(w/2-.17), T, N_, up, .16, .19, H, HULL, OCH, .0); obox(s, o+N_*k_*(w/2-.385), T, N_, up, .10, .03, H, PAINT, BLK)

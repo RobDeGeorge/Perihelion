@@ -135,7 +135,10 @@ loft(sp, [(132, oct8(27)), (152, oct8(40, .5))], 'PPPPP', OFF, 9, None, (MECH, M
 loft(sp, [(-196, oct8(46, .5)), (-174, oct8(28))], 'PPPPP', OFF, 9, None, (MECH, MECH))
 SLOTS = [-148, -98, -48, 2, 52, 102]
 for i, y in enumerate([-173, -123, -73, -23, 27, 77, 127]):   # ring frames
-    loft(sp, [(y-3, oct8(33, .5)), (y+3, oct8(33, .5))], 'PPPPP', OFF, 12, None, (HULL, HULL))
+    loft(sp, [(y-3, oct8(33, .5)), (y+3, oct8(33, .5))], 'PPPPP', OFF, 12, None, (None, None))
+    for e in (-1, 1):                                    # the frame is a ring: the cargo bays run through it
+        for sx in (1, -1):
+            for (a, b), (c, d) in zip(zip(oct8(33, .5), oct8(24.8)), zip(oct8(33, .5)[1:], oct8(24.8)[1:])): q = [(sx*x_, y+e*3, z_) for x_, z_ in (a, c, d, b)]; n_ = (V(q[1])-V(q[0])).cross(V(q[2])-V(q[0])); n_ = n_ if n_.length > 1e-6 else (V(q[2])-V(q[0])).cross(V(q[3])-V(q[0])); sp.face(q if n_.y*e > 0 else q[::-1], HULL, GREY)
     for sx in (1, -1):
         box(sp, (sx*57, y, 0), (52, 4.4, 5), HULL, GREY, .8); box(sp, (sx*83, y, 0), (4.5, 6, 74), HULL, GREY, .9)
         for sz in (1, -1): cyl(sp, (sx*30, y, sz*12), (sx*82, y, sz*33), 1.3, None, 8, HULL, GREY); box(sp, (sx*85.6, y, sz*30), (1, 1.6, 1.6), RED if sx < 0 else GREEN)
