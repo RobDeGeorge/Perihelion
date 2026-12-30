@@ -133,7 +133,7 @@ def layout(rooms, trench=None, env=None, windows=None):
     m = halls.VEH['x0']-.3          # lift lobby between the two halves of the vehicle hold
     deck('core_fore', -24, [([(-m, LOBBY), (m, LOBBY)], W, False), ([(5.4, LOBBY), (5.4, halls.FORE['y1']+.3)], W, False), ([(-HW, 183.8), (5.4, 183.8)], W, False)], core('Fore', -24)+core('Hangar', -24)+[dict(p=(sx*m, LOBBY), kind='open', w=1.6, label='FIGHTER SPARES' if sx < 0 else 'GROUND VEHICLES') for sx in (1, -1)]+[dict(p=(5.4, halls.FORE['y1']+.3), kind='open', w=1.6, label='FORE STORES')])
     # escape routes of the big halls. Their doors in the hall walls are in halls.WAYS
-    yf = halls.FAB['y1']+.3; deck('core_fore', 4, [([(-10.2, LOBBY), (10.5, LOBBY)], W, False)]+[([(x, LOBBY), (x, yf)], W, False) for x in (9.2, -8.9)], core('Fore', 4)+[dict(p=(x, yf), kind='open', w=1.6, label='FABRICATION') for x in (9.2, -8.9)])
+    yf = halls.FAB['y1']+.3; xt = halls.TANK['x0']-.3; deck('core_fore', 4, [([(-xt, LOBBY), (xt, LOBBY)], W, False)]+[([(x, LOBBY), (x, yf)], W, False) for x in (9.2, -8.9)], core('Fore', 4)+[dict(p=(x, yf), kind='open', w=1.6, label='FABRICATION') for x in (9.2, -8.9)]+[dict(p=(sx*xt, LOBBY), kind='open', w=1.6, label='WATER TANK') for sx in (1, -1)])
     for n, sx in (('S', 1), ('P', -1)):
         x0, y0, yk, yh = halls.VEH['x1']+.3, halls.COLD['y1']+.3, CORES['Store_S']['y']+HW, CORES['Prow_S']['y']+HW
         deck('equator', -24, [([(sx*x0, 221.2), (sx*72.4, 221.2)], W, False)], core('Side_'+n, -24)+[dict(p=(sx*x0, 221.2), kind='open', w=1.6, label='VEHICLE HOLD')])
