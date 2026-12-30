@@ -48,8 +48,8 @@ class Sheet:
         r(12, 12, 817, 570, .7); r(689, 12, 140, 570, .5); r(689, 12, 140, 92, .5); [s.p.plot([689, 829], [y, y], c=INK, lw=.7) for y in (30, 48, 76)]; [s.p.plot([x, x], [12, 48], c=INK, lw=.7) for x in (736, 782)]
         s.t(695, 96, 'ISV PERIHELION', 15, w='bold', va='center'); s.t(695, 84, DISC.get(no[0], ''), 8, va='center'); s.t(824, 84, 'Length 1000 m', 8, va='center', ha='right'); s.t(695, 67, title, min(12, 12*46/max(46, len(title))), w='bold', va='center'); s.t(695, 55, sub, min(8, 8*70/max(70, len(sub))), va='center')
         for x, y, a, b in ((689, 30, 'DRAWING', no), (736, 30, 'SCALE AT A1', scale if isinstance(scale, str) else f'1:{scale}'), (782, 30, 'ISSUE', ISSUE), (689, 12, 'UNITS', 'metres'), (736, 12, 'BASED ON', 'game model'), (782, 12, 'STATUS', status)): s.t(x+3, y+13.5, a, 5, c='#6b7580'); s.t(x+3, y+4.5, b, 11 if y == 30 else 8, w='bold' if y == 30 else 'normal')
-        for i in range(8): s.t(12+(i+.5)*84.6, 584, str(i+1), 6, ha='center', c=SOFT); s.t(12+(i+.5)*84.6, 9, str(i+1), 6, ha='center', va='center', c=SOFT)      # sheet zones, so a comment can say "C4"
-        for i, q in enumerate('FEDCBA'): s.t(8, 12+(i+.5)*95, q, 6, ha='center', va='center', c=SOFT); s.t(833, 12+(i+.5)*95, q, 6, ha='center', va='center', c=SOFT)
+        for i in range(8): s.t(12+(i+.5)*84.6, 584, str(i+1), 7, ha='center', c=SOFT); s.t(12+(i+.5)*84.6, 9, str(i+1), 7, ha='center', va='center', c=SOFT)      # sheet zones, so a comment can say "C4"
+        for i, q in enumerate('FEDCBA'): s.t(8, 12+(i+.5)*95, q, 7, ha='center', va='center', c=SOFT); s.t(833, 12+(i+.5)*95, q, 7, ha='center', va='center', c=SOFT)
         s.keyplan(); SHEETS.append(s)
     def keyplan(s):
         """small side view and top view of the ship with this sheet's place marked in red"""
@@ -67,8 +67,8 @@ class Sheet:
         return a
     def bar(s, x, y, scale):
         u = next(q for q in (.1, .2, .5, 1, 2, 5, 10, 20, 50, 100) if q*1000/scale >= 14); w = u*1000/scale
-        for i in range(5): s.p.add_patch(plt.Rectangle((x+i*w, y), w, 1.8, fc=INK if i % 2 == 0 else 'w', ec=INK, lw=.6)); s.t(x+i*w, y+2.6, f'{i*u:g}', 6, ha='center')
-        s.t(x+5*w, y+2.6, f'{5*u:g} m', 6, ha='center'); s.bar_ = (x+5*w, y)
+        for i in range(5): s.p.add_patch(plt.Rectangle((x+i*w, y), w, 1.8, fc=INK if i % 2 == 0 else 'w', ec=INK, lw=.6)); s.t(x+i*w, y+2.6, f'{i*u:g}', 7, ha='center')
+        s.t(x+5*w, y+2.6, f'{5*u:g} m', 7, ha='center'); s.bar_ = (x+5*w, y)
     def bow(s, x, y):
         e, h = getattr(s, 'bar_', (0, -99)); x = e+14 if abs(h-y) < 6 and x-14 < e < x+45 else x          # keeps clear of the end of the scale bar
         s.p.annotate('', (x+20, y), (x, y), arrowprops=dict(arrowstyle='-|>', lw=1.4, color=INK)); s.t(x+22, y, 'BOW', 9, w='bold', va='center')
@@ -111,7 +111,7 @@ class Sheet:
         if y < 14: print('TABLE OFF THE SHEET', s.no, round(y))
         return y
     def save(s, pdf): pdf.savefig(s.f); plt.close(s.f); s.f = s.p = s.r = None
-def dim(ax, a, b, off, size=6, txt=None):
+def dim(ax, a, b, off, size=7, txt=None):
     """dimension line from a to b in view metres, off mm to the left of the direction a to b"""
     a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b-a); d = (b-a)/L; n = np.array((-d[1], d[0])); m = ax.mm; p, q = a+n*off*m, b+n*off*m; ln = lambda u, v, w=.35: ax.plot([u[0], v[0]], [u[1], v[1]], c=INK, lw=w/.3528*.5, zorder=8, clip_on=False)
     ln(p, q); sg = np.sign(off); [ln(e+n*sg*1.2*m, f+n*sg*1.4*m, .2) for e, f in ((a, p), (b, q))]; k = (d+n)*1.1*m; [ln(e-k, e+k, .7) for e in (p, q)]; an = math.degrees(math.atan2(d[1], d[0])); an = an-180 if an > 90.1 else an+180 if an <= -89.9 else an
@@ -122,8 +122,8 @@ def leader(ax, tip, at, m, mm=2.0, c=INK, ha=None):
 def grid(ax, s, x, y, w, h, ox, oy, scale):
     """10 m or 20 m setting-out grid, numbered from the middle of the ship"""
     st = 10 if scale <= 250 else 20 if scale <= 500 else 50
-    for u in range(math.ceil(ox/st)*st, int(math.floor(ox+w*scale/1000))+1, st): ax.plot([u, u], [oy, oy+h*scale/1000], c='#b8c2ca', lw=.35, ls=(0, (12, 4, 2, 4)), zorder=.5); s.t(x+(u-ox)*1000/scale, y+h+1, f'{u:+d}', 6, ha='center', c=SOFT)
-    for u in range(math.ceil(oy/st)*st, int(math.floor(oy+h*scale/1000))+1, st): ax.plot([ox, ox+w*scale/1000], [u, u], c='#b8c2ca', lw=.35, ls=(0, (12, 4, 2, 4)), zorder=.5); s.t(x-1, y+(u-oy)*1000/scale, f'{abs(u)}{"S" if u < 0 else "P" if u > 0 else ""}', 6, ha='right', va='center', c=SOFT)
+    for u in range(math.ceil(ox/st)*st, int(math.floor(ox+w*scale/1000))+1, st): ax.plot([u, u], [oy, oy+h*scale/1000], c='#b8c2ca', lw=.35, ls=(0, (12, 4, 2, 4)), zorder=.5); s.t(x+(u-ox)*1000/scale, y+h+1, f'{u:+d}', 7, ha='center', c=SOFT)
+    for u in range(math.ceil(oy/st)*st, int(math.floor(oy+h*scale/1000))+1, st): ax.plot([ox, ox+w*scale/1000], [u, u], c='#b8c2ca', lw=.35, ls=(0, (12, 4, 2, 4)), zorder=.5); s.t(x-1, y+(u-oy)*1000/scale, f'{abs(u)}{"S" if u < 0 else "P" if u > 0 else ""}', 7, ha='right', va='center', c=SOFT)
 VX, VY, VW, VH = 30, 46, 645, 520                             # the drawing area of a plan sheet, mm
 SCALES = (20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1250, 1500, 2000)
 def pick(w, h, lo=50): return next(k for k in SCALES if k >= lo and w*1000/k <= VW-26 and h*1000/k <= VH-26)

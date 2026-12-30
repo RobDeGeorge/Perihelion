@@ -65,7 +65,7 @@ SPARE = .25               # spare capacity in every panel, tray and riser
 SOCKET_VA = 180
 # ---- telecom (TIA-568/569) and controls
 CABLE_MAX = 90.           # m of horizontal copper, outlet to telecom room
-CAT, FIBRE = 'Category 6A', 'OS2 single mode, 48 strands per riser and side'
+CAT, FIBRE = 'Category 6A', 'OS2 single mode, 48 strands per riser and side, 96 in the tower'
 BAS = 'BACnet/SC on the ship network, BACnet MS/TP to unit controllers'
 # ---- fire (NFPA 13, 72, 101 as the pattern)
 FIRE_WALL = dict(corridor=1., riser=2., stair=2., plant=1., electrical=2., deck=2.)   # hours
