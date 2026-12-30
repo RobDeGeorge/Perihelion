@@ -207,6 +207,7 @@ for y in (-430, -350, -275):                                        # structural
     t = 0 if y < -330 else (y+330)/80; w, tt, bb = 101-9*t, 65-7.5*t, 59-6.5*t; loft(en, [(y-4, eng(w, tt, bb, 3)), (y+4, eng(w, tt, bb, 3))], 'PPPPPPPPP', GREY, 14, None, (HULL, HULL))
 oct9 = [(0, 43), (38.7, 43), (43, 38.7), (43, -38.7), (38.7, -43), (0, -43)]        # thrust collar: takes the push of the engines into the spine, and closes the hull over the front corners of the jump drive hall (x 38, z -36 to 40), which is wider than the hull here
 loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL))
+VX, VY = halls.JUMP['vent']; cyl(en, (VX, VY, 57.9), (VX, VY, 60.2), .2, None, 12, HULL, (.80, .50, .05)); cyl(en, (VX, VY, 58.4), (VX, VY, 58.9), .5, None, 12, HULL, GREY); cyl(en, (VX-1.1, VY, 60.1), (VX+1.1, VY, 60.1), .2, None, 12, HULL, (.80, .50, .05))      # helium vent of the jump ring: blows both ways at once, so it does not push the ship
 # dorsal reactor housing + radiators
 B = [(-34, -440), (34, -440), (26, -232), (-26, -232)]
 lo = [(x, y, 58 if y < -300 else 52) for x, y in B]; hi = [(x*.72, y+(8 if y < -300 else -26), 84) for x, y in B]

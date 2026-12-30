@@ -128,20 +128,20 @@ else:
         pipe(tk, [(x+2.2, Y1B-.5, z-3.4), (x+2.2, Y1B+.7, z-3.4), (x+2.2, Y1B+.7, C-1.8), ], .28, ICE)
         cyl(col, (x, Y0B, z), (x, Y1B, z), RB, None, 12)
         if low:                                                                            # cradles on the floor
-            for y in (Y0B+2.5, YC, Y1B-2.5):
+            for y in (Y0B+3.5, YC, Y1B-3.5):                                               # under the round part: the heads are dished
                 for k in (-1, 1): obox(wk, V((x+k*4.4, y, F)), XV, YV, UP, 1.7, .4, 3.4, HULL, shade(OAK, 1.2)); box(col, (x+k*4.4, y, F+1.7), (3.4, .8, 3.4))
                 box(wk, (x, y, F+.3), (9, .7, .6), HULL, shade(OAK, 1.1))
         else:                                                                              # each upper barrel on two steel posts in the gaps of the lower row, sheet S-133
             k_ = shade(TEAL, 1.3)
-            for y in (Y0B+2.5, Y1B-2.5):
+            for y in (Y0B+3.5, Y1B-3.5):
                 r = 6.4*(1-.10*(2*(y-Y0B)/LB-1)**2)+.09; zb = z-r-.30; solid(wk, (x-.4, y-.4, F), (x+.4, y+.4, zb), HULL, k_, .03); solid(wk, (x-.62, y-.85, F), (x+.62, y+.85, F+.1), MECH, GUN); [box(wk, (x, y, q), (.84, .84, .08), HULL, shade(k_, .8)) for q in (F+3.6, F+7.6)]
                 for s_ in range(-4, 4):                                                    # the saddle follows the barrel
                     q = [(x+rr*math.sin(g), z-rr*math.cos(g)) for g, rr in ((s_*.07, r), (s_*.07+.07, r), (s_*.07+.07, r+.4), (s_*.07, r+.4))]
                     for e in (-1, 1): fc(wk, [(u, y+e*.4, w) for u, w in q], (0, e, 0), HULL, shade(OAK, 1.2))
                     fc(wk, [(q[3][0], y-.4, q[3][1]), (q[2][0], y-.4, q[2][1]), (q[2][0], y+.4, q[2][1]), (q[3][0], y+.4, q[3][1])], (0, 0, -1), HULL, shade(OAK, 1.2))
                     if s_ in (-4, 3): a, b, g = (q[0], q[3], -1) if s_ < 0 else (q[1], q[2], 1); fc(wk, [(a[0], y-.4, a[1]), (b[0], y-.4, b[1]), (b[0], y+.4, b[1]), (a[0], y+.4, a[1])], (g, 0, 0), HULL, shade(OAK, 1.2))
-            for a, b in (((Y0B+2.9, F+.4), (Y1B-2.9, F+10.6)), ((Y1B-2.9, F+.4), (Y0B+2.9, F+10.6))): cyl(wk, (x+(.12 if a[0] < YC else -.12), a[0], a[1]), (x+(.12 if a[0] < YC else -.12), b[0], b[1]), .10, None, 8, HULL, k_)
-            y = Y0B+2.09; box(wk, (x, y, F+2.), (.66, .02, 1.1), PAINT, YEL); q = int(round((x+21.75)/14.5)); text(wk, str(q+1), .5, (x, y-.013, F+2.15), (1, 0, 0), UP, PAINT, BLK, 1); text(wk, ('CORK', 'SCREW', 'WINE', 'RACK')[q], .12, (x, y-.013, F+1.65), (1, 0, 0), UP, PAINT, BLK, 1)
+            for a, b in (((Y0B+3.9, F+.4), (Y1B-3.9, F+10.6)), ((Y1B-3.9, F+.4), (Y0B+3.9, F+10.6))): cyl(wk, (x+(.12 if a[0] < YC else -.12), a[0], a[1]), (x+(.12 if a[0] < YC else -.12), b[0], b[1]), .10, None, 8, HULL, k_)
+            y = Y0B+3.09; box(wk, (x, y, F+2.), (.66, .02, 1.1), PAINT, YEL); q = int(round((x+21.75)/14.5)); text(wk, str(q+1), .5, (x, y-.013, F+2.15), (1, 0, 0), UP, PAINT, BLK, 1); text(wk, ('CORK', 'SCREW', 'WINE', 'RACK')[q], .12, (x, y-.013, F+1.65), (1, 0, 0), UP, PAINT, BLK, 1)
     pipe(wk, [(-HX, Y1B+.7, C-1.8), (HX, Y1B+.7, C-1.8)], .4, ICE)
     for i in range(9):                                                                     # lanterns along the aisle
         x = -32+8*i; cyl(wk, (x, YA+2.3, C-1.), (x, YA+2.3, F+6.2), .02, None, 5, MECH, GUN); cyl(wk, (x, YA+2.3, F+5.5), (x, YA+2.3, F+6.1), .2, .16, 10, BAY, OFF); cyl(wk, (x, YA+2.3, F+6.1), (x, YA+2.3, F+6.3), .32, .05, 12, MECH, BRASS); cyl(wk, (x, YA+2.3, F+5.42), (x, YA+2.3, F+5.5), .24, None, 12, MECH, BRASS)
