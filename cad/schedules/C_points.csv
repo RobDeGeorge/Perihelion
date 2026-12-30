@@ -27139,7 +27139,6 @@ TRA-TNK-S,CP-23-6,23EN106,XY-1,"Openings TRA, in and out, hold open",DO,24 V rel
 TRA-TNK-S,CP-23-6,23EN106,ZS-1,"Openings TRA, both shut",DI,end switches in series,closed = shut,P1 not shut 8 s after the order,change,
 TRA-TNK-P,CP-23-6,23EN106,XY-1,"Openings TRA, in and out, hold open",DO,24 V relay,on = open,,change,in series with the relays of the fire alarm panel and of the pressure controller; shuts without power
 TRA-TNK-P,CP-23-6,23EN106,ZS-1,"Openings TRA, both shut",DI,end switches in series,closed = shut,P1 not shut 8 s after the order,change,
-HXU-17-S,CP-06-4,06RC07,AT-1,Hydrogen in the air that enters the unit,AI,"4-20 mA, Ex ia IIC",0-4 %,P1 over 0.4 %,1 s,"3 inputs; copies from GA-06-1, which has the sensors"
 HXU-17-S,CP-06-4,06RC07,AT-2,Hydrogen behind the catalyst,AI,"4-20 mA, Ex ia IIC",0-4 %,"P2 over 0.1 %, 5 min",1 min,catalyst poisoned or wet
 HXU-17-S,CP-06-4,06RC07,TT-1,Air before the catalyst,AI,Pt1000,0-200 degC,,1 min,
 HXU-17-S,CP-06-4,06RC07,TT-2,Air behind the catalyst,AI,Pt1000,0-300 degC,"P2 over 60, P1 over 120",1 s,1 % of hydrogen warms it by 98 K
@@ -27159,7 +27158,6 @@ HXU-17-S,CP-06-4,06RC07,ZD-2,"Valve in the pipe to the heat exchanger hall, open
 HXU-17-S,CP-06-4,06RC07,ZS-2,Valve in the pipe to the heat exchanger hall is shut,DI,"end switch, Ex ia",closed = shut,P1 not shut 15 s after 0.1 %,change,
 HXU-17-S,CP-06-4,06RC07,LSH-1,Water under the coil,DI,"float switch, Ex ia",open = wet,P3,change,
 HXU-17-S,CP-06-4,06RC07,NW-1,"Three drives: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
-HXU-17-P,CP-06-4,06RC07,AT-1,Hydrogen in the air that enters the unit,AI,"4-20 mA, Ex ia IIC",0-4 %,P1 over 0.4 %,1 s,"3 inputs; copies from GA-06-1, which has the sensors"
 HXU-17-P,CP-06-4,06RC07,AT-2,Hydrogen behind the catalyst,AI,"4-20 mA, Ex ia IIC",0-4 %,"P2 over 0.1 %, 5 min",1 min,catalyst poisoned or wet
 HXU-17-P,CP-06-4,06RC07,TT-1,Air before the catalyst,AI,Pt1000,0-200 degC,,1 min,
 HXU-17-P,CP-06-4,06RC07,TT-2,Air behind the catalyst,AI,Pt1000,0-300 degC,"P2 over 60, P1 over 120",1 s,1 % of hydrogen warms it by 98 K
@@ -27179,7 +27177,6 @@ HXU-17-P,CP-06-4,06RC07,ZD-2,"Valve in the pipe to the heat exchanger hall, open
 HXU-17-P,CP-06-4,06RC07,ZS-2,Valve in the pipe to the heat exchanger hall is shut,DI,"end switch, Ex ia",closed = shut,P1 not shut 15 s after 0.1 %,change,
 HXU-17-P,CP-06-4,06RC07,LSH-1,Water under the coil,DI,"float switch, Ex ia",open = wet,P3,change,
 HXU-17-P,CP-06-4,06RC07,NW-1,"Three drives: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
-OXU-21,CP-06-4,06RC07,AT-1,Oxygen in the exhaust,AI,"4-20 mA, zirconia",0-30 %,P1 over 23.5 or under 19.5 %,1 s,"3 inputs; copies from GA-06-2, which has the sensors"
 OXU-21,CP-06-4,06RC07,AT-2,Oxygen in the pipe to deck 23,AI,"4-20 mA, zirconia",0-30 %,P2 over 23.0 %,1 min,over 23.0 %: exchange valves shut
 OXU-21,CP-06-4,06RC07,TT-1,Supply air,AI,Pt1000,0-50 degC,,15 min,
 OXU-21,CP-06-4,06RC07,TT-2,"Room temperature, 2 levels",AI,Pt1000,-50-50 degC,"P2 under 12, 1 h; P1 under 0",1 min,2 inputs; a fast fall is cold gas
@@ -27196,7 +27193,6 @@ OXU-21,CP-06-4,06RC07,ZS-1,Valve to or from deck 23 is shut,DI,end switch,closed
 OXU-21,CP-06-4,06RC07,NW-1,"Three drives: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
 OXU-21,CP-06-4,06RC07,TV-1,"Cooling valve, PICV",AO,0-10 V,0-100 %,,15 min,shuts without power
 OXU-21,CP-06-4,06RC07,LSH-1,Water under the coil,DI,float switch,open = wet,P3,change,
-OXL-32,CP-06-4,06RC07,AT-1,Oxygen in the exhaust,AI,"4-20 mA, zirconia",0-30 %,P1 over 23.5 or under 19.5 %,1 s,"3 inputs; copies from GA-06-2, which has the sensors"
 OXL-32,CP-06-4,06RC07,AT-2,Oxygen in the pipe to deck 23,AI,"4-20 mA, zirconia",0-30 %,P2 over 23.0 %,1 min,over 23.0 %: exchange valves shut
 OXL-32,CP-06-4,06RC07,TT-1,Supply air,AI,Pt1000,0-50 degC,,15 min,
 OXL-32,CP-06-4,06RC07,TT-2,"Room temperature, 2 levels",AI,Pt1000,-50-50 degC,"P2 under 12, 1 h; P1 under 0",1 min,2 inputs; a fast fall is cold gas

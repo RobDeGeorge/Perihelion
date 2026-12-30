@@ -131,7 +131,7 @@ def open_list(D):
       (f'Heat exchanger halls: {hk["HEH"].units} units and 2 smoke fans in each; fore stores: {hk["FST"].units} units and 2 smoke fans', f'An allowance: {hk["HEH"].heat:.0f} kW of warm pipes and vessels per hall and {hk["FST"].heat:.0f} kW in the fore stores are assumed', 'Owner: reactor and stores'),
       (f'Second way out for the aft heat: {D.fin.kw:,.0f} kW in the cold bay of each heat exchanger hall', f'The fin loop of the reactor must take it at 35 degC or less. Its temperature and spare capacity are not known, and no pipe route {D.fin.sc[0]} from deck 6 to deck 23 is drawn. The nacelle chillers use the same pipes all the time, {2*D.nac.cw:.0f} L/s, and the helium machines another {sum(m.cw for m in N_.M):.0f} L/s', 'Reactor, architecture'),
       (f'Cooling water of the fabrication hall: {MP.FAB_A:,.0f} kW at 41/51 degC', 'Taken from the list of the plumbing sheets and added to the forward radiators. The machines are assumed', 'Owner: list of machines'),
-      ('Air of a hangar bay: tanks and pumps', f'{D.bay.tank:,.0f} m3 at 3 MPa and {D.bay.W_kw:,.0f} kW of pumps for {D.bay.t:.0f} minutes have no room', 'Architecture, electrical'),
+      ('Air of a hangar bay: tanks and pumps', f'{D.bay.tank:,.0f} m3 at 3 MPa and {D.bay.W_kw:,.0f} kW of pumps for {D.bay.t/60:.1f} hours have no room', 'Architecture, electrical'),
       ('Cabin leakage of 0.01 % a day', 'Assumed. It sets the nitrogen store', 'Structure: pressure decay test'),
       (f'Six air changes for smoke are reached on {sum(r[3] >= 6 for r in SH.smoke_rows(D))} of {len(SH.smoke_rows(D))} zones only', 'The return and exhaust fans together take less in the other zones. M-707 gives what is reached and what would be needed for each', 'Fire'),
       ('Outside of the ship: radiators on the spine', f'Panels {D.plant["fwd"].bank_w:.0f} m wide on the top and underside cover the inner edges of the cargo blocks, {SH.BANK_GAP} m clear of them. They need brackets, a clear view of space, and cargo cranes that can work beside them', 'Structure, cargo'),
@@ -182,7 +182,7 @@ def check_sheet(no, pdf):
 def fill(D):
     """bay cycle and plants of all rooms, needed by lists and checks"""
     if not hasattr(D, 'bay'):
-        V = next(r.vol for r in D.rooms.values() if r.type == 'Hangar bay A'); p0, p1, S, n = B.P_IN, 5., 6., 4; t = V/(S*n)*math.log(p0/p1); st = p0*V*math.log(3000/p0)/3600; D.bay = MM.N(V=V, S=S, n=n, t=t/60, res=V*MM.RHO*p1/p0, m=V*MM.RHO, tank=V*p0/3000, W=st/.5, W_kw=st/.5/(t/3600), p1=p1)
+        D.bay = DG.bay_cycle(D)
     for x in D.h2: XT.place(D, x)
     for u in D.units: u.room in D.byid and PL.equip_places(D, u.room)
     print('air unit rooms packed', flush=True)

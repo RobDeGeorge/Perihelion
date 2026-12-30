@@ -18,7 +18,7 @@ Local air cleaners in 46 workshops and plants of decks 23 and 24,They clean 70 %
 Heat exchanger halls: 4 units and 2 smoke fans in each; fore stores: 2 units and 2 smoke fans,An allowance: 150 kW of warm pipes and vessels per hall and 15 kW in the fore stores are assumed,Owner: reactor and stores
 "Second way out for the aft heat: 2,042 kW in the cold bay of each heat exchanger hall","The fin loop of the reactor must take it at 35 degC or less. Its temperature and spare capacity are not known, and no pipe route DN250 from deck 6 to deck 23 is drawn. The nacelle chillers use the same pipes all the time, 13 L/s, and the helium machines another 50 L/s","Reactor, architecture"
 "Cooling water of the fabrication hall: 1,020 kW at 41/51 degC",Taken from the list of the plumbing sheets and added to the forward radiators. The machines are assumed,Owner: list of machines
-Air of a hangar bay: tanks and pumps,"1,266 m3 at 3 MPa and 5,476 kW of pumps for 78 minutes have no room","Architecture, electrical"
+Air of a hangar bay: tanks and pumps,"1,266 m3 at 3 MPa and 2,000 kW of pumps for 3.6 hours have no room","Architecture, electrical"
 Cabin leakage of 0.01 % a day,Assumed. It sets the nitrogen store,Structure: pressure decay test
 Six air changes for smoke are reached on 1 of 16 zones only,The return and exhaust fans together take less in the other zones. M-707 gives what is reached and what would be needed for each,Fire
 Outside of the ship: radiators on the spine,"Panels 90 m wide on the top and underside cover the inner edges of the cargo blocks, 1.5 m clear of them. They need brackets, a clear view of space, and cargo cranes that can work beside them","Structure, cargo"
