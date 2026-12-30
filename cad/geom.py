@@ -6,13 +6,19 @@ from shapely.ops import unary_union
 from shapely import affinity
 PITCH = 4.; ROOM_H = 3.4; HALL_H = 2.6; DOOR_H = 2.15; SILL, HEAD, WINW = 1.25, 2.6, .9; SLAB = .3; SKIN = .6
 LOB, AFT, HGR = 200.1, -269.3, 182.5
-CORES = {'Fore': (2.5, (-.6, -3.1), LOB, [88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4, -24, -48, -52]), 'Mid': (3.2, (), 219.9, [80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4]), 'Bow': (3.2, (), 260.2, [64, 60, 56, 52, 48, 44, 40, 0, -4]), 'Aft': (2.5, (-.6, -3.1), AFT, [80, 76, 72, 68, 0]), 'Hangar': (0., (), HGR, [-48, -52, -60])}
-CORES['Low'] = (3.2, (), 239.9, [-4, -48, -52])      # keep in step with CORES in source/corridors.py
-for _s, _k in (('S', 1), ('P', -1)):
-    for _n, _x, _y in (('Side', 71.1, 219.9), ('Well', 65.1, 304.), ('Prow', 45., 361.7), ('Stern', 71.1, 178.)): CORES[f'{_n}_{_s}'] = (_x*_k, (), _y, [0, -4])
+def _cores():
+    """CORES of source/corridors.py: every stair and lift with the floors it serves. Read as text, because that file needs the modules of the modeller"""
+    import ast, os; v = {}
+    for n in ast.parse(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source/corridors.py')).read()).body:
+        if isinstance(n, ast.Assign):
+            try: exec(compile(ast.Module([n], []), 'corridors.py', 'exec'), v)
+            except Exception: continue
+            if 'CORES' in v: return v['CORES']
+    raise SystemExit('CORES not found in source/corridors.py')
+CORES = _cores(); TURN = {n for n, c in CORES.items() if c.get('turn')}; CORES = {n: (c['stair'], c['lifts'], c['y'], c['stops']) for n, c in CORES.items()}          # TURN: its door faces aft
 def shafts():
     for n, (sx, lifts, y, st) in CORES.items():
-        y -= .3; yield n, 'stair', box(sx-1.3, y-4.55, sx+1.3, y), min(st), max(st), st
+        y -= .3; yield n, 'stair', box(sx-1.3, y+.6, sx+1.3, y+5.15) if n in TURN else box(sx-1.3, y-4.55, sx+1.3, y), min(st), max(st), st
         for k, x in enumerate(lifts): yield n, f'lift {k+1}', box(x-1.1, y-2.2, x+1.1, y), min(st), max(st), st
 polys = lambda g: [q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and not q.is_empty]
 class Room: pass
@@ -39,7 +45,7 @@ def load(src):
         for q in d.doors:
             p = np.array(q['p']); w = q['w']
             if q['kind'] == 'room': r = by[q['room']]; n = np.array(q['n']) if 'n' in q else r.out; dep = q['depth']+.06; r.door = r.door if q.get('second') else (p, w)
-            elif q['kind'] in ('stair', 'lift'): n = np.array((0, -1.)); dep = .36
+            elif q['kind'] in ('stair', 'lift'): n = np.array((0, 1. if q['kind'] == 'stair' and any(abs(p[0]-CORES[c][0]) < 1.5 and abs(p[1]-CORES[c][2]) < 1.5 for c in TURN) else -1.)); dep = .36
             else: n = None
             if q['kind'] == 'open': g = box(p[0]-w/2, p[1]-1.0, p[0]+w/2, p[1]+1.0); d.cut.append(g); d.holes.append((g, 0, 2.4))
             if n is None: q['poly'] = None; continue
