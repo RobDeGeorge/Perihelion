@@ -11,6 +11,9 @@ OFF = (.70, .71, .70); PALE = (.88, .87, .83); GREY = (.42, .44, .46); DARK = (.
 def lerp(a, b, t): return a+(b-a)*t
 def shade(c, k): return tuple(max(0, min(1, x*k)) for x in c)
 
+class Skin(tuple):
+    """a tint that also knows where its face lies on the texture: at(point) -> (u, v). It stays with the face when the hull is cut back from the rooms"""
+    def __new__(c, col, at): t = tuple.__new__(c, col); t.at = at; return t
 class Sec:
     """one named node: triangle soup by quads/ngons with material, tint, smooth flag"""
     all = []
@@ -110,7 +113,7 @@ def machinery(s, p, dens=.03, hmax=3., col=GUN):
         for i in range(max(1, int(lb/5))):
             v = R.uniform(.1, .9); r = R.uniform(.25, .7); cyl(s, f(.01, v)+n*r, f(.99, v)+n*r, r, None, 6, MECH, R.choice((GUN, GREY, RUST)), False)
 
-def loft(s, st, kinds, col=OFF, size=17, paint=None, caps=(MECH, MECH), wall=None):
+def loft(s, st, kinds, col=OFF, size=17, paint=None, caps=(MECH, MECH), wall=None, rows=None):
     """st: [(y, half profile top->bottom [(x,z)..])]; kinds per half segment: P plate, M machinery, W = call wall(s, quad, side)"""
     k = len(st[0][1])
     for x_sign in (1, -1):
@@ -120,7 +123,7 @@ def loft(s, st, kinds, col=OFF, size=17, paint=None, caps=(MECH, MECH), wall=Non
                 # starboard, top->bottom: reversed profile order keeps normals outward
                 p = [(a[i+1][0], y0, a[i+1][1]), (b[i+1][0], y1, b[i+1][1]), (b[i][0], y1, b[i][1]), (a[i][0], y0, a[i][1])]
                 kd = kinds[i]
-                if kd == 'P': plate(s, p, col, size, paint=paint)
+                if kd == 'P': plate(s, p, col, size, paint=paint, **({'rows': rows[i]} if rows else {}))
                 elif kd == 'M': machinery(s, p)
                 elif kd == 'W': wall(s, p, x_sign)
                 else: s.face(p, HULL, col)

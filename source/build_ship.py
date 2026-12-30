@@ -400,7 +400,7 @@ def mk(name, tex=None, base=(1, 1, 1), rough=.5, metal=0., em=None, es_=0., vc=F
     if emtex: t = N('ShaderNodeTexImage'); t.image = img(emtex, False); L(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = es_
     if em: b.inputs['Emission Color'].default_value = (*em, 1); b.inputs['Emission Strength'].default_value = es_
     return m
-mats = [mk('Hull', 'skin'), mk('HullWindows', 'windows'), mk('Machinery', 'mech'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
+mats = [mk('Hull', 'skin'), mk('HullWindows', 'walls'), mk('Machinery', 'bulkhead'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
         mk('EngineCore', None, (0, 0, 0), 1, 0, (.16, .48, 1), 9), mk('FieldCoil', None, (0, 0, 0), 1, 0, (.10, .46, 1), 6), mk('BayLight', None, (0, 0, 0), 1, 0, (1, .80, .52), 8),
         mk('NavRed', None, (0, 0, 0), 1, 0, (1, .03, .02), 12), mk('NavWhite', None, (0, 0, 0), 1, 0, (1, 1, 1), 10), mk('NavGreen', None, (0, 0, 0), 1, 0, (.03, 1, .2), 10), mk('IrisBlade', None, (1, 1, 1), .42, .6, vc=True), mk('IrisEdge', None, (.55, .5, .46), .35, .8, (1, .40, .12), .55), None, None, None, None, mk('RoomWindow', None, (.02, .022, .026), .12, 0, None, 4, emtex='roomwindow_emissive'), mk('Radiator', None, (1, 1, 1), .45, 0, vc=True), mk('EngineMetal', None, (1, 1, 1), .38, .85, vc=True)]
 if HULLONLY: mats = [mk('Collider', None, (.6, .6, .6))]*1
@@ -419,7 +419,7 @@ for s in Sec.all+([blade] if blade else [])+list(tparts):
             m = s.m[p.index]; p.material_index = mp[m]; p.use_smooth = s.s[p.index]; n = p.normal
             u = V((0, 1, 0)) if abs(n.z) > .93 else V((0, 0, 1)).cross(n).normalized(); w = n.cross(u); k = SCALE.get(m, 64.); c = s.c[p.index]
             deck = m == WIN and abs(n.z) <= .93      # window rows sit on the true 4 m deck grid, even on sloped walls
-            own = s.uvs.get(p.index)
+            own = s.uvs.get(p.index); at = getattr(c, 'at', None); own = own or (at and [at(me.vertices[vi].co) for vi in p.vertices])
             for q_, vi in enumerate(p.vertices): co = me.vertices[vi].co; uvs += own[q_] if own else [co.dot(u)/k, (co.z if deck else co.dot(w))/k]; cols += [*c, 1.]
         uv.data.foreach_set('uv', uvs); ca.data.foreach_set('color', cols)
     if not HULLONLY:                        # tangents need triangles
@@ -441,6 +441,23 @@ if not HULLONLY:
     for ob in obs: ob.data.color_attributes.new('AO', 'FLOAT_COLOR', 'CORNER'); ob.data.color_attributes.active_color = ob.data.color_attributes['AO']; ob.select_set(True)
     bpy.context.view_layer.objects.active = obs[0]; sc.render.bake.target = 'VERTEX_COLORS'; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
     import numpy as np
+    # the walls between the windows get theirs from rays that start clear of the window frames: baked at the corners of the openings, under the frames, it came out black and smeared across the wall
+    from mathutils.bvhtree import BVHTree
+    V_, F_ = [], []
+    for s in Sec.all:
+        if s.name.startswith('Pane_') or s in tparts: continue
+        b = len(V_); V_ += s.v; F_ += [[b+i for i in f] for f in s.f]
+    tree = BVHTree.FromPolygons(V_, F_); rays = [(math.sqrt(t), 2.399963*i, math.sqrt(1-t)) for i in range(64) for t in ((i+.5)/64,)]; known = {}
+    def sky(p, n):
+        k = (*(round(x, 2) for x in p), *(round(x, 2) for x in n))
+        if k not in known: a = n.orthogonal().normalized(); b = n.cross(a); o = p+n*.35; known[k] = sum(tree.ray_cast(o, a*(r*math.cos(t))+b*(r*math.sin(t))+n*h, 35)[0] is None for r, t, h in rays)/64
+        return known[k]
+    for ob in obs:
+        me = ob.data; wi = [i for i, m in enumerate(me.materials) if m.name == 'HullWindows']; A = me.color_attributes['AO']
+        for p in me.polygons if wi else ():
+            if p.material_index != wi[0]: continue
+            mid = p.center
+            for l in p.loop_indices: q = me.vertices[me.loops[l].vertex_index].co; A.data[l].color = (sky(q+(mid-q)*min(.5, .3/max(.01, (mid-q).length)), p.normal),)*3+(1,)
     for ob in obs:
         A = ob.data.color_attributes['AO']; C = ob.data.color_attributes['Color']; n = len(A.data); a = np.empty(n*4, 'f'); c = np.empty(n*4, 'f'); A.data.foreach_get('color', a); C.data.foreach_get('color', c)
         a = a.reshape(-1, 4); c = c.reshape(-1, 4); c[:, :3] *= (.22+.78*np.clip(a[:, :1], 0, 1)**.8); C.data.foreach_set('color', c.ravel()); ob.data.color_attributes.remove(A); ob.data.color_attributes.active_color = ob.data.color_attributes['Color']; ob.select_set(False)
