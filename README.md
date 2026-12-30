@@ -4,10 +4,10 @@
 
 | File (`bevy_demo/assets/ships/`) | Triangles | Use |
 |---|---|---|
-| `perihelion_lod0.glb` | 157k | under 2.5 km |
-| `perihelion_lod1.glb` | 69k | 2.5 to 7 km |
-| `perihelion_lod2.glb` | 15k | beyond 7 km |
-| `perihelion_collider.glb` | 10k | static trimesh collision, no textures |
+| `perihelion_lod0.glb` | 211k | under 2.5 km |
+| `perihelion_lod1.glb` | 79k | 2.5 to 7 km |
+| `perihelion_lod2.glb` | 17k | beyond 7 km |
+| `perihelion_collider.glb` | 14k | static trimesh collision, no textures |
 | `interior_hangar.glb` | 186k | hangar interior with four fighters, load when the player is near |
 | `interior_hangar_collider.glb` | 2k | hangar floors, ramps and walls for collision |
 | `corridors_<section>.glb` | 10k to 330k | tower, equator, spine, reactor, hangar, core_fore, core_mid, core_bow, core_aft: load near the player |
@@ -50,6 +50,20 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 - **Bloom**: engines, windows and lights are emissive. Add `Bloom::NATURAL` to the camera to make them glow.
 - **Mipmaps**: Bevy doesn't generate them for PNG textures. Copy `src/mipmaps.rs`, or the hull shimmers at range.
 - **Collider**: the shape is concave, so use a trimesh for a static or kinematic ship. For a dynamic body, use convex decomposition.
+
+## Outside of the hull
+`source/flight.py` builds what sits on the hull, after the practice of real spacecraft. The outline of the hull, the rooms, windows and node names are the same as before.
+
+- **Skin**: debris shield panels on standoffs, 9.6 m long, with every joint on a web frame of the structure (4.8 m). White, because white paint takes in little sun and gives off heat well.
+- **Radiators on the spine**: the two banks of sheet M-224, 90 m wide on top and underneath, 24 panels a side, for the 42 degC ammonia loops. They face opposite ways, so the sun can only be on one.
+- **Radiators on the reactor housing**: one flat black wall on the centre line for the 38.5 MW of waste heat of the generators. The 620 K panel temperature is assumed.
+- **Engines**: flared nozzles with hoops, turbopumps and gimbal actuators. All five on the block end at Y -500, so that none blows on its neighbour. The irises work as before.
+- **Control thrusters**: eight pods of five jets at the ends of the ship, leaning 20 degrees outwards. They turn it either way about every axis without pushing it, and still turn it with one pod dead.
+- **Dishes**: two on the command tower, one under the front of the engineering block. Together they reach the whole sky.
+- **Thrust collar** (Z 187 to 213): takes the push of the engines into the spine and closes the hull over the corners of the jump drive hall.
+- **Checks round the bow, engineering block and nacelles**: marks to measure distance and roll by, as on Saturn V.
+- **Test**: `python check_outside.py out` follows rays from every nozzle, port, dish and radiator, looks for holes in the skin, and stops with an error if something is wrong. It needs the `outside.json` that the LOD 0 build writes.
+- **Not worked out**: mass, centre of mass, and strength of the new parts. The turrets, coil strips, irises and glowing cores are fiction.
 
 ## Iris thrusters
 Each of the 7 thrusters has 14 leaves (`Iris_<thruster>_<00-13>`) that work like a camera diaphragm (LOD0 and LOD1).
@@ -382,6 +396,7 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     cd source
     python textures.py tex
     python build_ship.py tex out 0      # or 1, 2, hull. 0 also writes the deck plan
+    python check_outside.py out         # after LOD 0
     python build_hangar.py tex out 0
     python garden_textures.py tex
     python build_reactor_hall.py tex out 0

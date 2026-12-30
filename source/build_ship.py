@@ -2,17 +2,15 @@
 The glTF export (Y-up) turns that into bow = -Z, i.e. Bevy's forward.
 DECK GRID: floors are at every multiple of 4 m in height (z = 4N here, y = 4N in Bevy). Keep new parts on it.
 usage: python build_ship.py <texdir> <outdir> <lod 0|1|2|hull> [render_dir]"""
+import flight                       # first: it replaces kit's plating
 from kit import *
 import json
 from deckplan import *
 import deckplan, corridors
 
 # ------------------------------------------------------------------ COMMAND HULL
-def stripe(p, c):                       # rust chevrons across the bow & hazard band
-    d = p.y+abs(p.x)*.9
-    if 402 < d < 424: return RUST
-    if 432 < d < 438: return RUST
-    return c
+def stripe(p, c):                       # distance and roll marks on the bow
+    return flight.marks(412.8)(p, c)
 cmd = Sec('CommandHull')
 st = [(150, wedge_prof(80, 33, 30)), (178, wedge_prof(112, 42, 38)), (214, wedge_prof(116, 44, 40)), (262, wedge_prof(104, 40.5, 37)), (322, wedge_prof(83, 34, 31)), (392, wedge_prof(58, 26, 24))]
 TRX = [q[WK.index('W')][0] for _, q in st]        # x of the trench wall at each station
@@ -67,11 +65,7 @@ if LOD < 2:
             L = int((y1-y0)/9)
             for i in range(L):
                 t = (i+.5)/L; y = lerp(y0, y1, t); x = lerp(a[4][0], b[4][0], t)
-                w_ = R.uniform(1, 2.2)
-                if not bay_rib(x, y, sx): box(cmd, (x+1.9, y, 0), (4.4, w_, 7.6), HULL, GREY)
-                if R.random() < .3:
-                    j_ = R.uniform(-.05, .05); X_ = lerp(a[4][0], b[4][0], (y+4-y0)/(y1-y0))
-                    if not any((V((sx*X_, y+4, 0))-o_).length < 13.5 for o_, e_, n_, z_, _ in deckplan.BAYS): box(cmd, (X_+2., y+4, -.05+j_), (4.2, 5, 1.9), MECH, GUN, .3)      # sits between the two window rows
+                if not bay_rib(x, y, sx): box(cmd, (x+1.9, y, 0), (4.4, 1.6, 7.6), HULL, GREY)
     cmd.mat(M())
 
 # ------------------------------------------------------------------ SUPERSTRUCTURE + BRIDGE
@@ -111,11 +105,10 @@ for i in range(8):
         for m in range(k+1): cyl(sup, a.lerp(b, m/k), d.lerp(c, m/k), .22, None, 4, HULL, DARK, False)
 sup.face(r3, HULL, PALE); plate(sup, [(-16, 194, 98), (16, 194, 98), (11, 220, 98), (-11, 220, 98)], PALE, 8, .6, .5)
 # mast cluster (off-centre, workmanlike)
-def mast(s, x, y, z, h, r=.9, col=GREY):
-    cyl(s, (x, y, z), (x, y, z+h*.55), r, r*.7, 8, HULL, col); cyl(s, (x, y, z+h*.55), (x, y, z+h), r*.4, r*.15, 6, HULL, col)
-    for k in (.35, .5, .72): box(s, (x, y, z+h*k), (h*.22*(1.3-k), .5, .5), HULL, col)
-    box(s, (x, y, z+h+.3), (.9, .9, .9), RED)
+mast = flight.mast
+DISHES = []
 def dish(s, o, d, r, col=PALE):
+    DISHES.append([list(o), r])
     o, d = V(o), V(d).normalized(); rot = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); old = s.M; s.mat(old @ M.Translation(o) @ rot)
     n = 20 >> LOD if LOD < 2 else 8; rings = [(0.02, 0), (.4, .07), (.75, .24), (1, .44)]
     for back in (0, 1):
@@ -132,7 +125,7 @@ sp = Sec('Spine')
 oct8 = lambda r, k=.42: [(0, r), (k*r, r), (r, k*r), (r, -k*r), (k*r, -r), (0, -r)]
 loft(sp, [(-204, oct8(25)), (-40, oct8(25)), (154, oct8(25))], 'PPMPP', GREY, 14, None, (None, None))
 loft(sp, [(132, oct8(27)), (152, oct8(40, .5))], 'PPPPP', OFF, 9, None, (MECH, MECH))
-loft(sp, [(-196, oct8(46, .5)), (-174, oct8(28))], 'PPPPP', OFF, 9, None, (MECH, MECH))
+loft(sp, [(-196, oct8(36, .5)), (-174, oct8(28))], 'PPPPP', OFF, 9, None, (MECH, MECH))
 SLOTS = [-148, -98, -48, 2, 52, 102]
 for i, y in enumerate([-173, -123, -73, -23, 27, 77, 127]):   # ring frames
     loft(sp, [(y-3, oct8(33, .5)), (y+3, oct8(33, .5))], 'PPPPP', OFF, 12, None, (None, None))
@@ -149,7 +142,9 @@ for sx in (1, -1):                                # longerons & braces
             for z0, z1 in ((0, 37), (0, -37)): cyl(sp, (sx*84.2, y-22, z0), (sx*84.2, y+22, z1), .7, None, 6, HULL, GREY, False)
 for x, r, c in ((-7, 1.8, GUN), (-2.5, 1.2, RUST), (4, 2.4, PALE), (9, 1, GUN)): cyl(sp, (x, -190, 26.5+r), (x, 142, 26.5+r), r, None, 10, HULL, c)
 for x, r, c in ((-6, 2.2, GUN), (6, 2.2, GUN)): cyl(sp, (x, -190, -27-r), (x, 142, -27-r), r, None, 10, HULL, c)
-cg = Sec('CargoModules'); CR = random.Random(5); CC = [PALE, OFF, GREY, RUST, OCH, OFF, GREY, (.17, .27, .33)]
+dish(sp, (0, -208, -74), (0, .3, -1), 9); cyl(sp, (0, -208, -36), (0, -208, -69), 1.6, 1.1, 10, HULL, OFF)      # sees the half of the sky that the ship hides from the two above
+flight.spine_radiators(sp, [-173, -123, -73, -23, 27, 77, 127])
+cg = Sec('CargoModules'); CR = random.Random(5); CC = [PALE, OFF, PALE, OFF, shade(OFF, .8), OFF, PALE, shade(OFF, .8)]
 for sx in (1, -1):
     for iy, y in enumerate(SLOTS):
         for sz in (1, -1):
@@ -206,11 +201,13 @@ if LOD < 2:
 en = Sec('Engineering')
 def eng(w, t, b, r=6): return [(0, t), (.5*w, t), (.82*w, .68*t), (w, .22*t), (w-r, .18*t), (w-r, -.2*b), (w, -.26*b), (.84*w, -.72*b), (.5*w, -b), (0, -b)]
 es = [(-468, eng(80, 50, 46)), (-446, eng(98, 62, 56)), (-330, eng(100, 64, 58)), (-250, eng(92, 57, 52)), (-190, eng(58, 38, 34))]
-band = lambda p, c: RUST if -262 < p.y < -250 or -246 < p.y < -243 else c
+band = flight.marks(-259.2)
 loft(en, es, 'PPPFMFPPP', OFF, 19, band)
 for y in (-430, -350, -275):                                        # structural bands
     t = 0 if y < -330 else (y+330)/80; w, tt, bb = 101-9*t, 65-7.5*t, 59-6.5*t; loft(en, [(y-4, eng(w, tt, bb, 3)), (y+4, eng(w, tt, bb, 3))], 'PPPPPPPPP', GREY, 14, None, (HULL, HULL))
-# dorsal reactor housing + heat-exchanger fins
+oct9 = [(0, 43), (38.7, 43), (43, 38.7), (43, -38.7), (38.7, -43), (0, -43)]        # thrust collar: takes the push of the engines into the spine, and closes the hull over the front corners of the jump drive hall (x 38, z -36 to 40), which is wider than the hull here
+loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL))
+# dorsal reactor housing + radiators
 B = [(-34, -440), (34, -440), (26, -232), (-26, -232)]
 lo = [(x, y, 58 if y < -300 else 52) for x, y in B]; hi = [(x*.72, y+(8 if y < -300 else -26), 84) for x, y in B]
 _k = [(66.-l_[2])/(h_[2]-l_[2]) for l_, h_ in zip(lo, hi)]; ENV.append(('R', [V(l_).lerp(V(h_), k_) for l_, h_, k_ in zip(lo, hi, _k)], hi))
@@ -219,14 +216,8 @@ for i in range(4):
     if i == 0: machinery(en, q)
     else: window_wall(en, q, 'R', ' SFP'[i], i == 3, (90, 90), lambda p: p.z < 66.5)
 plate(en, hi, OFF, 14, 1, .3)
-for i in range(9):
-    y = -424+i*17; H = 40-i*2.2
-    for sx in (1, -1):
-        p = [V((sx*9, y, 84)), V((sx*17, y+11, 84)), V((sx*30, y+5, 84+H)), V((sx*24, y-3, 84+H))]; d = V((sx*.0, 0, 0)); n = (p[1]-p[0]).cross(p[3]-p[0]).normalized()*.55
-        f = [q+n for q in p]; g = [q-n for q in p]
-        en.face(f, MECH, GREY); en.face(g[::-1], MECH, GREY)
-        for a in range(4): b_ = (a+1) % 4; en.face([g[a], g[b_], f[b_], f[a]], HULL, RUST if a == 2 else GREY)
-box(en, (0, -355, 89), (9, 150, 10), HULL, GREY, 1.5); mast(en, 0, -268, 84, 30, 1.2)
+flight.reactor_radiators(en)
+mast(en, 0, -268, 84, 30, 1.2)
 # ventral fuel tanks
 for x in (-26, 0, 26):
     cyl(en, (x, -425, -61), (x, -285, -61), 11.5, None, 24, HULL, PALE, False); cyl(en, (x, -285, -61), (x, -273, -58), 11.5, 5, 24, HULL, GREY); cyl(en, (x, -437, -58), (x, -425, -61), 5, 11.5, 24, HULL, GREY)
@@ -235,17 +226,14 @@ for x in (-26, 0, 26):
 SOCK = []; IRIS = {}
 def engine(s, x, y, z, r, L, name, drv=DRIVE):
     """bell opening toward -Y; exit plane at y-L"""
-    cyl(s, (x, y+4, z), (x, y-L*.35, z), r*1.02, r*1.08, 32, HULL, GREY); cyl(s, (x, y-L*.35, z), (x, y-L*.5, z), r*1.14, None, 32, MECH, GUN)
-    cyl(s, (x, y-L*.5, z), (x, y-L, z), r*.98, r*.9, 32, HULL, DARK, False)
-    n = 32 >> LOD if LOD < 2 else 8; prof = [(.90, L), (.80, L), (.72, L*.7), (.5, L*.45)]
+    flight.bell(s, x, y, z, r, L)
+    n = 32 >> LOD if LOD < 2 else 8; prof = [(1.05, L), (.82, L*.84), (.72, L*.7), (.5, L*.45)]
     for (a, ya), (b, yb), m in zip(prof, prof[1:], (HULL, MECH, MECH)):   # lip + interior
         pts = [(x+math.sin(2*math.pi*i/n)*q*r, y-yy, z+math.cos(2*math.pi*i/n)*q*r) for q, yy in ((a, ya), (b, yb)) for i in range(n)]
-        s.shared(pts, [(i, n+i, n+(i+1) % n, (i+1) % n) for i in range(n)], m, RUST if m == HULL else GUN)
+        s.shared(pts, [(i, n+i, n+(i+1) % n, (i+1) % n) for i in range(n)], flight.METAL, flight.NICKEL if m == HULL else GUN)
     ring = lambda q, yy: [(x+math.sin(2*math.pi*i/n)*q*r, y-yy, z+math.cos(2*math.pi*i/n)*q*r) for i in range(n)]
     s.face(ring(.73, L*.66)[::-1], drv, OFF)
     if LOD < 2:
-        for i in range(16):
-            t = 2*math.pi*i/16; c, sn = math.cos(t), math.sin(t); cyl(s, (x+c*r*1.1, y+2, z+sn*r*1.1), (x+c*r*1.0, y-L*.9, z+sn*r*1.0), r*.035, None, 6, MECH, GUN)
         # retaining ring that covers the iris pivots
         a, b = [(x+math.sin(2*math.pi*i/n)*.675*r, y-L*.80-.13*r, z+math.cos(2*math.pi*i/n)*.675*r) for i in range(n)], [(x+math.sin(2*math.pi*i/n)*.80*r, y-L*.80-.15*r, z+math.cos(2*math.pi*i/n)*.80*r) for i in range(n)]
         s.shared(a+b, [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)], HULL, GREY)
@@ -254,8 +242,8 @@ def engine(s, x, y, z, r, L, name, drv=DRIVE):
             s.shared(a+b, [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)], HULL, DARK)
     SOCK.append((name, (x, y-L, z))); IRIS[name] = (r, L)
 for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*36, -464, 5, 29, 36, 'Thruster_Main_'+nm)
-for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*17, -464, -33, 11, 24, 'Thruster_Lower_'+nm); 
-engine(en, 0, -464, 38, 11.5, 24, 'Thruster_Upper')
+for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*17, -464, -33, 11, 36, 'Thruster_Lower_'+nm); 
+engine(en, 0, -464, 38, 11.5, 36, 'Thruster_Upper')      # all five nozzles end at y -500: a shorter one would blow on its neighbours
 
 # ------------------------------------------------------------------ NACELLES + PYLONS
 def nacelle(name, sx):
@@ -263,7 +251,7 @@ def nacelle(name, sx):
     def pr(r, k=1.): return [(0, r*.95*k), (.5*r, r*.95*k), (r, .5*r*k), (r, .16*r*k), (r-3, .13*r*k), (r-3, -.13*r*k), (r, -.16*r*k), (r, -.5*r*k), (.5*r, -r*.95*k), (0, -r*.95*k)]
     base = s.M; s.mat(base @ M.Translation((X, 0, Z)))
     ns = [(-452, pr(19)), (-430, pr(25)), (-300, pr(27)), (-150, pr(25)), (-84, pr(20)), (-56, pr(12, .9))]
-    loft(s, ns, 'PPPFMFPPP', OFF, 15, lambda p, c: RUST if -126 < p.y < -112 or -430 < p.y < -424 else c, (MECH, HULL))
+    loft(s, ns, 'PPPFMFPPP', OFF, 15, flight.marks(-124.8), (MECH, HULL))
     for side in (1, -1):                         # field-coil strips in the trench
         for i in range(12):
             y = -414+i*25; x = lerp(24, 25.2, min(1, (y+430)/130)) if y < -300 else lerp(24.2, 21.8, (y+300)/150)
@@ -319,12 +307,10 @@ for y, i, t in ((372, 1, .45), (268, 1, .8), (212, 2, .4), (300, 7, .5), (225, 6
     p, n = on_hull(y, i, t)
     for sx in (1, -1): turret(f'{y}_{"D" if i < 4 else "V"}_{"R" if sx > 0 else "L"}', (p.x*sx, p.y, p.z), (n.x*sx, n.y, n.z), (0, 1, 0), 1.25); SOCK.append((f'Turret_{y}_{"D" if i < 4 else "V"}_{"R" if sx > 0 else "L"}', (p.x*sx, p.y, p.z)))
 for sx, nm in ((1, 'R'), (-1, 'L')): turret('Aft_D_'+nm, (sx*62, -400, 57*.86), (sx*.6, 0, .9), (0, -1, 0), 1.3); turret('Aft_V_'+nm, (sx*62, -300, -47), (sx*.6, 0, -.9), (0, 1, 0), 1.3)
-def rcs(x, y, z, sx):
-    box(dt, (x, y, z), (5, 9, 7), HULL, GREY, 1)
-    for d in ((0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)): c = V((x+sx*1.2, y, z)); d = V(d); cyl(dt, c+d*3, c+d*6.4, .7, 1.5, 10, MECH, DARK)
-for sx in (1, -1): rcs(sx*117, 206, 9, sx); rcs(sx*70, 366, 8, sx); rcs(sx*101, -438, 19, sx); rcs(sx*98, -270, 18, sx)
+for sx in (1, -1):
+    for sz in (1, -1): flight.pod(dt, sx*29, 462, sz*13.4, sx, sz); flight.pod(dt, sx*85.3, -442, (36.8, -37.9)[sz < 0], sx, sz)
 for sx, nm in ((1, 'R'), (-1, 'L')):              # docking collars at the equator
-    cyl(dt, (sx*96, 240, 0), (sx*119, 240, 0), 6.2, None, 24, HULL, GREY); cyl(dt, (sx*119, 240, 0), (sx*120.5, 240, 0), 5, None, 24, HULL, OCH); cyl(dt, (sx*120.4, 240, 0), (sx*120.7, 240, 0), 3.4, None, 16, BAY); SOCK.append(('Dock_'+nm, (sx*121, 240, 0)))
+    cyl(dt, (sx*96, 240, 0), (sx*119, 240, 0), 6.2, None, 24, HULL, GREY); cyl(dt, (sx*119, 240, 0), (sx*120.5, 240, 0), 5, None, 24, HULL, OCH); cyl(dt, (sx*120.4, 240, 0), (sx*120.7, 240, 0), 3.4, None, 16, BAY); flight.dock(dt, sx*120.5, 240, 0, sx); SOCK.append(('Dock_'+nm, (sx*121, 240, 0)))
 for y in (170, 206, 262, 322):
     for sx in (1, -1):
         p, n = on_hull(max(151, y), 2, .98); box(dt, (p.x*sx, y, p.z+1), (1.1, 1.1, 1.1), GREEN if sx > 0 else RED)
@@ -382,6 +368,7 @@ def env(area, z):
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
 if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))
+if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(q), IRIS[n][0]] for n, q in SOCK if n in IRIS], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
 if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls
@@ -407,9 +394,9 @@ def mk(name, tex=None, base=(1, 1, 1), rough=.5, metal=0., em=None, es_=0., vc=F
     if emtex: t = N('ShaderNodeTexImage'); t.image = img(emtex, False); L(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = es_
     if em: b.inputs['Emission Color'].default_value = (*em, 1); b.inputs['Emission Strength'].default_value = es_
     return m
-mats = [mk('Hull', 'hull'), mk('HullWindows', 'windows'), mk('Machinery', 'mech'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
+mats = [mk('Hull', 'skin'), mk('HullWindows', 'windows'), mk('Machinery', 'mech'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
         mk('EngineCore', None, (0, 0, 0), 1, 0, (.16, .48, 1), 9), mk('FieldCoil', None, (0, 0, 0), 1, 0, (.10, .46, 1), 6), mk('BayLight', None, (0, 0, 0), 1, 0, (1, .80, .52), 8),
-        mk('NavRed', None, (0, 0, 0), 1, 0, (1, .03, .02), 12), mk('NavWhite', None, (0, 0, 0), 1, 0, (1, 1, 1), 10), mk('NavGreen', None, (0, 0, 0), 1, 0, (.03, 1, .2), 10), mk('IrisBlade', None, (1, 1, 1), .42, .6, vc=True), mk('IrisEdge', None, (.55, .5, .46), .35, .8, (1, .40, .12), .55), None, None, None, None, mk('RoomWindow', None, (.02, .022, .026), .12, 0, None, 4, emtex='roomwindow_emissive')]
+        mk('NavRed', None, (0, 0, 0), 1, 0, (1, .03, .02), 12), mk('NavWhite', None, (0, 0, 0), 1, 0, (1, 1, 1), 10), mk('NavGreen', None, (0, 0, 0), 1, 0, (.03, 1, .2), 10), mk('IrisBlade', None, (1, 1, 1), .42, .6, vc=True), mk('IrisEdge', None, (.55, .5, .46), .35, .8, (1, .40, .12), .55), None, None, None, None, mk('RoomWindow', None, (.02, .022, .026), .12, 0, None, 4, emtex='roomwindow_emissive'), mk('Radiator', None, (1, 1, 1), .45, 0, vc=True), mk('EngineMetal', None, (1, 1, 1), .38, .85, vc=True)]
 if HULLONLY: mats = [mk('Collider', None, (.6, .6, .6))]*1
 if HULLONLY: Sec.all.remove(dt)
 root = bpy.data.objects.new('Perihelion', None); bpy.context.collection.objects.link(root); tris = 0; obs = []
