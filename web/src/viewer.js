@@ -85,6 +85,7 @@ async function setHull(name) { const h = await fetchModel(name); if (hull) { S.r
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
 for (const s of ship.shells) { halls[s.name] = { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: [], shell: true }; for (const id of s.rooms) if (byId.has(id)) byId.get(id).shell = s.name; }
 halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
+halls.gates = { file: 'interior_gates', box: new T.Box3(V3(-90, -50, -480), V3(90, 45, 430)), lights: [], fittings: true };      // the pressure doors of all the big halls
 const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Night: [100, 45, [.55, .7, 1]], Store: [330, 48, WARM], Water: [300, 48, [.35, .85, .95]], Cold: [340, 55, [.78, .9, 1]], Hot: [260, 26, [1, .4, .12]], Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
 /** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name>, Slide_ the same with the reach in cm. A part's own pieces repeat its name with a number after it */
 function movers(root) {
@@ -94,7 +95,7 @@ async function loadHall(k) {
   const h = halls[k]; h.busy = true;
   try {
     h.node = await fetchModel(h.file); S.add(h.node); h.node.updateMatrixWorld(true);
-    h.node.traverse(o => { if (o.userData.room && o.userData.slide) doors.push({ o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
+    h.node.traverse(o => { if ((o.userData.room || h.fittings) && o.userData.slide) doors.push({ o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
     if (h.shell) h.node.traverse(o => { if (o.isMesh) o.frustumCulled = true; }); h.node.userData.moving = movers(h.node); if (h.node.userData.moving.length) turning.add(h.node);
     if (k === 'hangar_in') dress();
   } catch (e) { console.warn(e); h.retry = performance.now() + 8000; } h.busy = false;
@@ -373,7 +374,7 @@ let then = performance.now(), tick = 0, slow = 0, frames = 0;
 function frame(now) {
   const raw = (now - then) / 1e3, dt = Math.min(.05, raw); then = now; fly(dt); cam.updateMatrixWorld(true);
   if (now > tick) { tick = now + 200; stream(); light(); readout(); measureCovers(); }
-  for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < 10 && present(d.room), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); } }
+  for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < (d.room ? 10 : 16) && (!d.room || present(d.room)), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); } }
   if (!still) for (const n of turning) for (const m of n.userData.moving) if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531));
   E.render(); overlay();
   // drop picture quality step by step if this computer cannot keep up
