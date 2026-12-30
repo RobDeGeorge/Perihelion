@@ -36,3 +36,26 @@ Issue of 30 December. The first clash check over all sets (`python clash.py`) fo
 ## Passed when
 
 `python clash.py` shows no overlap over 10 mm between two trades, or each one left is listed with its reason. Every set checks its own routes against the current routes of the others.
+
+## Round 2: halls V08 to V13
+The ship model is now frozen at commit 6e10656. Rooms, corridors and stairs did not change (`deck_plan.json` is the same); new are the halls V08 to V13 and doors in every hall opening. Sizes: `source/halls.py` (PROP, OXY, SHIELD, CIST, the door list, the refuges), `space_plan.json`, README "Halls". Steel and weights: S-132, S-133.
+
+| Hall | What | Condition everyone designs for |
+|---|---|---|
+| V10, V11 propellant halls | 3 tanks of liquid hydrogen each at 20 K, 72 m high; in all 8,240 t at 95 % full, one tank empty and open to visitors | Hydrogen is lighter than air: leaks gather under the roof at z +36. Tanks and lines have a vacuum jacket; nothing colder than 90 K is bare, or air turns liquid on it. Normal air for people. Alarm at 10 % of the lower limit (0.4 % by volume), all not explosion-proof power off at 25 % (1.0 %). Class I, Division 2, Group B in the whole hall, Division 1 within 1.5 m of flanges, valves and vents and in the top 3 m. No ignition source, bonded and earthed. |
+| V12, V13 oxygen rooms | 23,708 t of liquid oxygen (95 % full) at 90 K in 3 balls and 9 drums | Oxygen is heavier than air when cold: gathers at the floor. Alarm at 23.5 % and at 19.5 %. No oil, no asphalt, no plain sprinkler on a spill of liquid. Hydrogen and oxygen air systems, drains and pipe ways never meet. |
+| V08 shield tank | 167,170 t of water, dry glass tunnel and dome | Tunnel and dome are one way in and out with a refuge at the end; flood alarm and closed door at a leak. |
+| V09 cistern | Empty, takes the coolant of the reactor in an emergency, 115,200 m3 | Empty and dry in service; entry only with a permit. What the coolant is, and how much, is an open point: do not invent it, state what the hall can take. |
+
+Who owns what:
+- **S** done. **A** hall sheets, doors, ways out, refuges, zones on plan, places for the equipment of the others.
+- **M** boil-off (heat into each tank with vacuum jacket, kg/day), what happens to it (used by the fuel cells, made liquid again, or vented), air, exhaust at the roof for hydrogen and at the floor for oxygen, cooling, smoke. **M gives the boil-off number; P, F, E and C use it.**
+- **P** process pipes on diagram and plan: fill, feed to the engines, vent and relief overboard, purge; water of the shield tank (treatment, make-up, drain); sumps and drain pump of the cistern.
+- **F** detection, what puts out or cools what, and why; hydrogen fire is let burn until the feed is shut. Water on tanks only if it helps.
+- **E** classified areas on plan, light, power, earthing, loads. **T** phones, voice alarm, cameras fit for the area. **C** gas alarms, trips, valve logic, point lists.
+
+Loads go to `loads_<letter>.csv` before E draws. All sheets state what is assumed. Codes to look at, always "to be checked against the code": NFPA 2, NFPA 55, NFPA 70 article 500, NFPA 13, NFPA 72, CGA G-4.4, ASME B31.12.
+
+**Order**: wave 1 is A, M, P, F at the same time (A last run waits for the routes); wave 2 is E, T, C; G last. Title block captions are larger now (`sheet.py`), so every set is drawn again in full.
+
+Boil-off, from M (`schedules/mech_boiloff.csv`): 4,108 kg hydrogen and 5,093 kg oxygen a day without cooling, 21.2 and 12.6 kW of heat. Way chosen for the drawings: helium cooling machines keep the tanks from boiling, compressors outside the halls; with the cooling off a closed tank holds at least 22 days, so no standby and no emergency power. Vent overboard only for relief and purge. The aft radiators lack about 900 kW for it (1,480 needed, 584 spare): open point for the owner, more panels or a second cold screen.
