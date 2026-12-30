@@ -8,3 +8,6 @@ cad/.*.pkl
 cad/pdf/_*
 cad/schedules/.*.pkl
 cad/pdf/*_part*
+cad/routes/.mains_*
+cad/schedules/.blocked_*
+cad/schedules/.clash_*
