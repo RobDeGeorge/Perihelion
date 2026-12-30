@@ -124,12 +124,12 @@ for e in (-1, 1):
     solid(mc, (fx-6.2, DY-4.4, F), (fx+6.2, DY+4.4, F+1.), HULL, (.24, .24, .28), .1); [beam(mc, (fx+k*3.5, DY+g*4.0, F+1), (fx+k*3.5, DY+g*2.9, F+6.5), .35, .35, YEL, PAINT) for k in (-1, 0, 1) for g in (-1, 1)]
     for g in (-1, 1): sign(mc, (fx, DY+g*3.02, F+7.9), (0, g, 0), 5.8, 2.0, [('LEFT KNEE' if e < 0 else 'RIGHT KNEE', .75, .3), ('DO NOT ASK IT TO JUMP' if e < 0 else 'THE ONE THAT CLICKS', .3, -.55, YEL)], PLUM)
     for q in (-1, 1):
-        z = DZ+q*10; a = math.asin(10/(RR+RC)); p = P(a*q, RR+RC+.3); p.x *= e; w = V((e*(HX-.1), DY, z)); beam(mc, p, w, 1.0, .7, (.34, .34, .40)); box(mc, (e*(HX-.35), DY, z), (.7, 4.6, 3.4), HULL, PLUM, .1); [cyl(mc, (e*(HX-.72), DY+k*1.8, z+g*1.2), (e*(HX-.9), DY+k*1.8, z+g*1.2), .16, None, 6, MECH, STEEL) for k in (-1, 1) for g in (-1, 1)]; cyl(mc, p+V((e*.9, 0, 0)), p+V((e*2.2, 0, 0)), 1.25, None, 20, PAINT, YEL)
+        z = DZ+q*10; a = math.asin(10/(RR+RC)); p = P(a*q, RR+RC+.3); p.x *= e; m_ = q*1.42*ST if e > 0 else pi-q*1.42*ST; u_ = V((math.cos(m_), 0, math.sin(m_))); obox(mc, P(m_, RR+RC+.56), YV, V((-u_.z, 0, u_.x)), u_, 1.05, 1.45, .7, HULL, PLUM); w = V((e*(HX-.1), DY, z)); beam(mc, p, w, 1.0, .7, (.34, .34, .40)); box(mc, (e*(HX-.35), DY, z), (.7, 4.6, 3.4), HULL, PLUM, .1); [cyl(mc, (e*(HX-.72), DY+k*1.8, z+g*1.2), (e*(HX-.9), DY+k*1.8, z+g*1.2), .16, None, 6, MECH, STEEL) for k in (-1, 1) for g in (-1, 1)]; cyl(mc, p+V((e*.9, 0, 0)), p+V((e*2.2, 0, 0)), 1.25, None, 20, PAINT, YEL)
 
 # the cage that holds the hoops in magnets, fore and aft
 HO = H['hoops']
 for d in (-1, 1):
-    way = [(2.45, RR-RC+.25)]+[(y, r+1.75) for y, r in HO]
+    way = [(2.45, RR-RC+.25)]+[(y+g, r+1.75) for y, r in HO for g in ((-1.5, 0) if y == HO[-1][0] else (-1.5, 1.5))]      # level for 1.5 m on both sides of a hoop, to clear it as it turns
     for k in range(8):
         a = pi*(k+.5)/4
         for (d0, r0), (d1, r1) in zip(way, way[1:]): beam(mc, P(a, r0, d*d0), P(a, r1, d*d1), .32, .32, (.40, .40, .48))
@@ -215,7 +215,10 @@ def tea(s, c): box(s, (0, 0, .45), (1.8, .5, .9), PAINT, WOOD, .02); box(c, (0, 
 put(3.2, CA+.45, CZ, pi, tea); put(-6.2, CA+.6, CZ, 2.6, lambda s, c: (s.mat(s.M @ M.Scale(2.2, 4)), stores.cactus(s, 0, 0, 0, 0)))
 
 # ================================================================== FLOOR, DECK 32
-for e in (-1, 1): leads.duct(wk, [(e*25, YA, 3.6), (e*25, BA+1.6, 3.6), (e*25, BA+1.6, F+11.5), (e*7.9, BA+1.6, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5)      # leads from the energy stores in the nacelles to the feet of the ring
+GX, GY = H['switch']
+for e in (-1, 1):
+    leads.lead(wk, [(e*GX, YA, 3.6), (e*GX, GY-8, 3.6), (e*GX, GY-8, F+1.7), (e*GX, GY-1.95, F+1.7)]); put(e*GX, GY, F, -e*pi/2, lambda s, c: leads.switch(s, c, 'SWITCH ROOM TWO', -e*.85), wk)
+    leads.duct(wk, [(e*GX, GY-1, F+2.95), (e*GX, GY-1, F+11.5), (e*7.9, GY-1, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5, True, 8., ('RING, THIS WAY', 'NOT A HANDRAIL'))      # leads from the energy stores in the nacelles to the feet of the ring
 def golf(s, c, n, L, words, trick):
     """one hole of the golf course that stands where the energy store used to be; along y"""
     box(s, (0, 0, .03), (2.2, L, .06), CLOTH, GO); [box(s, (e*1.16, 0, .1), (.12, L+.24, .2), PAINT, WHT, .02) for e in (-1, 1)]; [box(s, (0, e*(L/2+.06), .1), (2.2, .12, .2), PAINT, WHT, .02) for e in (-1, 1)]
@@ -273,11 +276,13 @@ def x_mark(s, c): [box(s, (0, 0, .012), (2.4, .3, .012), PAINT, YEL) if e else 0
 put(-31., -232., F, pi/4, x_mark); put(-31., -234.6, F, 0, lambda s, c: post2(s, c, 4., [('STAND HERE', .36, .4, YEL), ('LAST PERSON TO STAND HERE', .2, 0, WHT), ('IS NOW A POSTCARD', .24, -.4, WHT)], PLUM, 2.4))
 for i in range(5): put(-30.+.9*i, -224.-.5*(i % 2), F, .5*i, lambda s, c: (cabin.blob(s, (0, 0, .34), (.34, .34, .34), PAINT, (ORANGE, LILAC, YEL, PINK, SKYB)[i], 1, 18), [cyl(s, (e*.1, 0, .64), (e*.16, 0, .86), .03, None, 8, PAINT, (ORANGE, LILAC, YEL, PINK, SKYB)[i]) for e in (-1, 1)], cyl(c, (0, 0, 0), (0, 0, .6), .3, None, 6)))
 for x0, x1, y in ((-20, 20, -217.8), (-20, 20, -234.6)): [box(pr, (lerp(x0, x1, (i+.5)/20), y, F+.012), (1.2, .22, .012), PAINT, (YEL, BLK)[i % 2]) for i in range(20)]
-crane_z = C-4.4; [solid(wk, (e*(HX-1.4), YA+.2, crane_z-.9), (e*(HX-.5), YB-.2, crane_z), HULL, YEL, 0, False) for e in (-1, 1)]; g = proto('Gantry'); [box(g, (0, e*1.4, 0), (2*HX-2, .7, 1.3), HULL, YEL) for e in (-1, 1)]; [box(g, (e*(HX-1.), 0, -.1), (1., 3.8, .9), HULL, GUN) for e in (-1, 1)]; box(g, (9, 0, .9), (3, 3.4, 1.), HULL, PLUM); [cyl(g, (9+e*.3, 0, .5), (9+e*.3, 0, -3.), .04, None, 5, MECH, GUN) for e in (-1, 1)]; box(g, (9, 0, -3.2), (.9, .5, .7), PAINT, YEL, .05); [text(g, 'LIFTS ANYTHING ONCE', .8, (-8, e*1.76, -.05), -XV*e, UP, PAINT, BLK, 2) for e in (-1, 1)]
+crane_z = C-4.4; [solid(wk, (e*(HX-1.4), YA+.2, crane_z-.9), (e*(HX-.5), YB-.2, crane_z), HULL, YEL, 0, False) for e in (-1, 1)]; g = proto('Gantry'); [box(g, (0, e*2.4, -1.85), (2*HX-3.4, .9, 4.), HULL, YEL) for e in (-1, 1)]; [box(g, (e*(HX-1.15), 0, -.3), (1.5, 6.4, .85), HULL, GUN) for e in (-1, 1)]; box(g, (9, 0, .36), (4, 5.8, .4), HULL, PLUM); box(g, (9, 0, -.9), (2.8, 3.2, 2.1), HULL, PLUM, .1)      # two girders 4.0 m deep for a ring segment of 375 t
+[cyl(g, (9+a*.6, b*.3, -1.9), (9+a*.5, b*.2, -4.2), .05, None, 6, MECH, GUN) for a in (-1, 0, 1) for b in (-1, 1)]; box(g, (9, 0, -4.4), (1.7, .9, .7), PAINT, YEL, .08)
+[box(g, (x, 0, -3.7), (.35, 3.9, .3), HULL, GUN) for x in (-34, -23, -12, 22, 34)]; [text(g, t, z, (-9, e*2.87, dz), -XV*e, UP, PAINT, BLK, 2) for e in (-1, 1) for t, z, dz in (('LIFTS ANYTHING ONCE', 1.5, -1.3), ('375 TONNES, OR ONE DOUGHNUT', .8, -2.9))]
 ITEMS.append(('Slide_Z_1_2400_Gantry', g, M.Translation((0, DY, crane_z+.75))))
 # the middle, on the floor of the corridor itself
 for k in range(12): box(pr, (-1.65+.3*k, DY-.75, .012), (.2, .12, .006), PAINT, (YEL, BLK)[k % 2]); box(pr, (-1.65+.3*k, DY+.75, .012), (.2, .12, .006), PAINT, (YEL, BLK)[k % 2])
 text(pr, 'YOU ARE HERE', .34, (0, DY+.2, .016), XV, YV, PAINT, WHT, 2); text(pr, 'AND THERE', .26, (0, DY-.3, .016), XV, YV, PAINT, YEL, 2)
 
 SOCK += [(f'Light_Bay_T{i}', V(p)) for i, p in enumerate(((-24, -250, 30), (24, -250, 30), (-24, -202, 30), (24, -202, 30), (0, -226, 36.5)))]+[(f'Light_Bay_M{i}', V((e*33, y, 7.))) for i, (e, y) in enumerate(((1, -252), (1, -216), (-1, -236), (-1, -200)))]+[(f'Light_Bay_F{i}', V((x, y, F+9.8))) for i, (x, y) in enumerate(((-30, -238), (30, -232), (-24, -207), (24, -207), (0, -241), (0, -212)))]+[('Light_Room_Cab', V((0, -257, CT-.6)))]
-E = 1.7; hall_out.finish('jump', 'Jump drive', [sh, mc, wk, pr], ITEMS, SOCK, (-HX, YA, F), (HX, YB, C), {'cab': ((-1.6, -257., CZ+1.75), (0, DY, 3.4), 15), 'gal': ((30, -253, E), (-2, -224, 2), 13), 'fore': ((-30, -198.4, E), (4, -228, 3), 13), 'golf': ((-4, -248.6, F+1.7), (-17, -256, F+.8), 15), 'leads': ((14, -240, F+E), (18, -262, -14), 13), 'floor': ((18, -241, F+E), (-8, -224, F+16), 12), 'wait': ((8, -236.5, F+E), (-2, -222, F+3), 15), 'donut': ((37, -219.5, E), (28.5, -226.6, 1.8), 15), 'roo': ((-8, -213, F+E), (0, -205, F+3), 16), 'belt': ((-16.5, -211, F+E), (-23, -204, F+1), 16), 'sock': ((16.5, -211, F+E), (22, -205, F+1.8), 16), 'cells': ((2, -243, F+E), (14, -254, F+4.5), 14), 'cabin': ((6.2, -260.6, CZ+E), (-2, -254.6, CZ+1.2), 14), 'cor': ((0, -232.5, E), (2, -226, .7), 15), 'top': ((36, -194, 37), (-6, -230, -4), 13)})
+E = 1.7; hall_out.finish('jump', 'Jump drive', [sh, mc, wk, pr], ITEMS, SOCK, (-HX, YA, F), (HX, YB, C), {'cab': ((-1.6, -257., CZ+1.75), (0, DY, 3.4), 15), 'gal': ((30, -253, E), (-2, -224, 2), 13), 'fore': ((-30, -198.4, E), (4, -228, 3), 13), 'switch': ((16.5, -236.5, F+1.7), (24.5, -241, F+2.6), 17), 'crane': ((-30, -198.4, 1.7), (6, -226, 33), 15), 'golf': ((-4, -248.6, F+1.7), (-17, -256, F+.8), 15), 'leads': ((14, -240, F+E), (18, -262, -14), 13), 'floor': ((18, -241, F+E), (-8, -224, F+16), 12), 'wait': ((8, -236.5, F+E), (-2, -222, F+3), 15), 'donut': ((37, -219.5, E), (28.5, -226.6, 1.8), 15), 'roo': ((-8, -213, F+E), (0, -205, F+3), 16), 'belt': ((-16.5, -211, F+E), (-23, -204, F+1), 16), 'sock': ((16.5, -211, F+E), (22, -205, F+1.8), 16), 'cells': ((2, -243, F+E), (14, -254, F+4.5), 14), 'cabin': ((6.2, -260.6, CZ+E), (-2, -254.6, CZ+1.2), 14), 'cor': ((0, -232.5, E), (2, -226, .7), 15), 'top': ((36, -194, 37), (-6, -230, -4), 13)})
