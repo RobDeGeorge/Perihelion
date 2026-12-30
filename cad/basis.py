@@ -72,7 +72,7 @@ FIRE_WALL = dict(corridor=1., riser=2., stair=2., plant=1., electrical=2., deck=
 WALK_MAX, DEAD_END = 60., 15.   # m to a stair, m of dead end
 DOOR_CLEAR = 1.10
 # hazard: sprinkler design (mm/min, m2 worked, m2 per head at most), or a clean agent
-HAZARD = {'LH': (4.1, 139, 20.9), 'OH1': (6.1, 139, 12.1), 'OH2': (8.1, 139, 12.1), 'EH1': (12.2, 232, 9.3), 'AGENT': 'Novec 1230, 4.5 %, 10 s', 'MIST': 'high pressure water mist'}
+HAZARD = {'LH': (4.1, 139, 20.9), 'OH1': (6.1, 139, 12.1), 'OH2': (8.1, 139, 12.1), 'EH1': (12.2, 232, 9.3), 'AGENT': 'FK-5-1-12, 4.5 %, 10 s', 'MIST': 'high pressure water mist'}
 
 LUX_OTHER = dict(corridor=100., stair=150., lobby=150., emergency_mean=10., emergency_min=1.)      # lux on the floor of ways out, normal and emergency
 # ---- rooms: people, setC cooling, air changes at least, exhaust?, equipment W/m2, lighting W/m2, lux, NC (noise), pressure, hazard, power class, live load, fixtures, data outlets
