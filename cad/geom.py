@@ -117,6 +117,7 @@ def outline(sg, gap=.45, small=12):
 @functools.lru_cache(None)
 def hull(z):
     sg = cut(2, z+1.7); g = outline(sg)
+    g = unary_union([g, *[q for q in polys(outline(sg, gap=.8).difference(g.buffer(.2, join_style=2))) if q.area > 1000]]).buffer(.21, join_style=2).buffer(-.21, join_style=2) if any(q.area > 1000 for q in polys(outline(sg, gap=.8).difference(g.buffer(.2, join_style=2)))) else g          # a seam between two hull plates of up to 1.6 m must not open the outline of a whole part
     if z < -40:                                          # the hangar block is open at the sides, so close it across the bay mouths
         k = sg[(np.abs(sg[..., 0]) < 54).all(1) & (sg[..., 1] > 170).all(1) & (sg[..., 1] < 264).all(1)]; g = unary_union([g, MultiPoint(k.reshape(-1, 2)).convex_hull]) if len(k) else g
     return g

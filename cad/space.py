@@ -1,6 +1,6 @@
 """Fits the big spaces of source/halls.py into the hull: inside the skin, clear of rooms, corridors, stairs and each other. Writes space_plan.json.
 usage: python space.py <plan dir>"""
-import sys, os, json, numpy as np; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source')]
+import sys, os, json, functools, numpy as np; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source')]
 import geom as G, halls; from geom import *
 SKIN_, WALL_ = 2.5, 1.2          # frames and insulation inside the hull skin; bulkhead between two spaces
 def fit():
@@ -13,6 +13,7 @@ def fit():
             if z < z1 and top > z0: free = free.difference(sq(d.plate, WALL_)); free = free.difference(sq(unary_union([r.fp for r in d.rooms if r.area == 'Hangar']), WALL_)) if z == -60 else free
         for n, k, b, a, e, st in G.shafts():
             if a < z1 and e+4 > z0: free = free.difference(sq(b, WALL_))
+        if s['name'] == 'Jump drive': free = functools.reduce(lambda p, q: p.intersection(q), [sq(G.hull(z), -SKIN_) for z in lv])          # the main corridor goes through this hall in a tube of its own, so it does not cut the hall
         for q in done:
             if q['z'][0] < z1 and q['z'][1] > z0: free = free.difference(sq(q['poly'], WALL_))
         for sx in ((1, -1) if s['pair'] else (1,)):
