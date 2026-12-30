@@ -16,7 +16,7 @@ def far(y): return OUTER.intersection(LineString([(0, y), (99, y)])).bounds[2]
 both = lambda *P: [(k*x, y) for x, y in P for k in ((1, -1) if x else (1,))]
 # oxygen detectors at the floor of the two oxygen rooms: on the walls, on the inner side of the legs of the balls, on the cradles. Three of them stand within 11.5 m of every place on the floor, so that two of three can decide
 VOTE = dict(up=both((0.0, -279.6), (7.6, -291.1), (4.7, -282.2), (18.4, -286.1), (30.7, -295.0), (7.5, -298.4), (13.0, -298.4), (24.5, -298.4), (28.5, -298.4), (17.5, -279.6), (23.5, -279.6), (34.5, -279.6), (38.4, -289.0), (38.4, -283.6)),
-            lo=both((0.0, -292.7), (14.5, -292.7), (29.0, -282.7), (7.25, -282.7), (21.75, -292.7), (2., -299.2), (20.0, -299.2), (34.0, -299.2), (9.5, -279.7), (13.0, -279.7), (28.0, -279.7), (33.0, -279.7), (38.4, -294.5), (38.4, -292.5)))
+            lo=both((0.0, -292.7), (14.5, -292.7), (29.0, -282.7), (7.25, -283.1), (21.75, -292.3), (2., -299.2), (20.0, -299.2), (34.0, -299.2), (9.5, -279.7), (13.0, -279.7), (28.0, -279.7), (33.0, -279.7), (38.4, -294.5), (38.4, -292.5)))
 def third(k): return max(sorted(math.dist((x+.5, y+.5), p) for p in VOTE[k])[2] for x in range(-39, 39) for y in range(-300, -278))
 def in_tank(x, y, d=.3): return any(math.dist((x, y), t[:2]) < t[2]+d for t in TK)
 @functools.lru_cache(None)
@@ -32,7 +32,7 @@ def places():
         MS=q([(PR['way_x']-3.2, PR['y0']+.2, W0), (43.2, OX['way_y']+3.1, W1), (43.2, OX['way_y']+3.1, F), (46.2, -261., F), (46.2, -261., W0), (46.2, -261., W1)], 'at a door or the stair'))
     fl = lambda F_, L, d: [(x, y, F_+d) for x, y in L]; Fu, G = OX['up'][0], OX['walk']; Fl = OX['low'][0]
     o['OXU'] = dict(GO=[(*p, 'at 0.3 m over the floor') for p in fl(Fu, VOTE['up'], .3)]+[(*p, 'at 1.5 m on the gallery') for p in fl(G, [(-37.6, -294.), (0., -298.9), (37.6, -294.)], 1.5)], IR=[(k*38.4, y, Fu+13) for k in (1, -1) for y in (-299.3, -278.7)], AS=[(0., -279.4, G+2.4)], H=[], ST=[(x, y, z) for z in (Fu, G) for x in (-30., -10., 10., 30.) for y in ((-299.6,) if z == G else (-278.4,))], MS=[(k*37.6, OX['way_y']+3.1, G) for k in (1, -1)]+[(12., -286.2, Fu)])
-    o['OXL'] = dict(GO=[(*p, 'at 0.3 m over the floor') for p in fl(Fl, VOTE['lo'], .3)]+[(*p, 'at 1.5 m in the aisle') for p in fl(Fl, [(-24., -299.4), (0., -299.4), (24., -299.4)], 1.5)], IR=[(k*38.4, y, -19.) for k in (1, -1) for y in (-299.3, -278.7)], AS=[(0., -299.4, -31.)], H=[(k*21.75, -294.4, Fl+2.2) for k in (1, -1)], ST=[(x, -299.6, Fl) for x in (-32., -11., 11., 32.)], MS=[(k*37.6, OX['way_y']+3.1, Fl) for k in (1, -1)])
+    o['OXL'] = dict(GO=[(*p, 'at 0.3 m over the floor') for p in fl(Fl, VOTE['lo'], .3)]+[(*p, 'at 1.5 m in the aisle') for p in fl(Fl, [(-24., -299.4), (0., -299.4), (24., -299.4)], 1.5)], IR=[(k*38.4, y, -19.) for k in (1, -1) for y in (-299.3, -278.7)], AS=[(0., -299.4, -31.)], H=[(k*24.6, -295.2, Fl+2.2) for k in (1, -1)], ST=[(x, -299.6, Fl) for x in (-32., -11., 11., 32.)], MS=[(k*37.6, OX['way_y']+3.1, Fl) for k in (1, -1)])
     x, dk = SH['x'], SH['deck']; o['SHD'] = dict(S=[(x, -374., dk), (x, -362., dk), (x, SH['dome'][0], dk), (x, -326., dk), (x, -310., dk)], ST=[(x+1.9, -368., dk), (x+7., SH['dome'][0], dk), (x+4.3, -310., dk)], MS=[(x-1.5, SH['y0']+.5, dk)], IR=[], GO=[], AS=[])
     o['CST'] = dict(BD=[(k*59.6, y, CI['z1']-3.6) for k in (1, -1) for y in (-369., -354., -334., -314.)], ST=[(-60+20*(i+.5), CI['y0']+20*(j+.5), CI['z0']) for i in range(6) for j in range(4)], MS=[(w-1.9, CI['y0']+.3, CI['z0']) for w in CI['ways']], GO=[(w, CI['y0']+2.5, CI['z0']+1.5) for w in CI['ways']])
     return o
@@ -63,10 +63,11 @@ def calc():
     o.reach = w; check(w <= 7.5, 'Propellant hall: no place under the roof further than 7.5 m from a hydrogen detector, m', round(w, 1))
     s = [p for p in places()['PRP']['ST'] if p[0] > 0 and p[2] == 0.]; dark = [(x, y) for x in range(43, 81, 2) for y in range(-299, -213, 2) if OUTER.buffer(-.4).contains(Point(x, y)) and not in_tank(x, y) and not any(math.dist((x, y), p[:2]) < 21.3 and not any(Point(t[:2]).buffer(t[2]-.5).intersects(LineString([(x, y), p[:2]])) for t in TK) for p in s)]; o.dark = dark; check(len(dark) == 0, 'Propellant hall: every place on a walkway level sees a strobe within 21.3 m past the tanks', 'yes' if not dark else str(dark[:6]))
     H_ = [p for p in HOSE['PRP'] if p[0] > 0]; o.reach_h = {z: max(min(math.dist((x, y), h[:2]) for h in H_ if h[2] == z) for x in range(43, 81, 2) for y in range(-299, -213, 2) if OUTER.contains(Point(x, y)) and not in_tank(x, y)) for z in (PR['floor'], 0.)}; return o
+YA = -305.          # between the shield tank and the double wall
 def main():
     """[(tag, points, DN or None)] of the starboard spray main: from a nozzle in the front wall of the shield tank, through the roof corner of the hall, down the aft wall and along the pumps"""
-    F = PR['floor']; return [('FW-15-S main', [(53.6, SH['y1']-1., 36.8), (53.6, -303., 36.8), (53.6, -303., 32.6), (53.6, -299.4, 32.6), (53.6, -299.4, -26.5), (46., -299.4, -26.5), (46., -223., -26.5)], None), ('FW-32-S hose', [(53.6, -299.4, 1.2), (56.6, -299.4, 1.2)], 65)]
-ZB, YV, YG, XR = 34.8, SH['y0']-2., -302.2, 37.4          # hose main of the booster: height between the reactor hall and the shield tank, the space aft of the tank, the space forward of the reactor hall, its risers
+    F = PR['floor']; return [('FW-15-S main', [(53.6, SH['y1']-1., 36.8), (53.6, YA, 36.8), (53.6, YA, 32.6), (53.6, -299.4, 32.6), (53.6, -299.4, -26.5), (46., -299.4, -26.5), (46., -223., -26.5)], None), ('FW-32-S hose', [(53.6, -299.4, 1.2), (56.6, -299.4, 1.2)], 65)]
+ZB, YV, YG, XR = 34.8, SH['y0']-2., -305., 37.4          # YA = YG: nothing runs along inside the double wall y -304 to -300 (S-143); hose main of the booster: height between the reactor hall and the shield tank, the space aft of the tank, the space forward of the reactor hall, its risers
 LOW, SPARE = .02, .3          # m the shield tank may fall before LT-15-1 gives the alarm (the hydrogen valves may not open below it), bar that have to be left where only gravity gives the pressure
 PUMP15 = ((2.6, -390.), (-2.6, -390.))                          # SBP-15-1 and 2 in the upper engine plant
 def wet():
@@ -74,8 +75,8 @@ def wet():
     G, L = OX['walk'], OX['low'][0]; o = [('FW-15 booster suction', [(0., SH['y0']+1., 36.8), (0., PUMP15[0][1], 36.8), (0., PUMP15[0][1], 33.)], 250), ('FW-15 pump header', [(PUMP15[0][0], PUMP15[0][1], 33.), (PUMP15[1][0], PUMP15[0][1], 33.)], 200), ('FW-15 hose main', [(PUMP15[0][0], PUMP15[0][1], 33.), (PUMP15[0][0], PUMP15[0][1], ZB), (PUMP15[0][0], YG, ZB)], 100)]
     for k, S in ((1, 'S'), (-1, 'P')):
         q = lambda *P: [(k*x, y, z) for x, y, z in P]; x0 = k*PUMP15[0][0]
-        o += [(f'FW-15-{S} hose riser', [(PUMP15[0][0], YG, ZB), *q((XR, YG, ZB), (XR, YG, 28.))], 100), (f'FW-17-{S} hose', q((XR, YG, 28.), (45.9, YG, 28.), (45.9, -270.2, 28.), (45.9, -270.2, 25.2)), 80),
-              (f'FW-17-{S} oxygen room', q((XR, YG, 28.), (36.2, YG, 28.), (36.2, -299.45, 28.), (36.2, -299.45, G+1.2)), 65), (f'EW-17-{S} shower', q((36.2, -299.45, 28.), (33.6, -299.45, 28.), (33.6, -299.45, G+2.3)), 32),
+        o += [(f'FW-15-{S} hose riser', [(PUMP15[0][0], YG, ZB), *q((XR, YG, ZB))], 100), (f'FW-17-{S} hose', q((XR, YG, ZB), (45.9, YG, ZB), (45.9, YG, 33.7), (45.9, -298.2, 33.7), (45.9, -298.2, 28.), (45.9, -270.2, 28.), (45.9, -270.2, 25.2)), 80),
+              (f'FW-17-{S} oxygen room', q((XR, YG, ZB), (36.2, YG, ZB), (36.2, -298.8, ZB), (36.2, -298.8, 28.), (36.2, -299.45, 28.), (36.2, -299.45, G+1.2)), 65), (f'EW-17-{S} shower', q((36.2, -299.45, 28.), (33.6, -299.45, 28.), (33.6, -299.45, G+2.3)), 32),
               (f'FW-32-{S} oxygen room', q((46., -299.4, -26.5), (46., -298.7, -26.5), (36.2, -298.7, -26.5), (36.2, -299.45, -26.5), (36.2, -299.45, L+1.2)), 65), (f'EW-32-{S} shower', q((36.2, -299.45, -26.5), (33.6, -299.45, -26.5), (33.6, -299.45, L+2.3)), 32)]
     return o
 Q_HOSE, Q_SHOWER, NEED = 379., 76., 4.5          # L/min of one hose and of one shower, bar at the hose valve

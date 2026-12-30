@@ -1,10 +1,18 @@
 item,why,decision needed from
-Overlaps with other sets,411 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
+Overlaps with other sets,401 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
 Hangar: dry pipe case,"If the bays became plain dry pipes, 6,515 L/min for 90 min = 586 m³ would be needed. The tanks hold 553 m³ and last 85 min.",Fire engineer
 Hangar: preaction valves,"Room for them in 36HV01, compressor, pressure switch, drains and a slope of 2 to 4 mm/m are not drawn; the 3D pipes are level. The filling time needs a test.",Fire
 Hangar: supports of the main to bay A,"It crosses the closed space over the ceiling of deck 35. No steel is drawn there to hang it on, and no hatch to reach it.","Structural, Architect"
 Fire pipes in stairs feed other rooms,"Stairs EP, ES, HP, HS, KP, KS, L. NFPA 101 lets a stair hold only what serves the stair: to be checked against NFPA 101, or a shaft of their own.","Fire, Architect, lead"
 Hoses in the hangar bays,"Dry pipe DN 100, 493 L in each bay, full after about 78 s with one hose. Two hoses open leave 5.2 bar, 4.5 needed.",Fire
+Burst wheel of the energy halls,"Not covered by fire protection: neighbour wheels, a harder hit than the armour was made for, wheels that cannot give their energy away, people in the nacelle. The outer panel must open to space at once, F-227.","Structure, Electrical"
+Round jump lead between the oxygen rooms,"Needs a second outer wall with nitrogen in the gap over 41 m, and the proof that an arc stays inside. The 3D model has one wall.",Maker of the lead
+Pipes at the fire pumps,Suction and discharge pieces between the pumps FP and the mains are not in the routes; the flanges are known from set D.,"Fire protection, next step"
+Skin of the armour in the energy halls,The 10 mm skin needs 50 mm of ceramic felt and a sheet against a fire in the hall: a fire test and room in front of it.,"Structure, Architect"
+Generator rooms: argon on deck 6,"Argon floods 526 m³ in 10 min and leaves through an outlet to space. A test with burning sodium, the tightness of doors and ducts and the 250 Pa of the walls are open. A valve to space that sticks open pulls the room 250 Pa under the corridor in 0.4 s: hence two valves in series, and walls checked for it","Specialist, Structure, Mechanical"
+Generator rooms: how long sodium stays hot,2.1 t of sodium at 270 °C and more can light again when air comes in. The argon must stay until it is under 115 °C. The time is not calculated,"Specialist, reactor designer"
+Generator rooms: floors of deck 5,"Sprinklers and drains of deck 5 stay. The floor over the four rooms must hold 50 mm of water, tested, with no hole through it","Architect, Structure"
+Generator rooms: argon bottles,"2 x 41 bottles of 80 L in each of the stores 06RP06 and 06RS06, 11 t a store","Architect, Structure"
 Valve pieces in the riser rooms,"The pieces between riser and deck main, 4 to 5 m, are drawn on F-501 but are not in the 3D model.",Fire
 Feed pipes in stairs,"Pipes DN 65 to DN 100 stand in a corner of stairs E, H, K and L, F-215. The corner beside the door must stay free, and each floor needs a hole.","Architect, Structure"
 Cargo hold: water supply,"10,685 L/min for 90 min = 962 m³. Taken from the ship water tanks. F-213 proposes the pump rooms in the tank galleries; pumps and mains are not in the 3D model.","Lead, Architect"

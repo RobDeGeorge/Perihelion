@@ -1280,6 +1280,38 @@ XV-15-24,order,DO,,shuts without power
 XV-15-24,open and shut,DI,,
 XV-35-1,order,DO,,shuts without power
 XV-35-1,open and shut,DI,,
+XV-15-25,order,DO,,shuts without power
+XV-15-25,open and shut,DI,,
+XV-15-26,order,DO,,shuts without power
+XV-15-26,open and shut,DI,,
+XV-15-27,order,DO,,shuts without power
+XV-15-27,open and shut,DI,,
+XV-15-28,order,DO,,shuts without power
+XV-15-28,open and shut,DI,,
+XV-15-29,order,DO,,shuts without power
+XV-15-29,open and shut,DI,,
+XV-15-30,order,DO,,shuts without power
+XV-15-30,open and shut,DI,,
+XV-15-31,order,DO,,shuts without power
+XV-15-31,open and shut,DI,,
+XV-15-32,order,DO,,shuts without power
+XV-15-32,open and shut,DI,,
+XV-32-50,order,DO,,shuts without power
+XV-32-50,open and shut,DI,,
+XV-32-51,order,DO,,shuts without power
+XV-32-51,open and shut,DI,,
+XV-32-52,order,DO,,shuts without power
+XV-32-52,open and shut,DI,,
+XV-32-53,order,DO,,shuts without power
+XV-32-53,open and shut,DI,,
+XV-32-54,order,DO,,shuts without power
+XV-32-54,open and shut,DI,,
+XV-32-55,order,DO,,shuts without power
+XV-32-55,open and shut,DI,,
+XV-32-56,order,DO,,shuts without power
+XV-32-56,open and shut,DI,,
+XV-32-57,order,DO,,shuts without power
+XV-32-57,open and shut,DI,,
 OD-21-LT-1,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-21-LT-2,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-21-LT-3,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
@@ -1369,3 +1401,88 @@ SU-35-2B,running,DI,,locked while a dump valve of the reactor is not shut
 LT-35-1,level in the cistern sump,AI,mm,
 LT-35-2,level in the cistern,AI,m,also to Reactor control
 QT-35-1,radioactivity in the cistern sump,AI,Bq/L,locks SU-35-2 and XV-35-1
+SU-32-5,run,DI,,
+SU-32-5,fault,DI,,
+SU-32-5,level,AI,m,pit full at two of three: charging stops
+SU-32-5,conductivity,AI,uS/cm,
+SU-32-6,run,DI,,
+SU-32-6,fault,DI,,
+SU-32-6,level,AI,m,pit full at two of three: charging stops
+SU-32-6,conductivity,AI,uS/cm,
+SU-32-7,run,DI,,
+SU-32-7,fault,DI,,
+SU-32-7,level,AI,m,pit full at two of three: charging stops
+SU-32-7,conductivity,AI,uS/cm,
+SU-32-8,run,DI,,
+SU-32-8,fault,DI,,
+SU-32-8,level,AI,m,pit full at two of three: charging stops
+SU-32-8,conductivity,AI,uS/cm,
+XV-15-25,order,DO,,shuts without power
+XV-15-25,open and shut,DI,,
+XV-15-26,order,DO,,shuts without power
+XV-15-26,open and shut,DI,,
+XV-15-27,order,DO,,shuts without power
+XV-15-27,open and shut,DI,,
+XV-15-28,order,DO,,shuts without power
+XV-15-28,open and shut,DI,,
+XV-15-29,order,DO,,shuts without power
+XV-15-29,open and shut,DI,,
+XV-15-30,order,DO,,shuts without power
+XV-15-30,open and shut,DI,,
+XV-15-31,order,DO,,shuts without power
+XV-15-31,open and shut,DI,,
+XV-15-32,order,DO,,shuts without power
+XV-15-32,open and shut,DI,,
+XV-32-50,order,DO,,shuts without power
+XV-32-50,open and shut,DI,,
+XV-32-51,order,DO,,shuts without power
+XV-32-51,open and shut,DI,,
+XV-32-52,order,DO,,shuts without power
+XV-32-52,open and shut,DI,,
+XV-32-53,order,DO,,shuts without power
+XV-32-53,open and shut,DI,,
+XV-32-54,order,DO,,shuts without power
+XV-32-54,open and shut,DI,,
+XV-32-55,order,DO,,shuts without power
+XV-32-55,open and shut,DI,,
+XV-32-56,order,DO,,shuts without power
+XV-32-56,open and shut,DI,,
+XV-32-57,order,DO,,shuts without power
+XV-32-57,open and shut,DI,,
+FP2-32-S,run,DO,,with the start of the fuel cell
+FP2-32-S,running,DI,,
+FP2-32-S,pressure,AI,kPa,
+FP2-32-S,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+FPO-32-S,run,DO,,with the start of the fuel cell
+FPO-32-S,running,DI,,
+FPO-32-S,pressure,AI,kPa,
+FPO-32-S,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+EVF-24-S,"gas temperature, hydrogen",AI,degC,under 0: gas valve shuts
+EVF-24-S,"gas temperature, oxygen",AI,degC,under 0: gas valve shuts
+ET-29-S,level,AI,%,falls: the loop leaks
+FP2-32-P,run,DO,,with the start of the fuel cell
+FP2-32-P,running,DI,,
+FP2-32-P,pressure,AI,kPa,
+FP2-32-P,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+FPO-32-P,run,DO,,with the start of the fuel cell
+FPO-32-P,running,DI,,
+FPO-32-P,pressure,AI,kPa,
+FPO-32-P,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+EVF-24-P,"gas temperature, hydrogen",AI,degC,under 0: gas valve shuts
+EVF-24-P,"gas temperature, oxygen",AI,degC,under 0: gas valve shuts
+ET-29-P,level,AI,%,falls: the loop leaks
+PW-24-1,run,DI,,
+PW-24-1,level of the tank,AI,%,
+PW-24-1,hydrogen over the water,AI,%,over 1: pump stops
+PW-24-1,temperature,AI,degC,
+PW-24-2,run,DI,,
+PW-24-2,level of the tank,AI,%,
+PW-24-2,hydrogen over the water,AI,%,over 1: pump stops
+PW-24-2,temperature,AI,degC,
+GO-32,pressure,AI,kPa,230 absolute at the end of a tank; over 260 both reducers shut
+GO-21,pressure,AI,kPa,230 absolute at the end of a tank; over 260 both reducers shut
+PV-32-1,position,AO,%,"two reducers in series; shut with XV-32-42, 43"
+PV-32-2,position,AO,%,"two reducers in series; shut with XV-32-42, 43"
+NB-23-J,pressure,AI,bar,
+NB-32-S,pressure,AI,bar,
+NB-32-P,pressure,AI,bar,

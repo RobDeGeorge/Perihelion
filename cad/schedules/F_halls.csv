@@ -20,3 +20,6 @@ Upper oxygen room,OXU,oxygen,"1,716",none on the liquid; hoses for people,-,-,-,
 Lower oxygen room,OXL,oxygen,"1,716",none on the liquid; hoses for people,-,-,-,main of the prop. hall,"F-223, concept"
 Shield tank tunnel,SHD,no fire load,497,"detectors, extinguishers",-,-,-,none,"F-224, concept"
 Coolant cistern,CST,"empty, planks","9,600","detectors, extinguishers",-,-,-,none,"F-224, concept"
+Jump drive hall,JMP,"electrical, helium","5,472",hoses; cab: pre-action sprinklers,946,60,57,shield tank,"F-225, concept"
+"Energy hall, starboard",ENS,"electrical, flywheels",850,hoses; switch room: nitrogen,946,60,57,shield tank,"F-226, concept"
+"Energy hall, port",ENP,"electrical, flywheels",850,hoses; switch room: nitrogen,946,60,57,shield tank,"F-226, concept"

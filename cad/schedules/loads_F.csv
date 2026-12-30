@@ -1,6 +1,18 @@
 tag,name,room,deck,kw,volts,phases,essential,side,motor
+GR-06RP04,"Release panel argon and sodium alarm, room 06RP04",06RP04,6,0.3,120,1,life safety,B,no
+GR-06RP07,"Release panel argon and sodium alarm, room 06RP07",06RP07,6,0.3,120,1,life safety,B,no
+GR-06RS04,"Release panel argon and sodium alarm, room 06RS04",06RS04,6,0.3,120,1,life safety,A,no
+GR-06RS07,"Release panel argon and sodium alarm, room 06RS07",06RS07,6,0.3,120,1,life safety,A,no
+DPS-32-J,Supply 24 V with battery: detectors of the jump drive hall and nitrogen of the ducts,,32,0.65,120,1,life safety,A,no
+DPS-32-ES,"Supply 24 V with battery: detectors of the energy hall, starboard",,32,0.15000000000000002,120,1,life safety,A,no
+DPS-32-EP,"Supply 24 V with battery: detectors of the energy hall, port",,32,0.15000000000000002,120,1,life safety,B,no
+DPS-23-OA,"Supply 24 V with battery: oxygen detectors of both oxygen rooms, side A; one is enough for all",,23,0.25,120,1,life safety,A,no
+DPS-23-OB,"Supply 24 V with battery: oxygen detectors of both oxygen rooms, side B; one is enough for all",,23,0.25,120,1,life safety,B,no
+DPS-32-SW,Supply 24 V with battery: detectors and nitrogen valves of the four switch rooms,,32,0.2,120,1,life safety,B,no
+PA-23-J,"Pre-action valve, control cab of the jump drive hall",,23,0.1,120,1,life safety,B,no
 GA-06-1,"Gas alarm panel, hydrogen",,6,0.5,120,1,life safety,A+B,no
 GA-06-2,"Gas alarm panel, oxygen",,6,0.5,120,1,life safety,A+B,no
+GA-06-3,"Gas alarm panel, low oxygen in halls V14 to V16",,6,0.5,120,1,life safety,A+B,no
 DV-32-1,"Deluge valve, propellant hall, tank HT-32-1",,32,0.1,120,1,life safety,A+B,no
 DV-32-2,"Deluge valve, propellant hall, tank HT-32-2",,32,0.1,120,1,life safety,A+B,no
 DV-32-3,"Deluge valve, propellant hall, tank HT-32-3",,32,0.1,120,1,life safety,A+B,no

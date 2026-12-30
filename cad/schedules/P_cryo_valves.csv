@@ -7,10 +7,10 @@ XV-32-5,"HT-32-5 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen
 XV-32-6,"HT-32-6 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
 XV-32-7,"HT-32-1 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
 XV-32-8,"HT-32-2 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
-XV-32-9,"HT-32-3 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-9,"HT-32-3 second outlet valve, before the pump",liquid hydrogen,700,"nitrogen, spring",shuts
 XV-32-10,"HT-32-4 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
 XV-32-11,"HT-32-5 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
-XV-32-12,"HT-32-6 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-12,"HT-32-6 second outlet valve, before the pump",liquid hydrogen,700,"nitrogen, spring",shuts
 XV-32-13,"Manifold, aft wall, starboard",liquid hydrogen,600,"nitrogen, spring",shuts
 XV-32-14,"Manifold, aft wall, port",liquid hydrogen,600,"nitrogen, spring",shuts
 XV-32-15,"Fill line, starboard, inner",liquid hydrogen,300,"nitrogen, spring",shuts
@@ -88,3 +88,19 @@ XV-15-22,At the hull,shield water,400,motor,stays
 XV-15-23,Riser to the top of the tank,shield water,400,motor,stays
 XV-15-24,Tunnel drain at the plant wall,shield water,100,"motor, battery",shuts
 XV-35-1,"Cistern drain, behind the pumps",cistern drain,80,"motor, key",shuts
+XV-15-25,"Shield water of the charge, starboard, suction, on the tank",shield water,500,"motor, battery",shuts
+XV-15-26,"Shield water of the charge, starboard, suction, second",shield water,500,"motor, battery",shuts
+XV-15-27,"Shield water of the charge, starboard, return, on the tank",shield water,500,"motor, battery",shuts
+XV-15-28,"Shield water of the charge, starboard, return, second",shield water,500,"motor, battery",shuts
+XV-15-29,"Shield water of the charge, port, suction, on the tank",shield water,500,"motor, battery",shuts
+XV-15-30,"Shield water of the charge, port, suction, second",shield water,500,"motor, battery",shuts
+XV-15-31,"Shield water of the charge, port, return, on the tank",shield water,500,"motor, battery",shuts
+XV-15-32,"Shield water of the charge, port, return, second",shield water,500,"motor, battery",shuts
+XV-32-50,"Hydrogen to the fuel cell, starboard, at the hall",liquid hydrogen,25,"nitrogen, spring",shuts
+XV-32-51,"Hydrogen to the fuel cell, starboard, under deck 24",liquid hydrogen,25,"nitrogen, spring",shuts
+XV-32-52,"Hydrogen to the fuel cell, port, at the hall",liquid hydrogen,25,"nitrogen, spring",shuts
+XV-32-53,"Hydrogen to the fuel cell, port, under deck 24",liquid hydrogen,25,"nitrogen, spring",shuts
+XV-32-54,"Oxygen to the fuel cell, starboard, at the hall",liquid oxygen,25,"nitrogen, spring",shuts
+XV-32-55,"Oxygen to the fuel cell, starboard, under deck 24",liquid oxygen,25,"nitrogen, spring",shuts
+XV-32-56,"Oxygen to the fuel cell, port, at the hall",liquid oxygen,25,"nitrogen, spring",shuts
+XV-32-57,"Oxygen to the fuel cell, port, under deck 24",liquid oxygen,25,"nitrogen, spring",shuts

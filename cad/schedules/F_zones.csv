@@ -9,8 +9,8 @@ deck,zone,part,m2,extra hazard m2,valves,type
 5,port,aft,"3,208",198,1 3 4,wet
 5,starboard,aft,"3,615",357,2 3 4,wet
 6,all,tower,"2,906",0,1,wet
-6,port,aft,"3,969",227,1 3 4,wet
-6,starboard,aft,"4,601",413,2 3 4,wet
+6,port,aft,"3,685",227,1 3 4,wet
+6,starboard,aft,"4,317",413,2 3 4,wet
 7,all,tower,"3,801",0,1,wet
 8,all,tower,"4,281",0,1,wet
 9,all,tower,"4,733",169,1,wet

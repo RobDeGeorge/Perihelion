@@ -38,3 +38,50 @@ FE-SHD-1,Shield tank tunnel,15.0,-382.4,39.0
 FE-SHD-2,Shield tank tunnel,12.5,-310.0,39.0
 FE-CST-1,Cistern,-17.7,-383.6,-48.0
 FE-CST-2,Cistern,21.5,-383.6,-48.0
+FH-JMP-1,Jump drive hall,37.1,-253.0,0.0
+FH-JMP-2,Jump drive hall,-37.1,-253.0,0.0
+FH-JMP-3,Jump drive hall,37.1,-221.0,0.0
+FH-JMP-4,Jump drive hall,-37.1,-221.0,0.0
+FH-JMP-5,Jump drive hall,37.1,-253.0,-36.0
+FH-JMP-6,Jump drive hall,-37.1,-253.0,-36.0
+FH-JMP-7,Jump drive hall,37.1,-221.0,-36.0
+FH-JMP-8,Jump drive hall,-37.1,-221.0,-36.0
+FH-JMP-9,Jump drive hall,-10.5,-261.55,-36.0
+FH-JMP-10,Jump drive hall,11.0,-190.75,-36.0
+FH-ENS-1,"Energy hall, starboard",152.6,-139.4,-12.0
+FH-ENS-2,"Energy hall, starboard",152.6,-117.6,-12.0
+FH-ENS-3,"Energy hall, starboard",152.6,-139.4,-24.0
+FH-ENS-4,"Energy hall, starboard",152.6,-117.6,-24.0
+FH-ENS-5,"Energy hall, starboard",152.6,-139.4,-36.0
+FH-ENS-6,"Energy hall, starboard",152.6,-117.6,-36.0
+FH-ENP-1,"Energy hall, port",-152.6,-139.4,-12.0
+FH-ENP-2,"Energy hall, port",-152.6,-117.6,-12.0
+FH-ENP-3,"Energy hall, port",-152.6,-139.4,-24.0
+FH-ENP-4,"Energy hall, port",-152.6,-117.6,-24.0
+FH-ENP-5,"Energy hall, port",-152.6,-139.4,-36.0
+FH-ENP-6,"Energy hall, port",-152.6,-117.6,-36.0
+FH-ENG-1,Engine halls,11.6,-389.72,-28.0
+FH-ENG-2,Engine halls,64.0,-389.72,-28.0
+FH-ENG-3,Engine halls,11.6,-389.72,0.0
+FH-ENG-4,Engine halls,64.0,-389.72,0.0
+FH-ENG-5,Engine halls,-11.6,-389.72,-28.0
+FH-ENG-6,Engine halls,-64.0,-389.72,-28.0
+FH-ENG-7,Engine halls,-11.6,-389.72,0.0
+FH-ENG-8,Engine halls,-64.0,-389.72,0.0
+FE-JMP-1,Jump drive hall,37.2,-255.0,0.0
+FE-JMP-2,Jump drive hall,-37.2,-255.0,0.0
+FE-JMP-3,Jump drive hall,37.2,-223.0,0.0
+FE-JMP-4,Jump drive hall,-37.2,-223.0,0.0
+FE-JMP-5,Jump drive hall,37.2,-255.0,-36.0
+FE-JMP-6,Jump drive hall,-37.2,-255.0,-36.0
+FE-JMP-7,Jump drive hall,37.2,-223.0,-36.0
+FE-JMP-8,Jump drive hall,-37.2,-223.0,-36.0
+FE-JMP-9,Jump drive hall,5.6,-254.6,4.9
+FE-JMP-10,Jump drive hall,27.0,-190.6,-36.0
+FE-JMP-11,Jump drive hall,-27.0,-190.6,-36.0
+FE-ENS-1,"Energy hall, starboard",152.6,-119.4,-12.0
+FE-ENS-2,"Energy hall, starboard",152.6,-119.4,-24.0
+FE-ENS-3,"Energy hall, starboard",152.6,-119.4,-36.0
+FE-ENP-1,"Energy hall, port",-152.6,-119.4,-12.0
+FE-ENP-2,"Energy hall, port",-152.6,-119.4,-24.0
+FE-ENP-3,"Energy hall, port",-152.6,-119.4,-36.0
