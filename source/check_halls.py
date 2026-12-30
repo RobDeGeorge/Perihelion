@@ -20,6 +20,10 @@ for i, q in enumerate(H.REFUGES):        # refuges built into the walls: 2.3 m d
     if q['wall']: V.append((f"refuge{i+1} {q['hall']}", box(*b), z, z+2.7))
 p_ = H.PLANT; [V.append((f'{n} engine plant', Polygon([(-p_['hx'], p_['y0']), (p_['hx'], p_['y0']), (p_['hx'], p_['y1']), (-p_['hx'], p_['y1'])]).difference(Polygon([(-p_['block_x'], p_['y0']), (p_['block_x'], p_['y0']), (p_['block_x'], p_['block_y']), (-p_['block_x'], p_['block_y'])])), *p_[k])) for n, k in (('upper', 'up'), ('lower', 'low'))]
 s_ = H.SPINE; [V.append((f"spine cargo bays {'SP'[k < 0]}", Polygon([(k*s_['x0'], s_['y0']), (k*s_['x1'], s_['y0']), (k*s_['x1'], s_['y1']), (k*s_['x0'], s_['y1'])]), s_['z0'], s_['z1'])) for k in (1, -1)]
+n_ = H.NAC; yc = lambda u: n_['way_y']+n_['k']*(max(u, n_['u1'])-n_['u1'])
+for k in (1, -1):
+    V.append((f"nacelle drive {'SP'[k < 0]}", Polygon([(k*(n_['x']+e*n_['half']), y) for e, y in ((-1, n_['y0']), (1, n_['y0']), (1, n_['y1']), (-1, n_['y1']))]), n_['floor'], n_['top']))
+    for a, b, z0, z1 in ((83.05, 84.4, 0, 2.6), (84.4, 90, 0, 4.2), (90, 95, -4, 4.2), (95, 109, -4, .9), (109, 114, -8, .9), (114, 131, -8, -3.2), (131, 136, -12, -3.2), (136, 141.85, -12, -7.4)): V.append((f"way to the nacelle {'SP'[k < 0]} {a}", Polygon([(k*a, yc(a)+(n_['v'][0] if a > 84 else -.95)), (k*b, yc(b)+(n_['v'][0] if a > 84 else -.95)), (k*b, yc(b)+(n_['v'][1] if a > 84 else .95)), (k*a, yc(a)+(n_['v'][1] if a > 84 else .95))]).buffer(-.06), z0, z1))
 w_ = H.TANK; [V.append((f"water tank {'SP'[k < 0]}", Polygon([(k*w_['x0'], w_['y0'])]+[(k*x, y) for y, x in w_['outer']]+[(k*w_['x0'], w_['y1'])]), w_['z0'], w_['z1'])) for k in (1, -1)]
 b_ = H.SENSOR; add('sensor bay', b_['xi'][0], b_['xo'][0], b_['y0'], b_['y1'], b_['z0'], b_['z1'][0], True)
 bad = []
