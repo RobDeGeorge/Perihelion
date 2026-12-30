@@ -64150,6 +64150,29 @@
   },
   {
    "section": "core_engine",
+   "deck": 15,
+   "floor_y": 32,
+   "paths": [
+    {
+     "points": [
+      [
+       -5.7,
+       32.0,
+       420.0
+      ],
+      [
+       5.7,
+       32.0,
+       420.0
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "section": "core_engine",
    "deck": 23,
    "floor_y": 0,
    "paths": [
@@ -64186,6 +64209,29 @@
       [
        5.7,
        -28.0,
+       420.0
+      ]
+     ],
+     "width": 2.6,
+     "loop": false
+    }
+   ]
+  },
+  {
+   "section": "core_engine",
+   "deck": 35,
+   "floor_y": -48,
+   "paths": [
+    {
+     "points": [
+      [
+       -5.7,
+       -48.0,
+       420.0
+      ],
+      [
+       5.7,
+       -48.0,
        420.0
       ]
      ],
