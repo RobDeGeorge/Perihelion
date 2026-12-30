@@ -47,12 +47,14 @@ def what(m):
 def sets(m): return ', '.join(sorted({q[1] for q in m}))
 size = lambda m, g: f'{len(m)} x {max(q[4] for q in m)*1000:.0f}' if len(m) > 1 else f'{m[0][4]*1000:.0f}'
 # ---- walls of the halls
+def _prop(n): g = Polygon(halls.PROP['outer']); return g if n.endswith('starboard') else affinity.scale(g, -1, 1, origin=(0, 0))
 def boxes():
-    S, N, T, Q = halls.SPINE, halls.NAC, halls.TANK, halls.PLANT; o = []
+    S, N, T, Q, PR, OX, SH, CI = halls.SPINE, halls.NAC, halls.TANK, halls.PLANT, halls.PROP, halls.OXY, halls.SHIELD, halls.CIST; o = []
     for m, k in (('starboard', 1), ('port', -1)):
-        for n, x0, x1, y0, y1, z0, z1 in ((f'Spine cargo bay, {m}', S['x0'], S['x1'], S['y0'], S['y1'], S['z0'], S['z1']), (f'Nacelle drive, {m}', N['x']-N['half'], N['x']+N['half'], N['y0'], N['y1'], N['floor'], N['top']), (f'Heat exchanger hall, {m}', 37., 83., -384., -304., -24., 24.), (f'Water tank gallery, {m}', T['x0'], T['xg'], T['y0'], T['yg'], T['z0'], T['z1'])): o.append((n, (min(k*x0, k*x1), y0, z0), (max(k*x0, k*x1), y1, z1)))
+        for n, x0, x1, y0, y1, z0, z1 in ((f'Spine cargo bay, {m}', S['x0'], S['x1'], S['y0'], S['y1'], S['z0'], S['z1']), (f'Nacelle drive, {m}', N['x']-N['half'], N['x']+N['half'], N['y0'], N['y1'], N['floor'], N['top']), (f'Heat exchanger hall, {m}', 37., 83., -384., -304., -24., 24.), (f'Water tank gallery, {m}', T['x0'], T['xg'], T['y0'], T['yg'], T['z0'], T['z1']), (f'Propellant hall, {m}', PR['x0'], 80.5, PR['y0'], PR['y1'], PR['floor'], PR['top'])): o.append((n, (min(k*x0, k*x1), y0, z0), (max(k*x0, k*x1), y1, z1)))
     for r in A.ROOMS():
         if r.id in ('38HS01', '38HP01', '01BF01'): b = r.fp.bounds; o.append((r.type, (b[0], b[1], r.deck.z), (b[2], b[3], r.deck.z+r.h)))
+    o += [('Upper oxygen room', (-OX['hx'], OX['y0'], OX['up'][0]), (OX['hx'], OX['y1'], OX['up'][1])), ('Lower oxygen room', (-OX['hx'], OX['y0'], OX['low'][0]), (OX['hx'], OX['y1'], OX['low'][1])), ('Shield tank', (-SH['hx'], SH['y0'], SH['z0']), (SH['hx'], SH['y1'], SH['z1'])), ('Coolant cistern', (-CI['hx'], CI['y0'], CI['z0']), (CI['hx'], CI['y1'], CI['z1']))]
     return o+[(n, (-Q['hx'], Q['y0'], z[0]), (Q['hx'], Q['y1'], z[1])) for n, z in (('Upper engine plant', Q['up']), ('Lower engine plant', Q['low']))]
 FACE = {(0, 0): 'port wall', (0, 1): 'starboard wall', (1, 0): 'aft wall', (1, 1): 'forward wall', (2, 0): 'floor', (2, 1): 'roof'}
 @functools.lru_cache(None)
@@ -65,6 +67,7 @@ def walls():
                 for e, v in enumerate((lo[i], hi[i])):
                     if (a[i]-v)*(b[i]-v) >= 0: continue
                     f = (v-a[i])/(b[i]-a[i]); p = [a[j]+f*(b[j]-a[j]) for j in range(3)]; u, q = [j for j in range(3) if j != i]
+                    if n[:4] == 'Prop' and not (_prop(n).buffer(.05).contains(Point(p[:2])) and (i == 2 or _prop(n).exterior.distance(Point(p[:2])) < .06)): continue        # its outboard and forward walls run at an angle: only the straight ones, the floor and the roof
                     if not (lo[u] < p[u] < hi[u] and lo[q] < p[q] < hi[q]) or st.contains(Point(p[:2])): continue
                     dim = (w, h); H.setdefault((n, FACE[i, e], i, v), []).append((box(p[u]-dim[0]/2, p[q]-dim[1]/2, p[u]+dim[0]/2, p[q]+dim[1]/2), k, t, y, max(w, h)))
     o = []
@@ -225,7 +228,7 @@ def notes_():
     S = stair_pipes(); near = [q for q in S if q['gap'] < .20]; return ['#Pipes of the fire set', f"Upright fire pipes stand on the landing at the door in {len(S)} stairs. The free width of all doors stays. {min(q['land'] for q in S):.2f} m of the landing stay between pipe and first step.", *([f"In stairs {', '.join(q['stair'] for q in near)} the pipe stands {near[0]['gap']:.2f} m beside the door opening, in the walking line. Move it to the corner, as in stairs H and K."] if near else []), 'Every hole in floor or wall is sealed, 2 h. After NFPA 101 only pipes that serve the stair may pass it, to be checked against the code.']
 def points():
     S = stair_pipes(); near = [q for q in S if q['gap'] < .20]; C_ = stair_cross(); W = in_way(); D = [(q, d, v) for q in W for d, v in q['doors']]; bad = [x for x in D if x[2] < B.DOOR_CLEAR]; O = []; wall = walls()
-    O.append((f'{len(sleeves())} sleeves in floors, {len(roofs())} in ceilings under closed space, and {len(wall)} holes in walls, floors and roofs of the halls', 'A-609, from the routes of sets E, F, M, P and T. None is in the 3D model. Each needs a frame and a seal, 2 h where the floor or wall has 2 h, and tight where it holds pressure', 'Structural, modeller'))
+    O.append((f'{len(sleeves())} sleeves in floors, {len(roofs())} in ceilings under closed space, and {len(wall)} holes in walls, floors and roofs of the halls', 'A-609 and A-618, from the routes of sets E, F, M, P and T. None is in the 3D model. Each needs a frame and a seal, 2 h where the floor or wall has 2 h, and tight where it holds pressure', 'Structural, modeller'))
     if near: O.append((f"Stairs {', '.join(q['stair'] for q in near)}: fire pipe beside the door", f"A-505. DN {DN[near[0]['d']]} stands {near[0]['gap']:.2f} m beside the door opening and {near[0]['wall']+near[0]['d']/2:.2f} m from the wall, where people turn to the flight. Move it {near[0]['side']+near[0]['d']/2-.25:.2f} m inboard, into the corner as in stairs H and K", 'Fire protection'))
     if C_: O.append((f"{len(C_)} pipes cut through stairs {', '.join(sorted({c[0] for c in C_}))}", 'A-505: '+'; '.join(f'{t} in stairs {s}, {v:.2f} m over a landing' for s, t, k, v in C_)+'. They have to go round the shaft', 'Fire protection'))
     if S: O.append(('Fire pipes in stairs feed other rooms', f"Stairs {', '.join(q['stair'] for q in S)}. After NFPA 101 a stair may hold only what serves the stair. To be checked against the code, or give the pipes a shaft of their own", 'Fire protection, lead'))

@@ -12,7 +12,6 @@ Deck,x,y,Set,What,"Left, m",Door within 1 m
 24,44.00,363.95,M,"CHW corridor 25, R corridor 25, S corridor 25",2.16,-
 36,-4.80,182.54,F,SP-38 aft corridor,2.52,-
 36,5.00,197.40,F,SP-38HC01,2.36,-
-36,5.14,232.08,F,SP-38HC03,2.22,"D-36-23, 0.12 beside"
-36,5.00,234.60,F,SP-38HC02,2.36,-
+36,5.07,234.75,F,"SP-38HC02, SP-38HC03",2.22,-
 36,-7.20,248.15,F,SP-38 forward corridor,2.16,-
 38,-1.65,182.67,F,SP-38 aft corridor,2.41,-

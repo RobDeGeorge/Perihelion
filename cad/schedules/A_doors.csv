@@ -918,15 +918,15 @@ D-14-02,Stairs A,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-14-03,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-14-04,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-15-01,Stairs L,1.10,2.15,90 min,W3,SS1,S2,HW5
-D-15-02,Engine plant,1.60,2.40,none,W2,OP1,-,
-D-15-03,Engine plant,1.60,2.40,none,W2,OP1,-,
+D-15-02,Engine plant,1.60,2.40,45 min,W2,HG1,-,HW11
+D-15-03,Engine plant,1.60,2.40,45 min,W2,HG1,-,HW11
 D-22-01,Stairs A,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-22-02,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-22-03,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
-D-22-04,Fabrication,1.60,2.40,none,W2,OP1,-,
-D-22-05,Fabrication,1.60,2.40,none,W2,OP1,-,
-D-22-06,Water tank,1.60,2.40,none,W2,OP1,-,
-D-22-07,Water tank,1.60,2.40,none,W2,OP1,-,
+D-22-04,Fabrication,1.60,2.40,45 min,W2,HG1,-,HW11
+D-22-05,Fabrication,1.60,2.40,45 min,W2,HG1,-,HW11
+D-22-06,Water tank,1.60,2.40,45 min,W2,HG1,-,HW11
+D-22-07,Water tank,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-01,23EK01 Lookout,1.10,2.15,45 min,W2,SD1,P,HW2
 D-23-02,23EK02 Lookout,1.10,2.15,45 min,W2,SD1,P,HW2
 D-23-03,23EK03 Reading room,1.10,2.15,45 min,W2,SD1,P,HW2
@@ -1129,22 +1129,22 @@ D-23-199,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-23-200,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-23-201,Docking port starboard,1.60,2.15,none,H1,PH1,-,HW8
 D-23-202,Docking port port,1.60,2.15,none,H1,PH1,-,HW8
-D-23-203,Engine one,1.60,2.40,none,W2,OP1,-,
-D-23-204,Engine two,1.60,2.40,none,W2,OP1,-,
+D-23-203,Engine one,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-204,Engine two,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-205,Reactor hall,1.60,2.40,none,W2,OP1,-,
 D-23-206,Reactor hall,1.60,2.40,none,W2,OP1,-,
-D-23-207,Cargo bay 1,1.60,2.40,none,W2,OP1,-,
-D-23-208,Cargo bay 1,1.60,2.40,none,W2,OP1,-,
-D-23-209,Cargo bay 2,1.60,2.40,none,W2,OP1,-,
-D-23-210,Cargo bay 2,1.60,2.40,none,W2,OP1,-,
-D-23-211,Cargo bay 3,1.60,2.40,none,W2,OP1,-,
-D-23-212,Cargo bay 3,1.60,2.40,none,W2,OP1,-,
-D-23-213,Cargo bay 4,1.60,2.40,none,W2,OP1,-,
-D-23-214,Cargo bay 4,1.60,2.40,none,W2,OP1,-,
-D-23-215,Cargo bay 5,1.60,2.40,none,W2,OP1,-,
-D-23-216,Cargo bay 5,1.60,2.40,none,W2,OP1,-,
-D-23-217,Cargo bay 6,1.60,2.40,none,W2,OP1,-,
-D-23-218,Cargo bay 6,1.60,2.40,none,W2,OP1,-,
+D-23-207,Cargo bay 1,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-208,Cargo bay 1,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-209,Cargo bay 2,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-210,Cargo bay 2,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-211,Cargo bay 3,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-212,Cargo bay 3,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-213,Cargo bay 4,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-214,Cargo bay 4,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-215,Cargo bay 5,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-216,Cargo bay 5,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-217,Cargo bay 6,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-218,Cargo bay 6,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-219,Fabrication,1.60,2.40,none,W2,OP1,-,
 D-23-220,Fabrication,1.60,2.40,none,W2,OP1,-,
 D-23-221,Garden,1.60,2.40,none,W2,OP1,-,
@@ -1403,16 +1403,16 @@ D-29-05,Stairs KS,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-29-06,Stairs KP,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-29-07,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-29-08,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
-D-29-09,Fore stores,1.60,2.40,none,W2,OP1,-,
+D-29-09,Fore stores,1.60,2.40,45 min,W2,HG1,-,HW11
 D-29-10,Ground vehicles,1.60,2.40,none,W2,OP1,-,
 D-29-11,Fighter spares,1.60,2.40,none,W2,OP1,-,
-D-29-12,Vehicle hold,1.60,2.40,none,W2,OP1,-,
-D-29-13,Vehicle hold,1.60,2.40,none,W2,OP1,-,
-D-29-14,Cold store,1.60,2.40,none,W2,OP1,-,
-D-29-15,Cold store,1.60,2.40,none,W2,OP1,-,
+D-29-12,Vehicle hold,1.60,2.40,45 min,W2,HG1,-,HW11
+D-29-13,Vehicle hold,1.60,2.40,45 min,W2,HG1,-,HW11
+D-29-14,Cold store,1.60,2.40,45 min,W2,HG1,-,HW11
+D-29-15,Cold store,1.60,2.40,45 min,W2,HG1,-,HW11
 D-30-01,Stairs L,1.10,2.15,90 min,W3,SS1,S2,HW5
-D-30-02,Engine one,1.60,2.40,none,W2,OP1,-,
-D-30-03,Engine two,1.60,2.40,none,W2,OP1,-,
+D-30-02,Engine one,1.60,2.40,45 min,W2,HG1,-,HW11
+D-30-03,Engine two,1.60,2.40,45 min,W2,HG1,-,HW11
 D-35-01,35HA01 Pilot cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-35-02,35HA02 Pilot cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-35-03,35HA03 Pilot cabin,1.10,2.15,45 min,W2,SD1,P,HW1
@@ -1448,8 +1448,8 @@ D-35-32,Stairs A,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-35-33,Stairs D,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-35-34,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-35-35,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
-D-35-36,Engine plant,1.60,2.40,none,W2,OP1,-,
-D-35-37,Engine plant,1.60,2.40,none,W2,OP1,-,
+D-35-36,Engine plant,1.60,2.40,45 min,W2,HG1,-,HW11
+D-35-37,Engine plant,1.60,2.40,45 min,W2,HG1,-,HW11
 D-36-01,36HA01 Lounge,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-02,36HA02 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-03,36HA03 Lounge,1.10,2.15,45 min,W2,SD1,P,HW2
@@ -1488,3 +1488,18 @@ D-38-12,"Bay A, outer opening",9.00,6.00,none,PB1,OP2,-,
 D-38-13,"Bay B, outer opening",9.00,6.00,none,PB1,OP2,-,
 D-38-14,Corridor to bay A,1.60,2.40,none,PB1,PD1,-,HW10
 D-38-15,Corridor to bay B,1.60,2.40,none,PB1,PD1,-,HW10
+HD-13-1,"Shield tank, tunnel",1.83,2.44,45 min,W2,HG1,-,HW11
+HD-17-1,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-17-2,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-23-1,Nacelle drive,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-2,Nacelle drive,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-3,Propellant hall,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-23-4,Propellant hall,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-29-1,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
+HD-29-2,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
+HD-29-3,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
+HD-29-4,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
+HD-32-1,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-32-2,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-35-1,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-35-2,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11

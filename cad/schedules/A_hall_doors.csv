@@ -1,0 +1,45 @@
+Door,Hall,Leads to,Deck,x,y,"Clear, m",Type,"Pressure, kPa",Fire,Leaves on the side of,Opens from
+HD-13-1,Upper engine plant,"Shield tank, tunnel",13,16.5,-388.0,1.83 x 2.44,HG1,143 water,45 min,upper engine plant,both sides
+D-15-02,Upper engine plant,Stairs L,15,6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,upper engine plant,both sides
+D-15-03,Upper engine plant,Stairs L,15,-6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,upper engine plant,both sides
+HD-17-1,Propellant halls,Oxygen room,17,42.0,-297.3,1.83 x 2.44,HG1,101.3,90 min,propellant halls,"both sides, one door at a time"
+HD-17-2,Propellant halls,Oxygen room,17,-42.0,-297.3,1.83 x 2.44,HG1,101.3,90 min,propellant halls,"both sides, one door at a time"
+D-22-04,Fabrication hall,Stairs A,22,9.2,191.0,1.60 x 2.40,HG1,101.3,45 min,fabrication hall,both sides
+D-22-05,Fabrication hall,Stairs A,22,-8.9,191.0,1.60 x 2.40,HG1,101.3,45 min,fabrication hall,both sides
+D-22-06,Water tanks,Stairs A,22,50.0,201.4,1.60 x 2.40,HG1,101.3,45 min,water tanks,both sides
+D-22-07,Water tanks,Stairs A,22,-50.0,201.4,1.60 x 2.40,HG1,101.3,45 min,water tanks,both sides
+D-23-203,Engine halls,Stairs L,23,6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,engine halls,both sides
+D-23-204,Engine halls,Stairs L,23,-6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,engine halls,both sides
+D-23-207,Spine cargo bays,Main corridor,23,2.7,-148.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-208,Spine cargo bays,Main corridor,23,-2.7,-148.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-209,Spine cargo bays,Main corridor,23,2.7,-98.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-210,Spine cargo bays,Main corridor,23,-2.7,-98.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-211,Spine cargo bays,Main corridor,23,2.7,-48.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-212,Spine cargo bays,Main corridor,23,-2.7,-48.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-213,Spine cargo bays,Main corridor,23,2.7,2.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-214,Spine cargo bays,Main corridor,23,-2.7,2.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-215,Spine cargo bays,Main corridor,23,2.7,52.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-216,Spine cargo bays,Main corridor,23,-2.7,52.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-217,Spine cargo bays,Main corridor,23,2.7,102.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+D-23-218,Spine cargo bays,Main corridor,23,-2.7,102.0,1.60 x 2.40,HG1,101.3,45 min,spine cargo bays,both sides
+HD-23-1,Heat exchanger halls,Nacelle drive,23,83.0,-369.2,1.83 x 2.44,HG1,101.3,45 min,heat exchanger halls,both sides
+HD-23-2,Heat exchanger halls,Nacelle drive,23,-83.0,-369.2,1.83 x 2.44,HG1,101.3,45 min,heat exchanger halls,both sides
+HD-23-3,Heat exchanger halls,Propellant hall,23,60.0,-304.0,1.83 x 2.44,HG1,101.3,90 min,heat exchanger halls,both sides
+HD-23-4,Heat exchanger halls,Propellant hall,23,-60.0,-304.0,1.83 x 2.44,HG1,101.3,90 min,heat exchanger halls,both sides
+D-29-09,Fore stores,Stairs F and A,29,5.4,172.0,1.60 x 2.40,HG1,101.3,45 min,fore stores,both sides
+D-29-12,Vehicle hold,Stairs E,29,70.0,221.2,1.60 x 2.40,HG1,101.3,45 min,vehicle hold,both sides
+D-29-13,Vehicle hold,Stairs E,29,-70.0,221.2,1.60 x 2.40,HG1,101.3,45 min,vehicle hold,both sides
+D-29-14,Cold store,Stairs K,29,34.6,326.0,1.60 x 2.40,HG1,101.3,45 min,cold store,both sides
+D-29-15,Cold store,Stairs K,29,-34.6,326.0,1.60 x 2.40,HG1,101.3,45 min,cold store,both sides
+HD-29-1,Cold store,Vehicle hold,29,44.5,264.6,3.18 x 3.60,HG2,101.3,45 min,cold store,both sides
+HD-29-2,Cold store,Vehicle hold,29,-44.5,264.6,3.18 x 3.60,HG2,101.3,45 min,cold store,both sides
+HD-29-3,Fore stores,Vehicle hold,29,38.5,173.6,3.18 x 3.60,HG2,101.3,45 min,fore stores,both sides
+HD-29-4,Fore stores,Vehicle hold,29,-38.5,173.6,3.18 x 3.60,HG2,101.3,45 min,fore stores,both sides
+D-30-02,Engine halls,Stairs L,30,6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,engine halls,both sides
+D-30-03,Engine halls,Stairs L,30,-6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,engine halls,both sides
+HD-32-1,Propellant halls,Oxygen room,32,42.0,-297.3,1.83 x 2.44,HG1,101.3,90 min,propellant halls,"both sides, one door at a time"
+HD-32-2,Propellant halls,Oxygen room,32,-42.0,-297.3,1.83 x 2.44,HG1,101.3,90 min,propellant halls,"both sides, one door at a time"
+D-35-36,Lower engine plant,Stairs L,35,6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,lower engine plant,both sides
+D-35-37,Lower engine plant,Stairs L,35,-6.0,-420.0,1.60 x 2.40,HG1,101.3,45 min,lower engine plant,both sides
+HD-35-1,Lower engine plant,Coolant cistern,35,-19.6,-388.0,1.83 x 2.44,HG1,101.3 + coolant,45 min,lower engine plant,"inside always, outside permit"
+HD-35-2,Lower engine plant,Coolant cistern,35,19.6,-388.0,1.83 x 2.44,HG1,101.3 + coolant,45 min,lower engine plant,"inside always, outside permit"

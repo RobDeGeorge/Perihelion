@@ -1,5 +1,95 @@
 {
-"key": "b9510db1d33f",
+"key": "44cf8048b2df",
+"levels": {
+"propellant hallS -36": {
+"safe": 39.1,
+"door": 85.0,
+"second": 176.4,
+"first": 176.4,
+"stair": 304.8,
+"places": 18551
+},
+"propellant hallS +0": {
+"safe": 45.4,
+"door": 88.8,
+"second": 151.0,
+"first": 88.8,
+"stair": 217.1,
+"places": 6564
+},
+"propellant hallS +24": {
+"safe": 39.5,
+"door": 81.3,
+"second": 154.2,
+"first": 154.2,
+"stair": 282.6,
+"places": 7666
+},
+"propellant hallP -36": {
+"safe": 39.1,
+"door": 85.0,
+"second": 176.4,
+"first": 176.4,
+"stair": 312.7,
+"places": 18580
+},
+"propellant hallP +0": {
+"safe": 45.4,
+"door": 88.7,
+"second": 151.0,
+"first": 88.7,
+"stair": 225.0,
+"places": 7355
+},
+"propellant hallP +24": {
+"safe": 39.5,
+"door": 81.1,
+"second": 154.2,
+"first": 154.2,
+"stair": 290.5,
+"places": 7673
+},
+"oxygen room, upper +8": {
+"safe": 40.6,
+"door": 113.8,
+"second": 140.1,
+"first": 113.8,
+"stair": 377.1,
+"places": 11616
+},
+"oxygen room, upper +24": {
+"safe": 45.4,
+"door": 54.2,
+"second": 92.5,
+"first": 92.5,
+"stair": 321.3,
+"places": 4169
+},
+"oxygen room, lower -36": {
+"safe": 40.0,
+"door": 49.8,
+"second": 88.3,
+"first": 88.3,
+"stair": 334.7,
+"places": 9098
+},
+"shield tank tunnel +39": {
+"safe": 54.4,
+"door": 78.3,
+"second": null,
+"first": 78.3,
+"stair": 180.7,
+"places": 3307
+},
+"cistern -48": {
+"safe": 42.8,
+"door": 89.4,
+"second": 113.0,
+"first": 113.0,
+"stair": 136.2,
+"places": 71143
+}
+},
 "halls": {
 "gardenS": {
 "safe": 53.8,
@@ -329,7 +419,7 @@
 ],
 "stair_to": "STAIRS A 2 200",
 "over": 0.0,
-"lost": 60.3,
+"lost": 60.2,
 "lost_what": "STAIRS A 2 200",
 "lost_at": [
 4.7,
@@ -338,9 +428,9 @@
 ]
 },
 "fabrication pitP": {
-"safe": 51.7,
+"safe": 52.0,
 "at": [
--13.3,
+-13.7,
 180.7,
 0.0
 ],
@@ -353,7 +443,7 @@
 ],
 "stair_to": "STAIRS A 2 200",
 "over": 0.0,
-"lost": 58.7,
+"lost": 59.1,
 "lost_what": "STAIRS A 2 200",
 "lost_at": [
 -4.7,
@@ -585,14 +675,14 @@
 32.0
 ],
 "to": "STAIRS L 2 -421",
-"stair": 115.8,
+"stair": 115.9,
 "stair_at": [
 -1.4,
--389.5,
+-389.2,
 39.0
 ],
 "stair_to": "STAIRS L 2 -421",
-"over": 0.105,
+"over": 0.114,
 "lost": 103.4,
 "lost_what": "STAIRS L 2 -421",
 "lost_at": [
@@ -617,12 +707,12 @@
 ],
 "stair_to": "STAIRS L 2 -421",
 "over": 0.112,
-"lost": 92.8,
+"lost": 90.2,
 "lost_what": "STAIRS L 2 -421",
 "lost_at": [
-2.5,
--424.1,
--34.8
+0.7,
+-424.4,
+-33.5
 ]
 },
 "spine cargo baysS": {
@@ -767,6 +857,150 @@
 -90.4,
 -369.4,
 -4.0
+]
+},
+"propellant hallS": {
+"safe": 56.2,
+"at": [
+42.5,
+-265.0,
+-17.8
+],
+"to": "refuge 110",
+"stair": 304.8,
+"stair_at": [
+42.5,
+-213.5,
+-36.0
+],
+"stair_to": "STAIRS P 11 -269",
+"over": 1.0,
+"lost": 76.1,
+"lost_what": "refuge 114",
+"lost_at": [
+79.9,
+-299.5,
+24.0
+]
+},
+"propellant hallP": {
+"safe": 56.2,
+"at": [
+-42.5,
+-265.0,
+-17.8
+],
+"to": "refuge 116",
+"stair": 312.7,
+"stair_at": [
+-42.5,
+-213.5,
+-36.0
+],
+"stair_to": "STAIRS 2 -269",
+"over": 1.0,
+"lost": 73.8,
+"lost_what": "refuge 117",
+"lost_at": [
+-42.5,
+-213.5,
+-36.0
+]
+},
+"oxygen room, upper": {
+"safe": 45.4,
+"at": [
+23.0,
+-278.6,
+24.0
+],
+"to": "refuge 114",
+"stair": 377.1,
+"stair_at": [
+-38.5,
+-278.6,
+8.0
+],
+"stair_to": "STAIRS P 11 -269",
+"over": 1.0,
+"lost": 76.6,
+"lost_what": "refuge 123",
+"lost_at": [
+-38.5,
+-299.5,
+8.0
+]
+},
+"oxygen room, lower": {
+"safe": 40.0,
+"at": [
+26.3,
+-281.2,
+-36.0
+],
+"to": "refuge 110",
+"stair": 334.7,
+"stair_at": [
+-4.0,
+-278.6,
+-36.0
+],
+"stair_to": "STAIRS P 11 -269",
+"over": 1.0,
+"lost": 64.0,
+"lost_what": "refuge 125",
+"lost_at": [
+0.0,
+-278.6,
+-36.0
+]
+},
+"shield tank tunnel": {
+"safe": 54.4,
+"at": [
+14.8,
+-363.2,
+39.0
+],
+"to": "refuge 126",
+"stair": 180.7,
+"stair_at": [
+12.6,
+-306.7,
+39.0
+],
+"stair_to": "STAIRS L 2 -421",
+"over": 1.0,
+"lost": 111.6,
+"lost_what": "refuge 126",
+"lost_at": [
+12.6,
+-306.7,
+39.0
+]
+},
+"cistern": {
+"safe": 42.8,
+"at": [
+0.0,
+-338.0,
+-47.8
+],
+"to": "refuge 127",
+"stair": 136.2,
+"stair_at": [
+-59.4,
+-304.6,
+-48.0
+],
+"stair_to": "STAIRS L 2 -421",
+"over": 0.93,
+"lost": 65.4,
+"lost_what": "refuge 131",
+"lost_at": [
+-1.1,
+-383.4,
+-47.8
 ]
 },
 "water tank, galleryS": {

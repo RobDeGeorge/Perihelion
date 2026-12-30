@@ -1,0 +1,109 @@
+"""Ways out of the two oxygen rooms after a spill, A-297. A tank that empties stands in the room for days, a refuge has air for 24 h: so nobody waits on these floors. Two ways: through the lock into a propellant hall, and, proposed, through the bow wall to stairs P, which pass 8 m forward of the rooms and never touch hydrogen.
+The walks come from arch_routes.oxygen_ways (schedules/A_oxygen_ways.json). Proposals are magenta."""
+import arch_fuel as FU, arch_routes as RT, arch_plan as P, arch_halls as HL, json, math, os, functools
+from arch_fuel import *
+T2, t2 = (lambda g: g), (lambda p: (p[0], p[1])); PX, PW, DH = RT.PX, 1.5, 2.1; RIN = OB-.0; PWALL = .3          # middle and width of the passages, height of their doors
+import geom as G_; _x, _, _y, _ = G_.CORES['Down']; _g = P.stair_geo(); SHAFT = box(_x-_g['W']/2, _y-.3-_g['L'], _x+_g['W']/2, _y-.3); SX0, SY0, SX1, SY1 = SHAFT.bounds
+LOB = box(PX-PW/2, SY1+PWALL, SX1, SY1+PWALL+1.6); PASS = unary_union([box(PX-PW/2, OB, PX+PW/2, SY1+PWALL+1.6), LOB]); D2 = -274.6          # lobby in front of the shaft, passage beside it, the second door of the lock
+# level: name, floor of the 3D model, sill over that floor, steps in the room, steps down in the passage
+LEVELS = [('Upper room, gallery', OG, 0., 0, 0), ('Upper room, floor', UF, BAS+1.6, 8, 9), ('Lower room, floor', LF_, SILL, 6, 7)]
+def run(n): return LAND+(n-1)*GO if n else 0.
+def room_steps(z): n = next(l[3] for l in LEVELS if l[1] == z); return box(PX-.65, OB-run(n), PX+.65, OB) if n else None
+def p_door(ax, T, z):
+    """on the plans of the oxygen rooms: the door to stairs P with its steps"""
+    n = next(l[3] for l in LEVELS if l[1] == z); draw(ax, T2(box(PX-PW/2, OB, PX+PW/2, OB+.45)), 'w', PROP, .35, 8.5); g = room_steps(z)
+    if g is not None: draw(ax, T2(box(PX-.65, OB-LAND, PX+.65, OB)), '#f7e4f4', PROP, .25, 8.2); flight(ax, box(PX-.65, OB-run(n), PX+.65, OB-LAND), 8.2, False)
+    T.used.append(T2(box(PX-PW/2, OB-max(run(n), .3), PX+PW/2, OB+.6))); T.put(*t2((PX, OB+.98)), ['To stairs P, proposed, A-297'], 6.5, 0, PROP, None)
+@functools.lru_cache(None)
+def headers():
+    """oxygen headers of set P along the bow wall: {floor: (tag, y, z, diameter)}"""
+    o = {}
+    for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'routes/P.json'))):
+        for z, t in ((UF, 'LO-21 header'), (LF_, 'LO-32 header')):
+            if r['tag'] == t: p = r['pts'][0]; o[z] = (t, p[1], p[2], r['d'])
+    return o
+def sill8(): return next(l[2] for l in LEVELS if l[1] == UF)
+def header_hits():
+    """[(tag, what)] of the headers that cross an opening or the steps to stairs P"""
+    o = []
+    for z, (t, y, zc, d) in headers().items():
+        l = next(l for l in LEVELS if l[1] == z); f = z+l[2]
+        if zc+d/2 > f-.12 and zc-d/2 < f+DH+.1: o.append((t, z, f))
+    return o
+def walks():
+    """[(from, to, metres, proposed)]: the walk on the level from the 3D model, plus what the steps add"""
+    w = RT.ox(); a, b, u = climb(NRS[0]), climb(NRS[1]), climb(8); return [
+        ('Upper room, floor', 'R124 on the gallery, by the stair of the room', w['floor to R124'], 0), ('', 'a hall door on the gallery', w['floor to a hall door'], 0), ('', 'stairs P, over the steps at the bow wall', w['floor to stairs P']+u, 1),
+        ('Upper room, gallery', 'R124', w['gallery to R124'], 0), ('', 'a hall door', w['gallery to a hall door'], 0), ('', 'stairs P or R124', w['gallery to stairs P or R124'], 1),
+        ('Lower room, floor', 'refuge R110 or R116 in a propellant hall', w['lower to a hall refuge']+a+b, 0), ('', 'the same, one lock shut', w['lower to one hall refuge']+a+b, 0), ('', 'deck 23 through a propellant hall', w['lower to deck 23 through a hall']+a+b, 0), ('', 'stairs P, over the steps at the bow wall', w['lower to stairs P']+a, 1), ('', 'stairs P or a hall refuge', w['lower to stairs P or a hall refuge']+a+b, 1)]
+HALLNOTE = 'Oxygen rooms: the state without the refuges R122, R123 and R125, which have to go. Upper room: floor / gallery, to R124; from the gallery to any refuge, also through hydrogen, '+f"{RT.ox()['gallery to any refuge']:.0f} m"+'. Lower room: to a refuge in a propellant hall. With stairs P: proposed, A-297.'
+def REFNOTE(): w = [v for *_, v, p in walks()]; return f'Without them the walk is {w[0]:.0f} m from the floor of the upper room, {w[3]:.0f} m from its gallery and {w[6]:.0f} m from the lower room: over the limit. With stairs P, proposed, it is {w[2]:.0f}, {w[5]:.0f} and {w[9]:.0f} m, A-297.'
+def hall_row(r):
+    """a row of the big halls: the two oxygen rooms without the refuges that have to go, and with stairs P"""
+    k = {'Upper oxygen room': 'oxy_u', 'Lower oxygen room': 'oxy_l'}.get(r[0])
+    if not k: return r
+    w = [v for *_, v, p in walks()]; n = sum(i not in GONE for i, _ in RT.refuges((k,))); a = [w[0], w[3]] if k == 'oxy_u' else [w[6]]; b = [w[2], w[5]] if k == 'oxy_u' else [w[9]]; lost = RT.ox()['floor to a hall refuge'] if k == 'oxy_u' else w[7]; f = lambda v: ' / '.join(f'{x:.0f}' for x in v)
+    return [*r[:6], n, f(a), r[8], f'{lost:.0f}', 'yes' if max(a) <= B.WALK_MAX else 'no', f(b)]
+def dbeams():
+    """deck beams of deck 23 that reach into the shaft of stairs P: ([ends in its wall, metres], [beams that cross the shaft itself])"""
+    W = SHAFT.buffer(PWALL, join_style=2); e, c = [], []
+    for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'routes/S.json'))):
+        for a, b_ in zip(r['pts'], r['pts'][1:]):
+            if not r['sys'].startswith('Deck beam') or abs(a[2]) > 1 or a[:2] == b_[:2]: continue
+            g = LineString([a[:2], b_[:2]]); L_ = g.intersection(W).length
+            if g.intersection(SHAFT).length > .01: c.append(r)
+            elif L_ > .01: e.append(L_)
+    return e, c
+def dbtext(): e, c = dbeams(); return f'Deck 23: {len(e)} deck beams DB1 end {min(e):.2f} to {max(e):.2f} m inside the new shaft wall, '+(f'{len(c)} cross the shaft' if c else 'none crosses the shaft')+'. Trim their ends and carry them on the wall.'
+def ppl(): return people('oxy_u', UF), people('oxy_u', OG), people('oxy_l', LF_)
+def plan(ax, T, z, sill, n, m):
+    x0, y0, x1, y1 = 2.2, -283.6, 14., -267.; room = box(x0, y0, x1, OB); draw(ax, room, FLOORC if z != OG else OPENC, 'none', 0, 1); z == OG and draw(ax, box(x0, -280.5, x1, OB), GALC, INK, .15, 1.2)
+    if z == UF: draw(ax, Point(0, CY).buffer(RB, 48).intersection(room), O2C, INK, .25, 1.5); T.put(3.3, -283.1, ['Ball 2'], 7, 0, INK, None)
+    if z == LF_: [draw(ax, box(x-LRB, Y0B, x+LRB, Y1B).intersection(room), 'none', INK, .25, 3, ls=(0, (7, 3))) for x in (0., 14.5)]; T.put(3.4, -282.4, ['Drum 3', 'over the cut'], 6.5, 0, INK, None); T.put(12.6, -282.4, ['Drum 4'], 6.5, 0, INK, None)
+    draw(ax, box(x0, OB, x1, OB+.4), P.BWALL['W3'], INK, .2, 2); z != OG and (draw(ax, box(x0, OB-BAS, x1, OB), FOAM, SHEET304, .25, 2)); draw(ax, PASS.buffer(PWALL, join_style=2).difference(box(-99, -999, 99, OB)), '#ecc9e6', PROP, .25, 2.5); draw(ax, SHAFT.buffer(PWALL, join_style=2), P.BWALL['W3'], INK, .2, 3); draw(ax, PASS, 'w', PROP, .3, 3.2); z == LF_ and [draw(ax, box(x-POST/2, y-POST/2, x+POST/2, y+POST/2).intersection(room), '#59656f', INK, .2, 4) for x, y in POSTS if x0 < x < x1 and y > y0]; draw(ax, SHAFT, 'w', INK if z != LF_ else PROP, .25, 3.3)
+    c = PROP if z == LF_ else INK; g = P.stair_geo(); [line(ax, [(SX0, SY0+g['land']+g['G']*i), (SX1, SY0+g['land']+g['G']*i)], c, .13, 3.4) for i in range(int(g['n']/2))]; line(ax, [((SX0+SX1)/2, SY0+g['land']), ((SX0+SX1)/2, SY1-g['land'])], c, .3, 3.5); T.put((SX0+SX1)/2, SY0+.62, ['Stairs P'+(', new part' if z == LF_ else '')], 6.5, 0, c, None)
+    draw(ax, box((SX0+SX1)/2-.5, SY1-.02, (SX0+SX1)/2+.5, SY1+PWALL+.02), 'w', PROP, .3, 4)
+    for y in (OB+.10, D2): draw(ax, box(PX-.55, y-.055, PX+.55, y+.055), 'w', PROP, .45, 6)
+    if n: g_ = room_steps(z); draw(ax, box(PX-.65, OB-LAND, PX+.65, OB), '#f7e4f4', PROP, .25, 5); flight(ax, box(PX-.65, OB-run(n), PX+.65, OB-LAND), 5, False); label(ax, PX, OB-LAND/2, f'{z+sill:+.1f}', 2., PROP); f = box(PX-PW/2, D2+.4, PX+PW/2, D2+.4+(m-1)*GO); flight(ax, f, 5, False); adim(ax, (PX-.65, OB-run(n)), (PX-.65, OB), 4, 6.5)
+    label(ax, PX, OB+1.9, 'Lock', 2.1, PROP); label(ax, PX+1.2, SY1+PWALL+.8, f'Lobby {z:+.0f}', 2.1, PROP); adim(ax, (PX-PW/2, SY1-.6), (PX+PW/2, SY1-.6), .01, 6.5)
+    if z in headers(): t, y, zc, d = headers()[z]; [line(ax, [(x0, y+e*d/2), (x1, y+e*d/2)], '#b06a00', .3, 5.6, ls=(0, (5, 2))) for e in (1, -1)]; label(ax, 12.4, y, f'{t}, {zc:+.1f}', 1.9, '#b06a00')
+def cut(ax, z, sill, n, m, lo, hi, left, right):
+    """along x = 8.3, bow to the right: basin, steps, lock, steps down, lobby"""
+    f = z+sill; h = 'oxy_u' if z == UF else 'oxy_l'; b = z+BAS; d = depth(h)[1]; draw(ax, box(left, z-.4, OB, z), '#59656f', INK, .15, 2); draw(ax, box(OB, lo, OB+.4, hi), P.BWALL['W3'], INK, .2, 2); r = b+RIM[h]
+    draw(ax, box(left, b, OB-BAS, b+d), O2C, 'none', 0, 2.2); draw(ax, Polygon([(left, z), (OB, z), (OB, r), (OB-BAS, r), (OB-BAS, b), (left, b)]), FOAM, 'none', 0, 3); line(ax, [(left, b), (OB-BAS, b), (OB-BAS, r), (OB, r)], SHEET304, .5, 5.5); line(ax, [(left, b+d), (OB-BAS, b+d)], '#2f7fc0', .3, 3.6)
+    ye = SY1+PWALL+1.6; ys = D2+.4; prof = [(OB, f), (ys, f)]+[v for i in range(1, m) for v in ((ys+(i-1)*GO, f-i*RISE), (ys+i*GO, f-i*RISE))]+[(ys+(m-1)*GO, z), (ye, z)]
+    draw(ax, Polygon([*prof, (ye, z-.3), (OB+.4, z-.3), (OB+.4, f-.3), (OB, f-.3)]), '#f7e4f4', PROP, .3, 4); top = f+2.5; draw(ax, Polygon([*prof, (ye, z+2.5), (ys+(m-1)*GO+.4, z+2.5), (ys+(m-1)*GO+.4, top), (OB, top)]), 'w', PROP, .25, 3.5); line(ax, [(OB, f), *prof[1:]], PROP, .4, 4.5)
+    draw(ax, Polygon([(OB, f-.05), (OB, f), (OB-LAND, f)]+[v for i in range(1, n) for v in ((OB-LAND-(i-1)*GO, f-i*RISE), (OB-LAND-i*GO, f-i*RISE))]+[(OB-run(n), b), (OB-BAS, b), (OB-BAS, f-.05)]), '#f7e4f4', PROP, .3, 4); line(ax, [(OB-.05, f+1.1), (OB-LAND, f+1.1), (OB-run(n), b+1.1+RISE)], RAILC, .3, 4.5)
+    for y in (OB+.10, D2): draw(ax, box(y-.055, f, y+.055, f+DH), 'w', PROP, .4, 6)
+    adim(ax, (OB+.155, f+1.1), (D2-.055, f+1.1), .01, 7); label(ax, (OB+D2)/2+.1, f+1.7, 'Lock, over pressure', 2.1, PROP); adim(ax, (OB-.42, b), (OB-.42, f), .01, 7, f'{f-b:.2f}'); label(ax, left+.75, b+d+.2, f'Liquid {d:.2f}', 1.9, '#2f7fc0'); label(ax, left+.75, z-.2, 'Basin 0.20', 1.9, 'w', box_=False); label(ax, ye-1.1, z+.9, 'To the door of\nstairs P', 2., PROP); label(ax, left+1., f+2.3, 'Oxygen room', 2.2)
+    if z in headers(): t, y, zc, dd = headers()[z]; draw(ax, Point(y, zc).buffer(dd/2, 32), '#fbe3b8', '#b06a00', .35, 7); label(ax, y-dd/2-.95, zc+(.3 if z == UF else -.0), t, 1.9, '#b06a00')
+def out_sheet(no, pdf):
+    s = Sheet(no, 'Ways out of the oxygen rooms', '1:100, 1:250, 1:50', 'After a spill nobody can wait on these floors', where=[(UF, ROOM), (UF, PASS)]); k = 10.; W_ = walks(); L = B.WALK_MAX; a, b, c = ppl()
+    with across():
+        for i, (nm, z, sill, n, m) in enumerate(LEVELS): x0 = 46+i*128; ax = s.view(x0, 394, 118, 166, 2.2, -283.6, 100); T = Tags(ax); s.t(x0, 562, f'{"ABC"[i]}  {nm}, {z:+.0f}, 1:100', 9.5, w='bold'); plan(ax, T, z, sill, n, m)
+        s.p.annotate('', (438, 560), (438, 546), arrowprops=dict(arrowstyle='-|>', lw=1.4, color=INK)); s.t(441, 552, 'BOW', 8, w='bold')
+        ax = s.view(46, 62, 144, 308, -301.5, -40, 250); s.t(46, 375, f'D  Section at x = {PX:.1f}, 1:250. Bow to the right', 10, w='bold')
+        for h, z, zc in (('oxy_l', LF_, LC), ('oxy_u', UF, UC)): draw(ax, box(OA, z, OB, zc), 'w', INK, .25, 1.5); basin(ax, OA, OB, z, h, depth(h)[1])
+        draw(ax, box(CY-RB, UF+CZ-RB, CY+RB, UF+CZ+RB).intersection(Point(CY, UF+CZ).buffer(RB, 48)), 'none', INK, .2, 3, ls=(0, (6, 3))); [draw(ax, box(Y0B, v-LRB, Y1B, v+LRB), 'none', INK, .2, 3, ls=(0, (6, 3))) for v in (DR[2][1], DR[7][1])]; label(ax, CY, UF+CZ, 'Ball 2 behind', 2.); label(ax, (Y0B+Y1B)/2, DR[2][1], 'Drums behind', 2.); draw(ax, box(OA, OG-.24, OA+2.75, OG), '#59656f', INK, .1, 5); draw(ax, box(OB-2.45, OG-.24, OB, OG), '#59656f', INK, .1, 5); label(ax, -294.8, UF+4.2, 'Upper room', 2.2); label(ax, -290., LC-1.6, 'Lower room', 2.2)
+        draw(ax, box(SY0, 0, SY1, 36.8), '#eef1f3', INK, .25, 2); draw(ax, box(SY0, LF_, SY1, 0), '#fbeef8', PROP, .35, 2); [line(ax, [(SY0, z_), (SY1, z_)], INK if z_ >= 0 else PROP, .13, 2.2) for z_ in range(int(LF_), 37, 4)]; [line(ax, q, INK if z_ >= 0 else PROP, .13, 2.2) for z_ in range(int(LF_), 33, 4) for q in ([(SY1-1.1, z_), (SY0+1.1, z_+2)], [(SY0+1.1, z_+2), (SY1-1.1, z_+4)])]; label(ax, (SY0+SY1)/2, 31.5, 'Stairs P to\ndeck 7', 2., INK); label(ax, (SY0+SY1)/2, -14, 'Stairs P,\nnew part', 2., PROP); label(ax, (SY0+SY1)/2, 1.4, 'Deck 23', 2.)
+        ye = SY1+PWALL+1.6
+        for nm, z, sill, n, m in LEVELS: f = z+sill; draw(ax, Polygon([(OB, f), (D2+.4, f), (D2+.4+max(0, m-1)*GO, z), (ye, z), (ye, z+2.5), (OB, f+2.5)]), '#f7d5f1', PROP, .35, 4); n and draw(ax, Polygon([(OB, f), (OB-LAND, f), (OB-run(n), z+BAS), (OB, z+BAS)]), '#f7d5f1', PROP, .3, 6); label(ax, ye+1.05, z+1.2, f'{z:+.0f}', 2.1, PROP)
+        adim(ax, (OA+1.2, LF_+4), (OA+1.2, LF_+4.01), .01, 1, '') if 0 else None; adim(ax, (SY1+.9, LF_+3.2), (SY1+.9, 0), .01, 6.5, '36.00 up') if 0 else None
+        for i, (nm, z, sill, n, m) in enumerate(LEVELS[1:]): lo, hi = z-.6, z+sill+2.9; yv = 222 if i == 0 else 92; vx = s.view(206, yv, 14.6*20, (hi-lo)*20, -282.0, lo, 50); s.t(206, yv+(hi-lo)*20+3, f'{"EF"[i]}  Steps and lock, {nm[0].lower()+nm[1:]}, at x = {PX:.1f}, 1:50', 10, w='bold'); cut(vx, z, sill, n, m, lo, hi, -282., -267.4)
+    y = s.table(450, 556, [('From', 42, 'l'), ('To', 86, 'l'), ('Walk, m', 20, 'r'), ('Under 60', 22, 'c'), ('Proposed', 22, 'c')], [[f, t, f'{w:.0f}', 'yes' if w <= L else 'no', 'yes' if p else ''] for f, t, w, p in W_], 7, head='Longest walks without the three refuges')
+    y = s.table(450, y-20, [('Refuge', 18, 'l'), ('Place', 60, 'l'), ('Reason: to be removed', 114, 'l')], [[f'R{i}', {122: 'upper room, floor, starboard', 123: 'upper room, floor, port', 125: 'lower room, aft wall'}[i], f"liquid {depth('oxy_l' if i == 125 else 'oxy_u')[1]:.2f} m deep for days, air for 24 h"] for i in GONE], 7, head='Refuges of the 3D model on the two floors')
+    kn = lambda p: p*1.2*2.2; g = P.stair_geo(); y = s.table(450, y-20, [('What lock and doors have to stand', 106, 'l'), ('', 86, 'l')], [['Room relief open, 5 kPa over the ship', f'{kn(5):.0f} kN on a leaf of 1.20 x 2.20'], ['Relief valve sticks, 79 kPa', f'{kn(79):.0f} kN'], ['Design load, as all hall doors', f'{B.P_IN:.1f} kPa from both sides, {kn(B.P_IN):.0f} kN'], [f'Stairs P, {g["w"]:.2f} m wide, at 7.6 mm for each person', f'{int(g["w"]*1000/7.6)} people, needed {a+b+c}'], [f'Lock, {PW*(D2-OB):.1f} m², people at 0.28 m²', f'{int(PW*(D2-OB)/.28)} people, needed {a+b}']], 7, head='Pressure and people')
+    r124 = next(r['room'] for i, r in RT.refuges(('oxy_u',)) if i == 124); hs = sum(r['room'] for _, r in refs('prop', F, 1)); hp = people('prop', F, 1); s.table(486, 206, [('Places if people must stay', 62, 'l'), ('People', 16, 'r'), ('Places', 16, 'r'), ('Missing', 18, 'r')], [['Gallery, R124', a+b, r124, max(0, a+b-r124)], ['Hall floor, R110 and R111', c+hp, hs, max(0, c+hp-hs)], ['The same, one of them lost', c+hp, hs-4, max(0, c+hp-hs+4)]], 7, head='Places, with the people we assume')
+    w = {k_: v for k_, v in RT.ox().items()}; hh = header_hits(); s.notes(['#Why', 'One tank that empties stands on the floor for days: set M gives 27 h to 7 days for a ball, 19 h to 4 days for a drum, 14 to 22 days with the insulated basin. A refuge has air for 24 h. So the refuges on the floors are the wrong answer, and all must go out at once.', '#Way 1, through a hall', f'Upper room: up the stair of the room, {OG-UF:.0f} m, to the gallery and out by a door on deck 17. Lower room: over the sill, through the lock into a propellant hall, and up its stair to deck 23. This way is too long, and it leads into hydrogen.', '#Way 2, stairs P, proposed', f'Stairs P run from deck 23 to deck 7 only {SY0-OB:.1f} m forward of the bow wall. They have no doors between. Doors at {OG:+.0f} and {UF:+.0f} join the upper room to them. For the lower room they go on {-LF_:.0f} m down, nine decks. In the 3D model nothing stands there.', 'Each way is a lock, in service 25 Pa over the oxygen room, one door open at a time. After a spill the room stands up to 5 kPa over the ship: nobody can move a door against that. So the lock works like an airlock: a hand valve beside each door first makes the pressure equal, then the leaf slides. No hydrogen, no oil. The shaft stays closed on all other decks.', '#Places', f'R124 stays. If {a+b} people of the upper room must wait on the gallery, {max(0, a+b-r124)} places are missing: make it a refuge for 8, 6.20 m long, at the same place.', '#Changes to the 3D model', 'Refuges R122, R123 and R125 go. The green cushion along the bow wall of the upper room, up to +8.8, goes too: it is cloth, and the edge of the basin takes its place.', *([f"{t}: it crosses the door at {f:+.1f}. Lay it under the landing, axis at {z+1.0:+.1f}, or over the door (set P)." for t, z, f in hh] or [f'The header LO-21 of set P passes under the landing at {UF+sill8():+.1f}.']), 'The strip behind the drums is no way out: the header LO-32 lies in it.', '#Open', dbtext(), 'Structure: hole of 1.5 x 2.5 m in the bow wall at three levels, shaft below deck 23. Fire: pressure in shaft and locks. A floor to walk on over the folds of the basin. Doors 1.10 x 2.10 clear, sliding, 90 min, tight. The stair is steeper than a building allows, A-505. Width and space for each person after NFPA 101, to be checked against the code.', f'The jump drive hall that comes later starts at y -262: {-262-(SY1+PWALL*2+1.6):.1f} m forward of the lobbies.'], size=7.6, width=62)
+    s.key([(FLOORC, INK, None, 'Room floor'), (P.BWALL['W3'], INK, None, 'Wall, 2 h'), ('#f7e4f4', PROP, None, 'Proposed'), (O2C, INK, None, 'Liquid oxygen'), *BKEY(), ('line', '#b06a00', (0, (5, 2)), 'Oxygen header, set P', .3), ('line', RAILC, '-', 'Railing, 1.10 high', .4), ('#59656f', INK, None, 'Steel of floors, rack')], 280); s.bar(36, 22, 100); s.save(pdf)
+def check():
+    bad = []; say = lambda ok, m: ok or bad.append(m)
+    for nm, z, sill, n, m in LEVELS:
+        if n: g = room_steps(z).difference(box(PX-1, OB-1.3, PX+1, OB)); h = 'oxy_u' if z == UF else 'oxy_l'; say(floor(h, z)[1].buffer(.05).covers(g), f'steps to stairs P hit a thing, {nm}'); say(not any(p[-1].intersects(room_steps(z).buffer(1.1)) for p in places(h) if p[2] == z), f'a place stands in front of the steps to stairs P, {nm}'); say(sill >= BAS+RIM[h]-1e-6, f'door under the rim of the basin, {nm}')
+    say(any(k == 'stair' and b.symmetric_difference(SHAFT).area < .6 for _, k, b in DK[0].shaft), 'shaft of stairs P'); say(PASS.distance(SHAFT) >= .29 and D2+.4+8*GO < SY1+PWALL, 'passage and shaft'); say(json.load(open(RT.OUT))['key'] == RT.key(), 'walks of A-297 are older than the 3D model'); say(all(w <= B.WALK_MAX for *_, w, p in walks() if p), 'a proposed way is longer than 60 m')
+    return bad
+def points(): 
+    w = walks(); hh = header_hits(); return [('Oxygen rooms: a way out that does not lead through hydrogen', f"A-297. Proposed: doors in the bow wall to stairs P at {OG:+.0f} and {UF:+.0f}, and {-LF_:.0f} m of new stair down to {LF_:+.0f}. Longest walk then {max(v for *_, v, p in w if p):.0f} m. Holes in the wall, shaft and pressure are not designed"+(f". The header {', '.join(t for t, *_ in hh)} crosses the door at {hh[0][2]:+.1f} and has to move" if hh else ''), 'Lead, structure, plumbing, fire, modeller'),
+        ('Deck beams DB1 of deck 23 at the new shaft of stairs P have to be trimmed', 'A-297. '+dbtext()[:-1], 'Structural'),
+        ('R124 on the gallery of the upper oxygen room: make it a refuge for 8', f'A-293, A-297. Proposal. It has 4 places, {people("oxy_u", UF)+people("oxy_u", OG)} people are assumed in the room. 6.20 m long in place of 3.40, at the same place in the aft wall. The schedule A_refuges.csv still says 4', 'Lead, fire, modeller')]
+def jobs(): return [('A-297', out_sheet, ('A-297',))]

@@ -5,6 +5,9 @@ Deck,Place,x,y,"Pipes, mm",Set,What
 6,06RK06,-2.19,-422.95,2 x 276,M,"R aft plants, S aft plants"
 6,06RK06,-3.24,-422.95,2 x 190,M,CHW aft plants
 6,corridor,5.46,-419.48,2 x 78,M,CHW corridor 7
+6,06RC19,1.72,-372.00,168,P,SW-06 return
+6,06RC19,3.31,-372.00,168,P,SW-06 suction
+6,06RC19,4.92,-372.00,114,P,DM-15 common drain
 6,06RC09,8.00,-302.00,100,E,MV-RA-A
 7,corridor,8.00,-302.00,100,E,MV-RA-A
 10,10TC04,-21.11,178.40,168,F,LV-12-2
@@ -25,6 +28,5 @@ Deck,Place,x,y,"Pipes, mm",Set,What
 35,35HV01,-7.00,197.98,168,F,SP-38 main of bay A
 36,corridor,-4.80,182.54,73,F,SP-38 aft corridor
 36,corridor,5.00,197.40,73,F,SP-38HC01
-36,corridor,5.14,232.08,89,F,SP-38HC03
-36,corridor,5.00,234.60,89,F,SP-38HC02
+36,corridor,5.07,234.75,2 x 89,F,"SP-38HC02, SP-38HC03"
 36,corridor,-7.20,248.15,73,F,SP-38 forward corridor

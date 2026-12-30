@@ -108,3 +108,22 @@ R106,Sensor bays,23,+0.0,29.1,397.2,4,cabin on the floor
 R107,Sensor bays,25,-8.0,29.1,397.2,4,cabin on the floor
 R108,Sensor bays,23,+0.0,-29.1,397.2,4,cabin on the floor
 R109,Sensor bays,25,-8.0,-29.1,397.2,4,cabin on the floor
+R110,Propellant halls,32,-36.0,44.5,-286.4,4,cabin on the floor
+R111,Propellant halls,32,-36.0,44.5,-243.0,4,cabin on the floor
+R112,Propellant halls,23,+0.0,44.5,-286.4,4,cabin on the floor
+R113,Propellant halls,23,+0.0,44.5,-243.0,4,cabin on the floor
+R114,Propellant halls,17,+24.0,44.5,-286.4,4,cabin on the floor
+R115,Propellant halls,17,+24.0,44.5,-243.0,4,cabin on the floor
+R116,Propellant halls,32,-36.0,-44.5,-286.4,4,cabin on the floor
+R117,Propellant halls,32,-36.0,-44.5,-243.0,4,cabin on the floor
+R118,Propellant halls,23,+0.0,-44.5,-286.4,4,cabin on the floor
+R119,Propellant halls,23,+0.0,-44.5,-243.0,4,cabin on the floor
+R120,Propellant halls,17,+24.0,-44.5,-286.4,4,cabin on the floor
+R121,Propellant halls,17,+24.0,-44.5,-243.0,4,cabin on the floor
+R124,Upper oxygen room,17,+24.0,-8.4,-300.0,4,in the wall
+R126,"Shield tank, tunnel",14,+39.0,16.5,-308.5,4,cabin on the floor
+R127,Coolant cistern,35,-47.8,-30.0,-307.2,4,cabin on the floor
+R128,Coolant cistern,35,-47.8,30.0,-307.2,4,cabin on the floor
+R129,Coolant cistern,35,-47.8,-57.2,-354.0,4,cabin on the floor
+R130,Coolant cistern,35,-47.8,57.2,-354.0,4,cabin on the floor
+R131,Coolant cistern,35,-47.8,0.0,-381.7,4,cabin on the floor

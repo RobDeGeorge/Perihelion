@@ -1,17 +1,22 @@
-Hall,Sheet,Floor level,"Height, m",m²,Ways out lead to,Refuges,"To safety, m","To a stair, m","If one is lost, m",Under 60
-Garden,A-271,+0,28,"5,659","main corridor and lift lobby, deck 23",2,54,74,74,yes
-Main cargo hold,A-272,+4,16,"8,648","main corridor, deck 23",7,56,146,110,yes
-Fabrication hall,A-274,+4,20,"3,465","stairs A, deck 22, and the main corridor",2,56,100,100,yes
-"Vehicle hold, two halves",A-273,-24,16,"10,782","stairs ES, EP, and A through the lobby",6,48,106,106,yes
-Fore stores,A-277,-24,16,"1,472","stairs F and A, and the vehicle hold",2,45,94,94,yes
-Cold store,A-276,-24,16,"5,090","stairs KS and KP, and the vehicle hold",7,48,84,61,yes
-Seed vault,A-276,-20,12,960,cold store,0,47,93,73,yes
-"Water tanks, two, dry part",A-278,+4,14,"9,285","stairs A, deck 22",4,58,155,89,yes
-Reactor hall,A-123B,-32,64,"5,427","lift lobby aft, deck 23, stairs R and P",9,50,246,75,yes
-"Heat exchanger halls, four bays",A-275,-24,48,"6,550","reactor hall, one door for each bay",16,57,202,90,yes
-"Engine halls, two",A-272,-28,56,"5,310",stairs L and the reactor hall,4,59,138,128,yes
-Upper engine plant,A-279,+32,20,"3,144","stairs L, deck 15",2,48,116,103,yes
-Lower engine plant,A-279,-48,16,"3,144","stairs L, deck 35",2,48,114,93,yes
-"Sensor bays, two",A-125,-8,20,"3,086","forward corridor, deck 23",6,54,144,96,yes
-"Spine cargo bays, two",A-270,-12,24,"11,204","main corridor, deck 23, 12 openings",16,56,266,91,yes
-"Nacelle drives, two",A-280,-36,38,"16,316",cold bays of the heat exchanger halls,24,57,470,120,yes
+Hall,Sheet,Floor level,"Height, m",m²,Ways out lead to,Refuges,"To safety, m","To a stair, m","If one is lost, m",Under 60,"With stairs P, m"
+Garden,A-271,+0,28,"5,659","main corridor and lift lobby, deck 23",2,54,74,74,yes,-
+Main cargo hold,A-272,+4,16,"8,648","main corridor, deck 23",7,56,146,110,yes,-
+Fabrication hall,A-274,+4,20,"3,465","stairs A, deck 22, and the main corridor",2,56,100,100,yes,-
+"Vehicle hold, two halves",A-273,-24,16,"10,763","stairs ES, EP, and A through the lobby",6,48,106,106,yes,-
+Fore stores,A-277,-24,16,"1,472","stairs F and A, and the vehicle hold",2,45,94,94,yes,-
+Cold store,A-276,-24,16,"5,090","stairs KS and KP, and the vehicle hold",7,48,84,61,yes,-
+Seed vault,A-276,-20,12,960,cold store,0,47,93,73,yes,-
+"Water tanks, two, dry part",A-278,+4,14,"9,285","stairs A, deck 22",4,58,155,89,yes,-
+Reactor hall,A-123B,-32,64,"5,427","lift lobby aft, deck 23, stairs R and P",9,50,246,75,yes,-
+"Heat exchanger halls, four bays",A-275,-24,48,"6,550","reactor hall, one door for each bay",16,57,202,90,yes,-
+"Engine halls, two",A-272,-28,56,"5,310",stairs L and the reactor hall,4,59,138,128,yes,-
+Upper engine plant,A-279,+32,20,"3,144","stairs L, deck 15",2,48,116,103,yes,-
+Lower engine plant,A-279,-48,16,"3,144","stairs L, deck 35",2,48,114,90,yes,-
+"Sensor bays, two",A-125,-8,20,"3,086","forward corridor, deck 23",6,54,144,96,yes,-
+"Spine cargo bays, two",A-270,-12,24,"11,204","main corridor, deck 23, 12 doors",16,56,266,91,yes,-
+"Nacelle drives, two",A-280,-36,38,"16,316",cold bays of the heat exchanger halls,24,57,470,120,yes,-
+"Propellant halls, two",A-291,-36,72,"5,405","hot bays of the heat exchanger halls, deck 23",12,56,313,76,yes,-
+Upper oxygen room,A-293,+8,28,"1,716","both propellant halls, deck 17",1,110 / 61,377,128,no,54 / 47
+Lower oxygen room,A-294,-36,32,"1,716","both propellant halls, deck 32",0,65,335,103,no,59
+"Shield tank, tunnel and dome",A-295,+39,17,493,"gallery of the upper engine plant, deck 13",1,54,181,112,yes,-
+Coolant cistern,A-296,-48,12,"9,600","lower engine plant, deck 35",5,43,136,65,yes,-

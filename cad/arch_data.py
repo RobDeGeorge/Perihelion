@@ -57,8 +57,8 @@ def walls(z):
     for k, g in (('PB1', pb), ('W3', fat(r2)), ('W4', fat([r.fp for r in d.rooms if r.type == 'Storm shelter'])), ('H1', unary_union([Polygon(p.exterior).exterior.buffer(.66) for p in polys(d.plate)]).difference(fat([d.hall])) if z != -60 else Polygon()), ('W2', fat([d.hall]+[r.fp for r in d.rooms if B.TYPES[r.type]['live'] == B.LIVE['plant']]))): out[k] = w.intersection(g); w = w.difference(g.buffer(1e-4))
     v = unary_union([p for p in polys(w.buffer(-.21, join_style=2).buffer(.21, join_style=2)) if p.area > .15]).intersection(w); out['V0'] = v; out['W1'] = w.difference(v); return out
 # ---- doors
-DOOR_T = {'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
-HW = {'HW1': 'Cabin: card lock, privacy bolt, push button both sides, hand release', 'HW2': 'Public and office: push button both sides, hold open released by the fire alarm, hand release', 'HW3': 'Plant and store: card lock outside, push button inside, closer, hand release', 'HW4': 'Electrical and data: card lock outside, panic bar inside, closer, warning sign', 'HW5': 'Stair: push button both sides, closer, vision panel, never locked', 'HW6': 'Lift landing: driven by the car, fire service control', 'HW7': 'Washroom: push button both sides, vacant and engaged sign, closer', 'HW8': 'Pressure hatch: hand wheel both sides, equalising valve, open and shut contacts', 'HW10': 'Pressure door: power drive with hand pump on both sides, equalising valve, open and shut contacts, cannot open against more than 1 kPa', 'HW9': 'Control rooms and shelters: card lock, hand release, pressure tight seal'}
+DOOR_T = {'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
+HW = {'HW1': 'Cabin: card lock, privacy bolt, push button both sides, hand release', 'HW2': 'Public and office: push button both sides, hold open released by the fire alarm, hand release', 'HW3': 'Plant and store: card lock outside, push button inside, closer, hand release', 'HW4': 'Electrical and data: card lock outside, panic bar inside, closer, warning sign', 'HW5': 'Stair: push button both sides, closer, vision panel, never locked', 'HW6': 'Lift landing: driven by the car, fire service control', 'HW7': 'Washroom: push button both sides, vacant and engaged sign, closer', 'HW8': 'Pressure hatch: hand wheel both sides, equalising valve, open and shut contacts', 'HW10': 'Pressure door: power drive with hand pump on both sides, equalising valve, open and shut contacts, cannot open against more than 1 kPa', 'HW11': 'Hall door: opens by itself, shuts behind people, handle on both sides to open it without power, open and shut contacts, stays shut on an alarm but opens by hand. A-617', 'HW9': 'Control rooms and shelters: card lock, hand release, pressure tight seal'}
 def hardware(r):
     t = r.type
     return 'HW1' if 'cabin' in t else 'HW7' if t in ('Washroom', 'Locker room') else 'HW4' if t in TWO_H else 'HW9' if t in ('Bridge', 'Reactor control', 'Operations room', 'Flight control', 'Storm shelter', 'Escape pods', 'EVA prep', 'Vault', 'Quarantine room') else 'HW3' if B.TYPES[t]['live'] in (B.LIVE['plant'], B.LIVE['store']) else 'HW2'
@@ -74,8 +74,37 @@ def doors(z):
         elif k in ('stair', 'lift'): wl, ty, hw, to = 'W3', 'SS1' if k == 'stair' else 'LD1', 'HW5' if k == 'stair' else 'HW6', {'stair': 'Stairs '+stair_name(q['p']), 'lift': q['label'].title()+' '+('fore' if q['p'][1] > 0 else 'aft')}[k]
         else: wl, ty, hw, to = 'H1' if k == 'sealed' else 'W2', 'PH1' if k == 'sealed' else 'OP1', 'HW8' if k == 'sealed' else '', say(q['label']) if not q['label'].startswith('BAY') else 'Corridor to b'+q['label'][1:3].lower()+' '+q['label'][-1]
         if z == -60 and k == 'open': wl, ty, hw = 'PB1', q.get('type', 'PD1'), 'HW10' if q.get('type') != 'OP2' else ''
-        out.append(dict(tag=f'D-{d.no:02d}-{i+1:02d}', n=f'{i+1:02d}', q=q, room=r, w=w, h=G.DOOR_H if k != 'open' else q.get('h', 2.4), type=ty, wall=wl, rate=door_rate(B.FIRE_WALL['corridor'] if wl == 'W4' else WALLS[wl]['rate']) if k not in ('sealed', 'open') else 0, hw=hw, to=to, deck=d.no)); out[-1]['hang'] = hang(z, out[-1])
+        g = gate_at(z, q) if k == 'open' else None
+        if g: ty, hw, wl = g['type'], 'HW11', g['wall']
+        out.append(dict(tag=f'D-{d.no:02d}-{i+1:02d}', n=f'{i+1:02d}', q=q, room=r, w=w, h=G.DOOR_H if k != 'open' else q.get('h', 2.4), type=ty, wall=wl, rate=door_rate(B.FIRE_WALL['corridor'] if wl == 'W4' else WALLS[wl]['rate']) if k not in ('sealed', 'open') else g['rate'] if g else 0, hw=hw, to=to, deck=d.no)); out[-1]['hang'] = hang(z, out[-1])
     return out
+# ---- the sliding double doors of the big halls, interior_gates.glb: one in every way of halls.WAYS, four wide insulated ones at the stores
+def _gate_nodes():
+    import struct; d = open(f'{G.SRC}/interior_gates.glb', 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; return {q['name']: q for q in json.loads(d[20:20+n])['nodes'] if q['name'].startswith('Gate_')}
+TWO_ = ('PROPELLANT', 'OXYGEN')                  # ways at the propellant halls and oxygen rooms: 2 h wall, 90 min door
+@functools.lru_cache(None)
+def gates():
+    """[dict(i, tag, own, p, n, deck, z, hall, to, w, h, leaf, type, wall, rate, open_)]: w, h clear when open; own: no door number of a deck plan yet"""
+    import halls; N = _gate_nodes(); out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]; assert len(N) == 2*len(L), (len(N), len(L)); num = {}
+    TO = {'PROPELLANT': 'Propellant hall', 'OXYGEN': 'Oxygen room', 'SHIELD TANK': 'Shield tank, tunnel', 'CISTERN': 'Coolant cistern', 'NACELLE DRIVE': 'Nacelle drive', 'VEHICLE HOLD': 'Vehicle hold', 'MAIN CORRIDOR': 'Main corridor'}
+    for i, (h, p, n, w, ty) in enumerate(L):
+        q = N[f'Gate_{i:02d}_A']; t = q.get('translation', [0, 0, 0]); e = q['extras']; assert math.dist((t[0], -t[2], t[1]), p) < .15, ('gate off its way', i, p, t); two = w in TWO_; k = round((92-p[2])/4)
+        d = next((v for z in DK if abs(z-p[2]) < .1 for v in DK[z].doors if v['kind'] == 'open' and math.dist(v['p'], p[:2]) < 1.3), None) if ty == 'HG1' else None; num[k] = num.get(k, 0)+(d is None)
+        out.append(dict(i=i, own=d is None, q=d, tag=None if d else f'HD-{k:02d}-{num[k]}', p=p, n=n, deck=k, z=p[2], hall=h, to=TO.get(w) or 'Stairs '+w.replace('STAIRS ', '').replace('  UP', '').replace('  AND  ', ' and '), sign=w, w=round(min(2*e['slide'], d['w'] if d else 9.), 2), h=min(e['height'], d.get('h', 2.4) if d else 2.44 if ty == 'HG1' else 3.6), leaf=(e['width'], e['height'], .11 if ty == 'HG1' else .28), type=ty, wall='W3' if two else 'W2', rate=1.5 if two else .75, open_='inside always, outside with permit' if w == 'CISTERN' else 'both sides'))
+    for z in {g['z'] for g in out if not g['own']}:
+        z_ = next(v for v in DK if abs(v-z) < .1); T_ = {id(e['q']): e['tag'] for e in doors(z_)}
+        for g in out:
+            if g['q'] is not None and g['tag'] is None and abs(g['z']-z) < .1: g['tag'] = T_[id(g['q'])]
+    return out
+def gate_at(z, q):
+    """the sliding double door in an opening of a deck plan"""
+    import halls
+    for h, p, n, w in halls.WAYS:
+        if abs(p[2]-z) < .1 and math.dist(p[:2], q['p']) < 1.3: return dict(type='HG1', wall='W2', rate=.75)
+    return None
+def no_leaf():
+    """openings from a corridor or a stair to a big hall that still have no leaf"""
+    return [e for z in DK if z != -60 for e in doors(z) if e['q']['kind'] == 'open' and e['type'] == 'OP1' and 'BAY A' not in str(e['q'].get('label')) and 'BAY B' not in str(e['q'].get('label'))]
 def say(l):
     """label of an opening as a sentence; bays keep their letter"""
     return l[:1].upper()+l[1:] if ('bay A' in l or 'bay B' in l) else l.capitalize().replace('Bay a', 'Bay A').replace('Bay b', 'Bay B')
@@ -95,7 +124,7 @@ LEAF, LAP = .05, .05                             # m: thickness of a leaf; what 
 def hang(z, e):
     """how the leaf is hung: only W1 and W2 have a pocket, and it has to end inside the room's own width"""
     q = e['q']
-    if e['type'] in ('LD1', 'PH1', 'OP1', 'OP2', 'PD1', 'PD2') or q['poly'] is None: return '-'
+    if e['type'] in ('LD1', 'PH1', 'OP1', 'OP2', 'PD1', 'PD2', 'HG1', 'HG2') or q['poly'] is None: return '-'
     p, t, n = np.array(q['p']), np.array(q['t']), np.array(q['n']); own = e['room'].fp if e['room'] else min((b for _, k, b in DK[z].shaft if k == 'stair'), key=lambda b: b.distance(Point(p))); m = p+n*(q['dep']+.12); L = LineString([m-t*30, m+t*30]).intersection(own); L = min(getattr(L, 'geoms', [L]), key=lambda g: g.distance(Point(m))) if not L.is_empty else L
     if L.is_empty: return 'C'
     ks = [float(np.dot(np.subtract(c, m), t)) for c in L.coords]; others = [float(np.dot(np.subtract(k['p'], m), t)) for k in DK[z].doors if k is not q and k.get('room') == q.get('room') and k['kind'] == 'room' and abs(np.dot(np.subtract(k['p'], p), n)) < .3]; hi = min([max(ks)]+[o-.7 for o in others if o > 0]); lo = max([min(ks)]+[o+.7 for o in others if o < 0]); free = max(hi, -lo)-e['w']/2; pocket = e['wall'] in ('W1', 'W2')

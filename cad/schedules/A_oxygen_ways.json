@@ -1,0 +1,113 @@
+{
+"key": "44cf8048b2df",
+"walks": {
+"floor to R124": [
+110.0,
+-38.5,
+-278.6,
+8.0
+],
+"floor to a hall door": [
+117.4,
+-38.5,
+-278.6,
+8.0
+],
+"floor to stairs P": [
+53.3,
+-33.1,
+-298.8,
+8.0
+],
+"floor to the gallery door of stairs P": [
+107.2,
+-38.5,
+-278.6,
+8.0
+],
+"gallery to R124": [
+61.2,
+38.5,
+-281.9,
+24.0
+],
+"gallery to a hall door": [
+57.6,
+0.0,
+-278.6,
+24.0
+],
+"gallery to stairs P": [
+62.5,
+-38.9,
+-298.1,
+24.0
+],
+"gallery to stairs P or R124": [
+46.7,
+38.9,
+-298.1,
+24.0
+],
+"floor to a hall refuge": [
+128.3,
+-38.5,
+-278.6,
+8.0
+],
+"gallery to a hall refuge": [
+68.5,
+0.0,
+-278.6,
+24.0
+],
+"gallery to any refuge": [
+45.4,
+23.0,
+-278.6,
+24.0
+],
+"lower to a hall door": [
+53.4,
+0.0,
+-278.6,
+-36.0
+],
+"lower to a hall refuge": [
+64.0,
+0.0,
+-278.6,
+-36.0
+],
+"lower to one hall refuge": [
+102.5,
+-38.5,
+-278.6,
+-36.0
+],
+"lower to deck 23 through a hall": [
+201.6,
+0.0,
+-278.6,
+-36.0
+],
+"lower to deck 23 through one hall": [
+240.0,
+-38.5,
+-278.6,
+-36.0
+],
+"lower to stairs P": [
+58.1,
+-38.9,
+-298.1,
+-36.0
+],
+"lower to stairs P or a hall refuge": [
+38.0,
+-26.3,
+-288.4,
+-36.0
+]
+}
+}

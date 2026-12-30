@@ -12,7 +12,26 @@ def measure(pkl):
         for g in {of[i] for i in np.unique(Sr[m]) if i in of}:
             D2 = v['dijkstra'](v['G'], indices=[i for _, k, i in near if k != g], min_only=True); u = m[[of.get(s) == g for s in Sr[m]]]; k = u[np.argmax(D2[u])]; lost = max(lost, (float(D2[k]), g, [round(float(q), 1) for q in P[k]]), key=lambda q: q[0])
         pt = lambda i: [round(float(q), 1) for q in P[i]]; out[n] = dict(safe=round(float(D[w]), 1), at=pt(w), to=of[Sr[w]], stair=round(float(D1[w1]), 1), stair_at=pt(w1), stair_to=of[S1[w1]], over=round(float((D1[m] > LIM).mean()), 3), lost=round(lost[0], 1), lost_what=lost[1], lost_at=lost[2])
-    json.dump(dict(key=key(), halls=out, rooms={i: d for d, i, t, p in v['far']}, not_reached=[n for n, g, p in v['safe'] if n not in {q[0] for q in near}]), open(FILE, 'w'), indent=0)
+    import halls as H_; T_ = v['T']; lv = {}; Q_, O_, S_, K_ = H_.PROP, H_.OXY, H_.SHIELD, H_.CIST                    # the new halls, floor by floor: to a door of the hall, to the next one, to the main way out
+    for n, (x0, x1, y0, y1), zs, ds in [*[(f"propellant hall{'SP'[k < 0]}", (min(k*Q_['x0'], k*80.5), max(k*Q_['x0'], k*80.5), Q_['y0'], Q_['y1']), (Q_['floor'], *Q_['walk']), [(k*Q_['way_x'], Q_['y0'], 0.), (k*Q_['x0'], O_['way_y'], O_['walk']), (k*Q_['x0'], O_['way_y'], O_['low'][0])]) for k in (1, -1)], *[(f'oxygen room, {m}', (-O_['hx'], O_['hx'], O_['y0'], O_['y1']), z, [(k*O_['hx'], O_['way_y'], z[-1]) for k in (1, -1)]) for m, z in (('upper', (O_['up'][0], O_['walk'])), ('lower', (O_['low'][0],)))], ('shield tank tunnel', (S_['x']-9, S_['x']+9, S_['y0'], S_['y1']), (S_['deck'],), [(S_['x'], S_['y0'], S_['deck'])]), ('cistern', (-K_['hx'], K_['hx'], K_['y0'], K_['y1']), (K_['z0'],), [(x, K_['y0'], K_['z0']) for x in K_['ways']])]:
+        E_ = [];
+        for p in ds: d_, i = T_.query(p); assert d_ < 1.6, (n, p, d_); E_.append(v['dijkstra'](v['G'], indices=i))
+        E_ = np.array(E_)
+        for z in zs: m = np.where((P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1) & (abs(P[:, 2]-z) < 1.05) & np.isfinite(D))[0]; e = np.sort(E_[:, m], axis=0); lv[f'{n} {z:+.0f}'] = dict(safe=round(float(D[m].max()), 1), door=round(float(e[0].max()), 1), second=round(float(e[1].max()), 1) if len(ds) > 1 else None, first=round(float(E_[0][m].max()), 1), stair=round(float(D1[m].max()), 1), places=len(m))
+    json.dump(dict(key=key(), levels=lv, halls=out, rooms={i: d for d, i, t, p in v['far']}, not_reached=[n for n, g, p in v['safe'] if n not in {q[0] for q in near}]), open(FILE, 'w'), indent=0)
+OUT = f'{HERE}/schedules/A_oxygen_ways.json'; PX = 8.3          # x of the ways we propose from the oxygen rooms to stairs P
+def oxygen_ways(pkl):
+    """walks out of the two oxygen rooms if their refuges on the floor are taken away: only the aft halls of the walk, or it needs 13 GB. Run: python arch_routes.py oxygen walk.pkl"""
+    import pickle, numpy as np; pts, keys, ed = pickle.load(open(pkl, 'rb')); ok = [i for i, p in enumerate(pts) if abs(p[0]) < 82 and -304.6 < p[1] < -212 and -38 < p[2] < 31]; K = {keys[i] for i in ok}; tmp = pkl+'.aft'; pickle.dump(([pts[i] for i in ok], [keys[i] for i in ok], [e for e in ed if e[0] in K and e[1] in K]), open(tmp, 'wb')); del pts, keys, ed
+    src = open(f'{SRC_}/check_routes.py').read().split('halls_ = {}')[0].replace('import json, sys, json', 'import json, json'); v = dict(sys=type('S', (), dict(argv=['', SHIP, tmp], exit=None))); exec(compile(src, 'check_routes.py', 'exec'), v); P, G, T, dj = (v[k] for k in ('P', 'G', 'T', 'dijkstra')); os.remove(tmp)
+    ref = {int(g.split()[1]): i for n, g, i in v['near'] if g.startswith('refuge')}; import halls as H; O_ = H.OXY
+    def at(*p): d, i = T.query(p); assert d < .8, (p, d); return i
+    m = lambda z: np.where((abs(P[:, 0]) < O_['hx']) & (P[:, 1] > O_['y0']) & (P[:, 1] < O_['y1']) & (abs(P[:, 2]-z) < 1.05))[0]; U, A_, L = m(O_['up'][0]), m(O_['walk']), m(O_['low'][0]); up, ga, lo = at(PX, -278.7, O_['up'][0]), at(PX, -278.7, O_['walk']), at(PX, -279.1, O_['low'][0]); d17, d32 = ([at(k*42.6, O_['way_y'], z) for k in (1, -1)] for z in (O_['walk'], O_['low'][0])); out = [at(k*H.PROP['way_x'], -298.6, 0.) for k in (1, -1)]; o = {}
+    for n, s, w in (('floor to R124', U, [ref[124]]), ('floor to a hall door', U, d17), ('floor to stairs P', U, [up]), ('floor to the gallery door of stairs P', U, [ga]), ('gallery to R124', A_, [ref[124]]), ('gallery to a hall door', A_, d17), ('gallery to stairs P', A_, [ga]), ('gallery to stairs P or R124', A_, [ga, ref[124]]), ('floor to a hall refuge', U, [ref[114], ref[120]]), ('gallery to a hall refuge', A_, [ref[114], ref[120]]), ('gallery to any refuge', A_, [ref[114], ref[120], ref[124]]), ('lower to a hall door', L, d32), ('lower to a hall refuge', L, [ref[110], ref[116]]), ('lower to one hall refuge', L, [ref[110]]), ('lower to deck 23 through a hall', L, out), ('lower to deck 23 through one hall', L, out[:1]), ('lower to stairs P', L, [lo]), ('lower to stairs P or a hall refuge', L, [lo, ref[110], ref[116]])):
+        d = dj(G, indices=w, min_only=True)[s]; d = np.where(np.isfinite(d), d, -1); k = int(np.argmax(d)); o[n] = [round(float(d[k]), 1), *[round(float(q), 1) for q in P[s[k]]]]
+    json.dump(dict(key=key(), walks=o), open(OUT, 'w'), indent=0); return o
+@__import__('functools').lru_cache(None)
+def ox(): return {k: v[0] for k, v in json.load(open(OUT))['walks'].items()}
 _d = {}
 def data():
     if not _d: _d.update(json.load(open(FILE)))
@@ -30,7 +49,8 @@ def on(z, clip):
 def refuges(halls_=None, z=None): 
     import halls; return [(k+1, r) for k, r in enumerate(halls.REFUGES) if (halls_ is None or r['hall'] in halls_) and (z is None or z[0] <= r['p'][2] < z[1])]
 def ways(halls_=None, z=None): import halls; return [w for w in halls.WAYS if (halls_ is None or w[0] in halls_) and (z is None or z[0] <= w[1][2] < z[1])]
-def sign(w): return ('To the '+w.lower().replace('  ', ' ') if w[:4] in ('MAIN', 'NACE') else w.title().replace('  ', ' ').replace(' Up', '').replace('And', 'and').replace('Stairs', 'To stairs'))
+FARTHER = ('NACELLE', 'PROPELLANT', 'OXYGEN', 'SHIELD', 'CISTERN'); ROOMS_ = dict(PROPELLANT='propellant hall', OXYGEN='oxygen room')
+def sign(w): return ('To the '+ROOMS_.get(w, w.lower()).replace('  ', ' ') if w.startswith(('MAIN', *FARTHER)) else w.title().replace('  ', ' ').replace(' Up', '').replace('And', 'and').replace('Stairs', 'To stairs'))
 def shape(r):
     """outside of a refuge: 6.20 or 3.40 x 2.30 m, behind the wall or as a cabin on the floor"""
     from shapely.geometry import Polygon; h = 3.1 if r['room'] == 8 else 1.7; (x, y, _), (a, b) = r['p'], r['n']; t = (-b, a); return Polygon([(x+t[0]*u-a*v, y+t[1]*u-b*v) for u, v in ((-h, 0), (h, 0), (h, 2.3), (-h, 2.3))])
@@ -42,9 +62,9 @@ def draw_safe(ax, T, halls_=None, z=None, fs=6, level=False, clip=None):
         if (x, y) in seen: continue
         seen.add((x, y))
         if clip is not None and not clip.contains(Point(x, y)): continue
-        t = (-b, a); inner = words.startswith('NACELLE'); line(ax, [t2((x-t[0]*.96, y-t[1]*.96)), t2((x+t[0]*.96, y+t[1]*.96))], '#c0392b' if inner else OKC, 1.5, 9)          # the door to a nacelle leads farther in, it is no way out
+        t = (-b, a); inner = words.startswith(FARTHER); line(ax, [t2((x-t[0]*.96, y-t[1]*.96)), t2((x+t[0]*.96, y+t[1]*.96))], '#c0392b' if inner else OKC, 1.5, 9)          # the door to a nacelle leads farther in, it is no way out
         if T is not None and not words.startswith('MAIN'):
-            m = [sign(words)]; wl = T2(LineString([(x-t[0]*30, y-t[1]*30), (x+t[0]*30, y+t[1]*30)]).buffer(.7)).union(T2(LineString([(x-a*3.2, y-b*3.2), (x+a*3.2, y+b*3.2)]).buffer(1.2))); wl = unary_union([wl, *[T2(g.buffer(.4)) for g in __import__('arch_bays').WAYS_]]) if inner else wl; reach = (3, 5, 7, 9, 12, 16, 21, 27)
+            m = [sign(words)]; wl = T2(LineString([(x-t[0]*30, y-t[1]*30), (x+t[0]*30, y+t[1]*30)]).buffer(.7)).union(T2(LineString([(x-a*3.2, y-b*3.2), (x+a*3.2, y+b*3.2)]).buffer(1.2))); wl = unary_union([wl, *[T2(g.buffer(.4)) for g in __import__('arch_bays').WAYS_]]) if words.startswith('NACELLE') else wl; reach = (3, 5, 7, 9, 12, 16, 21, 27)
             if not P.side_label(T, t2((x, y)), m, fs, '#c0392b' if inner else OKC, reach=reach, clear=wl): T.lost.pop(); P.side_label(T, t2((x, y)), m, fs, '#c0392b' if inner else OKC, reach=reach)
     for k, r in refuges(halls_, z):
         g = shape(r)
@@ -67,4 +87,5 @@ NOTE = 'Safety is a stair or a refuge. The walks are measured in the 3D model, r
 def dot(ax, T, h, off=(8, 4)):
     """the worst place of a hall on its plan"""
     from sheet import t2; ax.plot(*t2(h['at'][:2]), marker='o', ms=4.5, c='#d0202e', zorder=9, clip_on=False); import arch_plan as P; P.side_label(T, t2(h['at'][:2]), [f"{h['safe']:.0f} m"], 7, '#d0202e', reach=(6, 9, 12, 16, 22))
+if __name__ == '__main__' and sys.argv[1] == 'oxygen': print(oxygen_ways(sys.argv[2])); sys.exit()
 if __name__ == '__main__': measure(sys.argv[1]); print(json.dumps(data()['halls'], indent=0)[:6000]); print(data()['not_reached'], sum(v > 60 for v in data()['rooms'].values()), 'rooms over 60 m')

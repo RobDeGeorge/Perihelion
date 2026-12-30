@@ -12,7 +12,7 @@ _g = _num('build_engine_hall.py', r'GF, GI, GO = YB-([\d.]+), X0\+([\d.]+), X1-(
 L0, L1, M0, M1, SA, SB = _num('build_engine_hall.py', r'L0, L1, M0, M1, SA, SB = ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), (-[\d.]+), (-[\d.]+)'); FLIGHTS = int(_num('build_engine_hall.py', r'for i in range\((\d+)\): +# switchback stair')[0])
 GAL = [g for q in ((EX0, GF, EX1, EYB), (EX0, EYA+.4, GI, GF), (GO, EYA+.4, EX1, GF), (GI, BY-1.4, BI, BY+1.4), (BO, BY-1.4, GO, BY+1.4)) for g in both(*q)]; GAL = unary_union(GAL); STR = both(L0, SB-1.6, M1, SA+1.6); THR = both(AX-17, EYA, AX+17, -413)+both(AX-10, -413, AX+10, -395.3)
 PASS = both(EWX-.96, EYB, EWX+.96, R_['y0'])+[box(-EX0, ECY-.96, EX0, ECY+.96)]
-import arch_stores as ST; import arch_bays as BA; AFT = unary_union([*ENG, REACT, ST.HEATS, BA.ALL])                          # what the aft sheet of deck 23 has to show beside its own rooms
+import arch_stores as ST; import arch_bays as BA; AFT = unary_union([*ENG, REACT, ST.HEATS, BA.ALL, *__import__('arch_fuel').HALLS])                          # what the aft sheet of deck 23 has to show beside its own rooms
 rampz = lambda x: F*min(max((abs(x)-RX0)/(RX1-RX0), 0), 1)
 def frame_line(ax, g, c=HO, lw=.35, z=4.4, ls=(0, (9, 4))): draw(ax, g, 'none', c, lw, z, ls=ls)
 def draw_deck(ax, z, clip, T=None, fs=7):
@@ -29,7 +29,7 @@ def draw_deck(ax, z, clip, T=None, fs=7):
         put((-(X1+X)/2, (A0+S0)/2), [f'Cargo hold above, floor {F:+.2f}'], HO)
     if z == 0 and clip.intersects(ENG[0]):
         draw(ax, cl(REACT), FLOORC, INK, .3, 1.7)
-        ST.draw_deck(ax, z, clip, T, fs)
+        ST.draw_deck(ax, z, clip, T, fs); __import__('arch_fuel').draw_deck(ax, T, fs)
         for g in ENG: draw(ax, cl(g), WELLC, INK, .3, 1.7)
         draw(ax, cl(GAL), GALC, INK, .15, 1.8); [draw(ax, cl(g), '#f3e0dc', INK, .15, 1.9) for g in THR]; [draw(ax, cl(g), HALLC, INK, .15, 1.9) for g in PASS]; [draw(ax, cl(g), 'w', INK, .13, 2) for g in STR]
         for s, m in ((1, 'Engine hall 1, starboard'), (-1, 'Engine hall 2, port')): put((s*(EX1+4.5), (EYA+EYB)/2), [m, f'floor {EF:+.0f}, gallery +0'], bg=None)
