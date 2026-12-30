@@ -40,6 +40,9 @@ hall('cold store', -c['dock'], c['dock'], c['y0'], c['y1'], c['z0'], c['z1']); q
 p_ = H.PLANT; [hall(f'{n} engine plant', -p_['hx'], p_['hx'], p_['y0'], p_['y1'], *p_[k]) for n, k in (('upper', 'up'), ('lower', 'low'))]
 s_ = H.SPINE; hall('spine cargo bays', s_['x0'], s_['x1'], s_['y0'], s_['y1'], s_['z0'], s_['z1'], True)
 n_ = H.NAC; hall('nacelle drive', n_['x']-24.1, n_['x']+24.1, n_['y0'], n_['y1'], n_['floor'], n_['top'], True); hall('way to the nacelle', n_['u1'], 141.9, -394., -366., -12., 4.2, True)
+p_ = H.PROP; hall('propellant hall', p_['x0'], 80.5, -304., p_['y1'], p_['floor'], p_['top']-6, True)
+o_ = H.OXY; [hall(f'oxygen room, {n}', -41.9, 41.9, o_['y0'], o_['y1'], o_[k][0], o_[k][1]-4) for n, k in (('upper', 'up'), ('lower', 'low'))]
+t_ = H.SHIELD; hall('shield tank tunnel', t_['x']-9, t_['x']+9, t_['wall'], t_['y1'], t_['deck'], t_['deck']+3); t_ = H.CIST; hall('cistern', -t_['hx'], t_['hx'], t_['wall'], t_['y1'], t_['z0'], t_['z1']-4)
 w_ = H.TANK; hall('water tank, gallery', w_['x0'], w_['xg'], w_['y0'], w_['yg'], w_['z0'], w_['deck']-1, True); hall('water tank, walkways', w_['x0'], 90., w_['y0'], w_['y1'], w_['deck'], w_['z1'], True); hall('water tank, cell 2', w_['xg'], 90., w_['cells'][0], w_['cells'][1], w_['z0'], w_['water']-3)
 bad = 0
 for n, (x0, x1, y0, y1, z0, z1) in halls_.items():
