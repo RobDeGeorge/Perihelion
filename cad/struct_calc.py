@@ -58,17 +58,25 @@ SPANS = [(b.name, [max_span(b, q) for q in (2.5, 5, 10, 12)]) for b in DB]
 say('Longest span in m under 2.5 / 5 / 10 / 12 kPa:  '+';  '.join(f'{n} '+' / '.join(f'{x:.1f}' for x in v) for n, v in SPANS)+'.')
 check('DB1 in a cabin', 'bending with tie, 6.0 m, 2.5 kPa', beam_util(DB[0], 6, 2.5)[0]*FD, FD, 'MPa')
 b_ = pick_beam(6, 12); u_ = beam_util(b_, 6, 12); check(f'{b_.name} in a plant room', 'worst of stress and deflection, 6.0 m, 12 kPa', max(u_)*100, 100, '%')
+TANK_EQ = {}
+for t_, sp_, w_, h_ in (('Water plant', 10.05, 3.4, 2.6), ('Recycling plant', 8.8, 3.1, 3.0)):      # room, span, width and height of the largest tank in it (P_equipment.csv)
+    m_ = 12*sp_**2/8+(9.81*h_-12)*w_*(sp_/4-w_/8); TANK_EQ[t_] = round(8*m_/sp_**2, 1); say(f'{t_}: a tank {w_} m wide and {h_} m deep at midspan of {sp_} m, 12 kPa beside it, bends a beam like {TANK_EQ[t_]} kPa on the whole floor.')
+b_ = pick_beam(8.6, 30); u_ = beam_util(b_, 8.6, 30); check(f'{b_.name} under a tank room', 'worst of stress and deflection, 8.6 m, 30 kPa', max(u_)*100, 100, '%'); qt = (1.35*(.77+.60)+1.5*30)/1000; check('DP10 under a tank', 'bending, 30 kPa, with tie', qt*sp**2/(2*TD**2)+tie, FD, 'MPa'); check('ST1 under a tank', 'bending, 30 kPa', qt*sp*S**2/10/ST.Zf, ST.fy, 'MPa')
 q_ = (1.35*G_K+1.5*LIVE['plant'])*5.*3200**2/8/1e6; check('PG1 pillar girder (DB4)', 'bending, 3.2 m, 5 m of plant floor', q_*1e6/DB[3].Zf, FD, 'MPa')
 say(f'DB5 is {DB5.h:.0f} mm deep and hangs {DB5.h-DMAX:.0f} mm into the ceiling void of long rooms; ducts there run beside it, not under it. Beyond its reach: pillars every 3.20 m under a DB4 girder, M = {q_:.0f} kNm.')
 NP = (1.35*G_K+1.5*LIVE['plant'])*5*3.2; Ap = math.pi*(168.3**2-(168.3-20)**2)/4; ip = math.sqrt(168.3**2+148.3**2)/4; lam = 3700/ip/93.9*math.sqrt(355/235); ph = .5*(1+.21*(lam-.2)+lam**2); chi = 1/(ph+math.sqrt(ph**2-lam**2)); check('PL1 pillar, tube 168.3 x 10', 'buckling, one deck of plant', NP, chi*Ap*FD/1e3, 'kN')
+NPt = (1.35*G_K+1.5*TANK_EQ['Water plant'])*5.2*3.2; check('PL1 under a water plant', 'buckling, 5.2 x 3.2 m of tank floor', NPt, chi*Ap*FD/1e3, 'kN'); check('PG1 under a water plant', 'bending, 3.2 m, 5.2 m of tank floor', NPt*3.2/8*1e6/DB[3].Zf, FD, 'MPa')
 # ------------------------------------------------ 7 corridor bulkheads
 head('7  Corridor and party bulkheads LB1: 8 mm plate, T 100 x 8 + 80 x 10 every 533 mm'); TW = 8.
 LB = Sec('LB1', 2*15*math.sqrt(235/355)*TW, TW, 100, 8, 80, 10, STEEL_DECK); TRIB = 5.6
 def wall_load(n): return n*TRIB*(1.35*G_K+1.5*5*.7)             # kN/m under n decks; live load 5 kPa taken at 70 % because not every deck is full at once
 i_ = math.sqrt(LB.I/LB.A); lam = 3700/i_/93.9*math.sqrt(355/235); ph = .5*(1+.49*(lam-.2)+lam**2); chi = 1/(ph+math.sqrt(ph**2-lam**2)); NB = chi*LB.A*FD/1e3/.533; ND = 11
 say(f'Column strip of one stiffener: A = {LB.A:.0f} mm², i = {i_:.0f} mm, slenderness {lam:.2f}, factor {chi:.2f} (curve c): {NB:.0f} kN/m. Floor carried: {TRIB} m wide.'); say(f'Deck 13 carries the most, {ND} decks: {wall_load(ND):.0f} kN/m if pressure is lost on both sides. With pressure in the tower the walls are in tension and this never governs.'); check('LB1 bulkhead', f'buckling under {ND} decks', wall_load(ND), NB, 'kN/m')
+WT_AVG, NTK = 5.2, 5      # kPa of water averaged over a tank room (P-609), and how many tank rooms stand on top of each other, decks 9 to 13. Tanks are always full: no 70 %
+def wall_tanks(q): return wall_load(ND-NTK)+NTK*(TRIB*1.35*G_K+1.5*q)      # kN/m; q is the water that reaches one metre of wall
+NTa, NTs = wall_tanks(WT_AVG*TRIB), wall_tanks(29.5*3*(1-1.5/11.8)); say(f'Beside the tank rooms, {NTK} decks of them: {NTa:.0f} kN/m on average. With a 3 m tank tight against the wall on all of them {NTs:.0f} kN/m.'); check('LB1 beside tanks', f'buckling, {NTK} tanks against the wall', NTs, NB, 'kN/m')
 # a corridor wall stands up to 1.1 m outside the one above: the party walls carry the load across
-LEAN = 1.10; Np = wall_load(ND)*WEB; Mp = Np*LEAN; hw_ = 3700.; taup = Np*1e3/(hw_*TW); check('PW1 party wall', 'shear from the step between decks', taup, .58*FD*.6, 'MPa')
+LEAN = 1.10; Np = wall_load(ND)*WEB; Mp = Np*LEAN; hw_ = 3700.; taup = Np*1e3/(hw_*TW); check('PW1 party wall', 'shear from the step between decks', taup, .58*FD*.6, 'MPa'); check('PW1 beside tanks', 'shear, average load of the tank rooms', taup*NTa/wall_load(ND), .58*FD*.6, 'MPa')
 say(f'The tower grows {LEAN:.2f} m a side at every deck, so a corridor wall never stands on the one below. The party walls, 3.7 m deep plates every 4.8 m, carry {Np:.0f} kN across the step: {taup:.0f} MPa shear, limit {.58*FD*.6:.0f} with buckling. Rooms without a party wall in line need a web frame ring there: open point.')
 # ------------------------------------------------ 8 roofs
 head('8  Pressure roofs RB1, every 1.60 m'); RB = Sec('RB1', 640, TP, 400, 16, 200, 25, STEEL_HULL); Mrf = PD*S*6000**2/10/1e6; say(f'Flat roofs lift with {PD*1000:.0f} kPa. Beams above the ceiling span 6.0 m from hull to corridor wall: M = {Mrf:.0f} kNm, {Mrf*1e6/RB.Zf:.0f} MPa.'); check('RB1 roof beam', 'bending, 6.0 m', Mrf*1e6/RB.Zf, RB.fy, 'MPa')
@@ -79,7 +87,7 @@ say(f'Two panes of 50 mm chemically strengthened glass, each able to hold cabin 
 need = 900*TP/2; have = 60*150.; say(f'The coaming, 60 x 150 mm all round, replaces the plate that was cut: {have:.0f} mm² a side for {need:.0f} needed at full plate stress; the plate works at {{m:.0f}} MPa at most, so the need is {{n:.0f}} mm².'); COAM = (need, have)
 # ------------------------------------------------ 10 pressure bulkhead
 head('10  Holding pressure on one side only'); q1 = P*S; M1 = q1*6000**2/8/1e6; Mdb = DB[1].Zf*FD/1e6
-say(f'A bulkhead that spans deck to deck sees the same load as the hull wall, so HP25 with F1 will do (PB1). An ordinary deck will not: {q1:.0f} kN/m on a 6 m beam is {M1:.0f} kNm, and a DB2 yields at {Mdb:.0f} kNm.'); say('So the ship must be divided by upright bulkheads, and decks inside one compartment need vents that keep both sides at the same pressure. Where the bulkheads go is an open point.')
+say(f'A bulkhead that spans deck to deck sees the same load as the hull wall, so HP25 with F1 will do (PB1). An ordinary deck will not: {q1:.0f} kN/m on a 6 m beam is {M1:.0f} kNm, and a DB2 yields at {Mdb:.0f} kNm.'); say('So the ship must be divided by upright bulkheads, and decks inside one compartment need vents that keep both sides at the same pressure. The lines on decks 23, 24 and 29 are on the framing plans; the tower has none yet.')
 def finish(worst_membrane):
     """the lines that need the real geometry"""
     m = worst_membrane; n = COAM[0]*m/FH; i = next(k for k, l in enumerate(LINES) if '{m:.0f}' in l); LINES[i] = LINES[i].format(m=m, n=n); check('W1 coaming', 'steel put back beside the opening', n, COAM[1], 'mm²')
