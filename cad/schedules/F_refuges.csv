@@ -36,26 +36,26 @@ R34,Reactor hall,-32,8,48,40,FA-RCT-1-045,FE-R34
 R35,Reactor hall,+0,8,48,40,FA-RCT-1-047,FE-R35
 R36,Reactor hall,+0,8,48,40,FA-RCT-1-049,FE-R36
 R37,Reactor hall,+0,8,48,40,FA-RCT-1-051,FE-R37
-R38,Heat exchanger halls,-24,8,48,40,FA-HX-1-055,FE-R38
-R39,Heat exchanger halls,+0,8,48,40,FA-HX-1-057,FE-R39
-R40,Heat exchanger halls,+0,8,48,40,FA-HX-1-059,FE-R40
-R41,Heat exchanger halls,-24,8,48,40,FA-HX-1-061,FE-R41
-R42,Heat exchanger halls,-24,8,48,40,FA-HX-1-063,FE-R42
-R43,Heat exchanger halls,+0,8,48,40,FA-HX-1-065,FE-R43
-R44,Heat exchanger halls,+0,8,48,40,FA-HX-1-067,FE-R44
-R45,Heat exchanger halls,-24,8,48,40,FA-HX-1-069,FE-R45
-R46,Heat exchanger halls,-24,8,48,40,FA-HX-1-071,FE-R46
-R47,Heat exchanger halls,+0,8,48,40,FA-HX-1-073,FE-R47
-R48,Heat exchanger halls,+0,8,48,40,FA-HX-1-075,FE-R48
-R49,Heat exchanger halls,-24,8,48,40,FA-HX-1-077,FE-R49
-R50,Heat exchanger halls,-24,8,48,40,FA-HX-1-079,FE-R50
-R51,Heat exchanger halls,+0,8,48,40,FA-HX-1-081,FE-R51
-R52,Heat exchanger halls,+0,8,48,40,FA-HX-1-083,FE-R52
-R53,Heat exchanger halls,-24,8,48,40,FA-HX-1-085,FE-R53
-R54,Upper engine plant,+39,8,48,40,FA-PLU-1-013,FE-R54
-R55,Upper engine plant,+39,8,48,40,FA-PLU-1-015,FE-R55
-R56,Lower engine plant,-42,8,48,40,FA-PLL-1-013,FE-R56
-R57,Lower engine plant,-42,8,48,40,FA-PLL-1-015,FE-R57
+R38,Heat exchanger halls,-24,8,48,40,FA-HX-1-057,FE-R38
+R39,Heat exchanger halls,+0,8,48,40,FA-HX-1-059,FE-R39
+R40,Heat exchanger halls,+0,8,48,40,FA-HX-1-061,FE-R40
+R41,Heat exchanger halls,-24,8,48,40,FA-HX-1-063,FE-R41
+R42,Heat exchanger halls,-24,8,48,40,FA-HX-1-065,FE-R42
+R43,Heat exchanger halls,+0,8,48,40,FA-HX-1-067,FE-R43
+R44,Heat exchanger halls,+0,8,48,40,FA-HX-1-069,FE-R44
+R45,Heat exchanger halls,-24,8,48,40,FA-HX-1-071,FE-R45
+R46,Heat exchanger halls,-24,8,48,40,FA-HX-1-073,FE-R46
+R47,Heat exchanger halls,+0,8,48,40,FA-HX-1-075,FE-R47
+R48,Heat exchanger halls,+0,8,48,40,FA-HX-1-077,FE-R48
+R49,Heat exchanger halls,-24,8,48,40,FA-HX-1-079,FE-R49
+R50,Heat exchanger halls,-24,8,48,40,FA-HX-1-081,FE-R50
+R51,Heat exchanger halls,+0,8,48,40,FA-HX-1-083,FE-R51
+R52,Heat exchanger halls,+0,8,48,40,FA-HX-1-085,FE-R52
+R53,Heat exchanger halls,-24,8,48,40,FA-HX-1-087,FE-R53
+R54,Upper engine plant,+39,8,48,40,FA-PLU-1-014,FE-R54
+R55,Upper engine plant,+39,8,48,40,FA-PLU-1-016,FE-R55
+R56,Lower engine plant,-42,8,48,40,FA-PLL-1-015,FE-R56
+R57,Lower engine plant,-42,8,48,40,FA-PLL-1-017,FE-R57
 R58,Spine cargo bays,-12,8,48,40,FA-SPB-1-069,FE-R58
 R59,Spine cargo bays,-12,8,48,40,FA-SPB-1-071,FE-R59
 R60,Spine cargo bays,-12,8,48,40,FA-SPB-1-073,FE-R60
@@ -108,3 +108,22 @@ R106,Sensor bays,+0,4,24,20,FA-SNS-1-023,FE-R106
 R107,Sensor bays,-8,4,24,20,FA-SNS-1-025,FE-R107
 R108,Sensor bays,+0,4,24,20,FA-SNS-1-027,FE-R108
 R109,Sensor bays,-8,4,24,20,FA-SNS-1-029,FE-R109
+R110,Propellant halls,-36,4,24,20,FA-PRP-2-011,FE-R110
+R111,Propellant halls,-36,4,24,20,FA-PRP-2-013,FE-R111
+R112,Propellant halls,+0,4,24,20,FA-PRP-2-015,FE-R112
+R113,Propellant halls,+0,4,24,20,FA-PRP-2-017,FE-R113
+R114,Propellant halls,+24,4,24,20,FA-PRP-2-019,FE-R114
+R115,Propellant halls,+24,4,24,20,FA-PRP-2-021,FE-R115
+R116,Propellant halls,-36,4,24,20,FA-PRP-2-023,FE-R116
+R117,Propellant halls,-36,4,24,20,FA-PRP-2-025,FE-R117
+R118,Propellant halls,+0,4,24,20,FA-PRP-2-027,FE-R118
+R119,Propellant halls,+0,4,24,20,FA-PRP-2-029,FE-R119
+R120,Propellant halls,+24,4,24,20,FA-PRP-2-031,FE-R120
+R121,Propellant halls,+24,4,24,20,FA-PRP-2-033,FE-R121
+R124,Upper oxygen room,+24,4,24,20,FA-OXU-1-047,FE-R124
+R126,Shield tank tunnel,+39,4,24,20,FA-SHD-1-010,FE-R126
+R127,Cistern,-48,4,24,20,FA-CST-1-037,FE-R127
+R128,Cistern,-48,4,24,20,FA-CST-1-039,FE-R128
+R129,Cistern,-48,4,24,20,FA-CST-1-041,FE-R129
+R130,Cistern,-48,4,24,20,FA-CST-1-043,FE-R130
+R131,Cistern,-48,4,24,20,FA-CST-1-045,FE-R131

@@ -1,0 +1,40 @@
+tag,hall,x,y,z
+FH-PRP-1,Propellant halls,48.4,-299.3,-36.0
+FH-PRP-2,Propellant halls,45.9,-270.2,-36.0
+FH-PRP-3,Propellant halls,44.4,-224.4,-36.0
+FH-PRP-4,Propellant halls,56.6,-299.3,0.0
+FH-PRP-5,Propellant halls,45.9,-270.2,0.0
+FH-PRP-6,Propellant halls,44.4,-224.4,0.0
+FH-PRP-7,Propellant halls,45.9,-270.2,24.0
+FH-PRP-8,Propellant halls,-48.4,-299.3,-36.0
+FH-PRP-9,Propellant halls,-45.9,-270.2,-36.0
+FH-PRP-10,Propellant halls,-44.4,-224.4,-36.0
+FH-PRP-11,Propellant halls,-56.6,-299.3,0.0
+FH-PRP-12,Propellant halls,-45.9,-270.2,0.0
+FH-PRP-13,Propellant halls,-44.4,-224.4,0.0
+FH-PRP-14,Propellant halls,-45.9,-270.2,24.0
+FH-OXU-1,Upper oxygen room,36.2,-299.4,24.0
+FH-OXU-2,Upper oxygen room,-36.2,-299.4,24.0
+FH-OXL-1,Lower oxygen room,36.2,-299.4,-36.0
+FH-OXL-2,Lower oxygen room,-36.2,-299.4,-36.0
+FE-PRP-1,Propellant halls,44.4,-289.8,-36.0
+FE-PRP-2,Propellant halls,44.4,-249.8,-36.0
+FE-PRP-3,Propellant halls,56.6,-299.3,0.0
+FE-PRP-4,Propellant halls,44.4,-249.8,0.0
+FE-PRP-5,Propellant halls,45.9,-270.2,24.0
+FE-PRP-6,Propellant halls,44.4,-289.8,24.0
+FE-PRP-7,Propellant halls,-44.4,-289.8,-36.0
+FE-PRP-8,Propellant halls,-44.4,-249.8,-36.0
+FE-PRP-9,Propellant halls,-56.6,-299.3,0.0
+FE-PRP-10,Propellant halls,-44.4,-249.8,0.0
+FE-PRP-11,Propellant halls,-45.9,-270.2,24.0
+FE-PRP-12,Propellant halls,-44.4,-289.8,24.0
+FE-OXU-1,Upper oxygen room,34.8,-299.4,24.0
+FE-OXU-2,Upper oxygen room,-34.8,-299.4,24.0
+FE-OXU-3,Upper oxygen room,10.0,-286.2,8.0
+FE-OXL-1,Lower oxygen room,34.8,-299.4,-36.0
+FE-OXL-2,Lower oxygen room,-34.8,-299.4,-36.0
+FE-SHD-1,Shield tank tunnel,15.0,-382.4,39.0
+FE-SHD-2,Shield tank tunnel,12.5,-310.0,39.0
+FE-CST-1,Cistern,-17.7,-383.6,-48.0
+FE-CST-2,Cistern,21.5,-383.6,-48.0

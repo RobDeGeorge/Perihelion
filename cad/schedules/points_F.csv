@@ -989,3 +989,61 @@ ZM-01BF01,flow,DI,,water mist
 ZM-01BF01,valve not open,DI,,water mist
 ZM-36HC01,flow,DI,,water mist
 ZM-36HC01,valve not open,DI,,water mist
+GA-06-1,notice,DI,,0.1 % at one detector
+GA-06-1,first step,DI,,"0.4 % at one detector, or 1.0 % at one alone: alarm, exhaust full"
+GA-06-1,0.4 % for 5 min,DI,,"at two of three: hall valves shut, by hard wire to CP-32"
+GA-06-1,second step,DI,,"1.0 % at two of three: valves shut in 5 s, power off in 1 s, by hard wire to CP-32"
+GA-06-1,fault,DI,,the detector counts as tripped
+GA-06-2,first step,DI,,"23.5 % at one detector: alarm, exhaust full, exchange with deck 23 shut"
+GA-06-2,low oxygen,DI,,19.5 % at one detector: alarm
+GA-06-2,second step,DI,,"23.5 % at two of three: valves shut in 5 s, header to the vent, power off, by hard wire to CP-32"
+GA-06-2,free to enter,DI,,every detector under 23.5 % for 15 min
+GA-06-2,fault,DI,,the detector counts as tripped
+DV-32-1,open,DO,,over the fire alarm panel
+DV-32-1,water flows,DI,,over the fire alarm panel
+DV-32-1,valve not open,DI,,over the fire alarm panel
+DV-32-2,open,DO,,over the fire alarm panel
+DV-32-2,water flows,DI,,over the fire alarm panel
+DV-32-2,valve not open,DI,,over the fire alarm panel
+DV-32-3,open,DO,,over the fire alarm panel
+DV-32-3,water flows,DI,,over the fire alarm panel
+DV-32-3,valve not open,DI,,over the fire alarm panel
+DV-32-4,open,DO,,over the fire alarm panel
+DV-32-4,water flows,DI,,over the fire alarm panel
+DV-32-4,valve not open,DI,,over the fire alarm panel
+DV-32-5,open,DO,,over the fire alarm panel
+DV-32-5,water flows,DI,,over the fire alarm panel
+DV-32-5,valve not open,DI,,over the fire alarm panel
+DV-32-6,open,DO,,over the fire alarm panel
+DV-32-6,water flows,DI,,over the fire alarm panel
+DV-32-6,valve not open,DI,,over the fire alarm panel
+DV-30-1,open,DO,,over the fire alarm panel
+DV-30-1,water flows,DI,,over the fire alarm panel
+DV-30-1,valve not open,DI,,over the fire alarm panel
+DV-30-2,open,DO,,over the fire alarm panel
+DV-30-2,water flows,DI,,over the fire alarm panel
+DV-30-2,valve not open,DI,,over the fire alarm panel
+DV-15-1,open,DO,,over the fire alarm panel
+DV-15-1,water flows,DI,,over the fire alarm panel
+DV-15-1,valve not open,DI,,over the fire alarm panel
+DV-15-2,open,DO,,over the fire alarm panel
+DV-15-2,water flows,DI,,over the fire alarm panel
+DV-15-2,valve not open,DI,,over the fire alarm panel
+DV-35-1,open,DO,,over the fire alarm panel
+DV-35-1,water flows,DI,,over the fire alarm panel
+DV-35-1,valve not open,DI,,over the fire alarm panel
+DV-35-2,open,DO,,over the fire alarm panel
+DV-35-2,water flows,DI,,over the fire alarm panel
+DV-35-2,valve not open,DI,,over the fire alarm panel
+EHB-30-1,running,DI,,
+EHB-30-1,fault,DI,,
+EHB-30-1,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+EHB-30-2,running,DI,,
+EHB-30-2,fault,DI,,
+EHB-30-2,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+SBP-15-1,running,DI,,
+SBP-15-1,fault,DI,,
+SBP-15-1,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+SBP-15-2,running,DI,,
+SBP-15-2,fault,DI,,
+SBP-15-2,pressure behind the pump low,DI,,"starts the pump, by hard wire"

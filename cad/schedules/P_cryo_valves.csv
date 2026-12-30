@@ -1,0 +1,90 @@
+tag,what,line,DN or size mm2,moved by,without power
+XV-32-1,"HT-32-1 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-2,"HT-32-2 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-3,"HT-32-3 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-4,"HT-32-4 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-5,"HT-32-5 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-6,"HT-32-6 first outlet valve, on the tank",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-7,"HT-32-1 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-8,"HT-32-2 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-9,"HT-32-3 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-10,"HT-32-4 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-11,"HT-32-5 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-12,"HT-32-6 second outlet valve, before the pump",liquid hydrogen,1000,"nitrogen, spring",shuts
+XV-32-13,"Manifold, aft wall, starboard",liquid hydrogen,600,"nitrogen, spring",shuts
+XV-32-14,"Manifold, aft wall, port",liquid hydrogen,600,"nitrogen, spring",shuts
+XV-32-15,"Fill line, starboard, inner",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-32-16,"Fill line, port, inner",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-32-17,"Fill line, starboard, at the hull",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-32-18,"Fill line, port, at the hull",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-32-19,"Manifold to the vent, starboard",hydrogen vent,150,"nitrogen, spring",opens
+XV-32-20,"Manifold to the vent, port",hydrogen vent,150,"nitrogen, spring",opens
+XV-21-1,"OT-21-1 outlet valve, on the tank",liquid oxygen,400,"nitrogen, spring",shuts
+XV-21-2,"OT-21-2 outlet valve, on the tank",liquid oxygen,400,"nitrogen, spring",shuts
+XV-21-3,"OT-21-3 outlet valve, on the tank",liquid oxygen,400,"nitrogen, spring",shuts
+XV-21-4,Header of the balls to the lower room,liquid oxygen,400,"nitrogen, spring",shuts
+XV-32-21,"OT-32-1 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-22,"OT-32-2 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-23,"OT-32-3 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-24,"OT-32-4 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-25,"OT-32-5 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-26,"OT-32-6 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-27,"OT-32-7 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-28,"OT-32-8 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-29,"OT-32-9 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-31,"Feed, aft wall, starboard",liquid oxygen,400,"nitrogen, spring",shuts
+XV-32-32,"Feed, aft wall, port",liquid oxygen,400,"nitrogen, spring",shuts
+XV-32-33,"Fill line, inner",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-34,"Fill line, at the hull",liquid oxygen,250,"nitrogen, spring",shuts
+XV-32-35,Header to the vent,oxygen vent,100,"nitrogen, spring",opens
+XV-31-1,Engine hall starboard,liquid hydrogen,600,"nitrogen, spring",shuts
+XV-31-2,Engine hall port,liquid hydrogen,600,"nitrogen, spring",shuts
+XV-31-3,Engine hall starboard,liquid oxygen,400,"nitrogen, spring",shuts
+XV-31-4,Engine hall port,liquid oxygen,400,"nitrogen, spring",shuts
+XV-31-5,Upper engine plant,liquid hydrogen,600,"nitrogen, spring",shuts
+XV-31-6,Upper engine plant,liquid oxygen,400,"nitrogen, spring",shuts
+XV-31-7,Lower engine plant,liquid hydrogen,600,"nitrogen, spring",shuts
+XV-31-8,Lower engine plant,liquid oxygen,400,"nitrogen, spring",shuts
+RV-21-1,"Relief of the upper oxygen room, starboard, 5 kPa",oxygen vent,800,"pressure, pilot",works
+RV-21-2,"Relief of the upper oxygen room, port, 5 kPa",oxygen vent,800,"pressure, pilot",works
+XV-21-7,Behind RV-21-1: shuts if that sticks open,oxygen vent,800,"nitrogen, spring",opens
+XV-21-8,Behind RV-21-2: shuts if that sticks open,oxygen vent,800,"nitrogen, spring",opens
+XV-21-5,"Dump, upper oxygen room, at the basin",oxygen dump,400,"nitrogen, spring",shuts
+XV-21-6,"Dump, upper oxygen room, at the hull, nozzle 138 mm",oxygen dump,400,"nitrogen, spring",shuts
+RV-32-1,"Relief of the lower oxygen room, starboard, 5 kPa",oxygen vent,800,"pressure, pilot",works
+RV-32-2,"Relief of the lower oxygen room, port, 5 kPa",oxygen vent,800,"pressure, pilot",works
+XV-32-46,Behind RV-32-1: shuts if that sticks open,oxygen vent,800,"nitrogen, spring",opens
+XV-32-47,Behind RV-32-2: shuts if that sticks open,oxygen vent,800,"nitrogen, spring",opens
+XV-32-44,"Dump, lower oxygen room, at the basin",oxygen dump,400,"nitrogen, spring",shuts
+XV-32-45,"Dump, lower oxygen room, at the hull, nozzle 196 mm",oxygen dump,400,"nitrogen, spring",shuts
+XV-32-36,"Drive gas, turbine of LP-32-1","hydrogen, warm gas",80,"nitrogen, spring",shuts
+XV-32-37,"Drive gas, turbine of LP-32-2","hydrogen, warm gas",80,"nitrogen, spring",shuts
+XV-32-38,"Drive gas, turbine of LP-32-3","hydrogen, warm gas",80,"nitrogen, spring",shuts
+XV-32-39,"Drive gas, turbine of LP-32-4","hydrogen, warm gas",80,"nitrogen, spring",shuts
+XV-32-40,"Drive gas, turbine of LP-32-5","hydrogen, warm gas",80,"nitrogen, spring",shuts
+XV-32-41,"Drive gas, turbine of LP-32-6","hydrogen, warm gas",80,"nitrogen, spring",shuts
+XV-32-42,"Drive gas, turbine of OP-32-1","oxygen, warm gas",150,"nitrogen, spring",shuts
+XV-32-43,"Drive gas, turbine of OP-32-2","oxygen, warm gas",150,"nitrogen, spring",shuts
+RV-15-1,"HT-32-1 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
+RV-15-2,"HT-32-2 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
+RV-15-3,"HT-32-3 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
+RV-15-4,"HT-32-4 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
+RV-15-5,"HT-32-5 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
+RV-15-6,"HT-32-6 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
+RV-15-7,"OT-21-1 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-15-8,"OT-21-2 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-15-9,"OT-21-3 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-1,"OT-32-1 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-2,"OT-32-2 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-3,"OT-32-3 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-4,"OT-32-4 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-5,"OT-32-5 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-6,"OT-32-6 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-7,"OT-32-7 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-8,"OT-32-8 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+RV-25-9,"OT-32-9 relief, 2 valves with burst discs",oxygen vent,"M, 2,323",pressure,opens at 250 kPa
+XV-15-21,"Tank side, first",shield water,400,motor,stays
+XV-15-22,At the hull,shield water,400,motor,stays
+XV-15-23,Riser to the top of the tank,shield water,400,motor,stays
+XV-15-24,Tunnel drain at the plant wall,shield water,100,"motor, battery",shuts
+XV-35-1,"Cistern drain, behind the pumps",cistern drain,80,"motor, key",shuts

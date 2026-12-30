@@ -1,4 +1,22 @@
 tag,name,room,deck,kw,volts,phases,essential,side,motor
+GA-06-1,"Gas alarm panel, hydrogen",,6,0.5,120,1,life safety,A+B,no
+GA-06-2,"Gas alarm panel, oxygen",,6,0.5,120,1,life safety,A+B,no
+DV-32-1,"Deluge valve, propellant hall, tank HT-32-1",,32,0.1,120,1,life safety,A+B,no
+DV-32-2,"Deluge valve, propellant hall, tank HT-32-2",,32,0.1,120,1,life safety,A+B,no
+DV-32-3,"Deluge valve, propellant hall, tank HT-32-3",,32,0.1,120,1,life safety,A+B,no
+DV-32-4,"Deluge valve, propellant hall, tank HT-32-4",,32,0.1,120,1,life safety,A+B,no
+DV-32-5,"Deluge valve, propellant hall, tank HT-32-5",,32,0.1,120,1,life safety,A+B,no
+DV-32-6,"Deluge valve, propellant hall, tank HT-32-6",,32,0.1,120,1,life safety,A+B,no
+DV-30-1,"Deluge valve, engine hall starboard: thruster and hydrogen valve",,30,0.1,120,1,life safety,A+B,no
+DV-30-2,"Deluge valve, engine hall port: thruster and hydrogen valve",,30,0.1,120,1,life safety,A+B,no
+DV-15-1,"Deluge valve, upper plant: legs of both tanks",,15,0.1,120,1,life safety,A+B,no
+DV-15-2,"Deluge valve, upper plant: pump",,15,0.1,120,1,life safety,A+B,no
+DV-35-1,"Deluge valve, lower plant: pump port",,35,0.1,120,1,life safety,A+B,no
+DV-35-2,"Deluge valve, lower plant: pump starboard",,35,0.1,120,1,life safety,A+B,no
+EHB-30-1,"Spray booster, engine hall starboard (concept), no spark; gravity through a bypass if it fails",,30,4,480,3,life safety,A,yes
+EHB-30-2,"Spray booster, engine hall port (concept), no spark; gravity through a bypass if it fails",,30,4,480,3,life safety,B,yes
+SBP-15-1,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark",,15,55,480,3,life safety,B,yes
+SBP-15-2,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark (standby)",,15,55,480,3,life safety,A,yes
 FP-12-1,"Fire pump, tower",12TC03,12,132,480,3,life safety,A,yes
 FP-12-2,"Fire pump, tower (standby)",12TC03,12,132,480,3,life safety,B,yes
 JP-12-1,"Jockey pump, tower",12TC03,12,2.2,480,3,life safety,A,yes
@@ -7,9 +25,5 @@ MP-12-1B,Water mist pump (standby),12TC03,12,75,480,3,life safety,B,yes
 FP-03-1,"Fire pump, reactor housing",03RC03,3,110,480,3,life safety,A,yes
 FP-03-2,"Fire pump, reactor housing (standby)",03RC03,3,110,480,3,life safety,B,yes
 JP-03-1,"Jockey pump, reactor housing",03RC03,3,2.2,480,3,life safety,A,yes
-EHB-30-1,"Spray booster, engine hall starboard (concept)",,30,14,480,3,life safety,A,yes
-EHB-30-2,"Spray booster, engine hall port (concept)",,30,14,480,3,life safety,B,yes
-SBP-15-1,"Spray booster, upper engine plant (concept)",,15,151,480,3,life safety,B,yes
-SBP-15-2,"Spray booster, upper engine plant (concept) (standby)",,15,151,480,3,life safety,A,yes
 DPC-36-1,"Air compressor, dry pipes of the hangar",36HV01,36,0.75,480,3,life safety,A,yes
 DPC-36-2,"Air compressor, dry pipes of the hangar (standby)",36HV01,36,0.75,480,3,life safety,B,yes

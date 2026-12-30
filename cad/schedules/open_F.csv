@@ -8,20 +8,27 @@ Hoses in the hangar bays,"Dry pipe DN 100, 493 L in each bay, full after about 7
 Valve pieces in the riser rooms,"The pieces between riser and deck main, 4 to 5 m, are drawn on F-501 but are not in the 3D model.",Fire
 Feed pipes in stairs,"Pipes DN 65 to DN 100 stand in a corner of stairs E, H, K and L, F-215. The corner beside the door must stay free, and each floor needs a hole.","Architect, Structure"
 Cargo hold: water supply,"10,685 L/min for 90 min = 962 m³. Taken from the ship water tanks. F-213 proposes the pump rooms in the tank galleries; pumps and mains are not in the 3D model.","Lead, Architect"
-Engine halls: water supply,"7,205 L/min for 90 min = 648 m³ from the shield tank, not modelled. Using it lowers the shield by 68 mm.",Lead
-Propellant,The fuel and oxidiser are not named. Foam and water fit a liquid fuel only.,"Thruster maker, owner"
+Engine halls: water supply,"4,239 L/min for 90 min = 382 m³ from the shield tank. Using it lowers the shield by 43 mm.",Lead
+Engines: fuel taken as given,"Liquid hydrogen and oxygen are taken as fuel in the engine halls and plants, as on P-223. No foam is left there. The kind of engine has to be confirmed.","Owner, thruster maker"
+Upper engine plant: two ball tanks,"The 3D model has two balls of 463 m³ beside the pump: 31 t of hydrogen, 502 t of oxygen. No other sheet counts them. We recommend to take them out: the lines of P-223 feed the pump.","Owner, Architect"
+Shield tank empty,"Engine halls and propellant halls have fire water only while it is full to 54.78 m, the low alarm of LT-15-1. When it is drained in a dock, the hydrogen tanks have to be empty too, or the dock gives the water.","Lead, controls"
 Opening halls to space,"Hold: 1.9 m² of valves, 185 t of air lost, 143 kN of push. Engine hall: 1.6 m², 124 kN.","Lead, Structure"
 Reactor hall,"It has no fire design yet. The heat exchanger halls share its smoke, doors and water.",Lead
 Heat exchanger halls: coolant,Its nature is not named. The concept F-208 puts no water on hot shells; a coolant that burns or reacts with water changes it.,"Reactor maker, owner"
 Heat exchanger halls: ways out,Each bay has one stair of 24 m and one door. A second way out is needed.,Architect
-Cold store and fore stores: doors,The four ways in from the vehicle hold have no doors in the model. The design needs doors of 2 h that are tight.,Architect
+Hall doors: rating,"All halls now have sliding pressure doors that shut behind you. The design needs 2 h of fire, tight for smoke, and that they shut without power: cold store, fore stores, spine bays, heat exchanger halls, oxygen rooms.",Architect
+Propellant halls: explosion,"Only 388 kg of hydrogen bring a whole hall to 4 %, and no wall is designed for it. We recommend an explosion study now, and blow-out plates to space in the roof and the outer wall of each hall instead of a stronger wall.","Specialist, Structure"
+Propellant halls: foam cannons,"Five in each hall in the 3D model. Foam is useless on hydrogen: water monitors, or none.",Architect
+Oxygen rooms: things that burn,"Wood, cloth and paint in the 3D model. In rich oxygen they burn like fuel.",Architect
+Refuges in the new halls,The one in the cistern stands in the liquid; the one in the shield tunnel cannot be reached after a leak.,Architect
+Showers of the oxygen rooms,"They hang on the fire pipes and give shield water. We recommend it only as long as the test for radioactivity reads clean, else a drinking water pipe.","Medical officer, Plumbing"
 Cold store: racks,"Racks 12.4 m high with dry pipes need a storage design. The concept counts 6,433 L/min and 579 m³.",Fire engineer
 Seed vault: low oxygen,14.5 % oxygen in place of sprinklers. NFPA has no standard for it; people need a medical check.,"Owner, medical officer"
 Hangar ceiling,Sprinklers 18 m above the floor lie outside the tables of NFPA 13. A foam or monitor system may be needed for fighters with fuel.,"Fire engineer, owner"
 Garden,Monitors need a flow test in place; the strip over the planted roof is reached from the ends only.,Fire engineer
 Refill pipe in the spine,"DN 150 beside the sprinkler main, 493 m, 16 bar at rest. It hangs under the return main, 2.62 to 3.06 m over the floor, and rises in a second row in the aft riser room 06RV04.","Lead, Plumbing"
 Fabrication hall: ways out,"Both ways out go down into the pits, which hold the oil tanks and take the fire water. A third way out at the floor of the hall, +4 m, is needed",Architect
-Fabrication hall: pits under water,"648 m³ in 90 min stand 1.20 m deep in both pits, or 2.39 m in one: 23 kPa on the floor. Both passages need pressure doors; the model has open doorways","Structure, Architect"
+Fabrication hall: pits under water,"648 m³ in 90 min stand 1.20 m deep in both pits, or 2.39 m in one: 23 kPa on the floor. Both passages have doors now; that they hold this water is not shown","Structure, Architect"
 Vehicle hold: water supply,"10,706 L/min for 90 min = 964 m³ from the pumps of the cargo hold, not built. Fire shutters at the road and at the freight lift are not in the model. Fuel and batteries of the vehicles are not known.","Lead, Architect, owner"
 Flow meters that read both ways,Zones fed from two sides need them. NFPA 72 lists switches for one direction; a listed device must be found.,Fire engineer
 Warehouses,Extra hazard 1 covers goods up to 3.0 m high under a ceiling of 3.4 m. Plastics or racks need a storage design.,Owner
@@ -32,4 +39,4 @@ Relief flaps of gas rooms,Walls of gas rooms must carry 500 Pa; flaps up to 650 
 Spare gas,One charge for the largest room is aboard. After a release in more rooms there is no second one.,Owner
 Smoke extract,M-707 does not reach six air changes on most decks. The fire design relies on closed rooms and sprinklers.,"Fire engineer, Mechanical"
 No fire brigade,Hoses are 38 mm and the crew fights the fire. Training and air masks for 24 people are assumed.,Owner
-Hall fire water,Water of a fire stays in the wells of the hold (2.3 kPa) and on the engine hall floor (243 mm).,Structure
+Hall fire water,Water of a fire stays in the wells of the hold (2.3 kPa) and on the engine hall floor (143 mm).,Structure

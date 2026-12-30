@@ -184,3 +184,28 @@ BV-24EN96,Group of 4 bulkhead valves,24EN96,24,0.16,120,1,life safety,A+B,yes
 BV-24EN99,Group of 4 bulkhead valves,24EN99,24,0.16,120,1,life safety,A+B,yes
 BV-24EN102,Group of 3 bulkhead valves,24EN102,24,0.12,120,1,life safety,A+B,yes
 BV-24EN106,Group of 3 bulkhead valves,24EN106,24,0.12,120,1,life safety,A+B,yes
+SH-06-1A,Shield water pump,06RC19,6,18.5,480,3,essential,A,yes
+SU-15-3A,"Sump pump, tunnel of the shield tank",,15,11.0,480,3,life safety,A,yes
+SU-35-2A,"Sump pump, cistern",,35,15.0,480,3,normal,A,yes
+SH-06-1B,Shield water pump (standby),06RC19,6,18.5,480,3,essential,B,yes
+SU-15-3B,"Sump pump, tunnel of the shield tank (standby)",,15,11.0,480,3,life safety,B,yes
+SU-35-2B,"Sump pump, cistern (standby)",,35,15.0,480,3,normal,B,yes
+SU-32-3,"Sump pump, propellant hall starboard, no spark",,32,18.5,480,3,normal,A,yes
+SU-32-4,"Sump pump, propellant hall port, no spark",,32,18.5,480,3,normal,B,yes
+LP-32-1,"Hydrogen feed pump of HT-32-1: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,A,yes
+LP-32-2,"Hydrogen feed pump of HT-32-2: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,A,yes
+LP-32-3,"Hydrogen feed pump of HT-32-3: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,A,yes
+LP-32-4,"Hydrogen feed pump of HT-32-4: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,B,yes
+LP-32-5,"Hydrogen feed pump of HT-32-5: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,B,yes
+LP-32-6,"Hydrogen feed pump of HT-32-6: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,B,yes
+OP-32-1,"Oxygen feed pump starboard: chill-down and bearing pump, clean for oxygen. The pump itself runs by turbine",,32,1.1,480,3,essential,A,yes
+OP-32-2,"Oxygen feed pump port: chill-down and bearing pump, clean for oxygen. The pump itself runs by turbine",,32,1.1,480,3,essential,B,yes
+UVS-06-1,"UV lamps, shield water",06RC19,6,4.0,480,3,normal,A,no
+CP-32-1,"Valve panel, hydrogen starboard",,32,0.5,120,1,life safety,A+B,no
+CP-32-2,"Valve panel, hydrogen port",,32,0.5,120,1,life safety,A+B,no
+CP-32-3,"Valve panel, oxygen",,32,0.5,120,1,life safety,A+B,no
+XV-15-21,"Motor valve, shield water",,15,0.75,480,3,normal,A,yes
+XV-15-22,"Motor valve, shield water",,15,0.75,480,3,normal,A,yes
+XV-15-23,"Motor valve, shield water",,15,0.75,480,3,normal,A,yes
+XV-15-24,"Motor valve, tunnel drain",,15,0.75,480,3,life safety,A+B,yes
+XV-35-1,"Motor valve, cistern drain",,35,0.37,480,3,normal,A,yes

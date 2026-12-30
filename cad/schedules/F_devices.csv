@@ -7923,9 +7923,9 @@ FA-38-1-075,CM,36HV01,motor of ZV-38-2,-7.00,197.07,FACP-36
 FA-38-1-076,WF,"corridor, deck 36",flow switch of ZV-38-3,4.50,197.40,FACP-36
 FA-38-1-077,TS,"corridor, deck 36",position of ZV-38-3,5.50,197.40,FACP-36
 FA-38-1-078,CM,"corridor, deck 36",motor of ZV-38-3,5.00,197.40,FACP-36
-FA-38-1-079,WF,"corridor, deck 36",flow switch of ZV-38-4,4.64,232.08,FACP-36
-FA-38-1-080,TS,"corridor, deck 36",position of ZV-38-4,5.64,232.08,FACP-36
-FA-38-1-081,CM,"corridor, deck 36",motor of ZV-38-4,5.14,232.08,FACP-36
+FA-38-1-079,WF,"corridor, deck 36",flow switch of ZV-38-4,4.64,234.90,FACP-36
+FA-38-1-080,TS,"corridor, deck 36",position of ZV-38-4,5.64,234.90,FACP-36
+FA-38-1-081,CM,"corridor, deck 36",motor of ZV-38-4,5.14,234.90,FACP-36
 FA-38-1-082,WF,"corridor, deck 36",flow switch of ZV-38-5,4.50,234.60,FACP-36
 FA-38-1-083,TS,"corridor, deck 36",position of ZV-38-5,5.50,234.60,FACP-36
 FA-38-1-084,CM,"corridor, deck 36",motor of ZV-38-5,5.00,234.60,FACP-36
@@ -8571,6 +8571,350 @@ FA-GDN-1-012,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",-1
 FA-GDN-1-013,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",0.00,255.17,FACP-23
 FA-GDN-1-014,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",18.80,255.17,FACP-23
 FA-GDN-1-015,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",37.60,255.17,FACP-23
+FA-PRP-1-001,GH,Propellant halls,"under the roof, one in each field between two beams",47.12,-298.00,FACP-06R
+FA-PRP-1-002,GH,Propellant halls,"under the roof, one in each field between two beams",54.36,-298.00,FACP-06R
+FA-PRP-1-003,GH,Propellant halls,"under the roof, one in each field between two beams",61.60,-298.00,FACP-06R
+FA-PRP-1-004,GH,Propellant halls,"under the roof, one in each field between two beams",68.84,-298.00,FACP-06R
+FA-PRP-1-005,GH,Propellant halls,"under the roof, one in each field between two beams",76.08,-298.00,FACP-06R
+FA-PRP-1-006,GH,Propellant halls,"under the roof, one in each field between two beams",47.12,-292.00,FACP-06R
+FA-PRP-1-007,GH,Propellant halls,"under the roof, one in each field between two beams",54.36,-292.00,FACP-06R
+FA-PRP-1-008,GH,Propellant halls,"under the roof, one in each field between two beams",61.60,-292.00,FACP-06R
+FA-PRP-1-009,GH,Propellant halls,"under the roof, one in each field between two beams",68.84,-292.00,FACP-06R
+FA-PRP-1-010,GH,Propellant halls,"under the roof, one in each field between two beams",76.08,-292.00,FACP-06R
+FA-PRP-1-011,GH,Propellant halls,"under the roof, one in each field between two beams",47.04,-284.00,FACP-06R
+FA-PRP-1-012,GH,Propellant halls,"under the roof, one in each field between two beams",54.13,-284.00,FACP-06R
+FA-PRP-1-013,GH,Propellant halls,"under the roof, one in each field between two beams",61.22,-284.00,FACP-06R
+FA-PRP-1-014,GH,Propellant halls,"under the roof, one in each field between two beams",68.31,-284.00,FACP-06R
+FA-PRP-1-015,GH,Propellant halls,"under the roof, one in each field between two beams",75.40,-284.00,FACP-06R
+FA-PRP-1-016,GH,Propellant halls,"under the roof, one in each field between two beams",46.96,-276.00,FACP-06R
+FA-PRP-1-017,GH,Propellant halls,"under the roof, one in each field between two beams",53.87,-276.00,FACP-06R
+FA-PRP-1-018,GH,Propellant halls,"under the roof, one in each field between two beams",60.78,-276.00,FACP-06R
+FA-PRP-1-019,GH,Propellant halls,"under the roof, one in each field between two beams",67.70,-276.00,FACP-06R
+FA-PRP-1-020,GH,Propellant halls,"under the roof, one in each field between two beams",74.61,-276.00,FACP-06R
+FA-PRP-1-021,GH,Propellant halls,"under the roof, one in each field between two beams",46.87,-268.00,FACP-06R
+FA-PRP-1-022,GH,Propellant halls,"under the roof, one in each field between two beams",53.61,-268.00,FACP-06R
+FA-PRP-1-023,GH,Propellant halls,"under the roof, one in each field between two beams",60.35,-268.00,FACP-06R
+FA-PRP-1-024,GH,Propellant halls,"under the roof, one in each field between two beams",67.09,-268.00,FACP-06R
+FA-PRP-1-025,GH,Propellant halls,"under the roof, one in each field between two beams",73.83,-268.00,FACP-06R
+FA-PRP-1-026,GH,Propellant halls,"under the roof, one in each field between two beams",46.77,-260.00,FACP-06R
+FA-PRP-1-027,GH,Propellant halls,"under the roof, one in each field between two beams",53.31,-260.00,FACP-06R
+FA-PRP-1-028,GH,Propellant halls,"under the roof, one in each field between two beams",59.85,-260.00,FACP-06R
+FA-PRP-1-029,GH,Propellant halls,"under the roof, one in each field between two beams",66.39,-260.00,FACP-06R
+FA-PRP-1-030,GH,Propellant halls,"under the roof, one in each field between two beams",72.93,-260.00,FACP-06R
+FA-PRP-1-031,GH,Propellant halls,"under the roof, one in each field between two beams",47.46,-252.00,FACP-06R
+FA-PRP-1-032,GH,Propellant halls,"under the roof, one in each field between two beams",55.39,-252.00,FACP-06R
+FA-PRP-1-033,GH,Propellant halls,"under the roof, one in each field between two beams",63.31,-252.00,FACP-06R
+FA-PRP-1-034,GH,Propellant halls,"under the roof, one in each field between two beams",71.24,-252.00,FACP-06R
+FA-PRP-1-035,GH,Propellant halls,"under the roof, one in each field between two beams",47.00,-244.00,FACP-06R
+FA-PRP-1-036,GH,Propellant halls,"under the roof, one in each field between two beams",54.01,-244.00,FACP-06R
+FA-PRP-1-037,GH,Propellant halls,"under the roof, one in each field between two beams",61.01,-244.00,FACP-06R
+FA-PRP-1-038,GH,Propellant halls,"under the roof, one in each field between two beams",68.02,-244.00,FACP-06R
+FA-PRP-1-039,GH,Propellant halls,"under the roof, one in each field between two beams",47.12,-236.00,FACP-06R
+FA-PRP-1-040,GH,Propellant halls,"under the roof, one in each field between two beams",54.35,-236.00,FACP-06R
+FA-PRP-1-041,GH,Propellant halls,"under the roof, one in each field between two beams",61.58,-236.00,FACP-06R
+FA-PRP-1-042,GH,Propellant halls,"under the roof, one in each field between two beams",47.13,-227.25,FACP-06R
+FA-PRP-1-043,GH,Propellant halls,"under the roof, one in each field between two beams",54.38,-227.25,FACP-06R
+FA-PRP-1-044,GH,Propellant halls,"under the roof, one in each field between two beams",46.24,-217.75,FACP-06R
+FA-PRP-1-045,GH,Propellant halls,"under the roof, one in each field between two beams",-47.12,-298.00,FACP-06R
+FA-PRP-1-046,GH,Propellant halls,"under the roof, one in each field between two beams",-54.36,-298.00,FACP-06R
+FA-PRP-1-047,GH,Propellant halls,"under the roof, one in each field between two beams",-61.60,-298.00,FACP-06R
+FA-PRP-1-048,GH,Propellant halls,"under the roof, one in each field between two beams",-68.84,-298.00,FACP-06R
+FA-PRP-1-049,GH,Propellant halls,"under the roof, one in each field between two beams",-76.08,-298.00,FACP-06R
+FA-PRP-1-050,GH,Propellant halls,"under the roof, one in each field between two beams",-47.12,-292.00,FACP-06R
+FA-PRP-1-051,GH,Propellant halls,"under the roof, one in each field between two beams",-54.36,-292.00,FACP-06R
+FA-PRP-1-052,GH,Propellant halls,"under the roof, one in each field between two beams",-61.60,-292.00,FACP-06R
+FA-PRP-1-053,GH,Propellant halls,"under the roof, one in each field between two beams",-68.84,-292.00,FACP-06R
+FA-PRP-1-054,GH,Propellant halls,"under the roof, one in each field between two beams",-76.08,-292.00,FACP-06R
+FA-PRP-1-055,GH,Propellant halls,"under the roof, one in each field between two beams",-47.04,-284.00,FACP-06R
+FA-PRP-1-056,GH,Propellant halls,"under the roof, one in each field between two beams",-54.13,-284.00,FACP-06R
+FA-PRP-1-057,GH,Propellant halls,"under the roof, one in each field between two beams",-61.22,-284.00,FACP-06R
+FA-PRP-1-058,GH,Propellant halls,"under the roof, one in each field between two beams",-68.31,-284.00,FACP-06R
+FA-PRP-1-059,GH,Propellant halls,"under the roof, one in each field between two beams",-75.40,-284.00,FACP-06R
+FA-PRP-1-060,GH,Propellant halls,"under the roof, one in each field between two beams",-46.96,-276.00,FACP-06R
+FA-PRP-1-061,GH,Propellant halls,"under the roof, one in each field between two beams",-53.87,-276.00,FACP-06R
+FA-PRP-1-062,GH,Propellant halls,"under the roof, one in each field between two beams",-60.78,-276.00,FACP-06R
+FA-PRP-1-063,GH,Propellant halls,"under the roof, one in each field between two beams",-67.70,-276.00,FACP-06R
+FA-PRP-1-064,GH,Propellant halls,"under the roof, one in each field between two beams",-74.61,-276.00,FACP-06R
+FA-PRP-1-065,GH,Propellant halls,"under the roof, one in each field between two beams",-46.87,-268.00,FACP-06R
+FA-PRP-1-066,GH,Propellant halls,"under the roof, one in each field between two beams",-53.61,-268.00,FACP-06R
+FA-PRP-1-067,GH,Propellant halls,"under the roof, one in each field between two beams",-60.35,-268.00,FACP-06R
+FA-PRP-1-068,GH,Propellant halls,"under the roof, one in each field between two beams",-67.09,-268.00,FACP-06R
+FA-PRP-1-069,GH,Propellant halls,"under the roof, one in each field between two beams",-73.83,-268.00,FACP-06R
+FA-PRP-1-070,GH,Propellant halls,"under the roof, one in each field between two beams",-46.77,-260.00,FACP-06R
+FA-PRP-1-071,GH,Propellant halls,"under the roof, one in each field between two beams",-53.31,-260.00,FACP-06R
+FA-PRP-1-072,GH,Propellant halls,"under the roof, one in each field between two beams",-59.85,-260.00,FACP-06R
+FA-PRP-1-073,GH,Propellant halls,"under the roof, one in each field between two beams",-66.39,-260.00,FACP-06R
+FA-PRP-1-074,GH,Propellant halls,"under the roof, one in each field between two beams",-72.93,-260.00,FACP-06R
+FA-PRP-1-075,GH,Propellant halls,"under the roof, one in each field between two beams",-47.46,-252.00,FACP-06R
+FA-PRP-1-076,GH,Propellant halls,"under the roof, one in each field between two beams",-55.39,-252.00,FACP-06R
+FA-PRP-1-077,GH,Propellant halls,"under the roof, one in each field between two beams",-63.31,-252.00,FACP-06R
+FA-PRP-1-078,GH,Propellant halls,"under the roof, one in each field between two beams",-71.24,-252.00,FACP-06R
+FA-PRP-1-079,GH,Propellant halls,"under the roof, one in each field between two beams",-47.00,-244.00,FACP-06R
+FA-PRP-1-080,GH,Propellant halls,"under the roof, one in each field between two beams",-54.01,-244.00,FACP-06R
+FA-PRP-1-081,GH,Propellant halls,"under the roof, one in each field between two beams",-61.01,-244.00,FACP-06R
+FA-PRP-1-082,GH,Propellant halls,"under the roof, one in each field between two beams",-68.02,-244.00,FACP-06R
+FA-PRP-1-083,GH,Propellant halls,"under the roof, one in each field between two beams",-47.12,-236.00,FACP-06R
+FA-PRP-1-084,GH,Propellant halls,"under the roof, one in each field between two beams",-54.35,-236.00,FACP-06R
+FA-PRP-1-085,GH,Propellant halls,"under the roof, one in each field between two beams",-61.58,-236.00,FACP-06R
+FA-PRP-1-086,GH,Propellant halls,"under the roof, one in each field between two beams",-47.13,-227.25,FACP-06R
+FA-PRP-1-087,GH,Propellant halls,"under the roof, one in each field between two beams",-54.38,-227.25,FACP-06R
+FA-PRP-1-088,GH,Propellant halls,"under the roof, one in each field between two beams",-46.24,-217.75,FACP-06R
+FA-PRP-1-089,GH,Propellant halls,over a pump,48.80,-281.50,FACP-06R
+FA-PRP-1-090,GH,Propellant halls,over a pump,48.80,-252.50,FACP-06R
+FA-PRP-1-091,GH,Propellant halls,over a pump,47.00,-231.00,FACP-06R
+FA-PRP-1-092,GH,Propellant halls,over a pump,-48.80,-281.50,FACP-06R
+FA-PRP-1-093,GH,Propellant halls,over a pump,-48.80,-252.50,FACP-06R
+FA-PRP-1-094,GH,Propellant halls,over a pump,-47.00,-231.00,FACP-06R
+FA-PRP-1-095,GH,Propellant halls,at the relief valves of a tank,59.30,-281.50,FACP-06R
+FA-PRP-1-096,GH,Propellant halls,at the relief valves of a tank,56.30,-252.50,FACP-06R
+FA-PRP-1-097,GH,Propellant halls,at the relief valves of a tank,48.80,-231.00,FACP-06R
+FA-PRP-1-098,GH,Propellant halls,at the relief valves of a tank,-59.30,-281.50,FACP-06R
+FA-PRP-1-099,GH,Propellant halls,at the relief valves of a tank,-56.30,-252.50,FACP-06R
+FA-PRP-1-100,GH,Propellant halls,at the relief valves of a tank,-48.80,-231.00,FACP-06R
+FA-PRP-1-101,GH,Propellant halls,over the manifold,44.60,-298.00,FACP-06R
+FA-PRP-1-102,GH,Propellant halls,over the manifold,44.60,-266.00,FACP-06R
+FA-PRP-1-103,GH,Propellant halls,over the manifold,44.60,-222.00,FACP-06R
+FA-PRP-1-104,GH,Propellant halls,over the manifold,-44.60,-298.00,FACP-06R
+FA-PRP-1-105,GH,Propellant halls,over the manifold,-44.60,-266.00,FACP-06R
+FA-PRP-1-106,GH,Propellant halls,over the manifold,-44.60,-222.00,FACP-06R
+FA-PRP-1-107,GO,Propellant halls,at 1.5 m: too little oxygen,44.40,-290.00,FACP-06R
+FA-PRP-1-108,GO,Propellant halls,at 1.5 m: too little oxygen,44.40,-247.00,FACP-06R
+FA-PRP-1-109,GO,Propellant halls,at 1.5 m: too little oxygen,44.40,-290.00,FACP-06R
+FA-PRP-1-110,GO,Propellant halls,at 1.5 m: too little oxygen,44.40,-247.00,FACP-06R
+FA-PRP-1-111,GO,Propellant halls,at 1.5 m: too little oxygen,44.40,-290.00,FACP-06R
+FA-PRP-1-112,GO,Propellant halls,at 1.5 m: too little oxygen,44.40,-247.00,FACP-06R
+FA-PRP-1-113,GO,Propellant halls,at 1.5 m: too little oxygen,-44.40,-290.00,FACP-06R
+FA-PRP-1-114,GO,Propellant halls,at 1.5 m: too little oxygen,-44.40,-247.00,FACP-06R
+FA-PRP-1-115,GO,Propellant halls,at 1.5 m: too little oxygen,-44.40,-290.00,FACP-06R
+FA-PRP-1-116,GO,Propellant halls,at 1.5 m: too little oxygen,-44.40,-247.00,FACP-06R
+FA-PRP-1-117,GO,Propellant halls,at 1.5 m: too little oxygen,-44.40,-290.00,FACP-06R
+FA-PRP-1-118,GO,Propellant halls,at 1.5 m: too little oxygen,-44.40,-247.00,FACP-06R
+FA-PRP-1-119,IR,Propellant halls,"triple infrared, sees burning hydrogen",43.00,-298.60,FACP-06R
+FA-PRP-1-120,IR,Propellant halls,"triple infrared, sees burning hydrogen",79.50,-298.60,FACP-06R
+FA-PRP-1-121,IR,Propellant halls,"triple infrared, sees burning hydrogen",43.00,-256.00,FACP-06R
+FA-PRP-1-122,IR,Propellant halls,"triple infrared, sees burning hydrogen",76.75,-266.00,FACP-06R
+FA-PRP-1-123,IR,Propellant halls,"triple infrared, sees burning hydrogen",43.00,-217.00,FACP-06R
+FA-PRP-1-124,IR,Propellant halls,"triple infrared, sees burning hydrogen",43.00,-298.60,FACP-06R
+FA-PRP-1-125,IR,Propellant halls,"triple infrared, sees burning hydrogen",79.50,-298.60,FACP-06R
+FA-PRP-1-126,IR,Propellant halls,"triple infrared, sees burning hydrogen",43.00,-217.00,FACP-06R
+FA-PRP-1-127,IR,Propellant halls,"triple infrared, sees burning hydrogen",43.00,-266.00,FACP-06R
+FA-PRP-1-128,IR,Propellant halls,"triple infrared, sees burning hydrogen",76.75,-266.00,FACP-06R
+FA-PRP-1-129,IR,Propellant halls,"triple infrared, sees burning hydrogen",-43.00,-298.60,FACP-06R
+FA-PRP-1-130,IR,Propellant halls,"triple infrared, sees burning hydrogen",-79.50,-298.60,FACP-06R
+FA-PRP-1-131,IR,Propellant halls,"triple infrared, sees burning hydrogen",-43.00,-256.00,FACP-06R
+FA-PRP-1-132,IR,Propellant halls,"triple infrared, sees burning hydrogen",-76.75,-266.00,FACP-06R
+FA-PRP-1-133,IR,Propellant halls,"triple infrared, sees burning hydrogen",-43.00,-217.00,FACP-06R
+FA-PRP-1-134,IR,Propellant halls,"triple infrared, sees burning hydrogen",-43.00,-298.60,FACP-06R
+FA-PRP-1-135,IR,Propellant halls,"triple infrared, sees burning hydrogen",-79.50,-298.60,FACP-06R
+FA-PRP-1-136,IR,Propellant halls,"triple infrared, sees burning hydrogen",-43.00,-217.00,FACP-06R
+FA-PRP-1-137,IR,Propellant halls,"triple infrared, sees burning hydrogen",-43.00,-266.00,FACP-06R
+FA-PRP-1-138,IR,Propellant halls,"triple infrared, sees burning hydrogen",-76.75,-266.00,FACP-06R
+FA-PRP-1-139,H,Propellant halls,heat cable round a pump,48.80,-281.50,FACP-06R
+FA-PRP-1-140,H,Propellant halls,heat cable round a pump,48.80,-252.50,FACP-06R
+FA-PRP-1-141,H,Propellant halls,heat cable round a pump,47.00,-231.00,FACP-06R
+FA-PRP-1-142,H,Propellant halls,heat cable round a pump,-48.80,-281.50,FACP-06R
+FA-PRP-1-143,H,Propellant halls,heat cable round a pump,-48.80,-252.50,FACP-06R
+FA-PRP-1-144,H,Propellant halls,heat cable round a pump,-47.00,-231.00,FACP-06R
+FA-PRP-1-145,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",42.35,-291.00,FACP-06R
+FA-PRP-1-146,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",42.35,-274.00,FACP-06R
+FA-PRP-1-147,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",42.35,-255.00,FACP-06R
+FA-PRP-1-148,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",42.35,-238.00,FACP-06R
+FA-PRP-1-149,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",42.35,-221.00,FACP-06R
+FA-PRP-1-150,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",42.35,-291.00,FACP-06R
+FA-PRP-1-151,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",42.35,-274.00,FACP-06R
+FA-PRP-1-152,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",42.35,-255.00,FACP-06R
+FA-PRP-1-153,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",42.35,-238.00,FACP-06R
+FA-PRP-1-154,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",42.35,-221.00,FACP-06R
+FA-PRP-1-155,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",42.35,-291.00,FACP-06R
+FA-PRP-1-156,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",42.35,-274.00,FACP-06R
+FA-PRP-1-157,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",42.35,-255.00,FACP-06R
+FA-PRP-1-158,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",42.35,-238.00,FACP-06R
+FA-PRP-1-159,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",42.35,-221.00,FACP-06R
+FA-PRP-1-160,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",80.10,-298.00,FACP-06R
+FA-PRP-1-161,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",77.42,-266.60,FACP-06R
+FA-PRP-1-162,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",71.13,-243.00,FACP-06R
+FA-PRP-1-163,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",59.13,-228.00,FACP-06R
+FA-PRP-1-164,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",80.10,-298.00,FACP-06R
+FA-PRP-1-165,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",77.42,-266.60,FACP-06R
+FA-PRP-1-166,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",71.13,-243.00,FACP-06R
+FA-PRP-1-167,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",59.13,-228.00,FACP-06R
+FA-PRP-1-168,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",80.10,-298.00,FACP-06R
+FA-PRP-1-169,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",77.42,-266.60,FACP-06R
+FA-PRP-1-170,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",71.13,-243.00,FACP-06R
+FA-PRP-1-171,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",59.13,-228.00,FACP-06R
+FA-PRP-1-172,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-42.35,-291.00,FACP-06R
+FA-PRP-1-173,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-42.35,-274.00,FACP-06R
+FA-PRP-1-174,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-42.35,-255.00,FACP-06R
+FA-PRP-1-175,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-42.35,-238.00,FACP-06R
+FA-PRP-1-176,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-42.35,-221.00,FACP-06R
+FA-PRP-1-177,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-42.35,-291.00,FACP-06R
+FA-PRP-1-178,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-42.35,-274.00,FACP-06R
+FA-PRP-1-179,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-42.35,-255.00,FACP-06R
+FA-PRP-1-180,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-42.35,-238.00,FACP-06R
+FA-PRP-1-181,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-42.35,-221.00,FACP-06R
+FA-PRP-1-182,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-42.35,-291.00,FACP-06R
+FA-PRP-1-183,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-42.35,-274.00,FACP-06R
+FA-PRP-1-184,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-42.35,-255.00,FACP-06R
+FA-PRP-1-185,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-42.35,-238.00,FACP-06R
+FA-PRP-1-186,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-42.35,-221.00,FACP-06R
+FA-PRP-1-187,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-80.10,-298.00,FACP-06R
+FA-PRP-1-188,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-77.42,-266.60,FACP-06R
+FA-PRP-1-189,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-71.13,-243.00,FACP-06R
+FA-PRP-1-190,ST,Propellant halls,"185 cd, at -36 m, on the nearest wall, column or rail",-59.13,-228.00,FACP-06R
+FA-PRP-1-191,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-80.10,-298.00,FACP-06R
+FA-PRP-1-192,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-77.42,-266.60,FACP-06R
+FA-PRP-1-193,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-71.13,-243.00,FACP-06R
+FA-PRP-1-194,ST,Propellant halls,"185 cd, at +0 m, on the nearest wall, column or rail",-59.13,-228.00,FACP-06R
+FA-PRP-1-195,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-80.10,-298.00,FACP-06R
+FA-PRP-1-196,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-77.42,-266.60,FACP-06R
+FA-PRP-1-197,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-71.13,-243.00,FACP-06R
+FA-PRP-1-198,ST,Propellant halls,"185 cd, at +24 m, on the nearest wall, column or rail",-59.13,-228.00,FACP-06R
+FA-PRP-1-199,MS,Propellant halls,at a door or the stair,56.80,-299.80,FACP-06R
+FA-PRP-1-200,MS,Propellant halls,at a door or the stair,43.20,-294.20,FACP-06R
+FA-PRP-2-001,MS,Propellant halls,at a door or the stair,43.20,-294.20,FACP-06R
+FA-PRP-2-002,MS,Propellant halls,at a door or the stair,46.20,-261.00,FACP-06R
+FA-PRP-2-003,MS,Propellant halls,at a door or the stair,46.20,-261.00,FACP-06R
+FA-PRP-2-004,MS,Propellant halls,at a door or the stair,46.20,-261.00,FACP-06R
+FA-PRP-2-005,MS,Propellant halls,at a door or the stair,-56.80,-299.80,FACP-06R
+FA-PRP-2-006,MS,Propellant halls,at a door or the stair,-43.20,-294.20,FACP-06R
+FA-PRP-2-007,MS,Propellant halls,at a door or the stair,-43.20,-294.20,FACP-06R
+FA-PRP-2-008,MS,Propellant halls,at a door or the stair,-46.20,-261.00,FACP-06R
+FA-PRP-2-009,MS,Propellant halls,at a door or the stair,-46.20,-261.00,FACP-06R
+FA-PRP-2-010,MS,Propellant halls,at a door or the stair,-46.20,-261.00,FACP-06R
+FA-OXU-1-001,GO,Upper oxygen room,at 0.3 m over the floor,0.00,-279.60,FACP-06R
+FA-OXU-1-002,GO,Upper oxygen room,at 0.3 m over the floor,7.60,-291.10,FACP-06R
+FA-OXU-1-003,GO,Upper oxygen room,at 0.3 m over the floor,-7.60,-291.10,FACP-06R
+FA-OXU-1-004,GO,Upper oxygen room,at 0.3 m over the floor,4.70,-282.20,FACP-06R
+FA-OXU-1-005,GO,Upper oxygen room,at 0.3 m over the floor,-4.70,-282.20,FACP-06R
+FA-OXU-1-006,GO,Upper oxygen room,at 0.3 m over the floor,18.40,-286.10,FACP-06R
+FA-OXU-1-007,GO,Upper oxygen room,at 0.3 m over the floor,-18.40,-286.10,FACP-06R
+FA-OXU-1-008,GO,Upper oxygen room,at 0.3 m over the floor,30.70,-295.00,FACP-06R
+FA-OXU-1-009,GO,Upper oxygen room,at 0.3 m over the floor,-30.70,-295.00,FACP-06R
+FA-OXU-1-010,GO,Upper oxygen room,at 0.3 m over the floor,7.50,-298.40,FACP-06R
+FA-OXU-1-011,GO,Upper oxygen room,at 0.3 m over the floor,-7.50,-298.40,FACP-06R
+FA-OXU-1-012,GO,Upper oxygen room,at 0.3 m over the floor,13.00,-298.40,FACP-06R
+FA-OXU-1-013,GO,Upper oxygen room,at 0.3 m over the floor,-13.00,-298.40,FACP-06R
+FA-OXU-1-014,GO,Upper oxygen room,at 0.3 m over the floor,24.50,-298.40,FACP-06R
+FA-OXU-1-015,GO,Upper oxygen room,at 0.3 m over the floor,-24.50,-298.40,FACP-06R
+FA-OXU-1-016,GO,Upper oxygen room,at 0.3 m over the floor,28.50,-298.40,FACP-06R
+FA-OXU-1-017,GO,Upper oxygen room,at 0.3 m over the floor,-28.50,-298.40,FACP-06R
+FA-OXU-1-018,GO,Upper oxygen room,at 0.3 m over the floor,17.50,-279.60,FACP-06R
+FA-OXU-1-019,GO,Upper oxygen room,at 0.3 m over the floor,-17.50,-279.60,FACP-06R
+FA-OXU-1-020,GO,Upper oxygen room,at 0.3 m over the floor,23.50,-279.60,FACP-06R
+FA-OXU-1-021,GO,Upper oxygen room,at 0.3 m over the floor,-23.50,-279.60,FACP-06R
+FA-OXU-1-022,GO,Upper oxygen room,at 0.3 m over the floor,34.50,-279.60,FACP-06R
+FA-OXU-1-023,GO,Upper oxygen room,at 0.3 m over the floor,-34.50,-279.60,FACP-06R
+FA-OXU-1-024,GO,Upper oxygen room,at 0.3 m over the floor,38.40,-289.00,FACP-06R
+FA-OXU-1-025,GO,Upper oxygen room,at 0.3 m over the floor,-38.40,-289.00,FACP-06R
+FA-OXU-1-026,GO,Upper oxygen room,at 0.3 m over the floor,38.40,-283.60,FACP-06R
+FA-OXU-1-027,GO,Upper oxygen room,at 0.3 m over the floor,-38.40,-283.60,FACP-06R
+FA-OXU-1-028,GO,Upper oxygen room,at 1.5 m on the gallery,-37.60,-294.00,FACP-06R
+FA-OXU-1-029,GO,Upper oxygen room,at 1.5 m on the gallery,0.00,-298.90,FACP-06R
+FA-OXU-1-030,GO,Upper oxygen room,at 1.5 m on the gallery,37.60,-294.00,FACP-06R
+FA-OXU-1-031,IR,Upper oxygen room,triple infrared,38.40,-299.30,FACP-06R
+FA-OXU-1-032,IR,Upper oxygen room,triple infrared,38.40,-278.70,FACP-06R
+FA-OXU-1-033,IR,Upper oxygen room,triple infrared,-38.40,-299.30,FACP-06R
+FA-OXU-1-034,IR,Upper oxygen room,triple infrared,-38.40,-278.70,FACP-06R
+FA-OXU-1-035,AS,Upper oxygen room,sampling pipe under the roof,0.00,-279.40,FACP-06R
+FA-OXU-1-036,ST,Upper oxygen room,"185 cd, at +8 m, on the nearest wall, column or rail",-30.00,-278.40,FACP-06R
+FA-OXU-1-037,ST,Upper oxygen room,"185 cd, at +8 m, on the nearest wall, column or rail",-10.00,-278.40,FACP-06R
+FA-OXU-1-038,ST,Upper oxygen room,"185 cd, at +8 m, on the nearest wall, column or rail",10.00,-278.40,FACP-06R
+FA-OXU-1-039,ST,Upper oxygen room,"185 cd, at +8 m, on the nearest wall, column or rail",30.00,-278.40,FACP-06R
+FA-OXU-1-040,ST,Upper oxygen room,"185 cd, at +24 m, on the nearest wall, column or rail",-30.00,-299.60,FACP-06R
+FA-OXU-1-041,ST,Upper oxygen room,"185 cd, at +24 m, on the nearest wall, column or rail",-10.00,-299.60,FACP-06R
+FA-OXU-1-042,ST,Upper oxygen room,"185 cd, at +24 m, on the nearest wall, column or rail",10.00,-299.60,FACP-06R
+FA-OXU-1-043,ST,Upper oxygen room,"185 cd, at +24 m, on the nearest wall, column or rail",30.00,-299.60,FACP-06R
+FA-OXU-1-044,MS,Upper oxygen room,"at +24 m, beside the way out",37.60,-294.20,FACP-06R
+FA-OXU-1-045,MS,Upper oxygen room,"at +24 m, beside the way out",-37.60,-294.20,FACP-06R
+FA-OXU-1-046,MS,Upper oxygen room,"at +8 m, beside the way out",12.00,-286.20,FACP-06R
+FA-OXL-1-001,GO,Lower oxygen room,at 0.3 m over the floor,0.00,-292.70,FACP-06R
+FA-OXL-1-002,GO,Lower oxygen room,at 0.3 m over the floor,14.50,-292.70,FACP-06R
+FA-OXL-1-003,GO,Lower oxygen room,at 0.3 m over the floor,-14.50,-292.70,FACP-06R
+FA-OXL-1-004,GO,Lower oxygen room,at 0.3 m over the floor,29.00,-282.70,FACP-06R
+FA-OXL-1-005,GO,Lower oxygen room,at 0.3 m over the floor,-29.00,-282.70,FACP-06R
+FA-OXL-1-006,GO,Lower oxygen room,at 0.3 m over the floor,7.25,-282.70,FACP-06R
+FA-OXL-1-007,GO,Lower oxygen room,at 0.3 m over the floor,-7.25,-282.70,FACP-06R
+FA-OXL-1-008,GO,Lower oxygen room,at 0.3 m over the floor,21.75,-292.70,FACP-06R
+FA-OXL-1-009,GO,Lower oxygen room,at 0.3 m over the floor,-21.75,-292.70,FACP-06R
+FA-OXL-1-010,GO,Lower oxygen room,at 0.3 m over the floor,2.00,-299.20,FACP-06R
+FA-OXL-1-011,GO,Lower oxygen room,at 0.3 m over the floor,-2.00,-299.20,FACP-06R
+FA-OXL-1-012,GO,Lower oxygen room,at 0.3 m over the floor,20.00,-299.20,FACP-06R
+FA-OXL-1-013,GO,Lower oxygen room,at 0.3 m over the floor,-20.00,-299.20,FACP-06R
+FA-OXL-1-014,GO,Lower oxygen room,at 0.3 m over the floor,34.00,-299.20,FACP-06R
+FA-OXL-1-015,GO,Lower oxygen room,at 0.3 m over the floor,-34.00,-299.20,FACP-06R
+FA-OXL-1-016,GO,Lower oxygen room,at 0.3 m over the floor,9.50,-279.70,FACP-06R
+FA-OXL-1-017,GO,Lower oxygen room,at 0.3 m over the floor,-9.50,-279.70,FACP-06R
+FA-OXL-1-018,GO,Lower oxygen room,at 0.3 m over the floor,13.00,-279.70,FACP-06R
+FA-OXL-1-019,GO,Lower oxygen room,at 0.3 m over the floor,-13.00,-279.70,FACP-06R
+FA-OXL-1-020,GO,Lower oxygen room,at 0.3 m over the floor,28.00,-279.70,FACP-06R
+FA-OXL-1-021,GO,Lower oxygen room,at 0.3 m over the floor,-28.00,-279.70,FACP-06R
+FA-OXL-1-022,GO,Lower oxygen room,at 0.3 m over the floor,33.00,-279.70,FACP-06R
+FA-OXL-1-023,GO,Lower oxygen room,at 0.3 m over the floor,-33.00,-279.70,FACP-06R
+FA-OXL-1-024,GO,Lower oxygen room,at 0.3 m over the floor,38.40,-294.50,FACP-06R
+FA-OXL-1-025,GO,Lower oxygen room,at 0.3 m over the floor,-38.40,-294.50,FACP-06R
+FA-OXL-1-026,GO,Lower oxygen room,at 0.3 m over the floor,38.40,-292.50,FACP-06R
+FA-OXL-1-027,GO,Lower oxygen room,at 0.3 m over the floor,-38.40,-292.50,FACP-06R
+FA-OXL-1-028,GO,Lower oxygen room,at 1.5 m in the aisle,-24.00,-299.40,FACP-06R
+FA-OXL-1-029,GO,Lower oxygen room,at 1.5 m in the aisle,0.00,-299.40,FACP-06R
+FA-OXL-1-030,GO,Lower oxygen room,at 1.5 m in the aisle,24.00,-299.40,FACP-06R
+FA-OXL-1-031,IR,Lower oxygen room,triple infrared,38.40,-299.30,FACP-06R
+FA-OXL-1-032,IR,Lower oxygen room,triple infrared,38.40,-278.70,FACP-06R
+FA-OXL-1-033,IR,Lower oxygen room,triple infrared,-38.40,-299.30,FACP-06R
+FA-OXL-1-034,IR,Lower oxygen room,triple infrared,-38.40,-278.70,FACP-06R
+FA-OXL-1-035,AS,Lower oxygen room,sampling pipe under the roof,0.00,-299.40,FACP-06R
+FA-OXL-1-036,H,Lower oxygen room,heat cable round a pump,21.75,-294.40,FACP-06R
+FA-OXL-1-037,H,Lower oxygen room,heat cable round a pump,-21.75,-294.40,FACP-06R
+FA-OXL-1-038,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",-32.00,-299.60,FACP-06R
+FA-OXL-1-039,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",-11.00,-299.60,FACP-06R
+FA-OXL-1-040,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",11.00,-299.60,FACP-06R
+FA-OXL-1-041,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",32.00,-299.60,FACP-06R
+FA-OXL-1-042,MS,Lower oxygen room,"at -36 m, beside the way out",37.60,-294.20,FACP-06R
+FA-OXL-1-043,MS,Lower oxygen room,"at -36 m, beside the way out",-37.60,-294.20,FACP-06R
+FA-SHD-1-001,S,Shield tank tunnel,on the ceiling,16.50,-374.00,FACP-06R
+FA-SHD-1-002,S,Shield tank tunnel,on the ceiling,16.50,-362.00,FACP-06R
+FA-SHD-1-003,S,Shield tank tunnel,on the ceiling,16.50,-345.00,FACP-06R
+FA-SHD-1-004,S,Shield tank tunnel,on the ceiling,16.50,-326.00,FACP-06R
+FA-SHD-1-005,S,Shield tank tunnel,on the ceiling,16.50,-310.00,FACP-06R
+FA-SHD-1-006,ST,Shield tank tunnel,"185 cd, at +39 m, on the nearest wall, column or rail",18.40,-368.00,FACP-06R
+FA-SHD-1-007,ST,Shield tank tunnel,"185 cd, at +39 m, on the nearest wall, column or rail",23.50,-345.00,FACP-06R
+FA-SHD-1-008,ST,Shield tank tunnel,"185 cd, at +39 m, on the nearest wall, column or rail",20.80,-310.00,FACP-06R
+FA-SHD-1-009,MS,Shield tank tunnel,"at +39 m, beside the way out",15.00,-383.50,FACP-06R
+FA-CST-1-001,BD,Cistern,"beam across the hall, under the roof",59.60,-369.00,FACP-06R
+FA-CST-1-002,BD,Cistern,"beam across the hall, under the roof",59.60,-354.00,FACP-06R
+FA-CST-1-003,BD,Cistern,"beam across the hall, under the roof",59.60,-334.00,FACP-06R
+FA-CST-1-004,BD,Cistern,"beam across the hall, under the roof",59.60,-314.00,FACP-06R
+FA-CST-1-005,BD,Cistern,"beam across the hall, under the roof",-59.60,-369.00,FACP-06R
+FA-CST-1-006,BD,Cistern,"beam across the hall, under the roof",-59.60,-354.00,FACP-06R
+FA-CST-1-007,BD,Cistern,"beam across the hall, under the roof",-59.60,-334.00,FACP-06R
+FA-CST-1-008,BD,Cistern,"beam across the hall, under the roof",-59.60,-314.00,FACP-06R
+FA-CST-1-009,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-50.00,-374.00,FACP-06R
+FA-CST-1-010,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-50.00,-354.00,FACP-06R
+FA-CST-1-011,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-50.00,-334.00,FACP-06R
+FA-CST-1-012,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-50.00,-314.00,FACP-06R
+FA-CST-1-013,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-30.00,-374.00,FACP-06R
+FA-CST-1-014,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-30.00,-354.00,FACP-06R
+FA-CST-1-015,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-30.00,-334.00,FACP-06R
+FA-CST-1-016,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-30.00,-314.00,FACP-06R
+FA-CST-1-017,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-10.00,-374.00,FACP-06R
+FA-CST-1-018,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-10.00,-354.00,FACP-06R
+FA-CST-1-019,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-10.00,-334.00,FACP-06R
+FA-CST-1-020,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",-10.00,-314.00,FACP-06R
+FA-CST-1-021,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",10.00,-374.00,FACP-06R
+FA-CST-1-022,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",10.00,-354.00,FACP-06R
+FA-CST-1-023,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",10.00,-334.00,FACP-06R
+FA-CST-1-024,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",10.00,-314.00,FACP-06R
+FA-CST-1-025,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",30.00,-374.00,FACP-06R
+FA-CST-1-026,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",30.00,-354.00,FACP-06R
+FA-CST-1-027,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",30.00,-334.00,FACP-06R
+FA-CST-1-028,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",30.00,-314.00,FACP-06R
+FA-CST-1-029,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",50.00,-374.00,FACP-06R
+FA-CST-1-030,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",50.00,-354.00,FACP-06R
+FA-CST-1-031,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",50.00,-334.00,FACP-06R
+FA-CST-1-032,ST,Cistern,"185 cd, at -48 m, on the nearest wall, column or rail",50.00,-314.00,FACP-06R
+FA-CST-1-033,MS,Cistern,"at -48 m, beside the way out",-21.50,-383.70,FACP-06R
+FA-CST-1-034,MS,Cistern,"at -48 m, beside the way out",17.70,-383.70,FACP-06R
+FA-CST-1-035,GO,Cistern,"at 1.5 m, at the way in",-19.60,-381.50,FACP-06R
+FA-CST-1-036,GO,Cistern,"at 1.5 m, at the way in",19.60,-381.50,FACP-06R
 FA-VEH-1-031,MS,Vehicle hold,"at -24 m, beside the way out",69.80,219.80,FACP-24
 FA-VEH-1-032,MS,Vehicle hold,"at -24 m, beside the way out",-69.80,222.60,FACP-24
 FA-FST-1-008,MS,Fore stores,"at -24 m, beside the way out",6.80,171.80,FACP-24
@@ -8594,6 +8938,11 @@ FA-SPB-1-067,MS,Spine cargo bays,"at +0 m, beside the way out",-2.90,50.60,FACP-
 FA-SPB-1-068,MS,Spine cargo bays,"at +0 m, beside the way out",-2.90,100.60,FACP-23
 FA-HX-1-049,MS,Heat exchanger halls,"at +0 m, beside the way out",82.80,-370.60,FACP-06R
 FA-HX-1-050,MS,Heat exchanger halls,"at +0 m, beside the way out",-82.80,-367.80,FACP-06R
+FA-HX-1-051,MS,Heat exchanger halls,"at +0 m, beside the way out",61.40,-304.20,FACP-06R
+FA-HX-1-052,MS,Heat exchanger halls,"at +0 m, beside the way out",-58.60,-304.20,FACP-06R
+FA-PLU-1-013,MS,Upper engine plant,"at +39 m, beside the way out",17.90,-388.20,FACP-03R
+FA-PLL-1-013,MS,Lower engine plant,"at -48 m, beside the way out",-18.20,-388.20,FACP-06R
+FA-PLL-1-014,MS,Lower engine plant,"at -48 m, beside the way out",21.00,-388.20,FACP-06R
 FA-TNK-1-017,MS,Water tank galleries,"at +4 m, beside the way out",50.20,202.80,FACP-23
 FA-TNK-1-018,MS,Water tank galleries,"at +4 m, beside the way out",-50.20,200.00,FACP-23
 FA-FAB-1-011,MS,Fabrication hall,"at +4 m, beside the way out",10.60,190.80,FACP-23
@@ -8607,8 +8956,8 @@ FA-FAB-1-013,MS,Fabrication hall,"at +0 m, beside the way out",4.20,171.40,FACP-
 FA-GDN-1-016,MS,Garden,"at +0 m, beside the way out",28.60,205.20,FACP-23
 FA-GDN-1-017,MS,Garden,"at +0 m, beside the way out",9.20,233.40,FACP-23
 FA-RCT-1-033,MS,Reactor hall,"at +0 m, beside the way out",9.40,-304.20,FACP-06R
-FA-HX-1-051,MS,Heat exchanger halls,"at +0 m, beside the way out",37.20,-367.60,FACP-06R
-FA-HX-1-052,MS,Heat exchanger halls,"at +0 m, beside the way out",37.20,-327.60,FACP-06R
+FA-HX-1-053,MS,Heat exchanger halls,"at +0 m, beside the way out",37.20,-367.60,FACP-06R
+FA-HX-1-054,MS,Heat exchanger halls,"at +0 m, beside the way out",37.20,-327.60,FACP-06R
 FA-ENG-1-037,MS,Engine halls,"at +0 m, beside the way out",18.40,-388.20,FACP-06R
 FA-VEH-1-033,MS,Vehicle hold,"at -24 m, beside the way out",7.20,202.80,FACP-24
 FA-SNS-1-017,MS,Sensor bays,"at +0 m, beside the way out",24.60,394.90,FACP-23
@@ -8618,8 +8967,8 @@ FA-FAB-1-014,MS,Fabrication hall,"at +0 m, beside the way out",-4.20,168.60,FACP
 FA-GDN-1-018,MS,Garden,"at +0 m, beside the way out",-31.40,205.20,FACP-23
 FA-GDN-1-019,MS,Garden,"at +0 m, beside the way out",-9.20,230.60,FACP-23
 FA-RCT-1-034,MS,Reactor hall,"at +0 m, beside the way out",-6.60,-304.20,FACP-06R
-FA-HX-1-053,MS,Heat exchanger halls,"at +0 m, beside the way out",-37.20,-370.40,FACP-06R
-FA-HX-1-054,MS,Heat exchanger halls,"at +0 m, beside the way out",-37.20,-330.40,FACP-06R
+FA-HX-1-055,MS,Heat exchanger halls,"at +0 m, beside the way out",-37.20,-370.40,FACP-06R
+FA-HX-1-056,MS,Heat exchanger halls,"at +0 m, beside the way out",-37.20,-330.40,FACP-06R
 FA-ENG-1-038,MS,Engine halls,"at +0 m, beside the way out",-15.60,-388.20,FACP-06R
 FA-VEH-1-034,MS,Vehicle hold,"at -24 m, beside the way out",-7.20,200.00,FACP-24
 FA-SNS-1-018,MS,Sensor bays,"at +0 m, beside the way out",-27.40,394.90,FACP-23
@@ -8698,46 +9047,46 @@ FA-RCT-1-049,S,refuge R36,in the refuge,-35.15,-342.20,FACP-06R
 FA-RCT-1-050,RC,refuge R36,door shut and room in use,-34.10,-343.00,FACP-06R
 FA-RCT-1-051,S,refuge R37,in the refuge,35.15,-352.00,FACP-06R
 FA-RCT-1-052,RC,refuge R37,door shut and room in use,34.10,-351.20,FACP-06R
-FA-HX-1-055,S,refuge R38,in the refuge,44.00,-385.15,FACP-06R
-FA-HX-1-056,RC,refuge R38,door shut and room in use,44.80,-384.10,FACP-06R
-FA-HX-1-057,S,refuge R39,in the refuge,80.20,-385.15,FACP-06R
-FA-HX-1-058,RC,refuge R39,door shut and room in use,81.00,-384.10,FACP-06R
-FA-HX-1-059,S,refuge R40,in the refuge,39.50,-385.15,FACP-06R
-FA-HX-1-060,RC,refuge R40,door shut and room in use,40.30,-384.10,FACP-06R
-FA-HX-1-061,S,refuge R41,in the refuge,78.00,-385.15,FACP-06R
-FA-HX-1-062,RC,refuge R41,door shut and room in use,78.80,-384.10,FACP-06R
-FA-HX-1-063,S,refuge R42,in the refuge,59.70,-302.85,FACP-06R
-FA-HX-1-064,RC,refuge R42,door shut and room in use,58.90,-303.90,FACP-06R
-FA-HX-1-065,S,refuge R43,in the refuge,66.50,-302.85,FACP-06R
-FA-HX-1-066,RC,refuge R43,door shut and room in use,65.70,-303.90,FACP-06R
-FA-HX-1-067,S,refuge R44,in the refuge,41.00,-302.85,FACP-06R
-FA-HX-1-068,RC,refuge R44,door shut and room in use,40.20,-303.90,FACP-06R
-FA-HX-1-069,S,refuge R45,in the refuge,78.00,-302.85,FACP-06R
-FA-HX-1-070,RC,refuge R45,door shut and room in use,77.20,-303.90,FACP-06R
-FA-HX-1-071,S,refuge R46,in the refuge,-44.00,-385.15,FACP-06R
-FA-HX-1-072,RC,refuge R46,door shut and room in use,-43.20,-384.10,FACP-06R
-FA-HX-1-073,S,refuge R47,in the refuge,-80.20,-385.15,FACP-06R
-FA-HX-1-074,RC,refuge R47,door shut and room in use,-79.40,-384.10,FACP-06R
-FA-HX-1-075,S,refuge R48,in the refuge,-39.50,-385.15,FACP-06R
-FA-HX-1-076,RC,refuge R48,door shut and room in use,-38.70,-384.10,FACP-06R
-FA-HX-1-077,S,refuge R49,in the refuge,-78.00,-385.15,FACP-06R
-FA-HX-1-078,RC,refuge R49,door shut and room in use,-77.20,-384.10,FACP-06R
-FA-HX-1-079,S,refuge R50,in the refuge,-59.70,-302.85,FACP-06R
-FA-HX-1-080,RC,refuge R50,door shut and room in use,-60.50,-303.90,FACP-06R
-FA-HX-1-081,S,refuge R51,in the refuge,-66.50,-302.85,FACP-06R
-FA-HX-1-082,RC,refuge R51,door shut and room in use,-67.30,-303.90,FACP-06R
-FA-HX-1-083,S,refuge R52,in the refuge,-41.00,-302.85,FACP-06R
-FA-HX-1-084,RC,refuge R52,door shut and room in use,-41.80,-303.90,FACP-06R
-FA-HX-1-085,S,refuge R53,in the refuge,-78.00,-302.85,FACP-06R
-FA-HX-1-086,RC,refuge R53,door shut and room in use,-78.80,-303.90,FACP-06R
-FA-PLU-1-013,S,refuge R54,in the refuge,45.15,-394.60,FACP-03R
-FA-PLU-1-014,RC,refuge R54,door shut and room in use,44.10,-393.80,FACP-03R
-FA-PLU-1-015,S,refuge R55,in the refuge,-45.15,-394.60,FACP-03R
-FA-PLU-1-016,RC,refuge R55,door shut and room in use,-44.10,-395.40,FACP-03R
-FA-PLL-1-013,S,refuge R56,in the refuge,45.15,-394.60,FACP-06R
-FA-PLL-1-014,RC,refuge R56,door shut and room in use,44.10,-393.80,FACP-06R
-FA-PLL-1-015,S,refuge R57,in the refuge,-45.15,-394.60,FACP-06R
-FA-PLL-1-016,RC,refuge R57,door shut and room in use,-44.10,-395.40,FACP-06R
+FA-HX-1-057,S,refuge R38,in the refuge,44.00,-385.15,FACP-06R
+FA-HX-1-058,RC,refuge R38,door shut and room in use,44.80,-384.10,FACP-06R
+FA-HX-1-059,S,refuge R39,in the refuge,80.20,-385.15,FACP-06R
+FA-HX-1-060,RC,refuge R39,door shut and room in use,81.00,-384.10,FACP-06R
+FA-HX-1-061,S,refuge R40,in the refuge,39.50,-385.15,FACP-06R
+FA-HX-1-062,RC,refuge R40,door shut and room in use,40.30,-384.10,FACP-06R
+FA-HX-1-063,S,refuge R41,in the refuge,78.00,-385.15,FACP-06R
+FA-HX-1-064,RC,refuge R41,door shut and room in use,78.80,-384.10,FACP-06R
+FA-HX-1-065,S,refuge R42,in the refuge,59.70,-302.85,FACP-06R
+FA-HX-1-066,RC,refuge R42,door shut and room in use,58.90,-303.90,FACP-06R
+FA-HX-1-067,S,refuge R43,in the refuge,66.50,-302.85,FACP-06R
+FA-HX-1-068,RC,refuge R43,door shut and room in use,65.70,-303.90,FACP-06R
+FA-HX-1-069,S,refuge R44,in the refuge,41.00,-302.85,FACP-06R
+FA-HX-1-070,RC,refuge R44,door shut and room in use,40.20,-303.90,FACP-06R
+FA-HX-1-071,S,refuge R45,in the refuge,78.00,-302.85,FACP-06R
+FA-HX-1-072,RC,refuge R45,door shut and room in use,77.20,-303.90,FACP-06R
+FA-HX-1-073,S,refuge R46,in the refuge,-44.00,-385.15,FACP-06R
+FA-HX-1-074,RC,refuge R46,door shut and room in use,-43.20,-384.10,FACP-06R
+FA-HX-1-075,S,refuge R47,in the refuge,-80.20,-385.15,FACP-06R
+FA-HX-1-076,RC,refuge R47,door shut and room in use,-79.40,-384.10,FACP-06R
+FA-HX-1-077,S,refuge R48,in the refuge,-39.50,-385.15,FACP-06R
+FA-HX-1-078,RC,refuge R48,door shut and room in use,-38.70,-384.10,FACP-06R
+FA-HX-1-079,S,refuge R49,in the refuge,-78.00,-385.15,FACP-06R
+FA-HX-1-080,RC,refuge R49,door shut and room in use,-77.20,-384.10,FACP-06R
+FA-HX-1-081,S,refuge R50,in the refuge,-59.70,-302.85,FACP-06R
+FA-HX-1-082,RC,refuge R50,door shut and room in use,-60.50,-303.90,FACP-06R
+FA-HX-1-083,S,refuge R51,in the refuge,-66.50,-302.85,FACP-06R
+FA-HX-1-084,RC,refuge R51,door shut and room in use,-67.30,-303.90,FACP-06R
+FA-HX-1-085,S,refuge R52,in the refuge,-41.00,-302.85,FACP-06R
+FA-HX-1-086,RC,refuge R52,door shut and room in use,-41.80,-303.90,FACP-06R
+FA-HX-1-087,S,refuge R53,in the refuge,-78.00,-302.85,FACP-06R
+FA-HX-1-088,RC,refuge R53,door shut and room in use,-78.80,-303.90,FACP-06R
+FA-PLU-1-014,S,refuge R54,in the refuge,45.15,-394.60,FACP-03R
+FA-PLU-1-015,RC,refuge R54,door shut and room in use,44.10,-393.80,FACP-03R
+FA-PLU-1-016,S,refuge R55,in the refuge,-45.15,-394.60,FACP-03R
+FA-PLU-1-017,RC,refuge R55,door shut and room in use,-44.10,-395.40,FACP-03R
+FA-PLL-1-015,S,refuge R56,in the refuge,45.15,-394.60,FACP-06R
+FA-PLL-1-016,RC,refuge R56,door shut and room in use,44.10,-393.80,FACP-06R
+FA-PLL-1-017,S,refuge R57,in the refuge,-45.15,-394.60,FACP-06R
+FA-PLL-1-018,RC,refuge R57,door shut and room in use,-44.10,-395.40,FACP-06R
 FA-SPB-1-069,S,refuge R58,in the refuge,1.55,-132.00,FACP-23
 FA-SPB-1-070,RC,refuge R58,door shut and room in use,2.60,-132.80,FACP-23
 FA-SPB-1-071,S,refuge R59,in the refuge,1.55,-32.00,FACP-23
@@ -8842,6 +9191,254 @@ FA-SNS-1-027,S,refuge R108,in the refuge,-29.10,396.05,FACP-23
 FA-SNS-1-028,RC,refuge R108,door shut and room in use,-28.30,397.10,FACP-23
 FA-SNS-1-029,S,refuge R109,in the refuge,-29.10,396.05,FACP-23
 FA-SNS-1-030,RC,refuge R109,door shut and room in use,-28.30,397.10,FACP-23
+FA-PRP-2-011,S,refuge R110,in the refuge,43.35,-286.40,FACP-06R
+FA-PRP-2-012,RC,refuge R110,door shut and room in use,44.40,-287.20,FACP-06R
+FA-PRP-2-013,S,refuge R111,in the refuge,43.35,-243.00,FACP-06R
+FA-PRP-2-014,RC,refuge R111,door shut and room in use,44.40,-243.80,FACP-06R
+FA-PRP-2-015,S,refuge R112,in the refuge,43.35,-286.40,FACP-06R
+FA-PRP-2-016,RC,refuge R112,door shut and room in use,44.40,-287.20,FACP-06R
+FA-PRP-2-017,S,refuge R113,in the refuge,43.35,-243.00,FACP-06R
+FA-PRP-2-018,RC,refuge R113,door shut and room in use,44.40,-243.80,FACP-06R
+FA-PRP-2-019,S,refuge R114,in the refuge,43.35,-286.40,FACP-06R
+FA-PRP-2-020,RC,refuge R114,door shut and room in use,44.40,-287.20,FACP-06R
+FA-PRP-2-021,S,refuge R115,in the refuge,43.35,-243.00,FACP-06R
+FA-PRP-2-022,RC,refuge R115,door shut and room in use,44.40,-243.80,FACP-06R
+FA-PRP-2-023,S,refuge R116,in the refuge,-43.35,-286.40,FACP-06R
+FA-PRP-2-024,RC,refuge R116,door shut and room in use,-44.40,-285.60,FACP-06R
+FA-PRP-2-025,S,refuge R117,in the refuge,-43.35,-243.00,FACP-06R
+FA-PRP-2-026,RC,refuge R117,door shut and room in use,-44.40,-242.20,FACP-06R
+FA-PRP-2-027,S,refuge R118,in the refuge,-43.35,-286.40,FACP-06R
+FA-PRP-2-028,RC,refuge R118,door shut and room in use,-44.40,-285.60,FACP-06R
+FA-PRP-2-029,S,refuge R119,in the refuge,-43.35,-243.00,FACP-06R
+FA-PRP-2-030,RC,refuge R119,door shut and room in use,-44.40,-242.20,FACP-06R
+FA-PRP-2-031,S,refuge R120,in the refuge,-43.35,-286.40,FACP-06R
+FA-PRP-2-032,RC,refuge R120,door shut and room in use,-44.40,-285.60,FACP-06R
+FA-PRP-2-033,S,refuge R121,in the refuge,-43.35,-243.00,FACP-06R
+FA-PRP-2-034,RC,refuge R121,door shut and room in use,-44.40,-242.20,FACP-06R
+FA-OXU-1-047,S,refuge R124,in the refuge,-8.40,-301.15,FACP-06R
+FA-OXU-1-048,RC,refuge R124,door shut and room in use,-7.60,-300.10,FACP-06R
+FA-SHD-1-010,S,refuge R126,in the refuge,16.50,-307.35,FACP-06R
+FA-SHD-1-011,RC,refuge R126,door shut and room in use,15.70,-308.40,FACP-06R
+FA-CST-1-037,S,refuge R127,in the refuge,-30.00,-306.10,FACP-06R
+FA-CST-1-038,RC,refuge R127,door shut and room in use,-30.80,-307.15,FACP-06R
+FA-CST-1-039,S,refuge R128,in the refuge,30.00,-306.10,FACP-06R
+FA-CST-1-040,RC,refuge R128,door shut and room in use,29.20,-307.15,FACP-06R
+FA-CST-1-041,S,refuge R129,in the refuge,-58.35,-354.00,FACP-06R
+FA-CST-1-042,RC,refuge R129,door shut and room in use,-57.30,-354.80,FACP-06R
+FA-CST-1-043,S,refuge R130,in the refuge,58.35,-354.00,FACP-06R
+FA-CST-1-044,RC,refuge R130,door shut and room in use,57.30,-353.20,FACP-06R
+FA-CST-1-045,S,refuge R131,in the refuge,0.00,-382.81,FACP-06R
+FA-CST-1-046,RC,refuge R131,door shut and room in use,0.80,-381.76,FACP-06R
+FA-ENG-1-047,GH,Engine halls,under the roof,10.50,-420.38,FACP-06R
+FA-ENG-1-048,GH,Engine halls,under the roof,19.50,-420.38,FACP-06R
+FA-ENG-1-049,GH,Engine halls,under the roof,28.50,-420.38,FACP-06R
+FA-ENG-1-050,GH,Engine halls,under the roof,37.50,-420.38,FACP-06R
+FA-ENG-1-051,GH,Engine halls,under the roof,46.50,-420.38,FACP-06R
+FA-ENG-1-052,GH,Engine halls,under the roof,55.50,-420.38,FACP-06R
+FA-ENG-1-053,GH,Engine halls,under the roof,64.50,-420.38,FACP-06R
+FA-ENG-1-054,GH,Engine halls,under the roof,73.50,-420.38,FACP-06R
+FA-ENG-1-055,GH,Engine halls,under the roof,10.50,-411.12,FACP-06R
+FA-ENG-1-056,GH,Engine halls,under the roof,19.50,-411.12,FACP-06R
+FA-ENG-1-057,GH,Engine halls,under the roof,28.50,-411.12,FACP-06R
+FA-ENG-1-058,GH,Engine halls,under the roof,37.50,-411.12,FACP-06R
+FA-ENG-1-059,GH,Engine halls,under the roof,46.50,-411.12,FACP-06R
+FA-ENG-1-060,GH,Engine halls,under the roof,55.50,-411.12,FACP-06R
+FA-ENG-1-061,GH,Engine halls,under the roof,64.50,-411.12,FACP-06R
+FA-ENG-1-062,GH,Engine halls,under the roof,73.50,-411.12,FACP-06R
+FA-ENG-1-063,GH,Engine halls,under the roof,10.50,-401.88,FACP-06R
+FA-ENG-1-064,GH,Engine halls,under the roof,19.50,-401.88,FACP-06R
+FA-ENG-1-065,GH,Engine halls,under the roof,28.50,-401.88,FACP-06R
+FA-ENG-1-066,GH,Engine halls,under the roof,37.50,-401.88,FACP-06R
+FA-ENG-1-067,GH,Engine halls,under the roof,46.50,-401.88,FACP-06R
+FA-ENG-1-068,GH,Engine halls,under the roof,55.50,-401.88,FACP-06R
+FA-ENG-1-069,GH,Engine halls,under the roof,64.50,-401.88,FACP-06R
+FA-ENG-1-070,GH,Engine halls,under the roof,73.50,-401.88,FACP-06R
+FA-ENG-1-071,GH,Engine halls,under the roof,10.50,-392.62,FACP-06R
+FA-ENG-1-072,GH,Engine halls,under the roof,19.50,-392.62,FACP-06R
+FA-ENG-1-073,GH,Engine halls,under the roof,28.50,-392.62,FACP-06R
+FA-ENG-1-074,GH,Engine halls,under the roof,37.50,-392.62,FACP-06R
+FA-ENG-1-075,GH,Engine halls,under the roof,46.50,-392.62,FACP-06R
+FA-ENG-1-076,GH,Engine halls,under the roof,55.50,-392.62,FACP-06R
+FA-ENG-1-077,GH,Engine halls,under the roof,64.50,-392.62,FACP-06R
+FA-ENG-1-078,GH,Engine halls,under the roof,73.50,-392.62,FACP-06R
+FA-ENG-1-079,GH,Engine halls,under the roof,-10.50,-420.38,FACP-06R
+FA-ENG-1-080,GH,Engine halls,under the roof,-19.50,-420.38,FACP-06R
+FA-ENG-1-081,GH,Engine halls,under the roof,-28.50,-420.38,FACP-06R
+FA-ENG-1-082,GH,Engine halls,under the roof,-37.50,-420.38,FACP-06R
+FA-ENG-1-083,GH,Engine halls,under the roof,-46.50,-420.38,FACP-06R
+FA-ENG-1-084,GH,Engine halls,under the roof,-55.50,-420.38,FACP-06R
+FA-ENG-1-085,GH,Engine halls,under the roof,-64.50,-420.38,FACP-06R
+FA-ENG-1-086,GH,Engine halls,under the roof,-73.50,-420.38,FACP-06R
+FA-ENG-1-087,GH,Engine halls,under the roof,-10.50,-411.12,FACP-06R
+FA-ENG-1-088,GH,Engine halls,under the roof,-19.50,-411.12,FACP-06R
+FA-ENG-1-089,GH,Engine halls,under the roof,-28.50,-411.12,FACP-06R
+FA-ENG-1-090,GH,Engine halls,under the roof,-37.50,-411.12,FACP-06R
+FA-ENG-1-091,GH,Engine halls,under the roof,-46.50,-411.12,FACP-06R
+FA-ENG-1-092,GH,Engine halls,under the roof,-55.50,-411.12,FACP-06R
+FA-ENG-1-093,GH,Engine halls,under the roof,-64.50,-411.12,FACP-06R
+FA-ENG-1-094,GH,Engine halls,under the roof,-73.50,-411.12,FACP-06R
+FA-ENG-1-095,GH,Engine halls,under the roof,-10.50,-401.88,FACP-06R
+FA-ENG-1-096,GH,Engine halls,under the roof,-19.50,-401.88,FACP-06R
+FA-ENG-1-097,GH,Engine halls,under the roof,-28.50,-401.88,FACP-06R
+FA-ENG-1-098,GH,Engine halls,under the roof,-37.50,-401.88,FACP-06R
+FA-ENG-1-099,GH,Engine halls,under the roof,-46.50,-401.88,FACP-06R
+FA-ENG-1-100,GH,Engine halls,under the roof,-55.50,-401.88,FACP-06R
+FA-ENG-1-101,GH,Engine halls,under the roof,-64.50,-401.88,FACP-06R
+FA-ENG-1-102,GH,Engine halls,under the roof,-73.50,-401.88,FACP-06R
+FA-ENG-1-103,GH,Engine halls,under the roof,-10.50,-392.62,FACP-06R
+FA-ENG-1-104,GH,Engine halls,under the roof,-19.50,-392.62,FACP-06R
+FA-ENG-1-105,GH,Engine halls,under the roof,-28.50,-392.62,FACP-06R
+FA-ENG-1-106,GH,Engine halls,under the roof,-37.50,-392.62,FACP-06R
+FA-ENG-1-107,GH,Engine halls,under the roof,-46.50,-392.62,FACP-06R
+FA-ENG-1-108,GH,Engine halls,under the roof,-55.50,-392.62,FACP-06R
+FA-ENG-1-109,GH,Engine halls,under the roof,-64.50,-392.62,FACP-06R
+FA-ENG-1-110,GH,Engine halls,under the roof,-73.50,-392.62,FACP-06R
+FA-ENG-1-111,GH,Engine halls,over the hydrogen valve,43.20,-389.80,FACP-06R
+FA-ENG-1-112,GH,Engine halls,over the hydrogen valve,-43.20,-389.80,FACP-06R
+FA-ENG-1-113,GH,Engine halls,over the head of the thruster,36.00,-394.60,FACP-06R
+FA-ENG-1-114,GH,Engine halls,over the head of the thruster,-36.00,-394.60,FACP-06R
+FA-ENG-1-115,GO,Engine halls,"oxygen, too much and too little",21.75,-389.80,FACP-06R
+FA-ENG-1-116,GO,Engine halls,"oxygen, too much and too little",18.75,-389.80,FACP-06R
+FA-ENG-1-117,GO,Engine halls,"oxygen, too much and too little",24.75,-389.80,FACP-06R
+FA-ENG-1-118,GO,Engine halls,"oxygen, too much and too little",12.00,-394.00,FACP-06R
+FA-ENG-1-119,GO,Engine halls,"oxygen, too much and too little",70.00,-394.00,FACP-06R
+FA-ENG-1-120,GO,Engine halls,"oxygen, too much and too little",70.00,-420.00,FACP-06R
+FA-ENG-1-121,GO,Engine halls,"oxygen, too much and too little",-21.75,-389.80,FACP-06R
+FA-ENG-1-122,GO,Engine halls,"oxygen, too much and too little",-18.75,-389.80,FACP-06R
+FA-ENG-1-123,GO,Engine halls,"oxygen, too much and too little",-24.75,-389.80,FACP-06R
+FA-ENG-1-124,GO,Engine halls,"oxygen, too much and too little",-12.00,-394.00,FACP-06R
+FA-ENG-1-125,GO,Engine halls,"oxygen, too much and too little",-70.00,-394.00,FACP-06R
+FA-ENG-1-126,GO,Engine halls,"oxygen, too much and too little",-70.00,-420.00,FACP-06R
+FA-ENG-1-127,IR,Engine halls,"triple infrared, sees burning hydrogen",6.60,-388.60,FACP-06R
+FA-ENG-1-128,IR,Engine halls,"triple infrared, sees burning hydrogen",77.40,-388.60,FACP-06R
+FA-ENG-1-129,IR,Engine halls,"triple infrared, sees burning hydrogen",77.40,-424.40,FACP-06R
+FA-ENG-1-130,IR,Engine halls,"triple infrared, sees burning hydrogen",6.60,-424.40,FACP-06R
+FA-ENG-1-131,IR,Engine halls,"triple infrared, sees burning hydrogen",6.60,-388.60,FACP-06R
+FA-ENG-1-132,IR,Engine halls,"triple infrared, sees burning hydrogen",77.40,-388.60,FACP-06R
+FA-ENG-1-133,IR,Engine halls,"triple infrared, sees burning hydrogen",-6.60,-388.60,FACP-06R
+FA-ENG-1-134,IR,Engine halls,"triple infrared, sees burning hydrogen",-77.40,-388.60,FACP-06R
+FA-ENG-1-135,IR,Engine halls,"triple infrared, sees burning hydrogen",-77.40,-424.40,FACP-06R
+FA-ENG-1-136,IR,Engine halls,"triple infrared, sees burning hydrogen",-6.60,-424.40,FACP-06R
+FA-ENG-1-137,IR,Engine halls,"triple infrared, sees burning hydrogen",-6.60,-388.60,FACP-06R
+FA-ENG-1-138,IR,Engine halls,"triple infrared, sees burning hydrogen",-77.40,-388.60,FACP-06R
+FA-ENG-1-139,H,Engine halls,heat cable at the hydrogen valve,43.20,-389.00,FACP-06R
+FA-ENG-1-140,H,Engine halls,heat cable at the hydrogen valve,-43.20,-389.00,FACP-06R
+FA-PLU-1-018,GH,Upper engine plant,under the roof,-39.60,-420.38,FACP-03R
+FA-PLU-1-019,GH,Upper engine plant,under the roof,-30.80,-420.38,FACP-03R
+FA-PLU-1-020,GH,Upper engine plant,under the roof,-22.00,-420.38,FACP-03R
+FA-PLU-1-021,GH,Upper engine plant,under the roof,-13.20,-420.38,FACP-03R
+FA-PLU-1-022,GH,Upper engine plant,under the roof,-4.40,-420.38,FACP-03R
+FA-PLU-1-023,GH,Upper engine plant,under the roof,4.40,-420.38,FACP-03R
+FA-PLU-1-024,GH,Upper engine plant,under the roof,13.20,-420.38,FACP-03R
+FA-PLU-1-025,GH,Upper engine plant,under the roof,22.00,-420.38,FACP-03R
+FA-PLU-1-026,GH,Upper engine plant,under the roof,30.80,-420.38,FACP-03R
+FA-PLU-1-027,GH,Upper engine plant,under the roof,39.60,-420.38,FACP-03R
+FA-PLU-1-028,GH,Upper engine plant,under the roof,-39.60,-411.12,FACP-03R
+FA-PLU-1-029,GH,Upper engine plant,under the roof,-30.80,-411.12,FACP-03R
+FA-PLU-1-030,GH,Upper engine plant,under the roof,-22.00,-411.12,FACP-03R
+FA-PLU-1-031,GH,Upper engine plant,under the roof,-13.20,-411.12,FACP-03R
+FA-PLU-1-032,GH,Upper engine plant,under the roof,-4.40,-411.12,FACP-03R
+FA-PLU-1-033,GH,Upper engine plant,under the roof,4.40,-411.12,FACP-03R
+FA-PLU-1-034,GH,Upper engine plant,under the roof,13.20,-411.12,FACP-03R
+FA-PLU-1-035,GH,Upper engine plant,under the roof,22.00,-411.12,FACP-03R
+FA-PLU-1-036,GH,Upper engine plant,under the roof,30.80,-411.12,FACP-03R
+FA-PLU-1-037,GH,Upper engine plant,under the roof,39.60,-411.12,FACP-03R
+FA-PLU-1-038,GH,Upper engine plant,under the roof,-39.60,-401.88,FACP-03R
+FA-PLU-1-039,GH,Upper engine plant,under the roof,-30.80,-401.88,FACP-03R
+FA-PLU-1-040,GH,Upper engine plant,under the roof,-22.00,-401.88,FACP-03R
+FA-PLU-1-041,GH,Upper engine plant,under the roof,-13.20,-401.88,FACP-03R
+FA-PLU-1-042,GH,Upper engine plant,under the roof,-4.40,-401.88,FACP-03R
+FA-PLU-1-043,GH,Upper engine plant,under the roof,4.40,-401.88,FACP-03R
+FA-PLU-1-044,GH,Upper engine plant,under the roof,13.20,-401.88,FACP-03R
+FA-PLU-1-045,GH,Upper engine plant,under the roof,22.00,-401.88,FACP-03R
+FA-PLU-1-046,GH,Upper engine plant,under the roof,30.80,-401.88,FACP-03R
+FA-PLU-1-047,GH,Upper engine plant,under the roof,39.60,-401.88,FACP-03R
+FA-PLU-1-048,GH,Upper engine plant,under the roof,-39.60,-392.62,FACP-03R
+FA-PLU-1-049,GH,Upper engine plant,under the roof,-30.80,-392.62,FACP-03R
+FA-PLU-1-050,GH,Upper engine plant,under the roof,-22.00,-392.62,FACP-03R
+FA-PLU-1-051,GH,Upper engine plant,under the roof,-13.20,-392.62,FACP-03R
+FA-PLU-1-052,GH,Upper engine plant,under the roof,-4.40,-392.62,FACP-03R
+FA-PLU-1-053,GH,Upper engine plant,under the roof,4.40,-392.62,FACP-03R
+FA-PLU-1-054,GH,Upper engine plant,under the roof,13.20,-392.62,FACP-03R
+FA-PLU-1-055,GH,Upper engine plant,under the roof,22.00,-392.62,FACP-03R
+FA-PLU-1-056,GH,Upper engine plant,under the roof,30.80,-392.62,FACP-03R
+FA-PLU-1-057,GH,Upper engine plant,under the roof,39.60,-392.62,FACP-03R
+FA-PLU-1-058,GH,Upper engine plant,over the pump,0.00,-404.00,FACP-03R
+FA-PLU-1-059,GH,Upper engine plant,over the hydrogen valve,-43.20,-389.80,FACP-03R
+FA-PLU-1-060,GH,Upper engine plant,over the hydrogen tank,-23.00,-405.00,FACP-03R
+FA-PLU-1-061,GO,Upper engine plant,at the oxygen valve,21.75,-389.80,FACP-03R
+FA-PLU-1-062,GO,Upper engine plant,at the oxygen valve,18.75,-389.80,FACP-03R
+FA-PLU-1-063,GO,Upper engine plant,at the oxygen valve,24.75,-389.80,FACP-03R
+FA-PLU-1-064,GO,Upper engine plant,at 1.5 m: too much and too little oxygen,38.00,-396.00,FACP-03R
+FA-PLU-1-065,GO,Upper engine plant,at 1.5 m: too much and too little oxygen,38.00,-422.00,FACP-03R
+FA-PLU-1-066,GO,Upper engine plant,at 1.5 m: too much and too little oxygen,-38.00,-396.00,FACP-03R
+FA-PLU-1-067,GO,Upper engine plant,at 1.5 m: too much and too little oxygen,-38.00,-422.00,FACP-03R
+FA-PLU-1-068,GO,Upper engine plant,at the oxygen tank,23.00,-398.60,FACP-03R
+FA-PLU-1-069,IR,Upper engine plant,"triple infrared, sees burning hydrogen",43.40,-424.30,FACP-03R
+FA-PLU-1-070,IR,Upper engine plant,"triple infrared, sees burning hydrogen",43.40,-388.70,FACP-03R
+FA-PLU-1-071,IR,Upper engine plant,"triple infrared, sees burning hydrogen",-43.40,-424.30,FACP-03R
+FA-PLU-1-072,IR,Upper engine plant,"triple infrared, sees burning hydrogen",-43.40,-388.70,FACP-03R
+FA-PLU-1-073,IR,Upper engine plant,"triple infrared, sees burning hydrogen",7.00,-424.40,FACP-03R
+FA-PLU-1-074,IR,Upper engine plant,"triple infrared, sees burning hydrogen",-7.00,-424.40,FACP-03R
+FA-PLU-1-075,H,Upper engine plant,heat cable round a pump,0.00,-404.00,FACP-03R
+FA-PLL-1-019,GH,Lower engine plant,under the roof,-39.60,-420.38,FACP-06R
+FA-PLL-1-020,GH,Lower engine plant,under the roof,-30.80,-420.38,FACP-06R
+FA-PLL-1-021,GH,Lower engine plant,under the roof,-22.00,-420.38,FACP-06R
+FA-PLL-1-022,GH,Lower engine plant,under the roof,-13.20,-420.38,FACP-06R
+FA-PLL-1-023,GH,Lower engine plant,under the roof,-4.40,-420.38,FACP-06R
+FA-PLL-1-024,GH,Lower engine plant,under the roof,4.40,-420.38,FACP-06R
+FA-PLL-1-025,GH,Lower engine plant,under the roof,13.20,-420.38,FACP-06R
+FA-PLL-1-026,GH,Lower engine plant,under the roof,22.00,-420.38,FACP-06R
+FA-PLL-1-027,GH,Lower engine plant,under the roof,30.80,-420.38,FACP-06R
+FA-PLL-1-028,GH,Lower engine plant,under the roof,39.60,-420.38,FACP-06R
+FA-PLL-1-029,GH,Lower engine plant,under the roof,-39.60,-411.12,FACP-06R
+FA-PLL-1-030,GH,Lower engine plant,under the roof,-30.80,-411.12,FACP-06R
+FA-PLL-1-031,GH,Lower engine plant,under the roof,-22.00,-411.12,FACP-06R
+FA-PLL-1-032,GH,Lower engine plant,under the roof,-13.20,-411.12,FACP-06R
+FA-PLL-1-033,GH,Lower engine plant,under the roof,-4.40,-411.12,FACP-06R
+FA-PLL-1-034,GH,Lower engine plant,under the roof,4.40,-411.12,FACP-06R
+FA-PLL-1-035,GH,Lower engine plant,under the roof,13.20,-411.12,FACP-06R
+FA-PLL-1-036,GH,Lower engine plant,under the roof,22.00,-411.12,FACP-06R
+FA-PLL-1-037,GH,Lower engine plant,under the roof,30.80,-411.12,FACP-06R
+FA-PLL-1-038,GH,Lower engine plant,under the roof,39.60,-411.12,FACP-06R
+FA-PLL-1-039,GH,Lower engine plant,under the roof,-39.60,-401.88,FACP-06R
+FA-PLL-1-040,GH,Lower engine plant,under the roof,-30.80,-401.88,FACP-06R
+FA-PLL-1-041,GH,Lower engine plant,under the roof,-22.00,-401.88,FACP-06R
+FA-PLL-1-042,GH,Lower engine plant,under the roof,-13.20,-401.88,FACP-06R
+FA-PLL-1-043,GH,Lower engine plant,under the roof,-4.40,-401.88,FACP-06R
+FA-PLL-1-044,GH,Lower engine plant,under the roof,4.40,-401.88,FACP-06R
+FA-PLL-1-045,GH,Lower engine plant,under the roof,13.20,-401.88,FACP-06R
+FA-PLL-1-046,GH,Lower engine plant,under the roof,22.00,-401.88,FACP-06R
+FA-PLL-1-047,GH,Lower engine plant,under the roof,30.80,-401.88,FACP-06R
+FA-PLL-1-048,GH,Lower engine plant,under the roof,39.60,-401.88,FACP-06R
+FA-PLL-1-049,GH,Lower engine plant,under the roof,-39.60,-392.62,FACP-06R
+FA-PLL-1-050,GH,Lower engine plant,under the roof,-30.80,-392.62,FACP-06R
+FA-PLL-1-051,GH,Lower engine plant,under the roof,-22.00,-392.62,FACP-06R
+FA-PLL-1-052,GH,Lower engine plant,under the roof,-13.20,-392.62,FACP-06R
+FA-PLL-1-053,GH,Lower engine plant,under the roof,-4.40,-392.62,FACP-06R
+FA-PLL-1-054,GH,Lower engine plant,under the roof,4.40,-392.62,FACP-06R
+FA-PLL-1-055,GH,Lower engine plant,under the roof,13.20,-392.62,FACP-06R
+FA-PLL-1-056,GH,Lower engine plant,under the roof,22.00,-392.62,FACP-06R
+FA-PLL-1-057,GH,Lower engine plant,under the roof,30.80,-392.62,FACP-06R
+FA-PLL-1-058,GH,Lower engine plant,under the roof,39.60,-392.62,FACP-06R
+FA-PLL-1-059,GH,Lower engine plant,over the pump,17.00,-406.00,FACP-06R
+FA-PLL-1-060,GH,Lower engine plant,over the pump,-17.00,-406.00,FACP-06R
+FA-PLL-1-061,GH,Lower engine plant,over the hydrogen valve,-43.20,-389.80,FACP-06R
+FA-PLL-1-062,GO,Lower engine plant,at the oxygen valve,21.75,-389.80,FACP-06R
+FA-PLL-1-063,GO,Lower engine plant,at the oxygen valve,18.75,-389.80,FACP-06R
+FA-PLL-1-064,GO,Lower engine plant,at the oxygen valve,24.75,-389.80,FACP-06R
+FA-PLL-1-065,GO,Lower engine plant,at 1.5 m: too much and too little oxygen,38.00,-396.00,FACP-06R
+FA-PLL-1-066,GO,Lower engine plant,at 1.5 m: too much and too little oxygen,38.00,-422.00,FACP-06R
+FA-PLL-1-067,GO,Lower engine plant,at 1.5 m: too much and too little oxygen,-38.00,-396.00,FACP-06R
+FA-PLL-1-068,GO,Lower engine plant,at 1.5 m: too much and too little oxygen,-38.00,-422.00,FACP-06R
+FA-PLL-1-069,IR,Lower engine plant,"triple infrared, sees burning hydrogen",43.40,-424.30,FACP-06R
+FA-PLL-1-070,IR,Lower engine plant,"triple infrared, sees burning hydrogen",43.40,-388.70,FACP-06R
+FA-PLL-1-071,IR,Lower engine plant,"triple infrared, sees burning hydrogen",-43.40,-424.30,FACP-06R
+FA-PLL-1-072,IR,Lower engine plant,"triple infrared, sees burning hydrogen",-43.40,-388.70,FACP-06R
+FA-PLL-1-073,IR,Lower engine plant,"triple infrared, sees burning hydrogen",7.00,-424.40,FACP-06R
+FA-PLL-1-074,IR,Lower engine plant,"triple infrared, sees burning hydrogen",-7.00,-424.40,FACP-06R
+FA-PLL-1-075,H,Lower engine plant,heat cable round a pump,17.00,-406.00,FACP-06R
+FA-PLL-1-076,H,Lower engine plant,heat cable round a pump,-17.00,-406.00,FACP-06R
 FA-38-1-091,WF,"corridor, deck 36",flow switch of ZV-38-6,-5.20,182.84,FACP-36
 FA-38-1-092,TS,"corridor, deck 36",position of ZV-38-6,-4.40,182.84,FACP-36
 FA-38-1-093,CM,"corridor, deck 36",motor of ZV-38-6,-4.80,182.84,FACP-36

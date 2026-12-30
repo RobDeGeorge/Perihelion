@@ -1038,3 +1038,334 @@ EW-24EN136,flow,DI,,emergency shower in use
 EW-24EN137,flow,DI,,emergency shower in use
 EW-24EN141,flow,DI,,emergency shower in use
 EW-38HC03,flow,DI,,emergency shower in use
+HT-32-1,pressure,AI,kPa,alarm 225 over the hall
+HT-32-1,level,AI,%,fill stops at 95
+HT-32-1,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+HT-32-1,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-1,burst disc broken,DI,,pressure between disc and valve
+RV-15-1,pipe behind the valve cold,AI,K,the valve leaks or blows
+HT-32-2,pressure,AI,kPa,alarm 225 over the hall
+HT-32-2,level,AI,%,fill stops at 95
+HT-32-2,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+HT-32-2,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-2,burst disc broken,DI,,pressure between disc and valve
+RV-15-2,pipe behind the valve cold,AI,K,the valve leaks or blows
+HT-32-3,pressure,AI,kPa,alarm 225 over the hall
+HT-32-3,level,AI,%,fill stops at 95
+HT-32-3,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+HT-32-3,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-3,burst disc broken,DI,,pressure between disc and valve
+RV-15-3,pipe behind the valve cold,AI,K,the valve leaks or blows
+HT-32-4,pressure,AI,kPa,alarm 225 over the hall
+HT-32-4,level,AI,%,fill stops at 95
+HT-32-4,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+HT-32-4,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-4,burst disc broken,DI,,pressure between disc and valve
+RV-15-4,pipe behind the valve cold,AI,K,the valve leaks or blows
+HT-32-5,pressure,AI,kPa,alarm 225 over the hall
+HT-32-5,level,AI,%,fill stops at 95
+HT-32-5,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+HT-32-5,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-5,burst disc broken,DI,,pressure between disc and valve
+RV-15-5,pipe behind the valve cold,AI,K,the valve leaks or blows
+HT-32-6,pressure,AI,kPa,alarm 225 over the hall
+HT-32-6,level,AI,%,fill stops at 95
+HT-32-6,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+HT-32-6,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-6,burst disc broken,DI,,pressure between disc and valve
+RV-15-6,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-21-1,pressure,AI,kPa,alarm 225 over the hall
+OT-21-1,level,AI,%,fill stops at 95
+OT-21-1,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-21-1,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-7,burst disc broken,DI,,pressure between disc and valve
+RV-15-7,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-21-2,pressure,AI,kPa,alarm 225 over the hall
+OT-21-2,level,AI,%,fill stops at 95
+OT-21-2,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-21-2,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-8,burst disc broken,DI,,pressure between disc and valve
+RV-15-8,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-21-3,pressure,AI,kPa,alarm 225 over the hall
+OT-21-3,level,AI,%,fill stops at 95
+OT-21-3,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-21-3,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-15-9,burst disc broken,DI,,pressure between disc and valve
+RV-15-9,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-1,pressure,AI,kPa,alarm 225 over the hall
+OT-32-1,level,AI,%,fill stops at 95
+OT-32-1,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-1,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-1,burst disc broken,DI,,pressure between disc and valve
+RV-25-1,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-2,pressure,AI,kPa,alarm 225 over the hall
+OT-32-2,level,AI,%,fill stops at 95
+OT-32-2,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-2,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-2,burst disc broken,DI,,pressure between disc and valve
+RV-25-2,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-3,pressure,AI,kPa,alarm 225 over the hall
+OT-32-3,level,AI,%,fill stops at 95
+OT-32-3,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-3,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-3,burst disc broken,DI,,pressure between disc and valve
+RV-25-3,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-4,pressure,AI,kPa,alarm 225 over the hall
+OT-32-4,level,AI,%,fill stops at 95
+OT-32-4,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-4,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-4,burst disc broken,DI,,pressure between disc and valve
+RV-25-4,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-5,pressure,AI,kPa,alarm 225 over the hall
+OT-32-5,level,AI,%,fill stops at 95
+OT-32-5,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-5,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-5,burst disc broken,DI,,pressure between disc and valve
+RV-25-5,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-6,pressure,AI,kPa,alarm 225 over the hall
+OT-32-6,level,AI,%,fill stops at 95
+OT-32-6,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-6,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-6,burst disc broken,DI,,pressure between disc and valve
+RV-25-6,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-7,pressure,AI,kPa,alarm 225 over the hall
+OT-32-7,level,AI,%,fill stops at 95
+OT-32-7,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-7,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-7,burst disc broken,DI,,pressure between disc and valve
+RV-25-7,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-8,pressure,AI,kPa,alarm 225 over the hall
+OT-32-8,level,AI,%,fill stops at 95
+OT-32-8,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-8,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-8,burst disc broken,DI,,pressure between disc and valve
+RV-25-8,pipe behind the valve cold,AI,K,the valve leaks or blows
+OT-32-9,pressure,AI,kPa,alarm 225 over the hall
+OT-32-9,level,AI,%,fill stops at 95
+OT-32-9,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
+OT-32-9,vacuum of the jacket,AI,Pa,alarm over 1 Pa
+RV-25-9,burst disc broken,DI,,pressure between disc and valve
+RV-25-9,pipe behind the valve cold,AI,K,the valve leaks or blows
+XV-32-1,order,DO,,shuts without power
+XV-32-1,open and shut,DI,,
+XV-32-2,order,DO,,shuts without power
+XV-32-2,open and shut,DI,,
+XV-32-3,order,DO,,shuts without power
+XV-32-3,open and shut,DI,,
+XV-32-4,order,DO,,shuts without power
+XV-32-4,open and shut,DI,,
+XV-32-5,order,DO,,shuts without power
+XV-32-5,open and shut,DI,,
+XV-32-6,order,DO,,shuts without power
+XV-32-6,open and shut,DI,,
+XV-32-7,order,DO,,shuts without power
+XV-32-7,open and shut,DI,,
+XV-32-8,order,DO,,shuts without power
+XV-32-8,open and shut,DI,,
+XV-32-9,order,DO,,shuts without power
+XV-32-9,open and shut,DI,,
+XV-32-10,order,DO,,shuts without power
+XV-32-10,open and shut,DI,,
+XV-32-11,order,DO,,shuts without power
+XV-32-11,open and shut,DI,,
+XV-32-12,order,DO,,shuts without power
+XV-32-12,open and shut,DI,,
+XV-32-13,order,DO,,shuts without power
+XV-32-13,open and shut,DI,,
+XV-32-14,order,DO,,shuts without power
+XV-32-14,open and shut,DI,,
+XV-32-15,order,DO,,shuts without power
+XV-32-15,open and shut,DI,,
+XV-32-16,order,DO,,shuts without power
+XV-32-16,open and shut,DI,,
+XV-32-17,order,DO,,shuts without power
+XV-32-17,open and shut,DI,,
+XV-32-18,order,DO,,shuts without power
+XV-32-18,open and shut,DI,,
+XV-32-19,order,DO,,opens without power
+XV-32-19,open and shut,DI,,
+XV-32-20,order,DO,,opens without power
+XV-32-20,open and shut,DI,,
+XV-21-1,order,DO,,shuts without power
+XV-21-1,open and shut,DI,,
+XV-21-2,order,DO,,shuts without power
+XV-21-2,open and shut,DI,,
+XV-21-3,order,DO,,shuts without power
+XV-21-3,open and shut,DI,,
+XV-21-4,order,DO,,shuts without power
+XV-21-4,open and shut,DI,,
+XV-32-21,order,DO,,shuts without power
+XV-32-21,open and shut,DI,,
+XV-32-22,order,DO,,shuts without power
+XV-32-22,open and shut,DI,,
+XV-32-23,order,DO,,shuts without power
+XV-32-23,open and shut,DI,,
+XV-32-24,order,DO,,shuts without power
+XV-32-24,open and shut,DI,,
+XV-32-25,order,DO,,shuts without power
+XV-32-25,open and shut,DI,,
+XV-32-26,order,DO,,shuts without power
+XV-32-26,open and shut,DI,,
+XV-32-27,order,DO,,shuts without power
+XV-32-27,open and shut,DI,,
+XV-32-28,order,DO,,shuts without power
+XV-32-28,open and shut,DI,,
+XV-32-29,order,DO,,shuts without power
+XV-32-29,open and shut,DI,,
+XV-32-31,order,DO,,shuts without power
+XV-32-31,open and shut,DI,,
+XV-32-32,order,DO,,shuts without power
+XV-32-32,open and shut,DI,,
+XV-32-33,order,DO,,shuts without power
+XV-32-33,open and shut,DI,,
+XV-32-34,order,DO,,shuts without power
+XV-32-34,open and shut,DI,,
+XV-32-35,order,DO,,opens without power
+XV-32-35,open and shut,DI,,
+XV-31-1,order,DO,,shuts without power
+XV-31-1,open and shut,DI,,
+XV-31-2,order,DO,,shuts without power
+XV-31-2,open and shut,DI,,
+XV-31-3,order,DO,,shuts without power
+XV-31-3,open and shut,DI,,
+XV-31-4,order,DO,,shuts without power
+XV-31-4,open and shut,DI,,
+XV-31-5,order,DO,,shuts without power
+XV-31-5,open and shut,DI,,
+XV-31-6,order,DO,,shuts without power
+XV-31-6,open and shut,DI,,
+XV-31-7,order,DO,,shuts without power
+XV-31-7,open and shut,DI,,
+XV-31-8,order,DO,,shuts without power
+XV-31-8,open and shut,DI,,
+XV-21-7,order,DO,,opens without power
+XV-21-7,open and shut,DI,,
+XV-21-8,order,DO,,opens without power
+XV-21-8,open and shut,DI,,
+XV-21-5,order,DO,,shuts without power
+XV-21-5,open and shut,DI,,
+XV-21-6,order,DO,,shuts without power
+XV-21-6,open and shut,DI,,
+XV-32-46,order,DO,,opens without power
+XV-32-46,open and shut,DI,,
+XV-32-47,order,DO,,opens without power
+XV-32-47,open and shut,DI,,
+XV-32-44,order,DO,,shuts without power
+XV-32-44,open and shut,DI,,
+XV-32-45,order,DO,,shuts without power
+XV-32-45,open and shut,DI,,
+XV-32-36,order,DO,,shuts without power
+XV-32-36,open and shut,DI,,
+XV-32-37,order,DO,,shuts without power
+XV-32-37,open and shut,DI,,
+XV-32-38,order,DO,,shuts without power
+XV-32-38,open and shut,DI,,
+XV-32-39,order,DO,,shuts without power
+XV-32-39,open and shut,DI,,
+XV-32-40,order,DO,,shuts without power
+XV-32-40,open and shut,DI,,
+XV-32-41,order,DO,,shuts without power
+XV-32-41,open and shut,DI,,
+XV-32-42,order,DO,,shuts without power
+XV-32-42,open and shut,DI,,
+XV-32-43,order,DO,,shuts without power
+XV-32-43,open and shut,DI,,
+XV-15-21,order,DO,,stays without power
+XV-15-21,open and shut,DI,,
+XV-15-22,order,DO,,stays without power
+XV-15-22,open and shut,DI,,
+XV-15-23,order,DO,,stays without power
+XV-15-23,open and shut,DI,,
+XV-15-24,order,DO,,shuts without power
+XV-15-24,open and shut,DI,,
+XV-35-1,order,DO,,shuts without power
+XV-35-1,open and shut,DI,,
+OD-21-LT-1,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
+OD-21-LT-2,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
+OD-21-LT-3,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
+RV-21-PT-1,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-21-7 and 8 shut, a relief valve has stuck open"
+RV-21-PT-2,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-21-7 and 8 shut, a relief valve has stuck open"
+RV-21-PT-3,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-21-7 and 8 shut, a relief valve has stuck open"
+RV-21-1,open,DI,,
+RV-21-2,open,DI,,
+OD-32-LT-1,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
+OD-32-LT-2,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
+OD-32-LT-3,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
+RV-32-PT-1,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-32-46 and 47 shut, a relief valve has stuck open"
+RV-32-PT-2,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-32-46 and 47 shut, a relief valve has stuck open"
+RV-32-PT-3,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-32-46 and 47 shut, a relief valve has stuck open"
+RV-32-1,open,DI,,
+RV-32-2,open,DI,,
+LP-32-1,run,DO,,only with both outlet valves open and the pump cold
+LP-32-1,running,DI,,
+LP-32-1,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-1,chill-down pump,DO,,runs before the start
+LP-32-1,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-1,pressure before the pump,AI,kPa,stops it if the liquid may boil
+LP-32-1,seal gas pressure,AI,kPa,
+LP-32-2,run,DO,,only with both outlet valves open and the pump cold
+LP-32-2,running,DI,,
+LP-32-2,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-2,chill-down pump,DO,,runs before the start
+LP-32-2,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-2,pressure before the pump,AI,kPa,stops it if the liquid may boil
+LP-32-2,seal gas pressure,AI,kPa,
+LP-32-3,run,DO,,only with both outlet valves open and the pump cold
+LP-32-3,running,DI,,
+LP-32-3,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-3,chill-down pump,DO,,runs before the start
+LP-32-3,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-3,pressure before the pump,AI,kPa,stops it if the liquid may boil
+LP-32-3,seal gas pressure,AI,kPa,
+LP-32-4,run,DO,,only with both outlet valves open and the pump cold
+LP-32-4,running,DI,,
+LP-32-4,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-4,chill-down pump,DO,,runs before the start
+LP-32-4,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-4,pressure before the pump,AI,kPa,stops it if the liquid may boil
+LP-32-4,seal gas pressure,AI,kPa,
+LP-32-5,run,DO,,only with both outlet valves open and the pump cold
+LP-32-5,running,DI,,
+LP-32-5,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-5,chill-down pump,DO,,runs before the start
+LP-32-5,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-5,pressure before the pump,AI,kPa,stops it if the liquid may boil
+LP-32-5,seal gas pressure,AI,kPa,
+LP-32-6,run,DO,,only with both outlet valves open and the pump cold
+LP-32-6,running,DI,,
+LP-32-6,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-6,chill-down pump,DO,,runs before the start
+LP-32-6,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-6,pressure before the pump,AI,kPa,stops it if the liquid may boil
+LP-32-6,seal gas pressure,AI,kPa,
+OP-32-1,run,DO,,only with both outlet valves open and the pump cold
+OP-32-1,running,DI,,
+OP-32-1,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+OP-32-1,chill-down pump,DO,,runs before the start
+OP-32-1,pump colder than 95 K,DI,,frees the drive gas valve
+OP-32-1,pressure before the pump,AI,kPa,stops it if the liquid may boil
+OP-32-1,seal gas pressure,AI,kPa,
+OP-32-2,run,DO,,only with both outlet valves open and the pump cold
+OP-32-2,running,DI,,
+OP-32-2,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+OP-32-2,chill-down pump,DO,,runs before the start
+OP-32-2,pump colder than 95 K,DI,,frees the drive gas valve
+OP-32-2,pressure before the pump,AI,kPa,stops it if the liquid may boil
+OP-32-2,seal gas pressure,AI,kPa,
+LT-15-1,shield tank level,AI,mm,1 mm is 8.9 m3; alarm 20 mm under
+LT-15-2,"shield tank level, second",AI,mm,1 mm is 8.9 m3; alarm 20 mm under
+LS-15-1,shield tank level high,DI,,shuts XV-15-21 and 22 by hard wire
+LS-15-2,water on the tunnel floor,DI,,"flood alarm: tunnel door shuts, XV-15-24 shuts, SU-15-3 runs"
+LS-15-3,water on the dome floor,DI,,"flood alarm: tunnel door shuts, XV-15-24 shuts, SU-15-3 runs"
+LS-15-4,water on the floor of the end room,DI,,"flood alarm: tunnel door shuts, XV-15-24 shuts, SU-15-3 runs"
+QT-06-1,shield water conductivity,AI,uS/cm,
+QT-06-2,radioactivity of the shield water,AI,Bq/L,
+SU-15-3A,running,DI,,
+SH-06-1A,running,DI,,
+SU-35-2A,running,DI,,locked while a dump valve of the reactor is not shut
+SU-15-3B,running,DI,,
+SH-06-1B,running,DI,,
+SU-35-2B,running,DI,,locked while a dump valve of the reactor is not shut
+LT-35-1,level in the cistern sump,AI,mm,
+LT-35-2,level in the cistern,AI,m,also to Reactor control
+QT-35-1,radioactivity in the cistern sump,AI,Bq/L,locks SU-35-2 and XV-35-1

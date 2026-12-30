@@ -1,5 +1,5 @@
 item,why,decision needed from
-Overlaps with other sets,"982 places over 10 mm are left, 124 of them with Mechanical. clash_PF.csv gives the reason of each and who moves","Lead, all trades"
+Overlaps with other sets,"900 places over 10 mm are left, 104 of them with Mechanical. clash_PF.csv gives the reason of each and who moves","Lead, all trades"
 Vacuum toilets and drains on all decks,The basis asks for vacuum on decks 23 and 24. Gravity would need up to 2.5 m of fall on deck 24; the lane is 0.48 m high,Lead
 Floor drain bodies,"90 mm deep recesses in the 300 mm slab, one at every floor drain",Structure
 Pipes through the closed shaft,"Suction and booster pipes of 13TC03 run through the closed shaft beside the wet riser on deck 13, outside of the lanes","Lead, Mechanical"
@@ -8,7 +8,7 @@ Crop halls: moisture,"34 t of water a day, 1,437 kW latent in the lamp hours, as
 Gas rooms,"The new plan has no room for gases. Oxygen stays in Plant room 13TK08, compressors and nitrogen in 13TK14",Architect
 One wet riser,"All water of decks 23 and 24 starts aft of the bulkhead at y 202.85. If its valves shut, the middle and the bow have no water and no drains",Lead
 Heat exchanger halls: coolant,"Its nature and amount are not named. It sets the basins under the exchangers, the drains DN 250 to the coolant tank and whether water may touch a leak","Lead, reactor maker"
-Cold store: air through the ways in,Strip curtains only. At 0.5 air changes a day 369 kg of water freeze on the coolers. Tight doors with a lobby would cut it to a tenth,"Architect, Mechanical"
+Cold store: air through the ways in,"The openings now have insulated sliding doors. The frost is still worked out for strip curtains, 0.5 air changes a day and 369 kg of water: on the safe side. Mechanical gives the new air change",Mechanical
 Heat exchanger halls: sumps,Four pits 1.2 m deep in the floor at -24,Structure
 Fabrication hall: heat of the machines,"1,070 kW into water is assumed: no list of machines exists. The loop gives 1,020 kW to the condenser water of the chillers. The radiators and condenser pumps need that much more, and the furnace its own power supply","Lead, Mechanical, Electrical"
 Fabrication hall: water near hot metal,No water pipe within 3 m of the ladle path and the tapping side. The cranes must keep the ladle on that path,Lead
@@ -24,9 +24,20 @@ Halls without routed drains,"Engine plants, spine cargo bays, nacelle drives, ta
 Reactor housing,"One cold feed, one soil pipe and one air pipe, 470 m along the spine. A break there leaves half a day of water",Lead
 Heaters in the wet riser rooms,Aisles of 0.45 m (deck 23) and 0.55 m (deck 35) are below the usual 0.9 m,Mechanical
 Water quality,Drinking water made from waste needs an approved test plan before anybody drinks it; two tank rooms hold the water until the test is done,Owner
+Feed rate of the engines,"Not known. One hydrogen line takes 194 kg/s, one oxygen line 814 kg/s. Feed pumps at that flow need 734 kW a hall and 1,156 kW a side",Engine maker
+Feed pumps: turbines,"Assumed: gas from the cooling jacket of the engine drives them, 0.6 kg/s of hydrogen a hall and 26 kg/s of oxygen a side, 4,000 kPa, 300 K. The ship gives only chill-down and bearing pumps (loads_P). The gas pipes are not routed until this is confirmed","Owner, thruster maker"
+Hydrogen tank without its jacket in a fire,"The relief valves cover a fire with the filling in place. If the jacket is lost, 56 MW boil off 142 kg/s from BIG JOAN: that needs a burst disc of 473 mm. We recommend one extra burst disc DN 500 on each big tank with its own pipe DN 650 straight to space, besides the monitors of F-221","Fire engineer, tank maker"
+Oxygen rooms: hull and floors,"New for the spill of one tank: basins of stainless steel on 0.2 m of foam glass, 1.5 and 1.2 m high, with steps at the two lower doors; six holes in the belly (P-222); two pits 1.0 m deep","Architect, Structure"
+Oxygen rooms: one relief valve stuck,"Both valves of a room are needed. With one alone the first minutes bring 79 kPa over the ship, not 5. Walls and doors have to stand that, or each room gets a third pipe, which we recommend","Structure, Mechanical"
+Oxygen dump: only in space,In a dock or in air the dump lines stay locked and a spill has to boil away: 14 to 22 days in the basin (set M),Owner
+New halls: pits and holes,"Sumps SU-35-2 and SU-15-3, sleeves of the feed lines (1.0 and 0.6 m) through the walls at y -300 and -388 and through the floors of the engine plants",Structure
+Shield tank: hole in the tunnel,"A broken pane lets 20 m³/s in; the tunnel is 1 m deep in 25 s, the walk out takes 58 s. The glass must hold with one layer broken","Architect, Structure"
+Shield tank: gas over the water,"Radiation splits water into hydrogen and oxygen. Amount, and the air change of the 1.2 m over the water, are not known","Reactor maker, Mechanical"
+Shield water plant,Room 06RC19 is a proposal: three filters of about 15 t each,"Architect, Structure"
+Cistern: coolant,"Nature, amount and temperature are not known. The floor takes 12 t/m². Water of the puddle may not meet a coolant that reacts with it",Reactor maker
+Aft halls: fire water,"The drain main DM-15 takes only the shield tunnel and the cistern. Fire water of the engine plants, engine halls and propellant halls, up to 570 m³, has no tank to go to. We recommend a holding tank of 600 m³ aft","Lead, Architect"
 Halls without rooms,"Cargo hold, engine halls, reactor hall and other big spaces have no toilets, taps or drains in the basis. Only the garden and the vehicle hold are served",Lead
 "Drain keeps its fall, deck 10, x -16.77, y 260.38","MV-10, medical vacuum, gives way to VD-10 by 22 mm",Plumbing
-"Drain keeps its fall, deck 10, x -27.5, y 206.43","SP-10TP02, sprinkler, gives way to VD-10 by 52 mm",Fire
 "Drain keeps its fall, deck 10, x -33.12, y 170.62","IV-10TK04, domestic cold water, gives way to VD-10 by 34 mm",Plumbing
 "Drain keeps its fall, deck 10, x 14.53, y 260.43","MV-10, medical vacuum, gives way to VD-10 by 20 mm",Plumbing
 "Drain keeps its fall, deck 10, x 14.54, y 260.39","MV-10, medical vacuum, gives way to VD-10 by 20 mm",Plumbing
@@ -51,8 +62,6 @@ Halls without rooms,"Cargo hold, engine halls, reactor hall and other big spaces
 "Drain keeps its fall, deck 23, x 67.04, y 200.2","SP-23, sprinkler, gives way to VD-23 by 54 mm",Fire
 "Drain keeps its fall, deck 23, x 67.04, y 317.97","SP-23, sprinkler, gives way to VD-23 by 54 mm",Fire
 "Drain keeps its fall, deck 23, x 67.23, y 200.32","HW-23, domestic hot water, gives way to VD-23 by 37 mm",Plumbing
-"Drain keeps its fall, deck 23, x 69.57, y 159.3","HHW-23, heating water return, gives way to VD-23 by 54 mm",Mechanical
-"Drain keeps its fall, deck 23, x 69.69, y 159.41","HHW-23, heating water flow, gives way to VD-23 by 54 mm",Mechanical
 "Drain keeps its fall, deck 23, x 69.82, y 159.52","CHW-23, chilled water return, gives way to VD-23 by 54 mm",Mechanical
 "Drain keeps its fall, deck 23, x 69.94, y 159.63","CHW-23, chilled water flow, gives way to VD-23 by 54 mm",Mechanical
 "Drain keeps its fall, deck 23, x 70.14, y 159.8","CHW-23, chilled water flow, gives way to VD-23 by 54 mm",Mechanical
@@ -76,7 +85,7 @@ Halls without rooms,"Cargo hold, engine halls, reactor hall and other big spaces
 "Drain keeps its fall, deck 24, x -1.09, y 208.94","SP-24EN98, sprinkler, gives way to VD-24 by 10 mm",Fire
 "Drain keeps its fall, deck 24, x -1.19, y 200.34","SP-24, sprinkler, gives way to VD-24 by 60 mm",Fire
 "Drain keeps its fall, deck 24, x -31.07, y 200.53","HW-24, domestic hot water, gives way to VD-24 by 54 mm",Plumbing
-"Drain keeps its fall, deck 24, x 0.55, y 220.11","SP-24, sprinkler, gives way to VD-24 by 12 mm",Fire
+"Drain keeps its fall, deck 24, x 0.28, y 220.11","SP-24, sprinkler, gives way to VD-24 by 12 mm",Fire
 "Drain keeps its fall, deck 24, x 1.39, y 181.93","SD-24, soil, pumped, gives way to VD-24 by 49 mm",Plumbing
 "Drain keeps its fall, deck 24, x 28.95, y 158.99","CW-24, domestic cold water, gives way to VD-24 by 24 mm",Plumbing
 "Drain keeps its fall, deck 24, x 29.23, y 158.99","HWR-24, hot water return, gives way to VD-24 by 27 mm",Plumbing
@@ -88,12 +97,10 @@ Halls without rooms,"Cargo hold, engine halls, reactor hall and other big spaces
 "Drain keeps its fall, deck 24, x 62.87, y 331.29","CD-24, condensate, gives way to VD-24 by 16 mm",Plumbing
 "Drain keeps its fall, deck 24, x 67.04, y 317.97","SP-24, sprinkler, gives way to VD-24 by 54 mm",Fire
 "Drain keeps its fall, deck 24, x 68.1, y 220.19","IR-24, irrigation water, gives way to VD-24 by 15 mm",Plumbing
-"Drain keeps its fall, deck 24, x 69.57, y 159.3","HHW-24, heating water return, gives way to VD-24 by 54 mm",Mechanical
-"Drain keeps its fall, deck 24, x 69.69, y 159.41","HHW-24, heating water flow, gives way to VD-24 by 54 mm",Mechanical
 "Drain keeps its fall, deck 24, x 69.82, y 159.52","CHW-24, chilled water return, gives way to VD-24 by 54 mm",Mechanical
 "Drain keeps its fall, deck 24, x 69.99, y 159.7","CHW-24, chilled water flow, gives way to VD-24 by 17 mm",Mechanical
-"Drain keeps its fall, deck 24, x 70.02, y 159.69","CHW-24, chilled water flow, gives way to VD-24 by 32 mm",Mechanical
-"Drain keeps its fall, deck 24, x 70.13, y 159.79","CHW-24, chilled water flow, gives way to VD-24 by 38 mm",Mechanical
+"Drain keeps its fall, deck 24, x 70.02, y 159.69","CHW-24, chilled water flow, gives way to VD-24 by 54 mm",Mechanical
+"Drain keeps its fall, deck 24, x 70.14, y 159.79","CHW-24, chilled water flow, gives way to VD-24 by 54 mm",Mechanical
 "Drain keeps its fall, deck 24, x 70.26, y 159.9","CHW-24, chilled water return, gives way to VD-24 by 54 mm",Mechanical
 "Drain keeps its fall, deck 24, x 70.27, y 159.92","CHW-24, chilled water return, gives way to VD-24 by 54 mm",Mechanical
 "Drain keeps its fall, deck 24, x 70.29, y 159.91","CHW-24, chilled water return, gives way to VD-24 by 54 mm",Mechanical

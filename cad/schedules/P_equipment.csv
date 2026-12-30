@@ -32,12 +32,14 @@ EQ-24-4,Equalising tank 19.7 m3,24EN135,3.10 x 3.10 x 3.00
 ET-06-1,Expansion vessel 80 L,06RC03,0.50 x 0.50 x 1.40
 ET-13-1,"Expansion vessels, 2 x 80 L",13TC03,0.50 x 0.50 x 1.40
 EV-24-1,Brine evaporator,24EN116,2.20 x 1.60 x 2.60
+FL-06-1 to 3,Shield water sand filters,06RC19,2.8 x 2.8 x 2.6
 HCP-06-1,"Hot water circulation, reactor housing",06RC03,0.70 x 0.40 x 1.20
 HCP-13-1,"Hot water circulation, tower high",13TC03,0.70 x 0.40 x 1.20
 HCP-13-2,"Hot water circulation, tower low",13TC03,0.70 x 0.40 x 1.20
 HCP-23-1,"Hot water circulation, main decks",23EV01,0.50 x 0.40 x 1.20
 HCP-35-1,"Hot water circulation, hangar",35HV01,0.70 x 0.40 x 1.20
 IP-09-1,"Irrigation, hydroponics on deck 9 and winter gardens",09TC03,1.60 x 0.80 x 1.60
+IX-06-1,Shield water ion exchanger,06RC19,1.6 x 1.6 x 2.4
 KF-23-1,Side stream filter,Fabrication hall,1.00 x 0.70 x 1.60
 KF-24-1,Catalytic filter for condensate,24EN113,1.40 x 0.90 x 2.00
 KP-24-1,Condensate pumps,24EN113,1.00 x 0.60 x 1.00
@@ -47,6 +49,12 @@ KX-23-1,Heat exchanger to condenser water,Fabrication hall,1.40 x 0.90 x 2.00
 KX-23-2,"Heat exchanger, standby",Fabrication hall,1.40 x 0.90 x 2.00
 LB-24-1,Water laboratory bench,24EN113,3.00 x 0.75 x 0.90
 LB-24-2,Analysers,24EN113,1.80 x 0.70 x 1.80
+LP-32-1,"Hydrogen feed pump of HT-32-1, turbine-driven",Propellant hall,in the 3D model
+LP-32-2,"Hydrogen feed pump of HT-32-2, turbine-driven",Propellant hall,in the 3D model
+LP-32-3,"Hydrogen feed pump of HT-32-3, turbine-driven",Propellant hall,in the 3D model
+LP-32-4,"Hydrogen feed pump of HT-32-4, turbine-driven",Propellant hall,in the 3D model
+LP-32-5,"Hydrogen feed pump of HT-32-5, turbine-driven",Propellant hall,in the 3D model
+LP-32-6,"Hydrogen feed pump of HT-32-6, turbine-driven",Propellant hall,in the 3D model
 MA-10-1,"Medical air, 2 oil-free compressors, dryer, receiver",10TC09,2.20 x 1.20 x 1.90
 MB-24-1,Membrane bioreactor 17 m3,24EN116,4.00 x 1.80 x 2.80
 MB-24-2,Membrane bioreactor 17 m3,24EN116,4.00 x 1.80 x 2.80
@@ -79,7 +87,10 @@ NX-13-6,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-7,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-8,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-9,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
+"OD-21, OD-32",Oxygen basins: pit of the dump line,Oxygen rooms,1.5 x 1.5 x 1.0
 OM-13-1,"Oxygen manifold, automatic change-over",13TK08,1.60 x 0.40 x 1.90
+OP-32-1,"Oxygen feed pump, starboard, turbine-driven","Oxygen, lower",2.5 x 1.6 x 1.8
+OP-32-2,"Oxygen feed pump, port, turbine-driven","Oxygen, lower",2.5 x 1.6 x 1.8
 OS-23-1,"Oil separator, port pit",Fabrication hall,2.00 x 1.00 x 1.50
 OS-23-2,"Oil separator, starboard pit",Fabrication hall,2.00 x 1.00 x 1.50
 OX-13-1,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
@@ -97,18 +108,24 @@ RO-24-2,"Reverse osmosis, two pass",24EN113,3.00 x 0.90 x 1.90
 RP-24-1,RO pumps,24EN113,1.40 x 0.70 x 1.20
 SC-24-1,Fine screen 2 mm and grease,24EN116,1.40 x 0.80 x 1.80
 SD-24-1,Sludge dryer,24EN116,1.60 x 1.20 x 1.80
+"SH-06-1A, B","Shield water pumps, hang in the tank",Shield tank,0.4 x 0.4 x 2.0
 SI-24-1,Silver ion dosing,24EN113,1.00 x 0.70 x 1.60
-SU-15-1,"Sump, fuel side",Engine plant,"concept, P-219"
-SU-15-2,"Sump, oxidiser side",Engine plant,"concept, P-219"
+SU-15-1,"Sump, hydrogen side",Engine plant,"concept, P-219"
+SU-15-2,"Sump, oxygen side",Engine plant,"concept, P-219"
+SU-15-3,"Sump and pumps, tunnel of the shield tank",Engine plant,1.5 x 1.5 x 1.2
 SU-22-1,"Sump, tank gallery",Water tanks,"concept, P-219"
 SU-22-2,"Sump, tank gallery",Water tanks,"concept, P-219"
 SU-26-1,"Sump, spine bay",Spine bays,"concept, P-219"
 SU-26-2,"Sump, spine bay",Spine bays,"concept, P-219"
 SU-32-1,"Sump, nacelle",Nacelles,"concept, P-219"
 SU-32-2,"Sump, nacelle",Nacelles,"concept, P-219"
+SU-32-3,"Sump for fire water, starboard",Propellant hall,1.5 x 1.5 x 1.2
+SU-32-4,"Sump for fire water, port",Propellant hall,1.5 x 1.5 x 1.2
 SU-35-1,Bilge pumps,Engine plant,"concept, P-219"
+SU-35-2,Sump and pumps of the cistern,Cistern,1.5 x 1.5 x 1.2
 TP-23-1,Transfer to the aft break tank,23EV01,0.60 x 0.40 x 1.20
 TT-13-1,Tested water through PT-13-1 to the potable tanks,13TC10,1.60 x 0.80 x 1.60
+UVS-06-1,Shield water UV lamps,06RC19,1.6 x 0.6 x 1.4
 UX-24-1,UV and peroxide reactor,24EN113,1.80 x 0.70 x 1.80
 VC-06-1,Carbon filter on the vent,06RC03,0.80 x 0.80 x 1.80
 VC-24-1,Carbon filter on the vent,24EN116,1.00 x 1.00 x 2.00

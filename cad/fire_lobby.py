@@ -171,7 +171,7 @@ def routes(s, X):
     return links(s)
 R_NAME = 'sprinkler'
 # ------------------------------------------------------------------ rooms between the hangar bays
-HC_ = {'38HC01': (5.00, 197.4), '38HC03': (5.14, 232.083), '38HC02': (5.00, 234.6)}          # feed pipes from the main of deck 36, beside the corridor wall and between two deck beams
+HC_ = {'38HC01': (5.00, 197.4), '38HC03': (5.14, 234.9), '38HC02': (5.00, 234.6)}          # feed pipes from the main of deck 36, beside the corridor wall and between two deck beams
 def hangar_rooms(X):
     """feed of the three rooms between the bays: size, pressure, zone valve. The drive-through is open to space with the bays, so its pipe is dry"""
     q = X['dk'][38]; S = X['sup']; v2 = S['prv2']; q['zv'] = [v for v in q['zv'] if 'hc' not in v]; k = len(q['zv']); X['hc'] = {}
@@ -180,7 +180,7 @@ def hangar_rooms(X):
         act = min(N, math.ceil(H.area*(FC.MORE if dry else 1.)/(m['area']/N))); qh = max(H.density*m['max'], FC.KF[h]*.5**.5); need = (qh/FC.KF[h])**2; Q = act*qh*1.1; G = nx.DiGraph(); f2 = lambda p: (round(p[0], 2), round(p[1], 2)); [G.add_edge(f2(a), f2(b), n=c, l=math.dist(a, b)) for a, b, c in m['pipes']]
         root = f2(m['start']); loss = {root: 0.}
         for a, b in nx.bfs_edges(G, root): e = G[a][b]; loss[b] = loss[a]+FC.hazen(min(e['n'], act)*qh*1.1, FC.pid(FC.pipe_dn(h, e['n'])))*e['l']*1.4*fd
-        zh = -60.+BY[i].h; top = -49.; L = abs(y-200.)+12; run = 6.+abs(top-zh)+(24. if i == '38HC02' else 9.); hq = FC.HOSE[h][0]
+        zh = -60.+BY[i].h; top = -49.; L = abs(y-200.)+12; run = 6.+abs(top-zh)+(24. if i == '38HC02' else 12. if i == '38HC03' else 9.); hq = FC.HOSE[h][0]
         for dn in (65, 80):
             left = v2['out']+(v2['z']-zh)*BAR-FC.hazen(Q+hq, FC.pid(200))*8-FC.hazen(Q+hq, FC.pid(100))*L*1.3-FC.hazen(Q, FC.pid(dn))*run*1.3*fd-max(loss.values())-.35-(.3 if i == '38HC02' else 0.)
             if left >= need: break
