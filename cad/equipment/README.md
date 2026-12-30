@@ -14,6 +14,8 @@ STEP files in millimetres, ship axes (x starboard, y bow, z up), one named and c
 | `chillers.py` | `step/chiller_*.step`, `chillers_{mass,feet,connections,envelope,routes}.csv` | Six chillers CH-24 of 1,550 kW and CH-03 to -06 of 1,000 kW, each for the right and the left hand, one at the origin and all in place |
 | `helium_cycle.py` | | Flow, power and exchangers of the helium machines, first order |
 | `helium_machines.py` | `step/helium_compressor_*.step`, `step/cold_box_*.step`, `helium_{mass,feet,connections,envelope,routes}.csv` | Compressor sets HHC-29 (4) and OHC-29 (2), cold boxes HCB-23 (4) and OCB (2), starboard and port |
+| `places_pumps.py` | `places_pumps.json` | Duties and places of the pumps from the sets F and P (90 s) |
+| `pumps.py` | `step/pump_*.step`, `pumps_{mass,feet,connections,envelope,routes}.csv` | Fire pumps FP-12, FP-03 (2 each) and FP-22 (4), feed pumps LP-32 for hydrogen (6) and OP-32 for oxygen (2), one at the origin and all in place. Needs the STEP files of the tanks for the check of distances |
 | `ship.py` | | Finds the routes of all sets round a machine |
 | `kit.py` | | The tools: shapes, masses, STEP |
 
@@ -60,6 +62,14 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 - **Follows from it:** four cold pipes leave each cold box, not two, and each tank hangs on one of the two circuits or on both. The coils in the tanks are not drawn.
 - **Own first design:** all inner parts, three stages to take the oil out of the helium, 48 kW/K for a m3 of exchanger.
 - **Open:** the inside of a cold box is lifted out upwards, 2.3 m (hydrogen) or 1.9 m (oxygen) over the top plate. Helium lines cross over HCB-23-S2, -P2 and both OCB (`helium_envelope.csv`); a piece of them must be removable. No route ends at the flanges yet.
+
+## Pumps
+- **From the sets:** flow, pressure, power, places and outlines (F, P); drive gas of the feed pumps, 4,000 kPa and 300 K (P).
+- **Own first design:** end suction fire pumps at 1,775 rpm with the discharge upwards; hydrogen pump at 1,800 rpm with gear and gas turbine over its discharge pipe; oxygen pump upright and in line. Sizes from pump similarity (head number 0.48 to 0.50), masses from mean densities.
+- **Smallest hydrogen tank (HT-32-3, -6):** the ship model keeps 0.7 of the space, so its pump is drawn at 0.7 of the size and gives 0.49 of the flow, 95 kg/s. The pipes of set P there are drawn for the big pump.
+- **Pressure at the suction:** with an inducer the hydrogen pump needs 13.5 m (9 kPa), the oxygen pump 4.3 m (48 kPa) over the vapour pressure. A nearly empty tank of boiling liquid gives less than 1 kPa at the hydrogen pump, so the tanks must be held under gas pressure while they feed.
+- **Clash:** FP-03-2 has 0.28 m before its suction flange. FC-03-1, FC-03-2 and JP-03-1 have to move 0.5 m to starboard; there is room.
+- **Not drawn:** water mist pumps, jockey pumps, valves, and any suction or discharge pipe of the fire pumps (none in `cad/routes`).
 
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.
