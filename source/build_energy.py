@@ -50,6 +50,8 @@ for r, z in H['ways']:                                                          
 # ================================================================== THE BAYS AND THEIR WHEELS
 NAMES = ('NIGEL', 'DIZZY', 'KEITH', 'TWIRL', 'WHIZZ', 'GIDDY', 'SPIN DOCTOR', 'AUNTIE JOAN') if STAR else ('COTTON', 'WOOL', 'DELICATES', 'SPIN ONLY', 'ALSO SPIN', 'STILL SPIN', 'MORE SPIN', 'NOT A DRYER')
 SUBS = ('HAS NEVER STOPPED', 'DO NOT WATCH FOR LONG', 'WOBBLES ON MONDAYS', 'TURNS LEFT', 'TURNS RIGHT, PROUDLY', 'WAVE BACK', 'EVERY STORY HAS A SPIN', 'KNITS WHILE TURNING') if STAR else ('40 DEGREES.  30,000 REVS', 'SHRINKS SHIPS', 'IT IS NOT', 'NO WATER.  NO SOAP', 'SAME AS SPIN', 'SEE SPIN', 'ASK SPIN', 'STOP ASKING')
+GOLD = (.80, .55, .10); AW, RM, RC_ = H['wall_'], H['mid'], 2.                       # armour of the bays: steel skin 10 mm, PBO fibre 2,050, ceramic felt 80, steel 60 towards the wheel; middle of a wheel; corners of a bay
+LAY = [(.01, HULL, STEEL)]+[(2.05/8, CLOTH, shade(GOLD, (1., .82)[i % 2])) for i in range(8)]+[(.08, CLOTH, WHT), (.06, HULL, STEEL)]
 PR = 3.3; YB_ = H['bays']; EDGE = [YA]+[(a+b)/2 for a, b in zip(YB_, YB_[1:])]+[YB]; UP_X = AXIS @ UP
 def ring3(s, yc, zc, r, prof, n, mat, c, smooth=False): old = s.M; s.mat(M.Translation(P3(r, yc, zc)) @ AXIS); lathe(s, (0, 0, 0), prof, n, mat, c, smooth); s.mat(old)
 def rotor(k):
@@ -73,20 +75,22 @@ for l, z0 in enumerate((F, ZG)):
         for a0, a1 in zip(an, an[1:]+[an[0]+2*pi]):                                        # face of the armour, with the round port in it
             if a1-a0 < 1e-6: continue
             q = lambda a, r: (yc+r*math.cos(a), zc+r*math.sin(a)); (ya, za), (yb, zb), (yp, zp), (yq, zq) = q(a0, PR), q(a1, PR), rim(a1), rim(a0); fc(sh, [P3(FR, ya, za), P3(FR, yb, zb), P3(FR, yp, zp), P3(FR, yq, zq)], IN, HULL, shade(CREAM if l else (.50, .50, .53), .9))
-            fc(sh, [P3(FR, ya, za), P3(FR, yb, zb), P3(FR+1.2, yb, zb), P3(FR+1.2, ya, za)], V((0, yc-(ya+yb)/2, zc-(za+zb)/2)), HULL, STEEL)
+            r_ = FR
+            for t, m_, c_ in LAY: fc(sh, [P3(r_, ya, za), P3(r_, yb, zb), P3(r_+t, yb, zb), P3(r_+t, ya, za)], V((0, yc-(ya+yb)/2, zc-(za+zb)/2)), m_, c_); r_ += t
         fc(col, [P3(FR, y0, z0), P3(FR, y1, z0), P3(FR, y1, z0+12), P3(FR, y0, z0+12)], IN, HULL, OFF)
-        a, d, e, h = yc-BAY_, yc+BAY_, z0+SL, z0+12-SL; r0, r1 = FR+1.2, HF-.1               # inside of the bay
-        for p, n, c in (([(r0, a, e), (r1, a, e), (r1, a, h), (r0, a, h)], YV, (.40, .41, .44)), ([(r0, d, e), (r1, d, e), (r1, d, h), (r0, d, h)], -YV, (.40, .41, .44)), ([(r0, a, e), (r1, a, e), (r1, d, e), (r0, d, e)], UP, (.30, .31, .34)), ([(r0, a, h), (r1, a, h), (r1, d, h), (r0, d, h)], -UP, (.34, .35, .38)), ([(r1, a, e), (r1, d, e), (r1, d, h), (r1, a, h)], IN, DRED)): fc(sh, [P3(*w) for w in p], n, HULL, c)
-        for i in range(10): bx(sh, r1-.06, a+1.1*i+.1, e+.05, r1-.02, a+1.1*i+.55, e+.6, PAINT, YEL, 0, False)
+        a, d, e, h = yc-BAY_, yc+BAY_, z0+SL, z0+12-SL; r0, r1 = FR+AW, HF-.1               # inside of the bay, round in the corners so that the fibre runs round without a kink
+        ro_ = [(y_+RC_*math.cos(t), z_+RC_*math.sin(t)) for y_, z_, t0 in ((d-RC_, h-RC_, 0), (a+RC_, h-RC_, pi/2), (a+RC_, e+RC_, pi), (d-RC_, e+RC_, 1.5*pi)) for t in [t0+pi/2*i/6 for i in range(7)]]
+        for (ya, za), (yb, zb) in zip(ro_, ro_[1:]+ro_[:1]): n = V((0, za-zb, yb-ya)).normalized(); fc(sh, [P3(r0, ya, za), P3(r1, ya, za), P3(r1, yb, zb), P3(r0, yb, zb)], n, HULL, shade((.40, .41, .44), 1-.2*n.z*(n.z > 0))); fc(sh, [P3(r1, ya, za), P3(r1, yb, zb), P3(r1, yc, zc)], IN, HULL, DRED)
+        for i in range(6): bx(sh, r1-.06, a+2.05+.98*i, e+.05, r1-.02, a+2.5+.98*i, e+.6, PAINT, YEL, 0, False)
         sign(sh, P3(r1-.02, yc, h-1.1), IN, 7, 1.2, [('THIS SIDE GOES FIRST', .7, 0, WHT)], DRED)
-        for t in (-1, 1): bx(sh, r0+.5, yc+t*5.42-.05, zc-3, r0+1., yc+t*5.42+.05, zc+3, WHITE, OFF, 0, False)
+        for t in (-1, 1): bx(sh, r0+.1, yc+t*(BAY_-.08)-.05, zc-2.3, r0+.4, yc+t*(BAY_-.08)+.05, zc+2.3, WHITE, OFF, 0, False)
         ring3(mc, yc, zc, FR, [(4.05, 0), (4.05, .3), (3.8, .5), (3.45, .5), (PR, .3), (PR, 0)], 48, HULL, TINT); ring3(mc, yc, zc, FR, [(3.72, .505), (3.62, .505)], 48, ARC, OFF); ring3(mc, yc, zc, FR, [(PR, .12), (0, .12)], 48, PANE, OFF)
         for i in range(24): t = 2*pi*(i+.5)/24; o = P3(FR, yc+3.92*math.cos(t), zc+3.92*math.sin(t)); cyl(mc, o+IN*.3, o+IN*.46, .1, None, 6, MECH, STEEL, False)
         for i in (-1, 1): bx(mc, FR-.7, yc-3.9, zc+i*1.5-.35, FR, yc-4.45, zc+i*1.5+.35, MECH, GUN, .05, False)                    # hinges and the bolt
         bx(mc, FR-.75, yc+3.6, zc-.5, FR-.1, yc+4.5, zc+.5, PAINT, YEL, .06, False); bx(mc, FR-.95, yc+3.9, zc-.12, FR-.7, yc+4.2, zc+1.2, PAINT, DRED, .04, False)
-        w = rotor(k); d_ = (1 if b % 2 else -1)*(1 if l else -1); ITEMS.append((f'Spin_X_{d_*(9+k)}_Wheel{k}', w, M.Translation(P3(8.6, yc, zc))))
-        for r in (5.3, 12.6):                                                              # bearings, each pair of bays on one frame
-            ring3(mc, yc, zc, r+.3, [(1.1, 0), (1.1, .6), (.85, .6)] if r > 9 else [(.95, 0), (.95, .3), (.6, .3)], 24, HULL, ORANGE); [cyl(mc, P3(r, yc+.9*math.cos(t), zc+.9*math.sin(t)), P3(r, yc+5.45*math.cos(t)/max(abs(math.cos(t)), abs(math.sin(t))), zc+5.4*math.sin(t)/max(abs(math.cos(t)), abs(math.sin(t)))), .17, None, 10, HULL, ORANGE) for t in (-pi/2, pi/6, 5*pi/6)]
+        w = rotor(k); d_ = (1 if b % 2 else -1)*(1 if l else -1); ITEMS.append((f'Spin_X_{d_*(9+k)}_Wheel{k}', w, M.Translation(P3(RM, yc, zc))))
+        for r in (5.8, 13.1):                                                              # bearings, each pair of bays on one frame
+            ring3(mc, yc, zc, r+.3, [(1.1, 0), (1.1, .6), (.85, .6)] if r > 9 else [(.95, 0), (.95, .3), (.6, .3)], 24, HULL, ORANGE); [cyl(mc, P3(r, yc+.9*math.cos(t), zc+.9*math.sin(t)), P3(r, yc+(BAY_-.03)*math.cos(t)/max(abs(math.cos(t)), abs(math.sin(t))), zc+(6-SL)*math.sin(t)/max(abs(math.cos(t)), abs(math.sin(t)))), .17, None, 10, HULL, ORANGE) for t in (-pi/2, pi/6, 5*pi/6)]
         b % 2 or (bx(mc, FR-.35, yc-1.5, z0+11.05, FR, yc+13.7, z0+11.6, HULL, ORANGE, .05, False), sign(mc, P3(FR-.35, yc+6.1, z0+11.32), IN, 6.6, .44, [('ONE FRAME FOR TWO.  THEY TURN AGAINST EACH OTHER', .2, 0)], ORANGE, WHT, .02))
         yd = yc-5.; sign(wk, P3(FR, yd, z0+3.0), IN, 1.75, 1.15, [(NAMES[k], .30, .3), (f'WHEEL {k+1}   300 TONNES', .12, .02, YEL), (SUBS[k], .12, -.2), ('OPEN ONLY WHEN IT IS ASLEEP', .1, -.42, YEL)], TINT)
         bx(wk, FR-.32, yd-.7, z0+.9, FR, yd+.7, z0+2.2, PAINT, CREAM, .04); bx(wk, FR-.345, yd-.55, z0+1.45, FR-.315, yd+.15, z0+2.05, (SCREEN, SCREEN2)[k % 2], OFF, 0, False)
@@ -182,7 +186,14 @@ else:                                                                           
         for i in range(n): cyl(pr, f(i/n), f((i+1)/n), .015, None, 5, PAINT, WHT, False)
         for i in range(6):
             p = f((i+.8)/6.6); c_ = cols[(i*3+j) % 8]; box(pr, p-UP*.42, (.62, .05, .8), CLOTH, c_, .02); [obox(pr, p+V((e*.36, 0, -.12)), V((e*.8, 0, -.6)), YV, V((e*.6, 0, .8)), .26, .024, .16, CLOTH, c_) for e in (-1, 1)]; i % 2 and [box(pr, p-UP*(.3+.2*q), (.625, .056, .07), CLOTH, WHT) for q in range(3)]
+def slice_(s, c):                                                                          # a sample of the armour, layer by layer, with a bite in it
+    [box(s, (x, 0, .3), (.16, 1.1, .6), MECH, GUN, .02) for x in (-.8, .8)]; box(c, (0, 0, .9), (2.2, 1.2, 1.8)); x = -1.1
+    for i, (t, m, k_) in enumerate(LAY): q = .34 if i in (3, 4) else 0; box(s, (x+t/2, 0, .6+(1.2-q)/2), (t, 1.2, 1.2-q), m, k_); x += t
+    for e in (-1, 1): sign_ = [('A SLICE OF THE ARMOUR.  2.2 METRES', .078, 0, WHT)]; box(s, (0, e*.62, .44), (2.1, .03, .24), PAINT, NAVY); [text(s, t, q, (0, e*.637, .44+dz), XV*-e, UP, PAINT, k_, 2) for t, q, dz, k_ in sign_]
+    for e in (-1, 1): cyl(s, (e*.9, .75, 0), (e*.9, .75, 2.9), .04, None, 8, PAINT, STEEL)
+    box(s, (0, .75, 2.5), (2.2, .06, 1.), PAINT, GOLD); [text(s, t, q, (0, .75-e*.034, 2.5+dz), XV*e, UP, PAINT, k_, 2) for e in (1, -1) for t, q, dz, k_ in (('THIS IS NOT CHEESE', .19, .22, NAVY), ('IT IS FIBRE.  IT STOPS A WHEEL', .11, -.08, BLK), ('IT ALSO STOPPED PETERS TOOTH', .11, -.32, DRED))]
+put(-3.6, -106.6, F, pi/2 if STAR else -pi/2, slice_)
 put(-10.8, -106.2, F, .6, lambda s, c: eva.helm(s, 0, 0, .18, 0, ORANGE)); put(-10.9, -104.8, ZT, 0, lambda s, c: (s.mat(s.M @ M.Scale(2.4, 4)), stores.cactus(s, 0, 0, 0, 0)))
 SOCK += [(f'Light_Bay_{i}', P3(r, y, z)) for i, (r, y, z) in enumerate(((-4.5, -140, -10), (-4.5, -112, -10), (-4.5, -140, -21), (-4.5, -108, -21), (-4.5, -128, -29)))]
 E = 1.65; hall_out.finish(f'energy_{SIDE.lower()}', 'Energy store, '+('starboard' if STAR else 'port'), [sh, mc, wk, pr], ITEMS, SOCK, tuple(min(sx*(XC+a), sx*(XC+b)) if i == 0 else v for i, (v, a, b) in enumerate(((0, CR, HF), (WL+.05, 0, 0), (F, 0, 0)))), (max(sx*(XC+CR), sx*(XC+HF)), YB, C),
-    {'top': (P3(-13, -147, ZT+E), P3(0, -122, -20), 12), 'fore': (P3(-13, -103, ZG+E), P3(2, -130, -26), 12), 'floor': (P3(-12.5, -103, F+E), P3(-1, -132, -30), 13), 'wheel': (P3(-13, -131.5, ZG+E), P3(3, -131.1, ZG+5.6), 15), 'mid': (P3(-12.5, -147, F+E), P3(-3, -130, -31), 13), 'pet': (P3(-10.5, -145, F+E), P3(-4.6, -136.5, F+2.4), 17), 'switch': (P3(-10.5, -142.8, F+E), P3(-6.8, -147, F+2.4), 16), 'lead': (P3(-4, -140, ZG+E), P3(-10, -148, ZT-2.6), 14), 'desk': (P3(-10, -143.5, ZT+E), P3(-4.5, -150, ZT+.8), 16), 'in': (P3(-18, -144, ZT+E), P3(-18, -153, ZT+1.4), 15), 'gauge': (P3(-4, -148.5, ZT+E), P3(-14, -120, ZT+1.6), 18), 'panel': (P3(.2, -139.5, F+E), P3(3, -135.8, F+2.2), 18), 'up': (P3(-10, -124, F+E), P3(1, -128, -14), 11), 'side': (P3(1.4, -147, ZG+E), P3(1, -110, ZG+3), 14)})
+    {'top': (P3(-13, -147, ZT+E), P3(0, -122, -20), 12), 'fore': (P3(-13, -103, ZG+E), P3(2, -130, -26), 12), 'floor': (P3(-12.5, -103, F+E), P3(-1, -132, -30), 13), 'wheel': (P3(-13, -131.5, ZG+E), P3(3, -131.1, ZG+5.6), 15), 'mid': (P3(-12.5, -147, F+E), P3(-3, -130, -31), 13), 'pet': (P3(-10.5, -145, F+E), P3(-4.6, -136.5, F+2.4), 17), 'switch': (P3(-10.5, -142.8, F+E), P3(-6.8, -147, F+2.4), 16), 'lead': (P3(-4, -140, ZG+E), P3(-10, -148, ZT-2.6), 14), 'desk': (P3(-10, -143.5, ZT+E), P3(-4.5, -150, ZT+.8), 16), 'in': (P3(-18, -144, ZT+E), P3(-18, -153, ZT+1.4), 15), 'gauge': (P3(-4, -148.5, ZT+E), P3(-14, -120, ZT+1.6), 18), 'panel': (P3(.2, -139.5, F+E), P3(3, -135.8, F+2.2), 18), 'up': (P3(-10, -124, F+E), P3(1, -128, -14), 11), 'slice': (P3(-7.6, -109.6, F+E), P3(-3.4, -106.5, F+1.5), 18), 'port': (P3(-.6, -128.6, F+2.6), P3(4.4, -131.4, F+5.6), 16), 'side': (P3(1.4, -147, ZG+E), P3(1, -110, ZG+3), 14)})
