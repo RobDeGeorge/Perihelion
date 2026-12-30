@@ -108,7 +108,7 @@ function kind(type) {
   fetchModel(ship.templates[type].file).then(n => { k.node = n; }, e => { console.warn(e); setTimeout(() => kinds.delete(type), 8000); }).finally(() => fetching--); return k;
 }
 function stand(r) {
-  const t = ship.templates[r.type], n = kinds.get(r.type).node.clone(true), gone = []; n.position.set(...r.at); n.rotation.y = r.yaw;
+  const t = ship.templates[r.model], n = kinds.get(r.model).node.clone(true), gone = []; n.position.set(...r.at); n.rotation.y = r.yaw;
   n.traverse(o => {
     const v = t.variants.indexOf(o.name), s = /^Shutter_(\d+)$/.exec(o.name); if (v >= 0 && v !== r.variant % t.variants.length || s && !r.shut.includes(+s[1])) gone.push(o);
     if (o.name === 'DoorPanel') o.position.x = r.slide;
@@ -128,12 +128,12 @@ function stream() {
   const cutaway = r => st.cut === 'long' && r.mid.x - r.reach > st.at.long || st.cut === 'cross' && r.mid.z + r.reach < st.at.cross;
   const want = ship.rooms.filter(r => r.at && (!deck || r.deck === deck) && (!outside || r.win) && !cutaway(r)).map(r => [flat(r), r]).filter(([d]) => d < near).sort((a, b) => a[0] - b[0]).slice(0, most), ids = new Set(want.map(q => q[1].id));
   let placed = 0;
-  for (const [, r] of want) { if (standing.has(r.id)) { kind(r.type); continue; } if (!kinds.has(r.type) && fetching >= 3) continue; if (kind(r.type).node && placed++ < 3) stand(r); }
+  for (const [, r] of want) { if (standing.has(r.id)) { kind(r.model); continue; } if (!kinds.has(r.model) && fetching >= 3) continue; if (kind(r.model).node && placed++ < 3) stand(r); }
   for (const id of standing.keys()) if (!ids.has(id)) { const r = byId.get(id); if ((deck && r.deck !== deck) || standing.size > most + 4 || flat(r) > near * 1.35) unstand(id); }
   glaze(); if (wantFull && !fullHull && box.distanceToPoint(p) < 160) { fullHull = true; setHull('perihelion_lod0').catch(e => { console.warn(e); setTimeout(() => { fullHull = false; }, 8000); }); }   // phones get the full hull, with its real window openings, only when close
   // forget room models that nobody has been near for a while
   const loaded = [...kinds].filter(([, k]) => k.node).sort((a, b) => a[1].used - b[1].used), limit = touch ? 7 : 18;
-  for (const [t, k] of loaded.slice(0, Math.max(0, loaded.length - limit))) if (![...standing.keys()].some(id => byId.get(id).type === t)) { drop(k.node); kinds.delete(t); }
+  for (const [t, k] of loaded.slice(0, Math.max(0, loaded.length - limit))) if (![...standing.keys()].some(id => byId.get(id).model === t)) { drop(k.node); kinds.delete(t); }
 }
 
 // ---- plan: a coloured floor for every room, shown whenever the ship is opened up
@@ -227,7 +227,7 @@ let flood = false;
 const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7, interior_fab: 1.7, interior_vehicle: 6.9 }; return inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; };
 function light() {
   const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
-  const lampsOf = r => { if (r.lamps) for (const l of r.lamps) spots.push([V3(...l), 9, 11, WARM]); if (!r.at) return; const t = ship.templates[r.type], q = new T.Quaternion().setFromAxisAngle(Y, r.yaw), o = V3(...r.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); };
+  const lampsOf = r => { if (r.lamps) for (const l of r.lamps) spots.push([V3(...l), 9, 11, WARM]); if (!r.at) return; const t = ship.templates[r.model], q = new T.Quaternion().setFromAxisAngle(Y, r.yaw), o = V3(...r.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); };
   if (here?.at || here?.lamps) lampsOf(here);
   else if (!open() && !roomAt(p)) { hall = inHall(p); if (!hall) for (const r of ship.rooms) if (r.win && present(r.id) && r.mid.distanceTo(p) - r.reach < 45) lampsOf(r); }      // outside, the lamps burn in the rooms whose windows are nearest
   if (!here || hall) { hall = inHall(p); if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }

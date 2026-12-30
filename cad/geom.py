@@ -84,7 +84,7 @@ def items(r):
     """(partitions, furniture) of one placed room, in ship space"""
     if not r.at: return [], []
     W, F = [], []; lim = r.fp.buffer(.02)
-    for g, z0, z1 in furniture(r.type):
+    for g, z0, z1 in furniture(r.at['type']):
         if z0 > 1.6 or z1 < .12: continue
         b = g.minimum_rotated_rectangle.exterior.coords; sd = sorted((math.dist(b[0], b[1]), math.dist(b[1], b[2]))); thin = sd[0] < .32 and z1 > 2.0 and z0 < .5
         if g.area > 40 or (z1-z0 < .2 and g.area > 4): continue

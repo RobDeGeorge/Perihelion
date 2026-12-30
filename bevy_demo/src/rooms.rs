@@ -190,7 +190,7 @@ fn swing(time: Res<Time>, mut parts: Query<(&mut Transform, &Swing, &Rest)>) {
 fn corridor_doors(time: Res<Time>, rooms: Res<Rooms>, walker: Option<Single<&Walker>>, loaded: Query<&LoadedRoom>, mut solids: ResMut<DynamicSolids>, mut inside: ResMut<InRoom>, mut doors: Query<(&mut Transform, &mut RoomDoor)>) {
     let now = walker.as_ref().and_then(|w| rooms.rooms.iter().find(|r| rooms.contains(r, w.feet)));
     inside.door = now.map(|_| 0.0);
-    let label = now.map_or_else(String::new, |r| format!("{} {}", r.id, r.kind));
+    let label = now.map_or_else(String::new, |r| format!("{} {}", r.id, r.kind.trim_end_matches(&r.id).trim_end()));
     if inside.label != label { inside.label = label }
     let Some(walker) = walker else { return };
     for (mut transform, mut door) in &mut doors {

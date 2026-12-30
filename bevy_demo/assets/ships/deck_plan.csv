@@ -493,7 +493,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 10TA04,Crew cabin,Command tower,10,52,aft,9.3,6.0,4,modelled
 10TC01,Storm shelter,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC02,Storm shelter,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC03,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
+10TC03,Tank room,Command tower,10,52,core,14.1,12.0,0,shell
 10TC04,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC05,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC06,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
@@ -569,7 +569,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 11TA06,Crew cabin,Command tower,11,48,aft,9.3,6.0,4,modelled
 11TC01,Storm shelter,Command tower,11,48,core,14.1,12.0,0,modelled
 11TC02,Storm shelter,Command tower,11,48,core,14.1,12.0,0,modelled
-11TC03,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
+11TC03,Tank room,Command tower,11,48,core,14.1,12.0,0,shell
 11TC04,Tank room,Command tower,11,48,core,14.1,12.0,0,modelled
 11TC05,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
 11TC06,Deep store,Command tower,11,48,core,14.1,12.0,0,modelled
@@ -658,7 +658,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 12TA03,Office,Command tower,12,44,aft,14.1,6.0,5,modelled
 12TC01,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
 12TC02,Storm shelter,Command tower,12,44,core,14.1,12.0,0,modelled
-12TC03,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
+12TC03,Tank room,Command tower,12,44,core,14.1,12.0,0,shell
 12TC04,Tank room,Command tower,12,44,core,14.1,12.0,0,modelled
 12TC05,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
 12TC06,Deep store,Command tower,12,44,core,14.1,12.0,0,modelled
@@ -739,7 +739,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 13TA04,Workshop,Command tower,13,40,aft,23.7,6.0,6,modelled
 13TC01,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
 13TC02,Storm shelter,Command tower,13,40,core,14.1,12.0,0,modelled
-13TC03,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
+13TC03,Tank room,Command tower,13,40,core,14.1,12.0,0,shell
 13TC04,Tank room,Command tower,13,40,core,14.1,12.0,0,modelled
 13TC05,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled
 13TC06,Deep store,Command tower,13,40,core,14.1,12.0,0,modelled

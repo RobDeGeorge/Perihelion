@@ -40,7 +40,7 @@ def wall(o, t, n, L, m, c1, c2, holes=(), ribs=True):
         box(sh, at(u, .4, (F+C)/2), a*.9+k*.8+UP*(C-F), HULL, GREY, .08); box(col, at(u, .4, F+4), a*.9+k*.8+UP*8); box(sh, at(u, .82, F+1.7), a*.6+k*.05+UP*2.4, PAINT, YEL); box(sh, at(u, .85, F+1.7), a*.14+k*.03+UP*2.2, PAINT, BLK); box(sh, at(u, .82, F+6), a*.18+k*.07+UP*3, BAY)
     for i in range(m):
         if R.random() < .6 and not any(h_[0]-2 < (i+.5)*w < h_[1]+2 for h_ in holes): box(sh, at((i+.5)*w, .16, F+10.6), a*R.uniform(2, 4)+k*.16+UP*R.uniform(1.2, 2.2), HULL, shade(CREAM, R.uniform(.6, .9)), .05)
-LX, LY = X1-X0, YB-YA; TEAM = {1: (shade(OLIVE, 1.9), ORANGE), -1: (shade(NAVY, 3.2), SKYB)}; NX, NY = 16, 22; BEAMS = [YA+LY*i/6 for i in range(1, 6)]
+LX, LY = X1-X0, YB-YA; TEAM = {1: (shade(OLIVE, 1.9), ORANGE), -1: (shade(NAVY, 3.2), SKYB)}; NX, NY = 16, 22; BEAMS = sorted({q[1] for q in halls.COLS['vehicle']})
 for sx in (1, -1):
     side(sx); c1, c2 = TEAM[sx]; dx, dy = LX/NX, LY/NY
     for i in range(NX):
@@ -53,11 +53,9 @@ for sx in (1, -1):
     for y in BEAMS:
         for z in (C-.35, C-2.1): box(sh, ((X0+X1)/2, y, z), (LX, .5, .32), HULL, GREY)
         for k in range(21): a, b = X0+3*k, X0+3*k+3; cyl(sh, (a, y, C-2 if k % 2 else C-.45), (b, y, C-.45 if k % 2 else C-2), .1, None, 5, HULL, GREY, False)
-        x = 43.6
-        if not CA-1 < y < CB+1: solid(sh, (x-.45, y-.45, F), (x+.45, y+.45, C-2.2), HULL, shade(c1, .9), .08); box(sh, (x, y, F+1.2), (.96, .96, 1.6), PAINT, YEL); [box(sh, (x, y, F+.7+.5*q), (.98, .98, .2), PAINT, BLK) for q in range(3)]
     for y0, y1 in zip([YA]+BEAMS, BEAMS+[YB]):
         for x in (13, 25, 37, 50, 62): box(sh, (x, (y0+y1)/2, C-.6), (1.3, 5.6, .5), HULL, DARK, .1); box(sh, (x, (y0+y1)/2, C-.89), (.9, 5.1, .1), BAY)
-    for x, r, c in ((X0+2.2, .45, ORANGE), (X0+3.3, .3, CREAM), (X1-2.2, .5, TEAL), (31, .25, STEEL)): cyl(sh, (x, YA, C-2.9), (x, YB, C-2.9), r, None, 12, HULL, c, False); [cyl(sh, (x, y-.1, C-2.9), (x, y+.1, C-2.9), r*1.15, None, 12, MECH, STEEL) for y in BEAMS]
+    for x, r, c in ((X0+2.2, .45, ORANGE), (X0+3.3, .3, CREAM), (X1-2.2, .5, TEAL), (27, .25, STEEL)): cyl(sh, (x, YA, C-2.9), (x, YB, C-2.9), r, None, 12, HULL, c, False); [cyl(sh, (x, y-.1, C-2.9), (x, y+.1, C-2.9), r*1.15, None, 12, MECH, STEEL) for y in BEAMS]
     # door from the lift lobby
     quad(sh, X0-.34, WY-.96, X0+.32, WY+.96, F+.002, FLOOR, STEEL); col.face([(X0-.34, WY-.96, F), (X0+.02, WY-.96, F), (X0+.02, WY+.96, F), (X0-.34, WY+.96, F)])
     for a, b, z0, z1 in ((-1.3, -.96, 0, 2.9), (.96, 1.3, 0, 2.9), (-.96, .96, 2.6, 2.9)): box(sh, (X0+.05, WY+(a+b)/2, F+(z0+z1)/2), (.7, b-a, z1-z0), PAINT, OCH)
@@ -215,13 +213,20 @@ for sx in (1, -1): side(sx); [(box(pr, (64.4, y, -15.55), (.6, .6, .1), CLOTH, Y
 side(1)
 # overhead cranes, one with a wheel on the hook
 for sx, y in ((1, 218), (-1, 232)):
-    side(sx); [box(sh, (x, (YA+YB)/2, C-3.7), (.4, LY, .7), HULL, OCH) for x in (X0+1.2, X1-1.2)]; [box(sh, ((X0+X1)/2, y+e, C-3.0), (LX-2, .5, .9), HULL, YEL, .05) for e in (-1.1, 1.1)]; box(sh, (36, y, C-2.6), (3, 3, .8), HULL, DARK, .08); txt(sh, '20 T' if sx > 0 else '19 T', .6, (30, y-1.36, C-3.0), (1, 0, 0), BLK)
+    side(sx); [box(sh, (x, 219, C-3.7), (.4, 62, .7), HULL, OCH) for x in (29.75, 42.85)]; [box(sh, (x, q, C-4.2), (.5, .7, .4), HULL, GREY) for x in (29.7, 42.9) for q in BEAMS]; [box(sh, (36.3, y+e, C-2.9), (13.5, .5, .9), HULL, YEL, .05) for e in (-1.1, 1.1)]; box(sh, (36, y, C-2.6), (3, 3, .8), HULL, DARK, .08); txt(sh, '20 T' if sx > 0 else '19 T', .6, (32.4, y-1.36, C-2.9), (1, 0, 0), BLK)
 side(1)
 for n, s_, x, y, dr in (('Swing_X_5_3_CraneWheel', tyre, 36, 218, 4.6), ('Swing_X_4_2_CraneHook', None, -36, 232, 4.0)):
     p = proto(n); [cyl(p, (d, 0, 0), (d, 0, -dr), .03, None, 5, PAINT, STEEL, False) for d in (-.2, .2)]; box(p, (0, 0, -dr-.2), (.7, .4, .5), PAINT, YEL, .05); cyl(p, (0, 0, -dr-.9), (0, 0, -dr-.4), .06, None, 6, PAINT, STEEL)
     if s_: p.mat(M.Translation((0, 0, -dr-2.7))); VH.wheel(p, 0, 0, .92, .72, STEEL); p.mat(M())
     ITEMS.append((n, p, M.Translation((x, y, C-3.0))))
 SOCK += [(f'Light_Bay_{i}', V((sx*x, y, C-3.4))) for i, (sx, x, y) in enumerate((sx, x, y) for sx in (1, -1) for x in (24, 54) for y in (192, 219, 247))]+[('Light_Room_Keys', V((36, 258.6, F+2.6)))]
+
+JOKES = [('NOT A PARKING', 'SPACE'), ('IT WAS HERE', 'FIRST'), ('PLEASE DO NOT', 'HONK AT IT'), ('HOLDS UP', 'THE GARDEN'), ('REVERSE', 'GENTLY'), ('HAS NEVER', 'MOVED'), ('YOUR INSURANCE', 'KNOWS ME'), ('LOOK', 'BEHIND YOU'), ('I SAW THAT',), ('LAST ONE.', 'WELL DONE'), ('MIND', 'THE COLUMN'), ('NOT', 'MOVING'), ('BIGGER', 'THAN YOU'), ('HOLDS UP', 'THE POND'), ('NO HUGGING',), ('OUT OF ORDER?', 'NO.  WORKING'), ('COUNT ME',), ('SPARE PART:', 'NO'), ('LEAN HERE', 'ON BREAKS'), ('THE END',)]
+for i, (x, y) in enumerate(halls.COLS['vehicle']): column(sh, x, y, F, C, shade(TEAM[1 if x > 0 else -1][0], .9), i+1, JOKES[i], (1 if x > 0 else -1)*(1 if abs(x) < 36 else -1))      # the numbers face the road between the rows
+
+for k in (1, -1):                        # casing round the shaft of stairs E, which leans 0.2 m into the hold
+    solid(sh, (k*69.45, 214.7, F), (k*70, 219.9, C), HULL, CREAM); box(sh, (k*69.43, 217.3, F+.5), (.06, 5.2, 1.), PAINT, YEL); text(sh, 'STAIRS E', .8, (k*69.4, 217.3, F+4), (0, -k, 0), UP, PAINT, NAVY, 2)
+import escape; escape.fit('vehicle', [sh, pr], SOCK)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -240,4 +245,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 5000 if 'Bay' in n else 160; l.color = (1, .92, .8); l.shadow_soft_size = 1. if 'Bay' in n else .2; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     E = F+1.7; VW = {'drill': ((58, 262, E), (55, 252, F+2.3), 20), 'jamb': ((-13, 230, E), (-7.5, 239, F+2), 18), 'keys': ((36, 252, E), (36, 262, F+1.8), 22), 'enter': ((8.2, WY, E), (50, 206, F+3), 14), 'rovers': ((38, 180, E), (54, 204, F+1.5), 15), 'ice': ((44, 214, E), (54, 210, F+3), 16), 'crawler': ((40, 243, E), (55, 252, F+2), 15), 'gate': ((30, 240, E), (25, 262, F+4), 14), 'high': ((66, 178, -14.2), (25, 235, F), 14), 'loader': ((18, 204, E), (11, 214, F+2), 16), 'port': ((-8.2, WY, E), (-50, 196, F+3), 14), 'wash': ((-40, 212, E), (-52, 219, F+2.5), 15), 'race': ((-33, 238, E), (-24, 250, F+1.5), 15), 'wings': ((-9, 197, E), (-20, 184, F+3), 15), 'phigh': ((-66, 178, -14.2), (-25, 235, F), 14), 'cross': ((-12, 233, E), (20, 231, F+2.5), 15), 'balls': ((-28, 252, E), (-12, 258, F+1), 15), 'hill': ((18.6, 199, E), (11, 189, F+1), 16)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/vh_{k}.png'; bpy.ops.render.render(write_still=True)

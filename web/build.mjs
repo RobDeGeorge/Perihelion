@@ -39,7 +39,7 @@ async function data() {
     commit: git('rev-parse', '--short', 'HEAD'), date: git('log', '-1', '--format=%cI'), window: plan.window, templates, decks: interiors.decks,
     sections: interiors.sections.filter(s => !s.name.startsWith('shells_')).map(s => ({ ...s, file: s.file.replace('.glb', ''), collider: undefined })),
     shells: Object.entries(shells).map(([name, s]) => ({ name, file: s.file.replace('.glb', ''), min: s.min, max: s.max, rooms: Object.keys(s.rooms) })),
-    rooms: plan.rooms.map(r => { const p = place.get(r.id); return { id: r.id, type: r.type, area: r.area, deck: r.deck, y: r.floor_y, side: r.side, w: r.width, d: r.depth, h: r.height, fp: r.footprint, win: r.windows.length, door: r.door, at: p?.at, yaw: p?.yaw, slide: p?.door, variant: p?.variant, shut: p?.shut, lamps: lampsOf[r.id] }; }),
+    rooms: plan.rooms.map(r => { const p = place.get(r.id); return { id: r.id, type: r.type, area: r.area, deck: r.deck, y: r.floor_y, side: r.side, w: r.width, d: r.depth, h: r.height, fp: r.footprint, win: r.windows.length, door: r.door, at: p?.at, model: p?.type, yaw: p?.yaw, slide: p?.door, variant: p?.variant, shut: p?.shut, lamps: lampsOf[r.id] }; }),
     // outlines come as metres to starboard and towards the bow; the viewer has the bow towards -z
     spaces: spaces.map(s => ({ id: s.id, name: s.name + (s.side ? s.side === 'S' ? ', starboard' : ', port' : ''), kind: s.kind, use: s.use, built: s.built, y: s.floor, top: s.top, area: s.area, volume: s.volume, fp: s.outline.map(([x, y]) => [x, s.floor, -y]) })),
   }));

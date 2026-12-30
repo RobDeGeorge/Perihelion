@@ -194,7 +194,7 @@ class Room:
             s.along(.8, .5, 2.0, cabinet(.8, .5, 2.0, GREY, True), most=2); s.along(1.5, .8, .9, pump, most=2)
         elif y in ('Electrical room', 'Power riser'): s.along(.8, .6, 2.1, cabinet(.8, .6, 2.1, (.52, .56, .58), True), edges=back, most=14)
         elif y in ('Telecom room', 'Data riser'): s.along(.62, .92, 2.1, rack, edges=back, most=8) or s.along(.62, .92, 2.1, rack, most=3)
-        elif y == 'Pump room': s.along(1.5, .85, 1.0, pump, gap=.5, most=6); s.along(1.5, 1.5, 2.1, tank(.6, 2.2, OFF), most=2)
+        elif y in ('Pump room', 'Tank room'): s.along(1.5, .85, 1.0, pump, gap=.5, most=6); s.along(1.5, 1.5, 2.1, tank(.6, 2.2, OFF), most=2)
         elif y == 'Crop hall': s.rows(2.4, 1.2, 1.15, crops); s.along(.8, .6, 1.9, cabinet(.8, .6, 1.9, OFF, True), most=2)
         elif y in ('Warehouse', 'Cold room'): s.rows(2.7, 1.1, 1.9, pallets)
         elif y == 'Parts store': s.rows(1.62, .55, 1.3, shelf)

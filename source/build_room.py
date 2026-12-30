@@ -6,7 +6,10 @@ KIND = sys.argv[4]; NAME, NODE = {'mess': ('mess_hall', 'MessHall'), 'reactor': 
 REN = sys.argv[5] if len(sys.argv) > 5 else None
 s, col = proto('Room'), proto('RoomCollision'); model.room(s, col); ABC = getattr(model, 'VARIANTS', 'ABC'); sets = [proto(f'Setting_{v}_') for v in ABC]
 for q, v in zip(sets, ABC): model.setting(q, v)
-turn = [(n, proto(n), f, at) for n, f, at in getattr(model, 'SPIN', ())]; [f(q) for n, q, f, at in turn]; blind = proto('Shutter') if getattr(model, 'BLINDS', False) else None
+ROOM = os.environ.get('DOOR')      # one room with its door in another place, a model of its own with one setting
+if ROOM:
+    import door_move; _, dx, st = door_move.MOVES[ROOM]; ABC = [st]; sets = [q for q in sets if q.name == f'Setting_{st}_']; door_move.shift([s, col]+sets, model.HY, dx); NAME += '_'+ROOM.lower()
+turn = [(n, proto(n), f, at) for n, f, at in getattr(model, 'SPIN', ())]; [f(q) for n, q, f, at in turn]; turn = [(n, q, f, door_move.moved(at, model.HY, dx)) for n, q, f, at in turn] if ROOM else turn; blind = proto('Shutter') if getattr(model, 'BLINDS', False) else None
 if blind: model.shutter(blind)
 pan = (proto('DoorPanel'), proto('DoorPanelCollision')) if getattr(model, 'PANEL', False) else None               # a door that slides to line up with the corridor's
 if pan: model.door_panel(*pan)

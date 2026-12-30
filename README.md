@@ -85,7 +85,11 @@ Spawn each section with no offset, like the hangar. Copy `src/interior.rs` and `
 
 - **Size**: 2.6 m wide and 2.6 m high; the spine is 4.2 m wide. Doors are 2.15 m high.
 - **Route**: every deck in the plan has a corridor past all its rooms. The spine on deck 23 joins the bow half to the reactor.
-- **Fore core** (y 200): stairs and two lifts from the bridge to flight control. **Middle and bow cores** (y 220 and 260): one stair each, from deck 3 and deck 7 down to deck 13. **Aft core**: stairs and two lifts from deck 23 to the reactor decks. **Hangar stairs**: decks 35, 36 and 38.
+- **Fore core** (y 200): stairs and two lifts from the bridge to flight control. **Middle and bow cores** (y 220 and 260): one stair each, from deck 3 and deck 7 down to deck 13. **Aft core**: stairs and two lifts from deck 23 to the reactor decks. **Hangar stairs** (F): decks 29, 35, 36 and 38.
+- **Ways out of the big halls**: stairs E go down to the vehicle hold, F and A serve the fore stores, A the fabrication hall. Stairs K climb from the cold store to an escape gallery on deck 25, which leads to stairs H. Stairs L join both engine halls with decks 3 to 7.
+- **Extra stairs**: M and N serve the engine house on decks 3 to 7, P goes from deck 7 down to the aft lobby on deck 23, and Q stands at the aft end of the command tower on decks 10 to 14. Seven rooms at that end have their door nearer to the stairs; `source/door_move.py` lists them and slides the wall, and five of them have a model of their own (`DOOR=09TA01 python build_room.py tex out 0 hydro`).
+- **Columns**: 20 in the vehicle hold and 12 in the cold store, 0.90 m square, carry the decks above. `COLS` in `halls.py` lists them. The cranes run between the two rows.
+- **Refuges**: 61 small safe rooms with air for 24 hours, 51 of them built into the walls of the halls. Nobody in a hall has to walk more than 60 m to a stair or a refuge. `halls.py` lists them (`WAYS`, `REFUGES`) and `escape.py` builds them.
 - **Lifts**: `Lift_<core>_<n>` with its `stops` heights, and `LiftDoor_*` leaves. Waiting at a door calls the car.
 - **Room doors**: `RoomDoor_<room id>`, one per room (two leaves on wide ones), shut and solid while the room is not built. Doors to built rooms have a green light, no collision of their own, and a `slide` distance along their local X; `src/rooms.rs` moves them.
 - **Lamps**: positions are in `interiors.json`. They cast no shadows.
@@ -306,6 +310,8 @@ The current plan has 1,226 rooms of 79 types and 1,962 windows. Rooms of one typ
 `python check_plan.py out` confirms every window has a pane and a clear view, and that no hull part cuts through a room or corridor or pokes up through a floor. It also looks out of every furnished room's windows.
 `python check_halls.py out` takes seconds and confirms that no room, corridor, stair or riser stands inside a big hall. Run it before you push a change to `halls.py`, `corridors.py` or `shaping.py`.
 `python check_walk.py out` confirms a 1.8 m person can reach every part of the hangar and all 1,220 room doors using only the stairs, and can walk into every furnished room.
+
+`python check_walk.py out walk.pkl` also saves the walk. `python check_routes.py out walk.pkl` then measures how far it is from every place in every hall to the nearest stair or refuge, and fails above 60 m. It also lists the rooms that are farther than that from a stair.
 `python check_faces.py out` confirms no surface shows its invisible back to someone inside. Add `collision` or `visible` to run one half; the two can run side by side.
 
 ## Big halls
@@ -411,6 +417,11 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     python build_room.py tex out 0 tankroom
     python build_room.py tex out 0 deep
     python build_room.py tex out 0 shelter
+    DOOR=09TA01 python build_room.py tex out 0 hydro        # the rooms with a moved door, see door_move.py
+    DOOR=09TC02 python build_room.py tex out 0 shelter
+    DOOR=08TC03 python build_room.py tex out 0 power
+    DOOR=07TC03 python build_room.py tex out 0 power
+    DOOR=07TA02 python build_room.py tex out 0 officer
     python share_textures.py out ../bevy_demo/assets/ships   # last: copies interiors, pictures shared
     python plot_plan.py out             # deck plan pictures
 

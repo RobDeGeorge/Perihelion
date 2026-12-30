@@ -56,12 +56,12 @@ for k in (-1, 1):                                                               
     for i in range(14): a = x-KW+.02+i*2*KW/14; q = [(a, YA-.12-.03*(i % 2), F+.06), (a+.26, YA-.12-.03*(i % 2), F+.06), (a+.26, YA-.14, F+KH), (a, YA-.14, F+KH)]; fc(sh, q, NORTH, GLASS, OFF); fc(sh, q, SOUTH, GLASS, OFF)
     [box(sh, (x+e*(KW+.2), YA+.32, F+KH/2+.2), (.4, .64, KH+.4), PAINT, YEL) for e in (-1, 1)]; [box(sh, (x+e*(KW+.2), YA+.65, F+.5+.9*i), (.42, .02, .4), PAINT, BLK) for e in (-1, 1) for i in range(4)]
     box(sh, (x, YA+.32, F+KH+.2), (2*KW, .64, .4), PAINT, YEL); sign(sh, (x, YA+.6, F+KH+1.1), NORTH, 5.4, 1.2, [('WAY OUT  VEHICLES', .42, .2), ('WARM PEOPLE THIS WAY', .2, -.36, YEL)], SKYB, WHT, .16); box(sh, (x, YA+.62, F+KH+1.85), (1.6, .12, .12), GREEN)
-for z in (C-.3, C-2.0): [box(sh, (0, y, z), (2*X, .5, .3), HULL, GREY) for y in (292.4, 300.8, 309.2, 317.6)]; box(sh, (0, YD, z), (2*XD, .5, .3), HULL, GREY)
+for z in (C-.3, C-2.0): [box(sh, (0, y, z), (2*X, .5, .3), HULL, GREY) for y in (292.4, 300.8, 309.2, 317.6)]; box(sh, (0, YD, z), (2*XD, .5, .3), HULL, GREY); [box(sh, ((a+b)/2, 275, z), (b-a, .5, .3), HULL, GREY) for a, b in ((-XD, NX0), (NX1, XD))]
 for y in (YD, 292.4, 300.8, 309.2, 317.6):
     for i in range(24): a, b = -X+3.5*i, -X+3.5*(i+1); cyl(sh, (a, y, C-1.9 if i % 2 else C-.4), (b, y, C-.4 if i % 2 else C-1.9), .1, None, 5, HULL, GREY, False)
 for x in (-38, -30, -14.6, 0, 14.6, 21.8, 29, 38):
     for y in (288.2, 296.6, 305, 313.4, 321.8): box(sh, (x, y, C-.5), (1.1, 5.4, .4), HULL, DARK, .08); box(sh, (x, y, C-.72), (.8, 5., .08), BAY)
-for x in (-44, -30, -16, -2, 38, 46): box(sh, (x, 275, C-.5), (1.1, 8, .4), HULL, DARK, .08); box(sh, (x, 275, C-.72), (.8, 7.6, .08), BAY)
+for x in (-44, -30, -16, -2, 38, 46): [(box(sh, (x, y, C-.5), (1.1, 5.4, .4), HULL, DARK, .08), box(sh, (x, y, C-.72), (.8, 5., .08), BAY)) for y in (270.6, 279.4)]
 for x, r, c in ((-41, .35, FROST), (41, .35, FROST), (-5.4, .3, SKYB), (5.4, .3, ORANGE)): cyl(sh, (x, YD, C-2.6), (x, YB, C-2.6), r, None, 12, HULL, c, False); [cyl(sh, (x, y-.1, C-2.6), (x, y+.1, C-2.6), r*1.2, None, 12, MECH, STEEL) for y in (292.4, 300.8, 309.2, 317.6)]
 sign(sh, ((NX0+NX1)/2, NY+.16, F+9.6), NORTH, 14, 3.4, [('COLD STORE', 1.5, .45), ('MINUS 24.  FEELS LIKE MINUS 24', .5, -1.0, YEL)], NAVY, WHT, .2); sign(sh, ((NX0+NX1)/2, NY+.12, F+5.2), NORTH, 9, 1.0, [('BEHIND THIS WALL: A LIFT.  IT IS WARM IN THERE', .27, 0)], SKYB)
 
@@ -231,6 +231,10 @@ for x in (-15.2, -11.6, 0, 11.6, 15.2):
 for x in (-6.2, 6.2): [box(sh, (x, y, C-.5), (.8, 4., .12), BAY) for y in (331, 337, 343, 349)]
 SOCK += [(f'Light_Cold_{i}', V(p)) for i, p in enumerate(((-34, 276, F+12), (0, 277, F+12), (40, 275, F+12), (0, 291.5, F+9.6), (0, 309, F+9.6), (-32, 298, F+12), (-32, 316, F+12), (22, 303, F+13), (38, 296, F+12), (38, 314, F+12)))]+[('Light_Room_VaultA', V((0, 332, VZ+6))), ('Light_Room_VaultB', V((-11.6, 340, VZ+5))), ('Light_Room_VaultC', V((11.6, 340, VZ+5))), ('Light_Room_Tree', V((0, TY-3.6, VZ+4.5))), ('Light_Room_Door', V((-3, YB-3, VZ+4.6)))]
 
+JOKES = [('DO NOT LICK',), ('HOLDS UP', 'DECK 24'), ('COLD', 'SHOULDER'), ('STAND BY ME',), ('MINUS 24', 'EVERY DAY'), ('ALMOST', 'THE END'), ('REALLY.', 'DO NOT LICK'), ('NOT', 'A FREEZER'), ('MIND', 'THE COLUMN'), ('ICE TO', 'MEET YOU'), ('FROZEN', 'TO THE SPOT'), ('SOMEBODY', 'LICKED THIS')]
+for i, (x, y) in enumerate(halls.COLS['cold']): column(sh, x, y, F, C, shade(FROST, .8), i+1, JOKES[i], -1 if x > 0 else 1)      # the numbers face the avenue
+import escape; escape.fit('cold', [sh, rk, pr], SOCK)      # doors to the stairs, and the refuges
+
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 sh.fine = (24, 6); root = add('ColdStore', None); obs = [add(s.name, mesh(s), root) for s in (sh, rk, pr)]; cache = {}; made = {}
@@ -248,4 +252,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 5000 if 'Cold' in n else 260; l.color = (1, .92, .8); l.shadow_soft_size = 1. if 'Cold' in n else .2; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 6; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     E = F+1.7; G = VZ+1.7; VW = {'way': ((KX, 263, E), (30, 290, F+3), 14), 'dock': ((40, 281, E), (0, 272, F+4), 13), 'ave': ((-3, 283, E), (0, 305, F+4), 14), 'beast': ((-6.5, 291, E), (0, 301, F+3), 15), 'beast2': ((6.8, 310, E), (0, 299, F+3), 15), 'crane': ((14.6, 286, E), (14.6, 310, F+5), 13), 'aisle': ((21.8, 287, E), (22.4, 310, F+4), 14), 'ice': ((-22, 312, E), (-34, 322, F+2.4), 14), 'fish': ((-24.5, 288.5, E), (-34, 297, F+2.6), 14), 'igloo': ((-20, 281, E), (-24, 273, F+1.4), 16), 'warm': ((-36, 279.5, E), (-36, 268, F+1.8), 16), 'warmin': ((-32.6, 271.6, E), (-38.5, 267, F+1), 14), 'door': ((-5, 312, E), (0.6, 326, VZ+2), 15), 'door2': ((-2.5, 321.4, G), (1.5, 326, VZ+1.6), 13), 'vault': ((0, 328.8, G), (0, 345, VZ+3.6), 13), 'tree': ((5.5, 333, G), (-2, 343, VZ+2.6), 14), 'cabs': ((-15.2, 330, G), (-14.6, 345, VZ+1.8), 14), 'outb': ((39, 287, E), (36, 315, F+5), 14), 'top': ((-40, 268, F+12), (15, 310, F), 13)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/cs_{k}.png'; bpy.ops.render.render(write_still=True)

@@ -14,7 +14,7 @@ for o in bpy.data.objects:
 from placing import room_meshes, placements, SPOTS
 for r, n, q, g in room_meshes(OUT): k = len(v); v += q; f += [[k+i for i in p] for p in g]
 T = BVHTree.FromPolygons(v, f); G = .36; up = V((0, 0, 1)); key = lambda p: (round(p.x/G), round(p.y/G), round(p.z/1.5))
-start = V((14, 208, -60)); seen = {key(start)}; Q = deque([start]); pts = []; fell = 0
+start = V((14, 208, -60)); seen = {key(start)}; Q = deque([start]); pts = []; fell = 0; EDGE = []
 while Q:
     p = Q.popleft(); pts.append(p)
     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -26,7 +26,9 @@ while Q:
         if g.z < p.z-.45: fell += 1; continue
         if T.ray_cast(g+up*.1, up, 1.75)[0]: continue            # head room
         q.z = g.z
+        EDGE.append((key(p), key(q)))
         if key(q) not in seen: seen.add(key(q)); Q.append(q)
+if len(sys.argv) > 2: import pickle; pickle.dump(([tuple(p) for p in pts], [key(p) for p in pts], EDGE), open(sys.argv[2], 'wb')); print('walk saved', len(pts), len(EDGE))      # for check_routes.py
 bad = 0; shut = []                      # every corridor must be clear from end to end
 for d in json.load(open(f'{OUT}/layout.json')):
     for p, w, loop in d['paths']:

@@ -51,6 +51,11 @@ def pipe(s, pts, r, c=GUN, mat=HULL, n=12, flange=9., fc=None):
     for a, b in zip(P, P[1:]):
         L = (b-a).length; d = (b-a)/L; m = int((L-4*r)//flange) if L > 5*r else -1
         for i in range(m+1): e = a+d*(L/2+(i-m/2)*flange); cyl(s, e-d*.09, e+d*.09, r*1.22, None, n, MECH, fc or c)
+def column(s, x, y, z0, z1, c, k, words, d=1):
+    """steel column with a yellow and black guard and a number; words on the face towards d along x"""
+    solid(s, (x-.45, y-.45, z0), (x+.45, y+.45, z1), HULL, c, .08); box(s, (x, y, z0+1.05), (.98, .98, 2.1), PAINT, YEL); [box(s, (x, y, z0+.3+.5*q), (1.0, 1.0, .22), PAINT, BLK) for q in range(4)]; box(s, (x, y, z0+.06), (1.24, 1.24, .12), MECH, GUN)
+    n = V((d, 0, 0)); r = UP.cross(n); f = V((x, y, z0))+n*.49; box(s, f+UP*2.75, (.05, .8, .95), PAINT, WHT); text(s, str(k), .42, f+n*.03+UP*2.96, r, UP, PAINT, BLK, 2)
+    for i, w in enumerate(words): text(s, w, min(.13, .74/len(w)*1.45), f+n*.03+UP*(2.62-.15*i), r, UP, PAINT, (.6, .05, .03), 2)
 def label(s, t, size, o, right, c=WHT, mat=PAINT): text(s, t, size, o, right, (0, 0, 1), mat, c, 2)
 def handwheel(s, o, n, r, c=RED): 
     o, n = V(o), V(n).normalized(); u = n.orthogonal().normalized(); w = n.cross(u); P = [o+n*.18+(u*math.cos(math.pi*i/6)+w*math.sin(math.pi*i/6))*r for i in range(12)]; cyl(s, o, o+n*.2, .03, None, 6, MECH, STEEL)

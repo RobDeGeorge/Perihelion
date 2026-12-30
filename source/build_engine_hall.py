@@ -205,6 +205,8 @@ for i, y in enumerate((-419, -409.8, -400.6)):                                  
     solid(gal, (X1-.95, y-1.2, 0), (X1-.12, y+1.2, 2.1), HULL, CREAM, .03); display(gal, ('loop', 'log', 'water')[i], (X1-.96, y+.35, 1.5), (0, -1, 0), UP, 1.0 if i == 1 else 1.0, .5, 5, .03); [box(gal, (X1-.97, y-.5-.13*q, 1.7), (.04, .08, .08), (GREEN, GREEN, RED, BAY)[q], OFF) for q in range(4)]; box(gal, (X1-.97, y-.6, 1.1), (.03, .7, .5), PAINT, YEL)
 SOCK += [(f'Light_Hall_{i}', W(*p)) for i, p in enumerate(((13, -403.5, 20), (62, -404, 20), (16, -412, -12), (60, -407, -10)))]+[('Light_Core_1', W(AX, -406.8, AZ+13)), ('Light_Core_2', W(AX, -406.8, AZ-13)), ('Light_Room_Desk', W(AX, YB-5.2, 3.6))]
 
+import escape; escape.fit('engine', [sh, en, gal, pr], SOCK, sx)      # doors to the stairs, and the refuges
+
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 for s in (sh, en, pr, gal): s.fine = (22, 6) if s in (sh, gal) else (0, 0)
@@ -223,4 +225,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 9000 if 'Hall' in n else 5000 if 'Core' in n else 200; l.color = (1, .92, .8) if 'Core' not in n else (.16, .45, 1); l.shadow_soft_size = 1.; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     VW = {'enter': ((17, YB-1, 1.7), (38, -405, 3), 14), 'desk': ((AX+4, YB-1.2, 1.7), (AX, -398, 3.5), 14), 'side': ((X1-1.2, -398, 1.7), (36, -412, 0), 14), 'floor': ((52, -393.2, F+1.7), (34, -414, F+20), 13), 'pumps': ((56, -394.4, F+1.7), (66, -412, F+5), 15), 'caps': ((19, -399, F+1.7), (10, -418, F+4), 15), 'stairs': ((22, -394.5, F+1.7), (10, -402, F+12), 14), 'bridge': ((GO-1, BY, 1.7), (AX, BY, 2), 15), 'cross': ((X0+1.5, CY, 1.65), (0, CY, 1.5), 18), 'life': ((21, -395.5, F+1.7), (14, -391, F+1), 18), 'board': ((AX+8, GF+1, 1.7), (54, YB, 4), 15), 'back': ((60, -423, F+1.7), (30, -400, F+12), 14)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; p, t = W(*p), W(*t); cam.matrix_local = M.Translation(p) @ (t-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/eh_{k}{lo}.png'; bpy.ops.render.render(write_still=True)

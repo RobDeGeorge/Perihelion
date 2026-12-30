@@ -5,7 +5,7 @@ import corridors as K, json, glob
 from mathutils.geometry import tessellate_polygon
 DECKS = json.load(open(f'{OUT}/layout.json')); PLAN = json.load(open(f'{OUT}/deck_plan.json'))
 H, DOOR_H = K.H, 2.15
-STRIPE = dict(tower=BLUE, equator=OCH, spine=RUST, reactor=(.55, .07, .05), hangar=YEL, core=(.25, .30, .33), core_fore=(.17, .38, .20))
+STRIPE = dict(tower=BLUE, equator=OCH, spine=RUST, reactor=(.55, .07, .05), hangar=YEL, core=(.25, .30, .33), core_fore=(.17, .38, .20), core_engine=(.55, .07, .05), core_house=(.17, .38, .20))
 PROFILE = [(.06, 0), (.06, .30), (0, .36), (0, 1.16), (0, 1.30), (0, 1.92), (.30, 2.40), (.30, H)]      # (inset from the wall line, height)
 for m in (HULL, FLOOR): SCALE[m] = 4.              # finer plating than the hangar
 R.seed(11); _text = text
@@ -13,7 +13,7 @@ def text(*a): _text(*a, res=1)               # small signs need few triangles
 TWO = lambda q, z: V((q[0], q[1], z))
 class Section:
     def __init__(s, name): s.name = name; s.vis = []; s.col = []; s.items = []; s.lights = []; s.pts = []
-SECT = {n: Section(n) for n in ('tower', 'equator', 'spine', 'reactor', 'hangar', 'core_fore', 'core_mid', 'core_bow', 'core_low', 'core_aft')}
+SECT = {n: Section(n) for n in ('tower', 'equator', 'spine', 'reactor', 'hangar', 'core_fore', 'core_mid', 'core_bow', 'core_low', 'core_aft', 'core_engine', 'core_house')}
 
 def leafmesh(name, w, c):
     s = proto(name); box(s, (0, 0, DOOR_H/2), (w, .09, DOOR_H), HULL, c, .015)
@@ -123,7 +123,7 @@ for x in (-1, 1):
 box(car, (0, -1.08, 2.385), (1.3, 1.3, .03), BAY); display(car, 'decks', (.955, -.62, 1.55), (0, -1, 0), (0, 0, 1), .42, .42); keys(car, (.955, -.62, 1.17), (0, -1, 0), (0, 0, 1), .30, .22, 5, 3, .6); display(car, 'ship', (-.955, -1.1, 1.6), (0, 1, 0), (0, 0, 1), .92, .46); box(car, (0, -.09, 2.27), (1.1, .06, .26), HULL, STEEL)
 for x in (-.35, .35): box(car, (x, -2.035, 1.25), (.5, .02, 1.7), PAINT, shade(BLUE, 1.3))
 for name, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
-    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = K.CORES[cn]['stops']; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else 'core_'+cn.lower()]; s, c = proto(name), proto(name+'_Collision'); top = z1+2.75; xc = (x0+x1)/2
+    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = K.CORES[cn]['stops']; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else {'House1': 'core_house', 'House2': 'core_house', 'Down': 'core_house', 'Court': 'core_fore'}.get(cn, 'core_'+cn.lower())]; s, c = proto(name), proto(name+'_Collision'); turned = V(((x0+x1)/2, (y0+y1)/2, 0)); turned = M.Translation(turned) @ M.Rotation(math.radians(K.CORES[cn].get('turn', 0)), 4, 'Z') @ M.Translation(-turned); s.mat(turned); c.mat(turned); top = z1+2.75; xc = (x0+x1)/2
     cur.pts += [V((x0, y0, z0)), V((x1, y1, top))]; w = 1.1 if kind == 'Stairs' else 1.3; lv = list(range(z0, z1+1, 4))
     def face(pts, mat=HULL, cc=OFF, solid=True):
         s.face(pts, mat, cc)

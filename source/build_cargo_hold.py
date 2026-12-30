@@ -306,6 +306,8 @@ for x, y in ((14.8, 280.2), (31.4, 280.2), (-11, 349), (-19.5, 349), (3.4, 309),
 solid(pr, (-3.2, 356.8, F), (3.2, 357.6, F+.45), PAINT, WOOD, .03); cabin.mug(pr, 2.5, 357.2, F+.45, ORANGE); [box(pr, (x, 357.2, F+.5), (.6, .5, .1), CLOTH, c, .03) for x, c in ((-2.2, ORANGE), (-.6, YEL))]    # bench under the big screen
 SOCK += [(f'Light_Bay_{"R" if sx > 0 else "L"}{i}', (sx*23, y, 13.8 if i != 2 else 14.5)) for sx in (-1, 1) for i, y in enumerate((273.5, 295, 313.5, 332, 353))]+[(f'Light_Room_Under{sx}', (sx*9, WY, -1.2)) for sx in (-1, 1)]
 
+import escape; escape.fit('cargo', [sh, wl, pr], SOCK)      # doors to the stairs, and the refuges
+
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 for s in (sh, wl, pr): s.fine = (22, 6) if s is not pr else (0, 0)
@@ -325,4 +327,5 @@ if REN:
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     dx_, dy_ = -ROW(3), YS[0][1][0]-6; ex_, ey_ = ROW(6), YS[1][1][0]-6
     VW = {'enter': ((4.8, WY, 1.65), (30, WY+1, 4.5), 15), 'road': ((1, 281, F+1.65), (-1, 340, F+3), 16), 'over': ((-38, 268, 14), (15, 330, 0), 15), 'ramp': ((36, WY+1, F+1.4), (4, WY-1, 2), 15), 'canyon': ((ROW(5), 282.2, W_+1.65), (ROW(5), 309, W_+4), 15), 'den': ((dx_+.2, dy_-2.1, W_+1.6), (dx_, dy_+4, W_+1.2), 17), 'eyes': ((ex_-.2, ey_-2.2, W_+1.6), (ex_+.2, ey_, W_+1.3), 22), 'lift': ((14, 281-.6, F+1.65), (26, 270, F+3), 15), 'office': ((-20, 279.8, F+1.65), (-32, 268, F+2), 15), 'loaders': ((5.5, 278, F+1.65), (10, 270, F+1.9), 20), 'fore': ((3, 346.5, F+1.65), (-24, 357, F+2), 15), 'plates': ((3, 347, F+1.65), (28, 357, F+2.5), 16), 'top': ((44, 300, 13), (-10, 325, 0), 15), 'under': ((5.3, 317.2+1.0, W_+1.6), (10, 311, W_+1.5), 15)}
+    VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/ch_{k}.png'; bpy.ops.render.render(write_still=True)
