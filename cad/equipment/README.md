@@ -36,10 +36,10 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 - **Oil cooler:** about 94 kW for each set, not in set M.
 
 ## Fuel cells
-- **From the sets:** places and outline of the modules, 3,586 kW of heat, 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
+- **From the sets:** places and outline of the modules, 3,586 kW of heat (at 4,383 kW, the load with both sides lost; the panels of M-228 hold 4,400 of the 4,800 kW), 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
 - **Own first design:** the inside of the modules (945 kg each), all pipes in the room, places of pumps, buffer and the two floor sleeves DN200. Branches and corners are drawn as square blocks. No supports, valves or insulation.
 - **Clash:** in 24EP07 the extract duct HXF-24-5 comes down on module 9 and blocks every header to it (`fuel_cells_routes.csv`). In 24ES07 the same unit hangs beside the door and leaves room. With HXF-24-5 at the mirrored place both rooms work.
-- **Open:** each unit makes 2,360 kg/h of water at full power, and has a vent of the hydrogen side. Neither has a line in the ship. Hydrogen and oxygen lines to the rooms are missing as well (open list of set E).
+- **Open:** each unit makes 2,360 kg/h of water at 4,800 kW, 2,160 at 4,400, and has a vent of the hydrogen side. Neither has a line in the ship. Hydrogen and oxygen lines to the rooms are missing as well (open list of set E).
 
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.

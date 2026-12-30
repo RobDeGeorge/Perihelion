@@ -68,6 +68,7 @@ def bisect(f, a, b):
     s = f(a) > 0
     for _ in range(60): m = (a+b)/2; a, b = (m, b) if (f(m) > 0) == s else (a, m)
     return a
+RY = 4.0                                                                                   # posts OP1 this far from the middle of the drum: RACKY of cad/struct_big.py, S-133
 def drums():
     F = OX['low'][0]; YC = -287.7; R0 = 6.4; prof = lambda s: R0*(1-.10*(s/7.5)**2); low = [(14.5*i, F+7.6) for i in range(-2, 3)]; up = [(14.5*(i+.5), F+18.6) for i in range(-2, 2)]
     lay = rot((0, 0, 0), (1, 0, 0), -pi/2)                                                # the axis z of the drawing goes to y: up (z) becomes -y first, so bow is +
@@ -86,14 +87,14 @@ def drums():
         shell = cut(solid_, inn); shell = fuse(shell, *[common(r, solid_) for r in ribs]); wh = cut(shell, round_(s, .06)); cap = cut(common(solid_, round_(s, .06)), round_(s, 0)); return wh, cap
     S1 = [seat(s, 5.0, .8, -7.6+.2, 8) for s in (-5., 0., 5.)]; wh = [q[0] for q in S1]; cp = [q[1] for q in S1]; blocks = [box((x-.15, s-.15, -7.6), (x+.15, s+.15, -7.4)) for s in (-5., 0., 5.) for x in (-4.4, -2.2, 0, 2.2, 4.4)]
     cradle = [Part('Cradle', compound(wh), 'steel S690QL'), Part('Cradle, bearing plates', compound(cp), 'steel S690QL'), Part('Blocks under the cradles', compound(blocks), 'glass fibre G10')]
-    zs = -(wide(5.)+.45); S2 = [seat(s, 1.9, .8, zs, 4) for s in (-5., 5.)]; H0 = -18.6; zp = H0+.3; post = [cut(box((-.4, s-.4, zp), (.4, s+.4, zs)), box((-.35, s-.35, zp), (.35, s+.35, zs))) for s in (-5., 5.)]; ft = [box((-.62, s-.85, H0+.2), (.62, s+.85, zp)) for s in (-5., 5.)]; bl = [box((e*.4-.15, s+g*.6-.15, H0), (e*.4+.15, s+g*.6+.15, H0+.2)) for s in (-5., 5.) for e in (-1, 1) for g in (-1, 1)]
-    br = [cut(tube((e*.13, -4.6*e, H0+.5), (e*.13, 4.6*e, H0+10.6), .10, .012), *[box((-.401, s-.401, H0), (.401, s+.401, 0)) for s in (-5., 5.)]) for e in (-1, 1)]
+    zs = -(wide(RY)+.45); S2 = [seat(s, 1.9, .8, zs, 4) for s in (-RY, RY)]; H0 = -18.6; zp = H0+.3; post = [cut(box((-.4, s-.4, zp), (.4, s+.4, zs)), box((-.35, s-.35, zp), (.35, s+.35, zs))) for s in (-RY, RY)]; ft = [box((-.62, s-.85, H0+.2), (.62, s+.85, zp)) for s in (-RY, RY)]; bl = [box((e*.4-.15, s+g*.6-.15, H0), (e*.4+.15, s+g*.6+.15, H0+.2)) for s in (-RY, RY) for e in (-1, 1) for g in (-1, 1)]
+    br = [cut(tube((e*.13, (.4-RY)*e, H0+.5), (e*.13, (RY-.4)*e, H0+10.6), .10, .012), *[box((-.401, s-.401, H0), (.401, s+.401, 0)) for s in (-RY, RY)]) for e in (-1, 1)]
     rack = [Part('Saddle of the rack', compound([q[0] for q in S2]), 'steel S690QL'), Part('Saddle of the rack, bearing plates', compound([q[1] for q in S2]), 'steel S690QL'), Part('Post OP1', compound(post), 'steel S690QL'), Part('Foot of OP1', compound(ft), 'steel S690QL'), Part('Blocks under OP1', compound(bl), 'glass fibre G10'), Part('Braces of the rack', compound(br), 'steel S690QL')]
     P = []
     for i, (x, z) in enumerate(low+up):
         tag = f'OT-32-{i+1}'; m = move((x, YC, z)); Q = body+(cradle if i < 5 else rack); dry = book(tag, f'Drum {i+1}', [Part(p.name, p.shape, p.mat, [m], p.col) for p in Q], liq)
         if i < 5: feet(tag, [(x+u, YC+s, F, 1) for s in (-5., 0., 5.) for u in (-4.4, -2.2, 0, 2.2, 4.4)], dry, liq, 'block 0.3 x 0.3, G10', 'three cradles, equal share assumed')
-        else: feet(tag, [(x+e*.4, YC+s+g*.6, F, 1) for s in (-5., 5.) for e in (-1, 1) for g in (-1, 1)], dry, liq, 'block 0.3 x 0.3, G10', 'post OP1; the foot also takes a moment, S-133')
+        else: feet(tag, [(x+e*.4, YC+s+g*.6, F, 1) for s in (-RY, RY) for e in (-1, 1) for g in (-1, 1)], dry, liq, 'block 0.3 x 0.3, G10', 'post OP1; the foot also takes a moment, S-133')
         o = (x, -280.4, z-(5. if i < 5 else 5.6)); conn(tag, 'liquid outlet and fill', o, (0, 1, 0), 250, .45, 'P: plumb_cryo; does not touch my tank, see README'); conn(tag, 'vent and relief', (x+2.2, -279.5, z-3.4), (0, 0, 1), 200, .56, 'P: plumb_cryo; under the liquid, needs a pipe inside up to the gas'); ENV.append([tag, f'{x:.3f}', f'{YC:.3f}', f'{R0+.132:.3f}', f'{F:.2f}', f'{z+R0+.132:.2f}', f'y {YC-HS-HD:.2f} to {YC+HS+HD:.2f}', 'envelope from the model, heads round'])
     return body, cradle, rack, low, up, YC, a, dict(liq=liq, R=R0, dry=dry)
 def table(name, head, rows):
