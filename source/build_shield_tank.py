@@ -51,7 +51,7 @@ for x, y in ((X-6, -375), (X+7, -364), (X-9, -355), (X+11, -346), (X-8, -333), (
 fc(sh, [(X-.96, WL, G), (X+.96, WL, G), (X+.96, YA, G), (X-.96, YA, G)], UP, FLOOR, STEEL, True); fc(sh, [(X-.96, WL, G+2.6), (X+.96, WL, G+2.6), (X+.96, YA, G+2.6), (X-.96, YA, G+2.6)], -UP, HULL, GREY, True); box(sh, (X, WL+2, G+2.57), (.3, 2.4, .05), WHITE)
 for e in (-1, 1):
     fc(sh, [(X+e*.96, WL, G), (X+e*.96, YA, G), (X+e*.96, YA, G+1.2), (X+e*.96, WL, G+1.2)], (-e, 0, 0), PAINT, SKYB); fc(sh, [(X+e*.96, WL, G+1.2), (X+e*.96, YA, G+1.2), (X+e*.96, YA, G+2.6), (X+e*.96, WL, G+2.6)], (-e, 0, 0), HULL, CREAM); fc(col, [(X+e*.96, WL, G), (X+e*.96, YA, G), (X+e*.96, YA, G+2.6), (X+e*.96, WL, G+2.6)], (-e, 0, 0), HULL, OFF)
-print('door cut', hall_out.escape.cut(sh, hall_out.escape.frame((X, YA, G), (0, 1)), (-.955, -.05, -.02), (.955, .8, 2.595)))
+print('door cut', hall_out.escape.cut(sh, hall_out.escape.frame((X, YA, G), (0, 1)), (-.955, -.05, .012), (.955, .8, 2.595)))
 sign(sh, (X+.955, WL+2., G+1.7), (-1, 0, 0), 2.4, .8, [('SHIELD TANK', .24, .18), ('YOU ARE ABOUT TO BE', .13, -.06, YEL), ('SURROUNDED', .13, -.25, YEL)], NAVY, WHT, .02); sign(sh, (X-.955, WL+2., G+1.7), (1, 0, 0), 2.4, .8, [('THE REACTOR IS UNDER THE FLOOR', .13, .2), ('THE CAPTAIN IS OVER THE ROOF', .13, 0), ('THIS WATER KEEPS THEM APART', .13, -.2, YEL)], DRED, WHT, .02)
 RT, ZC = 2.25, G+1.; A0 = -math.asin(1./RT); NA = 14; arc = lambda i, r=RT: (r*math.cos(lerp(A0, pi-A0, i/NA)), ZC+r*math.sin(lerp(A0, pi-A0, i/NA)))      # the glass, from floor to floor
 W2 = arc(0)[0]
