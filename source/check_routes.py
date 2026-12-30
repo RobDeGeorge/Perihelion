@@ -43,18 +43,25 @@ n_ = H.NAC; hall('nacelle drive', n_['x']-24.1, n_['x']+24.1, n_['y0'], n_['y1']
 p_ = H.PROP; hall('propellant hall', p_['x0'], 80.5, -304., p_['y1'], p_['floor'], p_['top']-6, True)
 o_ = H.OXY; [hall(f'oxygen room, {n}', -41.9, 41.9, o_['y0'], o_['y1'], o_[k][0], o_[k][1]-4) for n, k in (('upper', 'up'), ('lower', 'low'))]
 t_ = H.SHIELD; hall('shield tank tunnel', t_['x']-9, t_['x']+9, t_['wall'], t_['y1'], t_['deck'], t_['deck']+3); t_ = H.CIST; hall('cistern', -t_['hx'], t_['hx'], t_['wall'], t_['y1'], t_['z0'], t_['z1']-4)
+t_ = H.ENERGY; hall('energy store', t_['x']+t_['corner'][0], t_['x']+t_['front'], t_['wall'], t_['y1'], t_['z0'], t_['z1'], True)
+t_ = H.JUMP; hall('jump drive', -t_['hx'], t_['hx'], t_['y0'], t_['y1'], t_['z0'], t_['z1'])
 w_ = H.TANK; hall('water tank, gallery', w_['x0'], w_['xg'], w_['y0'], w_['yg'], w_['z0'], w_['deck']-1, True); hall('water tank, walkways', w_['x0'], 90., w_['y0'], w_['y1'], w_['deck'], w_['z1'], True); hall('water tank, cell 2', w_['xg'], 90., w_['cells'][0], w_['cells'][1], w_['z0'], w_['water']-3)
 bad = 0
-for n, (x0, x1, y0, y1, z0, z1) in halls_.items():
+def far(q):
+    """longest way to safety in one hall, with every place in reach and with one stair or refuge lost"""
+    n, (x0, x1, y0, y1, z0, z1) = q
     m = np.where((P[:, 0] > x0+.4) & (P[:, 0] < x1-.4) & (P[:, 1] > y0+.4) & (P[:, 1] < y1-.4) & (P[:, 2] > z0) & (P[:, 2] < z1))[0]
     m = m[~((P[m, 0] > 15.8) & (P[m, 0] < 30.2) & (P[m, 1] > 268.7) & (P[m, 1] < 279.1))]      # not the platform of the freight lift, which moves
     off = (~np.isfinite(D[m])).mean() if len(m) else 0; m = m[np.isfinite(D[m])]; assert off < .005, (n, 'places cut off', off)      # table tops and the like that a walker can drop from but not reach
-    if not len(m): print('FAIL', n, 'not reached at all'); bad += 1; continue
+    if not len(m): return 1, f'FAIL {n} not reached at all'
     w = m[np.argmax(D[m])]; first = {of[i] for i in np.unique(S[m]) if i in of}; worst = 0, None, None
     for g_ in first:                      # lose one stair or refuge: how far is it to the next for those who used it
         keep = [i for _, k, i in near if k != g_]; D2 = dijkstra(G, indices=keep, min_only=True); u = m[[of.get(s) == g_ for s in S[m]]]; k = u[np.argmax(D2[u])]
         if D2[k] > worst[0]: worst = D2[k], g_, [round(q) for q in P[k]]
-    good = D[w] <= LIMIT; bad += not good; print(f"{'ok  ' if good else 'FAIL'} {n:26s} {D[w]:6.0f} m from {[round(q) for q in P[w]]} to {of.get(S[w])}; {(D[m] > LIMIT).mean()*100:3.0f} % too far; without it {worst[0]:.0f} m ({worst[1]}, from {worst[2]})")
+    good = D[w] <= LIMIT; return int(not good), (f"{'ok  ' if good else 'FAIL'} {n:26s} {D[w]:6.0f} m from {[round(q) for q in P[w]]} to {of.get(S[w])}; {(D[m] > LIMIT).mean()*100:3.0f} % too far; without it {worst[0]:.0f} m ({worst[1]}, from {worst[2]})")
+import multiprocessing
+with multiprocessing.get_context('fork').Pool(3) as pool:                         # the halls do not depend on each other
+    for b_, line in pool.imap(far, halls_.items()): bad += b_; print(line, flush=True)
 from shapely import contains_xy
 from shapely.geometry import Polygon
 far = []; inf = len(P); st = [i for n, _, i in near if n.startswith('STAIRS') or 'STAIRS' in n]; DS = dijkstra(G, indices=st, min_only=True)      # rooms: to a stair, refuges do not count

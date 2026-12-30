@@ -5,7 +5,7 @@ usage: python build_ship.py <texdir> <outdir> <lod 0|1|2|hull> [render_dir]"""
 from kit import *
 import json
 from deckplan import *
-import deckplan, corridors
+import deckplan, corridors, halls
 
 # ------------------------------------------------------------------ COMMAND HULL
 def stripe(p, c):                       # rust chevrons across the bow & hazard band
@@ -277,6 +277,11 @@ def nacelle(name, sx):
             for k_ in (-1, 1):
                 for j in range(len(a_)-1): q = [V((k_*x_, y+e*2.5, z_)) for x_, z_ in (a_[j], b_[j], b_[j+1], a_[j+1])]; n_ = (q[2]-q[0]).cross(q[3]-q[1]); n_.length > 1e-6 and s.face(q if n_.y*e > 0 else q[::-1], HULL, GREY)
     box(s, (0, -330, 27), (13, 150, 9), HULL, GREY, 2); box(s, (0, -300, -27), (10, 180, 8), MECH, GUN, 2)
+    for i, y in enumerate(halls.ENERGY['bays']):                     # blow-out panels of the energy store in the nose, one for each flywheel
+        w = lambda y: lerp(25, 20, (y+150)/66); d = V((w(y+4)-w(y-4), 8, 0)).normalized(); n = V((d.y, -d.x, 0))
+        for j, z in enumerate((-7.2, 7.)):
+            o = V((w(y), y, z)); obox(s, o, d, V((0, 0, 1)), n, 4.7, 3.1, 1.6, HULL, (.80, .50, .05), .12); obox(s, o+n*1.6, d, V((0, 0, 1)), n, 4.2, 2.65, .16, HULL, DARK, .1); [obox(s, o+n*1.76+d*e*2.8, V((0, 0, 1)), d, n, 2.5, .22, .14, HULL, GREY) for e in (-1, 1)]
+            [cyl(s, o+n*1.58+d*a*4.45+V((0, 0, b*2.86)), o+n*1.76+d*a*4.45+V((0, 0, b*2.86)), .17, None, 8, MECH, GUN) for a in (-1, -.33, .33, 1) for b in (-1, 1)]
     s.mat(base); engine(s, X, -449, Z, 17, 26, 'Thruster_Nacelle_'+('R' if sx > 0 else 'L'))
     if sx < 0: SOCK[-1] = (SOCK[-1][0], (-X, SOCK[-1][1][1], Z))
     box(s, (X+27.6, -160, Z+8), (1.2, 2.5, 2.5), GREEN if sx > 0 else RED); box(s, (X+25, -440, Z+12), (1.2, 2.5, 2.5), WHITE)
@@ -387,7 +392,7 @@ for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls
 for h_, z0, z1 in ((halls.HALL, halls.HALL['z0']-.4, halls.HALL['z1']+.2), (halls.GARDEN, -1.7, halls.GARDEN['z1']+.3)): hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.3, h_['y0']-.2), (h_['hx']+.3, h_['y0']-.2), (h_['hx']+.3, h_['y1']+.3), (-h_['hx']-.3, h_['y1']+.3))] for z in (z0, z1)], 0.)      # the reactor hall and the garden
 for n_, p_, z0, z1 in __import__('volumes').V:                                       # the end wall of the aft block at y -279 stands in the fuel rooms, and a wall at y -354 in a refuge of the reactor hall
-    if n_.startswith(('propellant hall', 'oxygen room', 'shield tank', 'cistern')) or (n_.endswith('reactor') and n_.startswith('refuge')): q = [(x, y) for x, y in list(p_.exterior.coords)[:-1]]; hollow_tier([(*k, z0-.03) for k in q], [(*k, z1+.03) for k in q], 0.)
+    if n_.startswith(('propellant hall', 'oxygen room', 'shield tank', 'cistern', 'jump drive')) or (n_.endswith('reactor') and n_.startswith('refuge')): q = [(x, y) for x, y in list(p_.exterior.coords)[:-1]]; hollow_tier([(*k, z0-.03) for k in q], [(*k, z1+.03) for k in q], 0.)
 clip_all()
 
 # ------------------------------------------------------------------ -> BLENDER

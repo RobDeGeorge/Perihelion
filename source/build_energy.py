@@ -1,0 +1,185 @@
+"""Energy store of the jump drive in the nose of one nacelle: eight flywheels of 300 t in armoured bays on two levels, blow-out panels to space behind them, and a hall 28 m high in front. SIDE=S or P.
+Reached from the nacelle drive hall on decks 26 and 32. Same origin, axes and deck grid as the shell. Writes interior_energy_<s|p>.glb, its collider and hall_energy_<s|p>.json.
+usage: SIDE=S python build_energy.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
+from hall_kit import *
+import os, halls, cabin, stores, eva, leads, hall_out
+SIDE = os.environ.get('SIDE', 'S'); sx = 1 if SIDE == 'S' else -1; STAR = sx > 0; H = halls.ENERGY; XC, HF, YA, YB, F, C, FR, WL, BAY_, SL, RW = (H[k] for k in ('x', 'half', 'y0', 'y1', 'z0', 'z1', 'front', 'wall', 'bay', 'slab', 'R')); ZG, ZT = H['levels']; CR, CY, CZ = H['corner']; W0, W1, W2, W3 = H['well']; L0, L1, M0, M1, SA, SB = H['stair']; pi = math.pi
+CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); DRED = (.6, .05, .03); WOOD = (.46, .28, .13); COPPER = (.72, .30, .12); ORANGE = (.82, .30, .05); GO = (.03, .30, .14); PINK = (.80, .32, .38); SKYB = (.12, .32, .50); LILAC = (.46, .32, .62); FUR = (.74, .44, .17); CARBON = (.07, .07, .08)
+TINT = (.10, .34, .36) if STAR else (.40, .30, .58); ARC, PANE = 40, 41
+MATS[ARC] = mk('StoreGlow', None, (0, 0, 0), 1, 0, (.25, .85, 1) if STAR else (.75, .45, 1), 6); MATS[PANE] = mk('PortGlass', None, (.25, .40, .42), .05, 0, alpha=.10)
+sh, mc, wk, pr = [Sec('Energy_'+n) for n in ('Shell', 'Machine', 'Works', 'Props')]; ITEMS = []; SOCK = []; R.seed(211 if STAR else 212)
+XV, YV = V((1, 0, 0)), V((0, 1, 0)); IN, OUT_ = XV*-sx, XV*sx; A_IN = -sx*pi/2; P3 = lambda r, y, z: V((sx*(XC+r), y, z)); _ob = obox
+def obox(*a, **k): _ob(*(a if len(a) > 8 else (*a, HULL, OFF)), **{**k, 'bottom': True})
+def fc(s, p, n, mat, c, coll=False):
+    p = [V(q) for q in p]; p = p if (p[1]-p[0]).cross(p[2]-p[0]).dot(V(n)) > 0 else p[::-1]; s.face(p, mat, c); coll and col.face(p)
+def bx(s, x0, y0, z0, x1, y1, z1, mat=HULL, c=GREY, ch=0., coll=True): solid(s, P3(x0, y0, z0), P3(x1, y1, z1), mat, c, ch, coll)
+def sign(s, o, n, w, h, lines, bg=NAVY, fg=WHT, d=.06):
+    """board with its back at o, facing n; lines: (words, size, height above the middle[, colour])"""
+    o, n = V(o), V(n).normalized(); r = UP.cross(n); obox(s, o, r, UP, n, w/2, h/2, d, PAINT, bg)
+    for t, z, dz, *c in lines: text(s, t, min(z, .86*w/max(1, len(t))*1.5), o+n*(d+.012)+UP*dz, r, UP, PAINT, c[0] if c else fg, 2)
+def put(r, y, z, a, fn, s=None): place(s or pr, M.Translation(P3(r, y, z)) @ M.Rotation(a, 4, 'Z'), fn)
+AXIS = M.Rotation(-sx*pi/2, 4, 'Y')                                                        # turns a shape that stands upright so that its top points inboard
+
+# ================================================================== SHELL
+g = lambda c, a=.9, b=1.06: shade(c, R.uniform(a, b))
+def wall(at, us, zs, n, holes=(), coll=True):
+    """wall in panels; us along, zs up, holes (u0, u1, z0, z1)"""
+    for u0, u1 in zip(us, us[1:]):
+        for z0, z1 in zip(zs, zs[1:]):
+            if any(a < (u0+u1)/2 < b and p < (z0+z1)/2 < q for a, b, p, q in holes): continue
+            m, c = (PAINT, TINT) if z1-z0 < 1.3 else (HULL, OFF if z0 > -13 else CREAM if z0 > -25 else (.50, .50, .53)); fc(sh, [at(u0, z0), at(u1, z0), at(u1, z1), at(u0, z1)], n, m, g(c), coll)
+ZS = [F, F+1.1, -30.4, -25.2, -24., -20, CZ, -13.2, ZT, C]; US = lambda a, b, n: [lerp(a, b, i/n) for i in range(n+1)]
+wall(lambda u, z: P3(-HF, u, z), [YA, CY, *US(CY, YB, 11)[1:]], ZS, OUT_, [(YA, CY, CZ, C)])
+wall(lambda u, z: P3(u, YA, z), US(-HF, FR, 5), ZS, YV); wall(lambda u, z: P3(u, YB, z), US(-HF, FR, 5), ZS, -YV)
+wall(lambda u, z: P3(FR, u, z), US(YA, YB, 12), [ZT, C], IN); wall(lambda u, z: P3(u, YA, z), [CR, -HF], ZS[6:], YV); wall(lambda u, z: P3(u, CY, z), [CR, -HF], ZS[6:], -YV); wall(lambda u, z: P3(CR, u, z), US(YA, CY, 2), ZS[6:], OUT_)
+for r0, r1, y0, y1, z, n in [(a, b, c, d, z, UP if z == F else -UP) for z in (F, C) for a, b in zip(US(-HF, FR, 5), US(-HF, FR, 5)[1:]) for c, d in zip(US(YA, YB, 14), US(YA, YB, 14)[1:])]+[(CR, -HF, YA, CY, CZ, UP), (CR, -HF, YA, CY, C, -UP)]:
+    fc(sh, [P3(r0, y0, z), P3(r1, y0, z), P3(r1, y1, z), P3(r0, y1, z)], n, FLOOR if n.z > 0 else HULL, g((.58, .60, .64) if n.z > 0 else (.26, .27, .30)), True)
+for y in US(CY, YB, 6)[:-1]:                                                               # frames of the inboard wall, and lamps
+    bx(sh, -HF, y-.2, F, -HF+.35, y+.2, C, HULL, GREY)
+    for z in (-31.5, -19.6): bx(sh, -HF+.35, y-.07, z-1.4, -HF+.39, y+.07, z+1.4, BAY, OFF, 0, False)
+for y in US(YA+3, YB-3, 8):
+    bx(sh, -HF, y-.18, C-.7, FR, y+.18, C, HULL, GREY, 0, False)
+for y in US(YA+5.9, YB-5.9, 7):
+    for r in (-11, 1.4): bx(sh, r-.35, y-1.5, C-.22, r+.35, y+1.5, C, HULL, BLK, 0, False); bx(sh, r-.28, y-1.4, C-.25, r+.28, y+1.4, C-.2, WHITE, OFF, 0, False)
+for r, z in H['ways']:                                                                     # the two ways in, through 3 m of wall
+    a, b = r-.96, r+.96; y0, y1 = WL, YA
+    for p, n, m, c in (([(a, y0, z), (b, y0, z), (b, y1, z), (a, y1, z)], UP, FLOOR, STEEL), ([(a, y0, z+2.6), (b, y0, z+2.6), (b, y1, z+2.6), (a, y1, z+2.6)], -UP, HULL, GREY), ([(a, y0, z), (a, y1, z), (a, y1, z+2.6), (a, y0, z+2.6)], OUT_, HULL, CREAM), ([(b, y0, z), (b, y1, z), (b, y1, z+2.6), (b, y0, z+2.6)], IN, PAINT, TINT)): fc(sh, [P3(*q) for q in p], n, m, c, True)
+    bx(sh, r-.15, y0+.6, z+2.54, r+.15, y1-.6, z+2.6, WHITE, OFF, 0, False); print('door cut', [hall_out.escape.cut(s, hall_out.escape.frame(P3(r, YA, z), (0, 1)), (-.955, -.4, .012), (.955, .8, 2.595)) for s in (sh, col)])
+    sign(sh, P3(a, (y0+y1)/2, z+1.6), OUT_, 2.3, .8, [('ENERGY STORE', .22, .18), ('HALF A JUMP LIVES HERE', .11, -.08, YEL), ('THE OTHER HALF IS OVER THERE', .11, -.25)], NAVY, WHT, .02)
+
+# ================================================================== THE BAYS AND THEIR WHEELS
+NAMES = ('NIGEL', 'DIZZY', 'KEITH', 'TWIRL', 'WHIZZ', 'GIDDY', 'SPIN DOCTOR', 'AUNTIE JOAN') if STAR else ('COTTON', 'WOOL', 'DELICATES', 'SPIN ONLY', 'ALSO SPIN', 'STILL SPIN', 'MORE SPIN', 'NOT A DRYER')
+SUBS = ('HAS NEVER STOPPED', 'DO NOT WATCH FOR LONG', 'WOBBLES ON MONDAYS', 'TURNS LEFT', 'TURNS RIGHT, PROUDLY', 'WAVE BACK', 'EVERY STORY HAS A SPIN', 'KNITS WHILE TURNING') if STAR else ('40 DEGREES.  30,000 REVS', 'SHRINKS SHIPS', 'IT IS NOT', 'NO WATER.  NO SOAP', 'SAME AS SPIN', 'SEE SPIN', 'ASK SPIN', 'STOP ASKING')
+PR = 3.3; YB_ = H['bays']; EDGE = [YA]+[(a+b)/2 for a, b in zip(YB_, YB_[1:])]+[YB]; UP_X = AXIS @ UP
+def ring3(s, yc, zc, r, prof, n, mat, c, smooth=False): old = s.M; s.mat(M.Translation(P3(r, yc, zc)) @ AXIS); lathe(s, (0, 0, 0), prof, n, mat, c, smooth); s.mat(old)
+def rotor(k):
+    s = proto(f'Wheel{k}'); s.mat(AXIS); cs = ((TINT, YEL), (DRED, WHT), (SKYB, ORANGE), (GO, CREAM))[k % 4]
+    lathe(s, (0, 0, 0), [(2.6, -2.25), (RW, -2.25), (RW, 2.25), (2.6, 2.25)], 48, MECH, CARBON, False); lathe(s, (0, 0, 0), [(2.6, 2.25), (2.6, -2.25)], 48, MECH, COPPER, True); lathe(s, (0, 0, 0), [(.8, -2.6), (.8, 2.7), (.5, 2.9), (0, 2.95)], 24, MECH, STEEL)
+    for i in range(6):                                                                     # spokes, and bright curls on the ring so that the turning can be seen
+        a = pi*i/3; u, v = V((math.cos(a), math.sin(a), 0)), V((-math.sin(a), math.cos(a), 0)); obox(s, u*1.7+V((0, 0, 1.2)), u, v, UP, .95, .28, .5, HULL, shade(OFF, .8)); obox(s, u*1.7-V((0, 0, 1.7)), u, v, UP, .95, .28, .5, HULL, shade(OFF, .8)); m = 6
+        for j in range(m):
+            q = [(lerp(2.7, RW-.1, t/m), a+.5*(t/m)**1.5+w) for t, w in ((j, 0), (j+1, 0), (j+1, .34), (j, .34))]; fc(s, [(r*math.cos(b), r*math.sin(b), 2.262) for r, b in q], UP, PAINT, cs[i % 2])
+    if not STAR:                                                                           # what people put in
+        for i in range(9): a, r = 2*pi*i/9+.3, 1.9+.35*(i % 3); cabin.blob(s, (r*math.cos(a), r*math.sin(a), 2.0+.2*(i % 2)), (.5, .36, .22), CLOTH, (DRED, WHT, SKYB, PINK, YEL, GO, LILAC)[(i+k) % 7], 1, 12, a)
+    elif k == 5: box(s, (0, 1.5, 2.75), (1., 1.4, .06), PAINT, WHT); text(s, 'HELLO', .26, (0, 1.5, 2.79), XV, YV, PAINT, DRED, 2)
+    elif k == 2: stores.gnome(s, 0, 0, 2.95, 0)
+    s.mat(M()); return s
+for l, z0 in enumerate((F, ZG)):
+    zc = z0+6.
+    for b, yc in enumerate(YB_):
+        k = 4*l+b; y0, y1 = EDGE[b], EDGE[b+1]; cor = [math.atan2(z-zc, y-yc) for y in (y0, y1) for z in (z0, z0+12)]; an = sorted([2*pi*i/36-pi for i in range(36)]+cor)
+        def rim(a):
+            c, s_ = math.cos(a), math.sin(a); t = min([(y1-yc)/c if c > 1e-9 else (y0-yc)/c if c < -1e-9 else 1e9, 6./abs(s_) if abs(s_) > 1e-9 else 1e9]); return yc+c*t, zc+s_*t
+        for a0, a1 in zip(an, an[1:]+[an[0]+2*pi]):                                        # face of the armour, with the round port in it
+            if a1-a0 < 1e-6: continue
+            q = lambda a, r: (yc+r*math.cos(a), zc+r*math.sin(a)); (ya, za), (yb, zb), (yp, zp), (yq, zq) = q(a0, PR), q(a1, PR), rim(a1), rim(a0); fc(sh, [P3(FR, ya, za), P3(FR, yb, zb), P3(FR, yp, zp), P3(FR, yq, zq)], IN, HULL, shade(CREAM if l else (.50, .50, .53), .9))
+            fc(sh, [P3(FR, ya, za), P3(FR, yb, zb), P3(FR+1.2, yb, zb), P3(FR+1.2, ya, za)], V((0, yc-(ya+yb)/2, zc-(za+zb)/2)), HULL, STEEL)
+        fc(col, [P3(FR, y0, z0), P3(FR, y1, z0), P3(FR, y1, z0+12), P3(FR, y0, z0+12)], IN, HULL, OFF)
+        a, d, e, h = yc-BAY_, yc+BAY_, z0+SL, z0+12-SL; r0, r1 = FR+1.2, HF-.1               # inside of the bay
+        for p, n, c in (([(r0, a, e), (r1, a, e), (r1, a, h), (r0, a, h)], YV, (.40, .41, .44)), ([(r0, d, e), (r1, d, e), (r1, d, h), (r0, d, h)], -YV, (.40, .41, .44)), ([(r0, a, e), (r1, a, e), (r1, d, e), (r0, d, e)], UP, (.30, .31, .34)), ([(r0, a, h), (r1, a, h), (r1, d, h), (r0, d, h)], -UP, (.34, .35, .38)), ([(r1, a, e), (r1, d, e), (r1, d, h), (r1, a, h)], IN, DRED)): fc(sh, [P3(*w) for w in p], n, HULL, c)
+        for i in range(10): bx(sh, r1-.06, a+1.1*i+.1, e+.05, r1-.02, a+1.1*i+.55, e+.6, PAINT, YEL, 0, False)
+        sign(sh, P3(r1-.02, yc, h-1.1), IN, 7, 1.2, [('THIS SIDE GOES FIRST', .7, 0, WHT)], DRED)
+        for t in (-1, 1): bx(sh, r0+.5, yc+t*5.42-.05, zc-3, r0+1., yc+t*5.42+.05, zc+3, WHITE, OFF, 0, False)
+        ring3(mc, yc, zc, FR, [(4.05, 0), (4.05, .3), (3.8, .5), (3.45, .5), (PR, .3), (PR, 0)], 48, HULL, TINT); ring3(mc, yc, zc, FR, [(3.72, .505), (3.62, .505)], 48, ARC, OFF); ring3(mc, yc, zc, FR, [(PR, .12), (0, .12)], 48, PANE, OFF)
+        for i in range(24): t = 2*pi*(i+.5)/24; o = P3(FR, yc+3.92*math.cos(t), zc+3.92*math.sin(t)); cyl(mc, o+IN*.3, o+IN*.46, .1, None, 6, MECH, STEEL, False)
+        for i in (-1, 1): bx(mc, FR-.7, yc-3.9, zc+i*1.5-.35, FR, yc-4.45, zc+i*1.5+.35, MECH, GUN, .05, False)                    # hinges and the bolt
+        bx(mc, FR-.75, yc+3.6, zc-.5, FR-.1, yc+4.5, zc+.5, PAINT, YEL, .06, False); bx(mc, FR-.95, yc+3.9, zc-.12, FR-.7, yc+4.2, zc+1.2, PAINT, DRED, .04, False)
+        w = rotor(k); d_ = (1 if b % 2 else -1)*(1 if l else -1); ITEMS.append((f'Spin_X_{d_*(9+k)}_Wheel{k}', w, M.Translation(P3(8.6, yc, zc))))
+        for r in (5.3, 12.6):                                                              # bearings, each pair of bays on one frame
+            ring3(mc, yc, zc, r+.3, [(1.1, 0), (1.1, .6), (.85, .6)] if r > 9 else [(.95, 0), (.95, .3), (.6, .3)], 24, HULL, ORANGE); [cyl(mc, P3(r, yc+.9*math.cos(t), zc+.9*math.sin(t)), P3(r, yc+5.45*math.cos(t), zc+5.4*math.sin(t)), .17, None, 10, HULL, ORANGE) for t in (-pi/2, pi/6, 5*pi/6)]
+        b % 2 or (bx(mc, FR-.35, yc-1.5, z0+11.05, FR, yc+13.7, z0+11.6, HULL, ORANGE, .05, False), sign(mc, P3(FR-.35, yc+6.1, z0+11.32), IN, 6.6, .44, [('ONE FRAME FOR TWO.  THEY TURN AGAINST EACH OTHER', .2, 0)], ORANGE, WHT, .02))
+        yd = yc-5.; sign(wk, P3(FR, yd, z0+3.0), IN, 1.75, 1.15, [(NAMES[k], .30, .3), (f'WHEEL {k+1}   300 TONNES', .12, .02, YEL), (SUBS[k], .12, -.2), ('OPEN ONLY WHEN IT IS ASLEEP', .1, -.42, YEL)], TINT)
+        bx(wk, FR-.32, yd-.7, z0+.9, FR, yd+.7, z0+2.2, PAINT, CREAM, .04); bx(wk, FR-.345, yd-.55, z0+1.45, FR-.315, yd+.15, z0+2.05, (SCREEN, SCREEN2)[k % 2], OFF, 0, False)
+        for i in range(4): o = P3(FR-.32, yd+.42, z0+2.02-.15*i); cyl(wk, o, o+IN*.04, .05, None, 12, (GREEN, WHITE, ARC, GREEN)[i], OFF)
+        o = P3(FR-.32, yd, z0+1.2); cyl(wk, o, o+IN*.06, .17, None, 20, MECH, STEEL); obox(wk, o+IN*.06, YV, UP, IN, .03, .15, .05, PAINT, DRED); text(wk, ('MORE', 'STOP', 'HUM', 'WASH')[k % 4], .1, P3(FR-.335, yd-.42*sx, z0+1.2), UP.cross(IN), UP, PAINT, NAVY, 2)
+    leads.duct(mc, [P3(1.5, YB-.6, z0+11.2), P3(1.5, YA+1.6, z0+11.2)], .42, False, 9., ('JUMP LEADS', '190,000 AMPERES')) if l == 0 else None
+    for yc in YB_: bx(mc, 1.1, yc-.3, z0+10.1, FR, yc+.3, z0+10.8, MECH, COPPER, .04, False) if l == 0 else None
+leads.duct(mc, [P3(1.5, YB-.6, ZT-.8), P3(1.5, YA+1.6, ZT-.8), P3(-17, YA+1.6, ZT-.8), P3(-17, YA+1.6, ZT-2.4), P3(-17, YA, ZT-2.4)], .42, True, 9., ('JUMP LEADS', '190,000 AMPERES')); leads.duct(mc, [P3(1.5, YA+1.6, ZG-.8), P3(1.5, YA+1.6, ZT-.8)], .42)
+for yc in YB_: bx(mc, 1.1, yc-.3, ZG+9.6, FR, yc+.3, ZG+10.9, MECH, COPPER, .04, False)
+
+# ================================================================== GALLERIES AND STAIRS
+def deck(r0, y0, r1, y1, z, t=.3):
+    bx(wk, r0, y0, z-t, r1, y1, z, HULL, GREY); n, m = max(1, round((r1-r0)/3)), max(1, round((y1-y0)/4))
+    for i in range(n):
+        for j in range(m): fc(wk, [P3(lerp(r0, r1, a/n), lerp(y0, y1, b/m), z+.006) for a, b in ((i, j), (i+1, j), (i+1, j+1), (i, j+1))], UP, FLOOR, g(STEEL, 1., 1.15))
+def rl(r0, y0, r1, y1, z): rail(wk, P3(r0, y0, z), P3(r1, y1, z))
+for z in (ZG, ZT):
+    deck(-HF, YA, W0, YB, z); deck(W0, YA, W1, W2, z); deck(W0, W3, W1, YB, z); deck(W1, YA, FR, YB, z); l0, l1 = (SB, SB+1.6) if z == ZG else (SA-1.6, SA)
+    rl(W0, W2, W1, W2, z); rl(W0, W3, W1, W3, z); rl(W1, W2, W1, W3, z); rl(W0, W2, W0, l0, z); rl(W0, l1, W0, W3, z)
+    for y in US(W2, W3, 14): bx(wk, .02, y-.35, z+.01, .3, y+.05, z+.016, PAINT, DRED, 0, False)
+    for y in US(YA+4, YB-4, 6): cyl(wk, P3(-HF, y, z-4), P3(W0-.4, y, z-.3), .14, None, 8, PAINT, TINT)
+deck(CR, YA, -HF, CY, ZT)
+for z in (F, ZG, ZT):                                                                      # keep off
+    for i in range(44): bx(wk, -.12 if z == F else .42, YA+4+i, z+.008, .0 if z == F else .54, YA+4.6+i, z+.014, PAINT, (DRED, YEL)[i % 2], 0, False)
+    for y in (-137.2, -112.8): text(wk, 'KEEP BEHIND THE LINE WHILE THEY SPIN', .26, P3(.95, y, z+.018), YV*-sx if sx > 0 else YV, OUT_, PAINT, YEL, 2)
+JK = [('DECK 31', 'UP.  LIKE THE BILLS'), ('DECK 30', 'LEGS ARE ENERGY STORES TOO'), None, ('DECK 28', 'STILL SPINNING'), ('DECK 27', 'SO ARE YOU'), None]
+for i in range(6):
+    z0, z1 = F+4.*i, F+4.*(i+1); up = i % 2 == 0; a, b = sorted((sx*(XC+r) for r in ((L0, L1) if up else (M0, M1)))); flight(wk, a, b, *((SA, SB) if up else (SB, SA)), z0, z1)
+    y0, y1 = (SB, SB+1.6) if up else (SA-1.6, SA); deck(W0, y0, M1+.1, y1, z1, .2); yo = SB+1.55 if up else SA-1.55; rl(W0, yo, M1+.1, yo, z1); rl(M1+.05, y0, M1+.05, y1, z1)
+    if z1 not in (ZG, ZT): rl(W0+.05, y0, W0+.05, y1, z1)
+    if i == 5: rl(W0, SA-.05, L1+.1, SA-.05, z1)
+    if JK[i]: n = V((0, -1 if up else 1, 0)); sign(wk, P3(M1-.8, yo+n.y*.06, z1+1.75), n, 1.5, .6, [(JK[i][0], .24, .1), (JK[i][1], .12, -.17, YEL)], TINT)
+for y in (SA-1.75, SB+1.75):
+    for r in (W0+.15, M1+.25): bx(wk, r-.13, y-.13, F, r+.13, y+.13, ZT-.31, HULL, TINT)
+for z, t, u in ((F, 'DECK 32', 'WHEELS 1 TO 4'), (ZG, 'DECK 29', 'WHEELS 5 TO 8'), (ZT, 'DECK 26', 'THE WAY OUT IS HERE')): sign(wk, P3(-HF+.36, -128.6, z+2.3), OUT_, 3.4, 1.3, [(t, .55, .2), (u, .24, -.35, YEL)], TINT)
+sign(wk, P3(-3.5, YA+.02, ZG+3.2 if False else ZT-4.6), YV, 8.6, 3., [('ENERGY STORE', .95, .72), ('ONE POINT TWO TERAJOULES, SPINNING', .34, -.05, YEL), ('80 METRES FROM THE HYDROGEN, ON PURPOSE', .3, -.6), ('IF YOU HEAR A CLICK: THAT WAS FINE.  TWO CLICKS: RUN', .26, -1.12, YEL)], NAVY)
+sign(wk, P3(-2.2, YB-.02, ZT-4.6), -YV, 7.6, 3., [('BEFORE CHARGING', .55, .95, YEL), ('1  EVERYBODY OUT', .34, .35), ('2  YOU TOO, DEREK' if STAR else '2  LAUNDRY OUT', .34, -.05), ('3  SHUT BOTH DOORS', .34, -.45), ('4  THEN PRESS THE BUTTON.  THEN.', .34, -.95, YEL)], DRED)
+
+# ================================================================== TOP LEVEL: DESK, GAUGE, HOIST
+def desk(s, c):
+    box(s, (0, 0, .5), (3.6, .8, 1.), PAINT, CREAM, .04); box(c, (0, 0, .6), (3.6, .8, 1.2)); obox(s, V((0, -.05, 1.0)), XV, V((0, .92, .38)), V((0, -.38, .92)), 1.7, .38, .05, MECH, GUN)
+    for i, x in enumerate((-1.2, -.4, .4, 1.2)): box(s, (x, .32, 1.55), (.74, .06, .5), MECH, GUN, .02); box(s, (x, .285, 1.55), (.68, .02, .44), (SCREEN, SCREEN2)[i % 2], OFF)
+    for i in range(8): cyl(s, (-1.4+.4*i, -.12, 1.0), (-1.4+.4*i, -.15, 1.09), .05, None, 10, PAINT, (DRED, YEL, GO, WHT)[i % 4])
+    cabin.mug(s, 1.55, .1, 1.05, YEL); text(s, 'DESK OF PATIENCE' if STAR else 'PLEASE TAKE A NUMBER', .13, (0, -.405, .72), XV, UP, PAINT, NAVY, 2); text(s, 'CHARGING TIME: 40 MINUTES.  BRING A BOOK', .075, (0, -.405, .5), XV, UP, PAINT, DRED, 2); stores.duck(s, -1.6, .05, 1.05, .4, 1.4)
+put(-4.8, -148.0+.2, ZT, pi, desk); put(-4.4, -146.9-.05, ZT, .3, lambda s, c: (cyl(s, (0, 0, 0), (0, 0, .5), .05, None, 8, MECH, STEEL), lathe(s, (0, 0, .5), [(.24, 0), (.26, .06), (0, .1)], 18, CLOTH, DRED), cyl(s, (0, 0, 0), (0, 0, .04), .26, None, 16, MECH, GUN))) if False else None
+o = P3(-HF+.36, -120.5, ZT+2.2); obox(wk, o, YV, UP, OUT_, 2.2, 1.35, .08, PAINT, NAVY); n = OUT_; rt = UP.cross(n); o = o+n*.09+UP*-.75      # charge gauge
+for i in range(24): a0, a1 = pi-pi*i/24, pi-pi*(i+1)/24; fc(wk, [o+rt*r*math.cos(a)+UP*r*math.sin(a) for r, a in ((1.2, a0), (1.6, a0), (1.6, a1), (1.2, a1))], n, PAINT, GO if i < 14 else YEL if i < 20 else DRED)
+a = .42; cyl(wk, o+n*.04, o+n*.04+rt*1.45*math.cos(a)+UP*1.45*math.sin(a), .05, .015, 8, PAINT, WHT); cyl(wk, o, o+n*.07, .14, None, 16, MECH, STEEL); [text(wk, t, .17, o+rt*x+UP*z+n*.01, rt, UP, PAINT, WHT, 2) for t, x, z in (('NAP', -1.85, .2), ('HUM', 0, 1.78), ('OH', 1.85, .2), ('CHARGE', 0, .42))]
+bx(wk, W0+1.5, YA+.1, C-1.25, W0+1.9, YB-.1, C-.7, HULL, YEL, 0, False); bx(wk, W1-1.9, YA+.1, C-1.25, W1-1.5, YB-.1, C-.7, HULL, YEL, 0, False)      # hoist over the well
+s = proto('Hoist'); box(s, (0, 0, 0), (6.6, 1.6, .4), HULL, YEL, .04); box(s, (.6, 0, -.1), (1.2, 1.2, .9), MECH, GUN, .05); cyl(s, (0, 0, -.2), (0, 0, -9), .035, None, 6, MECH, STEEL); lathe(s, (0, 0, -9.6), [(0, 0), (.26, .1), (.26, .5), (0, .65)], 16, PAINT, YEL); stores.torus(s, V((0, 0, -9.85)), XV, UP, .22, .05, STEEL); [text(s, 'HOOK.  NOT FOR COATS', .22, (0, e*.81, 0), XV*-e, UP, PAINT, BLK, 2) for e in (-1, 1)]
+ITEMS.append(('Slide_Z_1_1500_Hoist', s, M.Translation(P3((W0+W1)/2, -125, C-1.45))))
+
+# ================================================================== FLOOR
+def post2(s, c, w, lines, bg, z=2.6):
+    for e in (-1, 1): cyl(s, (e*w*.42, 0, 0), (e*w*.42, 0, z), .05, None, 8, PAINT, STEEL); cyl(c, (e*w*.42, 0, 0), (e*w*.42, 0, z), .08, None, 6)
+    box(s, (0, 0, z), (w, .08, 1.7), PAINT, bg); [text(s, t, min(q, 1.28*w/len(t)), (0, -e*.047, z+dz), XV*e, UP, PAINT, k, 2) for e in (1, -1) for t, q, dz, k in lines]
+if STAR:                                                                                   # the backup: Brian, in his own wheel
+    HR, HY, HZ = 3.6, -136.5, F+4.3; o = P3(-4.6, HY, HZ); s = proto('HamsterWheel')
+    for y in (-1.1, 1.1): stores.torus(s, V((0, y, 0)), XV, UP, HR, .1, YEL, 48, 8)
+    for i in range(40): a = 2*pi*i/40; q = V((HR*math.cos(a), 0, HR*math.sin(a))); cyl(s, q-YV*1.1, q+YV*1.1, .05, None, 6, MECH, STEEL, False)
+    for i in range(6): a = pi*i/3; cyl(s, (0, 1.1, 0), (HR*math.cos(a), 1.1, HR*math.sin(a)), .06, None, 8, PAINT, YEL)
+    cyl(s, (0, 1.0, 0), (0, 1.5, 0), .25, None, 16, MECH, GUN); ITEMS.append(('Spin_Z_-14_HamsterWheel', s, M.Translation(o))); ft = lambda x, z: o+V((x, 0, z))
+    for e in (-1, 1): cyl(mc, o+V((e*2.4, 1.7, F-HZ)), o+V((0, 1.7, 0)), .16, None, 10, PAINT, TINT); cyl(mc, o+V((e*2.4, 1.7, F-HZ)), o+V((e*2.4, -1.7, F-HZ+.12)), .14, None, 8, PAINT, TINT)
+    old = col.M; col.mat(M()); box(col, o+V((0, 0, -.2)), (7.4, 3.4, 8.2)); col.mat(old)
+    s = proto('Brian'); B = lambda p, r, c=FUR, n=18: cabin.blob(s, p, r, CLOTH, c, 1, n)      # runs towards +x
+    B((0, 0, 0), (1.15, .72, .72)); B((.05, 0, -.18), (1.0, .62, .6), WHT); B((1.0, 0, .3), (.62, .56, .54)); B((1.36, 0, .14), (.32, .36, .28), WHT); B((1.66, 0, .22), (.08, .1, .07), PINK, 10); B((-1.18, 0, 0), (.13, .1, .1), PINK, 10); B((-.45, 0, .22), (.62, .66, .56), shade(FUR, .8))
+    for e in (-1, 1): B((.78, e*.42, .82), (.16, .1, .2), PINK, 12); B((1.32, e*.4, .44), (.11, .08, .13), BLK, 12); B((1.40, e*.44, .5), (.035, .03, .035), WHT, 8); B((.7, e*.42, -.66), (.3, .13, .15), PINK, 10); B((-.75, e*.45, -.66), (.34, .15, .15), PINK, 10)
+    box(s, (.72, 0, .87), (.14, .95, .1), CLOTH, DRED, .03)
+    ITEMS.append(('Slide_Y_40_12_Brian', s, M.Translation(o+V((0, 0, -HR+.95)))))
+    put(-4.6, -141.6, F, 0, lambda s, c: post2(s, c, 6., [('BACKUP POWER: BRIAN', .42, .42, YEL), ('OUTPUT: ONE LIGHT BULB, SOMETIMES', .24, -.02, WHT), ('MORALE: 1.2 TERAJOULES', .24, -.42, WHT)], NAVY))
+    put(-.9+-8.6, -131.5, F, .3, lambda s, c: (lathe(s, (0, 0, 0), [(.9, 0), (1.05, .5), (.95, .5), (.85, .3), (0, .34)], 28, PAINT, DRED), cyl(c, (0, 0, 0), (0, 0, .5), 1., None, 10), [cabin.blob(s, (.7*math.cos(i*2.4)*(i/22)**.5, .7*math.sin(i*2.4)*(i/22)**.5, .42), (.13, .07, .05), PAINT, (WOOD, CREAM)[i % 2], 1, 8, i) for i in range(22)], text(s, 'BRIAN', .26, (0, -1.03, .25), XV, UP, PAINT, WHT, 2)))
+    put(-9.6, -128.8, F, 0, lambda s, c: ([(cabin.blob(s, (x, y, z), (.5, .38, .24), CLOTH, CREAM, 1, 14), text(s, 'SEEDS', .16, (x, y-.385, z), XV, UP, PAINT, NAVY, 2)) for x, y, z in ((0, 0, .24), (1.05, .1, .24), (.5, 0, .66))], box(c, (.5, 0, .45), (2.1, .9, .9))))
+    put(-10.6, -110.5, F, pi/2, lambda s, c: post2(s, c, 4.6, [('BRIANS TEAM', .4, .42, YEL), ('EMPLOYEE OF THE MONTH: BRIAN', .22, 0, WHT), ('EVERY MONTH', .22, -.4, WHT)], GO, 2.3))
+else:                                                                                      # somebody thought these were washing machines
+    k = random.Random(5); cols = (DRED, YEL, SKYB, GO, PINK, ORANGE, LILAC, WHT)
+    def heap(s, c):
+        lathe(s, (0, 0, 0), [(2.6, 0), (1.9, .7), (1.0, 1.4), (0, 1.8)], 20, CLOTH, (.30, .28, .34)); cyl(c, (0, 0, 0), (0, 0, 1.5), 2.2, 1., 10)
+        for i in range(150): a, t = k.uniform(0, 2*pi), k.random()**.5; r = 2.65*t; z = 1.85*(1-t)**.9+.08; cabin.blob(s, (r*math.cos(a), r*math.sin(a), z), (.3, .1, .08), CLOTH, k.choice(cols), 1, 8, k.uniform(0, pi)); cabin.blob(s, (r*math.cos(a)+.22, r*math.sin(a), z+.05), (.1, .1, .16), CLOTH, k.choice(cols), 1, 6)
+    put(-4.6, -136.5, F, 0, heap); put(-4.6, -140.6, F, 0, lambda s, c: post2(s, c, 6., [('LOST SOCKS', .46, .42, YEL), ('17 JUMPS, 17 SOCKS.  THEN IT GOT WORSE', .24, -.02, WHT), ('ALL LEFT FEET', .24, -.42, WHT)], NAVY))
+    def table(s, c):
+        box(s, (0, 0, .88), (3., 1.1, .07), PAINT, WOOD, .02); [box(s, (e*1.35, f*.42, .43), (.08, .08, .86), MECH, STEEL) for e in (-1, 1) for f in (-1, 1)]; box(c, (0, 0, .5), (3., 1.1, 1.))
+        for i, x in enumerate((-1.1, -.5, .1, .7)): [box(s, (x, 0, .95+.07*j), (.46, .56, .06), CLOTH, cols[(3*i+j) % 8], .02) for j in range(3+i % 3)]
+        text(s, 'FOLDING IS FREE', .13, (0, -.552, .885), XV, UP, PAINT, WHT, 2)
+    put(-10.4, -131., F, pi/2, table)
+    def basket(s, c, q): lathe(s, (0, 0, 0), [(.32, 0), (.42, .5), (.38, .5), (.3, .06)], 20, PAINT, (SKYB, PINK, YEL, WHT)[q]); [cabin.blob(s, (.2*math.cos(2*i), .2*math.sin(2*i), .5+.05*(i % 2)), (.2, .16, .12), CLOTH, cols[(q+i) % 8], 1, 10) for i in range(5)]; cyl(c, (0, 0, 0), (0, 0, .6), .4, None, 8)
+    for q, (r, y) in enumerate(((-1.4, -132.), (-1.6, -130.8), (-8.2, -133.4), (-2.2, -120.))): put(r, y, F, 0, lambda s, c: basket(s, c, q))
+    put(-10.6, -110.5, F, pi/2, lambda s, c: post2(s, c, 4.6, [('THIS IS NOT A LAUNDRY', .32, .42, YEL), ('YOUR JUMPER IS NOW IN ORBIT', .22, 0, WHT), ('IT IS VERY CLEAN', .22, -.4, WHT)], DRED, 2.3))
+    for j, (y, z) in enumerate(((-141, ZT+1.6), (-127, ZG+1.9), (-107.6, ZG+1.9))):          # washing lines across the well
+        n = 16; f = lambda t: P3(lerp(W0, W1, t), y, z-1.1*(1-(2*t-1)**2)+.0)
+        for i in range(n): cyl(pr, f(i/n), f((i+1)/n), .015, None, 5, PAINT, WHT, False)
+        for i in range(6):
+            p = f((i+.8)/6.6); c_ = cols[(i*3+j) % 8]; box(pr, p-UP*.42, (.62, .05, .8), CLOTH, c_, .02); [obox(pr, p+V((e*.36, 0, -.12)), V((e*.8, 0, -.6)), YV, V((e*.6, 0, .8)), .26, .024, .16, CLOTH, c_) for e in (-1, 1)]; i % 2 and [box(pr, p-UP*(.3+.2*q), (.625, .056, .07), CLOTH, WHT) for q in range(3)]
+put(-10.8, -106.2, F, .6, lambda s, c: eva.helm(s, 0, 0, .18, 0, ORANGE)); put(-10.9, -104.8, ZT, 0, lambda s, c: (s.mat(s.M @ M.Scale(2.4, 4)), stores.cactus(s, 0, 0, 0, 0)))
+SOCK += [(f'Light_Bay_{i}', P3(r, y, z)) for i, (r, y, z) in enumerate(((-4.5, -140, -10), (-4.5, -112, -10), (-4.5, -140, -21), (-4.5, -108, -21), (-4.5, -128, -29)))]
+E = 1.65; hall_out.finish(f'energy_{SIDE.lower()}', 'Energy store, '+('starboard' if STAR else 'port'), [sh, mc, wk, pr], ITEMS, SOCK, tuple(min(sx*(XC+a), sx*(XC+b)) if i == 0 else v for i, (v, a, b) in enumerate(((0, CR, HF), (WL+.05, 0, 0), (F, 0, 0)))), (max(sx*(XC+CR), sx*(XC+HF)), YB, C),
+    {'top': (P3(-13, -147, ZT+E), P3(0, -122, -20), 12), 'fore': (P3(-13, -103, ZG+E), P3(2, -130, -26), 12), 'floor': (P3(-12.5, -103, F+E), P3(-1, -132, -30), 13), 'wheel': (P3(-13, -131.5, ZG+E), P3(3, -131.1, ZG+5.6), 15), 'mid': (P3(-12.5, -147, F+E), P3(-3, -130, -31), 13), 'pet': (P3(-10.5, -145, F+E), P3(-4.6, -136.5, F+2.4), 17), 'desk': (P3(-10, -143.5, ZT+E), P3(-4.5, -150, ZT+.8), 16), 'in': (P3(-18, -144, ZT+E), P3(-18, -153, ZT+1.4), 15), 'gauge': (P3(-4, -148.5, ZT+E), P3(-14, -120, ZT+1.6), 18), 'panel': (P3(.2, -139.5, F+E), P3(3, -135.8, F+2.2), 18), 'up': (P3(-10, -124, F+E), P3(1, -128, -14), 11), 'side': (P3(1.4, -147, ZG+E), P3(1, -110, ZG+3), 14)})
