@@ -115,7 +115,7 @@ def hull(z):
         k = sg[(np.abs(sg[..., 0]) < 54).all(1) & (sg[..., 1] > 170).all(1) & (sg[..., 1] < 264).all(1)]; g = unary_union([g, MultiPoint(k.reshape(-1, 2)).convex_hull]) if len(k) else g
     return g
 ZONES = [  # name, colour, proposed use
- ('Nacelles', '#b9a3c9', 'Propulsion. Unpressurised, reached by crawlways.'), ('Engine rooms', '#d98c7a', 'Main engines, pumps and heat exchangers behind the four thrusters.'), ('Reactor hall', '#e6b36a', 'Reactors, turbines and shielding below the reactor housing.'), ('Propellant tanks', '#e3cf72', 'Main propellant tanks, kept away from the crew.'),
+ ('Nacelles', '#b9a3c9', 'Drive halls, reached on foot down through the aft pylons.'), ('Engine rooms', '#d98c7a', 'Main engines, pumps and heat exchangers behind the four thrusters.'), ('Reactor hall', '#e6b36a', 'Reactors, turbines and shielding below the reactor housing.'), ('Propellant tanks', '#e3cf72', 'Main propellant tanks, kept away from the crew.'),
  ('Cargo spine', '#a9c08f', 'Containers outboard, pipes and cables round the walkway.'), ('Bow prongs', '#9fb8c8', 'Sensor arrays, docking gear and collision space.'), ('Cargo holds', '#c9b089', 'Ship stores and heavy cargo, lifted from the hangar.'), ('Water and air plant', '#86bfc0', 'Drinking water, air plant and food stores. The water also shields the crew.'),
  ('Keel tanks', '#a7a7b8', 'Ballast, waste water and reserve fuel.'), ('Tower, what is left', '#d6a9b8', 'Duct shafts between the inner rooms, and the space outside the ring of cabins.'), ('Reactor housing core', '#e0a08c', 'Shielded plant and second stairs inside the ring of rooms.')]
 def zone_boxes(z):

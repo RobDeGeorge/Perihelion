@@ -271,8 +271,11 @@ def nacelle(name, sx):
             box(s, (side*(x-.6), y, 0), (3.2, 19, 3.4), STRIP); box(s, (side*(x), y+12.5, 0), (5.5, 3, 9), HULL, GREY, .5)
     # intake
     cyl(s, (0, -58, 0), (0, -48, 0), 9.5, 8, 24, MECH, GUN); cyl(s, (0, -48, 0), (0, -46.5, 0), 6.4, 5, 24, STRIP, OFF); cyl(s, (0, -47, 0), (0, -20, 0), .9, .2, 8, HULL, GREY)
-    for i, y in enumerate((-400, -345, -290, -235, -180)):          # collars
-        loft(s, [(y-2.5, pr(28.4)), (y+2.5, pr(28.4))], 'PPPPPPPPP', GREY, 14, None, (HULL, HULL))
+    for i, y in enumerate((-400, -345, -290, -235, -180)):          # collars, open in the middle: the drive hall runs through them
+        loft(s, [(y-2.5, pr(28.4)), (y+2.5, pr(28.4))], 'PPPPPPPPP', GREY, 14, None, (None, None)); a_, b_ = pr(28.4), pr(25)
+        for e in (-1, 1):
+            for k_ in (-1, 1):
+                for j in range(len(a_)-1): q = [V((k_*x_, y+e*2.5, z_)) for x_, z_ in (a_[j], b_[j], b_[j+1], a_[j+1])]; n_ = (q[2]-q[0]).cross(q[3]-q[1]); n_.length > 1e-6 and s.face(q if n_.y*e > 0 else q[::-1], HULL, GREY)
     box(s, (0, -330, 27), (13, 150, 9), HULL, GREY, 2); box(s, (0, -300, -27), (10, 180, 8), MECH, GUN, 2)
     s.mat(base); engine(s, X, -449, Z, 17, 26, 'Thruster_Nacelle_'+('R' if sx > 0 else 'L'))
     if sx < 0: SOCK[-1] = (SOCK[-1][0], (-X, SOCK[-1][1][1], Z))
@@ -287,6 +290,9 @@ def nacelle(name, sx):
             C = [a.lerp(b, t) for a, b in zip(A, Bq)]
             for i in range(6): cyl(s, C[i], C[(i+1) % 6], 1.1, None, 6, HULL, GREY)
 nacelle('Nacelle_R', 1); nacelle('Nacelle_L', -1)
+import halls, carve
+for sx in (1, -1):                           # the way down inside the aft pylon: through the side of the hull and the skin of the nacelle
+    T = M(halls.nac_way(sx)); print('way to the nacelle, faces cut', carve.cut(en, T, (-4.5, 88, -5.2), (2.5, 101, 4.5)), carve.cut(next(q for q in Sec.all if q.name == ('Nacelle_R' if sx > 0 else 'Nacelle_L')), T, (-4.5, 137, -13.2), (2.5, 147, -7.1)))
 
 # ------------------------------------------------------------------ TURRETS, RCS, DOCKING, LIGHTS
 dt = Sec('Details')
