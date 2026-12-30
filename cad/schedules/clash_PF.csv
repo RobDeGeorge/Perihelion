@@ -281,7 +281,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,condensate,CD-23,P,hot water return,HWR-23,36,-68.87,203.29,2.78,at a crossing or corner the row changes its height: offset on site,on site
 23,P,condensate,CD-23,P,hot water return,HWR-23,36,-68.87,219.31,2.76,at a crossing or corner the row changes its height: offset on site,on site
 24,P,hot water return,HWR-24,P,condensate,CD-24,36,28.62,200.63,-1.29,at a crossing or corner the row changes its height: offset on site,on site
-23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,233.55,2.86,at a crossing or corner the row changes its height: offset on site,on site
+23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,256.87,2.86,at a crossing or corner the row changes its height: offset on site,on site
 23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,259.53,2.86,at a crossing or corner the row changes its height: offset on site,on site
 23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,263.39,2.86,at a crossing or corner the row changes its height: offset on site,on site
 24,P,hot water return,HWR-24,P,condensate,CD-24,36,-0.77,226.14,-1.14,at a crossing or corner the row changes its height: offset on site,on site
@@ -464,7 +464,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 6,P,"soil, pumped",SD-06,F,sprinkler,SP-06RC04,26,-4.29,-269.11,71.01,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,1.39,220.42,50.76,at a crossing or corner the row changes its height: offset on site,on site
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,17.38,220.42,50.76,at a crossing or corner the row changes its height: offset on site,on site
-11,P,condensate,CD-11,P,hot water return,HWR-11,26,23.32,220.42,50.76,at a crossing or corner the row changes its height: offset on site,on site
+11,P,condensate,CD-11,P,hot water return,HWR-11,26,22.9,220.42,50.76,at a crossing or corner the row changes its height: offset on site,on site
 11,P,hot water return,HWR-11,P,condensate,CD-11,26,24.18,220.42,50.8,at a crossing or corner the row changes its height: offset on site,on site
 24,P,domestic cold water,IV-24EP05,F,sprinkler,SP-24EP05,26,-86.33,272.36,-0.4,"two pipes cross in the top layer, which holds only one: one dips 50 mm beside the ducts",on site
 23,P,domestic hot water,HW-23,P,compressed air,CA-23,26,-0.91,231.89,2.92,at a crossing or corner the row changes its height: offset on site,on site
@@ -541,8 +541,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z,reason,who moves
 23,P,cold feed to the reactor housing,CF-23,P,compressed air,CA-23,22,5.3,200.38,3.04,at a crossing or corner the row changes its height: offset on site,on site
 24,P,compressed air,CA-24,P,domestic hot water,HW-24,22,-0.88,260.61,-1.12,at a crossing or corner the row changes its height: offset on site,on site
 24,P,compressed air,CA-24,P,domestic hot water,HW-24,22,87.83,260.61,-1.12,at a crossing or corner the row changes its height: offset on site,on site
-24,P,"garden and crop drain, pumped",GD-24,P,vacuum drain,IV-24EM02,22,-1.04,228.44,-0.96,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,"garden and crop drain, pumped",GD-24,P,vacuum drain,IV-24EM01,22,-1.04,228.44,-0.96,the drain keeps its fall: the other pipe is offset on site,Plumbing
+24,P,"garden and crop drain, pumped",GD-24,P,vacuum drain,IV-24EM02,22,-1.04,228.44,-0.96,the drain keeps its fall: the other pipe is offset on site,Plumbing
 24,P,product water,PF riser,F,sprinkler,SP-24EN116,22,-5.27,196.07,-0.58,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site
 4,P,compressed air,CA-04,P,domestic hot water,HW-04,22,-12.99,-268.9,78.82,at a crossing or corner the row changes its height: offset on site,on site
 24,P,"garden and crop drain, pumped",GD-24,F,sprinkler,SP-24,22,66.92,200.35,-0.96,"pipe of DN 100 or more beside the row at a crossing or corner: thicker than its half, offset on site",on site

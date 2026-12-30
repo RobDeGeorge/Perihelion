@@ -174,7 +174,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,vacuum drain,VD-24,P,"soil, pumped",SD-24,49,1.39,181.93,-1.2
 24,P,hot water return,HWR-24,F,sprinkler,SP-24,48,-94.25,178.12,-1.0
 8,P,domestic cold water,CW-08,P,hot water return,HWR-08,48,16.74,220.18,62.88
-11,M,supply air,DOAS-11-3,T,data cables,DC-11TP02,48,-30.19,187.42,51.38
 12,P,domestic cold water,CW-12,P,hot water return,HWR-12,48,25.07,220.18,46.88
 13,P,vacuum drain,VD-13,P,hot water return,HWR-13,48,-33.97,187.73,42.95
 23,P,domestic cold water,CW-23,F,sprinkler,SP-23,48,67.1,318.0,2.86
@@ -515,7 +514,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN71,24,4.49,240.04,-0.75
 23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,232.09,2.92
 23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,259.49,2.86
-23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,265.18,2.86
+23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,263.42,2.86
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,207.87,70.95
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,219.33,70.86
 24,P,vacuum drain,VD-24,P,domestic cold water,CW-24,24,28.95,158.99,-1.17
@@ -855,13 +854,13 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 9,P,vacuum drain,VD-09,P,hot water return,HWR-09,12,24.54,175.91,58.95
 5,M,supply air,05RC20-S,F,sprinkler,SP-05RC20,12,16.6,-397.8,75.53
 4,M,chilled water return,main,F,sprinkler,SP-04RC05,12,11.5,-283.3,79.12
-24,P,hot water return,HWR-24,P,vacuum drain,IV-24EN102,12,-48.39,200.65,-1.14
 24,P,hot water return,HWR-24,P,vacuum drain,IV-24EN120,12,-48.39,200.65,-1.14
+24,P,hot water return,HWR-24,P,vacuum drain,IV-24EN102,12,-48.39,200.65,-1.14
 13,M,supply air,13TC18-S,P,domestic cold water,IV-13TC18,12,-0.79,270.93,43.43
 7,P,domestic hot water,IV-07TC04,F,sprinkler,SP-07TC04,12,12.27,200.57,67.64
 13,P,tested water,TW-13,P,compressed air,CA-13,12,-36.85,169.26,42.98
-23,P,condensate,CD-23,F,sprinkler,SP-23EN100,12,-88.87,200.25,3.02
 23,P,condensate,CD-23,F,sprinkler,SP-23EN83,12,-88.86,200.25,3.02
+23,P,condensate,CD-23,F,sprinkler,SP-23EN100,12,-88.87,200.25,3.02
 23,P,vacuum drain,VD-23,F,sprinkler,SP-23,12,28.93,158.91,2.88
 23,P,nitrogen,N2-23,P,condensate,CD-23,12,-69.03,200.59,2.88
 4,P,hot water return,HWR-04,P,domestic cold water,IV-04RK01,12,10.85,-263.48,78.95
