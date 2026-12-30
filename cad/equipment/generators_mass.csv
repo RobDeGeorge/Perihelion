@@ -1,5 +1,5 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-Pad and shim,10,steel S355,7850.0,0.004,0.04,0.4,-0.370,0.000,0.025
+Pad and shim,8,steel S355,7850.0,0.004,0.04,0.3,0.438,0.000,0.025
 "Base frame, long beam HEB 300",2,steel S355,7850.0,0.096,0.75,1.5,-0.000,0.000,0.200
 "Base frame, cross beam",6,steel S355,7850.0,0.022,0.17,1.0,0.268,-0.000,0.194
 "Base frame, top plate",1,steel S355,7850.0,0.256,2.01,2.0,0.040,-0.000,0.335
@@ -44,4 +44,4 @@ Valve actuator,1,"steel, cast",7850.0,0.013,0.10,0.1,-2.760,-0.800,1.125
 Oil tank,1,steel 304L,7900.0,0.021,0.17,0.2,-2.410,0.000,0.189
 Oil,1,oil,870.0,0.252,0.22,0.2,-2.410,0.000,0.173
 "Oil pumps, filter, cooler",1,finned tubes,1500.0,0.251,0.38,0.4,-1.060,0.000,0.199
-TOTAL,,,,,,33.7,0.350,-0.014,1.067
+TOTAL,,,,,,33.7,0.358,-0.014,1.069

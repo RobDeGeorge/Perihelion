@@ -1,8 +1,8 @@
 """One flywheel of the energy stores as solids, with its bearings and frame, and all sixteen in place. Sizes from halls.ENERGY; wheel from S-142 (cad/struct_jump.py).
 Drawn at the origin with its axis along x, inboard to -x as on the starboard side.      usage: python flywheel.py      writes step/flywheel.step and flywheel_mass.csv"""
 from kit import *
-H = halls.ENERGY; RO, RI, W = H['R'], 2.6, 4.5; XW = 8.6; E, G = 145e9, 9.81               # rim: outer and inner radius, width; distance of the wheel outboard of the nacelle axis; energy
-S0, S1 = -3.9, 4.6; B0, B1 = 5.3-XW, 12.6-XW; RS, TS = .60, .05; BAY, HB = H['bay'], 6-H['slab']      # ends of the shaft and the two bearing frames, along the axis from the wheel; shaft; half the bay along the ship and upright
+H = halls.ENERGY; RO, RI, W = H['R'], 2.6, 4.5; XW = H['mid']; E, G = 145e9, 9.81               # rim: outer and inner radius, width; distance of the wheel outboard of the nacelle axis; energy
+S0, S1 = -3.7, 4.6; B0, B1 = 5.8-XW, 13.1-XW; RC = 2.; RS, TS = .60, .05; BAY, HB = H['bay'], 6-H['slab']      # ends of the shaft and the two bearing frames, along the axis from the wheel; shaft; half the bay along the ship and upright
 X = (1, 0, 0); O = (0, 0, 0)
 def ringx(r0, r1, a, b): return revolve([(a, r0, 0), (b, r0, 0), (b, r1, 0), (a, r1, 0)], O, X)
 def build():
@@ -29,7 +29,7 @@ if __name__ == '__main__':
     check('turning mass against 300 t', f'{m:.1f} t', abs(m/300-1) < .02); print(f'   inertia {J/1e6:.3f} million kg m2, {om*30/pi:.0f} rev/min and {om*RO:.0f} m/s at the rim for 145 GJ')
     I0 = 300e3*(RO**2+RI**2)/2; print(f'   the basis takes all 300 t in the rim: {I0/1e6:.3f}, {math.sqrt(2*E/I0)*30/pi:.0f} rev/min; pull in the fibre {100*(I0/J-1):+.1f} %')
     c = total(turn)[1]; print('   centre of gravity of the turning part along the axis', round(c[0], 3)); still = compound([p.all() for p in L if p not in turn]); g = gap(compound([p.all() for p in turn]), still); check('turning part clear of bearings and frame', f'{g*1e3:.0f} mm', g > .015)
-    sx, by, bz = H['half']-H['front'], BAY, HB; room = box((H['front']+1.2-XW, -by, -bz), (H['half']-.1-XW, by, bz)); over = {p.name: vol(p.all())-vol(common(p.all(), room)) for p in L}; over = {k: round(v, 4) for k, v in over.items() if v > 1e-4}; check('everything inside its armoured bay', over or 'yes', not over)
+    sx, by, bz = H['half']-H['front'], BAY, HB; x0, x1 = H['front']+H['wall_']-XW, H['half']-.1-XW; room = fuse(box((x0, -by+RC, -bz), (x1, by-RC, bz)), box((x0, -by, -bz+RC), (x1, by, bz-RC)), *[cyl((x0, i*(by-RC), j*(bz-RC)), (x1, i*(by-RC), j*(bz-RC)), RC) for i in (-1, 1) for j in (-1, 1)]); check('shaft ends to the walls of the bay', f'{S0-x0:.2f} and {x1-S1:.2f} m', min(S0-x0, x1-S1) > .1); over = {p.name: vol(p.all())-vol(common(p.all(), room)) for p in L}; over = {k: round(v, 4) for k, v in over.items() if v > 1e-4}; check('everything inside its armoured bay', over or 'yes', not over)
     g = gap(compound([p.all() for p in turn[:4]]), box((-9, -by-1, -bz-1), (9, by+1, -bz))); print(f'   rim to the floor of the bay {g:.2f} m')
     print('As in source/build_energy.py:'); print(f'   shaft runs from {-2.95:.2f} to {2.6:.2f}; bearings at {B0:.2f} to {B0+.3:.2f} and {B1-.3:.2f} to {B1+.3:.2f}: gaps {-2.95-(B0+.3):.2f} m and {B1-.3-2.6:.2f} m'); print(f'   upper struts end {BAY-5.45*math.cos(pi/6):.2f} m short of the walls of the bay')
     old = 7.85*(pi*.8**2*5.3+12*1.9*.56*.5)+1.6*pi*(RO**2-RI**2)*W; print(f'   solid steel shaft and spokes would make the turning part {old:.0f} t')

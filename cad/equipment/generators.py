@@ -6,6 +6,7 @@ from kit import *
 import json
 MAT.update({'steel S355': (7850., (.16, .30, .33)), 'steel, cast': (7850., (.62, .56, .42)), 'steel, forged': (7850., (.50, .52, .54)), 'electrical steel': (7400., (.34, .36, .40)), 'finned tubes': (1500., (.70, .45, .25)), 'oil': (870., (.58, .40, .06))})
 P = json.load(open(f'{HERE}/places.json')); KW, KVA = P['gen_kw'], P['gen_kva']; G9 = 9.81; BOX = (6.8, 2.2, 2.6); BAD = []
+FEET_X = (-1.97, -.36, 1.24, 2.84)                                              # m: over the floor beams DB4, which cross the four rooms every 1.60 m (drawings session, set S)
 def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or BAD.append(what)
 X = (1, 0, 0)
 def turn(p, z): return revolve([(x, 0, z-r) for x, r in p], (0, 0, z), X)                  # outline (x, radius) round the shaft at height z; the seam lies at the bottom, away from the pipes
@@ -25,7 +26,7 @@ xs = (S1-SF3)/(SG-SF3); H2 = H1-.80*(H1-HF3-xs*HFG); MS = KW/.95/(H1-H2); QOUT =
 VEL = lambda q, d: q/(pi*d*d/4)
 def build():
     L = []; add = lambda *a, **k: L.append(Part(*a, **k)); F1 = .35                        # top of the base frame
-    PX = (-3.10, -1.75, -.60, 1.05, 2.55); PY = .80
+    PX = FEET_X; PY = .80
     add('Pad and shim', box((-.15, -.15, 0), (.15, .15, .05)), 'steel S355', [move((x, s*PY, 0)) for x in PX for s in (-1, 1)])
     add('Base frame, long beam HEB 300', beam(-3.35, 3.35, 0, .05, .30, .30, .011, .019), 'steel S355', [move((0, s*PY, 0)) for s in (-1, 1)])
     ym = PY-.0055-1e-3; c = prism([(-.15, -ym, 0), (.15, -ym, 0), (.15, ym, 0), (-.15, ym, 0)], (0, 0, .250)); c = cut(c, box((-.2, -ym, .019), (-.0055, ym, .231)), box((.0055, -ym, .019), (.2, ym, .231)))
@@ -102,7 +103,8 @@ if __name__ == '__main__':
     L = build(); m, c = schedule('generators', L); e = extent(L); print('   outline x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f' % (e[0], e[3], e[1], e[4], e[2], e[5])); check('inside 6.8 x 2.2 x 2.6 m of the electrical set', '', e[3] < 3.401 and e[0] > -3.401 and e[4] < 1.101 and e[1] > -1.101 and e[5] < 2.601 and e[2] > -.001)
     o = overlaps(L); [print('     ', *q[:2], f'{q[2]*1e6:,.0f} cm3') for q in o]; check('no two parts in the same place', f'{len(o)}', not o)
     rt = {p.name: p for p in L}; g = gap(rt['Generator, rotor'].shape, rt['Generator, stator core'].shape); check('gap of the rotor', f'{g*1e3:.1f} mm', abs(g-GAP) < 5e-4); tr = compound([p.all() for p in L if p.name.startswith(('Turbine, rotor', 'Turbine, blades'))]); g = gap(tr, rt['Turbine, casing'].shape); check('turbine wheels in the casing', f'{g*1e3:.0f} mm', g > .005)
-    PTS = [(x, s*.80) for x in (-3.10, -1.75, -.60, 1.05, 2.55) for s in (-1, 1)]; W = share(PTS, m, c); T2 = 1.3/P['xd']*KVA/(RPM*pi/30); DF = T2/1.6/3; print(f'   short circuit between two phases: {T2:.0f} kNm, {DF:.0f} kN up and down at each of the six feet under gear and generator')
+    PTS = [(x, s*.80) for x in FEET_X for s in (-1, 1)]; W = share(PTS, m, c); T2 = 1.3/P['xd']*KVA/(RPM*pi/30); DF = T2/1.6/3; print(f'   short circuit between two phases: {T2:.0f} kNm, {DF:.0f} kN up and down at each of the six feet under gear and generator')
+    pair = [W[2*i]+W[2*i+1] for i in range(len(FEET_X))]; wo = sum(p.m*len([1 for q in p.points() if q[0] < FEET_X[0]]) for p in build()); Mo = sum(p.m*G9*(FEET_X[0]-q[0]) for p in build() for q in p.points() if q[0] < FEET_X[0]); print(f'   on the four floor beams: '+', '.join(f'{v:.0f}' for v in pair)+f' kN; {wo:.1f} t beyond the first feet, {Mo:.0f} kNm in two HEB 300'); check('base frame behind the first feet', f'{Mo/2/1.68:.0f} MPa', Mo/2/1.68 < 150)
     check('all feet pressed down at rest', f'{min(W):.0f} kN', min(W) > 0); print(f'   {m*G9/(6.7*1.9):.1f} kPa on the area of the frame'); FEET, CONN, ENV, MASS, HIT = [], [], [], [], []; PL = []
     CN = [('Live steam, 100 bar 540 degC', (-2.76, -.80, 2.60), (0, 0, 1), 100, f'{MS:.1f} kg/s', 'assumed'), ('Exhaust steam, 3 bar', (-1.935, 0, 2.60), (0, 0, 1), 400, f'{MS:.1f} kg/s', 'assumed'), ('Generator cooler, water in 38 degC', (.95, 1.05, 2.25), (0, 1, 0), 65, '5.5 L/s', 'flow: set M'), ('Generator cooler, water out 45 degC', (1.45, 1.05, 2.25), (0, 1, 0), 65, '5.5 L/s', 'flow: set M'), ('Oil cooler, water in and out', (-1.15, .95, .25), (0, 1, 0), 50, f'{KW*.017/3.9/7:.1f} L/s', 'assumed; not in set M'), ('13.8 kV cables, 3 x 1C 500 kcmil', (2.42, 0, 2.55), (0, 0, 1), 100, f'{amps:.0f} A', 'set E'), ('Neutral, NGR 10 A', (1.90, -1.09, 1.10), (0, -1, 0), 40, '10 A', 'set E')]
     for tag, r in ((k, v) for k, v in P['rooms'].items() if k.startswith('SSTG')):
