@@ -280,6 +280,11 @@ crane_z = C-4.4; [solid(wk, (e*(HX-1.4), YA+.2, crane_z-.9), (e*(HX-.5), YB-.2, 
 [cyl(g, (9+a*.6, b*.3, -1.9), (9+a*.5, b*.2, -4.2), .05, None, 6, MECH, GUN) for a in (-1, 0, 1) for b in (-1, 1)]; box(g, (9, 0, -4.4), (1.7, .9, .7), PAINT, YEL, .08)
 [box(g, (x, 0, -3.7), (.35, 3.9, .3), HULL, GUN) for x in (-34, -23, -12, 22, 34)]; [text(g, t, z, (-9, e*2.87, dz), -XV*e, UP, PAINT, BLK, 2) for e in (-1, 1) for t, z, dz in (('LIFTS ANYTHING ONCE', 1.5, -1.3), ('375 TONNES, OR ONE DOUGHNUT', .8, -2.9))]
 ITEMS.append(('Slide_Z_1_2400_Gantry', g, M.Translation((0, DY, crane_z+.75))))
+for e in (-1, 1): solid(wk, (e*(HX-1.4), YA+2.3, crane_z), (e*(HX-.5), YA+2.9, crane_z+.8), HULL, DRED, .04, False); box(wk, (e*(HX-.95), YA+3., crane_z+.45), (.5, .2, .4), MECH, BLK)      # stops: the crane must not reach the helium vent
+VX, VY = H['vent']; cyl(wk, (VX, VY, .9), (VX, VY, C), .137, None, 16, HULL, YEL); cyl(wk, (VX, VY, 0), (VX, VY, .9), .22, None, 16, MECH, STEEL); cyl(col, (VX, VY, 0), (VX, VY, 2.4), .25, None, 8)      # helium vent of the ring, DN 250, up through roof and hull
+for z in (.9, 1.7, *range(5, int(C), 5)): cyl(wk, (VX, VY, z-.05), (VX, VY, z+.05), .21, None, 16, MECH, STEEL, False); z > 2 and solid(wk, (VX-.07, YA, z-.3), (VX+.07, VY, z-.16), HULL, GREY, 0, False)
+cyl(wk, (VX, VY, C-.12), (VX, VY, C), .3, None, 20, HULL, GREY); stores.torus(wk, V((VX+.3, VY, 1.3)), YV, UP, .16, .025, DRED); cyl(wk, (VX, VY, 1.3), (VX+.3, VY, 1.3), .04, None, 8, MECH, STEEL)
+sign(wk, (VX+2.6, YA+.14, 2.), YV, 2.3, 1.1, [('HELIUM VENT', .24, .24, YEL), ('IF IT WHISTLES, LEAVE', .14, -.04), ('IF YOU SOUND LIKE A DUCK, LEAVE FASTER', .085, -.3)], PLUM)
 # the middle, on the floor of the corridor itself
 for k in range(12): box(pr, (-1.65+.3*k, DY-.75, .012), (.2, .12, .006), PAINT, (YEL, BLK)[k % 2]); box(pr, (-1.65+.3*k, DY+.75, .012), (.2, .12, .006), PAINT, (YEL, BLK)[k % 2])
 text(pr, 'YOU ARE HERE', .34, (0, DY+.2, .016), XV, YV, PAINT, WHT, 2); text(pr, 'AND THERE', .26, (0, DY-.3, .016), XV, YV, PAINT, YEL, 2)
