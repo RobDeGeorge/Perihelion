@@ -293,15 +293,18 @@ function mark(x, y) {
 const LAYERS = { S: ['Structure', '#d2553c'], M: ['Air', '#5fa8e0'], P: ['Water', '#2fa37c'], F: ['Fire', '#e02f55'], E: ['Power', '#e8a628'], T: ['Data', '#a778e0'], C: ['Controls', '#7fc9c4'] }, layers = new Map();
 async function layer(k) {
   const { sys, v } = await fetch(`layers/${k}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), g = new T.Group(), m = new T.Matrix4(), x = V3(), y = V3(), z = V3(), a = V3(), b = V3(), mat = new T.MeshLambertMaterial({ color: LAYERS[k][1], emissive: LAYERS[k][1], emissiveIntensity: .25 });
+  // a second, pale drawing goes through walls and ceilings, but only near the camera and on its deck
+  const thru = new T.MeshLambertMaterial({ color: LAYERS[k][1], emissive: LAYERS[k][1], emissiveIntensity: .45, transparent: true, depthTest: false, depthWrite: false });
+  thru.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nfloat near_ = length(vViewPosition); float up_ = -(transpose(mat3(viewMatrix)) * vViewPosition).y; if (near_ > 16. || up_ < -1.9 || up_ > 2.4) discard; gl_FragColor.a = .55 * smoothstep(16., 7., near_);'); };
   for (const round of [true, false]) {
     const at = []; for (let i = 0; i < v.length; i += 11) if ((v[i + 7] === 0) === round) at.push(i); if (!at.length) continue;
-    const mesh = new T.InstancedMesh(round ? new T.CylinderGeometry(.5, .5, 1, 8).rotateX(Math.PI / 2) : new T.BoxGeometry(1, 1, 1), mat, at.length);
+    const mesh = new T.InstancedMesh(round ? new T.CylinderGeometry(.5, .5, 1, 8, 1, true).rotateX(Math.PI / 2) : new T.BoxGeometry(1, 1, 1), mat, at.length);
     at.forEach((i, n) => {
       const q = v.slice(i, i + 10).map(e => e / 1000); a.set(q[0], q[2], -q[1]); b.set(q[3], q[5], -q[4]); z.subVectors(b, a); const far = Math.max(z.length(), .001); z.divideScalar(far);
       if (q[8] || q[9]) y.set(q[8], 0, -q[9]); else y.set(0, 1, 0); if (Math.abs(y.dot(z)) > .99) y.set(1, 0, 0); x.crossVectors(y, z).normalize(); y.crossVectors(z, x);
       m.makeBasis(x.multiplyScalar(q[6]), y.multiplyScalar(q[7] || q[6]), z.multiplyScalar(far)).setPosition(a.add(b).multiplyScalar(.5)); mesh.setMatrixAt(n, m);
     });
-    mesh.frustumCulled = false; g.add(mesh);
+    mesh.frustumCulled = false; const near = new T.InstancedMesh(mesh.geometry, thru, at.length); near.instanceMatrix = mesh.instanceMatrix; near.frustumCulled = false; near.renderOrder = 5; g.add(mesh, near);
   }
   g.userData.sys = sys; return g;
 }
