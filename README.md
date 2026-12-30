@@ -4,10 +4,10 @@
 
 | File (`bevy_demo/assets/ships/`) | Triangles | Use |
 |---|---|---|
-| `perihelion_lod0.glb` | 157k | under 2.5 km |
-| `perihelion_lod1.glb` | 69k | 2.5 to 7 km |
-| `perihelion_lod2.glb` | 15k | beyond 7 km |
-| `perihelion_collider.glb` | 10k | static trimesh collision, no textures |
+| `perihelion_lod0.glb` | 216k | under 2.5 km |
+| `perihelion_lod1.glb` | 81k | 2.5 to 7 km |
+| `perihelion_lod2.glb` | 18k | beyond 7 km |
+| `perihelion_collider.glb` | 15k | static trimesh collision, no textures |
 | `interior_hangar.glb` | 186k | hangar interior with four fighters, load when the player is near |
 | `interior_hangar_collider.glb` | 2k | hangar floors, ramps and walls for collision |
 | `corridors_<section>.glb` | 10k to 330k | tower, equator, spine, reactor, hangar, core_fore, core_mid, core_bow, core_aft: load near the player |
@@ -50,6 +50,20 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 - **Bloom**: engines, windows and lights are emissive. Add `Bloom::NATURAL` to the camera to make them glow.
 - **Mipmaps**: Bevy doesn't generate them for PNG textures. Copy `src/mipmaps.rs`, or the hull shimmers at range.
 - **Collider**: the shape is concave, so use a trimesh for a static or kinematic ship. For a dynamic body, use convex decomposition.
+
+## Outside of the hull
+`source/flight.py` builds what sits on the hull, after the practice of real spacecraft. The outline of the hull, the rooms, windows and node names are the same as before.
+
+- **Skin**: debris shield panels on standoffs, 9.6 m long, with every joint on a web frame of the structure (4.8 m). White, because white paint takes in little sun and gives off heat well.
+- **Radiators on the spine**: the two banks of sheet M-224, 90 m wide on top and underneath, 24 panels a side, for the 42 degC ammonia loops. They face opposite ways, so the sun can only be on one.
+- **Radiators on the reactor housing**: one flat black wall on the centre line for the 38.5 MW of waste heat of the generators. The 620 K panel temperature is assumed.
+- **Engines**: flared nozzles with hoops, turbopumps and gimbal actuators. All five on the block end at Y -500, so that none blows on its neighbour. The irises work as before.
+- **Control thrusters**: eight pods of five jets at the ends of the ship, leaning 20 degrees outwards. They turn it either way about every axis without pushing it, and still turn it with one pod dead.
+- **Dishes**: two on the command tower, one under the front of the engineering block. Together they reach the whole sky.
+- **Thrust collar** (Z 187 to 213): takes the push of the engines into the spine and closes the hull over the corners of the jump drive hall.
+- **Checks round the bow, engineering block and nacelles**: marks to measure distance and roll by, as on Saturn V.
+- **Test**: `python check_outside.py out` follows rays from every nozzle, port, dish and radiator, looks for holes in the skin, and stops with an error if something is wrong. It needs the `outside.json` that the LOD 0 build writes.
+- **Not worked out**: mass, centre of mass, and strength of the new parts. The turrets, coil strips, irises and glowing cores are fiction.
 
 ## Iris thrusters
 Each of the 7 thrusters has 14 leaves (`Iris_<thruster>_<00-13>`) that work like a camera diaphragm (LOD0 and LOD1).
@@ -327,7 +341,7 @@ Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, se
 - **Water tanks** (deck 22, Y 4 to 18): one each side, 134 m long, between the garden and the hull, about 36,000 tonnes of drinking water each in four cells. A corridor from stairs A on deck 22 leads to a dry gallery with pumps, filters and windows into the water; stairs go up to walkways over the surface and a diving platform. To starboard cell 2 is drained for cleaning and you can walk in; to port every cell is full. The steel that carries the water is modelled: every 4 m a floor girder 2.48 m deep (3.52 m in cell 3), a frame 2.0 m deep up the hull side, one 0.98 m deep on the inner wall, and 27 columns in each side wall of the vehicle hold below. In the drained cell a walkway crosses the girders. `TANK_FRAMES`, `TANK_FRAME`, `TANK_COLS` and `tank_girder()` in `halls.py` hold the sizes. The hull side of the cells is the `outer` line in `halls.TANK`. Water depth is drawn with see-through sheets (`WaterDepth`), so nothing needs a special shader. `SIDE=S python build_water_tank.py tex out 0`; `interior_water_s.glb` and `interior_water_p.glb`.
 - **Shield tank** (Z 36 to 56, Y -384 to -306): 114 x 78 m of water, 20 m deep, between the reactor and the crew rooms above it. A dry glass tunnel leads from the gallery of the upper engine plant (deck 13) through a glass dome to an end room with a refuge. Eleven steel trusses carry the water. Between them: a wreck, a bus stop, six shoals and Gerald. `build_shield_tank.py`
 - **Jump drive** (Z -36 to 40, Y -262 to -190): a hall 76 x 72 x 76 m ahead of the reactor with a ring 59 m across that stands upright round the main corridor, so everybody who walks aft walks through the middle of it. Six hoops turn inside it on magnets. Four doors on deck 23, galleries, a control cab over the corridor, stairs to the floor on deck 32, and a pressure door across the corridor on either side of the ring. One of the 24 segments is a doughnut. `build_jump_drive.py`
-- **Energy stores** (Z -36 to -8, Y -150 to -100): one in the nose of each nacelle, 28 x 50 x 28 m, more than 80 m from the hydrogen. Together they hold the energy for one jump in 16 flywheels of 300 t, each in an armoured bay with a round port, turning in pairs against each other. Behind each bay a blow-out panel in the hull lets a failure go out to space. Galleries on decks 26 and 29, floor on deck 32, two ways in from the nacelle drive hall, three refuges each. `source/leads.py` models the jump leads: under the inboard walkway of the nacelle hall, through the heat exchanger hall and between the oxygen rooms to the ring. The energy (2.3 TJ), the weight of the wheels and the discharge in 60 s are assumptions. `halls.ENERGY` holds the sizes. `build_energy.py`
+- **Energy stores** (Z -36 to -8, Y -150 to -100): one in the nose of each nacelle, 28 x 50 x 28 m, more than 80 m from the hydrogen. Together they hold the energy for one jump in 16 flywheels of 300 t, each in an armoured bay with a round port, turning in pairs against each other. Behind each bay a blow-out panel in the hull lets a failure go out to space. Galleries on decks 26 and 29, floor on deck 32, two ways in from the nacelle drive hall, three refuges each. `source/leads.py` models the jump leads, one round coaxial lead a side with bends of 3 m radius: under the inboard walkway of the nacelle hall, through the heat exchanger hall and between the oxygen rooms to the ring. A switch room stands at each end of a lead, with a toaster on the roof as the emergency resistor. The parts inside walls and pylons are not modelled. The energy (2.3 TJ), the weight of the wheels and the discharge in 60 s are assumptions. `halls.ENERGY` holds the sizes. `build_energy.py`
 - **Coolant cistern** (deck 35, Y -384 to -304): 120 x 80 m and 12 m high under the reactor, with 96 columns (16 of them steel boxes under the double walls beside the reactor), arches and vaults. It stands empty but for a puddle, so that the reactor can be drained into it. Two ways in from the lower engine plant. `build_cistern.py`
 - **Propellant halls** (deck 23 walkway, floor on deck 32, Y -300 to -213): a hall 72 m high on each side of the engineering block with three tanks of liquid hydrogen on legs, up to 29 m across and 62 m tall. Walkways on decks 23 and 17 and a stair tower of 15 flights join floor, middle and top. The way in is a door at Y -304 from the heat exchanger halls. One tank is empty for repairs, HENRY III to port, and can be entered. `build_prop_hall.py`
 - **Oxygen rooms** (Y -300 to -278, X -39 to 39): two rooms of 78 x 22 m between the propellant halls. The upper one (deck 21, gallery on deck 17) holds three round tanks 17 m across, painted like pool balls, the lower one (deck 32) nine tanks stacked like barrels in a cellar. Both are reached from both propellant halls, on decks 17 and 32. `build_oxy_room.py`
@@ -383,6 +397,7 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     cd source
     python textures.py tex
     python build_ship.py tex out 0      # or 1, 2, hull. 0 also writes the deck plan
+    python check_outside.py out         # after LOD 0
     python build_hangar.py tex out 0
     python garden_textures.py tex
     python build_reactor_hall.py tex out 0

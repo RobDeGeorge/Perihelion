@@ -124,3 +124,13 @@ save('ifloor', base, h, np.clip(ro, .2, .95), me, .6)
 # ---- displays
 import screens; screens.draw(f'{out}/screens_emissive.png')
 for f in sorted(os.listdir(out)): print(f, os.path.getsize(f'{out}/{f}')//1024, 'KB')
+
+# ---- outside skin of the hull: 2048 px = 115.2 m = 24 web frames of 4.8 m. Shield panels all alike, one joint per frame, bolt heads at the standoffs, hardly any dirt: nothing rains or rusts in space
+rng = np.random.default_rng(11); n = 2048; base = np.full((n, n), .90); h = np.zeros((n, n)); ro = np.full((n, n), .60); me = np.full((n, n), .02); e = np.round(np.arange(25)*n/24).astype(int)
+for i in range(24):
+    for j in range(24): s = np.s_[e[i]:e[i+1], e[j]:e[j+1]]; base[s] *= 1+rng.uniform(-.018, .018); ro[s] += rng.uniform(-.03, .03)
+for k in e[:-1]:
+    base[k:k+2] *= .72; base[:, k:k+2] *= .72; h[k:k+2] -= 1.2; h[:, k:k+2] -= 1.2
+    for m in e[:-1]:
+        for a in (8, 42, 76): base[k+6:k+8, m+a:m+a+2] *= .8; base[m+a:m+a+2, k+6:k+8] *= .8
+base *= 1+.03*noise(rng, n, 60); save('skin', base, h, np.clip(ro, .2, .95), me, .5)
