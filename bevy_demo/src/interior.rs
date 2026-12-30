@@ -278,7 +278,7 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 23);
+        assert_eq!(i.sections.len(), 24);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));

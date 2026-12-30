@@ -4276,48 +4276,36 @@
   "name": "Cold store",
   "side": "",
   "kind": "hall",
-  "use": "Frozen food and seed stock.",
-  "built": false,
-  "floor": -20,
+  "use": "Frozen food in high racks with stacker cranes. Reached from both halves of the vehicle hold on deck 29.",
+  "built": true,
+  "floor": -24,
   "top": -8,
-  "area": 8345,
-  "volume": 100135,
+  "area": 5753,
+  "volume": 92052,
   "outline": [
    [
-    -50.0,
-    342.67
+    -49.09,
+    326.0
    ],
    [
-    -49.24,
-    343.02
+    50.75,
+    326.0
    ],
    [
-    -48.33,
-    345.01
+    47.26,
+    323.41
    ],
    [
-    -49.25,
-    348.09
+    47.14,
+    321.46
    ],
    [
-    -47.74,
-    352.0
-   ],
-   [
-    45.55,
-    352.0
-   ],
-   [
-    49.82,
-    340.81
-   ],
-   [
-    49.51,
-    340.4
+    49.11,
+    315.71
    ],
    [
     50.0,
-    337.48
+    314.67
    ],
    [
     50.0,
@@ -4342,12 +4330,59 @@
    [
     -50.0,
     266.0
+   ],
+   [
+    -50.0,
+    318.44
+   ],
+   [
+    -49.68,
+    319.32
+   ],
+   [
+    -48.46,
+    320.02
+   ],
+   [
+    -47.71,
+    321.99
    ]
   ],
   "holes": []
  },
  {
   "id": "V30",
+  "name": "Seed vault",
+  "side": "",
+  "kind": "hall",
+  "use": "Seeds of everything the crew may ever want to plant again, behind a round door at the forward end of the cold store.",
+  "built": true,
+  "floor": -20,
+  "top": -8,
+  "area": 960,
+  "volume": 11520,
+  "outline": [
+   [
+    -20.0,
+    328.0
+   ],
+   [
+    -20.0,
+    352.0
+   ],
+   [
+    20.0,
+    352.0
+   ],
+   [
+    20.0,
+    328.0
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V31",
   "name": "Fore stores",
   "side": "",
   "kind": "hall",
@@ -4394,7 +4429,7 @@
   "holes": []
  },
  {
-  "id": "V31",
+  "id": "V32",
   "name": "Sensor bay",
   "side": "S",
   "kind": "plant",
@@ -4461,7 +4496,7 @@
   "holes": []
  },
  {
-  "id": "V32",
+  "id": "V33",
   "name": "Sensor bay",
   "side": "P",
   "kind": "plant",

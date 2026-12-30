@@ -9,6 +9,7 @@ ENGINE = dict(x0=6., x1=78., y0=-425., y1=-388., z0=-28., z1=28., way_x=17., cro
 VEH = dict(x0=7., x1=70., y0=176., y1=262., z0=-24., z1=-8., way_y=201.4, cross=(226., 238.), cross_h=8., lift=(16., 30., 268., 278.), gate_y=265.6, gate_h=7., top=4.)      # vehicle hold: inboard and outboard wall, aft and forward wall, floor, ceiling, y of the way in from the lift lobby on deck 29, y and height of the road between the halves; freight lift: x0, x1, y0, y1 of the shaft, y and height of its lower gate, upper floor
 FAB = dict(hx=47., y0=154., y1=191., z0=4., z1=24., pit=0., px0=4., px1=20., py=(162.5, 181.3), way_y=170., mouth=4.)      # fabrication hall: half width, aft and forward wall, floor, ceiling, floor of the two entry pits, their x and y, y and x of the ways in from the main corridor on deck 23
 HEAT = dict(x0=37., x1=83., z0=-24., z1=24., aft=(-384., -354.4), fore=(-345.6, -304.), way_y=(-369., -329.), mouth=34.)      # heat exchanger halls: inboard and outboard wall, floor, ceiling, y of the aft (cold) and forward (hot) bay either side of the pylon spar, y of their doors from the reactor gallery, x of the reactor hall's wall
+COLD = dict(x=42., dock=50., y0=266., yd=284., y1=326., z0=-24., z1=-8., way_x=44.5, way=1.6, way_h=3.6, vault=(-20., 20., 328., 352.), vz=-20.)      # cold store: half width, half width of the loading dock, aft wall, end of the dock, forward wall, floor, ceiling, x, half width and height of the ways in from the vehicle hold; seed vault: x0, x1, y0, y1, and its floor
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
@@ -30,6 +31,7 @@ SPACES = [
     h('Garden', 0, 47, 205, 265.2, 0, 28, 'hall', 'One valley across the ship: a park with a pond to starboard, food crops to port, and the main corridor under the ridge between them.', True, True),
     h('Fabrication hall', -47, 47, 154, 191, 4, 24, 'hall', 'Machine tools big enough to make a hull plate: furnace, rolling mill, press, gantry mill and welding robots. Reached from the main corridor on deck 23.', built=True),
     h('Vehicle hold', 7, 70, 176, 262, -24, -8, 'hall', 'Ground vehicles to starboard, fighter spares to port, above the hangar. Reached from the lift lobby on deck 29.', True, True),
-    h('Cold store', -50, 50, 266, 352, -20, -8, 'hall', 'Frozen food and seed stock.'),
+    h('Cold store', -50, 50, 266, 326, -24, -8, 'hall', 'Frozen food in high racks with stacker cranes. Reached from both halves of the vehicle hold on deck 29.', built=True),
+    h('Seed vault', -20, 20, 328, 352, -20, -8, 'hall', 'Seeds of everything the crew may ever want to plant again, behind a round door at the forward end of the cold store.', built=True),
     h('Fore stores', -50, 50, 156, 172, -28, -8, 'hall', 'Spare parts for the hangar and the spine.'),
     h('Sensor bay', 12, 50, 396, 476, -8, 8, 'plant', 'Radar, telescopes and docking gear in one bow prong.', True)]
