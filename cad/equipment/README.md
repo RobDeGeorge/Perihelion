@@ -10,6 +10,11 @@ STEP files in millimetres, ship axes (x starboard, y bow, z up), one named and c
 | `places.py` | `places.json` | Where the electrical set packs generators and fuel cell modules (40 s). Run it first when rooms or ratings change |
 | `generators.py` | `step/turbine_generator.step`, `generators_{mass,place,feet,connections,envelope}.csv` | Steam turbine, gear, generator of 5,500 kW on a base frame, 34 t; one at the origin and SSTG-A1, B1, A2, B2 in place |
 | `fuel_cells.py` | `step/fuel_cells_EPU-A.step`, `_EPU-B.step`, `fuel_cells_{mass,feet,connections,envelope,routes}.csv`, `fuel_cell_module_mass.csv` | 2 x 24 modules of 200 kW, headers, trunks, pumps FCP-24, buffer tanks, in place in 24ES07 and 24EP07 |
+| `places_mech.py` | `places_mech.json` | Where set M puts chillers and helium machines, and their ratings (90 s). Run it first when set M changes |
+| `chillers.py` | `step/chiller_*.step`, `chillers_{mass,feet,connections,envelope,routes}.csv` | Six chillers CH-24 of 1,550 kW and CH-03 to -06 of 1,000 kW, each for the right and the left hand, one at the origin and all in place |
+| `helium_cycle.py` | | Flow, power and exchangers of the helium machines, first order |
+| `helium_machines.py` | `step/helium_compressor_*.step`, `step/cold_box_*.step`, `helium_{mass,feet,connections,envelope,routes}.csv` | Compressor sets HHC-29 (4) and OHC-29 (2), cold boxes HCB-23 (4) and OCB (2), starboard and port |
+| `ship.py` | | Finds the routes of all sets round a machine |
 | `kit.py` | | The tools: shapes, masses, STEP |
 
 Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python tanks.py` checks without writing the big files. Each script checks clearances, stops with an error code if one fails, and reads its STEP file back to compare the volume.
@@ -41,6 +46,19 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 - **Own first design:** the inside of the modules (945 kg each), all pipes in the room, places of pumps, buffer and the two floor sleeves DN200. Branches and corners are drawn as square blocks. No supports, valves or insulation.
 - **Clash:** in 24EP07 the extract duct HXF-24-5 comes down on module 9 and blocks every header to it (`fuel_cells_routes.csv`). In 24ES07 the same unit hangs beside the door and leaves room. With HXF-24-5 at the mirrored place both rooms work.
 - **Open:** each unit makes 2,360 kg/h of water at 4,800 kW, 2,160 at 4,400, and has a vent of the hydrogen side. Neither has a line in the ship. Hydrogen and oxygen lines to the rooms are missing as well (open list of set E).
+
+## Chillers
+- **From set M:** 1,550 and 1,000 kW, compressor power, flows, 38/45 degC, places, outline 5.0 x 2.1 x 2.2 and 4.4 x 1.8 x 2.2 m.
+- **Assumed:** 3,800 and 3,300 W/m2K for the tubes of evaporator and condenser, a quarter of a kg of refrigerant per kW, all inner parts.
+- **Result:** they fit the outline and the weight of set M (10.7 and 7.7 t working with water, feet 11 to 34 kN). Tubes are drawn out at the end away from the pipes: 3.6 m and 3.1 m are needed from the tube sheet with the cover off, every room has at least 3.8 m. Set M keeps 2.6 m free, which is enough only because the shells end 1.1 m inside the outline: keep the machine at the pipe end of its outline.
+- **Open:** no water pipe in `cad/routes` reaches the flanges. The machines are 1.8 to 2.1 m wide and the doors 1.10 m.
+
+## Helium machines
+- **From set M:** number, cold (7.5 kW at 19 K; 5 and 12.5 kW at 87 K), 200 to 1,600 kPa, places, outlines.
+- **Checked (`helium_cycle.py`):** with the flow of set M all in one pass, helium would enter the hydrogen coils at 11 K and the oxygen coils at 33 K. Hydrogen freezes at 13.8 K, oxygen at 54.4 K. The machines are therefore drawn with two cold turbines and a coil after each; helium enters at 14.6 K or more, and 65 K or more. The hydrogen machines then keep their 472 kW. The oxygen machines need 55 and 136 kW instead of 44 and 111. First order: ideal gas, turbines 75 %, no loss of pressure, no heat leak, so the true power is higher.
+- **Follows from it:** four cold pipes leave each cold box, not two, and each tank hangs on one of the two circuits or on both. The coils in the tanks are not drawn.
+- **Own first design:** all inner parts, three stages to take the oil out of the helium, 48 kW/K for a m3 of exchanger.
+- **Open:** the inside of a cold box is lifted out upwards, 2.3 m (hydrogen) or 1.9 m (oxygen) over the top plate. Helium lines cross over HCB-23-S2, -P2 and both OCB (`helium_envelope.csv`); a piece of them must be removable. No route ends at the flanges yet.
 
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.
