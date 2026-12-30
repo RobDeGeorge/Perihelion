@@ -124,12 +124,12 @@ for e in (-1, 1):
     solid(mc, (fx-6.2, DY-4.4, F), (fx+6.2, DY+4.4, F+1.), HULL, (.24, .24, .28), .1); [beam(mc, (fx+k*3.5, DY+g*4.0, F+1), (fx+k*3.5, DY+g*2.9, F+6.5), .35, .35, YEL, PAINT) for k in (-1, 0, 1) for g in (-1, 1)]
     for g in (-1, 1): sign(mc, (fx, DY+g*3.02, F+7.9), (0, g, 0), 5.8, 2.0, [('LEFT KNEE' if e < 0 else 'RIGHT KNEE', .75, .3), ('DO NOT ASK IT TO JUMP' if e < 0 else 'THE ONE THAT CLICKS', .3, -.55, YEL)], PLUM)
     for q in (-1, 1):
-        z = DZ+q*10; a = math.asin(10/(RR+RC)); p = P(a*q, RR+RC+.3); p.x *= e; w = V((e*(HX-.1), DY, z)); beam(mc, p, w, 1.0, .7, (.34, .34, .40)); box(mc, (e*(HX-.35), DY, z), (.7, 4.6, 3.4), HULL, PLUM, .1); [cyl(mc, (e*(HX-.72), DY+k*1.8, z+g*1.2), (e*(HX-.9), DY+k*1.8, z+g*1.2), .16, None, 6, MECH, STEEL) for k in (-1, 1) for g in (-1, 1)]; cyl(mc, p+V((e*.9, 0, 0)), p+V((e*2.2, 0, 0)), 1.25, None, 20, PAINT, YEL)
+        z = DZ+q*10; a = math.asin(10/(RR+RC)); p = P(a*q, RR+RC+.3); p.x *= e; m_ = q*1.42*ST if e > 0 else pi-q*1.42*ST; u_ = V((math.cos(m_), 0, math.sin(m_))); obox(mc, P(m_, RR+RC+.56), YV, V((-u_.z, 0, u_.x)), u_, 1.05, 1.45, .7, HULL, PLUM); w = V((e*(HX-.1), DY, z)); beam(mc, p, w, 1.0, .7, (.34, .34, .40)); box(mc, (e*(HX-.35), DY, z), (.7, 4.6, 3.4), HULL, PLUM, .1); [cyl(mc, (e*(HX-.72), DY+k*1.8, z+g*1.2), (e*(HX-.9), DY+k*1.8, z+g*1.2), .16, None, 6, MECH, STEEL) for k in (-1, 1) for g in (-1, 1)]; cyl(mc, p+V((e*.9, 0, 0)), p+V((e*2.2, 0, 0)), 1.25, None, 20, PAINT, YEL)
 
 # the cage that holds the hoops in magnets, fore and aft
 HO = H['hoops']
 for d in (-1, 1):
-    way = [(2.45, RR-RC+.25)]+[(y, r+1.75) for y, r in HO]
+    way = [(2.45, RR-RC+.25)]+[(y+g, r+1.75) for y, r in HO for g in ((-1.5, 0) if y == HO[-1][0] else (-1.5, 1.5))]      # level for 1.5 m on both sides of a hoop, to clear it as it turns
     for k in range(8):
         a = pi*(k+.5)/4
         for (d0, r0), (d1, r1) in zip(way, way[1:]): beam(mc, P(a, r0, d*d0), P(a, r1, d*d1), .32, .32, (.40, .40, .48))
