@@ -21,14 +21,14 @@ CORES = {                       # x of stair and lifts, y of the lobby wall they
     'Low': dict(stair=3.2, lifts=(), y=239.9, stops=[-4, -48, -52], label='STAIRS D'),      # second way out of the hangar decks
     **{f'{n}_{s}': dict(stair=x*k, lifts=(), y=y, stops=[0, -4]+low, label=f'STAIRS {l}{s}') for n, l, x, y, low in (('Side', 'E', 71.1, 219.9, [-24]), ('Well', 'G', 65.1, 304., []), ('Prow', 'H', 45., 361.7, [-8]), ('Stern', 'J', 71.1, 178., [])) for s, k in (('S', 1), ('P', -1))},      # between decks 23 and 24, so that nobody walks more than 60 m
     **{f'Store_{s}': dict(stair=31.*k, lifts=(), y=333.2, stops=[-8, -24], label=f'STAIRS K{s}') for s, k in (('S', 1), ('P', -1))},      # out of the cold store, up to the escape gallery and on to stairs H
-    'Engine': dict(stair=1.6, lifts=(), y=-421.3, stops=[80, 76, 72, 68, 64, 0, -28], label='STAIRS L'),      # out of the engine halls and the aft end of the reactor decks
+    'Engine': dict(stair=1.6, lifts=(), y=-421.3, stops=[80, 76, 72, 68, 64, 32, 0, -28, -48], label='STAIRS L'),      # out of the engine halls and the aft end of the reactor decks
     **{f'House{i}': dict(stair=x, lifts=(), y=-350.25, stops=[80, 76, 72, 68, 64], label=f'STAIRS {l}') for i, x, l in ((1, -10.4, 'M'), (2, 10.6, 'N'))},      # middle of the reactor decks, down to the passage on deck 7
     'Down': dict(stair=10.95, lifts=(), y=AFT_LOBBY-HW, stops=[64, 0], label='STAIRS P'),      # from that passage straight to the aft lift lobby
     'Court': dict(stair=-12.84, lifts=(), y=173.02, turn=180, stops=[52, 48, 44, 40, 36], label='STAIRS Q'),      # aft end of the lower tower decks; its door faces aft
     'Aft': dict(stair=2.5, lifts=(-.6, -3.1), y=AFT_LOBBY-HW, stops=[80, 76, 72, 68, 0]),
     'Hangar': dict(stair=0., lifts=(), y=182.5, stops=[-24, -48, -52, -60], label='STAIRS F')}
 NW = 2.1                        # width of the escape passages: 1.5 m between the wall panels
-NAMES = {88: 'Bridge', 36: 'Escape passage', 0: 'Main deck', 4: 'Fabrication hall', -4: 'Lower main deck', -8: 'Escape gallery', -28: 'Engine rooms', -24: 'Vehicle hold', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
+NAMES = {88: 'Bridge', 36: 'Escape passage', 32: 'Upper engine plant', 0: 'Main deck', 4: 'Fabrication hall', -4: 'Lower main deck', -8: 'Escape gallery', -28: 'Engine rooms', -24: 'Vehicle hold', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
 
 def meet(a, b):
     (p, d), (q, e) = a, b; k = d.x*e.y-d.y*e.x; t = ((q.x-p.x)*e.y-(q.y-p.y)*e.x)/k; return (p.x+d.x*t, p.y+d.y*t)
@@ -139,7 +139,7 @@ def layout(rooms, trench=None, env=None, windows=None):
         deck('equator', -24, [([(sx*x0, 221.2), (sx*72.4, 221.2)], W, False)], core('Side_'+n, -24)+[dict(p=(sx*x0, 221.2), kind='open', w=1.6, label='VEHICLE HOLD')])
         deck('equator', -24, [([(sx*34.6, y0), (sx*34.6, yk), (sx*29.7, yk)], W, False)], core('Store_'+n, -24)+[dict(p=(sx*34.6, y0), kind='open', w=1.6, label='COLD STORE')])
         deck('equator', -8, [([(sx*29.7, yk), (sx*41, yk), (sx*41, yh), (sx*46.3, yh)], W, False)], core('Store_'+n, -8)+core('Prow_'+n, -8))
-    for z in (0, -28): xe = halls.ENGINE['x0']-.3; deck('core_engine', z, [([(-xe, -420.), (xe, -420.)], W, False)], core('Engine', z)+[dict(p=(sx*xe, -420.), kind='open', w=1.6, label='ENGINE '+('ONE' if sx > 0 else 'TWO')) for sx in (1, -1)])
+    for z in (32, 0, -28, -48): xe = halls.ENGINE['x0']-.3; deck('core_engine', z, [([(-xe, -420.), (xe, -420.)], W, False)], core('Engine', z)+[dict(p=(sx*xe, -420.), kind='open', w=1.6, label='ENGINE PLANT' if z in (32, -48) else 'ENGINE '+('ONE' if sx > 0 else 'TWO')) for sx in (1, -1)])
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
     deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (12.5, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+core('Down', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])

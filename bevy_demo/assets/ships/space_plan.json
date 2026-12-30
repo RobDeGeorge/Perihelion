@@ -144,29 +144,45 @@
   "id": "V04",
   "name": "Upper engine plant",
   "side": "",
-  "kind": "plant",
-  "use": "Feed pumps for the upper thruster.",
-  "built": false,
+  "kind": "hall",
+  "use": "Pump and tanks for the upper thruster. Reached from stairs L on deck 15.",
+  "built": true,
   "floor": 32,
   "top": 52,
-  "area": 5400,
-  "volume": 108000,
+  "area": 3144,
+  "volume": 62874,
   "outline": [
    [
-    -50.0,
-    -442.0
+    -44.0,
+    -425.0
    ],
    [
-    -50.0,
+    -44.0,
     -388.0
    ],
    [
-    50.0,
+    44.0,
     -388.0
    ],
    [
-    50.0,
-    -442.0
+    44.0,
+    -425.0
+   ],
+   [
+    7.2,
+    -425.0
+   ],
+   [
+    7.2,
+    -417.2
+   ],
+   [
+    -7.2,
+    -417.2
+   ],
+   [
+    -7.2,
+    -425.0
    ]
   ],
   "holes": []
@@ -175,29 +191,45 @@
   "id": "V05",
   "name": "Lower engine plant",
   "side": "",
-  "kind": "plant",
-  "use": "Feed pumps for the two lower thrusters.",
-  "built": false,
+  "kind": "hall",
+  "use": "Pumps for the two lower thrusters, flywheels and the bilge. Reached from stairs L on deck 35.",
+  "built": true,
   "floor": -48,
   "top": -32,
-  "area": 5400,
-  "volume": 86400,
+  "area": 3144,
+  "volume": 50299,
   "outline": [
    [
-    -50.0,
-    -442.0
+    -44.0,
+    -425.0
    ],
    [
-    -50.0,
+    -44.0,
     -388.0
    ],
    [
-    50.0,
+    44.0,
     -388.0
    ],
    [
-    50.0,
-    -442.0
+    44.0,
+    -425.0
+   ],
+   [
+    7.2,
+    -425.0
+   ],
+   [
+    7.2,
+    -417.2
+   ],
+   [
+    -7.2,
+    -417.2
+   ],
+   [
+    -7.2,
+    -425.0
    ]
   ],
   "holes": []
