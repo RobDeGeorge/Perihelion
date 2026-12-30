@@ -15,7 +15,7 @@ from OCP.TDocStd import TDocStd_Document; from OCP.TCollection import TCollectio
 from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ColorSurf; from OCP.STEPCAFControl import STEPCAFControl_Writer; from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader
 from OCP.Quantity import Quantity_Color, Quantity_TOC_sRGB
 K = 1000.; pi = math.pi
-MAT = {'steel S690QL': (7850., (.45, .48, .52)), 'carbon fibre': (1600., (.10, .10, .12)), 'copper': (8960., (.72, .36, .18)), 'winding pack': (7000., (.80, .55, .15))}      # kg/m3; winding pack: superconductor, copper and steel jacket with its helium, assumed
+MAT = {'steel S690QL': (7850., (.45, .48, .52)), 'carbon fibre': (1600., (.10, .10, .12)), 'copper': (8960., (.72, .36, .18)), 'aluminium 2219': (2840., (.80, .82, .85)), 'steel 304L': (7900., (.88, .89, .88)), 'glass fibre G10': (1900., (.55, .68, .42)), 'glass spheres': (65., (.93, .90, .75)), 'winding pack': (7000., (.80, .55, .15))}      # kg/m3; winding pack: superconductor, copper and steel jacket with its helium, assumed
 pt = lambda p: gp_Pnt(*(c*K for c in p)); vec = lambda v: gp_Vec(*(c*K for c in v))
 def face(p):
     m = BRepBuilderAPI_MakePolygon(); [m.Add(pt(q)) for q in p]; m.Close(); return BRepBuilderAPI_MakeFace(m.Wire(), True).Face()
@@ -78,3 +78,16 @@ def schedule(name, parts):
         m, c = total(parts); w.writerow(['TOTAL', '', '', '', '', '', f'{m:.1f}', *(f'{q:.3f}' for q in c)])
     for p in parts: print(f'  {p.name:34s} {len(p.at):3d} x {p.m:9.2f} t = {p.m*len(p.at):9.1f} t  {p.mat}')
     print(f'  TOTAL {m:,.0f} t, centre of gravity', ' '.join(f'{q:.2f}' for q in c)); return m, c
+def outline(p, o):
+    """body turned about the z axis at o from a half outline in (radius, height); an entry ('E', a, b, cz, top) is a quarter of an ellipse from or to the axis, ('A', r, z, r2, z2) an arc through a point to a point"""
+    from OCP.gp import gp_Elips; from OCP.GC import GC_MakeArcOfCircle; from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeWire, BRepBuilderAPI_MakeEdge
+    P3 = lambda r, z: pt((o[0]+r, o[1], o[2]+z)); m = BRepBuilderAPI_MakeWire(); cur = p[0]
+    for q in p[1:]:
+        if q[0] == 'E':
+            _, a, b, cz, top = q; h = abs(b); big = a >= h; e = gp_Elips(gp_Ax2(P3(0, cz), gp_Dir(0, -1, 0), gp_Dir(*((1, 0, 0) if big else (0, 0, 1)))), max(a, h)*K, min(a, h)*K); end = (0., cz+b) if top else (a, cz); m.Add(quarter(e, P3(*cur), P3(*end))); cur = end
+        elif q[0] == 'A': m.Add(BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(P3(*cur), P3(*q[1:3]), P3(*q[3:5])).Value()).Edge()); cur = q[3:5]
+        else: m.Add(BRepBuilderAPI_MakeEdge(P3(*cur), P3(*q)).Edge()); cur = q
+    m.Add(BRepBuilderAPI_MakeEdge(P3(*cur), P3(*p[0])).Edge()); return BRepPrimAPI_MakeRevol(BRepBuilderAPI_MakeFace(m.Wire(), True).Face(), gp_Ax1(pt(o), gp_Dir(0, 0, 1))).Shape()
+def quarter(e, a, b):
+    """the shorter piece of the ellipse between two points"""
+    from OCP.BRepAdaptor import BRepAdaptor_Curve; from OCP.GCPnts import GCPnts_AbscissaPoint; L = [BRepBuilderAPI_MakeEdge(e, p, q).Edge() for p, q in ((a, b), (b, a))]; return min(L, key=lambda s: GCPnts_AbscissaPoint.Length_s(BRepAdaptor_Curve(s)))

@@ -1,0 +1,5 @@
+tank,set,run,system,m3 shared
+OT-21-1,M,CHW OXU,chilled water return,0.0004
+OT-21-2,M,CHW OXU,chilled water flow,0.0001
+OT-32-6,P,LO-31-P to the engines,liquid oxygen,0.0659
+OT-32-9,P,LO-31-S to the engines,liquid oxygen,0.0659
