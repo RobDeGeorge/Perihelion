@@ -40,6 +40,8 @@ me, mc, mf, mr = mesh(s), mesh(cold), mesh(fore), mesh(fr); root = add('Gates', 
 def gate(i, T, m, w, h):
     for k, a in (('A', 0.), ('B', math.pi)): o = add(f'Gate_{i:02d}_{k}', m, root, T @ M.Rotation(a, 4, 'Z')); o['slide'] = w-.03; o['width'] = w; o['height'] = h
 for i, (hall, p, n, words) in enumerate(halls.WAYS): gate(i, frame(p, n) @ M.Translation((0, BACK, 0)), me, W, H_)
+NG = len(halls.WAYS)
+for i, y in enumerate(halls.JUMP['gates']): gate(NG+4+i, M.Translation((0, y, 0)), me, W, H_)      # across the main corridor, before and behind the jump drive
 for i, (x, y, m) in enumerate([(k*halls.COLD['way_x'], halls.COLD['y0']-1.4, mc) for k in (1, -1)]+[(k*halls.FORE['way_x'], halls.FORE['y1']+1.6, mf) for k in (1, -1)]): T = M.Translation((x, y, Z0)); gate(len(halls.WAYS)+i, T, m, GW, GH); add(f'Frame_{i}', mr, root, T)
 print('gates', len(halls.WAYS), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
 if REN:

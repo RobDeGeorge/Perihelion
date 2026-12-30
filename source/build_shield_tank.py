@@ -30,12 +30,20 @@ for i in range(19):
     for j in range(13):
         x0, x1, y0, y1 = -HX+2*HX*i/19, -HX+2*HX*(i+1)/19, YA+(YB-YA)*j/13, YA+(YB-YA)*(j+1)/13
         fc(sh, [(x0, y0, F), (x1, y0, F), (x1, y1, F), (x0, y1, F)], UP, HULL, shade((.30, .40, .40), R.uniform(.8, 1.1))); fc(sh, [(x0, y0, C), (x1, y0, C), (x1, y1, C), (x0, y1, C)], -UP, HULL, shade(STEEL, .5))
-R0 = V((X, DY, 0)); RW = (22., 32.5)                                                        # Gerald swims between these two circles
-for x in range(-48, 49, 12):                                                               # columns under the crew decks
-    for y in (-375, -363, -351, -339, -327, -315):
-        d = (V((x, y, 0))-R0).length
-        if RW[0] < d < RW[1] or d < DR+4 or abs(x-X) < 4.4 or (-17 < x < -1 and -366 < y < -334): continue
-        cyl(sh, (x, y, F), (x, y, C), .7, None, 16, HULL, shade(OFF, .75)); cyl(sh, (x, y, F), (x, y, F+.5), 1.2, .9, 16, HULL, GREY); cyl(sh, (x, y, C-1.2), (x, y, C), .7, 1.5, 16, HULL, GREY); [text(sh, f'{h} M', .5, (x-.72 if x > X else x+.72, y, F+h), (0, -1 if x > X else 1, 0), UP, PAINT, YEL, 1) for h in (4, 8, 12, 16)]
+R0 = V((X, DY, 0)); BT = halls.SHIELD_TRUSS; TR = [(y, .45) for y in BT['y']]+[(y, .6) for y in BT['heavy']]; clear = lambda y, r=.8: all(abs(y-q) > r+w for q, w in TR)
+def strut(a, b, w, c):                                                                     # square box from a to b in a plane across the ship
+    a, b = V(a), V(b); d = (b-a).normalized(); obox(sh, (a+b)/2, V((0, 1, 0)), d, V((0, 1, 0)).cross(d), w, (b-a).length/2, w, HULL, c)
+JK = ('IN TRUSS WE TRUST', 'HOLDING IT SINCE LAUNCH', 'DO NOT TICKLE', 'I LIFT, BRO', 'NOT A CLIMBING FRAME', 'STILL HOLDING')
+for i, (y, w) in enumerate(sorted(TR)):                                                    # steel trusses that carry the water from wall to wall, sheet S-132
+    lo, hi = F+w, C-w; k = shade(YEL, .75) if w > .5 else shade((.42, .50, .50), R.uniform(.9, 1.1)); xs = sorted({e*x for x in BT['x'] for e in (-1, 1)})
+    for z in (lo, hi): box(sh, (0, y, z), (2*HX-.1, 2*w, 2*w), HULL, k)
+    for x in xs: x = max(-HX+w, min(HX-w, x)); box(sh, (x, y, (lo+hi)/2), (2*w-.06, 2*w-.06, hi-lo-2*w), HULL, k); [box(sh, (x, y, z), (2*w+1.1, 2*w-.3, 2*w+.9), HULL, shade(k, .9), .3) for z in (lo+.35, hi-.35)]
+    for a, b in zip(xs, xs[1:]):
+        up = abs(b) < abs(a) if abs((a+b)/2) > BT['x'][3] else abs(b) > abs(a)             # they rise towards x 35.5
+        if (a, b) == (BT['x'][1], BT['x'][2]): up = False                                  # and leave room for the tunnel here
+        strut((a, y, lo if up else hi), (b, y, hi if up else lo), w-.05, shade(k, .95))
+    for e in (-1, 1): d = V((0, e, 0)); [(text(sh, str(i+1), .6, (x, y+e*(w-.015), F+8.6), (-e, 0, 0), UP, PAINT, WHT, 1), text(sh, 'TRUSS', .17, (x, y+e*(w-.015), F+9.3), (-e, 0, 0), UP, PAINT, YEL, 1)) for x in xs[4:8]]; text(sh, JK[i % 6], .42, (22.6, y+e*(w+.012), lo), (-e, 0, 0), UP, PAINT, WHT, 1)
+for z in (F+.45, C-.45): box(sh, (0, YB-.45, z), (2*HX-.1, .9, .9), HULL, (.40, .48, .48))      # the forward wall carries its part as a girder
 T_ = (2*HX*(YB-YA)*(WZ-F)); TONS = round(T_/1000)*1000; print('tonnes', TONS)
 fc(wa, [(-HX, YA, WZ), (HX, YA, WZ), (HX, YB, WZ), (-HX, YB, WZ)], -UP, WATER, OFF)
 for d in (9.5, 18., 30., 42., 56.):                                                   # the water gets bluer with distance
@@ -45,7 +53,7 @@ P = lambda i, j: g_.setdefault((i, j), V((X-21+(i+.5*(j % 2)+r_.uniform(-.3, .3)
 def ribbon(p, q): w = UP.cross(q-p).normalized()*r_.uniform(.03, .085); m = (p+q)/2+w*r_.uniform(-4, 4); wa.face([p-w*.4, m-w, m+w, p+w*.4], NET, OFF); wa.face([m-w, q-w*.4, q+w*.4, m+w], NET, OFF)
 for j in range(NY):
     for i in range(NX): o = j % 2; [ribbon(P(i, j), P(*q)) for q in ((i+1, j), (i+o, j+1), (i+o-1, j+1)) if q[0] >= 0 and r_.random() < .8]
-for x, y in ((X-6, -375), (X+7, -364), (X-9, -355), (X+11, -346), (X-8, -333), (X+8, -324), (X-14, -345), (X+20, -330), (X+20, -362), (X-19, -326)): cyl(sh, (x, y, F), (x, y, F+.5), .32, .26, 14, PAINT, STEEL); cyl(sh, (x, y, F+.5), (x, y, F+.52), .22, None, 14, STRIP, OFF); cyl(wa, (x, y, F+.6), (x+r_.uniform(-1, 1), y+r_.uniform(-1, 1), WZ-.1), .25, 1.7, 14, RAY, OFF, False)
+for x, y in ((X-6, -378), (X+7, -366), (X-9, -360), (X+11, -346), (X-8, -330), (X+8, -324), (X-14, -339), (X+20, -330), (X+20, -360), (X-19, -324)): cyl(sh, (x, y, F), (x, y, F+.5), .32, .26, 14, PAINT, STEEL); cyl(sh, (x, y, F+.5), (x, y, F+.52), .22, None, 14, STRIP, OFF); cyl(wa, (x, y, F+.6), (x+r_.uniform(-1, 1), y+r_.uniform(-1, 1), WZ-.1), .25, 1.7, 14, RAY, OFF, False)
 
 # ================================================================== THE WAY IN, THE TUNNEL
 fc(sh, [(X-.96, WL, G), (X+.96, WL, G), (X+.96, YA, G), (X-.96, YA, G)], UP, FLOOR, STEEL, True); fc(sh, [(X-.96, WL, G+2.6), (X+.96, WL, G+2.6), (X+.96, YA, G+2.6), (X-.96, YA, G+2.6)], -UP, HULL, GREY, True); box(sh, (X, WL+2, G+2.57), (.3, 2.4, .05), WHITE)
@@ -102,7 +110,7 @@ put(X, DY, G, 0, middle)
 def post(x, y, a, lines, bg, w=1.9, h=1.1):
     def f(s, c): [cyl(s, (e*w*.4, 0, 0), (e*w*.4, 0, 1.2+h), .03, None, 6, PAINT, STEEL) for e in (-1, 1)]; box(c, (0, 0, .8), (w, .15, 1.6)); sign(s, (0, .0, 1.05+h/2), (0, -1, 0), w, h, lines, bg)
     put(x, y, G, a, f)
-post(X+3.6, DY-4.2, .5, [('THE DEEP END', .26, .32), ('GERALD PASSES EVERY MINUTE', .12, .02, YEL), ('HE IS INFLATABLE', .12, -.16), ('PLEASE DO NOT TELL HIM', .12, -.34, YEL)], NAVY); post(X-3.6, DY+4.2, pi+.5, [('SEAFOOD NIGHT', .22, .32), ('CANCELLED AFTER COMPLAINTS', .12, .02, YEL), ('FROM THE OTHER SIDE', .12, -.16, YEL), ('OF THE GLASS', .12, -.34, YEL)], DRED)
+post(X+3.6, DY-4.2, .5, [('THE DEEP END', .26, .32), ('GERALD PASSES TWICE A MINUTE', .12, .02, YEL), ('ONCE FORWARDS.  ONCE NOT', .12, -.16), ('PLEASE DO NOT TELL HIM', .12, -.34, YEL)], NAVY); post(X-3.6, DY+4.2, pi+.5, [('SEAFOOD NIGHT', .22, .32), ('CANCELLED AFTER COMPLAINTS', .12, .02, YEL), ('FROM THE OTHER SIDE', .12, -.16, YEL), ('OF THE GLASS', .12, -.34, YEL)], DRED)
 put(X+5.0, DY+2.2, G, -1.9, lambda s, c: (cyl(s, (0, 0, 0), (0, 0, 1.1), .05, None, 8, PAINT, STEEL), cyl(s, (0, 0, 0), (0, 0, .04), .28, None, 16, PAINT, BLK), obox(s, V((0, 0, 1.15)), V((1, 0, 0)), V((0, 1, .12)), UP, .09, .38, .16, PAINT, BRASS), cyl(s, (0, -.38, 1.23), (0, -.5, 1.22), .05, None, 10, PAINT, BLK), box(c, (0, 0, .6), (.4, .4, 1.2)))); put(X-6.55, DY-1., G+.52, .2, lambda s, c: cabin.cat(s, 0, 0, 0))
 
 # ================================================================== THE END ROOM
@@ -135,16 +143,16 @@ def gerald(s, c):                                                               
         Q = [V((e*(2.02-.0*k), 4.6+.42*k-.05*k*k, -.62-.12*math.sin(k*.9))) for k in range(5)]; Q = [V((e*math.sqrt(max(.1, 1-(q.z/(.88*2.2))**2))*(2.13-.13*max(0, k-1)**1.45), q.y, q.z)) for k, q in enumerate(Q)]; [cyl(s, a+V((e*.05, 0, 0)), b+V((e*.05, 0, 0)), .05, None, 6, PAINT, DRED) for a, b in zip(Q, Q[1:])]
         text(s, 'GERALD', 1.0, (e*2.42, .6, .5), (0, e, 0), UP, PAINT, WHT, 2); obox(s, V((e*1.9, -1.3, .95)), V((0, 1, 0)), V((-e*.6, 0, .8)), V((e*.8, 0, .6)), .5, .4, .2, PAINT, PINK)
     cyl(s, (0, 1.6, 2.1), (0, 1.6, 2.4), .16, None, 14, PAINT, YEL); cyl(s, (0, 1.6, 2.4), (0, 1.6, 2.46), .22, None, 14, PAINT, YEL); cyl(s, (0, -.4, 1.9), (0, -.4, 2.25), .3, None, 14, PAINT, BLK)
-IVORY = (.80, .77, .68); loop('Gerald', -1, X, DY, 48.6, 27., gerald, 2.6)
-def shoal(n, k, r0, seed, big=1.):
+IVORY = (.80, .77, .68); q = proto('Gerald'); gerald(q, proto('c')); ITEMS.append(('Slide_X_1_4300_Gerald', q, M.Translation((0, DY, 50.7)) @ M.Rotation(-pi/2, 4, 'Z')))      # there is no room to turn between the trusses
+def shoal(n, k, r0, seed, big=1., wide=1.6):
     def f(s, c):
         q = random.Random(seed)
         for i in range(n):
-            a = q.uniform(-.55, .55); r = q.uniform(-1.6, 1.6); z = q.uniform(-1.2, 1.2); L = q.uniform(.35, .6)*big; e = V((math.cos(a), math.sin(a), 0)); o = e*(r0+r)-V((r0, 0, 0))+UP*z; t = V((-e.y, e.x, 0)); kk = shade(k, q.uniform(.8, 1.25)); w = e*L*.16; h = UP*L*.32
+            a = q.uniform(-1., 1.)*(.7 if r0 > 3 else 1.9); r = q.uniform(-wide, wide); z = q.uniform(-1.2, 1.2); L = q.uniform(.35, .6)*big; e = V((math.cos(a), math.sin(a), 0)); o = e*(r0+r)-V((r0, 0, 0))+UP*z; t = V((-e.y, e.x, 0)); kk = shade(k, q.uniform(.8, 1.25)); w = e*L*.16; h = UP*L*.32
             for u in (1, -1): s.face([o+t*L, o+w*u+h*.2, o+h][::u], PAINT, kk); s.face([o+t*L, o-h, o+w*u-h*.2][::u], PAINT, shade(kk, 1.4)); s.face([o-t*L*.7, o+h, o+w*u+h*.2][::u], PAINT, kk); s.face([o-t*L*.7, o+w*u-h*.2, o-h][::u], PAINT, shade(kk, 1.4)); s.face([o+t*L, o+w*u-h*.2, o+w*u+h*.2][::u], PAINT, kk); s.face([o-t*L*.7, o+w*u+h*.2, o+w*u-h*.2][::u], PAINT, kk)
             two(s, [o-t*L*.6, o-t*L*1.15+h*.8, o-t*L*.95, o-t*L*1.15-h*.8], PAINT, kk); [box(s, o+t*L*.55+e*u*L*.09+UP*L*.05, (.04, .04, .04), GREEN) for u in (-1, 1)]
     return f
-for i, (n, k, r0, z, rate, a) in enumerate(((46, ORANGE, 12., 41.4, 2, .3), (40, YEL, 15.5, 45.6, -2, 2.4), (52, (.30, .55, .75), 18.5, 42.4, 1, 4.1), (30, PINK, 10.6, 47.5, 2, 5.2), (26, (.55, .60, .62), 20.0, 51.6, -1, 1.2))): loop(f'Shoal{i}', rate, X, DY, z, r0, shoal(n, k, r0, i, 1. if i < 4 else 1.9), a)
+for i, (n, k, r0, x, y, z, rate, a) in enumerate(((46, ORANGE, 5.6, X+19.5, DY, 42., 3, .3), (40, YEL, 5.2, X-27, DY+.5, 47., -3, 2.4), (30, (.30, .55, .75), 1.9, X+3.5, -366, 46.8, 6, 4.1), (26, PINK, 1.8, X-5.5, -330, 45.5, -7, 5.2), (22, (.55, .60, .62), 1.9, X-6, -360, 48.6, 5, 1.2), (24, ORANGE, 1.8, X+4.5, -324, 41.2, 6, .6))): loop(f'Shoal{i}', rate, x, y, z, r0, shoal(n, k, r0, i, 1. if i < 4 else 1.3, min(1.6, r0*.42)), a)
 def wreck(s, c):                                                                           # a pirate ship, 21 m, bow towards +y. Half of it at least
     ST = [(-10.5, 2.3, 5.6, .9), (-8, 3.0, 5.0, .5), (-4, 3.4, 3.6, .1), (0, 3.4, 3.3, 0), (4, 3.0, 3.5, .1), (7.5, 1.8, 4.2, .6), (10.5, .12, 5.2, 1.8)]; NQ = 7
     sec = lambda st, k, e: V((e*st[1]*math.sin(pi/2*k/NQ)**.7, st[0], lerp(st[3], st[2], (1-math.cos(pi/2*k/NQ))**.8)))
@@ -164,28 +172,28 @@ def wreck(s, c):                                                                
             for i in range(6): x0, x1 = -w/2+w*i/6, -w/2+w*(i+1)/6; d = q.uniform(1., 2.6); two(s, [(x0, y+.12, z), (x1, y+.12, z), (x1-.1, y+.5, z-d), (x0+.1, y+.5, z-d*q.uniform(.6, 1))], CLOTH, shade(CREAM, q.uniform(.7, 1)))
     cyl(s, (0, 9.8, 5.0), (0, 14.4, 7.0), .2, .1, 8, PAINT, OAK); two(s, [(.4, .2, 13.1), (.4, -2.4, 12.9), (.4, -2.5, 11.4), (.4, .2, 11.6)], CLOTH, BLK); [cabin.blob(s, (.4+e*.05, -1.1, 12.35), (.03, .42, .4), PAINT, WHT, 1, 12) for e in (-1, 1)]; [box(s, (.4+e*.1, -1.1+f*.16, 12.4), (.03, .13, .13), PAINT, BLK) for e in (-1, 1) for f in (-1, 1)]
     for e in (-1, 1): [cyl(s, (e*2.6, y, 3.1), (e*4., y, 3.2), .2, .16, 12, MECH, GUN) for y in (-6, 3.2)]; text(s, 'NOT A REAL WRECK', .55, (e*3.45, -4.6 if e < 0 else 2.2, 2.6), (0, e, 0), UP, PAINT, YEL, 2)
-s0 = proto('w'); wreck(s0, proto('c')); m_ = M.Translation((-8.6, -350, F-.3)) @ M.Rotation(.18, 4, 'Z') @ M.Rotation(.20, 4, 'Y'); n0 = len(pr.v); pr.v += [m_ @ v for v in s0.v]; pr.f += [[n0+i for i in f] for f in s0.f]; pr.m += s0.m; pr.c += s0.c; pr.s += s0.s
+s0 = proto('w'); wreck(s0, proto('c')); m_ = M.Translation((-7., DY-.4, F-.3)) @ M.Rotation(-pi/2+.16, 4, 'Z') @ M.Rotation(.20, 4, 'Y'); n0 = len(pr.v); pr.v += [m_ @ v for v in s0.v]; pr.f += [[n0+i for i in f] for f in s0.f]; pr.m += s0.m; pr.c += s0.c; pr.s += s0.s
 def plug(s, c):
     cyl(s, (0, 0, 0), (0, 0, .3), 2.6, 2.4, 40, MECH, STEEL); lathe(s, (0, 0, .3), [(1.9, 0), (1.7, .9), (1.2, 1.1), (0, 1.15)], 36, PAINT, (.12, .12, .13)); stores.torus(s, (0, 0, 1.6), (1, 0, 0), UP, .5, .1, STEEL, 20, 8)
     for i in range(20): stores.torus(s, (.06*math.sin(i), 0, 2.3+.62*i), (1, 0, 0) if i % 2 else (0, 1, 0), UP, .34, .07, STEEL, 12, 6)
     for a in (0, pi/2, pi, -pi/2): e = V((math.cos(a), math.sin(a), 0)); text(s, 'DO NOT PULL', .36, e*1.90+UP*.74, UP.cross(e), UP, PAINT, YEL, 2)
-put(X-6.6, -371, F, 0, plug)
+s1 = lambda s, c: plug(s, c); old = pr.M; place(pr, M.Translation((X-6.6, -372, F)) @ M.Scale(.9, 4), plug)
 def chest(s, c):
     box(s, (0, 0, .3), (1.1, .7, .6), PAINT, WOOD, .02); [box(s, (e, 0, .31), (.08, .73, .64), PAINT, BRASS) for e in (-.42, .42)]; obox(s, V((0, .52, .92)), V((1, 0, 0)), V((0, .5, .86)), V((0, -.86, .5)), .55, .35, .12, PAINT, WOOD); q = random.Random(4)
     for i in range(60): a, d = q.uniform(0, 6.28), q.uniform(0, .4); cyl(s, (d*math.cos(a)*1.1, d*math.sin(a)*.65, .6+.12*(1-d*2)), (d*math.cos(a)*1.1, d*math.sin(a)*.65, .63+.12*(1-d*2)), .05, None, 8, MECH, BRASS)
-put(X-3.9, -329, F, .8, chest); put(X-5.4, -326.6, F, .4, lambda s, c: stores.gnome(s, 0, 0, 0, 0))
+put(X-3.9, -330, F, .8, chest); put(X-5.4, -328.6, F, .4, lambda s, c: stores.gnome(s, 0, 0, 0, 0))
 def stop(s, c):                                                                            # bus stop on the tank floor
     cyl(s, (0, 0, 0), (0, 0, 4.4), .07, None, 8, PAINT, STEEL); cyl(s, (0, -.05, 4.1), (0, .05, 4.1), .55, None, 28, PAINT, YEL); [text(s, 'BUS', .34, (0, -e*.06, 4.1), (e, 0, 0), UP, PAINT, BLK, 2) for e in (1, -1)]; box(s, (0, 0, 3.0), (1.3, .08, .9), PAINT, NAVY); [text(s, t, z, (0, -.055, h), (1, 0, 0), UP, PAINT, k, 2) for t, z, h, k in (('LINE G', .24, 3.2, YEL), ('EVERY 63 SECONDS', .13, 2.92, WHT), ('NO CHANGE GIVEN', .11, 2.7, WHT))]
     box(s, (2., .3, .45), (2.2, .5, .1), PAINT, DRED); [box(s, (2.+e*.9, .3, .2), (.1, .4, .4), PAINT, STEEL) for e in (-1, 1)]
-put(X+6., -365, F, -pi/2, stop); [put(X+6.5+.1*i, -366.6-1.1*i, F, -pi/2+.3*(i-1), lambda s, c: eva.suit(s, 0, 0, 0, 0, (YEL, ORANGE, SKYB)[i], ('ANN', 'BO', 'CY')[i])) for i in range(3)]
+put(X+6., -364., F, -pi/2, stop); [put(X+6.5+.1*i, -365.3-.95*i, F, -pi/2+.3*(i-1), lambda s, c: eva.suit(s, 0, 0, 0, 0, (YEL, ORANGE, SKYB)[i], ('ANN', 'BO', 'CY')[i])) for i in range(3)]
 q = random.Random(12)
 for i in range(150):                                                                       # weed made of green tape, on the floor along the tunnel
     e = q.choice((-1, 1)); x, y = X+e*q.uniform(3.4, 17), q.uniform(YA+3, YB-9)
-    if (V((x, y, 0))-R0).length < DR+1.5 or (x < X-10 and -364 < y < -336) or (V((x-X+6.6, y+371, 0))).length < 3.4 or (x > X+4 and -372 < y < -363): continue
+    if (V((x, y, 0))-R0).length < DR+1.5 or (x < X-5 and -353 < y < -337) or (V((x-X+6.6, y+372, 0))).length < 3.2 or not clear(y, .3) or (x > X+4 and -372 < y < -363): continue
     h = q.uniform(1.5, 7.5); a = q.uniform(0, 6.28); u = V((math.cos(a), math.sin(a), 0))*.16; k = shade(WEED, q.uniform(.7, 2.)); Q = [V((x+.35*math.sin(z*1.1+a)*z/7, y+.35*math.cos(z*.9+a)*z/7, F+z)) for z in [h*j/6 for j in range(7)]]
     for j in range(6): w0, w1 = (1-j/6), (1-(j+1)/6); two(pr, [Q[j]-u*w0, Q[j]+u*w0, Q[j+1]+u*max(w1, .05), Q[j+1]-u*max(w1, .05)], CLOTH, k)
-for x, y, r in ((X+13, -334, 44.), (X-3, -318, 14.), (X-2, -322, 12.), (X+4.5, -368, 16.)): put(x, y, WZ-.04*r*.5, q.uniform(0, 6), lambda s, c: stores.duck(s, 0, 0, 0, 0, r))      # ducks on the surface; one is four metres long
-for i in range(14): x, y = X+q.choice((-1, 1))*q.uniform(3.5, 14), q.uniform(-380, -318); (V((x, y, 0))-R0).length > DR+2 and cabin.blob(pr, (x, y, F+.1), (q.uniform(.4, 1.3), q.uniform(.4, 1.1), q.uniform(.3, .8)), HULL, shade(GREY, q.uniform(.6, 1.)), 1, 9)
+for x, y, r in ((X+22, DY, 44.), (X-3, -318, 14.), (X-2, -324, 12.), (X+4.5, -366, 16.)): put(x, y, WZ-.04*r*.5, q.uniform(0, 6), lambda s, c: stores.duck(s, 0, 0, 0, 0, r))      # ducks on the surface; one is four metres long
+for i in range(14): x, y = X+q.choice((-1, 1))*q.uniform(3.5, 14), q.uniform(-380, -318); (V((x, y, 0))-R0).length > DR+2 and clear(y, .9) and cabin.blob(pr, (x, y, F+.1), (q.uniform(.4, 1.3), q.uniform(.4, 1.1), q.uniform(.3, .8)), HULL, shade(GREY, q.uniform(.6, 1.)), 1, 9)
 
 SOCK += [('Light_Room_In', V((X, WL+2, G+2.3))), ('Light_Room_End', V((X, YE+3.4, H1-.7)))]+[(f'Light_Room_T{i}', V((X, y, G+2.9))) for i, y in enumerate((-380, -368, -357, -333, -320))]+[('Light_Room_Dome', V((X, DY, G+6.)))]
 SOCK += [(f'Light_Water_{i}', V(p)) for i, p in enumerate(((X-11, -371, 45), (X+13, -369, 45), (X-13, -345, 44), (X+16, -345, 45), (X-11, -322, 45), (X+12, -322, 45), (-15, -353, 50), (-2, -338, 41)))]

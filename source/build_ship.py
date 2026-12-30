@@ -387,7 +387,7 @@ for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls
 for h_, z0, z1 in ((halls.HALL, halls.HALL['z0']-.4, halls.HALL['z1']+.2), (halls.GARDEN, -1.7, halls.GARDEN['z1']+.3)): hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.3, h_['y0']-.2), (h_['hx']+.3, h_['y0']-.2), (h_['hx']+.3, h_['y1']+.3), (-h_['hx']-.3, h_['y1']+.3))] for z in (z0, z1)], 0.)      # the reactor hall and the garden
 for n_, p_, z0, z1 in __import__('volumes').V:                                       # the end wall of the aft block at y -279 stands in the fuel rooms, and a wall at y -354 in a refuge of the reactor hall
-    if n_.startswith(('propellant hall', 'oxygen room', 'shield tank', 'cistern')) or (n_.endswith('reactor') and n_.startswith('refuge')): q = [(x, y) for x, y in list(p_.exterior.coords)[:-1]]; hollow_tier([(*k, z0-.03) for k in q], [(*k, z1+.03) for k in q], 0.)
+    if n_.startswith(('propellant hall', 'oxygen room', 'shield tank', 'cistern', 'jump drive')) or (n_.endswith('reactor') and n_.startswith('refuge')): q = [(x, y) for x, y in list(p_.exterior.coords)[:-1]]; hollow_tier([(*k, z0-.03) for k in q], [(*k, z1+.03) for k in q], 0.)
 clip_all()
 
 # ------------------------------------------------------------------ -> BLENDER

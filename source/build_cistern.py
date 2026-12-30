@@ -51,6 +51,11 @@ for i, x in enumerate(XC):
     for j, y in enumerate(YC):
         o = V((x, y, 0)); z0 = F; kind = ODD.get((i, j)); k = shade(STONE, R.uniform(.85, 1.2)); st = R.choice((0, 0, 0, 1, 2))
         if kind and 'head' in kind: put(x, y, F, .4 if kind == 'head' else -.8, lambda s, c: head(s, -1 if kind == 'head' else 1), cl); z0 = F+1.6
+        if abs(x) == halls.CIST['heavy']:                                                  # these two rows carry the double walls beside the reactor (S-133): steel boxes, 1.50 m square
+            q = (.10, .45, .42) if kind == 'paint' else shade((.40, .46, .47), R.uniform(.9, 1.1)); solid(cl, (x-.75, y-.75, F), (x+.75, y+.75, C), HULL, q, .04); solid(cl, (x-1.15, y-1.15, F), (x+1.15, y+1.15, F+.12), MECH, GUN); [cyl(cl, (x+a*.97, y+b*.97, F+.12), (x+a*.97, y+b*.97, F+.24), .07, None, 6, MECH, STEEL) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
+            for z in (F+3.2, F+6.4): box(cl, (x, y, z), (1.58, 1.58, .10), HULL, shade(q, .85))
+            for e in (-1, 1): box(cl, (x-e*0, y+e*.755, F+1.1), (1.5, .02, .5), PAINT, YEL); text(cl, ('THE REACTOR IS UP THERE', 'I AM NOT DECORATIVE', 'OLDER BROTHER OF THE OTHERS', 'STRONG BUT SENSITIVE')[(i+j) % 4], .10, (x, y+e*.77, F+1.1), (-e, 0, 0), UP, PAINT, BLK, 1)
+            continue
         solid(cl, (x-.85, y-.85, z0), (x+.85, y+.85, z0+.35), HULL, shade(k, .8)); lathe(cl, (x, y, z0+.35), [(.80, 0), (.84, .1), (.80, .2), (.68, .26), (.74, .34), (.68, .42), (.60, .5)], 20, HULL, k); r0, r1 = .60, .52; zt = ZS-1.05
         if kind == 'new': cyl(cl, (x, y, z0+.8), (x, y, zt), .56, None, 6, MECH, STEEL); text(cl, 'SPARE', .4, (x, y-.60, F+3), (1, 0, 0), UP, PAINT, YEL, 2)
         elif st == 1: lathe(cl, o+UP*(z0+.85), [(r, h) for q in range(12) for r, h in ((lerp(r0, r1, q/12), (zt-z0-.85)*q/12), (lerp(r0, r1, q/12)-.05, (zt-z0-.85)*(q+.92)/12))], 20, HULL, k, False)
