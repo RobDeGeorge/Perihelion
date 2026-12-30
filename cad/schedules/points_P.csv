@@ -1,0 +1,1040 @@
+tag,point,kind,unit,note
+BP-13-1,run,DI,,each pump
+BP-13-1,fault,DI,,each pump
+BP-13-1,start,DO,,duty and standby change weekly
+BP-13-1,pressure,AI,kPa,discharge
+BP-13-2,run,DI,,each pump
+BP-13-2,fault,DI,,each pump
+BP-13-2,start,DO,,duty and standby change weekly
+BP-13-2,pressure,AI,kPa,discharge
+BP-06-1,run,DI,,each pump
+BP-06-1,fault,DI,,each pump
+BP-06-1,start,DO,,duty and standby change weekly
+BP-06-1,pressure,AI,kPa,discharge
+TP-23-1,run,DI,,each pump
+TP-23-1,fault,DI,,each pump
+TP-23-1,start,DO,,duty and standby change weekly
+TP-23-1,pressure,AI,kPa,discharge
+HCP-13-1,run,DI,,each pump
+HCP-13-1,fault,DI,,each pump
+HCP-13-1,start,DO,,duty and standby change weekly
+HCP-13-1,pressure,AI,kPa,discharge
+HCP-13-2,run,DI,,each pump
+HCP-13-2,fault,DI,,each pump
+HCP-13-2,start,DO,,duty and standby change weekly
+HCP-13-2,pressure,AI,kPa,discharge
+HCP-23-1,run,DI,,each pump
+HCP-23-1,fault,DI,,each pump
+HCP-23-1,start,DO,,duty and standby change weekly
+HCP-23-1,pressure,AI,kPa,discharge
+HCP-35-1,run,DI,,each pump
+HCP-35-1,fault,DI,,each pump
+HCP-35-1,start,DO,,duty and standby change weekly
+HCP-35-1,pressure,AI,kPa,discharge
+HCP-06-1,run,DI,,each pump
+HCP-06-1,fault,DI,,each pump
+HCP-06-1,start,DO,,duty and standby change weekly
+HCP-06-1,pressure,AI,kPa,discharge
+DP-24B-1,run,DI,,each pump
+DP-24B-1,fault,DI,,each pump
+DP-24B-1,start,DO,,duty and standby change weekly
+DP-24B-1,pressure,AI,kPa,discharge
+DP-36-1,run,DI,,each pump
+DP-36-1,fault,DI,,each pump
+DP-36-1,start,DO,,duty and standby change weekly
+DP-36-1,pressure,AI,kPa,discharge
+DP-38-1,run,DI,,each pump
+DP-38-1,fault,DI,,each pump
+DP-38-1,start,DO,,duty and standby change weekly
+DP-38-1,pressure,AI,kPa,discharge
+DP-06-1,run,DI,,each pump
+DP-06-1,fault,DI,,each pump
+DP-06-1,start,DO,,duty and standby change weekly
+DP-06-1,pressure,AI,kPa,discharge
+DP-24A-1,run,DI,,each pump
+DP-24A-1,fault,DI,,each pump
+DP-24A-1,start,DO,,duty and standby change weekly
+DP-24A-1,pressure,AI,kPa,discharge
+VP-24A-1,run,DI,,each pump
+VP-24A-1,fault,DI,,each pump
+VP-24A-1,start,DO,,duty and standby change weekly
+VP-24A-1,pressure,AI,kPa,discharge
+VP-24B-1,run,DI,,each pump
+VP-24B-1,fault,DI,,each pump
+VP-24B-1,start,DO,,duty and standby change weekly
+VP-24B-1,pressure,AI,kPa,discharge
+VP-36-1,run,DI,,each pump
+VP-36-1,fault,DI,,each pump
+VP-36-1,start,DO,,duty and standby change weekly
+VP-36-1,pressure,AI,kPa,discharge
+VP-38-1,run,DI,,each pump
+VP-38-1,fault,DI,,each pump
+VP-38-1,start,DO,,duty and standby change weekly
+VP-38-1,pressure,AI,kPa,discharge
+VP-06-1,run,DI,,each pump
+VP-06-1,fault,DI,,each pump
+VP-06-1,start,DO,,duty and standby change weekly
+VP-06-1,pressure,AI,kPa,discharge
+MP-24-1,run,DI,,each pump
+MP-24-1,fault,DI,,each pump
+MP-24-1,start,DO,,duty and standby change weekly
+MP-24-1,pressure,AI,kPa,discharge
+RP-24-1,run,DI,,each pump
+RP-24-1,fault,DI,,each pump
+RP-24-1,start,DO,,duty and standby change weekly
+RP-24-1,pressure,AI,kPa,discharge
+PP-24-1,run,DI,,each pump
+PP-24-1,fault,DI,,each pump
+PP-24-1,start,DO,,duty and standby change weekly
+PP-24-1,pressure,AI,kPa,discharge
+KP-24-1,run,DI,,each pump
+KP-24-1,fault,DI,,each pump
+KP-24-1,start,DO,,duty and standby change weekly
+KP-24-1,pressure,AI,kPa,discharge
+EP-24-1,run,DI,,each pump
+EP-24-1,fault,DI,,each pump
+EP-24-1,start,DO,,duty and standby change weekly
+EP-24-1,pressure,AI,kPa,discharge
+TT-13-1,run,DI,,each pump
+TT-13-1,fault,DI,,each pump
+TT-13-1,start,DO,,duty and standby change weekly
+TT-13-1,pressure,AI,kPa,discharge
+MU-12-1,run,DI,,each pump
+MU-12-1,fault,DI,,each pump
+MU-12-1,start,DO,,duty and standby change weekly
+MU-12-1,pressure,AI,kPa,discharge
+IP-09-1,run,DI,,each pump
+IP-09-1,fault,DI,,each pump
+IP-09-1,start,DO,,duty and standby change weekly
+IP-09-1,pressure,AI,kPa,discharge
+GP-23-1,run,DI,,each pump
+GP-23-1,fault,DI,,each pump
+GP-23-1,start,DO,,duty and standby change weekly
+GP-23-1,pressure,AI,kPa,discharge
+GP-23-2,run,DI,,each pump
+GP-23-2,fault,DI,,each pump
+GP-23-2,start,DO,,duty and standby change weekly
+GP-23-2,pressure,AI,kPa,discharge
+NP-24-1,run,DI,,each pump
+NP-24-1,fault,DI,,each pump
+NP-24-1,start,DO,,duty and standby change weekly
+NP-24-1,pressure,AI,kPa,discharge
+NP-24-2,run,DI,,each pump
+NP-24-2,fault,DI,,each pump
+NP-24-2,start,DO,,duty and standby change weekly
+NP-24-2,pressure,AI,kPa,discharge
+SU-29-1,run,DI,,each pump
+SU-29-1,fault,DI,,each pump
+SU-29-1,start,DO,,duty and standby change weekly
+SU-29-1,pressure,AI,kPa,discharge
+SU-29-2,run,DI,,each pump
+SU-29-2,fault,DI,,each pump
+SU-29-2,start,DO,,duty and standby change weekly
+SU-29-2,pressure,AI,kPa,discharge
+KP-23-1,run,DI,,each pump
+KP-23-1,fault,DI,,each pump
+KP-23-1,start,DO,,duty and standby change weekly
+KP-23-1,pressure,AI,kPa,discharge
+SU-23-1,run,DI,,each pump
+SU-23-1,fault,DI,,each pump
+SU-23-1,start,DO,,duty and standby change weekly
+SU-23-1,pressure,AI,kPa,discharge
+SU-23-2,run,DI,,each pump
+SU-23-2,fault,DI,,each pump
+SU-23-2,start,DO,,duty and standby change weekly
+SU-23-2,pressure,AI,kPa,discharge
+SU-29-3,run,DI,,each pump
+SU-29-3,fault,DI,,each pump
+SU-29-3,start,DO,,duty and standby change weekly
+SU-29-3,pressure,AI,kPa,discharge
+SU-29-4,run,DI,,each pump
+SU-29-4,fault,DI,,each pump
+SU-29-4,start,DO,,duty and standby change weekly
+SU-29-4,pressure,AI,kPa,discharge
+SU-29-5,run,DI,,each pump
+SU-29-5,fault,DI,,each pump
+SU-29-5,start,DO,,duty and standby change weekly
+SU-29-5,pressure,AI,kPa,discharge
+SU-29-6,run,DI,,each pump
+SU-29-6,fault,DI,,each pump
+SU-29-6,start,DO,,duty and standby change weekly
+SU-29-6,pressure,AI,kPa,discharge
+WH-13-1,tank temperature,AI,degC,
+WH-13-1,heating water valve,AO,%,
+WH-13-1,electric stage,DO,,
+WH-13-1,high limit,DI,,
+WH-13-2,tank temperature,AI,degC,
+WH-13-2,heating water valve,AO,%,
+WH-13-2,electric stage,DO,,
+WH-13-2,high limit,DI,,
+HWR-HZ,return temperature,AI,degC,alarm below 55 for 30 min
+CW-HZ,flow,AI,L/s,burst valve closes over the peak for 5 min
+AV-HZ,burst valve,DO,,fails open
+WH-13-3,tank temperature,AI,degC,
+WH-13-3,heating water valve,AO,%,
+WH-13-3,electric stage,DO,,
+WH-13-3,high limit,DI,,
+WH-13-4,tank temperature,AI,degC,
+WH-13-4,heating water valve,AO,%,
+WH-13-4,electric stage,DO,,
+WH-13-4,high limit,DI,,
+HWR-LZ,return temperature,AI,degC,alarm below 55 for 30 min
+CW-LZ,flow,AI,L/s,burst valve closes over the peak for 5 min
+AV-LZ,burst valve,DO,,fails open
+WH-23-1,tank temperature,AI,degC,
+WH-23-1,heating water valve,AO,%,
+WH-23-1,electric stage,DO,,
+WH-23-1,high limit,DI,,
+WH-23-2,tank temperature,AI,degC,
+WH-23-2,heating water valve,AO,%,
+WH-23-2,electric stage,DO,,
+WH-23-2,high limit,DI,,
+HWR-GZ,return temperature,AI,degC,alarm below 55 for 30 min
+CW-GZ,flow,AI,L/s,burst valve closes over the peak for 5 min
+AV-GZ,burst valve,DO,,fails open
+WH-35-1,tank temperature,AI,degC,
+WH-35-1,heating water valve,AO,%,
+WH-35-1,electric stage,DO,,
+WH-35-1,high limit,DI,,
+WH-35-2,tank temperature,AI,degC,
+WH-35-2,heating water valve,AO,%,
+WH-35-2,electric stage,DO,,
+WH-35-2,high limit,DI,,
+HWR-KZ,return temperature,AI,degC,alarm below 55 for 30 min
+CW-KZ,flow,AI,L/s,burst valve closes over the peak for 5 min
+AV-KZ,burst valve,DO,,fails open
+WH-06-1,tank temperature,AI,degC,
+WH-06-1,heating water valve,AO,%,
+WH-06-1,electric stage,DO,,
+WH-06-1,high limit,DI,,
+WH-06-2,tank temperature,AI,degC,
+WH-06-2,heating water valve,AO,%,
+WH-06-2,electric stage,DO,,
+WH-06-2,high limit,DI,,
+HWR-AZ,return temperature,AI,degC,alarm below 55 for 30 min
+CW-AZ,flow,AI,L/s,burst valve closes over the peak for 5 min
+AV-AZ,burst valve,DO,,fails open
+TBV-03-1,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-2,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-3,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-4,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-5,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-6,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-7,temperature,AI,degC,"end of ring, deck 3"
+TBV-03-8,temperature,AI,degC,"end of ring, deck 3"
+TBV-04-1,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-2,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-3,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-4,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-5,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-6,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-7,temperature,AI,degC,"end of ring, deck 4"
+TBV-04-8,temperature,AI,degC,"end of ring, deck 4"
+TBV-05-1,temperature,AI,degC,"end of ring, deck 5"
+TBV-05-2,temperature,AI,degC,"end of ring, deck 5"
+TBV-05-3,temperature,AI,degC,"end of ring, deck 5"
+TBV-05-4,temperature,AI,degC,"end of ring, deck 5"
+TBV-05-5,temperature,AI,degC,"end of ring, deck 5"
+TBV-06-1,temperature,AI,degC,"end of ring, deck 6"
+TBV-06-2,temperature,AI,degC,"end of ring, deck 6"
+TBV-06-3,temperature,AI,degC,"end of ring, deck 6"
+TBV-06-4,temperature,AI,degC,"end of ring, deck 6"
+TBV-06-5,temperature,AI,degC,"end of ring, deck 6"
+TBV-06-6,temperature,AI,degC,"end of ring, deck 6"
+TBV-06-7,temperature,AI,degC,"end of ring, deck 6"
+TBV-07-1,temperature,AI,degC,"end of ring, deck 7"
+TBV-07-2,temperature,AI,degC,"end of ring, deck 7"
+TBV-07-3,temperature,AI,degC,"end of ring, deck 7"
+TBV-07-4,temperature,AI,degC,"end of ring, deck 7"
+TBV-07-5,temperature,AI,degC,"end of ring, deck 7"
+TBV-07-6,temperature,AI,degC,"end of ring, deck 7"
+TBV-08-1,temperature,AI,degC,"end of ring, deck 8"
+TBV-08-2,temperature,AI,degC,"end of ring, deck 8"
+TBV-08-3,temperature,AI,degC,"end of ring, deck 8"
+TBV-08-4,temperature,AI,degC,"end of ring, deck 8"
+TBV-08-5,temperature,AI,degC,"end of ring, deck 8"
+TBV-08-6,temperature,AI,degC,"end of ring, deck 8"
+TBV-09-1,temperature,AI,degC,"end of ring, deck 9"
+TBV-09-2,temperature,AI,degC,"end of ring, deck 9"
+TBV-09-3,temperature,AI,degC,"end of ring, deck 9"
+TBV-09-4,temperature,AI,degC,"end of ring, deck 9"
+TBV-09-5,temperature,AI,degC,"end of ring, deck 9"
+TBV-09-6,temperature,AI,degC,"end of ring, deck 9"
+TBV-10-1,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-2,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-3,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-4,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-5,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-6,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-7,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-8,temperature,AI,degC,"end of ring, deck 10"
+TBV-10-9,temperature,AI,degC,"end of ring, deck 10"
+TBV-11-1,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-2,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-3,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-4,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-5,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-6,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-7,temperature,AI,degC,"end of ring, deck 11"
+TBV-11-8,temperature,AI,degC,"end of ring, deck 11"
+TBV-12-1,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-2,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-3,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-4,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-5,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-6,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-7,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-8,temperature,AI,degC,"end of ring, deck 12"
+TBV-12-9,temperature,AI,degC,"end of ring, deck 12"
+TBV-13-1,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-2,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-3,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-4,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-5,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-6,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-7,temperature,AI,degC,"end of ring, deck 13"
+TBV-13-8,temperature,AI,degC,"end of ring, deck 13"
+TBV-23-1,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-2,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-3,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-4,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-5,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-6,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-7,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-8,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-9,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-10,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-11,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-12,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-13,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-14,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-15,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-16,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-17,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-18,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-19,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-20,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-21,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-22,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-23,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-24,temperature,AI,degC,"end of ring, deck 23"
+TBV-23-25,temperature,AI,degC,"end of ring, deck 23"
+TBV-24-1,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-2,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-3,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-4,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-5,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-6,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-7,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-8,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-9,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-10,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-11,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-12,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-13,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-14,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-15,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-16,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-17,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-18,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-19,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-20,temperature,AI,degC,"end of ring, deck 24"
+TBV-24-21,temperature,AI,degC,"end of ring, deck 24"
+TBV-35-1,temperature,AI,degC,"end of ring, deck 35"
+TBV-35-2,temperature,AI,degC,"end of ring, deck 35"
+TBV-35-3,temperature,AI,degC,"end of ring, deck 35"
+TBV-35-4,temperature,AI,degC,"end of ring, deck 35"
+TBV-36-1,temperature,AI,degC,"end of ring, deck 36"
+TBV-36-2,temperature,AI,degC,"end of ring, deck 36"
+TBV-36-3,temperature,AI,degC,"end of ring, deck 36"
+TBV-36-4,temperature,AI,degC,"end of ring, deck 36"
+TBV-38-1,temperature,AI,degC,"end of ring, deck 38"
+T-13-03A,level,AI,m,Potable
+T-13-03B,level,AI,m,Potable
+T-13-03C,level,AI,m,Potable
+T-13-03D,level,AI,m,Potable
+T-13-04A,level,AI,m,Potable
+T-13-04B,level,AI,m,Potable
+T-13-04C,level,AI,m,Potable
+T-13-04D,level,AI,m,Potable
+T-12-03A,level,AI,m,Fire reserve
+T-12-03B,level,AI,m,Fire reserve
+T-12-03C,level,AI,m,Fire reserve
+T-12-03D,level,AI,m,Fire reserve
+T-12-04A,level,AI,m,Fire reserve
+T-12-04B,level,AI,m,Fire reserve
+T-12-04C,level,AI,m,Fire reserve
+T-12-04D,level,AI,m,Fire reserve
+T-11-03A,level,AI,m,Fire reserve
+T-11-03B,level,AI,m,Fire reserve
+T-11-03C,level,AI,m,Fire reserve
+T-11-03D,level,AI,m,Fire reserve
+T-11-04A,level,AI,m,Fire reserve
+T-11-04B,level,AI,m,Fire reserve
+T-11-04C,level,AI,m,Fire reserve
+T-11-04D,level,AI,m,Fire reserve
+T-10-03A,level,AI,m,Fire reserve
+T-10-03B,level,AI,m,Fire reserve
+T-10-03C,level,AI,m,Fire reserve
+T-10-03D,level,AI,m,Fire reserve
+T-10-04A,level,AI,m,Fire reserve
+T-10-04B,level,AI,m,Fire reserve
+T-10-04C,level,AI,m,Fire reserve
+T-10-04D,level,AI,m,Fire reserve
+T-10-10A,level,AI,m,Fire reserve
+T-10-10B,level,AI,m,Fire reserve
+T-10-10C,level,AI,m,Fire reserve
+T-10-10D,level,AI,m,Fire reserve
+T-13-10A,level,AI,m,"Product, under test"
+T-13-10B,level,AI,m,"Product, under test"
+T-13-10C,level,AI,m,"Product, under test"
+T-13-10D,level,AI,m,"Product, under test"
+T-13-09A,level,AI,m,"Product, under test"
+T-13-09B,level,AI,m,"Product, under test"
+T-13-09C,level,AI,m,"Product, under test"
+T-13-09D,level,AI,m,"Product, under test"
+T-12-09A,level,AI,m,Make-up reserve
+T-12-09B,level,AI,m,Make-up reserve
+T-12-09C,level,AI,m,Make-up reserve
+T-12-09D,level,AI,m,Make-up reserve
+T-12-10A,level,AI,m,Make-up reserve
+T-12-10B,level,AI,m,Make-up reserve
+T-12-10C,level,AI,m,Make-up reserve
+T-12-10D,level,AI,m,Make-up reserve
+T-11-09A,level,AI,m,Make-up reserve
+T-11-09B,level,AI,m,Make-up reserve
+T-11-09C,level,AI,m,Make-up reserve
+T-11-09D,level,AI,m,Make-up reserve
+T-11-10A,level,AI,m,Make-up reserve
+T-11-10B,level,AI,m,Make-up reserve
+T-11-10C,level,AI,m,Make-up reserve
+T-11-10D,level,AI,m,Make-up reserve
+T-10-09A,level,AI,m,Make-up reserve
+T-10-09B,level,AI,m,Make-up reserve
+T-10-09C,level,AI,m,Make-up reserve
+T-10-09D,level,AI,m,Make-up reserve
+T-09-03A,level,AI,m,Irrigation and condensate
+T-09-03B,level,AI,m,Irrigation and condensate
+T-09-03C,level,AI,m,Irrigation and condensate
+T-09-03D,level,AI,m,Irrigation and condensate
+T-09-10A,level,AI,m,Irrigation and condensate
+T-09-10B,level,AI,m,Irrigation and condensate
+T-09-10C,level,AI,m,Irrigation and condensate
+T-09-10D,level,AI,m,Irrigation and condensate
+T-24-35A,level,AI,m,"Waste, equalising"
+T-24-35B,level,AI,m,"Waste, equalising"
+T-24-35C,level,AI,m,"Waste, equalising"
+T-24-35D,level,AI,m,"Waste, equalising"
+VS-24A,vacuum,AI,kPa,
+VS-24A,tank level,AI,%,
+VS-24A,high level,DI,,
+VS-24B,vacuum,AI,kPa,
+VS-24B,tank level,AI,%,
+VS-24B,high level,DI,,
+VS-36,vacuum,AI,kPa,
+VS-36,tank level,AI,%,
+VS-36,high level,DI,,
+VS-38,vacuum,AI,kPa,
+VS-38,tank level,AI,%,
+VS-38,high level,DI,,
+VS-06,vacuum,AI,kPa,
+VS-06,tank level,AI,%,
+VS-06,high level,DI,,
+RO-24-1,product conductivity,AI,uS/cm,
+RO-24-2,product conductivity,AI,uS/cm,
+MB-24-1,dissolved oxygen,AI,mg/L,
+MB-24-2,dissolved oxygen,AI,mg/L,
+UX-24-1,total organic carbon,AI,mg/L,
+SI-24-1,silver,AI,mg/L,
+OM-13-1,pressure,AI,kPa,
+NM-13-1,pressure,AI,kPa,
+AR-13-1,pressure,AI,kPa,
+AD-13-1,dew point,AI,degC,
+MA-10-1,dew point and CO,AI,"degC, ppm",
+MV-10-1,vacuum,AI,kPa,
+13TK08,oxygen in the room,AI,%,
+13TK14,oxygen in the room,AI,%,
+ZG-10TS01,zone pressure alarm,DI,,medical gases
+ZG-10TS06,zone pressure alarm,DI,,medical gases
+ZG-10TP01,zone pressure alarm,DI,,medical gases
+ZG-10TP06,zone pressure alarm,DI,,medical gases
+ZG-10TA01,zone pressure alarm,DI,,medical gases
+ZG-10TS01,close oxygen,DO,,"from the fire alarm, by hand confirmed"
+ZG-10TS06,close oxygen,DO,,"from the fire alarm, by hand confirmed"
+ZG-10TP01,close oxygen,DO,,"from the fire alarm, by hand confirmed"
+ZG-10TP06,close oxygen,DO,,"from the fire alarm, by hand confirmed"
+ZG-10TA01,close oxygen,DO,,"from the fire alarm, by hand confirmed"
+BV-23-01-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-01-CD,end switches,DI,,open and shut
+BV-23-02-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-CW,end switches,DI,,open and shut
+BV-23-02-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-HW,end switches,DI,,open and shut
+BV-23-02-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-HWR,end switches,DI,,open and shut
+BV-23-02-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-VD,end switches,DI,,open and shut
+BV-23-02-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-CA,end switches,DI,,open and shut
+BV-23-02-O2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-O2,end switches,DI,,open and shut
+BV-23-02-N2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-N2,end switches,DI,,open and shut
+BV-23-02-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-02-CD,end switches,DI,,open and shut
+BV-23-04-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-CW,end switches,DI,,open and shut
+BV-23-04-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-HW,end switches,DI,,open and shut
+BV-23-04-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-HWR,end switches,DI,,open and shut
+BV-23-04-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-VD,end switches,DI,,open and shut
+BV-23-04-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-CA,end switches,DI,,open and shut
+BV-23-04-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-CD,end switches,DI,,open and shut
+BV-23-04-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-IR,end switches,DI,,open and shut
+BV-23-04-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-04-GD,end switches,DI,,open and shut
+BV-23-06-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-CW,end switches,DI,,open and shut
+BV-23-06-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-HW,end switches,DI,,open and shut
+BV-23-06-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-HWR,end switches,DI,,open and shut
+BV-23-06-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-VD,end switches,DI,,open and shut
+BV-23-06-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-CA,end switches,DI,,open and shut
+BV-23-06-O2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-O2,end switches,DI,,open and shut
+BV-23-06-N2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-N2,end switches,DI,,open and shut
+BV-23-06-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-06-CD,end switches,DI,,open and shut
+BV-23-07-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-07-CD,end switches,DI,,open and shut
+BV-23-08-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-08-CW,end switches,DI,,open and shut
+BV-23-08-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-08-HW,end switches,DI,,open and shut
+BV-23-08-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-08-HWR,end switches,DI,,open and shut
+BV-23-08-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-08-VD,end switches,DI,,open and shut
+BV-23-08-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-08-CD,end switches,DI,,open and shut
+BV-23-09-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-09-CW,end switches,DI,,open and shut
+BV-23-09-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-09-HW,end switches,DI,,open and shut
+BV-23-09-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-09-HWR,end switches,DI,,open and shut
+BV-23-09-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-09-VD,end switches,DI,,open and shut
+BV-23-09-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-09-CD,end switches,DI,,open and shut
+BV-23-12-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-12-CD,end switches,DI,,open and shut
+BV-23-13-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-CW,end switches,DI,,open and shut
+BV-23-13-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-HW,end switches,DI,,open and shut
+BV-23-13-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-HWR,end switches,DI,,open and shut
+BV-23-13-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-VD,end switches,DI,,open and shut
+BV-23-13-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-CA,end switches,DI,,open and shut
+BV-23-13-O2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-O2,end switches,DI,,open and shut
+BV-23-13-N2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-N2,end switches,DI,,open and shut
+BV-23-13-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-13-CD,end switches,DI,,open and shut
+BV-23-14-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-14-CW,end switches,DI,,open and shut
+BV-23-14-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-14-HW,end switches,DI,,open and shut
+BV-23-14-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-14-HWR,end switches,DI,,open and shut
+BV-23-14-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-14-VD,end switches,DI,,open and shut
+BV-23-14-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-14-CA,end switches,DI,,open and shut
+BV-23-14-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-14-CD,end switches,DI,,open and shut
+BV-23-15-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-CW,end switches,DI,,open and shut
+BV-23-15-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-HW,end switches,DI,,open and shut
+BV-23-15-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-HWR,end switches,DI,,open and shut
+BV-23-15-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-VD,end switches,DI,,open and shut
+BV-23-15-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-CA,end switches,DI,,open and shut
+BV-23-15-O2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-O2,end switches,DI,,open and shut
+BV-23-15-N2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-N2,end switches,DI,,open and shut
+BV-23-15-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-15-CD,end switches,DI,,open and shut
+BV-23-16-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-16-CD,end switches,DI,,open and shut
+BV-23-19-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-CW,end switches,DI,,open and shut
+BV-23-19-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-HW,end switches,DI,,open and shut
+BV-23-19-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-HWR,end switches,DI,,open and shut
+BV-23-19-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-VD,end switches,DI,,open and shut
+BV-23-19-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-CA,end switches,DI,,open and shut
+BV-23-19-O2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-O2,end switches,DI,,open and shut
+BV-23-19-N2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-N2,end switches,DI,,open and shut
+BV-23-19-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-19-CD,end switches,DI,,open and shut
+BV-23-20-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-CW,end switches,DI,,open and shut
+BV-23-20-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-HW,end switches,DI,,open and shut
+BV-23-20-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-HWR,end switches,DI,,open and shut
+BV-23-20-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-VD,end switches,DI,,open and shut
+BV-23-20-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-CA,end switches,DI,,open and shut
+BV-23-20-O2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-O2,end switches,DI,,open and shut
+BV-23-20-N2,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-N2,end switches,DI,,open and shut
+BV-23-20-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-20-CD,end switches,DI,,open and shut
+BV-23-21-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-21-CD,end switches,DI,,open and shut
+BV-23-22-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-22-CW,end switches,DI,,open and shut
+BV-23-22-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-22-HW,end switches,DI,,open and shut
+BV-23-22-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-22-HWR,end switches,DI,,open and shut
+BV-23-22-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-22-VD,end switches,DI,,open and shut
+BV-23-22-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-22-CA,end switches,DI,,open and shut
+BV-23-22-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23-22-CD,end switches,DI,,open and shut
+BV-24-01-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-01-CW,end switches,DI,,open and shut
+BV-24-01-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-01-HW,end switches,DI,,open and shut
+BV-24-01-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-01-HWR,end switches,DI,,open and shut
+BV-24-01-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-01-VD,end switches,DI,,open and shut
+BV-24-01-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-01-CD,end switches,DI,,open and shut
+BV-24-02-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-02-VD,end switches,DI,,open and shut
+BV-24-02-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-02-CD,end switches,DI,,open and shut
+BV-24-02-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-02-IR,end switches,DI,,open and shut
+BV-24-02-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-02-GD,end switches,DI,,open and shut
+BV-24-03-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-CW,end switches,DI,,open and shut
+BV-24-03-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-HW,end switches,DI,,open and shut
+BV-24-03-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-HWR,end switches,DI,,open and shut
+BV-24-03-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-VD,end switches,DI,,open and shut
+BV-24-03-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-CA,end switches,DI,,open and shut
+BV-24-03-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-CD,end switches,DI,,open and shut
+BV-24-03-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-IR,end switches,DI,,open and shut
+BV-24-03-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-03-GD,end switches,DI,,open and shut
+BV-24-04-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-04-CW,end switches,DI,,open and shut
+BV-24-04-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-04-HW,end switches,DI,,open and shut
+BV-24-04-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-04-HWR,end switches,DI,,open and shut
+BV-24-04-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-04-VD,end switches,DI,,open and shut
+BV-24-04-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-04-CA,end switches,DI,,open and shut
+BV-24-04-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-04-CD,end switches,DI,,open and shut
+BV-24-05-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-CW,end switches,DI,,open and shut
+BV-24-05-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-HW,end switches,DI,,open and shut
+BV-24-05-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-HWR,end switches,DI,,open and shut
+BV-24-05-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-VD,end switches,DI,,open and shut
+BV-24-05-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-CD,end switches,DI,,open and shut
+BV-24-05-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-IR,end switches,DI,,open and shut
+BV-24-05-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-05-GD,end switches,DI,,open and shut
+BV-24-06-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-06-VD,end switches,DI,,open and shut
+BV-24-06-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-06-CD,end switches,DI,,open and shut
+BV-24-06-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-06-IR,end switches,DI,,open and shut
+BV-24-06-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-06-GD,end switches,DI,,open and shut
+BV-24-07-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-07-CW,end switches,DI,,open and shut
+BV-24-07-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-07-HW,end switches,DI,,open and shut
+BV-24-07-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-07-HWR,end switches,DI,,open and shut
+BV-24-07-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-07-VD,end switches,DI,,open and shut
+BV-24-07-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-07-CD,end switches,DI,,open and shut
+BV-24-08-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-08-VD,end switches,DI,,open and shut
+BV-24-08-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-08-IR,end switches,DI,,open and shut
+BV-24-08-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-08-GD,end switches,DI,,open and shut
+BV-24-09-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-09-IR,end switches,DI,,open and shut
+BV-24-09-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-09-GD,end switches,DI,,open and shut
+BV-24-10-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-CW,end switches,DI,,open and shut
+BV-24-10-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-HW,end switches,DI,,open and shut
+BV-24-10-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-HWR,end switches,DI,,open and shut
+BV-24-10-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-CA,end switches,DI,,open and shut
+BV-24-10-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-CD,end switches,DI,,open and shut
+BV-24-10-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-IR,end switches,DI,,open and shut
+BV-24-10-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-10-GD,end switches,DI,,open and shut
+BV-24-11-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-CW,end switches,DI,,open and shut
+BV-24-11-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-HW,end switches,DI,,open and shut
+BV-24-11-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-HWR,end switches,DI,,open and shut
+BV-24-11-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-CA,end switches,DI,,open and shut
+BV-24-11-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-CD,end switches,DI,,open and shut
+BV-24-11-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-IR,end switches,DI,,open and shut
+BV-24-11-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-11-GD,end switches,DI,,open and shut
+BV-24-12-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-12-CD,end switches,DI,,open and shut
+BV-24-13-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-13-CW,end switches,DI,,open and shut
+BV-24-13-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-13-HW,end switches,DI,,open and shut
+BV-24-13-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-13-HWR,end switches,DI,,open and shut
+BV-24-13-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-13-VD,end switches,DI,,open and shut
+BV-24-13-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-13-CA,end switches,DI,,open and shut
+BV-24-13-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-13-CD,end switches,DI,,open and shut
+BV-24-14-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-14-VD,end switches,DI,,open and shut
+BV-24-14-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-14-CA,end switches,DI,,open and shut
+BV-24-14-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-14-CD,end switches,DI,,open and shut
+BV-24-15-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-15-CW,end switches,DI,,open and shut
+BV-24-15-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-15-HW,end switches,DI,,open and shut
+BV-24-15-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-15-HWR,end switches,DI,,open and shut
+BV-24-15-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-15-VD,end switches,DI,,open and shut
+BV-24-15-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-15-CA,end switches,DI,,open and shut
+BV-24-15-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-15-CD,end switches,DI,,open and shut
+BV-24-16-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-16-CD,end switches,DI,,open and shut
+BV-24-19-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-19-CW,end switches,DI,,open and shut
+BV-24-19-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-19-HW,end switches,DI,,open and shut
+BV-24-19-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-19-HWR,end switches,DI,,open and shut
+BV-24-19-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-19-VD,end switches,DI,,open and shut
+BV-24-19-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-19-CA,end switches,DI,,open and shut
+BV-24-19-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-19-CD,end switches,DI,,open and shut
+BV-24-20-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-20-CW,end switches,DI,,open and shut
+BV-24-20-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-20-HW,end switches,DI,,open and shut
+BV-24-20-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-20-HWR,end switches,DI,,open and shut
+BV-24-20-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-20-VD,end switches,DI,,open and shut
+BV-24-20-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-20-CA,end switches,DI,,open and shut
+BV-24-20-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-20-CD,end switches,DI,,open and shut
+BV-24-21-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-21-CD,end switches,DI,,open and shut
+BV-24-22-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-22-VD,end switches,DI,,open and shut
+BV-24-22-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-22-CA,end switches,DI,,open and shut
+BV-24-22-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-22-CD,end switches,DI,,open and shut
+BV-24-23-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24-23-CD,end switches,DI,,open and shut
+BV-23EN27-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN27-CD,end switches,DI,,open and shut
+BV-23EN28-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN28-CD,end switches,DI,,open and shut
+BV-23EN29-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN29-CD,end switches,DI,,open and shut
+BV-23EN30-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN30-CD,end switches,DI,,open and shut
+BV-23EN32-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN32-CD,end switches,DI,,open and shut
+BV-23EN33-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN33-CD,end switches,DI,,open and shut
+BV-23EN60-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN60-CW,end switches,DI,,open and shut
+BV-23EN60-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN60-VD,end switches,DI,,open and shut
+BV-23EN60-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN60-CD,end switches,DI,,open and shut
+BV-23EN61-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN61-CW,end switches,DI,,open and shut
+BV-23EN61-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN61-VD,end switches,DI,,open and shut
+BV-23EN61-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN61-CD,end switches,DI,,open and shut
+BV-23EN66-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN66-CW,end switches,DI,,open and shut
+BV-23EN66-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN66-VD,end switches,DI,,open and shut
+BV-23EN66-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN66-CD,end switches,DI,,open and shut
+BV-23EN69-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN69-CW,end switches,DI,,open and shut
+BV-23EN69-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN69-HW,end switches,DI,,open and shut
+BV-23EN69-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN69-VD,end switches,DI,,open and shut
+BV-23EN69-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN69-CD,end switches,DI,,open and shut
+BV-23EN74-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN74-CW,end switches,DI,,open and shut
+BV-23EN74-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN74-HW,end switches,DI,,open and shut
+BV-23EN74-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN74-VD,end switches,DI,,open and shut
+BV-23EN74-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN74-CD,end switches,DI,,open and shut
+BV-23EN78-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN78-CW,end switches,DI,,open and shut
+BV-23EN78-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN78-HW,end switches,DI,,open and shut
+BV-23EN78-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN78-VD,end switches,DI,,open and shut
+BV-23EN78-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN78-CD,end switches,DI,,open and shut
+BV-23EN79-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN79-CW,end switches,DI,,open and shut
+BV-23EN79-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN79-VD,end switches,DI,,open and shut
+BV-23EN79-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN79-CD,end switches,DI,,open and shut
+BV-23EN83-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN83-CW,end switches,DI,,open and shut
+BV-23EN83-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN83-HW,end switches,DI,,open and shut
+BV-23EN83-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN83-VD,end switches,DI,,open and shut
+BV-23EN83-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-23EN83-CD,end switches,DI,,open and shut
+BV-24EN27-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN27-CD,end switches,DI,,open and shut
+BV-24EN28-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN28-CD,end switches,DI,,open and shut
+BV-24EN29-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN29-CD,end switches,DI,,open and shut
+BV-24EN30-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN30-CD,end switches,DI,,open and shut
+BV-24EN32-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN32-CD,end switches,DI,,open and shut
+BV-24EN33-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN33-CD,end switches,DI,,open and shut
+BV-24EN35-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN35-VD,end switches,DI,,open and shut
+BV-24EN36-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN36-VD,end switches,DI,,open and shut
+BV-24EN59-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN59-VD,end switches,DI,,open and shut
+BV-24EN59-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN59-IR,end switches,DI,,open and shut
+BV-24EN59-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN59-GD,end switches,DI,,open and shut
+BV-24EN68-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN68-VD,end switches,DI,,open and shut
+BV-24EN68-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN68-IR,end switches,DI,,open and shut
+BV-24EN68-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN68-GD,end switches,DI,,open and shut
+BV-24EN75-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN75-VD,end switches,DI,,open and shut
+BV-24EN75-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN75-IR,end switches,DI,,open and shut
+BV-24EN75-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN75-GD,end switches,DI,,open and shut
+BV-24EN84-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN84-VD,end switches,DI,,open and shut
+BV-24EN84-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN84-IR,end switches,DI,,open and shut
+BV-24EN84-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN84-GD,end switches,DI,,open and shut
+BV-24EN89-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN89-VD,end switches,DI,,open and shut
+BV-24EN89-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN89-IR,end switches,DI,,open and shut
+BV-24EN89-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN89-GD,end switches,DI,,open and shut
+BV-24EN93-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN93-VD,end switches,DI,,open and shut
+BV-24EN93-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN93-IR,end switches,DI,,open and shut
+BV-24EN93-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN93-GD,end switches,DI,,open and shut
+BV-24EN96-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN96-CW,end switches,DI,,open and shut
+BV-24EN96-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN96-HW,end switches,DI,,open and shut
+BV-24EN96-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN96-VD,end switches,DI,,open and shut
+BV-24EN96-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN96-CD,end switches,DI,,open and shut
+BV-24EN99-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN99-CW,end switches,DI,,open and shut
+BV-24EN99-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN99-HW,end switches,DI,,open and shut
+BV-24EN99-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN99-VD,end switches,DI,,open and shut
+BV-24EN99-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN99-CD,end switches,DI,,open and shut
+BV-24EN102-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN102-VD,end switches,DI,,open and shut
+BV-24EN102-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN102-IR,end switches,DI,,open and shut
+BV-24EN102-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN102-GD,end switches,DI,,open and shut
+BV-24EN106-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN106-VD,end switches,DI,,open and shut
+BV-24EN106-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN106-IR,end switches,DI,,open and shut
+BV-24EN106-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
+BV-24EN106-GD,end switches,DI,,open and shut
+IZ-23-1,soil moisture and valve,AI,%,valve DO
+IZ-23-2,soil moisture and valve,AI,%,valve DO
+IZ-23-3,soil moisture and valve,AI,%,valve DO
+IZ-23-4,soil moisture and valve,AI,%,valve DO
+IZ-23-5,soil moisture and valve,AI,%,valve DO
+IZ-23-6,soil moisture and valve,AI,%,valve DO
+IZ-23-7,soil moisture and valve,AI,%,valve DO
+IZ-23-8,soil moisture and valve,AI,%,valve DO
+IZ-23-9,soil moisture and valve,AI,%,valve DO
+IZ-23-10,soil moisture and valve,AI,%,valve DO
+IZ-23-11,soil moisture and valve,AI,%,valve DO
+IZ-23-12,soil moisture and valve,AI,%,valve DO
+IZ-23-13,soil moisture and valve,AI,%,valve DO
+IZ-23-14,soil moisture and valve,AI,%,valve DO
+IZ-23-15,soil moisture and valve,AI,%,valve DO
+IZ-23-16,soil moisture and valve,AI,%,valve DO
+EW-06RS02,flow,DI,,emergency shower in use
+EW-06RS05,flow,DI,,emergency shower in use
+EW-06RS08,flow,DI,,emergency shower in use
+EW-06RP02,flow,DI,,emergency shower in use
+EW-06RP05,flow,DI,,emergency shower in use
+EW-06RP08,flow,DI,,emergency shower in use
+EW-09TS02,flow,DI,,emergency shower in use
+EW-09TP02,flow,DI,,emergency shower in use
+EW-10TS02,flow,DI,,emergency shower in use
+EW-10TP02,flow,DI,,emergency shower in use
+EW-10TA02,flow,DI,,emergency shower in use
+EW-13TA02,flow,DI,,emergency shower in use
+EW-13TA04,flow,DI,,emergency shower in use
+EW-23EN03,flow,DI,,emergency shower in use
+EW-23EN04,flow,DI,,emergency shower in use
+EW-23EN05,flow,DI,,emergency shower in use
+EW-23EN06,flow,DI,,emergency shower in use
+EW-23EN07,flow,DI,,emergency shower in use
+EW-23EN08,flow,DI,,emergency shower in use
+EW-23EN41,flow,DI,,emergency shower in use
+EW-23EN45,flow,DI,,emergency shower in use
+EW-23EN58,flow,DI,,emergency shower in use
+EW-23EN59,flow,DI,,emergency shower in use
+EW-23EN62,flow,DI,,emergency shower in use
+EW-23EN63,flow,DI,,emergency shower in use
+EW-23EN86,flow,DI,,emergency shower in use
+EW-23EN87,flow,DI,,emergency shower in use
+EW-23EN88,flow,DI,,emergency shower in use
+EW-23EN107,flow,DI,,emergency shower in use
+EW-23EN108,flow,DI,,emergency shower in use
+EW-24ES01,flow,DI,,emergency shower in use
+EW-24ES03,flow,DI,,emergency shower in use
+EW-24ES05,flow,DI,,emergency shower in use
+EW-24ES08,flow,DI,,emergency shower in use
+EW-24EP01,flow,DI,,emergency shower in use
+EW-24EP03,flow,DI,,emergency shower in use
+EW-24EP05,flow,DI,,emergency shower in use
+EW-24EP08,flow,DI,,emergency shower in use
+EW-24EN107,flow,DI,,emergency shower in use
+EW-24EN108,flow,DI,,emergency shower in use
+EW-24EN112,flow,DI,,emergency shower in use
+EW-24EN113,flow,DI,,emergency shower in use
+EW-24EN114,flow,DI,,emergency shower in use
+EW-24EN115,flow,DI,,emergency shower in use
+EW-24EN116,flow,DI,,emergency shower in use
+EW-24EN117,flow,DI,,emergency shower in use
+EW-24EN118,flow,DI,,emergency shower in use
+EW-24EN122,flow,DI,,emergency shower in use
+EW-24EN123,flow,DI,,emergency shower in use
+EW-24EN124,flow,DI,,emergency shower in use
+EW-24EN127,flow,DI,,emergency shower in use
+EW-24EN128,flow,DI,,emergency shower in use
+EW-24EN132,flow,DI,,emergency shower in use
+EW-24EN133,flow,DI,,emergency shower in use
+EW-24EN134,flow,DI,,emergency shower in use
+EW-24EN135,flow,DI,,emergency shower in use
+EW-24EN136,flow,DI,,emergency shower in use
+EW-24EN137,flow,DI,,emergency shower in use
+EW-24EN141,flow,DI,,emergency shower in use
+EW-38HC03,flow,DI,,emergency shower in use

@@ -1,0 +1,186 @@
+tag,name,room,deck,kw,volts,phases,essential,side,motor
+BP-13-1A,"Domestic booster, tower high",13TC03,13,7.5,480,3,critical,A,yes
+BP-13-1B,"Domestic booster, tower high",13TC03,13,7.5,480,3,critical,B,yes
+BP-13-1C,"Domestic booster, tower high (standby)",13TC03,13,7.5,480,3,critical,A,yes
+BP-13-2A,"Domestic booster, tower low",13TC03,13,11.0,480,3,critical,A,yes
+BP-13-2B,"Domestic booster, tower low",13TC03,13,11.0,480,3,critical,B,yes
+BP-13-2C,"Domestic booster, tower low (standby)",13TC03,13,11.0,480,3,critical,A,yes
+BP-06-1A,"Domestic booster, reactor housing",06RC03,6,4.0,480,3,critical,A,yes
+BP-06-1B,"Domestic booster, reactor housing",06RC03,6,4.0,480,3,critical,B,yes
+BP-06-1C,"Domestic booster, reactor housing (standby)",06RC03,6,4.0,480,3,critical,A,yes
+TP-23-1A,Transfer to the aft break tank,23EV01,23,0.37,480,3,critical,A,yes
+TP-23-1B,Transfer to the aft break tank (standby),23EV01,23,0.37,480,3,critical,B,yes
+HCP-13-1A,"Hot water circulation, tower high",13TC03,13,0.75,480,3,critical,A,yes
+HCP-13-1B,"Hot water circulation, tower high (standby)",13TC03,13,0.75,480,3,critical,B,yes
+HCP-13-2A,"Hot water circulation, tower low",13TC03,13,3.0,480,3,critical,A,yes
+HCP-13-2B,"Hot water circulation, tower low (standby)",13TC03,13,3.0,480,3,critical,B,yes
+HCP-23-1A,"Hot water circulation, main decks",23EV01,23,4.0,480,3,critical,A,yes
+HCP-23-1B,"Hot water circulation, main decks (standby)",23EV01,23,4.0,480,3,critical,B,yes
+HCP-35-1A,"Hot water circulation, hangar",35HV01,35,0.37,480,3,critical,A,yes
+HCP-35-1B,"Hot water circulation, hangar (standby)",35HV01,35,0.37,480,3,critical,B,yes
+HCP-06-1A,"Hot water circulation, reactor housing",06RC03,6,0.75,480,3,critical,A,yes
+HCP-06-1B,"Hot water circulation, reactor housing (standby)",06RC03,6,0.75,480,3,critical,B,yes
+DP-24B-1A,Vacuum tank to screen,24EN116,24,0.55,480,3,critical,A,yes
+DP-24B-1B,Vacuum tank to screen (standby),24EN116,24,0.55,480,3,critical,B,yes
+DP-36-1A,Soil transfer from VS-36 to deck 24,36HV01,36,2.2,480,3,critical,A,yes
+DP-36-1B,Soil transfer from VS-36 to deck 24 (standby),36HV01,36,2.2,480,3,critical,B,yes
+DP-38-1A,Soil lift to VS-36,38HC03,38,0.75,480,3,critical,A,yes
+DP-38-1B,Soil lift to VS-36 (standby),38HC03,38,0.75,480,3,critical,B,yes
+DP-06-1A,Soil transfer from VS-06 to deck 24,06RC03,6,0.75,480,3,critical,A,yes
+DP-06-1B,Soil transfer from VS-06 to deck 24 (standby),06RC03,6,0.75,480,3,critical,B,yes
+DP-24A-1A,Vacuum tank to screen,24EN116,24,1.1,480,3,critical,A,yes
+DP-24A-1B,Vacuum tank to screen (standby),24EN116,24,1.1,480,3,critical,B,yes
+VP-24A-1A,"Vacuum pumps, VS-24A",24EN116,24,7.5,480,3,critical,A,yes
+VP-24A-1B,"Vacuum pumps, VS-24A",24EN116,24,7.5,480,3,critical,B,yes
+VP-24A-1C,"Vacuum pumps, VS-24A (standby)",24EN116,24,7.5,480,3,critical,A,yes
+VP-24B-1A,"Vacuum pumps, VS-24B",24EN116,24,5.5,480,3,critical,A,yes
+VP-24B-1B,"Vacuum pumps, VS-24B",24EN116,24,5.5,480,3,critical,B,yes
+VP-24B-1C,"Vacuum pumps, VS-24B (standby)",24EN116,24,5.5,480,3,critical,A,yes
+VP-36-1A,"Vacuum pumps, VS-36",36HV01,36,0.75,480,3,critical,A,yes
+VP-36-1B,"Vacuum pumps, VS-36",36HV01,36,0.75,480,3,critical,B,yes
+VP-36-1C,"Vacuum pumps, VS-36 (standby)",36HV01,36,0.75,480,3,critical,A,yes
+VP-38-1A,"Vacuum pumps, VS-38",38HC03,38,0.37,480,3,critical,A,yes
+VP-38-1B,"Vacuum pumps, VS-38",38HC03,38,0.37,480,3,critical,B,yes
+VP-38-1C,"Vacuum pumps, VS-38 (standby)",38HC03,38,0.37,480,3,critical,A,yes
+VP-06-1A,"Vacuum pumps, VS-06",06RC03,6,3.0,480,3,critical,A,yes
+VP-06-1B,"Vacuum pumps, VS-06",06RC03,6,3.0,480,3,critical,B,yes
+VP-06-1C,"Vacuum pumps, VS-06 (standby)",06RC03,6,3.0,480,3,critical,A,yes
+MP-24-1A,Membrane suction,24EN116,24,0.37,480,3,critical,A,yes
+MP-24-1B,Membrane suction (standby),24EN116,24,0.37,480,3,critical,B,yes
+RP-24-1A,Reverse osmosis feed,24EN113,24,2.2,480,3,critical,A,yes
+RP-24-1B,Reverse osmosis feed (standby),24EN113,24,2.2,480,3,critical,B,yes
+PP-24-1A,Product up to the test tanks on deck 13,24EN113,24,1.1,480,3,critical,A,yes
+PP-24-1B,Product up to the test tanks on deck 13 (standby),24EN113,24,1.1,480,3,critical,B,yes
+KP-24-1A,Condensate through the filter and up to deck 9,24EN113,24,0.55,480,3,critical,A,yes
+KP-24-1B,Condensate through the filter and up to deck 9 (standby),24EN113,24,0.55,480,3,critical,B,yes
+EP-24-1A,"Screened waste water, equalising tanks to the bioreactor",24EN135,24,0.37,480,3,critical,A,yes
+EP-24-1B,"Screened waste water, equalising tanks to the bioreactor (standby)",24EN135,24,0.37,480,3,critical,B,yes
+TT-13-1A,Tested water through PT-13-1 to the potable tanks,13TC10,13,0.75,480,3,critical,A,yes
+TT-13-1B,Tested water through PT-13-1 to the potable tanks (standby),13TC10,13,0.75,480,3,critical,B,yes
+MU-12-1A,Make-up from reserve,12TC09,12,0.37,480,3,critical,A,yes
+MU-12-1B,Make-up from reserve (standby),12TC09,12,0.37,480,3,critical,B,yes
+IP-09-1A,"Irrigation, hydroponics on deck 9 and winter gardens",09TC03,9,0.37,480,3,essential,A,yes
+IP-09-1B,"Irrigation, hydroponics on deck 9 and winter gardens (standby)",09TC03,9,0.37,480,3,essential,B,yes
+GP-23-1A,"Pond to stream, through sand filter and UV",23EV01,23,2.2,480,3,normal,A,yes
+GP-23-1B,"Pond to stream, through sand filter and UV (standby)",23EV01,23,2.2,480,3,normal,B,yes
+GP-23-2A,"Garden drain pump, pond overflow and fire water",23EV01,23,1.1,480,3,essential,A,yes
+GP-23-2B,"Garden drain pump, pond overflow and fire water (standby)",23EV01,23,1.1,480,3,essential,B,yes
+NP-24-1A,"Crop irrigation, starboard",24EN108,24,0.37,480,3,essential,A,yes
+NP-24-1B,"Crop irrigation, starboard (standby)",24EN108,24,0.37,480,3,essential,B,yes
+NP-24-2A,"Crop irrigation, port",24EN122,24,0.37,480,3,essential,A,yes
+NP-24-2B,"Crop irrigation, port (standby)",24EN122,24,0.37,480,3,essential,B,yes
+SU-29-1A,"Drain pump, starboard half, behind the oil separator",24EV01,29,2.2,480,3,essential,A,yes
+SU-29-1B,"Drain pump, starboard half, behind the oil separator (standby)",24EV01,29,2.2,480,3,essential,B,yes
+SU-29-2A,"Drain pump, port half, behind the oil separator",24EV01,29,2.2,480,3,essential,A,yes
+SU-29-2B,"Drain pump, port half, behind the oil separator (standby)",24EV01,29,2.2,480,3,essential,B,yes
+KP-23-1A,"Machine cooling water, closed loop",23EV01,23,5.5,480,3,essential,A,yes
+KP-23-1B,"Machine cooling water, closed loop",23EV01,23,5.5,480,3,essential,B,yes
+KP-23-1C,"Machine cooling water, closed loop (standby)",23EV01,23,5.5,480,3,essential,A,yes
+SU-23-1A,"Oily drain pump, port pit, before the oil separator",23EV01,23,0.55,480,3,normal,A,yes
+SU-23-1B,"Oily drain pump, port pit, before the oil separator (standby)",23EV01,23,0.55,480,3,normal,B,yes
+SU-23-2A,"Oily drain pump, starboard pit, before the oil separator",23EV01,23,0.55,480,3,normal,A,yes
+SU-23-2B,"Oily drain pump, starboard pit, before the oil separator (standby)",23EV01,23,0.55,480,3,normal,B,yes
+SU-29-3A,"Sump pump, starboard hall, hot bay",23SV06,29,1.1,480,3,normal,A,yes
+SU-29-3B,"Sump pump, starboard hall, hot bay (standby)",23SV06,29,1.1,480,3,normal,B,yes
+SU-29-4A,"Sump pump, starboard hall, cold bay",23SV06,29,1.1,480,3,normal,A,yes
+SU-29-4B,"Sump pump, starboard hall, cold bay (standby)",23SV06,29,1.1,480,3,normal,B,yes
+SU-29-5A,"Sump pump, port hall, hot bay",23SV06,29,1.1,480,3,normal,A,yes
+SU-29-5B,"Sump pump, port hall, hot bay (standby)",23SV06,29,1.1,480,3,normal,B,yes
+SU-29-6A,"Sump pump, port hall, cold bay",23SV06,29,1.1,480,3,normal,A,yes
+SU-29-6B,"Sump pump, port hall, cold bay (standby)",23SV06,29,1.1,480,3,normal,B,yes
+WH-13-1,Storage heater tower high,13TC03,13,9,480,3,essential,A,no
+WH-13-2,Storage heater tower high,13TC03,13,9,480,3,essential,B,no
+WH-13-3,Storage heater tower low,13TC03,13,30,480,3,essential,A,no
+WH-13-4,Storage heater tower low,13TC03,13,30,480,3,essential,B,no
+WH-23-1,Storage heater main decks,23EV01,23,18,480,3,essential,A,no
+WH-23-2,Storage heater main decks,23EV01,23,18,480,3,essential,B,no
+WH-35-1,Storage heater hangar,35HV01,35,6,480,3,essential,A,no
+WH-35-2,Storage heater hangar,35HV01,35,6,480,3,essential,B,no
+WH-06-1,Storage heater reactor housing,06RC03,6,9,480,3,essential,A,no
+WH-06-2,Storage heater reactor housing,06RC03,6,9,480,3,essential,B,no
+AC-13-1,Air compressor,13TK14,13,45,480,3,critical,A,yes
+AC-13-2,Air compressor,13TK14,13,45,480,3,critical,B,yes
+AC-13-3,Air compressor (standby),13TK14,13,45,480,3,critical,A,yes
+SC-24-1,Fine screen,24EN116,24,1.5,480,3,critical,A,yes
+BL-24-1,Air blower bioreactor 1,24EN116,24,5.5,480,3,critical,A,yes
+BL-24-2,Air blower bioreactor 2,24EN116,24,5.5,480,3,critical,B,yes
+NF-24-1,"Drain filter and UV, crops starboard",24EN108,24,2.2,480,3,essential,A,yes
+NF-24-2,"Drain filter and UV, crops port",24EN122,24,2.2,480,3,essential,B,yes
+EV-24-1,Brine evaporator,24EN116,24,22.0,480,3,essential,A,no
+SD-24-1,Sludge dryer,24EN116,24,9.0,480,3,normal,B,no
+UX-24-1,UV and peroxide reactor,24EN113,24,6.0,480,3,critical,A,no
+KF-24-1,Catalytic filter,24EN113,24,7.5,480,3,essential,B,no
+RC-13-1,Tank recirculation and UV,13TC04,13,2.2,480,3,essential,A,yes
+AD-13-1,Air dryer,13TK14,13,2.0,480,3,critical,A,no
+AD-13-2,Air dryer,13TK14,13,2.0,480,3,critical,B,no
+MA-10-1,Medical air plant,10TC09,10,5.5,480,3,life safety,A+B,yes
+MV-10-1,Medical vacuum plant,10TC09,10,4.0,480,3,life safety,A+B,yes
+BV-23-01,Group of 1 bulkhead valves,corridor,23,0.04,120,1,life safety,A+B,yes
+BV-23-02,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-04,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-06,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-07,Group of 1 bulkhead valves,corridor,23,0.04,120,1,life safety,A+B,yes
+BV-23-08,Group of 5 bulkhead valves,corridor,23,0.2,120,1,life safety,A+B,yes
+BV-23-09,Group of 5 bulkhead valves,corridor,23,0.2,120,1,life safety,A+B,yes
+BV-23-12,Group of 1 bulkhead valves,corridor,23,0.04,120,1,life safety,A+B,yes
+BV-23-13,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-14,Group of 6 bulkhead valves,corridor,23,0.24,120,1,life safety,A+B,yes
+BV-23-15,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-16,Group of 1 bulkhead valves,corridor,23,0.04,120,1,life safety,A+B,yes
+BV-23-19,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-20,Group of 8 bulkhead valves,corridor,23,0.32,120,1,life safety,A+B,yes
+BV-23-21,Group of 1 bulkhead valves,corridor,23,0.04,120,1,life safety,A+B,yes
+BV-23-22,Group of 6 bulkhead valves,corridor,23,0.24,120,1,life safety,A+B,yes
+BV-24-01,Group of 5 bulkhead valves,corridor,24,0.2,120,1,life safety,A+B,yes
+BV-24-02,Group of 4 bulkhead valves,corridor,24,0.16,120,1,life safety,A+B,yes
+BV-24-03,Group of 8 bulkhead valves,corridor,24,0.32,120,1,life safety,A+B,yes
+BV-24-04,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-05,Group of 7 bulkhead valves,corridor,24,0.28,120,1,life safety,A+B,yes
+BV-24-06,Group of 4 bulkhead valves,corridor,24,0.16,120,1,life safety,A+B,yes
+BV-24-07,Group of 5 bulkhead valves,corridor,24,0.2,120,1,life safety,A+B,yes
+BV-24-08,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
+BV-24-09,Group of 2 bulkhead valves,corridor,24,0.08,120,1,life safety,A+B,yes
+BV-24-10,Group of 7 bulkhead valves,corridor,24,0.28,120,1,life safety,A+B,yes
+BV-24-11,Group of 7 bulkhead valves,corridor,24,0.28,120,1,life safety,A+B,yes
+BV-24-12,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
+BV-24-13,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-14,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
+BV-24-15,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-16,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
+BV-24-19,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-20,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-21,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
+BV-24-22,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
+BV-24-23,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
+BV-23EN27,Group of 1 bulkhead valves,23EN27,23,0.04,120,1,life safety,A+B,yes
+BV-23EN28,Group of 1 bulkhead valves,23EN28,23,0.04,120,1,life safety,A+B,yes
+BV-23EN29,Group of 1 bulkhead valves,23EN29,23,0.04,120,1,life safety,A+B,yes
+BV-23EN30,Group of 1 bulkhead valves,23EN30,23,0.04,120,1,life safety,A+B,yes
+BV-23EN32,Group of 1 bulkhead valves,23EN32,23,0.04,120,1,life safety,A+B,yes
+BV-23EN33,Group of 1 bulkhead valves,23EN33,23,0.04,120,1,life safety,A+B,yes
+BV-23EN60,Group of 3 bulkhead valves,23EN60,23,0.12,120,1,life safety,A+B,yes
+BV-23EN61,Group of 3 bulkhead valves,23EN61,23,0.12,120,1,life safety,A+B,yes
+BV-23EN66,Group of 3 bulkhead valves,23EN66,23,0.12,120,1,life safety,A+B,yes
+BV-23EN69,Group of 4 bulkhead valves,23EN69,23,0.16,120,1,life safety,A+B,yes
+BV-23EN74,Group of 4 bulkhead valves,23EN74,23,0.16,120,1,life safety,A+B,yes
+BV-23EN78,Group of 4 bulkhead valves,23EN78,23,0.16,120,1,life safety,A+B,yes
+BV-23EN79,Group of 3 bulkhead valves,23EN79,23,0.12,120,1,life safety,A+B,yes
+BV-23EN83,Group of 4 bulkhead valves,23EN83,23,0.16,120,1,life safety,A+B,yes
+BV-24EN27,Group of 1 bulkhead valves,24EN27,24,0.04,120,1,life safety,A+B,yes
+BV-24EN28,Group of 1 bulkhead valves,24EN28,24,0.04,120,1,life safety,A+B,yes
+BV-24EN29,Group of 1 bulkhead valves,24EN29,24,0.04,120,1,life safety,A+B,yes
+BV-24EN30,Group of 1 bulkhead valves,24EN30,24,0.04,120,1,life safety,A+B,yes
+BV-24EN32,Group of 1 bulkhead valves,24EN32,24,0.04,120,1,life safety,A+B,yes
+BV-24EN33,Group of 1 bulkhead valves,24EN33,24,0.04,120,1,life safety,A+B,yes
+BV-24EN35,Group of 1 bulkhead valves,24EN35,24,0.04,120,1,life safety,A+B,yes
+BV-24EN36,Group of 1 bulkhead valves,24EN36,24,0.04,120,1,life safety,A+B,yes
+BV-24EN59,Group of 3 bulkhead valves,24EN59,24,0.12,120,1,life safety,A+B,yes
+BV-24EN68,Group of 3 bulkhead valves,24EN68,24,0.12,120,1,life safety,A+B,yes
+BV-24EN75,Group of 3 bulkhead valves,24EN75,24,0.12,120,1,life safety,A+B,yes
+BV-24EN84,Group of 3 bulkhead valves,24EN84,24,0.12,120,1,life safety,A+B,yes
+BV-24EN89,Group of 3 bulkhead valves,24EN89,24,0.12,120,1,life safety,A+B,yes
+BV-24EN93,Group of 3 bulkhead valves,24EN93,24,0.12,120,1,life safety,A+B,yes
+BV-24EN96,Group of 4 bulkhead valves,24EN96,24,0.16,120,1,life safety,A+B,yes
+BV-24EN99,Group of 4 bulkhead valves,24EN99,24,0.16,120,1,life safety,A+B,yes
+BV-24EN102,Group of 3 bulkhead valves,24EN102,24,0.12,120,1,life safety,A+B,yes
+BV-24EN106,Group of 3 bulkhead valves,24EN106,24,0.12,120,1,life safety,A+B,yes
