@@ -2,7 +2,7 @@
 The glTF export (Y-up) turns that into bow = -Z, i.e. Bevy's forward.
 DECK GRID: floors are at every multiple of 4 m in height (z = 4N here, y = 4N in Bevy). Keep new parts on it.
 usage: python build_ship.py <texdir> <outdir> <lod 0|1|2|hull> [render_dir]"""
-import flight                       # first: it replaces kit's plating
+import flight, feet                 # first: it replaces kit's plating
 from kit import *
 import json
 from deckplan import *
@@ -79,12 +79,12 @@ def tier(s, y0, y1, wr, wf, z0, z1, inset=5, front=14, col=OFF, kind='W', roof=T
         if kind == 'W':
             # port walls run in reverse so both sides of the ship match
             side = 'SSSFPPPA'[i]; ang = lambda q: (lambda a, b, c: math.degrees((V(b)-V(a)).xy.angle((V(c)-V(b)).xy)))(A[(q-1) % 8], A[q % 8], A[(q+1) % 8])
+            if i == 0: feet.stand(s, [[A[k], A[(k+1) % 8], B[(k+1) % 8], B[k]] for k in range(8)], [cmd, s] if z0 < 30 else [s], .8 if z0 < 30 else .4)
             window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 65 and (q.x-36)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
         else: plate(s, p, col, 9, .5)
     if roof:
         s.face(B, HULL, shade(col, .8))
-        q = [(-wr+inset+2, y0+cut, z1), (wr-inset-2, y0+cut, z1), (wf-inset-2, y1-front-cut*1.6, z1), (-wf+inset+2, y1-front-cut*1.6, z1)]
-        plate(s, q, col, 11, .5, .2)
+        flight.roof(s, B, col)
         for i in range(8):                       # parapet rim
             j = (i+1) % 8; a, b = V(B[i]), V(B[j]); d = (b-a).normalized(); n = V((0, 0, 1)); obox(s, (a+b)/2, d, n.cross(d), n, (b-a).length/2, .5, 1.1, HULL, shade(col, .7), .1, True)
     return B
@@ -181,6 +181,7 @@ for (ya, yb) in ((y0, y0+14), (y1-14, y1)):                       # end blocks
     for sx in (1, -1):                       # rim of the block that stays visible past the interior's end wall
         q = [(sx*(hw(yi)-k-1.4), yi, zb), (sx*(hw(yi)-k), yi, zb), (sx*hw(yi), yi, zt), (sx*(hw(yi)-1.4), yi, zt)]; hg.face(q if (ya == y0) == (sx < 0) else q[::-1], HULL, OFF)
     for sx in (1, -1): box(hd, (sx*(hw(yi)-5), yi+(.4 if ya == y0 else -.4), -49), (1.2, .6, 19), BAY)
+feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, -1, .3)
 ya, yb = y0+14, y1-14; a, b = hw(ya)-9, hw(yb)-9
 for (a_, x0), (b_, x1) in (((y0+6, hw(y0)-9), (ya, a)), ((ya, a), (yb, b)), ((yb, b), (y1-8, hw(y1)-9))): plate(hg, [(-x0, a_, zb), (-x1, b_, zb), (x1, b_, zb), (x0, a_, zb)], OFF, 14, paint=lambda p, c: OCH if abs(p.y-218) < 8 else c)
 hd.face([(-a, ya, zb+5), (a, ya, zb+5), (b, yb, zb+5), (-b, yb, zb+5)], HULL, GREY)
@@ -218,6 +219,7 @@ for i in range(4):
     else: window_wall(en, q, 'R', ' SFP'[i], i == 3, (90, 90), lambda p: p.z < 66.5)
 plate(en, hi, OFF, 14, 1, .3)
 flight.reactor_radiators(en)
+feet.stand(en, [[lo[i], lo[(i+1) % 4], hi[(i+1) % 4], hi[i]] for i in range(4)], [en])
 mast(en, 0, -268, 84, 30, 1.2)
 # ventral fuel tanks
 for x in (-26, 0, 26):
@@ -284,6 +286,7 @@ def nacelle(name, sx):
             C = [a.lerp(b, t) for a, b in zip(A, Bq)]
             for i in range(6): cyl(s, C[i], C[(i+1) % 6], 1.1, None, 6, HULL, GREY)
 nacelle('Nacelle_R', 1); nacelle('Nacelle_L', -1)
+if LOD == 0: feet.build()                     # before anything is cut: it goes by the numbers of the faces
 import halls, carve
 for sx in (1, -1):                           # the way down inside the aft pylon: through the side of the hull and the skin of the nacelle
     T = M(halls.nac_way(sx)); print('way to the nacelle, faces cut', carve.cut(en, T, (-4.5, 88, -5.2), (2.5, 101, 4.5)), carve.cut(next(q for q in Sec.all if q.name == ('Nacelle_R' if sx > 0 else 'Nacelle_L')), T, (-4.5, 137, -13.2), (2.5, 147, -7.1)))
