@@ -9439,6 +9439,18 @@ FA-PLL-1-073,IR,Lower engine plant,"triple infrared, sees burning hydrogen",7.00
 FA-PLL-1-074,IR,Lower engine plant,"triple infrared, sees burning hydrogen",-7.00,-424.40,FACP-06R
 FA-PLL-1-075,H,Lower engine plant,heat cable round a pump,17.00,-406.00,FACP-06R
 FA-PLL-1-076,H,Lower engine plant,heat cable round a pump,-17.00,-406.00,FACP-06R
+FA-PRP-2-035,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-S,73.70,-262.00,FACP-06R
+FA-PRP-2-036,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-S,73.70,-262.00,FACP-06R
+FA-PRP-2-037,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-S,73.70,-262.00,FACP-06R
+FA-PRP-2-038,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-P,-73.70,-262.00,FACP-06R
+FA-PRP-2-039,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-P,-73.70,-262.00,FACP-06R
+FA-PRP-2-040,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-P,-73.70,-262.00,FACP-06R
+FA-OXU-1-049,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.20,-298.05,FACP-06R
+FA-OXU-1-050,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.20,-298.45,FACP-06R
+FA-OXU-1-051,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.20,-298.85,FACP-06R
+FA-OXL-1-044,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
+FA-OXL-1-045,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
+FA-OXL-1-046,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
 FA-38-1-091,WF,"corridor, deck 36",flow switch of ZV-38-6,-5.20,182.84,FACP-36
 FA-38-1-092,TS,"corridor, deck 36",position of ZV-38-6,-4.40,182.84,FACP-36
 FA-38-1-093,CM,"corridor, deck 36",motor of ZV-38-6,-4.80,182.84,FACP-36

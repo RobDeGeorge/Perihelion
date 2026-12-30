@@ -36,6 +36,10 @@ def places():
     x, dk = SH['x'], SH['deck']; o['SHD'] = dict(S=[(x, -374., dk), (x, -362., dk), (x, SH['dome'][0], dk), (x, -326., dk), (x, -310., dk)], ST=[(x+1.9, -368., dk), (x+7., SH['dome'][0], dk), (x+4.3, -310., dk)], MS=[(x-1.5, SH['y0']+.5, dk)], IR=[], GO=[], AS=[])
     o['CST'] = dict(BD=[(k*59.6, y, CI['z1']-3.6) for k in (1, -1) for y in (-369., -354., -334., -314.)], ST=[(-60+20*(i+.5), CI['y0']+20*(j+.5), CI['z0']) for i in range(6) for j in range(4)], MS=[(w-1.9, CI['y0']+.3, CI['z0']) for w in CI['ways']], GO=[(w, CI['y0']+2.5, CI['z0']+1.5) for w in CI['ways']])
     return o
+def units():
+    """the three gas sensors at the inlet of each exhaust unit of set M, M-236: [(hall code, kind, unit, x, y, z)], hydrogen in the two propellant halls, oxygen in the two oxygen rooms"""
+    import mech_prop as MP; U = MP.UNIT; (x, y, z, dx, dy, dh), u, l = U['HXU'], U['OXU'], U['OXL']; g = (.4, .8, 1.2)
+    return [('PRP', 'GH', f'HXU-17-{t}', k*x, y, z+dh+d) for k, t in ((1, 'S'), (-1, 'P')) for d in g]+[('OXU', 'GO', 'OXU-21', u[0]+1.8, u[1]-u[4]/2-d, 9.4) for d in g]+[('OXL', 'GO', 'OXL-32', l[0]+1.6, l[1], l[2]+l[5]+d) for d in g]
 HOSE = dict(PRP=sg_([(48.4, -299.3, PR['floor']), (45.9, -270.2, PR['floor']), (44.4, -224.4, PR['floor']), (56.6, -299.3, 0.), (45.9, -270.2, 0.), (44.4, -224.4, 0.), (45.9, -270.2, 24.)]), OXU=[(k*36.2, -299.4, OX['walk']) for k in (1, -1)], OXL=[(k*36.2, -299.4, OX['low'][0]) for k in (1, -1)], SHD=[], CST=[])
 EXT = dict(PRP=sg_([(p[0], p[1]+1.2, p[2]) for p in ((44.4, -291., PR['floor']), (44.4, -251., PR['floor']), (56.6, -300.5, 0.), (44.4, -251., 0.), (45.9, -271.4, 24.), (44.4, -291., 24.))]), OXU=[(k*34.8, -299.4, OX['walk']) for k in (1, -1)]+[(10., -286.2, OX['up'][0])], OXL=[(k*34.8, -299.4, OX['low'][0]) for k in (1, -1)], SHD=[(SH['x']-1.5, SH['y0']+1.6, SH['deck']), (SH['x']-4., -310., SH['deck'])], CST=[(w+1.9, CI['y0']+.4, CI['z0']) for w in CI['ways']])
 def leak(d_mm, p=700.):

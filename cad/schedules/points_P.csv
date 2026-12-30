@@ -1283,17 +1283,17 @@ XV-35-1,open and shut,DI,,
 OD-21-LT-1,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-21-LT-2,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-21-LT-3,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
-RV-21-PT-1,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-21-7 and 8 shut, a relief valve has stuck open"
-RV-21-PT-2,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-21-7 and 8 shut, a relief valve has stuck open"
-RV-21-PT-3,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-21-7 and 8 shut, a relief valve has stuck open"
+RV-21-PT-1,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; under -6 at two of three, or at one healthy with the others faulty: XV-21-7 and 8 shut, a relief valve has stuck open; faulty alone: alarm, never shuts them"
+RV-21-PT-2,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; under -6 at two of three, or at one healthy with the others faulty: XV-21-7 and 8 shut, a relief valve has stuck open; faulty alone: alarm, never shuts them"
+RV-21-PT-3,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; under -6 at two of three, or at one healthy with the others faulty: XV-21-7 and 8 shut, a relief valve has stuck open; faulty alone: alarm, never shuts them"
 RV-21-1,open,DI,,
 RV-21-2,open,DI,,
 OD-32-LT-1,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-32-LT-2,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-32-LT-3,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
-RV-32-PT-1,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-32-46 and 47 shut, a relief valve has stuck open"
-RV-32-PT-2,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-32-46 and 47 shut, a relief valve has stuck open"
-RV-32-PT-3,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; two of three under -6: XV-32-46 and 47 shut, a relief valve has stuck open"
+RV-32-PT-1,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; under -6 at two of three, or at one healthy with the others faulty: XV-32-46 and 47 shut, a relief valve has stuck open; faulty alone: alarm, never shuts them"
+RV-32-PT-2,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; under -6 at two of three, or at one healthy with the others faulty: XV-32-46 and 47 shut, a relief valve has stuck open; faulty alone: alarm, never shuts them"
+RV-32-PT-3,pressure in the room over the ship,AI,kPa,"one of three at 2: alarm; under -6 at two of three, or at one healthy with the others faulty: XV-32-46 and 47 shut, a relief valve has stuck open; faulty alone: alarm, never shuts them"
 RV-32-1,open,DI,,
 RV-32-2,open,DI,,
 LP-32-1,run,DO,,only with both outlet valves open and the pump cold
