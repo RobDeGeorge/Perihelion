@@ -1,0 +1,36 @@
+item,why,decision needed from
+Overlaps with other sets,424 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
+Hangar: dry pipe case,"If the bays became plain dry pipes, 6,515 L/min for 90 min = 586 m³ would be needed. The tanks hold 553 m³ and last 85 min.",Fire engineer
+Hangar: preaction valves,"Room for them in 36HV01, compressor, pressure switch, drains and a slope of 2 to 4 mm/m are not drawn; the 3D pipes are level. The filling time needs a test.",Fire
+Hangar: main pipe to the bay grids,The grids of bays A and B have no pipe from the riser in 36HV01 in the 3D model. The calculation takes 35 m of DN 150; the way to the outer end of bay A is about 75 m.,Fire
+Fire pipes in stairs feed other rooms,"Stairs EP, ES, HP, HS, KP, KS, L. NFPA 101 lets a stair hold only what serves the stair: to be checked against NFPA 101, or a shaft of their own.","Fire, Architect, lead"
+Hose stations FH-01-1 to 4,"No pipe in the model. FH-01-1 and 4 could hang on SP-01, but with both open only 4.1 bar are left, 4.5 needed.",Fire
+Hoses in the hangar bays,"Dry pipe DN 100, 476 L in each bay, full after about 75 s with one hose. With both open 4.54 bar are left, 4.5 needed: no reserve.",Fire
+Valve pieces in the riser rooms,"The pieces between riser and deck main, 4 to 5 m, are drawn on F-501 but are not in the 3D model.",Fire
+Feed pipes in stairs,"Pipes DN 65 to DN 100 stand in a corner of stairs E, H, K and L, F-215. The corner beside the door must stay free, and each floor needs a hole.","Architect, Structure"
+Cargo hold: water supply,"10,685 L/min for 90 min = 962 m³. Taken from the ship water tanks. F-213 proposes the pump rooms in the tank galleries; pumps and mains are not in the 3D model.","Lead, Architect"
+Engine halls: water supply,"7,205 L/min for 90 min = 648 m³ from the shield tank, not modelled. Using it lowers the shield by 68 mm.",Lead
+Propellant,The fuel and oxidiser are not named. Foam and water fit a liquid fuel only.,"Thruster maker, owner"
+Opening halls to space,"Hold: 1.9 m² of valves, 185 t of air lost, 143 kN of push. Engine hall: 1.6 m², 124 kN.","Lead, Structure"
+Reactor hall,"It has no fire design yet. The heat exchanger halls share its smoke, doors and water.",Lead
+Heat exchanger halls: coolant,Its nature is not named. The concept F-208 puts no water on hot shells; a coolant that burns or reacts with water changes it.,"Reactor maker, owner"
+Heat exchanger halls: ways out,Each bay has one stair of 24 m and one door. A second way out is needed.,Architect
+Cold store and fore stores: doors,The four ways in from the vehicle hold have no doors in the model. The design needs doors of 2 h that are tight.,Architect
+Cold store: racks,"Racks 12.4 m high with dry pipes need a storage design. The concept counts 6,433 L/min and 579 m³.",Fire engineer
+Seed vault: low oxygen,14.5 % oxygen in place of sprinklers. NFPA has no standard for it; people need a medical check.,"Owner, medical officer"
+Hangar ceiling,Sprinklers 18 m above the floor lie outside the tables of NFPA 13. A foam or monitor system may be needed for fighters with fuel.,"Fire engineer, owner"
+Garden,Monitors need a flow test in place; the strip over the planted roof is reached from the ends only.,Fire engineer
+Refill pipe in the spine,"DN 150 beside the sprinkler main, 493 m, 16 bar at rest. It hangs under the return main, 2.62 to 3.06 m over the floor, and rises in a second row in the aft riser room 06RV04.","Lead, Plumbing"
+Fabrication hall: ways out,"Both ways out go down into the pits, which hold the oil tanks and take the fire water. A third way out at the floor of the hall, +4 m, is needed",Architect
+Fabrication hall: pits under water,"648 m³ in 90 min stand 1.20 m deep in both pits, or 2.39 m in one: 23 kPa on the floor. Both passages need pressure doors; the model has open doorways","Structure, Architect"
+Vehicle hold: water supply,"10,706 L/min for 90 min = 964 m³ from the pumps of the cargo hold, not built. Fire shutters at the road and at the freight lift are not in the model. Fuel and batteries of the vehicles are not known.","Lead, Architect, owner"
+Flow meters that read both ways,Zones fed from two sides need them. NFPA 72 lists switches for one direction; a listed device must be found.,Fire engineer
+Warehouses,Extra hazard 1 covers goods up to 3.0 m high under a ceiling of 3.4 m. Plastics or racks need a storage design.,Owner
+Battery rooms,"Gas puts out a burning cable, but does not cool lithium cells. If lithium is chosen the rooms need water as well.",Electrical
+Mist pipe to the Bridge,No shaft passes deck 2. The pipe needs a sleeve of 100 mm beside the stair.,Architect
+Room 03RC09,Plant room taken for the second fire tank of the reactor housing: 9.2 kPa averaged over the room.,"Architect, Structure"
+Relief flaps of gas rooms,Walls of gas rooms must carry 500 Pa; flaps up to 650 mm square in corridor walls of 1 h.,"Structure, Architect"
+Spare gas,One charge for the largest room is aboard. After a release in more rooms there is no second one.,Owner
+Smoke extract,M-707 does not reach six air changes on most decks. The fire design relies on closed rooms and sprinklers.,"Fire engineer, Mechanical"
+No fire brigade,Hoses are 38 mm and the crew fights the fire. Training and air masks for 24 people are assumed.,Owner
+Hall fire water,Water of a fire stays in the wells of the hold (2.3 kPa) and on the engine hall floor (243 mm).,Structure

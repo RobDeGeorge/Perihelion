@@ -1,0 +1,168 @@
+tag,deck,place,DN,between,and
+ZV-01-1,1,"5.8, 200.2",65,main of deck 3,corridor
+ZV-03-1,3,03TV01,100,riser,all
+ZV-03R-1,3,03RV04,100,riser,port
+ZV-03R-2,3,03RV04,100,riser,starboard
+ZV-03R-3,3,"-5.4, -420.0",100,port,starboard
+ZV-03R-4,3,"-5.4, -265.7",100,starboard,port
+ZV-04-1,4,04TV01,100,riser,all
+ZV-04R-1,4,04RV04,100,riser,port
+ZV-04R-2,4,04RV04,100,riser,starboard
+ZV-04R-3,4,"-5.4, -420.0",100,port,starboard
+ZV-04R-4,4,"-5.4, -262.5",100,starboard,port
+ZV-05-1,5,05TV01,100,riser,all
+ZV-05R-1,5,05RV04,100,riser,port
+ZV-05R-2,5,05RV04,100,riser,starboard
+ZV-05R-3,5,"-5.4, -420.0",100,port,starboard
+ZV-05R-4,5,"-5.4, -259.2",100,starboard,port
+ZV-06-1,6,06TV01,100,riser,all
+ZV-06R-1,6,06RV04,100,riser,port
+ZV-06R-2,6,06RV04,100,riser,starboard
+ZV-06R-3,6,"-5.4, -420.0",100,port,starboard
+ZV-06R-4,6,"-5.4, -256.0",100,starboard,port
+ZV-07-1,7,07TV01,100,riser,all
+ZV-08-1,8,08TV01,100,riser,all
+ZV-09-1,9,09TV01,100,riser,all
+ZV-10-1,10,10TV01,100,riser,port
+ZV-10-2,10,10TV01,100,riser,starboard
+ZV-10-3,10,"-6.1, 171.7",100,port,starboard
+ZV-10-4,10,"-5.8, 221.2",100,port,starboard
+ZV-10-5,10,"-5.8, 261.5",100,port,starboard
+ZV-10-6,10,"-5.8, 284.4",100,starboard,port
+ZV-11-1,11,11TV01,100,riser,port
+ZV-11-2,11,11TV01,100,riser,starboard
+ZV-11-3,11,"-5.8, 171.2",100,port,starboard
+ZV-11-4,11,"-5.8, 221.2",100,port,starboard
+ZV-11-5,11,"-5.8, 261.5",100,port,starboard
+ZV-11-6,11,"-5.8, 288.7",100,starboard,port
+ZV-12-1,12,12TV01,100,riser,port
+ZV-12-2,12,12TV01,100,riser,starboard
+ZV-12-3,12,"-5.8, 170.7",100,port,starboard
+ZV-12-4,12,"-5.8, 221.2",100,port,starboard
+ZV-12-5,12,"-5.8, 261.5",100,port,starboard
+ZV-12-6,12,"-5.8, 293.0",100,starboard,port
+ZV-13-1,13,13TV01,100,riser,port
+ZV-13-2,13,13TV01,100,riser,starboard
+ZV-13-3,13,"-5.8, 170.2",100,port,starboard
+ZV-13-4,13,"-5.8, 221.2",100,port,starboard
+ZV-13-5,13,"-5.8, 261.5",100,port,starboard
+ZV-13-6,13,"-5.8, 297.3",100,starboard,port
+ZV-23-1,23,23EV01,125,riser,aft port
+ZV-23-2,23,23EV01,100,riser,aft starboard
+ZV-23-3,23,"-49.4, 160.0",150,aft side port,aft port
+ZV-23-4,23,"-5.9, 160.0",150,aft port,aft starboard
+ZV-23-5,23,"49.4, 160.0",150,aft starboard,aft side starboard
+ZV-23-6,23,"-49.4, 201.4",125,aft side port,aft port
+ZV-23-7,23,"49.4, 201.4",125,aft starboard,aft side starboard
+ZV-23-8,23,"-30.0, 202.8",150,aft port,garden
+ZV-23-9,23,"30.0, 202.8",150,aft starboard,garden
+ZV-23-10,23,"-99.5, 202.8",150,middle side port,aft side port
+ZV-23-11,23,"99.5, 202.8",150,aft side starboard,middle side starboard
+ZV-23-12,23,"-68.1, 202.8",150,aft side port,middle side port
+ZV-23-13,23,"68.1, 202.8",150,aft side starboard,middle side starboard
+ZV-23-14,23,"0.0, 202.8",150,aft starboard,middle
+ZV-23-15,23,"-66.7, 221.2",150,middle side port,middle
+ZV-23-16,23,"66.7, 221.2",150,middle side starboard,middle
+ZV-23-17,23,"-66.7, 267.1",150,middle side port,middle
+ZV-23-18,23,"66.7, 267.1",150,middle side starboard,middle
+ZV-23-19,23,"-81.7, 280.9",150,forward side port,middle side port
+ZV-23-20,23,"81.7, 280.9",150,middle side starboard,forward side starboard
+ZV-23-21,23,"-68.1, 280.9",150,middle side port,forward side port
+ZV-23-22,23,"68.1, 280.9",150,middle side starboard,forward side starboard
+ZV-23-23,23,"0.0, 280.9",150,middle,forward starboard
+ZV-23-24,23,"-66.7, 305.3",150,forward side port,forward port
+ZV-23-25,23,"66.7, 305.3",150,forward side starboard,forward starboard
+ZV-23-26,23,"-66.7, 323.8",150,forward port,forward side port
+ZV-23-27,23,"66.7, 323.8",150,forward starboard,forward side starboard
+ZV-23-28,23,"0.0, 346.6",150,forward starboard,bow
+ZV-23-29,23,"-58.5, 346.6",150,bow,forward port
+ZV-23-30,23,"58.5, 346.6",150,forward starboard,bow
+ZV-24-1,24,24EV01,125,riser,aft port
+ZV-24-2,24,24EV01,100,riser,aft starboard
+ZV-24-3,24,"-49.4, 160.0",150,aft side port,aft port
+ZV-24-4,24,"-5.8, 160.0",150,aft port,aft starboard
+ZV-24-5,24,"49.4, 160.0",150,aft starboard,aft side starboard
+ZV-24-6,24,"-49.4, 201.4",150,aft side port,aft port
+ZV-24-7,24,"49.4, 201.4",150,aft starboard,aft side starboard
+ZV-24-8,24,"-68.1, 202.8",150,aft side port,middle side port
+ZV-24-9,24,"0.0, 202.8",150,aft starboard,middle starboard
+ZV-24-10,24,"68.1, 202.8",150,aft side starboard,middle side starboard
+ZV-24-11,24,"-30.0, 202.8",150,aft port,middle port
+ZV-24-12,24,"30.0, 202.8",150,aft starboard,middle starboard
+ZV-24-13,24,"-99.5, 202.8",150,middle side port,aft side port
+ZV-24-14,24,"99.5, 202.8",150,middle side starboard,aft side starboard
+ZV-24-15,24,"-66.7, 221.2",150,middle side port,middle port
+ZV-24-16,24,"-5.8, 221.2",150,middle port,middle starboard
+ZV-24-17,24,"66.7, 221.2",150,middle side starboard,middle starboard
+ZV-24-18,24,"-66.7, 261.5",150,middle side port,middle port
+ZV-24-19,24,"-5.8, 261.5",150,middle starboard,middle port
+ZV-24-20,24,"66.7, 261.5",150,middle side starboard,middle starboard
+ZV-24-21,24,"-81.7, 280.9",150,forward side port,middle side port
+ZV-24-22,24,"81.7, 280.9",150,middle side starboard,forward side starboard
+ZV-24-23,24,"-68.1, 280.9",150,middle side port,forward side port
+ZV-24-24,24,"68.1, 280.9",150,middle side starboard,forward side starboard
+ZV-24-25,24,"-66.7, 305.3",150,forward side port,forward port
+ZV-24-26,24,"66.7, 305.3",150,forward side starboard,forward starboard
+ZV-24-27,24,"0.0, 280.9",150,middle starboard,forward starboard
+ZV-24-28,24,"0.0, 346.6",150,forward starboard,bow
+ZV-24-29,24,"-66.7, 323.8",150,forward port,forward side port
+ZV-24-30,24,"66.7, 323.8",150,forward starboard,forward side starboard
+ZV-24-31,24,"-58.5, 346.6",150,bow,forward port
+ZV-24-32,24,"58.5, 346.6",150,forward starboard,bow
+ZV-35-1,35,35HV01,100,riser,all
+ZV-36-1,36,36HV01,100,riser,all
+ZV-38-1,38,36HV01,150,riser,bay 1
+ZV-38-2,38,36HV01,150,riser,bay 2
+ZV-38-3,38,"corridor, deck 36",65,main of deck 36,ready room
+ZV-38-4,38,"corridor, deck 36",80,main of deck 36,hangar workshop
+ZV-38-5,38,"corridor, deck 36",80,main of deck 36,drive-through
+ZV-38-6,38,"corridor, deck 36",65,main of deck 36,aft corridor
+ZV-38-7,38,"corridor, deck 36",65,main of deck 36,forward corridor
+ZV-38-8,38,"corridor, deck 36",100,main of deck 36,hoses of bay A
+ZV-38-9,38,"corridor, deck 36",100,main of deck 36,hoses of bay B
+ZV-07R-1,7,"-4.9, -269.0",100,aft riser,aft corridor
+ZV-14-1,14,"-4.7, 200.8",80,riser,lift lobby
+ZV-15-1,15,"0.5, -420.9",100,SP-07,corridor at stairs L
+ZV-22-1,22,"-4.7, 200.8",65,riser,lift lobby
+ZV-23R-1,23,"0.5, -420.9",100,SP-07,corridor at stairs L
+ZV-25-1,25,"-44.0, 362.5",65,SP-24,corridor H to K
+ZV-25-2,25,"44.0, 362.5",65,SP-24,corridor H to K
+ZV-29-1,29,"-4.7, 200.8",65,riser,lift lobby
+ZV-29-2,29,"-29.9, 333.5",65,deck 25,corridor to the cold s
+ZV-29-3,29,"29.9, 333.5",65,deck 25,corridor to the cold s
+ZV-29-4,29,"-70.4, 220.2",65,SP-24,end of stairs E
+ZV-29-5,29,"70.4, 220.2",65,SP-24,end of stairs E
+ZV-30-1,30,"0.5, -420.9",100,SP-07,corridor at stairs L
+ZV-35R-1,35,"0.5, -420.9",100,SP-07,corridor at stairs L
+ZR-23EN27,23,door of 23EN27,100,forward side starboard,23EN27
+ZR-23EN28,23,door of 23EN28,100,forward side port,23EN28
+ZR-23EN29,23,door of 23EN29,100,forward side starboard,23EN29
+ZR-23EN30,23,door of 23EN30,100,forward side port,23EN30
+ZR-23EN32,23,door of 23EN32,100,forward side starboard,23EN32
+ZR-23EN33,23,door of 23EN33,100,forward side port,23EN33
+ZR-23EN60,23,door of 23EN60,65,middle side starboard,23EN60
+ZR-23EN61,23,door of 23EN61,65,middle side port,23EN61
+ZR-23EN66,23,door of 23EN66,65,middle side starboard,23EN66
+ZR-23EN69,23,door of 23EN69,65,middle side port,23EN69
+ZR-23EN74,23,door of 23EN74,65,aft side starboard,23EN74
+ZR-23EN78,23,door of 23EN78,65,aft side starboard,23EN78
+ZR-23EN79,23,door of 23EN79,50,aft side port,23EN79
+ZR-23EN83,23,door of 23EN83,65,aft side port,23EN83
+ZR-24EN27,24,door of 24EN27,100,forward side starboard,24EN27
+ZR-24EN28,24,door of 24EN28,100,forward side port,24EN28
+ZR-24EN29,24,door of 24EN29,100,forward side starboard,24EN29
+ZR-24EN30,24,door of 24EN30,100,forward side port,24EN30
+ZR-24EN32,24,door of 24EN32,100,forward side starboard,24EN32
+ZR-24EN33,24,door of 24EN33,100,forward side port,24EN33
+ZR-24EN35,24,door of 24EN35,50,middle side starboard,24EN35
+ZR-24EN36,24,door of 24EN36,50,middle side port,24EN36
+ZR-24EN59,24,door of 24EN59,65,middle side starboard,24EN59
+ZR-24EN68,24,door of 24EN68,65,middle side port,24EN68
+ZR-24EN75,24,door of 24EN75,65,middle side starboard,24EN75
+ZR-24EN84,24,door of 24EN84,65,middle side port,24EN84
+ZR-24EN89,24,door of 24EN89,80,aft side starboard,24EN89
+ZR-24EN93,24,door of 24EN93,65,aft starboard,24EN93
+ZR-24EN96,24,door of 24EN96,65,aft starboard,24EN96
+ZR-24EN99,24,door of 24EN99,65,aft port,24EN99
+ZR-24EN102,24,door of 24EN102,65,aft port,24EN102
+ZR-24EN106,24,door of 24EN106,80,aft side port,24EN106

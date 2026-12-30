@@ -1,0 +1,17 @@
+hall,code,hazard,m2,means,L/min,min,m3,water from,state
+Garden,GDN,plants,"5,659","monitors, two at once","4,746",60,285,"tower tanks, wet riser","F-203, designed"
+Main cargo hold,HLD,Extra 1,"8,648","deluge, 4 zones, and hoses","10,685",90,962,"hall fire pumps, F-213","F-204, concept"
+"Engine halls, two",ENG,fuel,"5,328","foam-water, spray ring","7,205",90,648,shield tank,"F-205, concept"
+"Vehicle hold, two halves",VEH,Extra 1,"10,836","deluge, 4 zones","10,706",90,964,"hall fire pumps, F-213","F-206, concept"
+Fabrication hall,FAB,Extra 1,"3,478","deluge, 4 zones","7,197",90,648,"hall fire pumps, F-213","F-207, concept"
+"Heat exchanger halls, two",HX,"oil, coolant","6,550",spray on the pumps,"4,831",90,435,shield tank,"F-208, concept"
+Cold store,CLD,high racks,"5,090","dry pipes, heads in the racks","6,433",90,579,"hall fire pumps, F-213","F-209, concept"
+Seed vault,CLD,"card, paper",960,air with 14.5 % oxygen,-,-,-,none,"F-209, concept"
+Fore stores,FST,Extra 1,"1,472","deluge, 4 zones","10,575",90,952,"hall fire pumps, F-213","F-210, concept"
+Upper engine plant,PLU,"fuel, oxidiser","3,177",spray on tanks and pump,"10,993",90,989,"shield tank, booster","F-211, concept"
+Lower engine plant,PLL,fuel,"3,177",spray on the pumps,"5,462",90,492,shield tank,"F-211, concept"
+"Spine cargo bays, two",SPB,Extra 1,"11,741","deluge, 4 zones","9,851",90,887,"hall fire pumps, F-213","F-212, concept"
+"Nacelle drives, two",NAC,Ordinary 2,"26,510","spray at one ring, hoses","1,762",60,106,pumps FP-03,"F-212, concept"
+"Water tank galleries, two",TNK,Ordinary 1,"1,184",closed sprinklers,"1,963",60,118,"wet riser, deck 22","F-213, concept"
+Reactor hall,RCT,"oil, cable","5,440",not designed,-,-,-,shield tank,open
+"Sensor bays, two",SNS,electronics,"2,967","not designed: detectors, extinguishers",-,-,-,"wet mains, deck 23",open
