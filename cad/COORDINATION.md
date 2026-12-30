@@ -67,3 +67,4 @@ Correction: the two refuges on the floor (z -36) are at (38, -243) and (-38, -21
 Final: refuges on the gallery (38, -205) and (-38, -232), on the floor (38, -243) and (-38, -210); source/halls.py holds the final values.
 Round 3 for F: route the fire mains of the engine halls and engine plants (F-205 says they are not routed).
 Starboard refuge on the gallery is now (38, -217). Take all four from source/halls.py, not from here.
+Pushed at 18:13 (93c414b). Rob has agreed (told by the modelling session) to move the energy store out of the jump hall into two new halls in the noses of the nacelles, starboard about x 150 to 182, y -150 to -100, z -36 to -8, port mirrored, 8 flywheels each. Leads proposed by us: aft pylon, heat exchanger hall, inside the wall y -304 to -300 to |x| 25, forward between the oxygen rooms (z -4 to 8), aft wall of the jump hall at (+-25, -262, 2). Not final.
