@@ -349,13 +349,13 @@ Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, se
 ## Drawings and CAD
 `cad/` holds the drawing set. Every sheet is A1, true vector, and made from the same plan as the models. A small key plan above the title block marks in red where on the ship a sheet is.
 
-- **Sets** in `cad/pdf/`, one PDF per discipline: G general, A architectural, S structural. Services follow: M mechanical, P plumbing, F fire, E electrical, T telecom, C building automation.
+- **Sets** in `cad/pdf/`, one PDF per discipline: G general, A architectural, S structural, M mechanical, P plumbing, F fire, E electrical, T telecom, C building automation. About 840 sheets. They show the ship without the propellant halls, oxygen rooms, shield tank and cistern, which were built later.
 - **One basis**: `cad/basis.py` holds the numbers every set works from (pressure, loads, air, water, power, clear heights, service lanes). It is printed on G-002. `cad/BRIEF.md` has the rules for a new sheet. `cad/schedules/` has the tables as csv, and `open_*.csv` the open points shown on G-003.
 - **Structure**: `cad/struct_calc.py` is the written calculation and stops if a member is overloaded. `cad/framing.py` places every frame and beam from the plan. `cad/steel.py` draws the sheets. Cabin pressure against vacuum sizes the hull: 25 mm plate, frames every 1.60 m between the windows, a deck tie every 4 m.
 - **DXF** `cad/dxf/deck_NN.dxf`: one per deck, in metres, bow along +X.
 - **STEP** `cad/step/deck_NN.step`: floor plates, walls, glazing and doors as solids, in millimetres, x starboard, y bow, z up. All decks share one origin. `hull_massing.step` is the hull as 4 m steps, not its real surface.
 - **What is missing** is on G-003. This is a concept set, not one to build from.
-- **Rebuild**: `pip install -r cad/requirements.txt`, then in `cad/`: `python arch.py`, `python steel.py`, `python general.py` (last, it lists the others), `python dxf.py`, `python solids.py ../bevy_demo/assets/ships .`. A sheet number after a script draws only that sheet.
+- **Rebuild**: `pip install -r cad/requirements.txt`, then in `cad/`: `python arch.py`, `python steel.py`, then the services `mech.py`, `controls.py`, `plumb.py`, `fire.py`, `elec.py`, `telecom.py`, then `python clash.py MPFETS` (overlaps between the sets, worst first, in `cad/schedules/clash.csv`), `python general.py` (last, it lists the others), `python dxf.py`, `python solids.py ../bevy_demo/assets/ships .`. A sheet number after a script draws only that sheet.
 
 ## Website
 `web/` is the ship viewer and drawing browser at https://robdegeorge.com/Perihelion/. Every push to `main` that touches the models, the drawings or `web/` rebuilds it (`.github/workflows/website.yml`, published from the `gh-pages` branch).
