@@ -1,0 +1,5 @@
+room,x,y,z,"turned about z, degrees",hand
+JSW-N-S,158.6,-148.1,-36.0,180,right
+JSW-R-S,25.5,-240.0,-36.0,-90,right
+JSW-N-P,-158.6,-148.1,-36.0,180,left
+JSW-R-P,-25.5,-240.0,-36.0,90,left
