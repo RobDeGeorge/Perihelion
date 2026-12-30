@@ -531,6 +531,10 @@ HB-36-B,"Main, tie and shed contactor state",DI,,
 HB-36-B,Shed class 4,DO,,from the power management system
 CB-36,Transfer switch position,DI,,
 CB-36,Other supply available,DI,,alarm if not
+LM-36-A,Transfer switch position,DI,,
+LM-36-A,Other supply available,DI,,alarm if not
+LM-36-B,Transfer switch position,DI,,
+LM-36-B,Other supply available,DI,,alarm if not
 HB-38-A,kW and kWh,network,kW,Modbus TCP
 HB-38-A,"Main, tie and shed contactor state",DI,,
 HB-38-A,Shed class 4,DO,,from the power management system

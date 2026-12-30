@@ -392,6 +392,7 @@ def untangle(z, rs):
 def everything():
     """({deck: [runs of E along corridors]}, ladders of T)"""
     m = {z: untangle(z, mains(z)) for z in sorted(DK, reverse=True)}; return {z: [r for r in q if r['sys'] != 'data ladder'] for z, q in m.items()}, {z: [r for r in q if r['sys'] == 'data ladder'] for z, q in m.items()}
+HAND = {'CD-24ES05-A': [(85.625, 272.454, -.688), (85.625, 272.454, -.353), (86.325, 272.701, -.353)]}      # 0.3 m further than the slot, clear of the supply duct of 24ES05 and past the conduit of side B
 def power():
     """all level runs of set E"""
     import elec_model as EM; M = EM.model(); E, T = everything(); out = []; Q = M['Q']; bad = []
@@ -428,7 +429,7 @@ def power():
             if rid in near and rid not in on:
                 a = place(rs[near[rid]])
                 if a and a[0].i == pl[0].i and a[2] != pl[2]: put(stub(F, 'conduit C', f'CD-{rid}-C', z, pl, B.SLOT['power a'], lambda L, e, s, sg, g=pl[2]: (-g*WALL, 3.60, None), .05, lift=(0.,)), rid)
-        out += EW.refine(z, E[z]+O, others(z)+[q for q in T[z]])
+        out += [{**q, 'pts': HAND.get(q['tag'], q['pts'])} for q in EW.refine(z, E[z]+O, others(z)+[q for q in T[z]])]
     return out, bad
 def others(z, sets='SMPF'):
     """runs of the other sets over the ceilings of a deck; steel is marked: its webs have holes for pipes and conduits"""

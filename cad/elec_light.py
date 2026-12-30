@@ -117,6 +117,11 @@ def _sensors(r, n, lights):
     return out
 def occupancy(r): return 'manual on, off after 20 min' if 'cabin' in r.type else 'always on, dimmed by hand' if B.room(r)['power'] == 1 and B.room(r)['people'] > 1 else 'manual' if r.type in ('Power riser', 'Data riser', 'Wet riser', 'Aft riser') or r.h > 8 else 'on and off by sensor, 15 min'
 # ---- corridors
+# lights and exit signs that would hang under low pipes of set M on deck 24: (place on the centre line, shift), 0.15 m clear of the pipe afterwards
+ASIDE = {-4: [((-67.6, 321.1), (-.3, 0.)), ((-68.9, 317.5), (-.28, .1)), ((-70.1, 314.), (-.15, .26)), ((90.2, 179.3), (-.35, -.31)), ((94., 179.3), (.3, 0.)), ((-68.1, 319.8), (-.28, .1)), ((0., 363.), (0., -.3))]}
+def aside(z, p):
+    """the point p, moved off a low pipe where one runs there"""
+    v = next((v for q, v in ASIDE.get(z, ()) if math.dist(p, q) < .12), None); return p if v is None else (float(p[0])+v[0], float(p[1])+v[1])
 @disk
 def corridor(z):
     """as _corridor, with more luminaires on the life safety circuits where a third of them is not enough for EM_MIN"""
@@ -167,7 +172,7 @@ def _corridor(z):
         while _lobby(g, w, len(P), t) < LUX_LOBBY*1.02:
             C = [(np.add(a, np.subtract(b, a)*k_/40), i, _unit(a, b)) for i, (a, b, w_) in enumerate(runs) for k_ in range(41)]; C = [q for q in C if g.contains(Point(q[0])) and hall.contains(Point(q[0])) and all(math.dist(q[0], m) >= SQUARE for m in crossings(z))]
             q = max(C, key=lambda q: min([math.dist(q[0], p) for p in P] or [9])); P.append(tuple(q[0])); out.append((tuple(q[0]), tuple(q[2]), t, ('LS', 'A', 'B')[k % 3], q[1])); k += 1
-    return out, [(tuple(a), tuple(b), w) for a, b, w in runs]
+    return [(aside(z, q[0]), *q[1:]) for q in out], [(tuple(a), tuple(b), w) for a, b, w in runs]
 def lobby_lux(z):
     """least average lux of the lift lobbies of a deck, None where there is no lift"""
     L = corridor(z)[0]; return min((_lobby(g, w, sum(LUM[q[2]][1] for q in L if g.contains(Point(q[0])))/LUM['C1'][1], 'C1') for g, w in lobbies(z)), default=None)
@@ -213,7 +218,7 @@ def exits(z):
         C = nx.multi_source_dijkstra_path_length(f, have, weight='length'); far = [n for n in f if C.get(n, 0) > SIGN*.98]
         if not far: break
         n = min(far, key=lambda n: D.get(n, 1e9)); q = P[n]; k = next((m for m in reversed(q) if g.has_node(m) and g.degree(m) > 2 and C.get(m, 0) > 8 and D[n]-D[m] < SIGN*.9), n); have.add(k); i = P[k][-2] if len(P[k]) > 1 else None; out.append((k, None if i is None else tuple(np.subtract(i, k)/math.dist(i, k))))
-    return out
+    return [(aside(z, p), v) for p, v in out]
 # ---- network with the few gaps closed
 @functools.lru_cache(None)
 def net(z):

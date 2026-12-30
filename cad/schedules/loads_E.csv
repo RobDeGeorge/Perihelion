@@ -852,8 +852,8 @@ SO-06RS01,Sockets,06RS01,6,1.197,120,1,critical,B,no
 LT-06RS02,Lights,06RS02,6,0.848,277,1,essential,A,no
 SO-06RS02,Sockets,06RS02,6,4.275,120,1,essential,A,no
 EQ-06RS02,Equipment,06RS02,6,5.686,480,3,essential,A,no
-LT-06RS03,Lights,06RS03,6,0.16,277,1,normal,A,no
-SO-06RS03,Sockets,06RS03,6,0.684,120,1,normal,A,no
+LT-06RS03,Lights,06RS03,6,0.16,277,1,normal,B,no
+SO-06RS03,Sockets,06RS03,6,0.684,120,1,normal,B,no
 LT-06RS04,Lights,06RS04,6,0.448,277,1,critical,B,no
 LE-06RS04,Emergency lights,06RS04,6,0.064,277,1,life safety,A,no
 SO-06RS04,Sockets,06RS04,6,1.197,120,1,critical,B,no
@@ -3347,8 +3347,10 @@ CLD-29-1,"Cold store: lights, cranes, charging A, allowance",24EN130,24,93.88,48
 CLD-29-2,"Cold store: lights, cranes, charging B, allowance",24EN139,24,63.64,480,3,normal,B,no
 FSF-29-1,"Fore stores: lights, crane, sockets A, allowance",24EN130,24,35.4,480,3,normal,A,no
 FSF-29-2,"Fore stores: lights, sockets B, allowance",24EN139,24,17.4,480,3,normal,B,no
-DLP-24-2,"Deluge pump of the large halls (standby), allowance",24EN111,24,224.0,480,3,life safety,A,yes
-DLP-24-1,"Deluge pump of the large halls, allowance",24EN119,24,224.0,480,3,life safety,B,yes
+FP-22-1,"Hall fire pump, starboard tank gallery (standby)",24EN111,24,72.0,480,3,life safety,A,yes
+FP-22-2,"Hall fire pump, starboard tank gallery (standby)",24EN111,24,72.0,480,3,life safety,A,yes
+FP-22-3,"Hall fire pump, port tank gallery",24EN119,24,72.0,480,3,life safety,B,yes
+FP-22-4,"Hall fire pump, port tank gallery",24EN119,24,72.0,480,3,life safety,B,yes
 ENP-15-LT1,"Upper engine plant: lights and sockets A, allowance",06RC01,6,4.0,480,3,normal,A,no
 ENP-15-AX1,"Upper engine plant: oil pumps, valves, flywheel and turbine auxiliaries A, allowance",06RC01,6,45.0,480,3,essential,A,no
 ENP-15-LT2,"Upper engine plant: lights and sockets B, allowance",06RC01,6,4.0,480,3,normal,B,no
