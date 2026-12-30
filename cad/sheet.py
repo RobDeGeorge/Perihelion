@@ -68,8 +68,10 @@ class Sheet:
     def bar(s, x, y, scale):
         u = next(q for q in (.1, .2, .5, 1, 2, 5, 10, 20, 50, 100) if q*1000/scale >= 14); w = u*1000/scale
         for i in range(5): s.p.add_patch(plt.Rectangle((x+i*w, y), w, 1.8, fc=INK if i % 2 == 0 else 'w', ec=INK, lw=.6)); s.t(x+i*w, y+2.6, f'{i*u:g}', 6, ha='center')
-        s.t(x+5*w, y+2.6, f'{5*u:g} m', 6, ha='center')
-    def bow(s, x, y): s.p.annotate('', (x+20, y), (x, y), arrowprops=dict(arrowstyle='-|>', lw=1.4, color=INK)); s.t(x+22, y, 'BOW', 9, w='bold', va='center')
+        s.t(x+5*w, y+2.6, f'{5*u:g} m', 6, ha='center'); s.bar_ = (x+5*w, y)
+    def bow(s, x, y):
+        e, h = getattr(s, 'bar_', (0, -99)); x = e+14 if abs(h-y) < 6 and x-14 < e < x+45 else x          # keeps clear of the end of the scale bar
+        s.p.annotate('', (x+20, y), (x, y), arrowprops=dict(arrowstyle='-|>', lw=1.4, color=INK)); s.t(x+22, y, 'BOW', 9, w='bold', va='center')
     LOW = 200                                                # notes stop here: the key plan is below
     def notes(s, items, y=566, size=8.6, width=44):
         """text down the right-hand column; '#' starts a heading. Shrinks to fit above the key plan. Returns the y it ends at"""
