@@ -1,0 +1,9 @@
+Type,Name,mm,Fire,kg/m²,U
+W1,Party wall between rooms,300,none,42.8,0.299
+W2,Corridor wall and plant room wall,300,1 h,110.5,0.277
+W3,"Riser, stair, lift and electrical room wall",300,2 h,119.7,0.216
+W4,Storm shelter wall,300,1 h,291.6,0.383
+PB1,"Pressure bulkhead, deck to deck",400,2 h,257.9,0.155
+W5,Thin partition inside a room,80,none,23.8,0.528
+H1F,Hull wall of a 2 h room,600,2 h,263.7,0.081
+H1,"Hull wall, inside lining",600,none,242.7,0.064

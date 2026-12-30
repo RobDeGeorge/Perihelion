@@ -28,7 +28,7 @@ for i, j, v in zip(I, J, ov):
     e = g.minimum_rotated_rectangle; c = list(e.exterior.coords) if e.geom_type == 'Polygon' else []; t = min(math.dist(c[0], c[1]), math.dist(c[1], c[2])) if c else 0; dep = min(t, v)
     if dep < TOL: continue
     st, o = (a, b) if a[0] == 'S' else (b, a) if b[0] == 'S' else (None, None)
-    if st and ('stiffener' in st[2].lower() or o[4] and 'pillar' not in st[2].lower() and 'girder' not in st[2].lower() and o[5] <= .09): continue
+    if st and ('stiffener' in st[2].lower() or o[4] and 'pillar' not in st[2].lower() and 'girder' not in st[2].lower() and o[5] <= .11): continue
     k = (a[0], a[1], b[0], b[1]); p = g.centroid
     if k not in worst or dep > worst[k][0]: worst[k] = (dep, a, b, p.x, p.y, max(z0[i], z0[j]))
 rows = sorted(worst.values(), key=lambda q: -q[0]); by = collections.Counter(); ex = {}

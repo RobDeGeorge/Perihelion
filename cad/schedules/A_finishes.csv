@@ -1,0 +1,20 @@
+Code,Finish
+F1,"Vinyl sheet, welded joints, 3 mm on top of the floor plate"
+F2,"Carpet tile 500 x 500, 6 mm on top of the floor plate, conductive backing"
+F3,"Slip resistant sheet, coved 100 up the wall, falls to the drain"
+F4,"Epoxy paint, slip resistant, 2 mm"
+F5,"Raised access floor tile, conductive, on 100 mm pedestals. Reduces the clear height by 0.10"
+F6,"Chequer plate, painted"
+B1,"Aluminium base, 100 high"
+B2,"Coved base, part of the floor"
+B3,None
+P1,"Painted panel, light colour"
+P2,Wood faced panel
+P3,"Wet room panel, full height, sealed joints"
+P4,"Perforated panel over mineral wool, sound absorbing"
+P5,Painted panel with steel kick rail to 1.00
+P6,Padded lining over shielding
+C1,"Lift-out metal tile 600 x 600, perforated"
+C2,"Lift-out metal tile 600 x 600, plain, sealed"
+C3,"No ceiling, slab and services painted"
+C4,Lift-out acoustic tile 600 x 600

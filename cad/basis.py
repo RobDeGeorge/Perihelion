@@ -65,14 +65,14 @@ SPARE = .25               # spare capacity in every panel, tray and riser
 SOCKET_VA = 180
 # ---- telecom (TIA-568/569) and controls
 CABLE_MAX = 90.           # m of horizontal copper, outlet to telecom room
-CAT, FIBRE = 'Category 6A', 'OS2 single mode, 48 strands per riser and side'
+CAT, FIBRE = 'Category 6A', 'OS2 single mode, 48 strands per riser and side, 96 in the tower'
 BAS = 'BACnet/SC on the ship network, BACnet MS/TP to unit controllers'
 # ---- fire (NFPA 13, 72, 101 as the pattern)
 FIRE_WALL = dict(corridor=1., riser=2., stair=2., plant=1., electrical=2., deck=2.)   # hours
 WALK_MAX, DEAD_END = 60., 15.   # m to a stair, m of dead end
 DOOR_CLEAR = 1.10
 # hazard: sprinkler design (mm/min, m2 worked, m2 per head at most), or a clean agent
-HAZARD = {'LH': (4.1, 139, 20.9), 'OH1': (6.1, 139, 12.1), 'OH2': (8.1, 139, 12.1), 'EH1': (12.2, 232, 9.3), 'AGENT': 'Novec 1230, 4.5 %, 10 s', 'MIST': 'high pressure water mist'}
+HAZARD = {'LH': (4.1, 139, 20.9), 'OH1': (6.1, 139, 12.1), 'OH2': (8.1, 139, 12.1), 'EH1': (12.2, 232, 9.3), 'AGENT': 'FK-5-1-12, 4.5 %, 10 s', 'MIST': 'high pressure water mist'}
 
 LUX_OTHER = dict(corridor=100., stair=150., lobby=150., emergency_mean=10., emergency_min=1.)      # lux on the floor of ways out, normal and emergency
 # ---- rooms: people, setC cooling, air changes at least, exhaust?, equipment W/m2, lighting W/m2, lux, NC (noise), pressure, hazard, power class, live load, fixtures, data outlets
