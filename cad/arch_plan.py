@@ -84,7 +84,7 @@ def plan(ax, d, clip, scale, labels=True, furn=True):
     """replaces sheet.plan on architectural sheets"""
     cl = lambda g: T2(g.intersection(clip)); h = cl(G.hull(d.z)); draw(ax, h, '#f6f3ee', '#8a8f94', .35, 1); free = h.difference(T2(d.plate)); draw(ax, free, 'none', '#d8d0c4', .0, 1.1, hatch='///'); draw(ax, cl(d.duct), DUCTC, '#8a8175', .1, 1.4); draw(ax, cl(d.space), 'w', 'none', 0, 1.5); draw(ax, cl(d.hall), HALLC, 'none', 0, 1.6); cutters = unary_union(d.cut+d.glaz)
     for k, g in A.walls(d.z).items(): draw(ax, cl(g.difference(cutters)), BWALL[k], 'none', 0, 4)
-    draw(ax, cl(unary_union(d.glaz).intersection(unary_union([d.plate, d.bay_walls]))) if d.glaz else Polygon(), '#cfe8f7', GLAZ, .13, 4.1); T = ax.tags = Tags(ax); L = Y.everything(); items = {}
+    draw(ax, cl(unary_union(d.glaz).intersection(unary_union([d.plate, d.bay_walls]))) if d.glaz else Polygon(), '#cfe8f7', GLAZ, .13, 4.1); T = ax.tags = Tags(ax); __import__('arch_holes').reserve(T, d.z, clip); L = Y.everything(); items = {}
     for r in d.rooms:
         if not clip.contains(r.fp.centroid): continue
         if r.area == 'Hangar' and r.h > 7: draw(ax, T2(r.fp), '#fbfaf6', INK, .35, 2)

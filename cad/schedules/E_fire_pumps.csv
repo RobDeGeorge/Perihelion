@@ -1,0 +1,25 @@
+Tag,Name,Room,kW,hp,Table A,125 % A,Locked rotor A,From,Breaker A,Wire,m,Start drop %,Run drop %
+FP-03-1,"Fire pump, reactor housing",03RC03,110,150,180,225,"1,085",USS-R-A/1,1200,4/0 AWG,42,3.4,0.7
+FP-03-1,"Fire pump, reactor housing",03RC03,110,150,180,225,"1,085",USS-R-B,1200,4/0 AWG,107,6.2,1.8
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110,150,180,225,"1,085",USS-R-B/1,1200,4/0 AWG,52,3.8,0.9
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110,150,180,225,"1,085",USS-R-A,1200,4/0 AWG,118,6.7,2.0
+FP-12-1,"Fire pump, tower",12TC03,132,200,240,300,"1,450",USS-L-A/1,1600,350 kcmil,157,10.1,2.6
+FP-12-1,"Fire pump, tower",12TC03,132,200,240,300,"1,450",USS-L-B,1600,400 kcmil,184,11.1,2.8
+FP-12-2,"Fire pump, tower (standby)",12TC03,132,200,240,300,"1,450",USS-L-B/1,1600,400 kcmil,184,11.1,2.8
+FP-12-2,"Fire pump, tower (standby)",12TC03,132,200,240,300,"1,450",USS-L-A,1600,350 kcmil,157,10.1,2.6
+FP-22-1,"Hall fire pump, starboard tank gallery (standby)",deck 22,72,100,124,155,725,USS-M-A/1,800,2/0 AWG,168,7.0,2.8
+FP-22-1,"Hall fire pump, starboard tank gallery (standby)",deck 22,72,100,124,155,725,USS-M-B,800,2/0 AWG,168,7.0,2.8
+FP-22-2,"Hall fire pump, starboard tank gallery (standby)",deck 22,72,100,124,155,725,USS-M-A/2,800,2/0 AWG,168,7.0,2.8
+FP-22-2,"Hall fire pump, starboard tank gallery (standby)",deck 22,72,100,124,155,725,USS-M-B,800,2/0 AWG,168,7.0,2.8
+FP-22-3,"Hall fire pump, port tank gallery",deck 22,72,100,124,155,725,USS-M-B/3,800,2/0 AWG,150,6.3,2.5
+FP-22-3,"Hall fire pump, port tank gallery",deck 22,72,100,124,155,725,USS-M-A,800,2/0 AWG,150,6.3,2.5
+FP-22-4,"Hall fire pump, port tank gallery",deck 22,72,100,124,155,725,USS-M-B/4,800,2/0 AWG,150,6.3,2.5
+FP-22-4,"Hall fire pump, port tank gallery",deck 22,72,100,124,155,725,USS-M-A,800,2/0 AWG,150,6.3,2.5
+MP-12-1A,Water mist pump,12TC03,75,100,124,155,725,USS-L-A/2,800,2/0 AWG,157,7.0,2.6
+MP-12-1A,Water mist pump,12TC03,75,100,124,155,725,USS-L-B,800,3/0 AWG,184,7.2,2.5
+MP-12-1B,Water mist pump (standby),12TC03,75,100,124,155,725,USS-L-B/2,800,3/0 AWG,184,7.2,2.5
+MP-12-1B,Water mist pump (standby),12TC03,75,100,124,155,725,USS-L-A,800,2/0 AWG,157,7.0,2.6
+SBP-15-1,"Spray booster, upper engine plant (concept)",deck 15,151,200,240,300,"1,450",USS-R-B/2,1600,500 kcmil,206,11.6,2.8
+SBP-15-1,"Spray booster, upper engine plant (concept)",deck 15,151,200,240,300,"1,450",USS-R-A,1600,500 kcmil,206,11.6,2.8
+SBP-15-2,"Spray booster, upper engine plant (concept) (standby)",deck 15,151,200,240,300,"1,450",USS-R-A/2,1600,500 kcmil,214,11.9,2.9
+SBP-15-2,"Spray booster, upper engine plant (concept) (standby)",deck 15,151,200,240,300,"1,450",USS-R-B,1600,500 kcmil,214,11.9,2.9

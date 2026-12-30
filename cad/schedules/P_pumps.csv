@@ -1,0 +1,41 @@
+tag,room,use,n,stby,Q,dp,typ,abs,kw,ess,zone
+BP-13-1,13TC03,"Domestic booster, tower high",3,1,3.8684401500000005,739.2025741836021,"Vertical multistage, speed control",5.295483179546667,7.5,critical,HZ
+BP-13-2,13TC03,"Domestic booster, tower low",3,1,7.97366634,544.7257550164616,"Vertical multistage, speed control",8.0434470690849,11.0,critical,LZ
+BP-06-1,06RC03,"Domestic booster, reactor housing",3,1,3.1325459999999996,463.245408202302,"Vertical multistage, speed control",2.687291760152755,4.0,critical,AZ
+TP-23-1,23EV01,Transfer to the aft break tank,2,1,0.18838421434994373,578.3711733117491,Vertical multistage,0.20177036867960924,0.37,critical,
+HCP-13-1,13TC03,"Hot water circulation, tower high",2,1,1.87,105.31550626991364,"Wet rotor, stainless",0.5626857049278244,0.75,critical,HZ
+HCP-13-2,13TC03,"Hot water circulation, tower low",2,1,3.91,188.97941466726468,"Wet rotor, stainless",2.1111700324257288,3.0,critical,LZ
+HCP-23-1,23EV01,"Hot water circulation, main decks",2,1,3.91,300.3823571311133,"Wet rotor, stainless",3.3557000468075806,4.0,critical,GZ
+HCP-35-1,35HV01,"Hot water circulation, hangar",2,1,0.765,126.96613734945365,"Wet rotor, stainless",0.277511700206663,0.37,critical,KZ
+HCP-06-1,06RC03,"Hot water circulation, reactor housing",2,1,1.02,169.26700875793628,"Wet rotor, stainless",0.4932924255231287,0.75,critical,AZ
+DP-24B-1,24EN116,Vacuum tank to screen,2,1,1.0,150.0,"Progressive cavity, macerator inlet",0.37499999999999994,0.55,critical,
+DP-36-1,36HV01,Soil transfer from VS-36 to deck 24,2,1,0.9,613.8798379107565,"Progressive cavity, macerator inlet",1.381229635299202,2.2,critical,
+DP-38-1,38HC03,Soil lift to VS-36,2,1,0.9,223.1230226080938,"Progressive cavity, macerator inlet",0.502026800868211,0.75,critical,
+DP-06-1,06RC03,Soil transfer from VS-06 to deck 24,2,1,0.9,266.50253349186346,"Progressive cavity, macerator inlet",0.5996307003566927,0.75,critical,
+DP-24A-1,24EN116,Vacuum tank to screen,2,1,2.0,150.0,"Progressive cavity, macerator inlet",0.7499999999999999,1.1,critical,
+VP-24A-1,24EN116,"Vacuum pumps, VS-24A",3,1,24.525665103811534,58.0,"Liquid ring, sealed on treated water",6.465857163732132,7.5,critical,
+VP-24B-1,24EN116,"Vacuum pumps, VS-24B",3,1,17.441154911285015,58.0,"Liquid ring, sealed on treated water",4.598122658429685,5.5,critical,
+VP-36-1,36HV01,"Vacuum pumps, VS-36",3,1,2.2266,58.0,"Liquid ring, sealed on treated water",0.5870127272727272,0.75,critical,
+VP-38-1,38HC03,"Vacuum pumps, VS-38",3,1,0.37250000000000005,58.0,"Liquid ring, sealed on treated water",0.09820454545454546,0.37,critical,
+VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.627555780432758,58.0,"Liquid ring, sealed on treated water",2.538173796659545,3.0,critical,
+MP-24-1,24EN116,Membrane suction,2,1,0.5514771541950112,60.0,Rotary lobe,0.061275239355001246,0.37,critical,
+RP-24-1,24EN113,Reverse osmosis feed,2,1,0.5432049968820861,1500.0,High pressure multistage,1.508902769116906,2.2,critical,
+PP-24-1,24EN113,Product up to the test tanks on deck 13,2,1,0.8411212576279902,575.7556458086084,Horizontal multistage,0.8968153942388006,1.1,critical,
+KP-24-1,24EN113,Condensate through the filter and up to deck 9,2,1,0.2926572071170835,708.3047888790813,Vertical multistage,0.3838712987055693,0.55,critical,
+EP-24-1,24EN135,"Screened waste water, equalising tanks to the bioreactor",2,1,0.5514771541950112,73.01388501604052,Progressive cavity,0.1006637238134195,0.37,critical,
+TT-13-1,13TC10,Tested water through PT-13-1 to the potable tanks,2,1,1.5,200.0,Horizontal multistage,0.5555555555555555,0.75,critical,
+MU-12-1,12TC09,Make-up from reserve,2,1,0.5,120.0,Horizontal multistage,0.1111111111111111,0.37,critical,
+IP-09-1,09TC03,"Irrigation, hydroponics on deck 9 and winter gardens",2,1,0.35,250.0,Horizontal multistage,0.162037037037037,0.37,essential,
+GP-23-1,Garden,"Pond to stream, through sand filter and UV",2,1,6.0,126.81434673464523,"Self-priming, in the chamber beside the pond",1.4090482970516136,2.2,normal,
+GP-23-2,Garden,"Garden drain pump, pond overflow and fire water",2,1,2.5,146.0777532549592,"Self-priming, in the chamber beside the pond",0.6762858946988851,1.1,essential,
+NP-24-1,24EN108,"Crop irrigation, starboard",2,1,0.41316501306122433,276.41227600837647,"Vertical multistage, speed control",0.2114886696801548,0.37,essential,
+NP-24-2,24EN122,"Crop irrigation, port",2,1,0.46636324163265286,260.67368961575323,"Vertical multistage, speed control",0.22512708684730864,0.37,essential,
+SU-29-1,Vehicle hold,"Drain pump, starboard half, behind the oil separator",2,1,2.5,302.33122463164835,"Submersible, in the pump pit",1.3996815955168904,2.2,essential,
+SU-29-2,Vehicle hold,"Drain pump, port half, behind the oil separator",2,1,2.5,292.70314832282753,"Submersible, in the pump pit",1.3551071681612386,2.2,essential,
+KP-23-1,Fabrication hall,"Machine cooling water, closed loop",3,1,12.324198927069743,191.03258041785028,"End suction, speed control",3.5542323711066346,5.5,essential,
+SU-23-1,Fabrication hall,"Oily drain pump, port pit, before the oil separator",2,1,1.0,155.66861149371806,Progressive cavity,0.34593024776381787,0.55,normal,
+SU-23-2,Fabrication hall,"Oily drain pump, starboard pit, before the oil separator",2,1,1.0,155.66861149371806,Progressive cavity,0.34593024776381787,0.55,normal,
+SU-29-3,Heat exchanger hall,"Sump pump, starboard hall, hot bay",2,1,0.9,352.8349664323752,"Progressive cavity, dry beside the sump",0.7056699328647503,1.1,normal,
+SU-29-4,Heat exchanger hall,"Sump pump, starboard hall, cold bay",2,1,0.9,352.8349664323752,"Progressive cavity, dry beside the sump",0.7056699328647503,1.1,normal,
+SU-29-5,Heat exchanger hall,"Sump pump, port hall, hot bay",2,1,0.9,352.8349664323752,"Progressive cavity, dry beside the sump",0.7056699328647503,1.1,normal,
+SU-29-6,Heat exchanger hall,"Sump pump, port hall, cold bay",2,1,0.9,352.8349664323752,"Progressive cavity, dry beside the sump",0.7056699328647503,1.1,normal,

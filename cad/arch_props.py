@@ -78,10 +78,12 @@ def draw(ax, z, clip, T=None, scale=250):
             if clip.contains(Point(p)): a, b = np.array(p)-t*w/2, np.array(p)+t*w/2; line(ax, [t2(a), t2(b)], PROP, 1.2, 6.8); T is not None and P_().side_label(T, t2(p), ['Door proposed'], 6.5, PROP, reach=(6, 9, 13, 18, 24, 32), clear=__import__('shapely').unary_union([u.buffer(1.5*T.mm) for u in T.used if not u.buffer(.5*T.mm).contains(Point(t2(p)))]))
     for z_, g, tags in holes():
         if z_ == z and clip.contains(g.centroid): dr(ax, T2(g), 'none', PROP, .3, 6.5); x0, y0, x1, y1 = g.bounds; [line(ax, [t2(a), t2(b)], PROP, .13, 6.5) for a, b in (((x0, y0), (x1, y1)), ((x0, y1), (x1, y0)))]
+    HO().draw_plan(ax, z, clip, T, scale)
 def P_(): import arch_plan; return arch_plan
+def HO(): import arch_holes; return arch_holes
 def keys(z, c, deck_=True):
     """legend lines for what draw() puts on this plan"""
-    out = []; any(r is not None and r.deck.z == z and c.contains(g.centroid) for _, r, g, _ in closets()) and out.append(('#fbe6bd', CLC, None, f'Board closet, {DEEP:.2f} deep, set E, A-609')); any(r.deck.z == z and c.contains(r.fp.centroid) for r, *_ in halves()) and out.append(('line', PROP, (0, (4, 1.5)), 'Wall 2 h and second door (dot), wanted by set E', .5)); any(h[0] == z and c.contains(h[1].centroid) for h in holes()) and out.append(('none', PROP, None, 'Hole in the floor for ducts, proposed')); z == -52 and out.append(('line', PROP, '-', 'Door proposed, A-609', 1.2)); z == -24 and out.append(('#f7d5f1', PROP, None, 'Electrical room, proposed')); return out
+    out = []; any(r is not None and r.deck.z == z and c.contains(g.centroid) for _, r, g, _ in closets()) and out.append(('#fbe6bd', CLC, None, f'Board closet, {DEEP:.2f} deep, set E, A-609')); any(r.deck.z == z and c.contains(r.fp.centroid) for r, *_ in halves()) and out.append(('line', PROP, (0, (4, 1.5)), 'Wall 2 h and second door (dot), wanted by set E', .5)); any(h[0] == z and c.contains(h[1].centroid) for h in holes()) and out.append(('none', PROP, None, 'Cross: hole in the floor for ducts, proposed')); z == -52 and out.append(('line', PROP, '-', 'Door proposed, A-609', 1.2)); z == -24 and out.append(('#f7d5f1', PROP, None, 'Electrical room, proposed')); return out+HO().keys(z, c)
 def points():
     c = closets(); x = clash(); fur = [t for t, m in x.items() if 'furniture' in m]; oth = [t for t in x if t not in fur]; R = {r.id: r for r in A.ROOMS()}; h = halves(); b = boards29(); ho = holes(); O = []
     if c: O.append((f'{len(c)} board closets of set E take {DEEP:.2f} m behind the corridor wall, {sum(g.area for _, r, g, _ in c if r is not None):.0f} m² of rooms', f"A-609. {len(c)-len(x)} places are free. In {len(fur)} rooms furniture of the 3D model stands there and has to move"+(f". No place at all: {', '.join(oth)}" if oth else '')+'. People who work at the boards stand in the corridor, which is the way out: only with a permit, one lane shut', 'Modeller, electrical'))
@@ -91,7 +93,7 @@ def points():
     else: O.append(('Deck 29 has no room for its boards', 'No free place was found along the inboard walls of the vehicle hold', 'Lead, electrical'))
     k = control(); O.append((f"Flight control has {len(k)} open passages, at "+' and '.join(f'({p[0]:.1f}, {p[1]:.1f})' for p, *_ in k), f"We propose a door SD1 in each, {B.DOOR_CLEAR:.2f} m clear, 45 min, tight, with lock and panic bar from inside. Now smoke, noise and people go straight in, and the clean air of the room goes out", 'Lead, modeller'))
     if ho: O.append((f'{len(ho)} hole{"s" if len(ho) > 1 else ""} in the floors outside the shafts of the model, for ducts', 'Places from routes/M.json: '+'; '.join(f"deck {DK[z].no} ({(z):+.0f}), x {g.bounds[0]:.2f} to {g.bounds[2]:.2f}, y {g.bounds[1]:.2f} to {g.bounds[3]:.2f}" for z, g, _ in ho[:4])+(f' and {len(ho)-4} more, A-609' if len(ho) > 4 else '')+'. Each needs a trimmed edge and a shaft wall W3', 'Structural, mechanical'))
-    return O
+    return O+HO().points()
 def near_stores():
     R = [r for r in DK[68].rooms if r.type in ('Small store', 'Stores', 'Long store', 'Parts store')]; o = []
     for i in ('06RC08', '06RC09'):

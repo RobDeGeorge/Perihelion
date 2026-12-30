@@ -1,0 +1,33 @@
+Hall,Side,x,y,z,"Pipes, mm",Set,What
+Bridge,aft wall,5.85,203.30,91.50,114,F,SP-01 hoses
+Hangar bay A,aft wall,40.00,186.00,-49.20,114,F,SP-38 hoses of bay A
+Hangar bay A,port wall,8.00,200.15,-42.60,168,F,SP-38 main of bay A
+Hangar bay A,port wall,8.00,216.38,-56.31,15,P,IV-38HS01
+Hangar bay A,port wall,8.00,217.47,-48.38,33,P,IV-36HC01
+Hangar bay A,port wall,8.00,217.69,-56.33,2 x 54,P,IV-38HS01
+Hangar bay A,port wall,8.00,247.95,-49.08,114,F,SP-36
+Hangar bay A,forward wall,19.20,248.00,-48.94,73,F,SP-36HF01
+Hangar bay B,aft wall,-40.00,186.00,-49.20,114,F,SP-38 hoses of bay B
+Hangar bay B,starboard wall,-8.00,197.07,-42.15,168,F,SP-38 main of bay B
+Hangar bay B,starboard wall,-8.00,216.46,-56.38,2 x 33,P,IV-38HP01
+Hangar bay B,starboard wall,-8.00,217.47,-56.37,54,P,IV-38HP01
+Hangar bay B,starboard wall,-8.00,247.95,-49.08,114,F,SP-36
+Hangar bay B,forward wall,-19.20,248.00,-49.08,60,F,SP-36HF03
+"Heat exchanger hall, port",port wall,-83.00,-367.72,3.60,2 x 139,M,CHW NAC
+"Heat exchanger hall, starboard",starboard wall,83.00,-367.72,3.60,2 x 139,M,CHW NAC
+Lower engine plant,roof,-3.24,-422.95,-32.00,2 x 126,M,CHW aft plants
+Lower engine plant,roof,-2.19,-422.95,-32.00,2 x 276,M,"R aft plants, S aft plants"
+"Nacelle drive, port",starboard wall,-141.90,-386.44,-7.95,2 x 139,M,CHW NAC
+"Nacelle drive, starboard",port wall,141.90,-386.44,-7.95,2 x 139,M,CHW NAC
+"Spine cargo bay, port",aft wall,-5.20,-170.00,-1.20,50,T,BB-S-B
+"Spine cargo bay, port",aft wall,-4.60,-170.00,-1.20,200,E,MV-23-B/spine
+"Spine cargo bay, port",starboard wall,-2.70,123.47,3.21,2 x 110,M,CHW SPB
+"Spine cargo bay, port",forward wall,-5.20,128.00,-1.20,50,T,BB-S-B
+"Spine cargo bay, port",forward wall,-4.60,128.00,-1.20,200,E,MV-23-B/spine
+"Spine cargo bay, starboard",port wall,2.70,124.28,3.66,2 x 110,M,CHW SPB
+Upper engine plant,roof,-3.24,-422.95,52.00,2 x 190,M,CHW aft plants
+Upper engine plant,floor,-3.24,-422.95,32.00,2 x 190,M,CHW aft plants
+Upper engine plant,roof,-2.19,-422.95,52.00,2 x 276,M,"R aft plants, S aft plants"
+Upper engine plant,floor,-2.19,-422.95,32.00,2 x 276,M,"R aft plants, S aft plants"
+"Water tank gallery, port",starboard wall,-50.00,200.78,7.08,2 x 92,M,CHW TNK
+"Water tank gallery, starboard",port wall,50.00,201.97,7.08,2 x 92,M,CHW TNK

@@ -1,0 +1,11 @@
+room,type,for,L/s,fans
+12TC16,Power room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",420,there: HXF-12-2A HXF-12-2B
+12TC11,Power room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",420,there: HXF-12-1A HXF-12-1B
+24EN128,Battery room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",590,there: HXF-24-3A HXF-24-3B
+24EN141,Battery room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",590,there: HXF-24-4A HXF-24-4B
+06RC15,Plant room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",1080,there: HXF-06-2A HXF-06-2B
+06RC14,Plant room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",1080,there: HXF-06-1A HXF-06-1B
+06TC04,Power room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",420,there: HXF-06-3A HXF-06-3B
+06TC06,Power room,"Batteries, lithium iron phosphate: gas of a failed cell (hydrogen, CO, solvent)",420,there: HXF-06-4A HXF-06-4B
+24ES07,Machinery room,Hydrogen at 5 bar to the fuel cells; oxygen,as on M-228,there: HXF-24-6A HXF-24-6B
+24EP07,Machinery room,Hydrogen at 5 bar to the fuel cells; oxygen,as on M-228,there: HXF-24-5A HXF-24-5B

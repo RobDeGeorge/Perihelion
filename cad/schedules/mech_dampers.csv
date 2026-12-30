@@ -1,0 +1,647 @@
+Tag,Unit,Where,Size,Kind,Drive,No power
+BID-03-1-1S,DOAS-03-1,Duct through the wall of 03TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-1-1R,DOAS-03-1,Duct through the wall of 03TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-1-1E,DOAS-03-1,Duct through the wall of 03TC04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-1-2S,DOAS-03-1,Duct through the wall of 03TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-1-2R,DOAS-03-1,Duct through the wall of 03TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-1-2E,DOAS-03-1,Duct through the wall of 03TC04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-2-1S,DOAS-03-2,Duct through the wall of 03RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-2-1R,DOAS-03-2,Duct through the wall of 03RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-2-1E,DOAS-03-2,Duct through the wall of 03RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-2-2S,DOAS-03-2,Duct through the wall of 03RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-2-2R,DOAS-03-2,Duct through the wall of 03RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-2-2E,DOAS-03-2,Duct through the wall of 03RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-3-1S,DOAS-03-3,Duct through the wall of 03RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-3-1R,DOAS-03-3,Duct through the wall of 03RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-3-2S,DOAS-03-3,Duct through the wall of 03RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-03-3-2R,DOAS-03-3,Duct through the wall of 03RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-1-1S,DOAS-04-1,Duct through the wall of 04TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-1-1R,DOAS-04-1,Duct through the wall of 04TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-1-1E,DOAS-04-1,Duct through the wall of 04TC04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-1-2S,DOAS-04-1,Duct through the wall of 04TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-1-2R,DOAS-04-1,Duct through the wall of 04TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-1-2E,DOAS-04-1,Duct through the wall of 04TC04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-2-1S,DOAS-04-2,Duct through the wall of 04RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-2-1R,DOAS-04-2,Duct through the wall of 04RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-2-1E,DOAS-04-2,Duct through the wall of 04RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-2-2S,DOAS-04-2,Duct through the wall of 04RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-2-2R,DOAS-04-2,Duct through the wall of 04RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-2-2E,DOAS-04-2,Duct through the wall of 04RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-3-1S,DOAS-04-3,Duct through the wall of 04RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-3-1R,DOAS-04-3,Duct through the wall of 04RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-3-1E,DOAS-04-3,Duct through the wall of 04RC07,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-3-2S,DOAS-04-3,Duct through the wall of 04RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-3-2R,DOAS-04-3,Duct through the wall of 04RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-04-3-2E,DOAS-04-3,Duct through the wall of 04RC07,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-1-1S,DOAS-05-1,Duct through the wall of 05TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-1-1R,DOAS-05-1,Duct through the wall of 05TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-1-1E,DOAS-05-1,Duct through the wall of 05TC04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-1-2S,DOAS-05-1,Duct through the wall of 05TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-1-2R,DOAS-05-1,Duct through the wall of 05TC04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-1-2E,DOAS-05-1,Duct through the wall of 05TC04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-2-1S,DOAS-05-2,Duct through the wall of 05RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-2-1R,DOAS-05-2,Duct through the wall of 05RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-2-1E,DOAS-05-2,Duct through the wall of 05RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-3-1S,DOAS-05-3,Duct through the wall of 05RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-3-1R,DOAS-05-3,Duct through the wall of 05RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-05-3-1E,DOAS-05-3,Duct through the wall of 05RC07,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-1-1S,DOAS-06-1,Duct through the wall of 06TC10,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-1-1R,DOAS-06-1,Duct through the wall of 06TC10,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-1-1E,DOAS-06-1,Duct through the wall of 06TC10,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-1-2S,DOAS-06-1,Duct through the wall of 06TC10,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-1-2R,DOAS-06-1,Duct through the wall of 06TC10,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-1-2E,DOAS-06-1,Duct through the wall of 06TC10,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-2-1S,DOAS-06-2,Duct through the wall of 06TC18,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-2-1R,DOAS-06-2,Duct through the wall of 06TC18,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-2-1E,DOAS-06-2,Duct through the wall of 06TC18,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-3-1S,DOAS-06-3,Duct through the wall of 06RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-3-1R,DOAS-06-3,Duct through the wall of 06RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-3-1E,DOAS-06-3,Duct through the wall of 06RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-3-2S,DOAS-06-3,Duct through the wall of 06RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-3-2R,DOAS-06-3,Duct through the wall of 06RC05,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-3-2E,DOAS-06-3,Duct through the wall of 06RC05,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-4-1S,DOAS-06-4,Duct through the wall of 06RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-4-1R,DOAS-06-4,Duct through the wall of 06RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-4-1E,DOAS-06-4,Duct through the wall of 06RC07,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-4-2S,DOAS-06-4,Duct through the wall of 06RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-4-2R,DOAS-06-4,Duct through the wall of 06RC07,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-06-4-2E,DOAS-06-4,Duct through the wall of 06RC07,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-1-1S,DOAS-07-1,Duct through the wall of 07TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-1-1R,DOAS-07-1,Duct through the wall of 07TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-1-1E,DOAS-07-1,Duct through the wall of 07TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-1-2S,DOAS-07-1,Duct through the wall of 07TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-1-2R,DOAS-07-1,Duct through the wall of 07TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-1-2E,DOAS-07-1,Duct through the wall of 07TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-2-1S,DOAS-07-2,Duct through the wall of 07TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-2-1R,DOAS-07-2,Duct through the wall of 07TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-2-1E,DOAS-07-2,Duct through the wall of 07TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-2-2S,DOAS-07-2,Duct through the wall of 07TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-2-2R,DOAS-07-2,Duct through the wall of 07TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-07-2-2E,DOAS-07-2,Duct through the wall of 07TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-1-1S,DOAS-08-1,Duct through the wall of 08TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-1-1R,DOAS-08-1,Duct through the wall of 08TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-1-1E,DOAS-08-1,Duct through the wall of 08TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-1-2S,DOAS-08-1,Duct through the wall of 08TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-1-2R,DOAS-08-1,Duct through the wall of 08TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-1-2E,DOAS-08-1,Duct through the wall of 08TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-2-1S,DOAS-08-2,Duct through the wall of 08TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-2-1R,DOAS-08-2,Duct through the wall of 08TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-2-1E,DOAS-08-2,Duct through the wall of 08TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-2-2S,DOAS-08-2,Duct through the wall of 08TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-2-2R,DOAS-08-2,Duct through the wall of 08TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-08-2-2E,DOAS-08-2,Duct through the wall of 08TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-1S,DOAS-09-1,Duct through the wall of 09TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-1R,DOAS-09-1,Duct through the wall of 09TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-1E,DOAS-09-1,Duct through the wall of 09TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-2S,DOAS-09-1,Duct through the wall of 09TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-2R,DOAS-09-1,Duct through the wall of 09TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-2E,DOAS-09-1,Duct through the wall of 09TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-3S,DOAS-09-1,Duct through the wall of 09TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-3R,DOAS-09-1,Duct through the wall of 09TC14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-1-3E,DOAS-09-1,Duct through the wall of 09TC14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-1S,DOAS-09-2,Duct through the wall of 09TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-1R,DOAS-09-2,Duct through the wall of 09TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-1E,DOAS-09-2,Duct through the wall of 09TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-2S,DOAS-09-2,Duct through the wall of 09TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-2R,DOAS-09-2,Duct through the wall of 09TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-2E,DOAS-09-2,Duct through the wall of 09TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-3S,DOAS-09-2,Duct through the wall of 09TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-3R,DOAS-09-2,Duct through the wall of 09TC15,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-2-3E,DOAS-09-2,Duct through the wall of 09TC15,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-3-1S,DOAS-09-3,Duct through the wall of 09TK03,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-3-1R,DOAS-09-3,Duct through the wall of 09TK03,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-3-1E,DOAS-09-3,Duct through the wall of 09TK03,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-3-2S,DOAS-09-3,Duct through the wall of 09TK03,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-3-2R,DOAS-09-3,Duct through the wall of 09TK03,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-09-3-2E,DOAS-09-3,Duct through the wall of 09TK03,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-1-1S,DOAS-10-1,Duct through the wall of 10TC16,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-1-1R,DOAS-10-1,Duct through the wall of 10TC16,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-1-1E,DOAS-10-1,Duct through the wall of 10TC16,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-2-1S,DOAS-10-2,Duct through the wall of 10TC17,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-2-1R,DOAS-10-2,Duct through the wall of 10TC17,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-2-1E,DOAS-10-2,Duct through the wall of 10TC17,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-2-2S,DOAS-10-2,Duct through the wall of 10TC17,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-2-2R,DOAS-10-2,Duct through the wall of 10TC17,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-2-2E,DOAS-10-2,Duct through the wall of 10TC17,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-3-1S,DOAS-10-3,Duct through the wall of 10TK04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-3-1R,DOAS-10-3,Duct through the wall of 10TK04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-10-3-1E,DOAS-10-3,Duct through the wall of 10TK04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-1S,DOAS-11-1,Duct through the wall of 11TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-1R,DOAS-11-1,Duct through the wall of 11TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-1E,DOAS-11-1,Duct through the wall of 11TC19,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-2S,DOAS-11-1,Duct through the wall of 11TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-2R,DOAS-11-1,Duct through the wall of 11TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-2E,DOAS-11-1,Duct through the wall of 11TC19,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-3S,DOAS-11-1,Duct through the wall of 11TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-3R,DOAS-11-1,Duct through the wall of 11TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-1-3E,DOAS-11-1,Duct through the wall of 11TC19,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-2-1S,DOAS-11-2,Duct through the wall of 11TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-2-1R,DOAS-11-2,Duct through the wall of 11TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-2-1E,DOAS-11-2,Duct through the wall of 11TC20,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-2-2S,DOAS-11-2,Duct through the wall of 11TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-2-2R,DOAS-11-2,Duct through the wall of 11TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-2-2E,DOAS-11-2,Duct through the wall of 11TC20,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-3-1S,DOAS-11-3,Duct through the wall of 11TC30,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-3-1R,DOAS-11-3,Duct through the wall of 11TC30,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-11-3-1E,DOAS-11-3,Duct through the wall of 11TC30,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-1S,DOAS-12-1,Duct through the wall of 12TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-1R,DOAS-12-1,Duct through the wall of 12TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-1E,DOAS-12-1,Duct through the wall of 12TC19,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-2S,DOAS-12-1,Duct through the wall of 12TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-2R,DOAS-12-1,Duct through the wall of 12TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-2E,DOAS-12-1,Duct through the wall of 12TC19,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-3S,DOAS-12-1,Duct through the wall of 12TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-3R,DOAS-12-1,Duct through the wall of 12TC19,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-1-3E,DOAS-12-1,Duct through the wall of 12TC19,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-2-1S,DOAS-12-2,Duct through the wall of 12TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-2-1R,DOAS-12-2,Duct through the wall of 12TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-2-1E,DOAS-12-2,Duct through the wall of 12TC20,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-2-2S,DOAS-12-2,Duct through the wall of 12TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-2-2R,DOAS-12-2,Duct through the wall of 12TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-2-2E,DOAS-12-2,Duct through the wall of 12TC20,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-3-1S,DOAS-12-3,Duct through the wall of 12TK06,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-3-1R,DOAS-12-3,Duct through the wall of 12TK06,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-12-3-1E,DOAS-12-3,Duct through the wall of 12TK06,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-1-1S,DOAS-13-1,Duct through the wall of 13TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-1-1R,DOAS-13-1,Duct through the wall of 13TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-1-1E,DOAS-13-1,Duct through the wall of 13TC20,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-1-2S,DOAS-13-1,Duct through the wall of 13TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-1-2R,DOAS-13-1,Duct through the wall of 13TC20,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-1-2E,DOAS-13-1,Duct through the wall of 13TC20,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-2-1S,DOAS-13-2,Duct through the wall of 13TC21,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-2-1R,DOAS-13-2,Duct through the wall of 13TC21,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-2-1E,DOAS-13-2,Duct through the wall of 13TC21,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-2-2S,DOAS-13-2,Duct through the wall of 13TC21,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-2-2R,DOAS-13-2,Duct through the wall of 13TC21,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-2-2E,DOAS-13-2,Duct through the wall of 13TC21,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-3-1S,DOAS-13-3,Duct through the wall of 13TA01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-3-1R,DOAS-13-3,Duct through the wall of 13TA01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-13-3-1E,DOAS-13-3,Duct through the wall of 13TA01,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-1-1S,DOAS-23-1,Duct through the wall of 23EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-1-1R,DOAS-23-1,Duct through the wall of 23EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-1-2S,DOAS-23-1,Duct through the wall of 23EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-1-2R,DOAS-23-1,Duct through the wall of 23EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-2-1S,DOAS-23-2,Duct through the wall of 23EN39,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-2-1R,DOAS-23-2,Duct through the wall of 23EN39,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-2-1E,DOAS-23-2,Duct through the wall of 23EN39,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-2-2S,DOAS-23-2,Duct through the wall of 23EN39,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-2-2R,DOAS-23-2,Duct through the wall of 23EN39,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-2-2E,DOAS-23-2,Duct through the wall of 23EN39,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-3-1S,DOAS-23-3,Duct through the wall of 23EN47,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-3-1R,DOAS-23-3,Duct through the wall of 23EN47,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-3-1E,DOAS-23-3,Duct through the wall of 23EN47,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-3-2S,DOAS-23-3,Duct through the wall of 23EN47,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-3-2R,DOAS-23-3,Duct through the wall of 23EN47,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-3-2E,DOAS-23-3,Duct through the wall of 23EN47,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-4-1S,DOAS-23-4,Duct through the wall of 23EN52,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-4-1R,DOAS-23-4,Duct through the wall of 23EN52,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-4-1E,DOAS-23-4,Duct through the wall of 23EN52,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-4-2S,DOAS-23-4,Duct through the wall of 23EN52,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-4-2R,DOAS-23-4,Duct through the wall of 23EN52,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-4-2E,DOAS-23-4,Duct through the wall of 23EN52,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-5-1S,DOAS-23-5,Duct through the wall of 23EN55,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-5-1R,DOAS-23-5,Duct through the wall of 23EN55,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-5-1E,DOAS-23-5,Duct through the wall of 23EN55,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-5-2S,DOAS-23-5,Duct through the wall of 23EN55,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-5-2R,DOAS-23-5,Duct through the wall of 23EN55,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-5-2E,DOAS-23-5,Duct through the wall of 23EN55,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-6-1S,DOAS-23-6,Duct through the wall of 23EN106,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-6-1R,DOAS-23-6,Duct through the wall of 23EN106,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-6-1E,DOAS-23-6,Duct through the wall of 23EN106,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-6-2S,DOAS-23-6,Duct through the wall of 23EN106,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-6-2R,DOAS-23-6,Duct through the wall of 23EN106,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-6-2E,DOAS-23-6,Duct through the wall of 23EN106,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-7-1S,DOAS-23-7,Duct through the wall of 23EN117,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-7-1R,DOAS-23-7,Duct through the wall of 23EN117,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-7-1E,DOAS-23-7,Duct through the wall of 23EN117,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-7-2S,DOAS-23-7,Duct through the wall of 23EN117,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-7-2R,DOAS-23-7,Duct through the wall of 23EN117,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-7-2E,DOAS-23-7,Duct through the wall of 23EN117,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-8-1S,DOAS-23-8,Duct through the wall of 23EN14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-8-1R,DOAS-23-8,Duct through the wall of 23EN14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-8-1E,DOAS-23-8,Duct through the wall of 23EN14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-8-2S,DOAS-23-8,Duct through the wall of 23EN14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-8-2R,DOAS-23-8,Duct through the wall of 23EN14,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-8-2E,DOAS-23-8,Duct through the wall of 23EN14,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-9-1S,DOAS-23-9,Duct through the wall of 23EN97,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-9-1R,DOAS-23-9,Duct through the wall of 23EN97,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-10-1S,DOAS-23-10,Duct through the wall of 23ES04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-10-1R,DOAS-23-10,Duct through the wall of 23ES04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-23-10-1E,DOAS-23-10,Duct through the wall of 23ES04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-1-1S,DOAS-24-1,Duct through the wall of 24EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-1-1R,DOAS-24-1,Duct through the wall of 24EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-1-1E,DOAS-24-1,Duct through the wall of 24EM01,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-1-2S,DOAS-24-1,Duct through the wall of 24EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-1-2R,DOAS-24-1,Duct through the wall of 24EM01,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-1-2E,DOAS-24-1,Duct through the wall of 24EM01,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-2-1S,DOAS-24-2,Duct through the wall of 24EM02,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-2-1R,DOAS-24-2,Duct through the wall of 24EM02,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-2-1E,DOAS-24-2,Duct through the wall of 24EM02,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-2-2S,DOAS-24-2,Duct through the wall of 24EM02,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-2-2R,DOAS-24-2,Duct through the wall of 24EM02,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-2-2E,DOAS-24-2,Duct through the wall of 24EM02,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-3-1S,DOAS-24-3,Duct through the wall of 24EN129,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-3-1R,DOAS-24-3,Duct through the wall of 24EN129,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-3-1E,DOAS-24-3,Duct through the wall of 24EN129,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-3-2S,DOAS-24-3,Duct through the wall of 24EN129,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-3-2R,DOAS-24-3,Duct through the wall of 24EN129,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-3-2E,DOAS-24-3,Duct through the wall of 24EN129,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-4-1S,DOAS-24-4,Duct through the wall of 24EN140,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-4-1R,DOAS-24-4,Duct through the wall of 24EN140,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-4-1E,DOAS-24-4,Duct through the wall of 24EN140,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-4-2S,DOAS-24-4,Duct through the wall of 24EN140,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-4-2R,DOAS-24-4,Duct through the wall of 24EN140,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-4-2E,DOAS-24-4,Duct through the wall of 24EN140,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-5-1S,DOAS-24-5,Duct through the wall of 24EN04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-5-1R,DOAS-24-5,Duct through the wall of 24EN04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-6-1S,DOAS-24-6,Duct through the wall of 24EP04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-6-1R,DOAS-24-6,Duct through the wall of 24EP04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-6-1E,DOAS-24-6,Duct through the wall of 24EP04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-7-1S,DOAS-24-7,Duct through the wall of 24ES04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-7-1R,DOAS-24-7,Duct through the wall of 24ES04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-7-1E,DOAS-24-7,Duct through the wall of 24ES04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-8-1S,DOAS-24-8,Duct through the wall of 24EN26,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-8-1R,DOAS-24-8,Duct through the wall of 24EN26,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-8-1E,DOAS-24-8,Duct through the wall of 24EN26,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-8-2S,DOAS-24-8,Duct through the wall of 24EN26,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-8-2R,DOAS-24-8,Duct through the wall of 24EN26,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-8-2E,DOAS-24-8,Duct through the wall of 24EN26,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-9-1S,DOAS-24-9,Duct through the wall of 24EN25,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-9-1R,DOAS-24-9,Duct through the wall of 24EN25,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-9-1E,DOAS-24-9,Duct through the wall of 24EN25,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-9-2S,DOAS-24-9,Duct through the wall of 24EN25,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-9-2R,DOAS-24-9,Duct through the wall of 24EN25,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-9-2E,DOAS-24-9,Duct through the wall of 24EN25,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-10-1S,DOAS-24-10,Duct through the wall of 24EN09,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-24-10-1R,DOAS-24-10,Duct through the wall of 24EN09,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-35-1-1S,DOAS-35-1,Duct through the wall of 35HM09,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-35-1-1R,DOAS-35-1,Duct through the wall of 35HM09,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-35-1-1E,DOAS-35-1,Duct through the wall of 35HM09,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-35-2-1S,DOAS-35-2,Duct through the wall of 35HF04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-35-2-1R,DOAS-35-2,Duct through the wall of 35HF04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-35-2-1E,DOAS-35-2,Duct through the wall of 35HF04,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-36-1-1S,DOAS-36-1,Duct through the wall of 36HM04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-36-1-1R,DOAS-36-1,Duct through the wall of 36HM04,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-38-1-1S,DOAS-38-1,Duct through the wall of 38PLAT,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-38-1-1R,DOAS-38-1,Duct through the wall of 38PLAT,1400x200,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+BID-38-1-1E,DOAS-38-1,Duct through the wall of 38PLAT,as duct,"Airtight isolation, 101 kPa both ways",Spring shut 5 s,Shut
+TD-03-1,03-3 / 03-2,Between DOAS-03-3 and DOAS-03-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-03-2,03-2 / 03-3,Between DOAS-03-2 and DOAS-03-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-04-1,04-3 / 04-2,Between DOAS-04-3 and DOAS-04-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-04-2,04-2 / 04-3,Between DOAS-04-2 and DOAS-04-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-05-1,05-3 / 05-2,Between DOAS-05-3 and DOAS-05-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-05-2,05-2 / 05-3,Between DOAS-05-2 and DOAS-05-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-06-1,06-2 / 06-1,Between DOAS-06-2 and DOAS-06-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-06-2,06-2 / 06-1,Between DOAS-06-2 and DOAS-06-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-06-3,06-2 / 06-1,Between DOAS-06-2 and DOAS-06-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-06-4,06-4 / 06-3,Between DOAS-06-4 and DOAS-06-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-06-5,06-3 / 06-4,Between DOAS-06-3 and DOAS-06-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-07-1,07-1 / 07-2,Between DOAS-07-1 and DOAS-07-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-07-2,07-2 / 07-1,Between DOAS-07-2 and DOAS-07-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-07-3,07-2 / 07-1,Between DOAS-07-2 and DOAS-07-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-07-4,07-2 / 07-1,Between DOAS-07-2 and DOAS-07-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-07-5,07-1 / 07-2,Between DOAS-07-1 and DOAS-07-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-08-1,08-1 / 08-2,Between DOAS-08-1 and DOAS-08-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-08-2,08-2 / 08-1,Between DOAS-08-2 and DOAS-08-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-08-3,08-1 / 08-2,Between DOAS-08-1 and DOAS-08-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-1,09-3 / 09-2,Between DOAS-09-3 and DOAS-09-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-2,09-2 / 09-1,Between DOAS-09-2 and DOAS-09-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-3,09-1 / 09-3,Between DOAS-09-1 and DOAS-09-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-4,09-1 / 09-2,Between DOAS-09-1 and DOAS-09-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-5,09-2 / 09-3,Between DOAS-09-2 and DOAS-09-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-6,09-1 / 09-2,Between DOAS-09-1 and DOAS-09-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-09-7,09-1 / 09-2,Between DOAS-09-1 and DOAS-09-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-1,10-1 / 10-2,Between DOAS-10-1 and DOAS-10-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-2,10-2 / 10-1,Between DOAS-10-2 and DOAS-10-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-3,10-2 / 10-1,Between DOAS-10-2 and DOAS-10-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-4,10-1 / 10-3,Between DOAS-10-1 and DOAS-10-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-5,10-3 / 10-1,Between DOAS-10-3 and DOAS-10-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-6,10-3 / 10-1,Between DOAS-10-3 and DOAS-10-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-10-7,10-1 / 10-2,Between DOAS-10-1 and DOAS-10-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-11-1,11-1 / 11-2,Between DOAS-11-1 and DOAS-11-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-11-2,11-2 / 11-3,Between DOAS-11-2 and DOAS-11-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-11-3,11-3 / 11-1,Between DOAS-11-3 and DOAS-11-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-11-4,11-3 / 11-1,Between DOAS-11-3 and DOAS-11-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-11-5,11-3 / 11-1,Between DOAS-11-3 and DOAS-11-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-11-6,11-1 / 11-2,Between DOAS-11-1 and DOAS-11-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-1,12-1 / 12-2,Between DOAS-12-1 and DOAS-12-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-2,12-1 / 12-2,Between DOAS-12-1 and DOAS-12-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-3,12-2 / 12-3,Between DOAS-12-2 and DOAS-12-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-4,12-3 / 12-1,Between DOAS-12-3 and DOAS-12-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-5,12-3 / 12-1,Between DOAS-12-3 and DOAS-12-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-6,12-1 / 12-2,Between DOAS-12-1 and DOAS-12-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-12-7,12-2 / 12-1,Between DOAS-12-2 and DOAS-12-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-1,13-2 / 13-1,Between DOAS-13-2 and DOAS-13-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-2,13-3 / 13-1,Between DOAS-13-3 and DOAS-13-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-3,13-3 / 13-2,Between DOAS-13-3 and DOAS-13-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-4,13-1 / 13-2,Between DOAS-13-1 and DOAS-13-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-5,13-1 / 13-2,Between DOAS-13-1 and DOAS-13-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-6,13-1 / 13-2,Between DOAS-13-1 and DOAS-13-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-13-7,13-1 / 13-2,Between DOAS-13-1 and DOAS-13-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-1,23-8 / 23-3,Between DOAS-23-8 and DOAS-23-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-2,23-3 / 23-5,Between DOAS-23-3 and DOAS-23-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-3,23-5 / 23-7,Between DOAS-23-5 and DOAS-23-7,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-4,23-7 / 23-6,Between DOAS-23-7 and DOAS-23-6,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-5,23-6 / 23-10,Between DOAS-23-6 and DOAS-23-10,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-6,23-10 / 23-2,Between DOAS-23-10 and DOAS-23-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-7,23-2 / 23-8,Between DOAS-23-2 and DOAS-23-8,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-8,23-7 / 23-9,Between DOAS-23-7 and DOAS-23-9,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-9,23-9 / 23-1,Between DOAS-23-9 and DOAS-23-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-10,23-9 / 23-6,Between DOAS-23-9 and DOAS-23-6,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-11,23-6 / 23-10,Between DOAS-23-6 and DOAS-23-10,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-12,23-1 / 23-8,Between DOAS-23-1 and DOAS-23-8,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-13,23-9 / 23-7,Between DOAS-23-9 and DOAS-23-7,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-14,23-10 / 23-4,Between DOAS-23-10 and DOAS-23-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-15,23-2 / 23-4,Between DOAS-23-2 and DOAS-23-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-16,23-7 / 23-5,Between DOAS-23-7 and DOAS-23-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-17,23-5 / 23-3,Between DOAS-23-5 and DOAS-23-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-18,23-5 / 23-3,Between DOAS-23-5 and DOAS-23-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-19,23-7 / 23-9,Between DOAS-23-7 and DOAS-23-9,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-20,23-3 / 23-5,Between DOAS-23-3 and DOAS-23-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-21,23-5 / 23-1,Between DOAS-23-5 and DOAS-23-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-22,23-1 / 23-4,Between DOAS-23-1 and DOAS-23-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-23-23,23-2 / 23-4,Between DOAS-23-2 and DOAS-23-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-1,24-10 / 24-8,Between DOAS-24-10 and DOAS-24-8,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-2,24-8 / 24-6,Between DOAS-24-8 and DOAS-24-6,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-3,24-6 / 24-4,Between DOAS-24-6 and DOAS-24-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-4,24-4 / 24-3,Between DOAS-24-4 and DOAS-24-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-5,24-7 / 24-3,Between DOAS-24-7 and DOAS-24-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-6,24-7 / 24-9,Between DOAS-24-7 and DOAS-24-9,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-7,24-9 / 24-5,Between DOAS-24-9 and DOAS-24-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-8,24-5 / 24-10,Between DOAS-24-5 and DOAS-24-10,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-9,24-10 / 24-5,Between DOAS-24-10 and DOAS-24-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-10,24-4 / 24-6,Between DOAS-24-4 and DOAS-24-6,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-11,24-6 / 24-1,Between DOAS-24-6 and DOAS-24-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-12,24-1 / 24-3,Between DOAS-24-1 and DOAS-24-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-13,24-3 / 24-4,Between DOAS-24-3 and DOAS-24-4,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-14,24-3 / 24-2,Between DOAS-24-3 and DOAS-24-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-15,24-3 / 24-7,Between DOAS-24-3 and DOAS-24-7,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-16,24-7 / 24-3,Between DOAS-24-7 and DOAS-24-3,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-17,24-1 / 24-2,Between DOAS-24-1 and DOAS-24-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-18,24-1 / 24-2,Between DOAS-24-1 and DOAS-24-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-19,24-2 / 24-5,Between DOAS-24-2 and DOAS-24-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-20,24-5 / 24-10,Between DOAS-24-5 and DOAS-24-10,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-21,24-3 / 24-7,Between DOAS-24-3 and DOAS-24-7,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-22,24-7 / 24-2,Between DOAS-24-7 and DOAS-24-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-23,24-7 / 24-9,Between DOAS-24-7 and DOAS-24-9,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-24,24-4 / 24-6,Between DOAS-24-4 and DOAS-24-6,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-25,24-6 / 24-1,Between DOAS-24-6 and DOAS-24-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-26,24-6 / 24-8,Between DOAS-24-6 and DOAS-24-8,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-27,24-4 / 24-1,Between DOAS-24-4 and DOAS-24-1,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-28,24-1 / 24-6,Between DOAS-24-1 and DOAS-24-6,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-29,24-6 / 24-5,Between DOAS-24-6 and DOAS-24-5,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-24-30,24-5 / 24-7,Between DOAS-24-5 and DOAS-24-7,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+TD-35-1,35-1 / 35-2,Between DOAS-35-1 and DOAS-35-2,870x270,"Tie of supply, return and exhaust, airtight","Motor, 30 s, stays",Shut
+BHD-23-1S,DOAS-23-7,"Pressure bulkhead by x -68, y 203, deck 23",300x200,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-1R,DOAS-23-7,"Pressure bulkhead by x -68, y 203, deck 23",200x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-2S,DOAS-23-5,"Pressure bulkhead by x -67, y 221, deck 23",700x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-2R,DOAS-23-5,"Pressure bulkhead by x -67, y 221, deck 23",350x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-2E,DOAS-23-5,"Pressure bulkhead by x -67, y 221, deck 23",600x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-3S,DOAS-23-3,"Pressure bulkhead by x -68, y 281, deck 23",950x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-3R,DOAS-23-3,"Pressure bulkhead by x -68, y 281, deck 23",1060x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-3E,DOAS-23-3,"Pressure bulkhead by x -68, y 281, deck 23",150x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-4S,DOAS-23-10,"Pressure bulkhead by x 67, y 221, deck 23",750x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-4R,DOAS-23-10,"Pressure bulkhead by x 67, y 221, deck 23",400x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-4E,DOAS-23-10,"Pressure bulkhead by x 67, y 221, deck 23",600x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-5S,DOAS-23-2,"Pressure bulkhead by x 68, y 281, deck 23",800x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-5R,DOAS-23-2,"Pressure bulkhead by x 68, y 281, deck 23",1100x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-6S,DOAS-23-2,"Pressure bulkhead by x 82, y 281, deck 23",350x200,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-6R,DOAS-23-2,"Pressure bulkhead by x 82, y 281, deck 23",250x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-23-6E,DOAS-23-2,"Pressure bulkhead by x 82, y 281, deck 23",200x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-1S,DOAS-24-6,"Pressure bulkhead by x -68, y 203, deck 24",550x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-1R,DOAS-24-6,"Pressure bulkhead by x -68, y 203, deck 24",700x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-1E,DOAS-24-6,"Pressure bulkhead by x -68, y 203, deck 24",200x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-2S,DOAS-24-6,"Pressure bulkhead by x -67, y 262, deck 24",550x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-2R,DOAS-24-6,"Pressure bulkhead by x -67, y 262, deck 24",800x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-3S,DOAS-24-1,"Pressure bulkhead by x 0, y 203, deck 24",700x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-3R,DOAS-24-1,"Pressure bulkhead by x 0, y 203, deck 24",500x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-3E,DOAS-24-1,"Pressure bulkhead by x 0, y 203, deck 24",700x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-4S,DOAS-24-5,"Pressure bulkhead by x 0, y 281, deck 24",900x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-4R,DOAS-24-5,"Pressure bulkhead by x 0, y 281, deck 24",1260x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-5S,DOAS-24-7,"Pressure bulkhead by x 68, y 203, deck 24",550x270,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-5R,DOAS-24-7,"Pressure bulkhead by x 68, y 203, deck 24",700x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-5E,DOAS-24-7,"Pressure bulkhead by x 68, y 203, deck 24",200x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-6S,DOAS-24-7,"Pressure bulkhead by x 67, y 262, deck 24",250x200,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+BHD-24-6R,DOAS-24-7,"Pressure bulkhead by x 67, y 262, deck 24",250x195,"Bulkhead, airtight 101 kPa and fire 2 h",Spring shut 5 s,Shut
+STD-03-1,DOAS-03-1,"Slab of the unit room, to deck 4",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-03-2,DOAS-03-2,"Slab of the unit room, to deck 4",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-04-1,DOAS-04-1,"Slab of the unit room, to deck 3",550x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-04-2,DOAS-04-2,"Slab of the unit room, to deck 3",400x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-04-3,DOAS-04-3,"Slab of the unit room, to deck 3",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-05-1,DOAS-05-1,"Slab of the unit room, to deck 4",500x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-05-2,DOAS-05-2,"Slab of the unit room, to deck 4",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-05-3,DOAS-05-3,"Slab of the unit room, to deck 4",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-06-1,DOAS-06-1,"Slab of the unit room, to deck 5",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-06-2,DOAS-06-2,"Slab of the unit room, to deck 5",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-06-3,DOAS-06-3,"Slab of the unit room, to deck 5",400x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-06-4,DOAS-06-4,"Slab of the unit room, to deck 5",500x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-07-1,DOAS-07-1,"Slab of the unit room, to deck 6",450x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-07-2,DOAS-07-2,"Slab of the unit room, to deck 6",350x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-08-1,DOAS-08-1,"Slab of the unit room, to deck 7",600x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-08-2,DOAS-08-2,"Slab of the unit room, to deck 7",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-09-1,DOAS-09-1,"Slab of the unit room, to deck 8",300x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-09-2,DOAS-09-2,"Slab of the unit room, to deck 8",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-09-3,DOAS-09-3,"Slab of the unit room, to deck 8",550x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-10-1,DOAS-10-1,"Slab of the unit room, to deck 9",600x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-10-2,DOAS-10-2,"Slab of the unit room, to deck 9",500x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-10-3,DOAS-10-3,"Slab of the unit room, to deck 9",550x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-11-1,DOAS-11-1,"Slab of the unit room, to deck 10",550x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-11-2,DOAS-11-2,"Slab of the unit room, to deck 10",500x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-11-3,DOAS-11-3,"Slab of the unit room, to deck 10",400x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-12-1,DOAS-12-1,"Slab of the unit room, to deck 11",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-12-2,DOAS-12-2,"Slab of the unit room, to deck 11",350x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-12-3,DOAS-12-3,"Slab of the unit room, to deck 11",400x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-13-1,DOAS-13-1,"Slab of the unit room, to deck 12",450x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-13-2,DOAS-13-2,"Slab of the unit room, to deck 12",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-13-3,DOAS-13-3,"Slab of the unit room, to deck 12",600x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-2,DOAS-23-2,"Slab of the unit room, to deck 24",200x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-3,DOAS-23-3,"Slab of the unit room, to deck 24",200x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-4,DOAS-23-4,"Slab of the unit room, to deck 24",350x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-5,DOAS-23-5,"Slab of the unit room, to deck 24",650x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-6,DOAS-23-6,"Slab of the unit room, to deck 24",600x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-7,DOAS-23-7,"Slab of the unit room, to deck 24",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-8,DOAS-23-8,"Slab of the unit room, to deck 24",550x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-23-10,DOAS-23-10,"Slab of the unit room, to deck 24",250x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-1,DOAS-24-1,"Slab of the unit room, to deck 23",650x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-2,DOAS-24-2,"Slab of the unit room, to deck 23",500x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-3,DOAS-24-3,"Slab of the unit room, to deck 23",450x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-4,DOAS-24-4,"Slab of the unit room, to deck 23",650x500,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-6,DOAS-24-6,"Slab of the unit room, to deck 23",200x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-7,DOAS-24-7,"Slab of the unit room, to deck 23",200x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-8,DOAS-24-8,"Slab of the unit room, to deck 23",200x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-24-9,DOAS-24-9,"Slab of the unit room, to deck 23",200x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-35-1,DOAS-35-1,"Slab of the unit room, to deck 36",450x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+STD-35-2,DOAS-35-2,"Slab of the unit room, to deck 36",350x300,"Smoke transfer behind the filters, fire 2 h and airtight",Spring shut 15 s,Shut
+SD-36,-,Slab between decks 35 and 36,"700x360, 480x500, 200x500",Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-01,-,Slab between decks 3 and 1,700x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-38,-,Slab of deck 36 over the hangar island,700x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+FSD-06RC14-X,HXU-06-1,Cleaned air to the corridor,1300x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06RC14-M,HXU-06-1,Make-up air from the corridor,1450x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06RC15-X,HXU-06-2,Cleaned air to the corridor,1300x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06RC15-M,HXU-06-2,Make-up air from the corridor,1450x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06TC04-X,HXU-06-3,Cleaned air to the corridor,500x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06TC04-M,HXU-06-3,Make-up air from the corridor,600x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06TC06-X,HXU-06-4,Cleaned air to the corridor,500x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-06TC06-M,HXU-06-4,Make-up air from the corridor,600x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-12TC11-X,HXU-12-1,Cleaned air to the corridor,500x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-12TC11-M,HXU-12-1,Make-up air from the corridor,600x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-12TC16-X,HXU-12-2,Cleaned air to the corridor,500x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-12TC16-M,HXU-12-2,Make-up air from the corridor,600x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN124-X,HXU-24-1,Cleaned air to the corridor,400x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN124-M,HXU-24-1,Make-up air from the corridor,400x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN127-X,HXU-24-2,Cleaned air to the corridor,400x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN127-M,HXU-24-2,Make-up air from the corridor,400x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN128-X,HXU-24-3,Cleaned air to the corridor,750x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN128-M,HXU-24-3,Make-up air from the corridor,800x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN141-X,HXU-24-4,Cleaned air to the corridor,750x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EN141-M,HXU-24-4,Make-up air from the corridor,800x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EP07-X,HXU-24-5,Cleaned air to the corridor,550x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24EP07-M,HXU-24-5,Make-up air from the corridor,600x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24ES07-X,HXU-24-6,Cleaned air to the corridor,550x240,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+FSD-24ES07-M,HXU-24-6,Make-up air from the corridor,600x300,"Fire and smoke, 1.5 h, in the wall to the corridor",Spring shut 15 s,Shut
+SID-A-1,SPF-A,"Inlet 1 of the stair fan, corridor of deck 3",750x1050,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-A-2,SPF-A,"Inlet 2, slab to deck 4, 04TC04",750x1050,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-B-1,SPF-B,"Inlet 1 of the stair fan, corridor of deck 3",700x950,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-B-2,SPF-B,"Inlet 2, slab to deck 4, corridor",700x950,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-C-1,SPF-C,"Inlet 1 of the stair fan, corridor of deck 7",650x850,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-C-2,SPF-C,"Inlet 2, slab to deck 6, corridor",650x850,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-D-1,SPF-D,"Inlet 1 of the stair fan, corridor of deck 24",700x550,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-D-2,SPF-D,"Inlet 2, slab to deck 23, garden hall",700x550,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-EP-1,SPF-EP,"Inlet 1 of the stair fan, corridor of deck 23",550x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-EP-2,SPF-EP,"Inlet 2, slab to deck 24, 24EN88",550x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-ES-1,SPF-ES,"Inlet 1 of the stair fan, corridor of deck 23",550x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-ES-2,SPF-ES,"Inlet 2, slab to deck 24, 24EN87",550x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-F-1,SPF-F,"Inlet 1 of the stair fan, corridor of deck 24",550x750,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-F-2,SPF-F,"Inlet 2, slab to deck 23, corridor",550x750,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-GP-1,SPF-GP,"Inlet 1 of the stair fan, corridor of deck 23",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-GP-2,SPF-GP,"Inlet 2, slab to deck 24, 24EN30",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-GS-1,SPF-GS,"Inlet 1 of the stair fan, corridor of deck 23",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-GS-2,SPF-GS,"Inlet 2, slab to deck 24, 24EN29",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-HP-1,SPF-HP,"Inlet 1 of the stair fan, corridor of deck 23",550x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-HP-2,SPF-HP,"Inlet 2, slab to deck 24, 24EN20",550x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-HS-1,SPF-HS,"Inlet 1 of the stair fan, corridor of deck 23",550x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-HS-2,SPF-HS,"Inlet 2, slab to deck 24, 24EN11",550x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-JP-1,SPF-JP,"Inlet 1 of the stair fan, corridor of deck 23",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-JP-2,SPF-JP,"Inlet 2, slab to deck 24, 24EN141",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-JS-1,SPF-JS,"Inlet 1 of the stair fan, corridor of deck 23",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-JS-2,SPF-JS,"Inlet 2, slab to deck 24, 24EN128",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-KP-1,SPF-KP,"Inlet 1 of the stair fan, corridor of deck 24",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-KP-2,SPF-KP,"Inlet 2, slab to deck 23, 23EN24",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-KS-1,SPF-KS,"Inlet 1 of the stair fan, corridor of deck 24",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-KS-2,SPF-KS,"Inlet 2, slab to deck 23, 23EN23",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-L-1,SPF-L,"Inlet 1 of the stair fan, corridor of deck 3",650x850,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-L-2,SPF-L,"Inlet 2, slab to deck 4, 04RK05",650x850,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-M-1,SPF-M,"Inlet 1 of the stair fan, corridor of deck 3",600x750,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-M-2,SPF-M,"Inlet 2, slab to deck 4, 04RC15",600x750,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-N-1,SPF-N,"Inlet 1 of the stair fan, corridor of deck 3",600x750,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-N-2,SPF-N,"Inlet 2, slab to deck 4, 04RC16",600x750,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-P-1,SPF-P,"Inlet 1 of the stair fan, corridor of deck 6",500x700,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-P-2,SPF-P,"Inlet 2, slab to deck 5, corridor",500x700,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-Q-1,SPF-Q,"Inlet 1 of the stair fan, corridor of deck 10",600x750,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-Q-2,SPF-Q,"Inlet 2, slab to deck 9, corridor",600x750,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SID-R-1,SPF-R,"Inlet 1 of the stair fan, corridor of deck 3",600x750,"Smoke and fire damper, leakage class I","Motor 15 s, stays",As it is
+SID-R-2,SPF-R,"Inlet 2, slab to deck 4, 04RC05",600x750,"Smoke and fire damper 2 h, leakage class I","Motor 15 s, stays",As it is
+SD-14-S,-,"Chase at the corridor wall, to deck 14",round 160,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-14-R,-,"Chase at the corridor wall, to deck 14",round 160,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-22-S,-,"Chase at the corridor wall, to deck 22",round 250,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-22-R,-,"Chase at the corridor wall, to deck 22",round 250,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-25-S1,-,"Chase at the corridor wall, to deck 25",round 160,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-25-R1,-,"Chase at the corridor wall, to deck 25",round 160,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-25-S2,-,"Chase at the corridor wall, to deck 25",round 160,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-25-R2,-,"Chase at the corridor wall, to deck 25",round 160,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-07-S,-,"Chase at the corridor wall, to deck 7",round 315,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-07-R,-,"Chase at the corridor wall, to deck 7",round 315,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-15-S,-,"Pipe way beside stairs L, to deck 15",round 100,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-15-R,-,"Pipe way beside stairs L, to deck 15",round 100,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-30-S,-,"Pipe way beside stairs L, to deck 30",round 100,Fire 2 h and airtight,Spring shut 5 s,Shut
+SD-30-R,-,"Pipe way beside stairs L, to deck 30",round 100,Fire 2 h and airtight,Spring shut 5 s,Shut
+SMD-26-S1,SXF-26-SPB1,"Smoke main of the spine bays, bay 1, starboard",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-S2,SXF-26-SPB1,"Smoke main of the spine bays, bay 2, starboard",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-S3,SXF-26-SPB1,"Smoke main of the spine bays, bay 3, starboard",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-S4,SXF-26-SPB1,"Smoke main of the spine bays, bay 4, starboard",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-S5,SXF-26-SPB1,"Smoke main of the spine bays, bay 5, starboard",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-S6,SXF-26-SPB1,"Smoke main of the spine bays, bay 6, starboard",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-P1,SXF-26-SPB2,"Smoke main of the spine bays, bay 1, port",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-P2,SXF-26-SPB2,"Smoke main of the spine bays, bay 2, port",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-P3,SXF-26-SPB2,"Smoke main of the spine bays, bay 3, port",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-P4,SXF-26-SPB2,"Smoke main of the spine bays, bay 4, port",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-P5,SXF-26-SPB2,"Smoke main of the spine bays, bay 5, port",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+SMD-26-P6,SXF-26-SPB2,"Smoke main of the spine bays, bay 6, port",1000x800,"Smoke damper 250 degC, opens in the bay on fire only","Motor 15 s, stays",As it is
+TRA-SPB-S1,-,"Wall between the spine corridor and the bays, starboard, in",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-SPB-S2,-,"Wall between the spine corridor and the bays, starboard, out",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-NAC-S1,-,"Wall between heat exchanger hall and nacelle way, starboard, in",300x200,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-NAC-S2,-,"Wall between heat exchanger hall and nacelle way, starboard, out",300x200,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-TNK-S1,-,"Wall of the tank gallery, deck 22, starboard, in",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-TNK-S2,-,"Wall of the tank gallery, deck 22, starboard, out",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-SPB-P1,-,"Wall between the spine corridor and the bays, port, in",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-SPB-P2,-,"Wall between the spine corridor and the bays, port, out",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-NAC-P1,-,"Wall between heat exchanger hall and nacelle way, port, in",300x200,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-NAC-P2,-,"Wall between heat exchanger hall and nacelle way, port, out",300x200,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-TNK-P1,-,"Wall of the tank gallery, deck 22, port, in",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+TRA-TNK-P2,-,"Wall of the tank gallery, deck 22, port, out",400x300,Fire 2 h and airtight,Spring shut 5 s,Shut
+BHD-23EN102-S,DOAS-23-6,"Tank wall PB1, branch of 23EN102, deck 23",2 x round 310,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN102-E,DOAS-23-6,"Tank wall PB1, branch of 23EN102, deck 23",2 x round 340,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN103-S,DOAS-23-7,"Tank wall PB1, branch of 23EN103, deck 23",2 x round 310,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN103-E,DOAS-23-7,"Tank wall PB1, branch of 23EN103, deck 23",2 x round 340,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN27-S,DOAS-23-2,"Pressure wall at x 66.65, branch of 23EN27, deck 23",1 x round 290,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN27-R,DOAS-23-2,"Pressure wall at x 66.65, branch of 23EN27, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN28-S,DOAS-23-3,"Pressure wall at x 66.65, branch of 23EN28, deck 23",1 x round 290,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN28-R,DOAS-23-3,"Pressure wall at x 66.65, branch of 23EN28, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN29-S,DOAS-23-2,"Tank wall PB1, branch of 23EN29, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN29-R,DOAS-23-2,"Tank wall PB1, branch of 23EN29, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN30-S,DOAS-23-3,"Tank wall PB1, branch of 23EN30, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN30-R,DOAS-23-3,"Tank wall PB1, branch of 23EN30, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN32-S,DOAS-23-2,"Tank wall PB1, branch of 23EN32, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN32-R,DOAS-23-2,"Tank wall PB1, branch of 23EN32, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN33-S,DOAS-23-3,"Tank wall PB1, branch of 23EN33, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN33-R,DOAS-23-3,"Tank wall PB1, branch of 23EN33, deck 23",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN35-S,DOAS-23-2,"Tank wall PB1, branch of 23EN35, deck 23",1 x round 180,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN35-R,DOAS-23-2,"Tank wall PB1, branch of 23EN35, deck 23",1 x round 200,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN36-S,DOAS-23-3,"Tank wall PB1, branch of 23EN36, deck 23",1 x round 180,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN36-R,DOAS-23-3,"Tank wall PB1, branch of 23EN36, deck 23",1 x round 200,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN60-S,DOAS-23-4,"Tank wall PB1, branch of 23EN60, deck 23",5 x round 350,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN60-R,DOAS-23-4,"Tank wall PB1, branch of 23EN60, deck 23",2 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN61-S,DOAS-23-5,"Tank wall PB1, branch of 23EN61, deck 23",1 x round 350,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN61-R,DOAS-23-5,"Tank wall PB1, branch of 23EN61, deck 23",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN77-S,DOAS-23-10,"Tank wall PB1, branch of 23EN77, deck 23",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN77-R,DOAS-23-10,"Tank wall PB1, branch of 23EN77, deck 23",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN80-S,DOAS-23-5,"Tank wall PB1, branch of 23EN80, deck 23",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN80-R,DOAS-23-5,"Tank wall PB1, branch of 23EN80, deck 23",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN86-S,DOAS-23-6,"Tank wall PB1, branch of 23EN86, deck 23",1 x round 270,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN86-E,DOAS-23-6,"Tank wall PB1, branch of 23EN86, deck 23",1 x round 310,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN98-S,DOAS-23-7,"Tank wall PB1, branch of 23EN98, deck 23",1 x round 250,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-23EN98-R,DOAS-23-7,"Tank wall PB1, branch of 23EN98, deck 23",1 x round 240,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN103-S,DOAS-24-6,"Tank wall PB1, branch of 24EN103, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN103-R,DOAS-24-6,"Tank wall PB1, branch of 24EN103, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN109-S,DOAS-24-7,"Tank wall PB1, branch of 24EN109, deck 24",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN109-R,DOAS-24-7,"Tank wall PB1, branch of 24EN109, deck 24",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN121-S,DOAS-24-6,"Tank wall PB1, branch of 24EN121, deck 24",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN121-R,DOAS-24-6,"Tank wall PB1, branch of 24EN121, deck 24",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN125-S,DOAS-24-3,"Tank wall PB1, branch of 24EN125, deck 24",2 x round 310,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN125-E,DOAS-24-3,"Tank wall PB1, branch of 24EN125, deck 24",2 x round 340,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN126-S,DOAS-24-4,"Tank wall PB1, branch of 24EN126, deck 24",2 x round 310,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN126-E,DOAS-24-4,"Tank wall PB1, branch of 24EN126, deck 24",2 x round 340,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN27-S,DOAS-24-9,"Pressure wall at x 66.65, branch of 24EN27, deck 24",1 x round 320,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN27-R,DOAS-24-9,"Pressure wall at x 66.65, branch of 24EN27, deck 24",1 x round 300,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN28-S,DOAS-24-8,"Pressure wall at x 66.65, branch of 24EN28, deck 24",1 x round 320,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN28-R,DOAS-24-8,"Pressure wall at x 66.65, branch of 24EN28, deck 24",1 x round 300,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN29-S,DOAS-24-9,"Tank wall PB1, branch of 24EN29, deck 24",1 x round 300,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN29-R,DOAS-24-9,"Tank wall PB1, branch of 24EN29, deck 24",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN30-S,DOAS-24-8,"Tank wall PB1, branch of 24EN30, deck 24",1 x round 300,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN30-R,DOAS-24-8,"Tank wall PB1, branch of 24EN30, deck 24",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN32-S,DOAS-24-9,"Tank wall PB1, branch of 24EN32, deck 24",1 x round 300,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN32-R,DOAS-24-9,"Tank wall PB1, branch of 24EN32, deck 24",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN33-S,DOAS-24-8,"Tank wall PB1, branch of 24EN33, deck 24",1 x round 300,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN33-R,DOAS-24-8,"Tank wall PB1, branch of 24EN33, deck 24",1 x round 280,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN35-S,DOAS-24-7,"Tank wall PB1, branch of 24EN35, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN35-R,DOAS-24-7,"Tank wall PB1, branch of 24EN35, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN36-S,DOAS-24-6,"Tank wall PB1, branch of 24EN36, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN36-R,DOAS-24-6,"Tank wall PB1, branch of 24EN36, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN39-S,DOAS-24-7,"Tank wall PB1, branch of 24EN39, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN39-R,DOAS-24-7,"Tank wall PB1, branch of 24EN39, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN49-S,DOAS-24-6,"Tank wall PB1, branch of 24EN49, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN49-R,DOAS-24-6,"Tank wall PB1, branch of 24EN49, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN84-S,DOAS-24-6,"Tank wall PB1, branch of 24EN84, deck 24",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN84-R,DOAS-24-6,"Tank wall PB1, branch of 24EN84, deck 24",1 x round 260,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN92-S,DOAS-24-7,"Tank wall PB1, branch of 24EN92, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut
+BHD-24EN92-R,DOAS-24-7,"Tank wall PB1, branch of 24EN92, deck 24",1 x round 160,"Bulkhead, airtight 101 kPa and fire 2 h, in each sleeve",Spring shut 5 s,Shut

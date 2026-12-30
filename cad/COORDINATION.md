@@ -11,6 +11,7 @@ Issue of 30 December. The first clash check over all sets (`python clash.py`) fo
 | Supply main | 3.28 to 3.58 | Middle of the corridor, at most 1.30 wide; at most 0.90 where a return branch leaves |
 | Duct branches | 3.38 to 3.58 | Supply, return and exhaust into the rooms, over the lanes |
 | Return main | 3.06 to 3.26 | Under the supply main, at most 1.30 wide |
+| Second conduit row | 3.17, inside the power lane | Steel conduits under the ladders, where the top layer is taken |
 | Pipe, power and data lanes | 2.86 to 3.34 | As in LANES |
 | Lights | 2.60 to 2.80 | As in LANES |
 

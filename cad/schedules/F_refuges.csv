@@ -1,0 +1,110 @@
+refuge,hall,floor,people,water bottles 0.5 L,toilet bags,detector,extinguisher
+R1,Main cargo hold,+4,8,48,40,FA-HLD-1-044,FE-R1
+R2,Main cargo hold,+4,8,48,40,FA-HLD-1-046,FE-R2
+R3,Main cargo hold,+4,8,48,40,FA-HLD-1-048,FE-R3
+R4,Main cargo hold,+4,8,48,40,FA-HLD-1-050,FE-R4
+R5,Main cargo hold,+4,8,48,40,FA-HLD-1-052,FE-R5
+R6,Main cargo hold,-4,4,24,20,FA-HLD-1-054,FE-R6
+R7,Main cargo hold,-4,4,24,20,FA-HLD-1-056,FE-R7
+R8,Fabrication hall,+4,8,48,40,FA-FAB-1-015,FE-R8
+R9,Fabrication hall,+4,8,48,40,FA-FAB-1-017,FE-R9
+R10,Seed vault,-20,8,48,40,FA-CLD-1-020,FE-R10
+R11,Cold store,-24,8,48,40,FA-CLD-1-022,FE-R11
+R12,Cold store,-24,8,48,40,FA-CLD-1-024,FE-R12
+R13,Cold store,-24,8,48,40,FA-CLD-1-026,FE-R13
+R14,Cold store,-24,8,48,40,FA-CLD-1-028,FE-R14
+R15,Cold store,-24,8,48,40,FA-CLD-1-030,FE-R15
+R16,Cold store,-24,8,48,40,FA-CLD-1-032,FE-R16
+R17,Vehicle hold,-24,8,48,40,FA-VEH-1-035,FE-R17
+R18,Vehicle hold,-16,8,48,40,FA-VEH-1-037,FE-R18
+R19,Vehicle hold,-24,8,48,40,FA-VEH-1-039,FE-R19
+R20,Vehicle hold,-24,8,48,40,FA-VEH-1-041,FE-R20
+R21,Vehicle hold,-16,8,48,40,FA-VEH-1-043,FE-R21
+R22,Vehicle hold,-24,8,48,40,FA-VEH-1-045,FE-R22
+R23,Fore stores,-18,8,48,40,FA-FST-1-009,FE-R23
+R24,Fore stores,-24,8,48,40,FA-FST-1-011,FE-R24
+R25,Engine halls,-28,8,48,40,FA-ENG-1-039,FE-R25
+R26,Engine halls,+0,8,48,40,FA-ENG-1-041,FE-R26
+R27,Engine halls,-28,8,48,40,FA-ENG-1-043,FE-R27
+R28,Engine halls,+0,8,48,40,FA-ENG-1-045,FE-R28
+R29,Reactor hall,-32,8,48,40,FA-RCT-1-035,FE-R29
+R30,Reactor hall,-32,8,48,40,FA-RCT-1-037,FE-R30
+R31,Reactor hall,-32,8,48,40,FA-RCT-1-039,FE-R31
+R32,Reactor hall,-32,8,48,40,FA-RCT-1-041,FE-R32
+R33,Reactor hall,+0,8,48,40,FA-RCT-1-043,FE-R33
+R34,Reactor hall,-32,8,48,40,FA-RCT-1-045,FE-R34
+R35,Reactor hall,+0,8,48,40,FA-RCT-1-047,FE-R35
+R36,Reactor hall,+0,8,48,40,FA-RCT-1-049,FE-R36
+R37,Reactor hall,+0,8,48,40,FA-RCT-1-051,FE-R37
+R38,Heat exchanger halls,-24,8,48,40,FA-HX-1-055,FE-R38
+R39,Heat exchanger halls,+0,8,48,40,FA-HX-1-057,FE-R39
+R40,Heat exchanger halls,+0,8,48,40,FA-HX-1-059,FE-R40
+R41,Heat exchanger halls,-24,8,48,40,FA-HX-1-061,FE-R41
+R42,Heat exchanger halls,-24,8,48,40,FA-HX-1-063,FE-R42
+R43,Heat exchanger halls,+0,8,48,40,FA-HX-1-065,FE-R43
+R44,Heat exchanger halls,+0,8,48,40,FA-HX-1-067,FE-R44
+R45,Heat exchanger halls,-24,8,48,40,FA-HX-1-069,FE-R45
+R46,Heat exchanger halls,-24,8,48,40,FA-HX-1-071,FE-R46
+R47,Heat exchanger halls,+0,8,48,40,FA-HX-1-073,FE-R47
+R48,Heat exchanger halls,+0,8,48,40,FA-HX-1-075,FE-R48
+R49,Heat exchanger halls,-24,8,48,40,FA-HX-1-077,FE-R49
+R50,Heat exchanger halls,-24,8,48,40,FA-HX-1-079,FE-R50
+R51,Heat exchanger halls,+0,8,48,40,FA-HX-1-081,FE-R51
+R52,Heat exchanger halls,+0,8,48,40,FA-HX-1-083,FE-R52
+R53,Heat exchanger halls,-24,8,48,40,FA-HX-1-085,FE-R53
+R54,Upper engine plant,+39,8,48,40,FA-PLU-1-013,FE-R54
+R55,Upper engine plant,+39,8,48,40,FA-PLU-1-015,FE-R55
+R56,Lower engine plant,-42,8,48,40,FA-PLL-1-013,FE-R56
+R57,Lower engine plant,-42,8,48,40,FA-PLL-1-015,FE-R57
+R58,Spine cargo bays,-12,8,48,40,FA-SPB-1-069,FE-R58
+R59,Spine cargo bays,-12,8,48,40,FA-SPB-1-071,FE-R59
+R60,Spine cargo bays,-12,8,48,40,FA-SPB-1-073,FE-R60
+R61,Spine cargo bays,-12,8,48,40,FA-SPB-1-075,FE-R61
+R62,Spine cargo bays,-12,8,48,40,FA-SPB-1-077,FE-R62
+R63,Spine cargo bays,-12,8,48,40,FA-SPB-1-079,FE-R63
+R64,Spine cargo bays,-12,8,48,40,FA-SPB-1-081,FE-R64
+R65,Spine cargo bays,-12,8,48,40,FA-SPB-1-083,FE-R65
+R66,Spine cargo bays,+0,4,24,20,FA-SPB-1-085,FE-R66
+R67,Spine cargo bays,+0,4,24,20,FA-SPB-1-087,FE-R67
+R68,Spine cargo bays,+0,4,24,20,FA-SPB-1-089,FE-R68
+R69,Spine cargo bays,+0,4,24,20,FA-SPB-1-091,FE-R69
+R70,Spine cargo bays,+0,4,24,20,FA-SPB-1-093,FE-R70
+R71,Spine cargo bays,+0,4,24,20,FA-SPB-1-095,FE-R71
+R72,Spine cargo bays,+0,4,24,20,FA-SPB-1-097,FE-R72
+R73,Spine cargo bays,+0,4,24,20,FA-SPB-1-099,FE-R73
+R74,Nacelle drives,-12,4,24,20,FA-NAC-1-159,FE-R74
+R75,Nacelle drives,-12,4,24,20,FA-NAC-1-161,FE-R75
+R76,Nacelle drives,-12,4,24,20,FA-NAC-1-163,FE-R76
+R77,Nacelle drives,-12,4,24,20,FA-NAC-1-165,FE-R77
+R78,Nacelle drives,-12,4,24,20,FA-NAC-1-167,FE-R78
+R79,Nacelle drives,-12,4,24,20,FA-NAC-1-169,FE-R79
+R80,Nacelle drives,-12,4,24,20,FA-NAC-1-171,FE-R80
+R81,Nacelle drives,-12,4,24,20,FA-NAC-1-173,FE-R81
+R82,Nacelle drives,-36,4,24,20,FA-NAC-1-175,FE-R82
+R83,Nacelle drives,-36,4,24,20,FA-NAC-1-177,FE-R83
+R84,Nacelle drives,-36,4,24,20,FA-NAC-1-179,FE-R84
+R85,Nacelle drives,-36,4,24,20,FA-NAC-1-181,FE-R85
+R86,Nacelle drives,-12,4,24,20,FA-NAC-1-183,FE-R86
+R87,Nacelle drives,-12,4,24,20,FA-NAC-1-185,FE-R87
+R88,Nacelle drives,-12,4,24,20,FA-NAC-1-187,FE-R88
+R89,Nacelle drives,-12,4,24,20,FA-NAC-1-189,FE-R89
+R90,Nacelle drives,-12,4,24,20,FA-NAC-1-191,FE-R90
+R91,Nacelle drives,-12,4,24,20,FA-NAC-1-193,FE-R91
+R92,Nacelle drives,-12,4,24,20,FA-NAC-1-195,FE-R92
+R93,Nacelle drives,-12,4,24,20,FA-NAC-1-197,FE-R93
+R94,Nacelle drives,-36,4,24,20,FA-NAC-1-199,FE-R94
+R95,Nacelle drives,-36,4,24,20,FA-NAC-2-001,FE-R95
+R96,Nacelle drives,-36,4,24,20,FA-NAC-2-003,FE-R96
+R97,Nacelle drives,-36,4,24,20,FA-NAC-2-005,FE-R97
+R98,Water tank galleries,+4,8,48,40,FA-TNK-1-019,FE-R98
+R99,Water tank galleries,+15,8,48,40,FA-TNK-1-021,FE-R99
+R100,Water tank galleries,+4,8,48,40,FA-TNK-1-023,FE-R100
+R101,Water tank galleries,+15,8,48,40,FA-TNK-1-025,FE-R101
+R102,Garden,+4,8,48,40,FA-GDN-1-020,FE-R102
+R103,Garden,+0,8,48,40,FA-GDN-1-022,FE-R103
+R104,Sensor bays,-8,8,48,40,FA-SNS-1-019,FE-R104
+R105,Sensor bays,-8,8,48,40,FA-SNS-1-021,FE-R105
+R106,Sensor bays,+0,4,24,20,FA-SNS-1-023,FE-R106
+R107,Sensor bays,-8,4,24,20,FA-SNS-1-025,FE-R107
+R108,Sensor bays,+0,4,24,20,FA-SNS-1-027,FE-R108
+R109,Sensor bays,-8,4,24,20,FA-SNS-1-029,FE-R109

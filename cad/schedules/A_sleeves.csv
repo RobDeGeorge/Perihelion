@@ -1,0 +1,30 @@
+Deck,Place,x,y,"Pipes, mm",Set,What
+1,corridor,5.85,200.22,114,F,SP-01 corridor
+3,03RC09,4.80,-310.80,219,F,Tie FT-03-1 to FT-03-2
+3,03RC03,4.80,-289.00,219,F,Tie FT-03-1 to FT-03-2
+6,06RK06,-2.19,-422.95,2 x 276,M,"R aft plants, S aft plants"
+6,06RK06,-3.24,-422.95,2 x 190,M,CHW aft plants
+6,corridor,5.46,-419.48,2 x 78,M,CHW corridor 7
+6,06RC09,8.00,-302.00,100,E,MV-RA-A
+7,corridor,8.00,-302.00,100,E,MV-RA-A
+10,10TC04,-21.11,178.40,168,F,LV-12-2
+10,10TC09,-1.75,233.60,42,P,LV-11-1
+10,10TC10,-2.05,243.47,2 x 108,F,"LV-12-3, LV-12-4"
+11,11TC03,-8.29,174.40,89,F,LV-12-3
+11,11TC03,-7.53,177.00,168,F,LV-12-1
+11,11TC04,-21.11,178.40,168,F,LV-12-2
+11,11TC09,1.80,226.40,42,P,LV-12-5
+11,11TC13,-1.95,243.45,108,F,LV-12-4
+13,corridor,-8.00,201.92,4 x 186,M,"CHW corridor 14, R corridor 14, S corridor 14"
+22,corridor,-49.07,200.78,2 x 92,M,CHW TNK
+22,corridor,-9.33,201.90,4 x 276,M,"CHW corridor 22, R corridor 22, S corridor 22"
+22,corridor,49.35,201.97,2 x 92,M,CHW TNK
+24,corridor,-44.30,363.95,4 x 186,M,"CHW corridor 25, R corridor 25, S corridor 25"
+24,corridor,44.00,363.95,4 x 186,M,"CHW corridor 25, R corridor 25, S corridor 25"
+35,35HV01,-7.00,197.08,168,F,SP-38 main of bay B
+35,35HV01,-7.00,197.98,168,F,SP-38 main of bay A
+36,corridor,-4.80,182.54,73,F,SP-38 aft corridor
+36,corridor,5.00,197.40,73,F,SP-38HC01
+36,corridor,5.14,232.08,89,F,SP-38HC03
+36,corridor,5.00,234.60,89,F,SP-38HC02
+36,corridor,-7.20,248.15,73,F,SP-38 forward corridor

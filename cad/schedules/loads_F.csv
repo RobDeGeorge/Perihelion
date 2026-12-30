@@ -1,0 +1,15 @@
+tag,name,room,deck,kw,volts,phases,essential,side,motor
+FP-12-1,"Fire pump, tower",12TC03,12,132,480,3,life safety,A,yes
+FP-12-2,"Fire pump, tower (standby)",12TC03,12,132,480,3,life safety,B,yes
+JP-12-1,"Jockey pump, tower",12TC03,12,2.2,480,3,life safety,A,yes
+MP-12-1A,Water mist pump,12TC03,12,75,480,3,life safety,A,yes
+MP-12-1B,Water mist pump (standby),12TC03,12,75,480,3,life safety,B,yes
+FP-03-1,"Fire pump, reactor housing",03RC03,3,110,480,3,life safety,A,yes
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,3,110,480,3,life safety,B,yes
+JP-03-1,"Jockey pump, reactor housing",03RC03,3,2.2,480,3,life safety,A,yes
+EHB-30-1,"Spray booster, engine hall starboard (concept)",,30,14,480,3,life safety,A,yes
+EHB-30-2,"Spray booster, engine hall port (concept)",,30,14,480,3,life safety,B,yes
+SBP-15-1,"Spray booster, upper engine plant (concept)",,15,151,480,3,life safety,B,yes
+SBP-15-2,"Spray booster, upper engine plant (concept) (standby)",,15,151,480,3,life safety,A,yes
+DPC-36-1,"Air compressor, dry pipes of the hangar",36HV01,36,0.75,480,3,life safety,A,yes
+DPC-36-2,"Air compressor, dry pipes of the hangar (standby)",36HV01,36,0.75,480,3,life safety,B,yes
