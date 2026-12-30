@@ -153,6 +153,10 @@
   "volume": 62874,
   "outline": [
    [
+    -7.2,
+    -425.0
+   ],
+   [
     -44.0,
     -425.0
    ],
@@ -179,10 +183,6 @@
    [
     -7.2,
     -417.2
-   ],
-   [
-    -7.2,
-    -425.0
    ]
   ],
   "holes": []
@@ -200,6 +200,10 @@
   "volume": 50299,
   "outline": [
    [
+    -7.2,
+    -425.0
+   ],
+   [
     -44.0,
     -425.0
    ],
@@ -226,10 +230,6 @@
    [
     -7.2,
     -417.2
-   ],
-   [
-    -7.2,
-    -425.0
    ]
   ],
   "holes": []
@@ -301,55 +301,39 @@
   "name": "Shield tank",
   "side": "",
   "kind": "tank",
-  "use": "Water between the reactor and the crew rooms above it.",
-  "built": false,
+  "use": "Water between the reactor and the crew rooms above it. A dry glass tunnel with a dome leads into it from the gallery of the upper engine plant on deck 13.",
+  "built": true,
   "floor": 36,
   "top": 56,
-  "area": 9598,
-  "volume": 191959,
+  "area": 8892,
+  "volume": 177840,
   "outline": [
    [
-    -59.22,
-    -305.01
-   ],
-   [
-    -59.15,
-    -304.0
-   ],
-   [
-    59.22,
-    -304.0
-   ],
-   [
-    59.25,
-    -304.98
-   ],
-   [
-    60.0,
-    -305.59
-   ],
-   [
-    60.0,
+    -57.0,
     -384.0
    ],
    [
-    -60.0,
-    -384.0
+    -57.0,
+    -306.0
    ],
    [
-    -60.0,
-    -305.64
+    57.0,
+    -306.0
+   ],
+   [
+    57.0,
+    -384.0
    ]
   ],
   "holes": []
  },
  {
   "id": "V09",
-  "name": "Coolant tank",
+  "name": "Coolant cistern",
   "side": "",
   "kind": "tank",
-  "use": "Reserve coolant, drained to here in an emergency.",
-  "built": false,
+  "use": "Kept empty, so that the reactor can be drained into it in an emergency. Reached from the lower engine plant on deck 35.",
+  "built": true,
   "floor": -48,
   "top": -36,
   "area": 9600,
@@ -376,11 +360,11 @@
  },
  {
   "id": "V10",
-  "name": "Propellant tank",
+  "name": "Propellant hall",
   "side": "S",
-  "kind": "tank",
-  "use": "Main propellant.",
-  "built": false,
+  "kind": "hall",
+  "use": "Three tanks of liquid hydrogen, the tallest 62 m high, with walkways on decks 17 and 23 and pumps on deck 32. Reached from the hot bay of the heat exchanger hall on deck 23.",
+  "built": true,
   "floor": -36,
   "top": 36,
   "area": 2687,
@@ -587,11 +571,11 @@
  },
  {
   "id": "V11",
-  "name": "Propellant tank",
+  "name": "Propellant hall",
   "side": "P",
-  "kind": "tank",
-  "use": "Main propellant.",
-  "built": false,
+  "kind": "hall",
+  "use": "Three tanks of liquid hydrogen, the tallest 62 m high, with walkways on decks 17 and 23 and pumps on deck 32. Reached from the hot bay of the heat exchanger hall on deck 23.",
+  "built": true,
   "floor": -36,
   "top": 36,
   "area": 2718,
@@ -758,11 +742,11 @@
  },
  {
   "id": "V12",
-  "name": "Upper oxidiser tank",
+  "name": "Upper oxygen room",
   "side": "",
-  "kind": "tank",
-  "use": "Oxidiser, forward of the reactor.",
-  "built": false,
+  "kind": "hall",
+  "use": "Three round tanks of liquid oxygen, painted like pool balls. Reached from both propellant halls on deck 17.",
+  "built": true,
   "floor": 8,
   "top": 36,
   "area": 1716,
@@ -789,11 +773,11 @@
  },
  {
   "id": "V13",
-  "name": "Lower oxidiser tank",
+  "name": "Lower oxygen room",
   "side": "",
-  "kind": "tank",
-  "use": "Oxidiser, forward of the reactor.",
-  "built": false,
+  "kind": "hall",
+  "use": "Nine tanks of liquid oxygen, stacked like barrels in a cellar. Reached from both propellant halls on deck 32.",
+  "built": true,
   "floor": -36,
   "top": -4,
   "area": 1716,
@@ -2689,18 +2673,6 @@
   "volume": 18372,
   "outline": [
    [
-    -5.2,
-    310.7
-   ],
-   [
-    -4.0,
-    310.7
-   ],
-   [
-    -4.0,
-    281.9
-   ],
-   [
     -40.3,
     281.9
    ],
@@ -2719,6 +2691,18 @@
    [
     -5.2,
     316.3
+   ],
+   [
+    -5.2,
+    310.7
+   ],
+   [
+    -4.0,
+    310.7
+   ],
+   [
+    -4.0,
+    281.9
    ]
   ],
   "holes": []
@@ -3109,6 +3093,14 @@
   "volume": 69130,
   "outline": [
    [
+    2.8,
+    253.85
+   ],
+   [
+    6.0,
+    253.85
+   ],
+   [
     6.0,
     264.3
    ],
@@ -3187,14 +3179,6 @@
    [
     2.8,
     234.8
-   ],
-   [
-    2.8,
-    253.85
-   ],
-   [
-    6.0,
-    253.85
    ]
   ],
   "holes": []
@@ -3390,8 +3374,8 @@
   "built": true,
   "floor": -24,
   "top": -8,
-  "area": 5377,
-  "volume": 86039,
+  "area": 5368,
+  "volume": 85886,
   "outline": [
    [
     7.0,
@@ -3415,11 +3399,19 @@
    ],
    [
     68.8,
-    218.4
+    221.1
+   ],
+   [
+    68.3,
+    221.1
+   ],
+   [
+    68.3,
+    213.55
    ],
    [
     70.0,
-    218.4
+    213.55
    ],
    [
     70.0,
@@ -3445,23 +3437,11 @@
   "built": true,
   "floor": -24,
   "top": -8,
-  "area": 5405,
-  "volume": 86473,
+  "area": 5395,
+  "volume": 86319,
   "outline": [
    [
     -70.0,
-    218.4
-   ],
-   [
-    -68.8,
-    218.4
-   ],
-   [
-    -68.8,
-    224.0
-   ],
-   [
-    -70.0,
     224.0
    ],
    [
@@ -3495,6 +3475,26 @@
    [
     -70.0,
     176.0
+   ],
+   [
+    -70.0,
+    213.55
+   ],
+   [
+    -68.3,
+    213.55
+   ],
+   [
+    -68.3,
+    221.1
+   ],
+   [
+    -68.8,
+    221.1
+   ],
+   [
+    -68.8,
+    224.0
    ]
   ],
   "holes": []

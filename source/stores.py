@@ -279,6 +279,11 @@ def egg(s, x, y, z, a, r=.13):
 def globe_(s, x, y, z, a): turned(s, x, y, a, z); cyl(s, (0, 0, 0), (0, 0, .035), .075, .055, 16, PAINT, WALNUT); blob(s, (0, 0, .11), (.072,)*3, GLASS, OFF, 1, 16); cyl(s, (0, 0, .040), (0, 0, .050), .058, None, 14, PAINT, WHT); cyl(s, (0, 0, .05), (0, 0, .13), .028, .002, 8, PAINT, FORE); s.mat(M())
 def brolly(s, x, y, z, a, c, lean=.13): s.mat(M.Translation((x, y, z)) @ M.Rotation(a, 4, 'Z') @ M.Rotation(-lean, 4, 'X')); cyl(s, (0, 0, 0), (0, 0, .08), .004, .008, 6, PAINT, STEEL); cyl(s, (0, 0, .08), (0, 0, .58), .012, .034, 10, CLOTH, c); cyl(s, (0, 0, .58), (0, 0, .72), .008, None, 6, PAINT, WALNUT); tube(s, [(0, 0, .72), (0, -.02, .76), (0, -.055, .76), (0, -.07, .72)], .010, WALNUT, 6); s.mat(M())
 def skate(s, x, y, z, a, c): turned(s, x, y, a, z); box(s, (0, 0, .085), (.62, .18, .016), PAINT, c, .005); [cyl(s, (e*.20, f*.075-.014, .032), (e*.20, f*.075+.014, .032), .030, None, 12, PAINT, CREAM_) or box(s, (e*.20, 0, .055), (.05, .10, .04), PAINT, STEEL) for e in (-1, 1) for f in (-1, 1)]; s.mat(M())
+def penguin(s, no):
+    """robot penguin of the cold store, 1.6 m tall, facing -y"""
+    blob(s, (0, 0, .62), (.30, .27, .50), PAINT, BLK, 1., 16); blob(s, (0, -.07, .56), (.24, .235, .42), PAINT, WHT, 1., 14); blob(s, (0, 0, 1.14), (.20, .20, .20), PAINT, BLK, 1., 14); cyl(s, (0, -.17, 1.12), (0, -.38, 1.08), .06, .01, 8, PAINT, (.82, .30, .05)); [cyl(s, (k*.09, -.165, 1.2), (k*.09, -.195, 1.2), .035, None, 10, GREEN, OFF) for k in (-1, 1)]; [cyl(s, (k*.16-.04, 0, .12), (k*.16+.04, 0, .12), .12, None, 14, PAINT, (.82, .30, .05)) for k in (-1, 1)]; cyl(s, (0, 0, 1.32), (0, 0, 1.55), .01, None, 5, PAINT, STEEL); blob(s, (0, 0, 1.57), (.04, .04, .04), PAINT, (.6, .05, .03), 1., 8)
+    for k in (-1, 1): obox(s, V((k*.31, 0, .72)), V((0, 1, 0)), V((k*.35, 0, -1)).normalized(), V((k, 0, .35)).normalized(), .11, .28, .04, PAINT, BLK, 0, True)
+    text(s, str(no), .2, (0, -.315, .60), (1, 0, 0), UP, PAINT, (.05, .09, .16), 2)
 def tag(s, o, t, right=EAST, c=PAPER):
     """luggage label"""
     o = V(o); n = V(right).cross(UP); obox(s, o, V(right), UP, n, .055, .028, .003, PAINT, c); text(s, t, .024, o+n*.0036, right, UP, PAINT, BLK, 1)

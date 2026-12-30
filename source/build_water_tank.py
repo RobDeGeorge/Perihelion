@@ -64,7 +64,10 @@ def tee(s, a, b, n, d, z0, z1, c, w=.4, hard=False):
 def girder(y):
     x0 = IN if y < YG else X0+.02; x1 = xo(y)-.05; h = dep(y); w, tf, tw = (.7, .06, .03) if h > 3 else (.5, .04, .02); c = shade(LINER, .9); L = x1-x0; m = (x0+x1)/2; dry = ONE and BH[0] < y < BH[1]
     box(sh, (m, y, F+h-tf/2), (L, w, tf), HULL, YEL if dry else shade(LINER, 1.05)); box(sh, (m, y, F+tf/2), (L, w, tf), HULL, c); box(sh, (m, y, F+(h+.26)/2), (L, tw, h-.26), HULL, c); n = round(L/4)
-    for i in range(n+1): a, b = max(x0, x0+L*(i-.5)/n+.12), min(x1, x0+L*(i+.5)/n-.12); box(sh, ((a+b)/2, y, F+.15), (b-a, tw, .22), HULL, c)      # the gaps let the last of the water run to the drain
+    gaps = [x0+L*(i+.5)/n for i in range(n)]                                              # they let the last of the water run to the drain
+    for k in [66.65, x1]+([54.9] if y > BH[2] else []): gaps = [q if abs(q-k) >= 1.12 else k+(1.25 if q > k and k < x1 else -1.25) for q in gaps]      # but not where the web carries most (S-131)
+    for a, b in zip([x0]+[q+.12 for q in gaps], [q-.12 for q in gaps]+[x1]): box(sh, ((a+b)/2, y, F+.15), (b-a, tw, .22), HULL, c)
+    assert all(abs(q-k) >= 1.12 for q in gaps for k in [66.65, x1]+([54.9] if y > BH[2] else []))
     for i in range(1, round(L/2)): box(sh, (x0+L*i/round(L/2), y, F+h/2), (.02, w*.8, h-2*tf), HULL, c)
     if dry: box(col, (m, y, F+h/2), (L, w, h))
 for i, y in enumerate(FR):

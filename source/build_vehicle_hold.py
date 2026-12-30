@@ -132,7 +132,7 @@ box(pr, (36.2, by1-.06, F+1.7), (7.2, .08, 2.0), PAINT, WOOD)
 # signs over the freight gate and hazard frame
 for k in (-1, 1):                                                                            # ways into the cold store
     [box(sh, (k*KX+e*(KW+.17), YB-.16, F+KH/2+.15), (.34, .34, KH+.3), PAINT, SKYB) for e in (-1, 1)]; box(sh, (k*KX, YB-.16, F+KH+.17), (2*KW, .34, .34), PAINT, SKYB); box(sh, (k*KX, YB-.3, F+KH+.95), (4.6, .3, 1.1), PAINT, NAVY, .03)
-    text(sh, 'COLD STORE', .46, (k*KX, YB-.46, F+KH+1.12), (1, 0, 0), UP, PAINT, WHT, 2); text(sh, 'CLOSE THE DOOR.  THERE IS NO DOOR', .13, (k*KX, YB-.46, F+KH+.62), (1, 0, 0), UP, PAINT, YEL, 2)
+    text(sh, 'COLD STORE', .46, (k*KX, YB-.46, F+KH+1.12), (1, 0, 0), UP, PAINT, WHT, 2); text(sh, 'THE DOOR SHUTS ITSELF.  FINALLY', .13, (k*KX, YB-.46, F+KH+.62), (1, 0, 0), UP, PAINT, YEL, 2)
     [box(sh, (k*SX_+e*(KW+.17), YA+.16, F+KH/2+.15), (.34, .34, KH+.3), PAINT, ORANGE) for e in (-1, 1)]; box(sh, (k*SX_, YA+.16, F+KH+.17), (2*KW, .34, .34), PAINT, ORANGE); box(sh, (k*SX_, YA+.3, F+KH+.95), (4.6, .3, 1.1), PAINT, NAVY, .03)
     text(sh, 'FORE STORES', .46, (k*SX_, YA+.46, F+KH+1.12), (-1, 0, 0), UP, PAINT, WHT, 2); text(sh, 'WE HAVE IT.  WE CANNOT FIND IT', .13, (k*SX_, YA+.46, F+KH+.62), (-1, 0, 0), UP, PAINT, YEL, 2)
 box(sh, ((LX0+LX1)/2, YB-.5, GT+1.1), (13, .8, 1.5), HULL, NAVY, .06); text(sh, 'FREIGHT LIFT', .95, ((LX0+LX1)/2, YB-.92, GT+1.25), (1, 0, 0), UP, PAINT, YEL, 2); text(sh, 'CARGO HOLD, DECK 22', .32, ((LX0+LX1)/2, YB-.92, GT+.6), (1, 0, 0), UP, PAINT, WHT, 2)

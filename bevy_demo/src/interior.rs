@@ -17,8 +17,9 @@ const LIFT_ACCEL: f32 = 2.0;
 /// Inside half-width and depth of an ordinary lift car. A lift node can give its own as `half` and `depth`.
 const CAR: Vec2 = Vec2::new(1.0, 2.1);
 
-/// `label` replaces the deck's name on screen while the walker is inside the bounds.
-struct Section { file: String, label: String, bounds: (Vec3, Vec3), lamps: Vec<Vec3> }
+/// `label` replaces the deck's name on screen while the walker is inside the bounds. `under`: half the width and the height of the corridor
+/// that passes below the hall within those bounds, where the deck's name stays.
+struct Section { file: String, label: String, under: Vec2, bounds: (Vec3, Vec3), lamps: Vec<Vec3> }
 
 #[derive(Resource)]
 struct Interiors { sections: Vec<Section>, decks: Value }
@@ -27,7 +28,7 @@ impl Interiors {
     /// Name of the place the feet stand in: a labelled hall, otherwise the deck.
     fn place(&self, feet: Vec3, deck: i32) -> &str {
         let p = feet + Vec3::Y * 0.5;
-        let hall = self.sections.iter().find(|s| !s.label.is_empty() && s.bounds.0.cmple(p).all() && p.cmple(s.bounds.1).all());
+        let hall = self.sections.iter().find(|s| !s.label.is_empty() && s.bounds.0.cmple(p).all() && p.cmple(s.bounds.1).all() && !(p.x.abs() < s.under.x && p.y < s.under.y));
         hall.map_or_else(|| self.decks[deck.to_string()].as_str().unwrap_or_default(), |s| &s.label)
     }
 }
@@ -77,6 +78,7 @@ fn read() -> Interiors {
     let sections = json["sections"].as_array().into_iter().flatten().map(|s| Section {
         file: format!("ships/{}", s["file"].as_str().unwrap_or_default()),
         label: s["label"].as_str().unwrap_or_default().to_string(),
+        under: Vec2::from_array([0, 1].map(|i| s["under"][i].as_f64().unwrap_or_default() as f32)),
         bounds: (vec(&s["min"]), vec(&s["max"])),
         lamps: s["lights"].as_array().into_iter().flatten().map(vec).collect(),
     });
@@ -289,12 +291,15 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 41);
+        assert_eq!(i.sections.len(), 47);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));
         assert_eq!(i.decks["38"], "Hangar");
         assert_eq!(i.place(Vec3::new(0.0, -24.0, -166.0), 29), "Fore stores");
         assert_eq!(i.place(Vec3::new(30.0, -24.0, -220.0), 29), "Vehicle hold");
+        assert_eq!(i.place(Vec3::new(30.0, 0.0, -230.0), 23), "Garden");
+        assert_eq!(i.place(Vec3::new(0.0, 0.0, -230.0), 23), "Main deck");
+        assert_eq!(i.place(Vec3::new(60.0, 0.0, 309.0), 23), "Heat exchanger hall, starboard");
     }
 }

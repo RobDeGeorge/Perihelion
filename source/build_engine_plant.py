@@ -127,10 +127,11 @@ for i, (dz, r, c) in enumerate(((1.7, .34, COPPER), (2.5, .26, LAG), (3.1, .16, 
 # ================================================================== GALLERY
 def deck(x0, y0, x1, y1, z=G, t=.16): solid(gal, (min(x0, x1), y0, z-t), (max(x0, x1), y1, z), FLOOR, STEEL)
 YF0, YF1 = -391.6, -389.1; XI, XO = 40.4, 42.9; YE = -421.; n_ = round((G-F)/.2)*.25; YS = -399.; YL = YS-n_; PX, PYY = 7., -394.1 if UP_ else -395.4
-deck(-XO, YF0, XO, YF1); deck(-PX, PYY, PX, YF0)
+deck(-XO, YF0, XO, YF1); deck(-PX, PYY, PX, YF0); WX = halls.SHIELD['x']
+if UP_: deck(WX-1.15, YF1, WX+1.15, YB); [rail(gal, (WX+k*1.12, YF1, G), (WX+k*1.12, YB-.42, G)) for k in (-1, 1)]      # to the shield tank
 for e in (-1, 1):
     deck(e*XI, YE, e*XO, YF0); deck(e*38.7, YL-1.5, e*XI, YL); flight(gal, *sorted((e*38.8, e*40.25)), YS, YL, F, G)
-    rail(gal, (e*XI, YF0, G), (e*XI, YL, G)); rail(gal, (e*XI, YL-1.5, G), (e*XI, YE, G)); deck(e*XO, RY-1.2, e*HX, RY+1.2); [rail(gal, (e*(XO-.05), a, G), (e*(XO-.05), b, G)) for a, b in ((YE, RY-1.15), (RY+1.15, YF1))]; [rail(gal, (e*(XO-.05), RY+k*1.15, G), (e*(HX-.45), RY+k*1.15, G)) for k in (-1, 1)]; rail(gal, (e*XI, YE+.05, G), (e*XO, YE+.05, G)); rail(gal, (e*38.75, YL-1.5, G), (e*38.75, YL, G)); rail(gal, (e*38.75, YL-1.45, G), (e*XI, YL-1.45, G)); rail(gal, (e*PX, YF0+.05, G), (e*XI, YF0+.05, G)); rail(gal, (e*(PX-.05), PYY, G), (e*(PX-.05), YF0, G)); rail(gal, (0, YF1-.05, G), (e*XO, YF1-.05, G))
+    rail(gal, (e*XI, YF0, G), (e*XI, YL, G)); rail(gal, (e*XI, YL-1.5, G), (e*XI, YE, G)); deck(e*XO, RY-1.2, e*HX, RY+1.2); [rail(gal, (e*(XO-.05), a, G), (e*(XO-.05), b, G)) for a, b in ((YE, RY-1.15), (RY+1.15, YF1))]; [rail(gal, (e*(XO-.05), RY+k*1.15, G), (e*(HX-.45), RY+k*1.15, G)) for k in (-1, 1)]; rail(gal, (e*XI, YE+.05, G), (e*XO, YE+.05, G)); rail(gal, (e*38.75, YL-1.5, G), (e*38.75, YL, G)); rail(gal, (e*38.75, YL-1.45, G), (e*XI, YL-1.45, G)); rail(gal, (e*PX, YF0+.05, G), (e*XI, YF0+.05, G)); rail(gal, (e*(PX-.05), PYY, G), (e*(PX-.05), YF0, G)); [rail(gal, (a, YF1-.05, G), (b, YF1-.05, G)) for a, b in (((0, WX-1.15), (WX+1.15, XO)) if UP_ and e > 0 else ((0, e*XO),))]
     for x in (12, 20, 28, 36): box(gal, (e*x, (YB+YF0)/2, G-.4), (.16, YB-YF0, .45), HULL, TEAM); obox(gal, V((e*x, YB-1.1, G-1.4)), V((0, .7, -.7)).normalized(), V((1, 0, 0)), V((0, .7, .7)).normalized(), 1.35, .07, .1, HULL, TEAM)
     for y in (-419.5, -413.5, -401.5, -396.): box(gal, (e*(HX+XI)/2, y, G-.4), (HX-XI, .16, .45), HULL, TEAM)
     for x, y in ((38.95, YL-1.3), (38.95, YL-.2)): solid(gal, (e*x-.1, y-.1, F), (e*x+.1, y+.1, G-.16), PAINT, TEAM)
