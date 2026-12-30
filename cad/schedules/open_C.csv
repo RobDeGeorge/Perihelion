@@ -22,3 +22,6 @@ Second door of the four locks,"Without it there is no interlock and the lock hol
 Dump valves of the reactor,"Four end contacts each side of the lock, a lock in the shut position, and how long the reactor may run without its dump are not known",Reactor maker
 Places of the panels GA-06 and CP-32,"Proposal on C-723: 06RC01 and the heat exchanger halls, outside the classified areas","Fire, plumbing"
 Dump of oxygen pushes the ship,Flight control needs a signal before the valves open; force on C-720,"Flight control, plumbing"
+"Gas panel for oxygen in the jump drive hall, energy halls and switch rooms","21 sensors of set F need a panel that sounds the horn, locks the doors and opens the input AL of IL-J-1 at 19.5 %. It has no tag yet, C-724",Fire protection
+Fans and cooling machines of the jump drive hall during the jump,"The field on the floor reaches 566 mT. We stop them for about 3 min and hold the last values; whether motors, valves and sensors live through it is for their makers, C-724","Makers, electrical"
+Limit of the shield tank,"24 degC, no charge over 23.7. Nothing takes the heat out of the tank again today. With the heat of the reactor turbines in it 26 degC are reached after one charge, C-727","Owner, mechanical"

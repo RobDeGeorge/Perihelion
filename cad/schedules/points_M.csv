@@ -27036,26 +27036,30 @@ FWP-24,YS-1 Pump 1 runs,DI,,alarm P2
 FWP-24,YS-2 Pump 2 runs,DI,,alarm P2
 BHX-23-1,TT-1 Condenser water to the exchanger,AI,degC,alarm P2 over 48
 BHX-23-1,TT-2 Condenser water from the exchanger,AI,degC,"alarm P2 over 40, 10 min"
-BHX-23-1,TT-3 Fin loop to the exchanger,AI,degC,alarm P2 over 35 while in use; above 35 the second way out is not free
+BHX-23-1,TT-3 Shield water to the exchanger,AI,degC,"alarm P3 over 22, P2 over 24 while in use; the tank is full of heat at 24; the jump drive uses it too"
 BHX-23-1,FT-1 Condenser water flow,AI,%,"alarm P2 under 85 %, 30 s"
-BHX-23-1,DPT-1 Condenser water over fin loop pressure,AI,kPa,alarm P1 under 30; a leak must run towards the fin loop
+BHX-23-1,DPT-1 Condenser water over shield water pressure,AI,kPa,alarm P1 under 30; a leak must run towards the shield tank
 BHX-23-1,RT-1 Gamma radiation at the condenser water pipe,AI,uSv/h,alarm P1 over 2 x background; also hardwired: shuts XV-1
 BHX-23-1,"XV-1 Two shut-off valves, condenser water",DO,,spring return; shut without power
 BHX-23-1,ZSC-1 Shut-off valves shut,DI,,"alarm P2 not as ordered, 60 s"
 BHX-23-1,SC-1 Pump speed,AO,%,
-BHX-23-1,"HS-1 Pump, start",DO,,
-BHX-23-1,YS-1 Pump runs,DI,,alarm P2
+BHX-23-1,"HS-1 Condenser water pump, start",DO,,
+BHX-23-1,YS-1 Condenser water pump runs,DI,,alarm P2
+BHX-23-1,"HS-2 Shield water pump BSWP, start",DO,,"IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P"
+BHX-23-1,YS-2 Shield water pump BSWP runs,DI,,alarm P2
 BHX-23-2,TT-1 Condenser water to the exchanger,AI,degC,alarm P2 over 48
 BHX-23-2,TT-2 Condenser water from the exchanger,AI,degC,"alarm P2 over 40, 10 min"
-BHX-23-2,TT-3 Fin loop to the exchanger,AI,degC,alarm P2 over 35 while in use; above 35 the second way out is not free
+BHX-23-2,TT-3 Shield water to the exchanger,AI,degC,"alarm P3 over 22, P2 over 24 while in use; the tank is full of heat at 24; the jump drive uses it too"
 BHX-23-2,FT-1 Condenser water flow,AI,%,"alarm P2 under 85 %, 30 s"
-BHX-23-2,DPT-1 Condenser water over fin loop pressure,AI,kPa,alarm P1 under 30; a leak must run towards the fin loop
+BHX-23-2,DPT-1 Condenser water over shield water pressure,AI,kPa,alarm P1 under 30; a leak must run towards the shield tank
 BHX-23-2,RT-1 Gamma radiation at the condenser water pipe,AI,uSv/h,alarm P1 over 2 x background; also hardwired: shuts XV-1
 BHX-23-2,"XV-1 Two shut-off valves, condenser water",DO,,spring return; shut without power
 BHX-23-2,ZSC-1 Shut-off valves shut,DI,,"alarm P2 not as ordered, 60 s"
 BHX-23-2,SC-1 Pump speed,AO,%,
-BHX-23-2,"HS-1 Pump, start",DO,,
-BHX-23-2,YS-1 Pump runs,DI,,alarm P2
+BHX-23-2,"HS-1 Condenser water pump, start",DO,,
+BHX-23-2,YS-1 Condenser water pump runs,DI,,alarm P2
+BHX-23-2,"HS-2 Shield water pump BSWP, start",DO,,"IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P"
+BHX-23-2,YS-2 Shield water pump BSWP runs,DI,,alarm P2
 GWP-06,TT-1 Condenser water to the exchangers,AI,degC,"alarm P2 over 40, 5 min"
 GWP-06,TT-2 Condenser water from the exchangers,AI,degC,alarm P2 over 48
 GWP-06,FT-1 Condenser water flow,AI,%,"alarm P2 under 85 %, 30 s"
@@ -27410,7 +27414,8 @@ LCK-32-P,ZS-1 Door on the hydrogen side is shut,DI,,alarm P2 open 60 s
 LCK-32-P,ZS-2 Door on the oxygen side is shut,DI,,alarm P1 both doors open; this door is not in the ship model yet; hardwired: one door locks the other
 HCL-29-S,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
 HCL-29-S,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
-HCL-29-S,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 25 K, 1 h; normal 20 K"
+HCL-29-S,TT-1 Helium into the first coil of the tanks,AI,K,"alarm P2 under 14.2, over 20 K, 1 h; normal 15.0 K; the liquid freezes at 13.8 K"
+HCL-29-S,TT-4 Helium into the second coil of the tanks,AI,K,"alarm P2 under 14.2, over 20 K, 1 h; normal 14.6 K"
 HCL-29-S,TT-2 Helium coming back,AI,K,
 HCL-29-S,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
 HCL-29-S,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
@@ -27430,7 +27435,8 @@ HCL-29-S,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is he
 HCL-29-S,"NW-1 Package: 30 values, fault code",network,,
 HCL-29-P,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
 HCL-29-P,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
-HCL-29-P,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 25 K, 1 h; normal 20 K"
+HCL-29-P,TT-1 Helium into the first coil of the tanks,AI,K,"alarm P2 under 14.2, over 20 K, 1 h; normal 15.0 K; the liquid freezes at 13.8 K"
+HCL-29-P,TT-4 Helium into the second coil of the tanks,AI,K,"alarm P2 under 14.2, over 20 K, 1 h; normal 14.6 K"
 HCL-29-P,TT-2 Helium coming back,AI,K,
 HCL-29-P,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
 HCL-29-P,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
@@ -27450,7 +27456,8 @@ HCL-29-P,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is he
 HCL-29-P,"NW-1 Package: 30 values, fault code",network,,
 HCL-29-U,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
 HCL-29-U,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
-HCL-29-U,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 90 K, 1 h; normal 85 K"
+HCL-29-U,TT-1 Helium into the first coil of the tanks,AI,K,"alarm P2 under 59.8, over 73 K, 1 h; normal 67.6 K; the liquid freezes at 54.4 K"
+HCL-29-U,TT-4 Helium into the second coil of the tanks,AI,K,"alarm P2 under 59.8, over 73 K, 1 h; normal 64.8 K"
 HCL-29-U,TT-2 Helium coming back,AI,K,
 HCL-29-U,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
 HCL-29-U,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
@@ -27467,7 +27474,8 @@ HCL-29-U,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is he
 HCL-29-U,"NW-1 Package: 30 values, fault code",network,,
 HCL-29-L,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
 HCL-29-L,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
-HCL-29-L,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 90 K, 1 h; normal 85 K"
+HCL-29-L,TT-1 Helium into the first coil of the tanks,AI,K,"alarm P2 under 59.8, over 73 K, 1 h; normal 67.6 K; the liquid freezes at 54.4 K"
+HCL-29-L,TT-4 Helium into the second coil of the tanks,AI,K,"alarm P2 under 59.8, over 73 K, 1 h; normal 64.8 K"
 HCL-29-L,TT-2 Helium coming back,AI,K,
 HCL-29-L,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
 HCL-29-L,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
@@ -27539,6 +27547,397 @@ SL-35-1,XA-1 Safety controller healthy,DI,,alarm P1
 SL-35-1,XS-1 Safety controller has tripped,DI,,alarm P1
 SL-35-1,HS-1 A bypass key is turned,DI,,"alarm P2, repeats every hour; at most one input of a vote at a time"
 SL-35-1,"NW-1 First cause, inputs, votes, end switches, days to the next test",network,,alarm P3 test due
+JAU-32,"TT-1 Air back to the units, under the roof",AI,degC,"alarm P3 over 32, 30 min; P2 over 38"
+JAU-32,TT-2 Supply air,AI,degC,
+JAU-32,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+JAU-32,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+JAU-32,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+JAU-32,"DPT-1.1 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+JAU-32,"DPT-1.2 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+JAU-32,"DPT-1.3 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+JAU-32,PDT-1 Pressure of the hall against the way outside its door,AI,kPa,"alarm P2 over +0.5 or under -0.5; helium that comes out raises it, by 0.7 kPa at most"
+JAU-32,SC-1 Speed of the fans,AO,%,a hardwired relay of the fire alarm overrides it: full speed
+JAU-32,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+JAU-32,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+JAU-32,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+JAU-32,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+JAU-32,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+JAU-32,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+JAU-32,"TV-1 Cooling water valve, PICV",AO,%,opens without power
+JAU-32,LSH-1 Water on the floor at the units,DI,,alarm P2
+JAU-32,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+EAU-32-S,"TT-1 Air back to the units, under the roof",AI,degC,"alarm P3 over 32, 30 min; P2 over 38"
+EAU-32-S,TT-2 Supply air,AI,degC,
+EAU-32-S,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+EAU-32-S,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+EAU-32-S,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+EAU-32-S,"DPT-1.1 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+EAU-32-S,"DPT-1.2 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+EAU-32-S,"DPT-1.3 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+EAU-32-S,PDT-1 Pressure of the hall against the way outside its door,AI,kPa,"alarm P2 over +0.5 or under -0.5; helium that comes out raises it, by 3.2 kPa at most"
+EAU-32-S,SC-1 Speed of the fans,AO,%,a hardwired relay of the fire alarm overrides it: full speed
+EAU-32-S,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+EAU-32-S,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+EAU-32-S,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+EAU-32-S,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+EAU-32-S,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+EAU-32-S,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+EAU-32-S,"TV-1 Cooling water valve, PICV",AO,%,opens without power
+EAU-32-S,LSH-1 Water on the floor at the units,DI,,alarm P2
+EAU-32-S,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+EAU-32-P,"TT-1 Air back to the units, under the roof",AI,degC,"alarm P3 over 32, 30 min; P2 over 38"
+EAU-32-P,TT-2 Supply air,AI,degC,
+EAU-32-P,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+EAU-32-P,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+EAU-32-P,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+EAU-32-P,"DPT-1.1 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+EAU-32-P,"DPT-1.2 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+EAU-32-P,"DPT-1.3 Filter pressure drop, fine filter and carbon",AI,Pa,alarm P4 at the limit; 3 inputs
+EAU-32-P,PDT-1 Pressure of the hall against the way outside its door,AI,kPa,"alarm P2 over +0.5 or under -0.5; helium that comes out raises it, by 3.2 kPa at most"
+EAU-32-P,SC-1 Speed of the fans,AO,%,a hardwired relay of the fire alarm overrides it: full speed
+EAU-32-P,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+EAU-32-P,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+EAU-32-P,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+EAU-32-P,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+EAU-32-P,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+EAU-32-P,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+EAU-32-P,"TV-1 Cooling water valve, PICV",AO,%,opens without power
+EAU-32-P,LSH-1 Water on the floor at the units,DI,,alarm P2
+EAU-32-P,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+JHC-32,"TT-1 Coil temperature, warmest place of 24",AI,K,"alarm P2 over 22, P1 over 25; normal 20 K; at 25 K the maker's own chain takes the permit"
+JHC-32,"TT-2 Shield temperature, warmest place",AI,K,"alarm P3 over 85, P2 over 95; normal 80 K"
+JHC-32,"TT-3.1 Lead, warmest place, starboard and port",AI,K,"alarm P2 over 22, P1 over 25; 2 inputs"
+JHC-32,"TT-3.2 Lead, warmest place, starboard and port",AI,K,"alarm P2 over 22, P1 over 25; 2 inputs"
+JHC-32,PT-1 Helium in the warm tanks,AI,kPa,"alarm P2 if the stock falls by 5 kg in 24 h; the BAS works out the stock from PT-1, TT-4, TT-1"
+JHC-32,TT-4 Helium in the warm tanks,AI,degC,
+JHC-32,PT-2 Helium before the compressors,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the pressure of the hall air is drawn in and freezes"
+JHC-32,VT-1.1 Vacuum of the coils and of both leads,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 1 Pa; 3 inputs"
+JHC-32,VT-1.2 Vacuum of the coils and of both leads,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 1 Pa; 3 inputs"
+JHC-32,VT-1.3 Vacuum of the coils and of both leads,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 1 Pa; 3 inputs"
+JHC-32,FT-1 Cooling water of the compressors,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
+JHC-32,"HS-1.1 Compressor, start",DO,,"3 outputs, third is standby"
+JHC-32,"HS-1.2 Compressor, start",DO,,"3 outputs, third is standby"
+JHC-32,"HS-1.3 Compressor, start",DO,,"3 outputs, third is standby"
+JHC-32,YS-1.1 Compressor runs,DI,,alarm P2; 3 inputs
+JHC-32,YS-1.2 Compressor runs,DI,,alarm P2; 3 inputs
+JHC-32,YS-1.3 Compressor runs,DI,,alarm P2; 3 inputs
+JHC-32,XA-1.1 Compressor fault,DI,,alarm P2; 3 inputs
+JHC-32,XA-1.2 Compressor fault,DI,,alarm P2; 3 inputs
+JHC-32,XA-1.3 Compressor fault,DI,,alarm P2; 3 inputs
+JHC-32,ZS-1 Helium vent valve to space is shut,DI,,"alarm P1 open; opens by itself at its pressure, no order from here"
+JHC-32,"NW-1 Package: 60 values, fault code, quench record",network,,
+EVB-32-S,PT-1.1 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.2 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.3 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.4 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.5 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.6 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.7 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,PT-1.8 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-S,ZS-1.1 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.2 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.3 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.4 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.5 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.6 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.7 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,ZS-1.8 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-S,"ZD-1.1 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.2 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.3 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.4 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.5 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.6 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.7 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"ZD-1.8 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,"HS-1.1 Vacuum pump, start",DO,,2 outputs; after service only
+EVB-32-S,"HS-1.2 Vacuum pump, start",DO,,2 outputs; after service only
+EVB-32-S,YS-1.1 Vacuum pump runs,DI,,alarm P3; 2 inputs
+EVB-32-S,YS-1.2 Vacuum pump runs,DI,,alarm P3; 2 inputs
+EVB-32-S,TT-1.1 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.2 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.3 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.4 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.5 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.6 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.7 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,TT-1.8 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-S,FT-1.1 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.2 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.3 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.4 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.5 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.6 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.7 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,FT-1.8 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-S,XS-1.1 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.2 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.3 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.4 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.5 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.6 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.7 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,XS-1.8 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-S,"SI-1 Speed of each wheel, vibration, temperature of the rim",network,,"alarm P1 vibration high; 8 wheels; for the screen only, never for a lock"
+EVB-32-P,PT-1.1 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.2 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.3 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.4 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.5 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.6 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.7 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,PT-1.8 Vacuum of each wheel bay,AI,Pa,"alarm P2 over 0.01 Pa, P1 over 0.1 Pa; 8 inputs; normal 0.0012 Pa"
+EVB-32-P,ZS-1.1 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.2 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.3 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.4 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.5 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.6 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.7 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,ZS-1.8 Valve of each bay to space is open,DI,,alarm P2 not as ordered 30 s; 8 inputs
+EVB-32-P,"ZD-1.1 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.2 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.3 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.4 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.5 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.6 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.7 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"ZD-1.8 Valve of each bay to space, open",DO,,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,"HS-1.1 Vacuum pump, start",DO,,2 outputs; after service only
+EVB-32-P,"HS-1.2 Vacuum pump, start",DO,,2 outputs; after service only
+EVB-32-P,YS-1.1 Vacuum pump runs,DI,,alarm P3; 2 inputs
+EVB-32-P,YS-1.2 Vacuum pump runs,DI,,alarm P3; 2 inputs
+EVB-32-P,TT-1.1 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.2 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.3 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.4 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.5 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.6 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.7 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,TT-1.8 Water leaving the bearings of each wheel,AI,degC,"alarm P3 over 40, P2 over 50; 8 inputs; normal 27"
+EVB-32-P,FT-1.1 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.2 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.3 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.4 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.5 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.6 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.7 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,FT-1.8 Water to the bearings of each wheel,AI,%,"alarm P2 under 70 %, 1 min; 8 inputs"
+EVB-32-P,XS-1.1 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.2 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.3 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.4 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.5 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.6 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.7 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,XS-1.8 Air into a bay is allowed,DI,,8 inputs; wheel stands still and is pinned
+EVB-32-P,"SI-1 Speed of each wheel, vibration, temperature of the rim",network,,"alarm P1 vibration high; 8 wheels; for the screen only, never for a lock"
+JGD-23,"ZD-1.1 Damper JGD of the corridor, hold open",DO,,4 outputs; spring shut
+JGD-23,"ZD-1.2 Damper JGD of the corridor, hold open",DO,,4 outputs; spring shut
+JGD-23,"ZD-1.3 Damper JGD of the corridor, hold open",DO,,4 outputs; spring shut
+JGD-23,"ZD-1.4 Damper JGD of the corridor, hold open",DO,,4 outputs; spring shut
+JGD-23,ZS-1.1 Damper JGD is open,DI,,alarm P2 not as ordered 20 s; 4 inputs
+JGD-23,ZS-1.2 Damper JGD is open,DI,,alarm P2 not as ordered 20 s; 4 inputs
+JGD-23,ZS-1.3 Damper JGD is open,DI,,alarm P2 not as ordered 20 s; 4 inputs
+JGD-23,ZS-1.4 Damper JGD is open,DI,,alarm P2 not as ordered 20 s; 4 inputs
+JGD-23,ZS-2.1 Damper JGD is shut,DI,,"alarm P1 not shut 15 s after smoke, 3 s after loss of pressure; 4 inputs"
+JGD-23,ZS-2.2 Damper JGD is shut,DI,,"alarm P1 not shut 15 s after smoke, 3 s after loss of pressure; 4 inputs"
+JGD-23,ZS-2.3 Damper JGD is shut,DI,,"alarm P1 not shut 15 s after smoke, 3 s after loss of pressure; 4 inputs"
+JGD-23,ZS-2.4 Damper JGD is shut,DI,,"alarm P1 not shut 15 s after smoke, 3 s after loss of pressure; 4 inputs"
+JGD-23,ZS-3.1 Gate HD-23-5 and HD-23-6 is shut and bolted,DI,,"alarm P2 open for 60 s in service; 2 inputs, read only"
+JGD-23,ZS-3.2 Gate HD-23-5 and HD-23-6 is shut and bolted,DI,,"alarm P2 open for 60 s in service; 2 inputs, read only"
+JGD-23,ZSC-1.1 Gates HD-23-5 and HD-23-6 shut after an order of the pressure controllers,DI,,"alarm P1 not shut 10 s after the order; 2 inputs, as at every pressure door; the gates also have pressure switches of their own"
+JGD-23,ZSC-1.2 Gates HD-23-5 and HD-23-6 shut after an order of the pressure controllers,DI,,"alarm P1 not shut 10 s after the order; 2 inputs, as at every pressure door; the gates also have pressure switches of their own"
+JGD-23,AT-1 CO2 in the corridor between the gates,AI,ppm,alarm P2 rises while the count is zero; somebody breathes: third way of counting
+JGD-23,AT-2 CO2 in the aft lobby,AI,ppm,"alarm P3 over 1000, P2 over 2500"
+JGD-23,"PDT-1.1 Corridor against the spine, corridor against the aft lobby",AI,kPa,alarm P1 over 1 either way; 2 inputs; the fast switches of set C trip by themselves
+JGD-23,"PDT-1.2 Corridor against the spine, corridor against the aft lobby",AI,kPa,alarm P1 over 1 either way; 2 inputs; the fast switches of set C trip by themselves
+JIL-23,"XS-1.1 Permit to charge is given, channel 1 and 2",DI,,"alarm P2 channels differ; 2 inputs, read only"
+JIL-23,"XS-1.2 Permit to charge is given, channel 1 and 2",DI,,"alarm P2 channels differ; 2 inputs, read only"
+JIL-23,XS-2.1 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.2 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.3 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.4 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.5 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.6 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.7 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,XS-2.8 Each of the eight conditions of the permit,DI,,8 inputs; shows which one is missing
+JIL-23,"XS-3.1 Wheels slow, bolts of the hall free, starboard and port",DI,,"2 inputs, read only"
+JIL-23,"XS-3.2 Wheels slow, bolts of the hall free, starboard and port",DI,,"2 inputs, read only"
+JIL-23,"QT-1 People inside, four zones, counter one",network,,alarm P1 not zero while the permit is asked; 4 values
+JIL-23,"QT-2 People inside, four zones, counter two",network,,alarm P2 differs from QT-1 for 60 s; 4 values
+JIL-23,QT-3 Refuge R132 to R141 is empty,network,,alarm P1 not empty while the permit is asked; 10 values
+JIL-23,"HS-1 BAS ready: cooling, helium, tank, oxygen are good",DO,,"one of several contacts in line; the BAS can take the permit away, not give it"
+JIL-23,TL-1 Clock of the walk out and of the search,network,,for the voice message and the record
+JCW-29-S,TT-1 Cooling water to the drive,AI,degC,alarm P2 over 27; normal 22 while charging
+JCW-29-S,TT-2 Cooling water back from the drive,AI,degC,"alarm P2 over 55, P1 over 60; also hardwired: at 60 the charge stops"
+JCW-29-S,TT-3 Shield water to the exchanger,AI,degC,
+JCW-29-S,TT-4 Shield water back to the tank,AI,degC,alarm P2 over 40
+JCW-29-S,FT-1 Cooling water flow,AI,L/s,"alarm P1 under 85 % while charging, 5 s; also hardwired: the charge stops"
+JCW-29-S,FT-2 Shield water flow,AI,L/s,"alarm P2 under 85 % while charging, 30 s"
+JCW-29-S,DPT-1 Cooling water over shield water pressure,AI,kPa,alarm P1 under 30; a leak must run towards the shield tank
+JCW-29-S,RT-1 Gamma radiation at the cooling water pipe,AI,uSv/h,alarm P1 over 2 x background; also hardwired: shuts the tank valves XV-15-25 to XV-15-32 of set P
+JCW-29-S,PT-1 Pressure of the loop at the pump,AI,kPa,alarm P2 under 150
+JCW-29-S,LSH-1 Water on the floor at the exchangers,DI,,alarm P2
+JCW-29-S,"HS-1.1 Large cooling water pump, large shield water pump, start",DO,,2 outputs
+JCW-29-S,"HS-1.2 Large cooling water pump, large shield water pump, start",DO,,2 outputs
+JCW-29-S,YS-1.1 Large pumps run,DI,,alarm P1 stops while charging; 2 inputs
+JCW-29-S,YS-1.2 Large pumps run,DI,,alarm P1 stops while charging; 2 inputs
+JCW-29-S,"HS-2 Small pump, start",DO,,
+JCW-29-S,YS-2 Small pump runs,DI,,"alarm P1 stands while a wheel turns, 1 min; fed by the wheels when the turbines are off"
+JCW-29-S,"NW-1 Drives of the large pumps: kW, speed, fault",network,,alarm P3 fault
+JCW-29-P,TT-1 Cooling water to the drive,AI,degC,alarm P2 over 27; normal 22 while charging
+JCW-29-P,TT-2 Cooling water back from the drive,AI,degC,"alarm P2 over 55, P1 over 60; also hardwired: at 60 the charge stops"
+JCW-29-P,TT-3 Shield water to the exchanger,AI,degC,
+JCW-29-P,TT-4 Shield water back to the tank,AI,degC,alarm P2 over 40
+JCW-29-P,FT-1 Cooling water flow,AI,L/s,"alarm P1 under 85 % while charging, 5 s; also hardwired: the charge stops"
+JCW-29-P,FT-2 Shield water flow,AI,L/s,"alarm P2 under 85 % while charging, 30 s"
+JCW-29-P,DPT-1 Cooling water over shield water pressure,AI,kPa,alarm P1 under 30; a leak must run towards the shield tank
+JCW-29-P,RT-1 Gamma radiation at the cooling water pipe,AI,uSv/h,alarm P1 over 2 x background; also hardwired: shuts the tank valves XV-15-25 to XV-15-32 of set P
+JCW-29-P,PT-1 Pressure of the loop at the pump,AI,kPa,alarm P2 under 150
+JCW-29-P,LSH-1 Water on the floor at the exchangers,DI,,alarm P2
+JCW-29-P,"HS-1.1 Large cooling water pump, large shield water pump, start",DO,,2 outputs
+JCW-29-P,"HS-1.2 Large cooling water pump, large shield water pump, start",DO,,2 outputs
+JCW-29-P,YS-1.1 Large pumps run,DI,,alarm P1 stops while charging; 2 inputs
+JCW-29-P,YS-1.2 Large pumps run,DI,,alarm P1 stops while charging; 2 inputs
+JCW-29-P,"HS-2 Small pump, start",DO,,
+JCW-29-P,YS-2 Small pump runs,DI,,"alarm P1 stands while a wheel turns, 1 min; fed by the wheels when the turbines are off"
+JCW-29-P,"NW-1 Drives of the large pumps: kW, speed, fault",network,,alarm P3 fault
+SHT-15,"TT-1.1 Water of the shield tank at three heights, both ends",AI,degC,alarm P3 under 16; P3 over 22; P2 over 24; 6 inputs; the mean gives the heat in the tank
+SHT-15,"TT-1.2 Water of the shield tank at three heights, both ends",AI,degC,alarm P3 under 16; P3 over 22; P2 over 24; 6 inputs; the mean gives the heat in the tank
+SHT-15,"TT-1.3 Water of the shield tank at three heights, both ends",AI,degC,alarm P3 under 16; P3 over 22; P2 over 24; 6 inputs; the mean gives the heat in the tank
+SHT-15,"TT-1.4 Water of the shield tank at three heights, both ends",AI,degC,alarm P3 under 16; P3 over 22; P2 over 24; 6 inputs; the mean gives the heat in the tank
+SHT-15,"TT-1.5 Water of the shield tank at three heights, both ends",AI,degC,alarm P3 under 16; P3 over 22; P2 over 24; 6 inputs; the mean gives the heat in the tank
+SHT-15,"TT-1.6 Water of the shield tank at three heights, both ends",AI,degC,alarm P3 under 16; P3 over 22; P2 over 24; 6 inputs; the mean gives the heat in the tank
+SHT-15,"QH-1 Heat that still fits into the tank, and charges",network,,alarm P3 under 5 charges; worked out here
+JSR-32-1,"HS-1 Fan of the switch room, start",DO,,also runs without the BAS
+JSR-32-1,YS-1 Fan of the switch room runs,DI,,alarm P2
+JSR-32-1,TT-1 Air of the switch room,AI,degC,"alarm P3 over 35, P2 over 45"
+JSR-32-1,TT-2 Resistor inside the room,AI,degC,"alarm P2 over 60, P1 over 100; a switching warms it by 14 K; over 60 no new charge"
+JSR-32-1,ZS-1 Door of the room is shut and locked,DI,,alarm P2 open 60 s
+JSR-32-1,ZD-1 Door may be opened,DO,,lock stays shut without power; from inside it always opens
+JSR-32-2,"HS-1 Fan of the switch room, start",DO,,also runs without the BAS
+JSR-32-2,YS-1 Fan of the switch room runs,DI,,alarm P2
+JSR-32-2,TT-1 Air of the switch room,AI,degC,"alarm P3 over 35, P2 over 45"
+JSR-32-2,TT-2 Resistor inside the room,AI,degC,"alarm P2 over 60, P1 over 100; a switching warms it by 14 K; over 60 no new charge"
+JSR-32-2,ZS-1 Door of the room is shut and locked,DI,,alarm P2 open 60 s
+JSR-32-2,ZD-1 Door may be opened,DO,,lock stays shut without power; from inside it always opens
+JSR-32-3,"HS-1 Fan of the switch room, start",DO,,also runs without the BAS
+JSR-32-3,YS-1 Fan of the switch room runs,DI,,alarm P2
+JSR-32-3,TT-1 Air of the switch room,AI,degC,"alarm P3 over 35, P2 over 45"
+JSR-32-3,TT-2 Resistor inside the room,AI,degC,"alarm P2 over 60, P1 over 100; a switching warms it by 14 K; over 60 no new charge"
+JSR-32-3,ZS-1 Door of the room is shut and locked,DI,,alarm P2 open 60 s
+JSR-32-3,ZD-1 Door may be opened,DO,,lock stays shut without power; from inside it always opens
+JSR-32-4,"HS-1 Fan of the switch room, start",DO,,also runs without the BAS
+JSR-32-4,YS-1 Fan of the switch room runs,DI,,alarm P2
+JSR-32-4,TT-1 Air of the switch room,AI,degC,"alarm P3 over 35, P2 over 45"
+JSR-32-4,TT-2 Resistor inside the room,AI,degC,"alarm P2 over 60, P1 over 100; a switching warms it by 14 K; over 60 no new charge"
+JSR-32-4,ZS-1 Door of the room is shut and locked,DI,,alarm P2 open 60 s
+JSR-32-4,ZD-1 Door may be opened,DO,,lock stays shut without power; from inside it always opens
+NAR-06RP04,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RP04,"XS-2 Release panel GR-06RP04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-06RP04,"XS-3 Interlock IL-NA-4 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
+NAR-06RP04,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP04: a jacket leaks
+NAR-06RP04,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP04: a jacket leaks
+NAR-06RP04,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP04,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP04,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RP04,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RP04,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
+NAR-06RP04,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RP04,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RP04,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RP04,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RP04,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RP04,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RP04,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP04,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP04,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RP04,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RP04,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
+NAR-06RP04,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
+NAR-06RP04,TV-1 Water of the oil cooler,AO,%,holds TT-1
+NAR-06RP04,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
+NAR-06RP04,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RP04,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RP07,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RP07,"XS-2 Release panel GR-06RP07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-06RP07,"XS-3 Interlock IL-NA-2 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
+NAR-06RP07,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP07: a jacket leaks
+NAR-06RP07,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP07: a jacket leaks
+NAR-06RP07,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP07,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP07,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RP07,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RP07,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
+NAR-06RP07,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RP07,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RP07,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RP07,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RP07,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RP07,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RP07,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP07,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RP07,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RP07,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RP07,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
+NAR-06RP07,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
+NAR-06RP07,TV-1 Water of the oil cooler,AO,%,holds TT-1
+NAR-06RP07,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
+NAR-06RP07,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RP07,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RS04,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RS04,"XS-2 Release panel GR-06RS04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-06RS04,"XS-3 Interlock IL-NA-3 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
+NAR-06RS04,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS04: a jacket leaks
+NAR-06RS04,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS04: a jacket leaks
+NAR-06RS04,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS04,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS04,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RS04,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RS04,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
+NAR-06RS04,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RS04,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RS04,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RS04,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RS04,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RS04,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RS04,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS04,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS04,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RS04,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RS04,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
+NAR-06RS04,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
+NAR-06RS04,TV-1 Water of the oil cooler,AO,%,holds TT-1
+NAR-06RS04,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
+NAR-06RS04,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RS04,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RS07,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RS07,"XS-2 Release panel GR-06RS07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-06RS07,"XS-3 Interlock IL-NA-1 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
+NAR-06RS07,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS07: a jacket leaks
+NAR-06RS07,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS07: a jacket leaks
+NAR-06RS07,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS07,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS07,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RS07,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
+NAR-06RS07,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
+NAR-06RS07,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RS07,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-06RS07,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RS07,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
+NAR-06RS07,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RS07,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-06RS07,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS07,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
+NAR-06RS07,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RS07,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
+NAR-06RS07,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
+NAR-06RS07,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
+NAR-06RS07,TV-1 Water of the oil cooler,AO,%,holds TT-1
+NAR-06RS07,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
+NAR-06RS07,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-06RS07,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
 LOB-29,TT-1 Hall temperature (4 in average),AI,degC,"alarm P3 +-4 K, 30 min"
 LOB-29,MT-1 Hall humidity,AI,%,"alarm P3 over 75, 1 h"
 LOB-29,AT-1 CO2 in the hall,AI,ppm,"alarm P2 over 1000 or, garden, under 300"
@@ -27568,9 +27967,6 @@ SZ-29,"HS-2 Fire command panel: zone off, by hand",DI,,alarm P1
 SZ-29,PT-1 Pressure of the deck to the stair,AI,Pa,"alarm P1 wrong sign in smoke mode, 60 s"
 SZ-29,XL-1 Lamp: smoke mode proved,DO,,"flow proof, dampers and pressure all right"
 SZ-29,XL-2 Lamp: smoke mode fault,DO,,
-PD-23-1,ZSC-1 Pressure door shut and latched,DI,,alarm P1 not shut 10 s after the order; also to the safety controller
-PD-23-1,ZSO-1 Pressure door held open,DI,,
-PD-23-1,"XA-1 Door fault, light curtain or closer",DI,,alarm P2
 PD-23-2,ZSC-1 Pressure door shut and latched,DI,,alarm P1 not shut 10 s after the order; also to the safety controller
 PD-23-2,ZSO-1 Pressure door held open,DI,,
 PD-23-2,"XA-1 Door fault, light curtain or closer",DI,,alarm P2

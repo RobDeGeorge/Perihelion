@@ -16,8 +16,15 @@ SAT = dict(H2=[(20.27, 101.3, 70.83, 0., 446.1), (21, 125., 69.98, 7.47, 442.4),
            O2=[(90.19, 101.3, 1141.2, 0., 213.1), (92, 122., 1132.1, 3.09, 211.3), (94, 148.4, 1122., 6.52, 209.2), (96, 178.9, 1111.8, 9.96, 207.1), (100, 254., 1090.9, 16.91, 202.6), (106, 408.1, 1058.3, 27.51, 195.2)])
 MIXED = .5                                                              # part of the holding time that is counted on: warm liquid gathers at the top
 LHV, FC_EFF = 33.3, .55                                                 # kWh/kg hydrogen; fuel cells of the electrical set
-T_COLD, T_REJ, CARNOT = dict(H2=19., O2=87.), 318., dict(H2=.25, O2=.30)  # K: helium at the tank, heat given off; part of the ideal that such machines reach
+T_COLD, T_REJ, CARNOT = dict(H2=19., O2=87.), 318., dict(H2=.25, O2=.243)  # K: helium at the tank, heat given off; part of the ideal that such machines reach
 RESERVE = 1.2; O2_MAKE = 6.                                             # on the size of the machines; kWh to split water for one kg of oxygen
+CYC = dict(H2=dict(x=.14, Ta=76.3, dc=1.75, r1=3.2), O2=dict(x=0., Ta=0., dc=3.82, r1=2.83)); ETA_T, ETA_C, P_HI, P_LO, T_IN_C, FREEZE, NTU_MAX = .75, .55, 1600., 200., 300., dict(H2=13.8, O2=54.4), 60.      # share through the warm turbine, K before it, K at the cold end of the exchanger, pressure ratio of the first cold turbine; efficiency of turbines and compressor; kPa; K at the compressor; K at which the liquid freezes; size of the exchangers
+def cycle(gas):
+    """helium cycle with two cold turbines one after the other and a coil in the tanks behind each. One pass with the same power would enter at 11 K and 33 K and freeze the tanks. Ideal gas, no losses of pressure"""
+    c, To = N(**CYC[gas]), T_COLD[gas]; pr = P_HI/P_LO; dr = lambda T, r: T*ETA_T*(1-r**-.4); cp, R = 5.193, 2.077; c.Ti = To+c.dc; c.a = dr(c.Ti, c.r1); c.b = dr(To, pr/c.r1); c.T1, c.T2 = c.Ti-c.a, To-c.b; c.q1, c.q2 = (1-c.x)*(To-c.T1)*cp, (1-c.x)*(To-c.T2)*cp; c.q = c.q1+c.q2; c.s1 = c.q1/c.q; c.w = R*T_IN_C*math.log(pr)/ETA_C; c.kw = c.w/c.q; c.pm = P_HI/c.r1      # kJ/kg; kW for one kW of cold; kPa behind the first turbine
+    if c.x: Tx = c.Ta-dr(c.Ta, pr); Tb = Tx+c.dc; Tr = Tx+(1-c.x)*(c.Ta-Tb); d1, d2 = c.Ta-Tr, c.dc; c.ntu = (315-c.Ta)/d1+(1-c.x)*(c.Ta-Tb)/((d1-d2)/math.log(d1/d2))+(1-c.x)*(Tx-To)/c.dc
+    else: c.ntu = (315-c.Ti)/c.dc
+    return c
 STARB, PORT = ('BIG JOAN', 'MIDDLE JOAN', 'LITTLE JOAN'), ('HENRY I', 'HENRY II', 'HENRY III')
 def _tank(gas, name, hall, area, vol, legs, full=True):
     g = GAP[gas]; dT = T_AIR-SAT[gas][0][0]; rho = SAT[gas][0][2]; m = vol*rho*FILL[gas]/1000; hfg = SAT[gas][0][4]
@@ -34,7 +41,7 @@ def tanks():
     R, L = 8.5, 15.; ri = R-SHELL-JACKET-GAP['O2']
     for i in range(3): o.append(_tank('O2', f'Ball {(1, 8, 9)[i]}', 'V12 upper room', 4*math.pi*R*R, 4/3*math.pi*ri**3, 10))
     R = 6.4; ri = R-SHELL-JACKET-GAP['O2']
-    for i in range(9): o.append(_tank('O2', f'Drum {i+1}', 'V13 lower room', 2*math.pi*R*L+2*math.pi*R*R, math.pi*ri*ri*(L-.8), 2))
+    for i in range(9): o.append(_tank('O2', f'Drum {i+1}', 'V13 lower room', 2*math.pi*R*L+2*math.pi*R*R, math.pi*ri*ri*(L-.8-ri)+2/3*math.pi*ri**3, 2))      # dished heads, half as deep as wide, S-133; the area is that of a flat drum, on the safe side
     return o
 @functools.lru_cache(None)
 def total(o2_crew=None):
@@ -50,6 +57,9 @@ def check():
         if t.full and not .5 < t.q_ins/t.area < 2.: bad.append((t.name, 'heat through the insulation, W/m2', t.q_ins/t.area))
     if not .01 < o.H2.pct < .1 or not .005 < o.O2.pct < .1: bad.append(('boil-off a day, %', o.H2.pct, o.O2.pct))
     if min(o.H2.hold, o.O2.hold) < 14: bad.append(("a closed tank holds less than 14 days", o.H2.hold, o.O2.hold))
+    for g in ('H2', 'O2'):
+        c = cycle(g)
+        if min(c.T1, c.T2) < FREEZE[g]+.8 or c.ntu > NTU_MAX or abs(c.kw*o[g].cop-1) > .02: bad.append(('helium cycle', g, c.T1, c.T2, c.ntu, c.kw, 1/o[g].cop))
     if bad: raise AssertionError(bad)
 def write():
     from sheet import write_csv

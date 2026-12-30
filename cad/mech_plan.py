@@ -1,6 +1,6 @@
 """Plan sheets M-1xx (ducts) and M-15x (pipes) and the 3D routes of both."""
 import sheet as K; from sheet import *; import basis as B, route as R, mech_model as MM, mech_plant as MP, mech_rooms as MR, mech_lanes as LN, mech_dips as DP; from mech_draw import *
-from shapely.ops import unary_union; import collections
+from shapely.ops import unary_union; import collections, mech_fuel as FU; GUEST = {v: k for k, v in FU.HOST.items()}
 fmt = lambda q: f'{q:,.0f}'
 def dtxt(s): return f'{s[0]*1000:.0f}x{s[1]*1000:.0f}'
 def lay_of(D, r):
@@ -8,7 +8,10 @@ def lay_of(D, r):
     if not hasattr(D, 'lay'): D.lay = {}
     if r.id not in D.lay:
         q = D.rooms[r.id]; L = MR.room_layout(r, q); q_s = q.qmax; db = MR.beams(r.id); br = {'s': MP.branch(q_s, MR.BR_H['s'][:1] if db else MR.BR_H['s'], 's'), 'r': MP.branch(q.ret, MR.BR_H['r'][:1] if db else MR.BR_H['r'], 'r'), 'e': MP.branch(q.exh, MR.BR_H['e'][:1] if db else MR.BR_H['e'], 'e')}; L['br'] = br; L['ducts'] = []; L['mir'] = 1; L['lines'] = {} if MR.big_room(r) and r.type != 'Flight control' and r.id not in () else MR.branches(r, q, L, br); L['diff'] = MR.diffusers(r, q, L); D.lay[r.id] = L
+        if r.id in FU.HOST: L['units'] = []; L['diff'] = []                     # sodium: no fan coil inside, one duct along the room (mech_sodium)
+        if r.id in GUEST: import mech_sodium as SO; L['units'] = L['units'][:q.n]+SO.units(GUEST[r.id])
     return D.lay[r.id]
+def L_g(D, r): return lay_of(D, r)['units'][-2:]
 def chains(E, same):
     """edges joined into straight runs of equal size: [[edges in flow order]]"""
     out = []; by = collections.defaultdict(list); [by[e.a].append(e) for e in E]; seen = set(); heads = [e for e in E]
@@ -74,6 +77,8 @@ def duct_sheet(no, z, nm, c, pdf):
         for p in L['diff']: g = diffuser(ax, t2(p), room_angle(r), .6 if sc <= 300 else .9); P.soften(g.buffer(.2*k))
     for r in rooms:
         q = D.rooms[r.id]; an = room_angle(r); name = q.tags[0] if q.n == 1 else f'{q.unit}-{r.id}-1..{q.n}'; a_ = f'S{q.qmax:.0f} R{q.ret:.0f} E{q.exh:.0f}'; fp = T2(r.fp.buffer(-.05)); sp = grid_in(fp, k, an, 9)+grid_in(fp, k, readable(an+90), 9)
+        if r.id in GUEST: q2 = D.rooms[GUEST[r.id]]; g = LineString([v.centroid.coords[0] for v in L_g(D, r)]).centroid.coords[0]; P.put([f'FCU-{q2.id}-1..{q2.n}', f'fan {fmt(q2.unit_q*q2.duty)} L/s to {q2.id}'], grid_in(fp, k, an, 9)+around(t2(g), k), 1.8, tip=t2(g))
+        if r.id in FU.HOST: name = f'air from {FU.HOST[r.id]}, M-246'
         opts = [[r.type, name, f'fan {fmt(q.unit_q*q.duty)} L/s, {q.diff} dif.' if q.diff else f'fan {fmt(q.unit_q*q.duty)} L/s', a_], [name, f'fan {fmt(q.unit_q*q.duty)}', a_], [name, a_], [name]]; ok = False
         for o in opts:
             if P.put(o, sp, 1.8, inside=fp, colors=[SOFT]+[INK]*3 if len(o) == 4 else None): ok = True; break
@@ -247,7 +252,10 @@ def pipe_sheet(no, z, nm, c, pdf):
             ch = next(x for x in (*q.chs, *q.hps) if x.room == rm); m = t2(r.c.coords[0]); P.put([ch.tag+f'  {ch.kw:.0f} kW', 'see M-2xx'], around(m, k, rad=(16, 22, 30, 38)), 1.8, tip=m)
     sp = []
     for r in rooms:
-        q = D.rooms[r.id]; an = room_angle(r); name = q.tags[0] if q.n == 1 else f'{q.unit}-{r.id}-1..{q.n}'; fp = T2(r.fp.buffer(-.05)); sp = grid_in(fp, k, an, 9)+grid_in(fp, k, readable(an+90), 9); C_ = f'C {q.cool:.1f} kW  {q.chw:.3f}'; H_ = f'H {q.heat:.1f} kW  {q.hhw:.3f}' if q.hhw else 'no heating'; W_ = f'CON {q.cond:.1f} L/h'; ok = False
+        q = D.rooms[r.id]; an = room_angle(r); name = q.tags[0] if q.n == 1 else f'{q.unit}-{r.id}-1..{q.n}'; fp = T2(r.fp.buffer(-.05)); sp = grid_in(fp, k, an, 9)+grid_in(fp, k, readable(an+90), 9); C_ = f'C {q.cool:.1f} kW  {q.chw:.3f}'
+        if r.id in GUEST: q2 = D.rooms[GUEST[r.id]]; g = LineString([v.centroid.coords[0] for v in L_g(D, r)]).centroid.coords[0]; P.put([f'FCU-{q2.id}-1..{q2.n}', f'C {q2.cool:.1f} kW  {q2.chw:.3f}', f'H {q2.heat:.1f} kW  {q2.hhw:.3f}'], sp+around(t2(g), k), 1.8, tip=t2(g), colors=[INK, CHW, HHW])
+        if r.id in FU.HOST: P.put(['No water in this room', 'M-246'], sp, 2., FIRE, inside=fp); shown += q.tags; continue
+        H_ = f'H {q.heat:.1f} kW  {q.hhw:.3f}' if q.hhw else 'no heating'; W_ = f'CON {q.cond:.1f} L/h'; ok = False
         for o in ([name, C_, H_, W_], [name, C_, H_], [name, f'C {q.chw:.3f}', f'H {q.hhw:.3f}'], [name]):
             if P.put(o, sp, 1.8, inside=fp, colors=([INK, CHW, HHW, CON])[:len(o)]): ok = True; break
             P.miss.pop()

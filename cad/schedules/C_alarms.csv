@@ -1,4 +1,10 @@
 alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+Low oxygen in a hall of the jump drive: 19.5 %,set F,P1,x,x,x,x,No way in; permit to charge lost; fans full,Leave the hall; nobody goes in without a breathing set
+Somebody counted while the permit is asked,JIL,P1,x,x,x,x,"No permit to charge, IL-J-1",Search all four zones again
+Cooling water of the jump drive lost while charging,JCW,P1,,x,,,"Charge stops, by hard wire",Do not start again before the cause is found
+Vacuum of a wheel bay lost,EVB,P1,,x,,x,IL-E brakes the wheel,Nobody enters the hall
+Coil or lead over 25 K,JHC,P1,,x,,,Permit lost; maker's chain opens the lead,Watch the helium vent; no new start
+Shield tank over 24 degC,SHT,P2,,,,,No permit to charge,Stop the second way out if the ammonia loop is ready
 Hydrogen over 0.4 % in a propellant hall,HXU,P1,x,x,x,x,Exhaust full. After 5 min at two of three: valves of the hall shut,Leave the hall; look for the leak with the cameras
 "Safety controller has tripped: gas, dump, flood, cistern",SAF,P1,x,x,x,x,"Chains of C-723, by hard wire",Read the first cause; nobody goes in
 Oxygen room over 23.5 or under 19.5 %,"OXU, OXL",P1,x,x,x,x,"Fans full, exchange with deck 23 shut",Leave the room; no flame for 30 min

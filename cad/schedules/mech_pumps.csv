@@ -36,8 +36,8 @@ SCHP-03-1,Secondary chilled water pump,03RC08,39.8,255,14.9,18.5,A,duty
 SCHP-04-2,Secondary chilled water pump,04RC08,39.8,255,14.9,18.5,B,duty
 SCHP-05-3,Secondary chilled water pump,05RC08,39.8,255,14.9,18.5,A,duty
 SCHP-06-4,Secondary chilled water pump,06RC10,39.8,255,14.9,18.5,B,standby
-HHWP-03-1,Heating water pump,03RC08,8.1,340,4.0,5.5,A,duty
-HHWP-04-2,Heating water pump,04RC08,8.1,340,4.0,5.5,B,standby
+HHWP-03-1,Heating water pump,03RC08,8.1,345,4.1,5.5,A,duty
+HHWP-04-2,Heating water pump,04RC08,8.1,345,4.1,5.5,B,standby
 NH3P-A-1,"Ammonia loop pump, outside the pressure hull",outside,102.7,165,24.9,30.0,A,duty
 NH3P-A-2,"Ammonia loop pump, outside the pressure hull",outside,102.7,165,24.9,30.0,B,duty
 NH3P-A-3,"Ammonia loop pump, outside the pressure hull",outside,102.7,165,24.9,30.0,A,standby
@@ -45,6 +45,8 @@ GWP-06-1,"Condenser water pump, generator coolers",06RC10,16.4,190,4.6,5.5,A,dut
 GWP-06-2,"Condenser water pump, generator coolers",06RC10,16.4,190,4.6,5.5,B,standby
 BCWP-23-1,Condenser water pump to the heat exchanger hall,-,75.0,115,12.7,15.0,A,standby
 BCWP-23-2,Condenser water pump to the heat exchanger hall,-,75.0,115,12.7,15.0,B,standby
+BSWP-23-1,Shield water pump of the second way out,-,40.8,95,5.7,7.5,B,standby
+BSWP-23-2,Shield water pump of the second way out,-,40.8,95,5.7,7.5,B,standby
 NCHP-32-1,Chilled water pump of the nacelle units,-,5.5,310,2.5,3.0,A,duty
 NCHP-32-2,Chilled water pump of the nacelle units,-,5.5,310,2.5,3.0,B,standby
 NCHP-32-3,Chilled water pump of the nacelle units,-,5.5,310,2.5,3.0,A,duty
@@ -53,11 +55,11 @@ NCWP-32-1,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,A,duty
 NCWP-32-2,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,B,standby
 NCWP-32-3,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,A,duty
 NCWP-32-4,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,B,standby
-FCP-24-1A,Fuel cell cooling pump,24EP07,61.5,190,17.2,22.0,A,emergency
-FCP-24-1B,Fuel cell cooling pump,24EP07,61.5,190,17.2,22.0,A,standby
-FCP-24-2A,Fuel cell cooling pump,24ES07,61.5,190,17.2,22.0,B,emergency
-FCP-24-2B,Fuel cell cooling pump,24ES07,61.5,190,17.2,22.0,B,standby
-NH3P-E-1A,Ammonia pump of the fuel cell loop,outside,84.4,190,23.6,30.0,A,emergency
-NH3P-E-1B,Ammonia pump of the fuel cell loop,outside,84.4,190,23.6,30.0,A,standby
-NH3P-E-2A,Ammonia pump of the fuel cell loop,outside,84.4,190,23.6,30.0,B,emergency
-NH3P-E-2B,Ammonia pump of the fuel cell loop,outside,84.4,190,23.6,30.0,B,standby
+FCP-24-1A,Fuel cell cooling pump,24EP07,61.6,195,17.7,22.0,A,emergency
+FCP-24-1B,Fuel cell cooling pump,24EP07,61.6,195,17.7,22.0,A,standby
+FCP-24-2A,Fuel cell cooling pump,24ES07,61.6,195,17.7,22.0,B,emergency
+FCP-24-2B,Fuel cell cooling pump,24ES07,61.6,195,17.7,22.0,B,standby
+NH3P-E-1A,Ammonia pump of the fuel cell loop,outside,84.5,190,23.6,30.0,A,emergency
+NH3P-E-1B,Ammonia pump of the fuel cell loop,outside,84.5,190,23.6,30.0,A,standby
+NH3P-E-2A,Ammonia pump of the fuel cell loop,outside,84.5,190,23.6,30.0,B,emergency
+NH3P-E-2B,Ammonia pump of the fuel cell loop,outside,84.5,190,23.6,30.0,B,standby

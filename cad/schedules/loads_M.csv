@@ -935,24 +935,24 @@ FCU-06RP01-1,Fan coil unit,06RP01,6,0.175,277,1,normal,B,yes
 FCU-06RP01-2,Fan coil unit,06RP01,6,0.175,277,1,normal,B,yes
 FCU-06RP02,Fan coil unit,06RP02,6,0.189,277,1,normal,B,yes
 FCU-06RP03,Fan coil unit,06RP03,6,0.014,277,1,normal,B,yes
-FCU-06RP04-1,Fan coil unit,06RP04,6,0.252,277,1,normal,B,yes
-FCU-06RP04-2,Fan coil unit,06RP04,6,0.252,277,1,normal,B,yes
+FCU-06RP04-1,Fan coil unit,06RP03,6,0.252,277,1,normal,B,yes
+FCU-06RP04-2,Fan coil unit,06RP03,6,0.252,277,1,normal,B,yes
 FCU-06RP05,Fan coil unit,06RP05,6,0.189,277,1,normal,B,yes
 FCU-06RP06,Fan coil unit,06RP06,6,0.014,277,1,normal,B,yes
-FCU-06RP07-1,Fan coil unit,06RP07,6,0.252,277,1,normal,B,yes
-FCU-06RP07-2,Fan coil unit,06RP07,6,0.252,277,1,normal,B,yes
+FCU-06RP07-1,Fan coil unit,06RP06,6,0.252,277,1,normal,B,yes
+FCU-06RP07-2,Fan coil unit,06RP06,6,0.252,277,1,normal,B,yes
 FCU-06RP08,Fan coil unit,06RP08,6,0.189,277,1,normal,B,yes
 FCU-06RP09,Fan coil unit,06RP09,6,0.014,277,1,normal,B,yes
 FCU-06RS01-1,Fan coil unit,06RS01,6,0.175,277,1,normal,A,yes
 FCU-06RS01-2,Fan coil unit,06RS01,6,0.175,277,1,normal,A,yes
 FCU-06RS02,Fan coil unit,06RS02,6,0.189,277,1,normal,A,yes
 FCU-06RS03,Fan coil unit,06RS03,6,0.014,277,1,normal,A,yes
-FCU-06RS04-1,Fan coil unit,06RS04,6,0.252,277,1,normal,A,yes
-FCU-06RS04-2,Fan coil unit,06RS04,6,0.252,277,1,normal,A,yes
+FCU-06RS04-1,Fan coil unit,06RS03,6,0.252,277,1,normal,A,yes
+FCU-06RS04-2,Fan coil unit,06RS03,6,0.252,277,1,normal,A,yes
 FCU-06RS05,Fan coil unit,06RS05,6,0.189,277,1,normal,A,yes
 FCU-06RS06,Fan coil unit,06RS06,6,0.014,277,1,normal,A,yes
-FCU-06RS07-1,Fan coil unit,06RS07,6,0.252,277,1,normal,A,yes
-FCU-06RS07-2,Fan coil unit,06RS07,6,0.252,277,1,normal,A,yes
+FCU-06RS07-1,Fan coil unit,06RS06,6,0.252,277,1,normal,A,yes
+FCU-06RS07-2,Fan coil unit,06RS06,6,0.252,277,1,normal,A,yes
 FCU-06RS08,Fan coil unit,06RS08,6,0.189,277,1,normal,A,yes
 FCU-06RS09,Fan coil unit,06RS09,6,0.014,277,1,normal,A,yes
 FCU-06RV04,Fan coil unit,06RV04,6,0.014,277,1,critical,B,yes
@@ -2214,21 +2214,21 @@ SCHP-03-1,Secondary chilled water pump,03RC08,3,14.916,480,3,essential,A,yes
 SCHP-04-2,Secondary chilled water pump,04RC08,4,14.916,480,3,essential,B,yes
 SCHP-05-3,Secondary chilled water pump,05RC08,5,14.916,480,3,essential,A,yes
 SCHP-06-4,"Secondary chilled water pump, standby",06RC10,6,14.916,480,3,essential,B,yes
-HHWP-03-1,Heating water pump,03RC08,3,4.037,480,3,essential,A,yes
-HHWP-04-2,"Heating water pump, standby",04RC08,4,4.037,480,3,essential,B,yes
+HHWP-03-1,Heating water pump,03RC08,3,4.097,480,3,essential,A,yes
+HHWP-04-2,"Heating water pump, standby",04RC08,4,4.097,480,3,essential,B,yes
 NH3P-A-1,"Ammonia loop pump, outside the pressure hull",,23,24.926,480,3,essential,A,yes
 NH3P-A-2,"Ammonia loop pump, outside the pressure hull",,23,24.926,480,3,essential,B,yes
 NH3P-A-3,"Ammonia loop pump, outside the pressure hull, standby",,23,24.926,480,3,essential,A,yes
 GWP-06-1,"Condenser water pump, generator coolers",06RC10,6,4.573,480,3,essential,A,yes
 GWP-06-2,"Condenser water pump, generator coolers, standby",06RC10,6,4.573,480,3,essential,B,yes
-FCP-24-1A,Fuel cell cooling pump,24EP07,24,17.178,480,3,critical,A,yes
-FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,24,17.178,480,3,critical,A,yes
-FCP-24-2A,Fuel cell cooling pump,24ES07,24,17.178,480,3,critical,B,yes
-FCP-24-2B,"Fuel cell cooling pump, standby",24ES07,24,17.178,480,3,critical,B,yes
-NH3P-E-1A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.57,480,3,critical,A,yes
-NH3P-E-1B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.57,480,3,critical,A,yes
-NH3P-E-2A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.57,480,3,critical,B,yes
-NH3P-E-2B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.57,480,3,critical,B,yes
+FCP-24-1A,Fuel cell cooling pump,24EP07,24,17.665,480,3,critical,A,yes
+FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,24,17.665,480,3,critical,A,yes
+FCP-24-2A,Fuel cell cooling pump,24ES07,24,17.665,480,3,critical,B,yes
+FCP-24-2B,"Fuel cell cooling pump, standby",24ES07,24,17.665,480,3,critical,B,yes
+NH3P-E-1A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.616,480,3,critical,A,yes
+NH3P-E-1B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.616,480,3,critical,A,yes
+NH3P-E-2A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.616,480,3,critical,B,yes
+NH3P-E-2B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.616,480,3,critical,B,yes
 GHU-23-1,Garden unit fan,23EM01,23,5.6,480,3,normal,A,yes
 GHU-23-2,Garden unit fan,23EM01,23,5.6,480,3,normal,B,yes
 GHU-23-3,Garden unit fan,23EM01,23,5.6,480,3,normal,A,yes
@@ -2257,6 +2257,8 @@ SXF-29-CSTA,"Cold store smoke fan, standby (runs only in a fire)",24EM02,24,18.2
 SXF-29-CSTB,"Cold store smoke fan, standby (runs only in a fire)",24EM02,24,18.268,480,3,life safety,B,yes
 BCWP-23-1,"Condenser water pump to the heat exchanger hall, standby (runs when the aft radiators are off)",06RC07,6,12.685,480,3,essential,A,yes
 BCWP-23-2,"Condenser water pump to the heat exchanger hall, standby (runs when the aft radiators are off)",06RC07,6,12.685,480,3,essential,B,yes
+BSWP-23-1,"Shield water pump of the second way out, standby (runs when the aft radiators are off, instead of the ammonia pumps)",06RC07,6,5.698,480,3,normal,B,yes
+BSWP-23-2,"Shield water pump of the second way out, standby (runs when the aft radiators are off, instead of the ammonia pumps)",06RC07,6,5.698,480,3,normal,B,yes
 HLD-23-1,Cargo hold unit fan,23EM01,23,5.6,480,3,normal,A,yes
 HLD-23-2,Cargo hold unit fan,23EM01,23,5.6,480,3,normal,B,yes
 HLD-23-3,"Cargo hold unit fan, standby",23EM01,23,5.6,480,3,normal,A,yes
@@ -2457,10 +2459,10 @@ HWP-29-S,"Cooling water pump of the helium compressors, V10",,29,7.649,480,3,nor
 HHC-29-P1,"Helium compressor, hydrogen tanks V11",,29,472.105,480,3,normal,A,yes
 HHC-29-P2,"Helium compressor, hydrogen tanks V11",,29,472.105,480,3,normal,B,yes
 HWP-29-P,"Cooling water pump of the helium compressors, V11",,29,7.649,480,3,normal,B,yes
-OHC-29-U,"Helium compressor, oxygen tanks V12",,29,44.253,480,3,normal,A,yes
-OWP-29-U,"Cooling water pump of the helium compressors, V12",,29,0.393,277,1,normal,A,yes
-OHC-29-L,"Helium compressor, oxygen tanks V13",,29,110.632,480,3,normal,B,yes
-OWP-29-L,"Cooling water pump of the helium compressors, V13",,29,0.982,480,3,normal,B,yes
+OHC-29-U,"Helium compressor, oxygen tanks V12",,29,54.633,480,3,normal,A,yes
+OWP-29-U,"Cooling water pump of the helium compressors, V12",,29,0.476,277,1,normal,A,yes
+OHC-29-L,"Helium compressor, oxygen tanks V13",,29,136.583,480,3,normal,A,yes
+OWP-29-L,"Cooling water pump of the helium compressors, V13",,29,1.189,480,3,normal,A,yes
 LKF-17-S,Fan of the lock between propellant hall and oxygen room,,17,0.03,277,1,life safety,A,yes
 LKF-17-P,Fan of the lock between propellant hall and oxygen room,,17,0.03,277,1,life safety,B,yes
 LKF-32-S,Fan of the lock between propellant hall and oxygen room,,32,0.03,277,1,life safety,A,yes
@@ -2471,3 +2473,37 @@ CVF-35-1,"Entry fan of the cistern, supply, runs only with a permit",,35,2.0,480
 CVF-35-2,"Entry fan of the cistern, supply, runs only with a permit",,35,2.0,480,3,normal,B,yes
 CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a permit",,35,2.0,480,3,normal,A,yes
 CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a permit",,35,2.0,480,3,normal,B,yes
+JAU-32-1,"Air unit of the jump drive hall, stays on the net of the ship",,32,3.5,480,3,life safety,B,yes
+EAU-32-S1,"Air unit of an energy hall, stays on the net of the ship",,32,1.75,480,3,life safety,A,yes
+EAU-32-P1,"Air unit of an energy hall, stays on the net of the ship",,32,1.75,480,3,life safety,B,yes
+JAU-32-2,Air unit of the jump drive hall,,32,3.5,480,3,"jump drive, ready",JD,yes
+JAU-32-3,"Air unit of the jump drive hall, standby",,32,3.5,480,3,"jump drive, ready",JD,yes
+EAU-32-S2,Air unit of an energy hall,,32,1.75,480,3,"jump drive, ready",JD,yes
+EAU-32-S3,"Air unit of an energy hall, standby",,32,1.75,480,3,"jump drive, ready",JD,yes
+EVP-32-S1,"Vacuum pump of the wheel bays, runs only after service",,32,11.0,480,3,"jump drive, service",JD,yes
+EVP-32-S2,"Vacuum pump of the wheel bays, runs only after service",,32,11.0,480,3,"jump drive, service",JD,yes
+EAU-32-P2,Air unit of an energy hall,,32,1.75,480,3,"jump drive, ready",JD,yes
+EAU-32-P3,"Air unit of an energy hall, standby",,32,1.75,480,3,"jump drive, ready",JD,yes
+EVP-32-P1,"Vacuum pump of the wheel bays, runs only after service",,32,11.0,480,3,"jump drive, service",JD,yes
+EVP-32-P2,"Vacuum pump of the wheel bays, runs only after service",,32,11.0,480,3,"jump drive, service",JD,yes
+JHC-32-1,Helium compressor of the 20 K machine,,32,95.179,480,3,"jump drive, ready",JD,yes
+JHC-32-2,Helium compressor of the 80 K machine,,32,170.153,480,3,"jump drive, ready",JD,yes
+JHC-32-3,"Helium compressor, standby for both",,32,170.153,480,3,"jump drive, ready",JD,yes
+JCP-29-S1,"Cooling water pump, charging",,29,65.117,480,3,"jump drive, charging",JD,yes
+JSP-29-S1,"Shield water pump, charging",,29,41.406,480,3,"jump drive, charging",JD,yes
+JCP-29-S2,"Small cooling and shield water pumps, ready",,29,7.177,480,3,"jump drive, ready",JD,yes
+JCP-29-P1,"Cooling water pump, charging",,29,65.117,480,3,"jump drive, charging",JD,yes
+JSP-29-P1,"Shield water pump, charging",,29,41.406,480,3,"jump drive, charging",JD,yes
+JCP-29-P2,"Small cooling and shield water pumps, ready",,29,3.589,480,3,"jump drive, ready",JD,yes
+JSF-32-1,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes
+JSF-32-2,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes
+JSF-32-3,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes
+JSF-32-4,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes
+GOP-RP04-A,Oil pump of the cooler of generator SSTG-B2,06RP03,6,2.019,480,3,critical,B,yes
+GOP-RP04-B,"Oil pump of the cooler of generator SSTG-B2, standby",06RP03,6,2.019,480,3,critical,A,yes
+GOP-RP07-A,Oil pump of the cooler of generator SSTG-B1,06RP06,6,2.019,480,3,critical,B,yes
+GOP-RP07-B,"Oil pump of the cooler of generator SSTG-B1, standby",06RP06,6,2.019,480,3,critical,A,yes
+GOP-RS04-A,Oil pump of the cooler of generator SSTG-A2,06RS03,6,2.019,480,3,critical,A,yes
+GOP-RS04-B,"Oil pump of the cooler of generator SSTG-A2, standby",06RS03,6,2.019,480,3,critical,B,yes
+GOP-RS07-A,Oil pump of the cooler of generator SSTG-A1,06RS06,6,2.019,480,3,critical,A,yes
+GOP-RS07-B,"Oil pump of the cooler of generator SSTG-A1, standby",06RS06,6,2.019,480,3,critical,B,yes

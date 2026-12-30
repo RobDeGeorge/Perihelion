@@ -215,6 +215,17 @@ NCH-32-1 to 4.XV-1,"Shut-off, evaporator and condenser, 4 each",Butterfly,DN80,5
 HXU-17-S.TV-1,Cooling coil,PICV,DN32,0.80,2-10 V,spring,shut
 HXU-17-P.TV-1,Cooling coil,PICV,DN32,0.80,2-10 V,spring,shut
 OXU-21.TV-1,Cooling coil,PICV,DN25,0.36,2-10 V,spring,shut
+NAR-06RP04.XV-1,"Oil of the generator cooler, 2 valves",Butterfly,DN100,8.6,24 V open/shut,spring,shut
+NAR-06RP04.TV-1,Water of the oil cooler,PICV,DN65,5.1,2-10 V,spring,shut
+NAR-06RP07.XV-1,"Oil of the generator cooler, 2 valves",Butterfly,DN100,8.6,24 V open/shut,spring,shut
+NAR-06RP07.TV-1,Water of the oil cooler,PICV,DN65,5.1,2-10 V,spring,shut
+NAR-06RS04.XV-1,"Oil of the generator cooler, 2 valves",Butterfly,DN100,8.6,24 V open/shut,spring,shut
+NAR-06RS04.TV-1,Water of the oil cooler,PICV,DN65,5.1,2-10 V,spring,shut
+NAR-06RS07.XV-1,"Oil of the generator cooler, 2 valves",Butterfly,DN100,8.6,24 V open/shut,spring,shut
+NAR-06RS07.TV-1,Water of the oil cooler,PICV,DN65,5.1,2-10 V,spring,shut
+JAU-32.TV-1,Cooling coil,PICV,DN40,1.60,2-10 V,spring,open
+EAU-32-S.TV-1,Cooling coil,PICV,DN50,2.75,2-10 V,spring,open
+EAU-32-P.TV-1,Cooling coil,PICV,DN50,2.75,2-10 V,spring,open
 CH-24-1.XV-1,Evaporator,Butterfly,DN200,61.7,24 V open/shut,none,stays
 CH-24-1.TV-1,Condenser mixing,"3-way, linear",DN250,71.7,2-10 V,spring,to exchanger
 CH-24-2.XV-1,Evaporator,Butterfly,DN200,61.7,24 V open/shut,none,stays
@@ -245,8 +256,8 @@ CH-06-4.TV-1,Condenser mixing,"3-way, linear",DN200,46.2,2-10 V,spring,to exchan
 RAD-A.TV-1,Bypass of the radiators,"Globe, steel",DN150,31,4-20 mA,spring,shut
 RAD-A.XV-A1 to B12,"Radiator panels, 24 no.","Bellows, steel",DN100,8.6,28 V latching,none,stays
 CHW-A.XV-1,Make-up water,Solenoid,DN20,0.5,24 V,spring,shut
-"FCL-24-1, 2.XV-1","Panel pairs to the fuel cells, 6 pairs","3-way, steel, 2 each",DN125,28.1,28 V latching,none,stays
-"FCL-24-1, 2.TV-1",Bypass of the exchanger FCX,Globe,DN200,61.5,4-20 mA,spring,shut
+"FCL-24-1, 2.XV-1","Panel pairs to the fuel cells, 6 pairs","3-way, steel, 2 each",DN125,28.2,28 V latching,none,stays
+"FCL-24-1, 2.TV-1",Bypass of the exchanger FCX,Globe,DN200,61.6,4-20 mA,spring,shut
 "VNT-01-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
 "VNT-03-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
 "VNT-03A-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut

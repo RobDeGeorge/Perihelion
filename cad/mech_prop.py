@@ -57,7 +57,7 @@ def size():
     # machines that keep the tanks from boiling
     b = CY.total(); M = []; R_, G, T0 = 2.077, 1.667, CY.T_REJ
     for gas, tag, z, q, n in (('H2', 'S', 'V10', sum(t.q for t in CY.tanks() if t.hall[:3] == 'V10')/1000, 2), ('H2', 'P', 'V11', sum(t.q for t in CY.tanks() if t.hall[:3] == 'V11')/1000, 2), ('O2', 'U', 'V12', D.O2U.tank_kw[0], 1), ('O2', 'L', 'V13', D.O2L.tank_kw[0], 1)):
-        m = N(gas=gas, tag=tag, hall=z, q=q, n=n); m.cap = 2.5*math.ceil(q*CY.RESERVE/n/2.5); m.kw = m.cap/b[gas].cop; m.run = q/b[gas].cop; w = R_*T0*math.log(8)/.55; m.flow = m.kw*n/w; m.lo, m.hi = m.flow/(200/(R_*T0)), m.flow/(1600/(R_*T0)); pk = lambda v, u: next(p for p in MM.PIPES if math.pi/4*(p[1]/1000)**2*u >= v) if any(math.pi/4*(p[1]/1000)**2*u >= v for p in MM.PIPES) else MM.PIPES[-1]; m.plo, m.phi = pk(m.lo, 25.), pk(m.hi, 15.); m.rej = m.run+q; m.cw = (m.kw*n+m.cap*n)/(4.18*10); m.scw = size_pipe(m.cw); M.append(m)
+        m = N(gas=gas, tag=tag, hall=z, q=q, n=n); m.cap = 2.5*math.ceil(q*CY.RESERVE/n/2.5); m.kw = m.cap/b[gas].cop; m.run = q/b[gas].cop; m.cyc = CY.cycle(gas); m.flow = m.cap*n/m.cyc.q; m.lo, m.hi = m.flow/(200/(R_*T0)), m.flow/(1600/(R_*T0)); pk = lambda v, u: next(p for p in MM.PIPES if math.pi/4*(p[1]/1000)**2*u >= v) if any(math.pi/4*(p[1]/1000)**2*u >= v for p in MM.PIPES) else MM.PIPES[-1]; m.plo, m.phi = pk(m.lo, 25.), pk(m.hi, 15.); m.rej = m.run+q; m.cw = (m.kw*n+m.cap*n)/(4.18*10); m.scw = size_pipe(m.cw); M.append(m)
     D.M = M; D.run = sum(m.run for m in M); D.rej = sum(m.rej for m in M); D.kw = sum(m.kw*m.n for m in M); D.cold = sum(m.q for m in M)
     # shield tank
     t = D.tun = N(people=VISIT['tunnel']); DY, DR = SH['dome']; r = 2.25; ye = SH['y1']-8; ang = math.pi+2*math.asin(1/r); L = (DY-.94*DR-SH['y0'])+(ye-DY-.94*DR); sec = r*r/2*(ang-math.sin(ang)) if ang < 2*math.pi else 0; cap = DR
@@ -85,6 +85,53 @@ SPINE = [(73.7, -262.), (60., -262.)]; SPINE_A, SPINE_F = [(60., -262.), (60., -
 STUBS = [(60., y) for y in (-294., -284., -276., -268., -260., -244., -238.)]+[(54.5, -227.25), (50.2, -220.4)]
 def rack(k): return [(78.9, -300.), (78.9, -291.), *[(wall(y)-1.0, y) for y in (-285., -276., -268., -262.6+0.)]]
 LEV = dict(chf=5.0, chr=5.35, hhp=5.7, hlp=6.15, xfer=6.65)
+FL_C = (((-362.4, -371.4), (-365.028, -374.028)), ((-366.8, -375.8), (-364.173, -373.173)))      # y of the flanges of the compressors HHC, starboard and port: high pressure, return
+COLD_D = dict(H2=.22, O2=.15)                                              # m, vacuum jacket of a cold helium pipe
+CIRC = dict(V10=(('BIG JOAN',), ('MIDDLE JOAN', 'LITTLE JOAN')), V11=(('HENRY I',), ('HENRY II',)), V12=(('Ball 8',), ('Ball 1', 'Ball 9')), V13=(tuple(f'Drum {i}' for i in (6, 7, 8, 9)), tuple(f'Drum {i}' for i in (1, 2, 3, 4, 5))))      # tanks on the first and on the second cold turbine
+def cold_h2(sx):
+    """four cold mains of a propellant hall, starboard: both cold boxes feed the same four, circuit 1 to the big tank, circuit 2 to the others"""
+    o = []; XH, XR = 75.2, 75.55; big, mid, lit = ((x, y, t_+r*.5-.1) for x, y, r, t_ in PR['tanks'])
+    F = (((74.308, -263.062), None, (73.092, -260.738), None, 4.5, -260.1), ((74.308, -264.278), None, (73.092, -259.522), None, 4.8, -260.55), ((73.7, -262.886), -262.7, (73.7, -260.914), -261.1, 3.9, -259.65), ((73.7, -264.454), -264.65, (73.7, -259.346), -259.16, 4.2, -259.35))      # flange of box 1, step aside, the same of box 2, height of the main, y of the upright: 1 in, 1 back, 2 in, 2 back
+    F = tuple(((a[0] if sx > 0 else 147.4-a[0], a[1]), s if sx > 0 else None, (b[0] if sx > 0 else 147.4-b[0], b[1]), q if sx < 0 else None, z, yr) for a, s, b, q, z, yr in F)      # the machines are not mirrored: over one box the pipe of coil 2 steps round coil 1
+    for n, (a, st, b, sb, z, yr) in enumerate(F):
+        ya, yb = st or a[1], sb or b[1]; o.append([(*a, 3.2), (*a, z), *([(a[0], ya, z)] if st else []), (XH, ya, z)]); o.append([(*b, 3.2), (*b, z), *([(b[0], yb, z)] if sb else []), (XH, yb, z)]); ys = (ya, yb, yr); o.append([(XH, min(ys), z), (XH, max(ys), z)]); zt = HEZ+.25*(n < 2)
+        if n < 2: x = big[0]+2.1+.4*n; o.append([(XH, yr, z), (XR, yr, z), (XR, yr, zt), (x, yr, zt), (x, big[1], zt), (x, big[1], big[2])])
+        else:
+            i = n-2; x = mid[0]+2.7+.4*i; ye = mid[1]+.8*i; yt = mid[1]-.8+1.6*i; o.append([(XH, yr, z), (XR, yr, z), (XR, yr, zt), (x, yr, zt), (x, ye, zt), (x, ye, mid[2])])      # the branch passes the DN 800 vent of the tank (set P), one pipe on each side
+            if sx > 0: o.append([(x, yt, zt), (lit[0]+2.1+.4*i, yt, zt), (lit[0]+2.1+.4*i, lit[1], zt), (lit[0]+2.1+.4*i, lit[1], lit[2])])
+    return o
+def cold_o2(k):
+    """four cold mains of an oxygen room behind the tanks, and two pipes to every tank"""
+    o = []; bx, by, bz, *_, dh = UNIT['OCB_'+k]; zf = bz+dh; F = ((bx-.322, by-.362), (bx-.322, by+.282), (bx, by-.456), (bx, by+.376))
+    if k == 'U':
+        ym = -299.3; r = 8.75; yc, zc = -288.6, 20.5      # beside the posts of the gallery
+        for n, ((x, y), z) in enumerate(zip(F, (17.0, 17.4, 17.8, 18.2))):
+            X_ = (1.2,) if n < 2 else (-24.8, 27.2); o.append([(x, y, zf), (x, y, z), (x, ym, z)]); o.append([(min(x, *X_), ym, z), (max(x, *X_), ym, z)]); [o.append([(q, ym, z), (q, yc-math.sqrt(r*r-1.2**2-(z-zc)**2), z)]) for q in X_]
+    else:
+        ym, yb = -297.6, -297.2
+        for n, ((x, y), z) in enumerate(zip(F, (-23.8, -24.2, -23.0, -23.4))):
+            X_ = (-21.75, -7.25, 7.25, 21.75) if n < 2 else (-29., -14.5, 0., 14.5, 29.); zt = -17.4 if n < 2 else -28.4; e = -.3 if n % 2 == 0 else .3; X_ = [q+e for q in X_]
+            o.append([(x, y, zf), (x, y, z), (x, ym, z)]); o.append([(min(x, *X_), ym, z), (max(x, *X_), ym, z)]); [o.append([(q, ym, z), (q, yb, z), (q, yb, zt), (q, -295.2, zt)]) for q in X_]
+    return o
+def circuits():
+    """[(hall, circuit, tanks, heat kW, what the turbine gives with all boxes on duty kW, K in)]"""
+    o = []; T = {t.name: t for t in CY.tanks()}
+    for m in size().M:
+        c = m.cyc
+        for i, L in enumerate(CIRC[m.hall]): o.append((m.hall, i+1, L, sum(T[t].q for t in L)/1000, m.cap*m.n*(c.s1 if i == 0 else 1-c.s1), c.T1 if i == 0 else c.T2))
+    return o
+def self_hits():
+    """cold and warm helium pipes against each other and against the other new pipes of these halls"""
+    import mech_lines as LI; P = [(t, nm, np.array(a, float), np.array(b, float), d, i) for i, (t, nm, p, d) in enumerate(pipes()) for a, b in zip(p, p[1:]) if math.dist(a, b) > .01]; bad = []
+    for u in range(len(P)):
+        t, nm, a, b, d, i = P[u]
+        if not t.startswith('HE '): continue
+        for v in range(len(P)):
+            t2, n2, p, q, e, j = P[v]
+            if i == j or (t2.startswith('HE ') and v < u) or (np.minimum(a, b)-d > np.maximum(p, q)+e).any() or (np.maximum(a, b)+d < np.minimum(p, q)-e).any(): continue
+            g = LI.seg(a, b, p, q)-d/2-e/2
+            if g < -.005 and not (t == t2 and nm == n2 and min(LI.seg(a, a, p, q), LI.seg(b, b, p, q), LI.seg(p, p, a, b), LI.seg(q, q, a, b)) < .2): bad.append((round(g*1000), t, nm, t2, n2, [round(float(x), 2) for x in (*a, *b)], [round(float(x), 2) for x in (*p, *q)]))
+    return bad
 @functools.lru_cache(None)
 def pipes():
     """[(tag, system, points, diameter)]"""
@@ -96,17 +143,23 @@ def pipes():
         xd = 72.6; yd = cy-dy/2-.9; add('HXS', 'supply air', X([(cx, cy-dy/2, 25.6), (cx, yd, 25.6), (cx, yd, -33.6)]), DUCT_D); add('HXS', 'supply air', X([(cx, yd, -33.6), (76.95, -276.5, -33.6), (78.0, -286., -33.6), (78.6, -297.6, -33.6)]), .8); add('HXS', 'supply air', X([(cx, yd, -33.6), (72.6, -262., -33.6), (72.6, -249., -33.6), (62.6, -236.8, -33.6)]), .8)
         d1 = MM.PIPE_OD[h.pipe[0]]+.05
         for i, (nm, k) in enumerate((('chilled water flow', 'chf'), ('chilled water return', 'chr'))): xs = 81.4-.24*i; ys = -356.-.24*i; add('CHW PRH', nm, X([(xs, ys, 2.6-.2*i), (79.3, ys, 2.6-.2*i), (79.3, ys, LEV[k]), (79.3, -304., LEV[k]), *[(x, y, LEV[k]) for x, y in rack(0)[:-1]], (75.9, -263.9+.3*i, LEV[k]), (75.9, -263.9+.3*i, 25.2), (cx+dx/2, -263.9+.3*i, 25.2)]), d1)
-        for i, (nm, k, p, y0) in enumerate((('helium high pressure', 'hhp', m.phi, -358.6), ('helium return', 'hlp', m.plo, -357.9))): add('HE PRH', nm, X([(79.3-.45*i, -373.6, -20.5), (79.3-.45*i, y0, -20.5), (79.3-.45*i, y0, LEV[k]), (79.3, y0, LEV[k]), (79.3, -304., LEV[k]), *[(x, y, LEV[k]) for x, y in rack(0)], (76.0-.3*i, -261.9+.55*i, LEV[k]), (76.0-.3*i, -261.9+.55*i, 3.45-.25*i), (cx, -261.9+.55*i, 3.45-.25*i)]), p[2]/1000)
+        side = 0 if sx > 0 else 1
+        for i, (nm, k, p, y0) in enumerate((('helium high pressure', 'hhp', m.phi, -358.6), ('helium return', 'hlp', m.plo, -357.9))):
+            xm, zm = 79.3-.45*i, -20.1-.4*i; zc = (3.28, 3.56)[i]; ye = min(FL_C[side][i]); xe = (72.95, 73.435)[i]
+            add('HE PRH', nm, X([(xm, ye, zm), (xm, y0, zm), (xm, y0, LEV[k]), (79.3, y0, LEV[k]), (79.3, -304., LEV[k]), *[(x, y, LEV[k]) for x, y in rack(0)], (76.0-.3*i, -261.9+.55*i, LEV[k]), (76.0-.3*i, -261.9+.55*i, zc), (xe, -261.9+.55*i, zc)]), p[2]/1000)
+            for y in FL_C[side][i]: add('HE PRH', nm, X([(xm, y, zm), ((78.38, 79.62)[i], y, zm), ((78.38, 79.62)[i], y, -21.0)]), p[2]/1000)
+            xo, xi, ro, ri = (72.95, 74.5, 73.435, 73.965) if sx > 0 else (74.5, 72.95, 73.965, 73.435)      # high pressure and return over box 1, box 2
+            W_ = (((xo, -261.9), (xo, -264.278), (ro, -264.278)), ((xi, -261.9), (xi, -259.522), (ri, -259.522))) if i == 0 else (((ro, -261.35), (ro, -263.062)), ((ri, -261.35), (ri, -260.738)))
+            for w_ in W_: add('HE PRH', nm, X([*[(x, y, zc) for x, y in w_], (*w_[-1], 3.2)]), p[2]/1000)
         add('XFR PRH', 'exhaust air', X([(cx+.6, cy-dy/2, 25.0), (cx+1.9, cy-dy/2, 25.0), (cx+1.9, cy-dy/2, LEV['xfer']), *[(x, y, LEV['xfer']) for x, y in rack(0)[::-1][2:]], (78.9, -303.8, LEV['xfer'])]), .2)
-        T = [(t_, i) for i, t_ in enumerate(PR['tanks']) if not (sx < 0 and i == 2)]
-        for j, ((x, y, r, t_), i) in enumerate(T): e = 1 if i else -1; xv = 75.55; yv = -260.1+.45*j; xt = x+(2.1, 2.7, 2.1)[i]; zt = t_+r*.5; add('HE TANK', 'helium cold', X([(cx+.2*j, yv, 3.2), (cx+.2*j, yv, 3.6), (xv, yv, 3.6), (xv, yv, HEZ+.25*(j == 0)), (xt, yv, HEZ+.25*(j == 0)), (xt, y, HEZ+.25*(j == 0)), (xt, y, zt-.1)]), .22)
+        for q in cold_h2(sx): add('HE TANK', 'helium cold', X(q), COLD_D['H2'])
     # oxygen rooms: from the lobby of deck 23, never from the hydrogen side
     for key, hh, zu, zp in (('OXU', D.O2U, 8., 10.75), ('OXL', D.O2L, -36., -33.3)):
         ux, uy, uz, dx, dy, dh = U[key]; d1 = MM.PIPE_OD[hh.pipe[0]]+.05; up = zu > 0; e = 1 if up else -1; xs = -7.4 if up else -7.75
         for i, nm in enumerate(('chilled water flow', 'chilled water return')) if hh.cool > 0 else ():
             x0 = (-5.95, -5.53)[i]; y1 = -270.05-.45*i; zz = 5.0+.35*i+(0 if up else .7); xr = xs-(.15*i if up else .15*i); yv = -280.6; zr = 33.4 if up else -5.2
-            if up: P = [(x0, -270.05, zz), (x0, y1, zz), (xr, y1, zz), (xr, yv, zz), (xr, yv, 10.7+.2*i), (xr, -294.9-.2*i, 10.7+.2*i), (ux-1.9+.4*i, -294.9-.2*i, 10.7+.2*i), (ux-1.9+.4*i, uy+.2, 10.7+.2*i), (ux-1.9+.4*i, uy+.2, uz+dh)]
-            else: xm = -6.2+.25*i; P = [(x0, -270.05, zz), (x0, y1, zz), (xr, y1, zz), (xr, -276.5, zz), (xm, -276.5, zz), (xm, -279.2, zz), (xm, -279.2, -5.4-.2*i), (xm, -296.3-.2*i, -5.4-.2*i), (ux+.4*i, -296.3-.2*i, -5.4-.2*i), (ux+.4*i, uy+.3, -5.4-.2*i), (ux+.4*i, uy+.3, uz+dh)]
+            if up: P = [(x0, -270.05, zz), (x0, y1, zz), (xr, y1, zz), (xr, yv, zz), (xr, yv, 10.7+.2*i), (xr-1.7, yv, 10.7+.2*i), (xr-1.7, -294.9+.2*i, 10.7+.2*i), (ux-1.9+.4*i, -294.9+.2*i, 10.7+.2*i), (ux-1.9+.4*i, uy+.2, 10.7+.2*i), (ux-1.9+.4*i, uy+.2, uz+dh)]
+            else: xm = -6.2+.25*i; P = [(x0, -270.05, zz), (x0, y1, zz), (xr, y1, zz), (xr, -276.5, zz), (xm, -276.5, zz), (xm, -279.2, zz), (xm, -279.2, -5.0-.2*i), (xm, -296.0-.5*i, -5.0-.2*i), (ux+.4*i, -296.0-.5*i, -5.0-.2*i), (ux+.4*i, uy+.3, -5.0-.2*i), (ux+.4*i, uy+.3, uz+dh)]
             add(f'CHW {key}', nm, P, d1)
         for i, nm in enumerate(('supply air', 'exhaust air')):
             yy = -285.+1.2*i+(0 if up else 3.0); xv = -6.1; add(f'XFR {key}', nm, [(-7.2, yy, 3.4), (xv, yy, 3.4), (xv, yy, 9.6 if up else -4.9)], .2)
@@ -116,7 +169,10 @@ def pipes():
     m1, m2 = D.M[2], D.M[3]
     for m, k, zz, x0 in ((m1, 'U', 12.4, 38.1), (m2, 'L', -6.6, 38.1)):
         bx, by, bz, dx, dy, dh = U['OCB_'+k]; j = 0 if k == 'U' else 1
-        for i, (nm, p) in enumerate((('helium high pressure', m.phi), ('helium return', m.plo))): add('HE OXY', nm, [(40.9, U['OHC'][j][1]+.3*i, -21.8), (40.9, U['OHC'][j][1]+.3*i, -21.3+.0*i), (38.1+.3*i-.0*j, U['OHC'][j][1]+.3*i, -21.3), (38.1+.3*i, U['OHC'][j][1]+.3*i, zz+.35*i), (38.1+.3*i, -299.2+.0*i, zz+.35*i), (38.1+.3*i, -299.2, zz+.35*i), (bx+.3*i, -299.2, zz+.35*i), (bx+.3*i, -299.2, bz+dh+.25), (bx+.3*i, by, bz+dh+.25)], p[2]/1000+.0)
+        zf = bz+dh; fx, fy = (bx+.14, by-.362), (bx+.14, by+.282); yo = U['OHC'][j][1]
+        add('HE OXY', 'helium high pressure', [(41.6, yo-.86, -21.8), (41.6, yo-.86, -21.3), (38.1, yo-.86, -21.3), (38.1, yo-.86, zz), (38.1, -299.2, zz), (bx+.42, -299.2, zz), (bx+.42, -299.2, zf+.25), (bx+.42, fy[1], zf+.25), (*fy, zf+.25), (*fy, zf)], m.phi[2]/1000)
+        add('HE OXY', 'helium return', [(40.22, yo-.229, -21.8), (40.22, yo-.229, -21.3), (38.4, yo-.229, -21.3), (38.4, yo-.229, zz+.35), (38.4, -299.2, zz+.35), (fx[0], -299.2, zz+.35), (fx[0], -299.2, zf+.25), (*fx, zf+.25), (*fx, zf)], m.plo[2]/1000)
+        for q in cold_o2(k): add('HE OXY', 'helium cold', q, COLD_D['O2'])
     for sx in (1, -1):
         for z0, z1 in ((22.8, 26.3), (-19.5, -33.9)): add('LKS', 'supply air', [(sx*40.5, -304.6, z0), (sx*40.5, -301.2, z0), (sx*40.5, -301.2, z1), (sx*40.5, -298.4, z1)], .2)      # locks between the halls: air of the heat exchanger hall, inside the 3 m thick wall
     for sx, nm in ((1, 'supply air'), (-1, 'exhaust air')): add('CVS' if sx > 0 else 'CVE', nm, [(sx*23.4, -391.5, -37.1), (sx*23.4, -382.6, -37.1)], .9)
@@ -210,16 +266,18 @@ def loads():
     for t in 'SP': [r(f'HXF-17-{t}{i+1}', 'Roof exhaust fan of a propellant hall, explosion-proof'+(', standby' if i == 2 else ''), 17, D.H2.fan_kw, 'life safety', ('A', 'B', 'A+B')[i]) for i in range(3)]
     for k, h in (('U', D.O2U), ('L', D.O2L)): [r(f'OXF-{h.no}-{k}{i+1}', f'Floor exhaust fan, {h.name.lower()}, oil-free'+(', standby' if i == 2 else ''), h.no, h.fan_kw, 'life safety', ('A', 'B', 'A+B')[i]) for i in range(3)]
     for m in D.M:
-        nm = 'hydrogen' if m.gas == 'H2' else 'oxygen'; p = ('HHC' if m.gas == 'H2' else 'OHC')+'-29-'+m.tag; [r(f'{p}{i+1}' if m.n > 1 else p, f'Helium compressor, {nm} tanks {m.hall}', 29, m.kw, 'normal', 'AB'[i] if m.n > 1 else 'AB'[m.tag == 'L']) for i in range(m.n)]; r(p.replace('HC', 'WP'), f'Cooling water pump of the helium compressors, {m.hall}', 29, m.cw*200/1000/.60, 'normal', 'A' if m.tag in 'SU' else 'B')
+        nm = 'hydrogen' if m.gas == 'H2' else 'oxygen'; p = ('HHC' if m.gas == 'H2' else 'OHC')+'-29-'+m.tag; [r(f'{p}{i+1}' if m.n > 1 else p, f'Helium compressor, {nm} tanks {m.hall}', 29, m.kw, 'normal', 'AB'[i] if m.n > 1 else 'A') for i in range(m.n)]; r(p.replace('HC', 'WP'), f'Cooling water pump of the helium compressors, {m.hall}', 29, m.cw*200/1000/.60, 'normal', 'B' if m.tag == 'P' else 'A')      # both oxygen sets hang on the transformer TX-HC-A of set E
     [r(f'LKF-{dk}-{t}', 'Fan of the lock between propellant hall and oxygen room', dk, D.lock/1000*150/FAN_EFF/1000, 'life safety', 'A' if t == 'S' else 'B') for dk in (17, 32) for t in 'SP']; [r(f'TUF-13-{t}', 'Supply fan of the shield tank tunnel'+(', standby' if t == 'B' else ''), 13, D.tun.kw, 'essential', t) for t in 'AB']
     [r(f'CVF-35-{i+1}', 'Entry fan of the cistern, '+('supply' if i < 2 else 'exhaust')+', runs only with a permit', 35, D.cis.kw, 'normal', 'AB'[i % 2]) for i in range(4)]; return o
 def check(D_, routes=None):
     """[(name, ok, text)]"""
-    D = size(); b, n, ub, nu = model_hits(); h = D.H2; CY.check(); K = [dict(sys=s, tag=t, pts=p, d=d) for t, s, p, d in pipes()]; dh = door_hits(K); spare = D_.nac.kw-D_.nac.load; q = D_.plant['aft']; sp_ch = q.n_ch*q.ch_kw-q.block; m = lambda t: min(p[0] for tg, _, P, _ in pipes() if tg == t for p in P); ox = [abs(p[0]) for tg, _, P, _ in pipes() if tg[-3:] in ('OXU', 'OXL', 'OXY') or tg[:2] == 'OX' for p in P]; hy = [abs(p[0]) for tg, _, P, _ in pipes() if tg[-3:] in ('PRH', 'ANK') or tg[:2] == 'HX' for p in P if p[1] > -304]
+    D = size(); b, n, ub, nu = model_hits(); h = D.H2; CY.check(); K = [dict(sys=s, tag=t, pts=p, d=d) for t, s, p, d in pipes()]; dh = door_hits(K); spare = D_.nac.kw-D_.nac.load; q = D_.plant['aft']; sp_ch = q.n_ch*q.ch_kw-q.block; m = lambda t: min(p[0] for tg, _, P, _ in pipes() if tg == t for p in P); ox = [abs(p[0]) for tg, _, P, _ in pipes() if tg[-3:] in ('OXU', 'OXL', 'OXY') or tg[:2] == 'OX' for p in P if p[1] > -304]; hy = [abs(p[0]) for tg, _, P, _ in pipes() if tg[-3:] in ('PRH', 'ANK') or tg[:2] == 'HX' for p in P if p[1] > -304]
     T = [('New halls: air units, cold boxes, compressors stand clear of the ship model', not ub, f'{nu} units {ub[:4] or ""}'), ('New halls: ducts and pipes clear the ship model, starboard and port', not b, f'{n} pieces {b[:4] or ""}'), ('New halls: no duct or pipe in the opening or pocket of a hall door', not dh, f'{len(keepouts())} doors {dh[:3] or ""}'),
          ('Propellant halls: roof exhaust keeps the named leak under 25 % of the lower limit', h.q >= h.need, f'{h.q:.1f} m3/s for {h.need:.1f}'), ('Oxygen rooms: floor exhaust keeps the named leak under 23.5 %', min(D.O2U.q-D.O2U.need, D.O2L.q-D.O2L.need) >= 0, f'{D.O2U.q:.1f} m3/s for {max(D.O2U.need, D.O2L.need):.1f}'), ('Chillers of the nacelle halls carry a propellant hall too', spare >= h.cool, f'{spare:.1f} kW spare for {h.cool:.1f}'), ('Aft chillers carry the oxygen rooms too', sp_ch >= D.O2U.cool+D.O2L.cool, f'{sp_ch:.0f} kW spare for {D.O2U.cool+D.O2L.cool:.1f}'),
          ('Pipes of the oxygen rooms stay inboard of 41.5 m, pipes of the propellant halls outboard of 43', max(ox) < 41.5 and min(hy) > 43, f'{max(ox):.1f} m and {min(hy):.1f} m'), ('Tunnel glass stays dry', D.tun.dew < T_TANK-2, f'dew point {D.tun.dew:.1f} degC, water {T_TANK:.0f}'), ('Fans on full flow in the halls: dew, 2 K under the glass', True, 'see M-239')][:-1]
     a = WAY_P; w = [(q[0], q[1]) for q in pipes() for p, e in zip(q[2], q[2][1:]) if min(p[0], e[0])-q[3]/2 < a[0]+1.0 and max(p[0], e[0])+q[3]/2 > a[0]-1.0 and max(p[1], e[1])+q[3]/2 > a[1]-1.2 and min(p[1], e[1])-q[3]/2 < a[1]+3.5 and min(p[2], e[2])-q[3]/2 < a[3] and max(p[2], e[2])+q[3]/2 > a[2]-1.5]; T.append(('Way out of the upper oxygen room to stairs P (A-297): no duct or pipe of this set in front of the door', not w, f'x {a[0]}, z {a[2]} to {a[3]:.0f} {w[:2] or ""}'))
+    import mech_jump as MJ; oh = MJ.route_hits([q for q in pipes() if q[0][:3] == 'HE ' or q[0][:6] == 'CHW OX']); T += [('Helium pipes and chilled water of the oxygen rooms clear the runs of all other sets', not oh, str(oh[:4] or ''))]
+    sh, C_ = self_hits(), circuits(); T += [('Helium pipes of the tank cooling clear each other and the ducts and pipes of the halls', not sh, str(sh[:4] or '')), ('Each cold turbine can carry the tanks on its coil', all(q[4] >= q[3]*1.05 for q in C_), f'{len(C_)} turbines, the fullest carries {max(100*q[3]/q[4] for q in C_):.0f} % of its cold'), ('Helium enters the tanks above the freezing point', all(q[5] > CY.FREEZE['H2' if q[0] < 'V12' else 'O2']+.8 for q in C_), ', '.join(f'{q[5]:.1f}' for q in C_)+' K')]
     if routes is not None: r = door_hits(routes); T.append(('Every run of this set stays out of the hall doors and their pockets', not r, f'{len(routes):,} runs, {len(keepouts())} doors {r[:3] or ""}'))
     return T
 def model_hits():
