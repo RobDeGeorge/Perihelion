@@ -17,10 +17,20 @@ const LIFT_ACCEL: f32 = 2.0;
 /// Inside half-width and depth of an ordinary lift car. A lift node can give its own as `half` and `depth`.
 const CAR: Vec2 = Vec2::new(1.0, 2.1);
 
-struct Section { file: String, bounds: (Vec3, Vec3), lamps: Vec<Vec3> }
+/// `label` replaces the deck's name on screen while the walker is inside the bounds.
+struct Section { file: String, label: String, bounds: (Vec3, Vec3), lamps: Vec<Vec3> }
 
 #[derive(Resource)]
 struct Interiors { sections: Vec<Section>, decks: Value }
+
+impl Interiors {
+    /// Name of the place the feet stand in: a labelled hall, otherwise the deck.
+    fn place(&self, feet: Vec3, deck: i32) -> &str {
+        let p = feet + Vec3::Y * 0.5;
+        let hall = self.sections.iter().find(|s| !s.label.is_empty() && s.bounds.0.cmple(p).all() && p.cmple(s.bounds.1).all());
+        hall.map_or_else(|| self.decks[deck.to_string()].as_str().unwrap_or_default(), |s| &s.label)
+    }
+}
 
 /// Section index, and frames since its nodes appeared.
 #[derive(Component)]
@@ -66,6 +76,7 @@ fn read() -> Interiors {
     let vec = |v: &Value| Vec3::from_array([0, 1, 2].map(|i| v[i].as_f64().unwrap_or_default() as f32));
     let sections = json["sections"].as_array().into_iter().flatten().map(|s| Section {
         file: format!("ships/{}", s["file"].as_str().unwrap_or_default()),
+        label: s["label"].as_str().unwrap_or_default().to_string(),
         bounds: (vec(&s["min"]), vec(&s["max"])),
         lamps: s["lights"].as_array().into_iter().flatten().map(vec).collect(),
     });
@@ -209,7 +220,7 @@ fn hud(walker: Option<Single<&Walker>>, room: Res<InRoom>, interiors: Res<Interi
     let deck = |y: f32| ((92.0 - y) / 4.0).round() as i32;
     let line = walker.map_or_else(|| "F  walk inside".to_string(), |w| {
         let n = deck(w.feet.y);
-        let mut s = format!("Deck {n}  {}", interiors.decks[n.to_string()].as_str().unwrap_or_default());
+        let mut s = format!("Deck {n}  {}", interiors.place(w.feet, n));
         if let Some((t, l)) = lifts.iter().find(|(t, l)| in_car(w.feet, t.translation, l.size)) {
             s = if (t.translation.y - l.target).abs() > 0.01 { format!("{s}\nLift to deck {}   E  higher   Q  lower", deck(l.target)) } else { format!("{s}\nE  up   Q  down") };
         } else if room.door.is_some() {
@@ -278,10 +289,12 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 24);
+        assert_eq!(i.sections.len(), 25);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));
         assert_eq!(i.decks["38"], "Hangar");
+        assert_eq!(i.place(Vec3::new(0.0, -24.0, -166.0), 29), "Fore stores");
+        assert_eq!(i.place(Vec3::new(30.0, -24.0, -220.0), 29), "Vehicle hold");
     }
 }

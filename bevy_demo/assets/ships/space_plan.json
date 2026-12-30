@@ -4386,44 +4386,28 @@
   "name": "Fore stores",
   "side": "",
   "kind": "hall",
-  "use": "Spare parts for the hangar and the spine.",
-  "built": false,
-  "floor": -28,
+  "use": "Spare parts for the hangar and the spine, and a spare fighter still on its frame. Reached from both halves of the vehicle hold on deck 29.",
+  "built": true,
+  "floor": -24,
   "top": -8,
-  "area": 1538,
-  "volume": 30765,
+  "area": 1472,
+  "volume": 23552,
   "outline": [
    [
-    42.42,
+    -46.0,
     156.0
    ],
    [
-    -41.21,
+    -46.0,
+    172.0
+   ],
+   [
+    46.0,
+    172.0
+   ],
+   [
+    46.0,
     156.0
-   ],
-   [
-    -48.53,
-    162.4
-   ],
-   [
-    -50.0,
-    164.58
-   ],
-   [
-    -50.0,
-    172.0
-   ],
-   [
-    50.0,
-    172.0
-   ],
-   [
-    50.0,
-    164.56
-   ],
-   [
-    47.58,
-    160.47
    ]
   ],
   "holes": []

@@ -307,11 +307,12 @@ The current plan has 965 rooms of 56 types and 1,962 windows. Rooms of one type 
 `python check_faces.py out` confirms no surface shows its invisible back to someone inside.
 
 ## Big halls
-Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, cold store, vehicle hold, freight lift and fabrication hall: one file each (`interior_<hall>.glb` and its collider), streamed from `interiors.json` like the corridors. `source/halls.py` holds their sizes, `source/hall_kit.py` the shared parts. `Light_*` sockets carry the lamps.
+Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, cold store, fore stores, vehicle hold, freight lift and fabrication hall: one file each (`interior_<hall>.glb` and its collider), streamed from `interiors.json` like the corridors. `source/halls.py` holds their sizes, `source/hall_kit.py` the shared parts. `Light_*` sockets carry the lamps.
 
 - **Vehicle hold** (deck 29, Y -24 to -8): two halls, 63 x 86 m each, either side of the fore core's lift lobby, joined by a 12 m road. Ground vehicles to starboard, fighter spares to port. The vehicles are separate nodes from `source/vehicles.py`; none of them drives yet.
 - **Freight lift**: `Lift_Freight_1`, a 14 x 10 m platform between the vehicle hold and the cargo hold on deck 22. It works like the other lifts (E up, Q down). Its node carries `half` and `depth`, the size of the platform; lifts without them are ordinary cars.
 - **Fabrication hall** (deck 22, Y 4 to 24): 94 x 37 m above the main corridor. Two sunken pits on deck 23 are the way in, with stairs up to the shop floor. Plates go from the furnace through the rolling mill, press, gantry mill and welding robots; a control room stands over the middle.
+- **Fore stores** (deck 29, Y -24 to -8): 92 x 16 m of spare parts aft of the vehicle hold, one way in from each half of it, with an upper floor at the starboard end. One file, `interior_stores.glb`.
 - **Cold store and seed vault** (deck 29, Y -24 to -8): 100 x 60 m of frozen food forward of the vehicle hold, one way in from each half of it. Three stacker cranes run between six racks. Stairs at the forward end lead to a round door and the seed vault, 40 x 24 m, on deck 28. One file, `interior_cold.glb`.
 - **Heat exchanger halls** (deck 23 galleries, floor on deck 29, Y -24 to 24): one each side of the reactor, 46 x 80 m, reached through doors on the reactor gallery. The spar of the aft pylon parts each into a hot bay, with two cut-away tube exchangers, and a cold bay, with four plate exchangers under a cold drum. `interior_heat_s.glb` and `interior_heat_p.glb`.
 - **Moving parts**: halls use `Spin_` and `Swing_` nodes like the rooms, and `Slide_<axis>_<speed>_<reach>_<name>`, which travels to and fro: speed in tenths of a radian per second, reach in centimetres. `Slide_Z_2_560_Gantry` goes 5.6 m each way. `rooms.rs` moves them all. They have no collision of their own.
@@ -371,6 +372,7 @@ Needs Python 3.13 with `bpy numpy scipy pillow shapely`.
     python build_vehicle_hold.py tex out 0
     python build_freight_lift.py tex out 0
     python build_fab_hall.py tex out 0
+    python build_fore_stores.py tex out 0
     python build_cold_hall.py tex out 0
     SIDE=S python build_heat_hall.py tex out 0    # and SIDE=P
     python build_corridors.py tex out 0

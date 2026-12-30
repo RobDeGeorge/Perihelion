@@ -54,7 +54,7 @@ def passage(x, w, y0, y1, z, h, c, lamp=WHITE):
 for k in (-1, 1):                                                                            # ways in, with a curtain of clear strips
     x = k*KX; passage(x, KW, halls.VEH['y1'], YA, F, KH, SKYB)
     for i in range(14): a = x-KW+.02+i*2*KW/14; q = [(a, YA-.12-.03*(i % 2), F+.06), (a+.26, YA-.12-.03*(i % 2), F+.06), (a+.26, YA-.14, F+KH), (a, YA-.14, F+KH)]; fc(sh, q, NORTH, GLASS, OFF); fc(sh, q, SOUTH, GLASS, OFF)
-    [box(sh, (x+e*(KW+.2), YA+.32, F+KH/2+.2), (.4, .64, KH+.4), PAINT, YEL, .02) for e in (-1, 1)]; [box(sh, (x+e*(KW+.2), YA+.65, F+.5+.9*i), (.42, .02, .4), PAINT, BLK) for e in (-1, 1) for i in range(4)]
+    [box(sh, (x+e*(KW+.2), YA+.32, F+KH/2+.2), (.4, .64, KH+.4), PAINT, YEL) for e in (-1, 1)]; [box(sh, (x+e*(KW+.2), YA+.65, F+.5+.9*i), (.42, .02, .4), PAINT, BLK) for e in (-1, 1) for i in range(4)]
     box(sh, (x, YA+.32, F+KH+.2), (2*KW, .64, .4), PAINT, YEL); sign(sh, (x, YA+.6, F+KH+1.1), NORTH, 5.4, 1.2, [('WAY OUT  VEHICLES', .42, .2), ('WARM PEOPLE THIS WAY', .2, -.36, YEL)], SKYB, WHT, .16); box(sh, (x, YA+.62, F+KH+1.85), (1.6, .12, .12), GREEN)
 for z in (C-.3, C-2.0): [box(sh, (0, y, z), (2*X, .5, .3), HULL, GREY) for y in (292.4, 300.8, 309.2, 317.6)]; box(sh, (0, YD, z), (2*XD, .5, .3), HULL, GREY)
 for y in (YD, 292.4, 300.8, 309.2, 317.6):
@@ -241,7 +241,7 @@ if not QUICK: bake_ao(obs, list(made.values()), 7, 32, .36)
 print('tris', sum(len(o.data.polygons) for o in vis if o.data), {k: len(v.polygons) for k, v in cache.items()}, [len(o.data.polygons) for o in obs], 'nodes', len(vis))
 export(f'{OUT}/interior_cold.glb', vis, export_tangents=True)
 croot = add('ColdCollisionRoot', None); cs = [croot, add('ColdCollision', mesh(col, True), croot)]; export(f'{OUT}/interior_cold_collider.glb', cs, export_materials='NONE'); print('collider faces', len(cs[1].data.polygons))
-json.dump(dict(name='cold_store', file='interior_cold.glb', collider='interior_cold_collider.glb', min=[-XD, F, -VB], max=[XD, C, -halls.VEH['y1']], lights=[]), open(f'{OUT}/hall_cold.json', 'w'))
+json.dump(dict(name='cold_store', label='Cold store', file='interior_cold.glb', collider='interior_cold_collider.glb', min=[-XD, F, -VB], max=[XD, C, -halls.VEH['y1']], lights=[]), open(f'{OUT}/hall_cold.json', 'w'))
 for o in cs: bpy.data.objects.remove(o)
 if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.055, .065, .08, 1)

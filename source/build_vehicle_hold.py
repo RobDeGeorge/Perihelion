@@ -2,7 +2,7 @@
 Writes interior_vehicle.glb, its collider and hall_vehicle.json.   usage: python build_vehicle_hold.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
 from hall_kit import *
 import json, halls, deep, mach, cabin, fighter, vehicles as VH
-H = halls.VEH; X0, X1, YA, YB, F, C, WY = (H[k] for k in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1', 'way_y')); CA, CB = H['cross']; CZ = F+H['cross_h']; LX0, LX1 = H['lift'][:2]; GT = F+H['gate_h']; KX, KW, KH = (halls.COLD[k] for k in ('way_x', 'way', 'way_h'))
+H = halls.VEH; X0, X1, YA, YB, F, C, WY = (H[k] for k in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1', 'way_y')); CA, CB = H['cross']; CZ = F+H['cross_h']; LX0, LX1 = H['lift'][:2]; GT = F+H['gate_h']; KX, KW, KH = (halls.COLD[k] for k in ('way_x', 'way', 'way_h')); SX_ = halls.FORE['way_x']
 CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); ORANGE = (.82, .30, .05); CONC = (.60, .60, .57); OLIVE = (.17, .22, .10); SAND = (.62, .46, .26); SKYB = (.12, .32, .50); DRED = (.6, .05, .03); WOOD = (.46, .28, .13)
 sh, pr = [Sec('Vehicle_'+n) for n in ('Shell', 'Props')]; ITEMS = []; SOCK = []; R.seed(29)
 def fc(s, p, n, mat, c, coll=False):
@@ -48,7 +48,7 @@ for sx in (1, -1):
     col.face([(X0, YA, F), (X1, YA, F), (X1, YB, F), (X0, YB, F)])
     for i in range(8):
         for j in range(11): x, y = X0+LX*i/8, YA+LY*j/11; fc(sh, [(x, y, C), (x+LX/8, y, C), (x+LX/8, y+LY/11, C), (x, y+LY/11, C)], -UP, HULL if (i*3+j) % 4 else MECH, shade(STEEL, R.uniform(.45, .62)))
-    wall((X0, YA, 0), (1, 0, 0), (0, 1, 0), LX, 6, c1, c2); wall((X0, YB, 0), (1, 0, 0), (0, -1, 0), LX, 6, c1, c2, [(KX-KW-X0, KX+KW-X0, KH)]+([(LX0-X0, LX1-X0, H['gate_h'])] if sx > 0 else []))
+    wall((X0, YA, 0), (1, 0, 0), (0, 1, 0), LX, 6, c1, c2, [(SX_-KW-X0, SX_+KW-X0, KH)]); wall((X0, YB, 0), (1, 0, 0), (0, -1, 0), LX, 6, c1, c2, [(KX-KW-X0, KX+KW-X0, KH)]+([(LX0-X0, LX1-X0, H['gate_h'])] if sx > 0 else []))
     wall((X1, YA, 0), (0, 1, 0), (-1, 0, 0), LY, 8, c1, c2); wall((X0, YA, 0), (0, 1, 0), (1, 0, 0), LY, 8, c1, c2, [(WY-.96-YA, WY+.96-YA, 2.6), (CA-YA, CB-YA, H['cross_h'])])
     for y in BEAMS:
         for z in (C-.35, C-2.1): box(sh, ((X0+X1)/2, y, z), (LX, .5, .32), HULL, GREY)
@@ -133,6 +133,8 @@ box(pr, (36.2, by1-.06, F+1.7), (7.2, .08, 2.0), PAINT, WOOD)
 for k in (-1, 1):                                                                            # ways into the cold store
     [box(sh, (k*KX+e*(KW+.17), YB-.16, F+KH/2+.15), (.34, .34, KH+.3), PAINT, SKYB) for e in (-1, 1)]; box(sh, (k*KX, YB-.16, F+KH+.17), (2*KW, .34, .34), PAINT, SKYB); box(sh, (k*KX, YB-.3, F+KH+.95), (4.6, .3, 1.1), PAINT, NAVY, .03)
     text(sh, 'COLD STORE', .46, (k*KX, YB-.46, F+KH+1.12), (1, 0, 0), UP, PAINT, WHT, 2); text(sh, 'CLOSE THE DOOR.  THERE IS NO DOOR', .13, (k*KX, YB-.46, F+KH+.62), (1, 0, 0), UP, PAINT, YEL, 2)
+    [box(sh, (k*SX_+e*(KW+.17), YA+.16, F+KH/2+.15), (.34, .34, KH+.3), PAINT, ORANGE) for e in (-1, 1)]; box(sh, (k*SX_, YA+.16, F+KH+.17), (2*KW, .34, .34), PAINT, ORANGE); box(sh, (k*SX_, YA+.3, F+KH+.95), (4.6, .3, 1.1), PAINT, NAVY, .03)
+    text(sh, 'FORE STORES', .46, (k*SX_, YA+.46, F+KH+1.12), (-1, 0, 0), UP, PAINT, WHT, 2); text(sh, 'WE HAVE IT.  WE CANNOT FIND IT', .13, (k*SX_, YA+.46, F+KH+.62), (-1, 0, 0), UP, PAINT, YEL, 2)
 box(sh, ((LX0+LX1)/2, YB-.5, GT+1.1), (13, .8, 1.5), HULL, NAVY, .06); text(sh, 'FREIGHT LIFT', .95, ((LX0+LX1)/2, YB-.92, GT+1.25), (1, 0, 0), UP, PAINT, YEL, 2); text(sh, 'CARGO HOLD, DECK 22', .32, ((LX0+LX1)/2, YB-.92, GT+.6), (1, 0, 0), UP, PAINT, WHT, 2)
 for x, k in ((LX0, -1), (LX1, 1)): solid(sh, (x+k*.02, YB-.9, F), (x+k*.8, YB+.02, GT+.3), HULL, YEL, .05); [box(sh, (x+k*.4, YB-.91, F+.8+1.2*i), (.6, .03, .5), PAINT, BLK) for i in range(6)]; box(sh, (x+k*.4, YB-1., GT+.1), (.3, .3, .3), RED)
 ftxt('KEEP CLEAR', 1.3, 23, 258.6); [paint(16+1.0*i, 256.4, 16.5+1.0*i, 256.9) for i in range(14)]
