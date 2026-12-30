@@ -14,6 +14,7 @@ add('fabrication hall', -f['hx'], f['hx'], f['y0'], f['y1'], f['z0'], f['z1']); 
 t = H.HEAT; [add('heat exchanger hall', t['x0'], t['x1'], *t[k], t['z0'], t['z1'], True) for k in ('aft', 'fore')]; [add('heat exchanger hall, way in', t['mouth'], t['x0'], y-1.6, y+1.6, 0, 3, True) for y in t['way_y']]
 c = H.COLD; s_ = (q[0]-1.2, q[1]+1.2, q[3]+1.6); add('cold store dock P', -c['dock'], s_[0], c['y0'], c['yd'], c['z0'], c['z1']); add('cold store dock S', s_[1], c['dock'], c['y0'], c['yd'], c['z0'], c['z1']); add('cold store', -c['x'], c['x'], s_[2], c['y1'], c['z0'], c['z1']); u = c['vault']; add('cold store seed vault', *u, c['vz'], c['z1']); add('cold store, way in', c['way_x']-c['way'], c['way_x']+c['way'], v['y1'], c['y0'], c['z0'], c['z0']+c['way_h'], True)
 o = H.FORE; add('fore stores', -o['x'], o['x'], o['y0'], o['y1'], o['z0'], o['z1']); add('fore stores, way in', o['way_x']-o['way'], o['way_x']+o['way'], o['y1'], v['y0'], o['z0'], o['z0']+o['way_h'], True)
+b_ = H.SENSOR; add('sensor bay', b_['xi'][0], b_['xo'][0], b_['y0'], b_['y1'], b_['z0'], b_['z1'][0], True)
 bad = []
 meet = lambda a0, a1, b0, b1: min(a1, b1)-max(a0, b0)
 def test(what, poly, z0, z1):

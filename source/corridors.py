@@ -94,6 +94,7 @@ def layout(rooms, trench=None, env=None, windows=None):
                 doors += [dict(p=(sx*g['way_x'], g['y0']-.3), kind='open', w=1.6, label='GARDEN'), dict(p=(sx*(g['mouth']-.3), g['tunnel_y']), kind='open', w=1.6, label='GARDEN')]
             for g, n in ((halls.FAB, 'FABRICATION'), (halls.HOLD, 'CARGO HOLD')):      # two short ways each into the pits of the fabrication hall and the cargo wells
                 for sx in (1, -1): paths.append(([(0, g['way_y']), (sx*(g['mouth']-.3), g['way_y'])], W, False)); doors.append(dict(p=(sx*(g['mouth']-.3), g['way_y']), kind='open', w=1.6, label=n))
+            for sx in (1, -1): b_ = halls.SENSOR; paths.append(([(sx*b_['way_x'], 381), (sx*b_['way_x'], b_['y0']-.3)], W, False)); doors.append(dict(p=(sx*b_['way_x'], b_['y0']-.3), kind='open', w=1.6, label='LISTENING BAY' if sx > 0 else 'OBSERVATORY'))      # through the hull's front plate into the bow prongs
         c1, c2, c3 = shaping.CROSS[z]; A_, F_, B_ = shaping.AISLE, shaping.FAR, shaping.STUB; yq = next(y/10 for y in range(3000, 3810) if side_x(y/10) < F_)
         for sx in (1, -1):
             paths += [([(sx*F_, 160), (sx*F_, yq)], W, False), ([(sx*(F_-HW-3.), B_), (sx*side_x(B_), B_)], W, False), ([(sx*A_, 160), (sx*A_, LOBBY if z == 0 else c2)], W, False)]
