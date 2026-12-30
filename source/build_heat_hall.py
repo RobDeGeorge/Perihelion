@@ -251,6 +251,7 @@ place(pr, M.Translation(W(X0+.2, DC+6.8, 0)) @ M.Rotation(sx*math.pi/2, 4, 'Z'),
 SOCK += [(f'Light_Hall_{i}', W(*p)) for i, p in enumerate(((60, -317, 20), (60, -336, 19), (43.5, -316, -12), (77.5, -318, -12), (60, -340, -13), (60, -362, 19), (52, -380.5, -8), (71, -380.5, -8)))]+[(f'Light_Hot_{i}', W(*p)) for i, p in enumerate(((60, VY, 4), (60, VY, -12), (X1-3, VY-6, 6)))]+[('Light_Room_Desk', W(AX, HB-1.4, 3.6))]
 
 import double_wall; ITEMS.append(('Heat_DoubleWall', double_wall.build(sx), M()))      # the steel behind the lining towards the reactor hall
+import leads; leads.duct(ma, [(sx*83, -377, -2), (sx*77, -377, -2), (sx*77, -304, -2)], .5)      # jump leads from the nacelle, under the gallery
 import escape; escape.fit('heat', [sh, ma, gal, pr], SOCK, sx)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER

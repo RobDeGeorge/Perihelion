@@ -3,7 +3,7 @@ Galleries on deck 23, a control cab over the corridor, stairs to the floor on de
 usage: python build_jump_drive.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
 from hall_kit import *
 import halls, mach, cabin, stores, pods, eva, escape, hall_out
-H = halls.JUMP; HX, YA, YB, F, C, WI = (H[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'walk')); TX, TA, TB = H['tube']; DY, DZ, RR, RC = H['y'], H['z'], H['R'], H['r']; BA, BF = H['bridge']; L0, L1, M0, M1, SA, SB = H['stair']; pi = math.pi
+import leads; H = halls.JUMP; HX, YA, YB, F, C, WI = (H[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'walk')); TX, TA, TB = H['tube']; DY, DZ, RR, RC = H['y'], H['z'], H['R'], H['r']; BA, BF = H['bridge']; L0, L1, M0, M1, SA, SB = H['stair']; pi = math.pi
 CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); DRED = (.6, .05, .03); WOOD = (.46, .28, .13); COPPER = (.72, .30, .12); BRASS = (.62, .42, .12); ORANGE = (.82, .30, .05); GO = (.03, .30, .14); PINK = (.86, .34, .46); SKYB = (.12, .32, .50); PLUM = (.24, .10, .34); LILAC = (.46, .32, .62); DOUGH = (.72, .42, .16); ROO = (.60, .32, .14)
 SWIRL, ARC, PANE = 40, 41, 42
 MATS[SWIRL] = mk('JumpSwirl', None, (0, 0, 0), 1, 0, (.50, .28, 1), 3.5, alpha=.16); MATS[ARC] = mk('JumpGlow', None, (0, 0, 0), 1, 0, (.55, .40, 1), 9); MATS[PANE] = mk('CabGlass', None, (.30, .25, .45), .05, 0, alpha=.10)
@@ -215,17 +215,20 @@ def tea(s, c): box(s, (0, 0, .45), (1.8, .5, .9), PAINT, WOOD, .02); box(c, (0, 
 put(3.2, CA+.45, CZ, pi, tea); put(-6.2, CA+.6, CZ, 2.6, lambda s, c: (s.mat(s.M @ M.Scale(2.2, 4)), stores.cactus(s, 0, 0, 0, 0)))
 
 # ================================================================== FLOOR, DECK 32
-def cell(s, c):                                                                            # energy store
-    ring(s, (0, 0, 0), .2, 1.75, 0, .5, 28, MECH, GUN); lathe(s, (0, 0, .5), [(1.45, 0), (1.45, 7.4), (1.1, 8.0), (.5, 8.2), (.5, 8.9), (0, 8.9)], 28, HULL, (.36, .34, .46)); [lathe(s, (0, 0, z), [(1.45, -.12), (1.62, -.12), (1.62, .12), (1.45, .12)], 28, MECH, COPPER, False) for z in (1.4, 3.3, 5.2, 7.1)]
-    for a in (0, pi/2, pi, 3*pi/2): o = V((math.cos(a), math.sin(a), 0)); obox(s, o*1.45+UP*4.2, V((-o.y, o.x, 0)), UP, o, .1, 2.6, .05, ARC, OFF)
-    cyl(c, (0, 0, 0), (0, 0, 9), 1.75, None, 10)
-CX_ = (6.5, 12.5, 18.5, 24.5); k = 0
-for y in (-256.5, -251.):
-    for e in (-1, 1):
-        for x in CX_: k += 1; put(e*x, y, F, 0, cell, wk); put(e*x, y, F, 0, lambda s, c: sign(s, (0, 1.72, 2.3), YV, 1.1, .5, [(('FULL', 'FULLER', 'NEARLY', 'OUCH', 'HUM', 'BUZZ', 'ZAP', 'FULL')[k % 8], .2, .06), (f'CELL {k}', .12, -.13, YEL)], NAVY), wk)
+for e in (-1, 1): leads.duct(wk, [(e*25, YA, 3.6), (e*25, BA+1.6, 3.6), (e*25, BA+1.6, F+11.5), (e*7.9, BA+1.6, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5)      # leads from the energy stores in the nacelles to the feet of the ring
+def golf(s, c, n, L, words, trick):
+    """one hole of the golf course that stands where the energy store used to be; along y"""
+    box(s, (0, 0, .03), (2.2, L, .06), CLOTH, GO); [box(s, (e*1.16, 0, .1), (.12, L+.24, .2), PAINT, WHT, .02) for e in (-1, 1)]; [box(s, (0, e*(L/2+.06), .1), (2.2, .12, .2), PAINT, WHT, .02) for e in (-1, 1)]
+    cabin.disc(s, (0, L/2-.8, .064), XV, YV, .11, PAINT, BLK, 18); cyl(s, (0, L/2-.8, .06), (0, L/2-.8, 1.7), .018, None, 6, PAINT, WHT); fc(s, [(0, L/2-.8, 1.68), (.5, L/2-.8, 1.5), (0, L/2-.8, 1.32)], (0, -1, 0), CLOTH, DRED); fc(s, [(0, L/2-.8, 1.68), (.5, L/2-.8, 1.5), (0, L/2-.8, 1.32)], (0, 1, 0), CLOTH, DRED)
+    [cyl(s, (1.7, -L/2, 0), (1.7, -L/2, 1.2), .04, None, 8, PAINT, STEEL), sign(s, (1.7, -L/2+.03, 1.35), -YV, 1.1, .75, [(f'HOLE {n}', .2, .2, YEL), (words[0], .11, -.04), (words[1], .11, -.21)], NAVY)]; cabin.blob(s, (.3, -L/2+.9, .1), (.045, .045, .045), PAINT, WHT, 1, 10); trick(s, c)
+def g1(s, c): lathe(s, (0, 0, .06), [(.75, 0), (.6, .22), (.35, .32), (.18, .36)], 24, CLOTH, GO); cabin.disc(s, (0, 0, .42), XV, YV, .18, PAINT, BLK, 16)
+def g2(s, c):
+    for e in (-1, 1): box(s, (e*.7, 0, .7), (.6, .8, 1.3), PAINT, PLUM, .03); box(c, (e*.7, 0, .7), (.6, .8, 1.3))
+    box(s, (0, 0, 1.6), (2., .8, .5), PAINT, PLUM, .03); text(s, 'JUMP', .3, (0, -.41, 1.6), XV, UP, PAINT, WHT, 2); box(s, (0, 0, .38), (.8, .5, .64), PAINT, BLK)
+def g3(s, c): stores.duck(s, 0, .4, .06, 2.6, 6.); box(c, (0, .4, .6), (1.3, 1.3, 1.2)); [cabin.blob(s, (x, y, .1), (.045, .045, .045), PAINT, k, 1, 10) for x, y, k in ((-.7, -1., YEL), (.8, 1., PINK), (-.4, 1.4, ORANGE))]
+for x, n, w, f in ((-10.5, 1, ('DO NOT LOOK', 'INTO THE HOLE'), g1), (-15.5, 2, ('PAR: 1', 'PAR AFTER A JUMP: -1'), g2), (-20.5, 3, ('THE DUCK DOES', 'NOT MOVE.  ASK IT'), g3)): put(x, -255., F, 0, lambda s, c: golf(s, c, n, 7., w, f))
+sign(wk, (13.5, YA+.6, F+3.2), YV, 8.4, 2.6, [('HERE STOOD THE ENERGY STORE', .4, .78, YEL), ('AS MUCH BANG AS 550 TONNES OF TNT', .3, .24), ('RIGHT BESIDE THE HYDROGEN', .3, -.2), ('SOMEBODY ASKED WHY.  NOW IT IS GOLF', .3, -.76, YEL)], NAVY)
 for e in (-1, 1):
-    for y in (-256.5, -251.): pipe(wk, [(e*x, y, F+9.4) for x in (CX_[-1], CX_[0])]+[(e*3.6, y, F+9.4), (e*3.6, y, F+11.5)], .24, COPPER)
-    pipe(wk, [(e*3.6, -256.5, F+11.5), (e*3.6, -231, F+11.5), (e*7.9, -231, F+11.5), (e*7.9, DY-2.2, F+11.5)], .38, COPPER)      # big leads to the feet of the ring
     for i, x in enumerate((8., 14., 20., 26.)):                                            # coolant
         if e > 0 or x < 25:
             put(e*x, -193.6, F, 0, lambda s, c: (lathe(s, (0, 0, 0), [(1.3, 0), (1.3, .3), (1.6, .9), (1.6, 5.2), (1.2, 6.1), (0, 6.5)], 28, HULL, (.60, .66, .72)), lathe(s, (0, 0, 3.), [(1.6, -.4), (1.64, -.4), (1.64, .4), (1.6, .4)], 28, PAINT, SKYB), cyl(c, (0, 0, 0), (0, 0, 6.5), 1.6, None, 10), text(s, ('COLD', 'COLDER', 'COLDEST', 'JUMPER?')[i], .34, (0, -1.67, 3.), XV, UP, PAINT, WHT, 2)), wk); pipe(wk, [(e*x, -193.6, F+6.4), (e*x, -193.6, F+7.6), (e*x, YB-.1, F+7.6)], .2, SKYB)
@@ -277,4 +280,4 @@ for k in range(12): box(pr, (-1.65+.3*k, DY-.75, .012), (.2, .12, .006), PAINT, 
 text(pr, 'YOU ARE HERE', .34, (0, DY+.2, .016), XV, YV, PAINT, WHT, 2); text(pr, 'AND THERE', .26, (0, DY-.3, .016), XV, YV, PAINT, YEL, 2)
 
 SOCK += [(f'Light_Bay_T{i}', V(p)) for i, p in enumerate(((-24, -250, 30), (24, -250, 30), (-24, -202, 30), (24, -202, 30), (0, -226, 36.5)))]+[(f'Light_Bay_M{i}', V((e*33, y, 7.))) for i, (e, y) in enumerate(((1, -252), (1, -216), (-1, -236), (-1, -200)))]+[(f'Light_Bay_F{i}', V((x, y, F+9.8))) for i, (x, y) in enumerate(((-30, -238), (30, -232), (-24, -207), (24, -207), (0, -241), (0, -212)))]+[('Light_Room_Cab', V((0, -257, CT-.6)))]
-E = 1.7; hall_out.finish('jump', 'Jump drive', [sh, mc, wk, pr], ITEMS, SOCK, (-HX, YA, F), (HX, YB, C), {'cab': ((-1.6, -257., CZ+1.75), (0, DY, 3.4), 15), 'gal': ((30, -253, E), (-2, -224, 2), 13), 'fore': ((-30, -198.4, E), (4, -228, 3), 13), 'floor': ((18, -241, F+E), (-8, -224, F+16), 12), 'wait': ((8, -236.5, F+E), (-2, -222, F+3), 15), 'donut': ((37, -219.5, E), (28.5, -226.6, 1.8), 15), 'roo': ((-8, -213, F+E), (0, -205, F+3), 16), 'belt': ((-16.5, -211, F+E), (-23, -204, F+1), 16), 'sock': ((16.5, -211, F+E), (22, -205, F+1.8), 16), 'cells': ((2, -243, F+E), (14, -254, F+4.5), 14), 'cabin': ((6.2, -260.6, CZ+E), (-2, -254.6, CZ+1.2), 14), 'cor': ((0, -232.5, E), (2, -226, .7), 15), 'top': ((36, -194, 37), (-6, -230, -4), 13)})
+E = 1.7; hall_out.finish('jump', 'Jump drive', [sh, mc, wk, pr], ITEMS, SOCK, (-HX, YA, F), (HX, YB, C), {'cab': ((-1.6, -257., CZ+1.75), (0, DY, 3.4), 15), 'gal': ((30, -253, E), (-2, -224, 2), 13), 'fore': ((-30, -198.4, E), (4, -228, 3), 13), 'golf': ((-4, -248.6, F+1.7), (-17, -256, F+.8), 15), 'leads': ((14, -240, F+E), (18, -262, -14), 13), 'floor': ((18, -241, F+E), (-8, -224, F+16), 12), 'wait': ((8, -236.5, F+E), (-2, -222, F+3), 15), 'donut': ((37, -219.5, E), (28.5, -226.6, 1.8), 15), 'roo': ((-8, -213, F+E), (0, -205, F+3), 16), 'belt': ((-16.5, -211, F+E), (-23, -204, F+1), 16), 'sock': ((16.5, -211, F+E), (22, -205, F+1.8), 16), 'cells': ((2, -243, F+E), (14, -254, F+4.5), 14), 'cabin': ((6.2, -260.6, CZ+E), (-2, -254.6, CZ+1.2), 14), 'cor': ((0, -232.5, E), (2, -226, .7), 15), 'top': ((36, -194, 37), (-6, -230, -4), 13)})

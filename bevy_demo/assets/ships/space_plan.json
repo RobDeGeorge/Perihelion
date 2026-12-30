@@ -157,6 +157,68 @@
  },
  {
   "id": "V05",
+  "name": "Energy store",
+  "side": "S",
+  "kind": "hall",
+  "use": "Eight flywheels in armoured bays that hold half the energy for one jump, in the nose of the nacelle, more than 80 m from the hydrogen. Reached from the nacelle drive hall on decks 26 and 32.",
+  "built": true,
+  "floor": -36,
+  "top": -8,
+  "area": 1400,
+  "volume": 39200,
+  "outline": [
+   [
+    152.0,
+    -150.0
+   ],
+   [
+    152.0,
+    -100.0
+   ],
+   [
+    180.0,
+    -100.0
+   ],
+   [
+    180.0,
+    -150.0
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V06",
+  "name": "Energy store",
+  "side": "P",
+  "kind": "hall",
+  "use": "Eight flywheels in armoured bays that hold half the energy for one jump, in the nose of the nacelle, more than 80 m from the hydrogen. Reached from the nacelle drive hall on decks 26 and 32.",
+  "built": true,
+  "floor": -36,
+  "top": -8,
+  "area": 1400,
+  "volume": 39200,
+  "outline": [
+   [
+    -180.0,
+    -150.0
+   ],
+   [
+    -180.0,
+    -100.0
+   ],
+   [
+    -152.0,
+    -100.0
+   ],
+   [
+    -152.0,
+    -150.0
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V07",
   "name": "Shield tank",
   "side": "",
   "kind": "tank",
@@ -187,7 +249,7 @@
   "holes": []
  },
  {
-  "id": "V06",
+  "id": "V08",
   "name": "Coolant cistern",
   "side": "",
   "kind": "tank",
@@ -218,7 +280,7 @@
   "holes": []
  },
  {
-  "id": "V07",
+  "id": "V09",
   "name": "Nacelle drive",
   "side": "S",
   "kind": "hall",
@@ -1053,7 +1115,7 @@
   "holes": []
  },
  {
-  "id": "V08",
+  "id": "V10",
   "name": "Nacelle drive",
   "side": "P",
   "kind": "hall",
@@ -1920,7 +1982,7 @@
   "holes": []
  },
  {
-  "id": "V09",
+  "id": "V11",
   "name": "Spine cargo bay",
   "side": "S",
   "kind": "hall",
@@ -1951,7 +2013,7 @@
   "holes": []
  },
  {
-  "id": "V10",
+  "id": "V12",
   "name": "Spine cargo bay",
   "side": "P",
   "kind": "hall",
@@ -1982,7 +2044,7 @@
   "holes": []
  },
  {
-  "id": "V11",
+  "id": "V13",
   "name": "Main cargo hold",
   "side": "",
   "kind": "hall",
@@ -2013,7 +2075,7 @@
   "holes": []
  },
  {
-  "id": "V12",
+  "id": "V14",
   "name": "Cargo wells",
   "side": "S",
   "kind": "hall",
@@ -2076,7 +2138,7 @@
   "holes": []
  },
  {
-  "id": "V13",
+  "id": "V15",
   "name": "Cargo wells",
   "side": "P",
   "kind": "hall",
@@ -2123,7 +2185,7 @@
   "holes": []
  },
  {
-  "id": "V14",
+  "id": "V16",
   "name": "Freight lift",
   "side": "",
   "kind": "plant",
@@ -2154,7 +2216,7 @@
   "holes": []
  },
  {
-  "id": "V15",
+  "id": "V17",
   "name": "Water tank",
   "side": "S",
   "kind": "tank",
@@ -2321,7 +2383,7 @@
   "holes": []
  },
  {
-  "id": "V16",
+  "id": "V18",
   "name": "Water tank",
   "side": "P",
   "kind": "tank",
@@ -2496,7 +2558,7 @@
   "holes": []
  },
  {
-  "id": "V17",
+  "id": "V19",
   "name": "Garden",
   "side": "S",
   "kind": "hall",
@@ -2599,7 +2661,7 @@
   "holes": []
  },
  {
-  "id": "V18",
+  "id": "V20",
   "name": "Garden",
   "side": "P",
   "kind": "hall",
@@ -2718,7 +2780,7 @@
   "holes": []
  },
  {
-  "id": "V19",
+  "id": "V21",
   "name": "Fabrication hall",
   "side": "",
   "kind": "hall",
@@ -2781,7 +2843,7 @@
   "holes": []
  },
  {
-  "id": "V20",
+  "id": "V22",
   "name": "Vehicle hold",
   "side": "S",
   "kind": "hall",
@@ -2844,7 +2906,7 @@
   "holes": []
  },
  {
-  "id": "V21",
+  "id": "V23",
   "name": "Vehicle hold",
   "side": "P",
   "kind": "hall",
@@ -2915,7 +2977,7 @@
   "holes": []
  },
  {
-  "id": "V22",
+  "id": "V24",
   "name": "Cold store",
   "side": "",
   "kind": "hall",
@@ -3026,7 +3088,7 @@
   "holes": []
  },
  {
-  "id": "V23",
+  "id": "V25",
   "name": "Seed vault",
   "side": "",
   "kind": "hall",
@@ -3057,7 +3119,7 @@
   "holes": []
  },
  {
-  "id": "V24",
+  "id": "V26",
   "name": "Fore stores",
   "side": "",
   "kind": "hall",
@@ -3104,7 +3166,7 @@
   "holes": []
  },
  {
-  "id": "V25",
+  "id": "V27",
   "name": "Sensor bay",
   "side": "S",
   "kind": "plant",
@@ -3271,7 +3333,7 @@
   "holes": []
  },
  {
-  "id": "V26",
+  "id": "V28",
   "name": "Sensor bay",
   "side": "P",
   "kind": "plant",
