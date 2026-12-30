@@ -1,0 +1,48 @@
+"""The pressure doors of the big halls: two leaves in every doorway of halls.WAYS, and thick wide ones in the ways to the cold store and the fore stores. They stand shut, slide into the wall when somebody comes near and shut again behind them (gates.rs).
+One leaf is modelled; every doorway has two copies of it, back to back. Writes interior_gates.glb: nodes Gate_<number>_<A|B>, each sliding along its own X, with slide, width and height in its extras.   usage: python build_gates.py <texdir> <outdir> 0 [render_dir]"""
+from hall_kit import *
+import halls
+from carve import frame
+W, H_, D, BACK = .945, 2.44, .055, .10                          # width and height of a leaf, half its thickness, how far behind the face of the hall wall it runs
+s = Sec('GateLeaf'); CREAM = (.58, .52, .41); DRED = (.6, .05, .03); NAVY = (.05, .09, .16)
+box(s, (W/2+.006, 0, H_/2+.012), (W-.012, 2*D, H_-.012), HULL, CREAM, .012); box(s, (.006, 0, H_/2+.012), (.012, 2*D-.03, H_-.03), MECH, BLK)      # rubber where the leaves meet
+for e in (-1, 1):
+    n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z))
+    for z in (.42, 1.02, 1.98): box(s, f(W/2+.02, z, .012), (W-.14, .03, .07), HULL, STEEL, .008)
+    box(s, f(W/2+.02, .22, .006), (W-.1, .012, .22), PAINT, YEL)
+    for i in range(4):                                                       # stripes over the yellow
+        x = .13+.2*i; q = [f(x+a, z, .0135) for a, z in ((0, .115), (.09, .115), (.17, .325), (.08, .325))]; s.face(q if (q[1]-q[0]).cross(q[2]-q[0]).dot(n) > 0 else q[::-1], PAINT, BLK)
+    box(s, f(W/2+.02, 1.55, .008), (.40, .03, .56), MECH, GUN, .01); box(s, f(W/2+.02, 1.55, .016), (.28, .03, .44), GLASS, OFF)      # window
+    for dx in (-.17, .17):
+        for dz in (-.25, 0, .25): cyl(s, f(W/2+.02+dx, 1.55+dz, .02), f(W/2+.02+dx, 1.55+dz, .036), .014, None, 6, MECH, STEEL, False)
+    cyl(s, f(.15, 1.22, 0), f(.15, 1.22, .05), .05, None, 10, MECH, GUN); box(s, f(.15, 1.22, .055), (.035, .03, .24), PAINT, DRED, .006)      # handle for when the power is out
+    text(s, 'PRESSURE DOOR', .062, f(W/2+.02, 2.2, .003), r, UP, PAINT, NAVY, 2); text(s, 'IT KNOWS YOU ARE THERE', .042, f(W/2+.02, 2.11, .003), r, UP, PAINT, DRED, 2); text(s, 'NO KNOCKING', .05, f(W/2+.02, .74, .003), r, UP, PAINT, NAVY, 2)
+GW, GH, GD = halls.COLD['way']+.02, halls.COLD['way_h']+.02, .14                          # the wide doors in the ways to the cold store and the fore stores: insulated, 28 cm thick
+def wide(name, c, band, big, small, low):
+    s = Sec(name); box(s, (GW/2+.008, 0, GH/2+.012), (GW-.016, 2*GD, GH-.024), HULL, c, .03); box(s, (.008, 0, GH/2+.012), (.016, 2*GD-.06, GH-.06), MECH, BLK)
+    for e in (-1, 1):
+        n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(GD+d), z)); m = GW/2+.02
+        for x in (.11, GW-.07): box(s, f(x, GH/2, .012), (.09, .03, GH-.3), HULL, STEEL, .008)
+        for z in (.62, 1.12, 2.62): box(s, f(m, z, .012), (GW-.32, .03, .08), HULL, STEEL, .008)
+        box(s, f(m, .33, .006), (GW-.32, .012, .4), PAINT, YEL)
+        for i in range(6): x = .2+.215*i; q = [f(x+a, z, .0135) for a, z in ((0, .135), (.1, .135), (.21, .525), (.11, .525))]; s.face(q if (q[1]-q[0]).cross(q[2]-q[0]).dot(n) > 0 else q[::-1], PAINT, BLK)
+        box(s, f(m, 1.72, .012), (.52, .04, .72), MECH, GUN, .012); box(s, f(m, 1.72, .024), (.38, .04, .58), GLASS, OFF); box(s, f(m, 3.06, .004), (GW-.36, .01, .56), PAINT, band)
+        text(s, big, .24, f(m, 3.14, .012), r, UP, PAINT, WHT, 2); text(s, small, .075, f(m, 2.9, .012), r, UP, PAINT, YEL, 2); text(s, low, .07, f(m, .87, .003), r, UP, PAINT, NAVY, 2)
+        cyl(s, f(.24, 1.36, 0), f(.24, 1.36, .07), .06, None, 12, MECH, GUN); box(s, f(.24, 1.36, .08), (.05, .04, .5), PAINT, DRED, .008)
+    return s
+fr = Sec('GateFrame')                                                                     # rubber and steel round the slot the wide leaves come out of
+for e in (-1, 1): [box(fr, (e*(GW-.05), b*(GD+.07), GH/2), (.10, .08, GH), PAINT, YEL) for b in (-1, 1)]
+[box(fr, (0, b*(GD+.07), GH-.07), (2*GW-.2, .08, .1), PAINT, YEL) for b in (-1, 1)]
+cold = wide('ColdLeaf', (.62, .66, .68), (.12, .32, .50), 'COLD', 'WERE YOU BORN IN A CARGO BAY', 'THE PEAS ARE ASLEEP'); fore = wide('ForeLeaf', CREAM, (.05, .16, .09), 'STORES', 'TAKE ONE.  PUT TWO BACK', 'THIS DOOR IS NOT FOR LOAN')
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+for q in (s, cold, fore, fr): q.fine = (0, 0)
+me, mc, mf, mr = mesh(s), mesh(cold), mesh(fore), mesh(fr); root = add('Gates', None); Z0 = halls.COLD['z0']
+def gate(i, T, m, w, h):
+    for k, a in (('A', 0.), ('B', math.pi)): o = add(f'Gate_{i:02d}_{k}', m, root, T @ M.Rotation(a, 4, 'Z')); o['slide'] = w-.03; o['width'] = w; o['height'] = h
+for i, (hall, p, n, words) in enumerate(halls.WAYS): gate(i, frame(p, n) @ M.Translation((0, BACK, 0)), me, W, H_)
+for i, (x, y, m) in enumerate([(k*halls.COLD['way_x'], halls.COLD['y0']-1.4, mc) for k in (1, -1)]+[(k*halls.FORE['way_x'], halls.FORE['y1']+1.6, mf) for k in (1, -1)]): T = M.Translation((x, y, Z0)); gate(len(halls.WAYS)+i, T, m, GW, GH); add(f'Frame_{i}', mr, root, T)
+print('gates', len(halls.WAYS), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
+if REN:
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(q for q in w.node_tree.nodes if q.type == 'BACKGROUND').inputs[0].default_value = (.5, .5, .52, 1)
+    T = frame((halls.COLD['way_x'], halls.COLD['y0']-1.4, Z0), (0, -1)); cam = add('c', bpy.data.cameras.new('c')); sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = 1000, 900; sc.cycles.samples = 16; None
+    l = bpy.data.lights.new('l', 'POINT'); l.energy = 300; add('l', l, None, M.Translation(T @ V((1.5, -3, 3)))); a, b = T @ V((-1.6, -5.2, 1.7)), T @ V((0, 0, 1.8)); cam.matrix_local = M.Translation(a) @ (b-a).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = 38; sc.render.filepath = f'{REN}/gate.png'; bpy.ops.render.render(write_still=True)

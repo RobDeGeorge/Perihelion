@@ -1,7 +1,7 @@
 """The cold store: 100 x 60 x 16 m of frozen food forward of the vehicle hold, and the seed vault, 40 x 24 x 12 m, behind a round door at its forward end. Same origin, axes and deck grid as the shell.
 Writes interior_cold.glb, its collider and hall_cold.json.   usage: python build_cold_hall.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
 from hall_kit import *
-import json, halls, deep, mach, cabin
+import json, halls, deep, mach, cabin, stores
 H = halls.COLD; X, XD, YA, YD, YB, F, C, KX, KW, KH = (H[k] for k in ('x', 'dock', 'y0', 'yd', 'y1', 'z0', 'z1', 'way_x', 'way', 'way_h')); VX0, VX1, VA, VB = H['vault']; VZ = H['vz']
 L0, L1, _, LY = halls.VEH['lift']; NX0, NX1, NY = L0-1.2, L1+1.2, LY+1.6                     # the freight lift's shaft stands in the dock
 CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); ORANGE = (.82, .30, .05); SKYB = (.12, .32, .50); DRED = (.6, .05, .03); WOOD = (.46, .28, .13); ICE = (.55, .74, .84); PALE = (.70, .76, .80); FROST = (.84, .90, .94); CONC = (.60, .64, .68); FUR = (.30, .13, .05)
@@ -169,10 +169,7 @@ def pallets(s, c, n=6):
     for i in range(n): z = .16*i; [box(s, (0, k*.45, z+.13), (1.2, .28, .03), PAINT, shade(WOOD, .8+.1*(i % 4))) for k in (-1, 0, 1)]; [box(s, (k*.5, 0, z+.06), (.1, 1.2, .1), PAINT, shade(WOOD, .7)) for k in (-1, 0, 1)]
     box(c, (0, 0, .08*n), (1.2, 1.2, .16*n))
 for x, y, a, n in ((33.4, 268.4, .1, 9), (34.9, 268.3, -.05, 6), (33.6, 270.1, .2, 3), (-12.6, 268.4, .05, 8), (-14.1, 268.3, -.1, 5), (8, 268.5, 0, 7)): put(x, y, F, a, lambda s, c, n=n: pallets(s, c, n))
-def penguin(s, no):
-    cabin.blob(s, (0, 0, .62), (.30, .27, .50), PAINT, BLK, 1., 16); cabin.blob(s, (0, -.07, .56), (.24, .235, .42), PAINT, WHT, 1., 14); cabin.blob(s, (0, 0, 1.14), (.20, .20, .20), PAINT, BLK, 1., 14); cyl(s, (0, -.17, 1.12), (0, -.38, 1.08), .06, .01, 8, PAINT, ORANGE); [cyl(s, (k*.09, -.165, 1.2), (k*.09, -.195, 1.2), .035, None, 10, GREEN, OFF) for k in (-1, 1)]; [cyl(s, (k*.16-.04, 0, .12), (k*.16+.04, 0, .12), .12, None, 14, PAINT, ORANGE) for k in (-1, 1)]; cyl(s, (0, 0, 1.32), (0, 0, 1.55), .01, None, 5, PAINT, STEEL); cabin.blob(s, (0, 0, 1.57), (.04, .04, .04), PAINT, DRED, 1., 8)
-    for k in (-1, 1): obox(s, V((k*.31, 0, .72)), V((0, 1, 0)), V((k*.35, 0, -1)).normalized(), V((k, 0, .35)).normalized(), .11, .28, .04, PAINT, BLK, 0, True)
-    text(s, str(no), .2, (0, -.315, .60), (1, 0, 0), UP, PAINT, NAVY, 2)
+penguin = stores.penguin
 P1 = proto('Penguin'); penguin(P1, 1); move('Slide_X_4_450_Penguin1', P1, (-2, 281.6, F)); put(6.4, 286.6, F, .5, lambda s, c: penguin(s, 2)); put(7.3, 286.4, F, -.4, lambda s, c: penguin(s, 3)); put(-6.6, 319.4, F, 2.8, lambda s, c: penguin(s, 4)); put(-24.8, 318.6, F, 2.2, lambda s, c: penguin(s, 5))
 sign(pr, (6.9, 287.62, F+1.9), SOUTH, 2.6, .8, [('STOCK ROBOTS', .22, .14), ('PLEASE DO NOT FEED', .15, -.18, YEL)], NAVY); 
 for k in (-1, 1):

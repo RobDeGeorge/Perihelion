@@ -1,5 +1,6 @@
 //! ISV Perihelion in Bevy: LODs, iris thrusters, turrets tracking two drones, walkable hangar, corridors, lifts and crew cabins.
 //! Drag = orbit, wheel = zoom, W/S = throttle, F = walk inside (WASD, mouse, Shift; E/Q in a lift). Bow points along -Z (Bevy forward), 1 unit = 1 m.
+mod gates;
 mod hangar;
 mod interior;
 mod mipmaps;
@@ -44,7 +45,7 @@ struct Orbit {
 
 fn main() {
     App::new()
-        .add_plugins((DefaultPlugins, mipmaps::MipmapPlugin, thrusters::ThrusterPlugin, turrets::TurretPlugin, hangar::HangarPlugin, interior::InteriorPlugin, rooms::RoomPlugin, walk::WalkPlugin))
+        .add_plugins((DefaultPlugins, mipmaps::MipmapPlugin, thrusters::ThrusterPlugin, turrets::TurretPlugin, hangar::HangarPlugin, interior::InteriorPlugin, gates::GatePlugin, rooms::RoomPlugin, walk::WalkPlugin))
         .insert_resource(ClearColor(Color::srgb(0.004, 0.006, 0.012)))
         .add_systems(Startup, setup)
         .add_systems(Update, (apply_lod_ranges, fly_drones, orbit_camera.run_if(walk::not_walking), screenshot))
