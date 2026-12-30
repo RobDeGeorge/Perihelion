@@ -27288,6 +27288,269 @@ TRA-TNK-S,"XY-1 Openings TRA, in and out, hold open",DO,,in series with the rela
 TRA-TNK-S,"ZS-1 Openings TRA, both shut",DI,,alarm P1 not shut 8 s after the order
 TRA-TNK-P,"XY-1 Openings TRA, in and out, hold open",DO,,in series with the relays of the fire alarm panel and of the pressure controller; shuts without power
 TRA-TNK-P,"ZS-1 Openings TRA, both shut",DI,,alarm P1 not shut 8 s after the order
+HXU-17-S,AT-1.1 Hydrogen in the air that enters the unit,AI,%,"alarm P1 over 0.4 %; 3 inputs; copies from GA-06-1, which has the sensors"
+HXU-17-S,AT-1.2 Hydrogen in the air that enters the unit,AI,%,"alarm P1 over 0.4 %; 3 inputs; copies from GA-06-1, which has the sensors"
+HXU-17-S,AT-1.3 Hydrogen in the air that enters the unit,AI,%,"alarm P1 over 0.4 %; 3 inputs; copies from GA-06-1, which has the sensors"
+HXU-17-S,AT-2 Hydrogen behind the catalyst,AI,%,"alarm P2 over 0.1 %, 5 min; catalyst poisoned or wet"
+HXU-17-S,TT-1 Air before the catalyst,AI,degC,
+HXU-17-S,TT-2 Air behind the catalyst,AI,degC,"alarm P2 over 60, P1 over 120; 1 % of hydrogen warms it by 98 K"
+HXU-17-S,TT-3 Supply air behind the coil,AI,degC,"alarm P3 over 35, 30 min"
+HXU-17-S,"TT-4.1 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-S,"TT-4.2 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-S,"TT-4.3 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-S,"TT-4.4 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-S,FT-1 Exhaust flow,AI,%,"alarm P1 under 90 % of the order, 30 s"
+HXU-17-S,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+HXU-17-S,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+HXU-17-S,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+HXU-17-S,DPT-1 Filter pressure drop,AI,Pa,alarm P4 at the limit
+HXU-17-S,PDT-1 Pressure of the hall against the heat exchanger hall,AI,Pa,"alarm P2 over -10, 5 min; normal -25 Pa"
+HXU-17-S,"TV-1 Cooling valve, PICV",AO,%,shuts without power
+HXU-17-S,SC-1 Speed of the fans,AO,%,a hardwired relay overrides it: full speed
+HXU-17-S,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+HXU-17-S,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+HXU-17-S,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+HXU-17-S,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+HXU-17-S,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+HXU-17-S,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+HXU-17-S,"ZD-1 Damper past the catalyst, open",DO,,also hardwired at 2.0 %
+HXU-17-S,ZS-1 Damper past the catalyst is open,DI,,alarm P2 not as ordered 20 s
+HXU-17-S,"ZD-2 Valve in the pipe to the heat exchanger hall, open",DO,,spring shut
+HXU-17-S,ZS-2 Valve in the pipe to the heat exchanger hall is shut,DI,,alarm P1 not shut 15 s after 0.1 %
+HXU-17-S,LSH-1 Water under the coil,DI,,alarm P3
+HXU-17-S,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+HXU-17-P,AT-1.1 Hydrogen in the air that enters the unit,AI,%,"alarm P1 over 0.4 %; 3 inputs; copies from GA-06-1, which has the sensors"
+HXU-17-P,AT-1.2 Hydrogen in the air that enters the unit,AI,%,"alarm P1 over 0.4 %; 3 inputs; copies from GA-06-1, which has the sensors"
+HXU-17-P,AT-1.3 Hydrogen in the air that enters the unit,AI,%,"alarm P1 over 0.4 %; 3 inputs; copies from GA-06-1, which has the sensors"
+HXU-17-P,AT-2 Hydrogen behind the catalyst,AI,%,"alarm P2 over 0.1 %, 5 min; catalyst poisoned or wet"
+HXU-17-P,TT-1 Air before the catalyst,AI,degC,
+HXU-17-P,TT-2 Air behind the catalyst,AI,degC,"alarm P2 over 60, P1 over 120; 1 % of hydrogen warms it by 98 K"
+HXU-17-P,TT-3 Supply air behind the coil,AI,degC,"alarm P3 over 35, 30 min"
+HXU-17-P,"TT-4.1 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-P,"TT-4.2 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-P,"TT-4.3 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-P,"TT-4.4 Hall temperature, 4 levels",AI,degC,"alarm P2 over 35, P1 over 40; 4 inputs"
+HXU-17-P,FT-1 Exhaust flow,AI,%,"alarm P1 under 90 % of the order, 30 s"
+HXU-17-P,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+HXU-17-P,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+HXU-17-P,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+HXU-17-P,DPT-1 Filter pressure drop,AI,Pa,alarm P4 at the limit
+HXU-17-P,PDT-1 Pressure of the hall against the heat exchanger hall,AI,Pa,"alarm P2 over -10, 5 min; normal -25 Pa"
+HXU-17-P,"TV-1 Cooling valve, PICV",AO,%,shuts without power
+HXU-17-P,SC-1 Speed of the fans,AO,%,a hardwired relay overrides it: full speed
+HXU-17-P,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+HXU-17-P,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+HXU-17-P,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+HXU-17-P,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+HXU-17-P,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+HXU-17-P,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+HXU-17-P,"ZD-1 Damper past the catalyst, open",DO,,also hardwired at 2.0 %
+HXU-17-P,ZS-1 Damper past the catalyst is open,DI,,alarm P2 not as ordered 20 s
+HXU-17-P,"ZD-2 Valve in the pipe to the heat exchanger hall, open",DO,,spring shut
+HXU-17-P,ZS-2 Valve in the pipe to the heat exchanger hall is shut,DI,,alarm P1 not shut 15 s after 0.1 %
+HXU-17-P,LSH-1 Water under the coil,DI,,alarm P3
+HXU-17-P,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+OXU-21,AT-1.1 Oxygen in the exhaust,AI,%,"alarm P1 over 23.5 or under 19.5 %; 3 inputs; copies from GA-06-2, which has the sensors"
+OXU-21,AT-1.2 Oxygen in the exhaust,AI,%,"alarm P1 over 23.5 or under 19.5 %; 3 inputs; copies from GA-06-2, which has the sensors"
+OXU-21,AT-1.3 Oxygen in the exhaust,AI,%,"alarm P1 over 23.5 or under 19.5 %; 3 inputs; copies from GA-06-2, which has the sensors"
+OXU-21,AT-2 Oxygen in the pipe to deck 23,AI,%,alarm P2 over 23.0 %; over 23.0 %: exchange valves shut
+OXU-21,TT-1 Supply air,AI,degC,
+OXU-21,"TT-2.1 Room temperature, 2 levels",AI,degC,"alarm P2 under 12, 1 h; P1 under 0; 2 inputs; a fast fall is cold gas"
+OXU-21,"TT-2.2 Room temperature, 2 levels",AI,degC,"alarm P2 under 12, 1 h; P1 under 0; 2 inputs; a fast fall is cold gas"
+OXU-21,FT-1 Exhaust flow,AI,%,"alarm P1 under 90 % of the order, 30 s"
+OXU-21,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+OXU-21,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+OXU-21,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+OXU-21,DPT-1 Filter pressure drop,AI,Pa,alarm P4 at the limit; glass fibre in a steel frame
+OXU-21,PDT-1 Pressure of the room against deck 23,AI,Pa,"alarm P2 over -5, 5 min; normal -15 Pa; set P has three more for the relief"
+OXU-21,SC-1 Speed of the fans,AO,%,a hardwired relay overrides it: full speed
+OXU-21,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+OXU-21,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+OXU-21,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+OXU-21,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+OXU-21,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+OXU-21,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+OXU-21,XS-1 Fans stopped by liquid on the floor,DI,,alarm P1; from CP-32-3
+OXU-21,"ZD-1.1 Two valves to and from deck 23, open",DO,,"2 outputs; spring shut, also hardwired at 23.5 %"
+OXU-21,"ZD-1.2 Two valves to and from deck 23, open",DO,,"2 outputs; spring shut, also hardwired at 23.5 %"
+OXU-21,ZS-1.1 Valve to or from deck 23 is shut,DI,,alarm P1 not shut 15 s after the order; 2 inputs
+OXU-21,ZS-1.2 Valve to or from deck 23 is shut,DI,,alarm P1 not shut 15 s after the order; 2 inputs
+OXU-21,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+OXU-21,"TV-1 Cooling valve, PICV",AO,%,shuts without power
+OXU-21,LSH-1 Water under the coil,DI,,alarm P3
+OXL-32,AT-1.1 Oxygen in the exhaust,AI,%,"alarm P1 over 23.5 or under 19.5 %; 3 inputs; copies from GA-06-2, which has the sensors"
+OXL-32,AT-1.2 Oxygen in the exhaust,AI,%,"alarm P1 over 23.5 or under 19.5 %; 3 inputs; copies from GA-06-2, which has the sensors"
+OXL-32,AT-1.3 Oxygen in the exhaust,AI,%,"alarm P1 over 23.5 or under 19.5 %; 3 inputs; copies from GA-06-2, which has the sensors"
+OXL-32,AT-2 Oxygen in the pipe to deck 23,AI,%,alarm P2 over 23.0 %; over 23.0 %: exchange valves shut
+OXL-32,TT-1 Supply air,AI,degC,
+OXL-32,"TT-2.1 Room temperature, 2 levels",AI,degC,"alarm P2 under 12, 1 h; P1 under 0; 2 inputs; a fast fall is cold gas"
+OXL-32,"TT-2.2 Room temperature, 2 levels",AI,degC,"alarm P2 under 12, 1 h; P1 under 0; 2 inputs; a fast fall is cold gas"
+OXL-32,FT-1 Exhaust flow,AI,%,"alarm P1 under 90 % of the order, 30 s"
+OXL-32,DPS-1.1 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+OXL-32,DPS-1.2 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+OXL-32,DPS-1.3 Flow proof of each fan,DI,,"alarm P2 no flow, 10 s; 3 inputs; also hardwired: starts the standby fan"
+OXL-32,DPT-1 Filter pressure drop,AI,Pa,alarm P4 at the limit; glass fibre in a steel frame
+OXL-32,PDT-1 Pressure of the room against deck 23,AI,Pa,"alarm P2 over -5, 5 min; normal -15 Pa; set P has three more for the relief"
+OXL-32,SC-1 Speed of the fans,AO,%,a hardwired relay overrides it: full speed
+OXL-32,"HS-1.1 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+OXL-32,"HS-1.2 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+OXL-32,"HS-1.3 Fan, duty order",DO,,3 outputs; the fans run on without the BAS
+OXL-32,YS-1.1 Fan runs,DI,,alarm P2; 3 inputs
+OXL-32,YS-1.2 Fan runs,DI,,alarm P2; 3 inputs
+OXL-32,YS-1.3 Fan runs,DI,,alarm P2; 3 inputs
+OXL-32,XS-1 Fans stopped by liquid on the floor,DI,,alarm P1; from CP-32-3
+OXL-32,"ZD-1.1 Two valves to and from deck 23, open",DO,,"2 outputs; spring shut, also hardwired at 23.5 %"
+OXL-32,"ZD-1.2 Two valves to and from deck 23, open",DO,,"2 outputs; spring shut, also hardwired at 23.5 %"
+OXL-32,ZS-1.1 Valve to or from deck 23 is shut,DI,,alarm P1 not shut 15 s after the order; 2 inputs
+OXL-32,ZS-1.2 Valve to or from deck 23 is shut,DI,,alarm P1 not shut 15 s after the order; 2 inputs
+OXL-32,"NW-1 Three drives: kW, speed, fault",network,,alarm P3 fault
+LCK-17-S,PDT-1 Pressure of the lock over the heat exchanger hall,AI,Pa,"alarm P2 under 5, 1 min; normal +10 Pa"
+LCK-17-S,YS-1 Fan of the lock runs,DI,,alarm P2; the fan has no order: it always runs
+LCK-17-S,ZS-1 Door on the hydrogen side is shut,DI,,alarm P2 open 60 s
+LCK-17-S,ZS-2 Door on the oxygen side is shut,DI,,alarm P1 both doors open; this door is not in the ship model yet; hardwired: one door locks the other
+LCK-17-P,PDT-1 Pressure of the lock over the heat exchanger hall,AI,Pa,"alarm P2 under 5, 1 min; normal +10 Pa"
+LCK-17-P,YS-1 Fan of the lock runs,DI,,alarm P2; the fan has no order: it always runs
+LCK-17-P,ZS-1 Door on the hydrogen side is shut,DI,,alarm P2 open 60 s
+LCK-17-P,ZS-2 Door on the oxygen side is shut,DI,,alarm P1 both doors open; this door is not in the ship model yet; hardwired: one door locks the other
+LCK-32-S,PDT-1 Pressure of the lock over the heat exchanger hall,AI,Pa,"alarm P2 under 5, 1 min; normal +10 Pa"
+LCK-32-S,YS-1 Fan of the lock runs,DI,,alarm P2; the fan has no order: it always runs
+LCK-32-S,ZS-1 Door on the hydrogen side is shut,DI,,alarm P2 open 60 s
+LCK-32-S,ZS-2 Door on the oxygen side is shut,DI,,alarm P1 both doors open; this door is not in the ship model yet; hardwired: one door locks the other
+LCK-32-P,PDT-1 Pressure of the lock over the heat exchanger hall,AI,Pa,"alarm P2 under 5, 1 min; normal +10 Pa"
+LCK-32-P,YS-1 Fan of the lock runs,DI,,alarm P2; the fan has no order: it always runs
+LCK-32-P,ZS-1 Door on the hydrogen side is shut,DI,,alarm P2 open 60 s
+LCK-32-P,ZS-2 Door on the oxygen side is shut,DI,,alarm P1 both doors open; this door is not in the ship model yet; hardwired: one door locks the other
+HCL-29-S,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
+HCL-29-S,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
+HCL-29-S,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 25 K, 1 h; normal 20 K"
+HCL-29-S,TT-2 Helium coming back,AI,K,
+HCL-29-S,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
+HCL-29-S,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
+HCL-29-S,AT-1 Oxygen of the air at the machine,AI,%,alarm P1 under 19.5 %; a helium leak takes the place of air; horn and lamp at the machine
+HCL-29-S,VT-1 Vacuum of the helium jackets,AI,Pa,alarm P2 over 1 Pa
+HCL-29-S,TV-1 Helium to the tanks of the loop,AO,%,shuts without power
+HCL-29-S,"HS-1.1 Compressor, start",DO,,2 outputs
+HCL-29-S,"HS-1.2 Compressor, start",DO,,2 outputs
+HCL-29-S,YS-1.1 Compressor runs,DI,,alarm P3; 2 inputs
+HCL-29-S,YS-1.2 Compressor runs,DI,,alarm P3; 2 inputs
+HCL-29-S,XA-1.1 Compressor fault,DI,,alarm P3; 2 inputs
+HCL-29-S,XA-1.2 Compressor fault,DI,,alarm P3; 2 inputs
+HCL-29-S,"HS-2 Cooling water pump, start",DO,,
+HCL-29-S,YS-2 Cooling water pump runs,DI,,alarm P3
+HCL-29-S,"HS-3 Request to run, to interlock IL-23-1",DO,,to the DI of set E
+HCL-29-S,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is held open by hard wire
+HCL-29-S,"NW-1 Package: 30 values, fault code",network,,
+HCL-29-P,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
+HCL-29-P,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
+HCL-29-P,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 25 K, 1 h; normal 20 K"
+HCL-29-P,TT-2 Helium coming back,AI,K,
+HCL-29-P,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
+HCL-29-P,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
+HCL-29-P,AT-1 Oxygen of the air at the machine,AI,%,alarm P1 under 19.5 %; a helium leak takes the place of air; horn and lamp at the machine
+HCL-29-P,VT-1 Vacuum of the helium jackets,AI,Pa,alarm P2 over 1 Pa
+HCL-29-P,TV-1 Helium to the tanks of the loop,AO,%,shuts without power
+HCL-29-P,"HS-1.1 Compressor, start",DO,,2 outputs
+HCL-29-P,"HS-1.2 Compressor, start",DO,,2 outputs
+HCL-29-P,YS-1.1 Compressor runs,DI,,alarm P3; 2 inputs
+HCL-29-P,YS-1.2 Compressor runs,DI,,alarm P3; 2 inputs
+HCL-29-P,XA-1.1 Compressor fault,DI,,alarm P3; 2 inputs
+HCL-29-P,XA-1.2 Compressor fault,DI,,alarm P3; 2 inputs
+HCL-29-P,"HS-2 Cooling water pump, start",DO,,
+HCL-29-P,YS-2 Cooling water pump runs,DI,,alarm P3
+HCL-29-P,"HS-3 Request to run, to interlock IL-23-1",DO,,to the DI of set E
+HCL-29-P,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is held open by hard wire
+HCL-29-P,"NW-1 Package: 30 values, fault code",network,,
+HCL-29-U,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
+HCL-29-U,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
+HCL-29-U,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 90 K, 1 h; normal 85 K"
+HCL-29-U,TT-2 Helium coming back,AI,K,
+HCL-29-U,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
+HCL-29-U,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
+HCL-29-U,AT-1 Oxygen of the air at the machine,AI,%,alarm P1 under 19.5 %; a helium leak takes the place of air; horn and lamp at the machine
+HCL-29-U,VT-1 Vacuum of the helium jackets,AI,Pa,alarm P2 over 1 Pa
+HCL-29-U,TV-1 Helium to the tanks of the loop,AO,%,shuts without power
+HCL-29-U,"HS-1 Compressor, start",DO,,1 outputs
+HCL-29-U,YS-1 Compressor runs,DI,,alarm P3; 1 inputs
+HCL-29-U,XA-1 Compressor fault,DI,,alarm P3; 1 inputs
+HCL-29-U,"HS-2 Cooling water pump, start",DO,,
+HCL-29-U,YS-2 Cooling water pump runs,DI,,alarm P3
+HCL-29-U,"HS-3 Request to run, to interlock IL-23-1",DO,,to the DI of set E
+HCL-29-U,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is held open by hard wire
+HCL-29-U,"NW-1 Package: 30 values, fault code",network,,
+HCL-29-L,PT-1 Helium behind the compressor,AI,kPa,alarm P2 off by 10 %
+HCL-29-L,PT-2 Helium before the compressor,AI,kPa,"alarm P2 under 105, P1 under 101.3; under the ship pressure air can be drawn in"
+HCL-29-L,TT-1 Helium leaving the cold box,AI,K,"alarm P2 over 90 K, 1 h; normal 85 K"
+HCL-29-L,TT-2 Helium coming back,AI,K,
+HCL-29-L,TT-3 Cooling water leaving the compressors,AI,degC,alarm P2 over 48
+HCL-29-L,FT-1 Cooling water flow,AI,%,"alarm P2 under 85 %, 30 s; also hardwired: compressor off"
+HCL-29-L,AT-1 Oxygen of the air at the machine,AI,%,alarm P1 under 19.5 %; a helium leak takes the place of air; horn and lamp at the machine
+HCL-29-L,VT-1 Vacuum of the helium jackets,AI,Pa,alarm P2 over 1 Pa
+HCL-29-L,TV-1 Helium to the tanks of the loop,AO,%,shuts without power
+HCL-29-L,"HS-1 Compressor, start",DO,,1 outputs
+HCL-29-L,YS-1 Compressor runs,DI,,alarm P3; 1 inputs
+HCL-29-L,XA-1 Compressor fault,DI,,alarm P3; 1 inputs
+HCL-29-L,"HS-2 Cooling water pump, start",DO,,
+HCL-29-L,YS-2 Cooling water pump runs,DI,,alarm P3
+HCL-29-L,"HS-3 Request to run, to interlock IL-23-1",DO,,to the DI of set E
+HCL-29-L,"XS-1 Free to run, from interlock IL-23-1",DI,,the breaker itself is held open by hard wire
+HCL-29-L,"NW-1 Package: 30 values, fault code",network,,
+TUN-13,TT-1 Supply air of the tunnel,AI,degC,
+TUN-13,MT-1 Humidity of the supply air,AI,%,alarm P2 dew point within 2 K of TT-2
+TUN-13,TT-2 Water of the shield tank beside the glass,AI,degC,alarm P2 under 16 or over 25; set P has no temperature point in this tank
+TUN-13,AT-1 CO2 in the end room,AI,ppm,alarm P2 over 1000
+TUN-13,FT-1 Supply flow,AI,%,"alarm P2 under 80 %, 1 min; normal 400 L/s"
+TUN-13,"HS-1.1 Fan, duty order",DO,,2 outputs
+TUN-13,"HS-1.2 Fan, duty order",DO,,2 outputs
+TUN-13,YS-1.1 Fan runs,DI,,alarm P2; 2 inputs
+TUN-13,YS-1.2 Fan runs,DI,,alarm P2; 2 inputs
+TUN-13,ZS-1 Watertight valves of the two air pipes are shut,DI,,"alarm P1 not shut 5 s after the flood signal; ordered by SL-13-1, not by the BAS"
+TUN-13,ZS-2 Tunnel door HD-13-1 is fully open,DI,,
+TUN-13,ZS-3 Tunnel door HD-13-1 is shut,DI,,alarm P1 not shut 30 s after the flood signal
+TUN-13,"QT-1 People inside, counted at the door",network,,alarm P2 over 4; the lamp at the door turns red at 4
+CIS-35,"HS-1.1 Entry fan, start",DO,,4 outputs; only with the permit key
+CIS-35,"HS-1.2 Entry fan, start",DO,,4 outputs; only with the permit key
+CIS-35,"HS-1.3 Entry fan, start",DO,,4 outputs; only with the permit key
+CIS-35,"HS-1.4 Entry fan, start",DO,,4 outputs; only with the permit key
+CIS-35,YS-1.1 Entry fan runs,DI,,alarm P1 stops with people inside; 4 inputs
+CIS-35,YS-1.2 Entry fan runs,DI,,alarm P1 stops with people inside; 4 inputs
+CIS-35,YS-1.3 Entry fan runs,DI,,alarm P1 stops with people inside; 4 inputs
+CIS-35,YS-1.4 Entry fan runs,DI,,alarm P1 stops with people inside; 4 inputs
+CIS-35,ZS-1.1 Tight valve in the wall of each fan is shut,DI,,alarm P1 not shut without a permit; 4 inputs
+CIS-35,ZS-1.2 Tight valve in the wall of each fan is shut,DI,,alarm P1 not shut without a permit; 4 inputs
+CIS-35,ZS-1.3 Tight valve in the wall of each fan is shut,DI,,alarm P1 not shut without a permit; 4 inputs
+CIS-35,ZS-1.4 Tight valve in the wall of each fan is shut,DI,,alarm P1 not shut without a permit; 4 inputs
+CIS-35,"FT-1.1 Air flow, supply and exhaust",AI,%,"alarm P1 under 80 %, 1 min; 2 inputs; normal 8 m3/s"
+CIS-35,"FT-1.2 Air flow, supply and exhaust",AI,%,"alarm P1 under 80 %, 1 min; 2 inputs; normal 8 m3/s"
+CIS-35,"AT-1.1 Oxygen at floor, middle and roof",AI,%,alarm P1 under 19.5 or over 23.5 %; 3 inputs
+CIS-35,"AT-1.2 Oxygen at floor, middle and roof",AI,%,alarm P1 under 19.5 or over 23.5 %; 3 inputs
+CIS-35,"AT-1.3 Oxygen at floor, middle and roof",AI,%,alarm P1 under 19.5 or over 23.5 %; 3 inputs
+CIS-35,MT-1 Humidity of the hall,AI,%,"alarm P3 over 70, 1 day; water where none should be"
+CIS-35,ZS-2.1 Dump valve of the reactor is shut,DI,,alarm P1 leaves the stop with a permit out; 4 inputs; the reactor maker gives the contacts
+CIS-35,ZS-2.2 Dump valve of the reactor is shut,DI,,alarm P1 leaves the stop with a permit out; 4 inputs; the reactor maker gives the contacts
+CIS-35,ZS-2.3 Dump valve of the reactor is shut,DI,,alarm P1 leaves the stop with a permit out; 4 inputs; the reactor maker gives the contacts
+CIS-35,ZS-2.4 Dump valve of the reactor is shut,DI,,alarm P1 leaves the stop with a permit out; 4 inputs; the reactor maker gives the contacts
+CIS-35,XS-1 Permit key is out,DI,,key box at Reactor control
+CIS-35,"QT-1 People inside, tags hung at the door",network,,alarm P1 not 0 when the permit ends
+CP-32-1,XA-1 Safety controller healthy,DI,,alarm P1
+CP-32-1,XS-1 Safety controller has tripped,DI,,alarm P1
+CP-32-1,HS-1 A bypass key is turned,DI,,"alarm P2, repeats every hour; at most one input of a vote at a time"
+CP-32-1,"NW-1 First cause, inputs, votes, end switches, days to the next test",network,,alarm P3 test due
+CP-32-2,XA-1 Safety controller healthy,DI,,alarm P1
+CP-32-2,XS-1 Safety controller has tripped,DI,,alarm P1
+CP-32-2,HS-1 A bypass key is turned,DI,,"alarm P2, repeats every hour; at most one input of a vote at a time"
+CP-32-2,"NW-1 First cause, inputs, votes, end switches, days to the next test",network,,alarm P3 test due
+CP-32-3,XA-1 Safety controller healthy,DI,,alarm P1
+CP-32-3,XS-1 Safety controller has tripped,DI,,alarm P1
+CP-32-3,HS-1 A bypass key is turned,DI,,"alarm P2, repeats every hour; at most one input of a vote at a time"
+CP-32-3,"NW-1 First cause, inputs, votes, end switches, days to the next test",network,,alarm P3 test due
+SL-13-1,XA-1 Safety controller healthy,DI,,alarm P1
+SL-13-1,XS-1 Safety controller has tripped,DI,,alarm P1
+SL-13-1,HS-1 A bypass key is turned,DI,,"alarm P2, repeats every hour; at most one input of a vote at a time"
+SL-13-1,"NW-1 First cause, inputs, votes, end switches, days to the next test",network,,alarm P3 test due
+SL-35-1,XA-1 Safety controller healthy,DI,,alarm P1
+SL-35-1,XS-1 Safety controller has tripped,DI,,alarm P1
+SL-35-1,HS-1 A bypass key is turned,DI,,"alarm P2, repeats every hour; at most one input of a vote at a time"
+SL-35-1,"NW-1 First cause, inputs, votes, end switches, days to the next test",network,,alarm P3 test due
 LOB-29,TT-1 Hall temperature (4 in average),AI,degC,"alarm P3 +-4 K, 30 min"
 LOB-29,MT-1 Hall humidity,AI,%,"alarm P3 over 75, 1 h"
 LOB-29,AT-1 CO2 in the hall,AI,ppm,"alarm P2 over 1000 or, garden, under 300"

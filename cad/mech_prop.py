@@ -10,7 +10,24 @@ CODE = .00508                                                             # m3/s
 HOLE, CD, MIX = 2.5, .62, 1.25                                           # mm2: a torn gasket, 25 mm long and 0.1 mm wide; flow factor; factor for uneven mixing
 LFL, PRE, TRIP, O2_HI, O2_LO, O2_AIR = .04, .004, .010, .235, .195, .2095
 RHO_H2, RHO_O2, HHV = .0838, 1.331, 141.8                                # kg/m3 at 20 degC and 101 kPa; MJ/kg, all heat of burning on the catalyst with the water condensed
-P_CABIN, T_SHUT = 101.3, 30.                                              # kPa; s from the alarm to a shut feed valve
+P_CABIN, HELD = 101.3, 5.                                               # kPa; min that 0.4 % may last before the feed valves shut
+LIQ = (.10, .05)                                                        # m of liquid oxygen on the floor: dump opens, dump shuts
+DUMP_VOTE = 'The dump opens only if two of three level sensors read 0.10 m, or (*) one healthy sensor reads it and the others are faulty. Faulty sensors alone never open it: alarm, and by hand with two keys.'
+ROOM_P = (2., -6.)                                                     # kPa over the ship in an oxygen room: alarm; valves behind the relief valves shut
+NEVER = 'Power off never takes the exhaust fans, the detectors, the safety lights and the voice alarm.'
+def steps():
+    """the one table of the gas steps for the sets C, M, F, P and E: {gas: [(step, limit, vote, what happens, within, chain)]}"""
+    D = size(); h, u = D.H2, D.O2U; pc = lambda v: f'{v*100:.1f} %'
+    return dict(H2=[('Notice', '0.1 %', 'one detector', 'Pipe to the heat exchanger hall shuts. Notice at the BAS: which detector', '15 s', 'BAS'),
+        ('Alarm', pc(PRE), 'one detector', f'Alarm, voice and strobes, exhaust full, {h.q:.1f} m3/s. Valves stay as they are', '15 s', 'hard wire'),
+        ('Alarm lasts', f'{pc(PRE)} for {HELD:.0f} min', 'two of three', 'Valves of the hall shut. Power stays on', '5 s', 'hard wire'),
+        ('One alone', pc(TRIP), 'one detector', 'Alarm only. The button at the panel trips by hand', '-', 'person'),
+        ('Trip', pc(TRIP), 'two of three', 'Valves of the hall shut in 5 s, pumps stop, manifold opens to the vent, power off in 1 s', '1 s, 5 s', 'hard wire')],
+      O2=[('Alarm', pc(O2_HI), 'one detector', f'Alarm, voice and strobes, fans full, {u.q:.1f} m3/s. Exchange with deck 23 shuts', '15 s', 'hard wire'),
+        ('Trip', pc(O2_HI), 'two of three', 'Oxygen valves shut in 5 s, pumps stop, header opens to the vent, power off in 1 s', '1 s, 5 s', 'hard wire'),
+        ('Low', pc(O2_LO), 'one detector', 'Alarm, voice and strobes. Nitrogen or helium has leaked in. Breathing sets only', '15 s', 'hard wire'),
+        ('Liquid', f'{LIQ[0]:.2f} m on the floor', 'two of three', 'Tank valves of the room shut, fans stop', '5 s', 'hard wire'), ('Dump', f'{LIQ[0]:.2f} m on the floor', 'two that read it, or *', f'Dump line opens, shuts again under {LIQ[1]:.2f} m. Never in a dock or in air. Faulty sensors alone never open it: alarm, then two keys', '5 s', 'hard wire'),
+        ('Entry again', f'under {pc(O2_HI)}', 'all, for 15 min', 'Reset by hand at the panel, with a key', '15 min', 'person')])
 LIGHT, PUMPS, IDLE = 3., 3., .25                                         # W/m2 of floor on each level; kW of small drives; part of the full flow in normal service
 SP = dict(H2=(900., 'ducts 330, grilles and dampers 120, filter 200, catalyst 170, coil 80'), O2=(500., 'ducts 170, grilles and dampers 90, filter 200, coil 40'))
 U_WALL = .30                                                              # W/m2K of the walls to the next halls
@@ -171,8 +188,14 @@ def spills():
         m = max(t.m for t in T if t.hall[:3] == v)*1000; a = D.O2U.area; z0, z1 = OX[hh]; wall = a+2*(2*OX['hx']+OX['y1']-OX['y0'])*(z1-z0); q = N(m=m, depth=m/1141.2/a, a=a); q.fast, q.slow, q.basin = spill(m, a, wall), spill(m, a, wall, False), spill(m, a, wall, False, True)
         p = (101.3+SPL.gap)*1000; q.flux = .75*.6847*p/math.sqrt(259.8*SPL.t_gas); q.vent = q.fast.peak/q.flux; q.vent_d = math.sqrt(q.vent/2*4/math.pi); q.vol = D.O2U.vol if k == 'up' else D.O2L.vol; q.t10 = 10e3*q.vol/(259.8*SPL.t_gas)/q.fast.peak; q.fan = D.O2U.q*101300/(259.8*SPL.t_gas); o[k] = q
     o.strain = SPL.alpha*(297-90.2); o.stress = o.strain*210e3; return o
-def refuge_n(h): return sum(q['room'] for q in H.REFUGES if q['hall'] == h)      # people that the refuges of a hall take
-def dry_refuge(): return sum(q['room'] for q in H.REFUGES if q['hall'] == 'oxy_u' and q['p'][2] > OX['up'][0]+2)
+def refuges():
+    """[(tag, refuge)] of halls.py without the ones that set A has taken out of schedules/A_refuges.csv"""
+    import csv, os; f = f'{MM.HERE}/schedules/A_refuges.csv'; keep = {r['Refuge'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else None; return [(f'R{i+1}', q) for i, q in enumerate(H.REFUGES) if keep is None or f'R{i+1}' in keep]
+def refuge_n(h): return sum(q['room'] for _, q in refuges() if q['hall'] == h)      # people that the refuges of a hall take
+def cryo():
+    """numbers of set P for the same halls: relief and dump of the oxygen rooms, a broken pane, the inlet of the cistern"""
+    import plumb_cryo as PC; c = PC.calc(); stuck = {k: (P_CABIN+SPL.gap)*spills().up.fast.peak/(c.rr[k].q/2)-P_CABIN for k in ('up', 'lo')}; return N(rr=c.rr, dump=c.dump, basin=PC.SPILL.basin, stuck=stuck, pane=c.shield, cist=c.cist)
+WAY_P = (8.3, OX['y1'], 9.5, 12.)       # door from the upper oxygen room to stairs P, sheet A-297: x, y, bottom and top
 def hall_rows():
     """schedule of the new halls: hall, item, value"""
     D = size(); o = []; f = lambda v, n=1: f'{v:.{n}f}'
@@ -196,6 +219,7 @@ def check(D_, routes=None):
     T = [('New halls: air units, cold boxes, compressors stand clear of the ship model', not ub, f'{nu} units {ub[:4] or ""}'), ('New halls: ducts and pipes clear the ship model, starboard and port', not b, f'{n} pieces {b[:4] or ""}'), ('New halls: no duct or pipe in the opening or pocket of a hall door', not dh, f'{len(keepouts())} doors {dh[:3] or ""}'),
          ('Propellant halls: roof exhaust keeps the named leak under 25 % of the lower limit', h.q >= h.need, f'{h.q:.1f} m3/s for {h.need:.1f}'), ('Oxygen rooms: floor exhaust keeps the named leak under 23.5 %', min(D.O2U.q-D.O2U.need, D.O2L.q-D.O2L.need) >= 0, f'{D.O2U.q:.1f} m3/s for {max(D.O2U.need, D.O2L.need):.1f}'), ('Chillers of the nacelle halls carry a propellant hall too', spare >= h.cool, f'{spare:.1f} kW spare for {h.cool:.1f}'), ('Aft chillers carry the oxygen rooms too', sp_ch >= D.O2U.cool+D.O2L.cool, f'{sp_ch:.0f} kW spare for {D.O2U.cool+D.O2L.cool:.1f}'),
          ('Pipes of the oxygen rooms stay inboard of 41.5 m, pipes of the propellant halls outboard of 43', max(ox) < 41.5 and min(hy) > 43, f'{max(ox):.1f} m and {min(hy):.1f} m'), ('Tunnel glass stays dry', D.tun.dew < T_TANK-2, f'dew point {D.tun.dew:.1f} degC, water {T_TANK:.0f}'), ('Fans on full flow in the halls: dew, 2 K under the glass', True, 'see M-239')][:-1]
+    a = WAY_P; w = [(q[0], q[1]) for q in pipes() for p, e in zip(q[2], q[2][1:]) if min(p[0], e[0])-q[3]/2 < a[0]+1.0 and max(p[0], e[0])+q[3]/2 > a[0]-1.0 and max(p[1], e[1])+q[3]/2 > a[1]-1.2 and min(p[1], e[1])-q[3]/2 < a[1]+3.5 and min(p[2], e[2])-q[3]/2 < a[3] and max(p[2], e[2])+q[3]/2 > a[2]-1.5]; T.append(('Way out of the upper oxygen room to stairs P (A-297): no duct or pipe of this set in front of the door', not w, f'x {a[0]}, z {a[2]} to {a[3]:.0f} {w[:2] or ""}'))
     if routes is not None: r = door_hits(routes); T.append(('Every run of this set stays out of the hall doors and their pockets', not r, f'{len(routes):,} runs, {len(keepouts())} doors {r[:3] or ""}'))
     return T
 def model_hits():

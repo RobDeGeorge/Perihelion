@@ -212,6 +212,9 @@ FCU-07-1.TV-1,Cooling coil,PICV,DN25,0.27,0-10 V,spring,shut
 FCU-15-1.TV-1,Cooling coil,PICV,DN15 L,0.03,0-10 V,spring,shut
 FCU-30-1.TV-1,Cooling coil,PICV,DN15 L,0.03,0-10 V,spring,shut
 NCH-32-1 to 4.XV-1,"Shut-off, evaporator and condenser, 4 each",Butterfly,DN80,5.5,by hand,none,stays
+HXU-17-S.TV-1,Cooling coil,PICV,DN32,0.80,2-10 V,spring,shut
+HXU-17-P.TV-1,Cooling coil,PICV,DN32,0.80,2-10 V,spring,shut
+OXU-21.TV-1,Cooling coil,PICV,DN25,0.36,2-10 V,spring,shut
 CH-24-1.XV-1,Evaporator,Butterfly,DN200,61.7,24 V open/shut,none,stays
 CH-24-1.TV-1,Condenser mixing,"3-way, linear",DN250,71.7,2-10 V,spring,to exchanger
 CH-24-2.XV-1,Evaporator,Butterfly,DN200,61.7,24 V open/shut,none,stays
@@ -242,8 +245,8 @@ CH-06-4.TV-1,Condenser mixing,"3-way, linear",DN200,46.2,2-10 V,spring,to exchan
 RAD-A.TV-1,Bypass of the radiators,"Globe, steel",DN150,31,4-20 mA,spring,shut
 RAD-A.XV-A1 to B12,"Radiator panels, 24 no.","Bellows, steel",DN100,8.6,28 V latching,none,stays
 CHW-A.XV-1,Make-up water,Solenoid,DN20,0.5,24 V,spring,shut
-"FCL-24-1, 2.XV-1","Panel pairs to the fuel cells, 6 pairs","3-way, steel, 2 each",DN125,27.8,28 V latching,none,stays
-"FCL-24-1, 2.TV-1",Bypass of the exchanger FCX,Globe,DN200,60.8,4-20 mA,spring,shut
+"FCL-24-1, 2.XV-1","Panel pairs to the fuel cells, 6 pairs","3-way, steel, 2 each",DN125,28.1,28 V latching,none,stays
+"FCL-24-1, 2.TV-1",Bypass of the exchanger FCX,Globe,DN200,61.5,4-20 mA,spring,shut
 "VNT-01-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
 "VNT-03-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
 "VNT-03A-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
@@ -441,7 +444,7 @@ DV-13.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN125,17.1,24 V open
 DV-13.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN65,4.94,24 V open/shut,none,stays open
 DV-23.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN250,78.2,24 V open/shut,none,stays open
 DV-23.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN100,11.80,24 V open/shut,none,stays open
-DV-24.XV-1 CHW,"Deck valves, flow and return","Ball, 4 no.",DN250,178.8,24 V open/shut,none,stays open
+DV-24.XV-1 CHW,"Deck valves, flow and return","Ball, 4 no.",DN250,178.7,24 V open/shut,none,stays open
 DV-24.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN100,9.89,24 V open/shut,none,stays open
 DV-35.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN80,8.2,24 V open/shut,none,stays open
 DV-35.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN50,1.96,24 V open/shut,none,stays open

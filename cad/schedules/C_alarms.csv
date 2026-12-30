@@ -1,4 +1,14 @@
 alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+Hydrogen over 0.4 % in a propellant hall,HXU,P1,x,x,x,x,Exhaust full. After 5 min at two of three: valves of the hall shut,Leave the hall; look for the leak with the cameras
+"Safety controller has tripped: gas, dump, flood, cistern",SAF,P1,x,x,x,x,"Chains of C-723, by hard wire",Read the first cause; nobody goes in
+Oxygen room over 23.5 or under 19.5 %,"OXU, OXL",P1,x,x,x,x,"Fans full, exchange with deck 23 shut",Leave the room; no flame for 30 min
+Liquid oxygen on the floor,"OXU, OXL",P1,x,x,x,x,"Tank valves shut, fans off, dump open if not locked",Nobody goes in; no water; tell flight control
+Both doors of a lock open,LCK,P1,x,,,x,None,Shut one door
+Air short of oxygen at a helium machine,HCL,P1,x,,,x,Compressors of the loop off,Leave the bay; go in with breathing sets only
+Tunnel door not shut after the flood signal,TUN,P1,x,x,x,x,Pump runs,Shut it by hand from the plant side
+Too many people in the tunnel,TUN,P2,x,,,x,None,Call the guide
+"Dump valve leaves its stop, permit out",CIS,P1,x,x,x,x,"Power of the cistern off, pumps stop",Everybody out; count the tags
+Entry fans of the cistern under 80 %,CIS,P1,x,,x,x,None,Everybody out
 Oxygen under 19.5 or over 23.1 kPa,PZ,P1,x,x,x,,Oxygen feed shut (high) or fully open (low),Leave the zone or put masks on; look at the feed valve
 Loss of pressure,PZ,P1,x,x,x,x,"Safety chain: doors, BID, FSD shut, fans off","Leave the zone, close doors"
 "Fire, second stage",SZ,P1,x,x,x,x,"Smoke matrix, stair fans",Follow the fire plan

@@ -8,11 +8,21 @@ FC_T, FC_NH3 = (70., 55.), (65., 50.)                 # degC, flow and return: c
 LEAK_A, LEAK_CD, LEAK_P, H2_LIM, H2_MIX = 1.0, .8, 500., .04, 1.25      # hydrogen leak for the extract: hole in mm2, flow factor, kPa over the room; lower limit 4 %; factor for uneven mixing
 CELL_KWH, GAS_WH = .9, .5                               # lithium iron phosphate: one battery cell, litres of gas it sets free per Wh when it fails (assumed)
 T_HOLD, BUF_DT = 60., 15.                             # s until the panels have changed over; K the buffer may rise meanwhile
+SEEN = {'06RC09': 11.3, '24EN119': 20.9, 'fuel cell': 3551.0}      # kW that the ducts were laid out with; a newer value within SAME keeps them, so that no run moves for a few per cent (rooms: closer())
+SAME = .08
+def keep(k, v):
+    o = SEEN.get(k); return o if o and abs(v/o-1) <= SAME else v
+def closer():
+    """[(room, kW used here, kW the electrical set gives now)] where they differ"""
+    v = {}
+    for r in csv.reader(open(os.path.join(SCH, 'E_heat.csv'))):
+        if r and r[0] in SEEN: v[r[0]] = round(float(r[1]), 1)
+    v['fuel cell'] = max(float(r['heat kW']) for r in read_('E_fuel_cells.csv')); return [(k, SEEN[k], n) for k, n in v.items() if SEEN[k] and keep(k, n) != n]
 def heat_list():
     o = {}; f = os.path.join(SCH, 'E_heat.csv')
     if os.path.exists(f):
         for r in csv.reader(open(f)):
-            try: o[r[0]] = (round(float(r[1]), 1), float(r[2]))
+            try: o[r[0]] = (keep(r[0], round(float(r[1]), 1)), float(r[2]))
             except (ValueError, IndexError): pass
     f = os.path.join(SCH, 'open_E.csv'); t = open(f).read() if os.path.exists(f) else ''; m = re.search(r'([\d,.]+) kW at full power', t)
     if not m or not o: raise ValueError('open_E.csv does not give the heat of a generator at full power, or E_heat.csv is missing')
@@ -36,7 +46,7 @@ def leak():
 def size(M, D):
     """corrects the room units where the electrical set gives more heat than the basis, and gives the heat of generators and fuel cells"""
     from mech_plant import N, finish_room, RC; H = heat_list(); f = N(gen_full=H['gen_full'], fc=H['fc'], more=[])
-    f.gen_n = 3; f.gen_all = max(sum(H['rooms'].get(r, (105.4,))[0] for r in GEN_ROOMS), f.gen_n*f.gen_full); f.gen_water = TO_WATER*f.gen_all; f.fc_air = FC_AIR*f.fc
+    f.gen_n = 3; f.gen_all = max(sum(H['rooms'].get(r, (105.4,))[0] for r in GEN_ROOMS), f.gen_n*f.gen_full); f.gen_water = TO_WATER*f.gen_all; f.fc_air = FC_AIR*keep('fuel cell', f.fc)
     for i, q in M.rooms.items():
         have = q.area*B.TYPES[q.type]['equip']/1000; e = (1-TO_WATER)*f.gen_full if i in GEN_ROOMS else f.fc_air if i in FC_ROOMS else H['rooms'].get(i, (0., 0.))[0]
         if e > have+.05: d = (e-have)*1000; q.sens += d; q.total += 10*math.ceil(d*1.1/(RC*(B.T_DB[1]-B.T_SUPPLY))/10); finish_room(q); f.more.append((i, have, e))

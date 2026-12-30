@@ -1,4 +1,5 @@
 item,why,decision needed from
+Three gas sensors in each of the four exhaust units,"Needed on M-236: they see gas that the hall detectors miss. They are not in the device list of set F, 12 in all",Fire protection
 Cabin pressure sensors need three separate places on every deck,Two of them could sit behind the same pressure door; the zone would then react to a shut door,Architecture: position of the pressure doors
 Pressure doors must shut in 5 s with people near them,A door of 2.1 x 2.1 m moves with about 40 J in that time; more than a normal door may have,"Architecture, safety"
 Escape doors under pressure difference,Over 1.0 kPa a door leaf of 2 m2 carries more than 2 kN: nobody can open it,Architecture: small equalising valve in each door
@@ -15,3 +16,11 @@ Hydrogen leak in the fuel cell rooms,"A hole of 1 mm2 at 500 kPa is assumed. The
 Lamps of the crop halls in three groups,"The plant is sized for all lamps on. If the groups are a firm rule, one chiller less is needed",Owner: crop plan
 Zones of decks 23 and 24 without their own exhaust,"A shut bulkhead damper cuts the zone from the fan. Such a zone is closed off, not held under pressure",Fire protection
 Hydrogen sensors in the rooms of the air plant,Exhaust proof stops the makers during every filter change of the air unit,Air plant
+"Fuel, oxygen, tunnel, cistern: no safety level proved","Target SIL 2 for the chains of C-723. Detectors, relays and valves have no makes yet","Fire engineer, makers"
+Room relief of an oxygen room stuck shut,"Two pipes, no spare. No control can help; pressures on C-720. A third pipe is recommended by set P","Owner, plumbing, structure"
+Two roof valves that let a propellant hall go empty,"Last step on M-236. They are in no list of valves, so there are no points and no sequence for them","Plumbing, structure"
+Second door of the four locks,"Without it there is no interlock and the lock holds no pressure. Points are ready, LCK.ZS-2",Architecture
+"Hangar pumps: breaker of 2,000 kW against 5,476 kW of this set",Pump-down takes 3.6 h instead of 78 min with the breaker of set E,Owner: time for a pump-down; electrical
+Dump valves of the reactor,"Four end contacts each side of the lock, a lock in the shut position, and how long the reactor may run without its dump are not known",Reactor maker
+Places of the panels GA-06 and CP-32,"Proposal on C-723: 06RC01 and the heat exchanger halls, outside the classified areas","Fire, plumbing"
+Dump of oxygen pushes the ship,Flight control needs a signal before the valves open; force on C-720,"Flight control, plumbing"
