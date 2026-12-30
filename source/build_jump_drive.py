@@ -20,8 +20,8 @@ def sign(s, o, n, w, h, lines, bg=NAVY, fg=WHT, d=.06):
 def put(x, y, z, a, fn, s=None): place(s or pr, M.Translation((x, y, z)) @ M.Rotation(a, 4, 'Z'), fn)
 def beam(s, a, b, w, d, c, mat=HULL, coll=False):
     """square bar from a to b; w: half width across, d: half depth"""
-    a, b = V(a), V(b); u = (b-a).normalized(); v = (YV if abs(u.y) < .9 else XV); v = (v-u*v.dot(u)).normalized(); obox(s, (a+b)/2, v, u, v.cross(u), w, (b-a).length/2, d, mat, c)
-    if coll: obox(col, (a+b)/2, v, u, v.cross(u), w, (b-a).length/2, d, HULL, OFF)
+    a, b = V(a), V(b); u = (b-a).normalized(); v = (YV if abs(u.y) < .9 else XV); v = (v-u*v.dot(u)).normalized(); n = v.cross(u); obox(s, (a+b)/2-n*d, v, u, n, w, (b-a).length/2, 2*d, mat, c)
+    if coll: obox(col, (a+b)/2-n*d, v, u, n, w, (b-a).length/2, 2*d, HULL, OFF)
 P = lambda a, r, d=0.: V((r*math.cos(a), DY+d, DZ+r*math.sin(a)))      # a point of the ring: angle from starboard upwards, distance from the axis, distance forward
 
 # ================================================================== SHELL
@@ -113,7 +113,7 @@ for i in range(NS):
     for b in range(8):
         B0, B1 = 2*pi*(b-.5)/8, 2*pi*(b+.5)/8; rm = RC+.42; o = u*math.cos(2*pi*b/8)+YV*math.sin(2*pi*b/8); g = o.cross(w).normalized(); obox(mc, e0+o*(rm-.36), g, w, o, rm*math.tan(pi/8), .62, .5, HULL, shade((.40, .40, .46), .9+.03*(b % 3))); [cyl(mc, e0+o*(rm+.10)+w*q*.4, e0+o*(rm+.24)+w*q*.4, .1, None, 6, MECH, STEEL) for q in (-1, 1)]
     for e in (-1, 1): obox(mc, e0+YV*e*(RC+.57)-u*.0, u, w, YV*e, .8, .12, .05, ARC, OFF); obox(mc, e0+YV*e*(RC+.55)+u*1.35, w*e*-1, u, YV*e, .55, .4, .05, PAINT, YEL); text(mc, f'{i+1:02d}', .5, e0+YV*e*(RC+.62)+u*1.35, w*(-e), u, PAINT, BLK, 2)
-for i in range(48): a, b = 2*pi*i/48, 2*pi*(i+1)/48; obox(col, P((a+b)/2, RR), V((math.cos((a+b)/2), 0, math.sin((a+b)/2))), V((-math.sin((a+b)/2), 0, math.cos((a+b)/2))), YV, 2.4, RR*pi/48*1.1, 2.4) if i % 4 == 0 or True else 0
+for i in range(48): a, b = 2*pi*i/48, 2*pi*(i+1)/48; obox(col, P((a+b)/2, RR, -2.4), V((math.cos((a+b)/2), 0, math.sin((a+b)/2))), V((-math.sin((a+b)/2), 0, math.cos((a+b)/2))), YV, 2.4, RR*pi/48*1.1, 4.8)
 
 # saddles, and arms to the side walls
 for e in (-1, 1):

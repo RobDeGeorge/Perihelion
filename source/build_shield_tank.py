@@ -2,7 +2,7 @@
 Same origin, axes and deck grid as the shell. Writes interior_shield.glb, its collider and hall_shield.json.   usage: python build_shield_tank.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
 from hall_kit import *
 import halls, mach, cabin, stores, pods, eva, hall_out
-H = halls.SHIELD; HX, YA, YB, F, C, X, G, WL = (H[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'x', 'deck', 'wall')); DY, DR = H['dome']; YE = YB-8.; WZ = C-1.2
+H = halls.SHIELD; HX, YA, YB, F, C, X, G, WL = (H[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'x', 'deck', 'wall')); DY, DR = H['dome']; YE = YB-8.; WZ = C-.5
 CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); DRED = (.6, .05, .03); WOOD = (.46, .28, .13); OAK = (.22, .13, .06); BRASS = (.62, .42, .12); ORANGE = (.82, .30, .05); GO = (.03, .30, .14); PINK = (.80, .32, .38); SKYB = (.12, .32, .50); WEED = (.05, .22, .08); SAND = (.50, .42, .26); GWH = (.16, .24, .34)
 TEAM, TEAM2 = (.06, .30, .32), (.14, .48, .50)
 HAZE, RAY, NET, PANE = 40, 41, 42, 43
@@ -32,12 +32,12 @@ for i in range(19):
         fc(sh, [(x0, y0, F), (x1, y0, F), (x1, y1, F), (x0, y1, F)], UP, HULL, shade((.30, .40, .40), R.uniform(.8, 1.1))); fc(sh, [(x0, y0, C), (x1, y0, C), (x1, y1, C), (x0, y1, C)], -UP, HULL, shade(STEEL, .5))
 R0 = V((X, DY, 0)); BT = halls.SHIELD_TRUSS; TR = [(y, .45) for y in BT['y']]+[(y, .6) for y in BT['heavy']]; clear = lambda y, r=.8: all(abs(y-q) > r+w for q, w in TR)
 def strut(a, b, w, c):                                                                     # square box from a to b in a plane across the ship
-    a, b = V(a), V(b); d = (b-a).normalized(); obox(sh, (a+b)/2, V((0, 1, 0)), d, V((0, 1, 0)).cross(d), w, (b-a).length/2, w, HULL, c)
+    a, b = V(a), V(b); d = (b-a).normalized(); n = V((0, 1, 0)).cross(d); obox(sh, (a+b)/2-n*w, V((0, 1, 0)), d, n, w, (b-a).length/2, 2*w, HULL, c)
 JK = ('IN TRUSS WE TRUST', 'HOLDING IT SINCE LAUNCH', 'DO NOT TICKLE', 'I LIFT, BRO', 'NOT A CLIMBING FRAME', 'STILL HOLDING')
 for i, (y, w) in enumerate(sorted(TR)):                                                    # steel trusses that carry the water from wall to wall, sheet S-132
     lo, hi = F+w, C-w; k = shade(YEL, .75) if w > .5 else shade((.42, .50, .50), R.uniform(.9, 1.1)); xs = sorted({e*x for x in BT['x'] for e in (-1, 1)})
     for z in (lo, hi): box(sh, (0, y, z), (2*HX-.1, 2*w, 2*w), HULL, k)
-    for x in xs: x = max(-HX+w, min(HX-w, x)); box(sh, (x, y, (lo+hi)/2), (2*w-.06, 2*w-.06, hi-lo-2*w), HULL, k); [box(sh, (x, y, z), (2*w+1.1, 2*w-.3, 2*w+.9), HULL, shade(k, .9), .3) for z in (lo+.35, hi-.35)]
+    for x in xs: x = max(-HX+w, min(HX-w, x)); box(sh, (x, y, (lo+hi)/2), (2*w-.06, 2*w-.06, hi-lo-2*w), HULL, k); [box(sh, (x, y, z), (2*w+1.1, 2*w+.06, 2*w+.9), HULL, shade(k, .9)) for z in (lo+.35, hi-.35)]
     for a, b in zip(xs, xs[1:]):
         up = abs(b) < abs(a) if abs((a+b)/2) > BT['x'][3] else abs(b) > abs(a)             # they rise towards x 35.5
         if (a, b) == (BT['x'][1], BT['x'][2]): up = False                                  # and leave room for the tunnel here
