@@ -1,0 +1,47 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+Pad and shim,10,steel S355,7850.0,0.004,0.04,0.4,-0.370,0.000,0.025
+"Base frame, long beam HEB 300",2,steel S355,7850.0,0.096,0.75,1.5,-0.000,0.000,0.200
+"Base frame, cross beam",6,steel S355,7850.0,0.022,0.17,1.0,0.268,-0.000,0.194
+"Base frame, top plate",1,steel S355,7850.0,0.256,2.01,2.0,0.040,-0.000,0.335
+"Generator, housing",1,steel S355,7850.0,0.403,3.17,3.2,1.399,-0.000,1.049
+"Generator, core frame",3,steel S355,7850.0,0.035,0.28,0.8,1.400,-0.000,1.158
+"Generator, stator core",1,electrical steel,7400.0,0.843,6.24,6.2,1.400,0.000,1.150
+"Generator, stator bar",60,copper,8960.0,0.001,0.01,0.4,1.400,-0.000,1.150
+"Generator, end winding",2,copper,8960.0,0.038,0.34,0.7,1.400,-0.000,1.150
+"Generator, rotor",1,"steel, forged",7850.0,0.716,5.62,5.6,1.425,-0.000,1.150
+"Generator, coupling half",1,"steel, forged",7850.0,0.013,0.10,0.1,-0.070,-0.000,1.150
+"Generator, bearing",2,"steel, cast",7850.0,0.026,0.21,0.4,1.400,-0.000,1.150
+"Exciter, rotor",1,electrical steel,7400.0,0.037,0.28,0.3,3.075,-0.000,1.150
+"Exciter, stator",1,electrical steel,7400.0,0.035,0.26,0.3,3.075,-0.000,1.150
+"Exciter, housing",1,steel S355,7850.0,0.022,0.18,0.2,3.119,-0.000,1.150
+"Cooler, housing",1,steel S355,7850.0,0.036,0.28,0.3,1.150,-0.001,2.375
+"Cooler, tubes with water",1,finned tubes,1500.0,0.504,0.76,0.8,1.200,0.000,2.245
+"Cooler, water pipe DN65",2,steel 304L,7900.0,0.001,0.01,0.0,1.200,0.982,2.250
+"Terminal box, 13.8 kV",1,steel S355,7850.0,0.010,0.08,0.1,2.425,0.000,2.321
+"Terminal, bushing and bar",3,copper,8960.0,0.002,0.01,0.0,2.420,-0.000,2.010
+Neutral box,1,steel S355,7850.0,0.003,0.02,0.0,1.900,-1.058,1.100
+"Gear, housing",1,"steel, cast",7850.0,0.203,1.60,1.6,-0.805,0.000,1.056
+"Gear, wheel and shaft",1,"steel, forged",7850.0,0.157,1.23,1.2,-0.707,-0.000,1.150
+"Gear, pinion and shaft",1,"steel, forged",7850.0,0.015,0.11,0.1,-0.925,-0.000,1.550
+"Gear, bearing of the wheel",1,"steel, cast",7850.0,0.009,0.07,0.1,-0.413,-0.000,1.150
+"Gear, bearing of the wheel, inner",1,"steel, cast",7850.0,0.008,0.06,0.1,-1.170,0.000,1.150
+"Gear, bearing of the pinion",1,"steel, cast",7850.0,0.004,0.03,0.0,-1.200,0.000,1.550
+"Gear, bearing of the pinion, inner",1,"steel, cast",7850.0,0.004,0.03,0.0,-0.430,0.000,1.550
+"Turbine, exhaust pipe DN400",1,"steel, cast",7850.0,0.011,0.09,0.1,-1.935,-0.000,2.457
+"Turbine, casing",1,"steel, cast",7850.0,0.243,1.91,1.9,-2.284,-0.008,1.550
+"Turbine, rotor",1,"steel, forged",7850.0,0.138,1.08,1.1,-2.252,-0.000,1.550
+"Turbine, blades (ring of the same weight)",5,"steel, forged",7850.0,0.001,0.01,0.0,-2.414,-0.000,1.550
+"Turbine, blades, last four",4,"steel, forged",7850.0,0.002,0.02,0.1,-2.045,-0.000,1.550
+"Turbine, gland, steam end",1,"steel, cast",7850.0,0.022,0.17,0.2,-2.910,-0.000,1.550
+"Turbine, gland, exhaust end",1,"steel, cast",7850.0,0.002,0.01,0.0,-1.715,0.000,1.550
+"Turbine, spacer of the coupling",1,"steel, forged",7850.0,0.002,0.02,0.0,-1.430,-0.000,1.550
+"Turbine, bearing pedestal, outer",1,"steel, cast",7850.0,0.062,0.49,0.5,-3.060,0.000,1.123
+"Turbine, bearing pedestal, gear side",1,"steel, cast",7850.0,0.052,0.41,0.4,-1.630,0.000,1.086
+"Turbine, foot, exhaust end",1,steel S355,7850.0,0.079,0.62,0.6,-1.920,0.000,0.910
+"Turbine, bending plate, steam end",1,steel S355,7850.0,0.016,0.12,0.1,-2.790,0.000,0.798
+Stop and control valve,1,"steel, cast",7850.0,0.056,0.44,0.4,-2.760,-0.799,1.707
+Valve actuator,1,"steel, cast",7850.0,0.013,0.10,0.1,-2.760,-0.800,1.125
+Oil tank,1,steel 304L,7900.0,0.021,0.17,0.2,-2.410,0.000,0.189
+Oil,1,oil,870.0,0.252,0.22,0.2,-2.410,0.000,0.173
+"Oil pumps, filter, cooler",1,finned tubes,1500.0,0.251,0.38,0.4,-1.060,0.000,0.199
+TOTAL,,,,,,33.7,0.350,-0.014,1.067

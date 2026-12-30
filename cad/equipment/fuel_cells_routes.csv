@@ -1,0 +1,4 @@
+unit,pipe of mine,set,run,system,gap m
+EPU-B,"Hydrogen, 5 bar",M,HXF-24-5,exhaust air,0.000
+EPU-B,"Cooling water out, 70 degC",M,HXF-24-5,exhaust air,0.000
+EPU-B,"Cooling water in, 55 degC",M,HXF-24-5,exhaust air,0.000

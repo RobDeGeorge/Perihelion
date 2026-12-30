@@ -60,6 +60,12 @@ class Part:
     def all(s): return compound([s.shape.Moved(TopLoc_Location(t)) for t in s.at])
 def total(parts):
     m = sum(p.m*len(p.at) for p in parts); return m, [sum(p.m*q[i] for p in parts for q in p.points())/m for i in range(3)]
+def invalid(s):
+    """volumes of the solids in s that are not valid"""
+    from OCP.TopExp import TopExp_Explorer; from OCP.TopAbs import TopAbs_SOLID; e = TopExp_Explorer(s, TopAbs_SOLID)
+    while e.More():
+        q = e.Current(); e.Next()
+        if not BRepCheck_Analyzer(q).IsValid(): yield vol(q)
 def write(name, parts, places=None):
     """STEP file; places: several copies of the whole machine"""
     d = TDocStd_Document(XS('XCAF')); st = XCAFDoc_DocumentTool.ShapeTool_s(d.Main()); ct = XCAFDoc_DocumentTool.ColorTool_s(d.Main()); st.SetAutoNaming_s(False); top = st.NewShape(); TDataStd_Name.Set_s(top, XS(name))
@@ -69,7 +75,7 @@ def write(name, parts, places=None):
     if places:
         a = st.NewShape(); TDataStd_Name.Set_s(a, XS(name+', all')); [TDataStd_Name.Set_s(st.AddComponent(a, top, TopLoc_Location(t)), XS(n)) for n, t in places]
     st.UpdateAssemblies(); path = f'{HERE}/step/{name}.step'; w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(d, STEPControl_AsIs); w.Write(path); want = sum(p.v*len(p.at) for p in parts)*(len(places) if places else 1)
-    r = STEPControl_Reader(); r.ReadFile(path); r.TransferRoots(); s = r.OneShape(); got = vol(s); assert BRepCheck_Analyzer(s).IsValid() and abs(got/want-1) < 1e-4, f'{path} does not read back: {got:.2f} m3 for {want:.2f}'      # the file is read again and compared
+    r = STEPControl_Reader(); r.ReadFile(path); r.TransferRoots(); s = r.OneShape(); got = vol(s); bad = [] if BRepCheck_Analyzer(s).IsValid() else [f'{v:.6f}' for v in invalid(s)]; bad and print('   not valid after reading, m3 each:', sorted(set(bad)), {p.name for p in parts for v in bad if abs(p.v-float(v)) < 2e-6}, flush=True); assert BRepCheck_Analyzer(s).IsValid() and abs(got/want-1) < 1e-4, f'{path} does not read back: {got:.2f} m3 for {want:.2f}'      # the file is read again and compared
     return f'{path} read back, {got:,.1f} m3, valid'
 def schedule(name, parts):
     with open(f'{HERE}/{name}_mass.csv', 'w', newline='') as f:
