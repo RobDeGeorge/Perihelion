@@ -46,6 +46,7 @@ def cover(pdf):
     o = [q for z, q in STATS.items() if z not in DK]; rows += [('', f'{len(o)} other levels', '', n0(sum(q['hull'] for q in o)), 0, 0, 0, n0(sum(q['free'] for q in o)), '-', '-'), ('', 'Total', '', n0(T['hull']), len(G.D['rooms']), n0(T['rooms']), n0(T['halls']), n0(T['free']), '', '')]
     y = s.table(30, 508, [('Deck', 14, 'c'), ('Name', 40, 'l'), ('Level', 16, 'r'), ('Hull m²', 26, 'r'), ('Rooms', 18, 'r'), ('Room m²', 24, 'r'), ('Corridor m²', 26, 'r'), ('Not designed m²', 32, 'r'), ('Longest walk', 28, 'r'), ('Stairs', 18, 'c')], rows, 7.5, head='Floor area by deck')
     s.t(30, y-10, f"Rooms, corridors, stairs and lifts fill {100*(T['rooms']+T['halls']+T['cores'])/T['hull']:.1f}% of the floor area the hull could hold.", 10, w='bold', c='#a8321f')
+    bh = [q for q in json.load(open(f'{HERE}/../bevy_demo/assets/ships/space_plan.json')) if q.get('built')]; s.t(30, y-18, f"{len(bh)} big halls add {sum(q['area'] for q in bh):,.0f} m² of floor. They fill {sum(q['volume'] for q in bh)/T['hull']/4*100:.0f}% of the volume of the hull.", 10, w='bold', c='#a8321f')
     s.table(300, 508, [('Set', 14, 'c'), ('Discipline', 60, 'l'), ('Sheets', 22, 'r'), ('File', 24, 'l')], [('G', 'General', 6, 'G.pdf')]+[(q['id'], q['name'], len(q['sheets']), q['id']+'.pdf') for q in others()], 9, head='Drawings')
     s.notes(['#How to read these', 'All sizes are in metres unless a note says millimetres. Print at A1 for the scales to be true.', 'The key plan above the title block marks in red which part of the ship a sheet shows.', 'Bow is to the right on every plan. Grid lines give metres from the middle of the ship: + is towards the bow, S is starboard, P is port.', 'Deck n has its floor at 92 - 4n metres.', 'Letters and numbers along the frame name the zones of a sheet, so a comment can say "M-108, C4".', '#One model', 'The drawings, the game, the website and the CAD files are made from the same plan, so they agree.', 'Every line is a vector. There are no pictures on the sheets.', '#Status', 'Concept. Sizes come from first-order calculations after the codes named on G-002. Nothing is certified.', 'What is still open is listed on G-003.']); s.save(pdf)
 def basis_sheet(pdf):
@@ -57,20 +58,23 @@ def basis_sheet(pdf):
     rows = [(n, cnt[n], f"{q['people']:g}", f"{q['ach']:g}", f"{q['exhaust']:g}" if q['exhaust'] else '', f"{q['equip']:g}", f"{q['light']:g}", f"{q['lux']:g}", f"{q['nc']:g}", {'0': '', '+': 'over', '-': 'under'}[q['press']], q['hazard'], q['power'], f"{q['live']:g}", ' '.join(f'{k}{v}' for k, v in q['fixtures'].items()), f"{q['data']:g}") for n, q in B.TYPES.items() if cnt[n]]
     s.table(250, 556, [('Room type', 50, 'l'), ('No.', 15, 'r'), ('People', 18, 'r'), ('Air ch/h', 19, 'r'), ('Exh L/s', 19, 'r'), ('Equip W/m²', 25, 'r'), ('Light W/m²', 25, 'r'), ('Lux', 15, 'r'), ('NC', 13, 'r'), ('Pressure', 21, 'c'), ('Hazard', 21, 'c'), ('Power cl.', 21, 'c'), ('Live kPa', 20, 'r'), ('Fixtures', 60, 'l'), ('Data', 15, 'r')], rows, 6.8, head='Room types')
     s.notes(['#Rooms', 'People, loads and fixtures are per room, not per type.', 'Hazard: LH light, OH ordinary, EH extra hazard, AGENT clean agent, MIST water mist.', 'Power class: 1 life safety, 2 critical, 3 essential, 4 normal, which is shed first.', 'Pressure: over or under the corridor.', '#Air', *[' '.join(q.split()) for q in B.AIR_SYSTEM.split('\n')]]); s.save(pdf)
-def open_points(pdf):
-    import glob; s = Sheet('G-003', 'Open points', 'No scale', 'What needs a decision before the next issue'); P = [('G', *q) for q in (('Most of the hull is empty', 'Decks 14 to 22 and most of decks 25 to 34 have no rooms, only the big halls. G-030 shows what is planned there.', 'Owner'), ('Sensor bays are not in the drawings', 'The two sensor bays in the prongs of the bow are in the 3D model. The drawing sets show them from the next issue.', 'All'), ('Gravity', 'Everything hangs on field plates that make 1 g. If gravity came from thrust, the decks would have to stand across the ship.', 'Owner'), ('The hull model is a surface', 'It is accurate to look at but not a sealed solid, so mass and strength of the whole ship are estimates.', 'Structural'))]
+def points():
+    """open points of every set, wrapped and dealt out over sheets of two columns -> [[(x, y, set, title lines, text lines, decision lines)]], how many there are"""
+    import glob; P = [('G', *q) for q in (('Most of the hull is empty', 'Decks 14 to 22 and most of decks 25 to 34 have no rooms, only the big halls. G-030 shows what is planned there.', 'Owner'), ('Gravity', 'Everything hangs on field plates that make 1 g. If gravity came from thrust, the decks would have to stand across the ship.', 'Owner'), ('The hull model is a surface', 'It is accurate to look at but not a sealed solid, so mass and strength of the whole ship are estimates.', 'Structural'))]
     for f in sorted(glob.glob(f'{HERE}/schedules/open_*.csv'), key=lambda f: ORDER.index(f[-5])): P += [(f[-5], *(q+['', '', ''])[:3]) for q in list(csv.reader(open(f)))[1:]]
-    x = 30; y = 560; C = [('Set', 10), ('Open point', 78), ('Why it matters', 150), ('Decision', 34)]
-    fs = 7.6 if len(P) < 60 else 6.2; W_ = 318
-    def head(x): [s.t(x+q, 566, m, 7.5, w='bold') for q, m in ((0, 'Set'), (11, 'Open point, and why it matters'), (278, 'Decision'))]; s.p.plot([x, x+W_-8], [564, 564], c=INK, lw=.8)
-    head(x); left = 0
+    S = [[]]; x = 30; y = 560; n = lambda w, k=1: int(w/(FS*.197*k))
     for d, a, b, c in P:
-        L = textwrap.wrap(b, int(262/(fs*.197))); h = (1+len(L))*fs*.52+2.2
-        if y-h < 26:
-            if x > 100: left += 1; continue
-            x += W_; y = 560; head(x)
-        s.t(x, y, d, fs, w='bold', va='top'); s.t(x+11, y, a, fs, w='bold', va='top'); s.t(x+278, y, textwrap.shorten(c, 22), fs, va='top'); [s.t(x+11, y-(i+1)*fs*.52, l, fs, va='top') for i, l in enumerate(L)]; y -= h
-    if left: print('OPEN POINTS NOT SHOWN', left)
-    s.notes(['#Open points', f'{len(P)} points, collected from every discipline.', 'The same lists are in cad/schedules/open_*.csv.']+([f'{left} more did not fit here.'] if left else [])); s.save(pdf)
+        A, L, C = textwrap.wrap(a, n(250, 1.14)), textwrap.wrap(b, n(250)), textwrap.wrap(c, n(46)); h = max(len(A)+len(L), len(C))*FS*.52+2.6
+        if y-h < 24:
+            x += 318; y = 560
+            if x > 400: S.append([]); x = 30
+        S[-1].append((x, y, d, A, L, C)); y -= h
+    return S, len(P)
+FS = 7.
+def open_points(k, pdf):
+    S, n = points(); s = Sheet('G-003'+('' if len(S) == 1 else 'ABCDEFGHIJ'[k]), 'Open points', 'No scale', f'What needs a decision, sheet {k+1} of {len(S)}'); sets = list(dict.fromkeys(q[2] for q in S[k]))
+    for x in sorted({q[0] for q in S[k]}): [s.t(x+q, 566, m, 7.5, w='bold') for q, m in ((0, 'Set'), (11, 'Open point, and why it matters'), (264, 'Decision'))]; s.p.plot([x, x+310], [564, 564], c=INK, lw=.8)
+    for x, y, d, A, L, C in S[k]: s.t(x, y, d, FS, w='bold', va='top'); [s.t(x+11, y-i*FS*.52, l, FS, w='bold' if i < len(A) else 'normal', va='top') for i, l in enumerate(A+L)]; [s.t(x+264, y-i*FS*.52, l, FS, va='top') for i, l in enumerate(C)]
+    s.notes(['#Open points', f'{n} points, collected from every discipline. This sheet: '+', '.join(sets)+'.', 'The same lists are in cad/schedules/open_*.csv.']); s.save(pdf)
 if __name__ == '__main__':
-    K.load(); areas.stats(); K.run('G', 'General', [('G-000', cover, ()), ('G-002', basis_sheet, ()), ('G-003', open_points, ()), ('G-010', ga, ()), ('G-020', section, ()), ('G-030', zoning, ())])
+    K.load(); areas.stats(); K.run('G', 'General', [('G-000', cover, ()), ('G-002', basis_sheet, ()), *[('G-003'+('' if len(points()[0]) == 1 else 'ABCDEFGHIJ'[k]), open_points, (k,)) for k in range(len(points()[0]))], ('G-010', ga, ()), ('G-020', section, ()), ('G-030', zoning, ())])

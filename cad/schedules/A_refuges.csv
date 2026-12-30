@@ -1,0 +1,110 @@
+Refuge,Hall,Deck,Floor,x,y,People,Built
+R1,Main cargo hold,22,+4.0,46.0,290.0,8,in the wall
+R2,Main cargo hold,22,+4.0,46.0,346.4,8,in the wall
+R3,Main cargo hold,22,+4.0,-46.0,290.0,8,in the wall
+R4,Main cargo hold,22,+4.0,-46.0,346.4,8,in the wall
+R5,Main cargo hold,22,+4.0,1.2,360.0,8,in the wall
+R6,Main cargo hold,24,-4.0,9.7,313.9,4,cabin on the floor
+R7,Main cargo hold,24,-4.0,-7.9,313.9,4,cabin on the floor
+R8,Fabrication hall,22,+4.0,47.0,157.5,8,in the wall
+R9,Fabrication hall,22,+4.0,-47.0,157.5,8,in the wall
+R10,Seed vault,28,-20.0,20.0,334.2,8,in the wall
+R11,Cold store,29,-24.0,42.0,289.0,8,in the wall
+R12,Cold store,29,-24.0,-42.0,289.0,8,in the wall
+R13,Cold store,29,-24.0,50.0,270.2,8,in the wall
+R14,Cold store,29,-24.0,-50.0,272.2,8,in the wall
+R15,Cold store,29,-24.0,-25.0,326.0,8,in the wall
+R16,Cold store,29,-24.0,25.0,326.0,8,in the wall
+R17,Vehicle hold,29,-24.0,70.0,253.0,8,in the wall
+R18,Vehicle hold,27,-16.0,70.0,179.7,8,in the wall
+R19,Vehicle hold,29,-24.0,7.0,253.0,8,in the wall
+R20,Vehicle hold,29,-24.0,-70.0,253.0,8,in the wall
+R21,Vehicle hold,27,-16.0,-70.0,179.7,8,in the wall
+R22,Vehicle hold,29,-24.0,-7.0,253.0,8,in the wall
+R23,Fore stores,28,-18.5,46.0,159.4,8,in the wall
+R24,Fore stores,29,-24.0,-46.0,159.4,8,in the wall
+R25,Engine halls,30,-28.0,78.0,-408.5,8,in the wall
+R26,Engine halls,23,+0.0,61.4,-388.0,8,in the wall
+R27,Engine halls,30,-28.0,-78.0,-408.5,8,in the wall
+R28,Engine halls,23,+0.0,-61.4,-388.0,8,in the wall
+R29,Reactor hall,31,-32.0,34.0,-342.0,8,in the wall
+R30,Reactor hall,31,-32.0,-34.0,-336.0,8,in the wall
+R31,Reactor hall,31,-32.0,-28.2,-384.0,8,in the wall
+R32,Reactor hall,31,-32.0,27.2,-384.0,8,in the wall
+R33,Reactor hall,23,+0.0,1.8,-384.0,8,in the wall
+R34,Reactor hall,31,-32.0,2.8,-304.0,8,in the wall
+R35,Reactor hall,23,+0.0,2.0,-304.0,8,in the wall
+R36,Reactor hall,23,+0.0,-34.0,-342.2,8,in the wall
+R37,Reactor hall,23,+0.0,34.0,-352.0,8,in the wall
+R38,Heat exchanger halls,29,-24.0,44.0,-384.0,8,in the wall
+R39,Heat exchanger halls,23,+0.0,80.2,-384.0,8,in the wall
+R40,Heat exchanger halls,23,+0.0,39.5,-384.0,8,in the wall
+R41,Heat exchanger halls,29,-24.0,78.0,-384.0,8,in the wall
+R42,Heat exchanger halls,29,-24.0,59.7,-304.0,8,in the wall
+R43,Heat exchanger halls,23,+0.0,66.5,-304.0,8,in the wall
+R44,Heat exchanger halls,23,+0.0,41.0,-304.0,8,in the wall
+R45,Heat exchanger halls,29,-24.0,78.0,-304.0,8,in the wall
+R46,Heat exchanger halls,29,-24.0,-44.0,-384.0,8,in the wall
+R47,Heat exchanger halls,23,+0.0,-80.2,-384.0,8,in the wall
+R48,Heat exchanger halls,23,+0.0,-39.5,-384.0,8,in the wall
+R49,Heat exchanger halls,29,-24.0,-78.0,-384.0,8,in the wall
+R50,Heat exchanger halls,29,-24.0,-59.7,-304.0,8,in the wall
+R51,Heat exchanger halls,23,+0.0,-66.5,-304.0,8,in the wall
+R52,Heat exchanger halls,23,+0.0,-41.0,-304.0,8,in the wall
+R53,Heat exchanger halls,29,-24.0,-78.0,-304.0,8,in the wall
+R54,Upper engine plant,14,+39.0,44.0,-394.6,8,in the wall
+R55,Upper engine plant,14,+39.0,-44.0,-394.6,8,in the wall
+R56,Lower engine plant,34,-42.0,44.0,-394.6,8,in the wall
+R57,Lower engine plant,34,-42.0,-44.0,-394.6,8,in the wall
+R58,Spine cargo bays,26,-12.0,2.7,-132.0,8,in the wall
+R59,Spine cargo bays,26,-12.0,2.7,-32.0,8,in the wall
+R60,Spine cargo bays,26,-12.0,2.7,18.0,8,in the wall
+R61,Spine cargo bays,26,-12.0,2.7,118.0,8,in the wall
+R62,Spine cargo bays,26,-12.0,-2.7,-132.0,8,in the wall
+R63,Spine cargo bays,26,-12.0,-2.7,-32.0,8,in the wall
+R64,Spine cargo bays,26,-12.0,-2.7,18.0,8,in the wall
+R65,Spine cargo bays,26,-12.0,-2.7,118.0,8,in the wall
+R66,Spine cargo bays,23,+0.0,20.1,-139.0,4,cabin on the floor
+R67,Spine cargo bays,23,+0.0,20.1,-79.2,4,cabin on the floor
+R68,Spine cargo bays,23,+0.0,20.1,10.0,4,cabin on the floor
+R69,Spine cargo bays,23,+0.0,20.1,72.1,4,cabin on the floor
+R70,Spine cargo bays,23,+0.0,-20.1,-139.0,4,cabin on the floor
+R71,Spine cargo bays,23,+0.0,-20.1,-79.2,4,cabin on the floor
+R72,Spine cargo bays,23,+0.0,-20.1,10.0,4,cabin on the floor
+R73,Spine cargo bays,23,+0.0,-20.1,72.1,4,cabin on the floor
+R74,Nacelle drives,26,-12.0,144.3,-414.0,4,cabin on the floor
+R75,Nacelle drives,26,-12.0,144.3,-339.0,4,cabin on the floor
+R76,Nacelle drives,26,-12.0,144.3,-264.0,4,cabin on the floor
+R77,Nacelle drives,26,-12.0,144.3,-189.0,4,cabin on the floor
+R78,Nacelle drives,26,-12.0,187.7,-389.0,4,cabin on the floor
+R79,Nacelle drives,26,-12.0,187.7,-314.0,4,cabin on the floor
+R80,Nacelle drives,26,-12.0,187.7,-239.0,4,cabin on the floor
+R81,Nacelle drives,26,-12.0,187.7,-164.0,4,cabin on the floor
+R82,Nacelle drives,32,-36.0,149.1,-389.0,4,cabin on the floor
+R83,Nacelle drives,32,-36.0,182.9,-339.0,4,cabin on the floor
+R84,Nacelle drives,32,-36.0,149.1,-264.0,4,cabin on the floor
+R85,Nacelle drives,32,-36.0,182.9,-189.0,4,cabin on the floor
+R86,Nacelle drives,26,-12.0,-144.3,-414.0,4,cabin on the floor
+R87,Nacelle drives,26,-12.0,-144.3,-339.0,4,cabin on the floor
+R88,Nacelle drives,26,-12.0,-144.3,-264.0,4,cabin on the floor
+R89,Nacelle drives,26,-12.0,-144.3,-189.0,4,cabin on the floor
+R90,Nacelle drives,26,-12.0,-187.7,-389.0,4,cabin on the floor
+R91,Nacelle drives,26,-12.0,-187.7,-314.0,4,cabin on the floor
+R92,Nacelle drives,26,-12.0,-187.7,-239.0,4,cabin on the floor
+R93,Nacelle drives,26,-12.0,-187.7,-164.0,4,cabin on the floor
+R94,Nacelle drives,32,-36.0,-149.1,-389.0,4,cabin on the floor
+R95,Nacelle drives,32,-36.0,-182.9,-339.0,4,cabin on the floor
+R96,Nacelle drives,32,-36.0,-149.1,-264.0,4,cabin on the floor
+R97,Nacelle drives,32,-36.0,-182.9,-189.0,4,cabin on the floor
+R98,Water tanks,22,+4.0,50.0,214.5,8,in the wall
+R99,Water tanks,20,+15.0,50.0,244.0,8,in the wall
+R100,Water tanks,22,+4.0,-50.0,214.5,8,in the wall
+R101,Water tanks,20,+15.0,-50.0,244.0,8,in the wall
+R102,Garden,23,+3.6,7.9,258.8,8,cabin on the floor
+R103,Garden,23,+0.0,-30.6,235.8,8,cabin on the floor
+R104,Sensor bays,25,-8.0,28.9,456.9,8,cabin on the floor
+R105,Sensor bays,25,-8.0,-28.9,456.9,8,cabin on the floor
+R106,Sensor bays,23,+0.0,29.1,397.2,4,cabin on the floor
+R107,Sensor bays,25,-8.0,29.1,397.2,4,cabin on the floor
+R108,Sensor bays,23,+0.0,-29.1,397.2,4,cabin on the floor
+R109,Sensor bays,25,-8.0,-29.1,397.2,4,cabin on the floor

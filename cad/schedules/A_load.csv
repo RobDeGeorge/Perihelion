@@ -1,0 +1,79 @@
+Room,Type,Deck,m2,People in the basis,People at 1.4 m2 each,Doors
+03RS02,Observation room,3,171.0,30,122,1
+03RS04,Observation room,3,171.0,30,122,1
+03RS06,Observation room,3,171.0,30,122,1
+03RP02,Observation room,3,171.0,30,122,1
+03RP04,Observation room,3,171.0,30,122,1
+03RP06,Observation room,3,171.0,30,122,1
+03TK01,Corner lounge,3,104.0,12,74,1
+03TK03,Corner lounge,3,86.3,12,61,1
+03TK04,Corner lounge,3,115.4,12,82,1
+03TK05,Corner lounge,3,86.6,12,61,1
+03RK02,Corner lounge,3,90.7,12,64,1
+04TS01,Observation room,4,171.1,30,122,1
+04TP01,Observation room,4,171.1,30,122,1
+04TK01,Winter garden,4,113.7,10,81,1
+04TK03,Winter garden,4,94.3,10,67,1
+04TK04,Winter garden,4,75.7,10,54,1
+04TK05,Winter garden,4,75.7,10,54,1
+04RK02,Winter garden,4,80.9,10,57,1
+04RK03,Winter garden,4,83.5,10,59,1
+04RK08,Winter garden,4,83.5,10,59,1
+05TK01,Reading room,5,100.1,10,71,1
+05TK03,Reading room,5,112.5,10,80,1
+05TK04,Reading room,5,82.2,10,58,1
+05TK05,Reading room,5,95.5,10,68,1
+06TS02,Briefing room,6,113.3,28,80,1
+06TP02,Briefing room,6,113.3,28,80,1
+06TA02,Briefing room,6,113.4,28,81,1
+06TK01,Corner lounge,6,88.2,12,62,1
+06TK02,Corner lounge,6,88.2,12,62,1
+06TK03,Corner lounge,6,107.1,12,76,1
+06TK04,Corner lounge,6,78.3,12,55,1
+06RK02,Corner lounge,6,75.7,12,54,1
+07TK01,Winter garden,7,124.5,10,88,1
+07TK02,Winter garden,7,124.5,10,88,1
+07TK03,Winter garden,7,71.7,10,51,1
+07TK04,Winter garden,7,71.7,10,51,1
+08TS05,Lounge,8,142.2,24,101,1
+08TP05,Lounge,8,142.2,24,101,1
+08TK01,Reading room,8,87.8,10,62,1
+08TK02,Reading room,8,87.8,10,62,1
+08TK03,Reading room,8,93.8,10,66,1
+09TK01,Corner lounge,9,82.6,12,59,1
+09TK02,Corner lounge,9,82.6,12,59,1
+09TK03,Corner lounge,9,73.6,12,52,1
+09TK04,Corner lounge,9,73.6,12,52,1
+10TK01,Winter garden,10,83.5,10,59,1
+10TK02,Winter garden,10,83.5,10,59,1
+11TK02,Reading room,11,115.6,10,82,1
+11TK03,Reading room,11,75.0,10,53,1
+11TK04,Reading room,11,96.9,10,69,1
+12TS01,Mess hall,12,199.8,68,142,1
+12TS02,Lounge,12,142.3,24,101,1
+12TS04,Mess hall,12,199.7,68,142,1
+12TP01,Mess hall,12,199.8,68,142,1
+12TP02,Lounge,12,142.3,24,101,1
+12TP04,Mess hall,12,199.7,68,142,1
+12TA01,Mess hall,12,199.8,68,142,1
+12TK01,Corner lounge,12,77.6,12,55,1
+12TK02,Corner lounge,12,106.4,12,75,1
+12TK05,Corner lounge,12,87.7,12,62,1
+13TK01,Winter garden,13,80.8,10,57,1
+13TK02,Winter garden,13,80.8,10,57,1
+13TK15,Winter garden,13,123.4,10,88,1
+13TK16,Winter garden,13,123.4,10,88,1
+23EK03,Reading room,23,87.8,10,62,1
+23EK04,Reading room,23,87.8,10,62,1
+23EK07,Reading room,23,107.9,10,77,1
+23EK08,Reading room,23,107.9,10,77,1
+23EN67,Sports hall,23,132.6,30,94,1
+23EN68,Club room,23,132.6,24,94,1
+23EN90,Training room,23,157.4,24,112,1
+23EN94,Training room,23,157.4,24,112,1
+24EK09,Corner lounge,24,115.8,12,82,1
+24EK10,Corner lounge,24,115.8,12,82,1
+36HA01,Lounge,36,142.2,24,101,1
+36HA03,Lounge,36,142.2,24,101,1
+36HF01,Lounge,36,142.2,24,101,1
+36HF02,Briefing room,36,113.4,28,80,1

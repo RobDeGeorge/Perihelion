@@ -1,0 +1,70 @@
+"""Walks in the big halls, measured in the 3D model, and the doors to the stairs and the refuges of source/halls.py drawn on the plans.
+The numbers come from source/check_walk.py and source/check_routes.py: a person of 1.80 m walks over the collision model on a grid of 0.36 m, round every machine, rack and column. They are kept in schedules/A_routes.json.
+To measure again: python check_walk.py ../bevy_demo/assets/ships walk.pkl (in source/, with bpy), then python arch_routes.py walk.pkl (here)."""
+import json, os, sys, glob, hashlib, math
+HERE = os.path.dirname(os.path.abspath(__file__)); FILE = f'{HERE}/schedules/A_routes.json'; SRC_ = os.path.join(HERE, '../source'); SHIP = os.path.join(HERE, '../bevy_demo/assets/ships')
+sys.path.insert(0, SRC_)
+def key(): return hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(f'{SHIP}/interior_*_collider.glb')+glob.glob(f'{SHIP}/corridors_*_collider.glb'))+[f'{SHIP}/layout.json', f'{SHIP}/deck_plan.json', f'{SRC_}/halls.py'])).hexdigest()[:12]
+def measure(pkl):
+    import numpy as np; src = open(f'{SRC_}/check_routes.py').read().split("print('halls too far from safety'")[0].replace('import json, sys, json', 'import json, json'); v = dict(sys=type('S', (), dict(argv=['', SHIP, pkl], exit=None))); exec(compile(src, 'check_routes.py', 'exec'), v); P, D, Sr, near, of, LIM = (v[k] for k in ('P', 'D', 'S', 'near', 'of', 'LIMIT')); st = [i for n, _, i in near if n.startswith('STAIRS')]; D1, _, S1 = v['dijkstra'](v['G'], indices=np.array(st), min_only=True, return_predecessors=True); out = {}
+    for n, (x0, x1, y0, y1, z0, z1) in v['halls_'].items():
+        m = np.where((P[:, 0] > x0+.4) & (P[:, 0] < x1-.4) & (P[:, 1] > y0+.4) & (P[:, 1] < y1-.4) & (P[:, 2] > z0) & (P[:, 2] < z1))[0]; m = m[~((P[m, 0] > 15.8) & (P[m, 0] < 30.2) & (P[m, 1] > 268.7) & (P[m, 1] < 279.1))]; m = m[np.isfinite(D[m])]; w, w1 = m[np.argmax(D[m])], m[np.argmax(D1[m])]; lost = (0., '', None)
+        for g in {of[i] for i in np.unique(Sr[m]) if i in of}:
+            D2 = v['dijkstra'](v['G'], indices=[i for _, k, i in near if k != g], min_only=True); u = m[[of.get(s) == g for s in Sr[m]]]; k = u[np.argmax(D2[u])]; lost = max(lost, (float(D2[k]), g, [round(float(q), 1) for q in P[k]]), key=lambda q: q[0])
+        pt = lambda i: [round(float(q), 1) for q in P[i]]; out[n] = dict(safe=round(float(D[w]), 1), at=pt(w), to=of[Sr[w]], stair=round(float(D1[w1]), 1), stair_at=pt(w1), stair_to=of[S1[w1]], over=round(float((D1[m] > LIM).mean()), 3), lost=round(lost[0], 1), lost_what=lost[1], lost_at=lost[2])
+    json.dump(dict(key=key(), halls=out, rooms={i: d for d, i, t, p in v['far']}, not_reached=[n for n, g, p in v['safe'] if n not in {q[0] for q in near}]), open(FILE, 'w'), indent=0)
+_d = {}
+def data():
+    if not _d: _d.update(json.load(open(FILE)))
+    return _d
+def hall(*names): 
+    """the worst of some halls of check_routes.py"""
+    h = data()['halls']; L = [h[n] for n in names]; a, b, c = max(L, key=lambda q: q['safe']), max(L, key=lambda q: q['stair']), max(L, key=lambda q: q['lost']); return dict(a, stair=b['stair'], stair_at=b['stair_at'], stair_to=b['stair_to'], over=max(q['over'] for q in L), lost=c['lost'], lost_what=c['lost_what'], lost_at=c['lost_at'])
+def name(t):
+    """'STAIRS ES 71 220' -> 'stairs ES', 'refuge 12' -> 'refuge R12'"""
+    w = t.split(); return 'refuge R'+w[1] if w[0] == 'refuge' else 'stairs R' if w[1].lstrip('-').isdigit() else 'stairs '+w[1]
+OKC, REFC, REFT = '#0f7a4a', '#c9ecd9', '#0b5a36'
+def on(z, clip):
+    """is there a refuge or a hall door on this plan"""
+    from shapely.geometry import Point; return any(clip.contains(shape(r).centroid) for _, r in refuges(None, z)) or any(clip.contains(Point(w[1][:2])) for w in ways(None, z))
+def refuges(halls_=None, z=None): 
+    import halls; return [(k+1, r) for k, r in enumerate(halls.REFUGES) if (halls_ is None or r['hall'] in halls_) and (z is None or z[0] <= r['p'][2] < z[1])]
+def ways(halls_=None, z=None): import halls; return [w for w in halls.WAYS if (halls_ is None or w[0] in halls_) and (z is None or z[0] <= w[1][2] < z[1])]
+def sign(w): return ('To the '+w.lower().replace('  ', ' ') if w[:4] in ('MAIN', 'NACE') else w.title().replace('  ', ' ').replace(' Up', '').replace('And', 'and').replace('Stairs', 'To stairs'))
+def shape(r):
+    """outside of a refuge: 6.20 or 3.40 x 2.30 m, behind the wall or as a cabin on the floor"""
+    from shapely.geometry import Polygon; h = 3.1 if r['room'] == 8 else 1.7; (x, y, _), (a, b) = r['p'], r['n']; t = (-b, a); return Polygon([(x+t[0]*u-a*v, y+t[1]*u-b*v) for u, v in ((-h, 0), (h, 0), (h, 2.3), (-h, 2.3))])
+def draw_safe(ax, T, halls_=None, z=None, fs=6, level=False, clip=None):
+    """doors to stairs and refuges on a plan, with their tags. T None: no tags"""
+    from sheet import draw, line, T2, t2; import arch_plan as P; from shapely.geometry import Point, LineString; from shapely.ops import unary_union
+    n0 = len(ax.patches), len(ax.lines); seen = set()
+    for h, (x, y, _), (a, b), words in ways(halls_, z):
+        if (x, y) in seen: continue
+        seen.add((x, y))
+        if clip is not None and not clip.contains(Point(x, y)): continue
+        t = (-b, a); inner = words.startswith('NACELLE'); line(ax, [t2((x-t[0]*.96, y-t[1]*.96)), t2((x+t[0]*.96, y+t[1]*.96))], '#c0392b' if inner else OKC, 1.5, 9)          # the door to a nacelle leads farther in, it is no way out
+        if T is not None and not words.startswith('MAIN'):
+            m = [sign(words)]; wl = T2(LineString([(x-t[0]*30, y-t[1]*30), (x+t[0]*30, y+t[1]*30)]).buffer(.7)).union(T2(LineString([(x-a*3.2, y-b*3.2), (x+a*3.2, y+b*3.2)]).buffer(1.2))); wl = unary_union([wl, *[T2(g.buffer(.4)) for g in __import__('arch_bays').WAYS_]]) if inner else wl; reach = (3, 5, 7, 9, 12, 16, 21, 27)
+            if not P.side_label(T, t2((x, y)), m, fs, '#c0392b' if inner else OKC, reach=reach, clear=wl): T.lost.pop(); P.side_label(T, t2((x, y)), m, fs, '#c0392b' if inner else OKC, reach=reach)
+    for k, r in refuges(halls_, z):
+        g = shape(r)
+        if clip is not None and not clip.contains(g.centroid): continue
+        draw(ax, T2(g), REFC, OKC, .35, 8); T is not None and T.used.append(T2(g))
+    if halls_: [q.set_clip_on(False) for q in [*ax.patches[n0[0]:], *ax.lines[n0[1]:]]]
+    for k, r in refuges(halls_, z) if T is not None else ():
+        g = shape(r)
+        if clip is not None and not clip.contains(g.centroid): continue
+        if not (min(ax.get_xlim()) < T2(g).centroid.x < max(ax.get_xlim()) and min(ax.get_ylim()) < T2(g).centroid.y < max(ax.get_ylim())): continue
+        b = T2(g).bounds; l = [f'R{k}']+([f"{r['p'][2]:+.0f}"] if level else []); q = P.tbox(*T2(g).centroid.coords[0], l, fs*1.16, 0, ax.mm, .1)
+        if T2(g).contains(q): ax.text(*T2(g).centroid.coords[0], '\n'.join(l), fontsize=fs, linespacing=1.05, ha='center', va='center', color=REFT, zorder=12, weight='bold')
+        else: P.side_label(T, T2(g).centroid.coords[0], l, fs, REFT, reach=(3.5, 5, 7, 9, 12, 16))
+KEYS = lambda: [('line', OKC, '-', 'Way out of a hall: to a stair or the main corridor', 1.5), (REFC, OKC, None, 'Refuge, air for 24 hours, schedule A-608')]
+def rows(items):
+    """rows of the table 'Ways out' on a hall sheet; items = [(name, hall names)]"""
+    import basis as B; L = B.WALK_MAX; return [[n, f"{h['safe']:.0f}", name(h['to']), 'yes' if h['safe'] <= L else 'no', f"{h['stair']:.0f}", name(h['stair_to']), f"{h['lost']:.0f}", name(h['lost_what'])] for n, q in items for h in [hall(*q)]]
+COLS = [('Longest walk, m', 44, 'l'), ('To safety', 18, 'r'), ('Which', 24, 'l'), ('Under 60', 17, 'c'), ('To a stair', 18, 'r'), ('Which', 22, 'l'), ('If lost', 14, 'r'), ('Which is lost', 24, 'l')]
+NOTE = 'Safety is a stair or a refuge. The walks are measured in the 3D model, round every machine, rack and column, from any place where a person can stand. If lost: the walk when the nearest stair or refuge cannot be used.'
+def dot(ax, T, h, off=(8, 4)):
+    """the worst place of a hall on its plan"""
+    from sheet import t2; ax.plot(*t2(h['at'][:2]), marker='o', ms=4.5, c='#d0202e', zorder=9, clip_on=False); import arch_plan as P; P.side_label(T, t2(h['at'][:2]), [f"{h['safe']:.0f} m"], 7, '#d0202e', reach=(6, 9, 12, 16, 22))
+if __name__ == '__main__': measure(sys.argv[1]); print(json.dumps(data()['halls'], indent=0)[:6000]); print(data()['not_reached'], sum(v > 60 for v in data()['rooms'].values()), 'rooms over 60 m')
