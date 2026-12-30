@@ -1,0 +1,183 @@
+Cable,From,To,Type,Way,m,Used,Strands
+BB-F-A,TR-03,TR-24,OS2 single mode,"Data riser A, middle core",105,42,96
+BB-H-A,TR-24,TR-36,OS2 single mode,"Data riser C, decks 24 to 36",90,12,48
+BB-R-A,TR-03R,TR-06R,OS2 single mode,Aft riser,40,14,48
+BB-S-A,BB-R-A,BB-F-A,OS2 single mode,Data lane of the spine,540,12,48
+BB-CORE-A,CORE-A,BB-F-A,OS2 single mode,"Data ladder to Data riser A, splice",32,28,96
+BB-DIST-A,DIST-R-A,BB-R-A,OS2 single mode,"Data ladder to the Aft riser, splice",78,16,48
+BB-F-B,TR-03,TR-24,"OS2 single mode, 2 h","Data riser B, bow core; on decks 3 to 6 riser A in a 2 h duct",105,40,96
+BB-H-B,TR-24,TR-36,"OS2 single mode, 2 h","Data riser C, decks 24 to 36, 2 h duct",90,12,48
+BB-R-B,TR-03R,TR-06R,"OS2 single mode, 2 h","Aft riser, 2 h duct",40,14,48
+BB-S-B,BB-R-B,BB-F-B,OS2 single mode,Port cargo bay beside the spine,540,12,48
+BB-CORE-B,CORE-B,BB-F-B,OS2 single mode,"Data ladder to Data riser B, splice",31,22,96
+BB-DIST-B,DIST-R-B,BB-R-B,OS2 single mode,"Data ladder to the Aft riser, splice",67,16,48
+BB-CORE-X,CORE-A,BB-F-B,OS2 single mode,"Second link between the cores, side B",32,4,48
+BB-CORE-Y,CORE-B,BB-F-A,OS2 single mode,"First link between the cores, side A",71,4,48
+BB-23F-A,TR-23,TR-23F,OS2 single mode,data ladder,124,8,24
+BB-23F-B,TR-24,TR-23F,OS2 single mode,Data riser A,146,8,24
+BB-23G-A,TR-23,TR-23G,OS2 single mode,data ladder,145,8,24
+BB-23G-B,TR-24,TR-23G,OS2 single mode,Data riser A,146,8,24
+BB-24D-A,TR-24,TR-24D,OS2 single mode,data ladder,98,8,24
+BB-24D-B,TR-35,TR-24D,OS2 single mode,Data riser C,167,8,24
+BB-24E-A,TR-24,TR-24E,OS2 single mode,data ladder,98,8,24
+BB-24E-B,TR-35,TR-24E,OS2 single mode,Data riser C,167,8,24
+BB-24F-A,TR-24,TR-24F,OS2 single mode,data ladder,119,8,24
+BB-24F-B,TR-13,TR-24F,OS2 single mode,Data riser A,145,8,24
+BB-24G-A,TR-24,TR-24G,OS2 single mode,data ladder,119,8,24
+BB-24G-B,TR-13,TR-24G,OS2 single mode,Data riser A,145,8,24
+BB-35T-A,TR-35,TR-35T,OS2 single mode,data ladder,70,8,24
+BB-35T-B,TR-36,TR-35T,OS2 single mode,Data riser C,85,8,24
+BB-36T-A,TR-36,TR-36T,OS2 single mode,data ladder,51,8,24
+BB-36T-B,TR-35,TR-36T,OS2 single mode,Data riser C,82,8,24
+BB-03R-1-A,TR-03R,ZC-03R-1,OS2 single mode,data ladder,167,6,12
+BB-03R-C1-A,TR-03R,ZC-03R-C1,OS2 single mode,data ladder,120,6,12
+BB-03R-C1-B,TR-04R,ZC-03R-C1,OS2 single mode,Aft riser,130,6,12
+BB-04R-1-A,TR-04R,ZC-04R-1,OS2 single mode,data ladder,193,6,12
+BB-04R-2-A,TR-04R,ZC-04R-2,OS2 single mode,data ladder,113,6,12
+BB-04R-3-A,TR-04R,ZC-04R-3,OS2 single mode,data ladder,95,6,12
+BB-05-1-A,TR-05,ZC-05-1,OS2 single mode,data ladder,52,6,12
+BB-05-1-B,TR-06,ZC-05-1,OS2 single mode,Data riser A,65,6,12
+BB-05R-1-A,TR-05R,ZC-05R-1,OS2 single mode,data ladder,90,6,12
+BB-05R-2-A,TR-05R,ZC-05R-2,OS2 single mode,data ladder,127,6,12
+BB-05R-3-A,TR-05R,ZC-05R-3,OS2 single mode,data ladder,162,6,12
+BB-05R-4-A,TR-05R,ZC-05R-4,OS2 single mode,data ladder,55,6,12
+BB-05R-4-B,TR-04R,ZC-05R-4,OS2 single mode,Aft riser,86,6,12
+BB-06-1-A,TR-06,ZC-06-1,OS2 single mode,data ladder,86,6,12
+BB-06-2-A,TR-06,ZC-06-2,OS2 single mode,data ladder,36,6,12
+BB-06-2-B,TR-05,ZC-06-2,OS2 single mode,Data riser A,41,6,12
+BB-06R-1-A,TR-06R,ZC-06R-1,OS2 single mode,data ladder,169,6,12
+BB-06R-2-A,TR-06R,ZC-06R-2,OS2 single mode,data ladder,151,6,12
+BB-06R-3-A,TR-06R,ZC-06R-3,OS2 single mode,data ladder,114,6,12
+BB-06R-4-A,TR-06R,ZC-06R-4,OS2 single mode,data ladder,94,6,12
+BB-07-1-A,TR-06,ZC-07-1,OS2 single mode,Data riser A,55,6,12
+BB-07-1-B,TR-07,ZC-07-1,OS2 single mode,data ladder,60,6,12
+BB-07-2-A,TR-06,ZC-07-2,OS2 single mode,Data riser A,89,6,12
+BB-07R-C1-A,TR-06R,ZC-07R-C1,OS2 single mode,data ladder,60,6,12
+BB-07R-C2-A,TR-06R,ZC-07R-C2,OS2 single mode,data ladder,60,6,12
+BB-08-1-A,TR-08,ZC-08-1,OS2 single mode,data ladder,56,6,12
+BB-08-1-B,TR-09,ZC-08-1,OS2 single mode,Data riser A,80,6,12
+BB-09-1-A,TR-10,ZC-09-1,OS2 single mode,Data riser A,55,6,12
+BB-09-1-B,TR-09,ZC-09-1,OS2 single mode,data ladder,71,6,12
+BB-09-2-A,TR-09,ZC-09-2,OS2 single mode,data ladder,82,6,12
+BB-09-3-A,TR-09,ZC-09-3,OS2 single mode,data ladder,58,6,12
+BB-09-3-B,TR-10,ZC-09-3,OS2 single mode,Data riser A,80,6,12
+BB-10-1-A,TR-10,ZC-10-1,OS2 single mode,data ladder,80,6,12
+BB-10-1-B,TR-11,ZC-10-1,OS2 single mode,Data riser A,86,6,12
+BB-10-2-A,TR-10,ZC-10-2,OS2 single mode,data ladder,60,6,12
+BB-10-2-B,TR-11,ZC-10-2,OS2 single mode,Data riser A,79,6,12
+BB-10-3-A,TR-10,ZC-10-3,OS2 single mode,data ladder,54,6,12
+BB-10-3-B,TR-11,ZC-10-3,OS2 single mode,Data riser A,60,6,12
+BB-11-1-A,TR-11,ZC-11-1,OS2 single mode,data ladder,102,6,12
+BB-11-2-A,TR-11,ZC-11-2,OS2 single mode,data ladder,90,6,12
+BB-11-3-A,TR-11,ZC-11-3,OS2 single mode,data ladder,64,6,12
+BB-11-3-B,TR-10,ZC-11-3,OS2 single mode,Data riser A,83,6,12
+BB-12-1-A,TR-12,ZC-12-1,OS2 single mode,data ladder,87,6,12
+BB-12-2-A,TR-12,ZC-12-2,OS2 single mode,data ladder,116,6,12
+BB-13-1-A,TR-13,ZC-13-1,OS2 single mode,data ladder,52,6,12
+BB-13-1-B,TR-12,ZC-13-1,OS2 single mode,Data riser A,59,6,12
+BB-13-2-A,TR-13,ZC-13-2,OS2 single mode,data ladder,114,6,12
+BB-14-C1-A,TR-23,ZC-14-C1,OS2 single mode,data ladder,60,6,12
+BB-15R-C1-A,TR-06R,ZC-15R-C1,OS2 single mode,duct beside stairs L,215,6,12
+BB-15R-C1-B,TR-05R,ZC-15R-C1,OS2 single mode,duct beside stairs L,218,6,12
+BB-22-C1-A,TR-23,ZC-22-C1,OS2 single mode,data ladder,60,6,12
+BB-23-1-A,TR-23,ZC-23-1,OS2 single mode,data ladder,126,6,12
+BB-23-2-A,TR-23G,ZC-23-2,OS2 single mode,data ladder,112,6,12
+BB-23-3-A,TR-23F,ZC-23-3,OS2 single mode,data ladder,112,6,12
+BB-23-4-A,TR-23F,ZC-23-4,OS2 single mode,data ladder,70,6,12
+BB-23-5-A,TR-23G,ZC-23-5,OS2 single mode,data ladder,28,6,12
+BB-23-6-A,TR-23,ZC-23-6,OS2 single mode,data ladder,132,6,12
+BB-23-7-A,TR-23F,ZC-23-7,OS2 single mode,data ladder,123,6,12
+BB-23-8-A,TR-23G,ZC-23-8,OS2 single mode,data ladder,70,6,12
+BB-23-9-A,TR-24,ZC-23-9,OS2 single mode,Data riser A,99,6,12
+BB-23-10-A,TR-23G,ZC-23-10,OS2 single mode,data ladder,42,6,12
+BB-23-11-A,TR-23,ZC-23-11,OS2 single mode,data ladder,31,6,12
+BB-23-C1-A,TR-23F,ZC-23-C1,OS2 single mode,data ladder,22,6,12
+BB-23-C1-B,TR-23,ZC-23-C1,OS2 single mode,data ladder,115,6,12
+BB-23-S1-A,TR-23,ZC-23-S1,OS2 single mode,"data ladder, from the bow end",570,6,12
+BB-23-S1-B,TR-06R,ZC-23-S1,OS2 single mode,"data ladder, from the aft end, Aft riser",101,6,12
+BB-23-S2-A,TR-23,ZC-23-S2,OS2 single mode,"data ladder, from the bow end",570,6,12
+BB-23-S2-B,TR-06R,ZC-23-S2,OS2 single mode,"data ladder, from the aft end, Aft riser",101,6,12
+BB-23-S3-A,TR-23,ZC-23-S3,OS2 single mode,"data ladder, from the bow end",156,6,12
+BB-23-S3-B,TR-06R,ZC-23-S3,OS2 single mode,"data ladder, from the aft end, Aft riser",515,6,12
+BB-23-S4-A,TR-23,ZC-23-S4,OS2 single mode,"data ladder, from the bow end",156,6,12
+BB-23-S4-B,TR-06R,ZC-23-S4,OS2 single mode,"data ladder, from the aft end, Aft riser",515,6,12
+BB-23S-C1-A,TR-06R,ZC-23S-C1,OS2 single mode,duct beside stairs L,247,6,12
+BB-23S-C1-B,TR-05R,ZC-23S-C1,OS2 single mode,duct beside stairs L,250,6,12
+BB-24-1-A,TR-24,ZC-24-1,OS2 single mode,data ladder,130,6,12
+BB-24-2-A,TR-24D,ZC-24-2,OS2 single mode,data ladder,64,6,12
+BB-24-3-A,TR-24E,ZC-24-3,OS2 single mode,data ladder,64,6,12
+BB-24-4-A,TR-24G,ZC-24-4,OS2 single mode,data ladder,74,6,12
+BB-24-5-A,TR-24F,ZC-24-5,OS2 single mode,data ladder,74,6,12
+BB-24-5-B,TR-24,ZC-24-5,OS2 single mode,data ladder,76,6,12
+BB-24-6-A,TR-24G,ZC-24-6,OS2 single mode,data ladder,68,6,12
+BB-24-6-B,TR-24,ZC-24-6,OS2 single mode,data ladder,81,6,12
+BB-24-7-A,TR-24F,ZC-24-7,OS2 single mode,data ladder,58,6,12
+BB-24-8-A,TR-24G,ZC-24-8,OS2 single mode,data ladder,58,6,12
+BB-24-C1-A,TR-24,ZC-24-C1,OS2 single mode,data ladder,87,6,12
+BB-24-C1-B,TR-24F,ZC-24-C1,OS2 single mode,data ladder,102,6,12
+BB-24-9-A,TR-24G,ZC-24-9,OS2 single mode,data ladder,73,6,12
+BB-25-C1-A,TR-23,ZC-25-C1,OS2 single mode,data ladder,60,6,12
+BB-25-C2-A,TR-23,ZC-25-C2,OS2 single mode,data ladder,60,6,12
+BB-29-C1-A,TR-24,ZC-29-C1,OS2 single mode,data ladder,60,6,12
+BB-29-C2-A,TR-24,ZC-29-C2,OS2 single mode,data ladder,60,6,12
+BB-30S-C1-A,TR-06R,ZC-30S-C1,OS2 single mode,duct beside stairs L,275,6,12
+BB-30S-C1-B,TR-05R,ZC-30S-C1,OS2 single mode,duct beside stairs L,278,6,12
+BB-35S-C1-A,TR-06R,ZC-35S-C1,OS2 single mode,duct beside stairs L,295,6,12
+BB-35S-C1-B,TR-05R,ZC-35S-C1,OS2 single mode,duct beside stairs L,298,6,12
+BB-38-1-A,TR-36T,ZC-38-1,OS2 single mode,"stairs F, wall of the hangar",92,6,12
+BB-38-C1-A,TR-36T,ZC-38-C1,OS2 single mode,"stairs F, wall of the hangar",80,6,12
+BB-38-C1-B,TR-36,ZC-38-C1,OS2 single mode,"stairs F, wall of the hangar",120,6,12
+BB-GDN-A,TR-23,ZC-GDN,OS2 single mode,"riser, wall of the hall",80,6,12
+BB-GDN-B,TR-24,ZC-GDN,OS2 single mode,"riser, wall of the hall",58,6,12
+BB-HLD-A,TR-23,ZC-HLD,OS2 single mode,"riser, wall of the hall",80,6,12
+BB-HLD-B,TR-24,ZC-HLD,OS2 single mode,"riser, wall of the hall",58,6,12
+BB-FAB-A,TR-23,ZC-FAB,OS2 single mode,"riser, wall of the hall",80,6,12
+BB-FAB-B,TR-24,ZC-FAB,OS2 single mode,"riser, wall of the hall",58,6,12
+BB-ENG-S-A,TR-06R,ZC-ENG-S,OS2 single mode,"riser, wall of the hall",230,6,12
+BB-ENG-S-B,TR-05R,ZC-ENG-S,OS2 single mode,"riser, wall of the hall",233,6,12
+BB-ENG-P-A,TR-06R,ZC-ENG-P,OS2 single mode,"riser, wall of the hall",230,6,12
+BB-ENG-P-B,TR-05R,ZC-ENG-P,OS2 single mode,"riser, wall of the hall",233,6,12
+BB-PLU-A,TR-06R,ZC-PLU,OS2 single mode,duct beside stairs L,241,6,12
+BB-PLU-B,TR-05R,ZC-PLU,OS2 single mode,duct beside stairs L,244,6,12
+BB-PLL-A,TR-06R,ZC-PLL,OS2 single mode,duct beside stairs L,321,6,12
+BB-PLL-B,TR-05R,ZC-PLL,OS2 single mode,duct beside stairs L,324,6,12
+BB-NAC-S1-A,TR-06R,ZC-NAC-S1,OS2 single mode,"riser, wall of the hall",295,6,12
+BB-NAC-S1-B,TR-05R,ZC-NAC-S1,OS2 single mode,"riser, wall of the hall",299,6,12
+BB-NAC-S2-A,TR-06R,ZC-NAC-S2,OS2 single mode,"riser, wall of the hall",332,6,12
+BB-NAC-S2-B,TR-05R,ZC-NAC-S2,OS2 single mode,"riser, wall of the hall",335,6,12
+BB-NAC-P1-A,TR-06R,ZC-NAC-P1,OS2 single mode,"riser, wall of the hall",276,6,12
+BB-NAC-P1-B,TR-05R,ZC-NAC-P1,OS2 single mode,"riser, wall of the hall",281,6,12
+BB-NAC-P2-A,TR-06R,ZC-NAC-P2,OS2 single mode,"riser, wall of the hall",312,6,12
+BB-NAC-P2-B,TR-05R,ZC-NAC-P2,OS2 single mode,"riser, wall of the hall",317,6,12
+BB-SPB-S1-A,TR-23,ZC-SPB-S1,OS2 single mode,"riser, wall of the hall",255,6,12
+BB-SPB-S1-B,TR-24,ZC-SPB-S1,OS2 single mode,"riser, wall of the hall",233,6,12
+BB-SPB-S2-A,TR-23,ZC-SPB-S2,OS2 single mode,"riser, wall of the hall",405,6,12
+BB-SPB-S2-B,TR-24,ZC-SPB-S2,OS2 single mode,"riser, wall of the hall",383,6,12
+BB-SPB-P1-A,TR-23,ZC-SPB-P1,OS2 single mode,"riser, wall of the hall",261,6,12
+BB-SPB-P1-B,TR-24,ZC-SPB-P1,OS2 single mode,"riser, wall of the hall",238,6,12
+BB-SPB-P2-A,TR-23,ZC-SPB-P2,OS2 single mode,"riser, wall of the hall",411,6,12
+BB-SPB-P2-B,TR-24,ZC-SPB-P2,OS2 single mode,"riser, wall of the hall",388,6,12
+BB-VEH1-A,TR-24,ZC-VEH1,OS2 single mode,"riser, wall of the hall",153,6,12
+BB-VEH1-B,TR-35,ZC-VEH1,OS2 single mode,"riser, wall of the hall",152,6,12
+BB-VEH2-A,TR-24,ZC-VEH2,OS2 single mode,"riser, wall of the hall",86,6,12
+BB-VEH2-B,TR-35,ZC-VEH2,OS2 single mode,"riser, wall of the hall",99,6,12
+BB-VEH3-A,TR-24,ZC-VEH3,OS2 single mode,"riser, wall of the hall",166,6,12
+BB-VEH3-B,TR-35,ZC-VEH3,OS2 single mode,"riser, wall of the hall",161,6,12
+BB-VEH4-A,TR-24,ZC-VEH4,OS2 single mode,"riser, wall of the hall",100,6,12
+BB-VEH4-B,TR-35,ZC-VEH4,OS2 single mode,"riser, wall of the hall",108,6,12
+BB-CLD1-A,TR-24,ZC-CLD1,OS2 single mode,"riser, wall of the hall",123,6,12
+BB-CLD1-B,TR-35,ZC-CLD1,OS2 single mode,"riser, wall of the hall",136,6,12
+BB-CLD2-A,TR-24,ZC-CLD2,OS2 single mode,"riser, wall of the hall",136,6,12
+BB-CLD2-B,TR-35,ZC-CLD2,OS2 single mode,"riser, wall of the hall",145,6,12
+BB-SDV-A,TR-24,ZC-SDV,OS2 single mode,"riser, wall of the hall",137,6,12
+BB-SDV-B,TR-35,ZC-SDV,OS2 single mode,"riser, wall of the hall",150,6,12
+BB-FST-A,TR-24,ZC-FST,OS2 single mode,"riser, wall of the hall",132,6,12
+BB-FST-B,TR-35,ZC-FST,OS2 single mode,"riser, wall of the hall",127,6,12
+BB-HX1H-A,TR-06R,ZC-HX1H,OS2 single mode,"riser, wall of the hall",200,6,12
+BB-HX1H-B,TR-05R,ZC-HX1H,OS2 single mode,"riser, wall of the hall",204,6,12
+BB-HX1C-A,TR-06R,ZC-HX1C,OS2 single mode,"riser, wall of the hall",240,6,12
+BB-HX1C-B,TR-05R,ZC-HX1C,OS2 single mode,"riser, wall of the hall",244,6,12
+BB-HX2H-A,TR-06R,ZC-HX2H,OS2 single mode,"riser, wall of the hall",181,6,12
+BB-HX2H-B,TR-05R,ZC-HX2H,OS2 single mode,"riser, wall of the hall",185,6,12
+BB-HX2C-A,TR-06R,ZC-HX2C,OS2 single mode,"riser, wall of the hall",221,6,12
+BB-HX2C-B,TR-05R,ZC-HX2C,OS2 single mode,"riser, wall of the hall",225,6,12
