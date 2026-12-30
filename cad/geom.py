@@ -47,7 +47,7 @@ def load(src):
             if q['kind'] == 'room': r = by[q['room']]; n = np.array(q['n']) if 'n' in q else r.out; dep = q['depth']+.06; r.door = r.door if q.get('second') else (p, w)
             elif q['kind'] in ('stair', 'lift'): n = np.array((0, 1. if q['kind'] == 'stair' and any(abs(p[0]-CORES[c][0]) < 1.5 and abs(p[1]-CORES[c][2]) < 1.5 for c in TURN) else -1.)); dep = .36
             else: n = None
-            if q['kind'] == 'open': g = box(p[0]-w/2, p[1]-1.0, p[0]+w/2, p[1]+1.0); d.cut.append(g); d.holes.append((g, 0, 2.4))
+            if q['kind'] == 'open': g = box(p[0]-1.0, p[1]-w/2, p[0]+1.0, p[1]+w/2) if 'CARGO BAY' in q.get('label', '') else box(p[0]-w/2, p[1]-1.0, p[0]+w/2, p[1]+1.0); d.cut.append(g); d.holes.append((g, 0, 2.4))
             if n is None: q['poly'] = None; continue
             if q['kind'] == 'room' and r.type == 'Bridge': n = np.array((0, 1.)); dep = .66
             t = np.array((-n[1], n[0])); a = p-n*.04; b = p+n*dep; q['poly'] = Polygon([a-t*w/2, a+t*w/2, b+t*w/2, b-t*w/2]); q['n'] = n; q['t'] = t; q['dep'] = dep; d.cut.append(q['poly']); d.holes.append((q['poly'], 0, DOOR_H))

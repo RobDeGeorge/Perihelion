@@ -155,6 +155,8 @@ RA = max(q['Rb'] for q in TANKG if q['y'] < TKW['yg']); SLV, LIG = 350, 150; na,
 check('PB1 between sleeves', 'aft of y 246, 25 plate, net section', na, FH, 'MPa'); check('PB1 between sleeves', 'y 246 to 276, 40 insert plate', nb, FH, 'MPa')
 say(f'Ducts pass this wall in round sleeves up to {SLV} mm with {LIG} mm of plate between them (M-504), so 30 % of the plate is left: {na:.0f} MPa in 25 mm aft of y 246. From y 246 to 276 a 40 mm insert plate 0.90 m high stands round the sleeves: {nb:.0f} MPa. No sleeve cuts a frame F1. The frames stand at y 172.00 + n x 1.60, three sleeves at most between two of them.')
 R54 = max(q['Ri'] for q in TANKG); check('LB2 at 54.9 m', 'load per metre', R54, 2034., 'kN/m'); KGT = sum((tank_hull(TKW['y0']+ST_*(i+.5))-tank_in(TKW['y0']+ST_*(i+.5)))*(TG2 if TKW['yg'] <= TKW['y0']+ST_*(i+.5) < TKW['cells'][2] else TG1).kg for i in range(int((TKW['y1']-TKW['y0'])/ST_)))/1e3
+DOORC = (179.2, 220.8, 252.8); CC2, CA2, cl2 = box_col(600, 40, 16000., 650/1.1); _r = lambda y: min(TANKG, key=lambda q: abs(q['y']-y))['Rb']; Nd = max(_r(y) for y in DOORC)*3.2*1.5; check('CC2 beside a door', '4.80 m of wall, 16 m tall, S690', Nd, CC2, 'kN')
+say(f'At y 179.2, 220.8 and 252.8 a door of the hold stands where a column would be. The column is left out below the head of the door; the 25 mm wall plate above carries its load to the two next to it. These are CC2, 600 x 600 x 40 in S690QL: {Nd:,.0f} of {CC2:,.0f} kN.')
 say(f'Girders alone: {KGT:,.0f} t in each tank. Not covered: waves in the tank when the ship pushes sideways, and the levels under the walls.')
 def finish(worst_membrane):
     """the lines that need the real geometry"""
