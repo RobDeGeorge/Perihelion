@@ -54,7 +54,7 @@ PR = 3.3; YB_ = H['bays']; EDGE = [YA]+[(a+b)/2 for a, b in zip(YB_, YB_[1:])]+[
 def ring3(s, yc, zc, r, prof, n, mat, c, smooth=False): old = s.M; s.mat(M.Translation(P3(r, yc, zc)) @ AXIS); lathe(s, (0, 0, 0), prof, n, mat, c, smooth); s.mat(old)
 def rotor(k):
     s = proto(f'Wheel{k}'); s.mat(AXIS); cs = ((TINT, YEL), (DRED, WHT), (SKYB, ORANGE), (GO, CREAM))[k % 4]
-    lathe(s, (0, 0, 0), [(2.6, -2.25), (RW, -2.25), (RW, 2.25), (2.6, 2.25)], 48, MECH, CARBON, False); lathe(s, (0, 0, 0), [(2.6, 2.25), (2.6, -2.25)], 48, MECH, COPPER, True); lathe(s, (0, 0, 0), [(.8, -2.6), (.8, 2.7), (.5, 2.9), (0, 2.95)], 24, MECH, STEEL)
+    lathe(s, (0, 0, 0), [(2.6, -2.25), (RW, -2.25), (RW, 2.25), (2.6, 2.25)], 48, MECH, CARBON, False); lathe(s, (0, 0, 0), [(2.6, 2.25), (2.6, -2.25)], 48, MECH, COPPER, True); lathe(s, (0, 0, 0), [(.8, -2.6), (.8, 2.7), (.55, 2.9), (.55, 4.6), (0, 4.65)], 24, MECH, STEEL); lathe(s, (0, 0, 0), [(0, -4.2), (.55, -4.2), (.55, -2.6)], 24, MECH, STEEL)
     for i in range(6):                                                                     # spokes, and bright curls on the ring so that the turning can be seen
         a = pi*i/3; u, v = V((math.cos(a), math.sin(a), 0)), V((-math.sin(a), math.cos(a), 0)); obox(s, u*1.7+V((0, 0, 1.2)), u, v, UP, .95, .28, .5, HULL, shade(OFF, .8)); obox(s, u*1.7-V((0, 0, 1.7)), u, v, UP, .95, .28, .5, HULL, shade(OFF, .8)); m = 6
         for j in range(m):
@@ -62,7 +62,7 @@ def rotor(k):
     if not STAR:                                                                           # what people put in
         for i in range(9): a, r = 2*pi*i/9+.3, 1.9+.35*(i % 3); cabin.blob(s, (r*math.cos(a), r*math.sin(a), 2.0+.2*(i % 2)), (.5, .36, .22), CLOTH, (DRED, WHT, SKYB, PINK, YEL, GO, LILAC)[(i+k) % 7], 1, 12, a)
     elif k == 5: box(s, (0, 1.5, 2.75), (1., 1.4, .06), PAINT, WHT); text(s, 'HELLO', .26, (0, 1.5, 2.79), XV, YV, PAINT, DRED, 2)
-    elif k == 2: stores.gnome(s, 0, 0, 2.95, 0)
+    elif k == 2: stores.gnome(s, 0, 0, 4.65, 0)
     s.mat(M()); return s
 for l, z0 in enumerate((F, ZG)):
     zc = z0+6.
@@ -86,7 +86,7 @@ for l, z0 in enumerate((F, ZG)):
         bx(mc, FR-.75, yc+3.6, zc-.5, FR-.1, yc+4.5, zc+.5, PAINT, YEL, .06, False); bx(mc, FR-.95, yc+3.9, zc-.12, FR-.7, yc+4.2, zc+1.2, PAINT, DRED, .04, False)
         w = rotor(k); d_ = (1 if b % 2 else -1)*(1 if l else -1); ITEMS.append((f'Spin_X_{d_*(9+k)}_Wheel{k}', w, M.Translation(P3(8.6, yc, zc))))
         for r in (5.3, 12.6):                                                              # bearings, each pair of bays on one frame
-            ring3(mc, yc, zc, r+.3, [(1.1, 0), (1.1, .6), (.85, .6)] if r > 9 else [(.95, 0), (.95, .3), (.6, .3)], 24, HULL, ORANGE); [cyl(mc, P3(r, yc+.9*math.cos(t), zc+.9*math.sin(t)), P3(r, yc+5.45*math.cos(t), zc+5.4*math.sin(t)), .17, None, 10, HULL, ORANGE) for t in (-pi/2, pi/6, 5*pi/6)]
+            ring3(mc, yc, zc, r+.3, [(1.1, 0), (1.1, .6), (.85, .6)] if r > 9 else [(.95, 0), (.95, .3), (.6, .3)], 24, HULL, ORANGE); [cyl(mc, P3(r, yc+.9*math.cos(t), zc+.9*math.sin(t)), P3(r, yc+5.45*math.cos(t)/max(abs(math.cos(t)), abs(math.sin(t))), zc+5.4*math.sin(t)/max(abs(math.cos(t)), abs(math.sin(t)))), .17, None, 10, HULL, ORANGE) for t in (-pi/2, pi/6, 5*pi/6)]
         b % 2 or (bx(mc, FR-.35, yc-1.5, z0+11.05, FR, yc+13.7, z0+11.6, HULL, ORANGE, .05, False), sign(mc, P3(FR-.35, yc+6.1, z0+11.32), IN, 6.6, .44, [('ONE FRAME FOR TWO.  THEY TURN AGAINST EACH OTHER', .2, 0)], ORANGE, WHT, .02))
         yd = yc-5.; sign(wk, P3(FR, yd, z0+3.0), IN, 1.75, 1.15, [(NAMES[k], .30, .3), (f'WHEEL {k+1}   300 TONNES', .12, .02, YEL), (SUBS[k], .12, -.2), ('OPEN ONLY WHEN IT IS ASLEEP', .1, -.42, YEL)], TINT)
         bx(wk, FR-.32, yd-.7, z0+.9, FR, yd+.7, z0+2.2, PAINT, CREAM, .04); bx(wk, FR-.345, yd-.55, z0+1.45, FR-.315, yd+.15, z0+2.05, (SCREEN, SCREEN2)[k % 2], OFF, 0, False)
