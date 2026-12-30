@@ -50,7 +50,7 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 ## Chillers
 - **From set M:** 1,550 and 1,000 kW, compressor power, flows, 38/45 degC, places, outline 5.0 x 2.1 x 2.2 and 4.4 x 1.8 x 2.2 m.
 - **Assumed:** 3,800 and 3,300 W/m2K for the tubes of evaporator and condenser, a quarter of a kg of refrigerant per kW, all inner parts.
-- **Result:** they fit the outline and the weight of set M (10.7 and 7.7 t working with water, feet 11 to 34 kN). Tubes are drawn out at the end away from the pipes: 3.6 m and 3.1 m are needed from the tube sheet with the cover off, every room has at least 3.8 m. Set M keeps 2.6 m free, which is enough only because the shells end 1.1 m inside the outline: keep the machine at the pipe end of its outline.
+- **Result:** they fit the outline and the weight of set M (10.2 and 7.4 t working with water, feet 11 to 34 kN). Tubes are drawn out at the end away from the pipes: 3.6 m and 3.1 m are needed from the tube sheet with the cover off, every room has at least 3.77 m. Set M keeps 2.6 m free, which is enough only because the shells end 1.1 m inside the outline: keep the machine at the pipe end of its outline.
 - **Open:** no water pipe in `cad/routes` reaches the flanges. The machines are 1.8 to 2.1 m wide and the doors 1.10 m.
 
 ## Helium machines
