@@ -65,3 +65,5 @@ Outline fixed: one hall x -38 to 38, y -262 to -190, z -36 to 40; the main corri
 As built by the modelling session (halls.JUMP in source/halls.py, comes with its next push): tube walls 0.6 m, legs 0.9 m at y -250 and -202, x +-2.25; saddle feet 12.4 x 8.8 m; doors in the corridor at y -259.7 and -191.6; refuges in the side walls at (38, -205) and (-38, -247), z 0 and -36: keep x 38 to 40.3 free there; 16 energy cells at x +-6.5, 12.5, 18.5, 24.5, y -256.5 and -251; coolant tanks at y -193.6; cab x -7 to 7, y -261.7 to -254, z 4.6 to 8.9; crane at z 35.
 Correction: the two refuges on the floor (z -36) are at (38, -243) and (-38, -210); those on the gallery stay.
 Final: refuges on the gallery (38, -205) and (-38, -232), on the floor (38, -243) and (-38, -210); source/halls.py holds the final values.
+Round 3 for F: route the fire mains of the engine halls and engine plants (F-205 says they are not routed).
+Starboard refuge on the gallery is now (38, -217). Take all four from source/halls.py, not from here.
