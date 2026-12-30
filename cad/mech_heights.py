@@ -1,5 +1,5 @@
 """Height of the water pipes where corridors cross. The rule gives 2.98 along the ship and 2.855 across; here each pipe of a crossing moves a little up or down in the crossing layer if that closes overlaps with the issued routes of the other sets, and never if it opens one more"""
-import os, json, math, collections, numpy as np
+import mech_keep as KP, os, json, math, collections, numpy as np
 from shapely import STRtree, box as sbox
 from shapely.geometry import LineString, Point
 HERE = os.path.dirname(os.path.abspath(__file__)); LOW, HIGH = 2.780, 3.056; WET = ('chilled water flow', 'chilled water return', 'heating water flow', 'heating water return'); TOL = .010
@@ -15,8 +15,7 @@ def pieces(R, nm):
 def tune(o, floors, sets='PFET'):
     """-> number of (pipes moved, overlaps closed)"""
     X = [];
-    for s in sets:
-        f = f'{HERE}/routes/{s}.json'; X += pieces(json.load(open(f)), s) if os.path.exists(f) else []
+    for s in sets: X += pieces(KP.seen(s), s)
     X += pieces(o, 'M'); fl = lambda z: max((f for f in floors if f < z-2.6), default=None); T = STRtree([x[0] for x in X]); own = collections.defaultdict(list); [own[x[3][1]].append(k) for k, x in enumerate(X) if x[3][0] == 'M']
     # one pipe of one crossing: all points at the crossing height that hang together
     key = lambda i, p: (o[i]['sys'], round(p[0], 2), round(p[1], 2), round(p[2], 3)); par = {}
@@ -95,6 +94,6 @@ def open_points():
     if q and q[0]: P.append((f'{sum(q[0].values())} overlaps over 10 mm with this set are left', ', '.join(f'{v} with {k}' for k, v in q[0].most_common())+f'; the largest {q[1]} mm. Places in clash.csv. Most are ducts where a pipe goes up, and flat pipes at crossings', 'Lead: coordination'))
     f = f'{HERE}/schedules/A_in_corridors.csv'
     if os.path.exists(f):
-        import csv; R_ = [r for r in csv.DictReader(open(f)) if r['Set'] == 'M']; dr = [r for r in R_ if r['In front of door'] != '-']; lo = min(R_, key=lambda r: float(r['Left, m']), default=None)
-        if lo: P.append((f'{len(R_)} groups of upright pipes and ducts stand in corridors'+(f', {len(dr)} of them in front of a door' if dr else ''), '; '.join(f"deck {r['Deck']}, {r['What']}: door {r['In front of door'].replace(' left', ' m left')}" for r in dr)+('; ' if dr else '')+f"narrowest corridor {lo['Left, m']} m, deck {lo['Deck']} at x {lo['x']}, y {lo['y']}. All places in A_in_corridors.csv", 'Architecture: accept, or a place beside the door'))
+        import csv; R_ = [r for r in csv.DictReader(open(f)) if r['Set'] == 'M']; dk_ = 'Door within 1 m' if R_ and 'Door within 1 m' in R_[0] else 'In front of door'; dr = [r for r in R_ if 'left' in r[dk_]]; lo = min(R_, key=lambda r: float(r['Left, m']), default=None)
+        if lo: P.append((f'{len(R_)} groups of upright pipes and ducts stand in corridors'+(f', {len(dr)} of them in front of a door' if dr else ''), '; '.join(f"deck {r['Deck']}, {r['What']}: door {r[dk_].replace(' left', ' m left')}" for r in dr)+('; ' if dr else '')+f"narrowest corridor {lo['Left, m']} m, deck {lo['Deck']} at x {lo['x']}, y {lo['y']}. All places in A_in_corridors.csv", 'Architecture: accept, or a place beside the door'))
     return P

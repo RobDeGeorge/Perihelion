@@ -15,10 +15,10 @@ IFHX-F-5,"Interface heat exchanger, water / ammonia, double wall",outside,1951,-
 IFHX-F-6,"Interface heat exchanger, water / ammonia, double wall",outside,1951,-,-,standby,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 296 m2"
 IFHX-F-7,"Interface heat exchanger, water / ammonia, double wall",outside,1020,-,-,duty,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 155 m2"
 IFHX-F-8,"Interface heat exchanger, water / ammonia, double wall",outside,1020,-,-,standby,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 155 m2"
-FCX-24-1,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,549",-,A,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 237 m2; sheet M-228"
-FCX-24-2,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,549",-,B,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 237 m2; sheet M-228"
-RAD-F-A,Radiator bank on top of the spine,outside,5362,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
-RAD-F-B,Radiator bank under the spine,outside,5362,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
+FCX-24-1,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,551",-,A,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 237 m2; sheet M-228"
+FCX-24-2,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,551",-,B,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 237 m2; sheet M-228"
+RAD-F-A,Radiator bank on top of the spine,outside,5361,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
+RAD-F-B,Radiator bank under the spine,outside,5361,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
 CH-03-1,"Chiller, magnetic bearing centrifugal",03RC08,1000,259,A,duty,CHW 12/6 degC 39.8 L/s; CW 38/45 degC 46.2 L/s; COP 3.87
 CH-04-2,"Chiller, magnetic bearing centrifugal",04RC08,1000,259,B,duty,CHW 12/6 degC 39.8 L/s; CW 38/45 degC 46.2 L/s; COP 3.87
 CH-05-3,"Chiller, magnetic bearing centrifugal",05RC08,1000,259,A,duty,CHW 12/6 degC 39.8 L/s; CW 38/45 degC 46.2 L/s; COP 3.87

@@ -182,9 +182,8 @@ def bent(L, P):
 def cut(s0, s1, marks):
     c = sorted({s0, s1, *[min(max(v, s0), s1) for m in marks for v in m[:2]]}); return [(a, b, [m[2:] for m in marks if m[0] < (a+b)/2 < m[1]]) for a, b in zip(c, c[1:]) if b-a > 1e-6]
 def busways(z):
-    f = f'{HERE}/routes/E.json'
     if z not in _BUS:
-        _BUS.setdefault('all', [(p, q) for r in (json.load(open(f)) if os.path.exists(f) else []) if r['sys'].startswith('busway') for p, q in zip(r['pts'], r['pts'][1:]) if abs(p[2]-q[2]) < .05]); _BUS[z] = [LineString([p[:2], q[:2]]) for p, q in _BUS['all'] if z+3.5 < p[2] < z+3.72 and math.dist(p[:2], q[:2]) > .05]
+        _BUS.setdefault('all', [(p, q) for r in KP.seen('E') if r['sys'].startswith('busway') for p, q in zip(r['pts'], r['pts'][1:]) if abs(p[2]-q[2]) < .05]); _BUS[z] = [LineString([p[:2], q[:2]]) for p, q in _BUS['all'] if z+3.5 < p[2] < z+3.72 and math.dist(p[:2], q[:2]) > .05]
     return _BUS[z]
 _BUS = {}
 TIE = N_(r=(.80, .195), e=(.25, .195))                                          # return and exhaust of a duct that joins two air units

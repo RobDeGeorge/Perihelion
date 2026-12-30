@@ -1,0 +1,83 @@
+hall,item,value
+V10,floor m2,2566
+V10,air m3,115773
+V10,leak mm2,2.5
+V10,leak g/s,6.1
+V10,air for the leak m3/s,9.0
+V10,code flow m3/s,13.0
+V10,exhaust m3/s,13.5
+V10,normal m3/s,3.38
+V10,largest hole held mm2,3.8
+V10,fans,2+1 x 10.12 kW
+V10,cooling kW,18.3
+V10,pressure Pa,-25
+V10,exchange L/s,100
+V11,floor m2,2566
+V11,air m3,115773
+V11,leak mm2,2.5
+V11,leak g/s,6.1
+V11,air for the leak m3/s,9.0
+V11,code flow m3/s,13.0
+V11,exhaust m3/s,13.5
+V11,normal m3/s,3.38
+V11,largest hole held mm2,3.8
+V11,fans,2+1 x 10.12 kW
+V11,cooling kW,18.3
+V11,pressure Pa,-25
+V11,exchange L/s,100
+V12,floor m2,1716
+V12,air m3,40331
+V12,leak mm2,2.5
+V12,leak g/s,39.7
+V12,air for the leak m3/s,1.1
+V12,code flow m3/s,8.7
+V12,exhaust m3/s,9.0
+V12,normal m3/s,2.25
+V12,largest hole held mm2,20.1
+V12,fans,2+1 x 3.75 kW
+V12,cooling kW,8.3
+V12,pressure Pa,-15
+V12,exchange L/s,80
+V13,floor m2,1716
+V13,air m3,37540
+V13,leak mm2,2.5
+V13,leak g/s,44.8
+V13,air for the leak m3/s,1.3
+V13,code flow m3/s,8.7
+V13,exhaust m3/s,9.0
+V13,normal m3/s,2.25
+V13,largest hole held mm2,17.8
+V13,fans,2+1 x 3.75 kW
+V13,cooling kW,0.0
+V13,pressure Pa,-15
+V13,exchange L/s,80
+V10,cold boxes,2 x 7.5 kW
+V10,helium compressors,2 x 472 kW
+V10,heat to cooling water kW,753
+V10,cooling water L/s,22.9
+V11,cold boxes,2 x 7.5 kW
+V11,helium compressors,2 x 472 kW
+V11,heat to cooling water kW,604
+V11,cooling water L/s,22.9
+V12,cold boxes,1 x 5 kW
+V12,helium compressors,1 x 44 kW
+V12,heat to cooling water kW,33
+V12,cooling water L/s,1.2
+V13,cold boxes,1 x 12.5 kW
+V13,helium compressors,1 x 111 kW
+V13,heat to cooling water kW,91
+V13,cooling water L/s,2.9
+V12,spill of one tank t,2504
+V12,"spill gone, bare floor h",27 to 161
+V12,"spill gone, insulated basin h",523
+V12,"spill, gas at first kg/s",233
+V12,relief to space m2,0.75
+V13,spill of one tank t,1800
+V13,"spill gone, bare floor h",19 to 106
+V13,"spill gone, insulated basin h",347
+V13,"spill, gas at first kg/s",233
+V13,relief to space m2,0.75
+V08 tunnel,supply L/s,400
+V08 tunnel,dew point degC,14.4
+V09,entry air m3/s,8.0
+V09,coolant it can take m3,97762

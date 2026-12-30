@@ -1,5 +1,5 @@
 """Mains that step round busways and closet feeds of the electrical set at the two corners by the closets 10-3 and 12-1. The electrical runs stay; places and sizes are worked out from cad/routes/E.json"""
-import os, json, math, numpy as np
+import mech_keep as KP, os, json, math, numpy as np
 from shapely.geometry import LineString, box, Point
 from sheet import HERE
 import mech_model as MM
@@ -12,8 +12,8 @@ def solid(a, b, w, h, rnd):
     if math.dist(a[:2], b[:2]) < .02: return (Point(a[:2]).buffer(w/2, 6) if rnd else Point(a[:2]).buffer(max(w, h)/2, cap_style=3)), min(a[2], b[2]), max(a[2], b[2])
     return LineString([a[:2], b[:2]]).buffer(w/2, cap_style=2), min(a[2], b[2])-h/2, max(a[2], b[2])+h/2
 def elec(z, tags, c):
-    f = f'{HERE}/routes/E.json'; o = []; W = Point(c).buffer(2.5)
-    for r in json.load(open(f)) if os.path.exists(f) else []:
+    o = []; W = Point(c).buffer(2.5)
+    for r in KP.seen('E'):
         if r['tag'].split('/')[0] in tags:
             w, h = (r['d'], r['d']) if r.get('d') else (r['w'], r['h'])
             for a, b in zip(r['pts'], r['pts'][1:]):

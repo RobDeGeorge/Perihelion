@@ -1813,9 +1813,9 @@ FCU-24EN117-1,Fan coil unit,24EN117,24,0.234,277,1,normal,B,yes
 FCU-24EN117-2,Fan coil unit,24EN117,24,0.234,277,1,normal,B,yes
 FCU-24EN118-1,Fan coil unit,24EN118,24,0.238,277,1,normal,B,yes
 FCU-24EN118-2,Fan coil unit,24EN118,24,0.238,277,1,normal,B,yes
-FCU-24EN119-1,Fan coil unit,24EN119,24,0.224,277,1,critical,B,yes
-FCU-24EN119-2,Fan coil unit,24EN119,24,0.224,277,1,critical,B,yes
-FCU-24EN119-3,Fan coil unit,24EN119,24,0.224,277,1,critical,B,yes
+FCU-24EN119-1,Fan coil unit,24EN119,24,0.203,277,1,critical,B,yes
+FCU-24EN119-2,Fan coil unit,24EN119,24,0.203,277,1,critical,B,yes
+FCU-24EN119-3,Fan coil unit,24EN119,24,0.203,277,1,critical,B,yes
 FCU-24EN12,Fan coil unit,24EN12,24,0.018,277,1,normal,A,yes
 FCU-24EN120-1,Fan coil unit,24EN120,24,0.193,277,1,critical,B,yes
 FCU-24EN120-2,Fan coil unit,24EN120,24,0.193,277,1,critical,B,yes
@@ -2191,9 +2191,9 @@ SCHP-24-5,Secondary chilled water pump,24EN110,24,25.841,480,3,essential,A,yes
 SCHP-24-6,"Secondary chilled water pump, standby",24EN138,24,25.841,480,3,essential,B,yes
 HHWP-13-1,Heating water pump,13TC06,13,24.259,480,3,essential,A,yes
 HHWP-13-2,"Heating water pump, standby",13TC06,13,24.259,480,3,essential,B,yes
-NH3P-F-1,"Ammonia loop pump, outside the pressure hull",,23,73.401,480,3,essential,A,yes
-NH3P-F-2,"Ammonia loop pump, outside the pressure hull",,23,73.401,480,3,essential,B,yes
-NH3P-F-3,"Ammonia loop pump, outside the pressure hull, standby",,23,73.401,480,3,essential,A,yes
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",,23,73.391,480,3,essential,A,yes
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",,23,73.391,480,3,essential,B,yes
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull, standby",,23,73.391,480,3,essential,A,yes
 FWP-24-1,"Condenser water pump, fabrication hall",24EN138,24,9.093,480,3,essential,A,yes
 FWP-24-2,"Condenser water pump, fabrication hall, standby",24EN138,24,9.093,480,3,essential,B,yes
 CH-03-1,Chiller,03RC08,3,258.584,480,3,essential,A,yes
@@ -2221,14 +2221,14 @@ NH3P-A-2,"Ammonia loop pump, outside the pressure hull",,23,24.926,480,3,essenti
 NH3P-A-3,"Ammonia loop pump, outside the pressure hull, standby",,23,24.926,480,3,essential,A,yes
 GWP-06-1,"Condenser water pump, generator coolers",06RC10,6,4.573,480,3,essential,A,yes
 GWP-06-2,"Condenser water pump, generator coolers, standby",06RC10,6,4.573,480,3,essential,B,yes
-FCP-24-1A,Fuel cell cooling pump,24EP07,24,17.001,480,3,critical,A,yes
-FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,24,17.001,480,3,critical,A,yes
-FCP-24-2A,Fuel cell cooling pump,24ES07,24,17.001,480,3,critical,B,yes
-FCP-24-2B,"Fuel cell cooling pump, standby",24ES07,24,17.001,480,3,critical,B,yes
-NH3P-E-1A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.327,480,3,critical,A,yes
-NH3P-E-1B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.327,480,3,critical,A,yes
-NH3P-E-2A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.327,480,3,critical,B,yes
-NH3P-E-2B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.327,480,3,critical,B,yes
+FCP-24-1A,Fuel cell cooling pump,24EP07,24,17.011,480,3,critical,A,yes
+FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,24,17.011,480,3,critical,A,yes
+FCP-24-2A,Fuel cell cooling pump,24ES07,24,17.011,480,3,critical,B,yes
+FCP-24-2B,"Fuel cell cooling pump, standby",24ES07,24,17.011,480,3,critical,B,yes
+NH3P-E-1A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.34,480,3,critical,A,yes
+NH3P-E-1B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.34,480,3,critical,A,yes
+NH3P-E-2A,"Ammonia pump of the fuel cell loop, outside the pressure hull",,23,23.34,480,3,critical,B,yes
+NH3P-E-2B,"Ammonia pump of the fuel cell loop, outside the pressure hull, standby",,23,23.34,480,3,critical,B,yes
 GHU-23-1,Garden unit fan,23EM01,23,5.6,480,3,normal,A,yes
 GHU-23-2,Garden unit fan,23EM01,23,5.6,480,3,normal,B,yes
 GHU-23-3,Garden unit fan,23EM01,23,5.6,480,3,normal,A,yes
@@ -2439,3 +2439,35 @@ PGF-03-1,Refrigerant purge fan,03RC08,3,1.66,480,3,life safety,A,yes
 PGF-04-2,Refrigerant purge fan,04RC08,4,1.66,480,3,life safety,B,yes
 PGF-05-3,Refrigerant purge fan,05RC08,5,1.66,480,3,life safety,A,yes
 PGF-06-4,Refrigerant purge fan,06RC10,6,1.66,480,3,life safety,B,yes
+HXF-17-S1,"Roof exhaust fan of a propellant hall, explosion-proof",,17,10.125,480,3,life safety,A,yes
+HXF-17-S2,"Roof exhaust fan of a propellant hall, explosion-proof",,17,10.125,480,3,life safety,B,yes
+HXF-17-S3,"Roof exhaust fan of a propellant hall, explosion-proof, standby",,17,10.125,480,3,life safety,A+B,yes
+HXF-17-P1,"Roof exhaust fan of a propellant hall, explosion-proof",,17,10.125,480,3,life safety,A,yes
+HXF-17-P2,"Roof exhaust fan of a propellant hall, explosion-proof",,17,10.125,480,3,life safety,B,yes
+HXF-17-P3,"Roof exhaust fan of a propellant hall, explosion-proof, standby",,17,10.125,480,3,life safety,A+B,yes
+OXF-21-U1,"Floor exhaust fan, upper oxygen room, oil-free",,21,3.75,480,3,life safety,A,yes
+OXF-21-U2,"Floor exhaust fan, upper oxygen room, oil-free",,21,3.75,480,3,life safety,B,yes
+OXF-21-U3,"Floor exhaust fan, upper oxygen room, oil-free, standby",,21,3.75,480,3,life safety,A+B,yes
+OXF-32-L1,"Floor exhaust fan, lower oxygen room, oil-free",,32,3.75,480,3,life safety,A,yes
+OXF-32-L2,"Floor exhaust fan, lower oxygen room, oil-free",,32,3.75,480,3,life safety,B,yes
+OXF-32-L3,"Floor exhaust fan, lower oxygen room, oil-free, standby",,32,3.75,480,3,life safety,A+B,yes
+HHC-29-S1,"Helium compressor, hydrogen tanks V10",,29,472.105,480,3,normal,A,yes
+HHC-29-S2,"Helium compressor, hydrogen tanks V10",,29,472.105,480,3,normal,B,yes
+HWP-29-S,"Cooling water pump of the helium compressors, V10",,29,7.649,480,3,normal,A,yes
+HHC-29-P1,"Helium compressor, hydrogen tanks V11",,29,472.105,480,3,normal,A,yes
+HHC-29-P2,"Helium compressor, hydrogen tanks V11",,29,472.105,480,3,normal,B,yes
+HWP-29-P,"Cooling water pump of the helium compressors, V11",,29,7.649,480,3,normal,B,yes
+OHC-29-U,"Helium compressor, oxygen tanks V12",,29,44.253,480,3,normal,A,yes
+OWP-29-U,"Cooling water pump of the helium compressors, V12",,29,0.393,277,1,normal,A,yes
+OHC-29-L,"Helium compressor, oxygen tanks V13",,29,110.632,480,3,normal,B,yes
+OWP-29-L,"Cooling water pump of the helium compressors, V13",,29,0.982,480,3,normal,B,yes
+LKF-17-S,Fan of the lock between propellant hall and oxygen room,,17,0.03,277,1,life safety,A,yes
+LKF-17-P,Fan of the lock between propellant hall and oxygen room,,17,0.03,277,1,life safety,B,yes
+LKF-32-S,Fan of the lock between propellant hall and oxygen room,,32,0.03,277,1,life safety,A,yes
+LKF-32-P,Fan of the lock between propellant hall and oxygen room,,32,0.03,277,1,life safety,B,yes
+TUF-13-A,Supply fan of the shield tank tunnel,,13,0.147,277,1,essential,A,yes
+TUF-13-B,"Supply fan of the shield tank tunnel, standby",,13,0.147,277,1,essential,B,yes
+CVF-35-1,"Entry fan of the cistern, supply, runs only with a permit",,35,2.0,480,3,normal,A,yes
+CVF-35-2,"Entry fan of the cistern, supply, runs only with a permit",,35,2.0,480,3,normal,B,yes
+CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a permit",,35,2.0,480,3,normal,A,yes
+CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a permit",,35,2.0,480,3,normal,B,yes

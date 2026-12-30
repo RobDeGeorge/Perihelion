@@ -53,10 +53,10 @@ NCWP-32-1,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,A,duty
 NCWP-32-2,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,B,standby
 NCWP-32-3,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,A,duty
 NCWP-32-4,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,B,standby
-FCP-24-1A,Fuel cell cooling pump,24EP07,60.8,190,17.0,22.0,A,emergency
-FCP-24-1B,Fuel cell cooling pump,24EP07,60.8,190,17.0,22.0,A,standby
-FCP-24-2A,Fuel cell cooling pump,24ES07,60.8,190,17.0,22.0,B,emergency
-FCP-24-2B,Fuel cell cooling pump,24ES07,60.8,190,17.0,22.0,B,standby
+FCP-24-1A,Fuel cell cooling pump,24EP07,60.9,190,17.0,22.0,A,emergency
+FCP-24-1B,Fuel cell cooling pump,24EP07,60.9,190,17.0,22.0,A,standby
+FCP-24-2A,Fuel cell cooling pump,24ES07,60.9,190,17.0,22.0,B,emergency
+FCP-24-2B,Fuel cell cooling pump,24ES07,60.9,190,17.0,22.0,B,standby
 NH3P-E-1A,Ammonia pump of the fuel cell loop,outside,83.5,190,23.3,30.0,A,emergency
 NH3P-E-1B,Ammonia pump of the fuel cell loop,outside,83.5,190,23.3,30.0,A,standby
 NH3P-E-2A,Ammonia pump of the fuel cell loop,outside,83.5,190,23.3,30.0,B,emergency

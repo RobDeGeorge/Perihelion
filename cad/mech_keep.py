@@ -1,7 +1,16 @@
 """Places of outlets and branches as the other sets have built on them: read once from cad/mech_keep.json (made from an issued routes/M.json by freeze()). A new run of another set then does not push ducts about that nobody asked to move"""
-import json, math, os, numpy as np
+import gzip, json, math, os, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); F = f'{HERE}/mech_keep.json'; _K = {}
 AIR = {'s': 'supply air', 'r': 'return air', 'e': 'exhaust air'}
+def seen(c):
+    """routes of another set as this set was worked out against them: cad/mech_seen.json.gz. A new run of that set then does not move ducts here; the clash check compares with the newest routes. Without the file the newest are taken"""
+    if 'seen' not in _S:
+        f = f'{HERE}/mech_seen.json.gz'; _S['seen'] = json.load(gzip.open(f, 'rt')) if os.path.exists(f) else {}
+    f = f'{HERE}/routes/{c}.json'; return _S['seen'][c] if c in _S['seen'] else json.load(open(f)) if os.path.exists(f) else []
+def see(src):
+    """src = {set: path of its routes}: writes mech_seen.json.gz"""
+    k = ('pts', 'd', 'w', 'h', 'sys', 'tag'); json.dump({c: [{q: r[q] for q in k if q in r} for r in json.load(open(p))] for c, p in src.items()}, gzip.open(f'{HERE}/mech_seen.json.gz', 'wt'), separators=(',', ':'))
+_S = {}
 def freeze(src):
     """keeps the first point and direction of every level duct piece that leaves a corridor"""
     o = {}

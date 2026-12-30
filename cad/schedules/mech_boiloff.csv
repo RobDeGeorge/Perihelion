@@ -1,0 +1,21 @@
+tank,hall,liquid,area m2,volume inside m3,"mass at 95 % full, t",heat through vacuum insulation W,heat through supports W,heat of pipes and lines W,heat W,boil-off kg/day,% a day,"days closed, no cooling",pressure then kPa absolute,vacuum lost: heat kW,vacuum lost: gas kg/s,note
+BIG JOAN,V10 starboard,hydrogen,6196,36127,2431,4929,225,240,5394,1045,0.043,50,166,146.5,0.328,
+MIDDLE JOAN,V10 starboard,hydrogen,4615,21651,1457,3671,135,240,4046,784,0.054,40,166,109.1,0.245,
+LITTLE JOAN,V10 starboard,hydrogen,2572,6904,465,2046,43,240,2329,451,0.097,22,166,60.8,0.136,
+HENRY I,V11 port,hydrogen,6196,36127,2431,4929,225,240,5394,1045,0.043,50,166,146.5,0.328,
+HENRY II,V11 port,hydrogen,4615,21651,1457,3671,135,240,4046,784,0.054,40,166,109.1,0.245,
+HENRY III,V11 port,hydrogen,2572,6904,0,0,0,0,0,0,0.000,0,166,60.8,0.136,"empty, warm, open to visitors: no heat, last two numbers if it is filled again"
+Ball 1,V12 upper room,oxygen,908,2310,2504,644,238,240,1122,455,0.018,152,199,19.2,0.090,
+Ball 8,V12 upper room,oxygen,908,2310,2504,644,238,240,1122,455,0.018,152,199,19.2,0.090,
+Ball 9,V12 upper room,oxygen,908,2310,2504,644,238,240,1122,455,0.018,152,199,19.2,0.090,
+Drum 1,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 2,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 3,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 4,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 5,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 6,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 7,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 8,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+Drum 9,V13 lower room,oxygen,861,1660,1800,611,171,240,1022,414,0.023,120,199,18.2,0.085,
+All hydrogen tanks,,hydrogen,24195,122458,8240,19246,764,1200,21210,4108,0.050,22,166,,,sum of 5 full tanks; days: the shortest
+All oxygen tanks,,oxygen,10469,21868,23708,7431,2251,2880,12562,5093,0.021,120,199,,,sum of 12 full tanks; days: the shortest

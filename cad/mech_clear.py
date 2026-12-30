@@ -1,5 +1,5 @@
 """What power and data already occupy, read from routes/E.json and routes/T.json (and plumbing and fire where asked): the ducts and pipes of the mechanical set look here for a free place."""
-import os, json, math, numpy as np
+import os, json, math, numpy as np, mech_keep as KP
 from shapely import STRtree, box as sbox
 from shapely.geometry import LineString, Point
 HERE = os.path.dirname(os.path.abspath(__file__)); _X = {}
@@ -8,8 +8,7 @@ def load(z, sets='ET'):
     if 'all'+sets not in _X:
         P = []
         for c in sets:
-            f = f'{HERE}/routes/{c}.json'
-            for r in (json.load(open(f)) if os.path.exists(f) else []):
+            for r in KP.seen(c):
                 w, h = (r['d'], r['d']) if r.get('d') else (r['w'], r['h'])
                 for a, b in zip(r['pts'], r['pts'][1:]):
                     if math.dist(a[:2], b[:2]) < .02: g = Point(a[:2]).buffer(w/2, 6) if r.get('d') else sbox(a[0]-w/2, a[1]-h/2, a[0]+w/2, a[1]+h/2); P.append((g, min(a[2], b[2]), max(a[2], b[2])))
