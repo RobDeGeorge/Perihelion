@@ -8,8 +8,9 @@ Q=200.
 f=lambda s:sum(a/l*math.exp(-l*s) for a,l in zip(A,L)); F=lambda s:sum(a/l/l*(1-math.exp(-l*s)) for a,l in zip(A,L))
 def g(s): return E1*R*math.exp(-l1*s)+E2*R*(l1/(l1-l2)*math.exp(-l2*s)-l2/(l1-l2)*math.exp(-l1*s))
 def Gi(s): e=lambda l:(1-math.exp(-l*s))/l; return E1*R*e(l1)+E2*R*(l1/(l1-l2)*e(l2)-l2/(l1-l2)*e(l1))
-print(len(A),len(L),'P(0)/fission MeV',f(0))
-for nm,ac,k in (('fission products only',0,1.),('with U239/Np239',1,1.),('with those, +2% capture, +2 sigma 4%',1,1.06)):
+if __name__ == '__main__': print(len(A),len(L),'P(0)/fission MeV',f(0))
+if __name__ == "__main__":
+  for nm,ac,k in (('fission products only',0,1.),('with U239/Np239',1,1.),('with those, +2% capture, +2 sigma 4%',1,1.06)):
     H=lambda s:P*k*(f(s)+ac*g(s))/Q; J=lambda s:P*k*(F(s)+ac*Gi(s))/Q/1e3
     print(nm,[(s,round(H(s),1),round(H(s)/P*100,2),round(J(s))) for s in (1,10,60,600,1500,3600,86400,259200,864000,2592000)])
     for q in (50,56,100): z=brentq(lambda s:H(s)-q,1,1e6); print('  takes',q,'MW:',round(z/60,1),'min, store',round(J(z)-q*z/1e3,1),'GJ')
