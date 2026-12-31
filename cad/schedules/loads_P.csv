@@ -98,9 +98,9 @@ WH-35-1,Storage heater hangar,35HV01,35,6,480,3,essential,A,no
 WH-35-2,Storage heater hangar,35HV01,35,6,480,3,essential,B,no
 WH-06-1,Storage heater reactor housing,06RC03,6,9,480,3,essential,A,no
 WH-06-2,Storage heater reactor housing,06RC03,6,9,480,3,essential,B,no
-AC-13-1,Air compressor,13TK14,13,45,480,3,critical,A,yes
-AC-13-2,Air compressor,13TK14,13,45,480,3,critical,B,yes
-AC-13-3,Air compressor (standby),13TK14,13,45,480,3,critical,A,yes
+AC-13-1,Air compressor,13TK14,13,37,480,3,critical,A,yes
+AC-13-2,Air compressor,13TK14,13,37,480,3,critical,B,yes
+AC-13-3,Air compressor (standby),13TK14,13,37,480,3,critical,A,yes
 SC-24-1,Fine screen,24EN116,24,1.5,480,3,critical,A,yes
 BL-24-1,Air blower bioreactor 1,24EN116,24,5.5,480,3,critical,A,yes
 BL-24-2,Air blower bioreactor 2,24EN116,24,5.5,480,3,critical,B,yes
@@ -140,17 +140,17 @@ BV-24-06,Group of 4 bulkhead valves,corridor,24,0.16,120,1,life safety,A+B,yes
 BV-24-07,Group of 5 bulkhead valves,corridor,24,0.2,120,1,life safety,A+B,yes
 BV-24-08,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
 BV-24-09,Group of 2 bulkhead valves,corridor,24,0.08,120,1,life safety,A+B,yes
-BV-24-10,Group of 7 bulkhead valves,corridor,24,0.28,120,1,life safety,A+B,yes
-BV-24-11,Group of 7 bulkhead valves,corridor,24,0.28,120,1,life safety,A+B,yes
+BV-24-10,Group of 4 bulkhead valves,corridor,24,0.16,120,1,life safety,A+B,yes
+BV-24-11,Group of 4 bulkhead valves,corridor,24,0.16,120,1,life safety,A+B,yes
 BV-24-12,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
-BV-24-13,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
-BV-24-14,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
-BV-24-15,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-13,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
+BV-24-14,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
+BV-24-15,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
 BV-24-16,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
-BV-24-19,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
-BV-24-20,Group of 6 bulkhead valves,corridor,24,0.24,120,1,life safety,A+B,yes
+BV-24-19,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
+BV-24-20,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
 BV-24-21,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
-BV-24-22,Group of 3 bulkhead valves,corridor,24,0.12,120,1,life safety,A+B,yes
+BV-24-22,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
 BV-24-23,Group of 1 bulkhead valves,corridor,24,0.04,120,1,life safety,A+B,yes
 BV-23EN27,Group of 1 bulkhead valves,23EN27,23,0.04,120,1,life safety,A+B,yes
 BV-23EN28,Group of 1 bulkhead valves,23EN28,23,0.04,120,1,life safety,A+B,yes
@@ -198,8 +198,14 @@ LP-32-3,"Hydrogen feed pump of HT-32-3: chill-down and bearing pump, no spark. T
 LP-32-4,"Hydrogen feed pump of HT-32-4: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,B,yes
 LP-32-5,"Hydrogen feed pump of HT-32-5: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,B,yes
 LP-32-6,"Hydrogen feed pump of HT-32-6: chill-down and bearing pump, no spark. The pump itself runs by turbine",,32,4.0,480,3,essential,B,yes
-OP-32-1,"Oxygen feed pump starboard: chill-down and bearing pump, clean for oxygen. The pump itself runs by turbine",,32,1.1,480,3,essential,A,yes
-OP-32-2,"Oxygen feed pump port: chill-down and bearing pump, clean for oxygen. The pump itself runs by turbine",,32,1.1,480,3,essential,B,yes
+OP-32-1,"Oxygen feed pump starboard: chill-down and bearing pump, clean for oxygen",,32,1.1,480,3,essential,A,yes
+OP-32-2,"Oxygen feed pump port: chill-down and bearing pump, clean for oxygen",,32,1.1,480,3,essential,B,yes
+OP-32-1M,"Oxygen feed pump starboard, main motor with frequency converter; runs only while the engines run",,32,1700.0,by set E,3,propulsion,A,yes
+OP-32-2M,"Oxygen feed pump port, main motor with frequency converter; runs only while the engines run",,32,1700.0,by set E,3,propulsion,B,yes
+EV-35-1,"Oxygen gas maker starboard, electric heater, reserve for the cooling water",,35,470.0,480,3,propulsion,A,no
+EV-35-2,"Oxygen gas maker port, electric heater, reserve for the cooling water",,35,470.0,480,3,propulsion,B,no
+XV-32-42,"Motor valve, cross line LO-36",,35,1.5,480,3,propulsion,A,yes
+XV-32-43,"Motor valve, cross line LO-36",,35,1.5,480,3,propulsion,B,yes
 UVS-06-1,"UV lamps, shield water",06RC19,6,4.0,480,3,normal,A,no
 CP-32-1,"Valve panel, hydrogen starboard",,32,0.5,120,1,life safety,A+B,no
 CP-32-2,"Valve panel, hydrogen port",,32,0.5,120,1,life safety,A+B,no

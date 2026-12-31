@@ -83,18 +83,18 @@ S24-P02,24,66.65,175.565,2.88,90,domestic cold water,IV-24EN125,61,Plumbing,175.
 S24-P03,24,66.65,175.820,2.88,120,domestic hot water,IV-24EN125,95,Plumbing,176.06,3.65,2,25
 S24-P04,24,66.65,176.070,2.88,80,hot water return,IV-24EN125,55,Plumbing,176.17,3.63,2,25
 S24-P05,24,66.65,176.300,2.88,80,sprinkler,SP-24EN125,60,Fire,175.61,3.63,2,25
-S24-P06,24,66.65,176.530,2.88,80,vacuum drain,IV-24EN125,54,Plumbing,175.83,3.67,2,25
+S24-P06,24,66.65,176.530,2.88,80,vacuum drain,IV-24EN125,54,Plumbing,175.98,3.63,2,25
 S24-P07,24,66.65,189.840,2.88,40,compressed air,IV-24EN109,15,Plumbing,189.53,3.61,11,25
 S24-P08,24,66.65,190.040,2.88,60,condensate,IV-24EN109,33,Plumbing,190.82,3.68,11,25
 S24-P09,24,66.65,190.270,2.88,100,sprinkler,SP-24EN109,73,Fire,190.35,3.48,11,25
 S24-P10,24,66.65,190.510,2.88,80,vacuum drain,IV-24EN109,54,Plumbing,190.82,3.63,11,25
-S24-P11,24,66.65,199.375,2.88,50,compressed air,CA-24,22,Plumbing,200.44,3.04,17,25
-S24-P12,24,66.65,199.580,2.88,60,condensate,CD-24,40,Plumbing,200.63,2.80,17,25
-S24-P13,24,66.65,199.810,2.88,100,domestic cold water,CW-24,80,Plumbing,200.44,2.97,17,25
-S24-P14,24,66.65,200.080,2.88,140,domestic hot water,HW-24,114,Plumbing,200.55,2.78,17,25
-S24-P15,24,66.65,200.325,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,200.67,2.79,17,25
-S24-P16,24,66.65,200.545,2.88,90,hot water return,HWR-24,62,Plumbing,200.65,2.74,17,25
-S24-P17,24,66.65,200.935,2.88,50,irrigation water,IR-24,28,Plumbing,200.41,3.03,18,25
+S24-P11,24,66.65,199.370,2.88,40,compressed air,CA-24,15,Plumbing,200.43,3.03,17,25
+S24-P12,24,66.65,199.570,2.88,60,condensate,CD-24,33,Plumbing,200.43,2.89,17,25
+S24-P13,24,66.65,199.800,2.88,100,domestic cold water,CW-24,80,Plumbing,200.44,2.97,17,25
+S24-P14,24,66.65,200.070,2.88,140,domestic hot water,HW-24,114,Plumbing,200.55,2.78,17,25
+S24-P15,24,66.65,200.315,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,200.21,3.05,17,25
+S24-P16,24,66.65,200.535,2.88,90,hot water return,HWR-24,62,Plumbing,200.65,2.74,17,25
+S24-P17,24,66.65,200.935,2.88,50,irrigation water,IR-24,28,Plumbing,200.67,2.79,18,25
 S24-P18,24,66.65,201.205,2.88,190,sprinkler,SP-24,168,Fire,200.22,2.94,18,25
 S24-P19,24,66.65,201.500,2.88,100,vacuum drain,VD-24,76,Plumbing,200.35,2.85,18,25
 S24-P20,24,66.65,201.785,2.88,70,product water,PW-24-S from the fuel cells,48,Plumbing,201.78,3.30,18,25
@@ -109,38 +109,35 @@ S24-P28,24,66.65,250.585,2.88,50,"garden and crop drain, pumped",IV-24EN59,22,Pl
 S24-P29,24,66.65,250.780,2.88,40,irrigation water,IV-24EN59,15,Plumbing,251.12,3.61,49,40 insert
 S24-P30,24,66.65,251.000,2.88,100,sprinkler,SP-24EN59,73,Fire,250.93,3.48,49,40 insert
 S24-P31,24,66.65,251.240,2.88,80,vacuum drain,IV-24EN59,54,Plumbing,251.40,3.63,49,40 insert
-S24-P32,24,66.65,259.655,2.88,50,compressed air,CA-24,22,Plumbing,260.44,3.03,54,40 insert
-S24-P33,24,66.65,259.860,2.88,60,condensate,CD-24,40,Plumbing,260.78,2.78,54,40 insert
-S24-P34,24,66.65,260.160,2.88,100,domestic cold water,CW-24,80,Plumbing,260.45,2.66,55,40 insert
-S24-P35,24,66.65,260.420,2.88,120,domestic hot water,HW-24,95,Plumbing,260.54,2.91,55,40 insert
-S24-P36,24,66.65,260.655,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,260.54,3.04,55,40 insert
-S24-P37,24,66.65,260.870,2.88,80,hot water return,HWR-24,58,Plumbing,260.67,2.81,55,40 insert
-S24-P38,24,66.65,261.080,2.88,40,irrigation water,IR-24,18,Plumbing,260.35,3.05,55,40 insert
-S24-P39,24,66.65,261.345,2.88,190,sprinkler,SP-24,168,Fire,260.31,2.94,55,40 insert
-S24-P40,24,66.65,277.880,2.88,80,sprinkler,SP-24EN35,60,Fire,277.75,3.63,66,25
-S24-P41,24,66.65,278.110,2.88,80,vacuum drain,IV-24EN35,54,Plumbing,278.22,3.63,66,25
-S24-P42,24,66.65,286.830,2.88,60,condensate,IV-24EN32,33,Plumbing,287.35,3.62,71,25
-S24-P43,24,66.65,287.380,2.88,140,sprinkler,SP-24EN32,114,Fire,286.88,3.64,72,25
-S24-P44,24,66.65,295.980,2.88,60,condensate,IV-24EN29,33,Plumbing,296.35,3.62,77,25
-S24-P45,24,66.65,296.230,2.88,140,sprinkler,SP-24EN29,114,Fire,295.88,3.64,77,25
-S24-P46,24,66.65,304.145,2.88,190,sprinkler,SP-24,168,Fire,304.13,2.83,82,25
+S24-P32,24,66.65,259.850,2.88,40,compressed air,CA-24,15,Plumbing,260.56,2.89,54,40 insert
+S24-P33,24,66.65,260.140,2.88,60,condensate,CD-24,40,Plumbing,260.47,2.88,55,40 insert
+S24-P34,24,66.65,260.345,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,260.51,2.91,55,40 insert
+S24-P35,24,66.65,260.540,2.88,40,irrigation water,IR-24,18,Plumbing,260.54,2.87,55,40 insert
+S24-P36,24,66.65,260.805,2.88,190,sprinkler,SP-24,168,Fire,260.31,2.94,55,40 insert
+S24-P37,24,66.65,277.890,2.88,80,sprinkler,SP-24EN35,60,Fire,277.75,3.63,66,25
+S24-P38,24,66.65,278.120,2.88,80,vacuum drain,IV-24EN35,54,Plumbing,278.22,3.63,66,25
+S24-P39,24,66.65,286.840,2.88,60,condensate,IV-24EN32,33,Plumbing,287.35,3.62,71,25
+S24-P40,24,66.65,287.380,2.88,140,sprinkler,SP-24EN32,114,Fire,286.88,3.64,72,25
+S24-P41,24,66.65,295.980,2.88,60,condensate,IV-24EN29,33,Plumbing,296.35,3.62,77,25
+S24-P42,24,66.65,296.230,2.88,140,sprinkler,SP-24EN29,114,Fire,295.88,3.64,77,25
+S24-P43,24,66.65,304.145,2.88,190,sprinkler,SP-24,168,Fire,304.13,2.83,82,25
 P24-P01,24,-66.65,175.430,2.88,60,condensate,IV-24EN126,33,Plumbing,176.28,3.68,2,25
 P24-P02,24,-66.65,175.655,2.88,90,domestic cold water,IV-24EN126,61,Plumbing,175.94,3.63,2,25
 P24-P03,24,-66.65,175.910,2.88,120,domestic hot water,IV-24EN126,95,Plumbing,176.06,3.65,2,25
 P24-P04,24,-66.65,176.160,2.88,80,hot water return,IV-24EN126,55,Plumbing,176.17,3.63,2,25
 P24-P05,24,-66.65,176.390,2.88,80,sprinkler,SP-24EN126,60,Fire,175.81,3.63,2,25
 P24-P06,24,-66.65,176.620,2.88,80,vacuum drain,IV-24EN126,54,Plumbing,176.28,3.63,2,25
-P24-P07,24,-66.65,190.230,2.88,40,compressed air,IV-24EN121,15,Plumbing,190.53,3.61,11,25
-P24-P08,24,-66.65,190.430,2.88,60,condensate,IV-24EN121,33,Plumbing,190.82,3.68,11,25
-P24-P09,24,-66.65,190.660,2.88,100,sprinkler,SP-24EN121,73,Fire,190.35,3.48,11,25
-P24-P10,24,-66.65,190.900,2.88,80,vacuum drain,IV-24EN121,54,Plumbing,190.82,3.63,11,25
-P24-P11,24,-66.65,199.365,2.88,50,compressed air,CA-24,22,Plumbing,200.42,3.04,17,25
-P24-P12,24,-66.65,199.570,2.88,60,condensate,CD-24,40,Plumbing,200.61,2.80,17,25
-P24-P13,24,-66.65,199.800,2.88,100,domestic cold water,CW-24,80,Plumbing,200.42,2.95,17,25
-P24-P14,24,-66.65,200.070,2.88,140,domestic hot water,HW-24,114,Plumbing,200.53,2.80,17,25
-P24-P15,24,-66.65,200.315,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,200.29,3.05,17,25
-P24-P16,24,-66.65,200.535,2.88,90,hot water return,HWR-24,62,Plumbing,200.63,2.74,17,25
-P24-P17,24,-66.65,200.935,2.88,50,irrigation water,IR-24,28,Plumbing,200.39,3.03,18,25
+P24-P07,24,-66.65,190.330,2.88,40,compressed air,IV-24EN121,15,Plumbing,190.97,3.61,11,25
+P24-P08,24,-66.65,190.530,2.88,60,condensate,IV-24EN121,33,Plumbing,190.82,3.68,11,25
+P24-P09,24,-66.65,190.760,2.88,100,sprinkler,SP-24EN121,73,Fire,190.35,3.48,11,25
+P24-P10,24,-66.65,191.000,2.88,80,vacuum drain,IV-24EN121,54,Plumbing,190.82,3.63,11,25
+P24-P11,24,-66.65,199.330,2.88,40,compressed air,CA-24,15,Plumbing,200.68,2.81,17,25
+P24-P12,24,-66.65,199.530,2.88,60,condensate,CD-24,33,Plumbing,200.41,3.03,17,25
+P24-P13,24,-66.65,199.760,2.88,100,domestic cold water,CW-24,80,Plumbing,200.42,2.95,17,25
+P24-P14,24,-66.65,200.030,2.88,140,domestic hot water,HW-24,114,Plumbing,200.53,2.80,17,25
+P24-P15,24,-66.65,200.275,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,200.15,3.05,17,25
+P24-P16,24,-66.65,200.495,2.88,90,hot water return,HWR-24,62,Plumbing,200.63,2.66,17,25
+P24-P17,24,-66.65,200.935,2.88,50,irrigation water,IR-24,28,Plumbing,200.65,2.79,18,25
 P24-P18,24,-66.65,201.205,2.88,190,sprinkler,SP-24,168,Fire,200.22,2.94,18,25
 P24-P19,24,-66.65,201.490,2.88,80,vacuum drain,VD-24,54,Plumbing,200.34,2.85,18,25
 P24-P20,24,-66.65,201.765,2.88,70,product water,PW-24-P from the fuel cells,48,Plumbing,201.78,3.30,18,25
@@ -156,18 +153,15 @@ P24-P29,24,-66.65,250.815,2.88,50,"garden and crop drain, pumped",IV-24EN68,22,P
 P24-P30,24,-66.65,251.010,2.88,40,irrigation water,IV-24EN68,15,Plumbing,251.12,3.61,49,40 insert
 P24-P31,24,-66.65,251.230,2.88,100,sprinkler,SP-24EN68,73,Fire,250.93,3.48,49,40 insert
 P24-P32,24,-66.65,251.470,2.88,80,vacuum drain,IV-24EN68,54,Plumbing,251.40,3.63,49,40 insert
-P24-P33,24,-66.65,259.635,2.88,50,compressed air,CA-24,22,Plumbing,260.61,3.04,54,40 insert
-P24-P34,24,-66.65,259.840,2.88,60,condensate,CD-24,40,Plumbing,260.74,2.72,54,40 insert
-P24-P35,24,-66.65,260.160,2.88,100,domestic cold water,CW-24,80,Plumbing,260.45,2.96,55,40 insert
-P24-P36,24,-66.65,260.420,2.88,120,domestic hot water,HW-24,95,Plumbing,260.54,2.87,55,40 insert
-P24-P37,24,-66.65,260.655,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,260.54,3.04,55,40 insert
-P24-P38,24,-66.65,260.870,2.88,80,hot water return,HWR-24,58,Plumbing,260.71,2.77,55,40 insert
-P24-P39,24,-66.65,261.080,2.88,40,irrigation water,IR-24,18,Plumbing,260.43,3.05,55,40 insert
-P24-P40,24,-66.65,261.345,2.88,190,sprinkler,SP-24,168,Fire,260.31,2.83,55,40 insert
-P24-P41,24,-66.65,277.880,2.88,80,sprinkler,SP-24EN36,60,Fire,277.75,3.63,66,25
-P24-P42,24,-66.65,278.110,2.88,80,vacuum drain,IV-24EN36,54,Plumbing,278.22,3.63,66,25
-P24-P43,24,-66.65,286.830,2.88,60,condensate,IV-24EN33,33,Plumbing,287.35,3.62,71,25
-P24-P44,24,-66.65,287.380,2.88,140,sprinkler,SP-24EN33,114,Fire,286.88,3.64,72,25
-P24-P45,24,-66.65,295.980,2.88,60,condensate,IV-24EN30,33,Plumbing,296.35,3.62,77,25
-P24-P46,24,-66.65,296.230,2.88,140,sprinkler,SP-24EN30,114,Fire,295.88,3.64,77,25
-P24-P47,24,-66.65,304.145,2.88,190,sprinkler,SP-24,168,Fire,304.13,2.83,82,25
+P24-P33,24,-66.65,259.830,2.88,40,compressed air,CA-24,15,Plumbing,260.56,2.89,54,40 insert
+P24-P34,24,-66.65,260.140,2.88,60,condensate,CD-24,40,Plumbing,260.47,2.88,55,40 insert
+P24-P35,24,-66.65,260.345,2.88,50,"garden and crop drain, pumped",GD-24,22,Plumbing,260.51,2.91,55,40 insert
+P24-P36,24,-66.65,260.540,2.88,40,irrigation water,IR-24,18,Plumbing,260.54,2.87,55,40 insert
+P24-P37,24,-66.65,260.805,2.88,190,sprinkler,SP-24,168,Fire,260.31,2.83,55,40 insert
+P24-P38,24,-66.65,277.890,2.88,80,sprinkler,SP-24EN36,60,Fire,277.75,3.63,66,25
+P24-P39,24,-66.65,278.120,2.88,80,vacuum drain,IV-24EN36,54,Plumbing,278.22,3.63,66,25
+P24-P40,24,-66.65,286.840,2.88,60,condensate,IV-24EN33,33,Plumbing,287.35,3.62,71,25
+P24-P41,24,-66.65,287.380,2.88,140,sprinkler,SP-24EN33,114,Fire,286.88,3.64,72,25
+P24-P42,24,-66.65,295.980,2.88,60,condensate,IV-24EN30,33,Plumbing,296.35,3.62,77,25
+P24-P43,24,-66.65,296.230,2.88,140,sprinkler,SP-24EN30,114,Fire,295.88,3.64,77,25
+P24-P44,24,-66.65,304.145,2.88,190,sprinkler,SP-24,168,Fire,304.13,2.83,82,25

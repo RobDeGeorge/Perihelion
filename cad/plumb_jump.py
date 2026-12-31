@@ -47,8 +47,8 @@ def pipes():
         for (x, y), n, z in zip(JSW, ('suction', 'return'), (ZLOW, ZHIGH)): o.append(('shield water', f'JSW-{s} {n} in the tank', .508, q_(k, (x, y, SH['z0']), (x, y, z))))
         o.append(('nitrogen', f'N2-23-{s} to the lead duct', .033, [(NB[0], NB[1], 1.4), (NB[0], NB[1], 10.4), (k*25.35, NB[1], 10.4), (k*25.35, NB[1], 4.05)])); o.append(('nitrogen', f'N2-32-{s} to the duct of the bars', .033, [(NB[0], NB[1], 10.4), (k*28.6, NB[1], 10.4), (k*28.6, NB[1], -24.5), (k*28.6, -241., -24.5), (k*26.05, -241., -24.5)])); o.append(('nitrogen', f'N2-32-E{s} to the duct of the bars', .033, q_(k, (NE[0], NE[1], F0+1.4), (NE[0], NE[1], F0+3.4), (NE[0], -145.9, F0+3.4), (161.4, -145.9, F0+3.4), (161.4, -145.9, -34.2), (161.4, -147.95, -34.2))))
         # hydrogen and oxygen for the fuel cells, outside the pressure hull
-        o.append(('liquid hydrogen', f'LF-24-{s} to the fuel cells', JACK[DN()['H2']], q_(k, (43.2, PR['y1']-1., -30.2), (44.6, PR['y1']-1., -30.2), (44.6, -172., -30.2), (16., -172., -30.2), (16., -172., -20.7), (16., 123., -20.7), (76., 123., -20.7), (76., 123., -27.2), (76., 300., -27.2))))
-        x = 30. if k > 0 else 29.; o.append(('liquid oxygen', f'OF-24-{s} to the fuel cells', JACK[DN()['O2']], q_(k, (x, -279., -35.5), (x, -279., -44.8), (x, -178., -44.8), (1.2, -178., -44.8), (1.2, -178., -26.), (1.2, 123., -26.), (66., 123., -26.), (66., 123., -31.), (66., 298., -31.), (74., 298., -31.), (74., 300., -31.))))
+        o.append(('liquid hydrogen', f'LF-24-{s} to the fuel cells', JACK[DN()['H2']], q_(k, (43.2, PR['y1']-1., -30.2), (44.6, PR['y1']-1., -30.2), (44.6, YK, -30.2), (25.8, YK, -33.2), (23.3, -178., -30.), (23.3, YJ, -30.), (16., YJ, -20.7), (16., 123., -20.7), (76., 123., -20.7), (76., 123., -27.2), (76., 300., -27.2))))
+        x = 30. if k > 0 else 29.; o.append(('liquid oxygen', f'OF-24-{s} to the fuel cells', JACK[DN()['O2']], q_(k, (x, -279., -35.5), (x, -279., -44.8), (x, YK, -44.8), (1.2, YK, -44.8), (1.2, YK, -42.), (1.2, -178., -37.5), (1.2, YJ, -37.5), (1.2, YJ, -26.), (1.2, 123., -26.), (66., 123., -26.), (66., 123., -31.), (66., 298., -31.), (74., 298., -31.), (74., 300., -31.))))
         # evaporator under the hull, then warm gas up through the floor to the trunks of set D at the corridor wall; product water. The vent is HYV-24 of set M
         T = TRUNK[s]; u = lambda a, b, c=0.: (T[c_][0]*k+.944*a-.330*b, T[c_][1]+.330*a+.944*b, c)
         for c_, n, tag, d, low in (('H2', 'hydrogen gas', f'HG-24-{s} to the fuel cells', .114, [(76.6, 300.)]), ('O2', 'oxygen gas', f'OG-24-{s} to the fuel cells', .073, [(75.4, None), (75.4, 300.)])):          # straight up under its own trunk (sleeves of set D); level only under the hull, over the evaporator
@@ -57,6 +57,7 @@ def pipes():
         o.append(('product water', f'PW-24-{s} from the fuel cells', .048, q_(k, *P_)+([(15., 201.78, -.70), (15., 200.95, -.70), (15., 200.95, -.60), (15., 198.6, -.60)] if k > 0 else [(15., 201.78, -.70)])))
     return o
 def all_runs(): return [(s, t, p, d) for s, t, d, p in pipes()]
+YK, YJ = -186.4, -169.2                                     # m, both lines leave the hull, follow the outside of the collar and turn in to the spine ahead of ring plate RP1 at y -170 (S-150): so they cross no web, no ring plate and no collar
 L_LINE = 790.                                   # m of the longest line, first guess for its size; checked below
 @functools.lru_cache(None)
 def DN(): return {g: next(d for d in sorted(JACK) if drop(g, d, L_LINE)[1] <= dict(H2=2.5, O2=1.2)[g]) for g in FC_DAY}

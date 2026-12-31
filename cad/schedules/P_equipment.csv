@@ -1,7 +1,7 @@
 tag,name,room,size
-AC-13-1,Air compressor 45 kW,13TK14,1.90 x 1.10 x 1.70
-AC-13-2,Air compressor 45 kW,13TK14,1.90 x 1.10 x 1.70
-AC-13-3,Air compressor 45 kW,13TK14,1.90 x 1.10 x 1.70
+AC-13-1,Air compressor 37 kW,13TK14,1.90 x 1.10 x 1.70
+AC-13-2,Air compressor 37 kW,13TK14,1.90 x 1.10 x 1.70
+AC-13-3,Air compressor 37 kW,13TK14,1.90 x 1.10 x 1.70
 AD-13-1,Desiccant dryer,13TK14,1.20 x 0.90 x 1.90
 AD-13-2,Desiccant dryer,13TK14,1.20 x 0.90 x 1.90
 AF-13-1,Filters,13TK14,1.00 x 0.50 x 1.60
@@ -34,6 +34,8 @@ ET-13-1,"Expansion vessels, 2 x 80 L",13TC03,0.50 x 0.50 x 1.40
 ET-29-P,"Expansion tank of the cooling water, port",Heat exch. hall,dia. 1.0 x 1.8
 ET-29-S,"Expansion tank of the cooling water, starboard",Heat exch. hall,dia. 1.0 x 1.8
 EV-24-1,Brine evaporator,24EN116,2.20 x 1.60 x 2.60
+EV-35-1,"Oxygen gas maker, starboard, with middle loop",Lower engine plant,"2.0 x 1.4 x 2.2, assumed"
+EV-35-2,"Oxygen gas maker, port, with middle loop",Lower engine plant,"2.0 x 1.4 x 2.2, assumed"
 EVF-24-P,"Evaporator for hydrogen and oxygen, port, under the hull",Outside,1.6 x 1.2 x 1.8
 EVF-24-S,"Evaporator for hydrogen and oxygen, starboard, under the hull",Outside,1.6 x 1.2 x 1.8
 FL-06-1 to 3,Shield water sand filters,06RC19,2.8 x 2.8 x 2.6
@@ -41,6 +43,8 @@ FP2-32-P,"Hydrogen pump for the fuel cell, port",Propellant hall,0.8 x 0.6 x 0.9
 FP2-32-S,"Hydrogen pump for the fuel cell, starboard",Propellant hall,0.8 x 0.6 x 0.9
 FPO-32-P,"Oxygen pump for the fuel cell, port","Oxygen, lower",0.8 x 0.6 x 0.9
 FPO-32-S,"Oxygen pump for the fuel cell, starboard","Oxygen, lower",0.8 x 0.6 x 0.9
+HB-32-1,"Helium bottles for the start of LP-32, 21 x 50 L",Propellant hall,"racks, place open"
+HB-32-2,"Helium bottles for the start of LP-32, 21 x 50 L",Propellant hall,"racks, place open"
 HCP-06-1,"Hot water circulation, reactor housing",06RC03,0.70 x 0.40 x 1.20
 HCP-13-1,"Hot water circulation, tower high",13TC03,0.70 x 0.40 x 1.20
 HCP-13-2,"Hot water circulation, tower low",13TC03,0.70 x 0.40 x 1.20
@@ -100,8 +104,8 @@ NX-13-8,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-9,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 "OD-21, OD-32",Oxygen basins: pit of the dump line,Oxygen rooms,1.5 x 1.5 x 1.0
 OM-13-1,"Oxygen manifold, automatic change-over",13TK08,1.60 x 0.40 x 1.90
-OP-32-1,"Oxygen feed pump, starboard, turbine-driven","Oxygen, lower",2.5 x 1.6 x 1.8
-OP-32-2,"Oxygen feed pump, port, turbine-driven","Oxygen, lower",2.5 x 1.6 x 1.8
+OP-32-1,"Oxygen feed pump, starboard, electric motor 1,700 kW","Oxygen, lower",2.5 x 1.6 x 1.8
+OP-32-2,"Oxygen feed pump, port, electric motor 1,700 kW","Oxygen, lower",2.5 x 1.6 x 1.8
 OS-23-1,"Oil separator, port pit",Fabrication hall,2.00 x 1.00 x 1.50
 OS-23-2,"Oil separator, starboard pit",Fabrication hall,2.00 x 1.00 x 1.50
 OX-13-1,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
@@ -111,6 +115,8 @@ OX-13-4,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
 OX-13-5,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
 OX-13-6,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
 OX-13-7,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
+PCV-49-1,"Hydrogen reducers 14.8 MPa to 4,000 kPa, two in parallel",Block aft,"y -453, x 41.6"
+PCV-49-2,"Hydrogen reducers 14.8 MPa to 4,000 kPa, two in parallel",Block aft,"y -453, x 41.6"
 PP-24-1,Product pumps,24EN113,1.20 x 0.60 x 1.00
 PT-13-1,Final carbon and 0.2 micron filters,13TC04,2.00 x 0.80 x 1.90
 PW-24-1,"Product water pump with tank of 200 L, starboard",24ES07,0.8 x 0.6 x 1.2

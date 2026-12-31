@@ -107,14 +107,14 @@ def runs():
     for i in range(9):
         x, z = ((14.5*(i-2), F+7.6) if i < 5 else (14.5*(i-6.5), F+18.6)); o += [('oxygen vent', f'OT-32-{i+1} vent', .56, [(x, -284.6, z+DRUM.r), (x, -284.6, z+DRUM.rj+DRUM.up), (x, -279.5, z+DRUM.rj+DRUM.up), (x, -279.5, OX['low'][1]-1.8)])]
         if i < 5: o.append(('liquid oxygen', f'OT-32-{i+1} outlet', .45, [(x, -284.6, z-DRUM.r), (x, -284.6, -35.1), (x, -279., -35.1), (x, -279., -35.2)]))
-        else: o.append(('liquid oxygen', f'OT-32-{i+1} outlet', .45, [(x, -285.6, z-DRUM.r), (x, -285.6, z-DRUM.rj-.70), (x+(1.1 if x > 0 else -1.1), -285.6, z-DRUM.rj-.70), (x+(1.1 if x > 0 else -1.1), -278.6, z-DRUM.rj-.70), (x+(1.1 if x > 0 else -1.1), -278.6, -35.2)]))
+        else: o.append(('liquid oxygen', f'OT-32-{i+1} outlet', .45, [(x, -285.6, z-DRUM.r), (x, -285.6, z-DRUM.rj-.70), (x+(1.1 if (x > 0) == (abs(x) > 8.) else -1.1), -285.6, z-DRUM.rj-.70), (x+(1.1 if (x > 0) == (abs(x) > 8.) else -1.1), -278.6, z-DRUM.rj-.70), (x+(1.1 if (x > 0) == (abs(x) > 8.) else -1.1), -278.6, -35.2)]))
     o += [('liquid oxygen', 'LO-21 header', j('O2'), [(-38.4, YO21, ZO21), (38.4, YO21, ZO21)]), ('liquid oxygen', 'LO-21 to the lower room', j('O2'), [(38., YO21, ZO21), (38., OX['y1']-.5, ZO21), (38., OX['y1']-.5, -35.2), (38., -279., -35.2)]), ('liquid oxygen', 'LO-32 header', j('O2'), [(-37., -279., -35.2), (38., -279., -35.2)]),
           ('oxygen vent', 'OV-16 header', .7, [(-OX['hx'], OX['y0']+.6, 34.1), (OX['hx'], OX['y0']+.6, 34.1)]), ('oxygen vent', 'OV-25 header', .8, [(-OX['hx'], -279.5, OX['low'][1]-1.8), (OX['hx'], -279.5, OX['low'][1]-1.8)]), ('oxygen vent', 'OV-32 overboard', j('O2vent'), [(-36.9, OX['y0']+.6, 34.1), (-36.9, OX['y0']+.6, -58.8)]), ('oxygen vent', 'OV-25 joint', j('O2vent'), [(-36.9, -279.5, -5.8), (-36.9, OX['y0']+.6, -5.8)]),
           ('liquid oxygen', 'OF-32 fill', j('O2fill'), [(30., -279., -35.2), (30., -279., -70.3)])]
     for k, n, fl in (('up', 21, C), ('lo', 32, F)):
         r = relief_room()[k]; o += [('oxygen vent', f'OR-{n}-{S} room relief', r.od, [(sg*XO_, YR[k], r.top), (sg*XO_, YR[k], BELLY)]) for sg, S in ((1, 'S'), (-1, 'P'))]
         o += [('oxygen dump', f'OD-{n} dump line', j('O2'), [(-XO_+.9, YD[k], fl-.8), (-XO_+.9, YD[k], fl-1.6), (-XO_, YD[k], fl-1.6), (-XO_, YD[k], BELLY)])]
-    o += gas_runs(); import plumb_tank as TK_; o += TK_.runs()          # shield tank in two halves
+    o += gas_runs(); import plumb_tank as TK_, plumb_rcl as RC_; o += TK_.runs()+RC_.runs()          # shield tank in two halves
     o += [('cistern drain', 'SU-35-2 suction', .114, [(40., CI['y0']+1.2, -49.2), (40., CI['y0']+1.2, -47.2), (40., CI['wall']-1.6, -47.2)])]
     # common drain of tunnel and cistern: up in the space between the walls y -384 and -388, over the shield tank, to the filters in 06RC19. Its top is 15.8 m over the water of the tank: no siphon
     YV, ZD, XD = SH['y0']-2., 34.2, 4.915; o += [('cistern drain', 'SU-35-2 to common drain', .089, [(38., CI['wall']-1.6, -46.4), (XDM, CI['wall']-1.6, -46.4), (XDM, YV, -46.4), (XDM, YV, ZD)]), ('cistern drain', 'SU-15-3 to common drain', .114, [(19.2, SH['wall']-1.4, 33.), (19.2, SH['wall']-1.4, ZD), (19.2, YV, ZD), (XDM, YV, ZD)]), ('cistern drain', 'DM-15 common drain', .114, [(XDM, YV, ZD), (XD, YV, ZD), (XD, YV, 57.6), (XD, -372., 57.6), (XD, -372., 70.6)])]

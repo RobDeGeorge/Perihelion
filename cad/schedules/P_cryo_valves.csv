@@ -19,10 +19,10 @@ XV-32-17,"Fill line, starboard, at the hull",liquid hydrogen,300,"nitrogen, spri
 XV-32-18,"Fill line, port, at the hull",liquid hydrogen,300,"nitrogen, spring",shuts
 XV-32-19,"Manifold to the vent, starboard",hydrogen vent,150,"nitrogen, spring",opens
 XV-32-20,"Manifold to the vent, port",hydrogen vent,150,"nitrogen, spring",opens
-XV-21-1,"OT-21-1 outlet valve, on the tank",liquid oxygen,400,"nitrogen, spring",shuts
-XV-21-2,"OT-21-2 outlet valve, on the tank",liquid oxygen,400,"nitrogen, spring",shuts
-XV-21-3,"OT-21-3 outlet valve, on the tank",liquid oxygen,400,"nitrogen, spring",shuts
-XV-21-4,Header of the balls to the lower room,liquid oxygen,400,"nitrogen, spring",shuts
+XV-21-1,"OT-21-1 outlet valve, on the tank",liquid oxygen,450,"nitrogen, spring",shuts
+XV-21-2,"OT-21-2 outlet valve, on the tank",liquid oxygen,450,"nitrogen, spring",shuts
+XV-21-3,"OT-21-3 outlet valve, on the tank",liquid oxygen,450,"nitrogen, spring",shuts
+XV-21-4,Header of the balls to the lower room,liquid oxygen,450,"nitrogen, spring",shuts
 XV-32-21,"OT-32-1 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
 XV-32-22,"OT-32-2 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
 XV-32-23,"OT-32-3 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
@@ -32,19 +32,19 @@ XV-32-26,"OT-32-6 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring
 XV-32-27,"OT-32-7 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
 XV-32-28,"OT-32-8 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
 XV-32-29,"OT-32-9 outlet valve, on the tank",liquid oxygen,250,"nitrogen, spring",shuts
-XV-32-31,"Feed, at the floor of the room, starboard",liquid oxygen,400,"nitrogen, spring",shuts
-XV-32-32,"Feed, at the floor of the room, port",liquid oxygen,400,"nitrogen, spring",shuts
+XV-32-31,"Feed, at the floor of the room, starboard",liquid oxygen,450,"nitrogen, spring",shuts
+XV-32-32,"Feed, at the floor of the room, port",liquid oxygen,450,"nitrogen, spring",shuts
 XV-32-33,"Fill line, inner",liquid oxygen,250,"nitrogen, spring",shuts
 XV-32-34,"Fill line, at the hull",liquid oxygen,250,"nitrogen, spring",shuts
 XV-32-35,Header to the vent,oxygen vent,100,"nitrogen, spring",opens
 XV-31-1,Engine hall starboard,liquid hydrogen,600,"nitrogen, spring",shuts
 XV-31-2,Engine hall port,liquid hydrogen,600,"nitrogen, spring",shuts
-XV-31-3,Engine hall starboard,liquid oxygen,400,"nitrogen, spring",shuts
-XV-31-4,Engine hall port,liquid oxygen,400,"nitrogen, spring",shuts
+XV-31-3,Engine hall starboard,liquid oxygen,450,"nitrogen, spring",shuts
+XV-31-4,Engine hall port,liquid oxygen,450,"nitrogen, spring",shuts
 XV-31-5,Upper engine plant,liquid hydrogen,600,"nitrogen, spring",shuts
-XV-31-6,Upper engine plant,liquid oxygen,400,"nitrogen, spring",shuts
+XV-31-6,Upper engine plant,liquid oxygen,450,"nitrogen, spring",shuts
 XV-31-7,Lower engine plant,liquid hydrogen,600,"nitrogen, spring",shuts
-XV-31-8,Lower engine plant,liquid oxygen,400,"nitrogen, spring",shuts
+XV-31-8,Lower engine plant,liquid oxygen,450,"nitrogen, spring",shuts
 RV-21-1,"Relief of the upper oxygen room, starboard, 5 kPa",oxygen vent,800,"pressure, pilot",works
 RV-21-2,"Relief of the upper oxygen room, port, 5 kPa",oxygen vent,800,"pressure, pilot",works
 XV-21-7,Behind RV-21-1: shuts if that sticks open,oxygen vent,800,"nitrogen, spring",opens
@@ -63,8 +63,12 @@ XV-32-38,"Drive gas, turbine of LP-32-3","hydrogen, warm gas",80,"nitrogen, spri
 XV-32-39,"Drive gas, turbine of LP-32-4","hydrogen, warm gas",80,"nitrogen, spring",shuts
 XV-32-40,"Drive gas, turbine of LP-32-5","hydrogen, warm gas",80,"nitrogen, spring",shuts
 XV-32-41,"Drive gas, turbine of LP-32-6","hydrogen, warm gas",80,"nitrogen, spring",shuts
-XV-32-42,"Drive gas, turbine of OP-32-1","oxygen, warm gas",200,"nitrogen, spring",shuts
-XV-32-43,"Drive gas, turbine of OP-32-2","oxygen, warm gas",200,"nitrogen, spring",shuts
+XV-32-42,"Cross line LO-36, starboard: shut; opens when one feed pump stops",liquid oxygen,450,"motor, battery",stays
+XV-32-43,"Cross line LO-36, port: shut; opens when one feed pump stops",liquid oxygen,450,"motor, battery",stays
+XV-35-4,"Liquid to the gas maker EV-35-1, starboard",liquid oxygen,50,"nitrogen, spring",shuts
+XV-35-5,"Liquid to the gas maker EV-35-2, port",liquid oxygen,50,"nitrogen, spring",shuts
+XV-35-6,"Gas from the gas maker EV-35-1, starboard, at the plant wall","oxygen, warm gas",200,"nitrogen, spring",shuts
+XV-35-7,"Gas from the gas maker EV-35-2, port, at the plant wall","oxygen, warm gas",200,"nitrogen, spring",shuts
 RV-15-1,"HT-32-1 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
 RV-15-2,"HT-32-2 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
 RV-15-3,"HT-32-3 relief, 2 valves with burst discs",hydrogen vent,"P, 4,116",pressure,opens at 250 kPa
@@ -110,3 +114,73 @@ XV-32-54,"Oxygen to the fuel cell, starboard, at the hall",liquid oxygen,25,"nit
 XV-32-55,"Oxygen to the fuel cell, starboard, under deck 24",liquid oxygen,25,"nitrogen, spring",shuts
 XV-32-56,"Oxygen to the fuel cell, port, at the hall",liquid oxygen,25,"nitrogen, spring",shuts
 XV-32-57,"Oxygen to the fuel cell, port, under deck 24",liquid oxygen,25,"nitrogen, spring",shuts
+XV-49-HMS1,"Rear group M, starboard, valve 1, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-HMS2,"Rear group M, starboard, valve 2, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-OMS1,"Rear group M, starboard, valve 1, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-OMS2,"Rear group M, starboard, valve 2, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-HLS1,"Rear group L, starboard, valve 1, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-HLS2,"Rear group L, starboard, valve 2, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-OLS1,"Rear group L, starboard, valve 1, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-OLS2,"Rear group L, starboard, valve 2, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-HUS1,"Rear group U, starboard, valve 1, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-HUS2,"Rear group U, starboard, valve 2, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OUS1,"Rear group U, starboard, valve 1, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-OUS2,"Rear group U, starboard, valve 2, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-HMP1,"Rear group M, port, valve 1, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-HMP2,"Rear group M, port, valve 2, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-OMP1,"Rear group M, port, valve 1, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-OMP2,"Rear group M, port, valve 2, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-HLP1,"Rear group L, port, valve 1, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-HLP2,"Rear group L, port, valve 2, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-OLP1,"Rear group L, port, valve 1, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-OLP2,"Rear group L, port, valve 2, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-HUP1,"Rear group U, port, valve 1, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-HUP2,"Rear group U, port, valve 2, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OUP1,"Rear group U, port, valve 1, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-OUP2,"Rear group U, port, valve 2, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-HM1-1,"Rear engine M1-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-1,"Rear engine M1-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-2,"Rear engine M1-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-2,"Rear engine M1-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-3,"Rear engine M1-3, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-3,"Rear engine M1-3, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-4,"Rear engine M1-4, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-4,"Rear engine M1-4, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-5,"Rear engine M1-5, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-5,"Rear engine M1-5, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-6,"Rear engine M1-6, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-6,"Rear engine M1-6, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-1,"Rear engine M2-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-1,"Rear engine M2-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-2,"Rear engine M2-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-2,"Rear engine M2-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-3,"Rear engine M2-3, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-3,"Rear engine M2-3, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-4,"Rear engine M2-4, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-4,"Rear engine M2-4, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-5,"Rear engine M2-5, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-5,"Rear engine M2-5, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-6,"Rear engine M2-6, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-6,"Rear engine M2-6, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL1-1,"Rear engine L1-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL1-1,"Rear engine L1-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL1-2,"Rear engine L1-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL1-2,"Rear engine L1-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL2-1,"Rear engine L2-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL2-1,"Rear engine L2-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL2-2,"Rear engine L2-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL2-2,"Rear engine L2-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HU1-1,"Rear engine U1-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OU1-1,"Rear engine U1-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HU1-2,"Rear engine U1-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OU1-2,"Rear engine U1-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-G1,"Hydrogen gas to the reducers, starboard","hydrogen, warm gas",50,"nitrogen, spring",shuts
+XV-49-G2,"Hydrogen gas to the reducers, port","hydrogen, warm gas",50,"nitrogen, spring",shuts
+XV-32-44,"Helium for the start of LP-32, starboard",helium,25,"nitrogen, spring",shuts
+XV-32-45,"Helium for the start of LP-32, port",helium,25,"nitrogen, spring",shuts
+PV-32-11,Surplus gas of HT-32-1 to the vent,hydrogen vent,80,pressure,works
+PV-32-12,Surplus gas of HT-32-2 to the vent,hydrogen vent,80,pressure,works
+PV-32-13,Surplus gas of HT-32-3 to the vent,hydrogen vent,80,pressure,works
+PV-32-14,Surplus gas of HT-32-4 to the vent,hydrogen vent,80,pressure,works
+PV-32-15,Surplus gas of HT-32-5 to the vent,hydrogen vent,80,pressure,works
+PV-32-16,Surplus gas of HT-32-6 to the vent,hydrogen vent,80,pressure,works

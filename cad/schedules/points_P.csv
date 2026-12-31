@@ -335,11 +335,6 @@ TBV-24-13,temperature,AI,degC,"end of ring, deck 24"
 TBV-24-14,temperature,AI,degC,"end of ring, deck 24"
 TBV-24-15,temperature,AI,degC,"end of ring, deck 24"
 TBV-24-16,temperature,AI,degC,"end of ring, deck 24"
-TBV-24-17,temperature,AI,degC,"end of ring, deck 24"
-TBV-24-18,temperature,AI,degC,"end of ring, deck 24"
-TBV-24-19,temperature,AI,degC,"end of ring, deck 24"
-TBV-24-20,temperature,AI,degC,"end of ring, deck 24"
-TBV-24-21,temperature,AI,degC,"end of ring, deck 24"
 TBV-35-1,temperature,AI,degC,"end of ring, deck 35"
 TBV-35-2,temperature,AI,degC,"end of ring, deck 35"
 TBV-35-3,temperature,AI,degC,"end of ring, deck 35"
@@ -347,7 +342,6 @@ TBV-35-4,temperature,AI,degC,"end of ring, deck 35"
 TBV-36-1,temperature,AI,degC,"end of ring, deck 36"
 TBV-36-2,temperature,AI,degC,"end of ring, deck 36"
 TBV-36-3,temperature,AI,degC,"end of ring, deck 36"
-TBV-36-4,temperature,AI,degC,"end of ring, deck 36"
 TBV-38-1,temperature,AI,degC,"end of ring, deck 38"
 T-13-03A,level,AI,m,Potable
 T-13-03B,level,AI,m,Potable
@@ -718,12 +712,6 @@ BV-24-09-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-09-IR,end switches,DI,,open and shut
 BV-24-09-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-09-GD,end switches,DI,,open and shut
-BV-24-10-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-10-CW,end switches,DI,,open and shut
-BV-24-10-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-10-HW,end switches,DI,,open and shut
-BV-24-10-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-10-HWR,end switches,DI,,open and shut
 BV-24-10-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-10-CA,end switches,DI,,open and shut
 BV-24-10-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
@@ -732,12 +720,6 @@ BV-24-10-IR,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-10-IR,end switches,DI,,open and shut
 BV-24-10-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-10-GD,end switches,DI,,open and shut
-BV-24-11-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-11-CW,end switches,DI,,open and shut
-BV-24-11-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-11-HW,end switches,DI,,open and shut
-BV-24-11-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-11-HWR,end switches,DI,,open and shut
 BV-24-11-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-11-CA,end switches,DI,,open and shut
 BV-24-11-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
@@ -748,30 +730,14 @@ BV-24-11-GD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-11-GD,end switches,DI,,open and shut
 BV-24-12-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-12-CD,end switches,DI,,open and shut
-BV-24-13-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-13-CW,end switches,DI,,open and shut
-BV-24-13-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-13-HW,end switches,DI,,open and shut
-BV-24-13-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-13-HWR,end switches,DI,,open and shut
 BV-24-13-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-13-VD,end switches,DI,,open and shut
 BV-24-13-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-13-CA,end switches,DI,,open and shut
 BV-24-13-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-13-CD,end switches,DI,,open and shut
-BV-24-14-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-14-VD,end switches,DI,,open and shut
-BV-24-14-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-14-CA,end switches,DI,,open and shut
 BV-24-14-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-14-CD,end switches,DI,,open and shut
-BV-24-15-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-15-CW,end switches,DI,,open and shut
-BV-24-15-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-15-HW,end switches,DI,,open and shut
-BV-24-15-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-15-HWR,end switches,DI,,open and shut
 BV-24-15-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-15-VD,end switches,DI,,open and shut
 BV-24-15-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
@@ -780,36 +746,12 @@ BV-24-15-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-15-CD,end switches,DI,,open and shut
 BV-24-16-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-16-CD,end switches,DI,,open and shut
-BV-24-19-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-19-CW,end switches,DI,,open and shut
-BV-24-19-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-19-HW,end switches,DI,,open and shut
-BV-24-19-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-19-HWR,end switches,DI,,open and shut
-BV-24-19-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-19-VD,end switches,DI,,open and shut
-BV-24-19-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-19-CA,end switches,DI,,open and shut
 BV-24-19-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-19-CD,end switches,DI,,open and shut
-BV-24-20-CW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-20-CW,end switches,DI,,open and shut
-BV-24-20-HW,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-20-HW,end switches,DI,,open and shut
-BV-24-20-HWR,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-20-HWR,end switches,DI,,open and shut
-BV-24-20-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-20-VD,end switches,DI,,open and shut
-BV-24-20-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-20-CA,end switches,DI,,open and shut
 BV-24-20-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-20-CD,end switches,DI,,open and shut
 BV-24-21-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-21-CD,end switches,DI,,open and shut
-BV-24-22-VD,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-22-VD,end switches,DI,,open and shut
-BV-24-22-CA,shut,DO,,with the pressure doors; spring or battery drives it shut
-BV-24-22-CA,end switches,DI,,open and shut
 BV-24-22-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
 BV-24-22-CD,end switches,DI,,open and shut
 BV-24-23-CD,shut,DO,,with the pressure doors; spring or battery drives it shut
@@ -983,7 +925,6 @@ EW-06RS05,flow,DI,,emergency shower in use
 EW-06RS08,flow,DI,,emergency shower in use
 EW-06RP02,flow,DI,,emergency shower in use
 EW-06RP05,flow,DI,,emergency shower in use
-EW-06RP08,flow,DI,,emergency shower in use
 EW-09TS02,flow,DI,,emergency shower in use
 EW-09TP02,flow,DI,,emergency shower in use
 EW-10TS02,flow,DI,,emergency shower in use
@@ -1009,13 +950,7 @@ EW-23EN88,flow,DI,,emergency shower in use
 EW-23EN107,flow,DI,,emergency shower in use
 EW-23EN108,flow,DI,,emergency shower in use
 EW-24ES01,flow,DI,,emergency shower in use
-EW-24ES03,flow,DI,,emergency shower in use
-EW-24ES05,flow,DI,,emergency shower in use
-EW-24ES08,flow,DI,,emergency shower in use
 EW-24EP01,flow,DI,,emergency shower in use
-EW-24EP03,flow,DI,,emergency shower in use
-EW-24EP05,flow,DI,,emergency shower in use
-EW-24EP08,flow,DI,,emergency shower in use
 EW-24EN107,flow,DI,,emergency shower in use
 EW-24EN108,flow,DI,,emergency shower in use
 EW-24EN112,flow,DI,,emergency shower in use
@@ -1266,10 +1201,18 @@ XV-32-40,order,DO,,shuts without power
 XV-32-40,open and shut,DI,,
 XV-32-41,order,DO,,shuts without power
 XV-32-41,open and shut,DI,,
-XV-32-42,order,DO,,shuts without power
+XV-32-42,order,DO,,stays without power
 XV-32-42,open and shut,DI,,
-XV-32-43,order,DO,,shuts without power
+XV-32-43,order,DO,,stays without power
 XV-32-43,open and shut,DI,,
+XV-35-4,order,DO,,shuts without power
+XV-35-4,open and shut,DI,,
+XV-35-5,order,DO,,shuts without power
+XV-35-5,open and shut,DI,,
+XV-35-6,order,DO,,shuts without power
+XV-35-6,open and shut,DI,,
+XV-35-7,order,DO,,shuts without power
+XV-35-7,open and shut,DI,,
 XV-15-21,order,DO,,stays without power
 XV-15-21,open and shut,DI,,
 XV-15-22,order,DO,,stays without power
@@ -1316,6 +1259,134 @@ XV-32-56,order,DO,,shuts without power
 XV-32-56,open and shut,DI,,
 XV-32-57,order,DO,,shuts without power
 XV-32-57,open and shut,DI,,
+XV-49-HMS1,order,DO,,shuts without power
+XV-49-HMS1,open and shut,DI,,
+XV-49-HMS2,order,DO,,shuts without power
+XV-49-HMS2,open and shut,DI,,
+XV-49-OMS1,order,DO,,shuts without power
+XV-49-OMS1,open and shut,DI,,
+XV-49-OMS2,order,DO,,shuts without power
+XV-49-OMS2,open and shut,DI,,
+XV-49-HLS1,order,DO,,shuts without power
+XV-49-HLS1,open and shut,DI,,
+XV-49-HLS2,order,DO,,shuts without power
+XV-49-HLS2,open and shut,DI,,
+XV-49-OLS1,order,DO,,shuts without power
+XV-49-OLS1,open and shut,DI,,
+XV-49-OLS2,order,DO,,shuts without power
+XV-49-OLS2,open and shut,DI,,
+XV-49-HUS1,order,DO,,shuts without power
+XV-49-HUS1,open and shut,DI,,
+XV-49-HUS2,order,DO,,shuts without power
+XV-49-HUS2,open and shut,DI,,
+XV-49-OUS1,order,DO,,shuts without power
+XV-49-OUS1,open and shut,DI,,
+XV-49-OUS2,order,DO,,shuts without power
+XV-49-OUS2,open and shut,DI,,
+XV-49-HMP1,order,DO,,shuts without power
+XV-49-HMP1,open and shut,DI,,
+XV-49-HMP2,order,DO,,shuts without power
+XV-49-HMP2,open and shut,DI,,
+XV-49-OMP1,order,DO,,shuts without power
+XV-49-OMP1,open and shut,DI,,
+XV-49-OMP2,order,DO,,shuts without power
+XV-49-OMP2,open and shut,DI,,
+XV-49-HLP1,order,DO,,shuts without power
+XV-49-HLP1,open and shut,DI,,
+XV-49-HLP2,order,DO,,shuts without power
+XV-49-HLP2,open and shut,DI,,
+XV-49-OLP1,order,DO,,shuts without power
+XV-49-OLP1,open and shut,DI,,
+XV-49-OLP2,order,DO,,shuts without power
+XV-49-OLP2,open and shut,DI,,
+XV-49-HUP1,order,DO,,shuts without power
+XV-49-HUP1,open and shut,DI,,
+XV-49-HUP2,order,DO,,shuts without power
+XV-49-HUP2,open and shut,DI,,
+XV-49-OUP1,order,DO,,shuts without power
+XV-49-OUP1,open and shut,DI,,
+XV-49-OUP2,order,DO,,shuts without power
+XV-49-OUP2,open and shut,DI,,
+XV-49-HM1-1,order,DO,,shuts without power
+XV-49-HM1-1,open and shut,DI,,
+XV-49-OM1-1,order,DO,,shuts without power
+XV-49-OM1-1,open and shut,DI,,
+XV-49-HM1-2,order,DO,,shuts without power
+XV-49-HM1-2,open and shut,DI,,
+XV-49-OM1-2,order,DO,,shuts without power
+XV-49-OM1-2,open and shut,DI,,
+XV-49-HM1-3,order,DO,,shuts without power
+XV-49-HM1-3,open and shut,DI,,
+XV-49-OM1-3,order,DO,,shuts without power
+XV-49-OM1-3,open and shut,DI,,
+XV-49-HM1-4,order,DO,,shuts without power
+XV-49-HM1-4,open and shut,DI,,
+XV-49-OM1-4,order,DO,,shuts without power
+XV-49-OM1-4,open and shut,DI,,
+XV-49-HM1-5,order,DO,,shuts without power
+XV-49-HM1-5,open and shut,DI,,
+XV-49-OM1-5,order,DO,,shuts without power
+XV-49-OM1-5,open and shut,DI,,
+XV-49-HM1-6,order,DO,,shuts without power
+XV-49-HM1-6,open and shut,DI,,
+XV-49-OM1-6,order,DO,,shuts without power
+XV-49-OM1-6,open and shut,DI,,
+XV-49-HM2-1,order,DO,,shuts without power
+XV-49-HM2-1,open and shut,DI,,
+XV-49-OM2-1,order,DO,,shuts without power
+XV-49-OM2-1,open and shut,DI,,
+XV-49-HM2-2,order,DO,,shuts without power
+XV-49-HM2-2,open and shut,DI,,
+XV-49-OM2-2,order,DO,,shuts without power
+XV-49-OM2-2,open and shut,DI,,
+XV-49-HM2-3,order,DO,,shuts without power
+XV-49-HM2-3,open and shut,DI,,
+XV-49-OM2-3,order,DO,,shuts without power
+XV-49-OM2-3,open and shut,DI,,
+XV-49-HM2-4,order,DO,,shuts without power
+XV-49-HM2-4,open and shut,DI,,
+XV-49-OM2-4,order,DO,,shuts without power
+XV-49-OM2-4,open and shut,DI,,
+XV-49-HM2-5,order,DO,,shuts without power
+XV-49-HM2-5,open and shut,DI,,
+XV-49-OM2-5,order,DO,,shuts without power
+XV-49-OM2-5,open and shut,DI,,
+XV-49-HM2-6,order,DO,,shuts without power
+XV-49-HM2-6,open and shut,DI,,
+XV-49-OM2-6,order,DO,,shuts without power
+XV-49-OM2-6,open and shut,DI,,
+XV-49-HL1-1,order,DO,,shuts without power
+XV-49-HL1-1,open and shut,DI,,
+XV-49-OL1-1,order,DO,,shuts without power
+XV-49-OL1-1,open and shut,DI,,
+XV-49-HL1-2,order,DO,,shuts without power
+XV-49-HL1-2,open and shut,DI,,
+XV-49-OL1-2,order,DO,,shuts without power
+XV-49-OL1-2,open and shut,DI,,
+XV-49-HL2-1,order,DO,,shuts without power
+XV-49-HL2-1,open and shut,DI,,
+XV-49-OL2-1,order,DO,,shuts without power
+XV-49-OL2-1,open and shut,DI,,
+XV-49-HL2-2,order,DO,,shuts without power
+XV-49-HL2-2,open and shut,DI,,
+XV-49-OL2-2,order,DO,,shuts without power
+XV-49-OL2-2,open and shut,DI,,
+XV-49-HU1-1,order,DO,,shuts without power
+XV-49-HU1-1,open and shut,DI,,
+XV-49-OU1-1,order,DO,,shuts without power
+XV-49-OU1-1,open and shut,DI,,
+XV-49-HU1-2,order,DO,,shuts without power
+XV-49-HU1-2,open and shut,DI,,
+XV-49-OU1-2,order,DO,,shuts without power
+XV-49-OU1-2,open and shut,DI,,
+XV-49-G1,order,DO,,shuts without power
+XV-49-G1,open and shut,DI,,
+XV-49-G2,order,DO,,shuts without power
+XV-49-G2,open and shut,DI,,
+XV-32-44,order,DO,,shuts without power
+XV-32-44,open and shut,DI,,
+XV-32-45,order,DO,,shuts without power
+XV-32-45,open and shut,DI,,
 OD-21-LT-1,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-21-LT-2,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
 OD-21-LT-3,level of liquid in the basin,AI,m,"0.10 at two of three, or at one healthy with the others faulty: dump opens; faulty alone: alarm, never opens; 0.05: dump shuts. Tank valves shut at 0.10 at two of three, faulty counts as tripped"
@@ -1334,58 +1405,58 @@ RV-32-1,open,DI,,
 RV-32-2,open,DI,,
 LP-32-1,run,DO,,only with both outlet valves open and the pump cold
 LP-32-1,running,DI,,
-LP-32-1,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-1,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 LP-32-1,chill-down pump,DO,,runs before the start
-LP-32-1,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-1,pump colder than 25 K,DI,,frees the start
 LP-32-1,pressure before the pump,AI,kPa,stops it if the liquid may boil
 LP-32-1,seal gas pressure,AI,kPa,
 LP-32-2,run,DO,,only with both outlet valves open and the pump cold
 LP-32-2,running,DI,,
-LP-32-2,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-2,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 LP-32-2,chill-down pump,DO,,runs before the start
-LP-32-2,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-2,pump colder than 25 K,DI,,frees the start
 LP-32-2,pressure before the pump,AI,kPa,stops it if the liquid may boil
 LP-32-2,seal gas pressure,AI,kPa,
 LP-32-3,run,DO,,only with both outlet valves open and the pump cold
 LP-32-3,running,DI,,
-LP-32-3,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-3,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 LP-32-3,chill-down pump,DO,,runs before the start
-LP-32-3,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-3,pump colder than 25 K,DI,,frees the start
 LP-32-3,pressure before the pump,AI,kPa,stops it if the liquid may boil
 LP-32-3,seal gas pressure,AI,kPa,
 LP-32-4,run,DO,,only with both outlet valves open and the pump cold
 LP-32-4,running,DI,,
-LP-32-4,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-4,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 LP-32-4,chill-down pump,DO,,runs before the start
-LP-32-4,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-4,pump colder than 25 K,DI,,frees the start
 LP-32-4,pressure before the pump,AI,kPa,stops it if the liquid may boil
 LP-32-4,seal gas pressure,AI,kPa,
 LP-32-5,run,DO,,only with both outlet valves open and the pump cold
 LP-32-5,running,DI,,
-LP-32-5,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-5,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 LP-32-5,chill-down pump,DO,,runs before the start
-LP-32-5,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-5,pump colder than 25 K,DI,,frees the start
 LP-32-5,pressure before the pump,AI,kPa,stops it if the liquid may boil
 LP-32-5,seal gas pressure,AI,kPa,
 LP-32-6,run,DO,,only with both outlet valves open and the pump cold
 LP-32-6,running,DI,,
-LP-32-6,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+LP-32-6,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 LP-32-6,chill-down pump,DO,,runs before the start
-LP-32-6,pump colder than 25 K,DI,,frees the drive gas valve
+LP-32-6,pump colder than 25 K,DI,,frees the start
 LP-32-6,pressure before the pump,AI,kPa,stops it if the liquid may boil
 LP-32-6,seal gas pressure,AI,kPa,
 OP-32-1,run,DO,,only with both outlet valves open and the pump cold
 OP-32-1,running,DI,,
-OP-32-1,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+OP-32-1,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 OP-32-1,chill-down pump,DO,,runs before the start
-OP-32-1,pump colder than 95 K,DI,,frees the drive gas valve
+OP-32-1,pump colder than 95 K,DI,,frees the start
 OP-32-1,pressure before the pump,AI,kPa,stops it if the liquid may boil
 OP-32-1,seal gas pressure,AI,kPa,
 OP-32-2,run,DO,,only with both outlet valves open and the pump cold
 OP-32-2,running,DI,,
-OP-32-2,speed,AI,1/min,"over 110 %: the drive gas valve shuts, by hard wire"
+OP-32-2,speed,AI,1/min,"over 110 %: stops it, by hard wire"
 OP-32-2,chill-down pump,DO,,runs before the start
-OP-32-2,pump colder than 95 K,DI,,frees the drive gas valve
+OP-32-2,pump colder than 95 K,DI,,frees the start
 OP-32-2,pressure before the pump,AI,kPa,stops it if the liquid may boil
 OP-32-2,seal gas pressure,AI,kPa,
 LT-15-1,shield tank level,AI,mm,1 mm is 8.9 m3; alarm 20 mm under
@@ -1490,3 +1561,167 @@ PV-32-2,position,AO,%,"two reducers in series; shut with XV-32-42, 43"
 NB-23-J,pressure,AI,bar,
 NB-32-S,pressure,AI,bar,
 NB-32-P,pressure,AI,bar,
+XV-49-HMS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMS1,open and shut,DI,,
+XV-49-HMS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMS2,open and shut,DI,,
+XV-49-OMS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMS1,open and shut,DI,,
+XV-49-OMS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMS2,open and shut,DI,,
+XV-49-HLS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLS1,open and shut,DI,,
+XV-49-HLS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLS2,open and shut,DI,,
+XV-49-OLS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLS1,open and shut,DI,,
+XV-49-OLS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLS2,open and shut,DI,,
+XV-49-HUS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUS1,open and shut,DI,,
+XV-49-HUS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUS2,open and shut,DI,,
+XV-49-OUS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUS1,open and shut,DI,,
+XV-49-OUS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUS2,open and shut,DI,,
+XV-49-HMP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMP1,open and shut,DI,,
+XV-49-HMP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMP2,open and shut,DI,,
+XV-49-OMP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMP1,open and shut,DI,,
+XV-49-OMP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMP2,open and shut,DI,,
+XV-49-HLP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLP1,open and shut,DI,,
+XV-49-HLP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLP2,open and shut,DI,,
+XV-49-OLP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLP1,open and shut,DI,,
+XV-49-OLP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLP2,open and shut,DI,,
+XV-49-HUP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUP1,open and shut,DI,,
+XV-49-HUP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUP2,open and shut,DI,,
+XV-49-OUP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUP1,open and shut,DI,,
+XV-49-OUP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUP2,open and shut,DI,,
+XV-49-HM1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-1,open and shut,DI,,
+XV-49-OM1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-1,open and shut,DI,,
+XV-49-HM1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-2,open and shut,DI,,
+XV-49-OM1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-2,open and shut,DI,,
+XV-49-HM1-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-3,open and shut,DI,,
+XV-49-OM1-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-3,open and shut,DI,,
+XV-49-HM1-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-4,open and shut,DI,,
+XV-49-OM1-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-4,open and shut,DI,,
+XV-49-HM1-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-5,open and shut,DI,,
+XV-49-OM1-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-5,open and shut,DI,,
+XV-49-HM1-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-6,open and shut,DI,,
+XV-49-OM1-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-6,open and shut,DI,,
+XV-49-HM2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-1,open and shut,DI,,
+XV-49-OM2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-1,open and shut,DI,,
+XV-49-HM2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-2,open and shut,DI,,
+XV-49-OM2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-2,open and shut,DI,,
+XV-49-HM2-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-3,open and shut,DI,,
+XV-49-OM2-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-3,open and shut,DI,,
+XV-49-HM2-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-4,open and shut,DI,,
+XV-49-OM2-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-4,open and shut,DI,,
+XV-49-HM2-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-5,open and shut,DI,,
+XV-49-OM2-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-5,open and shut,DI,,
+XV-49-HM2-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-6,open and shut,DI,,
+XV-49-OM2-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-6,open and shut,DI,,
+XV-49-HL1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL1-1,open and shut,DI,,
+XV-49-OL1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL1-1,open and shut,DI,,
+XV-49-HL1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL1-2,open and shut,DI,,
+XV-49-OL1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL1-2,open and shut,DI,,
+XV-49-HL2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL2-1,open and shut,DI,,
+XV-49-OL2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL2-1,open and shut,DI,,
+XV-49-HL2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL2-2,open and shut,DI,,
+XV-49-OL2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL2-2,open and shut,DI,,
+XV-49-HU1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HU1-1,open and shut,DI,,
+XV-49-OU1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OU1-1,open and shut,DI,,
+XV-49-HU1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HU1-2,open and shut,DI,,
+XV-49-OU1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OU1-2,open and shut,DI,,
+XV-49-G1,order,DO,,
+XV-49-G1,open and shut,DI,,
+XV-49-G2,order,DO,,
+XV-49-G2,open and shut,DI,,
+XV-32-44,order,DO,,
+XV-32-44,open and shut,DI,,
+XV-32-45,order,DO,,
+XV-32-45,open and shut,DI,,
+PT-49-HS,pressure at the group valves,AI,kPa,
+PT-49-HP,pressure at the group valves,AI,kPa,
+PT-49-OS,pressure at the group valves,AI,kPa,
+PT-49-OP,pressure at the group valves,AI,kPa,
+TT-49-HS,liquid temperature,AI,K,
+TT-49-HP,liquid temperature,AI,K,
+TT-49-OS,liquid temperature,AI,K,
+TT-49-OP,liquid temperature,AI,K,
+GD-49-1,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+GD-49-2,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+GD-49-3,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+GD-49-4,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+HB-32-1,pressure of the helium bottles,AI,bar,under 200: no start
+HB-32-2,pressure of the helium bottles,AI,bar,under 200: no start
+OP-32-1M,"nitrogen flow, three switches",DI,,"two of three low: motor stops, by hard wire"
+OP-32-1M,nitrogen pressure over oxygen,DI,,"lost: motor stops, by hard wire"
+OP-32-1M,drain space temperature,AI,K,"cold: seal leaks, motor stops"
+OP-32-1M,drain space pressure,AI,kPa,over 50: motor stops
+OP-32-1M,bearing temperature,AI,degC,high: motor stops
+OP-32-1M,vibration,AI,mm/s,high: motor stops
+OP-32-1M,winding temperature,AI,degC,high: motor stops
+OP-32-1M,speed,AO,1/min,follows the push of the engines
+EV-35-1,gas temperature,AI,K,under 250 or over 300: gas valve shuts
+EV-35-1,gas pressure,AI,kPa,
+EV-35-1,pressure of the middle loop,AI,kPa,"change: a wall leaks, gas maker shuts"
+OP-32-2M,"nitrogen flow, three switches",DI,,"two of three low: motor stops, by hard wire"
+OP-32-2M,nitrogen pressure over oxygen,DI,,"lost: motor stops, by hard wire"
+OP-32-2M,drain space temperature,AI,K,"cold: seal leaks, motor stops"
+OP-32-2M,drain space pressure,AI,kPa,over 50: motor stops
+OP-32-2M,bearing temperature,AI,degC,high: motor stops
+OP-32-2M,vibration,AI,mm/s,high: motor stops
+OP-32-2M,winding temperature,AI,degC,high: motor stops
+OP-32-2M,speed,AO,1/min,follows the push of the engines
+EV-35-2,gas temperature,AI,K,under 250 or over 300: gas valve shuts
+EV-35-2,gas pressure,AI,kPa,
+EV-35-2,pressure of the middle loop,AI,kPa,"change: a wall leaks, gas maker shuts"

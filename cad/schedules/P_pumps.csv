@@ -1,23 +1,23 @@
 tag,room,use,n,stby,Q,dp,typ,abs,kw,ess,zone
 BP-13-1,13TC03,"Domestic booster, tower high",3,1,3.8684401500000005,739.2025741836021,"Vertical multistage, speed control",5.295483179546667,7.5,critical,HZ
 BP-13-2,13TC03,"Domestic booster, tower low",3,1,7.97366634,544.7257550164616,"Vertical multistage, speed control",8.0434470690849,11.0,critical,LZ
-BP-06-1,06RC03,"Domestic booster, reactor housing",3,1,3.1325459999999996,463.245408202302,"Vertical multistage, speed control",2.687291760152755,4.0,critical,AZ
-TP-23-1,23EV01,Transfer to the aft break tank,2,1,0.18838421434994373,578.3711733117491,Vertical multistage,0.20177036867960924,0.37,critical,
+BP-06-1,06RC03,"Domestic booster, reactor housing",3,1,3.123712,463.1375328217378,"Vertical multistage, speed control",2.679089386899363,4.0,critical,AZ
+TP-23-1,23EV01,Transfer to the aft break tank,2,1,0.18840167832552668,578.2040637320955,Vertical multistage,0.20173077041067886,0.37,critical,
 HCP-13-1,13TC03,"Hot water circulation, tower high",2,1,1.87,105.31550626991364,"Wet rotor, stainless",0.5626857049278244,0.75,critical,HZ
 HCP-13-2,13TC03,"Hot water circulation, tower low",2,1,3.91,188.97941466726468,"Wet rotor, stainless",2.1111700324257288,3.0,critical,LZ
-HCP-23-1,23EV01,"Hot water circulation, main decks",2,1,3.91,300.3823571311133,"Wet rotor, stainless",3.3557000468075806,4.0,critical,GZ
-HCP-35-1,35HV01,"Hot water circulation, hangar",2,1,0.765,126.96613734945365,"Wet rotor, stainless",0.277511700206663,0.37,critical,KZ
+HCP-23-1,23EV01,"Hot water circulation, main decks",2,1,3.4850000000000003,298.59574335372713,"Wet rotor, stainless",2.9731604731078267,4.0,critical,GZ
+HCP-35-1,35HV01,"Hot water circulation, hangar",2,1,0.68,122.12619057153931,"Wet rotor, stainless",0.23727374168184784,0.37,critical,KZ
 HCP-06-1,06RC03,"Hot water circulation, reactor housing",2,1,1.02,169.26700875793628,"Wet rotor, stainless",0.4932924255231287,0.75,critical,AZ
 DP-24B-1,24EN116,Vacuum tank to screen,2,1,1.0,150.0,"Progressive cavity, macerator inlet",0.37499999999999994,0.55,critical,
 DP-36-1,36HV01,Soil transfer from VS-36 to deck 24,2,1,0.9,613.8798379107565,"Progressive cavity, macerator inlet",1.381229635299202,2.2,critical,
 DP-38-1,38HC03,Soil lift to VS-36,2,1,0.9,223.1230226080938,"Progressive cavity, macerator inlet",0.502026800868211,0.75,critical,
 DP-06-1,06RC03,Soil transfer from VS-06 to deck 24,2,1,0.9,266.50253349186346,"Progressive cavity, macerator inlet",0.5996307003566927,0.75,critical,
 DP-24A-1,24EN116,Vacuum tank to screen,2,1,2.0,150.0,"Progressive cavity, macerator inlet",0.7499999999999999,1.1,critical,
-VP-24A-1,24EN116,"Vacuum pumps, VS-24A",3,1,24.525665103811534,58.0,"Liquid ring, sealed on treated water",6.465857163732132,7.5,critical,
-VP-24B-1,24EN116,"Vacuum pumps, VS-24B",3,1,17.441154911285015,58.0,"Liquid ring, sealed on treated water",4.598122658429685,5.5,critical,
-VP-36-1,36HV01,"Vacuum pumps, VS-36",3,1,2.2266,58.0,"Liquid ring, sealed on treated water",0.5870127272727272,0.75,critical,
+VP-24A-1,24EN116,"Vacuum pumps, VS-24A",3,1,24.560015103811537,58.0,"Liquid ring, sealed on treated water",6.474913072823042,7.5,critical,
+VP-24B-1,24EN116,"Vacuum pumps, VS-24B",3,1,16.07219780532296,58.0,"Liquid ring, sealed on treated water",4.237215785039689,5.5,critical,
+VP-36-1,36HV01,"Vacuum pumps, VS-36",3,1,2.1163499999999997,58.0,"Liquid ring, sealed on treated water",0.5579468181818181,0.75,critical,
 VP-38-1,38HC03,"Vacuum pumps, VS-38",3,1,0.37250000000000005,58.0,"Liquid ring, sealed on treated water",0.09820454545454546,0.37,critical,
-VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.587555780432757,58.0,"Liquid ring, sealed on treated water",2.52762834211409,3.0,critical,
+VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.572555780432756,58.0,"Liquid ring, sealed on treated water",2.523673796659545,3.0,critical,
 MP-24-1,24EN116,Membrane suction,2,1,0.5514771541950112,60.0,Rotary lobe,0.061275239355001246,0.37,critical,
 RP-24-1,24EN113,Reverse osmosis feed,2,1,0.5432049968820861,1500.0,High pressure multistage,1.508902769116906,2.2,critical,
 PP-24-1,24EN113,Product up to the test tanks on deck 13,2,1,0.8411212576279902,575.7556458086084,Horizontal multistage,0.8968153942388006,1.1,critical,

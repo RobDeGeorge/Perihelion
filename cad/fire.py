@@ -356,10 +356,11 @@ def riser_heads():
             if 'heads' in m and 'riser' in RS[i].type.lower() and m['pipes'] and (RS[i].fp.contains(fwd) or RS[i].fp.contains(aft)):
                 x_ = RISER_HEADS if RS[i].fp.contains(fwd) else RISER_HEADS_AFT; mv = lambda q: (x_, *q[1:]); a = m['start']; m['heads'] = [mv(h) for h in m['heads']]; m['pipes'] = [(mv(u), mv(v), n) for u, v, n in m['pipes']]; m['start'] = mv(a)
 def setup():
-    global X; PL.setup(); CHECKS_P = list(CHECKS); X = FC.run(); FE_.into(X); FP.X = FZ.X = FF.X = FS.X = FH_.X = FR_.X = FL_.X = FD_.X = X; FS.fire4(); FH_.conc(); RS.update(by_id()); Y_.update(PL.X); shift('03RC03', 'FP-03-1', 0, .55); shift('12TC03', 'JP-12-1', -.1, 0); riser_heads(); bridge_hoses(); FT_.X = X; FT_.lay(X); FT_.mend_rooms(X); FD_.lay(X); more_checks(); FNA_.checks(); FW_.calc(); FT_.safe_ways()
+    global X; PL.setup(); CHECKS_P = list(CHECKS); X = FC.run(); FE_.into(X); FP.X = FZ.X = FF.X = FS.X = FH_.X = FR_.X = FL_.X = FD_.X = X; FS.fire4(); FH_.conc(); RS.update(by_id()); Y_.update(PL.X); shift('03RC03', 'FP-03-1', 0, .55); shift('12TC03', 'JP-12-1', -.1, 0); riser_heads(); bridge_hoses(); FT_.X = X; FT_.lay(X); FT_.mend_rooms(X); FD_.lay(X); more_checks(); FNA_.checks(); FW_.calc()
 key = PC.key
 if __name__ == '__main__':
     K.load(); setup(); full = not K.sys.argv[1:]
-    if full: print('routes', routes()); exports(); print('clashes', clash_rows())
+    if full: print('routes', routes()); exports(); FT_.safe_ways(); print('clashes', clash_rows())
+    else: FT_.safe_ways()
     PT.run(K, 'F', 'Fire protection', jobs(), ('F-203',))
     if full: end_check()
