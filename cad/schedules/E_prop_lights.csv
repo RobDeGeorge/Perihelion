@@ -15,22 +15,22 @@ LP-PRF-13,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B
 LP-PRF-14,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-70.07,-292.91,-31.5,45,emergency
 LP-PRF-15,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",45.8,-228.12,-31.5,45,emergency
 LP-PRF-16,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-45.8,-228.12,-31.5,45,emergency
-LP-PRF-17,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",45.92,-260.58,-31.5,45,emergency
-LP-PRF-18,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-45.92,-260.58,-31.5,45,emergency
+LP-PRF-17,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",47.82,-256.15,-31.5,45,emergency
+LP-PRF-18,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-47.82,-256.15,-31.5,45,emergency
 LP-PRF-19,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",76.58,-263.45,-31.5,45,emergency
 LP-PRF-20,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-76.58,-263.45,-31.5,45,emergency
 LP-PRF-21,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",62.41,-299.82,-31.5,45,emergency
 LP-PRF-22,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-62.41,-299.82,-31.5,45,emergency
 LP-PRF-23,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",66.0,-237.3,-31.5,45,emergency
 LP-PRF-24,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-66.0,-237.3,-31.5,45,emergency
-LP-PRF-25,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",56.22,-262.97,-31.5,45,emergency
-LP-PRF-26,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-56.22,-262.97,-31.5,45,emergency
-LP-PRF-27,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-276.86,-31.5,45,emergency
-LP-PRF-28,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-276.86,-31.5,45,emergency
-LP-PRF-29,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",49.7,-244.52,-31.5,45,emergency
-LP-PRF-30,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.7,-244.52,-31.5,45,emergency
-LP-PRF-31,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",79.0,-285.17,-31.5,45,emergency
-LP-PRF-32,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-79.0,-285.17,-31.5,45,emergency
+LP-PRF-25,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",45.94,-276.66,-31.5,45,emergency
+LP-PRF-26,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-45.94,-276.66,-31.5,45,emergency
+LP-PRF-27,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",49.7,-244.52,-31.5,45,emergency
+LP-PRF-28,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.7,-244.52,-31.5,45,emergency
+LP-PRF-29,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",79.0,-285.17,-31.5,45,emergency
+LP-PRF-30,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-79.0,-285.17,-31.5,45,emergency
+LP-PRF-31,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",55.79,-264.15,-31.5,45,emergency
+LP-PRF-32,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-55.79,-264.15,-31.5,45,emergency
 LP-PRF-33,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.98,-288.97,-31.5,45,emergency
 LP-PRF-34,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.98,-288.97,-31.5,45,emergency
 LP-PRF-35,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",49.21,-224.71,-31.5,45,emergency
@@ -41,434 +41,854 @@ LP-PRF-39,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B
 LP-PRF-40,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-77.8,-274.16,-31.5,45,emergency
 LP-PRF-41,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.51,-229.76,-31.5,45,emergency
 LP-PRF-42,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.51,-229.76,-31.5,45,emergency
-LP-PRF-43,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-253.58,-31.5,45,emergency
-LP-PRF-44,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-253.58,-31.5,45,emergency
+LP-PRF-43,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",60.61,-241.6,-31.5,45,emergency
+LP-PRF-44,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-60.61,-241.6,-31.5,45,emergency
 LP-PRF-45,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.91,-299.82,-31.5,45,emergency
 LP-PRF-46,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.91,-299.82,-31.5,45,emergency
-LP-PRF-47,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",60.61,-241.6,-31.5,45,emergency
-LP-PRF-48,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-60.61,-241.6,-31.5,45,emergency
+LP-PRF-47,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-256.58,-31.5,45,emergency
+LP-PRF-48,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-256.58,-31.5,45,emergency
 LP-PRF-49,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",72.91,-299.82,-31.5,45,emergency
 LP-PRF-50,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-72.91,-299.82,-31.5,45,emergency
-LP-PRF-51,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",54.19,-269.15,-31.5,45,emergency
-LP-PRF-52,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-54.19,-269.15,-31.5,45,emergency
+LP-PRF-51,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",59.35,-267.02,-31.5,45,emergency
+LP-PRF-52,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-59.35,-267.02,-31.5,45,emergency
 LP-PRF-53,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.61,-218.53,-31.5,45,emergency
 LP-PRF-54,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.61,-218.53,-31.5,45,emergency
 LP-PRF-55,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",59.16,-227.86,-31.5,45,emergency
 LP-PRF-56,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-59.16,-227.86,-31.5,45,emergency
-LP-PRF-57,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.1,-278.23,-31.5,45,emergency
-LP-PRF-58,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.1,-278.23,-31.5,45,emergency
+LP-PRF-57,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.8,-273.54,-31.5,45,emergency
+LP-PRF-58,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.8,-273.54,-31.5,45,emergency
 LP-PRF-59,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",63.66,-295.06,-31.5,45,emergency
 LP-PRF-60,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-63.66,-295.06,-31.5,45,emergency
-LP-PRF-61,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",70.07,-269.13,-31.5,45,emergency
-LP-PRF-62,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-70.07,-269.13,-31.5,45,emergency
-LP-PRF-63,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",43.64,-268.13,-31.5,45,emergency
-LP-PRF-64,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-43.64,-268.13,-31.5,45,emergency
-LP-PRF-65,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",49.86,-244.07,-31.5,45,emergency
-LP-PRF-66,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.86,-244.07,-31.5,45,emergency
-LP-PRF-67,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",63.93,-251.46,-31.5,45,emergency
-LP-PRF-68,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-63.93,-251.46,-31.5,45,emergency
-LP-PRF-69,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.61,-284.0,-31.5,45,emergency
-LP-PRF-70,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.61,-284.0,-31.5,45,emergency
-LP-PRF-71,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.93,-253.27,-31.5,60,normal
-LP-PRF-72,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.93,-253.27,-31.5,60,normal
-LP-PRF-73,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.84,-285.13,-31.5,60,normal
-LP-PRF-74,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.84,-285.13,-31.5,60,normal
-LP-PRF-75,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.94,-270.46,-31.5,60,normal
-LP-PRF-76,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.94,-270.46,-31.5,60,normal
-LP-PRF-77,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.9,-285.97,-31.5,60,normal
-LP-PRF-78,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.9,-285.97,-31.5,60,normal
-LP-PRF-79,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.97,-251.89,-31.5,60,normal
-LP-PRF-80,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.97,-251.89,-31.5,60,normal
-LP-PRF-81,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",66.02,-286.19,-31.5,60,normal
-LP-PRF-82,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-66.02,-286.19,-31.5,60,normal
-LP-PRF-83,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.66,-267.0,-31.5,60,normal
-LP-PRF-84,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.66,-267.0,-31.5,60,normal
-LP-PRF-85,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.77,-263.39,-31.5,60,normal
-LP-PRF-86,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.77,-263.39,-31.5,60,normal
-LP-PRF-87,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",72.76,-273.09,-31.5,60,normal
-LP-PRF-88,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-72.76,-273.09,-31.5,60,normal
-LP-PRF-89,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",59.35,-267.02,-31.5,60,normal
-LP-PRF-90,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-59.35,-267.02,-31.5,60,normal
-LP-PRF-91,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.72,-278.7,-31.5,60,normal
-LP-PRF-92,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.72,-278.7,-31.5,60,normal
-LP-PRF-93,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.31,-285.58,-31.5,60,normal
-LP-PRF-94,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.31,-285.58,-31.5,60,normal
-LP-PRF-95,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",72.76,-288.97,-31.5,60,normal
-LP-PRF-96,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-72.76,-288.97,-31.5,60,normal
-LP-PRF-97,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.72,-284.3,-31.5,60,normal
-LP-PRF-98,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.72,-284.3,-31.5,60,normal
-LP-PRF-99,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.79,-270.34,-31.5,60,normal
-LP-PRF-100,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.79,-270.34,-31.5,60,normal
-LP-PRF-101,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",55.8,-242.32,-31.5,60,normal
-LP-PRF-102,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-55.8,-242.32,-31.5,60,normal
-LP-PRF-103,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.19,-292.93,-31.5,60,normal
-LP-PRF-104,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.19,-292.93,-31.5,60,normal
-LP-PRF-105,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",51.14,-260.02,-31.5,60,normal
-LP-PRF-106,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-51.14,-260.02,-31.5,60,normal
-LP-PRF-107,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",66.74,-261.21,-31.5,60,normal
-LP-PRF-108,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-66.74,-261.21,-31.5,60,normal
-LP-PRF-109,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",59.34,-295.07,-31.5,60,normal
-LP-PRF-110,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-59.34,-295.07,-31.5,60,normal
-LP-PRF-111,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.6,-236.83,-31.5,60,normal
-LP-PRF-112,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.6,-236.83,-31.5,60,normal
-LP-PRF-113,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.68,-244.5,-31.5,60,normal
-LP-PRF-114,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.68,-244.5,-31.5,60,normal
-LP-PRF-115,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.01,-233.41,-31.5,60,normal
-LP-PRF-116,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.01,-233.41,-31.5,60,normal
-LP-PRF-117,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.64,-256.16,-31.5,60,normal
-LP-PRF-118,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.64,-256.16,-31.5,60,normal
-LP-PRF-119,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.81,-269.17,-31.5,60,normal
-LP-PRF-120,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.81,-269.17,-31.5,60,normal
-LP-PRF-121,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.05,-241.11,-31.5,60,normal
-LP-PRF-122,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.05,-241.11,-31.5,60,normal
-LP-PRF-123,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.82,-256.15,-31.5,60,normal
-LP-PRF-124,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.82,-256.15,-31.5,60,normal
-LP-PRF-125,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.7,-296.65,-31.5,60,normal
-LP-PRF-126,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.7,-296.65,-31.5,60,normal
-LP-PRF-127,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.25,-288.99,-31.5,60,normal
-LP-PRF-128,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.25,-288.99,-31.5,60,normal
-LP-PRF-129,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.76,-245.23,-31.5,60,normal
-LP-PRF-130,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.76,-245.23,-31.5,60,normal
-LP-PRF-131,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.92,-295.07,-31.5,60,normal
-LP-PRF-132,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.92,-295.07,-31.5,60,normal
-LP-PRF-133,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",49.83,-274.29,-31.5,60,normal
-LP-PRF-134,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-49.83,-274.29,-31.5,60,normal
-LP-PRF-135,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.6,-225.18,-31.5,60,normal
-LP-PRF-136,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.6,-225.18,-31.5,60,normal
-LP-PRF-137,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.36,-260.55,-31.5,60,normal
-LP-PRF-138,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.36,-260.55,-31.5,60,normal
-LP-PRF-139,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.78,-236.82,-31.5,60,normal
-LP-PRF-140,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.78,-236.82,-31.5,60,normal
-LP-PRF-141,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.78,-225.18,-31.5,60,normal
-LP-PRF-142,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.78,-225.18,-31.5,60,normal
-LP-PRF-143,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.84,-260.05,-31.5,60,normal
-LP-PRF-144,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.84,-260.05,-31.5,60,normal
-LP-PRF-145,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.67,-241.3,-31.5,60,normal
-LP-PRF-146,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.67,-241.3,-31.5,60,normal
-LP-PRF-147,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.03,-233.56,-31.5,60,normal
-LP-PRF-148,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.03,-233.56,-31.5,60,normal
-LP-PRF-149,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",73.61,-274.29,-31.5,60,normal
-LP-PRF-150,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-73.61,-274.29,-31.5,60,normal
-LP-PRF-151,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",73.61,-290.18,-31.5,60,normal
-LP-PRF-152,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-73.61,-290.18,-31.5,60,normal
-LP-PRF-153,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.79,-294.12,-31.5,60,normal
-LP-PRF-154,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.79,-294.12,-31.5,60,normal
-LP-PRF-155,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",71.72,-244.63,-31.5,60,normal
-LP-PRF-156,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-71.72,-244.63,-31.5,60,normal
-LP-PRF-157,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.8,-289.42,-31.5,60,normal
-LP-PRF-158,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.8,-289.42,-31.5,60,normal
-LP-PRF-159,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.44,-232.94,-31.5,60,normal
-LP-PRF-160,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.44,-232.94,-31.5,60,normal
-LP-PRF-161,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",70.05,-254.96,-31.5,60,normal
-LP-PRF-162,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-70.05,-254.96,-31.5,60,normal
-LP-PRF-163,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.61,-294.8,-31.5,60,normal
-LP-PRF-164,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.61,-294.8,-31.5,60,normal
-LP-PRF-165,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.27,-297.24,-31.5,60,normal
-LP-PRF-166,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.27,-297.24,-31.5,60,normal
-LP-PRF-167,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.72,-267.23,-31.5,60,normal
-LP-PRF-168,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.72,-267.23,-31.5,60,normal
-LP-PRF-169,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.03,-236.33,-31.5,60,normal
-LP-PRF-170,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.03,-236.33,-31.5,60,normal
-LP-PRF-171,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",51.91,-299.82,-31.5,60,normal
-LP-PRF-172,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-51.91,-299.82,-31.5,60,normal
-LP-PRF-173,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.96,-267.87,-31.5,60,normal
-LP-PRF-174,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.96,-267.87,-31.5,60,normal
-LP-PRF-175,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.41,-299.82,-31.5,60,normal
-LP-PRF-176,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.41,-299.82,-31.5,60,normal
-LP-PRF-177,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-222.66,-31.5,60,normal
-LP-PRF-178,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-222.66,-31.5,60,normal
-LP-PRF-179,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",58.29,-286.13,-31.5,60,normal
-LP-PRF-180,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-58.29,-286.13,-31.5,60,normal
-LP-PRF-181,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.17,-258.54,-31.5,60,normal
-LP-PRF-182,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.17,-258.54,-31.5,60,normal
-LP-PRF-183,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",46.96,-249.1,-31.5,60,normal
-LP-PRF-184,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-46.96,-249.1,-31.5,60,normal
-LP-PRF-185,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.15,-283.81,-31.5,60,normal
-LP-PRF-186,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.15,-283.81,-31.5,60,normal
-LP-PRF-187,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.9,-267.45,-31.5,60,normal
-LP-PRF-188,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.9,-267.45,-31.5,60,normal
-LP-PRF-189,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.69,-270.34,-31.5,60,normal
-LP-PRF-190,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.69,-270.34,-31.5,60,normal
-LP-PRF-191,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-279.86,-31.5,60,normal
-LP-PRF-192,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-279.86,-31.5,60,normal
-LP-PRL-1,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.19,-294.5,3.6,45,emergency
-LP-PRL-2,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.76,-267.79,3.6,45,emergency
+LP-PRF-61,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",64.36,-252.82,-31.5,45,emergency
+LP-PRF-62,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-64.36,-252.82,-31.5,45,emergency
+LP-PRF-63,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-276.86,-31.5,45,emergency
+LP-PRF-64,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-276.86,-31.5,45,emergency
+LP-PRF-65,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",72.58,-273.54,-31.5,45,emergency
+LP-PRF-66,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-72.58,-273.54,-31.5,45,emergency
+LP-PRF-67,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",49.86,-244.07,-31.5,45,emergency
+LP-PRF-68,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.86,-244.07,-31.5,45,emergency
+LP-PRF-69,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",54.77,-263.39,-31.5,45,emergency
+LP-PRF-70,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-54.77,-263.39,-31.5,45,emergency
+LP-PRF-71,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-247.74,-31.5,45,emergency
+LP-PRF-72,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-247.74,-31.5,45,emergency
+LP-PRF-73,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-281.36,-31.5,45,emergency
+LP-PRF-74,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-281.36,-31.5,45,emergency
+LP-PRF-75,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",47.95,-236.37,-31.5,45,emergency
+LP-PRF-76,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-47.95,-236.37,-31.5,45,emergency
+LP-PRF-77,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",74.72,-284.3,-31.5,45,emergency
+LP-PRF-78,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-74.72,-284.3,-31.5,45,emergency
+LP-PRF-79,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",76.16,-254.76,-31.5,45,emergency
+LP-PRF-80,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-76.16,-254.76,-31.5,45,emergency
+LP-PRF-81,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",65.85,-244.06,-31.5,45,emergency
+LP-PRF-82,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-65.85,-244.06,-31.5,45,emergency
+LP-PRF-83,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",52.75,-269.6,-31.5,45,emergency
+LP-PRF-84,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-52.75,-269.6,-31.5,45,emergency
+LP-PRF-85,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",47.73,-285.01,-31.5,45,emergency
+LP-PRF-86,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-47.73,-285.01,-31.5,45,emergency
+LP-PRF-87,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",52.92,-269.15,-31.5,45,emergency
+LP-PRF-88,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-52.92,-269.15,-31.5,45,emergency
+LP-PRF-89,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",53.79,-270.34,-31.5,45,emergency
+LP-PRF-90,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-53.79,-270.34,-31.5,45,emergency
+LP-PRF-91,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",60.79,-241.13,-31.5,45,emergency
+LP-PRF-92,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-60.79,-241.13,-31.5,45,emergency
+LP-PRF-93,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",57.9,-267.45,-31.5,45,emergency
+LP-PRF-94,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-57.9,-267.45,-31.5,45,emergency
+LP-PRF-95,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",58.08,-267.0,-31.5,45,emergency
+LP-PRF-96,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-58.08,-267.0,-31.5,45,emergency
+LP-PRF-97,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-238.44,-31.5,45,emergency
+LP-PRF-98,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.18,-238.44,-31.5,45,emergency
+LP-PRF-99,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",69.69,-270.34,-31.5,45,emergency
+LP-PRF-100,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-69.69,-270.34,-31.5,45,emergency
+LP-PRF-101,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",68.81,-269.17,-31.5,45,emergency
+LP-PRF-102,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-68.81,-269.17,-31.5,45,emergency
+LP-PRF-103,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",72.76,-273.09,-31.5,45,emergency
+LP-PRF-104,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-72.76,-273.09,-31.5,45,emergency
+LP-PRF-105,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.06,-270.21,-31.5,45,emergency
+LP-PRF-106,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-78.06,-270.21,-31.5,45,emergency
+LP-PRF-107,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.22,-271.7,-31.5,45,emergency
+LP-PRF-108,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-78.22,-271.7,-31.5,45,emergency
+LP-PRF-109,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",73.61,-274.29,-31.5,45,emergency
+LP-PRF-110,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-73.61,-274.29,-31.5,45,emergency
+LP-PRF-111,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",76.94,-261.0,-31.5,45,emergency
+LP-PRF-112,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-76.94,-261.0,-31.5,45,emergency
+LP-PRF-113,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.57,-274.97,-31.5,45,emergency
+LP-PRF-114,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-78.57,-274.97,-31.5,45,emergency
+LP-PRF-115,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.74,-276.47,-31.5,45,emergency
+LP-PRF-116,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-78.74,-276.47,-31.5,45,emergency
+LP-PRF-117,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.9,-277.96,-31.5,45,emergency
+LP-PRF-118,"Propellant hall, floor",32,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-78.9,-277.96,-31.5,45,emergency
+LP-PRF-119,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.93,-253.27,-31.5,60,normal
+LP-PRF-120,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.93,-253.27,-31.5,60,normal
+LP-PRF-121,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.84,-285.13,-31.5,60,normal
+LP-PRF-122,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.84,-285.13,-31.5,60,normal
+LP-PRF-123,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",66.02,-286.19,-31.5,60,normal
+LP-PRF-124,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-66.02,-286.19,-31.5,60,normal
+LP-PRF-125,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",58.29,-286.13,-31.5,60,normal
+LP-PRF-126,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-58.29,-286.13,-31.5,60,normal
+LP-PRF-127,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.97,-251.89,-31.5,60,normal
+LP-PRF-128,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.97,-251.89,-31.5,60,normal
+LP-PRF-129,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",72.76,-288.97,-31.5,60,normal
+LP-PRF-130,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-72.76,-288.97,-31.5,60,normal
+LP-PRF-131,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.92,-266.78,-31.5,60,normal
+LP-PRF-132,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.92,-266.78,-31.5,60,normal
+LP-PRF-133,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.06,-262.95,-31.5,60,normal
+LP-PRF-134,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.06,-262.95,-31.5,60,normal
+LP-PRF-135,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.19,-292.93,-31.5,60,normal
+LP-PRF-136,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.19,-292.93,-31.5,60,normal
+LP-PRF-137,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",59.34,-295.07,-31.5,60,normal
+LP-PRF-138,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-59.34,-295.07,-31.5,60,normal
+LP-PRF-139,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",55.8,-242.32,-31.5,60,normal
+LP-PRF-140,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-55.8,-242.32,-31.5,60,normal
+LP-PRF-141,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",66.74,-261.21,-31.5,60,normal
+LP-PRF-142,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-66.74,-261.21,-31.5,60,normal
+LP-PRF-143,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",49.87,-260.04,-31.5,60,normal
+LP-PRF-144,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-49.87,-260.04,-31.5,60,normal
+LP-PRF-145,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.6,-236.83,-31.5,60,normal
+LP-PRF-146,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.6,-236.83,-31.5,60,normal
+LP-PRF-147,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.01,-233.41,-31.5,60,normal
+LP-PRF-148,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.01,-233.41,-31.5,60,normal
+LP-PRF-149,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.64,-256.16,-31.5,60,normal
+LP-PRF-150,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.64,-256.16,-31.5,60,normal
+LP-PRF-151,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.31,-285.58,-31.5,60,normal
+LP-PRF-152,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.31,-285.58,-31.5,60,normal
+LP-PRF-153,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.63,-293.4,-31.5,60,normal
+LP-PRF-154,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.63,-293.4,-31.5,60,normal
+LP-PRF-155,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.7,-296.65,-31.5,60,normal
+LP-PRF-156,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.7,-296.65,-31.5,60,normal
+LP-PRF-157,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.76,-245.23,-31.5,60,normal
+LP-PRF-158,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.76,-245.23,-31.5,60,normal
+LP-PRF-159,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.6,-225.18,-31.5,60,normal
+LP-PRF-160,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.6,-225.18,-31.5,60,normal
+LP-PRF-161,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.68,-244.5,-31.5,60,normal
+LP-PRF-162,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.68,-244.5,-31.5,60,normal
+LP-PRF-163,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.51,-268.21,-31.5,60,normal
+LP-PRF-164,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.51,-268.21,-31.5,60,normal
+LP-PRF-165,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",51.14,-260.02,-31.5,60,normal
+LP-PRF-166,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-51.14,-260.02,-31.5,60,normal
+LP-PRF-167,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.78,-225.18,-31.5,60,normal
+LP-PRF-168,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.78,-225.18,-31.5,60,normal
+LP-PRF-169,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.75,-293.38,-31.5,60,normal
+LP-PRF-170,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.75,-293.38,-31.5,60,normal
+LP-PRF-171,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.67,-241.3,-31.5,60,normal
+LP-PRF-172,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.67,-241.3,-31.5,60,normal
+LP-PRF-173,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.9,-285.97,-31.5,60,normal
+LP-PRF-174,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.9,-285.97,-31.5,60,normal
+LP-PRF-175,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.61,-262.22,-31.5,60,normal
+LP-PRF-176,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.61,-262.22,-31.5,60,normal
+LP-PRF-177,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.03,-233.56,-31.5,60,normal
+LP-PRF-178,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.03,-233.56,-31.5,60,normal
+LP-PRF-179,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.27,-297.24,-31.5,60,normal
+LP-PRF-180,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.27,-297.24,-31.5,60,normal
+LP-PRF-181,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",71.72,-244.63,-31.5,60,normal
+LP-PRF-182,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-71.72,-244.63,-31.5,60,normal
+LP-PRF-183,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",49.83,-274.29,-31.5,60,normal
+LP-PRF-184,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-49.83,-274.29,-31.5,60,normal
+LP-PRF-185,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.44,-232.94,-31.5,60,normal
+LP-PRF-186,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.44,-232.94,-31.5,60,normal
+LP-PRF-187,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.61,-294.8,-31.5,60,normal
+LP-PRF-188,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.61,-294.8,-31.5,60,normal
+LP-PRF-189,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",70.05,-254.96,-31.5,60,normal
+LP-PRF-190,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-70.05,-254.96,-31.5,60,normal
+LP-PRF-191,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.89,-283.84,-31.5,60,normal
+LP-PRF-192,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.89,-283.84,-31.5,60,normal
+LP-PRF-193,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",51.91,-299.82,-31.5,60,normal
+LP-PRF-194,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-51.91,-299.82,-31.5,60,normal
+LP-PRF-195,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.69,-294.12,-31.5,60,normal
+LP-PRF-196,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.69,-294.12,-31.5,60,normal
+LP-PRF-197,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.8,-289.42,-31.5,60,normal
+LP-PRF-198,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.8,-289.42,-31.5,60,normal
+LP-PRF-199,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-222.66,-31.5,60,normal
+LP-PRF-200,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-222.66,-31.5,60,normal
+LP-PRF-201,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.66,-267.0,-31.5,60,normal
+LP-PRF-202,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.66,-267.0,-31.5,60,normal
+LP-PRF-203,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.42,-234.13,-31.5,60,normal
+LP-PRF-204,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.42,-234.13,-31.5,60,normal
+LP-PRF-205,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",67.12,-244.04,-31.5,60,normal
+LP-PRF-206,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-67.12,-244.04,-31.5,60,normal
+LP-PRF-207,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-253.58,-31.5,60,normal
+LP-PRF-208,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-253.58,-31.5,60,normal
+LP-PRF-209,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.91,-299.82,-31.5,60,normal
+LP-PRF-210,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.91,-299.82,-31.5,60,normal
+LP-PRF-211,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.95,-262.93,-31.5,60,normal
+LP-PRF-212,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.95,-262.93,-31.5,60,normal
+LP-PRF-213,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.66,-219.0,-31.5,60,normal
+LP-PRF-214,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.66,-219.0,-31.5,60,normal
+LP-PRF-215,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.03,-288.99,-31.5,60,normal
+LP-PRF-216,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.03,-288.99,-31.5,60,normal
+LP-PRF-217,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.03,-236.33,-31.5,60,normal
+LP-PRF-218,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.03,-236.33,-31.5,60,normal
+LP-PRF-219,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.23,-249.12,-31.5,60,normal
+LP-PRF-220,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.23,-249.12,-31.5,60,normal
+LP-PRF-221,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",67.11,-260.01,-31.5,60,normal
+LP-PRF-222,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-67.11,-260.01,-31.5,60,normal
+LP-PRF-223,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.37,-276.67,-31.5,60,normal
+LP-PRF-224,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.37,-276.67,-31.5,60,normal
+LP-PRF-225,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.41,-299.82,-31.5,60,normal
+LP-PRF-226,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.41,-299.82,-31.5,60,normal
+LP-PRF-227,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.1,-288.96,-31.5,60,normal
+LP-PRF-228,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.1,-288.96,-31.5,60,normal
+LP-PRF-229,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.57,-250.01,-31.5,60,normal
+LP-PRF-230,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.57,-250.01,-31.5,60,normal
+LP-PRF-231,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.46,-215.45,-31.5,60,normal
+LP-PRF-232,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.46,-215.45,-31.5,60,normal
+LP-PRF-233,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-266.36,-31.5,60,normal
+LP-PRF-234,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-266.36,-31.5,60,normal
+LP-PRF-235,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",66.91,-299.82,-31.5,60,normal
+LP-PRF-236,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-66.91,-299.82,-31.5,60,normal
+LP-PRF-237,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.54,-265.74,-31.5,60,normal
+LP-PRF-238,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.54,-265.74,-31.5,60,normal
+LP-PRF-239,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.65,-225.9,-31.5,60,normal
+LP-PRF-240,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.65,-225.9,-31.5,60,normal
+LP-PRF-241,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-290.66,-31.5,60,normal
+LP-PRF-242,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-290.66,-31.5,60,normal
+LP-PRF-243,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",58.93,-268.21,-31.5,60,normal
+LP-PRF-244,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-58.93,-268.21,-31.5,60,normal
+LP-PRF-245,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-249.24,-31.5,60,normal
+LP-PRF-246,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-249.24,-31.5,60,normal
+LP-PRF-247,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.72,-278.7,-31.5,60,normal
+LP-PRF-248,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.72,-278.7,-31.5,60,normal
+LP-PRF-249,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.29,-284.53,-31.5,60,normal
+LP-PRF-250,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.29,-284.53,-31.5,60,normal
+LP-PRF-251,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.97,-213.18,-31.5,60,normal
+LP-PRF-252,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.97,-213.18,-31.5,60,normal
+LP-PRF-253,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-230.94,-31.5,60,normal
+LP-PRF-254,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-230.94,-31.5,60,normal
+LP-PRF-255,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.93,-251.46,-31.5,60,normal
+LP-PRF-256,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.93,-251.46,-31.5,60,normal
+LP-PRF-257,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.1,-278.23,-31.5,60,normal
+LP-PRF-258,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.1,-278.23,-31.5,60,normal
+LP-PRF-259,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.22,-262.97,-31.5,60,normal
+LP-PRF-260,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.22,-262.97,-31.5,60,normal
+LP-PRF-261,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",58.08,-295.06,-31.5,60,normal
+LP-PRF-262,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-58.08,-295.06,-31.5,60,normal
+LP-PRF-263,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",51.13,-244.03,-31.5,60,normal
+LP-PRF-264,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-51.13,-244.03,-31.5,60,normal
+LP-PRF-265,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.03,-224.71,-31.5,60,normal
+LP-PRF-266,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.03,-224.71,-31.5,60,normal
+LP-PRF-267,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.42,-282.72,-31.5,60,normal
+LP-PRF-268,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.42,-282.72,-31.5,60,normal
+LP-PRF-269,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",61.67,-242.31,-31.5,60,normal
+LP-PRF-270,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-61.67,-242.31,-31.5,60,normal
+LP-PRF-271,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.19,-269.15,-31.5,60,normal
+LP-PRF-272,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.19,-269.15,-31.5,60,normal
+LP-PRF-273,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.76,-259.51,-31.5,60,normal
+LP-PRF-274,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.76,-259.51,-31.5,60,normal
+LP-PRF-275,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.25,-288.99,-31.5,60,normal
+LP-PRF-276,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.25,-288.99,-31.5,60,normal
+LP-PRF-277,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",46.78,-255.42,-31.5,60,normal
+LP-PRF-278,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-46.78,-255.42,-31.5,60,normal
+LP-PRF-279,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.07,-231.29,-31.5,60,normal
+LP-PRF-280,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.07,-231.29,-31.5,60,normal
+LP-PRF-281,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.48,-267.45,-31.5,60,normal
+LP-PRF-282,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.48,-267.45,-31.5,60,normal
+LP-PRF-283,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.89,-278.25,-31.5,60,normal
+LP-PRF-284,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.89,-278.25,-31.5,60,normal
+LP-PRF-285,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",60.79,-262.94,-31.5,60,normal
+LP-PRF-286,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-60.79,-262.94,-31.5,60,normal
+LP-PRF-287,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",73.61,-290.18,-31.5,60,normal
+LP-PRF-288,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-73.61,-290.18,-31.5,60,normal
+LP-PRF-289,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.37,-228.59,-31.5,60,normal
+LP-PRF-290,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.37,-228.59,-31.5,60,normal
+LP-PRF-291,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",70.07,-269.13,-31.5,60,normal
+LP-PRF-292,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-70.07,-269.13,-31.5,60,normal
+LP-PRF-293,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.77,-241.57,-31.5,60,normal
+LP-PRF-294,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.77,-241.57,-31.5,60,normal
+LP-PRF-295,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",49.7,-260.48,-31.5,60,normal
+LP-PRF-296,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-49.7,-260.48,-31.5,60,normal
+LP-PRF-297,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",60.61,-263.4,-31.5,60,normal
+LP-PRF-298,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-60.61,-263.4,-31.5,60,normal
+LP-PRF-299,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.92,-292.93,-31.5,60,normal
+LP-PRF-300,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.92,-292.93,-31.5,60,normal
+LP-PRF-301,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.76,-279.44,-31.5,60,normal
+LP-PRF-302,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.76,-279.44,-31.5,60,normal
+LP-PRF-303,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-269.36,-31.5,60,normal
+LP-PRF-304,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-269.36,-31.5,60,normal
+LP-PRF-305,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",46.96,-249.1,-31.5,60,normal
+LP-PRF-306,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-46.96,-249.1,-31.5,60,normal
+LP-PRF-307,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.22,-241.13,-31.5,60,normal
+LP-PRF-308,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.22,-241.13,-31.5,60,normal
+LP-PRF-309,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.66,-250.3,-31.5,60,normal
+LP-PRF-310,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.66,-250.3,-31.5,60,normal
+LP-PRF-311,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.48,-295.51,-31.5,60,normal
+LP-PRF-312,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.48,-295.51,-31.5,60,normal
+LP-PRF-313,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.96,-274.07,-31.5,60,normal
+LP-PRF-314,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.96,-274.07,-31.5,60,normal
+LP-PRF-315,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.29,-288.27,-31.5,60,normal
+LP-PRF-316,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.29,-288.27,-31.5,60,normal
+LP-PRF-317,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",67.97,-238.8,-31.5,60,normal
+LP-PRF-318,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-67.97,-238.8,-31.5,60,normal
+LP-PRF-319,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.68,-260.5,-31.5,60,normal
+LP-PRF-320,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.68,-260.5,-31.5,60,normal
+LP-PRF-321,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.35,-256.25,-31.5,60,normal
+LP-PRF-322,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.35,-256.25,-31.5,60,normal
+LP-PRF-323,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.74,-261.22,-31.5,60,normal
+LP-PRF-324,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.74,-261.22,-31.5,60,normal
+LP-PRF-325,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-217.39,-31.5,60,normal
+LP-PRF-326,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-217.39,-31.5,60,normal
+LP-PRF-327,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",61.65,-264.15,-31.5,60,normal
+LP-PRF-328,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-61.65,-264.15,-31.5,60,normal
+LP-PRF-329,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.61,-284.0,-31.5,60,normal
+LP-PRF-330,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.61,-284.0,-31.5,60,normal
+LP-PRF-331,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.65,-295.84,-31.5,60,normal
+LP-PRF-332,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.65,-295.84,-31.5,60,normal
+LP-PRF-333,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",66.72,-245.24,-31.5,60,normal
+LP-PRF-334,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-66.72,-245.24,-31.5,60,normal
+LP-PRF-335,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",72.58,-289.42,-31.5,60,normal
+LP-PRF-336,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-72.58,-289.42,-31.5,60,normal
+LP-PRF-337,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",49.21,-236.35,-31.5,60,normal
+LP-PRF-338,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-49.21,-236.35,-31.5,60,normal
+LP-PRF-339,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.81,-292.95,-31.5,60,normal
+LP-PRF-340,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.81,-292.95,-31.5,60,normal
+LP-PRF-341,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.84,-260.05,-31.5,60,normal
+LP-PRF-342,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.84,-260.05,-31.5,60,normal
+LP-PRF-343,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.15,-283.81,-31.5,60,normal
+LP-PRF-344,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.15,-283.81,-31.5,60,normal
+LP-PRF-345,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.81,-244.87,-31.5,60,normal
+LP-PRF-346,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.81,-244.87,-31.5,60,normal
+LP-PRF-347,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.93,-267.02,-31.5,60,normal
+LP-PRF-348,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.93,-267.02,-31.5,60,normal
+LP-PRF-349,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.64,-274.33,-31.5,60,normal
+LP-PRF-350,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.64,-274.33,-31.5,60,normal
+LP-PRF-351,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.9,-295.51,-31.5,60,normal
+LP-PRF-352,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.9,-295.51,-31.5,60,normal
+LP-PRF-353,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.67,-244.16,-31.5,60,normal
+LP-PRF-354,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.67,-244.16,-31.5,60,normal
+LP-PRF-355,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.78,-254.95,-31.5,60,normal
+LP-PRF-356,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.78,-254.95,-31.5,60,normal
+LP-PRF-357,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.91,-299.82,-31.5,60,normal
+LP-PRF-358,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.91,-299.82,-31.5,60,normal
+LP-PRF-359,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.44,-228.12,-31.5,60,normal
+LP-PRF-360,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.44,-228.12,-31.5,60,normal
+LP-PRF-361,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.6,-255.41,-31.5,60,normal
+LP-PRF-362,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.6,-255.41,-31.5,60,normal
+LP-PRF-363,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-279.86,-31.5,60,normal
+LP-PRF-364,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-279.86,-31.5,60,normal
+LP-PRF-365,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.25,-281.22,-31.5,60,normal
+LP-PRF-366,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.25,-281.22,-31.5,60,normal
+LP-PRF-367,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.78,-249.12,-31.5,60,normal
+LP-PRF-368,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.78,-249.12,-31.5,60,normal
+LP-PRF-369,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-252.08,-31.5,60,normal
+LP-PRF-370,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-252.08,-31.5,60,normal
+LP-PRF-371,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.96,-272.57,-31.5,60,normal
+LP-PRF-372,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.96,-272.57,-31.5,60,normal
+LP-PRF-373,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.6,-249.59,-31.5,60,normal
+LP-PRF-374,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.6,-249.59,-31.5,60,normal
+LP-PRF-375,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",78.88,-280.0,-31.5,60,normal
+LP-PRF-376,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-78.88,-280.0,-31.5,60,normal
+LP-PRF-377,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-282.86,-31.5,60,normal
+LP-PRF-378,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-282.86,-31.5,60,normal
+LP-PRF-379,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.92,-295.07,-31.5,60,normal
+LP-PRF-380,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.92,-295.07,-31.5,60,normal
+LP-PRF-381,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.56,-274.69,-31.5,60,normal
+LP-PRF-382,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.56,-274.69,-31.5,60,normal
+LP-PRF-383,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-278.36,-31.5,60,normal
+LP-PRF-384,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-278.36,-31.5,60,normal
+LP-PRF-385,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-251.52,-31.5,60,normal
+LP-PRF-386,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-251.52,-31.5,60,normal
+LP-PRF-387,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.24,-273.72,-31.5,60,normal
+LP-PRF-388,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.24,-273.72,-31.5,60,normal
+LP-PRF-389,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.58,-284.21,-31.5,60,normal
+LP-PRF-390,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.58,-284.21,-31.5,60,normal
+LP-PRF-391,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-275.36,-31.5,60,normal
+LP-PRF-392,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-275.36,-31.5,60,normal
+LP-PRF-393,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",64.09,-233.87,-31.5,60,normal
+LP-PRF-394,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-64.09,-233.87,-31.5,60,normal
+LP-PRF-395,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",43.27,-241.13,-31.5,60,normal
+LP-PRF-396,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-43.27,-241.13,-31.5,60,normal
+LP-PRF-397,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-273.86,-31.5,60,normal
+LP-PRF-398,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-273.86,-31.5,60,normal
+LP-PRF-399,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",78.38,-273.2,-31.5,60,normal
+LP-PRF-400,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-78.38,-273.2,-31.5,60,normal
+LP-PRF-401,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.36,-266.75,-31.5,60,normal
+LP-PRF-402,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.36,-266.75,-31.5,60,normal
+LP-PRF-403,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.89,-268.72,-31.5,60,normal
+LP-PRF-404,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.89,-268.72,-31.5,60,normal
+LP-PRF-405,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-259.58,-31.5,60,normal
+LP-PRF-406,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-259.58,-31.5,60,normal
+LP-PRF-407,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-261.08,-31.5,60,normal
+LP-PRF-408,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-261.08,-31.5,60,normal
+LP-PRF-409,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.66,-237.54,-31.5,60,normal
+LP-PRF-410,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.66,-237.54,-31.5,60,normal
+LP-PRF-411,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.79,-284.53,-31.5,60,normal
+LP-PRF-412,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.79,-284.53,-31.5,60,normal
+LP-PRF-413,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",49.66,-217.88,-31.5,60,normal
+LP-PRF-414,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-49.66,-217.88,-31.5,60,normal
+LP-PRF-415,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.32,-250.6,-31.5,60,normal
+LP-PRF-416,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.32,-250.6,-31.5,60,normal
+LP-PRF-417,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-263.36,-31.5,60,normal
+LP-PRF-418,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-263.36,-31.5,60,normal
+LP-PRF-419,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.31,-244.87,-31.5,60,normal
+LP-PRF-420,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.31,-244.87,-31.5,60,normal
+LP-PRF-421,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.72,-267.23,-31.5,60,normal
+LP-PRF-422,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.72,-267.23,-31.5,60,normal
+LP-PRF-423,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-255.08,-31.5,60,normal
+LP-PRF-424,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-255.08,-31.5,60,normal
+LP-PRF-425,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-292.16,-31.5,60,normal
+LP-PRF-426,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-292.16,-31.5,60,normal
+LP-PRF-427,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-264.86,-31.5,60,normal
+LP-PRF-428,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-264.86,-31.5,60,normal
+LP-PRF-429,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-267.86,-31.5,60,normal
+LP-PRF-430,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-267.86,-31.5,60,normal
+LP-PRF-431,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-246.24,-31.5,60,normal
+LP-PRF-432,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-246.24,-31.5,60,normal
+LP-PRF-433,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",78.64,-279.11,-31.5,60,normal
+LP-PRF-434,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-78.64,-279.11,-31.5,60,normal
+LP-PRF-435,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-258.08,-31.5,60,normal
+LP-PRF-436,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-258.08,-31.5,60,normal
+LP-PRF-437,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.47,-252.62,-31.5,60,normal
+LP-PRF-438,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.47,-252.62,-31.5,60,normal
+LP-PRF-439,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",46.84,-278.27,-31.5,60,normal
+LP-PRF-440,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-46.84,-278.27,-31.5,60,normal
+LP-PRF-441,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.35,-264.25,-31.5,60,normal
+LP-PRF-442,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.35,-264.25,-31.5,60,normal
+LP-PRF-443,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.77,-285.01,-31.5,60,normal
+LP-PRF-444,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.77,-285.01,-31.5,60,normal
+LP-PRF-445,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",44.37,-233.41,-31.5,60,normal
+LP-PRF-446,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-44.37,-233.41,-31.5,60,normal
+LP-PRF-447,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.83,-237.54,-31.5,60,normal
+LP-PRF-448,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.83,-237.54,-31.5,60,normal
+LP-PRF-449,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-293.66,-31.5,60,normal
+LP-PRF-450,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-293.66,-31.5,60,normal
+LP-PRF-451,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",60.91,-299.82,-31.5,60,normal
+LP-PRF-452,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-60.91,-299.82,-31.5,60,normal
+LP-PRF-453,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.16,-278.25,-31.5,60,normal
+LP-PRF-454,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.16,-278.25,-31.5,60,normal
+LP-PRF-455,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.26,-290.45,-31.5,60,normal
+LP-PRF-456,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.26,-290.45,-31.5,60,normal
+LP-PRF-457,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.93,-287.47,-31.5,60,normal
+LP-PRF-458,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.93,-287.47,-31.5,60,normal
+LP-PRF-459,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.41,-299.82,-31.5,60,normal
+LP-PRF-460,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.41,-299.82,-31.5,60,normal
+LP-PRF-461,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.91,-299.82,-31.5,60,normal
+LP-PRF-462,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.91,-299.82,-31.5,60,normal
+LP-PRF-463,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.32,-291.95,-31.5,60,normal
+LP-PRF-464,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.32,-291.95,-31.5,60,normal
+LP-PRF-465,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.17,-258.54,-31.5,60,normal
+LP-PRF-466,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.17,-258.54,-31.5,60,normal
+LP-PRF-467,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",59.41,-299.82,-31.5,60,normal
+LP-PRF-468,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-59.41,-299.82,-31.5,60,normal
+LP-PRF-469,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.9,-239.98,-31.5,60,normal
+LP-PRF-470,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.9,-239.98,-31.5,60,normal
+LP-PRF-471,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",50.41,-299.82,-31.5,60,normal
+LP-PRF-472,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-50.41,-299.82,-31.5,60,normal
+LP-PRF-473,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.79,-253.5,-31.5,60,normal
+LP-PRF-474,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.79,-253.5,-31.5,60,normal
+LP-PRF-475,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.78,-236.82,-31.5,60,normal
+LP-PRF-476,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.78,-236.82,-31.5,60,normal
+LP-PRF-477,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-270.86,-31.5,60,normal
+LP-PRF-478,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-270.86,-31.5,60,normal
+LP-PRF-479,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",68.41,-299.82,-31.5,60,normal
+LP-PRF-480,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-68.41,-299.82,-31.5,60,normal
+LP-PRF-481,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",72.81,-244.91,-31.5,60,normal
+LP-PRF-482,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-72.81,-244.91,-31.5,60,normal
+LP-PRF-483,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.41,-299.82,-31.5,60,normal
+LP-PRF-484,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.41,-299.82,-31.5,60,normal
+LP-PRF-485,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",63.91,-299.82,-31.5,60,normal
+LP-PRF-486,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-63.91,-299.82,-31.5,60,normal
+LP-PRF-487,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.75,-251.5,-31.5,60,normal
+LP-PRF-488,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.75,-251.5,-31.5,60,normal
+LP-PRF-489,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",73.74,-246.08,-31.5,60,normal
+LP-PRF-490,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-73.74,-246.08,-31.5,60,normal
+LP-PRF-491,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",67.04,-237.62,-31.5,60,normal
+LP-PRF-492,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-67.04,-237.62,-31.5,60,normal
+LP-PRF-493,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",71.69,-243.51,-31.5,60,normal
+LP-PRF-494,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-71.69,-243.51,-31.5,60,normal
+LP-PRF-495,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.32,-293.45,-31.5,60,normal
+LP-PRF-496,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.32,-293.45,-31.5,60,normal
+LP-PRF-497,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.41,-299.82,-31.5,60,normal
+LP-PRF-498,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.41,-299.82,-31.5,60,normal
+LP-PRF-499,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",47.41,-299.82,-31.5,60,normal
+LP-PRF-500,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-47.41,-299.82,-31.5,60,normal
+LP-PRF-501,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.91,-299.82,-31.5,60,normal
+LP-PRF-502,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.91,-299.82,-31.5,60,normal
+LP-PRF-503,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.98,-273.09,-31.5,60,normal
+LP-PRF-504,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.98,-273.09,-31.5,60,normal
+LP-PRF-505,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",69.83,-241.16,-31.5,60,normal
+LP-PRF-506,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-69.83,-241.16,-31.5,60,normal
+LP-PRF-507,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.06,-234.13,-31.5,60,normal
+LP-PRF-508,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.06,-234.13,-31.5,60,normal
+LP-PRF-509,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.67,-247.25,-31.5,60,normal
+LP-PRF-510,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.67,-247.25,-31.5,60,normal
+LP-PRF-511,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",71.41,-299.82,-31.5,60,normal
+LP-PRF-512,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-71.41,-299.82,-31.5,60,normal
+LP-PRF-513,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.32,-294.95,-31.5,60,normal
+LP-PRF-514,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.32,-294.95,-31.5,60,normal
+LP-PRF-515,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.41,-299.82,-31.5,60,normal
+LP-PRF-516,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.41,-299.82,-31.5,60,normal
+LP-PRF-517,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.91,-299.82,-31.5,60,normal
+LP-PRF-518,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.91,-299.82,-31.5,60,normal
+LP-PRF-519,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-236.94,-31.5,60,normal
+LP-PRF-520,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-236.94,-31.5,60,normal
+LP-PRF-521,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.77,-285.98,-31.5,60,normal
+LP-PRF-522,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.77,-285.98,-31.5,60,normal
+LP-PRF-523,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.91,-299.82,-31.5,60,normal
+LP-PRF-524,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.91,-299.82,-31.5,60,normal
+LP-PRF-525,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",75.38,-248.52,-31.5,60,normal
+LP-PRF-526,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-75.38,-248.52,-31.5,60,normal
+LP-PRF-527,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.41,-299.82,-31.5,60,normal
+LP-PRF-528,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.41,-299.82,-31.5,60,normal
+LP-PRF-529,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-235.44,-31.5,60,normal
+LP-PRF-530,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-235.44,-31.5,60,normal
+LP-PRF-531,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.32,-296.73,-31.5,60,normal
+LP-PRF-532,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.32,-296.73,-31.5,60,normal
+LP-PRF-533,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",77.13,-262.49,-31.5,60,normal
+LP-PRF-534,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-77.13,-262.49,-31.5,60,normal
+LP-PRF-535,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",61.14,-230.11,-31.5,60,normal
+LP-PRF-536,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-61.14,-230.11,-31.5,60,normal
+LP-PRF-537,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.02,-297.36,-31.5,60,normal
+LP-PRF-538,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.02,-297.36,-31.5,60,normal
+LP-PRF-539,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",78.52,-298.02,-31.5,60,normal
+LP-PRF-540,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-78.52,-298.02,-31.5,60,normal
+LP-PRF-541,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.76,-236.39,-31.5,60,normal
+LP-PRF-542,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.76,-236.39,-31.5,60,normal
+LP-PRF-543,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-289.16,-31.5,60,normal
+LP-PRF-544,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-289.16,-31.5,60,normal
+LP-PRF-545,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",70.76,-242.33,-31.5,60,normal
+LP-PRF-546,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-70.76,-242.33,-31.5,60,normal
+LP-PRF-547,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",79.77,-298.31,-31.5,60,normal
+LP-PRF-548,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-79.77,-298.31,-31.5,60,normal
+LP-PRF-549,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",78.91,-299.82,-31.5,60,normal
+LP-PRF-550,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-78.91,-299.82,-31.5,60,normal
+LP-PRF-551,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.02,-235.05,-31.5,60,normal
+LP-PRF-552,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.02,-235.05,-31.5,60,normal
+LP-PRF-553,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.32,-298.23,-31.5,60,normal
+LP-PRF-554,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.32,-298.23,-31.5,60,normal
+LP-PRF-555,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.79,-294.12,-31.5,60,normal
+LP-PRF-556,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.79,-294.12,-31.5,60,normal
+LP-PRF-557,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-233.94,-31.5,60,normal
+LP-PRF-558,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-233.94,-31.5,60,normal
+LP-PRF-559,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",76.34,-257.59,-31.5,60,normal
+LP-PRF-560,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-76.34,-257.59,-31.5,60,normal
+LP-PRF-561,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",60.2,-228.94,-31.5,60,normal
+LP-PRF-562,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-60.2,-228.94,-31.5,60,normal
+LP-PRF-563,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",80.32,-299.73,-31.5,60,normal
+LP-PRF-564,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-80.32,-299.73,-31.5,60,normal
+LP-PRF-565,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-232.44,-31.5,60,normal
+LP-PRF-566,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-232.44,-31.5,60,normal
+LP-PRF-567,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.18,-232.96,-31.5,60,normal
+LP-PRF-568,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.18,-232.96,-31.5,60,normal
+LP-PRF-569,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.01,-228.59,-31.5,60,normal
+LP-PRF-570,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.01,-228.59,-31.5,60,normal
+LP-PRF-571,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.83,-225.9,-31.5,60,normal
+LP-PRF-572,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.83,-225.9,-31.5,60,normal
+LP-PRF-573,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",74.02,-273.1,-31.5,60,normal
+LP-PRF-574,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-74.02,-273.1,-31.5,60,normal
+LP-PRF-575,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",58.11,-226.78,-31.5,60,normal
+LP-PRF-576,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-58.11,-226.78,-31.5,60,normal
+LP-PRF-577,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.18,-228.14,-31.5,60,normal
+LP-PRF-578,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.18,-228.14,-31.5,60,normal
+LP-PRF-579,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.39,-239.73,-31.5,60,normal
+LP-PRF-580,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.39,-239.73,-31.5,60,normal
+LP-PRF-581,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",56.02,-225.27,-31.5,60,normal
+LP-PRF-582,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-56.02,-225.27,-31.5,60,normal
+LP-PRF-583,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",65.93,-236.23,-31.5,60,normal
+LP-PRF-584,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-65.93,-236.23,-31.5,60,normal
+LP-PRF-585,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",54.79,-223.35,-31.5,60,normal
+LP-PRF-586,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-54.79,-223.35,-31.5,60,normal
+LP-PRF-587,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",57.06,-229.31,-31.5,60,normal
+LP-PRF-588,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-57.06,-229.31,-31.5,60,normal
+LP-PRF-589,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.05,-241.11,-31.5,60,normal
+LP-PRF-590,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.05,-241.11,-31.5,60,normal
+LP-PRF-591,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",48.63,-217.14,-31.5,60,normal
+LP-PRF-592,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-48.63,-217.14,-31.5,60,normal
+LP-PRF-593,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",51.67,-220.11,-31.5,60,normal
+LP-PRF-594,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-51.67,-220.11,-31.5,60,normal
+LP-PRF-595,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.77,-224.73,-31.5,60,normal
+LP-PRF-596,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.77,-224.73,-31.5,60,normal
+LP-PRF-597,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-219.66,-31.5,60,normal
+LP-PRF-598,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-219.66,-31.5,60,normal
+LP-PRF-599,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-215.89,-31.5,60,normal
+LP-PRF-600,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-215.89,-31.5,60,normal
+LP-PRF-601,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.47,-213.18,-31.5,60,normal
+LP-PRF-602,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.47,-213.18,-31.5,60,normal
+LP-PRF-603,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-214.39,-31.5,60,normal
+LP-PRF-604,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-214.39,-31.5,60,normal
+LP-PRF-605,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-225.66,-31.5,60,normal
+LP-PRF-606,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-225.66,-31.5,60,normal
+LP-PRF-607,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",52.7,-221.19,-31.5,60,normal
+LP-PRF-608,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-52.7,-221.19,-31.5,60,normal
+LP-PRF-609,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-221.16,-31.5,60,normal
+LP-PRF-610,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-221.16,-31.5,60,normal
+LP-PRF-611,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",53.74,-222.27,-31.5,60,normal
+LP-PRF-612,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-53.74,-222.27,-31.5,60,normal
+LP-PRF-613,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-227.16,-31.5,60,normal
+LP-PRF-614,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-227.16,-31.5,60,normal
+LP-PRF-615,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",62.99,-232.47,-31.5,60,normal
+LP-PRF-616,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-62.99,-232.47,-31.5,60,normal
+LP-PRF-617,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",46.46,-214.33,-31.5,60,normal
+LP-PRF-618,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-46.46,-214.33,-31.5,60,normal
+LP-PRF-619,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",42.18,-224.16,-31.5,60,normal
+LP-PRF-620,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-42.18,-224.16,-31.5,60,normal
+LP-PRF-621,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",45.46,-213.22,-31.5,60,normal
+LP-PRF-622,"Propellant hall, floor",32,P2,"Floodlight, Class I Division 2 Group B",-45.46,-213.22,-31.5,60,normal
+LP-PRL-1,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",47.98,-261.62,3.6,45,emergency
+LP-PRL-2,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.19,-294.5,3.6,45,emergency
 LP-PRL-3,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.19,-242.42,3.6,45,emergency
 LP-PRL-4,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",71.05,-296.64,3.6,45,emergency
-LP-PRL-5,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.18,-255.98,3.6,45,emergency
-LP-PRL-6,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",66.09,-264.24,3.6,45,emergency
-LP-PRL-7,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",46.76,-281.47,3.6,45,emergency
-LP-PRL-8,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",61.38,-238.83,3.6,45,emergency
-LP-PRL-9,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.53,-229.76,3.6,45,emergency
-LP-PRL-10,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",59.08,-299.43,3.6,45,emergency
-LP-PRL-11,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.22,-278.66,3.6,45,emergency
-LP-PRL-12,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",72.23,-249.96,3.6,45,emergency
-LP-PRL-13,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",53.72,-222.56,3.6,45,emergency
-LP-PRL-14,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",74.3,-292.62,3.6,45,emergency
-LP-PRL-15,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",50.67,-268.44,3.6,45,emergency
-LP-PRL-16,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",59.78,-230.86,3.6,45,emergency
-LP-PRL-17,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",69.92,-266.78,3.6,45,emergency
-LP-PRL-18,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.61,-294.9,3.6,45,emergency
-LP-PRL-19,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.03,-247.22,3.6,45,emergency
-LP-PRL-20,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",52.74,-296.61,3.6,60,normal
-LP-PRL-21,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",47.22,-273.59,3.6,60,normal
-LP-PRL-22,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",46.85,-239.76,3.6,60,normal
-LP-PRL-23,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",48.19,-293.0,3.6,60,normal
-LP-PRL-24,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",47.47,-258.47,3.6,60,normal
-LP-PRL-25,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",55.7,-238.44,3.6,60,normal
+LP-PRL-5,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",66.13,-264.21,3.6,45,emergency
+LP-PRL-6,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",45.94,-276.66,3.6,45,emergency
+LP-PRL-7,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",61.33,-238.82,3.6,45,emergency
+LP-PRL-8,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.62,-229.48,3.6,45,emergency
+LP-PRL-9,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",59.13,-299.46,3.6,45,emergency
+LP-PRL-10,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",78.21,-278.61,3.6,45,emergency
+LP-PRL-11,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",72.22,-249.91,3.6,45,emergency
+LP-PRL-12,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.54,-251.5,3.6,45,emergency
+LP-PRL-13,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",54.83,-225.47,3.6,45,emergency
+LP-PRL-14,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",53.79,-268.95,3.6,45,emergency
+LP-PRL-15,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.63,-288.65,3.6,45,emergency
+LP-PRL-16,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",74.34,-292.58,3.6,45,emergency
+LP-PRL-17,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",69.87,-266.75,3.6,45,emergency
+LP-PRL-18,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",58.74,-235.13,3.6,45,emergency
+LP-PRL-19,"Propellant hall, lower walkway",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",45.18,-224.21,3.6,45,emergency
+LP-PRL-20,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",48.76,-267.79,3.6,60,normal
+LP-PRL-21,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",46.85,-239.76,3.6,60,normal
+LP-PRL-22,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",52.74,-296.61,3.6,60,normal
+LP-PRL-23,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",46.94,-261.39,3.6,60,normal
+LP-PRL-24,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",48.19,-293.0,3.6,60,normal
+LP-PRL-25,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",55.73,-238.4,3.6,60,normal
 LP-PRL-26,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",66.45,-297.76,3.6,60,normal
-LP-PRL-27,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",52.84,-262.76,3.6,60,normal
-LP-PRL-28,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",46.81,-251.52,3.6,60,normal
-LP-PRL-29,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",74.34,-296.61,3.6,60,normal
-LP-PRL-30,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-278.48,3.6,60,normal
-LP-PRL-31,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",45.81,-262.43,3.6,60,normal
-LP-PRL-32,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",47.97,-287.3,3.6,60,normal
-LP-PRL-33,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",51.67,-240.32,3.6,60,normal
-LP-PRL-34,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",61.55,-263.82,3.6,60,normal
-LP-PRL-35,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",56.82,-297.49,3.6,60,normal
-LP-PRL-36,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",56.09,-267.81,3.6,60,normal
-LP-PRL-37,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",45.9,-299.82,3.6,60,normal
-LP-PRL-38,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.62,-272.85,3.6,60,normal
-LP-PRL-39,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-235.42,3.6,60,normal
-LP-PRL-40,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-247.71,3.6,60,normal
-LP-PRL-41,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",45.23,-224.21,3.6,60,normal
-LP-PRL-42,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",73.5,-269.48,3.6,60,normal
-LP-PRL-43,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",68.56,-258.54,3.6,60,normal
-LP-PRL-44,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",75.09,-287.16,3.6,60,normal
-LP-PRL-45,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",64.9,-242.67,3.6,60,normal
-LP-PRL-46,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",68.89,-247.07,3.6,60,normal
-LP-PRL-47,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",74.94,-275.5,3.6,60,normal
-LP-PRL-48,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",44.4,-284.53,3.6,60,normal
+LP-PRL-27,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",47.43,-248.59,3.6,60,normal
+LP-PRL-28,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",44.45,-284.53,3.6,60,normal
+LP-PRL-29,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",54.19,-263.4,3.6,60,normal
+LP-PRL-30,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",74.29,-296.61,3.6,60,normal
+LP-PRL-31,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.59,-294.95,3.6,60,normal
+LP-PRL-32,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",46.95,-254.51,3.6,60,normal
+LP-PRL-33,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",48.53,-270.55,3.6,60,normal
+LP-PRL-34,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",51.67,-240.32,3.6,60,normal
+LP-PRL-35,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",61.55,-263.82,3.6,60,normal
+LP-PRL-36,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",56.82,-297.49,3.6,60,normal
+LP-PRL-37,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-257.17,3.6,60,normal
+LP-PRL-38,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",46.85,-279.97,3.6,60,normal
+LP-PRL-39,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-236.61,3.6,60,normal
+LP-PRL-40,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",45.95,-299.82,3.6,60,normal
+LP-PRL-41,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",73.46,-269.44,3.6,60,normal
+LP-PRL-42,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",68.56,-258.54,3.6,60,normal
+LP-PRL-43,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",75.09,-287.16,3.6,60,normal
+LP-PRL-44,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",64.9,-242.67,3.6,60,normal
+LP-PRL-45,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-265.43,3.6,60,normal
+LP-PRL-46,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",50.26,-224.3,3.6,60,normal
+LP-PRL-47,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",68.89,-247.07,3.6,60,normal
+LP-PRL-48,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",74.94,-275.5,3.6,60,normal
 LP-PRL-49,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",77.15,-297.67,3.6,60,normal
-LP-PRL-50,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",42.18,-290.77,3.6,60,normal
-LP-PRL-51,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",50.26,-224.3,3.6,60,normal
-LP-PRL-52,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",70.08,-254.34,3.6,60,normal
-LP-PRL-53,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",59.33,-233.81,3.6,60,normal
-LP-PRV-1,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.19,-294.05,3.6,45,emergency
-LP-PRV-2,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.27,-267.79,3.6,45,emergency
+LP-PRL-50,"Propellant hall, lower walkway",23,P2,"Floodlight, Class I Division 2 Group B",57.71,-230.5,3.6,60,normal
+LP-PRV-1,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.27,-267.79,3.6,45,emergency
+LP-PRV-2,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.19,-294.05,3.6,45,emergency
 LP-PRV-3,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.18,-239.59,3.6,45,emergency
 LP-PRV-4,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-49.67,-229.64,3.6,45,emergency
 LP-PRV-5,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-71.32,-296.61,3.6,45,emergency
 LP-PRV-6,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-46.82,-253.61,3.6,45,emergency
-LP-PRV-7,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-66.1,-264.23,3.6,45,emergency
-LP-PRV-8,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-46.93,-279.39,3.6,45,emergency
+LP-PRV-7,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-67.19,-265.5,3.6,45,emergency
+LP-PRV-8,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-46.84,-280.12,3.6,45,emergency
 LP-PRV-9,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-62.81,-239.21,3.6,45,emergency
-LP-PRV-10,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-58.76,-295.96,3.6,45,emergency
+LP-PRV-10,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-58.01,-295.81,3.6,45,emergency
 LP-PRV-11,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-45.23,-224.21,3.6,45,emergency
 LP-PRV-12,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-78.41,-280.13,3.6,45,emergency
-LP-PRV-13,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-72.23,-249.94,3.6,45,emergency
+LP-PRV-13,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-72.43,-251.42,3.6,45,emergency
 LP-PRV-14,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-59.24,-227.96,3.6,45,emergency
-LP-PRV-15,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-51.72,-296.61,3.6,60,normal
-LP-PRV-16,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-48.53,-242.69,3.6,60,normal
-LP-PRV-17,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-50.77,-267.79,3.6,60,normal
-LP-PRV-18,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-50.99,-232.91,3.6,60,normal
-LP-PRV-19,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-47.11,-274.19,3.6,60,normal
-LP-PRV-20,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-45.84,-260.05,3.6,60,normal
-LP-PRV-21,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-48.2,-292.55,3.6,60,normal
-LP-PRV-22,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-55.71,-238.42,3.6,60,normal
+LP-PRV-15,"Port hall, lower walkway and empty tank",23,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.06,-261.42,3.6,45,emergency
+LP-PRV-16,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-45.84,-266.25,3.6,60,normal
+LP-PRV-17,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-51.72,-296.61,3.6,60,normal
+LP-PRV-18,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-48.53,-242.69,3.6,60,normal
+LP-PRV-19,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-50.99,-232.91,3.6,60,normal
+LP-PRV-20,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-48.2,-292.55,3.6,60,normal
+LP-PRV-21,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-55.71,-238.42,3.6,60,normal
+LP-PRV-22,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-50.77,-267.79,3.6,60,normal
 LP-PRV-23,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-66.27,-297.76,3.6,60,normal
 LP-PRV-24,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-52.37,-229.67,3.6,60,normal
-LP-PRV-25,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-44.67,-284.7,3.6,60,normal
-LP-PRV-26,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-77.18,-297.44,3.6,60,normal
-LP-PRV-27,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-45.81,-262.8,3.6,60,normal
+LP-PRV-25,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-47.47,-258.53,3.6,60,normal
+LP-PRV-26,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-44.67,-284.7,3.6,60,normal
+LP-PRV-27,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-77.18,-297.44,3.6,60,normal
 LP-PRV-28,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-46.7,-240.39,3.6,60,normal
-LP-PRV-29,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-55.87,-297.71,3.6,60,normal
-LP-PRV-30,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-65.75,-265.08,3.6,60,normal
+LP-PRV-29,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-65.75,-265.08,3.6,60,normal
+LP-PRV-30,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-45.81,-275.57,3.6,60,normal
 LP-PRV-31,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-47.26,-249.16,3.6,60,normal
-LP-PRV-32,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-56.2,-264.0,3.6,60,normal
-LP-PRV-33,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-72.18,-294.71,3.6,60,normal
-LP-PRV-34,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-46.27,-299.82,3.6,60,normal
-LP-PRV-35,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-42.59,-273.21,3.6,60,normal
-LP-PRV-36,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-42.18,-254.49,3.6,60,normal
+LP-PRV-32,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-55.87,-297.71,3.6,60,normal
+LP-PRV-33,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-56.2,-264.0,3.6,60,normal
+LP-PRV-34,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-72.18,-294.71,3.6,60,normal
+LP-PRV-35,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-46.27,-299.82,3.6,60,normal
+LP-PRV-36,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-42.18,-255.99,3.6,60,normal
 LP-PRV-37,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-45.36,-234.68,3.6,60,normal
 LP-PRV-38,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-49.09,-230.98,3.6,60,normal
 LP-PRV-39,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-66.78,-244.18,3.6,60,normal
 LP-PRV-40,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-42.18,-291.14,3.6,60,normal
-LP-PRV-41,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-74.54,-274.68,3.6,60,normal
-LP-PRV-42,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-58.39,-238.52,3.6,60,normal
-LP-PRV-43,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-75.43,-286.31,3.6,60,normal
-LP-PRV-44,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-69.91,-255.23,3.6,60,normal
+LP-PRV-41,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-68.05,-259.29,3.6,60,normal
+LP-PRV-42,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-74.89,-275.36,3.6,60,normal
+LP-PRV-43,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-58.39,-238.52,3.6,60,normal
+LP-PRV-44,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-75.14,-287.02,3.6,60,normal
 LP-PRV-45,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-45.21,-227.56,3.6,60,normal
-LP-PRV-46,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-59.55,-266.9,3.6,60,normal
-LP-PRV-47,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-70.78,-270.06,3.6,60,normal
-LP-PRV-48,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-42.18,-280.35,3.6,60,normal
+LP-PRV-46,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-60.74,-266.8,3.6,60,normal
+LP-PRV-47,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-69.78,-249.3,3.6,60,normal
+LP-PRV-48,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-42.18,-247.72,3.6,60,normal
 LP-PRV-49,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-56.9,-232.02,3.6,60,normal
-LP-PRV-50,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-52.26,-222.32,3.6,60,normal
-LP-PRU-1,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.76,-267.79,27.6,45,emergency
-LP-PRU-2,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.76,-267.79,27.6,45,emergency
+LP-PRV-50,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-71.35,-270.57,3.6,60,normal
+LP-PRV-51,"Port hall, lower walkway and empty tank",23,P2,"Floodlight, Class I Division 2 Group B",-52.26,-222.32,3.6,60,normal
+LP-PRU-1,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",47.98,-261.62,27.6,45,emergency
+LP-PRU-2,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-47.98,-261.62,27.6,45,emergency
 LP-PRU-3,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.19,-294.5,27.6,45,emergency
 LP-PRU-4,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.19,-294.5,27.6,45,emergency
 LP-PRU-5,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.19,-242.42,27.6,45,emergency
 LP-PRU-6,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.19,-242.42,27.6,45,emergency
-LP-PRU-7,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",69.89,-296.49,27.6,45,emergency
-LP-PRU-8,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-69.89,-296.49,27.6,45,emergency
-LP-PRU-9,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",66.1,-264.23,27.6,45,emergency
-LP-PRU-10,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-66.1,-264.23,27.6,45,emergency
-LP-PRU-11,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",47.2,-255.61,27.6,45,emergency
-LP-PRU-12,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-47.2,-255.61,27.6,45,emergency
-LP-PRU-13,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",46.83,-280.28,27.6,45,emergency
-LP-PRU-14,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-46.83,-280.28,27.6,45,emergency
-LP-PRU-15,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",61.37,-238.83,27.6,45,emergency
-LP-PRU-16,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-61.37,-238.83,27.6,45,emergency
-LP-PRU-17,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.53,-229.76,27.6,45,emergency
-LP-PRU-18,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.53,-229.76,27.6,45,emergency
-LP-PRU-19,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",75.82,-278.04,27.6,45,emergency
-LP-PRU-20,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-75.82,-278.04,27.6,45,emergency
-LP-PRU-21,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",70.0,-250.23,27.6,45,emergency
-LP-PRU-22,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-70.0,-250.23,27.6,45,emergency
-LP-PRU-23,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",56.52,-299.82,27.6,45,emergency
-LP-PRU-24,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-56.52,-299.82,27.6,45,emergency
-LP-PRU-25,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",53.73,-222.65,27.6,45,emergency
-LP-PRU-26,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-53.73,-222.65,27.6,45,emergency
-LP-PRU-27,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",74.31,-292.62,27.6,45,emergency
-LP-PRU-28,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-74.31,-292.62,27.6,45,emergency
-LP-PRU-29,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",59.78,-230.84,27.6,45,emergency
-LP-PRU-30,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-59.78,-230.84,27.6,45,emergency
-LP-PRU-31,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",63.15,-266.85,27.6,45,emergency
-LP-PRU-32,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-63.15,-266.85,27.6,45,emergency
-LP-PRU-33,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.61,-294.91,27.6,45,emergency
-LP-PRU-34,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.61,-294.91,27.6,45,emergency
-LP-PRU-35,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.2,-246.9,27.6,45,emergency
-LP-PRU-36,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.2,-246.9,27.6,45,emergency
-LP-PRU-37,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",50.26,-267.79,27.6,60,normal
-LP-PRU-38,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-50.26,-267.79,27.6,60,normal
-LP-PRU-39,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",47.04,-273.99,27.6,60,normal
-LP-PRU-40,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-47.04,-273.99,27.6,60,normal
-LP-PRU-41,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",48.19,-293.0,27.6,60,normal
-LP-PRU-42,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-48.19,-293.0,27.6,60,normal
-LP-PRU-43,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",48.28,-239.46,27.6,60,normal
-LP-PRU-44,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-48.28,-239.46,27.6,60,normal
-LP-PRU-45,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",45.57,-261.89,27.6,60,normal
-LP-PRU-46,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-45.57,-261.89,27.6,60,normal
-LP-PRU-47,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",52.74,-296.61,27.6,60,normal
-LP-PRU-48,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-52.74,-296.61,27.6,60,normal
-LP-PRU-49,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",64.51,-297.53,27.6,60,normal
-LP-PRU-50,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-64.51,-297.53,27.6,60,normal
-LP-PRU-51,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",55.7,-238.43,27.6,60,normal
-LP-PRU-52,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-55.7,-238.43,27.6,60,normal
-LP-PRU-53,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",53.86,-263.26,27.6,60,normal
-LP-PRU-54,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-53.86,-263.26,27.6,60,normal
-LP-PRU-55,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",46.84,-251.15,27.6,60,normal
-LP-PRU-56,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-46.84,-251.15,27.6,60,normal
-LP-PRU-57,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",71.33,-296.61,27.6,60,normal
-LP-PRU-58,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-71.33,-296.61,27.6,60,normal
-LP-PRU-59,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-276.99,27.6,60,normal
-LP-PRU-60,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-276.99,27.6,60,normal
-LP-PRU-61,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-255.98,27.6,60,normal
-LP-PRU-62,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-255.98,27.6,60,normal
-LP-PRU-63,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",44.41,-284.53,27.6,60,normal
-LP-PRU-64,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-44.41,-284.53,27.6,60,normal
-LP-PRU-65,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",58.67,-267.05,27.6,60,normal
-LP-PRU-66,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-58.67,-267.05,27.6,60,normal
-LP-PRU-67,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-236.92,27.6,60,normal
-LP-PRU-68,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-236.92,27.6,60,normal
-LP-PRU-69,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",46.02,-299.82,27.6,60,normal
-LP-PRU-70,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-46.02,-299.82,27.6,60,normal
-LP-PRU-71,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",59.64,-296.11,27.6,60,normal
-LP-PRU-72,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-59.64,-296.11,27.6,60,normal
-LP-PRU-73,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",44.17,-288.27,27.6,60,normal
-LP-PRU-74,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-44.17,-288.27,27.6,60,normal
-LP-PRU-75,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",45.23,-224.21,27.6,60,normal
-LP-PRU-76,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-45.23,-224.21,27.6,60,normal
-LP-PRU-77,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",69.91,-266.77,27.6,60,normal
-LP-PRU-78,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-69.91,-266.77,27.6,60,normal
-LP-PRU-79,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-247.71,27.6,60,normal
-LP-PRU-80,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-247.71,27.6,60,normal
-LP-PRU-81,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",69.1,-257.54,27.6,60,normal
-LP-PRU-82,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-69.1,-257.54,27.6,60,normal
+LP-PRU-7,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",69.88,-296.44,27.6,45,emergency
+LP-PRU-8,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-69.88,-296.44,27.6,45,emergency
+LP-PRU-9,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",66.14,-264.2,27.6,45,emergency
+LP-PRU-10,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-66.14,-264.2,27.6,45,emergency
+LP-PRU-11,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",45.81,-276.08,27.6,45,emergency
+LP-PRU-12,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-45.81,-276.08,27.6,45,emergency
+LP-PRU-13,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",61.32,-238.82,27.6,45,emergency
+LP-PRU-14,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-61.32,-238.82,27.6,45,emergency
+LP-PRU-15,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.49,-228.84,27.6,45,emergency
+LP-PRU-16,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.49,-228.84,27.6,45,emergency
+LP-PRU-17,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",75.82,-278.04,27.6,45,emergency
+LP-PRU-18,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-75.82,-278.04,27.6,45,emergency
+LP-PRU-19,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",70.0,-250.23,27.6,45,emergency
+LP-PRU-20,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-70.0,-250.23,27.6,45,emergency
+LP-PRU-21,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",56.72,-295.44,27.6,45,emergency
+LP-PRU-22,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-56.72,-295.44,27.6,45,emergency
+LP-PRU-23,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",42.62,-250.84,27.6,45,emergency
+LP-PRU-24,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-42.62,-250.84,27.6,45,emergency
+LP-PRU-25,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",54.82,-225.46,27.6,45,emergency
+LP-PRU-26,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-54.82,-225.46,27.6,45,emergency
+LP-PRU-27,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",53.18,-269.36,27.6,45,emergency
+LP-PRU-28,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-53.18,-269.36,27.6,45,emergency
+LP-PRU-29,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",74.35,-292.58,27.6,45,emergency
+LP-PRU-30,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-74.35,-292.58,27.6,45,emergency
+LP-PRU-31,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",48.09,-287.59,27.6,45,emergency
+LP-PRU-32,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-48.09,-287.59,27.6,45,emergency
+LP-PRU-33,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",69.86,-266.75,27.6,45,emergency
+LP-PRU-34,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-69.86,-266.75,27.6,45,emergency
+LP-PRU-35,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",58.75,-235.12,27.6,45,emergency
+LP-PRU-36,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-58.75,-235.12,27.6,45,emergency
+LP-PRU-37,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",43.68,-224.21,27.6,45,emergency
+LP-PRU-38,"Propellant hall, upper walkway",17,P1,"Floodlight, Class I Division 1 Group B, 24 V control",-43.68,-224.21,27.6,45,emergency
+LP-PRU-39,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",48.76,-267.79,27.6,60,normal
+LP-PRU-40,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-48.76,-267.79,27.6,60,normal
+LP-PRU-41,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",46.94,-261.39,27.6,60,normal
+LP-PRU-42,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-46.94,-261.39,27.6,60,normal
+LP-PRU-43,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",48.19,-293.0,27.6,60,normal
+LP-PRU-44,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-48.19,-293.0,27.6,60,normal
+LP-PRU-45,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",48.28,-239.46,27.6,60,normal
+LP-PRU-46,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-48.28,-239.46,27.6,60,normal
+LP-PRU-47,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",64.51,-297.53,27.6,60,normal
+LP-PRU-48,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-64.51,-297.53,27.6,60,normal
+LP-PRU-49,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",52.74,-296.61,27.6,60,normal
+LP-PRU-50,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-52.74,-296.61,27.6,60,normal
+LP-PRU-51,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",55.74,-238.4,27.6,60,normal
+LP-PRU-52,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-55.74,-238.4,27.6,60,normal
+LP-PRU-53,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",47.11,-249.68,27.6,60,normal
+LP-PRU-54,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-47.11,-249.68,27.6,60,normal
+LP-PRU-55,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",53.86,-263.26,27.6,60,normal
+LP-PRU-56,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-53.86,-263.26,27.6,60,normal
+LP-PRU-57,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",44.46,-284.53,27.6,60,normal
+LP-PRU-58,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-44.46,-284.53,27.6,60,normal
+LP-PRU-59,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-256.47,27.6,60,normal
+LP-PRU-60,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-256.47,27.6,60,normal
+LP-PRU-61,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.59,-294.96,27.6,60,normal
+LP-PRU-62,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.59,-294.96,27.6,60,normal
+LP-PRU-63,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",71.28,-296.61,27.6,60,normal
+LP-PRU-64,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-71.28,-296.61,27.6,60,normal
+LP-PRU-65,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",61.2,-263.92,27.6,60,normal
+LP-PRU-66,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-61.2,-263.92,27.6,60,normal
+LP-PRU-67,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",44.67,-244.62,27.6,60,normal
+LP-PRU-68,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-44.67,-244.62,27.6,60,normal
+LP-PRU-69,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",44.65,-276.51,27.6,60,normal
+LP-PRU-70,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-44.65,-276.51,27.6,60,normal
+LP-PRU-71,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-235.91,27.6,60,normal
+LP-PRU-72,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-235.91,27.6,60,normal
+LP-PRU-73,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",59.57,-299.82,27.6,60,normal
+LP-PRU-74,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-59.57,-299.82,27.6,60,normal
+LP-PRU-75,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",42.18,-264.74,27.6,60,normal
+LP-PRU-76,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-42.18,-264.74,27.6,60,normal
+LP-PRU-77,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",69.1,-257.54,27.6,60,normal
+LP-PRU-78,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-69.1,-257.54,27.6,60,normal
+LP-PRU-79,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",46.07,-299.82,27.6,60,normal
+LP-PRU-80,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-46.07,-299.82,27.6,60,normal
+LP-PRU-81,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",72.31,-271.51,27.6,60,normal
+LP-PRU-82,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-72.31,-271.51,27.6,60,normal
 LP-PRU-83,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",75.2,-286.87,27.6,60,normal
 LP-PRU-84,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-75.2,-286.87,27.6,60,normal
-LP-PRU-85,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",63.92,-242.1,27.6,60,normal
-LP-PRU-86,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-63.92,-242.1,27.6,60,normal
-LP-PRU-87,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",73.27,-272.66,27.6,60,normal
-LP-PRU-88,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-73.27,-272.66,27.6,60,normal
-LP-PRU-89,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",68.32,-246.09,27.6,60,normal
-LP-PRU-90,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-68.32,-246.09,27.6,60,normal
-LP-PRU-91,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",76.02,-299.82,27.6,60,normal
-LP-PRU-92,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-76.02,-299.82,27.6,60,normal
-LP-PRU-93,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",43.76,-270.31,27.6,60,normal
-LP-PRU-94,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-43.76,-270.31,27.6,60,normal
-LP-PRU-95,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",78.48,-281.64,27.6,60,normal
-LP-PRU-96,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-78.48,-281.64,27.6,60,normal
-LP-PRU-97,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",51.67,-240.32,27.6,60,normal
-LP-PRU-98,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-51.67,-240.32,27.6,60,normal
-LP-PRU-99,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",44.89,-233.83,27.6,60,normal
-LP-PRU-100,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-44.89,-233.83,27.6,60,normal
-LP-PRU-101,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",72.46,-252.93,27.6,60,normal
-LP-PRU-102,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-72.46,-252.93,27.6,60,normal
-LP-PRU-103,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",49.18,-259.62,27.6,60,normal
-LP-PRU-104,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-49.18,-259.62,27.6,60,normal
-LP-PRU-105,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",59.33,-233.79,27.6,60,normal
-LP-PRU-106,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-59.33,-233.79,27.6,60,normal
-LP-PRU-107,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",51.0,-224.26,27.6,60,normal
-LP-PRU-108,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-51.0,-224.26,27.6,60,normal
-LP-OUF-1,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-11.85,-289.17,12.5,24,emergency
+LP-PRU-85,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",65.2,-242.88,27.6,60,normal
+LP-PRU-86,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-65.2,-242.88,27.6,60,normal
+LP-PRU-87,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",48.53,-270.55,27.6,60,normal
+LP-PRU-88,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-48.53,-270.55,27.6,60,normal
+LP-PRU-89,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",76.07,-299.82,27.6,60,normal
+LP-PRU-90,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-76.07,-299.82,27.6,60,normal
+LP-PRU-91,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",69.07,-247.39,27.6,60,normal
+LP-PRU-92,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-69.07,-247.39,27.6,60,normal
+LP-PRU-93,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",78.48,-281.58,27.6,60,normal
+LP-PRU-94,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-78.48,-281.58,27.6,60,normal
+LP-PRU-95,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",57.71,-230.49,27.6,60,normal
+LP-PRU-96,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-57.71,-230.49,27.6,60,normal
+LP-PRU-97,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",47.43,-225.28,27.6,60,normal
+LP-PRU-98,"Propellant hall, upper walkway",17,P2,"Floodlight, Class I Division 2 Group B",-47.43,-225.28,27.6,60,normal
+LP-OUF-1,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-14.12,-288.74,12.5,24,emergency
 LP-OUF-2,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",13.94,-285.52,12.5,24,emergency
-LP-OUF-3,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",4.99,-294.98,12.5,24,emergency
-LP-OUF-4,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",33.6,-285.79,12.5,24,emergency
+LP-OUF-3,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",33.6,-291.13,12.5,24,emergency
+LP-OUF-4,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",4.99,-294.98,12.5,24,emergency
 LP-OUF-5,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-31.16,-294.98,12.5,24,emergency
-LP-OUF-6,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",20.84,-294.98,12.5,24,emergency
-LP-OUF-7,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-33.65,-283.1,12.5,24,emergency
-LP-OUF-8,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-18.4,-285.79,12.5,24,emergency
-LP-OUF-9,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-4.71,-282.05,12.5,24,emergency
-LP-OUF-10,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",33.65,-298.64,12.5,24,emergency
-LP-OUF-11,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",22.63,-279.36,12.5,24,emergency
-LP-OUF-12,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-6.75,-298.64,12.5,24,emergency
-LP-OUF-13,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-24.75,-298.64,12.5,24,emergency
-LP-OUF-14,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",7.6,-285.79,12.5,24,emergency
-LP-OUF-15,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",36.66,-287.14,12.5,24,emergency
-LP-OUF-16,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-20.78,-279.36,12.5,24,emergency
-LP-OUF-17,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",18.65,-298.64,12.5,24,emergency
-LP-OUF-18,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-36.36,-290.21,12.5,24,emergency
-LP-OUF-19,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-4.28,-279.36,12.5,24,emergency
-LP-OUF-20,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",17.76,-285.35,12.5,24,emergency
-LP-OUF-21,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",5.15,-298.64,12.5,24,emergency
-LP-OUF-22,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-15.75,-298.64,12.5,24,emergency
-LP-OUF-23,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",33.13,-279.36,12.5,24,emergency
-LP-OUF-24,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-32.78,-279.36,12.5,24,emergency
-LP-OUF-25,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-33.75,-298.64,12.5,24,emergency
-LP-OUF-26,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",30.65,-298.64,12.5,24,emergency
-LP-OUF-27,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",0.38,-280.38,12.5,24,emergency
-LP-OUF-28,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-5.16,-294.98,12.5,24,emergency
-LP-OUF-29,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",12.46,-292.77,12.5,24,emergency
-LP-OUF-30,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-12.67,-288.37,12.5,60,normal
-LP-OUF-31,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-14.8,-290.61,12.5,60,normal
-LP-OUF-32,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",11.06,-293.39,12.5,60,normal
-LP-OUF-33,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",10.46,-285.52,12.5,60,normal
-LP-OUF-34,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.6,-291.11,12.5,60,normal
-LP-OUF-35,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",17.75,-290.68,12.5,60,normal
-LP-OUF-36,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-21.03,-294.98,12.5,60,normal
-LP-OUF-37,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.6,-291.11,12.5,60,normal
-LP-OUF-38,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-17.89,-285.34,12.5,60,normal
-LP-OUF-39,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",30.99,-294.98,12.5,60,normal
-LP-OUF-40,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",18.14,-286.38,12.5,60,normal
-LP-OUF-41,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-0.07,-296.62,12.5,60,normal
-LP-OUF-42,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-26.09,-296.62,12.5,60,normal
-LP-OUF-43,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.05,-283.57,12.5,60,normal
-LP-OUF-44,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",25.93,-296.62,12.5,60,normal
-LP-OUF-45,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.85,-291.69,12.5,60,normal
-LP-OUF-46,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-8.26,-285.35,12.5,60,normal
-LP-OUF-47,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.43,-282.05,12.5,60,normal
-LP-OUF-48,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-33.86,-286.38,12.5,60,normal
-LP-OUF-49,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-18.4,-291.11,12.5,60,normal
-LP-OUF-50,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",31.44,-282.03,12.5,60,normal
-LP-OUF-51,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-33.85,-291.69,12.5,60,normal
-LP-OUF-52,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.3,-282.03,12.5,60,normal
-LP-OUF-53,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.34,-295.44,12.5,60,normal
-LP-OUF-54,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.85,-286.36,12.5,60,normal
-LP-OUF-55,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",36.24,-288.36,12.5,60,normal
-LP-OUF-56,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.57,-282.05,12.5,60,normal
-LP-OUF-57,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",3.13,-279.36,12.5,60,normal
-LP-OUF-58,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-25.64,-280.4,12.5,60,normal
-LP-OUF-59,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",26.38,-280.38,12.5,60,normal
-LP-OUF-60,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.25,-298.64,12.5,60,normal
-LP-OUF-61,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",13.89,-285.03,12.5,60,normal
-LP-OUF-62,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-2.78,-279.36,12.5,60,normal
-LP-OUF-63,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-37.28,-290.86,12.5,60,normal
-LP-OUF-64,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-3.75,-298.64,12.5,60,normal
-LP-OUF-65,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.78,-279.36,12.5,60,normal
-LP-OUF-66,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",14.15,-298.64,12.5,60,normal
-LP-OUF-67,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-29.78,-279.36,12.5,60,normal
+LP-OUF-6,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-33.65,-283.11,12.5,24,emergency
+LP-OUF-7,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",20.86,-294.98,12.5,24,emergency
+LP-OUF-8,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-4.71,-282.05,12.5,24,emergency
+LP-OUF-9,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-18.39,-285.78,12.5,24,emergency
+LP-OUF-10,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",26.38,-280.38,12.5,24,emergency
+LP-OUF-11,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-5.16,-294.98,12.5,24,emergency
+LP-OUF-12,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-20.33,-298.64,12.5,24,emergency
+LP-OUF-13,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",8.77,-281.53,12.5,24,emergency
+LP-OUF-14,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",38.82,-292.75,12.5,24,emergency
+LP-OUF-15,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",21.57,-279.36,12.5,24,emergency
+LP-OUF-16,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",8.08,-298.64,12.5,24,emergency
+LP-OUF-17,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",35.07,-279.36,12.5,24,emergency
+LP-OUF-18,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-33.86,-286.38,12.5,24,emergency
+LP-OUF-19,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-6.14,-279.36,12.5,24,emergency
+LP-OUF-20,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",24.58,-298.64,12.5,24,emergency
+LP-OUF-21,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-33.83,-298.64,12.5,24,emergency
+LP-OUF-22,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-5.33,-298.64,12.5,24,emergency
+LP-OUF-23,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-22.64,-279.36,12.5,24,emergency
+LP-OUF-24,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",-33.14,-279.36,12.5,24,emergency
+LP-OUF-25,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",7.54,-280.58,12.5,24,emergency
+LP-OUF-26,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",17.75,-290.68,12.5,24,emergency
+LP-OUF-27,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",32.08,-298.64,12.5,24,emergency
+LP-OUF-28,"Oxygen room, upper, floor",21,O2,"The same, small, emergency",11.06,-293.39,12.5,24,emergency
+LP-OUF-29,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.85,-289.17,12.5,60,normal
+LP-OUF-30,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-15.18,-289.16,12.5,60,normal
+LP-OUF-31,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",10.46,-285.52,12.5,60,normal
+LP-OUF-32,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",12.46,-292.77,12.5,60,normal
+LP-OUF-33,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.6,-291.11,12.5,60,normal
+LP-OUF-34,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-21.01,-294.98,12.5,60,normal
+LP-OUF-35,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",18.15,-286.36,12.5,60,normal
+LP-OUF-36,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.61,-285.78,12.5,60,normal
+LP-OUF-37,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",30.99,-294.98,12.5,60,normal
+LP-OUF-38,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.07,-283.57,12.5,60,normal
+LP-OUF-39,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-0.07,-296.62,12.5,60,normal
+LP-OUF-40,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-17.88,-285.35,12.5,60,normal
+LP-OUF-41,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-26.07,-296.62,12.5,60,normal
+LP-OUF-42,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",25.91,-296.62,12.5,60,normal
+LP-OUF-43,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.85,-291.69,12.5,60,normal
+LP-OUF-44,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-8.26,-285.35,12.5,60,normal
+LP-OUF-45,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.3,-282.03,12.5,60,normal
+LP-OUF-46,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-34.27,-290.68,12.5,60,normal
+LP-OUF-47,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",31.43,-282.05,12.5,60,normal
+LP-OUF-48,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.6,-285.79,12.5,60,normal
+LP-OUF-49,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",18.15,-291.69,12.5,60,normal
+LP-OUF-50,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-18.4,-291.13,12.5,60,normal
+LP-OUF-51,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-33.84,-291.68,12.5,60,normal
+LP-OUF-52,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",34.1,-290.67,12.5,60,normal
+LP-OUF-53,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.85,-286.36,12.5,60,normal
+LP-OUF-54,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",13.89,-285.03,12.5,60,normal
+LP-OUF-55,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.71,-282.05,12.5,60,normal
+LP-OUF-56,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",0.38,-280.38,12.5,60,normal
+LP-OUF-57,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.56,-282.03,12.5,60,normal
+LP-OUF-58,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.33,-298.64,12.5,60,normal
+LP-OUF-59,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",3.58,-298.64,12.5,60,normal
+LP-OUF-60,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-3.14,-279.36,12.5,60,normal
+LP-OUF-61,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",17.08,-298.64,12.5,60,normal
+LP-OUF-62,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-25.62,-280.38,12.5,60,normal
+LP-OUF-63,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.83,-298.64,12.5,60,normal
+LP-OUF-64,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-12.14,-279.36,12.5,60,normal
+LP-OUF-65,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",15.57,-279.36,12.5,60,normal
+LP-OUF-66,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",29.07,-279.36,12.5,60,normal
+LP-OUF-67,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.08,-298.64,12.5,60,normal
+LP-OUF-68,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-15.83,-298.64,12.5,60,normal
+LP-OUF-69,"Oxygen room, upper, floor",21,O1,"Floodlight, stainless steel, sealed, no oil or grease",-38.82,-290.82,12.5,60,normal
 LP-OUG-1,"Oxygen room, upper, gallery",17,O2,"The same, small, emergency",-11.61,-295.42,27.6,24,emergency
 LP-OUG-2,"Oxygen room, upper, gallery",17,O2,"The same, small, emergency",16.19,-296.17,27.6,24,emergency
 LP-OUG-3,"Oxygen room, upper, gallery",17,O2,"The same, small, emergency",-11.61,-281.92,27.6,24,emergency
@@ -492,147 +912,134 @@ LP-OUG-20,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, seal
 LP-OUG-21,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.06,-297.41,27.6,60,normal
 LP-OUG-22,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-36.61,-280.57,27.6,60,normal
 LP-OUG-23,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",36.41,-280.29,27.6,60,normal
-LP-OUG-24,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-36.61,-289.57,27.6,60,normal
-LP-OUG-25,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",28.22,-299.39,27.6,60,normal
-LP-OUG-26,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.65,-299.38,27.6,60,normal
+LP-OUG-24,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",28.09,-299.38,27.6,60,normal
+LP-OUG-25,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-36.61,-289.57,27.6,60,normal
+LP-OUG-26,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.83,-299.38,27.6,60,normal
 LP-OUG-27,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",36.61,-289.18,27.6,60,normal
-LP-OUG-28,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.66,-299.38,27.6,60,normal
-LP-OUG-29,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.24,-297.41,27.6,60,normal
-LP-OUG-30,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",13.86,-280.29,27.6,60,normal
+LP-OUG-28,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.53,-299.38,27.6,60,normal
+LP-OUG-29,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",13.86,-280.29,27.6,60,normal
+LP-OUG-30,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.24,-297.41,27.6,60,normal
 LP-OUG-31,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-14.39,-286.48,27.6,60,normal
 LP-OUG-32,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.06,-297.41,27.6,60,normal
 LP-OUG-33,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.06,-297.41,27.6,60,normal
 LP-OUG-34,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",14.41,-290.33,27.6,60,normal
 LP-OUG-35,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.52,-278.62,27.6,60,normal
-LP-OUG-36,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",28.14,-278.62,27.6,60,normal
-LP-OUG-37,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",0.31,-278.62,27.6,60,normal
-LP-OLF-1,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.0,-298.71,-31.5,24,emergency
-LP-OLF-2,"Oxygen room, lower",32,O2,"The same, small, emergency",6.46,-296.26,-31.5,24,emergency
-LP-OLF-3,"Oxygen room, lower",32,O2,"The same, small, emergency",22.35,-299.38,-31.5,24,emergency
+LP-OUG-36,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",28.27,-278.58,27.6,60,normal
+LP-OUG-37,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.88,-278.5,27.6,60,normal
+LP-OLF-1,"Oxygen room, lower",32,O2,"The same, small, emergency",6.44,-296.26,-31.5,24,emergency
+LP-OLF-2,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.0,-298.71,-31.5,24,emergency
+LP-OLF-3,"Oxygen room, lower",32,O2,"The same, small, emergency",22.6,-299.38,-31.5,24,emergency
 LP-OLF-4,"Oxygen room, lower",32,O2,"The same, small, emergency",-6.19,-292.25,-31.5,24,emergency
 LP-OLF-5,"Oxygen room, lower",32,O2,"The same, small, emergency",-35.19,-292.25,-31.5,24,emergency
-LP-OLF-6,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-291.9,-31.5,24,emergency
+LP-OLF-6,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-291.66,-31.5,24,emergency
 LP-OLF-7,"Oxygen room, lower",32,O2,"The same, small, emergency",-22.26,-278.62,-31.5,24,emergency
-LP-OLF-8,"Oxygen room, lower",32,O2,"The same, small, emergency",5.58,-278.62,-31.5,24,emergency
-LP-OLF-9,"Oxygen room, lower",32,O2,"The same, small, emergency",20.77,-283.34,-31.5,24,emergency
-LP-OLF-10,"Oxygen room, lower",32,O2,"The same, small, emergency",33.41,-278.62,-31.5,24,emergency
-LP-OLF-11,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.64,-283.13,-31.5,24,emergency
-LP-OLF-12,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-282.28,-31.5,24,emergency
-LP-OLF-13,"Oxygen room, lower",32,O2,"The same, small, emergency",-20.69,-288.25,-31.5,24,emergency
-LP-OLF-14,"Oxygen room, lower",32,O2,"The same, small, emergency",-10.87,-299.38,-31.5,24,emergency
-LP-OLF-15,"Oxygen room, lower",32,O2,"The same, small, emergency",8.31,-288.25,-31.5,24,emergency
-LP-OLF-16,"Oxygen room, lower",32,O2,"The same, small, emergency",22.81,-288.25,-31.5,24,emergency
-LP-OLF-17,"Oxygen room, lower",32,O2,"The same, small, emergency",33.91,-299.03,-31.5,24,emergency
-LP-OLF-18,"Oxygen room, lower",32,O2,"The same, small, emergency",-8.23,-287.36,-31.5,24,emergency
-LP-OLF-19,"Oxygen room, lower",32,O2,"The same, small, emergency",-12.54,-287.18,-31.5,24,emergency
-LP-OLF-20,"Oxygen room, lower",32,O2,"The same, small, emergency",16.46,-287.18,-31.5,24,emergency
-LP-OLF-21,"Oxygen room, lower",32,O2,"The same, small, emergency",-1.96,-287.13,-31.5,24,emergency
+LP-OLF-8,"Oxygen room, lower",32,O2,"The same, small, emergency",22.63,-278.61,-31.5,24,emergency
+LP-OLF-9,"Oxygen room, lower",32,O2,"The same, small, emergency",8.09,-280.55,-31.5,24,emergency
+LP-OLF-10,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.63,-283.13,-31.5,24,emergency
+LP-OLF-11,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-282.28,-31.5,24,emergency
+LP-OLF-12,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-282.66,-31.5,24,emergency
+LP-OLF-13,"Oxygen room, lower",32,O2,"The same, small, emergency",22.81,-288.25,-31.5,24,emergency
+LP-OLF-14,"Oxygen room, lower",32,O2,"The same, small, emergency",-20.69,-288.25,-31.5,24,emergency
+LP-OLF-15,"Oxygen room, lower",32,O2,"The same, small, emergency",-17.18,-299.53,-31.5,24,emergency
+LP-OLF-16,"Oxygen room, lower",32,O2,"The same, small, emergency",8.31,-288.25,-31.5,24,emergency
+LP-OLF-17,"Oxygen room, lower",32,O2,"The same, small, emergency",-8.23,-287.36,-31.5,24,emergency
+LP-OLF-18,"Oxygen room, lower",32,O2,"The same, small, emergency",34.15,-299.03,-31.5,24,emergency
+LP-OLF-19,"Oxygen room, lower",32,O2,"The same, small, emergency",12.54,-287.11,-31.5,24,emergency
+LP-OLF-20,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.46,-287.11,-31.5,24,emergency
+LP-OLF-21,"Oxygen room, lower",32,O2,"The same, small, emergency",27.04,-287.13,-31.5,24,emergency
 LP-OLF-22,"Oxygen room, lower",32,O2,"The same, small, emergency",-30.96,-287.13,-31.5,24,emergency
-LP-OLF-23,"Oxygen room, lower",32,O2,"The same, small, emergency",27.04,-287.11,-31.5,24,emergency
-LP-OLF-24,"Oxygen room, lower",32,O2,"The same, small, emergency",17.09,-299.4,-31.5,24,emergency
-LP-OLF-25,"Oxygen room, lower",32,O2,"The same, small, emergency",35.27,-287.34,-31.5,24,emergency
-LP-OLF-26,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.15,-299.13,-31.5,24,emergency
-LP-OLF-27,"Oxygen room, lower",32,O2,"The same, small, emergency",21.26,-284.25,-31.5,24,emergency
-LP-OLF-28,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-288.28,-31.5,24,emergency
+LP-OLF-23,"Oxygen room, lower",32,O2,"The same, small, emergency",-1.96,-287.13,-31.5,24,emergency
+LP-OLF-24,"Oxygen room, lower",32,O2,"The same, small, emergency",16.38,-298.65,-31.5,24,emergency
+LP-OLF-25,"Oxygen room, lower",32,O2,"The same, small, emergency",-5.23,-299.39,-31.5,24,emergency
+LP-OLF-26,"Oxygen room, lower",32,O2,"The same, small, emergency",21.26,-284.25,-31.5,24,emergency
+LP-OLF-27,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-288.28,-31.5,24,emergency
+LP-OLF-28,"Oxygen room, lower",32,O2,"The same, small, emergency",-22.24,-284.25,-31.5,24,emergency
 LP-OLF-29,"Oxygen room, lower",32,O2,"The same, small, emergency",8.31,-284.25,-31.5,24,emergency
-LP-OLF-30,"Oxygen room, lower",32,O2,"The same, small, emergency",-20.69,-284.25,-31.5,24,emergency
-LP-OLF-31,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.63,-291.13,-31.5,24,emergency
-LP-OLF-32,"Oxygen room, lower",32,O2,"The same, small, emergency",10.84,-278.62,-31.5,24,emergency
-LP-OLF-33,"Oxygen room, lower",32,O2,"The same, small, emergency",-32.96,-278.38,-31.5,24,emergency
-LP-OLF-34,"Oxygen room, lower",32,O2,"The same, small, emergency",3.46,-296.26,-31.5,24,emergency
+LP-OLF-30,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.63,-291.13,-31.5,24,emergency
+LP-OLF-31,"Oxygen room, lower",32,O2,"The same, small, emergency",-1.48,-280.04,-31.5,24,emergency
+LP-OLF-32,"Oxygen room, lower",32,O2,"The same, small, emergency",33.17,-278.62,-31.5,24,emergency
+LP-OLF-33,"Oxygen room, lower",32,O2,"The same, small, emergency",-31.66,-278.18,-31.5,24,emergency
+LP-OLF-34,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.15,-299.13,-31.5,24,emergency
 LP-OLF-35,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.99,-278.62,-31.5,24,emergency
-LP-OLF-36,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-288.68,-31.5,24,emergency
+LP-OLF-36,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-288.67,-31.5,24,emergency
 LP-OLF-37,"Oxygen room, lower",32,O2,"The same, small, emergency",-27.04,-288.67,-31.5,24,emergency
 LP-OLF-38,"Oxygen room, lower",32,O2,"The same, small, emergency",1.96,-288.67,-31.5,24,emergency
-LP-OLF-39,"Oxygen room, lower",32,O2,"The same, small, emergency",12.54,-288.61,-31.5,24,emergency
-LP-OLF-40,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.46,-288.61,-31.5,24,emergency
-LP-OLF-41,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-289.78,-31.5,24,emergency
-LP-OLF-42,"Oxygen room, lower",32,O2,"The same, small, emergency",24.31,-292.27,-31.5,24,emergency
-LP-OLF-43,"Oxygen room, lower",32,O2,"The same, small, emergency",-17.69,-292.27,-31.5,24,emergency
-LP-OLF-44,"Oxygen room, lower",32,O2,"The same, small, emergency",34.63,-288.27,-31.5,24,emergency
-LP-OLF-45,"Oxygen room, lower",32,O2,"The same, small, emergency",-36.02,-299.03,-31.5,24,emergency
-LP-OLF-46,"Oxygen room, lower",32,O2,"The same, small, emergency",22.76,-278.43,-31.5,24,emergency
-LP-OLF-47,"Oxygen room, lower",32,O2,"The same, small, emergency",0.31,-278.62,-31.5,24,emergency
-LP-OLF-48,"Oxygen room, lower",32,O2,"The same, small, emergency",1.96,-285.67,-31.5,24,emergency
+LP-OLF-39,"Oxygen room, lower",32,O2,"The same, small, emergency",22.81,-292.25,-31.5,24,emergency
+LP-OLF-40,"Oxygen room, lower",32,O2,"The same, small, emergency",-12.54,-288.68,-31.5,24,emergency
+LP-OLF-41,"Oxygen room, lower",32,O2,"The same, small, emergency",16.46,-288.68,-31.5,24,emergency
+LP-OLF-42,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-288.66,-31.5,24,emergency
+LP-OLF-43,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-289.78,-31.5,24,emergency
+LP-OLF-44,"Oxygen room, lower",32,O2,"The same, small, emergency",13.03,-280.04,-31.5,24,emergency
+LP-OLF-45,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.51,-298.12,-31.5,24,emergency
+LP-OLF-46,"Oxygen room, lower",32,O2,"The same, small, emergency",33.11,-284.27,-31.5,24,emergency
+LP-OLF-47,"Oxygen room, lower",32,O2,"The same, small, emergency",1.96,-285.67,-31.5,24,emergency
+LP-OLF-48,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-285.67,-31.5,24,emergency
 LP-OLF-49,"Oxygen room, lower",32,O2,"The same, small, emergency",-27.04,-285.67,-31.5,24,emergency
-LP-OLF-50,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-285.68,-31.5,24,emergency
-LP-OLF-51,"Oxygen room, lower",32,O2,"The same, small, emergency",35.32,-299.19,-31.5,24,emergency
-LP-OLF-52,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.46,-285.61,-31.5,24,emergency
-LP-OLF-53,"Oxygen room, lower",32,O2,"The same, small, emergency",12.54,-285.61,-31.5,24,emergency
-LP-OLF-54,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.72,-284.25,-31.5,24,emergency
-LP-OLF-55,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.56,-296.73,-31.5,60,normal
-LP-OLF-56,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",15.5,-298.11,-31.5,60,normal
+LP-OLF-50,"Oxygen room, lower",32,O2,"The same, small, emergency",18.5,-278.18,-31.5,24,emergency
+LP-OLF-51,"Oxygen room, lower",32,O2,"The same, small, emergency",38.5,-295.86,-31.5,24,emergency
+LP-OLF-52,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.74,-284.25,-31.5,24,emergency
+LP-OLF-53,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.56,-296.71,-31.5,60,normal
+LP-OLF-54,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",14.53,-298.05,-31.5,60,normal
+LP-OLF-55,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",2.27,-297.01,-31.5,60,normal
+LP-OLF-56,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.22,-292.25,-31.5,60,normal
 LP-OLF-57,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.6,-298.84,-31.5,60,normal
-LP-OLF-58,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-5.6,-299.38,-31.5,60,normal
-LP-OLF-59,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-23.1,-299.29,-31.5,60,normal
-LP-OLF-60,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.81,-292.25,-31.5,60,normal
-LP-OLF-61,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.74,-292.25,-31.5,60,normal
-LP-OLF-62,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.69,-292.25,-31.5,60,normal
-LP-OLF-63,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.17,-288.25,-31.5,60,normal
-LP-OLF-64,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-291.36,-31.5,60,normal
-LP-OLF-65,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-283.36,-31.5,60,normal
-LP-OLF-66,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",2.28,-296.99,-31.5,60,normal
-LP-OLF-67,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.62,-299.38,-31.5,60,normal
-LP-OLF-68,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-13.43,-295.36,-31.5,60,normal
-LP-OLF-69,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",38.43,-296.08,-31.5,60,normal
-LP-OLF-70,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.17,-284.25,-31.5,60,normal
-LP-OLF-71,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-16.24,-299.56,-31.5,60,normal
-LP-OLF-72,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.27,-287.36,-31.5,60,normal
-LP-OLF-73,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",30.07,-295.36,-31.5,60,normal
-LP-OLF-74,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.73,-287.36,-31.5,60,normal
-LP-OLF-75,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-33.02,-299.03,-31.5,60,normal
-LP-OLF-76,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.26,-292.25,-31.5,60,normal
-LP-OLF-77,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-3.28,-299.46,-31.5,60,normal
-LP-OLF-78,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.86,-283.13,-31.5,60,normal
-LP-OLF-79,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-284.25,-31.5,60,normal
-LP-OLF-80,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.83,-284.25,-31.5,60,normal
-LP-OLF-81,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",38.82,-282.9,-31.5,60,normal
-LP-OLF-82,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.13,-283.13,-31.5,60,normal
-LP-OLF-83,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-38.82,-294.28,-31.5,60,normal
-LP-OLF-84,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",14.45,-298.28,-31.5,60,normal
-LP-OLF-85,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.59,-278.18,-31.5,60,normal
-LP-OLF-86,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.24,-278.18,-31.5,60,normal
-LP-OLF-87,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",8.31,-292.25,-31.5,60,normal
-LP-OLF-88,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.62,-278.18,-31.5,60,normal
-LP-OLF-89,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.42,-278.18,-31.5,60,normal
-LP-OLF-90,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.22,-292.25,-31.5,60,normal
-LP-OLF-91,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",9.71,-278.18,-31.5,60,normal
-LP-OLF-92,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",28.14,-278.62,-31.5,60,normal
-LP-OLF-93,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.61,-278.43,-31.5,60,normal
-LP-OLF-94,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.52,-278.62,-31.5,60,normal
-LP-OLF-95,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.17,-288.25,-31.5,60,normal
-LP-OLF-96,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-2.32,-278.18,-31.5,60,normal
-LP-OLF-97,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-283.13,-31.5,60,normal
-LP-OLF-98,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",36.04,-278.18,-31.5,60,normal
-LP-OLF-99,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.77,-291.36,-31.5,60,normal
-LP-OLF-100,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",2.94,-278.18,-31.5,60,normal
-LP-OLF-101,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-31.66,-278.18,-31.5,60,normal
-LP-OLF-102,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.11,-292.27,-31.5,60,normal
-LP-OLF-103,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-8.89,-292.27,-31.5,60,normal
-LP-OLF-104,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.87,-291.13,-31.5,60,normal
-LP-OLF-105,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.19,-284.27,-31.5,60,normal
-LP-OLF-106,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-33.69,-292.27,-31.5,60,normal
-LP-OLF-107,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",13.47,-278.18,-31.5,60,normal
-LP-OLF-108,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-5.38,-283.13,-31.5,60,normal
-LP-OLF-109,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",9.81,-284.27,-31.5,60,normal
-LP-OLF-110,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.14,-291.13,-31.5,60,normal
-LP-OLF-111,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",16.46,-288.68,-31.5,60,normal
-LP-OLF-112,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-12.54,-288.68,-31.5,60,normal
-LP-OLF-113,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.11,-284.27,-31.5,60,normal
-LP-OLF-114,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.77,-287.34,-31.5,60,normal
-LP-OLF-115,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.04,-288.61,-31.5,60,normal
-LP-OLF-116,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.96,-288.63,-31.5,60,normal
-LP-OLF-117,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.96,-288.63,-31.5,60,normal
-LP-OLF-118,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",24.99,-299.82,-31.5,60,normal
-LP-OLF-119,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-10.39,-288.27,-31.5,60,normal
-LP-OLF-120,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-16.46,-284.11,-31.5,60,normal
-LP-OLF-121,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",12.54,-284.11,-31.5,60,normal
-LP-OLF-122,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",25.51,-278.18,-31.5,60,normal
-LP-OLF-123,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",1.96,-284.17,-31.5,60,normal
-LP-OLF-124,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.04,-284.17,-31.5,60,normal
-LP-OLF-125,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",30.96,-284.18,-31.5,60,normal
-LP-OLF-126,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.61,-288.27,-31.5,60,normal
-LP-OLF-127,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",18.63,-288.27,-31.5,60,normal
+LP-OLF-58,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.74,-292.25,-31.5,60,normal
+LP-OLF-59,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.26,-292.25,-31.5,60,normal
+LP-OLF-60,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-23.1,-299.29,-31.5,60,normal
+LP-OLF-61,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-291.34,-31.5,60,normal
+LP-OLF-62,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.19,-288.25,-31.5,60,normal
+LP-OLF-63,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-283.36,-31.5,60,normal
+LP-OLF-64,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-13.43,-295.36,-31.5,60,normal
+LP-OLF-65,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.86,-299.38,-31.5,60,normal
+LP-OLF-66,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.86,-299.82,-31.5,60,normal
+LP-OLF-67,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.54,-280.44,-31.5,60,normal
+LP-OLF-68,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.09,-295.32,-31.5,60,normal
+LP-OLF-69,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.19,-284.25,-31.5,60,normal
+LP-OLF-70,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.91,-295.32,-31.5,60,normal
+LP-OLF-71,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.27,-287.34,-31.5,60,normal
+LP-OLF-72,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.69,-292.25,-31.5,60,normal
+LP-OLF-73,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-34.14,-299.03,-31.5,60,normal
+LP-OLF-74,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.73,-283.34,-31.5,60,normal
+LP-OLF-75,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",8.31,-292.25,-31.5,60,normal
+LP-OLF-76,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.77,-287.36,-31.5,60,normal
+LP-OLF-77,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-284.25,-31.5,60,normal
+LP-OLF-78,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",19.96,-299.82,-31.5,60,normal
+LP-OLF-79,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",38.51,-298.12,-31.5,60,normal
+LP-OLF-80,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-38.82,-294.28,-31.5,60,normal
+LP-OLF-81,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-14.62,-299.82,-31.5,60,normal
+LP-OLF-82,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.59,-278.18,-31.5,60,normal
+LP-OLF-83,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-283.13,-31.5,60,normal
+LP-OLF-84,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.62,-278.18,-31.5,60,normal
+LP-OLF-85,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.8,-278.18,-31.5,60,normal
+LP-OLF-86,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.42,-278.18,-31.5,60,normal
+LP-OLF-87,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",32.65,-299.03,-31.5,60,normal
+LP-OLF-88,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",23.77,-278.18,-31.5,60,normal
+LP-OLF-89,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.52,-278.62,-31.5,60,normal
+LP-OLF-90,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",9.06,-280.87,-31.5,60,normal
+LP-OLF-91,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-288.25,-31.5,60,normal
+LP-OLF-92,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.73,-287.36,-31.5,60,normal
+LP-OLF-93,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",0.31,-278.62,-31.5,60,normal
+LP-OLF-94,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.61,-278.43,-31.5,60,normal
+LP-OLF-95,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-287.36,-31.5,60,normal
+LP-OLF-96,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.9,-278.62,-31.5,60,normal
+LP-OLF-97,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.76,-297.83,-31.5,60,normal
+LP-OLF-98,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-29.42,-295.36,-31.5,60,normal
+LP-OLF-99,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-291.13,-31.5,60,normal
+LP-OLF-100,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-32.96,-278.38,-31.5,60,normal
+LP-OLF-101,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-5.38,-283.13,-31.5,60,normal
+LP-OLF-102,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.76,-284.25,-31.5,60,normal
+LP-OLF-103,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.19,-284.27,-31.5,60,normal
+LP-OLF-104,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",16.03,-280.04,-31.5,60,normal
+LP-OLF-105,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-4.69,-292.27,-31.5,60,normal
+LP-OLF-106,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.81,-284.25,-31.5,60,normal
+LP-OLF-107,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.63,-288.27,-31.5,60,normal
+LP-OLF-108,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.13,-292.27,-31.5,60,normal
+LP-OLF-109,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-12.54,-287.18,-31.5,60,normal
+LP-OLF-110,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",16.46,-287.18,-31.5,60,normal
+LP-OLF-111,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.19,-288.27,-31.5,60,normal
+LP-OLF-112,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.04,-288.63,-31.5,60,normal
+LP-OLF-113,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.96,-288.63,-31.5,60,normal
+LP-OLF-114,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.96,-288.63,-31.5,60,normal
 LP-SHT-1,"Shield tank, tunnel and end room",13,T1,"Rail light, looks down, dimmable",14.6,-314.6,39.95,6,emergency
 LP-SHT-2,"Shield tank, tunnel and end room",13,T1,"Rail light, looks down, dimmable",19.22,-313.88,39.95,6,emergency
 LP-SHT-3,"Shield tank, tunnel and end room",13,T1,"Rail light, looks down, dimmable",15.01,-308.67,39.95,6,emergency

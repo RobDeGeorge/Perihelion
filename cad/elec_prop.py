@@ -55,6 +55,8 @@ def solve(a):
         if a == 'SHM': C += [(SH['x']+r*math.cos(t), SH['dome'][0]+r*math.sin(t)) for r in (3.5, 4.5) for t in np.arange(0, 6.2, math.pi/8)]
     C = np.array([c for c in C if not keep.contains(Point(c))]); d2 = ((C[:, None]-P[None])**2).sum(2); K = up*up/(d2+up*up)**2/math.pi*LLF
     i_, j_ = np.nonzero(d2 < 45**2); m = clear(R, C[i_], P[j_]); K[d2 >= 45**2] = 0; K[i_[~m], j_[~m]] = 0
+    dark = np.array([p for p, n_ in zip(P, (K > 0).sum(0)) if n_ < 8])      # a pocket that hardly any place at the walls can see gets a place of its own: behind the moved stair
+    if len(dark): C = np.vstack([C, dark]); d2 = ((dark[:, None]-P[None])**2).sum(2); K2 = up*up/(d2+up*up)**2/math.pi*LLF; i_, j_ = np.nonzero(d2 < 45**2); m = clear(R, dark[i_], P[j_]); K2[d2 >= 45**2] = 0; K2[i_[~m], j_[~m]] = 0; K2[np.arange(len(dark)), [int(np.hypot(*(P-q).T).argmin()) for q in dark]] = 1/(up*up)/math.pi*LLF; K = np.vstack([K, K2])
     E = np.zeros(len(P)); out = []; used = np.zeros(len(C), bool)
     def grow(t, cap, done, em):
         nonlocal E; e = K*LAMP[t][1]

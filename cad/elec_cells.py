@@ -22,7 +22,7 @@ def ways():
         elif k == 'B2': b = [(h[0], -374.0, zo), (h[0], -374.0, ZR), (xs, -374.0, ZR), (xs, yf, ZR), (xw, yf, ZR), (xw, yw, ZR)]
         else: b = [(xs, h[1], zo), (xs, h[1], ZR), (xs, yf, ZR), (xw, yf, ZR), (xw, yw, ZR)]
         zv = ZV[1-i]
-        if s == 'A': x = 8.22+.24*i; c = [(xw, yw, zv), (x, yw, zv), (x, -302., zv), (x, -302., 68.6)]
+        if s == 'A': x = 8.22+.24*i; c = [(xw, yw, zv), (x, yw, zv), (x, yw, 68.6)]
         else: x, y, xu = (-8.3, -272.5, -6.42) if i == 0 else (-8.0, -272.2, -6.70); c = [(xw, yw, zv), (x, yw, zv), (x, y, zv), (-6.18, y, zv), (-6.18, y, ZU), (xu, y, ZU), (xu, -291.6, ZU)]
         o[k] = [('cell', a), ('hall', [h, *b, c[0]]), ('up', c)]
     return o

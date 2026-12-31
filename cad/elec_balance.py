@@ -11,19 +11,20 @@ def op_kw(push): return EM.op_kw(shaft(push))
 def push_for(kw):
     """largest part of full push for kW that both pumps together may take, in steps of 5 %"""
     return max([p/100 for p in range(0, 101, 5) if 2*op_kw(p/100) <= kw] or [0])
+GASM = 62.                       # kW, only at a push: water pump WP-35 5.5 and nitrogen fan NB-35 25 for the gas maker EV-35 of each side, list of set P
 OPF = N(kva=OP_KW/OP['pf'], v2=4160., mpf=.88)      # drive: transformer inside, 13.8 kV to its cells; motor 4.16 kV, assumed power factor .88
 OPF.amps = OPF.kva*1000/(EM.B.V_GEN*SQ3); OPF.mamps = OP['motor']/OP['eff']/OPF.mpf*1000/(OPF.v2*SQ3); OPF.cable = next(q for q in (('4/0', 260, .22), ('350', 345, .13), ('500', 420, .095)) if q[1] >= 1.25*OPF.mamps); OPF.heat = OP_KW-OP['motor']/OP['eff']; OPF.pick51 = 5*math.ceil(1.25*OPF.amps/5); OPF.inrush = 10*OPF.amps
-OPW = {'A': [(20.8, -316., 67.9), (20.8, -316., 66.2), (20.8, -303.6, 66.2), (20.8, -303.6, -33.), (20.8, -300.9, -33.), (20.8, -296.6, -33.), (23.2, -296.6, -33.)], 'B': [(-23., -375., 67.9), (-23., -375., 65.4), (-25.2, -375., 65.4), (-25.2, -303.6, 65.4), (-25.2, -303.6, -33.), (-25.2, -296.6, -33.)]}      # motor cables: under deck 6, down the void in front of the shield tank and through the wall into the lower oxygen room to the box of the motor
+OPW = {'A': [(22.5, -316., 67.9), (22.5, -316., 66.2), (22.5, -304.2, 66.2), (22.5, -304.2, -31.), (22.5, -296.6, -31.), (22.5, -296.6, -33.), (23.2, -296.6, -33.)], 'B': [(-23., -375., 67.9), (-23., -375., 65.4), (-25.5, -375., 65.4), (-25.5, -304.2, 65.4), (-25.5, -304.2, -31.), (-25.5, -296.6, -31.), (-25.5, -296.6, -33.)]}      # motor cables: under deck 6, down the void in front of the shield tank and through the wall into the lower oxygen room to the box of the motor
 TRIP = [('Helium flow to the shaft seal low, 2 of 3 switches', 'OP-32-{k}M, flow A, B, C', 'low', 'by wire; suction valve shuts too, bottle holds the seal'), ('Helium pressure over the oxygen', 'OP-32-{k}M, pressure switch', 'under 100 kPa', 'the same'), ('Oxygen in the drain space', 'OP-32-{k}M, oxygen', 'over 23.5 %', 'by wire'), ('Flow in the drain space: inner seal leaks', 'OP-32-{k}M, flow switch', 'any', 'by wire'), ('Drain space cold', 'OP-32-{k}M, temperature', 'limit of set P', 'by wire'), ('Nitrogen in the motor casing', 'OP-32-{k}M, pressure', 'alarm under 50 Pa, lost: trip', 'by wire'), ('Bearing hot', 'OP-32-{k}M, bearings', 'alarm 85, trip 95 °C *', 'by wire'), ('Vibration', 'OP-32-{k}M, vibration', 'alarm 4.5, trip 7.1 mm/s *', 'by wire'), ('Winding hot', 'OP-32-{k}M, windings', 'alarm 130, trip 145 °C *', 'in the drive'), ('Speed', 'OP-32-{k}M, speed', 'over 110 %', 'in the drive, own channel'), ('Suction pressure low', 'PT at the pump', 'limit of set P', 'by wire'), ('Dump or fire signal of the oxygen room', 'GA-06-2, FACP', 'any', 'by wire, both pumps')]
 NOSTART = [('Seal bottle', 'under 150 bar'), ('Helium bottles HB-32-1, -2', 'under 200 bar'), ('Cross line XV-32-42, -43', 'not shut, or their battery is low')]
 # ---------------------------------------------------------------- cases
 @functools.lru_cache(None)
 def base():
     M = EM.model(); MV = M['MV']; F = {c: ED.flow(c) for c in ED.CASES}; s = {k: SF.shed_kw(k) for k in '01234'}; o = N(MV=MV, F=F, shed=s, normal=F['normal']['total'], furn=MV.furn, cool=sum(v.run for v in MV.cool.values()), hpd=EM.HPD['kw'], g=MV.gen_kw)
-    o.grow = s['0']-MV.furn; o.op = 2*OP_KW; o.op_real = 2*op_kw(1.); o.op80 = 2*op_kw(.8); o.smoke = 2*18.3/EM.DF_MOTOR*EM.DF_MOTOR; o.fvalve = 8*.75; o.fp = 2*EM.HALL_FP['kw']; o.jd = 600.
+    o.grow = s['0']-MV.furn; o.op = 2*OP_KW; o.gasm = GASM; o.op_real = 2*op_kw(1.); o.op80 = 2*op_kw(.8); o.smoke = 2*18.3/EM.DF_MOTOR*EM.DF_MOTOR; o.fvalve = 8*.75; o.fp = 2*EM.HALL_FP['kw']; o.jd = 600.
     o.counted = sum(l.kw*l.df for l in M['loads'] if l.cls == 1 and l.tag and l.tag.startswith(('FP-', 'MP-', 'SBP-')))*EM.DIV
     return o
-STEPS = [('0', 'Arc furnace, tank cooling or hangar pumps; crop lights, fabrication machines, vehicle charging', '0.3 s', 'by itself'), ('1', 'All other normal loads: sockets, lights of empty rooms, fore stores, cold bays', '1 s', 'by itself'), ('P', 'Push limiter: engines stop in pairs, port and starboard; both pumps slow down with them', '3 s', 'by itself'), ('2', 'Kitchens and laundries', '5 s', 'by itself'), ('3', 'Three of four chillers with their pumps', '15 s', 'by itself'), ('4', 'Rest of the essential loads, deck by deck', 'minutes', 'by hand')]
+STEPS = [('0', 'Arc furnace, tank cooling or hangar pumps; crop lights, fabrication machines, vehicle charging', '0.3 s', 'hard wire'), ('1', 'All other normal loads: sockets, lights of empty rooms, fore stores, cold bays', '1 s', 'by itself'), ('P', 'Push limiter: engines stop in pairs, port and starboard; both pumps slow down with them', '3 s', 'by itself'), ('2', 'Kitchens and laundries', '5 s', 'by itself'), ('3', 'Three of four chillers with their pumps', '15 s', 'by itself'), ('4', 'Rest of the essential loads, deck by deck', 'minutes', 'by hand')]
 def run_case(kw, sets, parts, limit=FULL):
     """sheds in the order given until the live sets are under the limit: (kW left, [(step, kW)], % of the live sets)"""
     cap = sets*base().g; out = []
@@ -37,7 +38,7 @@ def run_case(kw, sets, parts, limit=FULL):
 def cases():
     """[(case, what is on, kW asked, {sets lost: (kW, steps, %)}, % of three sets before anything is shed)]"""
     b = base(); s = b.shed; full = [('0', s['0']), ('1', s['1']), ('2', s['2']), ('3', s['3'])]; rest = [('0', b.grow), ('1', s['1']), ('2', s['2']), ('3', s['3'])]; push = [('0', b.grow), ('1', s['1']), ('P', 0), ('2', s['2']), ('3', s['3'])]
-    L_ = [('Normal', f'everything, arc furnace {f0(b.furn)}', b.normal, full), ('Full push of the rear engines', f'both pumps {f0(b.op)}; furnace, tank cooling and hangar pumps locked out', b.normal-b.furn+b.op, push),
+    L_ = [('Normal', f'everything, arc furnace {f0(b.furn)}', b.normal, full), ('Full push of the rear engines', f'both pumps {f0(b.op)}, pumps and fans of the gas makers {f0(b.gasm)}; furnace, tank cooling and hangar pumps locked out', b.normal-b.furn+b.op+b.gasm, push),
           ('Jump preparation', f'jump hall and energy halls: one fan each here, {f0(b.jd)} from TX-JD of the main turbines; furnace locked out', b.normal-b.furn, rest),
           ('Fire in a big hall', f'pumps are in the normal sum ({f0(b.counted)}); smoke fans {b.smoke:.0f} and valves {b.fvalve:.0f} added', b.normal+b.smoke+b.fvalve, full)]
     return [(n, w, kw, {i: run_case(kw, 4-i, p) for i in (0, 1, 2)}, 100*kw/(3*b.g)) for n, w, kw, p in L_]
@@ -59,12 +60,22 @@ def dark():
 # ---------------------------------------------------------------- supply of the two reactor cooling groups
 RG = {'N': N(room='06RP06', side='B', way=[(-21.6, -317.6, 67.9), (-21.6, -317.6, 66.2), (-20.8, -317.6, 66.2), (-20.8, -304.8, 66.2), (-20.8, -304.8, 34.0), (-20.8, -328.0, 34.0), (-15.9, -328.0, 34.0), (-15.9, -331., 34.0)], hx=(-14.25, -330.), sh=(-14.25, -332.35), word='port'), 'S': N(room='06RS03', side='A', way=[(23., -376., 67.9), (23., -376., 66.2), (23., -386., 66.2), (23., -386., 34.0), (23., -362.6, 34.0), (14.2, -362.6, 34.0), (14.2, -361.6, 34.0)], hx=(22.9, -360.), sh=(12.5, -361.), word='starboard')}
 RGP = N(loop=(4, 11.0/4, 3.7), stir=(2, 16.1/2, 11.), fc=25., cab=10, kwh=110., need72=250., bus=650., charger=60., inv=.96, h2=1.08, o2=8.58)      # pumps of one group (number, kW at the motor, motor): set M, mech_decay.py, sheet M-249; 72 h of energy at the speed that follows the heat; fuel for 30 days at 50 %
-RGP.kw = RGP.loop[0]*RGP.loop[1]+RGP.stir[0]*RGP.stir[1]; RGP.bat = RGP.cab*RGP.kwh
+RGP.kw = RGP.loop[0]*RGP.loop[1]+RGP.stir[0]*RGP.stir[1]; RGP.bat = RGP.cab*RGP.kwh; RGP.aux = 2.25; RGP.need72 += 72*RGP.aux      # blower BL-15 0.25 kW, heaters of EV-15 2 kW on each battery bus: set P, P-234
+def passages():
+    """lamps of the passages through the deep walls, list of set A: [(tag, doors, m, x, y, z, side, class)]. A lock with a door at each end has one lamp"""
+    H = 'Class I, Div. 2, Group B, T1'; P = [('D-23-203', 2.4, 6., -420., 0., ''), ('D-30-02', 2.4, 6., -420., -28., ''), ('HD-23-1', 2.4, 83., -369.2, 0., ''), ('HD-13-1', 3.9, 16.97, -388., 40., ''), ('HD-23-3', 3.9, 60., -304., 0., H), ('HD-23-12', 3.9, 17., -388., 0., ''), ('HD-35-2', 3.9, 19.96, -388., -48., '')]; TW = {'D-23-203': 'D-23-204', 'D-30-02': 'D-30-03', 'HD-23-1': 'HD-23-2', 'HD-23-3': 'HD-23-4', 'HD-23-12': 'HD-23-13', 'HD-35-2': 'HD-35-1'}
+    o = [(t, m, x, y, z, 'A', c) for t, m, x, y, z, c in P]+[(TW[t], m, -x if t != 'HD-35-2' else -19.6, y, z, 'B', c) for t, m, x, y, z, c in P if t in TW]+[(n, 3., k*39., -297.3, z, 'AB'[k < 0], H+'; clean for oxygen') for z, a in ((24., (('HD-17-1, 4', 1), ('HD-17-2, 5', -1))), (-36., (('HD-32-1, 6', 1), ('HD-32-2, 7', -1)))) for n, k in a]
+    return [(f'LP-PSG-{i+1}', *q) for i, q in enumerate(o)]
+PSG = N(w=15., lm=1500., h=2.2)      # one lamp: W, lumen, m from the lamp to the floor, assumed
+def psg_lux(m): I = PSG.lm/math.pi; return I/PSG.h**2, I*PSG.h**2/(PSG.h**2+(m/2)**2)**2      # under the lamp and at the end of the passage, direct light only
+def visit():
+    """a visit to the reactor hall: no set runs, fuel cells carry the ship. Half of what is left beside the 72 h and the reactor cooling: Captain"""
+    d = dark(); F = EM.FC_EFF*SF.H2_KWH; o = N(set_h=d.left, use=d.left/2); o.h = {k: o.use*1000*F/kw for k, kw in (('all', d.all), ('mid', d.mid), ('core', d.core))}; return o
 def rg():
     """{group: length of the way, drop, hours}"""
     o = {}
     for g, q in RG.items():
-        L_ = sum(math.dist(a, b) for a, b in zip(q.way, q.way[1:]))+12.; r = {'12': 5.31, '10': 3.34}; ia = lambda kw: kw*1000/.88/(480*SQ3*.82); o[g] = N(m=L_, i1=ia(RGP.loop[1]), i2=ia(RGP.stir[1]), vd1=100*SQ3*ia(RGP.loop[1])*L_/1000*r['12']*.82/480, vd2=100*SQ3*ia(RGP.stir[1])*L_/1000*r['10']*.82/480, full=RGP.bat*.8*RGP.inv/RGP.kw, both=RGP.bat*.8*RGP.inv/max(1e-6, RGP.kw-RGP.fc) if RGP.kw > RGP.fc else math.inf, charge=RGP.bat*.8/(RGP.charger*.94))
+        L_ = sum(math.dist(a, b) for a, b in zip(q.way, q.way[1:]))+12.; r = {'12': 5.31, '10': 3.34}; ia = lambda kw: kw*1000/.88/(480*SQ3*.82); o[g] = N(m=L_, i1=ia(RGP.loop[1]), i2=ia(RGP.stir[1]), vd1=100*SQ3*ia(RGP.loop[1])*L_/1000*r['12']*.82/480, vd2=100*SQ3*ia(RGP.stir[1])*L_/1000*r['10']*.82/480, full=RGP.bat*.8/(RGP.kw/RGP.inv+RGP.aux), both=RGP.bat*.8/(RGP.kw/RGP.inv+RGP.aux-RGP.fc), charge=RGP.bat*.8/(RGP.charger*.94))
     return o
 def apart():
     """least distance between the two ways and between their rooms, m"""
@@ -83,7 +94,7 @@ def files(write_csv):
     b = base(); d = dark(); r = []
     for n, w, kw, q, p3 in cases():
         for i in (0, 1, 2): k, st, pc = q[i]; r.append([n, 4-i, round(kw), ' '.join(x[0] for x in st) or 'none', round(k), round(pc, 1), next((f'{100*x[2]:.0f}' for x in st if x[0] == 'P'), '100' if 'push' in n else '')])
-    write_csv('E_balance', ['case', 'generator sets on', 'kW asked', 'steps shed', 'kW after', '% of the live sets', 'push %'], r); write_csv('E_dark72', ['from h', 'to h', 'kW', 'state', 'what is off', 't hydrogen'], [[a, e, round(kw), n, w, round(t, 2)] for a, e, kw, n, w, t in d.st]); write_csv('E_op32', ['trip', 'sensor', 'limit', 'how'], [[t, s_.replace('{k}', '1')+'; '+s_.replace('{k}', '2'), l, h] for t, s_, l, h in TRIP]); write_csv('E_reactor_cooling', ['group', 'room', 'way m', 'x', 'y', 'z'], [[g, q.room, round(rg()[g].m), *p] for g, q in RG.items() for p in q.way])
+    write_csv('E_balance', ['case', 'generator sets on', 'kW asked', 'steps shed', 'kW after', '% of the live sets', 'push %'], r); write_csv('E_passage_lamps', ['tag', 'door', 'passage m', 'x', 'y', 'z floor', 'side', 'W', 'lux under', 'lux end', 'hazard'], [[t, n, m, x, y, z, sd, PSG.w, *map(round, psg_lux(m)), c] for t, n, m, x, y, z, sd, c in passages()]); write_csv('E_dark72', ['from h', 'to h', 'kW', 'state', 'what is off', 't hydrogen'], [[a, e, round(kw), n, w, round(t, 2)] for a, e, kw, n, w, t in d.st]); write_csv('E_op32', ['trip', 'sensor', 'limit', 'how'], [[t, s_.replace('{k}', '1')+'; '+s_.replace('{k}', '2'), l, h] for t, s_, l, h in TRIP]); write_csv('E_reactor_cooling', ['group', 'room', 'way m', 'x', 'y', 'z'], [[g, q.room, round(rg()[g].m), *p] for g, q in RG.items() for p in q.way])
 def checks(ok):
     b = base(); C = {q[0]: q for q in cases()}; p = C['Full push of the rear engines'][3]; ok(p[0][2] < 100*FULL and not p[0][1], 'full push with four sets'); ok(not any(x[0] == 'P' for x in p[1][1]) and p[1][2] <= 100*FULL, 'full push with one set lost'); ok(all(q[3][i][2] <= 100*FULL+.1 for q in C.values() for i in (0, 1, 2)), 'a case is over the limit of the sets'); d = dark(); ok(d.h72 < d.free_h and d.o72 < d.free_o, 'fuel for 72 h'); ok(all(v.vd2 < 5 and v.vd1 < 5 for v in rg().values()), 'drop of the reactor cooling cables'); ok(apart()[0] > 20., 'ways of the two reactor cooling groups'); ok(all(EM.room(q.room).type == 'Stores' for q in RG.values()) and all(EM.room(r).type == 'Stores' for r in OP['rooms'].values()), 'rooms of the drives and of the cooling groups'); ok(EM.model()['MV'].cable['OP A'].amp > 1.25*OPF.amps, 'cable of the oxygen pumps')
 def open_points():

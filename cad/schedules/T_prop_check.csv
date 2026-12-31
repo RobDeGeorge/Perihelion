@@ -1,22 +1,22 @@
 hall,area,deck,free floor m2,horns,sound at the worst point dBA,needed dBA,telephones,cameras,floor that a camera sees %,antennas,radio at the worst point dBm
-"Propellant hall, starboard","Propellant hall, floor",32,2442,10,88.2,88.0,3,4,96.9,2,-78
-"Propellant hall, starboard","Propellant hall, lower walkway",23,880,9,88.8,88.0,3,5,95.4,3,-77
-"Propellant hall, starboard","Propellant hall, upper walkway",17,885,7,88.1,88.0,3,4,97.7,2,-77
-"Propellant hall, port","Propellant hall, floor",32,2442,10,88.2,88.0,3,4,96.9,2,-78
-"Propellant hall, port","Port hall, lower walkway and empty tank",23,988,10,88.2,88.0,3,7,97.2,3,-76
-"Propellant hall, port","Propellant hall, upper walkway",17,885,7,88.1,88.0,3,4,97.7,2,-77
-"Oxygen room, upper","Oxygen room, upper, floor",21,1508,6,88.9,88.0,3,3,98.0,1,-80
-"Oxygen room, upper","Oxygen room, upper, gallery",17,563,5,89.2,88.0,3,3,96.1,2,-76
-"Oxygen room, lower","Oxygen room, lower",32,1301,25,88.1,88.0,3,19,95.8,7,-72
+"Propellant hall, starboard","Propellant hall, floor",32,2442,11,88.1,88.0,3,4,95.9,2,-79
+"Propellant hall, starboard","Propellant hall, lower walkway",23,880,8,88.0,88.0,3,5,97.2,3,-76
+"Propellant hall, starboard","Propellant hall, upper walkway",17,885,7,88.4,88.0,3,4,96.4,2,-77
+"Propellant hall, port","Propellant hall, floor",32,2442,11,88.1,88.0,3,4,95.9,2,-79
+"Propellant hall, port","Port hall, lower walkway and empty tank",23,988,10,88.1,88.0,3,7,98.4,3,-77
+"Propellant hall, port","Propellant hall, upper walkway",17,885,7,88.4,88.0,3,4,96.4,2,-77
+"Oxygen room, upper","Oxygen room, upper, floor",21,1515,7,88.5,88.0,3,3,97.7,1,-80
+"Oxygen room, upper","Oxygen room, upper, gallery",17,563,5,89.2,88.0,3,3,96.1,2,-78
+"Oxygen room, lower","Oxygen room, lower",32,1298,25,88.2,88.0,3,18,95.2,8,-70
 Shield tank tunnel,"Shield tank, tunnel and end room",13,299,3,73.2,73.0,2,1,100.0,1,-79
 Shield tank tunnel,"Shield tank, dome",13,186,1,73.5,73.0,1,1,100.0,1,-69
 Cistern,"Cistern, planks",35,1164,9,83.7,83.0,4,7,96.7,2,-81
-Jump drive hall,"Jump drive hall, floor",32,4696,11,90.3,90.0,5,3,97.8,1,-80
-Jump drive hall,"Jump drive hall, galleries",23,1923,10,90.1,90.0,7,2,95.7,2,-79
-"Energy hall, starboard","Energy hall, floor",32,782,5,91.5,90.0,2,2,97.3,1,-77
-"Energy hall, starboard","Energy hall, middle gallery",29,454,3,90.3,90.0,1,1,96.9,1,-77
+Jump drive hall,"Jump drive hall, floor",32,4649,12,90.1,90.0,5,3,96.6,2,-81
+Jump drive hall,"Jump drive hall, galleries",23,1898,13,90.1,90.0,7,4,99.6,2,-82
+"Energy hall, starboard","Energy hall, floor",32,768,5,90.4,90.0,2,2,97.3,1,-77
+"Energy hall, starboard","Energy hall, middle gallery",29,440,3,90.3,90.0,1,1,96.9,1,-77
 "Energy hall, starboard","Energy hall, top gallery",26,492,3,90.7,90.0,2,1,100.0,1,-78
-"Energy hall, port","Energy hall, floor",32,782,5,91.5,90.0,2,2,97.3,1,-77
-"Energy hall, port","Energy hall, middle gallery",29,454,3,90.3,90.0,1,1,96.9,1,-77
+"Energy hall, port","Energy hall, floor",32,768,5,90.4,90.0,2,2,97.3,1,-77
+"Energy hall, port","Energy hall, middle gallery",29,440,3,90.3,90.0,1,1,96.9,1,-77
 "Energy hall, port","Energy hall, top gallery",26,492,3,90.7,90.0,2,1,100.0,1,-78
-"Reactor hall, floor","Reactor hall, floor",32,3128,59,103.0,103.0,9,11,96.6,7,-79
+"Reactor hall, floor","Reactor hall, floor",32,3097,58,103.0,103.0,7,11,95.5,7,-80

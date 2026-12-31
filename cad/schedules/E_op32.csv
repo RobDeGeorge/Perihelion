@@ -1,0 +1,13 @@
+trip,sensor,limit,how
+"Helium flow to the shaft seal low, 2 of 3 switches","OP-32-1M, flow A, B, C; OP-32-2M, flow A, B, C",low,"by wire; suction valve shuts too, bottle holds the seal"
+Helium pressure over the oxygen,"OP-32-1M, pressure switch; OP-32-2M, pressure switch",under 100 kPa,the same
+Oxygen in the drain space,"OP-32-1M, oxygen; OP-32-2M, oxygen",over 23.5 %,by wire
+Flow in the drain space: inner seal leaks,"OP-32-1M, flow switch; OP-32-2M, flow switch",any,by wire
+Drain space cold,"OP-32-1M, temperature; OP-32-2M, temperature",limit of set P,by wire
+Nitrogen in the motor casing,"OP-32-1M, pressure; OP-32-2M, pressure","alarm under 50 Pa, lost: trip",by wire
+Bearing hot,"OP-32-1M, bearings; OP-32-2M, bearings","alarm 85, trip 95 °C *",by wire
+Vibration,"OP-32-1M, vibration; OP-32-2M, vibration","alarm 4.5, trip 7.1 mm/s *",by wire
+Winding hot,"OP-32-1M, windings; OP-32-2M, windings","alarm 130, trip 145 °C *",in the drive
+Speed,"OP-32-1M, speed; OP-32-2M, speed",over 110 %,"in the drive, own channel"
+Suction pressure low,PT at the pump; PT at the pump,limit of set P,by wire
+Dump or fire signal of the oxygen room,"GA-06-2, FACP; GA-06-2, FACP",any,"by wire, both pumps"

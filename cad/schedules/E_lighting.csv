@@ -5,7 +5,7 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 03TP01,Operations room,L3,12,2,310,300.0,3.2,8.0
 03TP02,Stores,S1,8,0,235,200.0,2.9,5.0
 03TA01,Office,L3,12,0,501,500.0,5.4,9.0
-03RS01,Machinery room,S2,16,2,324,300.0,3.6,8.0
+03RS01,Escape pods,S1,14,3,218,200.0,2.5,7.0
 03RS02,Observation room,D2,16,3,104,100.0,1.2,5.0
 03RS03,Machinery room,S2,16,2,324,300.0,3.6,8.0
 03RS04,Observation room,D2,16,3,104,100.0,1.2,5.0
@@ -237,12 +237,12 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 05RC22,Plant room,S1,35,6,325,300.0,3.3,7.0
 05RC23,Plant room,S1,35,6,325,300.0,3.3,7.0
 06TS01,Office,L3,12,0,501,500.0,5.4,9.0
-06TS02,Briefing room,L2,14,3,322,300.0,3.3,10.0
+06TS02,Escape pods,S1,14,3,218,200.0,2.5,7.0
 06TS03,Computer room,L2,14,3,322,300.0,3.3,8.0
 06TS04,Office,L3,12,0,501,500.0,5.4,9.0
 06TF01,Stores,S1,8,0,235,200.0,2.9,5.0
 06TP01,Office,L3,12,0,501,500.0,5.4,9.0
-06TP02,Briefing room,L2,14,3,322,300.0,3.3,10.0
+06TP02,Escape pods,S1,14,3,218,200.0,2.5,7.0
 06TP03,Computer room,L2,14,3,322,300.0,3.3,8.0
 06TP04,Office,L3,12,0,501,500.0,5.4,9.0
 06TA01,Office,L3,12,0,501,500.0,5.4,9.0
@@ -250,21 +250,21 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 06RS01,Machinery room,S2,16,2,324,300.0,3.6,8.0
 06RS02,Workshop,S3,16,0,540,500.0,6.0,12.0
 06RS03,Stores,S1,8,0,235,200.0,2.9,5.0
-06RS04,Machinery room,S2,16,2,324,300.0,3.6,8.0
+06RS04,Escape pods,S1,14,3,218,200.0,2.5,7.0
 06RS05,Workshop,S3,16,0,541,500.0,6.0,12.0
 06RS06,Stores,S1,8,0,234,200.0,2.9,5.0
-06RS07,Machinery room,S2,16,2,324,300.0,3.6,8.0
-06RS08,Workshop,S3,16,0,540,500.0,6.0,12.0
+06RS07,Escape pods,S1,14,3,218,200.0,2.5,7.0
+06RS08,First aid,L4,14,0,522,500.0,5.3,14.0
 06RS09,Stores,S1,8,0,235,200.0,2.9,5.0
 06RF01,Machinery room,S2,16,2,324,300.0,3.6,8.0
 06RP01,Machinery room,S2,16,2,324,300.0,3.6,8.0
 06RP02,Workshop,S3,16,0,540,500.0,6.0,12.0
 06RP03,Stores,S1,8,0,235,200.0,2.9,5.0
-06RP04,Machinery room,S2,16,2,324,300.0,3.6,8.0
+06RP04,Escape pods,S1,14,3,218,200.0,2.5,7.0
 06RP05,Workshop,S3,16,0,541,500.0,6.0,12.0
 06RP06,Stores,S1,8,0,234,200.0,2.9,5.0
-06RP07,Machinery room,S2,16,2,324,300.0,3.6,8.0
-06RP08,Workshop,S3,16,0,540,500.0,6.0,12.0
+06RP07,Escape pods,S1,14,3,218,200.0,2.5,7.0
+06RP08,Suit store,S3,16,0,540,500.0,6.0,12.0
 06RP09,Stores,S1,8,0,235,200.0,2.9,5.0
 06TC01,Storm shelter,L1,20,4,225,200.0,2.1,7.0
 06TC02,Storm shelter,L1,20,4,225,200.0,2.1,7.0
@@ -508,7 +508,7 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 10TA04,Crew cabin,D3,6,0,173,150.0,2.2,6.0
 10TC01,Storm shelter,L1,20,4,225,200.0,2.1,7.0
 10TC02,Storm shelter,L1,20,4,225,200.0,2.1,7.0
-10TC03,Tank room,S1,18,3,222,200.0,2.3,7.0
+10TC03,Tank room,S1,10,1,229,200.0,2.7,7.0
 10TC04,Tank room,S1,20,4,228,200.0,2.4,7.0
 10TC05,Deep store,S1,16,3,183,150.0,1.9,5.0
 10TC06,Deep store,S1,16,3,183,150.0,1.9,5.0
@@ -561,6 +561,7 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 10TV03,Data riser,S1,2,0,249,200.0,6.8,4.0
 10TV04,Power riser,S1,2,0,249,200.0,6.8,4.0
 10TV05,Data riser,S1,2,0,249,200.0,6.8,4.0
+10TC47,Pump room,S2,6,2,309,300.0,4.3,6.0
 11TS01,Crew cabin,D3,6,0,173,150.0,2.1,6.0
 11TS02,Crew cabin,D3,6,0,173,150.0,2.2,6.0
 11TS03,Crew cabin,D3,6,0,173,150.0,2.2,6.0
@@ -592,7 +593,7 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 11TA06,Crew cabin,D3,6,0,173,150.0,2.2,6.0
 11TC01,Storm shelter,L1,20,4,225,200.0,2.1,7.0
 11TC02,Storm shelter,L1,20,4,225,200.0,2.1,7.0
-11TC03,Tank room,S1,16,1,206,200.0,2.2,7.0
+11TC03,Tank room,S1,18,3,213,200.0,2.4,7.0
 11TC04,Tank room,S1,20,4,228,200.0,2.4,7.0
 11TC05,Deep store,S1,16,3,183,150.0,1.9,5.0
 11TC06,Deep store,S1,16,3,183,150.0,1.9,5.0
@@ -988,25 +989,25 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 23SV06,Aft riser,S1,2,1,229,200.0,4.9,4.0
 24ES01,Workshop,S3,16,0,540,500.0,6.0,12.0
 24ES02,Stores,S1,8,0,235,200.0,2.9,5.0
-24ES03,Workshop,S3,16,0,540,500.0,6.0,12.0
+24ES03,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24ES04,Stores,S1,8,0,235,200.0,2.9,5.0
-24ES05,Workshop,S3,16,0,540,500.0,6.0,12.0
+24ES05,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24ES06,Stores,S1,8,0,234,200.0,2.9,5.0
 24ES07,Machinery room,S2,16,2,324,300.0,3.6,8.0
-24ES08,Workshop,S3,16,0,540,500.0,6.0,12.0
+24ES08,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24ES09,Stores,S1,8,0,235,200.0,2.9,5.0
-24ES10,Machinery room,S2,16,2,324,300.0,3.6,8.0
+24ES10,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24ES11,Office,L3,12,0,501,500.0,5.4,9.0
 24EP01,Workshop,S3,16,0,540,500.0,6.0,12.0
 24EP02,Stores,S1,8,0,235,200.0,2.9,5.0
-24EP03,Workshop,S3,16,0,540,500.0,6.0,12.0
+24EP03,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24EP04,Stores,S1,8,0,235,200.0,2.9,5.0
-24EP05,Workshop,S3,16,0,540,500.0,6.0,12.0
+24EP05,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24EP06,Stores,S1,8,0,234,200.0,2.9,5.0
 24EP07,Machinery room,S2,16,2,324,300.0,3.6,8.0
-24EP08,Workshop,S3,16,0,540,500.0,6.0,12.0
+24EP08,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24EP09,Stores,S1,8,0,235,200.0,2.9,5.0
-24EP10,Machinery room,S2,16,2,324,300.0,3.6,8.0
+24EP10,Escape pods,S1,14,3,218,200.0,2.5,7.0
 24EP11,Office,L3,12,0,501,500.0,5.4,9.0
 24EK01,Lookout,D2,4,0,102,100.0,1.4,5.0
 24EK02,Lookout,D2,4,0,102,100.0,1.4,5.0
@@ -1207,7 +1208,7 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 36HA02,Office,L3,12,0,501,500.0,5.4,9.0
 36HA03,Lounge,D3,18,3,224,200.0,2.5,8.0
 36HA04,Office,L3,12,0,501,500.0,5.4,9.0
-36HF01,Lounge,D3,18,3,224,200.0,2.5,8.0
+36HF01,Escape pods,S1,14,3,218,200.0,2.5,7.0
 36HF02,Briefing room,L2,14,3,322,300.0,3.3,10.0
 36HF03,Office,L3,12,0,501,500.0,5.4,9.0
 36HC01,Flight control,L2,45,8,332,300.0,2.9,8.0
@@ -1220,8 +1221,8 @@ room,type,luminaire,number,of these emergency,lux,basis lux,W/m2,basis W/m2
 36HM04,Air handling room,S1,9,2,219,200.0,2.6,6.0
 36HM05,Electrical room,S2,4,1,422,300.0,6.3,6.0
 36HM06,Telecom room,S1,9,2,591,500.0,8.9,6.0
-38HS01,Hangar bay A,H2,32,6,315,300.0,3.7,12.0
-38HP01,Hangar bay B,H2,32,6,315,300.0,3.7,12.0
+38HS01,Hangar bay A,H2,29,5,306,300.0,3.7,12.0
+38HP01,Hangar bay B,H2,29,5,306,300.0,3.7,12.0
 38HC01,Ready room,L2,35,6,303,300.0,2.7,9.0
 38HC02,Drive-through,S3,12,2,325,300.0,4.2,10.0
 38HC03,Hangar workshop,S3,35,6,509,500.0,5.3,12.0

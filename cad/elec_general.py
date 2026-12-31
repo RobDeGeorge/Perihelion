@@ -159,8 +159,12 @@ def ladders():
     """3D runs: everything in the corridors and into the rooms (elec_lanes), 13.8 kV cable B beside the spine, risers"""
     M = model(); out, left = EN.power(); NOT_DRAWN[:] = left; out = out+EN.spine_b(); h = EM.TRAY[1]
     for q, s, w in (('CA', 'A', .60), ('CB', 'B', .60), ('CU', 'C', .30)): p = EM.riser_spot('C', q, w); out.append(R.run('cable ladder '+s, f'CL-RC-{s}', [(*p, -52), (*p, -4+3.0)], w=.10, h=w))
+    SP_ = {}
     for t, w_ in M['W'].items():
-        g, s = t[3], t[-1]; d = EM.BUSWAY[w_.frame][2]/1000; p = EM.riser_spot('R' if g == 'R' else 'A' if g == 'U' or s == 'A' else 'B', 'B' if s == 'B' and g in 'UR' else 'A', d); lo = max(w_.bottom, -4); out.append(R.run('busway '+s, t, [(*p, lo), (*p, w_.top+3.0)], w=.115, h=d))
+        g, s = t[3], t[-1]; d = EM.BUSWAY[w_.frame][2]/1000; p = EM.riser_spot('R' if g == 'R' else 'A' if g == 'U' or s == 'A' else 'B', 'B' if s == 'B' and g in 'UR' else 'A', d); lo = max(w_.bottom, -4); out.append(R.run('busway '+s, t, [(*p, lo), (*p, w_.top+3.23)], w=.115, h=d)); SP_[t] = p
+    for r in [r for r in out if r['tag'].endswith('/out') and r['tag'][:3] in ('BD-', 'BW-') and r['sys'][:6] == 'busway']:      # from the end of a stub in the wall of the riser closet, under the deck beams, to the riser itself
+        b = r['tag'][:-4]; w_ = b if b in M['W'] else next((u.uss.replace('USS', 'BW') for u in (M['DF'].get(q.board) for q in M['BD'].values() if q.tag == b) if u), None)
+        if w_ in SP_: e, p = r['pts'][-1], SP_[w_]; z = round(math.floor(e[2]/4)*4+3.175, 3); out.append(R.run(r['sys'], b+'/joint', [tuple(e), (e[0], e[1], z), (e[0], p[1], z), (p[0], p[1], z)], w=r['w'], h=r['h']))
     return out
 NOT_DRAWN = []
 def wall_rows():

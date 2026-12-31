@@ -125,9 +125,9 @@ SO-03RC11,Sockets,03RC11,3,1.026,120,1,critical,B,no
 LT-03RC13,Lights,03RC13,3,0.416,277,1,critical,B,no
 LE-03RC13,Emergency lights,03RC13,3,0.096,277,1,life safety,A,no
 SO-03RC13,Sockets,03RC13,3,1.026,120,1,critical,B,no
-LT-03RS01,Lights,03RS01,3,0.448,277,1,critical,B,no
-LE-03RS01,Emergency lights,03RS01,3,0.064,277,1,life safety,A,no
-SO-03RS01,Sockets,03RS01,3,1.197,120,1,critical,B,no
+LT-03RS01,Lights,03RS01,3,0.22,277,1,life safety,B,no
+LE-03RS01,Emergency lights,03RS01,3,0.06,277,1,life safety,A,no
+SO-03RS01,Sockets,03RS01,3,1.539,120,1,life safety,B,no
 LT-03RS02,Lights,03RS02,3,0.169,277,1,normal,B,no
 LE-03RS02,Emergency lights,03RS02,3,0.039,277,1,life safety,A,no
 SO-03RS02,Sockets,03RS02,3,2.052,120,1,normal,B,no
@@ -653,23 +653,23 @@ LE-05RC23,Emergency lights,05RC23,5,0.12,277,1,life safety,A,no
 SO-05RC23,Sockets,05RC23,5,1.197,120,1,critical,B,no
 LT-06TS01,Lights,06TS01,6,0.456,277,1,essential,B,no
 SO-06TS01,Sockets,06TS01,6,2.052,120,1,essential,B,no
-LT-06TS02,Lights,06TS02,6,0.297,277,1,essential,B,no
-LE-06TS02,Emergency lights,06TS02,6,0.081,277,1,life safety,A,no
-SO-06TS02,Sockets,06TS02,6,2.394,120,1,essential,B,no
+LT-06TS02,Lights,06TS02,6,0.22,277,1,life safety,B,no
+LE-06TS02,Emergency lights,06TS02,6,0.06,277,1,life safety,A,no
+SO-06TS02,Sockets,06TS02,6,1.539,120,1,life safety,B,no
 LT-06TS03,Lights,06TS03,6,0.297,277,1,life safety,B,no
 LE-06TS03,Emergency lights,06TS03,6,0.081,277,1,life safety,A,no
 SO-06TS03,Sockets,06TS03,6,1.026,120,1,life safety,B,no
-EQ-06TS03-1,Data equipment 1/2,06TS03,6,23.659,480,3,life safety,B,no
-EQ-06TS03-2,Data equipment 2/2,06TS03,6,23.659,480,3,life safety,B,no
+EQ-06TS03-1,Data equipment 1/2,06TS03,6,23.653,480,3,life safety,B,no
+EQ-06TS03-2,Data equipment 2/2,06TS03,6,23.653,480,3,life safety,B,no
 LT-06TS04,Lights,06TS04,6,0.456,277,1,essential,A,no
 SO-06TS04,Sockets,06TS04,6,2.052,120,1,essential,A,no
 LT-06TF01,Lights,06TF01,6,0.16,277,1,normal,A,no
 SO-06TF01,Sockets,06TF01,6,0.684,120,1,normal,A,no
 LT-06TP01,Lights,06TP01,6,0.456,277,1,essential,B,no
 SO-06TP01,Sockets,06TP01,6,2.052,120,1,essential,B,no
-LT-06TP02,Lights,06TP02,6,0.297,277,1,essential,A,no
-LE-06TP02,Emergency lights,06TP02,6,0.081,277,1,life safety,B,no
-SO-06TP02,Sockets,06TP02,6,2.394,120,1,essential,A,no
+LT-06TP02,Lights,06TP02,6,0.22,277,1,life safety,A,no
+LE-06TP02,Emergency lights,06TP02,6,0.06,277,1,life safety,B,no
+SO-06TP02,Sockets,06TP02,6,1.539,120,1,life safety,A,no
 LT-06TP03,Lights,06TP03,6,0.297,277,1,life safety,A,no
 LE-06TP03,Emergency lights,06TP03,6,0.081,277,1,life safety,B,no
 SO-06TP03,Sockets,06TP03,6,1.026,120,1,life safety,A,no
@@ -766,30 +766,30 @@ LT-06TV02,Lights,06TV02,6,0.04,277,1,life safety,A,no
 SO-06TV02,Sockets,06TV02,6,0.342,120,1,life safety,A,no
 LT-06TV03,Lights,06TV03,6,0.04,277,1,life safety,A,no
 SO-06TV03,Sockets,06TV03,6,0.342,120,1,life safety,A,no
-LT-06RS05,Lights,06RS05,6,0.848,277,1,essential,A,no
-SO-06RS05,Sockets,06RS05,6,4.275,120,1,essential,A,no
-EQ-06RS05,Equipment,06RS05,6,5.682,480,3,essential,A,no
-LT-06RS06,Lights,06RS06,6,0.16,277,1,normal,A,no
-SO-06RS06,Sockets,06RS06,6,0.684,120,1,normal,A,no
-LT-06RS07,Lights,06RS07,6,0.448,277,1,critical,B,no
-LE-06RS07,Emergency lights,06RS07,6,0.064,277,1,life safety,A,no
-SO-06RS07,Sockets,06RS07,6,1.197,120,1,critical,B,no
-LT-06RS08,Lights,06RS08,6,0.848,277,1,essential,B,no
-SO-06RS08,Sockets,06RS08,6,4.275,120,1,essential,B,no
-EQ-06RS08,Equipment,06RS08,6,5.687,480,3,essential,B,no
+LT-06RS05,Lights,06RS05,6,0.848,277,1,essential,B,no
+SO-06RS05,Sockets,06RS05,6,4.275,120,1,essential,B,no
+EQ-06RS05,Equipment,06RS05,6,5.682,480,3,essential,B,no
+LT-06RS06,Lights,06RS06,6,0.16,277,1,normal,B,no
+SO-06RS06,Sockets,06RS06,6,0.684,120,1,normal,B,no
+LT-06RS07,Lights,06RS07,6,0.22,277,1,life safety,B,no
+LE-06RS07,Emergency lights,06RS07,6,0.06,277,1,life safety,A,no
+SO-06RS07,Sockets,06RS07,6,1.539,120,1,life safety,B,no
+LT-06RS08,Lights,06RS08,6,0.756,277,1,critical,B,no
+SO-06RS08,Sockets,06RS08,6,4.275,120,1,critical,B,no
+EQ-06RS08,Equipment,06RS08,6,4.265,480,3,critical,B,no
 LT-06RS09,Lights,06RS09,6,0.16,277,1,normal,B,no
 SO-06RS09,Sockets,06RS09,6,0.684,120,1,normal,B,no
-LT-06RF01,Lights,06RF01,6,0.448,277,1,critical,A,no
-LE-06RF01,Emergency lights,06RF01,6,0.064,277,1,life safety,B,no
-SO-06RF01,Sockets,06RF01,6,1.197,120,1,critical,A,no
+LT-06RF01,Lights,06RF01,6,0.448,277,1,critical,B,no
+LE-06RF01,Emergency lights,06RF01,6,0.064,277,1,life safety,A,no
+SO-06RF01,Sockets,06RF01,6,1.197,120,1,critical,B,no
 LT-06RP05,Lights,06RP05,6,0.848,277,1,essential,A,no
 SO-06RP05,Sockets,06RP05,6,4.275,120,1,essential,A,no
 EQ-06RP05,Equipment,06RP05,6,5.682,480,3,essential,A,no
 LT-06RP06,Lights,06RP06,6,0.16,277,1,normal,A,no
 SO-06RP06,Sockets,06RP06,6,0.684,120,1,normal,A,no
-LT-06RP07,Lights,06RP07,6,0.448,277,1,critical,A,no
-LE-06RP07,Emergency lights,06RP07,6,0.064,277,1,life safety,B,no
-SO-06RP07,Sockets,06RP07,6,1.197,120,1,critical,A,no
+LT-06RP07,Lights,06RP07,6,0.22,277,1,life safety,A,no
+LE-06RP07,Emergency lights,06RP07,6,0.06,277,1,life safety,B,no
+SO-06RP07,Sockets,06RP07,6,1.539,120,1,life safety,A,no
 LT-06RP08,Lights,06RP08,6,0.848,277,1,essential,B,no
 SO-06RP08,Sockets,06RP08,6,4.275,120,1,essential,B,no
 EQ-06RP08,Equipment,06RP08,6,5.687,480,3,essential,B,no
@@ -854,9 +854,9 @@ SO-06RS02,Sockets,06RS02,6,4.275,120,1,essential,A,no
 EQ-06RS02,Equipment,06RS02,6,5.686,480,3,essential,A,no
 LT-06RS03,Lights,06RS03,6,0.16,277,1,normal,B,no
 SO-06RS03,Sockets,06RS03,6,0.684,120,1,normal,B,no
-LT-06RS04,Lights,06RS04,6,0.448,277,1,critical,B,no
-LE-06RS04,Emergency lights,06RS04,6,0.064,277,1,life safety,A,no
-SO-06RS04,Sockets,06RS04,6,1.197,120,1,critical,B,no
+LT-06RS04,Lights,06RS04,6,0.22,277,1,life safety,B,no
+LE-06RS04,Emergency lights,06RS04,6,0.06,277,1,life safety,A,no
+SO-06RS04,Sockets,06RS04,6,1.539,120,1,life safety,B,no
 LT-06RP01,Lights,06RP01,6,0.448,277,1,critical,A,no
 LE-06RP01,Emergency lights,06RP01,6,0.064,277,1,life safety,B,no
 SO-06RP01,Sockets,06RP01,6,1.197,120,1,critical,A,no
@@ -865,9 +865,9 @@ SO-06RP02,Sockets,06RP02,6,4.275,120,1,essential,B,no
 EQ-06RP02,Equipment,06RP02,6,5.686,480,3,essential,B,no
 LT-06RP03,Lights,06RP03,6,0.16,277,1,normal,B,no
 SO-06RP03,Sockets,06RP03,6,0.684,120,1,normal,B,no
-LT-06RP04,Lights,06RP04,6,0.448,277,1,critical,A,no
-LE-06RP04,Emergency lights,06RP04,6,0.064,277,1,life safety,B,no
-SO-06RP04,Sockets,06RP04,6,1.197,120,1,critical,A,no
+LT-06RP04,Lights,06RP04,6,0.22,277,1,life safety,A,no
+LE-06RP04,Emergency lights,06RP04,6,0.06,277,1,life safety,B,no
+SO-06RP04,Sockets,06RP04,6,1.539,120,1,life safety,A,no
 LT-06RK03,Lights,06RK03,6,0.12,277,1,normal,B,no
 SO-06RK03,Sockets,06RK03,6,0.684,120,1,normal,B,no
 LT-06RK04,Lights,06RK04,6,0.3,277,1,normal,B,no
@@ -1376,9 +1376,9 @@ SO-10TC01,Sockets,10TC01,10,1.539,120,1,life safety,A,no
 LT-10TC02,Lights,10TC02,10,0.288,277,1,life safety,A,no
 LE-10TC02,Emergency lights,10TC02,10,0.072,277,1,life safety,B,no
 SO-10TC02,Sockets,10TC02,10,1.539,120,1,life safety,A,no
-LT-10TC03,Lights,10TC03,10,0.3,277,1,critical,A,no
-LE-10TC03,Emergency lights,10TC03,10,0.06,277,1,life safety,B,no
-SO-10TC03,Sockets,10TC03,10,1.026,120,1,critical,A,no
+LT-10TC03,Lights,10TC03,10,0.18,277,1,critical,A,no
+LE-10TC03,Emergency lights,10TC03,10,0.02,277,1,life safety,B,no
+SO-10TC03,Sockets,10TC03,10,0.855,120,1,critical,A,no
 LT-10TC04,Lights,10TC04,10,0.32,277,1,critical,A,no
 LE-10TC04,Emergency lights,10TC04,10,0.08,277,1,life safety,B,no
 SO-10TC04,Sockets,10TC04,10,1.026,120,1,critical,A,no
@@ -1516,6 +1516,10 @@ LT-10TV04,Lights,10TV04,10,0.04,277,1,life safety,B,no
 SO-10TV04,Sockets,10TV04,10,0.342,120,1,life safety,B,no
 LT-10TV05,Lights,10TV05,10,0.04,277,1,life safety,B,no
 SO-10TV05,Sockets,10TV05,10,0.342,120,1,life safety,B,no
+LT-10TC47,Lights,10TC47,10,0.128,277,1,critical,A,no
+LE-10TC47,Emergency lights,10TC47,10,0.064,277,1,life safety,B,no
+SO-10TC47,Sockets,10TC47,10,0.684,120,1,critical,A,no
+EQ-10TC47,Equipment,10TC47,10,1.772,208,3,critical,A,no
 LT-11TS01,Lights,11TS01,11,0.12,277,1,essential,B,no
 SO-11TS01,Sockets,11TS01,11,1.539,120,1,essential,B,no
 LT-11TS02,Lights,11TS02,11,0.12,277,1,essential,B,no
@@ -1581,8 +1585,8 @@ LT-11TC02,Lights,11TC02,11,0.288,277,1,life safety,A,no
 LE-11TC02,Emergency lights,11TC02,11,0.072,277,1,life safety,B,no
 SO-11TC02,Sockets,11TC02,11,1.539,120,1,life safety,A,no
 LT-11TC03,Lights,11TC03,11,0.3,277,1,critical,A,no
-LE-11TC03,Emergency lights,11TC03,11,0.02,277,1,life safety,B,no
-SO-11TC03,Sockets,11TC03,11,1.026,120,1,critical,A,no
+LE-11TC03,Emergency lights,11TC03,11,0.06,277,1,life safety,B,no
+SO-11TC03,Sockets,11TC03,11,1.197,120,1,critical,A,no
 LT-11TC04,Lights,11TC04,11,0.32,277,1,critical,A,no
 LE-11TC04,Emergency lights,11TC04,11,0.08,277,1,life safety,B,no
 SO-11TC04,Sockets,11TC04,11,1.026,120,1,critical,A,no
@@ -2708,9 +2712,9 @@ SO-24EN98,Sockets,24EN98,24,3.762,120,1,essential,A,no
 EQ-24EN98,Equipment,24EN98,24,7.834,480,3,essential,A,no
 LT-24EP04,Lights,24EP04,24,0.16,277,1,normal,A,no
 SO-24EP04,Sockets,24EP04,24,0.684,120,1,normal,A,no
-LT-24EP05,Lights,24EP05,24,0.848,277,1,essential,A,no
-SO-24EP05,Sockets,24EP05,24,4.275,120,1,essential,A,no
-EQ-24EP05,Equipment,24EP05,24,5.689,480,3,essential,A,no
+LT-24EP05,Lights,24EP05,24,0.22,277,1,life safety,A,no
+LE-24EP05,Emergency lights,24EP05,24,0.06,277,1,life safety,B,no
+SO-24EP05,Sockets,24EP05,24,1.539,120,1,life safety,A,no
 LT-24EP06,Lights,24EP06,24,0.16,277,1,normal,A,no
 SO-24EP06,Sockets,24EP06,24,0.684,120,1,normal,A,no
 LT-24EK04,Lights,24EK04,24,0.064,277,1,normal,A,no
@@ -2723,7 +2727,7 @@ LT-24EN30,Lights,24EN30,24,0.52,277,1,normal,A,no
 LE-24EN30,Emergency lights,24EN30,24,0.12,277,1,life safety,B,no
 SO-24EN30,Sockets,24EN30,24,1.539,120,1,normal,A,no
 LT-24EN33,Lights,24EN33,24,0.52,277,1,normal,A,no
-LE-24EN33,Emergency lights,24EN33,24,0.12,277,1,life safety,A,no
+LE-24EN33,Emergency lights,24EN33,24,0.12,277,1,life safety,B,no
 SO-24EN33,Sockets,24EN33,24,1.539,120,1,normal,A,no
 LT-24EN36,Lights,24EN36,24,0.192,277,1,critical,A,no
 LE-24EN36,Emergency lights,24EN36,24,0.064,277,1,life safety,B,no
@@ -2736,9 +2740,9 @@ LT-24EN48,Lights,24EN48,24,0.512,277,1,critical,B,no
 LE-24EN48,Emergency lights,24EN48,24,0.128,277,1,life safety,A,no
 SO-24EN48,Sockets,24EN48,24,1.197,120,1,critical,B,no
 GL-24EN48,Grow lights,24EN48,24,60.705,480,3,normal,B,no
-LT-24EN49,Lights,24EN49,24,0.318,277,1,life safety,B,no
-LE-24EN49,Emergency lights,24EN49,24,0.106,277,1,life safety,A,no
-SO-24EN49,Sockets,24EN49,24,0.684,120,1,life safety,B,no
+LT-24EN49,Lights,24EN49,24,0.318,277,1,life safety,A,no
+LE-24EN49,Emergency lights,24EN49,24,0.106,277,1,life safety,B,no
+SO-24EN49,Sockets,24EN49,24,0.684,120,1,life safety,A,no
 LT-24EN50,Lights,24EN50,24,0.32,277,1,critical,A,no
 LE-24EN50,Emergency lights,24EN50,24,0.08,277,1,life safety,B,no
 SO-24EN50,Sockets,24EN50,24,1.197,120,1,critical,A,no
@@ -2795,9 +2799,9 @@ SO-24EN86,Sockets,24EN86,24,1.368,120,1,critical,A,no
 GL-24EN86,Grow lights,24EN86,24,80.838,480,3,normal,B,no
 LT-24ES04,Lights,24ES04,24,0.16,277,1,normal,B,no
 SO-24ES04,Sockets,24ES04,24,0.684,120,1,normal,B,no
-LT-24ES05,Lights,24ES05,24,0.848,277,1,essential,B,no
-SO-24ES05,Sockets,24ES05,24,4.275,120,1,essential,B,no
-EQ-24ES05,Equipment,24ES05,24,5.689,480,3,essential,B,no
+LT-24ES05,Lights,24ES05,24,0.22,277,1,life safety,B,no
+LE-24ES05,Emergency lights,24ES05,24,0.06,277,1,life safety,A,no
+SO-24ES05,Sockets,24ES05,24,1.539,120,1,life safety,B,no
 LT-24ES06,Lights,24ES06,24,0.16,277,1,normal,B,no
 SO-24ES06,Sockets,24ES06,24,0.684,120,1,normal,B,no
 LT-24EK03,Lights,24EK03,24,0.064,277,1,normal,B,no
@@ -2806,9 +2810,9 @@ LT-24EK05,Lights,24EK05,24,0.192,277,1,normal,B,no
 SO-24EK05,Sockets,24EK05,24,0.684,120,1,normal,B,no
 LT-24EK07,Lights,24EK07,24,0.192,277,1,normal,B,no
 SO-24EK07,Sockets,24EK07,24,0.684,120,1,normal,B,no
-LT-24EN29,Lights,24EN29,24,0.52,277,1,normal,A,no
-LE-24EN29,Emergency lights,24EN29,24,0.12,277,1,life safety,B,no
-SO-24EN29,Sockets,24EN29,24,1.539,120,1,normal,A,no
+LT-24EN29,Lights,24EN29,24,0.52,277,1,normal,B,no
+LE-24EN29,Emergency lights,24EN29,24,0.12,277,1,life safety,A,no
+SO-24EN29,Sockets,24EN29,24,1.539,120,1,normal,B,no
 LT-24EN32,Lights,24EN32,24,0.52,277,1,normal,A,no
 LE-24EN32,Emergency lights,24EN32,24,0.12,277,1,life safety,B,no
 SO-24EN32,Sockets,24EN32,24,1.539,120,1,normal,A,no
@@ -2877,9 +2881,9 @@ SO-24ES01,Sockets,24ES01,24,4.275,120,1,essential,B,no
 EQ-24ES01,Equipment,24ES01,24,5.687,480,3,essential,B,no
 LT-24ES02,Lights,24ES02,24,0.16,277,1,normal,B,no
 SO-24ES02,Sockets,24ES02,24,0.684,120,1,normal,B,no
-LT-24ES03,Lights,24ES03,24,0.848,277,1,essential,B,no
-SO-24ES03,Sockets,24ES03,24,4.275,120,1,essential,B,no
-EQ-24ES03,Equipment,24ES03,24,5.69,480,3,essential,B,no
+LT-24ES03,Lights,24ES03,24,0.22,277,1,life safety,B,no
+LE-24ES03,Emergency lights,24ES03,24,0.06,277,1,life safety,A,no
+SO-24ES03,Sockets,24ES03,24,1.539,120,1,life safety,B,no
 LT-24EK09,Lights,24EK09,24,0.22,277,1,normal,B,no
 LE-24EK09,Emergency lights,24EK09,24,0.06,277,1,life safety,A,no
 SO-24EK09,Sockets,24EK09,24,1.539,120,1,normal,B,no
@@ -2919,9 +2923,9 @@ LT-24EN93,Lights,24EN93,24,0.5,277,1,critical,B,no
 LE-24EN93,Emergency lights,24EN93,24,0.1,277,1,life safety,A,no
 SO-24EN93,Sockets,24EN93,24,1.197,120,1,critical,B,no
 GL-24EN93,Grow lights,24EN93,24,56.772,480,3,normal,A,no
-LT-24EN94,Lights,24EN94,24,0.5,277,1,critical,A,no
-LE-24EN94,Emergency lights,24EN94,24,0.1,277,1,life safety,B,no
-SO-24EN94,Sockets,24EN94,24,1.197,120,1,critical,A,no
+LT-24EN94,Lights,24EN94,24,0.5,277,1,critical,B,no
+LE-24EN94,Emergency lights,24EN94,24,0.1,277,1,life safety,A,no
+SO-24EN94,Sockets,24EN94,24,1.197,120,1,critical,B,no
 GL-24EN94,Grow lights,24EN94,24,57.021,480,3,normal,A,no
 LT-24EN95,Lights,24EN95,24,0.636,277,1,essential,B,no
 LE-24EN95,Emergency lights,24EN95,24,0.159,277,1,life safety,B,no
@@ -2996,9 +3000,9 @@ SO-24EP01,Sockets,24EP01,24,4.275,120,1,essential,A,no
 EQ-24EP01,Equipment,24EP01,24,5.687,480,3,essential,A,no
 LT-24EP02,Lights,24EP02,24,0.16,277,1,normal,A,no
 SO-24EP02,Sockets,24EP02,24,0.684,120,1,normal,A,no
-LT-24EP03,Lights,24EP03,24,0.848,277,1,essential,A,no
-SO-24EP03,Sockets,24EP03,24,4.275,120,1,essential,A,no
-EQ-24EP03,Equipment,24EP03,24,5.69,480,3,essential,A,no
+LT-24EP03,Lights,24EP03,24,0.22,277,1,life safety,A,no
+LE-24EP03,Emergency lights,24EP03,24,0.06,277,1,life safety,B,no
+SO-24EP03,Sockets,24EP03,24,1.539,120,1,life safety,A,no
 LT-24EK10,Lights,24EK10,24,0.22,277,1,normal,A,no
 LE-24EK10,Emergency lights,24EK10,24,0.06,277,1,life safety,B,no
 SO-24EK10,Sockets,24EK10,24,1.539,120,1,normal,A,no
@@ -3019,12 +3023,12 @@ LE-24EN99,Emergency lights,24EN99,24,0.159,277,1,life safety,A,no
 SO-24EN99,Sockets,24EN99,24,3.762,120,1,essential,A,no
 EQ-24EN99,Equipment,24EN99,24,8.615,480,3,essential,A,no
 LT-24EN100,Lights,24EN100,24,0.636,277,1,essential,A,no
-LE-24EN100,Emergency lights,24EN100,24,0.159,277,1,life safety,A,no
+LE-24EN100,Emergency lights,24EN100,24,0.159,277,1,life safety,B,no
 SO-24EN100,Sockets,24EN100,24,3.762,120,1,essential,A,no
 EQ-24EN100,Equipment,24EN100,24,8.715,480,3,essential,A,no
-LT-24EN101,Lights,24EN101,24,0.5,277,1,critical,B,no
-LE-24EN101,Emergency lights,24EN101,24,0.1,277,1,life safety,A,no
-SO-24EN101,Sockets,24EN101,24,1.197,120,1,critical,B,no
+LT-24EN101,Lights,24EN101,24,0.5,277,1,critical,A,no
+LE-24EN101,Emergency lights,24EN101,24,0.1,277,1,life safety,B,no
+SO-24EN101,Sockets,24EN101,24,1.197,120,1,critical,A,no
 GL-24EN101,Grow lights,24EN101,24,57.021,480,3,normal,B,no
 LT-24EN102,Lights,24EN102,24,0.5,277,1,critical,A,no
 LE-24EN102,Emergency lights,24EN102,24,0.1,277,1,life safety,B,no
@@ -3092,14 +3096,14 @@ SO-24EN141,Sockets,24EN141,24,1.026,120,1,life safety,A,no
 LT-24ES07,Lights,24ES07,24,0.448,277,1,critical,B,no
 LE-24ES07,Emergency lights,24ES07,24,0.064,277,1,life safety,A,no
 SO-24ES07,Sockets,24ES07,24,1.197,120,1,critical,B,no
-LT-24ES08,Lights,24ES08,24,0.848,277,1,essential,B,no
-SO-24ES08,Sockets,24ES08,24,4.275,120,1,essential,B,no
-EQ-24ES08,Equipment,24ES08,24,5.688,480,3,essential,B,no
+LT-24ES08,Lights,24ES08,24,0.22,277,1,life safety,B,no
+LE-24ES08,Emergency lights,24ES08,24,0.06,277,1,life safety,A,no
+SO-24ES08,Sockets,24ES08,24,1.539,120,1,life safety,B,no
 LT-24ES09,Lights,24ES09,24,0.16,277,1,normal,B,no
 SO-24ES09,Sockets,24ES09,24,0.684,120,1,normal,B,no
-LT-24ES10,Lights,24ES10,24,0.448,277,1,critical,A,no
-LE-24ES10,Emergency lights,24ES10,24,0.064,277,1,life safety,B,no
-SO-24ES10,Sockets,24ES10,24,1.197,120,1,critical,A,no
+LT-24ES10,Lights,24ES10,24,0.22,277,1,life safety,B,no
+LE-24ES10,Emergency lights,24ES10,24,0.06,277,1,life safety,A,no
+SO-24ES10,Sockets,24ES10,24,1.539,120,1,life safety,B,no
 LT-24ES11,Lights,24ES11,24,0.456,277,1,essential,A,no
 SO-24ES11,Sockets,24ES11,24,2.052,120,1,essential,A,no
 LT-24EK01,Lights,24EK01,24,0.052,277,1,normal,B,no
@@ -3118,8 +3122,8 @@ LT-24EN05,Lights,24EN05,24,0.3,277,1,normal,A,no
 SO-24EN05,Sockets,24EN05,24,1.026,120,1,normal,A,no
 LT-24EN06,Lights,24EN06,24,0.3,277,1,normal,A,no
 SO-24EN06,Sockets,24EN06,24,1.026,120,1,normal,A,no
-LT-24EN11,Lights,24EN11,24,0.36,277,1,normal,A,no
-SO-24EN11,Sockets,24EN11,24,1.026,120,1,normal,A,no
+LT-24EN11,Lights,24EN11,24,0.36,277,1,normal,B,no
+SO-24EN11,Sockets,24EN11,24,1.026,120,1,normal,B,no
 LT-24EN12,Lights,24EN12,24,0.32,277,1,normal,A,no
 LE-24EN12,Emergency lights,24EN12,24,0.064,277,1,life safety,B,no
 SO-24EN12,Sockets,24EN12,24,1.026,120,1,normal,A,no
@@ -3148,14 +3152,14 @@ SO-24EN31,Sockets,24EN31,24,1.197,120,1,normal,B,no
 LT-24EP07,Lights,24EP07,24,0.448,277,1,critical,A,no
 LE-24EP07,Emergency lights,24EP07,24,0.064,277,1,life safety,B,no
 SO-24EP07,Sockets,24EP07,24,1.197,120,1,critical,A,no
-LT-24EP08,Lights,24EP08,24,0.848,277,1,essential,A,no
-SO-24EP08,Sockets,24EP08,24,4.275,120,1,essential,A,no
-EQ-24EP08,Equipment,24EP08,24,5.688,480,3,essential,A,no
-LT-24EP09,Lights,24EP09,24,0.16,277,1,normal,B,no
-SO-24EP09,Sockets,24EP09,24,0.684,120,1,normal,B,no
-LT-24EP10,Lights,24EP10,24,0.448,277,1,critical,B,no
-LE-24EP10,Emergency lights,24EP10,24,0.064,277,1,life safety,A,no
-SO-24EP10,Sockets,24EP10,24,1.197,120,1,critical,B,no
+LT-24EP08,Lights,24EP08,24,0.22,277,1,life safety,A,no
+LE-24EP08,Emergency lights,24EP08,24,0.06,277,1,life safety,B,no
+SO-24EP08,Sockets,24EP08,24,1.539,120,1,life safety,A,no
+LT-24EP09,Lights,24EP09,24,0.16,277,1,normal,A,no
+SO-24EP09,Sockets,24EP09,24,0.684,120,1,normal,A,no
+LT-24EP10,Lights,24EP10,24,0.22,277,1,life safety,A,no
+LE-24EP10,Emergency lights,24EP10,24,0.06,277,1,life safety,B,no
+SO-24EP10,Sockets,24EP10,24,1.539,120,1,life safety,A,no
 LT-24EP11,Lights,24EP11,24,0.456,277,1,essential,B,no
 SO-24EP11,Sockets,24EP11,24,2.052,120,1,essential,B,no
 LT-24EK02,Lights,24EK02,24,0.052,277,1,normal,A,no
@@ -3273,9 +3277,9 @@ LE-36HA03,Emergency lights,36HA03,36,0.06,277,1,life safety,A,no
 SO-36HA03,Sockets,36HA03,36,1.71,120,1,normal,B,no
 LT-36HA04,Lights,36HA04,36,0.456,277,1,essential,B,no
 SO-36HA04,Sockets,36HA04,36,2.052,120,1,essential,B,no
-LT-36HF01,Lights,36HF01,36,0.3,277,1,normal,A,no
+LT-36HF01,Lights,36HF01,36,0.22,277,1,life safety,A,no
 LE-36HF01,Emergency lights,36HF01,36,0.06,277,1,life safety,B,no
-SO-36HF01,Sockets,36HF01,36,1.71,120,1,normal,A,no
+SO-36HF01,Sockets,36HF01,36,1.539,120,1,life safety,A,no
 LT-36HF02,Lights,36HF02,36,0.297,277,1,essential,A,no
 LE-36HF02,Emergency lights,36HF02,36,0.081,277,1,life safety,B,no
 SO-36HF02,Sockets,36HF02,36,2.394,120,1,essential,A,no
@@ -3310,16 +3314,14 @@ SO-36HM05,Sockets,36HM05,36,0.342,120,1,life safety,B,no
 LT-36HM06,Lights,36HM06,36,0.14,277,1,life safety,B,no
 LE-36HM06,Emergency lights,36HM06,36,0.04,277,1,life safety,A,no
 SO-36HM06,Sockets,36HM06,36,0.342,120,1,life safety,B,no
-LT-38HS01,Lights,38HS01,38,6.24,277,1,critical,B,no
-LE-38HS01,Emergency lights,38HS01,38,1.44,277,1,life safety,A,no
+LT-38HS01,Lights,38HS01,38,5.76,277,1,critical,B,no
+LE-38HS01,Emergency lights,38HS01,38,1.2,277,1,life safety,A,no
 SO-38HS01,Sockets,38HS01,38,2.223,120,1,critical,B,no
-EQ-38HS01-1,Equipment 1/2,38HS01,38,20.832,480,3,critical,B,no
-EQ-38HS01-2,Equipment 2/2,38HS01,38,20.832,480,3,critical,B,no
-LT-38HP01,Lights,38HP01,38,6.24,277,1,critical,A,no
-LE-38HP01,Emergency lights,38HP01,38,1.44,277,1,life safety,B,no
+EQ-38HS01,Equipment,38HS01,38,37.82,480,3,critical,B,no
+LT-38HP01,Lights,38HP01,38,5.76,277,1,critical,A,no
+LE-38HP01,Emergency lights,38HP01,38,1.2,277,1,life safety,B,no
 SO-38HP01,Sockets,38HP01,38,2.223,120,1,critical,A,no
-EQ-38HP01-1,Equipment 1/2,38HP01,38,20.832,480,3,critical,A,no
-EQ-38HP01-2,Equipment 2/2,38HP01,38,20.832,480,3,critical,A,no
+EQ-38HP01,Equipment,38HP01,38,37.82,480,3,critical,A,no
 LT-38HC01,Lights,38HC01,38,0.783,277,1,critical,A,no
 LE-38HC01,Emergency lights,38HC01,38,0.162,277,1,life safety,B,no
 SO-38HC01,Sockets,38HC01,38,2.223,120,1,critical,A,no
@@ -3383,6 +3385,27 @@ RCH-32-LN2,"Reactor hall, floor and cells: normal lights B, allowance",06RC01,6,
 RCH-32-SO2,"Reactor hall, floor and cells: sockets B, in the cells dead while a set runs, allowance",06RC01,6,10.0,480,3,normal,B,no
 RCH-32-LE2,"Reactor hall, floor and cells: emergency lights and signs B, allowance",06RC01,6,1.2,277,1,life safety,B,no
 RCH-32-LK2,"Generator cells: locks, lamps and signs at the doors, interlock IL-NA B, allowance",06RC01,6,0.9,277,1,life safety,B,no
+LDH-A1,"Heating of the lead dump valves of pipe 1, circuit A, always on, allowance",06RC01,6,20.0,480,3,life safety,A,no
+LDH-A2,"Heating of the lead dump valves of pipe 2, circuit A, always on, allowance",06RC01,6,20.0,480,3,life safety,A,no
+LDH-A3,"Heating of the lead dump valves of pipe 3, circuit A, always on, allowance",06RC01,6,20.0,480,3,life safety,A,no
+LDH-A4,"Heating of the lead dump valves of pipe 4, circuit A, always on, allowance",06RC01,6,20.0,480,3,life safety,A,no
+LDH-B1,"Heating of the lead dump valves of pipe 1, circuit B, always on, allowance",06RC01,6,20.0,480,3,life safety,B,no
+LDH-B2,"Heating of the lead dump valves of pipe 2, circuit B, always on, allowance",06RC01,6,20.0,480,3,life safety,B,no
+LDH-B3,"Heating of the lead dump valves of pipe 3, circuit B, always on, allowance",06RC01,6,20.0,480,3,life safety,B,no
+LDH-B4,"Heating of the lead dump valves of pipe 4, circuit B, always on, allowance",06RC01,6,20.0,480,3,life safety,B,no
+LDB-U,"Charger of the battery of the magnets at the upper lead dump valves, 24 kWh, allowance",06RC01,6,1.0,480,3,life safety,A,no
+LDB-L,"Charger of the battery of the magnets at the lower lead dump valves, 24 kWh, allowance",06RC01,6,1.0,480,3,life safety,B,no
+LDO-U1,"Oil pump that shuts the upper dump valve of pipe 1, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,A,no
+LDO-U2,"Oil pump that shuts the upper dump valve of pipe 2, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,A,no
+LDO-U3,"Oil pump that shuts the upper dump valve of pipe 3, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,A,no
+LDO-U4,"Oil pump that shuts the upper dump valve of pipe 4, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,A,no
+LDO-L1,"Oil pump that shuts the lower dump valve of pipe 1, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,B,no
+LDO-L2,"Oil pump that shuts the lower dump valve of pipe 2, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,B,no
+LDO-L3,"Oil pump that shuts the lower dump valve of pipe 3, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,B,no
+LDO-L4,"Oil pump that shuts the lower dump valve of pipe 4, one of eight at a time, only after a test, allowance",06RC01,6,11.0,480,3,essential,B,no
+PSG-23-LE1,"Passages through the deep walls of the aft halls, starboard: emergency lamps, E-717, allowance",06RC01,6,0.14,277,1,life safety,A,no
+PSG-23-LE2,"Passages through the deep walls of the aft halls, port: emergency lamps, E-717, allowance",06RC01,6,0.12,277,1,life safety,B,no
+RBT-23-1,"Reactor hall: dock of the robot on the crane rail, allowance",06RC01,6,1.0,480,3,essential,A,no
 PRH-32-LN1,"Propellant hall, starboard: normal lights, off at 1.0 % hydrogen, allowance",06RC01,6,8.4,480,3,normal,A,no
 PRH-32-LN2,"Propellant hall, port: normal lights, off at 1.0 % hydrogen, allowance",06RC01,6,8.4,480,3,normal,B,no
 PRH-32-SO1,"Propellant hall, starboard: sockets and welding outlets, live only with a permit, allowance",06RC01,6,10.0,480,3,normal,A,no
@@ -3477,6 +3500,62 @@ PDP-24G,"4 power pressure doors, allowance",,24,1.48,208,3,critical,A,no
 PDP-24H,"4 power pressure doors, allowance",,24,1.48,208,3,critical,A,no
 PDP-24J,"3 power pressure doors, allowance",,24,1.11,208,3,critical,A,no
 PDP-35,"2 power pressure doors, allowance",,35,0.74,208,3,critical,A,no
+RCC-N,"Charger of the reactor cooling group N, 60 kW",06RP06,6,60.0,480,3,essential,B,no
+RCC-S,"Charger of the reactor cooling group S, 60 kW",06RS03,6,60.0,480,3,essential,A,no
+HCWP-23-S1,"Condenser water pump of the cold bay, starboard",06RC01,6,17.0,480,3,essential,A,yes
+HCWP-23-S2,"Condenser water pump of the cold bay, starboard, standby",06RC01,6,17.0,480,3,essential,B,yes
+HCWP-23-P1,"Condenser water pump of the cold bay, port",06RC01,6,17.0,480,3,essential,B,yes
+HCWP-23-P2,"Condenser water pump of the cold bay, port, standby",06RC01,6,17.0,480,3,essential,A,yes
+RP-23-1,"Refill pump, list of set P",06RC01,6,4.0,480,3,essential,A,yes
+RP-23-2,"Refill pump, list of set P, standby",06RC01,6,4.0,480,3,essential,B,yes
+POD-23ES02,"Chargers, hatch drives and lamps of four escape pods",23ES02,23,2.0,208,3,life safety,A,no
+POD-23ES02/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23ES02,23,2.0,208,3,life safety,B,no
+POD-23ES06,"Chargers, hatch drives and lamps of four escape pods",23ES06,23,2.0,208,3,life safety,A,no
+POD-23ES06/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23ES06,23,2.0,208,3,life safety,B,no
+POD-23ES10,"Chargers, hatch drives and lamps of four escape pods",23ES10,23,2.0,208,3,life safety,A,no
+POD-23ES10/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23ES10,23,2.0,208,3,life safety,B,no
+POD-23EP02,"Chargers, hatch drives and lamps of four escape pods",23EP02,23,2.0,208,3,life safety,B,no
+POD-23EP02/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23EP02,23,2.0,208,3,life safety,A,no
+POD-23EP06,"Chargers, hatch drives and lamps of four escape pods",23EP06,23,2.0,208,3,life safety,B,no
+POD-23EP06/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23EP06,23,2.0,208,3,life safety,A,no
+POD-23EP10,"Chargers, hatch drives and lamps of four escape pods",23EP10,23,2.0,208,3,life safety,B,no
+POD-23EP10/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23EP10,23,2.0,208,3,life safety,A,no
+POD-24ES03,"Chargers, hatch drives and lamps of four escape pods",24ES03,24,2.0,208,3,life safety,A,no
+POD-24ES03/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24ES03,24,2.0,208,3,life safety,B,no
+POD-24ES05,"Chargers, hatch drives and lamps of four escape pods",24ES05,24,2.0,208,3,life safety,A,no
+POD-24ES05/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24ES05,24,2.0,208,3,life safety,B,no
+POD-24ES08,"Chargers, hatch drives and lamps of four escape pods",24ES08,24,2.0,208,3,life safety,A,no
+POD-24ES08/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24ES08,24,2.0,208,3,life safety,B,no
+POD-24ES10,"Chargers, hatch drives and lamps of four escape pods",24ES10,24,2.0,208,3,life safety,A,no
+POD-24ES10/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24ES10,24,2.0,208,3,life safety,B,no
+POD-24EP03,"Chargers, hatch drives and lamps of four escape pods",24EP03,24,2.0,208,3,life safety,B,no
+POD-24EP03/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24EP03,24,2.0,208,3,life safety,A,no
+POD-24EP05,"Chargers, hatch drives and lamps of four escape pods",24EP05,24,2.0,208,3,life safety,B,no
+POD-24EP05/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24EP05,24,2.0,208,3,life safety,A,no
+POD-24EP08,"Chargers, hatch drives and lamps of four escape pods",24EP08,24,2.0,208,3,life safety,B,no
+POD-24EP08/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24EP08,24,2.0,208,3,life safety,A,no
+POD-24EP10,"Chargers, hatch drives and lamps of four escape pods",24EP10,24,2.0,208,3,life safety,B,no
+POD-24EP10/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",24EP10,24,2.0,208,3,life safety,A,no
+POD-06TS02,"Chargers, hatch drives and lamps of four escape pods",06TS02,6,2.0,208,3,life safety,A,no
+POD-06TS02/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",06TS02,6,2.0,208,3,life safety,B,no
+POD-06TP02,"Chargers, hatch drives and lamps of four escape pods",06TP02,6,2.0,208,3,life safety,B,no
+POD-06TP02/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",06TP02,6,2.0,208,3,life safety,A,no
+POD-06RS04,"Chargers, hatch drives and lamps of four escape pods",06RS04,6,2.0,208,3,life safety,A,no
+POD-06RS04/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",06RS04,6,2.0,208,3,life safety,B,no
+POD-06RS07,"Chargers, hatch drives and lamps of four escape pods",06RS07,6,2.0,208,3,life safety,A,no
+POD-06RS07/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",06RS07,6,2.0,208,3,life safety,B,no
+POD-06RP04,"Chargers, hatch drives and lamps of four escape pods",06RP04,6,2.0,208,3,life safety,B,no
+POD-06RP04/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",06RP04,6,2.0,208,3,life safety,A,no
+POD-06RP07,"Chargers, hatch drives and lamps of four escape pods",06RP07,6,2.0,208,3,life safety,B,no
+POD-06RP07/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",06RP07,6,2.0,208,3,life safety,A,no
+POD-03RS01,"Chargers, hatch drives and lamps of four escape pods",03RS01,3,2.0,208,3,life safety,A,no
+POD-03RS01/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",03RS01,3,2.0,208,3,life safety,B,no
+POD-36HF01,"Chargers, hatch drives and lamps of four escape pods",36HF01,36,2.0,208,3,life safety,A,no
+POD-36HF01/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",36HF01,36,2.0,208,3,life safety,B,no
+HD-29-1,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN52,24,1.5,208,3,life safety,A,yes
+HD-29-2,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN54,24,1.5,208,3,life safety,B,yes
+HD-29-3,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN91,24,1.5,208,3,life safety,A,yes
+HD-29-4,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN104,24,1.5,208,3,life safety,B,yes
 LC-23J,Corridor lights deck 23,,23,0.104,277,1,life safety,B,no
 LC-23J-2,Corridor lights deck 23,,23,0.182,277,1,essential,A,no
 LC-23J-3,Corridor lights deck 23,,23,0.169,277,1,essential,B,no
@@ -3716,14 +3795,14 @@ SC-11-5,Corridor sockets deck 11,,11,1.026,120,1,normal,B,no
 SC-11-6,Corridor sockets deck 11,,11,1.026,120,1,normal,B,no
 SC-11-7,Corridor sockets deck 11,,11,1.026,120,1,normal,B,no
 SC-11-8,Corridor sockets deck 11,,11,0.171,120,1,normal,B,no
-LC-10,Corridor lights deck 10,,10,0.338,277,1,life safety,B,no
+LC-10,Corridor lights deck 10,,10,0.351,277,1,life safety,B,no
 LC-10-2,Corridor lights deck 10,,10,0.624,277,1,essential,A,no
 LC-10-3,Corridor lights deck 10,,10,0.624,277,1,essential,B,no
-LC-10-4,Corridor lights deck 10,,10,0.286,277,1,life safety,A,no
-LW-10,Stair lights deck 10,,10,0.064,277,1,life safety,B,no
-LW-10-2,Stair lights deck 10,,10,0.064,277,1,life safety,A,no
+LC-10-4,Corridor lights deck 10,,10,0.299,277,1,life safety,A,no
+LW-10,Stair lights deck 10,,10,0.08,277,1,life safety,B,no
+LW-10-2,Stair lights deck 10,,10,0.08,277,1,life safety,A,no
 LX-10,Exit signs deck 10,,10,0.024,277,1,life safety,B,no
-LX-10-2,Exit signs deck 10,,10,0.02,277,1,life safety,A,no
+LX-10-2,Exit signs deck 10,,10,0.024,277,1,life safety,A,no
 SC-10,Corridor sockets deck 10,,10,1.026,120,1,normal,A,no
 SC-10-2,Corridor sockets deck 10,,10,1.026,120,1,normal,A,no
 SC-10-3,Corridor sockets deck 10,,10,1.026,120,1,normal,A,no
@@ -3733,13 +3812,13 @@ SC-10-6,Corridor sockets deck 10,,10,1.026,120,1,normal,B,no
 SC-10-7,Corridor sockets deck 10,,10,1.026,120,1,normal,B,no
 SC-10-8,Corridor sockets deck 10,,10,0.171,120,1,normal,B,no
 LC-09,Corridor lights deck 9,,9,0.299,277,1,life safety,B,no
-LC-09-2,Corridor lights deck 9,,9,0.507,277,1,essential,A,no
+LC-09-2,Corridor lights deck 9,,9,0.52,277,1,essential,A,no
 LC-09-3,Corridor lights deck 9,,9,0.507,277,1,essential,B,no
 LC-09-4,Corridor lights deck 9,,9,0.221,277,1,life safety,A,no
-LW-09,Stair lights deck 9,,9,0.048,277,1,life safety,B,no
-LW-09-2,Stair lights deck 9,,9,0.048,277,1,life safety,A,no
+LW-09,Stair lights deck 9,,9,0.064,277,1,life safety,B,no
+LW-09-2,Stair lights deck 9,,9,0.064,277,1,life safety,A,no
 LX-09,Exit signs deck 9,,9,0.024,277,1,life safety,B,no
-LX-09-2,Exit signs deck 9,,9,0.024,277,1,life safety,A,no
+LX-09-2,Exit signs deck 9,,9,0.02,277,1,life safety,A,no
 SC-09,Corridor sockets deck 9,,9,1.026,120,1,normal,A,no
 SC-09-2,Corridor sockets deck 9,,9,1.026,120,1,normal,A,no
 SC-09-3,Corridor sockets deck 9,,9,0.855,120,1,normal,A,no
@@ -3750,10 +3829,10 @@ LC-08,Corridor lights deck 8,,8,0.273,277,1,life safety,B,no
 LC-08-2,Corridor lights deck 8,,8,0.468,277,1,essential,A,no
 LC-08-3,Corridor lights deck 8,,8,0.442,277,1,essential,B,no
 LC-08-4,Corridor lights deck 8,,8,0.208,277,1,life safety,A,no
-LW-08,Stair lights deck 8,,8,0.048,277,1,life safety,B,no
-LW-08-2,Stair lights deck 8,,8,0.048,277,1,life safety,A,no
+LW-08,Stair lights deck 8,,8,0.064,277,1,life safety,B,no
+LW-08-2,Stair lights deck 8,,8,0.064,277,1,life safety,A,no
 LX-08,Exit signs deck 8,,8,0.02,277,1,life safety,B,no
-LX-08-2,Exit signs deck 8,,8,0.02,277,1,life safety,A,no
+LX-08-2,Exit signs deck 8,,8,0.016,277,1,life safety,A,no
 SC-08,Corridor sockets deck 8,,8,1.026,120,1,normal,A,no
 SC-08-2,Corridor sockets deck 8,,8,1.026,120,1,normal,A,no
 SC-08-3,Corridor sockets deck 8,,8,0.684,120,1,normal,A,no
@@ -3768,12 +3847,12 @@ LC-06R-5,Corridor lights deck 7,,7,0.13,277,1,life safety,B,no
 LC-06R-6,Corridor lights deck 7,,7,0.221,277,1,essential,B,no
 LC-06R-7,Corridor lights deck 7,,7,0.104,277,1,life safety,A,no
 LC-06R-8,Corridor lights deck 7,,7,0.195,277,1,essential,A,no
-LW-07,Stair lights deck 7,,7,0.048,277,1,life safety,B,no
-LW-07-2,Stair lights deck 7,,7,0.048,277,1,life safety,A,no
+LW-07,Stair lights deck 7,,7,0.064,277,1,life safety,B,no
+LW-07-2,Stair lights deck 7,,7,0.064,277,1,life safety,A,no
 LW-06R-3,Stair lights deck 7,,7,0.064,277,1,life safety,B,no
 LW-06R-4,Stair lights deck 7,,7,0.064,277,1,life safety,A,no
-LX-07,Exit signs deck 7,,7,0.02,277,1,life safety,B,no
-LX-07-2,Exit signs deck 7,,7,0.016,277,1,life safety,A,no
+LX-07,Exit signs deck 7,,7,0.016,277,1,life safety,B,no
+LX-07-2,Exit signs deck 7,,7,0.012,277,1,life safety,A,no
 LX-06R-3,Exit signs deck 7,,7,0.012,277,1,life safety,B,no
 LX-06R-4,Exit signs deck 7,,7,0.012,277,1,life safety,A,no
 SC-07,Corridor sockets deck 7,,7,1.026,120,1,normal,A,no
@@ -3797,14 +3876,14 @@ LC-06,Corridor lights deck 6,,6,0.403,277,1,essential,B,no
 LC-06-2,Corridor lights deck 6,,6,0.247,277,1,life safety,B,no
 LC-06-3,Corridor lights deck 6,,6,0.403,277,1,essential,A,no
 LC-06-4,Corridor lights deck 6,,6,0.169,277,1,life safety,A,no
-LW-06,Stair lights deck 6,,6,0.032,277,1,life safety,B,no
-LW-06-2,Stair lights deck 6,,6,0.032,277,1,life safety,A,no
+LW-06,Stair lights deck 6,,6,0.048,277,1,life safety,B,no
+LW-06-2,Stair lights deck 6,,6,0.048,277,1,life safety,A,no
 LW-06RD,Stair lights deck 6,,6,0.032,277,1,life safety,B,no
 LW-06RD-2,Stair lights deck 6,,6,0.032,277,1,life safety,A,no
 LW-06R-5,Stair lights deck 6,,6,0.032,277,1,life safety,B,no
 LW-06R-6,Stair lights deck 6,,6,0.032,277,1,life safety,A,no
 LX-06,Exit signs deck 6,,6,0.016,277,1,life safety,B,no
-LX-06-2,Exit signs deck 6,,6,0.016,277,1,life safety,A,no
+LX-06-2,Exit signs deck 6,,6,0.012,277,1,life safety,A,no
 LX-06R-5,Exit signs deck 6,,6,0.012,277,1,life safety,B,no
 LX-06RD,Exit signs deck 6,,6,0.012,277,1,life safety,B,no
 LX-06R-6,Exit signs deck 6,,6,0.012,277,1,life safety,A,no
@@ -3947,7 +4026,7 @@ SC-35-3,Corridor sockets deck 35,,35,1.026,120,1,normal,B,no
 SC-35-4,Corridor sockets deck 35,,35,0.342,120,1,normal,B,no
 SC-06R-12,Corridor sockets deck 35,,35,0.171,120,1,normal,B,no
 LC-36,Corridor lights deck 36,,36,0.143,277,1,life safety,B,no
-LC-36-2,Corridor lights deck 36,,36,0.221,277,1,essential,A,no
+LC-36-2,Corridor lights deck 36,,36,0.208,277,1,essential,A,no
 LC-36-3,Corridor lights deck 36,,36,0.234,277,1,essential,B,no
 LC-36-4,Corridor lights deck 36,,36,0.13,277,1,life safety,A,no
 LW-36,Stair lights deck 36,,36,0.048,277,1,life safety,B,no
@@ -3955,7 +4034,7 @@ LW-36-2,Stair lights deck 36,,36,0.048,277,1,life safety,A,no
 LX-36,Exit signs deck 36,,36,0.016,277,1,life safety,B,no
 LX-36-2,Exit signs deck 36,,36,0.016,277,1,life safety,A,no
 SC-36,Corridor sockets deck 36,,36,1.026,120,1,normal,A,no
-SC-36-2,Corridor sockets deck 36,,36,0.513,120,1,normal,A,no
+SC-36-2,Corridor sockets deck 36,,36,0.342,120,1,normal,A,no
 SC-36-3,Corridor sockets deck 36,,36,1.026,120,1,normal,B,no
 SC-36-4,Corridor sockets deck 36,,36,0.342,120,1,normal,B,no
 LC-03-5,Corridor lights deck 1,,1,0.013,277,1,life safety,B,no
@@ -3966,15 +4045,15 @@ LW-03-3,Stair lights deck 1,,1,0.016,277,1,life safety,B,no
 LW-03-4,Stair lights deck 1,,1,0.016,277,1,life safety,A,no
 LX-03-3,Exit signs deck 1,,1,0.004,277,1,life safety,B,no
 SC-03-3,Corridor sockets deck 1,,1,0.171,120,1,normal,A,no
-LC-38,Corridor lights deck 38,,38,0.065,277,1,life safety,B,no
-LC-38-2,Corridor lights deck 38,,38,0.091,277,1,essential,A,no
-LC-38-3,Corridor lights deck 38,,38,0.078,277,1,essential,B,no
+LC-38,Corridor lights deck 38,,38,0.078,277,1,life safety,B,no
+LC-38-2,Corridor lights deck 38,,38,0.117,277,1,essential,A,no
+LC-38-3,Corridor lights deck 38,,38,0.091,277,1,essential,B,no
 LC-38-4,Corridor lights deck 38,,38,0.052,277,1,life safety,A,no
-LW-38,Stair lights deck 38,,38,0.016,277,1,life safety,B,no
-LW-38-2,Stair lights deck 38,,38,0.016,277,1,life safety,A,no
+LW-38,Stair lights deck 38,,38,0.048,277,1,life safety,B,no
+LW-38-2,Stair lights deck 38,,38,0.048,277,1,life safety,A,no
 LX-38,Exit signs deck 38,,38,0.012,277,1,life safety,B,no
-LX-38-2,Exit signs deck 38,,38,0.008,277,1,life safety,A,no
-SC-38,Corridor sockets deck 38,,38,0.513,120,1,normal,A,no
+LX-38-2,Exit signs deck 38,,38,0.012,277,1,life safety,A,no
+SC-38,Corridor sockets deck 38,,38,0.684,120,1,normal,A,no
 SC-38-2,Corridor sockets deck 38,,38,0.513,120,1,normal,B,no
 LC-24F-5,Corridor lights deck 29,,29,0.104,277,1,life safety,B,no
 LC-24F-6,Corridor lights deck 29,,29,0.117,277,1,essential,A,no
@@ -4020,6 +4099,24 @@ LW-06R-11,Stair lights deck 30,,30,0.016,277,1,life safety,B,no
 LW-06R-12,Stair lights deck 30,,30,0.016,277,1,life safety,A,no
 LX-06R-9,Exit signs deck 30,,30,0.004,277,1,life safety,B,no
 SC-06R-14,Corridor sockets deck 30,,30,0.171,120,1,normal,A,no
+LC-06R-22,Corridor lights deck 17,,17,0.013,277,1,life safety,B,no
+LC-06R-23,Corridor lights deck 17,,17,0.013,277,1,essential,A,no
+LC-06R-24,Corridor lights deck 17,,17,0.013,277,1,essential,B,no
+LW-06R-13,Stair lights deck 17,,17,0.016,277,1,life safety,B,no
+LW-06R-14,Stair lights deck 17,,17,0.016,277,1,life safety,A,no
+LX-06R-10,Exit signs deck 17,,17,0.004,277,1,life safety,B,no
+LC-06R-25,Corridor lights deck 21,,21,0.013,277,1,life safety,B,no
+LC-06R-26,Corridor lights deck 21,,21,0.013,277,1,essential,A,no
+LC-06R-27,Corridor lights deck 21,,21,0.013,277,1,essential,B,no
+LW-06R-15,Stair lights deck 21,,21,0.016,277,1,life safety,B,no
+LW-06R-16,Stair lights deck 21,,21,0.016,277,1,life safety,A,no
+LX-06R-11,Exit signs deck 21,,21,0.004,277,1,life safety,B,no
+LC-06R-28,Corridor lights deck 32,,32,0.013,277,1,life safety,B,no
+LC-06R-29,Corridor lights deck 32,,32,0.013,277,1,essential,A,no
+LC-06R-30,Corridor lights deck 32,,32,0.013,277,1,essential,B,no
+LW-06R-17,Stair lights deck 32,,32,0.016,277,1,life safety,B,no
+LW-06R-18,Stair lights deck 32,,32,0.016,277,1,life safety,A,no
+LX-06R-12,Exit signs deck 32,,32,0.004,277,1,life safety,B,no
 LC-13-5,Corridor lights deck 14,,14,0.052,277,1,life safety,B,no
 LC-13-6,Corridor lights deck 14,,14,0.065,277,1,essential,A,no
 LC-13-7,Corridor lights deck 14,,14,0.065,277,1,essential,B,no
@@ -4038,12 +4135,16 @@ LW-24-3,"Stairs A: lights A, 4 levels below deck 24",,24,0.064,277,1,life safety
 LW-24-4,"Stairs A: lights B, 4 levels below deck 24",,24,0.064,277,1,life safety,B,no
 LW-24F-7,"Stairs A: lights A, 5 levels below deck 29",,24,0.08,277,1,life safety,A,no
 LW-24F-8,"Stairs A: lights B, 5 levels below deck 29",,24,0.08,277,1,life safety,B,no
+LW-36-3,"Stairs A: lights A, 1 levels below deck 36",,36,0.016,277,1,life safety,A,no
+LW-36-4,"Stairs A: lights B, 1 levels below deck 36",,36,0.016,277,1,life safety,B,no
 LW-13-7,"Stairs B: lights A, 9 levels below deck 13",,13,0.144,277,1,life safety,A,no
 LW-13-8,"Stairs B: lights B, 9 levels below deck 13",,13,0.144,277,1,life safety,B,no
 LW-13-9,"Stairs C: lights A, 9 levels below deck 13",,13,0.144,277,1,life safety,A,no
 LW-13-10,"Stairs C: lights B, 9 levels below deck 13",,13,0.144,277,1,life safety,B,no
 LW-24-5,"Stairs D: lights A, 10 levels below deck 24",,24,0.16,277,1,life safety,A,no
 LW-24-6,"Stairs D: lights B, 10 levels below deck 24",,24,0.16,277,1,life safety,B,no
+LW-36-5,"Stairs D: lights A, 1 levels below deck 36",,36,0.016,277,1,life safety,A,no
+LW-36-6,"Stairs D: lights B, 1 levels below deck 36",,36,0.016,277,1,life safety,B,no
 LW-24F-9,"Stairs ES: lights A, 4 levels below deck 24",,24,0.064,277,1,life safety,A,no
 LW-24F-10,"Stairs ES: lights B, 4 levels below deck 24",,24,0.064,277,1,life safety,B,no
 LW-24G-3,"Stairs EP: lights A, 4 levels below deck 24",,24,0.064,277,1,life safety,A,no
@@ -4052,22 +4153,28 @@ LW-24F-11,"Stairs KS: lights A, 3 levels below deck 25",,24,0.048,277,1,life saf
 LW-24F-12,"Stairs KS: lights B, 3 levels below deck 25",,24,0.048,277,1,life safety,B,no
 LW-24F-13,"Stairs KP: lights A, 3 levels below deck 25",,24,0.048,277,1,life safety,A,no
 LW-24F-14,"Stairs KP: lights B, 3 levels below deck 25",,24,0.048,277,1,life safety,B,no
-LW-06R-13,"Stairs L: lights A, 7 levels below deck 7",,6,0.112,277,1,life safety,A,no
-LW-06R-14,"Stairs L: lights B, 7 levels below deck 7",,6,0.112,277,1,life safety,B,no
-LW-06R-15,"Stairs L: lights A, 7 levels below deck 15",,6,0.112,277,1,life safety,A,no
-LW-06R-16,"Stairs L: lights B, 7 levels below deck 15",,6,0.112,277,1,life safety,B,no
-LW-06R-17,"Stairs L: lights A, 6 levels below deck 23",,6,0.096,277,1,life safety,A,no
-LW-06R-18,"Stairs L: lights B, 6 levels below deck 23",,6,0.096,277,1,life safety,B,no
-LW-06R-19,"Stairs L: lights A, 4 levels below deck 30",,6,0.064,277,1,life safety,A,no
-LW-06R-20,"Stairs L: lights B, 4 levels below deck 30",,6,0.064,277,1,life safety,B,no
-LW-06R-21,"Stairs P: lights A, 15 levels below deck 7",,6,0.24,277,1,life safety,A,no
-LW-06R-22,"Stairs P: lights B, 15 levels below deck 7",,6,0.24,277,1,life safety,B,no
-LW-06R-23,"Stairs AFT: lights A, 16 levels below deck 6",,6,0.256,277,1,life safety,A,no
-LW-06R-24,"Stairs AFT: lights B, 16 levels below deck 6",,6,0.256,277,1,life safety,B,no
+LW-06R-19,"Stairs L: lights A, 7 levels below deck 7",,6,0.112,277,1,life safety,A,no
+LW-06R-20,"Stairs L: lights B, 7 levels below deck 7",,6,0.112,277,1,life safety,B,no
+LW-06R-21,"Stairs L: lights A, 7 levels below deck 15",,6,0.112,277,1,life safety,A,no
+LW-06R-22,"Stairs L: lights B, 7 levels below deck 15",,6,0.112,277,1,life safety,B,no
+LW-06R-23,"Stairs L: lights A, 6 levels below deck 23",,6,0.096,277,1,life safety,A,no
+LW-06R-24,"Stairs L: lights B, 6 levels below deck 23",,6,0.096,277,1,life safety,B,no
+LW-06R-25,"Stairs L: lights A, 4 levels below deck 30",,6,0.064,277,1,life safety,A,no
+LW-06R-26,"Stairs L: lights B, 4 levels below deck 30",,6,0.064,277,1,life safety,B,no
+LW-06R-27,"Stairs P: lights A, 9 levels below deck 7",,6,0.144,277,1,life safety,A,no
+LW-06R-28,"Stairs P: lights B, 9 levels below deck 7",,6,0.144,277,1,life safety,B,no
+LW-06R-29,"Stairs P: lights A, 3 levels below deck 17",,6,0.048,277,1,life safety,A,no
+LW-06R-30,"Stairs P: lights B, 3 levels below deck 17",,6,0.048,277,1,life safety,B,no
+LW-06R-31,"Stairs P: lights A, 1 levels below deck 21",,6,0.016,277,1,life safety,A,no
+LW-06R-32,"Stairs P: lights B, 1 levels below deck 21",,6,0.016,277,1,life safety,B,no
+LW-06R-33,"Stairs P: lights A, 8 levels below deck 23",,6,0.128,277,1,life safety,A,no
+LW-06R-34,"Stairs P: lights B, 8 levels below deck 23",,6,0.128,277,1,life safety,B,no
+LW-06R-35,"Stairs AFT: lights A, 16 levels below deck 6",,6,0.256,277,1,life safety,A,no
+LW-06R-36,"Stairs AFT: lights B, 16 levels below deck 6",,6,0.256,277,1,life safety,B,no
 LW-24F-15,"Stairs F: lights A, 5 levels below deck 29",,24,0.08,277,1,life safety,A,no
 LW-24F-16,"Stairs F: lights B, 5 levels below deck 29",,24,0.08,277,1,life safety,B,no
-LW-36-3,"Stairs F: lights A, 1 levels below deck 36",,36,0.016,277,1,life safety,A,no
-LW-36-4,"Stairs F: lights B, 1 levels below deck 36",,36,0.016,277,1,life safety,B,no
+LW-36-7,"Stairs F: lights A, 1 levels below deck 36",,36,0.016,277,1,life safety,A,no
+LW-36-8,"Stairs F: lights B, 1 levels below deck 36",,36,0.016,277,1,life safety,B,no
 LIFT-F1,"Fore lift 1, 1000 kg, 2.5 m/s",03TC05,3,18.5,480,3,critical,A,yes
 LIFT-F2,"Fore lift 2, 1000 kg, 2.5 m/s",03TC05,3,18.5,480,3,critical,B,yes
 LIFT-A1,"Aft lift 1, 1000 kg, 1.6 m/s",03RC01,3,12.2,480,3,critical,A,yes

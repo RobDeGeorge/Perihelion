@@ -5,7 +5,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 03TP01,Operations room,40,,1,,1,1,1,1,6,0.5,85,65,TR-03
 03TP02,Stores,2,,1,,,,,,3,0.5,85,47,TR-03
 03TA01,Office,12,,1,,,,,,4,0.5,85,69,TR-03
-03RS01,Machinery room,4,,1,1,1,1,,1,6,2,91,60,ZC-03R-1
+03RS01,Escape pods,4,,1,1,,1,,1,5,0.5,85,59,ZC-03R-1
 03RS02,Observation room,4,,1,1,,,,,7,0.5,85,53,ZC-03R-C1
 03RS03,Machinery room,4,,1,1,1,1,,1,6,2,91,25,ZC-03R-C1
 03RS04,Observation room,4,,1,1,,,,,7,0.5,85,37,ZC-03R-C1
@@ -237,12 +237,12 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 05RC22,Plant room,4,,1,,,,,1,9,2,91,74,ZC-05R-2
 05RC23,Plant room,4,,1,,,,,1,9,2,91,73,ZC-05R-3
 06TS01,Office,12,,1,,,,,,4,0.5,85,69,ZC-06-1
-06TS02,Briefing room,8,,1,,,,1,,5,0.5,85,47,ZC-06-2
+06TS02,Escape pods,4,,1,1,,1,,1,5,0.5,85,44,ZC-06-2
 06TS03,Computer room,48,,1,1,1,,,1,5,0.5,85,25,ZC-06-2
 06TS04,Office,12,,1,,,,,,4,0.5,85,42,ZC-06-2
 06TF01,Stores,2,,1,,,,,,3,0.5,85,64,TR-06
 06TP01,Office,12,,1,,,,,,4,0.5,85,58,ZC-06-1
-06TP02,Briefing room,8,,1,,,,1,,5,0.5,85,62,TR-06
+06TP02,Escape pods,4,,1,1,,1,,1,5,0.5,85,59,TR-06
 06TP03,Computer room,48,,1,1,1,,,1,5,0.5,85,53,TR-06
 06TP04,Office,12,,1,,,,,,4,0.5,85,67,TR-06
 06TA01,Office,12,,1,,,,,,4,0.5,85,37,ZC-06-1
@@ -250,21 +250,21 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 06RS01,Machinery room,4,,1,1,1,1,,1,6,2,91,62,ZC-06R-1
 06RS02,Workshop,6,,1,,1,,1,,6,0.5,85,44,ZC-06R-2
 06RS03,Stores,2,,1,,,,,,3,0.5,85,18,ZC-06R-2
-06RS04,Machinery room,4,,1,1,1,1,,1,6,2,91,42,ZC-06R-2
+06RS04,Escape pods,4,,1,1,,1,,1,5,0.5,85,41,ZC-06R-2
 06RS05,Workshop,6,,1,,1,,1,,6,0.5,85,44,ZC-06R-4
 06RS06,Stores,2,,1,,,,,,3,0.5,85,18,ZC-06R-4
-06RS07,Machinery room,4,,1,1,1,1,,1,6,2,91,42,ZC-06R-4
-06RS08,Workshop,6,,1,,1,,1,,6,0.5,85,72,TR-06R
+06RS07,Escape pods,4,,1,1,,1,,1,5,0.5,85,41,ZC-06R-4
+06RS08,First aid,12,,1,,1,1,,,6,0.5,85,74,TR-06R
 06RS09,Stores,2,,1,,,,,,3,0.5,85,62,TR-06R
 06RF01,Machinery room,4,,1,1,1,1,,1,6,2,91,60,TR-06R
 06RP01,Machinery room,4,,1,1,1,1,,1,6,2,91,43,ZC-06R-1
 06RP02,Workshop,6,,1,,1,,1,,6,0.5,85,44,ZC-06R-3
 06RP03,Stores,2,,1,,,,,,3,0.5,85,18,ZC-06R-3
-06RP04,Machinery room,4,,1,1,1,1,,1,6,2,91,42,ZC-06R-3
+06RP04,Escape pods,4,,1,1,,1,,1,5,0.5,85,41,ZC-06R-3
 06RP05,Workshop,6,,1,,1,,1,,6,0.5,85,82,TR-06R
 06RP06,Stores,2,,1,,,,,,3,0.5,85,68,TR-06R
-06RP07,Machinery room,4,,1,1,1,1,,1,6,2,91,56,TR-06R
-06RP08,Workshop,6,,1,,1,,1,,6,0.5,85,34,TR-06R
+06RP07,Escape pods,4,,1,1,,1,,1,5,0.5,85,55,TR-06R
+06RP08,Suit store,6,,1,,1,,,,6,0.5,85,34,TR-06R
 06RP09,Stores,2,,1,,,,,,3,0.5,85,34,TR-06R
 06TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,42,ZC-06-1
 06TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,40,ZC-06-1
@@ -487,7 +487,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 09TV03,Data riser,,,,,1,,,,,,,49,TR-09
 09TV04,Power riser,,,,,1,,,,,,,55,ZC-09-3
 09TV05,Data riser,,,,,1,,,,,,,82,TR-09
-10TS01,Medbay,12,,1,,1,1,1,,6,0.5,85,35,ZC-10-2
+10TS01,Medbay,12,,1,,1,1,1,,6,0.5,85,84,TR-10
 10TS02,Laboratory,16,,1,,1,,1,,5,0.5,85,69,TR-10
 10TS03,Crew cabin,4,,1,,,,,,3,0.5,85,57,TR-10
 10TS04,Crew cabin,4,,1,,,,,,3,0.5,85,65,TR-10
@@ -495,23 +495,23 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 10TS06,Medbay,12,,1,,1,1,1,,6,0.5,85,29,ZC-10-1
 10TS07,Stores,2,,1,,,,,,3,0.5,85,36,ZC-10-1
 10TF01,Office,12,,1,,,,,,4,0.5,85,63,ZC-10-1
-10TP01,Medbay,12,,1,,1,1,1,,6,0.5,85,84,TR-10
-10TP02,Laboratory,16,,1,,1,,1,,5,0.5,85,32,ZC-10-3
-10TP03,Crew cabin,4,,1,,,,,,3,0.5,85,30,ZC-10-3
+10TP01,Medbay,12,,1,,1,1,1,,6,0.5,85,80,TR-10
+10TP02,Laboratory,16,,1,,1,,1,,5,0.5,85,69,TR-10
+10TP03,Crew cabin,4,,1,,,,,,3,0.5,85,57,TR-10
 10TP04,Crew cabin,4,,1,,,,,,3,0.5,85,65,TR-10
 10TP05,Stores,2,,1,,,,,,3,0.5,85,73,TR-10
 10TP06,Medbay,12,,1,,1,1,1,,6,0.5,85,85,TR-10
 10TP07,Stores,2,,1,,,,,,3,0.5,85,67,ZC-10-1
-10TA01,Medbay,12,,1,,1,1,1,,6,0.5,85,84,ZC-10-3
-10TA02,Laboratory,16,,1,,1,,1,,5,0.5,85,76,ZC-10-2
-10TA03,Crew cabin,4,,1,,,,,,3,0.5,85,57,ZC-10-2
-10TA04,Crew cabin,4,,1,,,,,,3,0.5,85,47,ZC-10-2
-10TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,58,ZC-10-2
-10TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,73,ZC-10-2
-10TC03,Tank room,4,,1,,,,,1,5,1,87,85,ZC-10-2
-10TC04,Tank room,4,,1,,,,,1,7,1,88,82,ZC-10-3
+10TA01,Medbay,12,,1,,1,1,1,,6,0.5,85,38,ZC-10-C1
+10TA02,Laboratory,16,,1,,1,,1,,5,0.5,85,39,ZC-10-C1
+10TA03,Crew cabin,4,,1,,,,,,3,0.5,85,50,ZC-10-C1
+10TA04,Crew cabin,4,,1,,,,,,3,0.5,85,59,ZC-10-C1
+10TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,45,ZC-10-C1
+10TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,30,ZC-10-C1
+10TC03,Tank room,4,,1,,,,,1,3,1,87,15,ZC-10-C1
+10TC04,Tank room,4,,1,,,,,1,7,1,88,31,ZC-10-C1
 10TC05,Deep store,2,,1,,,,,,7,0.5,85,50,TR-10
-10TC06,Deep store,2,,1,,,,,,7,0.5,85,50,TR-10
+10TC06,Deep store,2,,1,,,,,,7,0.5,85,43,ZC-10-C1
 10TC07,Deep store,2,,1,,,,,,7,0.5,85,48,TR-10
 10TC08,Deep store,2,,1,,,,,,7,0.5,85,48,TR-10
 10TC09,Tank room,4,,1,,,,,1,7,1,88,50,TR-10
@@ -528,22 +528,22 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 10TC20,Pump room,4,,1,,,,,1,2,2,91,34,TR-10
 10TC21,Electrical room,4,,1,1,1,,,1,2,1,88,14,ZC-10-1
 10TC22,Washroom,,,1,,,,,,2,0.5,84,61,TR-10
-10TC23,Washroom,,,1,,,,,,2,0.5,84,65,TR-10
+10TC23,Washroom,,,1,,,,,,2,0.5,84,33,ZC-10-C1
 10TC24,Cleaners room,,,,,,,,,1,0.5,86,0,
-10TC25,Small store,1,,,,,,,,2,0.5,84,16,ZC-10-2
-10TC26,Small store,1,,,,,,,,2,0.5,85,26,ZC-10-2
-10TC27,Quiet room,2,,1,,,,,,2,0.5,85,34,ZC-10-3
+10TC25,Small store,1,,,,,,,,2,0.5,84,68,TR-10
+10TC26,Small store,1,,,,,,,,2,0.5,85,60,TR-10
+10TC27,Quiet room,2,,1,,,,,,2,0.5,85,61,TR-10
 10TC28,Quiet room,2,,1,,,,,,2,0.5,85,50,TR-10
 10TC29,Study,8,,1,,,,,,2,0.5,85,44,TR-10
 10TC30,Study,8,,1,,,,,,2,0.5,85,35,TR-10
 10TC31,Locker room,2,,1,,,,,,2,0.5,84,42,TR-10
 10TC32,Locker room,2,,1,,,,,,2,0.5,85,49,TR-10
 10TC33,Small store,1,,,,,,,,2,0.5,85,61,TR-10
-10TC34,Small store,1,,,,,,,,2,0.5,84,16,ZC-10-3
+10TC34,Small store,1,,,,,,,,2,0.5,84,63,TR-10
 10TC35,Small store,1,,,,,,,,1,0.5,85,53,TR-10
-10TC36,Quiet room,2,,1,,,,,,1,0.5,85,22,ZC-10-3
+10TC36,Quiet room,2,,1,,,,,,1,0.5,85,54,TR-10
 10TC37,Study,8,,1,,,,,,2,0.5,84,49,TR-10
-10TC38,Study,8,,1,,,,,,2,0.5,83,62,ZC-10-3
+10TC38,Study,8,,1,,,,,,2,0.5,83,62,TR-10
 10TC39,Locker room,2,,1,,,,,,2,0.5,84,67,TR-10
 10TC40,Locker room,2,,1,,,,,,2,0.5,84,31,ZC-10-1
 10TC41,Small store,1,,,,,,,,1,0.5,84,82,TR-10
@@ -554,13 +554,14 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 10TC46,Study,8,,1,,,,,,2,0.5,84,66,ZC-10-1
 10TK01,Winter garden,2,,1,,,,,,3,0.5,85,46,ZC-10-1
 10TK02,Winter garden,2,,1,,,,,,3,0.5,85,75,ZC-10-1
-10TK03,Winter garden,2,,1,,,,,,3,0.5,84,38,ZC-10-2
-10TK04,Winter garden,2,2,1,,,,,,3,0.5,84,83,ZC-10-3
+10TK03,Winter garden,2,,1,,,,,,3,0.5,84,83,ZC-10-C1
+10TK04,Winter garden,2,2,1,,,,,,3,0.5,84,47,ZC-10-C1
 10TV01,Wet riser,,,,,,,,,,,,0,
 10TV02,Power riser,,,,,1,,,,,,,27,TR-10
 10TV03,Data riser,,,,,1,,,,,,,19,TR-10
 10TV04,Power riser,,,,,1,,,,,,,36,ZC-10-1
 10TV05,Data riser,,,,,1,,,,,,,59,TR-10
+10TC47,Pump room,4,,1,,,,,1,1,4,93,18,ZC-10-C1
 11TS01,Crew cabin,4,,1,,,,,,3,0.5,85,85,TR-11
 11TS02,Crew cabin,4,,1,,,,,,3,0.5,85,75,TR-11
 11TS03,Crew cabin,4,,1,,,,,,3,0.5,85,65,TR-11
@@ -592,7 +593,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 11TA06,Crew cabin,4,,1,,,,,,3,0.5,85,31,ZC-11-1
 11TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,40,ZC-11-1
 11TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,32,ZC-11-1
-11TC03,Tank room,4,,1,,,,,1,5,1,87,44,ZC-11-1
+11TC03,Tank room,4,,1,,,,,1,5,1,87,45,ZC-11-1
 11TC04,Tank room,4,,1,,,,,1,7,1,88,66,ZC-11-1
 11TC05,Deep store,2,,1,,,,,,7,0.5,85,50,TR-11
 11TC06,Deep store,2,,1,,,,,,7,0.5,85,50,TR-11
@@ -986,39 +987,39 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 23EN117,Air handling room,4,2,1,,,,,1,5,2,91,82,TR-23G
 23EN118,Parts store,2,,1,,1,,,,4,0.5,84,71,TR-23G
 23SV06,Aft riser,,,,,1,,,,,,,36,ZC-23-S1
-24ES01,Workshop,6,,1,,1,,1,,6,0.5,85,67,ZC-24-7
-24ES02,Stores,2,,1,,,,,,3,0.5,85,43,ZC-24-7
-24ES03,Workshop,6,,1,,1,,1,,6,0.5,85,25,ZC-24-7
+24ES01,Workshop,6,,1,,1,,1,,6,0.5,85,85,TR-24F
+24ES02,Stores,2,,1,,,,,,3,0.5,85,83,ZC-24-C2
+24ES03,Escape pods,4,,1,1,,1,,1,5,0.5,85,71,TR-24F
 24ES04,Stores,2,2,1,,,,,,3,0.5,85,65,TR-24E
-24ES05,Workshop,6,,1,,1,,1,,6,0.5,85,72,TR-24E
+24ES05,Escape pods,4,,1,1,,1,,1,5,0.5,85,69,TR-24E
 24ES06,Stores,2,,1,,,,,,3,0.5,85,82,TR-24E
 24ES07,Machinery room,4,,1,1,1,1,,1,6,2,91,71,TR-24E
-24ES08,Workshop,6,,1,,1,,1,,6,0.5,85,45,ZC-24-3
+24ES08,Escape pods,4,,1,1,,1,,1,5,0.5,85,41,ZC-24-3
 24ES09,Stores,2,,1,,,,,,3,0.5,85,54,ZC-24-3
-24ES10,Machinery room,4,,1,1,1,1,,1,6,2,91,76,ZC-24-3
+24ES10,Escape pods,4,,1,1,,1,,1,5,0.5,85,75,ZC-24-3
 24ES11,Office,12,,1,,,,,,4,0.5,85,81,ZC-24-1
-24EP01,Workshop,6,,1,,1,,1,,6,0.5,85,25,ZC-24-9
+24EP01,Workshop,6,,1,,1,,1,,6,0.5,85,25,ZC-24-5
 24EP02,Stores,2,,1,,,,,,3,0.5,85,18,ZC-24-4
-24EP03,Workshop,6,,1,,1,,1,,6,0.5,85,25,ZC-24-8
+24EP03,Escape pods,4,,1,1,,1,,1,5,0.5,85,47,ZC-24-4
 24EP04,Stores,2,2,1,,,,,,3,0.5,85,65,TR-24D
-24EP05,Workshop,6,,1,,1,,1,,6,0.5,85,72,TR-24D
+24EP05,Escape pods,4,,1,1,,1,,1,5,0.5,85,69,TR-24D
 24EP06,Stores,2,,1,,,,,,3,0.5,85,82,TR-24D
 24EP07,Machinery room,4,,1,1,1,1,,1,6,2,91,71,TR-24D
-24EP08,Workshop,6,,1,,1,,1,,6,0.5,85,45,ZC-24-2
+24EP08,Escape pods,4,,1,1,,1,,1,5,0.5,85,41,ZC-24-2
 24EP09,Stores,2,,1,,,,,,3,0.5,85,54,ZC-24-2
-24EP10,Machinery room,4,,1,1,1,1,,1,6,2,91,76,ZC-24-2
+24EP10,Escape pods,4,,1,1,,1,,1,5,0.5,85,75,ZC-24-2
 24EP11,Office,12,,1,,,,,,4,0.5,85,81,ZC-24-1
 24EK01,Lookout,2,,1,,,,,,2,0.5,84,35,ZC-24-3
 24EK02,Lookout,2,,1,,,,,,2,0.5,84,35,ZC-24-2
 24EK03,Small store,1,,,,,,,,1,0.5,84,55,TR-24E
 24EK04,Small store,1,,,,,,,,1,0.5,84,54,TR-24D
-24EK05,Long store,2,,1,,,,,,3,0.5,84,76,TR-24E
-24EK06,Long store,2,,1,,,,,,3,0.5,84,76,TR-24D
-24EK07,Long store,2,,1,,,,,,3,0.5,84,76,TR-24F
-24EK08,Long store,2,,1,,,,,,3,0.5,84,76,TR-24G
-24EK09,Corner lounge,4,,1,,,,,,5,0.5,84,54,ZC-24-7
-24EK10,Corner lounge,4,,1,,,,,,5,0.5,84,43,ZC-24-8
-24EK11,Corner lounge,4,,1,,,,,,3,0.5,85,34,ZC-24-7
+24EK05,Long store,2,,1,,,,,,3,0.5,84,50,ZC-24-C2
+24EK06,Long store,2,,1,,,,,,3,0.5,84,43,ZC-24-C3
+24EK07,Long store,2,,1,,,,,,3,0.5,84,41,ZC-24-C2
+24EK08,Long store,2,,1,,,,,,3,0.5,84,49,ZC-24-C3
+24EK09,Corner lounge,4,,1,,,,,,5,0.5,84,44,ZC-24-C2
+24EK10,Corner lounge,4,,1,,,,,,5,0.5,84,67,TR-24G
+24EK11,Corner lounge,4,,1,,,,,,3,0.5,85,83,TR-24F
 24EK12,Corner lounge,4,,1,,,,,,3,0.5,85,31,ZC-24-4
 24EV01,Wet riser,,,,,,,,,,,,0,
 24EV02,Power riser,,,,,1,,,,,,,51,TR-24
@@ -1089,7 +1090,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 24EN54,Electrical room,4,,1,1,1,,,1,3,1,88,42,TR-24D
 24EN55,Long store,2,,1,,,,,,1,0.5,83,38,TR-24
 24EN56,Long store,2,,1,,,,,,1,0.5,83,38,TR-24
-24EN57,Crop hall,6,,1,,,,,,7,0.5,84,74,TR-24E
+24EN57,Crop hall,6,,1,,,,,,7,0.5,84,46,ZC-24-C2
 24EN58,Crop hall,6,,1,,,,,,7,0.5,84,51,TR-24E
 24EN59,Crop hall,6,,1,,,,,,8,0.5,84,53,TR-24E
 24EN60,Crop hall,6,,1,,,,,,8,0.5,84,68,TR-24E
@@ -1098,65 +1099,65 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 24EN63,Crop hall,6,,1,,,,,,6,0.5,85,62,TR-24
 24EN64,Crop hall,6,,1,,,,,,6,0.5,85,60,TR-24
 24EN65,Crop hall,6,,1,,,,,,7,0.5,85,80,TR-24
-24EN66,Crop hall,6,,1,,,,,,8,0.5,84,82,TR-24
-24EN67,Crop hall,6,,1,,,,,,8,0.5,84,68,TR-24D
-24EN68,Crop hall,6,,1,,,,,,8,0.5,84,53,TR-24D
-24EN69,Crop hall,6,,1,,,,,,7,0.5,84,51,TR-24D
-24EN70,Crop hall,6,,1,,,,,,7,0.5,84,70,TR-24D
+24EN66,Crop hall,6,,1,,,,,,8,0.5,84,81,TR-24
+24EN67,Crop hall,6,,1,,,,,,8,0.5,84,54,TR-24D
+24EN68,Crop hall,6,,1,,,,,,8,0.5,84,53,ZC-24-C3
+24EN69,Crop hall,6,,1,,,,,,7,0.5,84,37,ZC-24-C3
+24EN70,Crop hall,6,,1,,,,,,7,0.5,84,46,ZC-24-C3
 24EN71,Crop hall,6,,1,,,,,,2,0.5,84,40,TR-24
 24EN72,Crop hall,6,,1,,,,,,2,0.5,84,42,TR-24
-24EN73,Crop hall,6,,2,,,,,,10,0.5,85,80,TR-24F
-24EN74,Crop hall,6,,1,,,,,,8,0.5,85,52,TR-24F
-24EN75,Crop hall,6,,1,,,,,,9,0.5,85,54,TR-24F
+24EN73,Crop hall,6,,2,,,,,,10,0.5,85,30,ZC-24-C2
+24EN74,Crop hall,6,,1,,,,,,8,0.5,85,43,TR-24F
+24EN75,Crop hall,6,,1,,,,,,9,0.5,85,54,ZC-24-C2
 24EN76,Crop hall,6,,1,,,,,,9,0.5,85,69,TR-24F
 24EN77,Crop hall,6,,1,,,,,,9,0.5,85,81,TR-24F
 24EN78,Crop hall,6,,1,,,,,,7,0.5,85,81,TR-24F
 24EN79,Crop hall,6,,1,,,,,,6,0.5,84,77,TR-24
-24EN80,Crop hall,6,,1,,,,,,6,0.5,84,60,ZC-24-6
-24EN81,Crop hall,6,,1,,,,,,7,0.5,85,49,ZC-24-6
-24EN82,Crop hall,6,,1,,,,,,9,0.5,85,51,ZC-24-6
-24EN83,Crop hall,6,,1,,,,,,9,0.5,85,69,TR-24G
-24EN84,Crop hall,6,,1,,,,,,9,0.5,85,54,TR-24G
-24EN85,Crop hall,6,,1,,,,,,8,0.5,85,52,TR-24G
-24EN86,Crop hall,6,,2,,,,,,10,0.5,85,83,TR-24G
+24EN80,Crop hall,6,,1,,,,,,6,0.5,84,84,TR-24
+24EN81,Crop hall,6,,1,,,,,,7,0.5,85,64,ZC-24-C3
+24EN82,Crop hall,6,,1,,,,,,9,0.5,85,52,ZC-24-C3
+24EN83,Crop hall,6,,1,,,,,,9,0.5,85,34,ZC-24-C3
+24EN84,Crop hall,6,,1,,,,,,9,0.5,85,27,ZC-24-C3
+24EN85,Crop hall,6,,1,,,,,,8,0.5,85,25,ZC-24-C3
+24EN86,Crop hall,6,,2,,,,,,10,0.5,85,39,ZC-24-C3
 24EN87,Washroom,,,1,,,,,,3,0.5,85,36,TR-24F
 24EN88,Washroom,,,1,,,,,,3,0.5,85,36,TR-24G
-24EN89,Crop hall,6,,2,,,,,,12,0.5,85,70,ZC-24-7
-24EN90,Crop hall,6,,1,,,,,,5,0.5,84,38,TR-24F
+24EN89,Crop hall,6,,2,,,,,,12,0.5,85,31,ZC-24-C2
+24EN90,Crop hall,6,,1,,,,,,5,0.5,84,33,TR-24F
 24EN91,Electrical room,4,,1,1,1,,,1,3,1,88,43,TR-24F
 24EN92,Telecom room,8,,1,1,1,,,1,3,0.5,84,27,TR-24F
-24EN93,Crop hall,6,,1,,,,,,8,0.5,85,67,TR-24F
-24EN94,Crop hall,6,,1,,,,,,8,0.5,85,58,ZC-24-5
-24EN95,Harvest room,6,,1,,,,1,,6,0.5,84,56,ZC-24-5
-24EN96,Harvest room,6,,1,,,,1,,6,0.5,84,35,ZC-24-5
+24EN93,Crop hall,6,,1,,,,,,8,0.5,85,54,TR-24F
+24EN94,Crop hall,6,,1,,,,,,8,0.5,85,80,TR-24F
+24EN95,Harvest room,6,,1,,,,1,,6,0.5,84,58,ZC-24-C1
+24EN96,Harvest room,6,,1,,,,1,,6,0.5,84,50,ZC-24-C1
 24EN97,Harvest room,6,,1,,,,1,,5,0.5,85,43,ZC-24-C1
 24EN98,Harvest room,6,,1,,,,1,,5,0.5,85,73,ZC-24-C1
-24EN99,Harvest room,6,,1,,,,1,,6,0.5,84,59,ZC-24-6
-24EN100,Harvest room,6,,1,,,,1,,6,0.5,84,24,ZC-24-6
-24EN101,Crop hall,6,,1,,,,,,8,0.5,85,30,ZC-24-6
-24EN102,Crop hall,6,,1,,,,,,8,0.5,85,67,TR-24G
+24EN99,Harvest room,6,,1,,,,1,,6,0.5,84,68,ZC-24-C1
+24EN100,Harvest room,6,,1,,,,1,,6,0.5,84,83,TR-24G
+24EN101,Crop hall,6,,1,,,,,,8,0.5,85,80,TR-24G
+24EN102,Crop hall,6,,1,,,,,,8,0.5,85,60,TR-24G
 24EN103,Telecom room,8,,1,1,1,,,1,3,0.5,84,27,TR-24G
 24EN104,Electrical room,4,,1,1,1,,,1,3,1,88,43,TR-24G
 24EN105,Crop hall,6,,1,,,,,,5,0.5,84,33,TR-24G
-24EN106,Crop hall,6,,2,,,,,,12,0.5,85,70,ZC-24-8
-24EN107,Water plant,8,,4,1,1,1,,1,12,2,91,72,ZC-24-7
-24EN108,Water plant,8,,1,1,1,1,,1,8,2,91,56,TR-24F
+24EN106,Crop hall,6,,2,,,,,,12,0.5,85,62,TR-24G
+24EN107,Water plant,8,,4,1,1,1,,1,12,2,91,68,TR-24F
+24EN108,Water plant,8,,1,1,1,1,,1,8,2,91,51,TR-24F
 24EN109,Chiller room,6,2,1,,1,1,,1,9,6,96,57,TR-24F
 24EN110,Chiller room,6,2,1,,1,1,,1,9,6,96,70,TR-24F
 24EN111,Switchgear room,6,,1,1,1,1,,1,9,1,88,53,ZC-24-C1
 24EN112,Water plant,8,,1,1,1,1,,1,7,2,91,42,ZC-24-C1
-24EN113,Water plant,8,,1,1,1,1,,1,7,2,91,23,ZC-24-5
+24EN113,Water plant,8,,1,1,1,1,,1,7,2,91,34,ZC-24-C1
 24EN114,Water plant,8,,1,1,1,1,,1,2,4,92,23,ZC-24-C1
 24EN115,Water plant,8,,1,1,1,1,,1,2,4,93,21,ZC-24-C1
 24EN116,Recycling plant,8,,1,,,1,,1,7,2,91,34,ZC-24-C1
 24EN117,Recycling plant,8,,1,,,1,,1,7,2,91,42,ZC-24-C1
-24EN118,Recycling plant,8,,1,,,1,,1,7,2,91,49,ZC-24-6
-24EN119,Switchgear room,6,,1,1,1,1,,1,9,1,88,51,ZC-24-6
+24EN118,Recycling plant,8,,1,,,1,,1,7,2,91,53,ZC-24-C1
+24EN119,Switchgear room,6,,1,1,1,1,,1,9,1,88,67,ZC-24-C1
 24EN120,Chiller room,6,2,1,,1,1,,1,9,6,96,70,TR-24G
 24EN121,Chiller room,6,2,1,,1,1,,1,9,6,96,57,TR-24G
 24EN122,Water plant,8,,1,1,1,1,,1,8,2,91,56,TR-24G
-24EN123,Water plant,8,,4,1,1,1,,1,12,2,91,70,ZC-24-8
-24EN124,Battery room,4,,1,1,1,,,1,1,0.5,84,46,ZC-24-7
+24EN123,Water plant,8,,4,1,1,1,,1,12,2,91,70,TR-24G
+24EN124,Battery room,4,,1,1,1,,,1,1,0.5,84,57,ZC-24-C2
 24EN125,Washroom,,,1,,,,,,5,0.5,85,57,TR-24F
 24EN126,Washroom,,,1,,,,,,5,0.5,85,59,TR-24G
 24EN127,Battery room,4,,1,1,1,,,1,1,0.5,84,24,ZC-24-4
@@ -1170,10 +1171,10 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 24EN135,Recycling plant,8,,1,,,1,,1,7,2,91,45,ZC-24-C1
 24EN136,Recycling plant,8,,1,,,1,,1,7,2,91,54,ZC-24-C1
 24EN137,Recycling plant,8,,1,,,1,,1,7,2,91,58,ZC-24-C1
-24EN138,Chiller room,6,2,1,,1,1,,1,9,6,96,71,ZC-24-6
-24EN139,Switchgear room,6,,1,1,1,1,,1,9,1,88,66,ZC-24-9
-24EN140,Air handling room,4,2,1,,,,,1,5,2,91,44,ZC-24-9
-24EN141,Battery room,4,,1,1,1,,,1,4,0.5,84,48,ZC-24-9
+24EN138,Chiller room,6,2,1,,1,1,,1,9,6,96,74,ZC-24-C1
+24EN139,Switchgear room,6,,1,1,1,1,,1,9,1,88,66,ZC-24-5
+24EN140,Air handling room,4,2,1,,,,,1,5,2,91,44,ZC-24-5
+24EN141,Battery room,4,,1,1,1,,,1,4,0.5,84,48,ZC-24-5
 35HA01,Pilot cabin,4,,1,,,,,,3,0.5,85,75,TR-35T
 35HA02,Pilot cabin,4,,1,,,,,,3,0.5,85,66,TR-35T
 35HA03,Pilot cabin,4,,1,,,,,,3,0.5,85,56,TR-35T
@@ -1207,7 +1208,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 36HA02,Office,12,,1,,,,,,4,0.5,85,50,TR-36T
 36HA03,Lounge,6,,1,1,,,1,,6,0.5,85,46,TR-36T
 36HA04,Office,12,,1,,,,,,4,0.5,85,62,TR-36T
-36HF01,Lounge,6,,1,1,,,1,,6,0.5,85,61,TR-36
+36HF01,Escape pods,4,,1,1,,1,,1,5,0.5,85,58,TR-36
 36HF02,Briefing room,8,,1,,,,1,,5,0.5,85,56,TR-36
 36HF03,Office,12,,1,,,,,,4,0.5,85,70,TR-36
 36HC01,Flight control,40,,2,,2,1,1,1,16,0.5,85,59,TR-36
@@ -1220,8 +1221,8 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 36HM04,Air handling room,4,2,1,,,,,1,3,2,90,45,TR-36T
 36HM05,Electrical room,4,,1,1,1,,,1,1,1,86,25,TR-36T
 36HM06,Telecom room,8,,1,1,1,,,1,1,0.5,83,16,TR-36T
-38HS01,Hangar bay A,12,,10,6,,,,,5,15,86,85,TR-36T
-38HP01,Hangar bay B,12,,10,6,,,,,5,15,86,74,TR-36T
-38HC01,Ready room,8,2,2,,,1,1,,14,0.5,85,64,TR-36T
-38HC02,Drive-through,2,,1,1,,,,,6,1,86,33,ZC-38-C1
-38HC03,Hangar workshop,8,,2,1,,1,1,1,14,0.5,84,38,ZC-38-C1
+38HS01,Hangar bay A,12,,8,6,,,,,5,15,87,83,TR-36T
+38HP01,Hangar bay B,12,,8,6,,,,,5,15,87,84,ZC-38-C1
+38HC01,Ready room,8,2,2,,,1,1,,14,0.5,85,73,ZC-38-C1
+38HC02,Drive-through,2,,1,1,,,,,6,1,86,71,TR-36T
+38HC03,Hangar workshop,8,,2,1,,1,1,1,14,0.5,84,41,ZC-38-1
