@@ -11,9 +11,9 @@ MOD = 4.8; PITCH = 1.6; DEPTH = 6.; SKIN = .6          # room width module, wind
 WW, SILL, HEAD = .9, 1.25, 2.6                       # window width, sill and head above the floor
 # type: (width in modules, windows). Same type = same interior template, so a type is modelled once and reused.
 TYPES = {'Crew cabin': (2, 4), 'Officer cabin': (3, 6), 'Senior cabin': (4, 9), 'Mess hall': (7, 19), 'Galley': (3, 3), 'Lounge': (5, 13), 'Gym': (5, 10), 'Medbay': (5, 8), 'Laboratory': (4, 7),
-         'Hydroponics': (6, 16), 'Office': (3, 5), 'Briefing room': (4, 8), 'Operations room': (5, 11), 'Computer room': (4, 2), 'Stores': (2, 1), 'Workshop': (5, 6), 'EVA prep': (4, 5), 'Escape pods': (4, 4), 'Reactor control': (6, 14), 'Machinery room': (5, 3), 'Observation room': (6, 17), 'Pilot cabin': (2, 4)}
+         'Hydroponics': (6, 16), 'Office': (3, 5), 'Briefing room': (4, 8), 'Operations room': (5, 11), 'Computer room': (4, 2), 'Stores': (2, 1), 'Workshop': (5, 6), 'First aid': (5, 6), 'Suit store': (5, 6), 'EVA prep': (4, 5), 'Escape pods': (4, 4), 'Reactor control': (6, 14), 'Machinery room': (5, 3), 'Observation room': (6, 17), 'Pilot cabin': (2, 4)}
 from inner import SIZE as CORE                          # rooms inside the ring, without windows (inner.py)
-MODELLED = {'Crew cabin', 'Mess hall', 'Reactor control', 'Medbay', 'Hydroponics', 'Lounge', 'Machinery room', 'Gym', 'Office', 'Workshop', 'Galley', 'Observation room', 'Stores', 'Escape pods', 'EVA prep', 'Laboratory', 'Computer room', 'Pilot cabin', 'Officer cabin', 'Briefing room', 'Operations room', 'Senior cabin', *CORE}                              # types with a furnished interior (build_rooms.py, build_room.py); their corridor doors open
+MODELLED = {'Crew cabin', 'Mess hall', 'Reactor control', 'Medbay', 'Hydroponics', 'Lounge', 'Machinery room', 'Gym', 'Office', 'Workshop', 'First aid', 'Suit store', 'Galley', 'Observation room', 'Stores', 'Escape pods', 'EVA prep', 'Laboratory', 'Computer room', 'Pilot cabin', 'Officer cabin', 'Briefing room', 'Operations room', 'Senior cabin', *CORE}                              # types with a furnished interior (build_rooms.py, build_room.py); their corridor doors open
 # rooms in order along each wall, repeated until the wall is full
 DECKS = {'T': {40: ['Stores', 'Workshop'], 44: ['Mess hall', 'Galley', 'Lounge', 'Stores'], 48: ['Crew cabin']*4+['Stores'], 52: ['Medbay', 'Laboratory', 'Crew cabin', 'Crew cabin', 'Stores'],
                56: ['Hydroponics', 'Laboratory', 'Office'], 60: ['Crew cabin']*4+['Lounge'], 64: ['Officer cabin', 'Officer cabin', 'Gym'], 68: ['Office', 'Briefing room', 'Computer room'],
@@ -24,6 +24,7 @@ DECKS = {'T': {40: ['Stores', 'Workshop'], 44: ['Mess hall', 'Galley', 'Lounge',
 # rooms that became escape pod rooms. Written as a list by id, so that no other room moves or changes its number
 SWAP = {*(f'24E{s}{i}' for s in 'SP' for i in ('03', '05', '08', '10')), '06TS02', '06TP02', '36HF01',      # forward: workshops and bow machinery rooms on deck 24, two briefing rooms on deck 6, a lounge above the hangar
         '06RS04', '06RS07', '06RP04', '06RP07', '03RS01'}                                                 # aft: the four empty generator rooms on deck 6, one machinery room on deck 3 above the cabins
+BECAME = {'06RS08': 'First aid', '06RP08': 'Suit store'}      # two workshops aft, same size and windows
 AREA = {'T': 'Command tower', 'E': 'Equator gallery', 'H': 'Hangar block', 'R': 'Reactor housing', 'B': 'Bridge'}
 ROOMS = []; _n = {}
 deck_no = lambda z: round((92-z)/4)
@@ -49,6 +50,7 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
             if not kind: break
             key = f'{deck_no(z):02d}{area}{side}'; trim = 0.
             if f'{key}{_n.get(key, 0)+1:02d}' in SWAP: kind = 'Escape pods'; trim = (w-TYPES[kind][0])*MOD/2; assert trim >= 0, key      # a pod room is 4 modules wide; what is left of a wider room is locker space at both ends
+            kind = BECAME.get(f'{key}{_n.get(key, 0)+1:02d}', kind)
             a, b = (u1-(u1-u0-n*MOD)-(k+w)*MOD, u1-(u1-u0-n*MOD)-k*MOD) if rev else (u0+k*MOD, u0+(k+w)*MOD); k += w; a += trim; b -= trim
             if any(skip(at(lerp(a, b, q/8), z+2)) for q in range(9)): continue
             nw = TYPES[kind][1]; slots = round((b-a)/PITCH)

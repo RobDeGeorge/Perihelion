@@ -2,12 +2,13 @@
 From each lamp 1500 rays go out. Where one meets a floor, wall or machine with more light than BURNT (strength / distance squared x cosine; a Bay lamp 16 m over a floor gives 3.5, 9.5 m gives 10), that bit of surface counts as burnt.
 Ceilings do not count, nor do pieces so near and small that they are the lamp's own holder. Coloured lamps (Core, Hot, Night, Water, Cold) are left alone.
 A lamp is never made so weak that the middle of what it lights gets less than ENOUGH. The hangar stays as it is: its light was approved.
---fix only renames the lamp nodes, Socket_Light_Bay_L0 to Socket_Light_Soft_L0 and so on: run it after building halls.   usage: python check_lamps.py <ships dir> [part of a hall's name] [--fix]"""
+--fix only renames the lamp nodes, Socket_Light_Bay_L0 to Socket_Light_Soft_L0 and so on: run it after building halls.   usage: python check_lamps.py <ships dir> [part of a hall's name] [--fix] [--dark]
+--dark also lists places where people walk that get less than DIM from all lamps together (lit strips and screens not counted, so a listed place may still be fine: look)."""
 import json, struct
 import bpy, sys, glob, os, re, math
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
-FIX = '--fix' in sys.argv; arg = [a for a in sys.argv[1:] if a != '--fix']; A = arg[0]; only = arg[1] if len(arg) > 1 else ''; STEPS = ('Hall', 'Sun', 'Bay', 'Soft', 'Work', 'Room', 'Niche'); BURNT = 10.; ENOUGH = 1.5; OKAY = lambda I: 30. if I > 100 else 3.; LEAVE = ('hangar',); t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/src/viewer.js')).read(); LAMP = {k: float(v) for k, v in re.findall(r'(\w+): \[(\d+), \d+, ', re.search(r'SOCKET = \{(.*?)\};', t, re.S)[1])}; ROOM = 45.
+FIX = '--fix' in sys.argv; DARK = '--dark' in sys.argv; DIM = .35; allDark = 0; arg = [a for a in sys.argv[1:] if a[:2] != '--']; A = arg[0]; only = arg[1] if len(arg) > 1 else ''; STEPS = ('Hall', 'Sun', 'Bay', 'Soft', 'Work', 'Room', 'Niche'); BURNT = 10.; ENOUGH = 1.5; OKAY = lambda I: 30. if I > 100 else 3.; LEAVE = ('hangar',); t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/src/viewer.js')).read(); LAMP = {k: float(v) for k, v in re.findall(r'(\w+): \[(\d+), \d+, ', re.search(r'SOCKET = \{(.*?)\};', t, re.S)[1])}; ROOM = 45.
 n = 1500; g = math.pi*(3-5**.5); RAYS = [V((math.sqrt(1-z*z)*math.cos(g*i), math.sqrt(1-z*z)*math.sin(g*i), z)) for i in range(n) for z in (1-2*(i+.5)/n,)]; bad = 0; total = 0
 for f in sorted(glob.glob(f'{A}/interior_*.glb')):
     name = os.path.basename(f)[9:-4]
@@ -18,6 +19,26 @@ for f in sorted(glob.glob(f'{A}/interior_*.glb')):
         if o.type == 'MESH': k = len(v); v += [o.matrix_world @ q.co for q in o.data.vertices]; p += [[k+i for i in q.vertices] for q in o.data.polygons]
     if not L: continue
     T = BVHTree.FromPolygons(v, p); total += len(L)
+    # places to stand: every 4 m, each level with 2 m of headroom. Light at the height of the chest from every lamp that is seen from there
+    c_ = f[:-4]+'_collider.glb'; dark = []; stood = 0
+    if DARK and os.path.exists(c_):
+        old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=c_); bpy.context.view_layer.update(); cv, cp = [], []
+        for o in set(bpy.data.objects)-old:
+            if o.type == 'MESH': k = len(cv); cv += [o.matrix_world @ q.co for q in o.data.vertices]; cp += [[k+i for i in q.vertices] for q in o.data.polygons]
+        C = BVHTree.FromPolygons(cv, cp); lo, hi = [[g(q[i] for q in cv) for i in range(3)] for g in (min, max)]; dn = V((0, 0, -1))
+        for ix in range(int((hi[0]-lo[0])/4)+1):
+            for iy in range(int((hi[1]-lo[1])/4)+1):
+                x, y, z = lo[0]+2+4*ix, lo[1]+2+4*iy, hi[2]+1
+                while (h := C.ray_cast(V((x, y, z)), dn))[0]:
+                    z = h[0].z-.05
+                    if abs(h[1].z) < .8 or (u := C.ray_cast(h[0]+V((0, 0, .05)), -dn, 2))[0] or not C.ray_cast(h[0]+V((0, 0, 1)), -dn)[0]: continue
+                    if any((e := C.ray_cast(h[0]+V((i, j, .5)), dn, 1))[0] is None or abs(e[0].z-h[0].z) > .15 for i, j in ((.9, 0), (-.9, 0), (0, .9), (0, -.9))): continue       # the top of a pipe or a beam is no floor
+                    q = h[0]+V((0, 0, 1.3)); stood += 1; s = 0
+                    for nm, l in L:
+                        w = l-q; d = w.length
+                        if d < 60 and not T.ray_cast(q, w/d, d-.5)[0]: s += LAMP.get(nm.split('_')[0], ROOM)/max(1, d*d)
+                    s < DIM and dark.append((s, h[0]))
+        if dark: allDark += len(dark); w = sorted(dark, key=lambda e: e[0])[:int(os.environ.get('LIST', 4))]; print(f'{name:18s} too dark to walk: {len(dark)} of {stood} places, the darkest', '  '.join(f'({q.x:.0f}, {q.y:.0f}, {q.z:.0f}) {s:.2f}' for s, q in w))
     new = {}
     for nm, q in L:
         kind = nm.split('_')[0]; I = LAMP.get(kind, ROOM); hits = []
