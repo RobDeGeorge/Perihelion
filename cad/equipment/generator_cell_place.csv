@@ -10,8 +10,8 @@ SSTG-A1,"opening for sodium, cold",24.300,-339.450,-28.85,0.48 x 0.48
 SSTG-A1,"opening for argon out, DN400",24.300,-342.550,-29.05,0.52 x 0.52
 SSTG-A1,"opening for oil in and out, DN125",24.300,-346.200,-28.80,0.50 x 0.30
 SSTG-A1,opening for 13.8 kV cables and neutral,24.300,-347.900,-28.80,0.30 x 0.30
-SSTG-A1,"hood, open side, end 1",18.150,-341.610,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
-SSTG-A1,"hood, open side, end 2",18.150,-349.577,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
+SSTG-A1,"opening for oil of the fan coils, DN65",24.300,-349.000,-28.80,0.50 x 0.30
+SSTG-A1,"hood, middle of the mesh",21.225,-344.000,-25.75,"over the whole roof, gas leaves upwards through wire mesh"
 SSTG-A1,inside height,21.000,-344.000,-28.2,"roof panels and beams above, top at -27.84"
 SSTG-A2,outside corner 1,-7.300,-325.850,-32,
 SSTG-A2,outside corner 2,7.300,-325.850,-32,
@@ -24,8 +24,8 @@ SSTG-A2,"opening for sodium, cold",-4.550,-319.700,-28.85,0.48 x 0.48
 SSTG-A2,"opening for argon out, DN400",-1.450,-319.700,-29.05,0.52 x 0.52
 SSTG-A2,"opening for oil in and out, DN125",2.200,-319.700,-28.80,0.50 x 0.30
 SSTG-A2,opening for 13.8 kV cables and neutral,3.900,-319.700,-28.80,0.30 x 0.30
-SSTG-A2,"hood, open side, end 1",-2.390,-325.850,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
-SSTG-A2,"hood, open side, end 2",5.577,-325.850,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
+SSTG-A2,"opening for oil of the fan coils, DN65",5.000,-319.700,-28.80,0.50 x 0.30
+SSTG-A2,"hood, middle of the mesh",0.000,-322.775,-25.75,"over the whole roof, gas leaves upwards through wire mesh"
 SSTG-A2,inside height,0.000,-323.000,-28.2,"roof panels and beams above, top at -27.84"
 SSTG-B1,outside corner 1,-18.150,-351.300,-32,
 SSTG-B1,outside corner 2,-18.150,-336.700,-32,
@@ -38,8 +38,8 @@ SSTG-B1,"opening for sodium, cold",-24.300,-348.550,-28.85,0.48 x 0.48
 SSTG-B1,"opening for argon out, DN400",-24.300,-345.450,-29.05,0.52 x 0.52
 SSTG-B1,"opening for oil in and out, DN125",-24.300,-341.800,-28.80,0.50 x 0.30
 SSTG-B1,opening for 13.8 kV cables and neutral,-24.300,-340.100,-28.80,0.30 x 0.30
-SSTG-B1,"hood, open side, end 1",-18.150,-346.390,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
-SSTG-B1,"hood, open side, end 2",-18.150,-338.423,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
+SSTG-B1,"opening for oil of the fan coils, DN65",-24.300,-339.000,-28.80,0.50 x 0.30
+SSTG-B1,"hood, middle of the mesh",-21.225,-344.000,-25.75,"over the whole roof, gas leaves upwards through wire mesh"
 SSTG-B1,inside height,-21.000,-344.000,-28.2,"roof panels and beams above, top at -27.84"
 SSTG-B2,outside corner 1,7.300,-362.150,-32,
 SSTG-B2,outside corner 2,-7.300,-362.150,-32,
@@ -52,6 +52,6 @@ SSTG-B2,"opening for sodium, cold",4.550,-368.300,-28.85,0.48 x 0.48
 SSTG-B2,"opening for argon out, DN400",1.450,-368.300,-29.05,0.52 x 0.52
 SSTG-B2,"opening for oil in and out, DN125",-2.200,-368.300,-28.80,0.50 x 0.30
 SSTG-B2,opening for 13.8 kV cables and neutral,-3.900,-368.300,-28.80,0.30 x 0.30
-SSTG-B2,"hood, open side, end 1",2.390,-362.150,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
-SSTG-B2,"hood, open side, end 2",-5.577,-362.150,-27.94,"gas blows out level to the reactor, 3.00 m high from here to the other end, top of the hood at -24.65"
+SSTG-B2,"opening for oil of the fan coils, DN65",-5.000,-368.300,-28.80,0.50 x 0.30
+SSTG-B2,"hood, middle of the mesh",0.000,-365.225,-25.75,"over the whole roof, gas leaves upwards through wire mesh"
 SSTG-B2,inside height,0.000,-365.000,-28.2,"roof panels and beams above, top at -27.84"

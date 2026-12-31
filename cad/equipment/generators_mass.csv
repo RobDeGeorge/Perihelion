@@ -16,7 +16,7 @@ Pad and shim,10,steel S355,7850.0,0.004,0.04,0.4,6.036,0.000,0.025
 "Exciter, housing",1,steel S355,7850.0,0.022,0.18,0.2,9.519,-0.000,1.150
 "Cooler, housing",1,steel S355,7850.0,0.036,0.28,0.3,7.550,-0.002,2.375
 "Cooler, tubes with oil",1,finned tubes,1500.0,0.504,0.76,0.8,7.600,0.000,2.245
-"Cooler, oil pipe DN100",2,steel 304L,7900.0,0.001,0.01,0.0,7.600,0.958,2.250
+"Cooler, oil pipe DN100",2,steel 304L,7930.0,0.001,0.01,0.0,7.600,0.958,2.250
 "Terminal box, 13.8 kV",1,steel S355,7850.0,0.010,0.08,0.1,8.825,0.000,2.321
 "Terminal, bushing and bar",3,copper,8960.0,0.002,0.01,0.0,8.820,-0.000,2.010
 Neutral box,1,steel S355,7850.0,0.003,0.02,0.0,8.300,-1.058,1.100
@@ -27,7 +27,7 @@ Neutral box,1,steel S355,7850.0,0.003,0.02,0.0,8.300,-1.058,1.100
 "Gear, bearing of the wheel, inner",1,"steel, cast",7850.0,0.008,0.06,0.1,5.230,0.000,1.150
 "Gear, bearing of the pinion",1,"steel, cast",7850.0,0.004,0.03,0.0,5.200,0.000,1.550
 "Gear, bearing of the pinion, inner",1,"steel, cast",7850.0,0.004,0.03,0.0,5.970,0.000,1.550
-Oil tank,1,steel 304L,7900.0,0.021,0.17,0.2,3.990,0.000,0.189
+Oil tank,1,steel 304L,7930.0,0.021,0.17,0.2,3.990,0.000,0.189
 Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
 "Oil pumps, filter, cooler",1,finned tubes,1500.0,0.251,0.38,0.4,5.340,0.000,0.199
 "Turbine, rotor with four discs",1,nickel alloy 617,8360.0,0.083,0.69,0.7,3.412,0.000,1.550
@@ -64,9 +64,9 @@ Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
 "Recuperator, cold inlet ring",1,steel P91,7770.0,0.094,0.73,0.7,1.333,-0.020,1.550
 "Recuperator, cold header",4,steel P91,7770.0,0.015,0.11,0.5,0.066,0.000,1.550
 "Cooler, core",1,cooler core with sodium,2600.0,1.901,4.94,4.9,-1.770,0.000,1.550
-"Cooler, seal ring",1,steel 304L,7900.0,0.014,0.11,0.1,-2.010,-0.000,1.550
-"Sodium pipe DN200, hot",1,steel 304L,7900.0,0.022,0.17,0.2,0.072,0.309,2.867
-"Sodium pipe DN200, cold",1,steel 304L,7900.0,0.012,0.09,0.1,-1.173,0.981,3.005
+"Cooler, seal ring",1,steel 304L,7930.0,0.014,0.11,0.1,-2.010,-0.000,1.550
+"Sodium pipe DN200, hot",1,steel 304L,7930.0,0.022,0.17,0.2,0.072,0.309,2.867
+"Sodium pipe DN200, cold",1,steel 304L,7930.0,0.012,0.09,0.1,-1.173,0.981,3.005
 "Duct, compressor to recuperator DN350",1,steel P91,7770.0,0.051,0.40,0.4,2.769,1.591,1.550
 "Duct, compressor to recuperator, insulation",1,ceramic fibre,200.0,0.413,0.08,0.1,2.799,1.619,1.550
 "Duct, cooler to compressor DN400",1,steel P91,7770.0,0.127,0.99,1.0,1.232,-1.581,0.687

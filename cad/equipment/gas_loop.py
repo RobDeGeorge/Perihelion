@@ -17,7 +17,9 @@ S_WHEEL = .35*4450*UC**2/1e6; S_BLADE = .6*2800*OM**2*2*pi*RM*HB[3]/2/pi/1e6; S_
 # ---- heat exchangers
 CORE = dict(x=(-1.0, 1.10), y=(.28, .88), z=.60, d=.00095, sigma=.60); VC = 2*(CORE['x'][1]-CORE['x'][0])*(CORE['y'][1]-CORE['y'][0])*2*CORE['z']; UA_R = C['ntu']*C['m']*C['cp']; A_R = CORE['sigma']*VC/2*4/CORE['d']; UA_HAVE = A_R*4.1*GC.LAM/CORE['d']/2*.95/1e3
 QC = C['qout']; NA = dict(cp=1.27, rho=.850, cold=442., hot=662., bar=15.); NA['q'] = QC/((NA['hot']-NA['cold'])*NA['rho']*NA['cp']); d1, d2 = C['T6']-NA['hot'], T1-NA['cold']; UA_C = QC/((d1+d2)/2)/.95      # hot sodium for the radiator (set M); it must cross the gas in eight passes, back to front, factor .95
-COOL = dict(x=(-2.02, -1.52), r=1.10); VK = pi*COOL['r']**2*(COOL['x'][1]-COOL['x'][0]); UA_K = VK*.5*4/.0015*4.1*GC.LAM/.0015*.85/1e3
+COOL = dict(x=(-2.02, -1.52), r=1.10); VK = pi*COOL['r']**2*(COOL['x'][1]-COOL['x'][0]); 
+FIN = dict(gas=.0035, sheet=.0004, na=.0017, p=.0011, t=.00015, pna=.003, passes=8); PIT = FIN['gas']+2*FIN['sheet']+FIN['na']; w_ = FIN['p']-FIN['t']; DH_G = 2*FIN['gas']*w_/(FIN['gas']+w_)      # layers of the cooler: gas between folded fins, sheet, sodium between ribs, sheet
+UA_K = VK*2*(FIN['gas']+w_)/FIN['p']/PIT*4.1*GC.LAM/DH_G*.85/1e3; wn = FIN['pna']-.0002; DH_N = 2*FIN['na']*wn/(FIN['na']+wn); LN = COOL['r']*pi/2; V_NA = NA['q']/1e3/((COOL['x'][1]-COOL['x'][0])/FIN['passes']*LN*FIN['na']/PIT*wn/FIN['pna']); DP_NA = (FIN['passes']*LN/DH_N*.029+FIN['passes']*1.5)*.5*850*V_NA**2/1e3; S_NA = .5*2.*(wn/FIN['sheet'])**2      # sodium: m/s, kPa; sheet with the gas at 2 MPa and no sodium, MPa
 RV, TV, INS = 1.20, .025, .10; HOOP = lambda p, r, t: p*r/t
 KI = .30                                                                                   # W/mK, fibre blanket full of the gas, assumed
 WALL = lambda T, ri, ro, L, Ts=400.: 2*pi*KI*(T-Ts)*L/math.log(ro/ri)/1e3                       # kW through an insulated duct
@@ -89,3 +91,9 @@ def ducts(add):
         P = HOT[k]; ye = P[-1][1]; q = lambda y: [(x, y, ZT), *P]; z = P[-1]; add(f'{nm}, pipe', cut(fuse(pipe(q(ys), ri, ro, RJ), cut(cyl((z[0], ye, ZT), (z[0], ye+.05, ZT), fl), cyl((z[0], ye-.1, ZT), (z[0], ye+.1, ZT), ro))), cyl((z[0], ye-.1, ZT), (z[0], ye+.1, ZT), ri)), 'steel P91'); add(f'{nm}, insulation', pipe(q(yi), rl, ri, RJ), 'ceramic fibre'); add(f'{nm}, liner', pipe(q(yi if k == 'turbine' else -1.505), r, rl, RJ), 'SiC fibre composite')
         a = x+JOG/2; add(f'Post of the hot duct, {k}', cut(box((a-.10, YJ-.20, 0), (a+.10, YJ+.20, ZT-.12)), cyl((a-1, YJ, ZT), (a+1, YJ, ZT), ro+.041), box((a-.085, YJ-.185, .015), (a+.085, YJ+.185, ZT-ro-.07))), 'steel S355')
 CONN = [('Gas from the heat source, 1,500 K', HOT['turbine'][-1], (0, -1, 0), 650, 'from_source'), ('Gas to the heat source', HOT['source'][-1], (0, -1, 0), 600, 'to_source')]
+def cooler_detail():
+    """a piece of the core of the cooler: five layers, one of the eight passes deep; gas along x, sodium along y, turning into the next pass at the ends"""
+    F = FIN; X_, n = (COOL['x'][1]-COOL['x'][0])/F['passes'], 24; Y_ = n*F['p']+F['t']; b = box((0, 0, 0), (X_, Y_, 5*PIT)); m = int((X_-.004)/F['pna']); x0 = (X_-m*F['pna'])/2; tool = []
+    for k in range(5): z = k*PIT+F['sheet']/2; tool += [box((-1, F['t']+i*F['p'], z), (1, (i+1)*F['p'], z+F['gas'])) for i in range(n)]+[box((x0+.0001+i*F['pna'], -1, z+F['gas']+F['sheet']), (x0-.0001+(i+1)*F['pna'], 1, z+F['gas']+F['sheet']+F['na'])) for i in range(m)]
+    return [Part('Piece of the cooler core, one pass deep', cut(b, *tool), 'steel 304L')]
+if __name__ == '__main__': L = cooler_detail(); schedule('cooler_detail', L); print(write('cooler_detail', L))

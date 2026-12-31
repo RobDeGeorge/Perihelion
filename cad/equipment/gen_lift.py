@@ -28,7 +28,7 @@ def lifts():
     n = G.build(True)[1]; L = G.build(); P = lambda f: [p for i, p in enumerate(L) if f(i, p)]; o = []
     for nm, ps in (('generator with exciter, without its cooler', P(lambda i, p: p.name.startswith(('Generator', 'Exciter')))), ('vessel with recuperator and cooler', P(lambda i, p: p.name.startswith(('Vessel', 'Recuperator', 'Cooler, core', 'Cooler, seal', 'Hot chamber', 'Inlet cone')) and p.c[0] < 3))):
         m, c = total(ps); e = G.extent(ps); o.append((nm, m, c, e))
-    ho = [p for p in CE.build() if p.name.startswith('Hood, one')][0]; m = total([Part('x', ho.shape, ho.mat)])[0]; o.append(('section of the hood', m, None, None)); return o
+    m = sum(p.m for p in CE.build() if p.name.startswith('Hood') and 'end plate' not in p.name); o.append(('section of the hood', m, None, None)); return o
 def near(T, box_, h=.12):
     """names nothing, only tells whether a triangle of the hall comes into a box; points on the triangles at most h apart"""
     import numpy as np; lo, hi = T.min(1), T.max(1); k = np.all((lo < box_[3:]) & (hi > box_[:3]), 1); n = 0
@@ -50,10 +50,10 @@ if __name__ == '__main__':
     HM = G.hall_model(); PL = []
     for tag in ('SSTG-A1', 'SSTG-B1', 'SSTG-B2'):
         t, u, n, p0 = G.place(G.SITES[tag]); PL.append((tag, t)); d = HM-np.array(p0); W3 = np.stack([d[..., 0]*u[0]+d[..., 1]*u[1], d[..., 0]*n[0]+d[..., 1]*n[1], d[..., 2]], -1); hit = []
-        for nm, x in (('generator', xg), ('vessel', xv), ('hood, first section', CE.BX_[3]+.8), ('hood, last section', CE.BX_[7]+.8)):
+        for nm, x in (('generator', xg), ('vessel', xv), ('hood, second section', CE.BX_[1]+.8), ('hood, last but one section', CE.BX_[7]+.8)):
             bx = [(x-.95, YI-.15, ZU, x+.95, YO+.15, 10.0), (x-1.72, YO-.17, .30, x+1.72, YO+.17, ZU), (x-1.72, YI-.17, ZI, x+1.72, YI+.17, ZU)]; e = [z[3] for z in LI if z[0].startswith(nm)]
             if e: e = e[0]; w = e[4]-e[1]; yc = CE.B[1]+CE.T+.25; bx.append((e[0], 0, ZW, e[3], yc+w, ZW+e[5]-e[2])); bx.append((e[0], yc, .10, e[3], yc+w, ZW+e[5]-e[2]))
-            else: bx.append((x-3.1, 3.55, .10, x+3.1, 5.15, 7.7))
+            else: c_ = min(max(x, .8), 6.0); bx += [(min(x, c_)-.8, 3.55, 4.2, max(x, c_)+.8, 9.0, 6.4), (c_-3.1, 3.55, .10, c_+3.1, 5.15, 6.4)]      # the first and the last one are slid into the place of their neighbour before; out, along, turned by 90 degrees, down
             for i, z in enumerate(bx): k = near(W3, np.array(z)); k and hit.append(f'{nm}: box {i+1} ({k} surfaces)')
         rb = near(W3, np.array((CE.A[0]+.15, YO-.30, .07, CE.B[0]-1.35, YO+.30, .28))); rb and hit.append(f'outer rail ({rb})'); ch(f'{tag}: frame with each part over the cell, on its way and on the floor, against the hall', '; '.join(hit) or 'free', not hit)
     if not os.environ.get('NOSTEP') and not G.BAD: print(write('generator_lift', build(xg, 0.)+rails(), PL))
