@@ -11,7 +11,7 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | 1 | Field plates of reactor hall, cistern and the four heat exchanger halls on the same batteries and the same switch, half of the rows on A, half on B: weight in reactor and loops is always the same. Else the lead runs backwards into the loops | E, C | decided, being drawn |
 | 2 | Five battery cabinets in each room, about 23 minutes at the end of life and in the cold; fuel cells take over in about 4 minutes, tested every month | E, C | decided, fits in both rooms (E), 864 kW in six floors; being drawn |
 | 3 | One hall loses its weight and the others keep it: the lead flow would turn. Solved on paper by plates in 20 strings through all five halls (a fault takes the weight everywhere alike), volts watched for each hall, 100 force sensors: 3 % alarm, 5 % reactor off, 10 % dump | E, C | being drawn (E-724, C-740) |
-| 4 | Shock when the flow turns: with point 3 at most 1 MPa. Disc 1 MPa, argon under the lid, disc pipe and bellows to be checked | M, CAD | open |
+| 4 | Shock when the flow turns: with point 3 at most 1 MPa. Argon over the pump columns 47 kPa higher and a bottle of 10 m³ each, so the disc of 1 MPa stays shut up to 10 % of unevenness | M, CAD | counted, places of the bottles open |
 | 5 | Flap in the cold pipe: looked at and dropped. It does not stop the blow of the first second and would have to move in lead of 1,200 K after years | - | closed |
 | 6 | Emergency blowers of the lead exchangers, two a bay, gas not under 640 K, bypass, a valve for each part | CAD, M, E | decided, size from M, CAD draws |
 | 7 | Shells of the lead exchangers cooled over their whole life, thermometers, trip by two of three | CAD, M, C | in the 3D parts, check with 640 K and with lead that stays inside open |
@@ -23,7 +23,7 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | 13 | Fuel cells fed from the main tanks without weight: mesh channels, cross lines, heaters | P, E | drawn, a test on the ground and one without weight are needed |
 | 14 | Flat turn: thrusters with tanks, pumps, lines and power, 1,000 t of propellant locked away | P, E, C, S | in work |
 | 15 | Heat of the lead vessels: 510 to 536 kW a side came into the exchanger halls, the cooling counts with 200. Insulation outside and inside: 178 kW a side, blowers 23 and 19 kg/s | CAD, M | decided, being built |
-| 16 | Lead pump stands: spring brake at the flywheel, gas to seal and bearing for 6 hours; the column bears 1,400 K by a first count; 200 K in an hour in tubes and lining open | CAD, M, E | open |
+| 16 | Lead pump stands: spring brake at the flywheel (drawn, 1.3 to spare), gas to seal and bearing for 6 hours; the column bears 1,400 K. 200 K in an hour is bearable for the exchanger, 200 K in ten minutes is not: lining in separate staves | CAD, M, E | brake drawn, gas open |
 
 Points the crew meets every day (blades open, doors locked, bottles full) are not here but in the start lock of set C.
 
