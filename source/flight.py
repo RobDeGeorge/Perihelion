@@ -56,6 +56,10 @@ def loft(s, st, kinds, *a, **k):
     """kit's loft, but a strip of the hull has the same number of panel rows from end to end: the joints run on through every bend and the panels taper with the hull, as stringers do"""
     P = lambda j, i: V((st[j][1][i][0], 0, st[j][1][i][1])); rows = [max(1, round(max((P(j, i+1)-P(j, i)).length for j in range(len(st)))/PANEL)) for i in range(len(kinds))]
     _loft(s, st, kinds, *a, rows=rows, **k)
+    for (y0, p), (y1, q) in zip(st, st[1:]):                                              # the bare lips beside a trough: something may stand on them
+        for i, kd in enumerate(kinds):
+            for sx in (1, -1) if kd == 'F' else ():
+                w = [V((sx*x, y, z)) for x, y, z in ((p[i+1][0], y0, p[i+1][1]), (q[i+1][0], y1, q[i+1][1]), (q[i][0], y1, q[i][1]), (p[i][0], y0, p[i][1]))]; n = (w[1]-w[0]).cross(w[3]-w[0])*sx; feet.FIELDS.append(feet.Field(s, [s.M @ k for k in w], 0, [], outward(s, n)))
 _loft = kit.loft; _count = [0]
 def cuts(p, q):
     """where a run from p to q is divided: on the web frames if it goes along the ship, else into equal parts"""
@@ -64,6 +68,7 @@ def cuts(p, q):
         lo, hi = sorted((p.y, q.y)); t = [(k*PANEL-p.y)/d.y for k in range(math.ceil(lo/PANEL-1e-6), math.floor(hi/PANEL+1e-6)+1)]
         return [0.]+sorted(k for k in t if 3.2/L < k < 1-3.2/L)+[1.]
     n = max(1, round(L/PANEL)); return [i/n for i in range(n+1)]
+def outward(s, n): return (s.M.to_3x3().inverted().transposed() @ n)
 def plate(s, p, col=OFF, size=17, h=.9, gre=0, base=DARK, mat=HULL, var=0, paint=None, rows=None):
     """debris shield: thin panels on standoffs over the pressure hull, all alike, with a gap at every frame"""
     f, a, b, n, la, lb = frame(p)
@@ -77,22 +82,23 @@ def plate(s, p, col=OFF, size=17, h=.9, gre=0, base=DARK, mat=HULL, var=0, paint
             q = [f(u0+du, v0+dv), f(u1-du, v0+dv), f(u1-du, v1-dv), f(u0+du, v1-dv)]; t = [k+n*hh for k in q]; _count[0] += 7; i0 = len(s.f); bays = lambda x: max(1, round(x/WEBF)); s.face(t, mat, Skin(c, bilinear([s.M @ k for k in t], _count[0] % 24, _count[0]//24 % 24, bays((u1-u0)*la), bays((v1-v0)*lb))) if mat == HULL else c)
             for i in range(4): j = (i+1) % 4; s.face([q[i], q[j], t[j], t[i]], mat, shade(c, .7))
             done.append((i0, len(s.f), [s.M @ k for k in q], c))
-    if mat == HULL: up = 1 if (s.M.to_3x3() @ n).z > 0 else -1; feet.FIELDS.append(feet.Field(s, [s.M @ k for k in P], hh, done, up))
+    if mat == HULL: feet.FIELDS.append(feet.Field(s, [s.M @ k for k in P], hh, done, outward(s, n)))
 def roof(s, B, col):
     """flat roof: panels on the web frames, cut to the outline of the roof, clear of the parapet"""
     if LOD: return
-    z = B[0][2]; edge = feet.plan(B).buffer(-1.3, join_style=2); x0, y0, x1, y1 = edge.bounds; f = feet.Field(s, [V((x, y, z)) for x, y in list(edge.exterior.coords)[:-1]], .5, [], 1); feet.FIELDS.append(f); a = 2*WEBF; s_ = []
+    z = B[0][2]; edge = feet.plan(B).buffer(-1.3, join_style=2); x0, y0, x1, y1 = edge.bounds; f = feet.Field(s, [V((x, y, z)) for x, y in list(edge.exterior.coords)[:-1]], .5, [], (0, 0, 1)); feet.FIELDS.append(f); a = 2*WEBF; s_ = []
     for i in range(math.floor(x0/a), math.ceil(x1/a)):
         for j in range(math.floor(y0/a), math.ceil(y1/a)):
             q = [V((i*a+.09, j*a+.09, z)), V((i*a+a-.09, j*a+.09, z)), V((i*a+a-.09, j*a+a-.09, z)), V((i*a+.09, j*a+a-.09, z))]
             for p in feet.pieces(feet.plan(q).intersection(edge)): s_.append((p, q))
-    f.raw = [(p, q, col) for p, q in s_]
+    f.raw = [([V((x, y, z)) for x, y in list(p.exterior.coords)[:-1]], col, bilinear(q, 0, 0, 2, 2)) for p, q in s_]
 def clutter(*a, **k): return
 def machinery(s, p, dens=0, hmax=0, col=GUN):
     """service trough: straight runs of pipe and cable tray, clamped at every second web frame, open for repair from outside"""
-    s.face(p, HULL, GREY)
+    s.face(p, HULL, GREY); f, a, b, n, la, lb = frame(p)
+    if n.length > 1e-6: feet.FIELDS.append(feet.Field(s, [s.M @ V(k) for k in p], 0, [], outward(s, n)))
     if LOD: return
-    f, a, b, n, la, lb = frame(p); n.normalize(); k = max(1, min(4, int(lb/2.4)))
+    n.normalize(); k = max(1, min(4, int(lb/2.4)))
     if min(la, lb) < 1.5: return
     along = la >= lb; g = f if along else (lambda u, v: f(v, u))
     k = max(1, min(4, int(min(la, lb)/2.4)))
@@ -121,17 +127,17 @@ def spine_radiators(s, frames):
         for yf in frames:                    # carried by the ring frames, in the gaps between the containers
             box(s, (0, yf, sz*34.1), (90, 1.2, 1.1), HULL, GREY)
             for sx in (1, -1): cyl(s, (sx*31, yf, sz*19), (sx*43, yf, sz*33.7), .5, None, 8, HULL, GREY); cyl(s, (sx*15, yf, sz*32.5), (sx*15, yf, sz*34), .6, None, 8, HULL, GREY)
-FIN = dict(y0=-428., y1=-284., z0=94., z1=136., n=15)
+FIN = dict(y0=-428., y1=-284., z0=94., z1=148., n=15)
 def reactor_radiators(s):
-    """generator heat: 38.5 MW at about 620 K. One flat wall on the centre line, both faces see only space; the old louvres faced, and heated, each other. Black, because hot radiators gain nothing from being white"""
+    """generator heat: 37.3 MW, sodium from 662 down to 442 K (cad/COORDINATION.md, round 4). One flat wall on the centre line, both faces see only space; the old louvres faced, and heated, each other. White, because black would lose about 40 % in full sun"""
     w = (FIN['y1']-FIN['y0'])/FIN['n']; z0, z1 = FIN['z0'], FIN['z1']
     box(s, (0, (FIN['y0']+FIN['y1'])/2, 88.6), (7, FIN['y1']-FIN['y0']+3, 9.4), HULL, OFF, 1.)      # pump and valve housing; hot and cold headers on top
-    for i in range(FIN['n']): y = FIN['y0']+w*(i+.5); box(s, (0, y, (z0+z1)/2), (.4, w-.35, z1-z0), RAD, BLACK)
+    for i in range(FIN['n']): y = FIN['y0']+w*(i+.5); box(s, (0, y, (z0+z1)/2), (.4, w-.35, z1-z0), RAD, (.88, .88, .86))
     if LOD == 2: return
     for x in (-1.2, 1.2): cyl(s, (x, FIN['y0']-1, 94.1), (x, FIN['y1']+1, 94.1), .75, None, 10, METAL, NICKEL)
     for i in range(0, FIN['n']+1, 3):        # masts and stays carry the 0.5 m/s2 of the main engines and the turns
         y = FIN['y0']+w*i; box(s, (0, y, (92+z1)/2), (1., .7, z1-92+.8), HULL, GREY)
-        for sx in (1, -1): cyl(s, (sx*16, y, 84), (sx*.4, y, 116), .32, None, 6, HULL, GREY)
+        for sx in (1, -1): cyl(s, (sx*16, y, 84), (sx*.4, y, 122), .32, None, 6, HULL, GREY)
 
 # ------------------------------------------------------------------ ENGINES
 def bell(s, x, y, z, r, L):

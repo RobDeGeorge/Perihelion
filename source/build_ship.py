@@ -181,7 +181,7 @@ for (ya, yb) in ((y0, y0+14), (y1-14, y1)):                       # end blocks
     for sx in (1, -1):                       # rim of the block that stays visible past the interior's end wall
         q = [(sx*(hw(yi)-k-1.4), yi, zb), (sx*(hw(yi)-k), yi, zb), (sx*hw(yi), yi, zt), (sx*(hw(yi)-1.4), yi, zt)]; hg.face(q if (ya == y0) == (sx < 0) else q[::-1], HULL, OFF)
     for sx in (1, -1): box(hd, (sx*(hw(yi)-5), yi+(.4 if ya == y0 else -.4), -49), (1.2, .6, 19), BAY)
-feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, -1, .3)
+feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, feet.DOWN, .3)
 ya, yb = y0+14, y1-14; a, b = hw(ya)-9, hw(yb)-9
 for (a_, x0), (b_, x1) in (((y0+6, hw(y0)-9), (ya, a)), ((ya, a), (yb, b)), ((yb, b), (y1-8, hw(y1)-9))): plate(hg, [(-x0, a_, zb), (-x1, b_, zb), (x1, b_, zb), (x0, a_, zb)], OFF, 14, paint=lambda p, c: OCH if abs(p.y-218) < 8 else c)
 hd.face([(-a, ya, zb+5), (a, ya, zb+5), (b, yb, zb+5), (-b, yb, zb+5)], HULL, GREY)
@@ -283,6 +283,9 @@ def nacelle(name, sx):
         q = lambda x, a, b, z, t, d: [V((x, a+d, z)), V((x, lerp(a, b, .3)+d, z+t)), V((x, lerp(a, b, .8)+d, z+t)), V((x, b+d, z)), V((x, lerp(a, b, .8)+d, z-t)), V((x, lerp(a, b, .3)+d, z-t))]
         A, Bq = q(xa, ya, yb, za, ta, 0), q(xb, ya+8, yb-6, zb, tb, sh)
         for i in range(6): j = (i+1) % 6; plate(s, [A[i], Bq[i], Bq[j], A[j]], OFF if i != 1 else PALE, 13, .7, .2)
+        two = lambda w: 2*max(1, round(w/9.6)); order = (0, 5, 4, 3, 2, 1); out_ = [feet.STAR, feet.PORT][::sx]
+        feet.stand(s, [[A[(i+1) % 6], A[i], Bq[i], Bq[(i+1) % 6]] for i in order], [en], 1.7, out_[0], bays=two, border=False)      # in the recess of the hull: a collar over the ends of the pipes
+        feet.stand(s, [[Bq[i], Bq[(i+1) % 6], A[(i+1) % 6], A[i]] for i in range(6)], [s], .8, out_[1], bays=two)
         for t in (.33, .66):
             C = [a.lerp(b, t) for a, b in zip(A, Bq)]
             for i in range(6): cyl(s, C[i], C[(i+1) % 6], 1.1, None, 6, HULL, GREY)
@@ -369,7 +372,8 @@ bridge_outline = [(-20.15, 203.3), (20.15, 203.3), (17.05, 230.25), (10.1, 239.5
 ROOMS.append(dict(id='01BF01', type='Bridge', area='Bridge', deck=1, floor=88, side='forward', width=40.2, depth=36.2, height=3.7, fp=[V((*q, 88)) for q in bridge_outline], wins=[V((0, 241, 90))], status='modelled'))
 for sx in (-1, 1): hollow_tier(*[[(sx*x, y, z) for x, y in ((3.5, 213.4), (11.7, 213.4), (11.7, 230.6), (3.5, 230.6))] for z in (86.6, 88.4)], 0.)      # the bridge's sunken crew pits (bridge.py)
 for n, t, z, (x0, x1, y0, y1), hh in (('38HS01', 'Hangar bay A', -60, (8, 41.6, 186, 248), 18), ('38HP01', 'Hangar bay B', -60, (-41.6, -8, 186, 248), 18), ('38HC01', 'Ready room', -60, (-7.6, 7.6, 188.5, 211.5), 3.6), ('38HC02', 'Drive-through', -60, (-7.6, 7.6, 212, 222), 6.4), ('38HC03', 'Hangar workshop', -60, (-7.6, 7.6, 222.5, 245.5), 5.4), ('36HC01', 'Flight control', -52, (-7.6, 7.6, 203.4, 230.6), 3.5)):
-    ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], wins=[], status='modelled'))
+    taper = .1*(y1-y0) if t.startswith('Hangar bay') else 0.      # the open side of the bays follows the hull, which gets narrower towards the bow: edge() in build_hangar.py
+    ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1-taper*(x1 > 8), y1), (x0+taper*(x0 < -8), y1))], wins=[], status='modelled'))
 def env(area, z):
     """clear space inside the hull skin, floor to ceiling, on one deck of one block"""
     from shapely.geometry import Polygon
