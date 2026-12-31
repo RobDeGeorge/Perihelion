@@ -84,6 +84,7 @@ say(f'Through the foam glass come {qi:.0f} W/m², so the steel floor stays at {t
 KT = {n: (2*2*HX*box(*z['ch'], 1.)[0]+2*(sum(math.hypot(XN[i+1]-XN[i], HT) for i in range(5))*box(*z['dg'], 1.)[0]+5.5*HT*box(*z['po'], 1.)[0]))*Q.RHO/1e9 for n, z in SIZES.items()}; KTOT = len(TY)*KT['TT1']+len(TT2Y)*KT['TT2']+(2*(HX*2+Y1-Y0)*(C-F)+2*HX*(Y1-Y0))*(25*7.85+TS2.kg/.6)/1e3+2*(Y1-Y0)*68*2*(25*7.85+Q.F1.kg/.8)/1e3
 LINES.insert(next(i for i, l in enumerate(LINES) if l.startswith('#14')), f'Steel: {KT["TT1"]:,.0f} t for a TT1, {KT["TT2"]:,.0f} t for a TT2; with floor, sides and the double wall about {round(KTOT, -2):,.0f} t.')
 bad = [c for c in CHECKS if c[2] > c[3]]
+say('Fire: no water may fall within 6.6 m of a pipe with liquid hydrogen. The legs of the hydrogen tanks near such pipes, and the steel round the six hydrogen pumps and the hydrogen valves of the engine halls, get a coat that keeps them under 500 °C for 90 minutes (set F gives the places). It has to stand a splash of liquid hydrogen without falling off.')
 OWN = list(CHECKS)      # only the checks of this module; others add theirs to CHECKS later
 
 if __name__ == '__main__':
