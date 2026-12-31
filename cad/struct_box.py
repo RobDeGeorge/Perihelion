@@ -7,12 +7,13 @@ from struct_calc import E, FH, PD
 N0 = len(CHECKS); H = B._H; g, h, f = H.GARDEN, H.HOLD, H.FAB; ZB = -8.; SPW = 8.
 wells = [(s*h['wx0'], s*h['wx1'], y0, y1) for s in (1, -1) for y0, y1 in ((h['wy'][0], h['wy'][1]), (h['wy'][2], h['wy'][3]))]; pits = [(s*f['px0'], s*f['px1'], *f['py']) for s in (1, -1)]
 L_ = H.VEH['lift']; LIFT = (L_[0], L_[1], L_[2], L_[3])
-def grid(name, hx, y0, y1, zt, low, zl, t, tl, hole=None, dx=2.):
+def grid(name, hx, y0, y1, zt, low, zl, t, tl, hole=None, dx=2., dep=None):
     """plate of beams both ways, hinged at the four edges; low: places where the upper plate lies at zl; t, tl: plates in mm outside and inside of them"""
     nx, ny = round(2*hx/dx)+1, round((y1-y0)/dx)+1; X, Y = np.linspace(-hx, hx, nx), np.linspace(y0, y1, ny); ax, ay = X[1]-X[0], Y[1]-Y[0]; I = lambda i, j: i*ny+j; n = nx*ny
     inn = lambda x, y, r: min(r[0], r[1]) < x < max(r[0], r[1]) and r[2] < y < r[3]
     def sec(x, y):
         if hole and inn(x, y, hole): return 1e-3, 8.
+        if dep: return t, dep(x, y)
         q = any(inn(x, y, r) for r in low); return (tl if q else t), (zl if q else zt)-ZB
     r, c, v = [], [], []; K = []; El = []
     def beam(a, b, L, w, x, y, k):
@@ -66,7 +67,7 @@ say(f'So the decks work together. The floor over them and the roof of the lower 
 say(f'Calculated as beams both ways every 2 m, edges as hinges, twist not counted, columns CC1 not counted. In the container wells of the hold the upper plate lies 8 m lower and the box is only 4 m deep; the street between the wells carries for them. It gives way by {v["w"]:.0f} mm over the vehicle hold and {c["w"]:.0f} mm over the cold store with the factor, about {v["w"]/1.35:.0f} and {c["w"]/1.35:.0f} without. That is 1 in 190 at worst: walls hold, but doors on these decks can jam while a hall is empty. They need 15 mm of play or must open by force.')
 say('Beams PF, every 0.8 m under the upper plate and on top of the lower one, lead the air to the webs. They lie across the greater stress: fore and aft over the vehicle hold, port to starboard over the cold store. PF1 up to 6 m, PF2 up to 9 m, PF3 up to 12 m of room width.')
 say('Doors in web walls: together at most 40 % of a wall, none within 8 m of a corner of a well. In the street between the wells, x -4 to 4, both walls are WB3, 50 mm; their doors and gates get a frame of the same steel section all round. Under the wells, where nobody lives, webs stand every 8 m. Set A shows which walls are webs. The chords of the trusses HT1 become part of the lower plate.')
-say(f'The edges push up or down with {v["R"]:.1f} and {c["R"]:.1f} MN on every metre. Below them stand the walls PB2, 20 mm: at x 7 and 70, y 176 and 262, and round the cold store. How this goes on below the floor at -24, over the hangar bays, is not designed. Together about {round(WT, -2):,.0f} t.')
+say(f'The edges push up or down with {v["R"]:.1f} and {c["R"]:.1f} MN on every metre. Below them stand the walls PB2, 20 mm: at x 7 and 70, y 176 and 262, and round the cold store. They run on down to the hull, S-160. Together about {round(WT, -2):,.0f} t.')
 MYB = CHECKS[N0:]; bad = [q for q in MYB if q[2] > q[3]]
 if __name__ == '__main__':
     print('\n'.join(LINES[next(i for i, q in enumerate(LINES) if q.startswith('#33')):]))
