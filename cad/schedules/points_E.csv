@@ -249,6 +249,10 @@ LM-06R-A,Transfer switch position,DI,,
 LM-06R-A,Other supply available,DI,,alarm if not
 LM-06R-B,Transfer switch position,DI,,
 LM-06R-B,Other supply available,DI,,alarm if not
+LMV-06R-A,Transfer switch position,DI,,
+LMV-06R-A,Other supply available,DI,,alarm if not
+LMV-06R-B,Transfer switch position,DI,,
+LMV-06R-B,Other supply available,DI,,alarm if not
 HB-06RD-A,kW and kWh,network,kW,Modbus TCP
 HB-06RD-A,"Main, tie and shed contactor state",DI,,
 HB-06RD-A,Shed class 4,DO,,from the power management system
@@ -449,10 +453,6 @@ HB-24D-B,"Main, tie and shed contactor state",DI,,
 HB-24D-B,Shed class 4,DO,,from the power management system
 CB-24D,Transfer switch position,DI,,
 CB-24D,Other supply available,DI,,alarm if not
-LM-24D-A,Transfer switch position,DI,,
-LM-24D-A,Other supply available,DI,,alarm if not
-LM-24D-B,Transfer switch position,DI,,
-LM-24D-B,Other supply available,DI,,alarm if not
 HB-24E-A,kW and kWh,network,kW,Modbus TCP
 HB-24E-A,"Main, tie and shed contactor state",DI,,
 HB-24E-A,Shed class 4,DO,,from the power management system
@@ -461,10 +461,6 @@ HB-24E-B,"Main, tie and shed contactor state",DI,,
 HB-24E-B,Shed class 4,DO,,from the power management system
 CB-24E,Transfer switch position,DI,,
 CB-24E,Other supply available,DI,,alarm if not
-LM-24E-A,Transfer switch position,DI,,
-LM-24E-A,Other supply available,DI,,alarm if not
-LM-24E-B,Transfer switch position,DI,,
-LM-24E-B,Other supply available,DI,,alarm if not
 HB-24F-A,kW and kWh,network,kW,Modbus TCP
 HB-24F-A,"Main, tie and shed contactor state",DI,,
 HB-24F-A,Shed class 4,DO,,from the power management system
@@ -770,12 +766,13 @@ VSD-OP-32-2,OP-32-2: runs,BI,,to the start permit of the engines of its side
 SHP-29-1,Heat pump of the shield tank may run,DO,,"only while arc furnace, hangar pumps and oxygen pumps stand: IL-23-1, and four sets on or three with the sets under 85 %"
 PMS-F,Only fuel cells run: steps 2 and 3 go off in,network,min,"by itself 60 min after the last set, own clock and contacts at both units; P1 10 min before; a person at the panel can hold it for 60 min, once; not while the blowers of the lead exchangers run fast"
 PMS-F,Step 4 goes off in,network,h,"by order, or by itself after 72 h; P1 10 min before; a person at the panel can hold it for 24 h *, once"
+PMS-F,Only fuel cells run: chillers CH-24-2 and CH-24-3 locked out,DO,,"by wire from the breakers of both units, class 3 comes back in groups of 150 kW without them; free again with the first generator set"
 PMS-1,ONE fuel cell unit alone carries the ship,DI,,by wire from the breakers of both units
-PMS-1,"One unit alone and a fire: supply and return fans, lifts F2 and A2, compressor AC-13-2, sockets of the machine rooms and cold rooms off",DO,,"PMS-1 and FAX-FP-2 in one line of relays, for 1 h; blowers by bay, rule on C-740; not with two units or with a generator set"
+PMS-1,"One unit alone and a fire: supply and return fans, lifts F2 and A2, compressor AC-13-2, sockets and lights of the machine rooms, sockets of risers and electrical rooms, cold rooms, hot water sets and heating water off",DO,,"PMS-1 and FAX-FP-2 in one line of relays, for 1 h; blowers by bay, rule on C-740; not with two units or with a generator set"
 PMS-1,"One unit alone, no fire: supply and return fans 90 %, compressor AC-13-2 off",DO,,"supply and return alike; a fan unit goes back to full over 1,000 ppm in its return air; AC-13-2 starts under 600 kPa"
 PMS-P,Push permit,DO,,"four sets on, tie closed, load under 85 % without the pumps"
 PMS-P,Push limit,network,%,step P of the shedding
-PMS-P,A generator set lost during a push,BI,,by wire from the four generator breakers: steps 0 and 1 in 0.3 s
+PMS-P,A generator set lost during a push,BI,,by wire from the four generator breakers: steps 0 and 1 and chiller CH-24-4 in 0.3 s
 PMS-P,Safe stop of the push: wire failed and under 58.5 Hz,DO,,second way only; both pumps alike
 CLK-CROP,"Crop lamps: groups 1, 2, 3 on",BI,,"contacts of the feeders GL on four substations; two groups on hold the third one open, by wire"
 CLK-CROP,Crop lamps: order of the groups,DO,,"from the clock of set C, 16 h on and 8 h off"
@@ -789,6 +786,30 @@ RCB-S,Reactor cooling group S: ready,BI,,"battery, fuel cell, all drives and cab
 FCR-S,"Fuel cell 25 kW of group S: ready, runs",BI,,
 FCR-S,"Hydrogen in room 06RS03, 3 sensors",AI,% LEL,"alarm 10, valves shut 25"
 RCP-S,"Loop pumps S1 to 4 and stirrers: run, speed, amps",network,,start by themselves when the reactor has stopped and there is no gravity or a loop flows under 5 kg/s
+FACP-03,"FACP-03: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-03R,"FACP-03R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-04,"FACP-04: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-04R,"FACP-04R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-05,"FACP-05: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-05R,"FACP-05R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-06,"FACP-06: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-06R,"FACP-06R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-07,"FACP-07: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-08,"FACP-08: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-09,"FACP-09: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-10,"FACP-10: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-11,"FACP-11: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-12,"FACP-12: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-13,"FACP-13: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-23,"FACP-23: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-24,"FACP-24: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-35,"FACP-35: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-36,"FACP-36: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-17,"FACP-17: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-21,"FACP-21: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-32,"FACP-32: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+LMV-06R-A,"Valve board LMV-06R-A: supply A alive, supply B alive",BI,,valves FV-22 of the hall fire mains and refill valves; P2 when one supply is lost
+LMV-06R-B,"Valve board LMV-06R-B: supply A alive, supply B alive",BI,,valves FV-22 of the hall fire mains and refill valves; P2 when one supply is lost
 IL-NA-1,Cell A1: smoke detector 1 and 2,BI,,from GR-A1
 IL-NA-1,"Cell A1: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
 IL-NA-1,Cell A1: pressure in the cell,AI,kPa,over 5 kPa: trip
