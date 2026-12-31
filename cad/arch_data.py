@@ -128,12 +128,12 @@ TWO_ = ('PROPELLANT', 'OXYGEN')                  # ways at the propellant halls 
 @functools.lru_cache(None)
 def old_gates():
     """[dict(i, tag, own, p, n, deck, z, hall, to, w, h, leaf, type, wall, rate, open_)]: w, h clear when open; own: no door number of a deck plan yet"""
-    import halls; N = {k: q for k, q in _gate_nodes().items() if NO_(k) < FIRST}; out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('jump', (0., y, 0.), (0, 1 if y < halls.JUMP['y'] else -1), 'CORRIDOR GATE', 'HG1') for y in halls.JUMP['gates']]; assert len(N) == 2*len(L), (len(N), len(L)); num = {}
+    import halls; N = {k: q for k, q in _gate_nodes().items() if NO_(k) < FIRST}; out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('jump', (0., y, 0.), (0, 1 if y < halls.JUMP['y'] else -1), 'CORRIDOR GATE', 'HG1') for y in halls.JUMP['gates']]; assert sum(k.endswith('_A') for k in N) == len(L) and len(N) == 2*len(L)-2, (len(N), len(L)); num = {}
     TO = {'PROPELLANT': 'Propellant hall', 'OXYGEN': 'Oxygen room', 'SHIELD TANK': 'Shield tank, tunnel', 'CISTERN': 'Coolant cistern', 'NACELLE DRIVE': 'Nacelle drive', 'VEHICLE HOLD': 'Vehicle hold', 'MAIN CORRIDOR': 'Main corridor', 'ENERGY STORE': 'Energy store', 'CORRIDOR GATE': 'Across the main corridor'}
     for i, (h, p, n, w, ty) in sorted(enumerate(L), key=lambda q: q[1][0] == 'jump' or q[1][3] == 'ENERGY STORE'):          # the halls of round 3 last, so that the older doors keep their numbers
         q = N[f'Gate_{i:02d}_A']; t = q.get('translation', [0, 0, 0]); e = q['extras']; assert math.dist((t[0], -t[2], t[1]), p) < .15, ('gate off its way', i, p, t); two = w in TWO_; k = round((92-p[2])/4)
         d = next((v for z in DK if abs(z-p[2]) < .1 for v in DK[z].doors if v['kind'] == 'open' and math.dist(v['p'], p[:2]) < 1.3), None) if ty == 'HG1' and w != 'CORRIDOR GATE' else None; num[k] = num.get(k, 0)+(d is None)
-        out.append(dict(i=i, own=d is None, q=d, tag=None if d else f'HD-{k:02d}-{num[k]}', p=p, n=n, deck=k, z=p[2], hall=h, to=TO.get(w) or 'Stairs '+w.replace('STAIRS ', '').replace('  UP', '').replace('  AND  ', ' and '), sign=w, new=False, w=round(min(2*e['slide'], d['w'] if d else 9.), 2), h=min(e['height'], d.get('h', 2.4) if d else 2.44 if ty == 'HG1' else 3.6), leaf=(e['width'], e['height'], .11 if ty == 'HG1' else .28), type=ty, wall='W3' if two else 'W2', rate=1.5 if two else .75, open_='inside always, outside with permit' if w == 'CISTERN' else 'both sides'))
+        out.append(dict(i=i, own=d is None, q=d, tag=None if d else f'HD-{k:02d}-{num[k]}', p=p, n=n, deck=k, z=p[2], hall=h, to=TO.get(w) or 'Stairs '+w.replace('STAIRS ', '').replace('  UP', '').replace('  AND  ', ' and '), sign=w, new=False, one=f'Gate_{i:02d}_B' not in N, w=round(min(2*e['slide'], d['w'] if d else 9.) if f'Gate_{i:02d}_B' in N else min(1.60, d['w'] if d else 9.), 2), h=min(e['height'], d.get('h', 2.4) if d else 2.44 if ty == 'HG1' else 3.6), leaf=(e['width'], e['height'], .11 if ty == 'HG1' else .28), type=ty, wall='W3' if two else 'W2', rate=1.5 if two else .75, open_='inside always, outside with permit' if w == 'CISTERN' else 'both sides'))
     return out
 @functools.lru_cache(None)
 def more_gates():
@@ -153,7 +153,7 @@ LATE = [('jump', 'CORRIDOR GATE', 'Main corridor, count line')]+4*[('oxy', 'OXYG
 @functools.lru_cache(None)
 def late_gates():
     """the doors of 31 December in the form of old_gates(): place, direction and size from the model, the names from LATE"""
-    N = _gate_nodes(); out = []; num = {}; assert max(map(NO_, N)) == CELLS+len(LATE)-1 and len(N) == 2*(CELLS+len(LATE))-8, 'number of doors in interior_gates.glb'
+    N = _gate_nodes(); out = []; num = {}; assert max(map(NO_, N)) == CELLS+len(LATE)-1 and len(N) == 2*(CELLS+len(LATE))-8-2, 'number of doors in interior_gates.glb'
     for e in old_gates()+more_gates():
         if e['tag'] and e['tag'].startswith('HD'): num[e['deck']] = max(num.get(e['deck'], 0), int(e['tag'].split('-')[2]))
     for i, (h, sg, to) in enumerate(LATE, CELLS):

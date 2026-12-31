@@ -92,7 +92,7 @@ def lining_rows():
           ('Coolant cistern, floor', '', '', f'new surface: plates 316L of 10 mm, dark, polished like a mirror, on 100 mm dense brick and 300 mm insulating brick', f'top z {NF:.1f}', 'S-133, M-268. The steel under the brick lies at z -48.2'),
           ('Coolant cistern, walls', f'+-{CX-LIN:.2f}', f'{CA+LIN:.2f} and {CB-LIN:.2f}', f'lining 0.4 m on all four walls, floor to roof. x and y: the new surface', f'{2*(CX-LIN):.1f} x {CB-CA-2*LIN:.1f} inside', 'lead can float against them without weight. S-133'),
           ('Coolant cistern, roof', '', '', f'lining 0.4 m, underside at z {CC-LIN:.1f}. The arches of the 3D model go', 'whole roof', 'the same'),
-          ('Coolant cistern, 80 columns CC4', '+-5, 15, 25, 45, 55', '-379 to -309 every 10', 'square, 0.4 m of lining on all sides, floor to roof. The round shafts of 1.2 m, their feet and heads go', '1.30 x 1.30', 'S-133'), ('Coolant cistern, 16 columns CC5', '+-35', '-379 to -309 every 10', 'square, 0.4 m of lining on all sides, floor to roof', '2.30 x 2.30', 'S-133')]
+          ('Coolant cistern, 80 columns CC4', '+-5, 15, 25, 45, 55', '-379 to -309 every 10', 'square, 0.4 m of lining on all sides, floor to roof. The round shafts of 1.2 m, their feet and heads go. The yellow line LEAD TO HERE of today goes onto the lining, z -47.5', '1.30 x 1.30', 'S-133'), ('Coolant cistern, 16 columns CC5', '+-35', '-379 to -309 every 10', 'square, 0.4 m of lining on all sides, floor to roof', '2.30 x 2.30', 'S-133')]
     return o
 def other_rows():
     """walls of set S that the ship model has to get, decided: (place, deck, x, y, what, size, why)"""
