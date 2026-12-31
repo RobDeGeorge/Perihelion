@@ -73,6 +73,7 @@ def propellant(pdf):
             x, y = -55.+10*i, K['y0']+5+10*j; big = abs(x) == 35; w = .75 if big else .25; q = T(x, y); draw(a, box(q[0]-w, q[1]-w, q[0]+w, q[1]+w), BR if big else BLUE, 'none', .1, 5)
     for k in (1, -1): label(a, *T(k*38.6, -344), 'Under the double wall: CC5', 2.4, BR, 9)
     label(a, *T(0, -344), 'CC4 everywhere else', 2.4, BLUE, 9); dim(a, T(-60, -369), T(-60, -359), -4, 7)
+    s.t(24, 246, 'NO BLANKET on the hull outside, x -60 to 60, y -384 to -304, and no insulation inside: with it the floor steel gets 195 °C after a dump.', 8, '#b3261e', 'bold')
     b = s.view(245, 268, 170, 282, PR['y0']-5, -84.6, 600); s.t(250, 552, 'B  Hydrogen and oxygen, 1:600', 10, w='bold')
     for k in (1, -1):
         draw(b, Polygon([T(k*x, y) for x, y in PR['outer']]), '#f1f2f4', INK, .6, 1)
