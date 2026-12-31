@@ -45,7 +45,7 @@ def aft():
     F = FLANGE; return [('FS-03-1 suction FP-03-1', 250, [F['FP-03-1'][0], (.85, -281.15, 80.588)]), ('FS-03-2 suction FP-03-2', 250, [F['FP-03-2'][0], (3.40, -276.85, 80.588), (3.40, -281.15, 80.588)]), ('FM-03-1 discharge FP-03-1', 150, [F['FP-03-1'][1], (.85, -279.93, Z03), (.85, -276.85, Z03), (.85, -275.10, Z03), (-5.95, -275.10, Z03), (-5.95, -273.30, Z03)]), ('FM-03-2 discharge FP-03-2', 150, [F['FP-03-2'][1], (2.18, -276.85, Z03), (.85, -276.85, Z03)]), ('FT-03 test line', 150, [(.85, -279.93, Z03), (.85, -281.60, Z03), (.85, -281.60, 82.80)])]
 def SYS(t): return 'fire tanks' if t[:2] == 'FS' else 'fire main'
 def pipes(): return sides()+small()
-def runs(): return [(SYS(t), t, p, OD[d]) for t, d, p in pipes()]
+def runs(): return [(SYS(t), t, p, OD[d]) for t, d, p in pipes()]+[('fire main', t, p, OD[BR.dn]) for t, p in feed_runs()]
 # ------------------------------------------------ the network
 R3 = lambda p: tuple(round(v, 2) for v in p)
 HALLS = [('hold', 'Main cargo hold', 10685., (45.5, 313., ZH), ('FM-23-S1', 'FM-23-P1', 'FM-23-T1')), ('fab', 'Fabrication hall', 7197., (-46.2, 190., ZFB), ('FM-23-S4', 'FM-23-P4')), ('veh', 'Vehicle hold', 10706., (69.4, YV1, ZV), ('FM-29-S2', 'FM-29-P2')), ('cold', 'Cold store, at the valves', 6433., (49., 260., -21.), ('FM-29-S3', 'FM-29-P3')), ('fore', 'Fore stores', 10575., (0., YA, ZL), ('FM-29-T2',)), ('spine', 'Spine cargo bay, last zone', 9851., (XB, -169., ZB), ('FM-26-S', 'FM-26-P'))]          # L/min from F-204 to F-212; the far end; pipes in the hall itself
@@ -129,6 +129,46 @@ def zones():
     C, a = grid(-FO['x'], FO['x'], FO['y0'], FO['y1'], 6, 2); put('Fore stores', [(C, *[[(k*XD, YA, ZL), (k*.5, YA, ZL)] for k in (1, -1)])], a); L_ = []
     for k in (1, -1): C, a = grid(*sorted((k*S['x0'], k*S['x1'])), S['y0'], S['y1'], 2, 18); L_.append(({(k, z): v for z, v in C.items()}, *[[(e*XB, -168.5, ZB), (e*XB, 126.5, ZB)] for e in (1, -1)]))
     put('Spine cargo bays', L_, a); return o
+PITCH, LX, LY = .30, -.30, -.60          # m between feeds side by side; feeds along x and along y hang so far under the main, so that they cross free
+CODE = {'Main cargo hold': '23C', 'Vehicle hold': '29V', 'Fabrication hall': '23F', 'Fore stores': '26F', 'Spine cargo bays': '26S'}
+@functools.lru_cache(None)
+def feed_runs():
+    """[(tag, points)] of the feeds DN 150 of all zones: from the main down to its level, along the hall, to the middle of the zone. Feeds that end in one row of zones lie side by side, PITCH apart"""
+    o = []; SEG = [(np.array(a, float), np.array(b, float)) for a, b, *r in edges()]
+    def along(p):
+        for a, b in SEG:
+            L = np.linalg.norm(b-a)
+            if L > .01 and abs(np.linalg.norm(a-p)+np.linalg.norm(b-p)-L) < 5e-3: return 0 if abs(b[0]-a[0]) > abs(b[1]-a[1]) else 1
+    for nm, q in zones().items():
+        R = []
+        for i, (z, f, c) in enumerate(q.feeds):
+            for j, p in enumerate(f): R.append(N(tag=f'FF-{CODE[nm]}{i+1:02d}{"AB"[j]}', p=np.array(p, float), c=c, ax=along(np.array(p, float)), j=j, k=.8 if nm[:5] == 'Spine' and z[0] == -1 else 0.))
+        for ax in (0, 1):          # ax: way of the main at the start; the feed first goes across it
+            rows = {}
+            for r in R:
+                if r.ax == ax: rows.setdefault(round(r.c[1-ax] if ax == 0 else r.c[0], 2), []).append(r)
+            for v, L in rows.items():
+                L.sort(key=lambda r: (r.p[ax], r.c[1] if ax == 1 else r.c[0]))
+                for i, r in enumerate(L):
+                    x, y, z = map(float, r.p); w = v+(i-(len(L)-1)/2)*PITCH
+                    if ax == 1: y += .40*(r.j-.5)+r.k; P = [(x, y, z), (x, y, z+LX), (w, y, z+LX), (w, y, z+LY), (w, r.c[1], z+LY)]
+                    else: x += .40*(r.j-.5); z1 = z+2*LX; P = [(x, y, z), (x, y, z1+LY), (x, w, z1+LY), (x, w, z1+LX), (r.c[0], w, z1+LX)]          # two levels lower
+                    o.append((r.tag, [P[0]]+[b for a, b in zip(P, P[1:]) if math.dist(a, b) > .02]))
+    return o
+@functools.lru_cache(None)
+def bundles():
+    """{hall: (most feeds side by side within 2 m, kg/m of them, share of the hall ceiling covered by feeds)}"""
+    o = {}
+    for nm, q in zones().items():
+        S = [(a, b) for t, p in feed_runs() if t.startswith('FF-'+CODE[nm]) for a, b in zip(p, p[1:]) if abs(a[2]-b[2]) < .01]; best = 0
+        for ax in (0, 1):
+            L = [(a[1-ax], *sorted((a[ax], b[ax]))) for a, b in S if abs(a[ax]-b[ax]) > .5]
+            for w, u, v in L:
+                m = (u+v)/2
+                for m in (u+.3, (u+v)/2, v-.3): best = max(best, sum(1 for w2, u2, v2 in L if w-.01 <= w2 <= w+2. and u2 <= m <= v2))
+        m = sum(math.dist(a, b) for a, b in S); kg = sum(kgm_(BR.dn)); o[nm] = (best, best*kg, m*OD[BR.dn]/(q.n*q.area), m)
+    return o
+def kgm_(d): return math.pi*(OD[d]-(OD[d]-idn(d)/1000)/2)*(OD[d]-idn(d)/1000)/2*7850, 998*math.pi/4*(idn(d)/1000)**2
 def hand_valves(): return 2*sum(q.n for q in zones().values())
 def valves():
     """[(tag, DN, x, y, z, place)]: 0.8 m from the tee on each arm of 200 mm and more; one in the middle of each long piece"""

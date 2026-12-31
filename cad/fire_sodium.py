@@ -114,7 +114,7 @@ def cell_sheet(pdf):
     for x in np.linspace(-u+.5, u-.5, 6): line(ax, [(x, -v+.3), (x, -2.1)], '#a01010', .5, 2.4, (0, (2, 2)))
     line(ax, [(-u+.5, -v+.3), (u-.5, -v+.3)], '#a01010', .5, 2.4, (0, (2, 2)))
     for t, x, y, z, kg in powder():
-        if t.startswith('PM-A1') and kg == 12: p = U((y, x)); p = (y+344., x-21.225); dot(ax, p, 'v', PDC, 7); label(ax, p[0], p[1]+.42, t, 1.8, PDC)
+        if t.startswith('PM-A1') and kg == 12: p = U((y, x)); p = (y+344., x-21.225); dot(ax, p, 'v', PDC, 7); label(ax, p[0], p[1]-.42, t, 1.8, PDC)
     dim(ax, (-u, -v), (u, -v), -8, txt=f'{2*u:.2f}'); dim(ax, (-u, -v), (-u, v), 8, txt=f'{2*v:.2f}')
     q = s.view(426, 352, 250, 184, 13.6, -34.6, 50, kind='section'); s.t(426, 541, 'B  Section at the argon outlet, looking to the bow, 1:50', 9.5, w='bold'); draw(q, box(13.7, ZF-.4, 25.9, ZF), '#c9cdd0', INK, .4, 1); draw(q, box(18.15, ZF, 24.3, ZROOF), CELLC, INK, .6, 1.2); draw(q, box(18.15, ZF, 24.3, ZROOF).difference(box(18.3, ZF, 24.15, ZIN)), '#8a959f', INK, .3, 2); draw(q, box(18.3, ZF, 24.15, ZF+.06), '#a01010', 'none', 0, 3); draw(q, box(18.15, ZROOF, 24.3, ZHOOD), 'none', INK, .5, 2, ls=(0, (4, 3))); label(q, 21.2, -26.75, 'hood by the\n3D CAD set', 2.4)
     draw(q, box(19.6, ZF+.1, 22.7, -29.2), '#e3e6e9', '#8a959f', .3, 2.2, ls=(0, (4, 3))); label(q, 21.1, -30.6, 'set', 2.2, SOFT); line(q, [(24.2, -29.05), (24.9, -29.05), (24.9, ML.Z_HALL[2]), (25.9, ML.Z_HALL[2])], OUTC, 4., 5); dot(q, (24.6, -29.05), 'd', OUTC, 6); dot(q, (24.9, -28.6), 'd', OUTC, 6); line(q, [(24.3+STRIP, ZA), (23.7, ZA)], ARG, 1., 6); dot(q, (23.7, ZA), 'D', ARG, 6)
