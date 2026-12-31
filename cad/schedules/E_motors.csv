@@ -634,22 +634,24 @@ EVV-29-1,"Air cooler fan, seed vault",24EM02,1.1,480,4,HL-24-1/14,1.5,15,12 AWG,
 REF-29-1,"Refrigeration rack, CO2",24EM02,40.4,480,4,HL-24-1/19,56.6,100,4 AWG,23,0.4,
 REF-29-3,"Refrigeration rack, CO2, standby",24EM02,40.4,480,4,HL-24-1/20,56.6,100,4 AWG,23,0.4,yes
 RF-24-1A,Return fan,24EM01,0.9,480,3,HL-24-1/25,1.3,15,12 AWG,20,0.1,
-RF-24-2A,Return fan,24EM02,0.6,277,3,HL-24-1/42,2.3,15,12 AWG,23,0.2,
+RF-24-2A,Return fan,24EM02,0.6,277,3,HL-24-1/47,2.3,15,12 AWG,23,0.2,
 SF-24-1A,Supply fan,24EM01,1.3,480,3,HL-24-1/26,1.8,15,12 AWG,20,0.1,
 SF-24-1C,Supply fan,24EM01,1.3,480,3,HL-24-1/31,1.8,15,12 AWG,20,0.1,
 SF-24-2A,Supply fan,24EM02,0.9,480,3,HL-24-1/32,1.2,15,12 AWG,23,0.1,
 SF-24-2C,Supply fan,24EM02,0.9,480,3,HL-24-1/37,1.2,15,12 AWG,23,0.1,
+SXF-29-CSTC,"Smoke fan of the dock of the cold store, standby (.",24EM02,18.3,480,3,HL-24-1/38,25.5,45,10 AWG,23,0.7,yes
 EVD-29-2,"Air cooler fan, loading dock",24EM02,2.6,480,4,HL-24-3/1,3.6,15,12 AWG,42,0.3,
 EVS-29-2,"Air cooler fan, store",24EM02,2.6,480,4,HL-24-3/2,3.6,15,12 AWG,42,0.3,
 EVS-29-4,"Air cooler fan, store, standby",24EM02,2.6,480,4,HL-24-3/7,3.6,15,12 AWG,42,0.3,yes
 EVV-29-2,"Air cooler fan, seed vault, standby",24EM02,1.1,480,4,HL-24-3/8,1.5,15,12 AWG,42,0.1,yes
 REF-29-2,"Refrigeration rack, CO2",24EM02,40.4,480,4,HL-24-3/13,56.6,100,4 AWG,42,0.8,
 RF-24-1B,"Return fan, standby",24EM01,0.9,480,3,HL-24-3/14,1.3,15,12 AWG,42,0.1,yes
-RF-24-2B,"Return fan, standby",24EM02,0.6,277,3,HL-24-3/36,2.3,15,12 AWG,42,0.4,yes
+RF-24-2B,"Return fan, standby",24EM02,0.6,277,3,HL-24-3/41,2.3,15,12 AWG,42,0.4,yes
 SF-24-1B,Supply fan,24EM01,1.3,480,3,HL-24-3/19,1.8,15,12 AWG,42,0.2,
 SF-24-1D,"Supply fan, standby",24EM01,1.3,480,3,HL-24-3/20,1.8,15,12 AWG,42,0.2,yes
 SF-24-2B,Supply fan,24EM02,0.9,480,3,HL-24-3/25,1.2,15,12 AWG,42,0.1,
 SF-24-2D,"Supply fan, standby",24EM02,0.9,480,3,HL-24-3/26,1.2,15,12 AWG,42,0.1,yes
+SXF-29-CSTD,"Smoke fan of the dock of the cold store, standby (.",24EM02,18.3,480,3,HL-24-3/31,25.5,45,10 AWG,42,1.3,yes
 RF-24-6A,Return fan,24EP04,1.8,480,3,HL-24D-1/1,2.6,15,12 AWG,15,0.1,
 SF-24-6A,Supply fan,24EP04,1.3,480,3,HL-24D-1/2,1.9,15,12 AWG,15,0.1,
 SF-24-6C,Supply fan,24EP04,1.3,480,3,HL-24D-1/7,1.9,15,12 AWG,15,0.1,

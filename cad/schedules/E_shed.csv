@@ -436,14 +436,8 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,FCU-05RK05,Fan coil unit,HB-05RD-A/18,4,0.01
 1,A,UV-06-1,UV-C lamps,HB-06-A/33,4,0.26
 1,A,LT-06TC19,Lights,HB-06-A/35,4,0.08
-1,A,SU-29-3A,"Sump pump, starboard hall, hot bay",HB-06R-A/103,4,0.79
-1,A,SU-29-4A,"Sump pump, starboard hall, cold bay",HB-06R-A/104,4,0.79
-1,A,SU-29-5A,"Sump pump, port hall, hot bay",HB-06R-A/109,4,0.79
-1,A,SU-29-6A,"Sump pump, port hall, cold bay",HB-06R-A/110,4,0.79
-1,A,SU-32-3,"Sump pump, propellant hall starboard, no spark",HB-06R-A/115,4,1.67
-1,A,SU-35-2A,"Sump pump, cistern",HB-06R-A/116,4,1.35
-1,A,FCU-06RC03,Fan coil unit,HB-06R-A/149,4,0.09
-1,A,FCU-06RS09,Fan coil unit,HB-06R-A/149,4,0.01
+1,A,FCU-06RC03,Fan coil unit,HB-06R-A/113,4,0.09
+1,A,FCU-06RS09,Fan coil unit,HB-06R-A/113,4,0.01
 1,A,ENP-15-LT1,"Upper engine plant: lights and sockets A, allowance",HB-06R-A/2,4,3.24
 1,A,NAC-32-LT1,"Nacelle drive, starboard: lights and sockets A, allowance",HB-06R-A/25,4,9.5
 1,A,NAC-32-LT3,"Nacelle drive, port: lights and sockets A, allowance",HB-06R-A/26,4,9.5
@@ -453,14 +447,9 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,RCH-32-LN1,"Reactor hall, floor and cells: normal lights A, allowance",HB-06R-A/43,4,4.21
 1,A,RCH-32-SO1,"Reactor hall, floor and cells: sockets A, in the cells dead while a set runs, allowance",HB-06R-A/44,4,0.9
 1,A,SHT-13-LN1,"Shield tank, tunnel and dome: normal lights, allowance",HB-06R-A/50,4,0.89
-1,A,HCWP-29-1,"Condenser water pump of the cold bay, starboard",HB-06R-A/62,4,12.24
-1,A,NCH-32-1,Chiller of the nacelle units,HB-06R-A/79,4,26.13
+1,A,SU-32-3,"Sump pump, propellant hall starboard, no spark",HB-06R-A/79,4,1.67
 1,A,ENP-35-LT1,"Lower engine plant: lights and sockets A, allowance",HB-06R-A/8,4,3.24
-1,A,NCH-32-3,Chiller of the nacelle units,HB-06R-A/80,4,26.13
-1,A,NCHP-32-1,Chilled water pump of the nacelle units,HB-06R-A/85,4,1.8
-1,A,NCHP-32-3,Chilled water pump of the nacelle units,HB-06R-A/86,4,1.8
-1,A,NCWP-32-1,Condenser water pump of the nacelle chillers,HB-06R-A/91,4,0.82
-1,A,NCWP-32-3,Condenser water pump of the nacelle chillers,HB-06R-A/92,4,0.82
+1,A,SU-35-2A,"Sump pump, cistern",HB-06R-A/80,4,1.35
 1,A,UVS-06-1,"UV lamps, shield water",HB-06RD-A/1,4,3.24
 1,A,FCU-06RC17-1,Fan coil unit,HB-06RD-A/14,4,0.12
 1,A,FCU-06RC17-2,Fan coil unit,HB-06RD-A/14,4,0.12
@@ -1255,8 +1244,22 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,CAU-24EN106-2,Crop air unit,HL-24G-3/9,4,0.34
 1,A,FCU-24EK10,Fan coil unit,HL-24G-3/9,4,0.08
 1,A,OP-32-1,"Oxygen pump, 1,844 kW: only during a push of the rear engines. Step P, after step 1, slows it down: E-713",MSG-A,4,0.0
+1,A,HCWP-29-1,"Condenser water pump of the cold bay, starboard",TX-HX-A,4,13.6
 1,A,HXL-23-1,"Lights A, starboard",TX-HX-A,4,6.05
 1,A,HXL-23-3,"Lights A, port",TX-HX-A,4,6.05
+1,A,LXF-29-1,"Extract with filter for lead dust, hall starboard, fore",TX-HX-A,4,3.2
+1,A,LXF-29-3,"Extract with filter for lead dust, hall starboard, aft",TX-HX-A,4,3.2
+1,A,LXF-29-5,"Extract with filter for lead dust, reactor hall",TX-HX-A,4,3.2
+1,A,NCH-32-1,Chiller of the nacelle units,TX-HX-A,4,29.04
+1,A,NCH-32-3,Chiller of the nacelle units,TX-HX-A,4,29.04
+1,A,NCHP-32-1,Chilled water pump of the nacelle units,TX-HX-A,4,2.0
+1,A,NCHP-32-3,Chilled water pump of the nacelle units,TX-HX-A,4,2.0
+1,A,NCWP-32-1,Condenser water pump of the nacelle chillers,TX-HX-A,4,0.92
+1,A,NCWP-32-3,Condenser water pump of the nacelle chillers,TX-HX-A,4,0.92
+1,A,SU-29-3A,"Sump pump, starboard hall, hot bay",TX-HX-A,4,0.11
+1,A,SU-29-4A,"Sump pump, starboard hall, cold bay",TX-HX-A,4,0.11
+1,A,SU-29-5A,"Sump pump, port hall, hot bay",TX-HX-A,4,0.11
+1,A,SU-29-6A,"Sump pump, port hall, cold bay",TX-HX-A,4,0.11
 1,A,VHL-29-1,"Vehicle hold: lights and sockets A, allowance",USS-C-A/1,4,44.55
 1,A,CLD-29-1,"Cold store: lights, cranes, charging A, allowance",USS-C-A/4,4,34.64
 1,A,FSF-29-1,"Fore stores: lights, crane, sockets A, allowance",USS-C-A/5,4,15.17
@@ -1669,10 +1672,9 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,FCU-06TC19,Fan coil unit,HB-06-B/39,4,0.02
 1,B,FCU-06TP02,Fan coil unit,HB-06-B/39,4,0.11
 1,B,ENP-15-LT2,"Upper engine plant: lights and sockets B, allowance",HB-06R-B/1,4,3.24
-1,B,SU-32-4,"Sump pump, propellant hall port, no spark",HB-06R-B/116,4,1.67
-1,B,FCU-06RC04-1,Fan coil unit,HB-06R-B/142,4,0.15
-1,B,FCU-06RC04-2,Fan coil unit,HB-06R-B/142,4,0.15
-1,B,LT-06RS09,Lights,HB-06R-B/148,4,0.13
+1,B,FCU-06RC04-1,Fan coil unit,HB-06R-B/106,4,0.15
+1,B,FCU-06RC04-2,Fan coil unit,HB-06R-B/106,4,0.15
+1,B,LT-06RS09,Lights,HB-06R-B/112,4,0.13
 1,B,NAC-32-LT2,"Nacelle drive, starboard: lights and sockets B, allowance",HB-06R-B/20,4,9.5
 1,B,NAC-32-LT4,"Nacelle drive, port: lights and sockets B, allowance",HB-06R-B/25,4,9.5
 1,B,OXR-32-LN2,"Oxygen room, lower: normal lights, allowance",HB-06R-B/26,4,3.89
@@ -1680,8 +1682,8 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,PRH-32-SO2,"Propellant hall, port: sockets and welding outlets, live only with a permit, allowance",HB-06R-B/32,4,0.9
 1,B,RCH-32-LN2,"Reactor hall, floor and cells: normal lights B, allowance",HB-06R-B/37,4,4.21
 1,B,RCH-32-SO2,"Reactor hall, floor and cells: sockets B, in the cells dead while a set runs, allowance",HB-06R-B/38,4,0.9
-1,B,HCWP-29-3,"Condenser water pump of the cold bay, port",HB-06R-B/62,4,16.34
 1,B,ENP-35-LT2,"Lower engine plant: lights and sockets B, allowance",HB-06R-B/7,4,3.24
+1,B,SU-32-4,"Sump pump, propellant hall port, no spark",HB-06R-B/80,4,1.67
 1,B,FCU-06RC14-1,Fan coil unit,HB-06RD-B/13,4,0.14
 1,B,FCU-06RC14-2,Fan coil unit,HB-06RD-B/13,4,0.14
 1,B,FCU-06RC16-1,Fan coil unit,HB-06RD-B/13,4,0.12
@@ -2519,8 +2521,11 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,CAU-24EN83-2,Crop air unit,HL-24G-5/8,4,0.36
 1,B,LAC-24EN117,Local air cleaner,HL-24G-5/9,4,0.4
 1,B,OP-32-2,"Oxygen pump, 1,844 kW: only during a push of the rear engines. Step P, after step 1, slows it down: E-713",MSG-B,4,0.0
+1,B,HCWP-29-3,"Condenser water pump of the cold bay, port",TX-HX-B,4,18.16
 1,B,HXL-23-2,"Lights B, starboard",TX-HX-B,4,5.83
 1,B,HXL-23-4,"Lights B, port",TX-HX-B,4,5.83
+1,B,LXF-29-2,"Extract with filter for lead dust, hall port, fore",TX-HX-B,4,3.2
+1,B,LXF-29-4,"Extract with filter for lead dust, hall port, aft",TX-HX-B,4,3.2
 1,B,VHL-29-2,"Vehicle hold: lights and sockets B, allowance",USS-C-B/1,4,44.55
 1,B,CLD-29-2,"Cold store: lights, cranes, charging B, allowance",USS-C-B/3,4,26.35
 1,B,FSF-29-2,"Fore stores: lights, sockets B, allowance",USS-C-B/4,4,8.69
@@ -2773,28 +2778,28 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,SF-06-1A,Supply fan,HB-06-A/2,3,0.8
 4,A,LC-06,Corridor lights deck 6,HB-06-A/31,3,0.36
 4,A,SF-06-1C,Supply fan,HB-06-A/7,3,0.8
-4,A,LC-06R,Corridor lights deck 23,HB-06R-A/145,3,0.49
-4,A,LC-06R,Corridor lights deck 6,HB-06R-A/147,3,0.26
-4,A,LC-06R,Corridor lights deck 7,HB-06R-A/148,3,0.18
-4,A,TUF-13-A,Supply fan of the shield tank tunnel,HB-06R-A/149,3,0.11
-4,A,LT-06RC04,Lights,HB-06R-A/150,3,0.25
-4,A,LC-06R,Corridor lights deck 30,HB-06R-A/153,3,0.01
-4,A,LC-06R,Corridor lights deck 35,HB-06R-A/154,3,0.01
-4,A,LC-06R,Corridor lights deck 32,HB-06R-A/155,3,0.01
-4,A,LC-06R,Corridor lights deck 17,HB-06R-A/159,3,0.01
-4,A,LC-06R,Corridor lights deck 15,HB-06R-A/160,3,0.01
-4,A,LC-06R,Corridor lights deck 21,HB-06R-A/165,3,0.01
+4,A,LC-06R,Corridor lights deck 23,HB-06R-A/109,3,0.49
+4,A,LC-06R,Corridor lights deck 6,HB-06R-A/111,3,0.26
+4,A,LC-06R,Corridor lights deck 7,HB-06R-A/112,3,0.18
+4,A,TUF-13-A,Supply fan of the shield tank tunnel,HB-06R-A/113,3,0.11
+4,A,LT-06RC04,Lights,HB-06R-A/114,3,0.25
+4,A,LC-06R,Corridor lights deck 30,HB-06R-A/117,3,0.01
+4,A,LC-06R,Corridor lights deck 35,HB-06R-A/118,3,0.01
+4,A,LC-06R,Corridor lights deck 32,HB-06R-A/119,3,0.01
+4,A,LC-06R,Corridor lights deck 17,HB-06R-A/123,3,0.01
+4,A,LC-06R,Corridor lights deck 15,HB-06R-A/124,3,0.01
+4,A,LC-06R,Corridor lights deck 21,HB-06R-A/129,3,0.01
 4,A,RCC-S,"Charger of the reactor cooling group S, 60 kW",HB-06R-A/301,3,2.7
 4,A,SH-06-1A,Shield water pump,HB-06R-A/302,3,13.32
 4,A,RBT-23-1,"Reactor hall: dock of the robot on the crane rail, allowance",HB-06R-A/38,3,0.27
 4,A,RSB-23-S,"Valve boxes of the aft radiators, starboard loop: 64 sections, 128 valves, chargers of their batteries, allowance",HB-06R-A/49,3,0.63
 4,A,WH-06-1,Storage heater reactor housing,HB-06R-A/55,3,7.29
-4,A,LP-32-1,"Hydrogen feed pump of HT-32-1: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/68,3,0.36
+4,A,LP-32-1,"Hydrogen feed pump of HT-32-1: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/62,3,0.36
+4,A,LP-32-2,"Hydrogen feed pump of HT-32-2: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/67,3,0.36
+4,A,LP-32-3,"Hydrogen feed pump of HT-32-3: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/68,3,0.36
 4,A,ENP-35-AX1,"Lower engine plant: oil pumps, valves, flywheel and turbine auxiliaries A, allowance",HB-06R-A/7,3,24.3
-4,A,LP-32-2,"Hydrogen feed pump of HT-32-2: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/73,3,0.36
-4,A,LP-32-3,"Hydrogen feed pump of HT-32-3: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/74,3,0.36
-4,A,OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-A/97,3,0.5
-4,A,RP-23-1,"Refill pump, list of set P",HB-06R-A/98,3,2.88
+4,A,OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-A/73,3,0.5
+4,A,RP-23-1,"Refill pump, list of set P",HB-06R-A/74,3,2.88
 4,A,LC-06RD,Corridor lights deck 6,HB-06RD-A/23,3,0.21
 4,A,RF-07-2A,Return fan,HB-07-A/2,3,0.55
 4,A,LC-07,Corridor lights deck 7,HB-07-A/27,3,0.4
@@ -3171,6 +3176,7 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,HXS-23-1,"Sockets, desk, shutters, starboard",TX-HX-A,3,7.5
 4,A,NAH-A1,"Heaters of sodium loop A1, only while the loop stands",TX-HX-A,3,3.5
 4,A,NAH-A2,"Heaters of sodium loop A2, only while the loop stands",TX-HX-A,3,4.75
+4,A,NAH-CS/1,"Heating of the sodium channel over the hull, starboard, circuit 1",TX-HX-A,3,9.25
 4,A,FL-29-1,"Freight lift, 20,000 kg, 0.25 m/s, allowance",USS-C-A/3,3,18.0
 4,A,FWP-24-1,"Condenser water pump, fabrication hall",USS-M-A/15,3,6.55
 4,A,ENP-15-AX1,"Upper engine plant: oil pumps, valves, flywheel and turbine auxiliaries A, allowance",USS-R-A/1,3,24.3
@@ -3346,20 +3352,20 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LC-05RD,Corridor lights deck 5,HB-05RD-B/23,3,0.2
 4,B,SF-06-1B,Supply fan,HB-06-B/13,3,0.8
 4,B,LC-06,Corridor lights deck 6,HB-06-B/37,3,0.36
-4,B,LC-06R,Corridor lights deck 23,HB-06R-B/139,3,0.48
-4,B,LC-06R,Corridor lights deck 6,HB-06R-B/143,3,0.26
-4,B,LC-06R,Corridor lights deck 7,HB-06R-B/144,3,0.2
-4,B,LC-06R,Corridor lights deck 32,HB-06R-B/149,3,0.01
-4,B,LC-06R,Corridor lights deck 17,HB-06R-B/150,3,0.01
-4,B,LC-06R,Corridor lights deck 21,HB-06R-B/153,3,0.01
+4,B,LC-06R,Corridor lights deck 23,HB-06R-B/103,3,0.48
+4,B,LC-06R,Corridor lights deck 6,HB-06R-B/107,3,0.26
+4,B,LC-06R,Corridor lights deck 7,HB-06R-B/108,3,0.2
+4,B,LC-06R,Corridor lights deck 32,HB-06R-B/113,3,0.01
+4,B,LC-06R,Corridor lights deck 17,HB-06R-B/114,3,0.01
+4,B,LC-06R,Corridor lights deck 21,HB-06R-B/117,3,0.01
 4,B,ENP-35-AX2,"Lower engine plant: oil pumps, valves, flywheel and turbine auxiliaries B, allowance",HB-06R-B/2,3,24.3
 4,B,RCC-N,"Charger of the reactor cooling group N, 60 kW",HB-06R-B/301,3,2.7
 4,B,RSB-23-P,"Valve boxes of the aft radiators, port loop: 64 sections, 128 valves, chargers of their batteries, allowance",HB-06R-B/43,3,0.63
 4,B,WH-06-2,Storage heater reactor housing,HB-06R-B/44,3,7.29
-4,B,LP-32-4,"Hydrogen feed pump of HT-32-4: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/68,3,0.36
-4,B,LP-32-5,"Hydrogen feed pump of HT-32-5: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/73,3,0.36
-4,B,LP-32-6,"Hydrogen feed pump of HT-32-6: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/74,3,0.36
-4,B,OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-B/97,3,0.5
+4,B,LP-32-4,"Hydrogen feed pump of HT-32-4: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/62,3,0.36
+4,B,LP-32-5,"Hydrogen feed pump of HT-32-5: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/67,3,0.36
+4,B,LP-32-6,"Hydrogen feed pump of HT-32-6: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/68,3,0.36
+4,B,OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-B/73,3,0.5
 4,B,LC-06RD,Corridor lights deck 6,HB-06RD-B/18,3,0.2
 4,B,SF-07-2B,Supply fan,HB-07-B/13,3,0.61
 4,B,LC-07,Corridor lights deck 7,HB-07-B/31,3,0.39
@@ -3621,6 +3627,7 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,HXS-23-2,"Sockets, desk, shutters, port",TX-HX-B,3,7.5
 4,B,NAH-B1,"Heaters of sodium loop B1, only while the loop stands",TX-HX-B,3,3.5
 4,B,NAH-B2,"Heaters of sodium loop B2, only while the loop stands",TX-HX-B,3,3.5
+4,B,NAH-CP/1,"Heating of the sodium channel over the hull, port, circuit 1",TX-HX-B,3,9.25
 4,B,GDN-23-2,"Garden hall: pumps, fans, general light, allowance",USS-M-B/2,3,56.7
 4,B,CH-24-2,Chiller,USS-M-B/5,3,288.58
 4,B,ENP-15-AX2,"Upper engine plant: oil pumps, valves, flywheel and turbine auxiliaries B, allowance",USS-R-B/1,3,24.3
