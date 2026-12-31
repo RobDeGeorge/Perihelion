@@ -5,7 +5,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 03TP01,Operations room,142.3,3.30,14,F5,B1,P4,C1,30
 03TP02,Stores,55.8,3.40,1,F4,B1,P5,C1,45
 03TA01,Office,84.6,3.40,6,F1,B1,P1,C1,30
-03RS01,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
+03RS01,Escape pods,113.5,3.40,,F1,B1,P1,C1,45
 03RS02,Observation room,171.0,3.40,30,F2,B1,P2,C4,25
 03RS03,Machinery room,142.3,3.70,2,F4,B1,P5,C3,65
 03RS04,Observation room,171.0,3.40,30,F2,B1,P2,C4,25
@@ -237,12 +237,12 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 05RC22,Plant room,212.4,3.70,1,F4,B1,P5,C3,65
 05RC23,Plant room,212.4,3.70,1,F4,B1,P5,C3,65
 06TS01,Office,84.6,3.40,6,F1,B1,P1,C1,30
-06TS02,Briefing room,113.3,3.40,28,F2,B1,P1,C4,25
+06TS02,Escape pods,113.3,3.40,,F1,B1,P1,C1,45
 06TS03,Computer room,113.4,3.30,2,F5,B1,P4,C1,50
 06TS04,Office,84.6,3.40,6,F1,B1,P1,C1,30
 06TF01,Stores,55.8,3.40,1,F4,B1,P5,C1,45
 06TP01,Office,84.6,3.40,6,F1,B1,P1,C1,30
-06TP02,Briefing room,113.3,3.40,28,F2,B1,P1,C4,25
+06TP02,Escape pods,113.3,3.40,,F1,B1,P1,C1,45
 06TP03,Computer room,113.4,3.30,2,F5,B1,P4,C1,50
 06TP04,Office,84.6,3.40,6,F1,B1,P1,C1,30
 06TA01,Office,84.6,3.40,6,F1,B1,P1,C1,30
@@ -250,24 +250,24 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 06RS01,Machinery room,142.3,3.70,2,F4,B1,P5,C3,65
 06RS02,Workshop,142.1,3.70,6,F4,B1,P5,C3,50
 06RS03,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-06RS04,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
+06RS04,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 06RS05,Workshop,142.1,3.70,6,F4,B1,P5,C3,50
 06RS06,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-06RS07,Machinery room,142.1,3.70,2,F4,B1,P5,C3,65
+06RS07,Escape pods,113.5,3.40,,F1,B1,P1,C1,45
 06RS08,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
 06RS09,Stores,55.8,3.40,1,F4,B1,P5,C1,45
 06RF01,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
 06RP01,Machinery room,142.3,3.70,2,F4,B1,P5,C3,65
 06RP02,Workshop,142.1,3.70,6,F4,B1,P5,C3,50
 06RP03,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-06RP04,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
+06RP04,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 06RP05,Workshop,142.1,3.70,6,F4,B1,P5,C3,50
 06RP06,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-06RP07,Machinery room,142.1,3.70,2,F4,B1,P5,C3,65
+06RP07,Escape pods,113.5,3.40,,F1,B1,P1,C1,45
 06RP08,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
 06RP09,Stores,55.8,3.40,1,F4,B1,P5,C1,45
 06TC01,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-06TC02,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
+06TC02,Storm shelter,153.8,3.40,40,F1,B1,P6,C1,35
 06TC03,Vault,55.8,3.40,1,F4,B1,P5,C1,40
 06TC04,Power room,83.7,3.70,1,F4,B1,P5,C3,65
 06TC05,Power room,83.7,3.70,1,F4,B1,P5,C3,65
@@ -347,7 +347,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 07TA02,Officer cabin,84.6,3.40,1,F2,B1,P1,C4,25
 07TA03,Office,84.6,3.40,6,F1,B1,P1,C1,30
 07TC01,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-07TC02,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
+07TC02,Storm shelter,151.9,3.40,40,F1,B1,P6,C1,35
 07TC03,Power room,83.7,3.70,1,F4,B1,P5,C3,65
 07TC04,Laundry,55.8,3.40,4,F3,B2,P3,C2,50
 07TC05,Laundry,55.8,3.40,4,F3,B2,P3,C2,50
@@ -395,7 +395,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 08TA03,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
 08TA04,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
 08TC01,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-08TC02,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
+08TC02,Storm shelter,151.8,3.40,40,F1,B1,P6,C1,35
 08TC03,Power room,83.7,3.70,1,F4,B1,P5,C3,65
 08TC04,Laundry,55.8,3.40,4,F3,B2,P3,C2,50
 08TC05,Laundry,55.8,3.40,4,F3,B2,P3,C2,50
@@ -448,8 +448,8 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 09TA01,Hydroponics,171.0,3.70,3,F4,B1,P5,C3,45
 09TA02,Office,84.6,3.40,6,F1,B1,P1,C1,30
 09TC01,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-09TC02,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-09TC03,Tank room,169.2,3.70,1,F4,B1,P5,C3,60
+09TC02,Storm shelter,167.2,3.40,40,F1,B1,P6,C1,35
+09TC03,Tank room,156.6,3.70,1,F4,B1,P5,C3,60
 09TC04,Air plant,126.9,3.70,2,F4,B1,P5,C3,60
 09TC05,Power room,83.7,3.70,1,F4,B1,P5,C3,65
 09TC06,Air plant,126.9,3.70,2,F4,B1,P5,C3,60
@@ -508,7 +508,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 10TA04,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
 10TC01,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
 10TC02,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-10TC03,Tank room,153.8,3.70,1,F4,B1,P5,C3,60
+10TC03,Tank room,74.3,3.70,1,F4,B1,P5,C3,60
 10TC04,Tank room,169.2,3.70,1,F4,B1,P5,C3,60
 10TC05,Deep store,169.2,3.40,1,F4,B1,P5,C1,45
 10TC06,Deep store,169.2,3.40,1,F4,B1,P5,C1,45
@@ -561,6 +561,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 10TV03,Data riser,5.9,3.70,,F4,B3,P1,C3,50
 10TV04,Power riser,5.9,3.70,,F4,B3,P1,C3,50
 10TV05,Data riser,5.9,3.70,,F4,B3,P1,C3,50
+10TC47,Pump room,44.3,3.70,,F4,B1,P5,C3,65
 11TS01,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
 11TS02,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
 11TS03,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
@@ -592,7 +593,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 11TA06,Crew cabin,55.8,3.40,4,F2,B1,P1,C4,25
 11TC01,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
 11TC02,Storm shelter,169.2,3.40,40,F1,B1,P6,C1,35
-11TC03,Tank room,145.3,3.70,1,F4,B1,P5,C3,60
+11TC03,Tank room,152.2,3.70,1,F4,B1,P5,C3,60
 11TC04,Tank room,169.2,3.70,1,F4,B1,P5,C3,60
 11TC05,Deep store,169.2,3.40,1,F4,B1,P5,C1,45
 11TC06,Deep store,169.2,3.40,1,F4,B1,P5,C1,45
@@ -988,25 +989,25 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 23SV06,Aft riser,8.2,3.70,,F4,B3,P1,C3,50
 24ES01,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
 24ES02,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-24ES03,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
+24ES03,Escape pods,113.3,3.40,,F1,B1,P1,C1,45
 24ES04,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-24ES05,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
+24ES05,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 24ES06,Stores,55.8,3.40,1,F4,B1,P5,C1,45
 24ES07,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
-24ES08,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
+24ES08,Escape pods,113.5,3.40,,F1,B1,P1,C1,45
 24ES09,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-24ES10,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
+24ES10,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 24ES11,Office,84.6,3.40,6,F1,B1,P1,C1,30
 24EP01,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
 24EP02,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-24EP03,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
+24EP03,Escape pods,113.3,3.40,,F1,B1,P1,C1,45
 24EP04,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-24EP05,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
+24EP05,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 24EP06,Stores,55.8,3.40,1,F4,B1,P5,C1,45
 24EP07,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
-24EP08,Workshop,142.2,3.70,6,F4,B1,P5,C3,50
+24EP08,Escape pods,113.5,3.40,,F1,B1,P1,C1,45
 24EP09,Stores,55.8,3.40,1,F4,B1,P5,C1,45
-24EP10,Machinery room,142.2,3.70,2,F4,B1,P5,C3,65
+24EP10,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 24EP11,Office,84.6,3.40,6,F1,B1,P1,C1,30
 24EK01,Lookout,36.6,3.40,3,F2,B1,P2,C4,30
 24EK02,Lookout,36.6,3.40,3,F2,B1,P2,C4,30
@@ -1207,7 +1208,7 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 36HA02,Office,84.6,3.40,6,F1,B1,P1,C1,30
 36HA03,Lounge,142.2,3.40,24,F2,B1,P2,C4,30
 36HA04,Office,84.6,3.40,6,F1,B1,P1,C1,30
-36HF01,Lounge,142.2,3.40,24,F2,B1,P2,C4,30
+36HF01,Escape pods,113.4,3.40,,F1,B1,P1,C1,45
 36HF02,Briefing room,113.4,3.40,28,F2,B1,P1,C4,25
 36HF03,Office,84.6,3.40,6,F1,B1,P1,C1,30
 36HC01,Flight control,413.4,3.40,8,F5,B1,P4,C1,30
@@ -1220,8 +1221,8 @@ Room,Type,m²,Height,People,Floor,Base,Wall,Ceil.,NC
 36HM04,Air handling room,70.3,3.70,,F4,B1,P5,C3,65
 36HM05,Electrical room,20.2,3.70,,F4,B1,P5,C3,60
 36HM06,Telecom room,20.2,3.30,,F5,B1,P4,C1,50
-38HS01,Hangar bay A,2083.2,18.00,20,F6,B3,P5,C3,60
-38HP01,Hangar bay B,2083.2,18.00,20,F6,B3,P5,C3,60
-38HC01,Ready room,349.6,3.60,12,F1,B1,P1,C1,35
+38HS01,Hangar bay A,1891.0,18.00,20,F6,B3,P5,C3,60
+38HP01,Hangar bay B,1891.0,18.00,20,F6,B3,P5,C3,60
+38HC01,Ready room,325.1,3.60,12,F1,B1,P1,C1,35
 38HC02,Drive-through,152.0,6.40,2,F6,B3,P5,C3,60
-38HC03,Hangar workshop,349.6,5.40,8,F4,B1,P5,C3,55
+38HC03,Hangar workshop,315.2,5.40,8,F4,B1,P5,C3,55

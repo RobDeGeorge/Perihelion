@@ -67,6 +67,12 @@ def door_tags(T, d, clip, scale, c='#8a2b1c', fs=6, which=lambda e: True):
                 if rh.covers(g) and T.free(g): T.put(*o, [e['n']], fs, 0, c, None); ok = True; break
             if ok: break
         if not ok: side_label(T, t2(p-n*.3), [e['n']], fs, c, (4, 6, 9, 13))
+def draw_links(ax, z, clip, T=None, fs=6.5):
+    """the doors from room to room"""
+    for e in A.links():
+        if e['z'] != z or not clip.contains(Point(e['p'])): continue
+        g = T2(e['poly']); pd = e['type'] == 'RD1'; draw(ax, g, 'w', PBC if pd else '#c0392b', .25, 4.4); a, b = (np.array(e['p'])+e['t']*k*.55 for k in (-1, 1)); pd and line(ax, [t2(a), t2(b)], PBC, 1.1, 4.5)
+        if T is not None: T.used.append(g); d = DK[z]; side_label(T, t2(e['p']), [e['tag']], fs, PBC if pd else '#8a2b1c', (6, 9, 12, 16, 21, 27), clear=T2(d.wall.intersection(Point(e['p']).buffer(20)).buffer(.3)))
 def stair_geo():
     """calculated stair: see sheet A-505. -> dict(R, n, G, width, landing...)"""
     n = 20; R = PITCH/n; land = B.DOOR_CLEAR; S_W, S_L = 2.6, 4.55; go = math.floor((S_L-2*land)/(n/2-1)*100+1e-6)/100; return dict(n=n, R=R, G=go, w=(S_W-.1)/2, land=(S_L-go*(n/2-1))/2, pitch=math.degrees(math.atan(R/go)), blondel=2*R+go, W=S_W, L=S_L)
@@ -94,6 +100,7 @@ def plan(ax, d, clip, scale, labels=True, furn=True):
     for q in d.doors:
         if not clip.contains(Point(q['p'])) or q['poly'] is None: continue
         draw(ax, T2(q['poly']), 'w', '#c0392b', .13, 4.2); a, b = np.array(q['p'])-q['t']*q['w']/2+q['n']*.06, np.array(q['p'])+q['t']*q['w']/2+q['n']*.06; ax.plot(*zip(t2(a), t2(b)), c='#c0392b', lw=.9, zorder=4.3, solid_capstyle='butt'); T.used.append(T2(q['poly']))
+    draw_links(ax, d.z, clip, T)
     if d.z == 0:
         import arch_garden as Q
         if clip.intersects(Q.ROOM): Q.draw_garden(ax, clip); [T.put(*t2(p), l, 7, bg=Q.LAWN) for p, l in (((33, 221), ['Garden, park']), ((Q.POND[0], Q.POND[1]), ['Pond']), ((-32, 245), ['Garden, crops']), ((-7.4, 246), ['Ridge', f'+{Q.RIDGE:.1f}'])) if clip.contains(Point(p))]
@@ -105,7 +112,7 @@ def plan(ax, d, clip, scale, labels=True, furn=True):
         line(ax, [t2(p) for p in l.coords], PBC, .8, 4.6, (0, (10, 2.5, 2, 2.5))); e = max(l.coords, key=lambda p: (p[1] if nm[3:] else -p[0])); T.put(*t2(np.add(e, (0, 5) if nm[3:] else (-6, 3.2))), [nm], 7, 0, PBC)
     stairs(ax, d, clip, scale, T=T)
     if labels:
-        R = sorted([r for r in d.rooms if clip.contains(r.fp.centroid)], key=lambda r: r.fp.area); [room_label(T, r, items.get(r.id, ()), more=[f'{r.fp.area:.0f} m²', 'reserve'] if r.id in A.RESERVE else None) for r in R]; lost = [r for r in T.lost]; T.lost = []; door_tags(T, d, clip, scale)
+        R = sorted([r for r in d.rooms if clip.contains(r.fp.centroid)], key=lambda r: r.fp.area); [room_label(T, r, items.get(r.id, ())) for r in R]; lost = [r for r in T.lost]; T.lost = []; door_tags(T, d, clip, scale)
         for n, k, b in d.shaft:
             if clip.contains(b.centroid): x0, y0, x1, y1 = b.bounds; shaft_label(T, d, b, 'Stairs '+A.STAIRS[n] if k == 'stair' else k.capitalize())
         for r in lost:

@@ -4,19 +4,49 @@ Coolant cistern,aft wall,-23.40,-384.00,-37.10,900,M,CVE
 Coolant cistern,aft wall,23.40,-384.00,-37.10,900,M,CVS
 Coolant cistern,aft wall,40.00,-384.00,-47.20,114,P,SU-35-2 suction
 Coolant cistern,floor,40.00,-382.80,-48.00,114,P,SU-35-2 suction
-Hangar bay A,aft wall,40.00,186.00,-49.20,114,F,SP-38 hoses of bay A
-Hangar bay A,port wall,8.00,200.15,-42.60,168,F,SP-38 main of bay A
-Hangar bay A,port wall,8.00,216.38,-56.31,15,P,IV-38HS01
-Hangar bay A,port wall,8.00,217.47,-48.38,33,P,IV-36HC01
-Hangar bay A,port wall,8.00,217.69,-56.33,2 x 54,P,IV-38HS01
-Hangar bay A,port wall,8.00,247.95,-49.08,114,F,SP-36
-Hangar bay A,forward wall,19.20,248.00,-48.94,73,F,SP-36HF01
-Hangar bay B,aft wall,-40.00,186.00,-49.20,114,F,SP-38 hoses of bay B
-Hangar bay B,starboard wall,-8.00,197.07,-42.15,168,F,SP-38 main of bay B
-Hangar bay B,starboard wall,-8.00,216.46,-56.38,2 x 33,P,IV-38HP01
-Hangar bay B,starboard wall,-8.00,217.47,-56.37,54,P,IV-38HP01
-Hangar bay B,starboard wall,-8.00,247.95,-49.08,114,F,SP-36
-Hangar bay B,forward wall,-19.20,248.00,-49.08,60,F,SP-36HF03
+"Hangar bay A, starboard",aft wall,40.00,186.00,-49.20,114,F,SP-38 hoses of bay A
+"Hangar bay A, starboard",slanted wall,41.50,187.00,-49.20,114,F,SP-38 hoses of bay A
+"Hangar bay A, starboard",slanted wall,40.32,198.76,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",port wall,8.00,200.15,-42.60,168,F,SP-38 main of bay A
+"Hangar bay A, starboard",slanted wall,39.96,202.41,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,39.59,206.06,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,39.23,209.71,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,38.86,213.35,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",port wall,8.00,216.38,-56.31,15,P,IV-38HS01
+"Hangar bay A, starboard",slanted wall,38.50,217.00,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",port wall,8.00,217.47,-48.38,33,P,IV-36HC01
+"Hangar bay A, starboard",port wall,8.00,217.69,-56.33,2 x 54,P,IV-38HS01
+"Hangar bay A, starboard",slanted wall,38.14,220.65,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,37.77,224.29,-42.60,48,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,37.41,227.94,-42.60,48,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,37.04,231.59,-42.60,48,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,36.68,235.24,-42.60,48,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,36.31,238.88,-42.60,48,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,35.95,242.53,-42.60,48,F,SP-38HS01
+"Hangar bay A, starboard",slanted wall,35.58,246.18,-42.60,60,F,SP-38HS01
+"Hangar bay A, starboard",port wall,8.00,247.95,-49.08,114,F,SP-36
+"Hangar bay A, starboard",forward wall,19.20,248.00,-48.94,73,F,SP-36HF01
+"Hangar bay B, port",aft wall,-40.00,186.00,-49.20,114,F,SP-38 hoses of bay B
+"Hangar bay B, port",slanted wall,-41.50,187.00,-49.20,114,F,SP-38 hoses of bay B
+"Hangar bay B, port",starboard wall,-8.00,197.07,-42.15,168,F,SP-38 main of bay B
+"Hangar bay B, port",slanted wall,-40.32,198.76,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-39.96,202.41,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-39.59,206.06,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-39.23,209.71,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-38.86,213.35,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",starboard wall,-8.00,216.46,-56.38,2 x 33,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.50,217.00,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",starboard wall,-8.00,217.47,-56.37,54,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.14,220.65,-42.15,42,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-37.77,224.29,-42.15,48,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-37.41,227.94,-42.15,48,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-37.04,231.59,-42.15,48,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-36.68,235.24,-42.15,48,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-36.31,238.88,-42.15,48,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-35.95,242.53,-42.15,48,F,SP-38HP01
+"Hangar bay B, port",slanted wall,-35.58,246.18,-42.15,60,F,SP-38HP01
+"Hangar bay B, port",starboard wall,-8.00,247.95,-49.08,114,F,SP-36
+"Hangar bay B, port",forward wall,-19.20,248.00,-49.08,60,F,SP-36HF03
 "Heat exchanger hall, port",roof,-55.00,-378.00,24.00,520,M,JSW P
 "Heat exchanger hall, port",roof,-47.00,-378.00,24.00,520,M,JSW P
 "Heat exchanger hall, port",roof,-59.00,-372.00,24.00,168,F,FW-32-EP main
@@ -158,3 +188,16 @@ Upper oxygen room,floor,-7.47,-280.60,8.00,2 x 78,M,CHW OXU
 Upper oxygen room,floor,38.00,-278.50,8.00,600,P,LO-21 to the lower room
 "Water tank gallery, port",starboard wall,-50.00,200.78,7.08,2 x 92,M,CHW TNK
 "Water tank gallery, starboard",port wall,50.00,201.97,7.08,2 x 92,M,CHW TNK
+Reactor hall,cell A1,24.30,-344.20,-28.43,150,F,"argon, asked"
+Reactor hall,cell A2,0.20,-319.70,-28.43,150,F,"argon, asked"
+Reactor hall,cell B1,-24.30,-343.80,-28.43,150,F,"argon, asked"
+Reactor hall,cell B2,-0.20,-368.30,-28.43,150,F,"argon, asked"
+Upper engine plant,forward wall,2.20,-388.00,34.35,150,P,"drain of the tray, asked"
+Lower oxygen room,floor,13.00,-295.20,-36.00,900,P,"drain, asked"
+Lower oxygen room,floor,-13.00,-295.20,-36.00,900,P,"drain, asked"
+Under the cistern,"rib, y -354 to -346",13.00,-350.00,-,900,P,"drain, asked"
+Under the cistern,"rib, y -354 to -346",-13.00,-350.00,-,900,P,"drain, asked"
+"Hull, belly",plate,13.00,-302.00,-,300,P,"drain, asked"
+"Hull, belly",plate,-13.00,-302.00,-,300,P,"drain, asked"
+Shield tank,"floor, shaft RCL-N",9.95,-336.52,36.00,2900 x 1200,M,"cooling of the reactor, asked"
+Shield tank,"floor, shaft RCL-S",-7.38,-354.03,36.00,2900 x 1200,M,"cooling of the reactor, asked"

@@ -3,7 +3,7 @@ import json, math, os, pickle, hashlib, functools, numpy as np, networkx as nx, 
 from collections import Counter, defaultdict
 from shapely.prepared import prep
 from geom import *
-from sheet import DK, HERE, load, deck_sheets
+from sheet import DK, HERE, LOBBIES, load, deck_sheets
 # ---- stairs: geom reads CORES of source/corridors.py itself and turns the shaft and the door of Q. Here only their letters
 MODEL = G._cores(); TURN = G.TURN
 STAIRS = {n: c.get('label', 'STAIRS R').split()[1] for n, c in MODEL.items()}          # letters as on the walls of the model; it has none for the stairs at the aft lift lobby: R is ours
@@ -42,10 +42,20 @@ SPIKE = .95                          # m from the inside face of the last room o
 def spikes(z):
     """sharp points that the plate of the plan throws out through the hull at pointed corners. They are cut off before anything is drawn"""
     d = DK[z]; o = d.plate.difference(d.space.buffer(SPIKE)); e = unary_union([Polygon(p.exterior).exterior for p in polys(d.plate)]).buffer(.02); return unary_union([p.buffer(.01) for p in polys(o) if p.area > .02 and p.intersects(e)]) if z != -60 else Polygon()
+def cuts():
+    """{room: [boxes]}: what stairs T, A and D take out of a room, 'cut' in deck_plan.json. geom.py does not read it"""
+    return {r['id']: [box(*c) for c in r['cut']] for r in json.load(open(f'{G.SRC}/deck_plan.json'))['rooms'] if r.get('cut')}
 def trim():
-    """cut the spikes off the plates. Called once after load(), in memory only"""
+    """cut the spikes off the plates and the stair shafts out of the rooms. Called once after load(), in memory only"""
+    CU = cuts()
     for z, d in DK.items():
         if getattr(d, 'trimmed', False): continue
+        for r in d.rooms:
+            if r.id not in CU: continue
+            c = unary_union(CU[r.id]); w = c.intersection(r.fp).difference(unary_union([b for *_, b in d.shaft]+[d.hall, *[o.fp for o in d.rooms if o is not r]])); r.fp = max(polys(r.fp.difference(c)), key=lambda g: g.area); d.wall = unary_union([d.wall, w]); d.wall_cut = unary_union([d.wall_cut, w.difference(unary_union(d.cut))])
+        d.shaft = [q for q in d.shaft if not (q[1].startswith('lift') and z < MODEL[q[0]].get('lift_low', -99))]          # the lifts beside stairs A end at -52
+        for q in d.doors:
+            if q.get('label') == 'WORKSHOP': x, y = q['p']; w = q['w']/2; d.wall_cut = unary_union([d.wall_cut, *[d.wall.intersection(g) for g in (box(x-1, y-1.2, x+1, y-w), box(x-1, y+w, x+1, y+1.2))]])          # geom.py cuts it as if it stood across the ship
         p = spikes(z); d.trimmed = True
         if not p.is_empty: d.plate, d.wall, d.wall_cut = (g.difference(p) for g in (d.plate, d.wall, d.wall_cut))
 bays = lambda z: [r for r in DK[z].rooms if r.type.startswith('Hangar bay') or r.type == 'Drive-through']          # open to space
@@ -56,88 +66,130 @@ def walls(z):
     pb = unary_union([l.buffer(.2, cap_style=2, join_style=2) for _, l in bulkheads(z)]) if bulkheads(z) else unary_union([r.fp.buffer(.62, join_style=2) for r in bays(z)]) if z == -60 else Polygon()
     for k, g in (('PB1', pb), ('W3', fat(r2)), ('W4', fat([r.fp for r in d.rooms if r.type == 'Storm shelter'])), ('H1', unary_union([Polygon(p.exterior).exterior.buffer(.66) for p in polys(d.plate)]).difference(fat([d.hall])) if z != -60 else Polygon()), ('W2', fat([d.hall]+[r.fp for r in d.rooms if B.TYPES[r.type]['live'] == B.LIVE['plant']]))): out[k] = w.intersection(g); w = w.difference(g.buffer(1e-4))
     v = unary_union([p for p in polys(w.buffer(-.21, join_style=2).buffer(.21, join_style=2)) if p.area > .15]).intersection(w); out['V0'] = v; out['W1'] = w.difference(v); return out
-LOBBIES = (24, 8, -36)          # decks 17, 21 and 32: nothing but the lobby of stairs P at a lock of the oxygen rooms, 13.5 m². No plan sheets of their own, they are on A-297
-def plan_sheets(base):
-    """sheet.deck_sheets of this set without those lobbies"""
-    assert all(not DK[z].rooms and DK[z].hall.area < 20 for z in LOBBIES), 'a lobby deck has more now: draw it'; return [q for q in deck_sheets('A', base) if q[1] not in LOBBIES]
+plan_sheets = lambda base: deck_sheets('A', base)          # without the three decks that are only a lobby, sheet.LOBBIES: they are on A-297
 # ---- doors
-DOOR_T = {'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'LK1': 'Lock at an oxygen room, two sliding leaves, tight, stops against pressure from both sides', 'CD1': 'Generator cell, one hinged leaf, gas tight, opens outward, sill 100 mm', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
-RESERVE = ('06RP04', '06RP07', '06RS04', '06RS07', '06RP06', '06RS06')          # the rooms of deck 6 that the turbine generators have left: reserve stores with ordinary doors until the owner gives them a use
+DOOR_T = {'RD1': 'Pressure door from room to room, one leaf into the wall', 'RO1': 'Opening from room to room, no leaf', 'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'LK1': 'Lock at an oxygen room, two sliding leaves, tight, stops against pressure from both sides', 'CD1': 'Generator cell, one hinged leaf, gas tight, opens outward, sill 100 mm', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'HG3': 'The same, narrow, stairs and ways of the hangar deck', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
 HW = {'HW1': 'Cabin: card lock, privacy bolt, push button both sides, hand release', 'HW2': 'Public and office: push button both sides, hold open released by the fire alarm, hand release', 'HW3': 'Plant and store: card lock outside, push button inside, closer, hand release', 'HW4': 'Electrical and data: card lock outside, panic bar inside, closer, warning sign', 'HW5': 'Stair: push button both sides, closer, vision panel, never locked', 'HW6': 'Lift landing: driven by the car, fire service control', 'HW7': 'Washroom: push button both sides, vacant and engaged sign, closer', 'HW8': 'Pressure hatch: hand wheel both sides, equalising valve, open and shut contacts', 'HW10': 'Pressure door: power drive with hand pump on both sides, equalising valve, open and shut contacts, cannot open against more than 1 kPa', 'HW12': 'Generator cell: gas tight, push bar inside, no key to leave, closer, contacts to the set, hold button for the argon inside, signs and red light on both sides', 'HW13': 'Lock at an oxygen room: hand valve beside each leaf makes the pressure equal, then it slides, one door at a time, open and shut contacts, no oil', 'HW11': 'Hall door: opens by itself, shuts behind people, handle on both sides to open it without power, open and shut contacts, stays shut on an alarm but opens by hand. A-617', 'HW9': 'Control rooms and shelters: card lock, hand release, pressure tight seal'}
 def hardware(r):
     t = r.type
     return 'HW1' if 'cabin' in t else 'HW7' if t in ('Washroom', 'Locker room') else 'HW4' if t in TWO_H else 'HW9' if t in ('Bridge', 'Reactor control', 'Operations room', 'Flight control', 'Storm shelter', 'Escape pods', 'EVA prep', 'Vault', 'Quarantine room') else 'HW3' if B.TYPES[t]['live'] in (B.LIVE['plant'], B.LIVE['store']) else 'HW2'
 door_rate = lambda wall_h: {0: 0, 1.: .75, 2.: 1.5}[wall_h]      # after NFPA 80 and 101: 3/4 h in a 1 h wall, 1 1/2 h in a 2 h wall
 hours = lambda h: {0: 'none', .75: '45 min', 1.5: '90 min', 1.: '1 h', 2.: '2 h'}[h]
+NEW_SECOND = ('13TK15', '06RC08', '06RC21', '10TC47', *(f'{d}EN{n}' for d in (23, 24) for n in ('05', '06', '15', '16')), *(f'23EN{n}' for n in ('96', '97', '108', '109', '114', '115', '116')), *(f'24EN{n}' for n in ('47', '131', '133', '136', '137', '138')))
+def late(z, q):
+    """doors that came with stairs T, stairs A and D on deck 38 and the second doors of 31 December: numbered after all others of their deck, so that the older doors keep their numbers"""
+    k = q['kind']; return (k == 'room' and q['room'] in NEW_SECOND and (bool(q.get('second')) or q['room'] == '10TC47')) or (k == 'stair' and (stair_name(q['p']) == 'T' or (z == -60 and stair_name(q['p']) != 'F'))) or (z == -60 and q.get('label') in ('WORKSHOP', 'READY ROOM'))
 def jump_way(z, q):
     """the four openings from the main corridor to the jump drive hall: numbered last, so that the older doors keep their numbers"""
     import halls; return z == 0 and q['kind'] == 'open' and abs(q['p'][0]) < 4 and any(abs(q['p'][1]-y) < 1.3 for y in halls.JUMP['ways'])
 @functools.lru_cache(None)
 def doors(z):
     """every door of a deck, in tag order: dict(tag, n, q = geom's door, room, w, h, type, wall, rate, hw, to)"""
-    d = DK[z]; by = {r.id: r for r in d.rooms}; D_ = d.doors+(bay_doors() if z == -60 else []); L = sorted((q for q in d.doors if q['kind'] == 'room'), key=lambda q: q['room'])+sorted((q for q in D_ if q['kind'] != 'room'), key=lambda q: (jump_way(z, q), ['stair', 'lift', 'sealed', 'open'].index(q['kind']), round(q['p'][1]), -q['p'][0])); out = []
+    d = DK[z]; by = {r.id: r for r in d.rooms}; D_ = d.doors+(bay_doors() if z == -60 else []); L = sorted((q for q in d.doors if q['kind'] == 'room' and not late(z, q)), key=lambda q: q['room'])+sorted((q for q in D_ if q['kind'] != 'room' or late(z, q)), key=lambda q: (late(z, q), jump_way(z, q), ['room', 'stair', 'lift', 'sealed', 'open'].index(q['kind']), q.get('room') or '', round(q['p'][1]), -q['p'][0])); out = []
     for i, q in enumerate(L):
         k = q['kind']; r = by.get(q.get('room')); w = q['w']
         if k == 'room': wl = wall_type(r.type); ty = 'SD2' if w < 1 else 'SD3' if w > 1.2 else 'SD1'; hw = hardware(r); to = f'{r.id} {r.type}'
         elif k in ('stair', 'lift'): wl, ty, hw, to = 'W3', 'SS1' if k == 'stair' else 'LD1', 'HW5' if k == 'stair' else 'HW6', {'stair': 'Stairs '+stair_name(q['p']), 'lift': q['label'].title()+' '+('fore' if q['p'][1] > 0 else 'aft')}[k]
         else: wl, ty, hw, to = 'H1' if k == 'sealed' else 'W2', 'PH1' if k == 'sealed' else 'OP1', 'HW8' if k == 'sealed' else '', say(q['label']) if not q['label'].startswith('BAY') else 'Corridor to b'+q['label'][1:3].lower()+' '+q['label'][-1]
         if z == -60 and k == 'open': wl, ty, hw = 'PB1', q.get('type', 'PD1'), 'HW10' if q.get('type') != 'OP2' else ''
+        if z == -60 and q.get('label') == 'READY ROOM': wl, ty, hw, to = 'W2', 'OP1', '', 'Lobby of stairs A to the Ready room'
+        if z == -60 and q.get('label') == 'WORKSHOP': wl, to = 'W2', 'Passage of stairs D to the Hangar workshop'
         if k == 'open' and q['label'] == 'OXYGEN ROOM': wl, ty, hw, w = 'W3', 'LK1', 'HW13', 2*__import__('halls').OXY_OUT['door']          # the lock at the end of the passage, A-297
-        g = gate_at(z, q) if k == 'open' else None
-        if g: ty, hw, wl = g['type'], 'HW11', g['wall']
-        out.append(dict(tag=f'D-{d.no:02d}-{i+1:02d}', n=f'{i+1:02d}', q=q, room=r, w=w, h=G.DOOR_H if k != 'open' else 2.1 if ty == 'LK1' else q.get('h', 2.4), type=ty, wall=wl, rate=door_rate(B.FIRE_WALL['corridor'] if wl == 'W4' else WALLS[wl]['rate']) if k not in ('sealed', 'open') or ty == 'LK1' else g['rate'] if g else 0, hw=hw, to=to, deck=d.no)); out[-1]['hang'] = hang(z, out[-1])
+        g = gate_at(z, q) if k in ('open', 'stair') else None
+        if g: ty, hw, wl, w = g['type'], 'HW11', g['wall'] if z != -60 or k == 'stair' else wl, min(w, g['w'])
+        out.append(dict(tag=f'D-{d.no:02d}-{i+1:02d}', n=f'{i+1:02d}', q=q, room=r, w=w, h=G.DOOR_H if k != 'open' else 2.1 if ty == 'LK1' else q.get('h', 2.4), type=ty, wall=wl, rate=door_rate(B.FIRE_WALL['corridor'] if wl == 'W4' else WALLS[wl]['rate']) if k not in ('sealed', 'open') or ty == 'LK1' else (g['rate'] if z != -60 else 0) if g else 0, hw=hw, to=to, deck=d.no)); out[-1]['hang'] = hang(z, out[-1])
+    return out
+@functools.lru_cache(None)
+def links():
+    """the doors straight from one room into the next, places from source/links.py: [dict(tag, a, b, p, n = from a to b, t, z, deck, w, h, type, poly = the hole through both walls)]. RD1 has a pressure leaf in the wall, RO1 no leaf"""
+    import links as K; R = {r.id: r for r in ROOMS()}; out = []; num = {}; F = {r['id']: [np.array((p[0], -p[2])) for p in r['footprint']] for r in json.load(open(f'{G.SRC}/deck_plan.json'))['rooms'] if r['id'] in R}
+    for a, b, at, no in K.LINKS:
+        at = np.array(at); best = None
+        for p, q in zip(F[a], F[a][1:]+F[a][:1]):
+            for u, v in zip(F[b], F[b][1:]+F[b][:1]):
+                t = (q-p)/np.linalg.norm(q-p); n = np.array((-t[1], t[0])); g = float((u-p)@n)
+                if np.linalg.norm(q-p) < 1.8 or abs(n@(v-u))/np.linalg.norm(v-u) > .01 or not .05 < abs(g) < .6: continue
+                k = [sorted((float((x-p)@t), float((y-p)@t))) for x, y in ((p, q), (u, v))]; lo, hi = max(k[0][0], k[1][0])+.95, min(k[0][1], k[1][1])-.95
+                if lo > hi: continue
+                m = p+t*min(hi, max(lo, float((at-p)@t))); d = float(np.linalg.norm(m-at))
+                if best is None or d < best[0]: best = (d, m+n*g/2, n*(1 if g > 0 else -1), t, abs(g))
+        assert best and best[0] < 4, ('no common wall', a, b); _, m, n, t, g = best; r = R[a]; z = r.deck.z; k = r.deck.no; num[k] = num.get(k, 0)+(no is None); c = lambda i, j: tuple(m+t*i*.55+n*j*(g/2+.05))
+        out.append(dict(tag=no or f'RO-{k:02d}-{num[k]}', a=a, b=b, p=tuple(map(float, m)), n=n, t=t, g=g, z=z, deck=k, w=1.10, h=2.15, type='RD1' if no else 'RO1', wall='PB1' if no else 'W1', poly=Polygon([c(-1, -1), c(1, -1), c(1, 1), c(-1, 1)])))
     return out
 # ---- the sliding double doors of the big halls, interior_gates.glb: one in every way of halls.WAYS, four wide insulated ones at the stores
 def _gate_nodes():
     import struct; d = open(f'{G.SRC}/interior_gates.glb', 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; return {q['name']: q for q in json.loads(d[20:20+n])['nodes'] if q['name'].startswith('Gate_')}
-TWIN_ = lambda q: not {'lock', 'swing'} & set(q.get('extras', {}))          # a sliding double door of a hall; the others are the locks of the oxygen rooms and the doors of the generator cells
+NO_ = lambda k: int(k.split('_')[1])
+FIRST, CELLS = 54, 68          # nodes 00 to 53 are the doors of rounds 1 to 3; 54 to 67 the locks at stairs P and the generator cells; from 68 on those of 31 December, late_gates()
 TWO_ = ('PROPELLANT', 'OXYGEN')                  # ways at the propellant halls and oxygen rooms: 2 h wall, 90 min door
 @functools.lru_cache(None)
-def gates():
+def old_gates():
     """[dict(i, tag, own, p, n, deck, z, hall, to, w, h, leaf, type, wall, rate, open_)]: w, h clear when open; own: no door number of a deck plan yet"""
-    import halls; N = {k: q for k, q in _gate_nodes().items() if TWIN_(q)}; out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('jump', (0., y, 0.), (0, 1 if y < halls.JUMP['y'] else -1), 'CORRIDOR GATE', 'HG1') for y in halls.JUMP['gates']]; assert len(N) == 2*len(L), (len(N), len(L)); num = {}
+    import halls; N = {k: q for k, q in _gate_nodes().items() if NO_(k) < FIRST}; out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('jump', (0., y, 0.), (0, 1 if y < halls.JUMP['y'] else -1), 'CORRIDOR GATE', 'HG1') for y in halls.JUMP['gates']]; assert len(N) == 2*len(L), (len(N), len(L)); num = {}
     TO = {'PROPELLANT': 'Propellant hall', 'OXYGEN': 'Oxygen room', 'SHIELD TANK': 'Shield tank, tunnel', 'CISTERN': 'Coolant cistern', 'NACELLE DRIVE': 'Nacelle drive', 'VEHICLE HOLD': 'Vehicle hold', 'MAIN CORRIDOR': 'Main corridor', 'ENERGY STORE': 'Energy store', 'CORRIDOR GATE': 'Across the main corridor'}
     for i, (h, p, n, w, ty) in sorted(enumerate(L), key=lambda q: q[1][0] == 'jump' or q[1][3] == 'ENERGY STORE'):          # the halls of round 3 last, so that the older doors keep their numbers
         q = N[f'Gate_{i:02d}_A']; t = q.get('translation', [0, 0, 0]); e = q['extras']; assert math.dist((t[0], -t[2], t[1]), p) < .15, ('gate off its way', i, p, t); two = w in TWO_; k = round((92-p[2])/4)
         d = next((v for z in DK if abs(z-p[2]) < .1 for v in DK[z].doors if v['kind'] == 'open' and math.dist(v['p'], p[:2]) < 1.3), None) if ty == 'HG1' and w != 'CORRIDOR GATE' else None; num[k] = num.get(k, 0)+(d is None)
-        out.append(dict(i=i, own=d is None, q=d, tag=None if d else f'HD-{k:02d}-{num[k]}', p=p, n=n, deck=k, z=p[2], hall=h, to=TO.get(w) or 'Stairs '+w.replace('STAIRS ', '').replace('  UP', '').replace('  AND  ', ' and '), sign=w, w=round(min(2*e['slide'], d['w'] if d else 9.), 2), h=min(e['height'], d.get('h', 2.4) if d else 2.44 if ty == 'HG1' else 3.6), leaf=(e['width'], e['height'], .11 if ty == 'HG1' else .28), type=ty, wall='W3' if two else 'W2', rate=1.5 if two else .75, open_='inside always, outside with permit' if w == 'CISTERN' else 'both sides'))
-    for z in {g['z'] for g in out if not g['own']}:
-        z_ = next(v for v in DK if abs(v-z) < .1); T_ = {id(e['q']): e['tag'] for e in doors(z_)}
-        for g in out:
-            if g['q'] is not None and g['tag'] is None and abs(g['z']-z) < .1: g['tag'] = T_[id(g['q'])]
+        out.append(dict(i=i, own=d is None, q=d, tag=None if d else f'HD-{k:02d}-{num[k]}', p=p, n=n, deck=k, z=p[2], hall=h, to=TO.get(w) or 'Stairs '+w.replace('STAIRS ', '').replace('  UP', '').replace('  AND  ', ' and '), sign=w, new=False, w=round(min(2*e['slide'], d['w'] if d else 9.), 2), h=min(e['height'], d.get('h', 2.4) if d else 2.44 if ty == 'HG1' else 3.6), leaf=(e['width'], e['height'], .11 if ty == 'HG1' else .28), type=ty, wall='W3' if two else 'W2', rate=1.5 if two else .75, open_='inside always, outside with permit' if w == 'CISTERN' else 'both sides'))
     return out
 @functools.lru_cache(None)
 def more_gates():
     """the other doors of interior_gates.glb, in the form of gates(): two in each lock of the oxygen rooms, two in each generator cell"""
     import halls; N = _gate_nodes(); O_ = halls.OXY_OUT; num = {}; out = []
-    for e in gates():
+    for e in old_gates():
         if e['own']: num[e['deck']] = max(num.get(e['deck'], 0), int(e['tag'].split('-')[2]))
     for k, q in sorted(N.items()):
-        if TWIN_(q) or k.endswith('_B'): continue
+        if not FIRST <= NO_(k) < CELLS or k.endswith('_B'): continue
         e = q['extras']; x, h, y = q['translation']; y = -y; lock = 'lock' in e; z = O_['levels'][e['lock']-1][0] if lock else -32.; dk = round((92-z)/4); tag = None
         if lock and e['door'] == 1: tag = next(d['tag'] for d in doors(int(z)) if d['type'] == 'LK1')
         else: num[dk] = num.get(dk, 0)+1; tag = f'HD-{dk:02d}-{num[dk]}'
-        i = int(k[5:7]); c = None if lock else ('A1', 'A2', 'B1', 'B2')[(i-min(int(n[5:7]) for n, v in N.items() if 'swing' in v['extras']))//2]
+        i = NO_(k); c = None if lock else ('A1', 'A2', 'B1', 'B2')[(i-min(NO_(n) for n, v in N.items() if 'swing' in v['extras']))//2]
         out.append(dict(i=i, tag=tag, p=(x, y, h), z=z, deck=dk, hall=('oxy_u' if z > 0 else 'oxy_l') if lock else 'reactor', cell=c, to=('Stairs P' if e['door'] else 'Lock to stairs P') if lock else f'Generator cell {c}', w=2*O_['door'] if lock else 1.10, h=2.10, leaf=(e['width'], e['height'], .10 if lock else .12), type='LK1' if lock else 'CD1', wall='W3' if lock else '-', rate=1.5 if lock else 0, slide=e.get('slide'), swing=e.get('swing')))
+    return out
+LATE = [('jump', 'CORRIDOR GATE', 'Main corridor, count line')]+4*[('oxy', 'OXYGEN LOCK', 'Lock, propellant hall to oxygen room')]+[('hangar', 'STAIRS', 'Stairs A'), ('hangar', 'STAIRS', 'Stairs D'), ('hangar', 'WORKSHOP', 'Hangar workshop'), ('hangar', 'PASSAGE', 'Passage of stairs D, middle')]+[('hangar', 'BAY', f'Corridor to bay {b}') for b in 'ABAB']+4*[('garden', 'GARDEN', 'Garden')]+2*[('fab', 'FABRICATION', 'Fabrication hall, entry pit')]+2*[('cargo', 'CARGO HOLD', 'Cargo hold')]+[('bow', 'BOW', 'Listening bay'), ('bow', 'BOW', 'Observatory')]+2*[('vehicle', 'VEHICLE HOLD', 'Vehicle hold')]+2*[('reactor', 'REACTOR HALL', 'Reactor hall')]+2*[('control', 'FLIGHT CONTROL', 'Flight control')]+4*[('heat', 'REACTOR HALL', 'Reactor hall')]+2*[('engine', 'REACTOR HALL', 'Reactor hall')]+2*[('nacelle', 'NACELLE DRIVE', 'Way through the pylon to the ship')]
+@functools.lru_cache(None)
+def late_gates():
+    """the doors of 31 December in the form of old_gates(): place, direction and size from the model, the names from LATE"""
+    N = _gate_nodes(); out = []; num = {}; assert max(map(NO_, N)) == CELLS+len(LATE)-1 and len(N) == 2*(CELLS+len(LATE))-8, 'number of doors in interior_gates.glb'
+    for e in old_gates()+more_gates():
+        if e['tag'] and e['tag'].startswith('HD'): num[e['deck']] = max(num.get(e['deck'], 0), int(e['tag'].split('-')[2]))
+    for i, (h, sg, to) in enumerate(LATE, CELLS):
+        q = N[f'Gate_{i:02d}_A']; e = q['extras']; t = q['translation']; p = (t[0], -t[2], t[1]); a = 2*math.atan2(q.get('rotation', [0, 0, 0, 1])[1], q.get('rotation', [0, 0, 0, 1])[3]); n = (round(-math.sin(a)), round(math.cos(a))); k = round((92-p[2])/4); nar = e['width'] < .8
+        z = next((z for z in DK if abs(z-p[2]) < .1), None); d = next((v for v in (DK[z].doors if z is not None else ()) if v['kind'] in ('open', 'stair') and math.dist(v['p'], p[:2]) < .5), None); two = sg in ('OXYGEN LOCK', 'STAIRS')
+        if d is None: num[k] = num.get(k, 0)+1
+        out.append(dict(i=i, own=d is None, q=d, tag=None if d else f'HD-{k:02d}-{num[k]}', p=p, n=n, deck=k, z=p[2], hall=('oxy_u' if p[2] > 0 else 'oxy_l') if h == 'oxy' else h, to=to, sign=sg, new=True, w=round(2*e['slide'], 2), h=min(e['height'], 2.15 if nar else 2.4 if d else 2.44), leaf=(e['width'], e['height'], .11), type='HG3' if nar else 'HG1', wall='W3' if two else 'W2', rate=1.5 if two else .75, open_='both sides'))
+    return out
+@functools.lru_cache(None)
+def gates():
+    """every sliding double door of interior_gates.glb: old_gates() and late_gates(). The doors of the locks at stairs P and of the cells are in more_gates()"""
+    out = old_gates()+late_gates()
+    for z, d in DK.items():
+        T_ = {id(e['q']): e['tag'] for e in doors(z)}
+        for g in out:
+            if g['q'] is not None and g['tag'] is None and id(g['q']) in T_: g['tag'] = T_[id(g['q'])]
     return out
 def gate_at(z, q):
     """the sliding double door in an opening of a deck plan"""
     import halls
     for h, p, n, w in halls.WAYS:
-        if abs(p[2]-z) < .1 and math.dist(p[:2], q['p']) < 1.3: return dict(type='HG1', wall='W2', rate=.75)
+        if abs(p[2]-z) < .1 and math.dist(p[:2], q['p']) < 1.3: return dict(type='HG1', wall='W2', rate=.75, w=9.)
+    for e in _late_at():
+        if abs(e[2]-z) < .1 and math.dist(e[:2], q['p']) < .5: return dict(type='HG3' if e[3] < .8 else 'HG1', wall='W3' if q['kind'] == 'stair' else 'W2', rate=1.5 if q['kind'] == 'stair' else .75, w=round(2*e[4], 2) if e[3] < .8 else 9.)
     return None
+@functools.lru_cache(None)
+def _late_at(): return [(q['translation'][0], -q['translation'][2], q['translation'][1], q['extras']['width'], q['extras']['slide']) for k, q in _gate_nodes().items() if NO_(k) >= CELLS and k.endswith('_A')]
 def no_leaf():
-    """openings from a corridor or a stair to a big hall that still have no leaf"""
-    return [e for z in DK if z != -60 for e in doors(z) if e['q']['kind'] == 'open' and e['type'] == 'OP1' and 'BAY A' not in str(e['q'].get('label')) and 'BAY B' not in str(e['q'].get('label'))]
+    """openings between a corridor or stair and a big hall that have no leaf"""
+    return [e for z in DK for e in doors(z) if e['q']['kind'] == 'open' and e['type'] == 'OP1' and e['q'].get('label') != 'READY ROOM']
 def say(l):
     """label of an opening as a sentence; bays keep their letter"""
     return l[:1].upper()+l[1:] if ('bay A' in l or 'bay B' in l) else l.capitalize().replace('Bay a', 'Bay A').replace('Bay b', 'Bay B')
 def bay_doors():
     """openings of the hangar island and the bay ends of deck 38 that the plan has only as holes, in the form of geom's doors"""
-    d = DK[-60]; out = []
+    d = DK[-60]; out = []; own = [q['p'] for q in d.doors]
     for g, z0, z1 in d.holes:
         x0, y0, x1, y1 = g.bounds
-        if z0 > 0 or (y1-y0 < 1.5 and not (x1-x0 > 5)) or (y1-y0 > 1.9 and x1-x0 > 1.5): continue
+        if any(math.dist(p, ((x0+x1)/2, (y0+y1)/2)) < .4 for p in own) or z0 > 0 or (y1-y0 < 1.5 and not (x1-x0 > 5)) or (y1-y0 > 1.9 and x1-x0 > 1.5): continue
         side = 'A' if x0+x1 > 0 else 'B'
         if x1-x0 > 5: out.append(dict(kind='open', p=((x0+x1)/2, (y0+y1)/2), w=x1-x0, h=z1, type='OP2', label=f'bay {side}, outer opening', poly=None))
         else:
@@ -148,7 +200,7 @@ LEAF, LAP = .05, .05                             # m: thickness of a leaf; what 
 def hang(z, e):
     """how the leaf is hung: only W1 and W2 have a pocket, and it has to end inside the room's own width"""
     q = e['q']
-    if e['type'] in ('GD1', 'LD1', 'PH1', 'OP1', 'OP2', 'PD1', 'PD2', 'HG1', 'HG2') or q['poly'] is None: return '-'
+    if e['type'] in ('GD1', 'LD1', 'PH1', 'OP1', 'OP2', 'PD1', 'PD2', 'HG1', 'HG2', 'HG3') or q['poly'] is None: return '-'
     p, t, n = np.array(q['p']), np.array(q['t']), np.array(q['n']); own = e['room'].fp if e['room'] else min((b for _, k, b in DK[z].shaft if k == 'stair'), key=lambda b: b.distance(Point(p))); m = p+n*(q['dep']+.12); L = LineString([m-t*30, m+t*30]).intersection(own); L = min(getattr(L, 'geoms', [L]), key=lambda g: g.distance(Point(m))) if not L.is_empty else L
     if L.is_empty: return 'C'
     ks = [float(np.dot(np.subtract(c, m), t)) for c in L.coords]; others = [float(np.dot(np.subtract(k['p'], m), t)) for k in DK[z].doors if k is not q and k.get('room') == q.get('room') and k['kind'] == 'room' and abs(np.dot(np.subtract(k['p'], p), n)) < .3]; hi = min([max(ks)]+[o-.7 for o in others if o > 0]); lo = max([min(ks)]+[o+.7 for o in others if o < 0]); free = max(hi, -lo)-e['w']/2; pocket = e['wall'] in ('W1', 'W2')
@@ -156,7 +208,12 @@ def hang(z, e):
 def stair_name(p): return STAIRS[min(G.CORES, key=lambda n: math.dist((G.CORES[n][0], G.CORES[n][2]), p))]
 floor_note = 'The floor level is the top of the field plate, 20 mm thick. Carpet and vinyl lie on top of it. The threshold where they meet a bare plate is at most 6 mm.'
 def bulk_tag(z, i): return f'PD-{DK[z].no:02d}-{i+1+(z == 0)}'          # PD-23-1 stood between the gates of the jump drive hall and is gone, the others keep their numbers
-def corridor_gates(): return sorted(e['p'][1] for e in gates() if e['sign'] == 'CORRIDOR GATE')
+def corridor_gates(): return sorted(e['p'][1] for e in old_gates() if e['sign'] == 'CORRIDOR GATE')          # the two at the jump drive hall
+def count_gate(): return next(e for e in gates() if e['sign'] == 'CORRIDOR GATE' and e['new'])          # HD-23-7 at y -73
+@functools.lru_cache(None)
+def built_pd(z):
+    """the pressure doors across the corridors that the 3D model has: BULK of source/corridors.py, read as text"""
+    t = open(os.path.join(HERE, '../source/corridors.py')).read().split('\n'); q = {}; exec('\n'.join(l for l in t if l.startswith(('_B = ', 'BULK = '))), q); return [tuple(p) for p in q['BULK'].get(z, ())]
 # ---- windows: the glass stands in the plane of the plate, and the plate leans
 @functools.lru_cache(None)
 def _edges(z): return [(np.array(a), np.array(b), (lambda t: np.array((-t[1], t[0])))((np.array(b)-a)/max(math.dist(a, b), 1e-9)), r) for r in DK[z].rooms if r.wins and r.area not in ('Bridge', 'Hangar') for a, b in zip(r.fp.exterior.coords, r.fp.exterior.coords[1:]) if math.dist(a, b) > .5]
@@ -241,7 +298,7 @@ def bulk_doors(z):
         for s in getattr(q, 'geoms', [q]):
             if s.geom_type != 'LineString' or s.length < 1.: continue
             p = np.array(s.interpolate(.5, True).coords[0]); u = along(l, p); a, b = min(g.edges, key=lambda e: LineString(e).distance(Point(p))+(1 if abs(np.dot(np.subtract(e[1], e[0])/max(math.dist(*e), 1e-6), u)) > .9 else 0)); t = np.subtract(b, a)/math.dist(a, b); n = np.array((-t[1], t[0])); c = LineString([p-n*4, p+n*4]).intersection(d.hall); c = min(getattr(c, 'geoms', [c]), key=lambda k: k.distance(Point(p))); m = np.array(c.interpolate(.5, True).coords[0]); out.append((tuple(m), tuple(n), c.length/2, nm))
-    return out
+    P_ = built_pd(z); out = [(min(P_, key=lambda p: math.dist(p, m)), n, w, nm) for m, n, w, nm in out]; assert len({p for p, *_ in out}) == len(out) == len(P_), ('pressure doors of the model and of the plan differ', z, len(out), len(P_)); return out
 @functools.lru_cache(None)
 def in_line(z):
     """room doors that stand in the wall of a bulkhead: [(door, bulkhead)]"""
@@ -290,12 +347,17 @@ def walker(fl, src):
 def worst(fl, best):
     import shapely; pr = shapely.prepared.prep(fl); q = [(x, y) for a in polys(fl) for x in np.arange(a.bounds[0]+.1, a.bounds[2], 1.) for y in np.arange(a.bounds[1]+.1, a.bounds[3], 1.) if pr.covers(Point(x, y))]+[c for a in polys(fl) for c in list(a.exterior.coords)[:-1]]; v = [(best(p), tuple(map(float, p))) for p in q]; assert all(d < 1e6 for d, _ in v), 'part of a floor has no way out'; return max(v), v
 def corners(z, w, new=False):
-    """{room: (metres from its farthest corner to a stair, that corner)}: shortest way in the empty room, 0.30 clear of the walls, through the better door, then the walk of the corridor"""
-    d = DK[z]; by = {r.id: r for r in d.rooms}; q = defaultdict(list); [q[r].append(m) for r, m in w.door_walks(new)]; dd = defaultdict(list); [dd[e['room']].append(e) for e in d.doors if e['kind'] == 'room']; out = {}
-    for i, ms in q.items():
-        f = max(polys(by[i].fp.buffer(-KEEP, join_style=2)), key=lambda g: g.area, default=None)
-        if f is None: continue
-        src = [(tuple(__import__('shapely').ops.nearest_points(f, Point(np.array(e['p'])+e['n']*(e['dep']+KEEP)))[0].coords[0]), m+e['dep']+2*KEEP) for e, m in zip(dd[i], ms)]; best = walker(f, src); out[i] = max((best(c), tuple(map(float, c))) for c in list(f.exterior.coords)[:-1])
+    """{room: (metres from its farthest corner to a stair, that corner)}: shortest way in the empty room, 0.30 clear of the walls, through the better door, or through a door into the next room and its door, then the walk of the corridor"""
+    d = DK[z]; by = {r.id: r for r in d.rooms}; q = defaultdict(list); [q[r].append(m) for r, m in w.door_walks(new)]; dd = defaultdict(list); [dd[e['room']].append(e) for e in d.doors if e['kind'] == 'room']; K_ = [e for e in links() if e['z'] == z]
+    def floor(i): return max(polys(by[i].fp.buffer(-KEEP, join_style=2)), key=lambda g: g.area, default=None)
+    def src(i): f = floor(i); return [(tuple(__import__('shapely').ops.nearest_points(f, Point(np.array(e['p'])+e['n']*(e['dep']+KEEP)))[0].coords[0]), m+e['dep']+2*KEEP) for e, m in zip(dd[i], q[i])]
+    def far(i, more=()): f = floor(i); best = walker(f, src(i)+list(more)); return max((best(c), tuple(map(float, c))) for c in list(f.exterior.coords)[:-1])
+    out = {i: far(i) for i in q if floor(i) is not None}
+    for i in {r for e in K_ for r in (e['a'], e['b'])} & set(out):
+        more = []
+        for e in K_:
+            if i in (e['a'], e['b']): o = e['b'] if i == e['a'] else e['a']; k = 1 if i == e['a'] else -1; g = e['g']/2+KEEP+.01; here, there = (__import__('shapely').ops.nearest_points(floor(r), Point(np.array(e['p'])+e['n']*(-k if r == i else k)*g))[0].coords[0] for r in (i, o)); more.append((tuple(here), walker(floor(o), src(o))(tuple(there))+math.dist(here, there)))
+        out[i] = far(i, more)
     return out
 def corridor_net(z, extra=()):
     """centre lines of route.net with the stairs put in as nodes"""
@@ -339,7 +401,7 @@ LIFE = {}
 def life():
     """walks of every deck: {z: dict(now = from the door, corner = from the farthest corner, shut = one stair closed, dead = dead ends)}. Kept in a file"""
     if LIFE: return LIFE
-    key = hashlib.sha1(b''.join(open(f, 'rb').read() for f in (f'{G.SRC}/deck_plan.json', f'{G.SRC}/layout.json', os.path.join(HERE, '../source/corridors.py'), __file__, G.__file__))).hexdigest()[:12]; f = os.path.join(HERE, f'.archlife_{key}.pkl')
+    key = hashlib.sha1(b''.join(open(f, 'rb').read() for f in (f'{G.SRC}/deck_plan.json', f'{G.SRC}/layout.json', os.path.join(HERE, '../source/corridors.py'), os.path.join(HERE, '../source/links.py'), __file__, G.__file__))).hexdigest()[:12]; f = os.path.join(HERE, f'.archlife_{key}.pkl')
     if os.path.exists(f): LIFE.update(pickle.load(open(f, 'rb'))); return LIFE
     for z in DK:
         if DK[z].paths: w = Walk(z); LIFE[z] = dict(now=w.out(), corner=corners(z, w), shut=shut(z), dead=dead_ends(z))

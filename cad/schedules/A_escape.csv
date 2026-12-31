@@ -5,7 +5,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 03TP01,Operations room,14,13.9,Stairs A,29.0,,
 03TP02,Stores,1,13.0,Stairs B,21.4,,
 03TA01,Office,6,34.9,Stairs A,45.6,,
-03RS01,Machinery room,2,20.4,Stairs L,42.9,,
+03RS01,Escape pods,0,20.4,Stairs L,42.9,,
 03RS02,Observation room,30,38.3,Stairs N,55.0,,
 03RS03,Machinery room,2,12.1,Stairs N,34.6,,
 03RS04,Observation room,30,17.8,Stairs N,34.3,,
@@ -237,37 +237,37 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 05RC22,Plant room,1,10.5,Stairs L,26.1,,
 05RC23,Plant room,1,7.3,Stairs L,23.3,,
 06TS01,Office,6,27.2,Stairs A,38.1,,
-06TS02,Briefing room,28,17.9,Stairs A,34.1,,
+06TS02,Escape pods,0,17.9,Stairs A,34.1,,
 06TS03,Computer room,2,13.0,Stairs B,24.9,,
 06TS04,Office,6,28.9,Stairs B,40.1,,
 06TF01,Stores,1,38.3,Stairs B,46.6,,
-06TP01,Office,6,32.2,Stairs A,43.3,,
-06TP02,Briefing room,28,22.9,Stairs A,39.7,,
+06TP01,Office,6,22.5,Stairs T,43.3,,
+06TP02,Escape pods,0,22.9,Stairs A,39.7,,
 06TP03,Computer room,2,19.3,Stairs B,31.0,,
 06TP04,Office,6,35.3,Stairs B,46.4,,
-06TA01,Office,6,50.5,Stairs A,62.3,,yes
-06TA02,Briefing room,28,52.6,Stairs A,66.4,,yes
+06TA01,Office,6,4.5,Stairs T,62.3,,yes
+06TA02,Briefing room,28,13.0,Stairs T,66.4,,yes
 06RS01,Machinery room,2,20.8,Stairs L,47.4,,
 06RS02,Workshop,6,44.1,Stairs L,58.6,,
 06RS03,Stores,1,31.8,Stairs N,40.9,,
-06RS04,Machinery room,2,15.2,Stairs N,29.3,,
+06RS04,Escape pods,0,15.2,Stairs N,29.3,,
 06RS05,Workshop,6,19.5,Stairs N,33.5,,
 06RS06,Stores,1,36.2,Stairs N,44.5,,
-06RS07,Machinery room,2,43.3,Stairs R,57.6,,
+06RS07,Escape pods,0,43.3,Stairs R,57.6,,
 06RS08,Workshop,6,19.5,Stairs R,33.6,,
 06RS09,Stores,1,17.4,Stairs R,25.3,,
 06RF01,Machinery room,2,31.3,Stairs R,53.9,,
 06RP01,Machinery room,2,24.0,Stairs L,39.6,,
 06RP02,Workshop,6,47.3,Stairs L,61.7,,yes
 06RP03,Stores,1,32.0,Stairs M,40.7,,
-06RP04,Machinery room,2,15.4,Stairs M,29.3,,
+06RP04,Escape pods,0,15.4,Stairs M,29.3,,
 06RP05,Workshop,6,19.7,Stairs M,33.4,,
 06RP06,Stores,1,36.4,Stairs M,44.9,,
-06RP07,Machinery room,2,48.3,Stairs R,62.6,,yes
+06RP07,Escape pods,0,48.3,Stairs R,62.6,,yes
 06RP08,Workshop,6,24.5,Stairs R,38.8,,
 06RP09,Stores,1,22.3,Stairs R,31.0,,
-06TC01,Storm shelter,40,46.1,Stairs A,60.9,,yes
-06TC02,Storm shelter,40,51.1,Stairs A,65.8,,yes
+06TC01,Storm shelter,40,19.2,Stairs T,60.9,,yes
+06TC02,Storm shelter,40,3.2,Stairs T,65.8,,yes
 06TC03,Vault,1,6.5,Stairs A,13.9,,
 06TC04,Power room,1,4.4,Stairs A,15.7,,
 06TC05,Power room,1,9.1,Stairs A,21.2,,
@@ -282,8 +282,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 06TC14,Washroom,6,31.4,Stairs B,38.2,,
 06TC15,Washroom,6,19.1,Stairs A,24.7,,
 06TC16,Cleaners room,0,8.8,Stairs B,13.6,,
-06TC17,Small store,0,54.3,Stairs A,64.3,,yes
-06TC18,Small store,0,58.3,Stairs A,68.8,,yes
+06TC17,Small store,0,10.9,Stairs T,64.3,,yes
+06TC18,Small store,0,7.0,Stairs T,68.8,,yes
 06TC19,Quiet room,6,13.2,Stairs A,21.3,,
 06TC20,Quiet room,6,20.0,Stairs A,26.4,,
 06TC21,Study,4,14.6,Stairs B,23.3,,
@@ -294,8 +294,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 06TC26,Small store,0,46.3,Stairs B,53.6,,
 06TK01,Corner lounge,12,41.4,Stairs B,55.0,,
 06TK02,Corner lounge,12,46.2,Stairs B,59.2,,
-06TK03,Corner lounge,12,38.8,Stairs A,52.4,,
-06TK04,Corner lounge,12,43.2,Stairs A,54.6,,
+06TK03,Corner lounge,12,27.5,Stairs T,52.4,,
+06TK04,Corner lounge,12,14.0,Stairs T,54.6,,
 06TV01,Wet riser,0,8.3,Stairs A,13.1,,
 06TV02,Power riser,0,7.0,Stairs B,9.2,,
 06TV03,Data riser,0,5.7,Stairs B,8.0,,
@@ -317,7 +317,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 06RC05,Air handling room,0,29.9,Stairs R,45.3,,
 06RC06,Washroom,6,24.9,Stairs R,40.2,,
 06RC07,Air handling room,0,40.1,Stairs M,59.5,,
-06RC08,Plant room,1,44.3,Stairs R,61.0,,yes
+06RC08,Plant room,1,38.2,Stairs R,61.0,,yes
 06RC09,Plant room,1,39.3,Stairs R,56.0,,
 06RC10,Plant room,1,42.6,Stairs M,59.3,,
 06RC11,Plant room,1,42.4,Stairs N,59.4,,
@@ -330,7 +330,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 06RC18,Plant room,1,25.7,Stairs M,44.5,,
 06RC19,Plant room,1,25.5,Stairs N,44.6,,
 06RC20,Plant room,1,39.9,Stairs N,59.7,,
-06RC21,Plant room,1,41.5,Stairs L,61.0,,yes
+06RC21,Plant room,1,35.2,Stairs L,61.0,,yes
 06RC22,Plant room,1,38.3,Stairs L,58.1,,
 06RC23,Plant room,1,11.1,Stairs L,27.2,,
 06RC24,Plant room,1,8.0,Stairs L,24.4,,
@@ -339,16 +339,16 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 07TS03,Gym,20,13.9,Stairs B,28.7,,
 07TS04,Officer cabin,1,25.8,Stairs C,37.1,,
 07TF01,Stores,1,3.8,Stairs C,11.8,,
-07TP01,Officer cabin,1,33.6,Stairs A,44.3,,
+07TP01,Officer cabin,1,24.3,Stairs T,44.3,,
 07TP02,Officer cabin,1,22.9,Stairs A,33.8,,
 07TP03,Gym,20,20.3,Stairs B,35.5,,
 07TP04,Officer cabin,1,32.2,Stairs C,43.5,,
-07TA01,Officer cabin,1,51.1,Stairs A,62.1,,yes
-07TA02,Officer cabin,1,59.9,Stairs A,71.5,,yes
-07TA03,Office,6,46.1,Stairs A,57.2,,
-07TC01,Storm shelter,40,48.0,Stairs A,63.0,,yes
-07TC02,Storm shelter,40,53.0,Stairs A,67.8,,yes
-07TC03,Power room,1,59.9,Stairs A,72.6,,yes
+07TA01,Officer cabin,1,7.0,Stairs T,62.1,,yes
+07TA02,Officer cabin,1,9.0,Stairs T,71.5,,yes
+07TA03,Office,6,22.7,Stairs T,57.2,,
+07TC01,Storm shelter,40,20.5,Stairs T,63.0,,yes
+07TC02,Storm shelter,40,4.5,Stairs T,67.8,,yes
+07TC03,Power room,1,8.6,Stairs T,72.6,,yes
 07TC04,Laundry,4,9.7,Stairs A,17.3,,
 07TC05,Laundry,4,14.7,Stairs A,22.5,,
 07TC06,Air plant,2,6.7,Stairs A,18.4,,
@@ -368,8 +368,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 07TC20,Small store,0,31.1,Stairs B,44.0,,
 07TK01,Winter garden,10,11.0,Stairs C,27.7,,
 07TK02,Winter garden,10,17.4,Stairs C,34.3,,
-07TK03,Winter garden,10,38.5,Stairs A,49.4,,
-07TK04,Winter garden,10,43.5,Stairs A,54.5,,
+07TK03,Winter garden,10,32.6,Stairs T,49.4,,
+07TK04,Winter garden,10,16.6,Stairs T,54.5,,
 07TV01,Wet riser,0,8.3,Stairs A,13.1,,
 07TV02,Power riser,0,7.0,Stairs B,9.2,,
 07TV03,Data riser,0,5.7,Stairs B,8.0,,
@@ -383,20 +383,20 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 08TS06,Crew cabin,4,35.4,Stairs C,42.8,,
 08TS07,Crew cabin,4,25.9,Stairs C,32.6,,
 08TF01,Crew cabin,4,8.1,Stairs C,15.3,,
-08TP01,Crew cabin,4,39.8,Stairs A,47.5,,
+08TP01,Crew cabin,4,21.6,Stairs T,47.5,,
 08TP02,Crew cabin,4,30.3,Stairs A,37.6,,
 08TP03,Crew cabin,4,24.2,Stairs A,31.7,,
 08TP04,Crew cabin,4,28.7,Stairs B,35.7,,
 08TP05,Lounge,24,26.3,Stairs B,40.8,,
 08TP06,Crew cabin,4,36.0,Stairs C,43.5,,
 08TP07,Crew cabin,4,26.5,Stairs C,33.3,,
-08TA01,Crew cabin,4,51.8,Stairs A,59.3,,
-08TA02,Crew cabin,4,60.4,Stairs A,68.5,yes,yes
-08TA03,Crew cabin,4,60.2,Stairs A,68.2,yes,yes
-08TA04,Crew cabin,4,51.4,Stairs A,59.3,,
-08TC01,Storm shelter,40,49.5,Stairs A,64.3,,yes
-08TC02,Storm shelter,40,54.5,Stairs A,69.2,,yes
-08TC03,Power room,1,61.6,Stairs A,75.3,yes,yes
+08TA01,Crew cabin,4,9.7,Stairs T,59.3,,
+08TA02,Crew cabin,4,3.2,Stairs T,68.5,,yes
+08TA03,Crew cabin,4,12.0,Stairs T,68.2,,yes
+08TA04,Crew cabin,4,20.8,Stairs T,59.3,,
+08TC01,Storm shelter,40,22.4,Stairs T,64.3,,yes
+08TC02,Storm shelter,40,6.4,Stairs T,69.2,,yes
+08TC03,Power room,1,10.3,Stairs T,75.3,,yes
 08TC04,Laundry,4,9.7,Stairs A,17.3,,
 08TC05,Laundry,4,14.7,Stairs A,22.5,,
 08TC06,Air plant,2,6.7,Stairs A,18.4,,
@@ -411,7 +411,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 08TC15,Air handling room,0,22.3,Stairs C,30.1,,
 08TC16,Electrical room,0,25.4,Stairs B,31.9,,
 08TC17,Telecom room,0,24.1,Stairs B,28.7,,
-08TC18,Pump room,0,58.5,Stairs A,69.0,,yes
+08TC18,Pump room,0,13.5,Stairs T,69.0,,yes
 08TC19,Electrical room,0,9.6,Stairs C,12.7,,
 08TC20,Washroom,6,19.0,Stairs B,26.2,,
 08TC21,Washroom,6,21.1,Stairs A,25.9,,
@@ -427,8 +427,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 08TC31,Study,4,19.5,Stairs C,26.6,,
 08TK01,Reading room,10,17.4,Stairs C,31.3,,
 08TK02,Reading room,10,18.0,Stairs C,32.1,,
-08TK03,Reading room,10,42.4,Stairs A,54.7,,
-08TK04,Reading room,10,46.9,Stairs A,56.9,,
+08TK03,Reading room,10,30.5,Stairs T,54.7,,
+08TK04,Reading room,10,16.9,Stairs T,56.9,,
 08TV01,Wet riser,0,8.3,Stairs A,13.1,,
 08TV02,Power riser,0,7.0,Stairs B,9.2,,
 08TV03,Data riser,0,5.7,Stairs B,8.0,,
@@ -445,11 +445,11 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 09TP03,Office,6,32.0,Stairs B,42.7,,
 09TP04,Office,6,44.3,Stairs C,56.2,,
 09TP05,Stores,1,32.4,Stairs C,40.7,,
-09TA01,Hydroponics,3,58.3,Stairs A,80.4,,yes
-09TA02,Office,6,51.5,Stairs A,62.2,,yes
-09TC01,Storm shelter,40,51.0,Stairs A,65.3,,yes
-09TC02,Storm shelter,40,59.8,Stairs A,77.4,,yes
-09TC03,Tank room,1,56.0,Stairs A,71.6,,yes
+09TA01,Hydroponics,3,6.3,Stairs T,80.4,,yes
+09TA02,Office,6,23.7,Stairs T,62.2,,yes
+09TC01,Storm shelter,40,23.9,Stairs T,65.3,,yes
+09TC02,Storm shelter,40,15.1,Stairs T,77.4,,yes
+09TC03,Tank room,1,7.9,Stairs T,71.6,,yes
 09TC04,Air plant,2,8.8,Stairs A,19.9,,
 09TC05,Power room,1,14.9,Stairs A,26.3,,
 09TC06,Air plant,2,6.7,Stairs A,18.4,,
@@ -480,8 +480,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 09TC31,Locker room,6,30.8,Stairs C,38.1,,
 09TK01,Corner lounge,12,23.4,Stairs C,35.7,,
 09TK02,Corner lounge,12,23.6,Stairs C,36.3,,
-09TK03,Corner lounge,12,43.4,Stairs A,54.7,,
-09TK04,Corner lounge,12,48.4,Stairs A,59.6,,
+09TK03,Corner lounge,12,33.8,Stairs T,54.7,,
+09TK04,Corner lounge,12,17.9,Stairs T,59.6,,
 09TV01,Wet riser,0,8.3,Stairs A,13.1,,
 09TV02,Power riser,0,7.0,Stairs B,9.2,,
 09TV03,Data riser,0,5.7,Stairs B,8.0,,
@@ -508,7 +508,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 10TA04,Crew cabin,4,39.3,Stairs Q,46.8,,
 10TC01,Storm shelter,40,34.6,Stairs Q,49.1,,
 10TC02,Storm shelter,40,20.2,Stairs Q,34.7,,
-10TC03,Tank room,1,7.0,Stairs Q,22.2,,
+10TC03,Tank room,1,3.0,Stairs T,22.2,,
 10TC04,Tank room,1,9.0,Stairs Q,24.6,,
 10TC05,Deep store,1,12.1,Stairs A,27.8,,
 10TC06,Deep store,1,17.1,Stairs A,32.8,,
@@ -561,6 +561,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 10TV03,Data riser,0,5.7,Stairs B,8.0,,
 10TV04,Power riser,0,7.0,Stairs C,9.2,,
 10TV05,Data riser,0,5.7,Stairs C,8.0,,
+10TC47,Pump room,0,3.0,Stairs T,,,
 11TS01,Crew cabin,4,48.8,Stairs A,56.4,,
 11TS02,Crew cabin,4,39.3,Stairs A,46.6,,
 11TS03,Crew cabin,4,30.0,Stairs A,37.0,,
@@ -820,7 +821,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 13TK12,Plant room,1,34.1,Stairs A,46.2,,
 13TK13,Plant room,1,40.6,Stairs A,50.8,,
 13TK14,Plant room,1,39.3,Stairs Q,49.0,,
-13TK15,Winter garden,10,52.4,Stairs Q,67.0,,yes
+13TK15,Winter garden,10,48.3,Stairs Q,67.0,,yes
 13TK16,Winter garden,10,26.7,Stairs Q,41.3,,
 13TV01,Wet riser,0,8.3,Stairs A,13.1,,
 13TV02,Power riser,0,7.0,Stairs B,9.2,,
@@ -875,8 +876,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 23EN02,Warehouse,2,8.5,Stairs HS,26.0,,
 23EN03,Repair shop,6,19.9,Stairs HS,37.1,,
 23EN04,Repair shop,6,30.0,Stairs HS,46.8,,
-23EN05,Repair shop,6,52.0,Stairs HS,64.5,,yes
-23EN06,Repair shop,6,52.0,Stairs HP,64.5,,yes
+23EN05,Repair shop,6,35.4,Stairs HS,64.5,,yes
+23EN06,Repair shop,6,35.5,Stairs HP,64.5,,yes
 23EN07,Repair shop,6,30.0,Stairs HP,46.5,,
 23EN08,Repair shop,6,19.9,Stairs HP,37.0,,
 23EN09,Warehouse,2,8.5,Stairs HP,26.0,,
@@ -885,8 +886,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 23EN12,Warehouse,2,8.2,Stairs HS,25.5,,
 23EN13,Warehouse,2,19.8,Stairs HS,37.0,,
 23EN14,Warehouse,2,30.0,Stairs HS,46.0,,
-23EN15,Warehouse,2,51.9,Stairs HS,68.8,,yes
-23EN16,Warehouse,2,51.9,Stairs HP,68.8,,yes
+23EN15,Warehouse,2,35.4,Stairs HS,68.8,,yes
+23EN16,Warehouse,2,35.4,Stairs HP,68.8,,yes
 23EN17,Warehouse,2,30.0,Stairs HP,46.0,,
 23EN18,Warehouse,2,19.7,Stairs HP,37.0,,
 23EN19,Warehouse,2,8.2,Stairs HP,25.5,,
@@ -966,8 +967,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 23EN93,Training room,24,12.1,Stairs A,30.8,,
 23EN94,Training room,24,17.5,Stairs A,37.2,,
 23EN95,Training room,24,23.0,Stairs A,44.7,,
-23EN96,Parts store,1,41.7,Stairs A,64.5,,yes
-23EN97,Parts store,1,38.1,Stairs EP,60.8,,yes
+23EN96,Parts store,1,33.9,Stairs A,64.5,,yes
+23EN97,Parts store,1,33.2,Stairs EP,60.8,,yes
 23EN98,Parts store,1,13.1,Stairs JP,39.7,,
 23EN99,Training room,24,12.9,Stairs JP,28.5,,
 23EN100,Training room,24,9.9,Stairs JP,36.7,,
@@ -978,35 +979,35 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 23EN105,Parts store,1,13.1,Stairs JS,30.1,,
 23EN106,Air handling room,0,25.7,Stairs JS,36.9,,
 23EN107,Repair shop,6,37.5,Stairs JS,59.1,,
-23EN108,Repair shop,6,47.1,Stairs A,66.8,,yes
+23EN108,Repair shop,6,44.2,Stairs JS,66.8,,yes
 23EN109,Parts store,1,47.0,Stairs A,67.2,,yes
 23EN114,Parts store,1,52.0,Stairs A,71.6,,yes
-23EN115,Parts store,1,52.1,Stairs A,75.2,,yes
-23EN116,Parts store,1,37.5,Stairs JP,60.2,,yes
+23EN115,Parts store,1,44.6,Stairs JP,75.2,,yes
+23EN116,Parts store,1,32.8,Stairs JP,60.2,,yes
 23EN117,Air handling room,0,25.7,Stairs JP,36.9,,
 23EN118,Parts store,1,13.1,Stairs JP,30.1,,
 23SV06,Aft riser,0,7.9,Stairs R,12.6,,
 24ES01,Workshop,6,28.7,Stairs JS,44.0,,
 24ES02,Stores,1,23.8,Stairs JS,31.9,,
-24ES03,Workshop,6,39.1,Stairs JS,54.1,,
+24ES03,Escape pods,0,39.1,Stairs JS,54.1,,
 24ES04,Stores,1,57.7,Stairs ES,60.6,,yes
-24ES05,Workshop,6,42.7,Stairs GS,57.5,,
+24ES05,Escape pods,0,42.7,Stairs GS,57.5,,
 24ES06,Stores,1,26.0,Stairs GS,35.0,,
 24ES07,Machinery room,2,10.0,Stairs GS,26.6,,
-24ES08,Workshop,6,28.7,Stairs GS,43.4,,
+24ES08,Escape pods,0,28.7,Stairs GS,43.4,,
 24ES09,Stores,1,22.9,Stairs HS,31.1,,
-24ES10,Machinery room,2,8.6,Stairs HS,25.5,,
+24ES10,Escape pods,0,8.6,Stairs HS,25.5,,
 24ES11,Office,6,24.2,Stairs HS,36.2,,
 24EP01,Workshop,6,28.7,Stairs JP,43.5,,
 24EP02,Stores,1,23.8,Stairs JP,32.0,,
-24EP03,Workshop,6,39.1,Stairs JP,53.8,,
+24EP03,Escape pods,0,39.1,Stairs JP,53.8,,
 24EP04,Stores,1,57.7,Stairs EP,60.5,,yes
-24EP05,Workshop,6,42.7,Stairs GP,57.7,,
+24EP05,Escape pods,0,42.7,Stairs GP,57.7,,
 24EP06,Stores,1,26.0,Stairs GP,34.7,,
 24EP07,Machinery room,2,10.0,Stairs GP,26.1,,
-24EP08,Workshop,6,28.7,Stairs GP,43.3,,
+24EP08,Escape pods,0,28.7,Stairs GP,43.3,,
 24EP09,Stores,1,22.9,Stairs HP,31.1,,
-24EP10,Machinery room,2,8.6,Stairs HP,25.0,,
+24EP10,Escape pods,0,8.6,Stairs HP,25.0,,
 24EP11,Office,6,24.2,Stairs HP,35.7,,
 24EK01,Lookout,3,14.5,Stairs GS,22.0,,
 24EK02,Lookout,3,14.5,Stairs GP,22.0,,
@@ -1037,8 +1038,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 24EN02,Warehouse,2,8.5,Stairs HS,26.0,,
 24EN03,Warehouse,2,19.9,Stairs HS,37.6,,
 24EN04,Warehouse,2,30.0,Stairs HS,46.5,,
-24EN05,Parts store,1,52.0,Stairs HS,65.4,,yes
-24EN06,Parts store,1,52.0,Stairs HP,65.4,,yes
+24EN05,Parts store,1,35.4,Stairs HS,65.4,,yes
+24EN06,Parts store,1,35.5,Stairs HP,65.4,,yes
 24EN07,Warehouse,2,30.0,Stairs HP,46.5,,
 24EN08,Warehouse,2,19.9,Stairs HP,37.6,,
 24EN09,Warehouse,2,8.5,Stairs HP,26.0,,
@@ -1047,8 +1048,8 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 24EN12,Warehouse,2,8.2,Stairs HS,25.5,,
 24EN13,Warehouse,2,19.8,Stairs HS,37.0,,
 24EN14,Warehouse,2,30.0,Stairs HS,46.0,,
-24EN15,Parts store,1,51.9,Stairs HS,64.7,,yes
-24EN16,Parts store,1,51.9,Stairs HP,64.7,,yes
+24EN15,Parts store,1,35.4,Stairs HS,64.7,,yes
+24EN16,Parts store,1,35.4,Stairs HP,64.7,,yes
 24EN17,Warehouse,2,30.0,Stairs HP,46.0,,
 24EN18,Warehouse,2,19.7,Stairs HP,37.0,,
 24EN19,Warehouse,2,8.2,Stairs HP,25.5,,
@@ -1079,7 +1080,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 24EN44,Cold room,1,12.4,Stairs C,32.3,,
 24EN45,Cold room,1,18.3,Stairs C,37.2,,
 24EN46,Cold room,1,28.0,Stairs C,47.5,,
-24EN47,Crop hall,2,39.9,Stairs C,61.0,,yes
+24EN47,Crop hall,2,34.2,Stairs C,61.0,,yes
 24EN48,Crop hall,2,52.3,Stairs C,73.5,,yes
 24EN49,Telecom room,0,35.1,Stairs GP,48.2,,
 24EN50,Cold room,1,34.4,Stairs GP,57.2,,
@@ -1089,7 +1090,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 24EN54,Electrical room,0,47.8,Stairs EP,55.5,,
 24EN55,Long store,1,4.4,Stairs C,8.9,,
 24EN56,Long store,1,10.8,Stairs C,15.4,,
-24EN57,Crop hall,2,52.8,Stairs ES,65.8,,yes
+24EN57,Crop hall,2,48.0,Stairs ES,65.8,,yes
 24EN58,Crop hall,2,31.6,Stairs ES,53.9,,
 24EN59,Crop hall,2,31.6,Stairs ES,56.5,,
 24EN60,Crop hall,2,45.8,Stairs C,66.3,,yes
@@ -1098,11 +1099,11 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 24EN63,Crop hall,2,11.8,Stairs C,31.4,,
 24EN64,Crop hall,2,18.2,Stairs C,37.9,,
 24EN65,Crop hall,2,23.7,Stairs C,46.6,,
-24EN66,Crop hall,2,42.0,Stairs C,60.3,,yes
+24EN66,Crop hall,2,34.6,Stairs C,60.3,,yes
 24EN67,Crop hall,2,52.2,Stairs C,73.1,,yes
 24EN68,Crop hall,2,31.6,Stairs EP,56.5,,
 24EN69,Crop hall,2,31.6,Stairs EP,53.9,,
-24EN70,Crop hall,2,53.0,Stairs EP,65.9,,yes
+24EN70,Crop hall,2,47.7,Stairs EP,65.9,,yes
 24EN71,Crop hall,2,1.1,Stairs D,11.2,,
 24EN72,Crop hall,2,8.1,Stairs D,18.2,,
 24EN73,Crop hall,2,10.2,Stairs ES,38.1,,
@@ -1163,14 +1164,14 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 24EN128,Battery room,0,7.5,Stairs JS,21.4,,
 24EN129,Air handling room,0,25.7,Stairs JS,36.9,,
 24EN130,Switchgear room,0,37.5,Stairs JS,60.0,,
-24EN131,Chiller room,1,47.1,Stairs A,70.2,,yes
+24EN131,Chiller room,1,44.2,Stairs JS,70.2,,yes
 24EN132,Water plant,2,47.0,Stairs A,68.7,,yes
-24EN133,Water plant,2,58.8,Stairs A,79.1,,yes
+24EN133,Water plant,2,55.6,Stairs A,79.1,,yes
 24EN134,Water plant,2,34.7,Stairs A,48.5,,
 24EN135,Recycling plant,3,34.8,Stairs A,48.4,,
-24EN136,Recycling plant,3,58.9,Stairs A,79.5,,yes
+24EN136,Recycling plant,3,55.3,Stairs A,79.5,,yes
 24EN137,Recycling plant,3,52.0,Stairs A,74.5,,yes
-24EN138,Chiller room,1,52.1,Stairs A,75.4,,yes
+24EN138,Chiller room,1,44.6,Stairs JP,75.4,,yes
 24EN139,Switchgear room,0,37.5,Stairs JP,60.0,,
 24EN140,Air handling room,0,25.7,Stairs JP,36.9,,
 24EN141,Battery room,0,7.9,Stairs JP,21.8,,
@@ -1207,7 +1208,7 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 36HA02,Office,6,10.1,Stairs F,19.9,,
 36HA03,Lounge,24,14.9,Stairs F,29.2,,
 36HA04,Office,6,34.1,Stairs F,43.9,,
-36HF01,Lounge,24,21.4,Stairs D,35.5,,
+36HF01,Escape pods,0,21.4,Stairs D,35.5,,
 36HF02,Briefing room,28,16.5,Stairs D,29.0,,
 36HF03,Office,6,33.2,Stairs D,43.3,,
 36HC01,Flight control,8,,,32.3,,
