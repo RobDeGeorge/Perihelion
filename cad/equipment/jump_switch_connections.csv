@@ -1,0 +1,4 @@
+what,x,y,z,direction,size
+"Jump lead, coaxial",1.0,0,3.0,up,jacket 0.60 m
+"Bars out, tube in tube",-2.3,0,1.8,to -x,copper 260/130 and 432/342 mm
+Control and charger supply,1.55,-1.15,1.7,up,open

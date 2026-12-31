@@ -67,7 +67,10 @@ fn find_parts(mut commands: Commands, names: Query<(Entity, &Name, &Transform), 
                 Some("Night") => (2.6e6, 40.0, Color::srgb(0.55, 0.70, 1.0)), // the observatory
                 Some("Cold") => (9.0e6, 46.0, Color::srgb(0.78, 0.90, 1.0)), // the cold store
                 Some("Water") => (7.0e6, 40.0, Color::srgb(0.35, 0.85, 0.95)), // inside the water tanks
+                Some("Soft") => (3.0e6, 40.0, warm), // 6 to 10 m over a floor
+                Some("Work") => (1.4e6, 30.0, warm), // 4 to 6 m
                 Some("Room") => (4.5e5, 20.0, warm),
+                Some("Niche") => (1.2e5, 8.0, warm), // refuges and other small places
                 _ => (1.6e5, 18.0, warm), // control room, kept dim so the bays read through the glass
             };
             commands.entity(entity).with_child(PointLight { color, intensity, range, radius: 0.4, ..default() });

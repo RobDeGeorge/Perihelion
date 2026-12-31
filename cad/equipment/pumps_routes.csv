@@ -1,0 +1,17 @@
+pump,set,run,system,"gap m, under 0.6"
+LP-32-1,P,HT-32-1 to pump,liquid hydrogen,0.000
+LP-32-1,P,HT-32-1 pump to manifold,liquid hydrogen,0.000
+LP-32-2,P,HT-32-2 to pump,liquid hydrogen,0.000
+LP-32-2,P,HT-32-2 pump to manifold,liquid hydrogen,0.000
+LP-32-3,P,HT-32-3 pump to manifold,liquid hydrogen,0.000
+LP-32-3,P,HT-32-3 to pump,liquid hydrogen,0.002
+LP-32-4,P,HT-32-4 to pump,liquid hydrogen,0.000
+LP-32-4,P,HT-32-4 pump to manifold,liquid hydrogen,0.000
+LP-32-5,P,HT-32-5 to pump,liquid hydrogen,0.000
+LP-32-5,P,HT-32-5 pump to manifold,liquid hydrogen,0.000
+LP-32-6,P,HT-32-6 pump to manifold,liquid hydrogen,0.000
+LP-32-6,P,HT-32-6 to pump,liquid hydrogen,0.002
+OP-32-1,P,LO-31-S to the engines,liquid oxygen,0.000
+OP-32-1,P,GO-32-S from the turbine,oxygen gas,0.000
+OP-32-2,P,LO-31-P to the engines,liquid oxygen,0.000
+OP-32-2,P,GO-32-P from the turbine,oxygen gas,0.000

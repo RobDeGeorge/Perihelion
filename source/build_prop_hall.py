@@ -48,7 +48,7 @@ def cells(d):
         y = YA
         while y < YB: yield from polys(OUT_.intersection(rect(x, y, x+d, y+d))); y += d
         x += d
-for q in cells(4.4): P = list(q.exterior.coords)[:-1]; fc(sh, [(*p, F) for p in P], UP, FLOOR, shade((.62, .63, .64), R.uniform(.88, 1.04))) if len(P) == 4 else [fc(sh, [(*P[i], F) for i in t_], UP, FLOOR, (.62, .63, .64)) for t_ in tessellate_polygon([[V((*p, 0)) for p in P]])]
+for q in cells(4.4): P = list(q.exterior.coords)[:-1]; fc(sh, [(*p, F) for p in P], UP, FLOOR, shade((.44, .45, .47), R.uniform(.88, 1.04))) if len(P) == 4 else [fc(sh, [(*P[i], F) for i in t_], UP, FLOOR, (.44, .45, .47)) for t_ in tessellate_polygon([[V((*p, 0)) for p in P]])]
 for q in cells(4.4): P = list(q.exterior.coords)[:-1]; c = shade(STEEL, R.uniform(.42, .6)); [fc(sh, [(*P[i], C) for i in t_], -UP, HULL, c) for t_ in tessellate_polygon([[V((*p, 0)) for p in P]])]
 for z, n in ((F, UP), (C, -UP)): fc(col, [(*p, z) for p in O_], n, HULL, OFF)
 def xo(y): return OUT_.intersection(LineString([(X0-1, y), (99, y)])).bounds[2]
@@ -269,9 +269,11 @@ if EMPTY is not None:
     for i in range(7): a = .35+i*.4; put(x+4.2*math.cos(a), y+4.2*math.sin(a), 0, math.pi*1.5+a+math.pi, stand)
     def mic(s, c): cyl(s, (0, 0, 0), (0, 0, .03), .18, None, 18, MECH, GUN); cyl(s, (0, 0, .03), (0, 0, 1.55), .015, None, 8, MECH, STEEL); cyl(s, (0, 0, 1.55), (0, -.12, 1.62), .03, .045, 12, PAINT, BLK); cabin.blob(s, (0, -.15, 1.64), (.055, .055, .055), MECH, STEEL, 1, 12)
     put(x, y-2.9, 0, math.pi, mic); put(x-3., y-3.6, 0, .4, lambda s, c: stores.guitar(s, 0, 0, 0, 0)); put(x+3.2, y-3.4, 0, -.5, lambda s, c: (box(s, (0, 0, .2), (.9, .6, .4), PAINT, WOOD, .02), text(s, 'SOPRANOS STAND HERE', .07, (0, -.302, .22), (1, 0, 0), UP, PAINT, YEL, 2)))
-    SOCK += [('Light_Room_Henry1', W(x, y, 5.5)), ('Light_Bay_Henry2', W(x, y, -14)), ('Light_Bay_Henry3', W(x, y, 18))]
+    SOCK += [('Light_Room_Henry1', W(x, y, 5.5)), ('Light_Work_Henry2', W(x, y, -14)), ('Light_Work_Henry3', W(x, y, 18))]
 
-for n, z, ps in (('Top', 31.5, ((48, -292), (76.5, -293), (72, -264), (59.5, -238))), ('Mid', 18.5, ((45.2, -292.5), (77.4, -293), (72, -264), (59.6, -238))), ('Side', 11, ((44.5, -277), (60, -298.6), (46, -245.5), (73.2, -252))), ('Lower', -17, ((46, -272.5), (46, -246))), ('Low', -4.5, ((45.2, -292.5), (77.4, -293), (72, -264), (59.6, -238))), ('Floor', -30.4, ((52, -297.4), (77, -292.5), (71, -264), (58.6, -238), (SX-6, SY), (KX-4, KY)))): SOCK += [(f'Light_Bay_{n}{i}', W(a, b, z)) for i, (a, b) in enumerate(ps)]
+# Lamps hang in the free places between the tanks and the wall, 4 to 5 m from both, and are weak ones: the strong Bay kind that hung here burnt everything white (see check_lamps.py).
+for n, z in (('Top', 30.5), ('Mid', 16), ('Low', -2.5), ('Lower', -16), ('Floor', -29.4)): SOCK += [(f'Light_Soft_{n}{i}', W(a, b, z)) for i, (a, b) in enumerate(((71, -264), (75, -294.7), (49.5, -266), (48, -294.7), (51, -233) if z > -20 else (60, -237)))]
+SOCK += [('Light_Work_Rink', W(SX-6.5, SY-3.5, F+6)), ('Light_Room_Kiosk', W(KX+1.2, KY-3.2, F+4))]
 SOCK.append(('Light_Room_Way', W(WX, -302, 2.2)))
 escape.fit('prop', [sh, tk, wk, pr], SOCK, sx)
 

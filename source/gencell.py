@@ -129,31 +129,55 @@ def electric(s):
     plate(s, (-.80, .615, .72), WEST, .62, .22, (('GEAR', .075, .035, BLK), ('8,000 IN   1,800 OUT', .036, -.055, BLK)), YEL)
 
 def services(s, c, far):
-    """pipes and cables from the outer wall of a cell to the side wall of the hall. far: cells ahead of and behind the reactor, whose pipes climb and cross over a big turbine"""
-    J = (.72, .73, .74); hot, cold = NA['hot'][0], NA['cold'][0]; wy = 13.0 if not far else 37.4
+    """pipes and cables from the outer wall of a cell to the side wall of the hall, at the heights of set M: hot 7.05 over the floor, cold 6.25, argon 5.25. far: cells ahead of and behind the reactor, whose pipes go round the end of the big turbines"""
+    J = (.72, .73, .74); hot, cold = NA['hot'][0], NA['cold'][0]; wy = 13.0 if not far else 37.4; ZH, ZC, ZA = 7.05, 6.25, 5.25
     def gutter(a, b):                                                                       # steel gutter under the sodium
         a, b = V(a), V(b); d = (b-a).normalized(); n = V((-d.y, d.x, 0)); L = (b-a).length; o = (a+b)/2; obox(s, o, d, n, UP, L/2, .36, .02, PAINT, STEEL_, 0, True); [obox(s, o+n*k*.35, d, n, UP, L/2, .012, .14, PAINT, STEEL_, 0, True) for k in (-1, 1)]
+    def post(x, y, h): hsolid(s, (x-.10, y-.10, 0), (x+.10, y+.10, h), PAINT, YEL); bx(s, x-.22, y-.22, 0, x+.22, y+.22, .04, STEEL); solid(c, c, (x-.12, y-.12, 0), (x+.12, y+.12, 2.4)); [box(s, (x, y, .3+.5*q), (.215, .215, .22), PAINT, BLK) for q in range(3)]
     if not far:
-        z = 4.05
-        for x, y, e, r, k, zz in ((cold, 5.1, 5.7, .30, COLD, 3.15), (hot, 4.4, 6.6, .30, HOT, 3.15), (ARG, 3.72, 7.5, .21, OCH, 2.95)): line(s, [(x, Y1, zz), (x, y, zz), (x, y, z), (e, y, z), (e, wy, z)], r, J, HULL, 18, 2.6, k)
-        for a, b in (((cold-.3, 5.1, 3.64), (6.06, 5.1, 3.64)), ((hot-.3, 4.4, 3.64), (6.96, 4.4, 3.64)), ((5.7, 4.75, 3.64), (5.7, wy, 3.64)), ((6.6, 4.05, 3.64), (6.6, wy, 3.64))): gutter(a, b)
-        for x in (4.7, 8.9): hsolid(s, (x-.09, 5.8, 0), (x+.09, 5.98, 3.42), PAINT, YEL); bx(s, x-.2, 5.7, 0, x+.2, 6.08, .03, STEEL)
-        bx(s, 4.6, 5.80, 3.42, 9.0, 5.98, 3.62, YEL); bx(s, 4.6, wy-.5, 3.42, 9.0, wy-.32, 3.62, YEL); [bx(s, x-.06, wy-.5, 3.2, x+.06, wy, 3.42, YEL) for x in (4.7, 8.9)]
+        for x, y, e, r, k, z in ((cold, 5.1, 5.7, .30, COLD, ZC), (hot, 4.4, 6.6, .30, HOT, ZH)): line(s, [(x, Y1, 3.15), (x, y, 3.15), (x, y, z), (e, y, z), (e, wy, z)], r, J, HULL, 18, 2.6, k); gutter((x-.3, y, z-.41), (e+.36, y, z-.41)); gutter((e, y-.35, z-.41), (e, wy, z-.41))
+        line(s, [(ARG, Y1, 2.95), (ARG, 3.72, 2.95), (ARG, 3.72, ZA), (ARG, wy, ZA)], .21, J, HULL, 18, 2.6, OCH)
+        for x in (4.7, 8.9): post(x, 5.89, ZC-.45)
+        for y0, y1 in ((5.80, 5.98), (wy-.5, wy-.32)):
+            bx(s, 4.6, y0, 3.42, 9.0, y1, 3.62, YEL); bx(s, 4.6, y0, ZC-.63, 9.0, y1, ZC-.43, YEL); bx(s, 6.5, y0, ZC-.43, 6.7, y1, ZH-.43, YEL); bx(s, ARG-.3, y0, ZA-.41, 4.7, y1, ZA-.21, YEL)
+        [bx(s, x-.06, wy-.5, z, x+.06, wy, z+.2, YEL) for x, z in ((4.7, 3.42), (8.9, 3.42), (4.7, ZC-.63), (8.9, ZC-.63), (ARG, ZA-.41))]; bx(s, 4.6, 5.80, ZA-.41, 4.8, 5.98, ZA-.21, YEL)
         label(s, (6.7, 5.80, 3.52), EAST, 3.2, 'SODIUM ABOVE.  UMBRELLAS DO NOT HELP', YEL, BLK, .10); label(s, (6.7, 5.98, 3.52), WEST, 3.2, 'SODIUM ABOVE.  UMBRELLAS DO NOT HELP', YEL, BLK, .10)
-        for x, r in ((*((x, .07) for x in OILX), *((x, .045) for x in FANX))): line(s, [(x, Y1, 3.2), (x, wy, 3.2)], r, OIL, PAINT, 10, 3.0, STEEL_)
         bx(s, CAB-.10, Y1, 3.15, CAB+.10, wy-.45, 3.18, STEEL_); [line(s, [(CAB+.055*k, Y1, 3.21), (CAB+.055*k, wy-.40, 3.21), (CAB+.055*k, wy-.40, 31.6)], .024, HOT, PAINT, 6, 99) for k in (-1, 0, 1)]; bx(s, CAB-.10, wy-.36, 3.2, CAB+.10, wy-.33, 31.6, STEEL_)
-        pts = [(5.7, 7.6), (6.6, 7.6)]
     else:
-        y = 3.74
-        for x, r, k, zz, z in ((cold, .30, COLD, 3.15, 11.95), (hot, .30, HOT, 3.15, 11.15), (ARG, .21, OCH, 2.95, 10.42)): line(s, [(x, Y1, zz), (x, y, zz), (x, y, z), (wy, y, z)], r, J, HULL, 18, 3.2, k)
-        gutter((cold+.3, y, 11.54), (wy, y, 11.54)); gutter((hot+.3, y, 10.74), (wy, y, 10.74))
-        for x, r, z in ((OILX[0], .07, 10.02), (OILX[1], .07, 9.84), (FANX[0], .045, 9.66), (FANX[1], .045, 9.52)): line(s, [(x, Y1, 3.2), (x, y-.12, 3.2), (x, y-.12, z), (wy, y-.12, z)], r, OIL, PAINT, 10, 3.6, STEEL_)
-        bx(s, CAB-.10, Y1+.08, 3.2, CAB+.10, Y1+.11, 9.42, STEEL_); bx(s, CAB-.10, y+.02, 9.34, wy-.45, y+.22, 9.37, STEEL_); [line(s, [(CAB+.055*k, Y1, 3.2), (CAB+.055*k, Y1+.14, 3.2), (CAB+.055*k, Y1+.14, 9.40), (CAB+.055*k, y+.12+.055*k, 9.40), (wy-.40, y+.12+.055*k, 9.40), (wy-.40, y+.12+.055*k, 31.6)], .024, HOT, PAINT, 6, 99) for k in (-1, 0, 1)]
-        for x in (11.3, 17.6, 28.95):                                                       # portal frames either side of the pipes would not fit beside the turbine: one post each, with arms
-            hsolid(s, (x-.15, y+.38, 0), (x+.15, y+.68, 12.4), PAINT, YEL); bx(s, x-.32, y+.2, 0, x+.32, y+.86, .04, STEEL); [bx(s, x-.10, y-.45, z-.14, x+.10, y+.38, z, YEL) for z in (11.54, 10.74, 10.21, 9.33)]; [box(s, (x, y+.53, .3+.5*q), (.32, .32, .22), PAINT, BLK) for q in range(4)]
-        label(s, (17.6, y+.38, 2.6), EAST, .9, 'SODIUM UP THERE', YEL, BLK, .09); label(s, (17.6, y+.68, 2.6), WEST, .9, 'SODIUM UP THERE', YEL, BLK, .09)
-        bx(s, 11.0, y-.42, 9.05, wy, y-.30, 9.30, YEL); bx(s, 11.0, y+.26, 9.05, wy, y+.38, 9.30, YEL)
-        for x, z in ((cold, 5.2), (hot, 5.2), (ARG, 5.2)): bx(s, x-.36, Y1+.05, z, x+.36, y+.34, z+.10, FRM)
+        for x, y, r, k, z, zz in ((cold, 14.2, .30, COLD, ZC, 3.15), (hot, 13.4, .30, HOT, ZH, 3.15), (ARG, 12.6, .21, OCH, ZA, 2.95)):
+            line(s, [(x, Y1, zz), (x, 3.74, zz), (x, 3.74, z), (x, y, z), (wy, y, z)], r, J, HULL, 18, 3.2, k)
+            if r > .25: gutter((x, 3.4, z-.41), (x, y+.35, z-.41)); gutter((x-.35, y, z-.41), (wy, y, z-.41))
+        bx(s, CAB-.10, Y1+.08, 3.2, CAB+.10, Y1+.11, 4.20, STEEL_); bx(s, CAB-.10, Y1+.11, 4.14, CAB+.10, 12.2, 4.17, STEEL_); bx(s, CAB-.10, 12.0, 4.14, wy-.45, 12.2, 4.17, STEEL_); [line(s, [(CAB+.055*k, Y1, 3.2), (CAB+.055*k, Y1+.14, 3.2), (CAB+.055*k, Y1+.14, 4.20), (CAB+.055*k, 12.1+.055*k, 4.20), (wy-.40, 12.1+.055*k, 4.20), (wy-.40, 12.1+.055*k, 31.6)], .024, HOT, PAINT, 6, 99) for k in (-1, 0, 1)]
+        for x in (9.6, 17.0, 23.4, 30.6, wy-.35):                                           # gantries across the run along the end of the hall
+            for y in (11.05, 14.85): post(x, y, ZH-.43 if y > 14 else ZA)
+            for a, b, z in ((11.05, 14.85, 3.99), (12.3, 14.85, ZA-.21), (12.9, 14.85, ZC-.43), (12.9, 14.85, ZH-.43)): bx(s, x-.09, a, z-.18, x+.09, b, z, YEL)
+            bx(s, x-.09, 12.9, ZA-.21, x+.09, 13.02, ZH-.43, YEL); bx(s, x-.09, 12.22, 3.99, x+.09, 12.34, ZA-.39, YEL)
+        for y in (6.2, 9.6):                                                                # and over the yard between the cell and the end of the hall
+            for x in (-1.75, 2.45): post(x, y, ZH-.43)
+            for z in (ZA-.21, ZC-.43, ZH-.43): bx(s, (-1.75, -1.75, -.15)[(ZA-.21, ZC-.43, ZH-.43).index(z)], y-.09, z-.18, 2.45, y+.09, z, YEL)
+            post(6.9, y, 4.14); bx(s, 5.2, y-.09, 3.96, 8.7, y+.09, 4.14, YEL)
+        for x in (13.3, 27.0): label(s, (x, 12.00, 4.60), EAST, 3.2, 'SODIUM ABOVE.  UMBRELLAS DO NOT HELP', YEL, BLK, .10)
+        for x, z in ((cold, 5.2), (hot, 5.2), (ARG, 4.6)): bx(s, x-.36, Y1+.05, z, x+.36, 4.08, z+.10, FRM)
+OILRUN = {   # set M: line along the side wall, heights of oil flow, oil back, cold oil flow, cold oil back, where they turn into the wall, and for A2 and B2 the line along the end of the hall
+    'A1': (31.25, (-22., -22.35, -22.7, -23.), -366., None), 'B1': (-31.25, (-22., -22.35, -22.7, -23.), -366., None),
+    'A2': (30.85, (-20.5, -20.85, -21.2, -21.5), -366.6, -310.4), 'B2': (-30.85, (-20.5, -20.85, -21.2, -21.5), -366.6, -377.6)}
+def oil(s, tag, hx, col):
+    """oil and cold oil from one cell to the side wall, in ship space, with the frames that carry them"""
+    m = PLACES[tag]; xw, zs, yw, ye = OILRUN[tag]; e = 1 if xw > 0 else -1; low = zs[-1]-.12
+    for x, r, z in zip((OILX[1], OILX[0], FANX[1], FANX[0]), (.10, .10, .075, .075), zs):
+        a, b = m @ V((x, Y1, 3.2)), m @ V((x, Y1+.35, 3.2)); P = [a, b, V((b.x, b.y, z))]
+        P += [V((b.x, ye, z)), V((xw, ye, z))] if ye else [V((xw, b.y, z))]
+        line(s, P+[V((xw, yw, z)), V((e*hx, yw, z))], r, OIL, PAINT, 12, 4., STEEL_); lb = m.to_3x3() @ V((0, 1, 0))
+        for q in (4.9, 7.5): box(s, b-lb*.2+UP*(q-3.2), (.2, .2, .1), PAINT, YEL)                # clips on the wall of the cell
+    if ye:
+        far = [xw*k for k in (.33, .58, .83)]; d = 1 if ye < CORE_Y else -1
+        for x in far:                                                                           # tall posts beside the run along the end of the hall, an arm under each pipe
+            yp = ye+d*.7; box(s, (x, yp, (F+zs[0]+.2)/2), (.2, .2, zs[0]+.2-F), PAINT, YEL); box(col, (x, yp, F+1.2), (.24, .24, 2.4)); box(s, (x, yp, F+.03), (.5, .5, .06), PAINT, STEEL)
+            for r, z in zip((.10, .10, .075, .075), zs): box(s, (x, ye+d*.28, z-r-.03), (.1, .94, .06), PAINT, YEL)
+    ys = [y for y in range(-376, -308, 6) if min(yw, ye or (m @ V((7, 0, 0))).y)-.5 < y < max(yw, ye or (m @ V((7, 0, 0))).y)+.5]
+    for y in ys:                                                                                # brackets on the side wall
+        box(s, ((xw+e*(hx-abs(xw))/2-e*.05), y, low-.05), (hx-abs(xw)+.3, .12, .1), PAINT, STEEL); box(s, (xw+e*.17, y, (zs[0]+.15+low)/2), (.06, .1, zs[0]+.15-low), PAINT, STEEL)
+    return len(ys)
 JOKE = {'A1': ('STARBOARD', 'THE QUIET ONE'), 'A2': ('BOW', 'NO BALL GAMES AGAINST THIS WALL'), 'B1': ('PORT', 'SHE HUMS IN B FLAT'), 'B2': ('STERN', 'ALSO B FLAT.  THEY ARE A CHOIR')}
 def names(s, tag):
     """what differs from cell to cell"""

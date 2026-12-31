@@ -1,5 +1,5 @@
 """For the checks: puts copies of the furnished rooms where rooms.json says they stand (Blender axes)."""
-import bpy, json
+import bpy, json, notch
 from mathutils import Matrix as M, Vector as V
 Y = 221.6                                               # the bridge's origin along the ship (bridge.YC)
 SPOTS = {                                               # places a person must be able to stand, in room space
@@ -36,7 +36,7 @@ SPOTS = {                                               # places a person must b
     'Bridge': {'door': (0, 205-Y, 0), 'dais': (.9, 214.2-Y, .36), 'dais front': (0, 217-Y, .36), 'walkway': (1, 226-Y, 0), 'helm port': (-3.9, 234.4-Y, 0), 'helm starboard': (3.9, 234.4-Y, 0), 'bow window': (0, 238.2-Y, 0),
                'starboard pit': (7.6, 219.4-Y, -1.1), 'starboard pit front': (7.6, 229-Y, -1.1), 'port pit': (-7.6, 219.4-Y, -1.1), 'port pit front': (-7.6, 229-Y, -1.1), 'starboard windows': (14.5, 222-Y, 0), 'port windows': (-14.5, 222-Y, 0),
                'starboard bow corner': (11.5, 234.5-Y, 0), 'port bow corner': (-11.5, 234.5-Y, 0), 'hologram': (12.9, 208.6-Y, 0), 'chart table': (-12.8, 208.8-Y, 0), 'racks': (15, 205.3-Y, 0)}}
-def spots(r): return SPOTS['Generator room' if r['id'] in ('06RS04', '06RS07', '06RP04', '06RP07') else r['type']]
+def spots(r): return {**SPOTS[r['type']], **notch.SPOTS.get(r['id'], {})}
 def sights(r, t):
     """lines of sight out through the glass, in room space: (window name, eye, point on the glass)"""
     if r['type'] in ('Laundry', 'Vault', 'Power room', 'Air plant', 'Tank room', 'Deep store', 'Storm shelter'): return       # no windows

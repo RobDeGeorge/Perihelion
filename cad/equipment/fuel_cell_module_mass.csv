@@ -1,0 +1,17 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Module, post",4,steel sheet,7850.0,0.001,0.01,0.0,0.000,0.000,1.099
+"Module, front and back",2,steel sheet,7850.0,0.004,0.03,0.1,0.000,0.000,1.099
+"Module, side",2,steel sheet,7850.0,0.002,0.02,0.0,0.000,-0.000,1.099
+"Module, roof",1,steel sheet,7850.0,0.002,0.01,0.0,0.001,0.001,2.199
+"Module, shelf",3,steel sheet,7850.0,0.002,0.02,0.1,0.000,-0.000,0.852
+"Cell stack, 184 cells",4,cell stack,2200.0,0.015,0.03,0.1,0.000,0.000,1.150
+"Stack, end plate",8,aluminium 2219,2840.0,0.001,0.00,0.0,0.000,0.000,1.150
+Converter to the DC bus,1,electronics,750.0,0.224,0.17,0.2,0.000,-0.000,1.750
+"Gas blowers, separators, cell pump, ion filter",1,"pumps, filters",1800.0,0.230,0.41,0.4,-0.000,-0.000,0.365
+"Module, pipe end, Product water",1,steel 304L,7900.0,0.000,0.00,0.0,-0.500,-0.335,2.125
+"Module, pipe end, Cooling water in, 55 degC",1,steel 304L,7900.0,0.000,0.00,0.0,-0.360,-0.215,2.125
+"Module, pipe end, Cooling water out, 70 degC",1,steel 304L,7900.0,0.000,0.00,0.0,-0.120,-0.030,2.125
+"Module, pipe end, Hydrogen, 5 bar",1,steel 304L,7900.0,0.000,0.00,0.0,0.100,0.120,2.125
+"Module, pipe end, Oxygen, 5 bar",1,steel 304L,7900.0,0.000,0.00,0.0,0.250,0.210,2.125
+"Module, pipe end, Vent of hydrogen side",1,steel 304L,7900.0,0.000,0.00,0.0,0.420,0.300,2.125
+TOTAL,,,,,,0.9,-0.000,-0.000,0.908

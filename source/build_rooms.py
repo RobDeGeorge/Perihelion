@@ -1,7 +1,7 @@
 """Furnished rooms. One model per room type, placed in every room of that type by rooms.json.
 Writes room_<type>.glb, room_<type>_collider.glb and rooms.json.   usage: python build_rooms.py <texdir> <outdir> 0 [render_dir [views]]"""
 from interior_kit import *
-import door_move
+import door_move, notch
 import json, cabin, bridge, mess, reactor, medbay, hydro, lounge, mach, genroom, gym, office, shop, galley, observe, stores, pods, eva, lab, comp, pilot, officer, brief, ops, senior, laundry, vault, power, air, tankroom, deep, shelter
 REN = sys.argv[4] if len(sys.argv) > 4 else None
 PLAN = json.load(open(f'{OUT}/deck_plan.json')); W = lambda q: V((q[0], -q[2], q[1])); B = lambda v: [round(v.x, 3), round(v.z, 3), round(-v.y, 3)]
@@ -63,7 +63,7 @@ for r in PLAN['rooms']:
     have = [loc(W(w)) for w in r['windows']]; miss = [i for i, x in enumerate(WINX) if min(abs(x-h) for h in have) > .3]; off = max((min(abs(x-h) for x in WINX) for h in have), default=0)
     door = loc(W(r['door'])); assert off < .06 and (r['type'] not in CORE or abs((a-b).length/2-CORE[r['type']][1].HX) < .01 and abs((a-d).length/2-CORE[r['type']][1].HY) < .01) and (abs(door) < slack or abs(door-door_move.MOVES[r['id']][1]) < .06), (r['id'], off, door)
     kind = r['type']; mv = door_move.MOVES.get(r['id'])
-    if mv and mv[0]: t = templates[kind]; kind += ' '+r['id']; templates[kind] = {**t, 'file': t['file'][:-4]+f"_{r['id'].lower()}.glb", 'collider': t['file'][:-4]+f"_{r['id'].lower()}_collider.glb", 'variants': [f'Setting_{mv[2]}']}      # a model of its own, made by build_room.py with DOOR=<room id>
+    if mv and mv[0]: t = templates[kind]; kind += ' '+r['id']; templates[kind] = {**t, 'file': t['file'][:-4]+f"_{r['id'].lower()}.glb", 'collider': t['file'][:-4]+f"_{r['id'].lower()}_collider.glb", 'variants': [f'Setting_{mv[2]}'], **({'lamps': notch.lamps(r['id'], t['lamps'])} if r['id'] in notch.NOTCH else {})}      # a model of its own, made by build_room.py with DOOR=<room id>
     gen = genroom.ROOMS.get(r['id'])
     if gen is not None: kind += ' '+r['id']; templates[kind] = dict(file='room_generator.glb', collider='room_generator_collider.glb', half=[mach.HX, mach.HY], height=[-.5, 3.4], variants=['Setting_A', 'Setting_B'], lamps=[dict(at=B(V(p)), strength=round(q*2.4, 2), range=w, colour=mach.COLOUR[c_]) for p, q, w, c_ in genroom.LAMPS])      # the four that held the turbine generators
     place.append(dict(id=r['id'], type=kind, at=B(o), yaw=round(math.atan2(out.y, out.x)-math.pi/2, 5), door=round(door, 3), variant=(2*k if r['type'] == 'Operations room' else k) % max(3, len(templates[r['type']]['variants'])) if kind == r['type'] else gen or 0, shut=[i+1 for i in miss]))

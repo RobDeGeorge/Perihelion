@@ -1,8 +1,8 @@
-"""The coolant cistern under the reactor: 120 x 80 x 12 m and 96 columns, empty but for a puddle, waiting for the day the reactor has to be drained. Reached from the lower engine plant on deck 35.
+"""The coolant cistern under the reactor: 120 x 80 x 12 m and 96 columns, empty and dry, with a floor of black mirror steel that everybody takes for a puddle, waiting for the day the reactor has to be drained. Reached from the lower engine plant on deck 35.
 Same origin, axes and deck grid as the shell. Writes interior_cistern.glb, its collider and hall_cistern.json.   usage: python build_cistern.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
 from hall_kit import *
 import halls, mach, cabin, stores, pods, eva, hall_out
-H = halls.CIST; HX, YA, YB, F, C, WX, WL = (H[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'ways', 'wall')); WZ = F+.14; pi = math.pi
+H = halls.CIST; HX, YA, YB, F, C, WX, WL = (H[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'ways', 'wall')); WZ = F+.012; pi = math.pi
 CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); DRED = (.6, .05, .03); WOOD = (.46, .28, .13); OAK = (.22, .13, .06); BRASS = (.62, .42, .12); ORANGE = (.82, .30, .05); GO = (.03, .30, .14); SKYB = (.12, .32, .50); STONE = (.46, .40, .32); BRICKS = (.34, .17, .10); COPPER = (.72, .30, .12)
 sh, cl, pr, wa = [Sec('Cistern_'+n) for n in ('Shell', 'Columns', 'Props', 'Water')]; ITEMS = []; SOCK = []; R.seed(92)
 XV, YV = V((1, 0, 0)), V((0, 1, 0)); _ob = obox
@@ -27,8 +27,11 @@ for (ax, ay), (bx, by) in zip(P_, P_[1:]+P_[:1]):
 for i in range(24):
     for j in range(16): x0, x1, y0, y1 = -HX+5*i, -HX+5*i+5, YA+5*j, YA+5*j+5; fc(sh, [(x0, y0, F), (x1, y0, F), (x1, y1, F), (x0, y1, F)], UP, HULL, shade(STONE, R.uniform(.55, .75)))
 fc(col, [(*p, F) for p in P_], UP, HULL, OFF); fc(col, [(*p, C) for p in P_], -UP, HULL, OFF)
-fc(wa, [(-HX, YA, WZ), (HX, YA, WZ), (HX, YB, WZ), (-HX, YB, WZ)], UP, WATER, OFF)
-WAY = 1.45                                                                                 # paths of planks just above the puddle
+MATS[46] = mk('MirrorSteel', None, (.020, .025, .030), .16, 1.)                              # the floor: stainless plates of 2 x 4 m, coloured dark, polished like a mirror, fine welded joints. Dry: no water may lie where hot coolant or sodium can come down
+fc(wa, [(-HX, YA, WZ), (HX, YA, WZ), (HX, YB, WZ), (-HX, YB, WZ)], UP, 46, OFF)
+for i in range(1, 60): fc(wa, [(-HX+2*i-.006, YA, WZ+.004), (-HX+2*i+.006, YA, WZ+.004), (-HX+2*i+.006, YB, WZ+.004), (-HX+2*i-.006, YB, WZ+.004)], UP, MECH, GUN)
+for j in range(1, 20): fc(wa, [(-HX, YA+4*j-.006, WZ+.004), (HX, YA+4*j-.006, WZ+.004), (HX, YA+4*j+.006, WZ+.004), (-HX, YA+4*j+.006, WZ+.004)], UP, MECH, GUN)
+WAY = 1.45                                                                                 # paths of planks just above the mirror: steel, painted like wood, bolted down
 XC, YC = [-55.+10*i for i in range(12)], [YA+5+10*j for j in range(8)]
 def path(x0, y0, x1, y1):
     al = abs(x1-x0) > abs(y1-y0); L = abs(x1-x0) if al else abs(y1-y0); n = max(1, round(L/.42)); xa, ya = min(x0, x1), min(y0, y1)
@@ -89,7 +92,9 @@ for wx in WX:                                                                   
     fc(sh, [(wx-.96, WL, F), (wx+.96, WL, F), (wx+.96, YA, F), (wx-.96, YA, F)], UP, FLOOR, STEEL, True); fc(sh, [(wx-.96, WL, F+2.6), (wx+.96, WL, F+2.6), (wx+.96, YA, F+2.6), (wx-.96, YA, F+2.6)], -UP, HULL, GREY, True); box(sh, (wx, WL+2, F+2.57), (.3, 2.4, .05), WHITE)
     for e in (-1, 1): fc(sh, [(wx+e*.96, WL, F), (wx+e*.96, YA, F), (wx+e*.96, YA, F+2.6), (wx+e*.96, WL, F+2.6)], (-e, 0, 0), HULL, CREAM, True); solid(sh, (wx+e*.96, YA, F), (wx+e*1.3, YA+.4, F+2.9), PAINT, YEL)
     solid(sh, (wx-1.3, YA, F+2.6), (wx+1.3, YA+.4, F+2.9), PAINT, YEL); sign(sh, (wx, YA+.02, F+3.5), YV, 3., .7, [('ENGINE PLANT  WAY OUT', .22, 0)], GO); solid(sh, (wx-1.2, YA-.3, F), (wx+1.2, YA+2.3, F+.1), HULL, GREY, 0); solid(sh, (wx-1.2, YA+.2, F+.1), (wx+1.2, YA+2.3, F+.2), PAINT, OAK, 0)
-    sign(sh, (wx+.955, WL+2., F+1.7), (-1, 0, 0), 2.4, .8, [('CISTERN', .26, .18), ('MIND THE PUDDLE', .14, -.08, YEL), ('IT WAS HERE FIRST', .14, -.27, YEL)], NAVY, WHT, .02); print('door cut', [hall_out.escape.cut(s, hall_out.escape.frame((wx, YA, F), (0, 1)), (-.955, -.05, .012), (.955, .8, 2.595)) for s in (sh, col)])
+    sign(sh, (wx+.955, WL+2., F+1.7), (-1, 0, 0), 2.4, .8, [('CISTERN', .26, .18), ('MIND THE PUDDLE', .14, -.08, YEL), ('IT IS STEEL.  IT IS SHY', .13, -.27, YEL)], NAVY, WHT, .02); [cyl(sh, (wx-.96, WL+.75, F+2.2-.26*i), (wx-.90, WL+.75, F+2.2-.26*i), .09, .075, 14, m) for i, m in enumerate((RED, GREEN))]
+    sign(sh, (wx-.955, WL+2.2, F+1.6), (1, 0, 0), 2.3, 1.05, [('GREEN: COME IN', .19, .32, YEL), ('THE REACTOR IS OFF AND THE FOUR', .09, .08), ('DUMP VALVES ARE LOCKED BY HAND', .09, -.07), ('RED: THIS DOOR WILL NOT OPEN', .10, -.26, YEL), ('IT HAS SEEN THE FILM', .08, -.41)], DRED, WHT, .02)
+    print('door cut', [hall_out.escape.cut(s, hall_out.escape.frame((wx, YA, F), (0, 1)), (-.955, -.05, .012), (.955, .8, 2.595)) for s in (sh, col)])
 
 # ================================================================== WHAT IT IS FOR: the dump pipes from the reactor
 for x in (-10, 10):
@@ -102,9 +107,9 @@ sign(pr, (0, (PY[1]+PY[2])/2+.0, F+3.4), (0, -1, 0), 7., 2.6, [('IF THESE OPEN: 
 def post(x, y, a, lines, bg, w=2.2, h=1.2):
     def f(s, c): [cyl(s, (e*w*.4, 0, 0), (e*w*.4, 0, 1.2+h), .03, None, 6, PAINT, STEEL) for e in (-1, 1)]; box(c, (0, 0, .8), (w, .15, 1.6)); sign(s, (0, 0, 1.05+h/2), (0, -1, 0), w, h, lines, bg)
     put(x, y, F, a, f)
-post(WX[1]+3.2, YA+5.2, 0, [('COOLANT CISTERN', .22, .38), ('96 COLUMNS, 1 PUDDLE', .15, .1, YEL), ('BUILT FOR THE WORST DAY', .13, -.14), ('USED FOR ALL THE OTHERS', .13, -.34)], NAVY); post(WX[0]-3.2, YA+5.2, 0, [('NO DIVING', .28, .32), ('DEPTH: 14 CM', .18, -.02, YEL), ('DAVE, THIS MEANS YOU', .14, -.32)], DRED)
+post(WX[1]+3.2, YA+5.2, 0, [('COOLANT CISTERN', .22, .38), ('96 COLUMNS, 0 PUDDLES', .15, .1, YEL), ('BUILT FOR THE WORST DAY', .13, -.14), ('USED FOR ALL THE OTHERS', .13, -.34)], NAVY); post(WX[0]-3.2, YA+5.2, 0, [('NO DIVING', .28, .32), ('DEPTH: 0 CM', .18, -.02, YEL), ('DAVE, THIS MEANS YOU', .14, -.32)], DRED)
 post(XC[4]-3.2, YC[3]-1.2, -.5, [('THIS HEAD IS NOT DEREK', .17, .36), ('THE NOSE IS A COINCIDENCE', .13, .08, YEL), ('CARVED BY: NOBODY', .13, -.14), ('CHISEL FOUND: YES', .13, -.34, YEL)], NAVY); post(XC[8]-3.4, YC[5]-.8, -.4, [('THE OTHER HEAD', .19, .32), ('ALSO NOT DEREK', .15, 0, YEL), ('RUB THE NOSE FOR LUCK', .13, -.28)], NAVY)
-def boat(s, c):                                                                            # gondola, 7 m, draws 10 cm; bow towards +y
+def boat(s, c):                                                                            # gondola, 7 m, steel painted like wood, bolted to the floor at its landing; bow towards +y
     ST = [(-3.6, .1, .9), (-2.8, .45, .55), (-1.2, .72, .42), (.8, .72, .42), (2.4, .45, .6), (3.6, .06, 1.25)]
     for a, b in zip(ST, ST[1:]):
         for e in (-1, 1):
@@ -113,10 +118,12 @@ def boat(s, c):                                                                 
         two_ = [(-a[1]*.62, a[0], max(.03, a[2]-.5)), (a[1]*.62, a[0], max(.03, a[2]-.5)), (b[1]*.62, b[0], max(.03, b[2]-.5)), (-b[1]*.62, b[0], max(.03, b[2]-.5))]; s.face(two_, PAINT, WOOD); s.face(two_[::-1], PAINT, WOOD)
     box(s, (0, -.4, .3), (1.0, .7, .24), CLOTH, DRED, .05); box(s, (0, -.75, .6), (1.0, .14, .6), CLOTH, DRED, .05); box(s, (0, 3.66, 1.45), (.03, .22, .5), MECH, STEEL); box(s, (0, 1.4, .3), (.9, .3, .05), PAINT, WOOD); [text(s, 'TAXI', .2, (e*.735, -.2, .30), (0, e, 0), UP, PAINT, YEL, 2) for e in (-1, 1)]
     eva.suit(s, 0, -2.6, .1, pi, (.75, .75, .78), 'GINO', None, 1., False); cyl(s, (0, -2.6, 1.72), (0, -2.6, 1.74), .24, None, 18, CLOTH, YEL); cabin.blob(s, (0, -2.6, 1.66), (.11, .13, .15), PAINT, (.55, .60, .62), 1, 12); cyl(s, (.35, -2.7, 2.4), (.8, -3.1, -.1), .025, None, 6, PAINT, WOOD); [cabin.blob(s, (e*.05, -2.49, 1.68), (.02, .02, .02), GREEN, OFF, 1, 6) for e in (-1, 1)]
-q = proto('Gondola'); boat(q, proto('c')); ITEMS.append(('Slide_Z_1_1000_Gondola', q, M.Translation((-30, (PY[1]+PY[2])/2, WZ-.05))))
-def landing(s, c): [cyl(s, (x, y, 0), (x, y, 1.5 if y > 0 else 1.1), .07, None, 8, PAINT, (WHT, DRED)[k % 2]) for k, (x, y) in enumerate(((-1.4, .9), (1.4, .9)))]; box(s, (0, 0, 1.9), (2.6, .06, .8), PAINT, NAVY); [text(s, t, z, (0, -.035, h), (1, 0, 0), UP, PAINT, k, 2) for t, z, h, k in (('GONDOLA', .26, 2.08, YEL), ('GOES THERE.  COMES BACK.  SINGS', .11, 1.8, WHT), ('FARE: ONE SONG', .11, 1.62, WHT))]; [cyl(s, (e*1.2, .04, 0), (e*1.2, .04, 2.3), .03, None, 6, PAINT, STEEL) for e in (-1, 1)]
+q = proto('Gondola'); boat(q, proto('c')); ITEMS.append(('Gondola', q, M.Translation((-30.4, PY[1]+5.1, F+.10)))); box(col, (-30.4, PY[1]+5.1, F+.35), (1.4, 6.6, .7))
+for y in (-1.6, 1.6): box(pr, (-30.4, PY[1]+5.1+y, F+.09), (1.1, .16, .17), MECH, GUN); [cyl(pr, (-30.4+e*.48, PY[1]+5.1+y, F+.17), (-30.4+e*.48, PY[1]+5.1+y, F+.20), .035, None, 6, MECH, STEEL) for e in (-1, 1)]      # what holds it to the floor
+for a, b in (((-30.4, PY[1]+1.5, F+1.0), (-31.2, PY[1]+.9, F+.75)), ((-31.2, PY[1]+.9, F+.75), (-31.8, PY[1]+.5, F+1.02))): cyl(pr, a, b, .02, None, 6, CLOTH, CREAM)      # mooring line, in case it changes its mind
+def landing(s, c): [cyl(s, (x, y, 0), (x, y, 1.5 if y > 0 else 1.1), .07, None, 8, PAINT, (WHT, DRED)[k % 2]) for k, (x, y) in enumerate(((-1.4, .9), (1.4, .9)))]; box(s, (0, 0, 1.9), (2.6, .06, .8), PAINT, NAVY); [text(s, t, z, (0, -.035, h), (1, 0, 0), UP, PAINT, k, 2) for t, z, h, k in (('GONDOLA', .26, 2.08, YEL), ('GOES NOWHERE.  SINGS ANYWAY', .11, 1.8, WHT), ('FARE: ONE SONG', .11, 1.62, WHT))]; [cyl(s, (e*1.2, .04, 0), (e*1.2, .04, 2.3), .03, None, 6, PAINT, STEEL) for e in (-1, 1)]
 put(-33.2, PY[1]+1.4, F, pi, landing)
-def concert(s, c):                                                                         # a piano on a raft, chairs in the wet
+def concert(s, c):                                                                         # a piano on a raft, chairs on the mirror
     box(s, (0, 0, .2), (5.4, 4., .1), PAINT, WOOD); [box(s, (x, 0, .08), (.2, 4., .16), PAINT, OAK) for x in (-2.4, 0, 2.4)]; box(c, (0, 0, .12), (5.4, 4., .25))
     top = [(-.8, -.9), (.8, -.9), (.8, .2), (.35, .7), (.05, 1.3), (-.45, 1.5), (-.8, 1.2)]
     for a, b in zip(top, top[1:]+top[:1]): s.face([(*a, .95), (*b, .95), (*b, 1.25), (*a, 1.25)], PAINT, BLK)
@@ -126,15 +133,15 @@ def concert(s, c):                                                              
 put(35, YC[4]+4.6, F, .3, concert)
 for i in range(4):
     for j in range(3): put(31.2+1.1*i+.3*j, PY[1]+4.4-1.1*j, F, 0, lambda s, c: (box(s, (0, 0, .46), (.44, .44, .05), PAINT, DRED), box(s, (0, -.2, .75), (.44, .04, .5), PAINT, DRED), [cyl(s, (a*.18, b*.18, 0), (a*.18, b*.18, .45), .02, None, 5, PAINT, STEEL) for a in (-1, 1) for b in (-1, 1)], box(c, (0, 0, .4), (.45, .45, .8))))
-post(40.2, PY[1]+4., .5, [('PUDDLE MUSIC', .24, .36), ('BRING WELLIES', .16, .04, YEL), ('THE ECHO KNOWS', .13, -.2), ('ALL THE WORDS', .13, -.38)], (.20, .05, .16))
-def drip(s, c): cyl(s, (0, 0, 0), (0, 0, .5), .34, .42, 18, MECH, STEEL, False); cyl(s, (0, 0, .4), (0, 0, .41), .4, None, 18, WATER, OFF); box(c, (0, 0, .25), (.8, .8, .5)); box(s, (1.0, 0, 1.35), (1.1, .06, .7), PAINT, NAVY); cyl(s, (1.0, .05, 0), (1.0, .05, 1.7), .03, None, 6, PAINT, STEEL); [text(s, t, z, (1.0, -.035, h), (1, 0, 0), UP, PAINT, k, 2) for t, z, h, k in (('DRIP NUMBER', .11, 1.56, WHT), ('4,118,202', .2, 1.32, YEL), ('PLIP HAS LEFT THE BUILDING', .055, 1.1, WHT))]
+post(40.2, PY[1]+4., .5, [('PUDDLE MUSIC', .24, .36), ('NO WELLIES NEEDED', .15, .04, YEL), ('THE ECHO KNOWS', .13, -.2), ('ALL THE WORDS', .13, -.38)], (.20, .05, .16))
+def drip(s, c): cyl(s, (0, 0, 0), (0, 0, .5), .34, .42, 18, MECH, STEEL, False); cyl(s, (0, 0, .4), (0, 0, .41), .4, None, 18, PAINT, BLK); box(c, (0, 0, .25), (.8, .8, .5)); box(s, (1.0, 0, 1.35), (1.1, .06, .7), PAINT, NAVY); cyl(s, (1.0, .05, 0), (1.0, .05, 1.7), .03, None, 6, PAINT, STEEL); [text(s, t, z, (1.0, -.035, h), (1, 0, 0), UP, PAINT, k, 2) for t, z, h, k in (('DRIP NUMBER', .11, 1.56, WHT), ('4,118,202', .2, 1.32, YEL), ('THE LAST ONE.  FIXED.  WE MISS IT', .05, 1.1, WHT))]
 put(-46.8, PY[2]+2.2, F, 0, drip); q_ = random.Random(6)
 for cx, cy, n in ((3.6, PY[2]+4.6, 13), (-37, PY[2]-4.4, 7), (27, PY[0]+5, 5), (-4, PY[3]-7, 4)): [stores.duck(pr, cx+.5*math.sqrt(i)*math.cos(i*2.4), cy+.5*math.sqrt(i)*math.sin(i*2.4), WZ-.03, q_.uniform(0, 6), q_.uniform(1.6, 2.6) if i else 7.) for i in range(n)]
-post(6.2, PY[2]+2.2, 0, [('DUCK CONFERENCE', .19, .3), ('TODAY: WATER.  FOR OR AGAINST', .12, -.02, YEL), ('QUIET PLEASE', .14, -.3)], GO)
+post(6.2, PY[2]+2.2, 0, [('DUCK CONFERENCE', .19, .3), ('TODAY: WHO TOOK THE WATER', .12, -.02, YEL), ('QUIET PLEASE', .14, -.3)], GO)
 def golf(s, c): cyl(s, (0, 0, .0), (0, 0, .2), 1.8, 1.6, 28, CLOTH, (.03, .26, .13)); cyl(s, (.5, .3, .2), (.5, .3, 2.2), .02, None, 6, PAINT, WHT); s.face([(.5, .3, 2.2), (.5, .3, 1.8), (1.1, .3, 2.0)], CLOTH, DRED); s.face([(1.1, .3, 2.0), (.5, .3, 1.8), (.5, .3, 2.2)], CLOTH, DRED); cabin.disc(s, (.5, .3, .205), (1, 0, 0), YV, .08, PAINT, BLK, 14); [cabin.blob(s, (a, b, z), (.04, .04, .04), PAINT, WHT, 1, 8) for a, b, z in ((-.6, .2, .24), (2.4, .4, .16), (3., -1., .16), (-2.6, .5, .16), (2.2, 1.9, .16))]
-put(-24.6, PY[3]-5., F, 0, golf); post(-21.8, PY[3]-3.6, pi, [('HOLE 7', .28, .3), ('WATER HAZARD: YES', .15, -.04, YEL), ('LAND HAZARD: NO', .15, -.3)], GO)
-put(WX[1]-2.6, YA+1.2, F, 0, lambda s, c: ([(cyl(s, (.32*i-.9, f*.13, 0), (.32*i-.9, f*.13, .42), .075, None, 10, PAINT, (GO, YEL, DRED, NAVY, GO, ORANGE)[i])) for i in range(6) for f in (-1, 1)], box(c, (0, 0, .3), (2., .5, .6)), text(s, 'WELLIES.  RETURN THEM DRY', .12, (0, -.5, .02), (1, 0, 0), UP, PAINT, WHT, 1)) and None)
-sign(sh, (WX[1]-3.1, YA+.02, F+2.1), YV, 2.6, .8, [('WELLIES', .26, .14), ('RETURN THEM DRY.  SOMEHOW', .11, -.18, YEL)], NAVY); put(-8.2, YA+1.4, F, 0, lambda s, c: pods.bucket(s, 0, 0, YEL)); put(XP[2]+.4, PY[3]+.2, F+.215, 2.6, lambda s, c: cabin.cat(s, 0, 0, 0)); sign(sh, (0, YB-.02, F+3.6), (0, -1, 0), 8., 2., [('END OF THE CISTERN', .55, .5), ('ABOVE YOU: ONE REACTOR.  THEN YOU GO HOME', .24, -.15, YEL), ('ECHO TESTED DAILY.  DAILY.  DAILY.', .22, -.6)], NAVY)
+put(-24.6, PY[3]-5., F, 0, golf); post(-21.8, PY[3]-3.6, pi, [('HOLE 7', .28, .3), ('WATER HAZARD: IN THEORY', .13, -.04, YEL), ('LAND HAZARD: NO', .15, -.3)], GO)
+put(WX[1]-2.6, YA+1.2, F, 0, lambda s, c: ([(cyl(s, (.32*i-.9, f*.13, 0), (.32*i-.9, f*.13, .42), .075, None, 10, PAINT, (GO, YEL, DRED, NAVY, GO, ORANGE)[i])) for i in range(6) for f in (-1, 1)], box(c, (0, 0, .3), (2., .5, .6)), text(s, 'WELLIES.  THEY ARE DRY', .12, (0, -.5, .02), (1, 0, 0), UP, PAINT, WHT, 1)) and None)
+sign(sh, (WX[1]-3.1, YA+.02, F+2.1), YV, 2.6, .8, [('WELLIES', .26, .14), ('RETURN THEM DRY.  EASY NOW', .11, -.18, YEL)], NAVY); put(-8.2, YA+1.4, F, 0, lambda s, c: pods.bucket(s, 0, 0, YEL)); put(XP[2]+.4, PY[3]+.2, F+.215, 2.6, lambda s, c: cabin.cat(s, 0, 0, 0)); sign(sh, (0, YB-.02, F+3.6), (0, -1, 0), 8., 2., [('END OF THE CISTERN', .55, .5), ('ABOVE YOU: ONE REACTOR.  THEN YOU GO HOME', .24, -.15, YEL), ('ECHO TESTED DAILY.  DAILY.  DAILY.', .22, -.6)], NAVY)
 
-SOCK += [(f'Light_Room_W{i}', V((x, WL+2, F+2.2))) for i, x in enumerate(WX)]+[(f'Light_Bay_{i}{j}', V((x, y, F+4.6))) for i, x in enumerate((-50, -30, -10, 10, 30, 50)) for j, y in enumerate((YA+10, YA+40, YA+70)) if (i+j) % 2 == 0 or j == 1]
+SOCK += [(f'Light_Niche_W{i}', V((x, WL+2, F+2.2))) for i, x in enumerate(WX)]+[(f'Light_Soft_{i}{j}', V((x, y, F+4.6))) for i, x in enumerate((-50, -30, -10, 10, 30, 50)) for j, y in enumerate((YA+10, YA+40, YA+70)) if (i+j) % 2 == 0 or j == 1]
 E = 1.7; hall_out.finish('cistern', 'Coolant cistern', [sh, cl, pr, wa], ITEMS, SOCK, (-HX, WL+.05, F), (HX, YB, C), {'in': ((WX[1], YA+1.2, F+E), (4, -350, F+4), 13), 'long': ((50, PY[1], F+E), (-50, PY[1], F+3), 14), 'dump': ((0, PY[1]-6, F+E), (0, -340, F+5), 13), 'head': ((XC[4]+3., YC[3]-5, F+E), (XC[4], YC[3], F+1.6), 15), 'head2': ((XC[8]-1., YC[5]-4.2, F+E), (XC[8], YC[5], F+1.6), 15), 'music': ((32, PY[1]-1, F+E), (35, YC[4]+4, F+1.6), 14), 'boat': ((-24, PY[1], F+E), (-31, PY[1]+13, F+1), 14), 'ducks': ((0, PY[2], F+E), (4, PY[2]+4.6, F+.6), 14), 'golf': ((-20, PY[3]-1, F+E), (-25, PY[3]-5, F+.7), 14), 'fore': ((20, PY[3], F+E), (0, YB, F+3), 13)})
