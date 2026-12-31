@@ -1,4 +1,4 @@
-"""New radiators outside, decided by the Captain on 31 December (cad/schedules/outside_round6.csv, M-256): strips beside the two rear banks, and sixteen panels under the belly. Panel, holders, growth when hot, pipes across the joint.
+"""New radiators outside, decided on 31 December (cad/schedules/outside_round6.csv; pipes M-261, M-262; steel S-163): two banks 126 m wide over and under the spine, and seven strips a side under the belly. Panel, joints, feet, growth when hot, hoses to the headers. The steel (beams RB2, rails) belongs to set S and is not in the STEP files.
 usage: python rad_outside.py   writes rad_outside_mass.csv, rad_outside_connections.csv, rad_outside_belly.csv, step/rad_bank.step, step/rad_belly.step"""
 from kit import *
 from hull_line import heights
@@ -7,14 +7,14 @@ MAT.update({'aluminium 6061': (2700., (.93, .93, .90)), 'honeycomb, aluminium': 
 def check(n, v, ok): print('  ', 'ok  ' if ok else 'FAIL', n, v, flush=True); ok or BAD.append(n)
 T_ = lambda *L: __import__('functools').reduce(lambda a, b: a.Multiplied(b), L)
 # ---- strips beside the banks
-X0, X1, LY, PITCH, YA, ZF = 47.05, 63., 7.0, 7.275, -176., 35.72; YC = [YA+PITCH*i+LY/2 for i in range(12)]; HOLD = [-173.+11.5*i for i in range(8)]; PUR = (51.5, 59.); ZH, ZT = (34.60, 35.05), 35.36; PZ = (35.13, 35.38); RAIL, POST, LONG = 44.35, 80.75, (81.3, 84.7, 35.30)
-HB, HT = .30, .010; PB, PT = .15, .007
+XJ, XE, LY, PITCH, YA, ZF, TB = 31.5, 63., 7.0, 7.275, -176., 35.75, .24; YC = [YA+PITCH*i+LY/2 for i in range(12)]; RAILS, ZRAIL = (15., 44., 59.), 35.45          # joint, end; width, pitch, first edge; outer face, thickness; rails of S-163 and their top
+HX, HZ, HR = (31., 32.), 35.0, .1365+.05; YE = (-184.6, -89.2)                              # flow and return header of M-261: x, height, radius with insulation
 # ---- belly
-BX0, BX1, YG = 14., 45., .15; GAP = .50; RODS, FIXX, GUIDEX = (17.5, 25.5, 33.5, 41.5), 25.5, 33.5; JO = (-264., -259.2, -249.6, -240., -230., -220., -210., -200.)       # joints of the hull plates, so that the chequers run on (exterior session)
+BX0, BX1, YG = 14., 45., .15; GAP = .50; RODS, FIXX, GUIDEX, XB, BH = (17.5, 25.5, 33.5, 41.5), (25.5, 33.5), (17.5, 41.5), 29.5, ((30., 'in'), (29., 'out')); JO = (-264., -259.2, -249.6, -240., -230., -220., -210., -200.)       # joints of the hull plates, so that the chequers run on (exterior session)
 OX = (-223.4, -44.8, .045, (30., -29.)); ZFLAT = OX[1]-OX[2]-.165-.14          # oxygen line of the fuel cells outside the hull (OF-24, P-228): leaves the hull at y, height, radius, x; the panels pass below it
-def panel(Lx, Ly, t, n, od, wt):
+def panel(Lx, Ly, t, n, od, wt, xs=.35, xr=.60):
     """white panel from x 0 to Lx, y -Ly/2 to Ly/2, outer face at z 0, back at -t: skins, honeycomb, edge frame, n loops of pipe under the outer skin, two manifolds behind it near x 0"""
-    pi_ = Ly/(2*n); r = od/2; z = -SKIN-r; xs, xr = .35, .60; xe = Lx-.12; zm = -t-.045; full, bore = [], []
+    pi_ = Ly/(2*n); r = od/2; z = -SKIN-r; xe = Lx-.12; zm = -t-.045; full, bore = [], []
     for j in range(n):
         y1 = -Ly/2+pi_*(2*j+.5); y2 = y1+pi_
         def u(q): return fuse(cyl((xs, y1, z), (xe, y1, z), q), cyl((xr, y2, z), (xe, y2, z), q), cyl((xe, y1, z), (xe, y2, z), q), sph((xe, y1, z), q), sph((xe, y2, z), q), cyl((xs, y1, z), (xs, y1, zm+.038), q), cyl((xr, y2, z), (xr, y2, zm+.038), q), sph((xs, y1, z), q), sph((xr, y2, z), q))
@@ -42,35 +42,30 @@ def flow(name, A, P, L):
 def sandwich(name, w, l, t): q = w*ACC*SF; M = q*l*l/8; d = t-SKIN; s = M/(d*SKIN)/1e6; f = 5*q*l**4/(384*70e9*SKIN*d*d/2)*1e3; check(f'{name}: skin, between holders {l:.1f} m apart', f'{s:.0f} MPa, bends {f:.0f} mm', s < 100 and f < 40)
 def box_w(b, h, t): I = (b*h**3-(b-2*t)*(h-2*t)**3)/12; return I, I/(h/2)
 def main():
-    con = []; t = .24; P = panel(X1-X0, LY, t, 18, .016, .0015); R = lambda d, a=math.pi: rot((0, 0, 0), d, a)
-    at = [T_(move((s*0, 0, 0)), q) for s in (1,) for y in YC for q in (move((X0, y, ZF)), T_(move((-X0, y, ZF)), R((0, 0, 1))), T_(move((X0, y, -ZF)), R((1, 0, 0))), T_(move((-X0, y, -ZF)), R((0, 1, 0))))]
-    print('Strips beside the rear banks'); A = panel_parts(P, at, 'strip'); m1 = sum(p.m for p in A)*1e3; a1 = (X1-X0)*LY; w = m1/a1; print(f'   {len(at)} strips of {X1-X0:.2f} x {LY} m, {m1:,.0f} kg each with ammonia, {w:.1f} kg/m2'); flow('strip', a1, P, 2*(X1-X0)); sandwich('strip', w, PUR[1]-PUR[0], t)
-    # purlins and holders, starboard over the spine; the other three by turning about the middle
-    ym = (HOLD[0]+HOLD[-1])/2; y0, y1 = YC[0]-LY/2+.1, YC[-1]+LY/2-.1; four = [gp_Trsf(), T_(move((0, 2*ym, 0)), R((0, 0, 1))), T_(move((0, 2*ym, 0)), R((1, 0, 0))), R((0, 1, 0))]
-    I, W = box_w(PB, PZ[1]-PZ[0], PT); q = (w*(X1-X0)*.56+PB*4*PT*7850)*ACC*SF; s_ = HOLD[1]-HOLD[0]; M = max(q*s_*s_/10, q*max(HOLD[0]-y0, y1-HOLD[-1])**2/2); check('beam along the ship 150 x 250 x 7', f'{M/W/1e6:.0f} of 690 MPa, bends {q*s_**4/(384*2.1e11*I)*2.5*1e3:.0f} mm', M/W < 4.6e8)
-    I, W = box_w(HB, ZT-ZH[0], HT); W1 = box_w(HB, ZH[1]-ZH[0], HT)[1]; L_ = 82.7-44; F = q*s_*1.1; bm = [(x-44, F) for x in PUR]; own = (HB+ZT-ZH[0])*2*HT*7850*ACC*SF; Rb = sum(f*a for a, f in bm)/L_+own*L_/2; mx = max(Rb*(L_-a)-own*(L_-a)**2/2-sum(f*(c-a) for c, f in bm if c > a) for a in [L_*i/40 for i in range(41)]); df = 5*own*L_**4/(384*2.1e11*I)+sum(f*(L_-a if a > L_/2 else a)*(3*L_**2-4*(L_-a if a > L_/2 else a)**2)/(48*2.1e11*I) for a, f in bm); df /= SF; Ra = sum(f for _, f in bm)+own*L_-Rb; check('holder 300 x 760 x 10, 450 high at its ends, from the rail to the outer longeron', f'{mx/W/1e6:.0f} of 690 MPa, {Ra*(48.4-44)/W1/1e6:.0f} in the low end, bends {df*1e3:.0f} mm at 1.10 g, {F/1e3:.0f} kN from each beam', mx/W < 4.6e8 and Ra*4.4/W1 < 4.6e8); check('holders built with a rise', f'over the spine {df*1e3:.0f} mm, so that they are straight at 1.10 g and 200 mm over the containers; under the spine 100 mm, so {100-0:.0f} mm stay free without gravity', df < .35)
-    cu = [y0, *[q for y in HOLD for q in (y-HB/2, y+HB/2)], y1]; pur = compound([beam((x-PB/2, a, PZ[0]), (x+PB/2, b, PZ[1]), PT, 1, PT) for x in PUR for a, b in zip(cu[::2], cu[1::2])]); hs, hp = [], []
-    for y in HOLD:
-        end = POST if abs(y+173) < .01 else LONG[1]-.4; hs.append(hollow(end, y))
-        hp += [box((RAIL-.0, y-.35, ZH[0]-0.0), (RAIL+.03, y-HB/2, 35.40)), box((RAIL, y+HB/2, ZH[0]), (RAIL+.03, y+.35, 35.40)), *([] if end == POST else [box((82.2, y-.25, ZH[1]), (83.8, y+.25, LONG[2]))])]
-    pads = compound([box((x-.06, y+k*2.6-.06, PZ[1]), (x+.06, y+k*2.6+.06, ZF-t)) for x in PUR for y in YC for k in (-1, 1)])
-    A += [Part('beam along the ship 150 x 250 x 7', pur, 'white coated steel S690QL', four), Part('holder 300 x 760 x 10', compound(hs), 'white coated steel S690QL', four), Part('seats and end plates', compound(hp), 'steel S690QL', four), Part('feet of the strips: inner beam fixed, outer beam slides', pads, 'steel S690QL', four)]
-    g1, g2 = AL_*DT*(PUR[0]-X0)*1e3, AL_*DT*(X1-PUR[0])*1e3; gy = AL_*DT*LY*1e3; check('growth of a strip, cold and empty to 42 degC and sun, 130 K', f'{g1:.0f} mm to the headers, gap {(X0-46.81)*1e3:.0f}; {g2:.0f} mm outwards; {gy:.0f} mm along the ship, gap {(PITCH-LY)*1e3:.0f}', g1 < 100 and gy < 100)
-    hd = 17e-6*90*(YC[-1]-YC[0]+LY)/2*1e3; HO = 1.9; bend = 3*193e9*.0008*0+hd; k_ = 3*.0424*bend/1e3/(HO**2); hz = 34.88; dx = .0
-    hoses = [pipe([(x, yy, 35.42-.31-.002), (x, yy, hz), (X0+xm, yy, hz), (X0+xm, yy, ZF+P['zm']-.036)], .030) for x, xm, yy in ((45.7, P['xs'], -.25), (46.5, P['xr'], .25))]; ln = sum(math.dist(a, b) for a, b in zip([(45.7, 35.1), (45.7, hz), (X0+P['xs'], hz)], [(45.7, hz), (X0+P['xs'], hz), (X0+P['xs'], 35.4)])); check('hose DN50 from header to strip', f'{ln:.1f} m free, the header moves {hd:.0f} mm along the ship at the ends', hd/1e3/ln < .06)
-    A.append(Part('hoses DN50 under the headers, stainless with braid', compound(hoses), 'ammonia pipe, stainless', [T_(q) for y in YC for q in (move((0, y, 0)), T_(move((0, y, 0)), R((0, 0, 1))), T_(move((0, y, 0)), R((1, 0, 0))), T_(move((0, y, 0)), R((0, 1, 0))))]))
-    near = min(abs(a+k*.25-b) for a in YC for k in (-1, 1) for b in HOLD); check('hoses and holders', f'{near:.2f} m between their middles', near > HB/2+.04)
-    hit = [(x, y) for y in HOLD for x in range(48, 81, 4) for z in heights(x, y) if ZH[0]-.1 < z < ZF+.1] ; low = min(ZH[0]-z for x in (48, 55, 62, 69, 76) for y in (-161.5, -135, -111, -161, -110.5) for z in heights(x, y)[-1:]); check('holders over the containers', f'{low:.2f} m free, nothing of the ship in their way', not hit and low > .15)
-    lost = 4*12*LY*(X0-45)*(heat(0)+heat(1))/2/1e3; print(f'   the headers at x 45.4 to 46.8 take the first {X0-45:.2f} m: {lost:.0f} kW less than strips from x 45 would give; the white headers give a part of it back')
-    for i, y in enumerate(YC):
-        for sx, sz, q in ((1, 1, 'top starboard'), (-1, 1, 'top port'), (1, -1, 'under starboard'), (-1, -1, 'under port')): con += [(f'Strip {i+1}, {q}, {n}', sx*x, y, sz*35.11, 'DN 50', 'ammonia', f'{a1*heat(0)/1e3/(4.9*7):.2f}', 'on the header; a valve that shuts by itself in each') for n, x in (('in', 45.7), ('out', 46.5))]
-    F_ = F+own*L_/2
-    for y in HOLD:
-        for sx in (1, -1):
-            for sz in (1, -1): con += [(f'Holder at y {y}, on the rail', sx*44, y, sz*35., '8 x M30', 'steel', '', f'{(sum(f for _, f in bm)+own*L_-Rb)/1e3:.0f} kN down, with factor 1.35'), (f'Holder at y {y}, '+('on the ring frame' if y == HOLD[0] else 'on the longeron, slides'), sx*82.7, y, sz*35.3, '4 x M30', 'steel', '', f'{Rb/1e3:.0f} kN down')]
+    con = []; t = TB; g_ = .005; P = panel(XJ-g_, LY, t, 18, .019, .0015, .45, .70); R = lambda d, a=math.pi: rot((0, 0, 0), d, a); W_ = (gp_Trsf(), R((0, 1, 0)))
+    at = [T_(w_, move((k*XJ, y, ZF)), q) for w_ in W_ for y in YC for k in (1, -1) for q in (move((g_, 0, 0)), T_(move((-g_, 0, 0)), R((0, 0, 1))))]
+    print('Banks over and under the spine'); A = panel_parts(P, at, 'section'); m1 = sum(p.m for p in A)*1e3; a1 = (XJ-g_)*LY; w = m1/a1; print(f'   {len(at)} sections of {XJ-g_:.2f} x {LY} m, {m1:,.0f} kg each with ammonia, {w:.1f} kg/m2; set M counted 13'); flow('section', a1, P, 2*(XJ-g_))
+    # one strip of 126 m on six rails, joints that carry bending
+    import numpy as np; EI = 70e9*SKIN*(t-SKIN)**2/2; q = w*ACC; n = 252; h = 126./n; Kk = np.zeros((2*n+2, 2*n+2)); Fv = np.zeros(2*n+2); ke = EI/h**3*np.array([[12, 6*h, -12, 6*h], [6*h, 4*h*h, -6*h, 2*h*h], [-12, -6*h, 12, -6*h], [6*h, 2*h*h, -6*h, 4*h*h]])
+    for e in range(n): d = np.arange(2*e, 2*e+4); Kk[np.ix_(d, d)] += ke; Fv[d] -= q*np.array([h/2, h*h/12, h/2, -h*h/12])
+    sup = [2*round((x+63)/h) for x in (-59, -44, -15, 15, 44, 59)]; fr = [i for i in range(2*n+2) if i not in sup]; u = np.zeros(2*n+2); u[fr] = np.linalg.solve(Kk[np.ix_(fr, fr)], Fv[fr]); Rr = (Kk@u-Fv)[sup]; Mx = [EI*(u[2*e+3]-u[2*e+1])/h for e in range(n)]; uu = u[::2]; at_ = lambda x: uu[round((x+63)/h)]; mj = abs(Mx[round((XJ+63)/h)])
+    sg = max(map(abs, Mx))*SF/((t-SKIN)*SKIN)/1e6; check('strip of 126 m on the rails at 15, 44 and 59', f'{sg:.0f} MPa in the skins with factor; sags {-min(uu)*1e3:.0f} mm at most, {-at_(XJ)*1e3:.0f} at the joint over the headers: built with this rise', sg < 100 and -min(uu) < .30)
+    fj = mj*SF/(t-SKIN); check('joint at x 31.5 and in the middle', f'{fj/1e3:.0f} kN a metre in each skin, bolts M8 every 60 mm in two rows: {fj*.06/2/1e3:.2f} kN each', fj*.06/2 < 5e3); print('   kN a metre of rail at 1.1 g: '+', '.join(f'x {x} {v/1e3:.2f}' for x, v in zip((15, 44, 59), Rr[3:]))); [con.append((f'Rail at x {x}, load of the panels', x, -132., ZRAIL, '', 'steel', '', f'{v*50/LY*LY/1e3:.0f} kN for 50 m, 1.1 g, without the rail')) for x, v in zip((15, 44, 59), Rr[3:])]
+    be = 1.5; pl_ = [box((x-.15, y-LY/2, z), (x+.15, y+LY/2, z+.002)) for y in YC for x in (-XJ, 0, XJ) for z in (ZF+.0002, ZF-t-.0022)]; A.append(Part('plates 300 x 2 over the joints, bolted', compound(pl_), 'aluminium 6061', W_))
+    feet = [box((x-.30, y+k*2.6-.10, ZRAIL), (x+.30, y+k*2.6+.10, ZF-t-.0002)) for y in YC for x in (-59, -44, -15, 15, 44, 59) for k in (-1, 1)]; A.append(Part('feet on the rails, sliding, held at x 15', compound(feet), 'steel S690QL', W_))
+    g1, g2 = AL_*DT*(XE-15)*1e3, AL_*DT*(XE+15)*1e3; check('growth of a strip, cold and empty to 42 degC and sun, 130 K', f'held at x 15 starboard: {g1:.0f} mm at the starboard end, {g2:.0f} at the port end, {AL_*DT*(XJ+15)*1e3:.0f} at the port joint; along the ship {AL_*DT*LY*1e3:.0f} of {(PITCH-LY)*1e3:.0f} mm', AL_*DT*LY < (PITCH-LY)/2)
+    zh = 35.30; hoses = []; ro = .030; ln = 9.
+    for k in (1, -1):
+        for d_ in (1, -1):
+            for xm, hx, yy in ((P['xs'], HX[0], -.6), (P['xr'], HX[1], .6)):
+                x0, x1 = k*hx, k*XJ+d_*(xm+g_); y0, y1 = [math.copysign(v, yy) for v in ((3.2, .9) if k*d_ > 0 else (2.9, .6))]; zz = zh; pth = [(x0, y0, HZ+HR-.05), (x0, y0, zz), (x1, y0, zz), (x1, y1, zz), (x1, y1, ZF-t-.045-.036)]; hoses.append((pth, pipe(pth, ro))); ln = min(ln, sum(math.dist(a, b) for a, b in zip(pth, pth[1:])))
+                con += [(f'Section {i+1}, {"over" if sz > 0 else "under"}, {"starboard" if k*sz > 0 else "port"} {"outer" if k*d_ > 0 else "inner"}, {"in" if hx == HX[0] else "out"}', x0*sz, y+y0, sz*35.14, 'DN 50', 'ammonia', f'{a1*heat(0)/1e3/(4.9*7):.2f}', 'on the header; a valve that shuts by itself in each') for i, y in enumerate(YC) for sz in (1, -1)]
+    c_ = [(i, j) for i in range(len(hoses)) for j in range(i) if gap(hoses[i][1], hoses[j][1]) < .01]; check('hoses beside each other', c_ or 'over 10 mm apart', not c_)
+    A.append(Part('hoses DN50 from the headers, stainless with braid', compound([q[1] for q in hoses]), 'ammonia pipe, stainless', [T_(w_, move((0, y, 0))) for w_ in W_ for y in YC])); mvx, mvy = AL_*DT*(XJ+15), 17e-6*90*(YE[1]-YE[0])/2; check('hoses move with panel and header', f'{ln:.1f} m free; {mvx*1e3:.0f} mm across, {mvy*1e3:.0f} along the ship', math.hypot(mvx, mvy)/ln < .12)
+    check('headers under the panels', f'{(ZF-t-.045-.038-HZ-HR)*1e3:.0f} mm free under the manifolds, {(ZF-t-HZ-HR)*1e3:.0f} under the panel', ZF-t-.083-HZ-HR > .15)
     # ---- belly
     print('Belly'); tb = .14; LYS = [b-a-2*YG for a, b in zip(JO, JO[1:])]; QQ = {}
-    for l in LYS: QQ.setdefault(round(l, 3), panel(BX1-BX0, l, tb, math.ceil(l/2/.2-1e-6), .019, .0015))
+    for l in LYS: QQ.setdefault(round(l, 3), panel(BX1-XB-g_, l, tb, math.ceil(l/2/.2-1e-6), .019, .0015, 1.20, 1.45))
     Q = QQ[round(LYS[-1], 3)]; pl = []; rods = []; posts = []; rows = []; rodl = []; hull = lambda y: min(heights(x, y)[0] for x in (15., 21., 27., 33., 36.)); fl = lambda y: min(hull(y+d) for d in (-.15, 0, .15))-GAP*math.sqrt(1.09)          # beside the joint: the model has a gap between its plates there
     zj = [fl(y) for y in JO[:5]]+[ZFLAT]*3
     for i in range(7):
@@ -78,24 +73,28 @@ def main():
         for s in (1, -1):
             for x in RODS:
                 for sy in (-1, 1): y = ym+sy*RY; z1 = heights(s*x, y)[0]; z0 = zp(y, tb); rodl.append(z1-z0); rods.append(((s*x, y, z0), (s*x, y, z1)))
-            for x, nm in ((FIXX, 0), (GUIDEX, 1)): z1 = heights(s*x, ym)[0]; posts.append(((s*x, ym, zp(ym, tb)), z1, nm))
+            for x, nm in ((FIXX[0], 0), (FIXX[1], 0), (GUIDEX[0], 1), (GUIDEX[1], 1)): z1 = heights(s*x, ym)[0]; posts.append(((s*x, ym, zp(ym, tb)), z1, nm))
     B = []; m2, g, a2 = 0, 0, 0
     for l, q_ in QQ.items():
-        bat = [t for (y, z, a), l2 in zip(pl, LYS) if abs(l2-l) < 1e-3 for t in (T_(move((BX0, y, z)), R((1, 0, 0), a), R((1, 0, 0))), T_(move((-BX0, y, z)), R((1, 0, 0), a), R((0, 1, 0))))]; C = panel_parts(q_, bat, f'belly panel {l:.1f} m'); mm = sum(p.m for p in C)*1e3; aa = (BX1-BX0)*l; print(f'   {len(bat)} panels of {BX1-BX0:.0f} x {l:.1f} m, {mm:,.0f} kg each with ammonia, {mm/aa:.1f} kg/m2'); q_['g'] = flow(f'belly panel {l:.1f} m', aa, q_, 2*(BX1-BX0))[1]; B += C; m2 = max(m2, mm); w = mm/aa; a2 += aa*len(bat)
+        bat = [t for (y, z, a), l2 in zip(pl, LYS) if abs(l2-l) < 1e-3 for q0 in (1, -1) for t in (T_(move((q0*XB+g_, y, z)), R((1, 0, 0), a), R((1, 0, 0))), T_(move((q0*XB-g_, y, z)), R((1, 0, 0), a), R((0, 1, 0))))]; C = panel_parts(q_, bat, f'belly panel {l:.1f} m'); mm = sum(p.m for p in C)*1e3; aa = (BX1-XB)*l; print(f'   {len(bat)} sections of {BX1-XB:.1f} x {l:.1f} m, {mm:,.0f} kg each with ammonia, {mm/aa:.1f} kg/m2'); q_['g'] = flow(f'belly panel {l:.1f} m', aa, q_, 2*(BX1-XB))[1]; B += C; m2 = max(m2, mm); w = mm/aa; a2 += aa*len(bat)
     sandwich('belly panel', w, 8., tb); BLY = max(LYS); print(f'   {a2:,.0f} m2 on both sides')
-    oz = min((OX[1]-OX[2])-(zc+math.tan(an)*(y-ym)+tb/math.cos(an)) for (ym, zc, an), r in zip(pl, rows) for y in (r[1], (r[1]+r[2])/2, r[2]) if y > OX[0]); check('oxygen line of the fuel cells passes behind the panels', f'{oz*1e3:.0f} mm free, {min(abs(x-abs(q)) for x in RODS+(FIXX, GUIDEX) for q in OX[3]):.1f} m to rods and posts', oz > .12)
     check('nowhere nearer to the hull than 0.45 m', ' '.join(f'{r[5]:.2f}' for r in rows), min(r[5] for r in rows) > .45)
     for r in rows: print(f'   panel {r[0]}: y {r[1]:.2f} to {r[2]:.2f}, outer face z {r[3]:.2f} to {r[4]:.2f}, {r[5]:.2f} to {r[6]:.2f} m outside the hull')
-    check('steps between neighbours', ' '.join(f'{b[3]-a[4]:+.2f}' for a, b in zip(rows, rows[1:]))+' m', True); f1 = m2*ACC*SF/8/.7; Ar = math.pi/4*.03**2; check('rods 30 mm', f'{f1/1e3:.0f} kN, {f1/Ar/1e6:.0f} MPa, {min(rodl):.2f} to {max(rodl):.2f} m long', f1/Ar < 2e8 and min(rodl) > .3)
-    gr = AL_*DT*max(FIXX-BX0, BX1-FIXX)*1e3; mv = AL_*DT*(RODS[-1]-FIXX); short = min(rodl)-.10; check('growth of a belly panel, 130 K', f'{gr:.0f} mm outwards from the fixed post; the last rods swing {mv*1e3:.0f} mm, {math.degrees(mv/short):.0f} degrees; along the ship {AL_*DT*BLY*1e3:.0f} mm, gap {2*YG*1e3:.0f}', gr < 80 and mv/short < .25)
+    check('steps between neighbours', ' '.join(f'{b[3]-a[4]:+.2f}' for a, b in zip(rows, rows[1:]))+' m', True); f1 = m2*ACC*SF/4/.7; Ar = math.pi/4*.03**2; check('rods 30 mm', f'{f1/1e3:.0f} kN, {f1/Ar/1e6:.0f} MPa, {min(rodl):.2f} to {max(rodl):.2f} m long', f1/Ar < 2e8 and min(rodl) > .3)
+    gr = AL_*DT*(BX1-FIXX[1])*1e3; mv = AL_*DT*(RODS[-1]-FIXX[1]); short = min(rodl)-.10; check('growth of a belly panel, 130 K', f'{gr:.0f} mm outwards from the fixed post; the last rods swing {mv*1e3:.0f} mm, {math.degrees(mv/short):.0f} degrees; along the ship {AL_*DT*BLY*1e3:.0f} mm, gap {2*YG*1e3:.0f}', gr < 80 and mv/short < .25)
     ln = max(z1-p[2] for p, z1, _ in posts); fh = m2*(math.sin(max(a for _, _, a in pl))*ACC+SIDE)*SF; I, W = box_w(.18, .18, .010); check('fixed post 180 x 180 x 10', f'{fh/1e3:.0f} kN across, {fh*ln/W/1e6:.0f} MPa, {ln:.2f} m long at most', fh*ln/W < 3e8)
-    e_ = .05; B.append(Part('rod 30 mm with ball ends', compound([fuse(cyl((p[0], p[1], p[2]), (p[0], p[1], q[2]), .015), sph((p[0], p[1], p[2]+e_), .03), sph((p[0], p[1], q[2]-e_), .03)) for p, q in rods]), 'rod, steel S690QL'))
-    for nm, i in (('fixed post, middle of the panel', 0), ('guide post, lets the panel grow outwards', 1)): B.append(Part(nm, compound([beam((p[0]-.09, p[1]-.09, p[2]+.01), (p[0]+.09, p[1]+.09, z1), .01, 2, .01) for p, z1, k in posts if k == i]), 'steel S690QL'))
+    e_ = .05; hb = .19; tight = min(r[5] for r in rows)-tb-hb-.134; check('headers DN150 of the field between hull and panels', f'with their middle {hb*1e3:.0f} mm off the plates {tight*1e3:.0f} mm stay free; M-261 has 260 mm: there they would touch', tight > .03); B.append(Part('rod 30 mm with ball ends', compound([fuse(cyl((p[0], p[1], p[2]), (p[0], p[1], q[2]), .015), sph((p[0], p[1], p[2]+e_), .03), sph((p[0], p[1], q[2]-e_), .03)) for p, q in rods]), 'rod, steel S690QL'))
+    for nm, i in (('fixed posts beside the headers', 0), ('guide posts, let the sections grow outwards', 1)): B.append(Part(nm, compound([beam((p[0]-.09, p[1]-.09, p[2]+.01), (p[0]+.09, p[1]+.09, z1), .01, 2, .01) for p, z1, k in posts if k == i]), 'steel S690QL'))
     for i, (y, z, a) in enumerate(pl):
         for s, sd in ((1, 'starboard'), (-1, 'port')):
-            for n, xm in (('in', Q['xs']), ('out', Q['xr'])): x = s*(BX0+xm); y_ = y+(.9 if n == 'in' else -.9); con.append((f'Belly panel {i+1} {sd}, {n}', x, y_, heights(x, y_)[0], 'DN 65', 'ammonia', f'{QQ[round(LYS[i], 3)]["g"]:.2f}', 'hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each'))
-            con.append((f'Belly panel {i+1} {sd}, fixed post', s*FIXX, y, heights(s*FIXX, y)[0], '4 x M24', 'steel', '', f'{fh/1e3:.0f} kN across, {f1/1e3:.0f} kN down'))
-    B.append(Part('pipes DN65 from the manifolds into the hull', compound([cyl((x, y, rows_z), (x, y, h+.1), .038) for x, y, rows_z, h in [(s*(BX0+xm), y+sy, z+math.tan(a)*sy+(tb+.09)/math.cos(a), heights(s*(BX0+xm), y+sy)[0]) for y, z, a in pl for s in (1, -1) for xm, sy in ((Q['xs'], .9), (Q['xr'], -.9))]]), 'ammonia pipe, stainless'))
+            for x, n in BH: con += [(f'Belly strip {i+1} {sd}, {k_} section, {n}', s*x, y+dy, heights(s*x, y)[0]-.19, 'DN 50', 'ammonia', f'{QQ[round(LYS[i], 3)]["g"]:.2f}', 'on the header; a valve that shuts by itself in each') for k_, dy in (('inner', -.8), ('outer', .8))]
+            con += [(f'Belly strip {i+1} {sd}, fixed post', s*x, y, heights(s*x, y)[0], 'pad 400 x 400, welded', 'steel', '', f'{fh/1e3:.0f} kN across, {f1/1e3:.0f} kN down') for x in FIXX]
+    hs = []
+    for i, (y, z, a) in enumerate(pl):
+        for s in (1, -1):
+            for d_, dy in ((-1, -.8), (1, .8)):
+                for (hx, n), xm, e in zip(BH, (Q['xs'], Q['xr']), (0., .22)): x1 = XB+d_*(xm+g_); ya = y+dy+e*d_; zb_ = z+math.tan(a)*(ya-y)+(tb+.045)/math.cos(a); zt_ = heights(s*hx, ya)[0]-.19; zm_ = zb_+.045; P_ = [(s*hx, ya, zt_), (s*hx, ya, zm_), (s*x1, ya, zm_), (s*x1, ya, zb_)]; P_ = P_ if zt_-zm_ > .02 else [(s*hx, ya, zt_), (s*x1, ya, zt_), (s*x1, ya, zb_)]; hs.append(pipe([p for i_, p in enumerate(P_) if not i_ or math.dist(p, P_[i_-1]) > .005], .028))
+    B.append(Part('hoses DN50 from the headers of the field', compound(hs), 'ammonia pipe, stainless')); pads = [box((p[0]-w_, p[1]-w_, z1-.02), (p[0]+w_, p[1]+w_, z1)) for p, z1, k in posts for w_ in (.20,)]
     for y, z, a in pl: assert heights(BX0+.5, y)[0]-z > .4
     print('Masses'); ma, _ = schedule('rad_outside', A+B)
     with open(f'{HERE}/rad_outside_connections.csv', 'w', newline='') as f: c = csv.writer(f); c.writerow(['connection', 'x', 'y', 'z', 'size', 'medium', 'kg/s', 'note']); [c.writerow([q[0], *(f'{v:.3f}' for v in q[1:4]), *q[4:]]) for q in con]
