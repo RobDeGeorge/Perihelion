@@ -1,6 +1,5 @@
 """Architectural data every A sheet reads: doors, wall types, finishes, windows, stairs, ways out. One source, so plans and schedules agree."""
 import json, math, os, pickle, hashlib, functools, numpy as np, networkx as nx, basis as B, geom as G
-for _n, _like, _p, _fx in (('First aid', 'Medbay', 6., {'SK': 1, 'EW': 1}), ('Suit store', 'Workshop', 6., {'SK': 1})): B.TYPES.setdefault(_n, {**B.TYPES[_like], 'people': _p, 'fixtures': _fx})          # built on 31 December, not yet in basis.py
 from collections import Counter, defaultdict
 from shapely.prepared import prep
 from geom import *

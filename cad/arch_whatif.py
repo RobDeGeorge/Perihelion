@@ -20,7 +20,14 @@ CASES = [
  ('5', (38.5, 42.5, 150, 320), ['13TK01', '13TK02'], both(lambda s: ((s*11.5, 299.6, 40.), (s*11.5, 298.2, 40.))), [], [], 'A second door to the corridor ahead, x 11.5, y 298.9'),
  ('6', (46.5, 50.5, 140, 300), ['11TC29', '11TC30'], [], [], [((-6.8, 185., -1.4, 187.5), 48.), ((6.6, 185., 12., 187.5), 48.)], 'Inner end 5 m shorter, given to the room beside it'),
  ('7', (66.5, 70.5, -460, -250), ['06RP02'], [((-20.9, y, 68.), (-19.3, y, 68.)) for y in (-396., -388.)], [], [], 'Two doors, y -388 and -396, in place of the one in the middle'),
- ('8', (78.5, 82.5, -420, -250), ['03RS05', '03RP05'], [((16.5, -295.4, 80.), (16.5, -293.9, 80.)), ((-17., -318.2, 80.), (-17.4, -319.6, 80.))], [], [], 'Doors 03RS05 to 03RS06 and 03RP05 to 03RP04, agreed, not built yet')]
+ ('8', (78.5, 82.5, -420, -250), ['03RS05', '03RP05'], [((16.5, -295.4, 80.), (16.5, -293.9, 80.)), ((-17., -318.2, 80.), (-17.4, -319.6, 80.))], [], [], 'Doors 03RS05 to 03RS06 and 03RP05 to 03RP04, agreed, not built yet'),
+ # the eight rooms of stairs Q without stairs Q: ways into the rooms ahead, which have doors to the corridor of stairs A
+ ('9', (-5.5, 3., 140, 340), ['24EN132', '24EN133'], [((15., 179.7, -4.), (15., 181.6, -4.)), ((20.1, 172., -4.), (18.7, 172., -4.))], [], [], 'Doors 24EN133 to 24EN113, x 15, and 24EN132 to 24EN133, y 172'),
+ ('10', (-5.5, 3., 140, 340), ['24EN136', '24EN137'], [((-15., 179.7, -4.), (-15., 181.6, -4.)), ((-21.8, 179.7, -4.), (-21.8, 181.6, -4.)), ((-20.1, 184.5, -4.), (-18.7, 184.5, -4.))], [], [((-29., 161., -19.8, 164.7), -4.)], 'Doors 24EN136 to 24EN117, x -15; 24EN137 to 24EN118, x -21.8; 24EN118 to 24EN117, y 184.5. Aft wall of 24EN137 3.0 m forward'),
+ ('11', (-5.5, 3., 140, 340), ['24EN138'], [((-42.4, 174.2, -4.), (-44., 174.2, -4.)), ((-54.1, 179.1, -4.), (-55.7, 179.1, -4.))], [], [], 'Doors 24EN138 to 24EN139, y 174.2, and 24EN139 to the washroom 24EN126, y 179.1'),
+ ('12', (-5.5, 3., 140, 340), ['23EN115'], [((-42.4, 178.7, 0.), (-44., 178.7, 0.)), ((-54.1, 179.1, 0.), (-55.7, 179.1, 0.))], [], [], 'Doors 23EN115 to 23EN116, y 178.7, and 23EN116 to the washroom 23EN103, y 179.1'),
+ ('13', (-5.5, 3., 140, 340), ['23EN109'], [((24., 179.7, 0.), (24., 182.4, 0.))], [], [((20., 161., 29., 163.7), 0.)], 'Door 23EN109 to 23EN89, x 24. Aft wall 2.0 m forward'),
+ ('14', (-5.5, 3., 140, 340), ['23EN114'], [((-24.6, 179.7, 0.), (-24.6, 182.4, 0.)), ((-20.2, 189.7, 0.), (-18.8, 189.7, 0.))], [], [((-29., 161., -20., 165.7), 0.)], 'Doors 23EN114 to 23EN95, x -24.6, and 23EN95 to 23EN94, y 189.7. Aft wall 4.0 m forward')]
 # refuges and the sodium pipes in the reactor hall: R29 moved, one more on port, both boxes inside the hall against the side wall, clear of the pipes in that wall
 NEW_R = {'R29': (32.85, -329.5), 'R142': (-32.85, -358.5)}; BOX = (2.3, 3.4)          # m into the hall, along the wall
 def sodium():
@@ -35,14 +42,14 @@ def sodium():
     return o
 def strips(): from shapely.ops import unary_union; import halls; h = halls.HALL; return unary_union([l.buffer(.65) for _, l, _ in sodium()]).intersection(box(-h['hx'], h['y0'], h['hx'], h['y1']))
 # S-144 as decided on 31 December: the pipes of a cell run along its outside and leave at one end; taken straight to the wall from there. A2 stays. B2 goes on as today from y -378
-CELLRUN = [((25.05, -337.), (25.05, -351.5)), ((25.05, -351.5), (34., -351.5)), ((-25.05, -351.), (-25.05, -336.5)), ((-25.05, -336.5), (-34., -336.5)), ((7.3, -369.05), (-8.5, -369.05)), ((-8.5, -369.05), (-8.5, -378.)), ((-8.5, -378.), (-34., -378.))]
-NEW_R2 = {**NEW_R, 'R30': (-32.85, -328.)}          # R30 stands in front of the new crossing of B1
+CELLRUN = [((25.05, -337.), (25.05, -351.5)), ((25.05, -351.5), (34., -351.5)), ((-25.05, -336.8), (-25.05, -350.2)), ((-25.05, -350.2), (-34., -350.2)), ((7.3, -369.05), (-8.5, -369.05)), ((-8.5, -369.05), (-8.5, -378.)), ((-8.5, -378.), (-34., -378.))]
+NEW_R2 = NEW_R          # final, 31 December. B1 leaves at its aft end, 12.8 m from the door of R30, so R30 stays; the exact line of B1 is ours until the 3D model has it
 def strips2():
     import halls; from shapely.geometry import LineString; from shapely.ops import unary_union; h = halls.HALL; a2 = [l for _, l, _ in sodium() if l.centroid.y > -322 and l.centroid.x > -6]; return unary_union([l.buffer(.65) for l in a2]+[LineString(l).buffer(.95) for l in CELLRUN]).intersection(box(-h['hx'], h['y0'], h['hx'], h['y1']))
 def sodium_walks(D, tmp):
     """floor of the reactor hall: farthest place to a refuge or stair, any way and without passing under a sodium pipe; today and as proposed"""
     import halls; h = halls.HALL; z = h['z0']; g = Graph(D, (-49, 5, -460, -250), tmp, True); P = g.P; m = np.where((abs(P[:, 0]) < h['hx']-.4) & (P[:, 1] > h['y0']+.4) & (P[:, 1] < h['y1']-.4) & (abs(P[:, 2]-z) < 1.05))[0]; o = {}; S_ = strips()
-    for n, new, S_, lost in (('today', None, S_, ()), ('proposed', NEW_R, S_, ('refuge 29',)), ('S-144', NEW_R2, strips2(), ('refuge 29', 'refuge 30'))):
+    for n, new, S_, lost in (('today', None, S_, ()), ('proposed', NEW_R, S_, ('refuge 29',)), ('S-144', NEW_R2, strips2(), ('refuge 29',))):
         for w in ('any way', 'not under a pipe'):
             d = g.dist([], [((x-math.copysign(BOX[0]/2+.4, x), y, z), .6) for x, y in (new or {}).values()], [(S_, z)] if w[0] == 'n' else [], lost)[m]; ok = np.isfinite(d); k = m[ok][np.argmax(d[ok])]; o[f'{n}, {w}'] = dict(m=round(float(d[ok].max()), 1), at=[round(float(v), 1) for v in P[k]], over=round(float((d[ok] > 60).mean()), 3))
     return o
