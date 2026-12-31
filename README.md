@@ -4,7 +4,7 @@
 
 | File (`bevy_demo/assets/ships/`) | Triangles | Use |
 |---|---|---|
-| `perihelion_lod0.glb` | 244k | under 2.5 km |
+| `perihelion_lod0.glb` | 254k | under 2.5 km |
 | `perihelion_lod1.glb` | 81k | 2.5 to 7 km |
 | `perihelion_lod2.glb` | 18k | beyond 7 km |
 | `perihelion_collider.glb` | 15k | static trimesh collision, no textures |
@@ -57,7 +57,7 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 
 - **Skin**: debris shield panels on standoffs, 9.6 m long, with every joint on a web frame of the structure (4.8 m). White, because white paint takes in little sun and gives off heat well.
 - **Panel joints**: every line on the outside is a joint between two parts. Along a hull each strip keeps the same number of panel rows from end to end, so joints run on through the bends and the panels taper. The walls of the decks are divided like the gores of a nose cone, with a joint on every bend, one at every deck, and a strip over the bend to close it. Joints keep at least 12 cm from a window frame and step aside for the windows; `build_ship.py` stops if one does not. Small parts are one piece, cylinders have whole panels round them, bare bulkheads show the frames and ribs of an orthogrid.
-- **Feet**: where one block stands on another (command tower and its tiers, reactor housing, hangar), `source/feet.py` stops the panels of the lower block at a border course parallel to the wall. Its joints are in line with those of the wall, and a fairing covers the corner, as at the root of a wing. Scraps under 9 m2 become part of the panel beside them. LOD0 only.
+- **Feet**: where one block stands on another (command tower and its tiers, reactor housing, hangar) and where the arms meet the engine pods, `source/feet.py` stops the panels of the lower block at a border course parallel to the wall. Its joints are in line with those of the wall, and a fairing covers the corner, as at the root of a wing. Scraps under 9 m2 become part of the panel beside them. At the hull end the arms go into the recess of the pipes, where they get a collar on its floor and no border. LOD0 only.
 - **Windows at bends**: none nearer than 50 cm to a bend, so that the closing strip has room.
 - **Radiators on the spine**: the two banks of sheet M-224, 90 m wide on top and underneath, 24 panels a side, for the 42 degC ammonia loops. They face opposite ways, so the sun can only be on one.
 - **Radiators on the reactor housing**: one flat black wall on the centre line for the 38.5 MW of waste heat of the generators. The 620 K panel temperature is assumed.

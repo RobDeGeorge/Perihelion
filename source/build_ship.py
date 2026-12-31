@@ -181,7 +181,7 @@ for (ya, yb) in ((y0, y0+14), (y1-14, y1)):                       # end blocks
     for sx in (1, -1):                       # rim of the block that stays visible past the interior's end wall
         q = [(sx*(hw(yi)-k-1.4), yi, zb), (sx*(hw(yi)-k), yi, zb), (sx*hw(yi), yi, zt), (sx*(hw(yi)-1.4), yi, zt)]; hg.face(q if (ya == y0) == (sx < 0) else q[::-1], HULL, OFF)
     for sx in (1, -1): box(hd, (sx*(hw(yi)-5), yi+(.4 if ya == y0 else -.4), -49), (1.2, .6, 19), BAY)
-feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, -1, .3)
+feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, feet.DOWN, .3)
 ya, yb = y0+14, y1-14; a, b = hw(ya)-9, hw(yb)-9
 for (a_, x0), (b_, x1) in (((y0+6, hw(y0)-9), (ya, a)), ((ya, a), (yb, b)), ((yb, b), (y1-8, hw(y1)-9))): plate(hg, [(-x0, a_, zb), (-x1, b_, zb), (x1, b_, zb), (x0, a_, zb)], OFF, 14, paint=lambda p, c: OCH if abs(p.y-218) < 8 else c)
 hd.face([(-a, ya, zb+5), (a, ya, zb+5), (b, yb, zb+5), (-b, yb, zb+5)], HULL, GREY)
@@ -283,6 +283,9 @@ def nacelle(name, sx):
         q = lambda x, a, b, z, t, d: [V((x, a+d, z)), V((x, lerp(a, b, .3)+d, z+t)), V((x, lerp(a, b, .8)+d, z+t)), V((x, b+d, z)), V((x, lerp(a, b, .8)+d, z-t)), V((x, lerp(a, b, .3)+d, z-t))]
         A, Bq = q(xa, ya, yb, za, ta, 0), q(xb, ya+8, yb-6, zb, tb, sh)
         for i in range(6): j = (i+1) % 6; plate(s, [A[i], Bq[i], Bq[j], A[j]], OFF if i != 1 else PALE, 13, .7, .2)
+        two = lambda w: 2*max(1, round(w/9.6)); order = (0, 5, 4, 3, 2, 1); out_ = [feet.STAR, feet.PORT][::sx]
+        feet.stand(s, [[A[(i+1) % 6], A[i], Bq[i], Bq[(i+1) % 6]] for i in order], [en], 1.7, out_[0], bays=two, border=False)      # in the recess of the hull: a collar over the ends of the pipes
+        feet.stand(s, [[Bq[i], Bq[(i+1) % 6], A[(i+1) % 6], A[i]] for i in range(6)], [s], .8, out_[1], bays=two)
         for t in (.33, .66):
             C = [a.lerp(b, t) for a, b in zip(A, Bq)]
             for i in range(6): cyl(s, C[i], C[(i+1) % 6], 1.1, None, 6, HULL, GREY)
