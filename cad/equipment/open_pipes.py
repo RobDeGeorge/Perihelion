@@ -21,7 +21,7 @@ def main():
         fs = [f] if f and t in f else [f'{HERE}/step/{n}' for n in os.listdir(f'{HERE}/step') if n.startswith('tank_'+t[:5])]
         for g in fs:
             if g not in got: q = STEPControl_Reader(); q.ReadFile(g); q.TransferRoots(); got[g] = q.OneShape()
-        s = compound([got[g] for g in fs]); p = [float(r[k]) for k in 'xyz']; d = [-float(r['dir '+k]) for k in 'xyz']; look(f"{t} {r['connection']} DN{r['DN']}", s, [a+b*.002 for a, b in zip(p, d)], d, float(r['DN'])/1e3, 3.)
+        s = compound([got[g] for g in fs]); p = [float(r[k]) for k in 'xyz']; d = [-float(r['dir '+k]) for k in 'xyz']; look(f"{t} {r['connection']} DN{r['DN']}", s, [a+b*.002 for a, b in zip(p, d)], d, float(r['DN'])/1e3, .15 if 'cold vent' in r['connection'] else 3.)
     import gas_loop as G; L = []
     add = lambda n, s, m, at=None, c=None: L.append((n, compound([s.Moved(TopLoc_Location(t)) for t in at]) if at else s)); G.vessel(add); G.ducts(add); S = compound([s for _, s in L])
     for k, x, y in (('turbine', G.XT, 0.), ('source', G.XR, 0.)):

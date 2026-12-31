@@ -4,37 +4,37 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "aft: column, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,48.950,-360.000,-24.205
 "aft: hot pipe, lead",1,"lead, molten, 1,380 K",9675.29,55.990,541.72,541.7,54.909,-362.267,10.283
 "aft: hot pipe, lining",1,silicon carbide,3100.0,9.604,29.77,29.8,54.881,-362.272,10.311
-"aft: hot pipe, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,46.077,59.90,59.9,54.840,-362.279,10.350
+"aft: hot pipe, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,46.077,46.08,46.1,54.840,-362.279,10.350
 "aft: hot pipe, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,13.216,102.42,102.4,54.772,-362.290,10.415
-"aft: hot pipe, insulation",1,ceramic fibre,130.0,108.027,14.04,14.0,54.716,-362.301,10.471
+"aft: hot pipe, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,108.027,30.25,30.2,54.716,-362.301,10.471
 "aft: hot pipe, second wall",1,"steel, jacket",7850.0,11.277,88.52,88.5,54.604,-362.320,10.578
 "aft: cold pipe to the column, lead",1,"lead, molten, 1,380 K",9675.29,36.622,354.33,354.3,57.332,-358.906,-7.050
 "aft: cold pipe to the column, lining",1,silicon carbide,3100.0,6.280,19.47,19.5,57.280,-358.886,-7.050
-"aft: cold pipe to the column, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,30.018,39.02,39.0,57.239,-358.858,-7.050
+"aft: cold pipe to the column, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,30.018,30.02,30.0,57.239,-358.858,-7.050
 "aft: cold pipe to the column, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,8.510,65.95,66.0,57.229,-358.813,-7.050
-"aft: cold pipe to the column, insulation",1,ceramic fibre,130.0,69.280,9.01,9.0,57.154,-358.767,-7.050
+"aft: cold pipe to the column, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,69.280,19.40,19.4,57.154,-358.767,-7.050
 "aft: cold pipe to the column, second wall",1,"steel, jacket",7850.0,7.065,55.46,55.5,57.172,-358.688,-7.050
 "aft: cold pipe to the reactor, lead",1,"lead, molten, 1,380 K",9675.29,47.447,459.06,459.1,46.241,-360.000,-3.685
 "aft: cold pipe to the reactor, lining",1,silicon carbide,3100.0,1.685,5.22,5.2,43.335,-360.000,-17.460
-"aft: cold pipe to the reactor, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,6.799,8.84,8.8,42.615,-360.000,-17.450
+"aft: cold pipe to the reactor, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,6.799,6.80,6.8,42.615,-360.000,-17.450
 "aft: cold pipe to the reactor, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,1.920,14.88,14.9,42.522,-360.000,-17.450
-"aft: cold pipe to the reactor, insulation",1,ceramic fibre,130.0,15.920,2.07,2.1,42.544,-360.000,-17.450
+"aft: cold pipe to the reactor, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,15.920,4.46,4.5,42.544,-360.000,-17.450
 "aft: cold pipe to the reactor, second wall",1,"steel, jacket",7850.0,1.595,12.52,12.5,42.343,-360.000,-17.450
 "aft: exchanger 1, bundle of 7,200 tubes 33 x 4, 14 m",1,"tube bundle, silicon carbide, without lead",4687.7766547964475,144.405,676.94,676.9,53.500,-361.200,-1.350
 "aft: exchanger 1, lead",1,"lead, molten, 1,380 K",9675.29,14.197,137.36,137.4,53.500,-361.200,-1.350
 "aft: exchanger 1, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,53.500,-361.200,-8.525
 "aft: exchanger 1, upper tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,53.500,-361.200,5.825
 "aft: exchanger 1, lining",1,silicon carbide,3100.0,32.186,99.78,99.8,53.484,-361.231,-1.300
-"aft: exchanger 1, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,70.316,91.41,91.4,53.473,-361.239,-1.299
+"aft: exchanger 1, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,70.316,70.32,70.3,53.473,-361.239,-1.299
 "aft: exchanger 1, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,30.463,236.09,236.1,53.470,-361.241,-1.299
-"aft: exchanger 1, insulation",1,ceramic fibre,130.0,139.064,18.08,18.1,53.437,-361.258,-1.168
+"aft: exchanger 1, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,139.064,38.94,38.9,53.437,-361.258,-1.168
 "aft: exchanger 1, second wall",1,"steel, jacket",7850.0,13.831,108.58,108.6,53.439,-361.256,-1.171
 "aft: exchanger 1, hot gas out: insulation inside",1,ceramic fibre,130.0,3.546,0.46,0.5,53.500,-356.861,9.600
 "aft: exchanger 1, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,0.907,7.03,7.0,53.500,-356.765,9.600
-"aft: exchanger 1, hot gas out: insulation",1,ceramic fibre,130.0,4.923,0.64,0.6,53.500,-356.724,9.600
+"aft: exchanger 1, hot gas out: insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,4.923,1.38,1.4,53.500,-356.724,9.600
 "aft: exchanger 1, gas back, colder: insulation inside",1,ceramic fibre,130.0,3.546,0.46,0.5,53.500,-356.861,-12.200
 "aft: exchanger 1, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,0.907,7.03,7.0,53.500,-356.765,-12.200
-"aft: exchanger 1, gas back, colder: insulation",1,ceramic fibre,130.0,4.923,0.64,0.6,53.500,-356.724,-12.200
+"aft: exchanger 1, gas back, colder: insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,4.923,1.38,1.4,53.500,-356.724,-12.200
 "aft: exchanger 1, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,53.500,-361.200,-9.175
 "aft: exchanger 1, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,5.924,46.51,46.5,53.500,-361.200,-17.735
 "aft: exchanger 1, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,51.600,-364.100,-23.915
@@ -70,16 +70,16 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "aft: exchanger 2, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.500,-361.200,-8.525
 "aft: exchanger 2, upper tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.500,-361.200,5.825
 "aft: exchanger 2, lining",1,silicon carbide,3100.0,32.185,99.77,99.8,69.516,-361.231,-1.300
-"aft: exchanger 2, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,70.316,91.41,91.4,69.527,-361.239,-1.299
+"aft: exchanger 2, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,70.316,70.32,70.3,69.527,-361.239,-1.299
 "aft: exchanger 2, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,30.463,236.09,236.1,69.530,-361.241,-1.299
-"aft: exchanger 2, insulation",1,ceramic fibre,130.0,139.063,18.08,18.1,69.563,-361.258,-1.168
+"aft: exchanger 2, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,139.063,38.94,38.9,69.563,-361.258,-1.168
 "aft: exchanger 2, second wall",1,"steel, jacket",7850.0,13.831,108.58,108.6,69.561,-361.256,-1.171
 "aft: exchanger 2, hot gas out: insulation inside",1,ceramic fibre,130.0,3.546,0.46,0.5,69.500,-356.861,9.600
 "aft: exchanger 2, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,0.907,7.03,7.0,69.500,-356.765,9.600
-"aft: exchanger 2, hot gas out: insulation",1,ceramic fibre,130.0,4.923,0.64,0.6,69.500,-356.724,9.600
+"aft: exchanger 2, hot gas out: insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,4.923,1.38,1.4,69.500,-356.724,9.600
 "aft: exchanger 2, gas back, colder: insulation inside",1,ceramic fibre,130.0,3.546,0.46,0.5,69.500,-356.861,-12.200
 "aft: exchanger 2, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,0.907,7.03,7.0,69.500,-356.765,-12.200
-"aft: exchanger 2, gas back, colder: insulation",1,ceramic fibre,130.0,4.923,0.64,0.6,69.500,-356.724,-12.200
+"aft: exchanger 2, gas back, colder: insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,4.923,1.38,1.4,69.500,-356.724,-12.200
 "aft: exchanger 2, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,69.500,-361.200,-9.175
 "aft: exchanger 2, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,5.924,46.51,46.5,69.500,-361.200,-17.735
 "aft: exchanger 2, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,67.600,-364.100,-23.915
@@ -114,9 +114,9 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "aft: column, inner pipe",1,silicon carbide,3100.0,6.542,20.28,20.3,46.999,-360.000,-0.109
 "aft: column, flap that lets the lead out when the pump stops, bore 400",1,silicon carbide,3100.0,0.021,0.07,0.1,47.553,-360.000,-16.405
 "aft: column, lining",1,silicon carbide,3100.0,19.781,61.32,61.3,47.016,-360.006,-0.780
-"aft: column, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,60.310,78.40,78.4,47.008,-360.011,3.176
+"aft: column, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,60.310,60.31,60.3,47.008,-360.011,3.176
 "aft: column, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.931,162.22,162.2,47.008,-360.012,2.274
-"aft: column, insulation",1,ceramic fibre,130.0,146.989,19.11,19.1,47.011,-360.015,3.022
+"aft: column, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,146.989,41.16,41.2,47.011,-360.015,3.022
 "aft: column, second wall",1,"steel, jacket",7850.0,13.834,108.59,108.6,47.018,-360.022,2.648
 "aft: column, foot: the steel shell goes on down to the floor",1,"steel 9Cr-1Mo, aluminised",7750.0,1.852,14.36,14.4,47.000,-360.000,-21.706
 "aft: column, insulation inside the foot",1,ceramic fibre,130.0,2.323,0.30,0.3,47.000,-360.000,-19.880
@@ -145,8 +145,11 @@ aft: shaft of the pump,1,molybdenum alloy TZM,10200.0,0.453,4.62,4.6,47.000,-360
 "aft: stool of the drive, on the roof of the hall",1,steel S355,7850.0,0.357,2.80,2.8,47.000,-360.000,27.050
 aft: coupling,1,steel S690QL,7850.0,0.060,0.47,0.5,47.000,-360.000,26.800
 "aft: gear, 200 to 1,500 rpm",1,"gear, mean",6000.0,1.532,9.19,9.2,47.000,-360.000,27.852
-aft: housing of the flywheel,1,steel S355,7850.0,0.479,3.76,3.8,47.000,-360.000,28.676
-"aft: flywheel, 1.60 m, 1,500 rpm",1,steel S690QL,7850.0,0.196,1.54,1.5,47.000,-360.000,28.519
+aft: housing of the flywheel,1,steel S355,7850.0,0.452,3.55,3.5,47.000,-360.000,28.676
+"aft: flywheel, 1.60 m, 1,500 rpm",1,steel S690QL,7850.0,0.196,1.54,1.5,47.000,-360.000,28.669
+"aft: brake on the flywheel, two calipers, a spring shuts them",1,steel S690QL,7850.0,0.117,0.92,0.9,47.000,-360.000,28.676
+"aft: brake, springs and pistons",1,steel S355,7850.0,0.014,0.11,0.1,47.000,-360.000,28.678
+"aft: brake, pads, 1 mm open",1,brake lining,2500.0,0.004,0.01,0.0,47.000,-360.000,28.669
 "aft: motor 1,900 kW, 1,500 rpm",1,"motor, mean",3900.0,2.656,10.36,10.4,47.000,-360.000,30.100
 "aft: gas along the steel, hot pipe, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.783,6.07,6.1,54.508,-362.271,10.570
 "aft: gas along the steel, hot pipe, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.207,1.61,1.6,55.063,-361.825,11.084
@@ -206,4 +209,4 @@ aft: housing of the flywheel,1,steel S355,7850.0,0.479,3.76,3.8,47.000,-360.000,
 "aft: gas along the steel, column, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,48.586,-360.000,-12.000
 "aft: gas along the steel, column, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.171,1.32,1.3,47.000,-361.383,1.382
 "aft: gas along the steel, column, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,47.000,-361.586,-13.000
-TOTAL,,,,,,6270.0,56.083,-360.751,0.570
+TOTAL,,,,,,6281.4,56.077,-360.748,0.576
