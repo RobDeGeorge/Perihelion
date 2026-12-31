@@ -2399,14 +2399,14 @@ LHF-29-S1,"Fan of the hydrogen space, no sparks, over the catalyst",06RC07,6,0.4
 LHF-29-S2,"Fan of the hydrogen space, no sparks, over the catalyst, standby",06RC07,6,0.45,277,1,essential,B,yes
 LHF-29-P1,"Fan of the hydrogen space, no sparks, over the catalyst",06RC07,6,0.45,277,1,essential,A,yes
 LHF-29-P2,"Fan of the hydrogen space, no sparks, over the catalyst, standby",06RC07,6,0.45,277,1,essential,B,yes
-SGB-S1A,"Emergency blower of the lead shells, fore bay starboard, one of two runs",06RC07,6,74.066,480,3,critical,A,yes
-SGB-S1B,"Emergency blower of the lead shells, fore bay starboard, one of two runs",06RC07,6,74.066,480,3,critical,B,yes
-SGB-S2A,"Emergency blower of the lead shells, aft bay starboard, one of two runs",06RC07,6,46.642,480,3,critical,A,yes
-SGB-S2B,"Emergency blower of the lead shells, aft bay starboard, one of two runs",06RC07,6,46.642,480,3,critical,B,yes
-SGB-P1A,"Emergency blower of the lead shells, fore bay port, one of two runs",06RC07,6,74.066,480,3,critical,A,yes
-SGB-P1B,"Emergency blower of the lead shells, fore bay port, one of two runs",06RC07,6,74.066,480,3,critical,B,yes
-SGB-P2A,"Emergency blower of the lead shells, aft bay port, one of two runs",06RC07,6,46.642,480,3,critical,A,yes
-SGB-P2B,"Emergency blower of the lead shells, aft bay port, one of two runs",06RC07,6,46.642,480,3,critical,B,yes
+SGB-S1A,"Emergency blower of the lead shells, fore bay starboard, one of two runs",06RC07,6,83.064,480,3,critical,A,yes
+SGB-S1B,"Emergency blower of the lead shells, fore bay starboard, one of two runs",06RC07,6,83.064,480,3,critical,B,yes
+SGB-S2A,"Emergency blower of the lead shells, aft bay starboard, one of two runs",06RC07,6,52.309,480,3,critical,A,yes
+SGB-S2B,"Emergency blower of the lead shells, aft bay starboard, one of two runs",06RC07,6,52.309,480,3,critical,B,yes
+SGB-P1A,"Emergency blower of the lead shells, fore bay port, one of two runs",06RC07,6,83.064,480,3,critical,A,yes
+SGB-P1B,"Emergency blower of the lead shells, fore bay port, one of two runs",06RC07,6,83.064,480,3,critical,B,yes
+SGB-P2A,"Emergency blower of the lead shells, aft bay port, one of two runs",06RC07,6,52.309,480,3,critical,A,yes
+SGB-P2B,"Emergency blower of the lead shells, aft bay port, one of two runs",06RC07,6,52.309,480,3,critical,B,yes
 SGP-SA,"Water pump of these coolers, starboard, one of two runs",06RC07,6,8.097,480,3,critical,A,yes
 SGP-SB,"Water pump of these coolers, starboard, one of two runs",06RC07,6,8.097,480,3,critical,B,yes
 SGP-PA,"Water pump of these coolers, port, one of two runs",06RC07,6,8.097,480,3,critical,A,yes
