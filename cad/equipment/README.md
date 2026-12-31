@@ -95,3 +95,19 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.
+
+## Second coil round the jump ring: study, nothing drawn or approved
+`ring_options.py` calculates it and writes `ring_options.png`. Round coils on their middle line, steel of the ship not counted. The masses of case, copper and clamps are scaled from today's ring. The maker of the coil has to confirm everything.
+
+| | energy in the ring | winding in a quench | 0.5 mT, axis / sideways | refuges inside, of 141 | extra coil |
+|---|---|---|---|---|---|
+| ring alone | 0.61 TJ | 366 kJ/kg, burns | 446 / 356 m | 113 | none |
+| ring alone, fallback | 0.17 TJ | 102 kJ/kg, about 80 °C | 360 / 288 m | 105 | none |
+| two coils | 0.28 TJ | 94 kJ/kg | 128 / 111 m | 37 | 6,200 t, 3.0 m thick |
+| **two coils, recommended** | 0.17 TJ | 57 kJ/kg | 121 / 106 m | 35 | 5,000 t, 2.5 m thick |
+
+- **Cranes:** one on each side of the ring, about 440 t of girders each. Each hook stays 5.4 m from the plane of the ring, so it reaches hoops, magnets and cabinets on its side, but no coil, link or saddle. A segment of a coil first has to be moved about 6 m along the ship on a carriage. The top segments cannot be lifted by today's crane either: it clears the clamps by 0.14 m. They need the ring turned in its shoes or hoists in the ceiling. Not designed. A ring crane under the ceiling does not fit: 2.2 m are left there.
+- **Walkways:** the coil cuts both at x 32.6 to 36.4. About 1.5 m stay along the wall (1.8 with 0.17 TJ), less a guard. The refuges at y -211 and -232 on this level and the two on the floor keep their doors free. The new way is only a few metres longer.
+- **Links:** 24 struts of 2.0 m, set along the ring, hinged on pins, 3.2 m wide along the ship, two plates of 30 mm. Together about 160 MN/mm against 2.0 that push the coils out of line, before the give of pins and brackets. They turn on their pins when the coils move apart by up to 121 mm, and carry the weight of the inner ring to the outer coil.
+- **Supports:** the outer coil stands on the saddles: about 16,100 t, 79 MN each, was about 48. Twenty jacks a saddle would do. Wall arms made anew.
+- With a ratio of 0.635 between the currents the far field nearly cancels. At 0.5 the line of 0.5 mT is at about 240 m again, so both coils have to be in series.
