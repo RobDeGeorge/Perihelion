@@ -132,6 +132,6 @@ Study (`bridge_options.py`), nothing drawn. The owner has added the bridge to th
 - **Lift:** it runs on ropes that go through from foot to hub, held at every ring, so there are no joints of rails. A lift of 10 t at 5 m/s bows the bridge by about 0.5 m.
 - **Air:** 75 t a half, stored under pressure and pumped back: about 15 MW for an hour. Doors that close by themselves every 60 m.
 - **Sliding out at 0.25 m/s:** 57 minutes, bow about 2.4 m from the turning.
-- **Place:** x 0, y -30. Nothing is modelled there between z 12.5 and 35.5. A well of 23 m leaves corridor and holds alone; the last 6 m of the stack stand on the hull inside the hub half.
+- **Place:** x 0, y -21.4 (moved from -30 by the coordinating session). Nothing is modelled there between z 12.5 and 35.5. A well of 23 m leaves corridor and holds alone; the last 6 m of the stack stand on the hull inside the hub half.
 - **Foot, for the drawings set:** opening 10.8 m, frame 14 x 14 m. Up 10 MN from the ropes, plus 8 MN of pressure between ring and hatch; down 19 MN from stack and hub half when stowed; sideways about 1 MN; without the factor 1.35. It should break away at about 20 MN.
 - Assumed: 20 kg/m² for fabric and shield, folds of 0.20 m, hub 500 t in all. For the maker: folds that stay tight after many uses, fire, small meteorites. Not looked at: swinging while it is hauled, a rope that breaks, one ship without power.
