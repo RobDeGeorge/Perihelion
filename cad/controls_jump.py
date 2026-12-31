@@ -24,6 +24,8 @@ PT-5|Pressure of the spare helium|AI|4-20 mA|0-25 MPa|P2 falls by 2 % in 24 h|1 
 FT-1|Cooling water of the compressors|AI|4-20 mA|0-120 %|P2 under 85 %, 30 s|1 min|also hardwired: compressor off
 HS-1|Compressor, start|DO|24 V relay|on = run||change|3 outputs, third is standby
 YS-1|Compressor runs|DI|contact of the starter|closed = run|P2|change|3 inputs
+HS-4|Water pump JCP-29-S3, start|DO|24 V relay|on = run||change|15 kW; only while the coils cool down after a quench, together with JHC-32-3
+YS-4|Water pump JCP-29-S3 runs|DI|contact of the starter|closed = run|P2 stands while JHC-32-3 runs as third|change|
 XA-1|Compressor fault|DI|dry contact|open = fault|P2|change|3 inputs
 XS-7|Third compressor may run with the two others: coils empty of current, wheels stand, main turbines run|DI|relay of IL-J-1: two current sensors, speed SE, main breaker of TX-JD|closed = free||change|hard wire in the start circuit of JHC-32-3; as standby for one of the two it needs no lock
 ZS-3|Helium vent valve to space is open|DI|cam switch|closed = open|P1 not open 0.2 s after a quench signal|change|valve DN250, M-241
@@ -154,7 +156,7 @@ def open_points():
 def seq_a():
     k = num(); J, c, D = k.D.J, k.D.cold, k.D; f = lambda v, n=0: f'{v:,.{n}f}'
     return ['#1  Air, normal', f'Two of three fans run, {J.fan_q:g} m3/s each. TV-1 holds the supply air at 18 degC; it takes {J.cool:.0f} kW. The duty changes every Monday, but JAU-32-1 is on the net of the ship and always one of the two. Without the BAS the fans run on.',
-      '#2  Cold side', f'The packages of the makers cool by themselves: 20 K for coils and leads, 80 K for the shield. The BAS starts compressors, changes the standby one and watches. All three together, only to cool down after a quench: the start wire of JHC-32-3 is open unless the coils carry no current. Cooling down from warm takes about {c.days:.0f} days. TT-1 or TT-3 over 25 K takes the permit to charge away, by the hard wire of the winding monitor, not by the BAS.',
+      '#2  Cold side', f'The packages of the makers cool by themselves: 20 K for coils and leads, 80 K for the shield. The BAS starts compressors, changes the standby one and watches. All three together, only to cool down after a quench: the start wire of JHC-32-3 is open unless the coils carry no current. Pump JCP-29-S3 runs with it. Cooling down from warm: M-241. TT-1 or TT-3 over 25 K takes the permit to charge away, by the hard wire of the winding monitor, not by the BAS.',
       '#3  Lost helium', f'The stock is {c.he:.0f} kg. If all of it comes into the hall and mixes, oxygen falls only to {J.o2:.1f} %. So the sensors see a pocket near a leak, not a slow loss. The BAS works out the stock every hour from pressure and temperature of the tanks and coils. 5 kg less in a day is an alarm.',
       f'#4  Under {O2["notice"]} %, one sensor', f'P2 with the name of the place: {k.pocket(O2["notice"]):.0f} % of helium or nitrogen is there. Third fan on, all at full speed. People leave that corner.',
       f'#5  Under {O2["alarm"]} %, one sensor', 'P1. Horn and lamp in the hall and at its doors, voice message, doors do not open from outside. The input AL of IL-J-1 opens: no charge can begin, and a charge that runs stops. This is done by the gas panel GA-06-3 of set F, by hard wire. The fans run on and mix.',

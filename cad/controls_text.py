@@ -102,6 +102,7 @@ def hold_text(D):
 LOGIC = [('First alarm: 99.5 kPa, two of three on either side', 'PD-23-7, 8, 9', 'stay open. The clock starts: 160 s. Horn, lamps, voice', 'one gauge dead: the two good ones must agree. P1'),
          ('Fast fall, or 98 kPa', 'all other doors of the zone', 'shut in 5 s, with BID and feeds', 'as on C-710'),
          ('Fast fall, or 98 kPa', 'PD-23-7, 8, 9', 'nothing: they stay open', 'no fault of these signals can shut them'),
+         ('Fast fall, or 98 kPa', 'PD-23-18, to the bow', 'shuts in 5 s, no wait. Sign on both sides: "Shuts at once. Way out: aft"', 'as on C-710'),
          ('160 s are over', 'PD-23-7, 8, 9', 'shut in 5 s', 'two clocks, the first one shuts. Clock dead: the other counts'),
          ('Counters read empty, both kinds, for 5 s', 'PD-23-7, 8, 9', 'shut before 160 s', 'failed counter, or the two differ: "not empty". Then 160 s or 80 kPa decide'),
          ('80 kPa, two of three on the garden side or on the corridor side', 'PD-23-7, 8, 9', 'shut at once, also on a person: at most 150 N', 'failed gauge counts as "under 80" only if a second one agrees. Two dead on one side: the other side decides'),
