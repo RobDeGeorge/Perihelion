@@ -1,0 +1,41 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Chamber, liner with channels",1,"copper alloy, channels",6500.0,0.015,0.10,0.1,0.000,-1.019,0.000
+"Chamber, jacket",1,nickel alloy,8200.0,0.017,0.14,0.1,-0.000,-1.014,0.000
+"Nozzle, wall of tubes",1,nickel tubes,5200.0,0.041,0.21,0.2,0.000,-2.423,0.000
+"Nozzle, bands",1,nickel alloy,8200.0,0.028,0.23,0.2,-0.000,-2.406,0.000
+"Nozzle, ring where the tubes turn",1,nickel alloy,8200.0,0.005,0.04,0.0,-0.000,-3.205,0.000
+Ring for cooling in,1,nickel alloy,8200.0,0.007,0.05,0.1,-0.000,-1.448,0.000
+Ring for cooling out,1,nickel alloy,8200.0,0.002,0.02,0.0,0.000,-0.390,-0.000
+"Injector, plate with 240 elements",1,"copper alloy, channels",6500.0,0.003,0.02,0.0,-0.000,-0.302,0.000
+"Injector, dome",1,nickel alloy,8200.0,0.003,0.03,0.0,0.002,-0.177,0.008
+"Swing, lower block",1,titanium,4430.0,0.004,0.02,0.0,-0.000,-0.069,-0.000
+"Swing, cross",1,steel S690QL,7850.0,0.001,0.01,0.0,0.000,-0.000,0.000
+"Swing, upper block",1,titanium,4430.0,0.004,0.02,0.0,-0.000,0.071,-0.000
+"Pump for hydrogen, casing",1,titanium,4430.0,0.012,0.05,0.1,0.639,-0.406,-0.000
+"Pump for hydrogen, bearing housing",1,nickel alloy,8200.0,0.004,0.03,0.0,0.640,-0.650,0.000
+"Pump for hydrogen, turbine casing",1,nickel alloy,8200.0,0.006,0.05,0.1,0.640,-0.862,-0.000
+"Pump for hydrogen, shaft with wheels and turbine",1,titanium,4430.0,0.016,0.07,0.1,0.640,-0.567,-0.000
+"Pump for hydrogen, two brackets",1,nickel alloy,8200.0,0.001,0.01,0.0,0.352,-0.650,0.000
+"Pump for oxygen, casing",1,nickel alloy,8200.0,0.006,0.05,0.1,-0.600,-0.492,-0.002
+"Pump for oxygen, bearing housing",1,nickel alloy,8200.0,0.004,0.03,0.0,-0.600,-0.680,-0.000
+"Pump for oxygen, turbine casing",1,nickel alloy,8200.0,0.008,0.06,0.1,-0.600,-0.892,0.000
+"Pump for oxygen, shaft with wheels and turbine",1,nickel alloy,8200.0,0.013,0.10,0.1,-0.600,-0.707,-0.000
+"Pump for oxygen, two brackets",1,nickel alloy,8200.0,0.001,0.01,0.0,-0.330,-0.680,-0.000
+Preburner,1,nickel alloy,8200.0,0.005,0.04,0.0,0.000,-0.493,0.520
+Hot gas to the hydrogen turbine,1,nickel alloy,8200.0,0.003,0.02,0.0,0.372,-0.849,0.470
+Hot gas to the oxygen turbine,1,nickel alloy,8200.0,0.001,0.01,0.0,-0.424,-0.860,0.463
+Gas from the hydrogen turbine to the injector,1,nickel alloy,8200.0,0.003,0.02,0.0,0.333,-0.554,-0.380
+Gas from the oxygen turbine to the injector,1,nickel alloy,8200.0,0.002,0.02,0.0,-0.314,-0.556,-0.353
+"Hydrogen, pump to cooling",1,nickel alloy,8200.0,0.002,0.02,0.0,0.906,-1.056,-0.000
+"Oxygen, pump to injector",1,nickel alloy,8200.0,0.001,0.01,0.0,-0.399,-0.302,0.279
+"Hydrogen, cooling to preburner",1,nickel alloy,8200.0,0.000,0.00,0.0,0.000,-0.390,0.327
+Oxygen to preburner,1,steel 304L,7930.0,0.001,0.01,0.0,-0.752,-0.465,0.214
+"Main valve, hydrogen",1,nickel alloy,8200.0,0.002,0.02,0.0,1.008,-0.950,0.000
+"Main valve, oxygen",1,nickel alloy,8200.0,0.002,0.02,0.0,-0.360,-0.240,0.351
+"Inlet for hydrogen DN200, flange",1,steel 304L,7930.0,0.001,0.01,0.0,0.640,-0.185,0.000
+"Inlet for oxygen DN150, flange",1,steel 304L,7930.0,0.001,0.01,0.0,-0.600,-0.335,-0.000
+Ring for the drives,1,nickel alloy,8200.0,0.003,0.02,0.0,-0.000,-0.530,-0.014
+Drive for the swing 1,1,steel S690QL,7850.0,0.003,0.02,0.0,0.285,-0.156,-0.285
+Drive for the swing 2,1,steel S690QL,7850.0,0.003,0.02,0.0,-0.285,-0.156,-0.285
+Fixed plate with two arms,1,steel S690QL,7850.0,0.010,0.08,0.1,0.000,0.151,-0.100
+TOTAL,,,,,,1.7,0.006,-1.160,0.005

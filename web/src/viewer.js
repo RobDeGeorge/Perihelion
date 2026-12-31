@@ -6,6 +6,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
+import { floorMirror } from './mirror.js';
 import { pack, show, sync } from './pack.js';
 
 const $ = id => document.getElementById(id), V3 = (...a) => new T.Vector3(...a), clamp = T.MathUtils.clamp;
@@ -62,7 +63,7 @@ async function fetchModel(name) {
   try {
     const r = await fetch(`ships/${name}.glb.gz`); if (!r.ok) throw Error(`${name}: ${r.status}`);
     const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    return (await loader.parseAsync(b, 'ships/')).scene;
+    const { scene } = await loader.parseAsync(b, 'ships/'); scene.traverse(o => { if (o.material?.name === 'Deck') o.material.roughness = 1.5; }); return scene;      // floor plates duller than their picture says, or every lamp leaves a white patch on them
   } finally { loading--; status(loading ? `Loading ${loading} models` : null); }
 }
 const drop = o => o.traverse(m => { if (m.isBatchedMesh) m.dispose(); else m.geometry?.dispose(); if (m.material) m.material.dispose(); });
@@ -114,11 +115,13 @@ function movers(root) {
   const list = []; root.updateMatrixWorld(true); root.traverse(o => { const m = /^(Spin|Swing|Slide)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !(/^S(pin|wing|lide)_/.test(o.parent?.name ?? '') && o.name.startsWith(o.parent.name))) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone(), from: m[1] === 'Slide' && o.position.clone(), ball: new T.Box3().setFromObject(o).getBoundingSphere(new T.Sphere()) }); });
   for (const m of list) m.ball.radius += m.reach; return list;
 }
+// The floor of the cistern. Not on phones, and no more once the picture had to be made simpler
+const POOL = 'cistern', mirror = touch ? null : floorMirror(), inPool = () => quality === 1 && bloom.enabled && !open() && !!halls[POOL]?.node && halls[POOL].box.containsPoint(cam.position); mirror?.lights([sun, fill, aft, sky, ...lamps]);
 async function loadHall(k) {
   const h = halls[k]; h.busy = true;
   try {
-    const t = await fetchModel(h.file), moving = movers(t); h.fixed ??= h.lights; h.lights = [...h.fixed];
-    const node = await ready(await pack(t)); h.node = node; S.add(node); stir();
+    const t = await fetchModel(h.file), moving = movers(t); if (k === POOL) mirror?.fit(t, 'MirrorSteel', h.box); h.fixed ??= h.lights; h.lights = [...h.fixed];
+    const node = await ready(await pack(t)); if (k === POOL) mirror?.reflect(node); h.node = node; S.add(node); stir();
     t.traverse(o => { if ((o.userData.room || h.fittings) && o.userData.slide) doors.push({ hall: h, o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
     node.userData.moving = moving; if (moving.length) turning.add(node);
     if (k === 'hangar_in') dress();
@@ -126,7 +129,7 @@ async function loadHall(k) {
 }
 function leaveHall(k) {
   const h = halls[k]; S.remove(h.node); turning.delete(h.node); drop(h.node); h.node = null; h.lights = h.fixed; stir();
-  for (let i = doors.length; i--;) if (doors[i].hall === h) doors.splice(i, 1); if (k === 'hangar_in') dress();
+  for (let i = doors.length; i--;) if (doors[i].hall === h) doors.splice(i, 1); if (k === 'hangar_in') dress(); if (k === POOL) mirror?.rest();
 }
 
 // ---- rooms: one model per type, a copy in each place near the camera
@@ -274,7 +277,8 @@ function light() {
   if (here?.at || here?.lamps) lampsOf(here);
   else if (!open() && !roomAt(p)) { hall = inHall(p); if (!hall) for (const r of ship.rooms) if (r.win && present(r.id) && r.mid.distanceTo(p) - r.reach < 45) lampsOf(r); }      // outside, the lamps burn in the rooms whose windows are nearest
   if (!here || hall) { hall = inHall(p); if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
-  indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
+  indoors = !!(here || hall); flood = open(); bloom.strength = indoors ? .07 : .2;      // the glow of the lamps would lie over a room like fog
+  const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
   lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); l.updateMatrixWorld(); } });
   sun.intensity = work ? 1.1 : indoors ? 0 : 4; fill.intensity = work ? .5 : indoors ? 0 : .7; aft.intensity = work || indoors ? 0 : 1.4; sky.intensity = work ? 4 : indoors ? 1.5 : 1.1;
@@ -431,7 +435,7 @@ function frame(now) {
   if (work && cost > 40 && now - moved > 400 && now - drawn < Math.min(2500, cost * 3)) return;      // a slow computer that shows a still view gives its time to loading
   if (!stirred && !(active.length && now - drawn > 30)) { slow = frames = 0; return; }      // machines alone turn at 30 pictures a second
   for (const m of active) { if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531)); sync(m.o); }
-  drawn = now; E.render(); overlay();
+  drawn = now; mirror?.draw(R, S, cam, inPool()); E.render(); overlay();
   // drop picture quality step by step if this computer cannot keep up; pauses while models load do not count
   if (work) busyTill = now + 1000;
   if (!document.hidden && stirred && raw < 1 && now > busyTill) { slow += raw; if (++frames === 45) { if (slow / 45 > .026) { if (quality > .8) { quality = .75; size(); } else if (bloom.enabled) bloom.enabled = false; else if (quality > .6) { quality = .55; size(); } } frames = slow = 0; } }
