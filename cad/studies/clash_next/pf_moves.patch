@@ -1,0 +1,128 @@
+diff --git a/cad/fire_calc.py b/cad/fire_calc.py
+index 6d95a74..2ee6ef5 100644
+--- a/cad/fire_calc.py
++++ b/cad/fire_calc.py
+@@ -410,7 +410,7 @@ def stations(X):
+             for r in d.rooms:
+                 if r.area in ('Hangar', 'Bridge'):
+                     m = q['rooms'][r.id]; P = grid_points(r.fp, axes(r)[1], 17., 260.) if r.fp.area > 200 else [r.c.coords[0]]; W = [wallward(r, p) for p in P]; q['ext'] += W; q['extroom'].append(r.id)
+-                    if r.fp.area > 1000: C = np.array(r.fp.bounds); q['hose'] += [(30.*np.sign(r.fp.centroid.x), 186.15), (8.25*np.sign(r.fp.centroid.x), 230.)] if d.no == 38 else [outwall(r, C[1]+12.), outwall(r, C[3]-12.)]; q['pull'] += [(8.2*np.sign(r.fp.centroid.x), 201.5), (8.2*np.sign(r.fp.centroid.x), 237.)]
++                    if r.fp.area > 1000: C = np.array(r.fp.bounds); q['hose'] += [(30.*np.sign(r.fp.centroid.x), 186.15), (9.25*np.sign(r.fp.centroid.x), 230.)] if d.no == 38 else [outwall(r, C[1]+12.), outwall(r, C[3]-12.)]; q['pull'] += [(8.2*np.sign(r.fp.centroid.x), 201.5), (8.2*np.sign(r.fp.centroid.x), 237.)]
+             if d.no == 1: q['hose'].append((-3.2, 201.6))
+             q['walk'] = dict(ext=0, hose=0, pull=0); continue
+         rooms = [i for i in q['rooms'] if i in tap]; hs = [min(g, key=lambda n: math.dist(n, p)) for p in q['hose']]; N, big, w1 = cover_nodes(g, rooms, 39., hs); q['hose_n'] = N; q['hose'] = q['hose']+[side(g, n) for n in N[len(hs):]]; q['hoseroom'] = big; N2, big2, w2 = cover_nodes(g, rooms, 23.); q['ext'] = [side(g, n, .35) for n in N2]; q['extroom'] = big2
+diff --git a/cad/fire_late.py b/cad/fire_late.py
+index b60c98e..4397d56 100644
+--- a/cad/fire_late.py
++++ b/cad/fire_late.py
+@@ -5,7 +5,7 @@ from plumb_kit import *
+ from plumb_draw import *
+ BAR = .0979; HOSE_Q, HOSE_P, BD, HD, D1, HD1 = 379., 4.5, 100, 50, 100, 50; NM = 'sprinkler'
+ AX, FX, S1, X1, Y1 = -4.8, -7.2, (5.85, 200.22), 5.4, 200.78          # x of the drops aft and forward, between two deck beams; corner of the corridor of deck 1
+-BX, BY_, FHZ, BW, BH2 = 30.0, 186.15, 1.2, 8.25, 230.                 # hose pipe of a bay: x where it leaves the main of deck 36, y at the end wall, height of a hose valve; x along the inner wall and y of the second hose there. No pipe at the outer side: it is the open mouth of the bay
++BX, BY_, FHZ, BW, BH2 = 30.0, 186.15, 1.2, 9.25, 230.                 # hose pipe of a bay: x where it leaves the main of deck 36, y at the end wall, height of a hose valve; x along the inner wall and y of the second hose there. No pipe at the outer side: it is the open mouth of the bay
+ MOUTH = ((186., 41.6), (205., 39.7), (215., 38.7), (230., 37.2), (246., 35.6), (248., 35.4))          # y and |x| of the edge of the hull at the mouth (3D model, set A)
+ def edge(y):
+     for (a, u), (b, v) in zip(MOUTH, MOUTH[1:]):
+@@ -32,7 +32,7 @@ def trim(m):
+         L = sorted(L, key=lambda h: abs(h[0])); X_ = [abs(h[0]) for h in L]; b = [8.]+[(u+v)/2 for u, v in zip(X_, X_[1:])]+[edge(y)]; m['heads'] += [(h[0], h[1], (v-u)*pitch) for h, u, v in zip(L, b, b[1:])]
+     gap = max(edge(y)-max(abs(h[0]) for h in L) for y, L in rows.items()); FC.check(max(h[2] for h in m['heads']) <= 9.36 and gap <= 1.5, 'Hangar bay: floor per sprinkler, m2 at most 9.3, and m from the last one to the edge, at most 1.5', f"{max(h[2] for h in m['heads']):.1f}, {gap:.2f}")
+ XH, YA, YB, ZH, YG = -7.0, 197.975, 197.075, -50.9, 218.823          # header in 36HV01 behind the wall: x, y of the valves of bays A and B, height; y where a main meets the cross pipe of its grid, between two branches
+-ZG = {'A': -42.6, 'B': -42.15}; GX = {'A': 8.4, 'B': -8.4}; GR = {'A': '38HS01', 'B': '38HP01'}          # height of a grid, x of its main at the bay wall, room
++ZG = {'A': -42.6, 'B': -42.15}; GX = {'A': 9.3, 'B': -9.3}; GR = {'A': '38HS01', 'B': '38HP01'}          # height of a grid, x of its main at the bay wall, room
+ FE = (.85, 200.30), (-3.2, 202.6)          # FH-01-1 and FH-01-4: pipe of the first clear of the speaker cable, the second at the wall beside the door of the Bridge, not in the middle of the corridor
+ ELB = {40: 1.2, 50: 1.5, 65: 1.8, 80: 2.1, 100: 3.0, 125: 3.7, 150: 4.3, 200: 5.5}; TEE = {40: 2.4, 50: 3.0, 65: 3.7, 80: 4.6, 100: 6.1, 125: 7.6, 150: 9.1, 200: 10.7}; PRE = 9.          # m of pipe that lose as much as an elbow, a tee, a preaction valve
+ plen = lambda P: sum(math.dist(a, b) for a, b in zip(P, P[1:])); bends = lambda P: len(P)-2
+diff --git a/cad/fire_refuge.py b/cad/fire_refuge.py
+index bb23aa7..f907470 100644
+--- a/cad/fire_refuge.py
++++ b/cad/fire_refuge.py
+@@ -47,8 +47,11 @@ def calc():
+ def runs():
+     """[(system, tag, points, outside m)]"""
+     o = []
+-    for q in calc(): o += [('fire main', f'RW-{q.tag}', q.p, DNS[q.dn][0]), ('fire main', f'RW-{q.tag} nozzles', [q.s.at[0], q.s.at[1]], DNS[40][0])]
++    for q in calc(): o += [('fire main', f'RW-{q.tag}', tee(q.p) if q.sys != 'fire main' else q.p, DNS[q.dn][0]), ('fire main', f'RW-{q.tag} nozzles', [q.s.at[0], q.s.at[1]], DNS[40][0])]
+     return o
++def tee(p, r=.085):
++    """a pipe that leaves a main of another system (sprinkler main, up to DN 150) is drawn from the wall of that main, not from its middle: the joint is a tee, not two pipes in one place"""
++    L = math.dist(p[0], p[1]); k = min(r, max(0., L-.02))/L if L > 0 else 0.; return [tuple(a+(b-a)*k for a, b in zip(p[0], p[1])), *p[1:]]
+ @functools.lru_cache(None)
+ def close():
+     """refuges whose spray pipe itself passes within 6.6 m of sodium or liquid hydrogen in the same hall"""
+diff --git a/cad/plumb.py b/cad/plumb.py
+index 35879f1..eed9129 100644
+--- a/cad/plumb.py
++++ b/cad/plumb.py
+@@ -194,10 +194,10 @@ def lane_in(rv, r, q, systems, tagit=True):
+                 if l.is_empty or l.geom_type != 'LineString': continue
+                 E[sy][e] = tuple(l.coords); line(rv.ax, [rv.p(p) for p in l.coords], COL[sy], .5 if sy != 'vac' else .8, 6, '-' if sy != 'hwr' else (0, (4, 1.5)))
+     return E
+-PIPE_IN = {'38HC01': (-5.6, 200.), '38HC03': (-5.6, 234.), '38HS01': (8.3, 217.), '38HC02': (-5.6, 217.)}      # hangar deck: no corridor, the main runs in the ceiling of these rooms
++PIPE_IN = {'38HC01': (-5.6, 200.), '38HC03': (-5.6, 234.), '38HS01': (9.3, 217.), '38HP01': (-9.3, 217.), '38HC02': (-5.6, 217.)}      # hangar deck: no corridor, the main runs in the ceiling of these rooms
+ def pent(r):
+     """where the pipes of a room leave the main: over its door, or in its own ceiling on deck 38"""
+-    return (np.array(PIPE_IN[r.id]), np.array((1., 0.)), np.array((0., 1.))) if r.id in PIPE_IN else entry(r)
++    return (np.array(PIPE_IN[r.id]), np.array((-1. if PIPE_IN[r.id][0] < -8. else 1., 0.)), np.array((0., 1.))) if r.id in PIPE_IN else entry(r)          # port bay: into the bay is towards -x
+ def wet_room(rv, r, q, pl):
+     """pipes to every fixture of a room at large scale, with sizes"""
+     P = place(r); rm = q['rooms'][r.id]; E = lane_in(rv, r, q, ('vac', 'cw', 'hw', 'hwr')); p, nn, t = pent(r); cnt = collections.Counter()
+diff --git a/cad/plumb_jump.py b/cad/plumb_jump.py
+index 1edd0f2..cc64aa8 100644
+--- a/cad/plumb_jump.py
++++ b/cad/plumb_jump.py
+@@ -59,8 +59,8 @@ def pipes():
+         T = TRUNK[s]; u = lambda a, b, c=0.: (T[c_][0]*k+.944*a-.330*b, T[c_][1]+.330*a+.944*b, c)
+         for c_, n, tag, d, low in (('H2', 'hydrogen gas', f'HG-24-{s} to the fuel cells', .114, [(76.6, 300.)]), ('O2', 'oxygen gas', f'OG-24-{s} to the fuel cells', .073, [(75.4, None), (75.4, 300.)])):          # straight up under its own trunk (sleeves of set D); level only under the hull, over the evaporator
+             o.append((n, tag, d, q_(k, u(GAS_B, 0, -4.), u(GAS_B, 0, ZGAS), *[(x_, y_ or u(GAS_B, 0)[1], ZGAS) for x_, y_ in low], (*low[-1], ZEV))))
+-        c_ = 'water'; P_ = [u(0, 0, -1.1), u(-.95, 0, -1.1), (74., 304.4, -1.1), (68.6, 304.4, -1.1), (68.6, 304.4, -.70), (67.94, 304.4, -.70), (67.94, 201.78, -.70)]
+-        o.append(('product water', f'PW-24-{s} from the fuel cells', .048, q_(k, *P_)+([(15., 201.78, -.70), (15., 200.95, -.70), (15., 200.95, -.60), (15., 198.6, -.60)] if k > 0 else [(15., 201.78, -.70)])))
++        c_ = 'water'; ZPW = -.70; P_ = [u(0, 0, -1.1), u(-.95, 0, -1.1), (74., 304.4, -1.1), (68.6, 304.4, -1.1), (68.6, 304.4, ZPW), (67.94, 304.4, ZPW), (67.94, 201.78, ZPW)]          # ZPW -0.70 lies in the supply air main where it crosses (19 overlaps on deck 24). Tried in the top layer, 31 December: 149 overlaps there, with every cable and pipe that enters a room. Needs a drawn way of its own
++        o.append(('product water', f'PW-24-{s} from the fuel cells', .048, q_(k, *P_)+([(15., 201.78, ZPW), (15., 200.95, ZPW), (15., 200.95, -.60), (15., 198.6, -.60)] if k > 0 else [(15., 201.78, ZPW)])))
+     return o+__import__('plumb_fc').runs()
+ def all_runs(): return [(s, t, p, d) for s, t, d, p in pipes()]
+ YK, YJ = OUT['H2'][0][1], OUT['H2'][5][1]                   # m, both lines leave the stern block, follow the outside of the joint and turn in to the spine ahead of ring plate RP1 at y -170 (S-150): so they cross no web, no ring plate and no collar
+diff --git a/cad/plumb_safety.py b/cad/plumb_safety.py
+index 6268346..6b3ddbd 100644
+--- a/cad/plumb_safety.py
++++ b/cad/plumb_safety.py
+@@ -48,7 +48,8 @@ ZD = 2.66          # height of small pipes in the corridors: under the cable tra
+ HL = {('23ES03', 'OX'): 3.58, ('23EP03', 'CW'): 3.58, ('23EP05', 'CA'): 3.68, ('23EP05', 'CW'): 3.64, ('23EP09', 'CA'): 3.68, ('23EP09', 'CW'): 3.64}          # (room, tag): height of a small pipe over the ceiling of the room, chosen by a search for the clearest way
+ hl = lambda i, t: HL.get((i, t), 3.60)
+ SIDE = {('P', 'CA'): -0.4, ('10TS01', 'MA'): 0.11, ('10TP01', 'MA'): -0.15, ('10TP01', 'MV'): 0.08, ('10TA01', 'MA'): 0.25, ('10TA01', 'MV'): 0.4}          # m that a line steps aside before it goes down past the mains below its own
+-PADL = (('O2', 'liquid oxygen', 'TO-38', TN.JK[50], 'TO', 188., 8.5, -53.36, -6.6, -4.9, 189.4, 'OV', 'oxygen vent', -56.8), ('H2', 'liquid hydrogen', 'TH-38', TN.JK[65], 'TH', 191.5, 8.9, -52.2, -5.6, -4.3, 193.5, 'HV', 'hydrogen vent', -56.6))          # gas, system, tag, d, thruster line, y of the way in, x and height along the wall, y of the drop and of the coupling from the middle of the pad, y of the vent, tag, system, height over the lane
++WALL38 = .8          # m outward: the inner walls of the hangar at |x| 8.0 to 8.9 are pressure walls (A_hangar_wall_openings.csv); what ran along them at 8.4 to 9.25 now runs in the bay from 9.2 on, the same distances between the lines
++PADL = (('O2', 'liquid oxygen', 'TO-38', TN.JK[50], 'TO', 188., 8.5+WALL38, -53.36, -6.6, -4.9, 189.4, 'OV', 'oxygen vent', -56.8), ('H2', 'liquid hydrogen', 'TH-38', TN.JK[65], 'TH', 191.5, 8.9+WALL38, -52.2, -5.6, -4.3, 193.5, 'HV', 'hydrogen vent', -56.6))          # gas, system, tag, d, thruster line, y of the way in, x and height along the wall, y of the drop and of the coupling from the middle of the pad, y of the vent, tag, system, height over the lane
+ @functools.lru_cache(None)
+ def runs():
+     """[(system, tag, d, points)]"""
+@@ -72,23 +73,23 @@ def runs():
+                 n = i+1 if k > 0 else i+4; yy, yp = y+dy, y+dn; hv = hz+.35
+                 a(sy, f'{t}-{n} to pad {n}', d, m(k, [(xw, yy, zw), (xw, yy, hz), (PYL, yy, hz), (PYL, yp, hz), (PYL, yp, -57.9)]))
+                 a(vs, f'{vt}-38-{n} gas back from pad {n}', .0603, m(k, [(PYL+.3, yp, -57.9), (PYL+.3, yp, hv), (PYL+.3, yy+.35, hv), (vx, yy+.35, hv), (vx, yy+.35, zw)]))
+-        zc = -52.85; a(AIR, f'CA-38-{S} to the pads', .042, [(-7.029, 200.7, -57.039), (-7.029, 200.7, -56.7), (k*8.4, 200.7, -56.7), (k*8.4, 200.7, zc), (k*8.4, PADS[2]-6.1, zc)]); a(AIR, f'CA-38-{S} to the pads, aft', .033, [(k*8.4, 200.7, zc), (k*8.4, PADS[0]-6.1, zc)])
++        zc = -52.85; a(AIR, f'CA-38-{S} to the pads', .042, [(-7.029, 200.7, -57.039), (-7.029, 200.7, -56.7), (k*(8.4+WALL38), 200.7, -56.7), (k*(8.4+WALL38), 200.7, zc), (k*(8.4+WALL38), PADS[2]-6.1, zc)]); a(AIR, f'CA-38-{S} to the pads, aft', .033, [(k*(8.4+WALL38), 200.7, zc), (k*(8.4+WALL38), PADS[0]-6.1, zc)])
+         for i, y in enumerate(PADS):
+-            n = i+1 if k > 0 else i+4; a(AIR, f'CA-38-{n} to pad {n}', .033, m(k, [(8.4, y-6.1, zc), (8.4, y-6.1, -57.0), (PYL-.35, y-6.1, -57.0), (PYL-.35, y-4.6, -57.0), (PYL-.35, y-4.6, -57.9)]))
++            n = i+1 if k > 0 else i+4; a(AIR, f'CA-38-{n} to pad {n}', .033, m(k, [(8.4+WALL38, y-6.1, zc), (8.4+WALL38, y-6.1, -57.0), (PYL-.35, y-6.1, -57.0), (PYL-.35, y-4.6, -57.0), (PYL-.35, y-4.6, -57.9)]))
+             a('spill drain', f'SP-38-{n} tray of pad {n}, overboard', .1143, m(k, [(12.7, y-4.6, -60.02), (12.7, y-4.6, -65.1)]))
+     for i in MEDS:
+         T, L = frame(i); h = 3.58
+         for j, (sy, t, d) in enumerate(((O2_, 'OX', .015), (MA, 'MA', .015), (MV, 'MV', .028))):
+-            yl = -2.45+.09*j; w = .12*j; xe = 1.05+w
++            yl = -2.45+.09*j; w = .12*j; xe = 1.05+w; h = (3.58, 3.60, 3.628)[j]          # a height for each gas, so that the headers pass each other where they cross: oxygen keeps its place, air and vacuum go over it, under the sprinkler branches
+             if sy == O2_: e = E[i, sy]; xe, _, z = L(e); P = way(T, e, (xe, yl, z), (xe, yl, h))
+             else: e = near(E['main', sy], T(xe, -3.6, 3.)); l = L(e); P = way(T, e, (l[0], l[1]+SIDE.get((i, t), 0.), l[2]), (l[0], l[1]+SIDE.get((i, t), 0.), ZD), (xe, l[1]+SIDE.get((i, t), 0.), ZD), (xe, -3.22, ZD), (xe, -3.22, h), (xe, yl, h))
+             ym = 2.35+.09*j; a(sy, f'{t}-{i} into the room', d, P); a(sy, f'{t}-{i} header over the beds', d, [T(xe, yl, h), T(xe, ym, h), T(BEDS[0]+.8+w, ym, h)]); a(sy, f'{t}-{i} header to pod and table', d, [T(xe, ym, h), T(TABLE[0]+w, ym, h), T(TABLE[0]+w, 1.0, h), T(TABLE[0]+w, 1.0, 2.25)])
+             for n, x in enumerate((*BEDS, POD+.3)): a(sy, f'{t}-{i} {"bed " + str(n+1) if n < 3 else "pod"}', d, [T(x+.8+w, ym, h), T(x+.8+w, 2.84, h), T(x+.8+w, 2.84, 1.45)])
+     for i, T, xb, X, yo in bottles():
+         for j, (sy, t) in enumerate(((O2_, 'OX'), (MA, 'MA'))):
+-            x_, ym = xb+.5*j, yo-.3+.1*j; a(sy, f'{t}-{i} from the bottles', .015, [T(x_, -yo, 1.95), T(x_, -yo, 3.55), T(x_, ym, 3.55), T(X[0]+.12*j, ym, 3.55)])
+-            if X[-1] > x_: a(sy, f'{t}-{i} header, other side', .015, [T(x_, ym, 3.55), T(X[-1]+.12*j, ym, 3.55)])
+-            for n, x in enumerate(X): a(sy, f'{t}-{i} bed {n+1}', .015, [T(x+.12*j, ym, 3.55), T(x+.12*j, yo, 3.55), T(x+.12*j, yo, 1.45)])
++            x_, ym = xb+.5*j, yo-.3+.1*j; hb = 3.55+.02*j; a(sy, f'{t}-{i} from the bottles', .015, [T(x_, -yo, 1.95), T(x_, -yo, hb), T(x_, ym, hb), T(X[0]+.12*j, ym, hb)])          # oxygen at 3.55, medical air 20 mm over it
++            if X[-1] > x_: a(sy, f'{t}-{i} header, other side', .015, [T(x_, ym, hb), T(X[-1]+.12*j, ym, hb)])
++            for n, x in enumerate(X): a(sy, f'{t}-{i} bed {n+1}', .015, [T(x+.12*j, ym, hb), T(x+.12*j, yo, hb), T(x+.12*j, yo, 1.45)])
+     for k, S in ((1, 'S'), (-1, 'P')):
+         h, w = RR.JK['H2', 500], RR.JK['O2', 400]
+         a('liquid hydrogen', f'LH-31-{S} to the head of the engine', h, m(k, [(40.5, -390.5, -26.), (40.5, -390.5, -9.), (40.5, -398.6, -9.), (40.5, -398.6, -4.9)])); a('liquid hydrogen', f'LH-49-{S}H from the head through the bulkhead', h, m(k, [(44.4, -398.6, -1.7), (44.4, -398.6, -9.), (49., -398.6, -16.), (49., -457.5, -16.), (43.2, -457.5, -16.)]))

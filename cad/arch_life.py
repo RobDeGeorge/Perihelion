@@ -2,6 +2,8 @@
 import functools, itertools, networkx as nx, arch_data as A, arch_plan as P, basis as B, route; from sheet import *; from arch_plan import Tags, side_label; from collections import Counter, defaultdict
 from arch_plan import adim
 RED, PROP, OK = '#d0202e', '#b0189a', '#0f7a4a'; TINT = ['#dcebf7', '#e6f3dc', '#fdf1d3', '#eee3f4', '#dff3f1', '#f7e6dc', '#e9e9e0', '#e2e6f8']; BUILT = '#1f4e9c'; SEATS, SEATS_FWD, SEATS_AFT = 528, 408, 120; PODS = (4, 6)                # decided 31 December: seats in all, forward and aft; pods in one pod room and seats in one pod, from the 3D model of the room
+GIVEN_UP = {68: [(-14.25, 222.83), (14.25, 222.83)]}          # PD-06-9 and PD-06-10: the ship model finds no place for them at the crossing, y 217.8 to 229.8. The three zones of the tower fore of y 199 join
+SEALED = {68: ['06TS03', '06TP03', '06TC06', '06TC08', '06TC21', '06TC10']}          # so these rooms at the crossing get a pressure door each and leave the zone: it stays under COMP. Captain, 31 December
 COMP, SPINE_ = 2000., 120.                 # m2: largest pressure compartment we aim for; m: longest stretch of the spine between two pressure doors. Both are proposals, the basis gives no number
 STAIR_W, DOOR_W = 7.6, 5.0                 # mm of clear width for each person, NFPA 101 table 7.3.3.1
 capacity = lambda: int(P.stair_geo()['w']*1000/STAIR_W)
@@ -58,10 +60,10 @@ def pressure(z):
             if best is None or sc < best[0]: best = (sc, cs)
         if best is None or best[0] > top[0]+100: break
         cuts += list(best[1])
-    D_ = [p for _, p in cuts]; D_ = sorted(D_, key=lambda p: (round(p[0][1]), round(p[0][0], 1))); bars = unary_union([LineString([np.subtract(p, np.multiply(n, w+.2)), np.add(p, np.multiply(n, w+.2))]).buffer(.15, cap_style=2) for p, n, w in D_]) if D_ else Polygon(); bars = unary_union([bars, *[box(-3, y-.15, 3, y+.15) for y in A.corridor_gates()]]) if z == 0 else bars; H = [q for q in polys(d.hall.difference(bars)) if q.area > 1.]; out = [[q, [], q.area] for q in H]
+    D_ = [p for _, p in cuts if not any(math.dist(p[0], g) < .5 for g in GIVEN_UP.get(z, ()))]; D_ = sorted(D_, key=lambda p: (round(p[0][1]), round(p[0][0], 1))); bars = unary_union([LineString([np.subtract(p, np.multiply(n, w+.2)), np.add(p, np.multiply(n, w+.2))]).buffer(.15, cap_style=2) for p, n, w in D_]) if D_ else Polygon(); bars = unary_union([bars, *[box(-3, y-.15, 3, y+.15) for y in A.corridor_gates()]]) if z == 0 else bars; H = [q for q in polys(d.hall.difference(bars)) if q.area > 1.]; out = [[q, [], q.area] for q in H]
     inl = {id(q) for q, _ in A.in_line(z)}; done = set()          # a room with doors on both sides of a bulkhead belongs to the side of the door that is not in the bulkhead
     for q in sorted((q for q in d.doors if q['kind'] == 'room'), key=lambda q: id(q) in inl):
-        if q['room'] not in done: done.add(q['room']); k = min(range(len(H)), key=lambda i: H[i].distance(Point(q['p']))); q['room'] in ar and q['room'] not in out[k][1] and (out[k][1].append(q['room']), out[k].__setitem__(2, out[k][2]+ar[q['room']]))
+        if q['room'] not in done: done.add(q['room']); k = min(range(len(H)), key=lambda i: H[i].distance(Point(q['p']))); q['room'] in ar and q['room'] not in SEALED.get(z, ()) and q['room'] not in out[k][1] and (out[k][1].append(q['room']), out[k].__setitem__(2, out[k][2]+ar[q['room']]))
     return D_, [tuple(o) for o in out]
 @functools.lru_cache(None)
 def side_walks(z):
@@ -322,7 +324,16 @@ def _rooms(): return {r.id: r for r in A.ROOMS()}
 def DKr(i): return _rooms()[i]
 def write():
     write_csv('A_pods', [c[0] for c in PODC], pod_rows()); write_csv('A_load', ['Room', 'Type', 'Deck', 'm2', 'People in the basis', f'People at {NET} m2 each', 'Doors'], [[r.id, r.type, r.deck.no, round(r.fp.area, 1), A.people(r), n, 1] for r, n in load_factor()]); write_csv('open_A', ['item', 'why', 'decision needed from'], open_points()); L = A.life(); write_csv('A_escape', ['Room', 'Type', 'People', 'From the door m', 'Stair', 'From the farthest corner m, 3D model', 'Door over the limit', 'Corner over 60 m'], [[r.id, r.type, A.people(r), *([round(a[0], 1), a[1]] if a else ['', '']), '' if f_ is None else f_, 'yes' if a and a[0] > B.WALK_MAX else '', 'yes' if f_ and f_ > B.WALK_MAX else ''] for r in A.ROOMS() for a, f_ in [(L.get(DK_of(r), {}).get('now', {}).get(r.id), FAR(r.id))]])
-    write_csv('A_pressure_doors', ['Door', 'Deck', 'x', 'y', 'Clear width m', 'Bulkhead', 'Status'], [[A.bulk_tag(z, i), DK[z].no, round(p[0], 2), round(p[1], 2), 1.6, fixed(z, p) or '', 'in the 3D model' if fixed(z, p) else 'proposed'] for z in DK for i, (p, n, w) in enumerate(pressure(z)[0])])
+    write_csv('A_pressure_doors', ['Door', 'Deck', 'x', 'y', 'Clear width m', 'Bulkhead', 'Status'], [[A.bulk_tag(z, i), DK[z].no, round(p[0], 2), round(p[1], 2), 1.6, fixed(z, p) or '', 'in the 3D model' if fixed(z, p) else 'proposed'] for z in DK for i, (p, n, w) in enumerate(pressure(z)[0])]+deck6_rows())
+def sealed_doors():
+    """[(room, door tag, x, y)] of the rooms that get a pressure door of their own"""
+    return [(i, e['tag'], e['q']['p'][0], e['q']['p'][1]) for z, L in SEALED.items() for i in L for e in A.doors(z) if e['q'].get('room') == i]
+def zone6():
+    """deck 6 fore of y 199, on paper: (m2 of the joined zone, m2 of the six rooms, height)"""
+    z = 68; c = [k for k in pressure(z)[1] if k[0].bounds[1] > 190]; return sum(k[2] for k in c), sum(r.fp.area for r in DK[z].rooms if r.id in SEALED[z]), DK[z].rooms[0].h, len(c)
+def deck6_rows():
+    a, b, h, n = zone6()
+    return [[f'PD-06-{9+i}', 6, x, y, 1.6, '', f'given up: no place at the crossing. Zones 6-7, 6-8 and 6-10 join: {a:,.0f} m2, {a*h:,.0f} m3, limit {COMP:,.0f} m2'] for i, (x, y) in enumerate(GIVEN_UP[68])]+[[t, 6, round(x, 2), round(y, 2), 1.1, '', f'proposed: door of room {i} becomes a pressure door, the room leaves the joined zone'] for i, t, x, y in sealed_doors()]
 _dk = {}
 def DK_of(r):
     if not _dk: _dk.update({q.id: z for z in DK for q in DK[z].rooms})
