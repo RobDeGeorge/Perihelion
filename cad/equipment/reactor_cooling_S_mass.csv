@@ -1,46 +1,80 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"Pipe RCL-S1, hot, 193.7 x 16",1,steel P22,7850.0,0.282,2.21,2.2,13.440,-360.339,28.586
-"Insulation RCL-S1, hot",1,mineral wool,120.0,2.434,0.29,0.3,13.238,-360.310,28.387
-"Pipe RCL-S3, hot, 193.7 x 16",1,steel P22,7850.0,0.286,2.25,2.2,13.601,-359.193,29.066
-"Insulation RCL-S3, hot",1,mineral wool,120.0,2.471,0.30,0.3,13.408,-359.190,28.887
-"Pipe RCL-S2, hot, 193.7 x 16",1,steel P22,7850.0,0.308,2.42,2.4,14.659,-360.139,28.597
-"Insulation RCL-S2, hot",1,mineral wool,120.0,2.668,0.32,0.3,14.454,-360.111,28.416
-"Pipe RCL-S4, hot, 193.7 x 16",1,steel P22,7850.0,0.320,2.52,2.5,15.081,-359.171,27.982
-"Insulation RCL-S4, hot",1,mineral wool,120.0,2.777,0.33,0.3,14.892,-359.168,27.788
-"Pipe RCL-S3, cold, 193.7 x 16",1,steel P22,7850.0,0.668,5.24,5.2,12.604,-360.802,9.970
-"Insulation RCL-S3, cold",1,mineral wool,120.0,5.887,0.71,0.7,12.502,-360.814,9.605
-"Pipe RCL-S2, cold, 193.7 x 16",1,steel P22,7850.0,0.671,5.27,5.3,13.562,-361.137,9.139
-"Insulation RCL-S2, cold",1,mineral wool,120.0,5.911,0.71,0.7,13.459,-361.140,8.762
-"Pipe RCL-S1, cold, 193.7 x 16",1,steel P22,7850.0,0.647,5.08,5.1,13.858,-361.068,8.936
-"Insulation RCL-S1, cold",1,mineral wool,120.0,5.695,0.68,0.7,13.768,-361.071,8.542
-"Pipe RCL-S4, cold, 193.7 x 16",1,steel P22,7850.0,0.655,5.15,5.1,13.911,-360.312,10.147
-"Insulation RCL-S4, cold",1,mineral wool,120.0,5.774,0.69,0.7,13.808,-360.320,9.777
-"Shaft, plate 15",1,steel S690QL,7850.0,6.925,54.36,54.4,12.513,-361.015,-2.581
+"Pipe RCL-S1, hot, 193.7 x 16",1,steel P22,7850.0,0.282,2.21,2.2,13.625,-360.343,28.406
+"Insulation RCL-S1, hot",1,mineral wool,120.0,2.380,0.29,0.3,13.431,-360.297,28.170
+"Pipe RCL-S3, hot, 193.7 x 16",1,steel P22,7850.0,0.286,2.25,2.2,13.753,-359.168,28.894
+"Insulation RCL-S3, hot",1,mineral wool,120.0,2.417,0.29,0.3,13.570,-359.140,28.692
+"Pipe RCL-S2, hot, 193.7 x 16",1,steel P22,7850.0,0.308,2.42,2.4,15.083,-359.908,28.372
+"Insulation RCL-S2, hot",1,mineral wool,120.0,2.614,0.31,0.3,14.906,-359.858,28.156
+"Pipe RCL-S4, hot, 193.7 x 16",1,steel P22,7850.0,0.320,2.52,2.5,15.127,-359.164,27.931
+"Insulation RCL-S4, hot",1,mineral wool,120.0,2.723,0.33,0.3,14.945,-359.140,27.700
+"Pipe RCL-S3, cold, 193.7 x 16",1,steel P22,7850.0,0.668,5.24,5.2,12.707,-360.780,9.849
+"Insulation RCL-S3, cold",1,mineral wool,120.0,5.751,0.69,0.7,12.608,-360.777,9.519
+"Pipe RCL-S2, cold, 193.7 x 16",1,steel P22,7850.0,0.671,5.27,5.3,13.323,-361.016,9.270
+"Insulation RCL-S2, cold",1,mineral wool,120.0,5.776,0.69,0.7,13.217,-361.007,8.919
+"Pipe RCL-S1, cold, 193.7 x 16",1,steel P22,7850.0,0.647,5.08,5.1,13.544,-360.976,9.164
+"Insulation RCL-S1, cold",1,mineral wool,120.0,5.559,0.67,0.7,13.445,-360.965,8.795
+"Pipe RCL-S4, cold, 193.7 x 16",1,steel P22,7850.0,0.655,5.15,5.1,14.222,-360.531,10.043
+"Insulation RCL-S4, cold",1,mineral wool,120.0,5.639,0.68,0.7,14.135,-360.533,9.714
+"Shaft, plate 15",1,steel S690QL,7850.0,6.371,50.01,50.0,12.514,-361.016,-0.173
 "Shaft, plate doubled at the walkway",1,steel S690QL,7850.0,0.105,0.82,0.8,12.500,-361.000,0.000
-"Shaft, frame 120 x 40",126,steel S690QL,7850.0,0.036,0.28,35.1,12.500,-361.000,-2.857
+"Shaft, frame 120 x 40",118,steel S690QL,7850.0,0.036,0.28,32.9,12.500,-361.000,-0.747
 "Shaft, frame open at the hot arm",5,steel S690QL,7850.0,0.024,0.19,1.0,12.715,-361.351,21.250
 "Arm of the hot pipes, plate 15",1,steel S690QL,7850.0,0.851,6.68,6.7,9.857,-357.779,21.100
 "Tie plates between the hot pipes, with holes",3,steel S690QL,7850.0,0.142,1.12,3.4,9.880,-357.805,21.100
 "Shaft, frame open at the cold arm",5,steel S690QL,7850.0,0.024,0.18,0.9,12.839,-361.281,-18.250
 "Arm of the cold pipes, plate 15",1,steel S690QL,7850.0,0.891,6.99,7.0,10.024,-357.657,-18.400
 "Tie plates between the cold pipes, with holes",3,steel S690QL,7850.0,0.160,1.25,3.8,9.995,-357.593,-18.400
-"Fire cover 60, in the reactor hall",1,fire cover,350.0,30.211,10.57,10.6,12.517,-361.020,-0.225
-"Fixed point RCL-S1, hot",1,steel S690QL,7850.0,0.008,0.06,0.1,11.827,-361.000,30.000
-"Fixed point RCL-S3, hot",1,steel S690QL,7850.0,0.008,0.06,0.1,11.827,-360.450,30.000
-"Fixed point RCL-S2, hot",1,steel S690QL,7850.0,0.008,0.06,0.1,12.500,-360.327,30.000
-"Fixed point RCL-S4, hot",1,steel S690QL,7850.0,0.008,0.06,0.1,13.173,-360.450,30.000
-"Fixed point RCL-S3, cold",1,steel S690QL,7850.0,0.008,0.06,0.1,11.827,-361.550,30.000
-"Fixed point RCL-S2, cold",1,steel S690QL,7850.0,0.008,0.06,0.1,12.500,-361.673,30.000
-"Fixed point RCL-S1, cold",1,steel S690QL,7850.0,0.008,0.06,0.1,13.173,-361.550,30.000
-"Fixed point RCL-S4, cold",1,steel S690QL,7850.0,0.008,0.06,0.1,13.173,-361.000,30.000
-"Flap at the foot, leaf",2,steel S690QL,7850.0,0.019,0.15,0.3,12.500,-361.000,-37.014
+"Fire cover 60, in the reactor hall",1,fire cover,350.0,29.660,10.38,10.4,12.517,-361.020,-0.518
+"Guides RCL-S1, hot, 2 mm free",1,steel S690QL,7850.0,0.007,0.06,0.1,11.827,-361.000,29.000
+"Hanger RCL-S1, bracket",1,steel S690QL,7850.0,0.004,0.03,0.0,11.821,-361.000,28.850
+"Hanger RCL-S1, spring pack 25 kN",1,spring,3500.0,0.011,0.04,0.0,11.950,-361.000,29.075
+"Hanger RCL-S1, collar on the pipe",1,steel P22,7850.0,0.001,0.01,0.0,11.950,-361.000,29.265
+"Guides RCL-S3, hot, 2 mm free",1,steel S690QL,7850.0,0.007,0.06,0.1,11.827,-360.450,29.000
+"Hanger RCL-S3, bracket",1,steel S690QL,7850.0,0.004,0.03,0.0,11.821,-360.450,28.850
+"Hanger RCL-S3, spring pack 25 kN",1,spring,3500.0,0.011,0.04,0.0,11.950,-360.450,29.075
+"Hanger RCL-S3, collar on the pipe",1,steel P22,7850.0,0.001,0.01,0.0,11.950,-360.450,29.265
+"Guides RCL-S2, hot, 2 mm free",1,steel S690QL,7850.0,0.007,0.06,0.1,12.500,-360.327,29.000
+"Hanger RCL-S2, bracket",1,steel S690QL,7850.0,0.004,0.03,0.0,12.500,-360.321,28.850
+"Hanger RCL-S2, spring pack 25 kN",1,spring,3500.0,0.011,0.04,0.0,12.500,-360.450,29.075
+"Hanger RCL-S2, collar on the pipe",1,steel P22,7850.0,0.001,0.01,0.0,12.500,-360.450,29.265
+"Guides RCL-S4, hot, 2 mm free",1,steel S690QL,7850.0,0.007,0.06,0.1,13.173,-360.450,29.000
+"Hanger RCL-S4, bracket",1,steel S690QL,7850.0,0.004,0.03,0.0,13.179,-360.450,28.850
+"Hanger RCL-S4, spring pack 25 kN",1,spring,3500.0,0.011,0.04,0.0,13.050,-360.450,29.075
+"Hanger RCL-S4, collar on the pipe",1,steel P22,7850.0,0.001,0.01,0.0,13.050,-360.450,29.265
+"Guides RCL-S3, cold, 2 mm free",1,steel S690QL,7850.0,0.037,0.29,0.3,11.827,-361.550,12.200
+"Fixed point RCL-S3, cold",1,steel S690QL,7850.0,0.007,0.05,0.1,11.839,-361.550,0.000
+"Guides RCL-S2, cold, 2 mm free",1,steel S690QL,7850.0,0.037,0.29,0.3,12.500,-361.673,12.200
+"Fixed point RCL-S2, cold",1,steel S690QL,7850.0,0.007,0.05,0.1,12.500,-361.661,0.000
+"Guides RCL-S1, cold, 2 mm free",1,steel S690QL,7850.0,0.037,0.29,0.3,13.173,-361.550,12.200
+"Fixed point RCL-S1, cold",1,steel S690QL,7850.0,0.007,0.05,0.1,13.161,-361.550,0.000
+"Guides RCL-S4, cold, 2 mm free",1,steel S690QL,7850.0,0.037,0.29,0.3,13.173,-361.000,12.200
+"Fixed point RCL-S4, cold",1,steel S690QL,7850.0,0.007,0.05,0.1,13.161,-361.000,0.000
+"Flap at the foot, leaf with arms",2,steel S690QL,7850.0,0.029,0.23,0.5,12.500,-361.000,-37.027
+"Flap, weight",2,steel S355,7850.0,0.176,1.38,2.8,12.500,-361.000,-37.054
+"Flap, hinge pin",2,steel 1.4404,7950.0,0.001,0.00,0.0,12.500,-361.000,-37.054
+"Flap, bracket of the hinge",2,steel S690QL,7850.0,0.010,0.08,0.2,12.500,-361.000,-36.935
 "Flap, seat",1,steel S690QL,7850.0,0.005,0.04,0.0,12.500,-361.000,-36.990
+"Shaft, foot plate 40, 2.4 x 2.4, on floor FL7",1,steel S690QL,7850.0,0.126,0.99,1.0,12.500,-361.000,-31.968
+"Foot piece under floor FL7, for the flap",1,steel S690QL,7850.0,0.195,1.53,1.5,12.500,-361.000,-36.274
+"Collar of the shaft under the head box, 40 thick",1,steel S690QL,7850.0,0.186,1.46,1.5,12.500,-361.000,30.820
+Bellows between shaft and head box,1,steel 1.4404,7950.0,0.026,0.21,0.2,12.500,-361.000,31.191
+"Ring over the bellows, 40 thick",1,steel S690QL,7850.0,0.112,0.88,0.9,12.500,-361.000,31.562
+Trunk under the head box,1,steel S690QL,7850.0,0.098,0.77,0.8,12.500,-361.000,31.803
+"Pads that guide the top of the shaft, 5 mm free",1,bronze,8800.0,0.038,0.33,0.3,12.500,-361.000,31.695
+"Gas cushion vessel RCV-S1, 0.95 x 7.2 m",1,steel SA-508,7850.0,1.030,8.09,8.1,30.000,-361.000,32.900
+"Gas cushion vessel RCV-S2, 0.95 x 7.2 m",1,steel SA-508,7850.0,1.030,8.09,8.1,30.000,-361.000,34.295
+"Gas cushion vessel RCV-S3, 0.95 x 7.2 m",1,steel SA-508,7850.0,1.030,8.09,8.1,30.000,-359.000,32.900
+"Gas cushion vessel RCV-S4, 0.95 x 7.2 m",1,steel SA-508,7850.0,1.030,8.09,8.1,30.000,-359.000,34.295
+Hanger of the vessels,1,steel S690QL,7850.0,0.063,0.49,0.5,27.800,-361.000,33.450
+Hanger of the vessels,1,steel S690QL,7850.0,0.063,0.49,0.5,27.800,-359.000,33.450
+Hanger of the vessels,1,steel S690QL,7850.0,0.063,0.49,0.5,32.200,-361.000,33.450
+Hanger of the vessels,1,steel S690QL,7850.0,0.063,0.49,0.5,32.200,-359.000,33.450
 "Head box, plate 25",1,steel S690QL,7850.0,4.569,35.86,35.9,17.782,-360.445,33.488
 "Head box, ribs of the walls",1,steel S690QL,7850.0,2.678,21.02,21.0,17.702,-360.464,34.000
-"Head box, ribs under the floor",1,steel S690QL,7850.0,0.932,7.32,7.3,18.079,-360.410,31.813
+"Head box, ribs under the floor",1,steel S690QL,7850.0,0.913,7.16,7.2,18.198,-360.397,31.812
 "Manhole 700, cover",1,steel S690QL,7850.0,0.029,0.23,0.2,17.600,-358.500,34.000
 "Relief plate, breaks at 0.25 MPa",1,steel 1.4404,7950.0,0.006,0.05,0.0,12.500,-361.000,32.026
-"Sleeve in the tank floor, inside 300",1,steel 1.4404,7950.0,0.032,0.25,0.3,22.900,-360.000,35.830
-Bellows between sleeve and pipe,8,steel 1.4404,7950.0,0.001,0.00,0.0,22.900,-360.000,35.481
-Collar of the bellows on the pipe,8,steel 1.4404,7950.0,0.001,0.01,0.1,22.900,-360.000,35.293
-TOTAL,,,,,,223.4,13.994,-360.458,11.072
+"Sleeve in the tank floor, inside 380",1,steel 1.4404,7950.0,0.040,0.32,0.3,22.900,-360.000,35.830
+Bellows between sleeve and pipe,8,steel 1.4404,7950.0,0.001,0.01,0.1,22.900,-360.000,35.405
+Collar of the bellows on the pipe,8,steel 1.4404,7950.0,0.002,0.02,0.1,22.900,-360.000,35.142
+TOTAL,,,,,,261.6,16.083,-360.404,14.371

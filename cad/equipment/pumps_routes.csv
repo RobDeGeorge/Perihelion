@@ -13,5 +13,7 @@ LP-32-6,P,HT-32-6 pump to manifold,liquid hydrogen,0.000
 LP-32-6,P,HT-32-6 to pump,liquid hydrogen,0.002
 OP-32-1,P,LO-31-S to the engines,liquid oxygen,0.000
 OP-32-1,P,GO-32-S from the turbine,oxygen gas,0.000
+OP-32-1,M,OXR,exhaust air,0.300
 OP-32-2,P,LO-31-P to the engines,liquid oxygen,0.000
 OP-32-2,P,GO-32-P from the turbine,oxygen gas,0.000
+OP-32-2,M,OXR,exhaust air,0.237

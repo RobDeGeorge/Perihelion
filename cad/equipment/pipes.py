@@ -4,7 +4,7 @@ import flange_gaps as F, numpy as np
 LEN = 5.                                                                                    # m of each pipe
 MOVES = [(-1e9, 1e9, -190., -170., -1e9, 1e9), (-10.3, -6.3, -278., -274., -40., -20.)]       # x, y, z of places where the drawings session still moves lines: no pipe there
 # flange size -> inner pipe: outer radius, wall; jacket wall. None: no jacket, the pipe has the size of the route
-INNER = {'HE cold 220': (.030, .002, .003), 'HE cold 150': (.022, .002, .003), '1000': (.508, .008, .008), '700': (.356, .006, .006), '600': (.305, .006, .006), '400': (.203, .005, .005), '300': (.162, .005, .005), '250': (.137, .005, .005), '200': (.110, .004, .004)}
+INNER = {'HE cold 220': (.030, .002, .003), 'HE cold 150': (.022, .002, .003), '1000': (.508, .008, .008), '700': (.356, .006, .006), '600': (.305, .006, .006), '450': (.2286, .006, .005), '400': (.203, .005, .005), '300': (.162, .005, .005), '250': (.137, .005, .005), '200': (.110, .004, .004)}
 C = {r[0]+r[1]: r for f in ('helium', 'pumps', 'tanks') for r in list(csv.reader(open(f'{HERE}/{f}_connections.csv')))[1:]}
 un = lambda v: v/np.linalg.norm(v)
 def meets(): return [t for t in F.table() if t[5] == 'meets' and t[0]+t[1] in C]

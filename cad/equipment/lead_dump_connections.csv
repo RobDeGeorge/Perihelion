@@ -1,0 +1,41 @@
+tag,connection,x,y,z,dir x,dir y,dir z,size
+LD-1,"Reactor, welded joint, bore 600 lined, steel 1,080 x 40",0.000,-339.000,-28.000,0.00,0.00,1.00,600
+LD-1,"Upper valve, magnet, power",-2.360,-337.978,-30.048,-1.00,0.00,0.00,
+LD-1,"Upper valve, argon to the ram",-1.990,-339.010,-28.300,-1.00,0.00,0.00,15
+LD-1,"Upper valve, heaters 2 x 10 kW",-1.170,-338.000,-29.100,-0.76,0.65,0.00,
+LD-1,"Lower valve, magnet, power",2.360,-340.022,-31.428,1.00,-0.00,0.00,
+LD-1,"Lower valve, argon to the ram",1.990,-338.990,-29.680,1.00,-0.00,0.00,15
+LD-1,"Lower valve, heaters 2 x 10 kW",1.170,-340.000,-30.480,0.76,-0.65,0.00,
+LD-1,Leak sensor at the bottom of the second wall,-1.000,-338.000,-31.600,0.00,0.00,-1.00,
+LD-1,Collar of the lower pipe on floor FL7,0.000,-339.000,-32.080,0.00,0.00,-1.00,"hole 2,700"
+LD-1,End of the pipe in the cistern,0.000,-339.000,-42.600,0.00,0.00,-1.00,840
+LD-2,"Reactor, welded joint, bore 600 lined, steel 1,080 x 40",5.000,-344.000,-28.000,0.00,0.00,1.00,600
+LD-2,"Upper valve, magnet, power",6.022,-341.640,-30.048,0.00,1.00,0.00,
+LD-2,"Upper valve, argon to the ram",4.990,-342.010,-28.300,0.00,1.00,0.00,15
+LD-2,"Upper valve, heaters 2 x 10 kW",6.000,-342.830,-29.100,0.65,0.76,0.00,
+LD-2,"Lower valve, magnet, power",3.978,-346.360,-31.428,0.00,-1.00,0.00,
+LD-2,"Lower valve, argon to the ram",5.010,-345.990,-29.680,0.00,-1.00,0.00,15
+LD-2,"Lower valve, heaters 2 x 10 kW",4.000,-345.170,-30.480,-0.65,-0.76,0.00,
+LD-2,Leak sensor at the bottom of the second wall,6.000,-343.000,-31.600,0.00,0.00,-1.00,
+LD-2,Collar of the lower pipe on floor FL7,5.000,-344.000,-32.080,0.00,0.00,-1.00,"hole 2,700"
+LD-2,End of the pipe in the cistern,5.000,-344.000,-42.600,0.00,0.00,-1.00,840
+LD-3,"Reactor, welded joint, bore 600 lined, steel 1,080 x 40",0.000,-349.000,-28.000,0.00,0.00,1.00,600
+LD-3,"Upper valve, magnet, power",2.360,-350.022,-30.048,1.00,0.00,0.00,
+LD-3,"Upper valve, argon to the ram",1.990,-348.990,-28.300,1.00,0.00,0.00,15
+LD-3,"Upper valve, heaters 2 x 10 kW",1.170,-350.000,-29.100,0.76,-0.65,0.00,
+LD-3,"Lower valve, magnet, power",-2.360,-347.978,-31.428,-1.00,-0.00,0.00,
+LD-3,"Lower valve, argon to the ram",-1.990,-349.010,-29.680,-1.00,-0.00,0.00,15
+LD-3,"Lower valve, heaters 2 x 10 kW",-1.170,-348.000,-30.480,-0.76,0.65,0.00,
+LD-3,Leak sensor at the bottom of the second wall,1.000,-350.000,-31.600,0.00,0.00,-1.00,
+LD-3,Collar of the lower pipe on floor FL7,0.000,-349.000,-32.080,0.00,0.00,-1.00,"hole 2,700"
+LD-3,End of the pipe in the cistern,0.000,-349.000,-42.600,0.00,0.00,-1.00,840
+LD-4,"Reactor, welded joint, bore 600 lined, steel 1,080 x 40",-5.000,-344.000,-28.000,0.00,0.00,1.00,600
+LD-4,"Upper valve, magnet, power",-6.022,-346.360,-30.048,-0.00,-1.00,0.00,
+LD-4,"Upper valve, argon to the ram",-4.990,-345.990,-28.300,-0.00,-1.00,0.00,15
+LD-4,"Upper valve, heaters 2 x 10 kW",-6.000,-345.170,-29.100,-0.65,-0.76,0.00,
+LD-4,"Lower valve, magnet, power",-3.978,-341.640,-31.428,0.00,1.00,0.00,
+LD-4,"Lower valve, argon to the ram",-5.010,-342.010,-29.680,0.00,1.00,0.00,15
+LD-4,"Lower valve, heaters 2 x 10 kW",-4.000,-342.830,-30.480,0.65,0.76,0.00,
+LD-4,Leak sensor at the bottom of the second wall,-6.000,-345.000,-31.600,-0.00,0.00,-1.00,
+LD-4,Collar of the lower pipe on floor FL7,-5.000,-344.000,-32.080,-0.00,0.00,-1.00,"hole 2,700"
+LD-4,End of the pipe in the cistern,-5.000,-344.000,-42.600,-0.00,0.00,-1.00,840
