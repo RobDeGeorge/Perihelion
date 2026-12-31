@@ -102,14 +102,14 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 - **Not drawn:** water mist pumps, jockey pumps, valves, and any suction or discharge pipe of the fire pumps (none in `cad/routes`).
 
 ## Dishes
-`dishes.py`, `step/dish_1.step` to `dish_3.step`, in ship axes, in the drawn pose. Sizes from `dish()` in source/build_ship.py.
+`dishes.py`, `step/dish_1.step` to `dish_3.step`, in ship axes, in the drawn pose. Bowls, feed and mast radii from `dish()` in source/build_ship.py; the places of dishes 1 and 2 are new, see below.
 - **Each dish:** bowl of carbon fibre (two skins 1.5 on honeycomb 37, 24 ribs, closed back), hub with receivers and sender, feed tube with a small mirror in front, two pivots in a fork, turning table on a slewing ring, mast. Two motors with gear and brake on each axis; one brake pair holds alone with 1.5. Cable drum for one and a half turns.
-- **Weights:** 27 t (dish 1, 14 m), 39 t (dish 2, 18 m), 108 t (dish 3 under the spine, 18 m, 88 t of it the mast of 33 m).
-- **At the foot of the mast, for set S:** 0.26 MNm and 295 kN; 0.49 MNm and 426 kN; 2.38 MNm and 1,160 kN. Taken with 1.10 g and 1.0 m/s2 because it is not known whether the field plates reach out here. No factor of 1.35 in it.
+- **Weights:** 38 t (dish 1, 14 m), 53 t (dish 2, 18 m), 107 t (dish 3 under the spine, 18 m, 88 t of it the mast of 32 m).
+- **At the foot of the mast, for set S:** 0.45 MNm and 406 kN; 0.75 MNm and 568 kN; 2.38 MNm and 1,160 kN. Taken with 1.10 g and 1.0 m/s2 together, twice the push of the drive, because it is not known whether the field plates reach out here. No factor of 1.35 in it. Stress in the masts 4 to 8 MPa.
+- **Stiffness:** the masts swing 9.5, 10.5 and 2.0 times a second. 0.5 m/s2 of the drive bends them 0.0007, 0.0005 and 0.0040 deg; the last is as much as a tenth of the beam, so dish 3 has to correct for it.
 - **Pivot:** the ship model has none. It stands 0.42 of the radius behind the bowl, over the mast, so the bowl moves sideways while it tilts: in the drawn pose the vertex is 1.8 m, 3.1 m and 1.1 m beside the mast. The height is as drawn.
 - **Turning range:** tilt -10 to 90 deg over the deck by the fork; the hull takes away more, `dishes_limits.csv`. Bowl kept 0.3 m from the hull, steps of 15 and 10 deg.
-- **Fault of the places in the ship model:** dishes 1 and 2 stand too close to the tower. Dish 2 cannot look up at all (the edge of the terrace at z 73 is in the way) and turns only from 30 to 180 deg. Together they reach 62 % of the upper half of the sky; 97 % have a free beam. Dish 3 reaches 97 % of the lower half.
-- **Proposed:** mast of dish 1 6 m higher and 1.5 m further out, of dish 2 4 m higher and 2.5 m further out: 96 % together. Switch `TALLER` in the script. Not done: it changes the outline.
+- **Places of dishes 1 and 2:** as drawn until 5dd663c, (-26, 176, 80) and (36, 176, 65), the bowls struck the tower: they reached 62 % of the upper half of the sky together though 97 % had a free beam, and dish 2 could not look up at all. Now the foot of dish 1 is at x -27.5 and its vertex at z 86, dish 2 x 38.5 and z 71: 96 % together, and each can turn all round. Dish 3 reaches 97 % of the lower half. Table in `dishes_limits.csv`.
 - **Pointing:** the beam of 18 m at 32 GHz is 0.036 deg wide. 10 K between the front and back skin bend the rim 1.5 mm, so the bowl needs foil on its back and a small mirror that can be moved; that drive is not drawn, nor are cables, motors inside their cases and the bolts.
 
 ## Not covered

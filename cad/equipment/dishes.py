@@ -16,7 +16,8 @@ def frames(c, d=None):
     """places of bowl (vertex, z along the beam) and fork (pivot, z away from the mast); x is the pivot axis in both"""
     d = unit(d or c['d']); u = c['up']; h = math.hypot(d[0], d[1]); Y = (d[0]/h, d[1]/h, 0.) if h > 1e-6 else (0., 1., 0.); Z = (0., 0., float(u)); X = tuple(np.cross(Y, Z)); P = c['p']; q = Q*c['r']
     return trsf(X, tuple(np.cross(d, X)), d, [P[i]+q*d[i] for i in range(3)]), trsf(X, Y, Z, P)
-TALLER = {1: (0., 0.), 2: (0., 0.)}                                                            # mast higher, foot further out; proposed (6., 1.5) and (4., 2.5), see README; (0, 0) is the drawn ship
+TALLER = {1: (6., 1.5), 2: (6., 2.5)}                                                          # mast higher, foot further out than drawn until 5dd663c: at the old places the bowls struck the tower and reached 62 % of the sky together; empty when source/build_ship.py has the new places
+for c in SET.values(): c['drawn'] = [c['o']]
 for n, (a, b) in TALLER.items(): c = SET[n]; c['o'] = (c['o'][0]+math.copysign(b, c['o'][0]), c['o'][1], c['o'][2]+a)
 for c in SET.values(): c['p'] = (c['o'][0], c['o'][1], c['o'][2]-Q*c['r']*unit(c['d'])[2])          # the vertex keeps its drawn height
 pz = lambda k: .44*k*k                                                                  # the drawn bowl is this parabola in three flat steps
@@ -31,7 +32,7 @@ def bowl(r):
     F = 2*SK+HC; T = BACK*r; h, L = .12*r, .5*r; o = []; q = Q*r; kh = (h+.02)/r
     o.append(Part('Bowl, front skins', compound([shell(r, 0, SK, .035, 1), shell(r, SK+HC, F, .035, 1)]), 'carbon fibre', None, (.93, .92, .88))); o.append(Part('Bowl, honeycomb', shell(r, SK, SK+HC, .035, 1), 'honeycomb'))
     o.append(Part('Bowl, back skin', shell(r, T-BS, T, .125, 1), 'carbon fibre', None, (.60, .62, .64)))
-    rib = BRepPrimAPI_MakePrism(curved(r, F, T-BS, .125, .997, -.004), vec((0, .008, 0))).Shape(); o.append(Part('Bowl, rib', rib, 'carbon fibre', [rot((0, 0, 0), (0, 0, 1), 2*pi*i/NR) for i in range(NR)]))
+    rib = BRepPrimAPI_MakePrism(curved(r, F+.001, T-BS-.001, .125, .997, -.004), vec((0, .008, 0))).Shape(); o.append(Part('Bowl, rib', rib, 'carbon fibre', [rot((0, 0, 0), (0, 0, 1), 2*pi*i/NR) for i in range(NR)]))
     o.append(Part('Bowl, rim', shell(r, F, T-BS, 1-.006/r, 1), 'carbon fibre'))
     z1 = pz(.12)*r-F-.002; t = .025; hub = revolve([(.30, 0, -L), (h, 0, -L), (h, 0, z1-.03), (h-t, 0, z1-.03), (h-t, 0, -.27), (h-.15, 0, -.27), (h-.15, 0, -.30), (h-t, 0, -.30), (h-t, 0, -L+.03), (.30, 0, -L+.03)], (0, 0, 0), (0, 0, 1))
     hub = moved(hub, rot((0, 0, 0), (0, 0, 1), pi/4))                                  # the seam of the turned body must not meet the holes
@@ -73,7 +74,10 @@ def hull(c):
     import trimesh; s = trimesh.load(f'{HERE}/../../bevy_demo/assets/ships/perihelion_lod0.glb', process=False); T = []
     for k in s.graph.nodes_geometry: A, q = s.graph[k]; g = s.geometry[q]; T.append(trimesh.transform_points(g.vertices, A)[g.faces])
     T = np.concatenate(T); T = np.stack([T[..., 0], -T[..., 2], T[..., 1]], -1); o = np.array(c['o'], float); r = c['r']; u = c['up']; lo, hi = T.min(1), T.max(1); c['far'] = T[np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > 8.]; T = T[((lo < o+2.2*r) & (hi > o-2.2*r)).all(1)]
-    near = (np.linalg.norm(T-o, axis=2) < 1.14*r).all(1) & ((T[..., 2]-c['foot'])*u > .5).all(1); m = (np.hypot(T[..., 0]-o[0], T[..., 1]-o[1]) < max(c['rm'])+.1).all(1); c['gone'] = int((near | m).sum()); return T[~(near | m)]
+    gone, D_ = np.zeros(len(T), bool), np.array(unit(c['d']))                                  # only what lies on the drawn bowl, its hub and feed, or its mast; a ball round the dish would take pieces of the tower with it
+    for q in c['drawn']:
+        q = np.array(q, float); h = (T-q)@D_; rho = np.linalg.norm(T-q-h[..., None]*D_, axis=2); gone |= ((abs(h-.44*rho**2/r) < .07*r) & (rho < 1.02*r)).all(1) | ((rho < .15*r) & (h > -.52*r) & (h < .66*r)).all(1) | ((np.hypot(T[..., 0]-q[0], T[..., 1]-q[1]) < max(c['rm'])+.05) & ((T[..., 2]-c['foot'])*u > -.1)).all(1)
+    c['gone'] = int(gone.sum()); return T[~gone]
 def hits(T, a, b):
     """does a line from a to b cross a triangle"""
     d = b-a; e1, e2 = T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]; out = np.zeros(len(a), bool)
@@ -85,7 +89,7 @@ def aim(az, el, u):
 def sweep(c, up=0., out=0.):
     """where the bowl can go without coming within 0.3 m of the hull, turning there from the drawn direction; and where the beam is free. up, out: mast higher, dish further from the middle"""
     if 'near' not in c: c['near'] = hull(c)
-    T = c['near']; r, q, u = c['r'], Q*c['r'], c['up']; P = np.array(c['p'])+np.array((math.copysign(out, c['o'][0]), 0, u*up)); a = np.linspace(0, 2*pi, 25)[:-1]; free, res = {}, {}; k = r+.3
+    T = c['near']; r, q, u = c['r'], Q*c['r'], c['up']; P = np.array(c['p'])+np.array((out*np.sign(c['o'][0]), 0, u*up)); a = np.linspace(0, 2*pi, 25)[:-1]; free, res = {}, {}; k = r+.3
     for az in AZS:
         for el in ELS:
             X, V, d = aim(az, el, u); rad = [math.cos(t)*X+math.sin(t)*V for t in a]; v0 = P+q*d; rim = np.array([v0+(.44*r-.15)*d+k*w for w in rad]); mid = np.array([v0+(.44*.36*r-BACK*r-.3)*d+.6*k*w for w in rad]); base = np.array([v0-.05*d]*24)
@@ -115,7 +119,8 @@ def run(n, c):
     Aw = .38*1.0-.33*.95; I = (.38*1.0**3-.33*.95**3)/12; g = -c['zt']-.6; check('arm of the fork, one alone', f'{(Mp/2+W/2*g*.1)*.5/I/1e6:.0f} MPa', (Mp/2+W/2*g*.1)*.5/I/1e6 < .6*FH)
     H, t = c['H'], c['t']; r0, r1 = c['rm']; L = H+g; mt = (mb+mf)*1e3; Mm = Mp+mt*(ASHIP)*L+mm*1e3*ASHIP*H/2; Zm = pi*r0**2*t; check('mast at its foot', f'{H:.1f} m, {(Mm/Zm+mt*G0/(2*pi*r0*t))/1e6:.0f} MPa; {Mm/1e6:.2f} MNm and {(mt+mm*1e3)*G0/1e3:.0f} kN for set S', Mm/Zm/1e6 < .6*FH)
     zz = np.linspace(0, H, 60); rr = r0+(r1-r0)*zz/H; k = 1/np.trapezoid((L-zz)**2/(ES*pi*rr**3*t), zz); Ib = mb*1e3*(arm**2+(.55*r)**2/2); f1 = math.sqrt(k/(mt+.25*mm*1e3))/2/pi; check('mast swings', f'{f1:.1f} times a second; bowl turns 1 deg/s after {math.radians(1)*Ib/2e4:.1f} s with 20 kNm', f1 > 1.)
-    lam = .2998/32; bw = 70*lam/(2*r); warp = 1e-6*r*r/(2*BACK*r); check('width of the beam at 32 GHz', f'{bw:.3f} deg: point to {bw/10:.4f}; 10 K between front and back skin bend the rim {1e4*warp:.1f} mm (1e-6 per K, assumed)', True); check('pull of the mast at 0.5 m/s2 bends it', f'{math.degrees(1.5*mt*.5/k/L):.4f} deg, steady, so it can be corrected', True)
+    lam = .2998/32; bw = 70*lam/(2*r); warp = 1e-6*r*r/(2*BACK*r); check('width of the beam at 32 GHz', f'{bw:.3f} deg: point to {bw/10:.4f}; 10 K between front and back skin bend the rim {1e4*warp:.1f} mm (1e-6 per K, assumed)', True); check('pull of the mast at 0.5 m/s2 bends it', f'{math.degrees(1.5*mt*.5/k/L):.4f} deg, steady, so it can be corrected', True); wt = math.degrees(1.5*(mb*1e3*arm*math.radians(.05)*arm)/k/L/L); check('starting to turn at 0.05 deg/s2 bends it', f'under 0.0001 deg, a tenth of the beam is {bw/10:.4f}', wt < 1e-4)
+    print(f'      foot ({c["o"][0]:g}, {c["o"][1]:g}, {c["foot"]:g}), flange r {c["rm"][0]+.22:.2f}; mast ends at z {c["foot"]+c["up"]*H:.2f}, table r {c["R"]:.2f}; all the bowl does stays in a ball of r {math.hypot((Q+.44)*r, r):.2f} round the pivot')
     R_, got = c['R_'] = sweep(c); span = {az: [e for e in ELS if (az, e) in got] for az in AZS}; c['span'] = span; print('      angles over the deck the bowl can take, by bearing (0 ahead, 90 starboard):', ' '.join(f'{k}:{min(v)}..{max(v)}' if v else f'{k}:none' for k, v in span.items()))
     check('sky over its horizon', f'{part(lambda k, v: v[1], R_):.0f} % has a free beam, the bowl reaches {part(lambda k, v: v[1] and v[2], R_):.0f} %; '+('it can turn all round' if all(span.values()) else 'it can NOT turn all round, the hull is in the way'), True)
     return ALL, m
