@@ -7,4 +7,6 @@ Sodium channel on the shoulder,2,+-37.2,+-30.62,-387.8,-380.6,"outer face x z: (
 Argon outlets,4,+-35 and +-36,,-388.4,,top 64.65,0.43 m,steel,M-259
 Relief covers of the cistern,4,+-47,,-376 and -312,,on the flat belly,"round, 1.3 m, flush",mark RELIEF STAND CLEAR,S-162
 Shutters of the reactor hall,4,+-42,,-375 and -312,,on the flat belly,"1.9 x 1.9 m, flush",hull plates with a seam,M-252
-Shield of the fuel cell lines,4,+-66 and +-76,,128,300,follows the hull,"0.6 m wide, 0.35 m high",hull colour,P-228
+Shield of the fuel cell lines,4,+-66 and +-76, then the spine,,128,300,follows the hull,"0.6 m wide, 0.50 m down from the hull; way in P_outside.csv: under the bow as given, along the spine at x +-1.2 z -25.35 and x +-16 z -19.95 through the ring frames, crossing at y 152.4 and 163",hull colour,P-237
+Beams of the wide banks,3 x 2 over and 3 x 2 under,+-45,+-60,"-173, -123, -73",,+-34.1,"1.1 high, 1.2 wide; the beams of today made longer",hull colour,S-163
+New rail under the panels,2 over and 2 under,+-59,,-176,-73,+-35,"0.7 wide, 0.9 high",hull colour,S-163
