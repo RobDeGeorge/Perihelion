@@ -24,6 +24,12 @@ add('Wall across the shield tank', 'S-151', (-S['hx'], -355.83, (S['z0']+S['z1']
 O = H.OXY                                                             # rack of the upper oxygen drums, S-133
 for x in B.RACKX:
     for y in B.RACKY: add('Rack post OP1', 'OP1', (x, y, O['low'][0]), (x, y, O['low'][0]+2*B.ZR), .8, .8)
+for k in (1, -1): add('Floor FL4 of the hydrogen hall', 'FL4', (k*61.25, -300, -37.23), (k*61.25, -222, -37.23), 38.5, 2.45); add('Floor FL4 of the hydrogen hall', 'FL4', (k*51.3, -222, -36.5), (k*51.3, -213, -36.5), 18.5, 1.)
+add('Floor FL5 of the lower oxygen room', 'FL5', (0, O['y0'], -37.23), (0, O['y1'], -37.23), 78., 2.45); add('Floor FL6 of the upper oxygen room', 'FL6', (0, O['y0'], 8-.92), (0, O['y1'], 8-.92), 78., 1.85)
+for x in (-26., 0., 26.):
+    for i in range(10): a = 2*math.pi*(i+.5)/10; add('Leg of an oxygen ball', '', (x+8.62*math.cos(a), -288.6+8.62*math.sin(a), 8), (x+8.62*math.cos(a), -288.6+8.62*math.sin(a), 21.1), .84, .84)
+for j in range(8): add('Girder FG1', 'FG1', (-34, -379+10*j, -32.6), (34, -379+10*j, -32.6), .5, 1.2)
+for i in range(27): add('Beam FB1', 'FB1', (-32.5+2.5*i, -384, -32.4), (-32.5+2.5*i, -304, -32.4), .3, .8)
 J = H.JUMP; hx = J['hx']                                              # floor of the jump hall S-146
 add('Floor FL3 of the jump hall', 'FL3', (0, J['y0'], J['z0']-1.9), (0, J['y1'], J['z0']-1.9), 2*hx, 3.8)
 import struct_aft as A                                                # behind the rear engines, S-153
