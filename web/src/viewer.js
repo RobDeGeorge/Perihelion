@@ -19,6 +19,7 @@ T.ShaderChunk.lights_fragment_begin = T.ShaderChunk.lights_fragment_begin.replac
 // A reversed depth buffer is as fine as a logarithmic one, but lets the graphics card skip what is hidden. Browsers without it get the logarithmic one
 const reversed = !!document.createElement('canvas').getContext('webgl2')?.getExtension('EXT_clip_control');
 const R = new T.WebGLRenderer({ canvas: view, antialias: false, reversedDepthBuffer: reversed, logarithmicDepthBuffer: !reversed, powerPreference: 'high-performance' });
+R.debug.checkShaderErrors = false;      // the check makes the page wait for every shader; set it to true when changing one
 R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
 const S = new T.Scene(); S.background = new T.Color('#04060a'); S.matrixWorldAutoUpdate = false;      // nearly everything stands still; what moves updates its own place
 const cam = new T.PerspectiveCamera(62, 1, .05, 40000); cam.rotation.order = 'YXZ';
@@ -185,9 +186,17 @@ const plan = new T.Group(); plan.visible = false; S.add(plan);
 function applyCut() {
   const a = st.at, input = $('cutat'), n = $('cutname'); $('cutrow').hidden = st.cut === 'none'; let on = [];
   if (st.cut === 'deck') { const d = DECKS[a.deck], y = floorOf(d); planes[0].set(V3(0, -1, 0), y + 2.45); planes[1].set(V3(0, 1, 0), -(y - (d === 1 ? 1.7 : .5))); on = planes; Object.assign(input, { min: 0, max: DECKS.length - 1, step: 1, value: a.deck }); n.textContent = `Deck ${d}${ship.decks[d] ? `, ${ship.decks[d]}` : ''}`; }
-  if (st.cut === 'long') { planes[0].set(V3(-1, 0, 0), a.long); on = [planes[0]]; Object.assign(input, { min: Math.floor(box.min.x), max: Math.ceil(box.max.x), step: .5, value: a.long }); n.textContent = `${Math.abs(a.long).toFixed(1)} m ${a.long > 0 ? 'starboard' : a.long < 0 ? 'port' : 'centre line'}`; }
-  if (st.cut === 'cross') { planes[0].set(V3(0, 0, 1), -a.cross); on = [planes[0]]; Object.assign(input, { min: Math.floor(box.min.z), max: Math.ceil(box.max.z), step: .5, value: a.cross }); n.textContent = `${Math.abs(a.cross).toFixed(1)} m ${a.cross < 0 ? 'towards the bow' : 'towards the stern'}`; }
+  if (st.cut === 'long') { planes[0].set(V3(-1, 0, 0), a.long); on = [planes[0], planes[0]]; Object.assign(input, { min: Math.floor(box.min.x), max: Math.ceil(box.max.x), step: .5, value: a.long }); n.textContent = `${Math.abs(a.long).toFixed(1)} m ${a.long > 0 ? 'starboard' : a.long < 0 ? 'port' : 'centre line'}`; }
+  if (st.cut === 'cross') { planes[0].set(V3(0, 0, 1), -a.cross); on = [planes[0], planes[0]]; Object.assign(input, { min: Math.floor(box.min.z), max: Math.ceil(box.max.z), step: .5, value: a.cross }); n.textContent = `${Math.abs(a.cross).toFixed(1)} m ${a.cross < 0 ? 'towards the bow' : 'towards the stern'}`; }
+  // always two planes: another number would rebuild every shader
   R.clippingPlanes = on; plan.visible = open(); dress();
+}
+/** Builds the shaders for a cut ship ahead of time, in a quiet moment, so that the first cut does not make you wait */
+let warmed = false;
+function warm() {
+  warmed = true; const was = R.clippingPlanes, own = new Set(); hull.traverse(m => { if (m.userData.own) own.add(m.userData.own); });
+  R.clippingPlanes = planes; for (const m of own) m.side = T.DoubleSide; R.setRenderTarget(E.readBuffer);
+  try { R.compile(S, cam); } finally { R.setRenderTarget(null); R.clippingPlanes = was; for (const m of own) m.side = T.FrontSide; }
 }
 function setCut(c, move = true) {
   st.cut = c; press('cut', c); applyCut(); if (!move) return;
@@ -399,7 +408,7 @@ addEventListener('hashchange', arrive);
 const linked = arrive(); let seen = false; try { seen = !!localStorage.getItem('perihelion-help'); } catch { /* private window */ } if (!linked && !seen) help();
 for (const t of ['pointerdown', 'pointerup', 'click', 'keydown', 'keyup', 'wheel', 'input']) addEventListener(t, () => stir(), { capture: true, passive: true });
 document.fonts?.ready.then(() => stir()); S.updateMatrixWorld(true);
-let then = performance.now(), tick = 0, slow = 0, frames = 0, drawn = 0, busyTill = 0; const was = new T.Matrix4(), sight = new T.Frustum(), active = [];
+let then = performance.now(), tick = 0, slow = 0, frames = 0, drawn = 0, busyTill = 0, cost = 0; const was = new T.Matrix4(), sight = new T.Frustum(), active = [];
 /** Fans, cranes and the like turn only while they are on screen and near enough to see it */
 function pickMovers() {
   active.length = 0; if (still) return; sight.setFromProjectionMatrix(tmpM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
@@ -411,11 +420,15 @@ function frame(now) {
   if (!was.equals(cam.matrixWorld)) { was.copy(cam.matrixWorld); stir(); }
   if (now > tick) { tick = now + 200; stream(); light(); readout(); pickMovers(); if (st.dims || marks.length) measureCovers(); }
   for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < (d.room ? 10 : 16) && (!d.room || present(d.room)), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); sync(d.o); stir(); } }
-  const stirred = now < awake; if (!stirred && !(active.length && now - drawn > 30)) { slow = frames = 0; return; }      // machines alone turn at 30 pictures a second
+  const stirred = now < awake, work = loading + fetching + preparing > 0;
+  if (!warmed && !work && !stirred && hull && st.cut === 'none' && now > busyTill + 1000 && now - moved > 1500) warm();
+  if (now - drawn < raw * 1500) cost = raw * 1e3;      // how long a picture takes here
+  if (work && cost > 40 && now - moved > 400 && now - drawn < Math.min(600, cost * 3)) return;      // a slow computer that shows a still view gives its time to loading
+  if (!stirred && !(active.length && now - drawn > 30)) { slow = frames = 0; return; }      // machines alone turn at 30 pictures a second
   for (const m of active) { if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531)); sync(m.o); }
   drawn = now; E.render(); overlay();
   // drop picture quality step by step if this computer cannot keep up; pauses while models load do not count
-  if (loading + fetching + preparing) busyTill = now + 1000;
+  if (work) busyTill = now + 1000;
   if (!document.hidden && stirred && raw < 1 && now > busyTill) { slow += raw; if (++frames === 45) { if (slow / 45 > .026) { if (quality > .8) { quality = .75; size(); } else if (bloom.enabled) bloom.enabled = false; else if (quality > .6) { quality = .55; size(); } } frames = slow = 0; } }
 }
 const q0 = new T.Quaternion(); R.setAnimationLoop(frame);
