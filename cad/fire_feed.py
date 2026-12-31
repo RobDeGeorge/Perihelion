@@ -130,6 +130,7 @@ def zones():
     for k in (1, -1): C, a = grid(*sorted((k*S['x0'], k*S['x1'])), S['y0'], S['y1'], 2, 18); L_.append(({(k, z): v for z, v in C.items()}, *[[(e*XB, -168.5, ZB), (e*XB, 126.5, ZB)] for e in (1, -1)]))
     put('Spine cargo bays', L_, a); return o
 PITCH, LX, LY = .30, -.30, -.60          # m between feeds side by side; feeds along x and along y hang so far under the main, so that they cross free
+NUDGE = {'FF-29V25A': .30, 'FF-29V31A': .30, 'FF-29V55B': .25}          # m along the main, clear of a neighbour that crosses
 CODE = {'Main cargo hold': '23C', 'Vehicle hold': '29V', 'Fabrication hall': '23F', 'Fore stores': '26F', 'Spine cargo bays': '26S'}
 @functools.lru_cache(None)
 def feed_runs():
@@ -140,7 +141,7 @@ def feed_runs():
             L = np.linalg.norm(b-a)
             if L > .01 and abs(np.linalg.norm(a-p)+np.linalg.norm(b-p)-L) < 5e-3: return 0 if abs(b[0]-a[0]) > abs(b[1]-a[1]) else 1
     for nm, q in zones().items():
-        R = []
+        R = []; lx, ly = (-LX, -LY) if nm[:5] == 'Spine' else (LX, LY)          # spine: over the main, because the smoke ducts of set M (1.0 m, top at 9.7) hang under it
         for i, (z, f, c) in enumerate(q.feeds):
             for j, p in enumerate(f): R.append(N(tag=f'FF-{CODE[nm]}{i+1:02d}{"AB"[j]}', p=np.array(p, float), c=c, ax=along(np.array(p, float)), j=j, k=.8 if nm[:5] == 'Spine' and z[0] == -1 else 0.))
         for ax in (0, 1):          # ax: way of the main at the start; the feed first goes across it
@@ -151,7 +152,7 @@ def feed_runs():
                 L.sort(key=lambda r: (r.p[ax], r.c[1] if ax == 1 else r.c[0]))
                 for i, r in enumerate(L):
                     x, y, z = map(float, r.p); w = v+(i-(len(L)-1)/2)*PITCH
-                    if ax == 1: y += .40*(r.j-.5)+r.k; P = [(x, y, z), (x, y, z+LX), (w, y, z+LX), (w, y, z+LY), (w, r.c[1], z+LY)]
+                    if ax == 1: y += .40*(r.j-.5)+r.k+NUDGE.get(r.tag, 0.); P = [(x, y, z), (x, y, z+lx), (w, y, z+lx), (w, y, z+ly), (w, r.c[1], z+ly)]
                     else: x += .40*(r.j-.5); z1 = z+2*LX; P = [(x, y, z), (x, y, z1+LY), (x, w, z1+LY), (x, w, z1+LX), (r.c[0], w, z1+LX)]          # two levels lower
                     o.append((r.tag, [P[0]]+[b for a, b in zip(P, P[1:]) if math.dist(a, b) > .02]))
     return o

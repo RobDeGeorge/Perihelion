@@ -152,6 +152,13 @@ def place_(r):
 def drop_len(r, c):
     """pipe from the lane to one fixture: across the corridor wall, along it, then into the room and down"""
     p, n, t = entry(r); v = np.subtract(c, p); return 1.2+abs(float(np.dot(v, t)))+abs(float(np.dot(v, n)))+2.6
+DAMP_AIR = .3          # L/s of free air: airtight dampers of an outside air unit, opened by air at 700 kPa and shut by springs; one branch DN 15 to the room of each unit (set M, mech_doas.csv)
+@functools.lru_cache(None)
+def damper_rooms():
+    f = f'{os.path.dirname(os.path.abspath(__file__))}/schedules/mech_doas.csv'; return {r['Room'] for r in csv.DictReader(open(f, encoding='utf-8-sig'))} if os.path.exists(f) else set()
+def air_of(r):
+    """L/s of free air a room needs, 0: none"""
+    return (0. if r.id in FREE_ROOMS else AIR_ROOMS.get(r.type) or 0.) or (DAMP_AIR if r.id in damper_rooms() else 0.)
 AIR_ROOMS = {'Workshop': 10., 'Hangar workshop': 25., 'Hangar bay A': 25., 'Hangar bay B': 25., 'Machinery room': 5., 'Laboratory': 3., 'Plant room': 3., 'EVA prep': 5., 'Medbay': 0., 'Repair shop': 10., 'Water plant': 3., 'Recycling plant': 3., 'Chiller room': 3., 'Suit room': 3.}      # L/s of free air at 700 kPa, one outlet group
 O2_ROOMS = {'Medbay', 'EVA prep', 'Air plant'}; N2_ROOMS = {'Laboratory', 'EVA prep', 'Air plant'}
 # ---- everything
@@ -256,9 +263,9 @@ def lane_fit(q, k, e):
     raise ValueError(f"deck {q['no']} {k}: {tries[-1]}")
 def deck(z, X):
     d = DK[z]; q = dict(z=z, no=d.no); rs = {r.id: r for r in d.rooms}; wet = [i for i, r in rs.items() if fixtures_of(r) and 'riser' not in r.type.lower()]; q['wet'] = wet; done = {v['no']: v for v in X['dk'].values()}; pa = PASS.get(d.no)
-    air = [i for i, r in rs.items() if AIR_ROOMS.get(r.type) and i not in FREE_ROOMS]; o2 = [i for i, r in rs.items() if r.type in O2_ROOMS]; n2 = [i for i, r in rs.items() if r.type in N2_ROOMS]; cond = [i for i, r in rs.items() if B.TYPES[r.type]['people'] and r.area != 'Bridge' and r.type != 'Crop hall' and i not in FREE_ROOMS]
+    air = [i for i, r in rs.items() if air_of(r)]; o2 = [i for i, r in rs.items() if r.type in O2_ROOMS]; n2 = [i for i, r in rs.items() if r.type in N2_ROOMS]; cond = [i for i, r in rs.items() if B.TYPES[r.type]['people'] and r.area != 'Bridge' and r.type != 'Crop hall' and i not in FREE_ROOMS]
     fu = lambda j: {i: sum(FU(rs[i], k)[j]*c for k, c in fixtures_of(rs[i]).items()) for i in wet}; F = [fu(0), fu(1), fu(2)]; q['fu'] = F
-    val = {'fc': F[0], 'fh': F[1], 'ft': F[2], 'ew': {i: fixtures_of(rs[i]).get('EW', 0) for i in wet}, 'du': {i: sum(FIX[k]['du']*c for k, c in fixtures_of(rs[i]).items()) for i in wet}, 'air': {i: AIR_ROOMS[rs[i].type] for i in air}, 'nair': {i: 1 for i in air}, 'no2': {i: 1 for i in o2}, 'nn2': {i: 1 for i in n2}, 'cd': {i: B.loads(rs[i])['latent']/2450 for i in cond}, 'ncd': {i: 1 for i in cond}}
+    val = {'fc': F[0], 'fh': F[1], 'ft': F[2], 'ew': {i: fixtures_of(rs[i]).get('EW', 0) for i in wet}, 'du': {i: sum(FIX[k]['du']*c for k, c in fixtures_of(rs[i]).items()) for i in wet}, 'air': {i: air_of(rs[i]) for i in air}, 'nair': {i: 1 for i in air}, 'no2': {i: 1 for i in o2}, 'nn2': {i: 1 for i in n2}, 'cd': {i: B.loads(rs[i])['latent']/2450 for i in cond}, 'ncd': {i: 1 for i in cond}}
     q['val'] = {k: dict(v) for k, v in val.items()}; q['at'] = {k: {b_: sum(v for i, v in w.items() if blk(i) == b_) for b_ in ('fwd', 'aft')} for k, w in val.items()}
     waterw = wet+([pa[0]] if pa and d.no == 6 else []); vacw = wet+([pa[0]] if pa else [])
     W, V, A = q['W'], q['V'], q['A'] = tree(z, waterw, 'W'), tree(z, vacw, 'V'), tree(z, sorted(set(air+o2+n2+cond))); bad = sum((T.graph.get('unreached', []) for T in (W, V, A)), []); check(not bad, f'Deck {d.no}: every wet room is reached by water, drain and gas mains', bad or f'{len(wet)} rooms')
@@ -394,7 +401,7 @@ def vacuum(X):
     X['vs'] = VS
     b = X['bal']; day = b['mbr_in']; pop = {k: v[0] for k, v in X['zone_day'].items()}; t = sum(pop.values()); X['soil'] = {'VS-24B': day*pop['GZ']/t, 'VS-36': day*pop['KZ']/t*.8, 'VS-38': day*pop['KZ']/t*.2, 'VS-06': day*pop['AZ']/t, 'VS-24A': day*(pop['HZ']+pop['LZ'])/t}
 def gases(X):
-    n = B.PEAK_ABOARD; a = [(r, AIR_ROOMS[r.type]) for r in by_id().values() if AIR_ROOMS.get(r.type) and r.id not in FREE_ROOMS]; s = sum(q for _, q in a); div = .20; X['air'] = dict(outlets=len(a), sum=s, div=div, Q=s*div*1.1+15); c = X['air']; c['kw'] = next(p for p in (15, 22, 30, 37, 45, 55, 75, 90) if p >= c['Q']/2*.42); c['rec'] = next(v for v in (1000, 2000, 3000, 4000) if v >= c['Q']*10); c['dn'] = 65; speed = lambda q, dn: q/8/1000/(math.pi*(ID(dn)/2000)**2); c['v'] = speed(c['Q'], 65); c['aft'] = aq = sum(q for r, q in a if blk(r.id) == 'aft')*max(div, 1/math.sqrt(max(1, sum(blk(r.id) == 'aft' for r, _ in a)))); c['v_aft'] = speed(aq, 40); check(c['v'] <= 8, 'Compressed air: speed in the main and the riser DN 65, m/s at most 8', round(c['v'], 1)); check(c['v_aft'] <= 8, 'Compressed air: speed in the pipe through the spine DN 40, m/s at most 8', round(c['v_aft'], 1))
+    n = B.PEAK_ABOARD; a = [(r, air_of(r)) for r in by_id().values() if air_of(r)]; s = sum(q for _, q in a); div = .20; X['air'] = dict(outlets=len(a), sum=s, div=div, Q=s*div*1.1+15); c = X['air']; c['kw'] = next(p for p in (15, 22, 30, 37, 45, 55, 75, 90) if p >= c['Q']/2*.42); c['rec'] = next(v for v in (1000, 2000, 3000, 4000) if v >= c['Q']*10); c['dn'] = 65; speed = lambda q, dn: q/8/1000/(math.pi*(ID(dn)/2000)**2); c['v'] = speed(c['Q'], 65); c['aft'] = aq = sum(q for r, q in a if blk(r.id) == 'aft')*max(div, 1/math.sqrt(max(1, sum(blk(r.id) == 'aft' for r, _ in a)))); c['v_aft'] = speed(aq, 40); check(c['v'] <= 8, 'Compressed air: speed in the main and the riser DN 65, m/s at most 8', round(c['v'], 1)); check(c['v_aft'] <= 8, 'Compressed air: speed in the pipe through the spine DN 40, m/s at most 8', round(c['v_aft'], 1))
     vol = sum(r.fp.area*r.h for r in by_id().values())+sum(d.hall.area*3.7 for d in DK.values())+(GARDEN['box'][2]-GARDEN['box'][0])*(GARDEN['box'][3]-GARDEN['box'][1])*GARDEN['top']; m = vol*1.2; leak = m*.0001; X['gas'] = dict(volume=vol, leak=leak, o2=n*B.O2_PERSON+leak*.232, n2=leak*.755, days=30)
     g = X['gas']; bank = .6*200*1.331/1000*1000/1000; g['o2kg'] = .6*266; g['n2kg'] = .6*224; g['o2n'] = math.ceil(3*g['o2']/g['o2kg']); g['n2n'] = math.ceil(30*g['n2']/g['n2kg'])        # 600 L bundles of 12 cylinders at 200 bar
     med = [r.id for r in by_id().values() if r.type == 'Medbay']; X['med'] = dict(rooms=med, beds=4, o2=len(med)*(10+3*6)/60*.5, air=len(med)*4*20/60*.5, vac=len(med)*4*40/60*.4)

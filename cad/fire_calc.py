@@ -381,7 +381,7 @@ def stations(X):
             for r in d.rooms:
                 if r.area in ('Hangar', 'Bridge'):
                     m = q['rooms'][r.id]; P = grid_points(r.fp, axes(r)[1], 17., 260.) if r.fp.area > 200 else [r.c.coords[0]]; W = [wallward(r, p) for p in P]; q['ext'] += W; q['extroom'].append(r.id)
-                    if r.fp.area > 1000: C = np.array(r.fp.bounds); q['hose'] += [(30.*np.sign(r.fp.centroid.x), 186.15), (8.25*np.sign(r.fp.centroid.x), 230.)]; q['pull'] += [(8.2*np.sign(r.fp.centroid.x), 201.5), (8.2*np.sign(r.fp.centroid.x), 237.)]
+                    if r.fp.area > 1000: C = np.array(r.fp.bounds); q['hose'] += [(30.*np.sign(r.fp.centroid.x), 186.15), (8.25*np.sign(r.fp.centroid.x), 230.)] if d.no == 38 else [outwall(r, C[1]+12.), outwall(r, C[3]-12.)]; q['pull'] += [(8.2*np.sign(r.fp.centroid.x), 201.5), (8.2*np.sign(r.fp.centroid.x), 237.)]
             if d.no == 1: q['hose'].append((-3.2, 201.6))
             q['walk'] = dict(ext=0, hose=0, pull=0); continue
         rooms = [i for i in q['rooms'] if i in tap]; hs = [min(g, key=lambda n: math.dist(n, p)) for p in q['hose']]; N, big, w1 = cover_nodes(g, rooms, 39., hs); q['hose_n'] = N; q['hose'] = q['hose']+[side(g, n) for n in N[len(hs):]]; q['hoseroom'] = big; N2, big2, w2 = cover_nodes(g, rooms, 23.); q['ext'] = [side(g, n, .35) for n in N2]; q['extroom'] = big2

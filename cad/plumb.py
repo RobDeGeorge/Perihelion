@@ -62,7 +62,7 @@ def blocks(q, clip): return [b for b in ('fwd', 'aft') if any(clip.contains(RS[i
 def passing(q, c, S_): return sum(LineString(k).intersection(c).length for k, e in q['E'].items() if any(s_ in e for s_ in S_)) > 1.
 def water_plan(no, z, nm, c, pdf):
     d = DK[z]; q = X['dk'].get(z); s, ax, sc = deck_view(no, f'Water and gases, deck {d.no}', z, nm, c); pl = Placer(s, ax)
-    if not q or not any(c.contains(RS[i].fp.centroid) for i in q['wet']+[r.id for r in d.rooms if r.type in AIR_ROOMS]) and not passing(q, c, (*WATER, *GAS)):
+    if not q or not any(c.contains(RS[i].fp.centroid) for i in q['wet']+[r.id for r in d.rooms if PC.air_of(r) or r.type in AIR_ROOMS]) and not passing(q, c, (*WATER, *GAS)):
         s.notes(['#No plumbing here', 'The Bridge has no water fixtures. Drinking water and toilets are on deck 3, next to stairs A.' if d.no == 1 else 'No fixtures on this part of the deck.', 'Water mist for the Bridge is on the fire protection sheets.' if d.no == 1 else 'The mains that pass are shown on the drain sheet.']); s.key([('none', '#c0392b', None, 'Riser room')], 500); return finish(s, pdf)
     order = [sy for sy in ('spr', 'vac', *WATER, 'cond', *GAS, 'ma', 'mv', 'feed', 'irr') if any(sy in e for e in q['E'].values())]; mains = {}; show = [sy for sy in order if sy in WATER+GAS]
     for sy in show: mains[sy] = draw_mains(ax, pl, tree_of(q, sy), sy, sy, lines_of(None, sy, q['slot'], sc, order), c, sc, ls='-' if sy != 'hwr' else (0, (4, 1.5)))
@@ -70,7 +70,7 @@ def water_plan(no, z, nm, c, pdf):
     for r in d.rooms:                                            # gas outlets just inside the door
         if not c.contains(r.fp.centroid): continue
         for k, (sy, S) in enumerate((('air', {a for a, v in AIR_ROOMS.items() if v}), ('o2', O2_ROOMS), ('n2', N2_ROOMS))):
-            if r.type in S and mains.get(sy) and r.id not in PC.FREE_ROOMS:
+            if (r.type in S and r.id not in PC.FREE_ROOMS or sy == 'air' and PC.air_of(r)) and mains.get(sy):
                 p, nn, t = entry(r); st = nearest_on(mains[sy], p)
                 if st is None: continue
                 o = p-t*(.55+.35*k)*max(1, sc/300); e = o+nn*.9; line(ax, [t2(st), t2(o), t2(e)], COL[sy], .2, 6.2); ax.plot(*t2(e), marker='s', ms=2.6, c=COL[sy], mec=INK, mew=.3, zorder=7); gas += 1

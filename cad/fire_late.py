@@ -3,7 +3,7 @@ import math
 import fire_calc as FC
 from plumb_kit import *
 from plumb_draw import *
-BAR = .0979; HOSE_Q, HOSE_P, BD, HD, D1 = 379., 4.5, 100, 50, 100; NM = 'sprinkler'
+BAR = .0979; HOSE_Q, HOSE_P, BD, HD, D1, HD1 = 379., 4.5, 100, 50, 100, 50; NM = 'sprinkler'
 AX, FX, S1, X1, Y1 = -4.8, -7.2, (5.85, 200.22), 5.4, 200.78          # x of the drops aft and forward, between two deck beams; corner of the corridor of deck 1
 BX, BY_, FHZ, BW, BH2 = 30.0, 186.15, 1.2, 8.25, 230.                 # hose pipe of a bay: x where it leaves the main of deck 36, y at the end wall, height of a hose valve; x along the inner wall and y of the second hose there. No pipe at the outer side: it is the open mouth of the bay
 MOUTH = ((186., 41.6), (205., 39.7), (215., 38.7), (230., 37.2), (246., 35.6), (248., 35.4))          # y and |x| of the edge of the hull at the mouth (3D model, set A)
@@ -13,12 +13,12 @@ def edge(y):
     return MOUTH[-1][1]
 LAST = 1.          # m from the edge to the last sprinkler of a branch
 def trim(m):
-    """branches of a bay end 1.0 m inside the slanted edge; heads outside of the cross pipe stand evenly, at most 2.45 m apart"""
+    """branches of a bay end 1.0 m inside the slanted edge; heads outside of the cross pipe stand evenly, at most 2.85 m apart, the last one at most 1.45 m from the edge"""
     sg = 1 if m['heads'][0][0] > 0 else -1; H = m['heads']; key = lambda p: (round(p[0], 2), round(p[1], 2)); move, gone = {}, set(); rows = {}
     for h in H: rows.setdefault(round(h[1], 2), []).append(h)
     for y, L in rows.items():
-        c = abs(m['pipes'][0][1][0]); L = sorted((h for h in L if abs(h[0]) > c+.05), key=lambda h: abs(h[0])); a, lim = abs(L[0][0]), edge(y)-LAST; n = math.ceil((lim-a)/2.45); drop = L[n+1:]
-        for k, h in enumerate(L[:n+1]): move[key(h)] = a+(lim-a)*k/n
+        c = abs(m['pipes'][0][1][0]); L = sorted((h for h in L if abs(h[0]) > c+.05), key=lambda h: abs(h[0])); a, lim = abs(L[0][0]), edge(y)-LAST; n = min(len(L)-1, math.ceil((lim-.3-a)/2.85)); st = min(2.85, (lim-a)/n); drop = L[n+1:]
+        for k, h in enumerate(L[:n+1]): move[key(h)] = a+st*k
         gone |= {key(h) for h in drop}
     f = lambda p: (sg*move[key(p)], *p[1:]) if key(p) in move else tuple(p); up = {key(q): k for k, (p, q, n) in enumerate(m['pipes'])}; P = [list(e) for e in m['pipes']]
     for h in gone:
@@ -30,6 +30,7 @@ def trim(m):
     pitch = sorted(rows)[1]-sorted(rows)[0]; m['heads'] = []
     for y, L in rows.items():
         L = sorted(L, key=lambda h: abs(h[0])); X_ = [abs(h[0]) for h in L]; b = [8.]+[(u+v)/2 for u, v in zip(X_, X_[1:])]+[edge(y)]; m['heads'] += [(h[0], h[1], (v-u)*pitch) for h, u, v in zip(L, b, b[1:])]
+    gap = max(edge(y)-max(abs(h[0]) for h in L) for y, L in rows.items()); FC.check(max(h[2] for h in m['heads']) <= 9.36 and gap <= 1.5, 'Hangar bay: floor per sprinkler, m2 at most 9.3, and m from the last one to the edge, at most 1.5', f"{max(h[2] for h in m['heads']):.1f}, {gap:.2f}")
 XH, YA, YB, ZH, YG = -7.0, 197.975, 197.075, -50.9, 218.823          # header in 36HV01 behind the wall: x, y of the valves of bays A and B, height; y where a main meets the cross pipe of its grid, between two branches
 ZG = {'A': -42.6, 'B': -42.15}; GX = {'A': 8.4, 'B': -8.4}; GR = {'A': '38HS01', 'B': '38HP01'}          # height of a grid, x of its main at the bay wall, room
 FE = (.85, 200.30), (-3.2, 202.6)          # FH-01-1 and FH-01-4: pipe of the first clear of the speaker cable, the second at the wall beside the door of the Bridge, not in the middle of the corridor
@@ -72,8 +73,8 @@ def _runs(X):
     W = grid_ways(); o.append(('SP-38 header', 200, W['head'])); o += [(f'SP-38 main of bay {b}', 150, W[b]) for b in 'AB']
     zt, zh, yh, xb = 88.6, 91.5, y+.24, 17.1; f2, f3 = (tuple(map(float, p)) for p in sorted(X['dk'][1]['hose'][1:3], key=lambda p: p[1])); e1, e4 = FE; t = 'SP-01 hoses'          # hose pipe: leaves the feed below ZV-01-1
     o.append(('SP-01 corridor', 100, [(X1, 200.19, 82.92), (X1, 200.19, 83.13), (X1, Y1, 83.13), (X1, Y1, 85.), (x, Y1, 85.), (x, y, 85.), (x, y, zt)])); o.append(('SP-01 corridor', 65, [(x, y, zt), (x, y, h), (x, y1, h)])); o.append(('SP-01 corridor', 65, [(E1[0][0], y1, h), (x, y1, h)]))
-    o.append((t, D1, [(x, y, zt), (x, yh, zt), (x, yh, zh), (x, 204., zh), (xb, 204., zh), (xb, f3[1], zh)])); o.append((t, HD, [(xb, f3[1], zh), (f3[0], f3[1], zh), (*f3, 88+FHZ)] if abs(f3[0]-xb) > .02 else [(xb, f3[1], zh), (xb, f3[1], 88+FHZ)])); o.append((t, HD, [(xb, f2[1], zh), (*f2, zh), (*f2, 88+FHZ)]))
-    o.append((t, D1, [(x, yh, zh), (e4[0], yh, zh)])); o.append((t, HD, [(e4[0], yh, zh), (*e4, zh), (*e4, 88+FHZ)])); o.append((t, HD, [(e1[0], yh, zh), (*e1, zh), (*e1, 88+FHZ)]))
+    o.append((t, D1, [(x, y, zt), (x, yh, zt), (x, yh, zh), (x, 204., zh), (xb, 204., zh), (xb, f3[1], zh)])); o.append((t, HD1, [(xb, f3[1], zh), (f3[0], f3[1], zh), (*f3, 88+FHZ)] if abs(f3[0]-xb) > .02 else [(xb, f3[1], zh), (xb, f3[1], 88+FHZ)])); o.append((t, HD1, [(xb, f2[1], zh), (*f2, zh), (*f2, 88+FHZ)]))
+    o.append((t, D1, [(x, yh, zh), (e4[0], yh, zh)])); o.append((t, HD1, [(e4[0], yh, zh), (*e4, zh), (*e4, 88+FHZ)])); o.append((t, HD1, [(e1[0], yh, zh), (*e1, zh), (*e1, 88+FHZ)]))
     o.append(('SP-24', 65, [(28.83, 232.23, -1.06), (28.70, 232.23, -1.06), (28.70, 232.23, -1.56), (28.70, 246.054, -1.56)])); return o
 def mend(runs):
     """the pipes that ran through stairs M and Q: ties of the fire tanks, LV-12-3 and LV-12-4 (also moved out of the way of two tank room doors) as in plumb_route.py, SP-13TC03 with its cross main behind the stair, SP-04RC15 round it. Same result when done twice"""
@@ -183,7 +184,7 @@ def lay(X):
         R['bay '+b] = dict(tag=t, p=(sg*BX, 184.0), dn=BD, Q=Q, left=lp, V=V, t=V/HOSE_Q*60, name=f'hoses of bay {b}', dry=True); FC.check(lp >= HOSE_P, f'Bay {b}: bar at the last hose with both open, at least 4.5', f'{lp:.2f}, DN {BD}, drops DN {HD}')
     z1 = 88+3.66; f = S['fwd']; pt = f['p']-(z1-S['z0'])*BAR; H1 = sorted(X['dk'][1]['hall']); a1 = DK[88].hall.area; Q, need, left = corridor(pt-hz(1000, pid(200))*60, 0, H1, 22, 6, 0, S1[0], HOSE_Q, a1)
     J = [(dn, P) for t, dn, P in _runs(X) if t == 'SP-01 hoses']; up = next(P for t, dn, P in _runs(X) if t == 'SP-01 corridor' and dn == 100); los = lambda q, dn, L, e=0.: hz(q, pid(dn))*(L+e); two = 2*HOSE_Q; mP = J[0][1]; at = plen(mP)-abs(mP[-1][1]-J[2][1][0][1])          # two hoses open: the two of the Bridge, or the two of the corridor
-    base = f['p']-(88+FHZ-S['z0'])*BAR-los(two, 200, 60, 20)-los(two, 100, 15+plen(up), 2*TEE[100]+bends(up)*ELB[100])-.35; far = base-los(two, D1, at, TEE[D1]+4*ELB[D1])-los(HOSE_Q, D1, plen(mP)-at, TEE[D1])-los(HOSE_Q, HD, plen(J[1][1]), 2*ELB[HD]); mid = base-los(two, D1, at, TEE[D1]+4*ELB[D1])-los(HOSE_Q, HD, plen(J[2][1]), TEE[HD]+2*ELB[HD]); w4 = base-los(two, D1, 3.2, TEE[D1]+3*ELB[D1])-los(two, D1, plen(J[3][1]), TEE[D1])-los(HOSE_Q, HD, plen(J[4][1]), 3*ELB[HD]); h1 = min(far, mid, w4); real = h1+f['p']*(FC.CURVE[0]-FC.CURVE[1]*(two/f['rated'])**2-1)          # real: the pump gives more than its rated pressure at this small flow
+    base = f['p']-(88+FHZ-S['z0'])*BAR-los(two, 200, 60, 20)-los(two, 100, 15+plen(up), 2*TEE[100]+bends(up)*ELB[100])-.35; far = base-los(two, D1, at, TEE[D1]+4*ELB[D1])-los(HOSE_Q, D1, plen(mP)-at, TEE[D1])-los(HOSE_Q, HD1, plen(J[1][1]), 2*ELB[HD1]); mid = base-los(two, D1, at, TEE[D1]+4*ELB[D1])-los(HOSE_Q, HD1, plen(J[2][1]), TEE[HD1]+2*ELB[HD1]); w4 = base-los(two, D1, 3.2, TEE[D1]+3*ELB[D1])-los(two, D1, plen(J[3][1]), TEE[D1])-los(HOSE_Q, HD1, plen(J[4][1]), 3*ELB[HD1]); h1 = min(far, mid, w4); real = h1+f['p']*(FC.CURVE[0]-FC.CURVE[1]*(two/f['rated'])**2-1)          # real: the pump gives more than its rated pressure at this small flow
     FC.check(h1 >= HOSE_P+.2, 'Deck 1: bar at the hoses FH-01-1 to 4 with two open and the pump at its rated pressure, at least 4.5 and 0.2 in reserve', f'{h1:.2f}, DN {D1}; {real:.1f} on the pump curve')
     R['d1'] = dict(tag='ZV-01-1', p=S1, dn=65, Q=Q, need=need, left=left, hose=h1, real=real, n=len(H1), name='corridor', area=a1, dry=False); FC.check(left >= need, f'Deck 1, corridor: bar at the last sprinkler with a hose open, at least {need:.1f}', f'{left:.1f}, DN 65, {Q:.0f} L/min')
     p24 = S['prv']['out']+(S['prv']['z']+1.06)*BAR; Q3 = 3*62.; R['d24'] = dict(left=p24-hz(2000, pid(150))*120*1.3-hz(Q3, pid(65))*15*1.4-1., Q=Q3); FC.check(R['d24']['left'] >= .6, 'Deck 24, x 30: bar at the last of the three heads, at least 0.6', f"{R['d24']['left']:.1f}")

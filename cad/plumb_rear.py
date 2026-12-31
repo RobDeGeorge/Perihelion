@@ -157,7 +157,7 @@ def webs():
 TAP, RG, YG = (.06, -1.09), 4.2, -481.          # tap for the drive gas at a main engine: end of its non-return valve, y and z from the swing point, leaving downwards (3D CAD set, engine_tap.step); ring of the taps
 LPF = {1: ((47.57, -281.5, -33.40), (46.78, -281.5, -34.50), .2191), 2: ((47.57, -252.5, -33.40), (46.78, -252.5, -34.50), .2191), 3: ((46.349, -231.0, -34.18), (45.796, -231.0, -34.95), .1683)}          # flanges of LP-32-1 to -3, 3D CAD set: gas in, gas out, outside of the outlet; -4 to -6 are the mirror image
 XD, YH_ = 52.5, -299.3          # m, outlet of the seal drains in the belly, 5 m from every other outlet; racks of the helium for the seals at the aft wall
-SEAL = {1: ((24.6, -294.6, -34.24), (24.6, -295.8, -34.38), 1), -1: ((-24.6, -295.8, -34.24), (-24.6, -294.6, -34.38), -1)}          # pumps OP-32-1 and -2, 3D CAD set 7d7e07d: seal gas DN 20 in, drain DN 25 out, side along y of the gas
+SEAL = {1: ((24.6, -294.6, -33.52), (24.6, -295.8, -33.66), 1), -1: ((-24.6, -295.8, -33.52), (-24.6, -294.6, -33.66), -1)}          # pumps OP-32-1 and -2, 3D CAD set d4a922d: seal gas DN 20 in, drain DN 25 out, side along y of the gas
 XG, ZG, XV, YR_ = 41.6, -28.5, 42.8, -453.          # hydrogen gas: beside the feed line in the gap; over the manifold in the hall; reducing station
 @functools.lru_cache(None)
 def gas():
@@ -178,7 +178,7 @@ def seal_runs():
     o = []
     for k, S in ((1, 'S'), (-1, 'P')):
         g_, d_, v = SEAL[k]; i = 1 if k > 0 else 2; yg, yd = g_[1]+(.55 if k > 0 else 1.2)*v, d_[1]-.55*v
-        o += [('helium', f'HE-32-{i} seal gas of OP-32-{i}', .0269, [g_, (g_[0], yg, g_[2]), (g_[0], yg, -33.1), (g_[0]+3.2*k, yg, -33.1), (g_[0]+3.2*k, YH_, -33.1), (g_[0]+3.2*k, YH_, -34.4)]), ('oxygen vent', f'OV-32-{i}D drain of the seal of OP-32-{i}', .0337, [d_, (d_[0], yd, d_[2]), (d_[0], yd, CR.ZB), (XD*k, yd, CR.ZB), (XD*k, yd, CR.BELLY)])]
+        o += [('helium', f'HE-32-{i} seal gas of OP-32-{i}', .0269, [g_, (g_[0], yg, g_[2]), (g_[0], yg, -32.6), (g_[0]+3.2*k, yg, -32.6), (g_[0]+3.2*k, YH_, -32.6), (g_[0]+3.2*k, YH_, -34.4)]), ('oxygen vent', f'OV-32-{i}D drain of the seal of OP-32-{i}', .0337, [d_, (d_[0], yd, d_[2]), (d_[0], yd, CR.ZB), (XD*k, yd, CR.ZB), (XD*k, yd, CR.BELLY)])]
     return o
 def runs(): return [(SYS[g], t, JK[g, dn], p) for g, q, t, dn, p, n in pipes()]+gas()
 if __name__ == '__main__':

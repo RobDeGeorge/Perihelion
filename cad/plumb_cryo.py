@@ -2,6 +2,7 @@
 Heat and boil-off come from the mechanical set (schedules/mech_boiloff.csv), sizes from source/halls.py.   run: python plumb_cryo.py  prints the numbers"""
 import csv, functools, math, os, types
 import plumb_types
+import numpy as np
 import plumb_calc as PC, route as R, basis as B
 from plumb_kit import check
 import halls as HL
@@ -27,8 +28,19 @@ CLOSE = 5.                                           # s, tank valves shut
 LINE = dict(H2=(600, 590., 1.00), O2=(450, 440., .65), H2man=(900, 890., 1.40), H2suc=(1000, 988., 1.50), H2fill=(300, 306., .50), O2fill=(250, 255., .45), H2vent=(400, 394., .60), O2vent=(250, 255., .45))
 # drums OT-32 with dished heads: t of oxygen at 95 % full (set D), inside radius and that of the jacket m, middle, half of the round part m, posts of the upper drums (set S)
 EVX, EVY, ZX = 18., -393., -45.          # gas makers in the lower engine plant; height of the cross line between the two feed lines, over the middle belly tank (top z -49.5)
+OPF, OPH, OPT = (25.81, 23.74, -34.48), 5.03, 11.7          # OP-32, 3D CAD set d4a922d: x of the inlet flange (z -35.20) and of the outlet flange, z of the outlet; height m; t
 DRUM = N(t=1542., r=6.1, rj=6.35, y=-287.7, half=4., posts=(-291.7, -283.7), up=.45)
-PGAS0, PGAS, NPSP, NPSH_CAD = 155., 255., dict(H2=9., O2=84.), 19.4          # OP-32 needs 19.4 m without an inducer (3D CAD set, 7d7e07d); 84 kPa = 7.5 m is what an inducer on the same shaft has to reach. kPa absolute over the oxygen at the start with full tanks and at the end of a tank; kPa over the vapour pressure that the pumps need (set D)
+PGAS0, PGAS, NPSP, NPSH_CAD = 155., 255., dict(H2=9., O2=64.), 19.4          # OP-32 has an inducer on the same shaft and needs 5.7 m = 64 kPa by a rule, suction number 8; a test has to show it (3D CAD set, d4a922d). Without the inducer 19.4 m. kPa absolute over the oxygen at the start with full tanks and at the end of a tank; kPa over the vapour pressure that the pumps need (set D)
+def op_lift():
+    """m in plan between OP-32-1, lifted straight up to its beam, and the nearest drum end (heads 2:1)"""
+    D = [(14.5*(i-2), OX['low'][0]+7.6) for i in range(5)]+[(14.5*(i-6.5), OX['low'][0]+18.6) for i in range(4, 9)]; o = 9.
+    for hx, hy, z0, z1 in ((.72, .72, .3, 1.), (.48, .48, 1.58, 2.06), (.3, .74, 3.78, 4.68), (.5, .5, 3.48, 5.33), (.3, .3, 5.33, 6.83)):          # foot plate, pump, terminal box, motor, hook with hoist: lifted by 0.3 m
+        for z in np.arange(OX['low'][0]+z0, OX['low'][0]+z1+.05, .1):
+            for x in np.arange(OPX[0]-hx, OPX[0]+hx+.05, .1):
+                for a, b in D:
+                    r = math.hypot(x-a, z-b)/DRUM.rj
+                    if r < 1: o = min(o, DRUM.y-DRUM.half-DRUM.rj/2*math.sqrt(1-r*r)-(OPX[1]+hy))
+    return o
 def boil(liquid): return next(float(r['boil-off kg/day']) for r in csv.DictReader(open(f'{HERE}/schedules/mech_boiloff.csv')) if r['tank'] == f'All {liquid} tanks')          # the total of set M
 def tanks():
     """tanks with the numbers of the mechanical set"""
@@ -105,7 +117,7 @@ def runs():
         o += [('liquid hydrogen', f'LH-32-{S} manifold', j('H2man'), [(sg*XH, PR['y1'], ZH), (sg*XH, YAFT, ZH)]), ('hydrogen vent', f'HV-15-{S} header', .8, [(sg*XV_, PR['y1'], ZV), (sg*XV_, YAFT+.8, ZV)]),
               ('liquid hydrogen', f'LH-31-{S} to the engines', j('H2'), [(sg*XH, YAFT, ZH), (sg*XH, -382.5, ZH), (sg*XA_, -382.5, ZA_), (sg*XA_, YEH, ZA_)]), ('liquid hydrogen', f'LH-31-{S} engine hall', j('H2'), [(sg*XA_, YEH, ZA_), (sg*XHE, YEH, ZA_), (sg*XHE, YEH, -26.)]),
               ('hydrogen vent', f'HV-15-{S} overboard', j('H2vent'), [(sg*XV_, YAFT+.8, ZV), (sg*83.6, YAFT+.8, ZV)]), ('liquid hydrogen', f'LF-32-{S} fill', j('H2fill'), [(sg*XH, YAFT+.7, ZH), (sg*XH, YAFT+.7, -32.4), (sg*87.4, YAFT+.7, -32.4)]),
-              ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*XL, OPX[1], -35.2), (sg*XL, OPX[1], ZL), (sg*XL, YL, ZL), (sg*XL, YL, ZO), (sg*XO, YL, ZO)]), ('oxygen dump', f'LD-31-{S} low point drain', .168, [(sg*XL, YLD, ZL-.30), (sg*XL, YLD, ZL-.45), (sg*XL, FILL[1], ZL-1.2), (sg*XL, FILL[1], -54.4)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, YL, ZO), (sg*XE, YL, ZO), (sg*XE, YL, -26.)])]
+              ('liquid oxygen', f'LO-31-{S} to the pump', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*OPF[0], OPX[1], -35.2)]), ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*OPF[1], OPX[1], OPF[2]), (sg*XL, OPX[1], OPF[2]), (sg*XL, OPX[1], ZL), (sg*XL, YL, ZL), (sg*XL, YL, ZO), (sg*XO, YL, ZO)]), ('oxygen dump', f'LD-31-{S} low point drain', .168, [(sg*XL, YLD, ZL-.30), (sg*XL, YLD, ZL-.45), (sg*XL, FILL[1], ZL-1.2), (sg*XL, FILL[1], -54.4)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, YL, ZO), (sg*XE, YL, ZO), (sg*XE, YL, -26.)])]
     o += [('liquid hydrogen', 'LH-15-P upper plant', j('H2'), [(-XHE, YEH, -26.), (-XHE, YEH, 33.)]), ('liquid oxygen', 'LO-15-S upper plant', j('O2'), [(XE, YL, -26.), (XE, YL, 33.)])]
     for i, x in enumerate((-26., 0., 26.)): o += [('liquid oxygen', f'OT-21-{i+1} outlet', .8, [(x, -288.6, C+4.2), (x, -288.6, C+1.1), (x, YO21, C+1.1), (x, YO21, ZO21)]), ('oxygen vent', f'OT-21-{i+1} vent', .6, [(x, -288.6, C+20.9), (x, -288.6, 34.1), (x, OX['y0']+.6, 34.1)])]
     for i in range(9):
@@ -151,6 +163,7 @@ def calc():
     V = o.feed['O2'].both/SAT['O2'][101][2]; g_ = o.drive['O2']; p_ = PGAS; w = V*p_*1000/259.8/g_.T2; ln = 300e3/259.8/g_.T2; o.gas = N(p=p_, V=V, kg=w, heat=w/2*(SAT['O2'][101][1]+.92*(g_.T2-SAT['O2'][101][0]))/1000, v=w/ln/(math.pi/4*.2073**2), have=(p_-P_CAB), p0=PGAS0, need=NPSP['O2'], relief=SET_P+P_CAB, all=o.m['O2']*1000/1141.2*p_*1000/259.8/g_.T2/1000, small=SMALL, small_h=465e3/SMALL/3600)
     q_, d_ = o.feed['O2'].m, LINE['O2'][1]/1000; dv = LINE['O2fill'][1]/1000; l1, v1 = loss('O2', q_, d_, 38./3+16.2+12.4, 1.2); l2, v2 = loss('O2', 2*q_/9, dv, 6., 2.1); hz = (OX['low'][0]+7.6-DRUM.r+35.2)*1141.2*9.81/1000; full = OX['low'][0]+7.6+DRUM.r; o.npsh = N(l1=l1, l2=l2, h=hz, have=o.gas.have+hz-l1-l2, need=NPSP['O2'], start=PGAS0-P_CAB+hz+2*DRUM.r*.9*1141.2*9.81/1000-l1-l2, m155=math.sqrt(max(0., PGAS0-P_CAB+hz-NPSP['O2'])/(l1+l2)))
     check(min(o.npsh.have, o.npsh.start) >= NPSP['O2'], 'Oxygen feed pumps at full flow, kPa over the vapour pressure behind bends and valves, full tank and last of the tank, needed '+f"{NPSP['O2']:.0f}", f'{o.npsh.start:.0f}, {o.npsh.have:.0f}')
+    check(op_lift() >= .4, 'Oxygen feed pumps: room beside the drums when the whole pump of 5.03 m is lifted, m at least 0.4', round(op_lift(), 2))
     check(P_CAB+NPSP['O2'] < p_ < .8*o.gas.relief, 'Oxygen tanks: gas for feeding, kPa absolute, over what the pump needs and under 80 % of the relief valves', f'{P_CAB+NPSP["O2"]:.0f} < {p_:.0f} < {.8*o.gas.relief:.0f}')
     # vents
     o.vent = {}
