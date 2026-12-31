@@ -19,7 +19,7 @@ function slim(g) {
 const kindOf = m => { const g = m.geometry; return m.material.uuid + ['position', 'normal', 'uv', 'uv1', 'color'].map(n => { const a = g.getAttribute(n); return a ? `${n}${a.itemSize}${a.array.constructor.name}${a.normalized}` : ''; }); };
 
 /** Takes a loaded model and gives back what to draw. The model itself stays in `userData.tree`, for names, places and moving parts; tell `sync` when one of them moves or hides */
-export async function pack(tree) {
+export async function pack(tree, atOnce = false) {
   tree.updateMatrixWorld(true); const groups = new Map(), out = new T.Group(); out.userData.tree = tree;
   tree.traverse(o => { if (o.isMesh) { const k = kindOf(o); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(o); } });
   let since = performance.now();
@@ -30,7 +30,7 @@ export async function pack(tree) {
     for (const m of parts) {
       let id = shapes.get(m.geometry); if (id < 0) { id = b.addGeometry(slim(m.geometry)); shapes.set(m.geometry, id); }
       const n = b.addInstance(id); b.setMatrixAt(n, m.matrixWorld); m.userData.slot = [b, n];
-      if (performance.now() - since > 6) { await breath(); since = performance.now(); }      // let the picture and the controls go on
+      if (!atOnce && performance.now() - since > 8) { await breath(); since = performance.now(); }      // let the picture and the controls go on
     }
     b.computeBoundingSphere(); b.boundingSphere.radius += 25;      // room for doors, cranes and fans to move
     for (const m of parts) m.geometry = m.geometry.boundingSphere ? hollow(m.geometry) : m.geometry;

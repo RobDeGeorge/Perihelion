@@ -63,10 +63,13 @@ async function fetchModel(name) {
 }
 const drop = o => o.traverse(m => { if (m.isBatchedMesh) m.dispose(); else m.geometry?.dispose(); if (m.material) m.material.dispose(); });
 /** Builds the shaders and sends the pictures of a model before it is shown, so that flying does not stop for it */
+let preparing = 0;
 async function ready(o) {
+  preparing++; try {
   R.setRenderTarget(E.readBuffer); const built = R.compileAsync(o, cam, S); R.setRenderTarget(null); await built;
   const maps = new Set(); o.traverse(m => { for (const v of Object.values(m.material ?? {})) if (v?.isTexture) maps.add(v); });
-  for (const t of maps) if (!sent.has(t)) { sent.add(t); R.initTexture(t); await new Promise(r => setTimeout(r)); } return o;
+  let since = performance.now(); for (const t of maps) if (!sent.has(t)) { sent.add(t); R.initTexture(t); if (performance.now() - since > 8) { await new Promise(r => setTimeout(r)); since = performance.now(); } } return o;
+  } finally { preparing--; }
 }
 const sent = new WeakSet();
 
@@ -94,7 +97,7 @@ function dress() {
 }
 // Every room with windows has its own glass in the full hull model: `Pane_<room id>`. Once the room behind it is there, the glass goes and you look straight in.
 const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id)?.shell]?.node, glaze = () => { for (const [id, o] of panes) if (show(o, !present(id))) stir(); };
-async function setHull(name) { const t = await fetchModel(name), b = new T.Box3().setFromObject(t), h = await ready(await pack(t)); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
+async function setHull(name) { const t = await fetchModel(name), b = new T.Box3().setFromObject(t), h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
 
 // ---- corridors, hangar, and the rooms that take the shape of the hull (built in place, many to a file)
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
@@ -412,10 +415,10 @@ function frame(now) {
   for (const m of active) { if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531)); sync(m.o); }
   drawn = now; E.render(); overlay();
   // drop picture quality step by step if this computer cannot keep up; pauses while models load do not count
-  if (loading + fetching) busyTill = now + 1000;
+  if (loading + fetching + preparing) busyTill = now + 1000;
   if (!document.hidden && stirred && raw < 1 && now > busyTill) { slow += raw; if (++frames === 45) { if (slow / 45 > .026) { if (quality > .8) { quality = .75; size(); } else if (bloom.enabled) bloom.enabled = false; else if (quality > .6) { quality = .55; size(); } } frames = slow = 0; } }
 }
 const q0 = new T.Quaternion(); R.setAnimationLoop(frame);
-window.perihelion = { panes, present, get hull() { return hull; }, cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching, get here() { return here; }, get marks() { return marks; }, get zone() { return zone; } };   // for the console and check.mjs
+window.perihelion = { panes, present, get hull() { return hull; }, cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching + preparing + Object.values(halls).filter(h => h.busy).length, get here() { return here; }, get marks() { return marks; }, get zone() { return zone; } };   // for the console and check.mjs
 // something to look at quickly, then the full hull
 setHull('perihelion_lod2').then(() => touch ? setHull('perihelion_lod1').then(() => { wantFull = true; }) : setHull('perihelion_lod0')).catch(e => { console.error(e); status('The hull did not load. Reload the page to try again.'); });
