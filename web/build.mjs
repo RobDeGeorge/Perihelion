@@ -23,7 +23,7 @@ async function models() {
   const lanes = Array.from({ length: Math.min(4, availableParallelism()) }, () => ({ size: 0, files: [] }));
   for (const [f, size] of sized.sort((a, b) => b[1] - a[1])) { const l = lanes.reduce((a, b) => a.size <= b.size ? a : b); l.size += size; l.files.push(f); }
   await Promise.all(lanes.filter(l => l.files.length).map(l => new Promise((ok, bad) =>
-    spawn(process.execPath, [join(here, 'models.mjs'), src, ships, ...l.files], { stdio: 'inherit' }).on('exit', c => c ? bad(new Error(`models.mjs failed (${c})`)) : ok()))));
+    spawn(process.execPath, [join(here, 'models.mjs'), src, ships, ...l.files], { stdio: 'inherit' }).on('error', bad).on('exit', (c, signal) => c === 0 ? ok() : bad(new Error(`models.mjs ${signal ? `was stopped by ${signal}, often for lack of memory` : `failed (${c})`}`))))));
   for (const f of await readdir(join(src, 'textures'))) if (f.endsWith('.png')) await sharp(join(src, 'textures', f)).webp(WEBP(f)).toFile(join(ships, 'textures', f.replace('.png', '.webp')));
 }
 
@@ -54,7 +54,7 @@ async function drawings() {
   for (const d of ['dxf', 'schedules']) await cp(join(cad, d), join(out, 'cad', d), { recursive: true }).catch(e => { if (e.code !== 'ENOENT') throw e; });
   await cp(join(cad, 'keyplan.json'), join(out, 'cad/keyplan.json'));
   const steps = (await readdir(join(cad, 'step'))).filter(f => f.endsWith('.step'));
-  if (!skip) await Promise.all(steps.map(f => new Promise((ok, bad) => spawn('zip', ['-jq9', join(out, 'cad/step', `${f}.zip`), join(cad, 'step', f)]).on('error', bad).on('exit', c => c ? bad(new Error(`zip ${f}`)) : ok()))));
+  if (!skip) await Promise.all(steps.map(f => new Promise((ok, bad) => spawn('zip', ['-jq9', join(out, 'cad/step', `${f}.zip`), join(cad, 'step', f)]).on('error', bad).on('exit', (c, signal) => c === 0 ? ok() : bad(new Error(`zip ${f}: ${signal ?? c}`))))));
   const size = async d => Object.fromEntries(await Promise.all((await readdir(join(out, 'cad', d)).catch(() => [])).map(async f => [f, (await stat(join(out, 'cad', d, f))).size])));
   await writeFile(join(out, 'cad/sheets.json'), JSON.stringify({ sets, dxf: await size('dxf'), step: await size('step'), schedules: await size('schedules') }));
 }
