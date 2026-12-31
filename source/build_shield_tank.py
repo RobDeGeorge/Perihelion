@@ -79,7 +79,87 @@ def tunnel(y0, y1):
         if k % 2: [cyl(tn, (X+e*1.6, ya, F), (X+e*1.2, ya, G-.5), .16, None, 10, HULL, OFF) for e in (-1, 1)]; box(tn, (X, ya, G-.8), (3.4, .4, .5), HULL, GREY)
     arch(y1, RT-.07, RT+.16, .22, YEL); fc(col, [(X-W2, y0, G), (X+W2, y0, G), (X+W2, y1, G), (X-W2, y1, G)], UP, HULL, OFF); fc(col, [(X-W2, y0, G+3.1), (X+W2, y0, G+3.1), (X+W2, y1, G+3.1), (X-W2, y1, G+3.1)], -UP, HULL, OFF)
     for e in (-1, 1): fc(col, [(X+e*W2, y0, G), (X+e*W2, y1, G), (X+e*W2, y1, G+3.1), (X+e*W2, y0, G+3.1)], (-e, 0, 0), HULL, OFF)
-Y1, Y2 = DY-DR*.94, DY+DR*.94; tunnel(YA, Y1); tunnel(Y2, YE)
+Y1, Y2 = DY-DR*.94, DY+DR*.94; SW = halls.SHIELD_WALL; YW = SW['y']; S0, S1, RS = SW['tube']; tunnel(YA, S0); tunnel(S1, Y1); tunnel(Y2, YE)
+# ---- the wall across the tank, sheet S-151: a plate with uprights on the stern side, and 5.5 m of the tunnel in steel with a pressure door at each end
+YS = YW-.02; YF = YS-1.; WALLC = (.40, .52, .52); FRAMEC = (.62, .34, .24); FA = SW['frame']
+XU = [(x, .014, .35, .035) for x in [-56.8, 56.8]+[float(i) for i in range(-56, 57) if not 13 <= i <= 20]+[12.65, 20.35]]
+def upright(x, z0, z1, tw, bf, tf, k): box(sh, (x, (YS+YF)/2, (z0+z1)/2), (tw, 1., z1-z0), HULL, shade(k, .8)); box(sh, (x, YF-tf/2, (z0+z1)/2), (bf, tf, z1-z0), HULL, k)
+for x, *q in XU: upright(x, F, C, *q, shade(WALLC, R.uniform(.92, 1.08)))
+for e in (-1, 1): upright(X+e*FA, F, C, .05, .65, .07, FRAMEC); z = ZC+e*FA; box(sh, (X, (YS+YF)/2, z), (2*FA-.05, 1., .05), HULL, shade(FRAMEC, .8)); box(sh, (X, YF-.035, z), (2*FA-.65, .07, .65), HULL, FRAMEC)
+for x in range(14, 20): upright(float(x), F, ZC-FA-.03, .014, .35, .035, WALLC); upright(float(x), ZC+FA+.03, C, .014, .35, .035, WALLC)
+xs = sorted([q[0] for q in XU]+[X-FA, X+FA]+[float(x) for x in range(14, 20)])
+for a, b in zip(xs, xs[1:]):
+    for z in range(39, 55, 3):                                                             # plates that hold the flanges, each with a hole for the water
+        if abs((a+b)/2-X) < FA and abs(z-ZC) < FA: continue
+        q = [(a, YF, z), (b, YF, z), (b, YS, z), (a, YS, z)]; two(sh, q, HULL, shade(WALLC, .9)); g = min(.3, (b-a)/2-.1); g > .05 and [cabin.disc(sh, ((a+b)/2, (YS+YF)/2, z+e*.004), (1, 0, 0), (0, e, 0), g, PAINT, (.03, .06, .07), 8) for e in (-1, 1)]
+from shapely.geometry import Polygon, Point, box as rect
+from shapely.ops import unary_union
+from mathutils.geometry import tessellate_polygon
+HOLE = Point(X, ZC).buffer(SW['hole'], 12)
+def paint(P, c, layer, mat=PAINT, y=None, n=1):
+    """a flat shape on the wall in (x, z); layers lie 4 mm apart, so none flickers"""
+    P = (P if hasattr(P, 'area') else Polygon(P)).buffer(0).intersection(rect(-HX+.05, F+.05, HX-.05, C-.05)).difference(HOLE); y = YW+.004*layer if y is None else y
+    for g in getattr(P, 'geoms', [P]):
+        if g.is_empty or g.geom_type != 'Polygon' or g.area < 1e-3: continue
+        L = [[V((a, b, 0)) for a, b in list(q.coords)[:-1]] for q in (g.exterior, *g.interiors)]; A = [v for l in L for v in l]
+        for f in tessellate_polygon(L): fc(sh, [(A[i].x, y, A[i].y) for i in f], (0, n, 0), mat, c)
+paint(rect(-HX, F, HX, C), WALLC, 0, HULL, YS, -1)
+ell = lambda x, z, a, b, n=28, turn=0.: Polygon([(x+a*math.cos(t)*math.cos(turn)-b*math.sin(t)*math.sin(turn), z+a*math.cos(t)*math.sin(turn)+b*math.sin(t)*math.cos(turn)) for t in [2*pi*i/n for i in range(n)]])
+def limb(P, w0, w1):
+    """a tapering arm along points"""
+    P = [V((*p, 0)) for p in P]; m = len(P)-1; N = []
+    for i in range(m+1): d = (P[min(i+1, m)]-P[max(i-1, 0)]).normalized(); N.append(V((-d.y, d.x, 0))*lerp(w0, w1, i/m))
+    return unary_union([Polygon([(q.x, q.y) for q in (P[i]+N[i], P[i+1]+N[i+1], P[i+1]-N[i+1], P[i]-N[i])]).buffer(.01) for i in range(m)])
+g = random.Random(77); NB = 9                                                              # the painting: a deep sea by people who have never seen one
+for j in range(NB): paint(rect(-HX, lerp(F, C, j/NB), HX, lerp(F, C, (j+1)/NB)), tuple(lerp(a, b, (j/(NB-1))**1.3) for a, b in zip((.010, .025, .075), (.05, .30, .38))), 1)
+for i in range(9): x = -52+13*i+g.uniform(-3, 3); paint([(x, C), (x+2.2, C), (x+g.uniform(-5, 1), F+8), (x+g.uniform(-9, -6), F+8)], (.06, .26, .34), 2)      # light from above
+for k, (h, c) in enumerate(((3.6, (.03, .06, .11)), (2.2, (.05, .09, .12)), (1.1, (.10, .11, .09)))): paint([(-HX, F)]+[(x, F+h+h*.35*math.sin(x*.23+k*2)+h*.15*math.sin(x*.71+k)) for x in range(-57, 58, 2)]+[(HX, F)], c, 3+k)
+KR = (.44, .08, .12); kx, kz = -9., 46.8                                                   # the kraken
+for i, (a, L, c1, c2) in enumerate(((-2.9, 13, 1.2, 1.), (-2.45, 11, -1.4, 1.), (-2.05, 10, 1.3, 1.1), (-1.7, 9, -1., 1.2), (-1.4, 9.5, 1.2, 1.), (-1.05, 10.5, -1.4, 1.), (-.65, 12, 1.4, .9), (-.25, 14, -1.1, 1.))):
+    P = [(kx+1.6*math.cos(a), kz-1.2)]; t = a
+    for s_ in range(16): t += c1*.22*math.sin(s_*.55*c2); P.append((P[-1][0]+math.cos(t)*L/16, max(F+.8, P[-1][1]+math.sin(t)*L/16)))
+    paint(limb(P, .75, .10), shade(KR, .75+.06*i), 7+i % 2); [paint(ell(p[0], p[1], .20*(1-j/18), .20*(1-j/18), 8), (.72, .42, .36), 9) for j, p in enumerate(P) if j > 1]
+paint(ell(kx, kz+2.6, 2.7, 4.4), KR, 10); paint([(kx-2.2, kz+4.6), (kx-4.4, kz+6.6), (kx, kz+8.0), (kx+4.4, kz+6.6), (kx+2.2, kz+4.6)], shade(KR, .85), 10-1); [(paint(ell(kx+e*1.25, kz+.7, .85, .95), (.86, .78, .40), 11), paint(ell(kx+e*1.05, kz+.55, .24, .72), (.02, .02, .03), 12)) for e in (-1, 1)]; [paint(ell(kx+g.uniform(-1.7, 1.7), kz+g.uniform(2.6, 5.6), g.uniform(.12, .32), g.uniform(.12, .3), 10), shade(KR, .6), 11) for i in range(16)]
+paint(limb([(kx-2.1, kz+2.0), (kx-1.2, kz+2.25), (kx-.4, kz+1.9)], .12, .10), (.12, .02, .03), 12)      # one eyebrow
+ax, az = 32., 44.5; AN = (.16, .13, .16)                                                   # the angler
+paint(ell(ax, az, 4.6, 3.6), AN, 7); paint([(ax+4., az), (ax+8., az+2.8), (ax+7., az), (ax+8., az-2.8)], shade(AN, .8), 6); paint([(ax-.5, az+3.2), (ax+2.5, az+5.2), (ax+3.2, az+2.4)], shade(AN, .8), 6); paint([(ax-4.8, az+1.6), (ax-.6, az+.2), (ax-.4, az-1.0), (ax-4.2, az-2.6)], (.03, .01, .02), 8); paint(ell(ax-1.2, az+1.9, .62, .62), (.82, .82, .70), 9); paint(ell(ax-1.35, az+1.85, .22, .22), (.02, .02, .02), 10)
+for i in range(6): x = ax-4.3+.62*i; paint([(x, az+1.45-.22*i), (x+.42, az+1.32-.22*i), (x+.2, az+.35-.12*i)], (.80, .78, .64), 9); paint([(x, az-2.2+.18*i), (x+.42, az-2.05+.18*i), (x+.2, az-1.1+.08*i)], (.80, .78, .64), 9)
+paint(limb([(ax-1.6, az+3.2), (ax-3.2, az+5.6), (ax-5.6, az+5.8), (ax-6.6, az+4.4)], .10, .06), AN, 7); paint(ell(ax-6.7, az+3.9, .55, .55), OFF, 9, GREEN)
+for x, z, q, c in ((22.6, 50.6, 1.5, (.60, .22, .52)), (25.6, 52.6, 1.0, (.24, .46, .66)), (9.4, 50.8, 1.2, (.62, .44, .16)), (45.5, 51.5, 1.7, (.24, .50, .50)), (-24, 51.6, 1.6, (.60, .22, .52)), (-41, 48.5, 1.3, (.62, .44, .16))):      # jellyfish
+    [paint(limb([(x-.7*q+.35*q*i+.16*q*math.sin(s_*.9+i), z-s_*.42*q) for s_ in range(9)], .06*q, .02*q), shade(c, .8), 6) for i in range(5)]; paint([(x+q*math.cos(t), z+q*.95*math.sin(t)) for t in [pi*i/14 for i in range(15)]]+[(x-q+2*q*(i+.5)/6, z-(.18*q if i % 2 else 0)) for i in range(6)], c, 7); paint(ell(x-.35*q, z+.5*q, .16*q, .10*q, 10), OFF, 8, BAY)
+SE = (.10, .34, .20)                                                                       # a serpent in three loops
+for i, x in enumerate((-46., -38.6, -31.6)): paint(limb([(x+3.*math.cos(t), F+2.4+(4.6-.6*i)*math.sin(t)) for t in [pi*j/14 for j in range(15)]], .85-.1*i, .8-.1*i), shade(SE, 1-.1*i), 7); [paint([(x+3.8*math.cos(t)-.3, F+2.4+(5.3-.6*i)*math.sin(t)), (x+3.8*math.cos(t)+.3, F+2.4+(5.3-.6*i)*math.sin(t)), (x+4.6*math.cos(t), F+2.4+(6.2-.6*i)*math.sin(t))], (.62, .44, .10), 6) for t in (.9, 1.25, 1.6, 1.95, 2.3)]
+paint(ell(-51.8, F+8.8, 2.0, 1.2, 24, .3), SE, 9); paint(limb([(-49.2, F+3.), (-49.6, F+6), (-50.8, F+8.4)], .9, .8), SE, 8); paint(ell(-52.4, F+9.3, .3, .3), (.86, .78, .40), 10); paint(limb([(-53.4, F+8.3), (-55., F+7.9), (-55.8, F+8.4)], .06, .04), DRED, 10); paint([(-52.6, F+9.7), (-50.8, F+10.2), (-51.2, F+11.8), (-51.7, F+10.6), (-52.2, F+11.6)], BRASS, 10)
+paint(ell(48., F+1.6, 3.4, 2.4), (.14, .14, .13), 6); [(paint(ell(48.+e*.8, F+2.6, .34, .24), (.80, .76, .50), 7), paint(ell(48.+e*.8, F+2.55, .12, .20), (.02, .02, .02), 8)) for e in (-1, 1)]      # a rock. Probably
+mx, mz = 3.2, F+3.6; [paint(q, c, l) for q, c, l in ((ell(mx, mz, .75, 1.0), (.66, .34, .06), 7), (limb([(mx-.5, mz+.4), (mx-1.3, mz+1.3)], .24, .2), (.66, .34, .06), 7), (limb([(mx+.5, mz+.4), (mx+1.3, mz+1.3)], .24, .2), (.66, .34, .06), 7), (limb([(mx-.3, mz-.8), (mx-.5, mz-2.)], .28, .24), (.60, .30, .05), 7), (limb([(mx+.3, mz-.8), (mx+.5, mz-2.)], .28, .24), (.60, .30, .05), 7), (ell(mx, mz+1.55, .68, .68), BRASS, 8), (ell(mx, mz+1.55, .44, .44), (.40, .56, .58), 9), (limb([(mx-.2, mz+1.4), (mx, mz+1.3), (mx+.2, mz+1.4)], .035, .035), (.05, .05, .05), 10))]
+for w_, z, x, h, k in (('FIG. 1:  NOT CLASSIFIED', .62, kx, F+1.4, OFF), ('FIG. 2:  ALSO NOT CLASSIFIED.  DO NOT TOUCH THE LAMP', .46, 33.5, F+3.2, OFF), ('FIG. 3:  MARCO, FOR SCALE', .40, 5.2, F+.9, YEL), ('FIG. 4:  A ROCK.  PROBABLY', .46, 47.2, F+5.2, OFF), ('FIG. 5:  SAYS SHE IS A PRINCESS', .50, -40, F+9.2, OFF), ('THE DEEP SEA.  PAINTED BY PEOPLE WHO WERE BORN ON A SHIP', .62, X-1., 53.9, OFF)): text(sh, w_, z, (x, YW+.056, h), (-1, 0, 0), UP, PAINT, k, 1)
+# the steel piece: 4.80 m wide, a floor at the same height, two bulkheads with a round-cornered look, both leaves open
+SC = shade(YEL, .85); cyl(tn, (X, S0, ZC), (X, S1, ZC), RS, None, 44, HULL, SC, False); ri = RS-.025; ta = -math.asin(1./ri); WF = ri*math.cos(ta); q = lambda i, y, r=ri: V((X+r*math.cos(lerp(ta, pi-ta, i/20)), y, ZC+r*math.sin(lerp(ta, pi-ta, i/20))))
+for i in range(20): fc(tn, [q(i, S0), q(i+1, S0), q(i+1, S1), q(i, S1)], V((X, S0, ZC))-(q(i, S0)+q(i+1, S0))/2, HULL, shade(CREAM, 1.1) if 3 <= i <= 16 else SKYB)
+fc(tn, [(X-WF, S0, G), (X+WF, S0, G), (X+WF, S1, G), (X-WF, S1, G)], UP, FLOOR, STEEL); solid(tn, (X-WF+.1, S0, G-.5), (X+WF-.1, S1, G-.02), HULL, GREY, 0, False)
+for y, e in ((S0, -1), (S1, 1)):                                                           # rings that close the gap to the glass, and the foot under each end
+    for i in range(NA): (xa, za), (xb, zb), (ua, va), (ub, vb) = arc(i, RT-.05), arc(i+1, RT-.05), arc(i, RS+.06), arc(i+1, RS+.06); two(tn, [(X+xa, y+e*.01, za), (X+xb, y+e*.01, zb), (X+ub, y+e*.01, vb), (X+ua, y+e*.01, va)], PAINT, YEL if i % 2 else BLK)
+    low = [(X+RS*math.cos(t), y, ZC+RS*math.sin(t)) for t in [lerp(pi-ta, 2*pi+ta, i/14) for i in range(15)]]; fc(tn, low, (0, e, 0), HULL, SC)
+for y0, y1 in ((S0, -357.60), (-355.20, -354.70)): solid(sh, (X-2., y0, F), (X+2., y1, ZC-1.35), HULL, shade(WALLC, .85), 0, False)
+for i in range(8): y = YS-.09-.08*i; [cyl(sh, (X, y+f*.02+.02, ZC), (X, y+f*.02-.02, ZC), 2.62+(-f)*.05, 2.62+f*.05, 40, MECH, STEEL, False) for f in (-1, 1)]      # bellows ring between wall and tunnel
+cyl(sh, (X, YS-.03, ZC), (X, YS, ZC), 2.82, None, 40, HULL, GREY)
+W, HD = 1.40, 2.10
+for j, (y0, y1, e) in enumerate(SW['doors']):
+    disc_ = Point(X, ZC).buffer(ri, 14).difference(rect(X-W/2, G-3, X+W/2, G+HD)).difference(rect(X-9, G-9, X+9, G))
+    for y, n in ((y0, -1), (y1, 1)):
+        L = [V((*c, 0)) for c in list(disc_.exterior.coords)[:-1]]
+        for f in tessellate_polygon([L]): fc(tn, [(L[i].x, y, L[i].y) for i in f], (0, n, 0), HULL, (.60, .64, .66))
+        for a, b in ((-W/2-.13, -W/2), (W/2, W/2+.13)): box(tn, (X+(a+b)/2, y+n*.012, G+HD/2), (b-a, .024, HD), PAINT, YEL)
+        box(tn, (X, y+n*.012, G+HD+.065), (W+.26, .024, .13), PAINT, YEL); fwd = n > 0; sign(tn, (X, y, G+2.62), (0, n, 0), 1.9, .42, [('PRESSURE DOOR', .15, .08), (('FISH AHEAD', 'REACTOR SIDE')[fwd], .10, -.11, YEL)], NAVY, WHT, .03)
+    for a in (-W/2, W/2): fc(tn, [(X+a, y0, G), (X+a, y1, G), (X+a, y1, G+HD), (X+a, y0, G+HD)], (-a, 0, 0), MECH, STEEL)
+    fc(tn, [(X-W/2, y0, G+HD), (X+W/2, y0, G+HD), (X+W/2, y1, G+HD), (X-W/2, y1, G+HD)], -UP, MECH, STEEL); fc(tn, [(X-W/2, y0, G+.006), (X+W/2, y0, G+.006), (X+W/2, y1, G+.006), (X-W/2, y1, G+.006)], UP, PAINT, YEL)
+    for a, b in ((-WF, -W/2), (W/2, WF)): box(col, (X+(a+b)/2, (y0+y1)/2, G+1.5), (b-a, y1-y0, 3.))
+    box(col, (X, (y0+y1)/2, G+HD+.5), (W, y1-y0, 1.))
+    ye = y0 if e < 0 else y1; hx = X+W/2+.13; ya, yb = sorted((ye+e*.05, ye+e*(.05+W+.16))); solid(tn, (hx, ya, G+.012), (hx+.12, yb, G+.012+HD+.13), HULL, DRED, .015); cyl(tn, (hx-.02, (ya+yb)/2, G+1.1), (hx-.09, (ya+yb)/2, G+1.1), .04, None, 10, MECH, STEEL); stores.torus(tn, V((hx-.10, (ya+yb)/2, G+1.1)), YV, UP, .24, .022, YEL, 22, 6)
+    [cyl(tn, (hx+.06, ye+e*.026, G+z), (hx+.06, ye+e*.026, G+z+.16), .024, None, 8, MECH, STEEL) for z in (.25, 1., 1.8)]; [text(tn, w_, z, (hx-.004, (ya+yb)/2, G+h), (0, -1, 0), UP, PAINT, WHT, 2) for w_, z, h in (('SHUTS BY ITSELF', .10, 1.72), ('SO SHOULD YOU', .10, .55))]
+sign(tn, (X-WF+.05, (S0+S1)/2, G+1.62), (1, 0, .12), 2.3, 1., [('THIS BIT IS STEEL', .20, .26), ('THE WALL OUTSIDE HOLDS BACK HALF THE WATER', .085, .02, YEL), ('IF ONE SIDE LEAKS, THE OTHER STAYS WET', .085, -.13), ('SO DOES YOUR SIDE', .085, -.28, YEL)], NAVY, WHT, .03)
+[box(tn, (X, y, ZC+ri-.06), (.3, 1.4, .05), WHITE) for y in (-357.2, -355.5)]; fc(col, [(X-WF, S0, G), (X+WF, S0, G), (X+WF, S1, G), (X-WF, S1, G)], UP, HULL, OFF); fc(col, [(X-WF, S0, G+3.1), (X+WF, S0, G+3.1), (X+WF, S1, G+3.1), (X-WF, S1, G+3.1)], -UP, HULL, OFF)
+for e in (-1, 1): fc(col, [(X+e*W2, S0, G), (X+e*W2, S1, G), (X+e*W2, S1, G+3.1), (X+e*W2, S0, G+3.1)], (-e, 0, 0), HULL, OFF)
 for y, d in ((YA+.02, 1),):                                                                # where the passage opens into the glass
     for e in (-1, 1): fc(tn, [(X+e*.96, y, G), (X+e*RT*1.02, y, G), (X+e*RT*1.02, y, G+3.4), (X+e*.96, y, G+3.4)], (0, d, 0), HULL, TEAM); fc(col, [(X+e*.96, y, G), (X+e*W2, y, G), (X+e*W2, y, G+3.1), (X+e*.96, y, G+3.1)], (0, d, 0), HULL, OFF); solid(tn, (X+e*.96, y, G), (X+e*1.16, y+.12, G+2.7), PAINT, YEL)
     fc(tn, [(X-.96, y, G+2.6), (X+.96, y, G+2.6), (X+.96, y, G+3.4), (X-.96, y, G+3.4)], (0, d, 0), HULL, TEAM); fc(col, [(X-.96, y, G+2.6), (X+.96, y, G+2.6), (X+.96, y, G+3.1), (X-.96, y, G+3.1)], (0, d, 0), HULL, OFF); solid(tn, (X-1.16, y, G+2.6), (X+1.16, y+.12, G+2.8), PAINT, YEL)
@@ -189,12 +269,12 @@ put(X+6., -364., F, -pi/2, stop); [put(X+6.5+.1*i, -365.3-.95*i, F, -pi/2+.3*(i-
 q = random.Random(12)
 for i in range(150):                                                                       # weed made of green tape, on the floor along the tunnel
     e = q.choice((-1, 1)); x, y = X+e*q.uniform(3.4, 17), q.uniform(YA+3, YB-9)
-    if (V((x, y, 0))-R0).length < DR+1.5 or (x < X-5 and -353 < y < -337) or (V((x-X+6.6, y+372, 0))).length < 3.2 or not clear(y, .3) or (x > X+4 and -372 < y < -363): continue
+    if (V((x, y, 0))-R0).length < DR+1.5 or (x < X-5 and -353 < y < -337) or (V((x-X+6.6, y+372, 0))).length < 3.2 or not clear(y, .3) or -356.8 < y < -354.8 or (x > X+4 and -372 < y < -363): continue
     h = q.uniform(1.5, 7.5); a = q.uniform(0, 6.28); u = V((math.cos(a), math.sin(a), 0))*.16; k = shade(WEED, q.uniform(.7, 2.)); Q = [V((x+.35*math.sin(z*1.1+a)*z/7, y+.35*math.cos(z*.9+a)*z/7, F+z)) for z in [h*j/6 for j in range(7)]]
     for j in range(6): w0, w1 = (1-j/6), (1-(j+1)/6); two(pr, [Q[j]-u*w0, Q[j]+u*w0, Q[j+1]+u*max(w1, .05), Q[j+1]-u*max(w1, .05)], CLOTH, k)
 for x, y, r in ((X+22, DY, 44.), (X-3, -318, 14.), (X-2, -324, 12.), (X+4.5, -366, 16.)): put(x, y, WZ-.04*r*.5, q.uniform(0, 6), lambda s, c: stores.duck(s, 0, 0, 0, 0, r))      # ducks on the surface; one is four metres long
-for i in range(14): x, y = X+q.choice((-1, 1))*q.uniform(3.5, 14), q.uniform(-380, -318); (V((x, y, 0))-R0).length > DR+2 and clear(y, .9) and cabin.blob(pr, (x, y, F+.1), (q.uniform(.4, 1.3), q.uniform(.4, 1.1), q.uniform(.3, .8)), HULL, shade(GREY, q.uniform(.6, 1.)), 1, 9)
+for i in range(14): x, y = X+q.choice((-1, 1))*q.uniform(3.5, 14), q.uniform(-380, -318); (V((x, y, 0))-R0).length > DR+2 and clear(y, .9) and not -357.6 < y < -354. and cabin.blob(pr, (x, y, F+.1), (q.uniform(.4, 1.3), q.uniform(.4, 1.1), q.uniform(.3, .8)), HULL, shade(GREY, q.uniform(.6, 1.)), 1, 9)
 
 SOCK += [('Light_Room_In', V((X, WL+2, G+2.3))), ('Light_Room_End', V((X, YE+3.4, H1-.7)))]+[(f'Light_Room_T{i}', V((X, y, G+2.9))) for i, y in enumerate((-380, -368, -357, -333, -320))]+[('Light_Room_Dome', V((X, DY, G+6.)))]
-SOCK += [(f'Light_Water_{i}', V(p)) for i, p in enumerate(((X-11, -371, 45), (X+13, -369, 45), (X-13, -345, 44), (X+16, -345, 45), (X-11, -322, 45), (X+12, -322, 45), (-15, -353, 50), (-2, -338, 41)))]
-E = 1.6; hall_out.finish('shield', 'Shield tank', [sh, tn, pr, wa], ITEMS, SOCK, (-HX, WL+.05, F), (HX, YB, C), {'in': ((X, -386.6, G+E), (X, -360, G+2), 16), 'tun': ((X, -376, G+E), (X-9, -352, G+3), 13), 'dome': ((X+1, DY-6.2, G+E), (X-1, DY+8, G+4), 11), 'domew': ((X+5, DY+3, G+E), (-9, -350, G+3.4), 14), 'up': ((X-3, DY+3, G+E), (X+6, DY-4, G+9), 11), 'plug': ((X, -377, G+E), (X-7, -370, G-.4), 14), 'bus': ((X, -371, G+E), (X+6.4, -366.4, G), 14), 'end': ((X, YE-3, G+E), (X, YB, G+1.6), 14), 'back': ((X+3.4, YB-5, G+E), (X-4.6, YE+2, G+1.6), 13), 'gerald': ((X-2, DY-2, G+E), (X+27*math.cos(2.6), DY+27*math.sin(2.6), 48.6), 16)})
+SOCK += [(f'Light_Water_{i}', V(p)) for i, p in enumerate(((X-11, -371, 45), (X+13, -369, 45), (X-13, -345, 44), (X+16, -345, 45), (X-11, -322, 45), (X+12, -322, 45), (-15, -350, 48), (-2, -338, 41), (-42, -350, 48), (33, -350, 48), (3, -350.5, 44), (49, -350, 46)))]
+E = 1.6; hall_out.finish('shield', 'Shield tank', [sh, tn, pr, wa], ITEMS, SOCK, (-HX, WL+.05, F), (HX, YB, C), {'in': ((X, -386.6, G+E), (X, -360, G+2), 16), 'tun': ((X, -376, G+E), (X-9, -352, G+3), 13), 'dome': ((X+1, DY-6.2, G+E), (X-1, DY+8, G+4), 11), 'domew': ((X+5, DY+3, G+E), (-9, -350, G+3.4), 14), 'up': ((X-3, DY+3, G+E), (X+6, DY-4, G+9), 11), 'plug': ((X, -377, G+E), (X-7, -370, G-.4), 14), 'bus': ((X, -371, G+E), (X+6.4, -366.4, G), 14), 'end': ((X, YE-3, G+E), (X, YB, G+1.6), 14), 'back': ((X+3.4, YB-5, G+E), (X-4.6, YE+2, G+1.6), 13), 'wall': ((X+2.5, DY+6.6, G+E), (X-22, -356, G+7), 11), 'wall2': ((X-3, DY+6.6, G+E), (X+17, -356, G+5), 11), 'front': ((X, -339, 49), (X-10, -356, 47), 10), 'steel': ((X+.6, S1+.7, G+E), (X-.6, S0, G+1.4), 13), 'stern': ((X-.8, -365.5, G+E), (X-3, -356, G+4), 13), 'gerald': ((X-2, DY-2, G+E), (X+27*math.cos(2.6), DY+27*math.sin(2.6), 48.6), 16)})

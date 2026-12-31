@@ -3,7 +3,7 @@ Sizes of plate and uprights: drawings session, struct_wall.py, commit c51d026, f
 from kit import *
 import csv
 from generators import overlaps
-S6, SS = 'steel S690QL', 'steel 1.4404'; MAT[SS] = (7950., (.80, .82, .84)); MAT['rubber'] = (1200., (.08, .08, .09)); FH, FS, E = 627., 170., 2.1e5; BAD = []
+S6, SS = 'steel S690QL', 'steel 1.4404'; MAT[SS] = (7950., (.80, .82, .84)); MAT['rubber'] = (1200., (.08, .08, .09)); MAT['glass'] = (2500., (.70, .88, .92)); MAT['lamp'] = (900., (1., .98, .90)); FH, FS, E = 627., 170., 2.1e5; BAD = []
 HX, F, C, WL, YW, X, ZT, G = 57., 36., 56., 55.4, -355.30, 16.5, 40., 39.; T, H1, TW, BF, TF = .020, 1.0, .014, .35, .035; TW2, BF2, TF2 = .050, .65, .070; RO, A_ = 2.75, 3.20; YS = YW-T; YF = YS-H1; ST = .08
 RT, TT = 2.40, .025; Y0, Y1 = -358.95, -353.45; DOOR = dict(bow=(-354.40, -354.15, -1), stern=(-358.40, -358.15, 1)); W, HD, DB = 1.40, 2.10, .016     # tube; bulkheads from y, to y, side on which the leaf hangs; opening
 B = dict(n=8, q=.080, w=.120, t=.0015, plies=2, r=2.50, cuff=.05); P0, G1 = .167, 1.10*9.81e-3; BOW = 114.                      # MPa at the tunnel, MPa per m of water, mm to each side
@@ -38,15 +38,17 @@ def bellows(add):
     add('Bellows ring, two walls of 1.5, 8 waves', revolve([(X+r, y, ZT) for y, r in o+i_[::-1]], (X, 0, ZT), DY_), SS); ye = y1-B['cuff']
     add('Bellows ring, plate on the wall', ann(YS-.030, YS, r0, 2.82), SS); add('Bellows ring, plate on the tunnel', ann(ye-.030, ye, RT, r0+.03), SS); return ye-.030
 def tunnel(add):
-    add('Tunnel piece, tube 25', cut(C_(Y0, Y1, RT), C_(Y0-1, Y1+1, RT-TT)), S6, None, (.90, .72, .18)); ri = RT-TT
+    add('Tunnel piece, tube 25', cut(C_(Y0, Y1, RT), C_(Y0-1, Y1+1, RT-TT)), S6, None, (.90, .90, .85)); ri = RT-TT
     fl = common(box((X-3, -1e3, G-.02), (X+3, 1e3, G)), C_(Y0, Y1, ri)); add('Tunnel piece, floor plate', cut(fl, *[box((X-3, a, G-1), (X+3, b, G+1)) for a, b, _ in DOOR.values()]), S6)
     for k, (a, b, s) in DOOR.items():
         hole = box((X-W/2, a-1, G), (X+W/2, b+1, G+HD)); big = box((X-W/2-DB, a, G-DB), (X+W/2+DB, b, G+HD+DB)); disc = C_(a, b, ri); inner = cut(C_(a+DB, b-DB, ri), big, *[box((x-DB/2, a, ZT-3), (x+DB/2, b, ZT+3)) for x in (X-1.35, X+1.35)], *[box((X-3, a, z-DB/2), (X+3, b, z+DB/2)) for z in (G-.55, G+.35, G+1.05, G+1.75, G+HD+.55)])
         add(f'Bulkhead of the {k} door, two plates 16 with ribs', cut(disc, inner, hole), S6, None, (.72, .74, .76))
-        y = a if s < 0 else b; lw, lh, lt = W+.16, HD+.13, .12; hx = X+W/2+.13; z0 = G+.012; leaf = boxed((0, 0, 0), (lt, lw, lh), .010, (4, 5), 0)                                   # open: along the side of the tunnel, hinge at the bulkhead
+        y = a if s < 0 else b; lw, lh, lt = W+.16, HD+.13, .12; hx = X+W/2+.13; z0 = G+.012; wy, wz = lw/2, 1.50; leaf = cut(fuse(boxed((0, 0, 0), (lt, lw, lh), .010, (4, 5), 0), cyl((0, wy, wz), (lt, wy, wz), .17)), cyl((-1, wy, wz), (1, wy, wz), .125), cyl((.03, wy, wz), (.09, wy, wz), .14))                                   # open: along the side of the tunnel, hinge at the bulkhead
         o = (hx, y-lw-.05 if s < 0 else y+.05, z0); add(f'Leaf of the {k} door, open', leaf, S6, [move(o)], (.85, .25, .15)); add(f'Seal of the {k} door, two rings', cut(box((o[0]-.008, o[1]+.02, z0+.02), (o[0], o[1]+lw-.02, z0+lh-.02)), box((o[0]-1, o[1]+.034, z0+.034), (o[0]+1, o[1]+lw-.034, z0+lh-.034))), 'rubber')
+        add(f'Window of the {k} door, glass 60, 250 clear', cyl((o[0]+.0305, o[1]+wy, z0+wz), (o[0]+.0895, o[1]+wy, z0+wz), .1395), 'glass', None, (.70, .88, .92))
         add(f'Hinges of the {k} door', compound([cyl((hx+lt/2, y+s*.026, z0+z), (hx+lt/2, y+s*.026, z0+z+.16), .024) for z in (.25, 1.0, 1.8)]), S6)
         bz = [G+.25+.4*i for i in range(5)]; add(f'Bolts of the {k} door, 10 x 60, drawn back', compound([cyl((X+e*(W/2+.20), y+s*.001, z), (X+e*(W/2+.20), y+s*.15, z), .030) for e in (-1,) for z in bz]+[cyl((X+W/2+.27+.05, y+s*.001, z), (X+W/2+.27+.05, y+s*.030, z), .030) for z in bz]), S6)
+    add('Lamp of the lock, 1.2 m', box((X-.11, -.6, ZT+2.24), (X+.11, .6, ZT+2.29)), 'lamp', [move((0, y, 0)) for y in (-357.3, -355.4)], (1., .98, .90)); add('Sign PRESSURE LOCK, 1.2 x 0.3', cut(box((X-ri, -356.95, G+1.55), (X-ri+.50, -355.75, G+1.85)), box((X-ri-1, -400, G), (X-ri+.44, -300, G+3))), 'lamp', None, (.08, .16, .34)); add('Holder of the sign', cut(box((X-ri, -356.40, G+1.65), (X-ri+.44, -356.30, G+1.75)), cut(C_(-357, -355, ri+1), C_(-358, -354, ri))), S6)
     wd = 2.0; out = C_(Y0-1, Y1+1, RT)
     add('Foot, stern', cut(boxed((X-wd, Y0, F), (X+wd, -357.60, ZT), .030, (4, 1), 2), out, box((X-3, Y0-1, ZT-1.2), (X+3, Y1, ZT+1))), S6); add('Foot, bow', cut(boxed((X-wd, -355.20, F), (X+wd, -354.70, ZT), .030, (4, 1), 2), out, box((X-3, Y0-1, ZT-1.2), (X+3, Y1, ZT+1))), S6)
 # ---- strength
@@ -72,6 +74,7 @@ def ring():
 def rest(push):
     r, t = (RT-TT/2)*1e3, TT*1e3; p = G1*(WL-ZT+RT); L = (DOOR['bow'][0]-DOOR['stern'][1])*1e3; pc = .92*E*(t/r)**2.5/(L/r); check('tunnel piece, tube under water', f'{p*r/t:.0f} MPa, buckles at {pc/p:.1f} times', pc/p > 3)
     P = .210; Z = DB*1e3*(250-DB*1e3); s = .206*P*(r)**2/Z*(1.2/.5); check('bulkhead, 210 kPa', f'{s:.0f} MPa with the opening', s < .6*FH); s = P*(W*1e3)**2/8/(10*110); b = P*(W+.16)*(HD+.13)*1e3/10; check('leaf and bolts, 210 kPa from either side', f'leaf {s:.0f} MPa, bolt {b:.0f} kN, {b*1e3/(pi*900):.0f} MPa', s < .6*FH and b*1e3/(pi*900) < 200)
+    s = .39*P*(125/60)**2*3; check('window, glass 60, clamped only by its rim', f'{s:.1f} MPa of about 10 for long load', s < 10); check('wheelchair and stretcher', f'opening {W:.2f} m, no step at the floor (12 mm under the leaf), {DOOR["bow"][0]-DOOR["stern"][1]:.2f} m between the doors; stretcher 2.1 m', W >= .9 and DOOR['bow'][0]-DOOR['stern'][1] > 2.6)
     N = P*pi*RT**2*1e3+push; Mo = N*(ZT-F); arm = 3.3; up = pi*RT**2*(Y1-Y0)*G1*1e3; Q = Mo/arm; A = (2*4.0+5*.44)*.03; Av = 5*1.29*.03; check('feet, bow side flooded and stern side empty', f'{N/1e3:.1f} MN along the ship, {Q/1e3:.1f} MN up and down at the feet and {up/1e3:.1f} MN lift by the water: {(Q+up)/A/1e3:.0f} MPa, shear {N/Av/1e3:.0f} MPa', (Q+up)/A/1e3 < 200 and N/Av/1e3 < 150)
 def main():
     L, by = wall(); add = lambda *a, **k: L.append(Part(*a, **k)); ye = bellows(add); tunnel(add); m, c = schedule('tank_wall', L); steel = sum(p.m*len(p.at) for p in L if not p.name.startswith(('Bell', 'Tunnel', 'Bulk', 'Leaf', 'Seal', 'Hing', 'Bolt', 'Foot'))); check('wall alone against 960 t of the drawings', f'{steel:,.0f} t', abs(steel/960-1) < .12)

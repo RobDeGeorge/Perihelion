@@ -9,12 +9,12 @@ XN = 166.; MN = (51.8e6, 60.8e6)
 import json
 _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedules/ship_mass.json'); MASS = json.load(open(_f)); Y = np.array(MASS['y']); W = [np.array(MASS['light'])*1e3, np.array(MASS['heavy'])*1e3]      # kg in each slice of 2 m, without nacelles
 # steel added since the masses were counted, t from y to y (S-144 to S-154); its places stay
-ADD = [(14800, -418, -246, 'pylons'), (10800, -185, 130, 'spine, 55 and 38 mm'), (1300, -185, 130, 'hatches'), (11400, -302, -170, 'hull aft of the spine, joints'), (3300, -412, -302, 'stiffeners aft'), (1212, -267, -264, 'tie TB1'), (10100, -262, -190, 'jump hall, floor and roof'), (970, -357, -354, 'wall of the shield tank'), (2800, -468, -462, 'behind the rear engines'), (4860, -300, -213, 'floors, hydrogen'), (2740, -300, -278, 'floors, oxygen'), (6150, -384, -304, 'floor FL7 under the reactor')]
+ADD = [(14800, -418, -246, 'pylons'), (10800, -185, 130, 'spine, 55 and 38 mm'), (1300, -185, 130, 'hatches'), (11400, -302, -170, 'hull aft of the spine, joints'), (3300, -412, -302, 'stiffeners aft'), (1212, -267, -264, 'tie TB1'), (10100, -262, -190, 'jump hall, floor and roof'), (970, -357, -354, 'wall of the shield tank'), (17300, -386, -302, 'lead in pipes and exchangers'), (7700, -350, -338, 'lead in the reactor'), (2800, -468, -462, 'behind the rear engines'), (4860, -300, -213, 'floors, hydrogen'), (2740, -300, -278, 'floors, oxygen'), (6150, -384, -304, 'floor FL7 under the reactor')]
 _R = [(5153, 205, 265), (9776, 266, 360), (2359, 154, 191), (3614*2, -425, -388), (2077*2, -346, -304), (2736, -386, -356), (4544, -300, -213), (1656, -300, -278), (2208, -425, -388), (10618, -170, 128), (5431, 395, 470), (1197, 205, 265), (1829, 266, 360), (735, 154, 191)]          # S-155; in the light ship a third is taken as already in the allowance for the halls (Captain)
 for _t, _a, _b in _R:
     _k = (Y >= _a) & (Y <= _b)
     for _w, _f in zip(W, (39.4/59.4, 1.)): _w[_k] += _f*_t*1e3/_k.sum()
-_H = [(3700, 205, 265), (1960, 266, 360), (2200, 154, 191), (21280, -425, -384), (6280, -386, -300), (4130, -304, -278)]          # walls of the big halls, S-157
+_H = [(3700, 205, 265), (1960, 266, 360), (2200, 154, 191), (21280, -425, -384), (6280, -386, -300), (4130, -304, -278), (10410, 176, 262), (6000, 266, 326), (4310, -170, 128), (510, 390, 395), (10950, 176, 326)]          # walls of the big halls, S-157; boxes S-158; core of the spine S-159; under the holds S-160
 for _t, _a, _b in _H: _i = (Y >= _a) & (Y <= _b); [_w.__setitem__(_i, _w[_i]+_t*1e3/_i.sum()) for _w in W]
 _k, _c = (Y >= -470) & (Y <= -300), (Y >= -356) & (Y <= -332)          # the reactor stands at y -344, not spread over the allowance
 for _w, _t in zip(W, (7700., 27200.)): _w[_k] -= _t*1e3/_k.sum(); _w[_c] += _t*1e3/_c.sum(); assert _w.min() >= 0

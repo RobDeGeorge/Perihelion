@@ -6,6 +6,8 @@ STEP files in millimetres, ship axes (x starboard, y bow, z up), one named and c
 |---|---|---|
 | `jump_ring.py` | `step/jump_ring.step`, `jump_ring_mass.csv` | Ring of the jump drive, clamps, hoops, cage, saddles, wall arms, at its place in the ship |
 | `jump_switch.py` | `step/jump_switch_{right,left}.step`, `jump_switch_{mass,connections,places}.csv` | Switch room of a jump lead with end of the lead, main contact, vacuum interrupters, bypass, capacitor, resistor; origin on the floor, front to -y. Places of the four rooms in the csv |
+| `rcx.py`, `rcl_pipes.py`, `rcl_shaft.py`, `rcl_picture.py` | `step/reactor_cooler.step`, `step/reactor_cooling_{N,S}.step`, `reactor_cooler_mass.csv`, `reactor_cooling_{N,S}_mass.csv`, `pictures/reactor_cooling_top.png` | Cooling of the reactor after a stop: coolers in the shield tank, head boxes, shafts, arms and pipes, ship axes |
+| `engine_tap.py` | `step/engine_tap.step`, `engine_tap_mass.csv` | Hydrogen tap DN25 on a main engine, axes of `engine.step` |
 | `flywheel.py` | `step/flywheel.step`, `flywheel_mass.csv` | One flywheel with bearings and frame FW1, and all sixteen in place. The csv is for one, at the origin, axis along x, inboard to -x |
 | `tanks.py` | `step/tank_*.step`, `tanks_mass.csv`, `tanks_feet.csv`, `tanks_connections.csv`, `tanks_envelope.csv`, `tanks_routes.csv` | Six hydrogen tanks, three oxygen balls, nine oxygen drums with legs, cradles and the rack OP1. The STEP files of the balls and drums hold one tank at the origin and all of them in place |
 | `places.py` | `places.json` | Where the electrical set packs generators and fuel cell modules (40 s). Run it first when rooms or ratings change |
@@ -206,3 +208,22 @@ Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks w
 
 ## Weight of the reactor: an estimate
 `reactor_weight.py`, `reactor_weight.csv`. **Nobody has designed the reactor; this is an estimate from its shape in the ship model with assumed densities.** Between 7,700 and 27,200 t, middle 15,800 t, centre (0, -344, 0.5). Nine magnet rings are more than half of it. The floor of 25 kPa carries 1,350 t under the base; the estimate presses with 140 to 510 kPa. So it needs feet of its own through the floor: eight posts of its frame on a circle of 11.3 m, 10 to 37 MN each, 8 to 47 with the push of the drive. An inner wall of 500 to 1,500 t warms by 255 to 85 K with 70 GJ.
+
+## Finish of the lock in the tank wall
+Light paint, two lamps, a sign, a round window of 250 mm in each door (glass 60, 1.1 MPa when flooded). Doors 1.40 m clear, no step, 3.75 m between them, straight through: wheelchair and stretcher pass.
+
+## Cooling of the reactor after a stop
+Places, heat and pressures from set M (`cad/schedules/M_rcl_cad.csv`, 1c4aa9d); all sizes of parts are an own first design with rules of the code from memory. **Life safety: an engineer has to check it before anybody relies on it.**
+- **Coolers RCX-N, RCX-S:** 20 t each, four bundles of 559 tubes 25 x 2, 474 m2 (set M counts 452). Every bundle can be cut off at the hot riser and at the cold pipe, with 100 mm free for the cutter, and goes straight up, 4.4 t, 189 mm clear of its neighbours; a diver does it or half of the tank is empty.
+- **Shafts:** plate 15 with frames 120 x 40 every 0.5 m, steel S690QL. With 0.50 MPa over the hall the plate has 278 MPa and the frame 396 MPa. A frame of 120 x 15 would have 932 MPa: too weak.
+- **Weights:** group N 170 t, group S 223 t, with head box, pipes, arms and fire cover.
+- **Growth of the pipes (`rcl_pipes.py`):** a pipe held at z 0 and welded to the floor of the head box at z 32 as well would get 668 MPa. So each pipe has one fixed point, at z 30 in the shaft. From there it grows down into the arms (up to 395 MPa in the cold arms of group N, range of stress, 414 allowed) and up to the cooler, which rises up to 32 mm off its seat. The last guide stands 8 m or more from the arm. In the tank floor the pipes move up to 42 mm sideways, so the sleeves are 300 mm inside, closed by a bellows under the floor.
+- **Head boxes:** plate 25 with ribs 300 x 20 + 150 x 25 outside; manhole 700. Relief plate 1.99 m2 free between the pipes, 2.0 asked.
+- **Not drawn:** guides, gas cushion vessels, hinges and locks of the flap, seals of the relief plate, joints with FL7 and the tank floor, inside of the reactor. The reactor is taken as rigid at the ends of the arms; its own growth is not in the figures. Fatigue and accident heat of the shaft are not checked.
+- `reactor_cooler.step`: where the nozzle meets the round head a strict check after reading asks for the usual repair, which CAD programs do by themselves.
+
+## Hydrogen tap on the main engines
+DN25 from the ring for cooling out, (0, -0.39, -0.258) towards -z; the ring gets a hole of 27 mm there. In the ring stand up to 19 MPa, more than a hose DN25 holds, so the shut-off valve also lowers the pressure to 7 MPa. Then two hoses at a right angle for the 6 degrees of swing, non-return valve on the fixed side, end for the ship's pipe 33.7 x 3.2 at (0, 0.06, -1.09). 0.15 kg/s of hydrogen at 219 K: 42 m/s at 5.5 MPa. If the valve fails open the hose sees full pressure: the ship's side needs a relief valve or a burst disc before the hose.
+
+## Relief of the sodium coolers
+DN80 from the hot sodium pipe in the cell, burst disc 26 bar, out through the wall between the two sodium pipes; places in `generators_connections.csv` and `generator_cell_place.csv`.
