@@ -1,7 +1,7 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"aft: column, catch pan",1,steel S355,7850.0,0.164,1.29,1.3,46.991,-360.000,-23.883
-"aft: column, brick in the pan",1,"insulating brick, dense",2300.0,0.670,1.54,1.5,46.987,-360.000,-23.900
-"aft: column, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.05,0.1,48.950,-360.000,-24.235
+"aft: column, catch pan with a rim round the stool",1,steel S355,7850.0,0.181,1.42,1.4,47.025,-360.000,-23.797
+"aft: column, brick in the pan",1,"insulating brick, dense",2300.0,0.563,1.30,1.3,47.092,-360.000,-23.840
+"aft: column, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,48.950,-360.000,-24.205
 "aft: hot pipe, lead",1,"lead, molten, 1,380 K",9675.29,54.973,531.88,531.9,54.963,-362.065,10.230
 "aft: hot pipe, lining",1,silicon carbide,3100.0,9.429,29.23,29.2,54.936,-362.069,10.258
 "aft: hot pipe, brick and heaters",1,"insulating brick, dense",2300.0,45.230,104.03,104.0,54.895,-362.075,10.298
@@ -36,16 +36,27 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "aft: exchanger 1, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,0.907,7.03,7.0,53.500,-356.765,-12.200
 "aft: exchanger 1, gas back, colder: insulation",1,ceramic fibre,130.0,5.850,0.76,0.8,53.500,-356.541,-12.200
 "aft: exchanger 1, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,53.500,-361.200,-9.175
-"aft: exchanger 1, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,6.408,50.31,50.3,53.500,-361.200,-16.962
-"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,51.600,-364.100,-23.975
-"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,51.600,-358.300,-23.975
-"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,55.400,-364.100,-23.975
-"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,55.400,-358.300,-23.975
+"aft: exchanger 1, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,6.390,50.16,50.2,53.500,-361.200,-16.943
+"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,51.600,-364.100,-23.925
+"aft: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,51.600,-364.100,-23.960
+"aft: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.043,0.34,0.3,51.450,-364.100,-23.985
+"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,51.600,-358.300,-23.925
+"aft: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,51.600,-358.300,-23.960
+"aft: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.043,0.34,0.3,51.450,-358.300,-23.985
+"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,55.400,-364.100,-23.925
+"aft: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,55.400,-364.100,-23.960
+"aft: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.043,0.34,0.3,55.250,-364.100,-23.985
+"aft: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,55.400,-358.300,-23.925
+"aft: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,55.400,-358.300,-23.960
+"aft: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.043,0.34,0.3,55.250,-358.300,-23.985
 "aft: exchanger 1, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.503,11.65,11.6,53.500,-361.200,-11.599
-"aft: exchanger 1, catch pan",1,steel S355,7850.0,0.488,3.83,3.8,53.500,-361.200,-23.905
-"aft: exchanger 1, brick in the pan",1,"insulating brick, dense",2300.0,2.378,5.47,5.5,53.500,-361.200,-23.900
-"aft: exchanger 1, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.05,0.1,53.500,-361.200,-24.235
-"aft: exchanger 1, guide with two arms to the spar, lets it grow upwards",1,steel S355,7850.0,6.334,49.72,49.7,53.500,-359.273,-4.900
+"aft: exchanger 1, catch pan with a rim round every leg",1,steel S355,7850.0,0.520,4.08,4.1,53.495,-361.200,-23.832
+"aft: exchanger 1, brick in the pan",1,"insulating brick, dense",2300.0,2.290,5.27,5.3,53.511,-361.200,-23.840
+"aft: exchanger 1, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,53.500,-361.200,-24.205
+"aft: exchanger 1, guide with two arms to the spar, lets it grow upwards",1,steel S355,7850.0,6.284,49.33,49.3,53.500,-359.311,-4.900
+"aft: exchanger 1, rails on the spar, the arms slide on them",1,steel S690QL,7850.0,0.072,0.56,0.6,53.350,-354.485,-4.900
+"aft: exchanger 1, bracket on the spar",1,steel S355,7850.0,0.108,0.85,0.8,53.500,-354.700,-4.900
+"aft: exchanger 1, two dampers on the spar",1,steel S690QL,7850.0,0.215,1.69,1.7,53.500,-354.780,-4.900
 "aft: exchanger 2, bundle of 7,200 tubes 33 x 4, 14 m",1,"tube bundle, silicon carbide, without lead",4687.7766547964475,144.405,676.94,676.9,69.500,-361.200,-1.350
 "aft: exchanger 2, lead",1,"lead, molten, 1,380 K",9675.29,14.197,137.36,137.4,69.500,-361.200,-1.350
 "aft: exchanger 2, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.500,-361.200,-8.525
@@ -62,16 +73,27 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "aft: exchanger 2, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,0.907,7.03,7.0,69.500,-356.765,-12.200
 "aft: exchanger 2, gas back, colder: insulation",1,ceramic fibre,130.0,5.850,0.76,0.8,69.500,-356.541,-12.200
 "aft: exchanger 2, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,69.500,-361.200,-9.175
-"aft: exchanger 2, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,6.408,50.31,50.3,69.500,-361.200,-16.962
-"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,67.600,-364.100,-23.975
-"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,67.600,-358.300,-23.975
-"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,71.400,-364.100,-23.975
-"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,71.400,-358.300,-23.975
+"aft: exchanger 2, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,6.390,50.16,50.2,69.500,-361.200,-16.943
+"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,67.600,-364.100,-23.925
+"aft: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,67.600,-364.100,-23.960
+"aft: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.047,0.37,0.4,67.405,-364.100,-23.985
+"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,67.600,-358.300,-23.925
+"aft: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,67.600,-358.300,-23.960
+"aft: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.047,0.37,0.4,67.405,-358.300,-23.985
+"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,71.400,-364.100,-23.925
+"aft: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,71.400,-364.100,-23.960
+"aft: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.047,0.37,0.4,71.205,-364.100,-23.985
+"aft: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,71.400,-358.300,-23.925
+"aft: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,71.400,-358.300,-23.960
+"aft: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.047,0.37,0.4,71.205,-358.300,-23.985
 "aft: exchanger 2, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.503,11.65,11.6,69.500,-361.200,-11.599
-"aft: exchanger 2, catch pan",1,steel S355,7850.0,0.488,3.83,3.8,69.500,-361.200,-23.905
-"aft: exchanger 2, brick in the pan",1,"insulating brick, dense",2300.0,2.378,5.47,5.5,69.500,-361.200,-23.900
-"aft: exchanger 2, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.05,0.1,69.500,-361.200,-24.235
-"aft: exchanger 2, guide with two arms to the spar, lets it grow upwards",1,steel S355,7850.0,6.334,49.72,49.7,69.500,-359.273,-4.900
+"aft: exchanger 2, catch pan with a rim round every leg",1,steel S355,7850.0,0.519,4.07,4.1,69.494,-361.200,-23.831
+"aft: exchanger 2, brick in the pan",1,"insulating brick, dense",2300.0,2.269,5.22,5.2,69.517,-361.200,-23.840
+"aft: exchanger 2, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,69.500,-361.200,-24.205
+"aft: exchanger 2, guide with two arms to the spar, lets it grow upwards",1,steel S355,7850.0,6.284,49.33,49.3,69.500,-359.311,-4.900
+"aft: exchanger 2, rails on the spar, the arms slide on them",1,steel S690QL,7850.0,0.079,0.62,0.6,69.305,-354.485,-4.900
+"aft: exchanger 2, bracket on the spar",1,steel S355,7850.0,0.108,0.85,0.8,69.500,-354.700,-4.900
+"aft: exchanger 2, two dampers on the spar",1,steel S690QL,7850.0,0.215,1.69,1.7,69.500,-354.780,-4.900
 "aft: column, lead in the ring and round the pump",1,"lead, molten, 1,380 K",9675.29,69.779,675.14,675.1,47.000,-360.000,8.383
 "aft: column, inner pipe",1,silicon carbide,3100.0,6.542,20.28,20.3,46.999,-360.000,-0.109
 "aft: column, flap that lets the lead out when the pump stops, bore 400",1,silicon carbide,3100.0,0.021,0.07,0.1,47.553,-360.000,-16.405
@@ -80,9 +102,13 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "aft: column, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.349,157.71,157.7,47.009,-360.009,3.025
 "aft: column, insulation",1,ceramic fibre,130.0,164.005,21.32,21.3,47.019,-360.019,2.906
 "aft: column, second wall",1,"steel, jacket",7850.0,13.960,109.59,109.6,47.019,-360.019,2.539
-"aft: column, stool",1,steel S355,7850.0,2.394,18.79,18.8,47.000,-360.000,-21.636
-"aft: column, foot plate",1,steel S355,7850.0,0.481,3.78,3.8,47.000,-360.000,-23.975
+"aft: column, stool",1,steel S355,7850.0,2.367,18.58,18.6,47.000,-360.000,-21.610
+"aft: column, foot plate",1,steel S355,7850.0,0.481,3.78,3.8,47.000,-360.000,-23.925
+"aft: column, slide plate under the foot, PTFE",1,PTFE on steel,6500.0,0.181,1.17,1.2,47.000,-360.000,-23.960
+"aft: column, polished plate on the floor",1,steel S355,7850.0,0.429,3.37,3.4,46.870,-360.000,-23.985
 "aft: column, guide ring under the ceiling",1,steel S355,7850.0,2.220,17.43,17.4,47.000,-360.000,22.400
+"aft: column, brackets under the ceiling",1,steel S355,7850.0,1.216,9.55,9.5,47.000,-360.000,23.050
+"aft: column, four dampers under the ceiling",1,steel S690QL,7850.0,0.417,3.27,3.3,47.000,-360.000,22.400
 aft: lid,1,"steel 9Cr-1Mo, aluminised",7750.0,1.215,9.42,9.4,46.994,-360.029,23.130
 "aft: lid, insulation under it",1,ceramic fibre,130.0,2.714,0.35,0.4,46.989,-360.049,22.750
 "aft: lid, neck to the disc DN600",1,"steel 9Cr-1Mo, aluminised",7750.0,0.025,0.20,0.2,47.704,-359.519,23.100
@@ -90,7 +116,9 @@ aft: lid,1,"steel 9Cr-1Mo, aluminised",7750.0,1.215,9.42,9.4,46.994,-360.029,23.
 "aft: lid, neck argon DN100",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,46.904,-360.847,23.100
 "aft: pump casing, silicon carbide",1,silicon carbide,3100.0,0.438,1.36,1.4,47.000,-360.000,17.103
 "aft: impeller, 1.08 m",1,silicon carbide,3100.0,0.324,1.00,1.0,47.000,-360.000,17.122
-aft: shaft of the pump,1,molybdenum alloy TZM,10200.0,0.619,6.31,6.3,47.000,-360.000,21.975
+aft: shaft of the pump,1,molybdenum alloy TZM,10200.0,0.453,4.62,4.6,47.000,-360.000,20.625
+"aft: axial bearing of the pump on the lid, rises with it",1,steel S690QL,7850.0,0.229,1.80,1.8,47.000,-360.000,23.800
+"aft: jointed shaft with a sliding piece, 300 mm",1,steel S690QL,7850.0,0.184,1.44,1.4,47.000,-360.000,25.548
 "aft: seal of the shaft, gas",1,steel S690QL,7850.0,0.072,0.56,0.6,47.000,-360.000,23.405
 "aft: stool of the drive, on the roof of the hall",1,steel S355,7850.0,0.357,2.80,2.8,47.000,-360.000,27.050
 aft: coupling,1,steel S690QL,7850.0,0.060,0.47,0.5,47.000,-360.000,26.800
@@ -98,4 +126,4 @@ aft: coupling,1,steel S690QL,7850.0,0.060,0.47,0.5,47.000,-360.000,26.800
 aft: housing of the flywheel,1,steel S355,7850.0,0.479,3.76,3.8,47.000,-360.000,28.676
 "aft: flywheel, 1.60 m, 1,500 rpm",1,steel S690QL,7850.0,0.196,1.54,1.5,47.000,-360.000,28.519
 "aft: motor 1,900 kW, 1,500 rpm",1,"motor, mean",3900.0,2.656,10.36,10.4,47.000,-360.000,30.100
-TOTAL,,,,,,6050.7,55.783,-360.695,0.602
+TOTAL,,,,,,6078.2,55.765,-360.687,0.620
