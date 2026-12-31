@@ -23,7 +23,7 @@ def base():
     o.grow = s['0']-MV.furn; o.op = 2*OP_KW; o.op_real = 2*op_kw(1.); o.op80 = 2*op_kw(.8); o.smoke = 2*18.3/EM.DF_MOTOR*EM.DF_MOTOR; o.fvalve = 8*.75; o.fp = 2*EM.HALL_FP['kw']; o.jd = 600.
     o.counted = sum(l.kw*l.df for l in M['loads'] if l.cls == 1 and l.tag and l.tag.startswith(('FP-', 'MP-', 'SBP-')))*EM.DIV
     return o
-STEPS = [('0', 'Arc furnace, tank cooling or hangar pumps; crop lights, fabrication machines, vehicle charging', '0.3 s', 'by itself'), ('1', 'All other normal loads: sockets, lights of empty rooms, fore stores, cold bays', '1 s', 'by itself'), ('P', 'Push limiter: both pumps slow down together, or engines stop in pairs', '3 s', 'by itself'), ('2', 'Kitchens and laundries', '5 s', 'by itself'), ('3', 'Three of four chillers with their pumps', '15 s', 'by itself'), ('4', 'Rest of the essential loads, deck by deck', 'minutes', 'by hand')]
+STEPS = [('0', 'Arc furnace, tank cooling or hangar pumps; crop lights, fabrication machines, vehicle charging', '0.3 s', 'by itself'), ('1', 'All other normal loads: sockets, lights of empty rooms, fore stores, cold bays', '1 s', 'by itself'), ('P', 'Push limiter: engines stop in pairs, port and starboard; both pumps slow down with them', '3 s', 'by itself'), ('2', 'Kitchens and laundries', '5 s', 'by itself'), ('3', 'Three of four chillers with their pumps', '15 s', 'by itself'), ('4', 'Rest of the essential loads, deck by deck', 'minutes', 'by hand')]
 def run_case(kw, sets, parts, limit=FULL):
     """sheds in the order given until the live sets are under the limit: (kW left, [(step, kW)], % of the live sets)"""
     cap = sets*base().g; out = []
@@ -42,7 +42,7 @@ def cases():
           ('Fire in a big hall', f'pumps are in the normal sum ({f0(b.counted)}); smoke fans {b.smoke:.0f} and valves {b.fvalve:.0f} added', b.normal+b.smoke+b.fvalve, full)]
     return [(n, w, kw, {i: run_case(kw, 4-i, p) for i in (0, 1, 2)}, 100*kw/(3*b.g)) for n, w, kw, p in L_]
 def side_push():
-    """side B lost as a whole at full push: its pump is dead with its board. The other pump feeds both sides at half push over the cross line"""
+    """side B lost as a whole at full push: its pump is dead with its board. All engines stop; then the other pump feeds nine of 18 over the cross line, sheet P-232"""
     b = base(); a = b.F['B lost']['total']; return N(kw=a+OP_KW, pct=100*(a+OP_KW)/(2*b.g), kwA=a)
 def dip(share, t=.3, h=3., f=60.): return max(0., share-1)*f/(2*h)*t          # Hz that the frequency falls in t seconds; h: seconds of energy in the turning mass at full load, assumed
 # ---------------------------------------------------------------- 72 h without any set

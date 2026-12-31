@@ -81,7 +81,7 @@ XY-1|Fire and smoke dampers of the room, hold open|DO|24 V relay|on = open||chan
 SP-1|Set point, mode and lights from the wall unit (6 values)|network|room bus|||change|'''
 CROP_X = [('AT-1', 'CO2 in the hall', 'AI', '0-10 V, infrared', '0-2000 ppm', 'P2 over 1000 or under 250, 10 min', '5 min', 'plants take CO2 up while the lamps are on'), ('TT-3', 'Air at the lowest plant level', 'AI', '10k thermistor', '0-50 degC', 'P3 over 29, 15 min', '15 min', ''), ('MT-2', 'Humidity between the plants', 'AI', '0-10 V', '0-100 %', 'P3 over 85, 1 h', '15 min', ''), ('LC-1', 'Lamps: level, energy, order to dim or shed (4 values)', 'network', 'BACnet/IP', '', 'P3 no answer', '15 min', 'to the lighting panel of the hall')]
 from controls_fuel import FCL_T
-import controls_big as BIG, controls_prop as PRO, controls_jump as JMP
+import controls_big as BIG, controls_prop as PRO, controls_jump as JMP, controls_late as LAT
 def T(txt, **k):
     o = []
     for l in txt.strip().split('\n'):
@@ -454,7 +454,7 @@ XY-1|Tie dampers, open|DO|24 V relay|on = open||change|stay where they are witho
     fr = D.plant['fwd'].rooms[-1]; add('FWP-24', 'FWP', fr, byid[fr].deck.no, next(v for v in pan.values() if v.room == fr and v.tag[-3:-1] == '-P'), T(FWP_T)); he = next(h for h in D.halls if h.k == 'HEH'); u = next(u for u in D.units if u.tag == he.unit); [add(f'BHX-23-{i+1}', 'BHX', u.room, u.deck, pan['CP-'+u.tag[5:]], T(BHX_T)) for i in range(2)]
     import mech_fuel as FU
     for i, rm in enumerate(FU.FC_ROOMS): u = of[rm]; add(f'FCL-24-{i+1}', 'FCL', rm, 24, pan['CP-'+u.tag[5:]], T(FCL_T, n=f'{D.fuel.n//2}'))
-    BIG.add_all(D, add, pan, T); PRO.add_all(D, add, pan, T); JMP.add_all(D, add, pan, T)
+    BIG.add_all(D, add, pan, T); PRO.add_all(D, add, pan, T); JMP.add_all(D, add, pan, T); LAT.add_all(D, add, pan, T)
     if D.lobby: u = next(u for u in D.units if u.tag == D.lobby.unit); p = pan['CP-'+u.tag[5:]]; add('LOB-29', 'HALL', u.room, 29, p, T(HALL_T)); add(D.lobby.tag, 'HRU', u.room, 29, p, T(HRU_T)); zones.append(('29', -24, 'fwd')); add('PZ-29', 'CAB', u.room, 29, p, T(CAB_T)); add('SZ-29', 'SMK', u.room, 29, p, T(SMK_T))
     for e in E:
         if e.kind == 'SMK' and e.tag[3:] in vz: e.pts += T(VNT_T)
@@ -484,4 +484,4 @@ def points_rows(S):
     return o
 def unit(r):
     q = r.split(' '); return ' '.join(q[1:]) if len(q) > 1 else r if r in ('litres',) else ''
-CTRL_NAMES = {'DOAS': 'Air units (DOAS)', 'TIE': 'Tie dampers between duct zones', 'ROOM': 'Rooms: fan coil, flow controllers, fire dampers', 'CRAH': 'Precision coolers', 'HRU': 'Hangar, garden and hall units', 'KXU': 'Kitchen unit', 'CH': 'Chiller modules', 'CHW': 'Chilled water distribution', 'HHW': 'Heating water', 'RAD': 'Ammonia loop and radiators', 'DECKV': 'Deck valves, meters and leak detection', 'OGA': 'Oxygen makers', 'SAB': 'CO2 reduction', 'GAS': 'Gas store and make-up', 'TCC': 'Trace gas cleaning', 'CPR': 'Scrubber regeneration', 'CAB': 'Cabin pressure, per zone', 'SMK': 'Smoke control, per zone', 'BHD': 'Bulkhead dampers', 'H2X': 'Extract of battery and fuel cell rooms', 'SPF': 'Stair pressurisation', 'BAY': 'Hangar bays', 'HALL': 'Garden, holds and machine halls', 'RFG': 'Refrigeration racks of the cold store', 'RFC': 'Air coolers of the cold store', 'RFZ': 'Zones of the cold store and seed vault', 'FWP': 'Condenser water of the fabrication hall', 'FCL': 'Fuel cell cooling loops', 'PDR': 'Pressure doors', 'BHX': 'Second way out through the heat exchanger halls', **BIG.NAMES, **PRO.NAMES, **JMP.NAMES}
+CTRL_NAMES = {'DOAS': 'Air units (DOAS)', 'TIE': 'Tie dampers between duct zones', 'ROOM': 'Rooms: fan coil, flow controllers, fire dampers', 'CRAH': 'Precision coolers', 'HRU': 'Hangar, garden and hall units', 'KXU': 'Kitchen unit', 'CH': 'Chiller modules', 'CHW': 'Chilled water distribution', 'HHW': 'Heating water', 'RAD': 'Ammonia loop and radiators', 'DECKV': 'Deck valves, meters and leak detection', 'OGA': 'Oxygen makers', 'SAB': 'CO2 reduction', 'GAS': 'Gas store and make-up', 'TCC': 'Trace gas cleaning', 'CPR': 'Scrubber regeneration', 'CAB': 'Cabin pressure, per zone', 'SMK': 'Smoke control, per zone', 'BHD': 'Bulkhead dampers', 'H2X': 'Extract of battery and fuel cell rooms', 'SPF': 'Stair pressurisation', 'BAY': 'Hangar bays', 'HALL': 'Garden, holds and machine halls', 'RFG': 'Refrigeration racks of the cold store', 'RFC': 'Air coolers of the cold store', 'RFZ': 'Zones of the cold store and seed vault', 'FWP': 'Condenser water of the fabrication hall', 'FCL': 'Fuel cell cooling loops', 'PDR': 'Pressure doors', 'BHX': 'Second way out through the heat exchanger halls', **BIG.NAMES, **PRO.NAMES, **LAT.NAMES, **JMP.NAMES}

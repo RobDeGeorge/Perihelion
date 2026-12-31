@@ -82,7 +82,7 @@ LSH-1|Sodium in the gutter, in the catch tank|DI|spark plug sensor, relay|open =
 LSH-2|Water between the plates of the riser shaft|DI|leak cable relay|open = wet|P1|change|nobody opens the shaft before it is dry
 PDT-1|Cell against the hall|AI|4-20 mA|-100-+100 Pa|P2 over 60 with argon|1 s|for the eye only: set F holds 20 to 50 Pa
 ZS-2|Both valves of the argon outlet are shut|DI|end switches in series|closed = shut|P1 open without alarm|change|2 inputs; the valves are of set F
-ZS-3|Flaps in the roof, three rows|DI|end switches in series|closed = shut|P1|change|3 inputs; an open flap: no work in the hall
+ZS-3|Flaps in the roof, three rows|DI|end switches in series|closed = shut|P1|change|3 inputs; an open flap: no work in the hall. Blades: C-730
 HS-1|Oil pump of the set, GOP, start|DO|24 V, over a contact of {gr}|on = run||change|2 outputs, one on duty
 YS-1|Oil pump runs|DI|current switch|closed = run|P1 none runs while the set turns, 10 s|change|2 inputs
 HS-2|Cold oil pump, CCP, start|DO|24 V, over a contact of {gr}|on = run||change|2 outputs, one on duty
@@ -243,7 +243,7 @@ def seq_n():
       '#4  First detector', 'One smoke detector in the cell, sodium at LSH-1 or a falling pressure in the jacket: P1 on the bridge and in the reactor control room, voice alarm in the hall. The hall is cleared. Two of three pressures low: IL-NA stops this loop.',
       '#5  Sodium alarm', 'Second detector, or a button at a door. By hard wire and at once: GR trips IL-NA of this cell: set, breaker, sodium pump; valves shut within 5 s. The same relay stops fan coils, HAU, GOP and CCP of this cell and shuts the oil valves in the double wall. GCP runs on for 5 minutes. The other three sets run on.',
       '#6  Argon', 'Horn and light for 30 s, then argon for 120 s. The hold button holds back the argon only, never the trip. The valves of the outlet hold the cell 20 to 50 Pa over the hall: set F.',
-      '#7  Broken hot duct', 'Pressure in the cell over 5 kPa: IL-NA trips, the flaps open by themselves. ZS-3 opens: P1. The BAS starts nothing in this cell until a person has shut and latched the flaps.',
+      '#7  Broken hot duct', 'Pressure in the cell over 5 kPa: IL-NA trips. The gas goes out through the flaps, the open blades and the hood. Then two rows of blades shut the roof by springs: C-730. The BAS starts nothing in this cell until new flaps are in.',
       '#8  What the BAS does then', 'It takes its own orders off, shows and records. It can start nothing in this cell while XS-1 is open.',
       '#9  After it', 'The argon stays until the sodium is cold, under 115 degC. Then the cell is aired by hand with a gas test. A person resets GR, then IL-NA, then the BAS.',
       '#10  Leaks', f'Up to {max(z.o.lit.values()):,.0f} L in the oil loop of a set. LT-1 falls by 5 % in an hour or LSH-3: P2; under 50 % the pump stops. LSH-2, water in the shaft: P1, nobody opens it, plumbing finds the leak.', '#11  BAS dead', 'Steps 4 to 7 work without it. Pumps and fans hold their last state.']

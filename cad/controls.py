@@ -25,7 +25,7 @@ def jobs():
     for i in range(n(SC.RC_C, SC.room_ctl_rows(), 5.4)): J.append((f'C-{k}', SC.rc_sheet, (f'C-{k}', i))); k += 1
     for i in range(n(SC.V_C, SC.valve_rows(), 5.6)): J.append((f'C-{k}', SC.valve_sheet, (f'C-{k}', i))); k += 1
     J.append((f'C-{k}', SC.alarm_sheet, (f'C-{k}',))); J.append((f'C-{k+1}', SC.other_sheet, (f'C-{k+1}',)))
-    for i, f in enumerate((DG.architecture, diagram, DG.doas_seq, DG.fcu_sheet, DG.small_systems, DG.chw_diagram, DG.chw_seq, DG.rad_sheet, DG.arev_ctl, DG.pressure_sheet, DG.smoke_matrix, DG.bay_sheet, DG.misc_sheet, DG.tree_sheet, DG.middle_sheet, CC.cold_ctl, CF.fuel_ctl, C.BIG.big_ctl, *C.PRO.SHEETS, *C.JMP.SHEETS)): J.append((f'C-{701+i}', f, (f'C-{701+i}',)))
+    for i, f in enumerate((DG.architecture, diagram, DG.doas_seq, DG.fcu_sheet, DG.small_systems, DG.chw_diagram, DG.chw_seq, DG.rad_sheet, DG.arev_ctl, DG.pressure_sheet, DG.smoke_matrix, DG.bay_sheet, DG.misc_sheet, DG.tree_sheet, DG.middle_sheet, CC.cold_ctl, CF.fuel_ctl, C.BIG.big_ctl, *C.PRO.SHEETS, *C.JMP.SHEETS, *__import__('controls_late_draw').SHEETS)): J.append((f'C-{701+i}', f, (f'C-{701+i}',)))
     return J
 def dbg_jobs(D, tr):
     mech.units_layout(D); tr('check', check); S = tr('system', C.system); tr('points', lambda: C.points_rows(S)); tr('panel rows', SC.panel_rows); tr('room rows', SC.room_ctl_rows); tr('valve rows', SC.valve_rows); return tr('jobs', jobs)
