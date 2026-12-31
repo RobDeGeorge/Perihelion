@@ -155,7 +155,7 @@ def deck29(D, s, ax, P, water=False):
 def hall_cols(hall): q = B.HALL_COLS[hall]; k = B.HALL_COL/2; return [box(sg*x-k, y-k, sg*x+k, y+k) for sg in (1, -1) for x in q['x'] for y in q['y']]
 VEH_T = (38, 181); VEH_RUN = ([VEH_T, (62, 181), (62, 248)], [VEH_T, (10, 181), (10, 228), (-62, 228)], [(-62, 190), (-62, 248)])      # drop from deck 24 and runs in the vehicle hold
 veh_unit = lambda sx, i: box(sx*67.4-1.25, 190+i*29-2.4, sx*67.4+1.25, 190+i*29+2.4)
-veh_fan = lambda sx, j: Point(sx*(26, 50)[j], 259).buffer(1.6)
+veh_fan = lambda sx, j: Point(sx*(22.3, 52.3)[j], (177.7, 260.3)[j]).buffer(1.2)      # mech_guard
 def veh_view(D, s, water):
     """small plan of the vehicle hold on the sheets of deck 29"""
     h = next(h for h in D.halls if h.k == 'VEH'); sc = 400; X, Y, W, H = 232, 92, 250, 392; a = s.view(X, Y, W, H, 219-W*sc/2000, -H*sc/2000, sc, z=-24); a.patch.set_visible(True); a.patch.set_facecolor('w'); s.f.sca(a)
@@ -166,7 +166,7 @@ def veh_view(D, s, water):
             y = 190+i*29; u = veh_unit(sx, i); draw(a, T2(u), '#cfd8e0', INK, .3, 7); n = i+1+(0 if sx > 0 else h.units); q = t2((sx*53, y)); label(a, *q, f'{h.k}-{h.no}-{n}'+(', standby' if i == h.units-1 else '')+f'\n{fmt(h.u)} L/s, {h.cool1/h.duty:.0f} kW', 2.0)
         if not water:
             for j in (0, 1): f_ = T2(veh_fan(sx, j)); draw(a, f_, '#fbe3e1', FIRE, .4, 7)
-            q = t2((sx*19, 245)); label(a, *q, f'2 smoke fans, together {h.sm_q:.0f} m3/s', 2.0, FIRE)
+            q = t2((sx*36, 256)); label(a, *q, f'2 smoke fans, M-266, together {h.sm_q:.0f} m3/s', 2.0, FIRE)
     draw(a, T2(box(-7, 222, 7, 234)), '#f3f5f7', INK, .5, 2); label(a, *t2((0, 219)), 'Road', 2.0)
     lob = D.lobby.box; draw(a, T2(box(*lob)), 'w', INK, .5, 3); label(a, *t2((0, lob[1]-3.5)), 'Lift lobby', 2.0)
     [draw(a, T2(g), '#5d6a75', INK, .2, 5) for g in hall_cols('Vehicle hold')]; label(a, *t2((36.3, 241.5)), 'Crane between\nthe columns', 1.9); t = VEH_T; col = CHW if water else SUP; f1 = MM.size_pipe(h.chw)[0]; f2 = MM.size_pipe(h.chw/h.n)[0]

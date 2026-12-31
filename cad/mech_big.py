@@ -205,7 +205,7 @@ def inlets(D):
         _, z, nm, q, v = best; b_ = q.bounds; L = abs(z-x.z)+(v.distance(DK[z].hall) if nm != 'garden hall' else 0.)+2.; u = x.q/1000/(w*l); dh = 2*w*l/(w+l); dp = .018*L/dh*.6*u*u+(.5+.3*2+2*.5+1.)*.6*u*u; o.append(N(x, z2=z, deck2=DK[z].no, room2=nm, w=b_[2]-b_[0], l=b_[3]-b_[1], at2=(v.x, v.y), L2=L, v=u, dp=dp, need=45.+60.+40.+dp))
     return o
 def damper_rows(D):
-    o = []; R_ = 'Fire 2 h and airtight'; S5 = 'Spring shut 5 s'
+    import mech_guard as GU; o = GU.damper_rows(); R_ = 'Fire 2 h and airtight'; S5 = 'Spring shut 5 s'
     for x in D.inlets: o += [(f'SID-{x.stair}-1', x.tag, f'Inlet 1 of the stair fan, corridor of deck {x.deck}', f'{x.w*1000:.0f}x{x.l*1000:.0f}', 'Smoke and fire damper, leakage class I', 'Motor 15 s, stays', 'As it is'), (f'SID-{x.stair}-2', x.tag, f'Inlet 2, slab to deck {x.deck2}, {x.room2}', f'{x.w*1000:.0f}x{x.l*1000:.0f}', 'Smoke and fire damper 2 h, leakage class I', 'Motor 15 s, stays', 'As it is')]
     for c in D.corr: o += [(f'SD-{c.no:02d}-{k}'+(str(i+1) if c.n > 1 else ''), '-', f'{c.way[0].upper()+c.way[1:]}, to deck {c.no}', f'round {c.d*1000:.0f}', R_, S5, 'Shut') for i in range(c.n) for k in 'SR']
     for sx in 'SP': o += [(f'SMD-26-{sx}{i+1}', f'SXF-26-SPB{"1" if sx == "S" else "2"}', f'Smoke main of the spine bays, bay {i+1}, {"starboard" if sx == "S" else "port"}', '1000x800', 'Smoke damper 250 degC, opens in the bay on fire only', 'Motor 15 s, stays', 'As it is') for i in range(len(SP['slots']))]
