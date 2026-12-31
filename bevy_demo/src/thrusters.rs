@@ -1,4 +1,5 @@
-//! Camera-style iris nozzles. Every thruster has 14 leaves named `Iris_<thruster>_<nn>`, each with its
+//! Two kinds of thruster. The five bells of the engineering block hold 18 fixed engines, whose light follows the
+//! throttle. The two nacelles have camera-style iris nozzles. Each of those has 14 leaves named `Iris_<thruster>_<nn>`, each with its
 //! origin on its hinge. Turning a leaf about its local Z swings it into the opening.
 //! Set `Throttle` (0 = shut, 1 = wide open) from your own flight code.
 use bevy::{gltf::GltfMaterialName, prelude::*};
@@ -22,9 +23,9 @@ struct IrisLeaf { rest: Quat }
 #[derive(Component)]
 pub struct ThrusterLight(f32);
 
-/// Glowing core material and its full-thrust emissive colour.
+/// Glowing material, its full-thrust emissive colour, and how much of it is left at zero throttle.
 #[derive(Component)]
-struct CoreGlow(LinearRgba);
+struct CoreGlow(LinearRgba, f32);
 
 pub struct ThrusterPlugin;
 
@@ -58,8 +59,10 @@ fn find_parts(
         }
     }
     for (entity, name, material) in &cores {
-        if name.0 == "EngineCore" && let Some(m) = materials.get(&material.0) {
-            commands.entity(entity).insert(CoreGlow(m.emissive));
+        // The irises close over their cores. The jets and the gas in the open bells go out.
+        let idle = match name.0.as_str() { "EngineCore" => 0.25, "JetCore" | "EngineGlow" => 0.0, _ => continue };
+        if let Some(m) = materials.get(&material.0) {
+            commands.entity(entity).insert(CoreGlow(m.emissive, idle));
         }
     }
 }
@@ -90,7 +93,8 @@ fn drive(
     }
     for (material, full) in &cores {
         if let Some(mut m) = materials.get_mut(&material.0) {
-            m.emissive = full.0 * (0.25 + 0.75 * open);
+            m.emissive = full.0 * (full.1 + (1.0 - full.1) * open);
+            if m.alpha_mode == AlphaMode::Blend { m.base_color.set_alpha(open.sqrt()); }
         }
     }
 }

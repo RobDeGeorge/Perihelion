@@ -102,7 +102,12 @@ function dress() {
 }
 // Every room with windows has its own glass in the full hull model: `Pane_<room id>`. Once the room behind it is there, the glass goes and you look straight in.
 const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id)?.shell]?.node, glaze = () => { for (const [id, o] of panes) if (show(o, !present(id))) stir(); };
-async function setHull(name) { const t = await fetchModel(name), b = new T.Box3().setFromObject(t), h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
+const JETS = { EngineGlow: [.15, .62], JetCore: [.35, 1] }, jets = new Set(), BLUE = new T.Color(.42, .74, 1), PLAIN = new T.Color(1, 1, 1);
+/** The light of the engines, set for the bloom of this page: near, each engine can be seen in its bell; from afar they run together into one blue glow */
+function burn() { const far = T.MathUtils.smoothstep(Math.hypot(cam.position.x, cam.position.y, cam.position.z - 500), 150, 600); for (const m of jets) { const [a, b] = JETS[m.name]; m.emissiveIntensity = m.userData.full * (a + (b - a) * far); if (m.name === 'EngineGlow') m.emissive.lerpColors(PLAIN, BLUE, far); } }
+async function setHull(name) { const t = await fetchModel(name), b = new T.Box3(); t.updateMatrixWorld(true);
+  t.traverse(o => { if (!o.isMesh) return; const k = JETS[o.material.name]; if (!k) b.expandByObject(o); else if (!jets.has(o.material)) { o.material.userData.full = o.material.emissiveIntensity; jets.add(o.material); } });      // jets are no part of the size of the ship
+  const h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); for (const m of jets) if (!h.children.some(c => c.material === m)) jets.delete(m); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
 
 // ---- corridors, hangar, and the rooms that take the shape of the hull (built in place, many to a file)
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
@@ -281,7 +286,7 @@ function light() {
   const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
   lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); l.updateMatrixWorld(); } });
-  sun.intensity = work ? 1.1 : indoors ? 0 : 4; fill.intensity = work ? .5 : indoors ? 0 : .7; aft.intensity = work || indoors ? 0 : 1.4; sky.intensity = work ? 4 : indoors ? 1.5 : 1.1;
+  burn(); sun.intensity = work ? 1.1 : indoors ? 0 : 4; fill.intensity = work ? .5 : indoors ? 0 : .7; aft.intensity = work || indoors ? 0 : 1.4; sky.intensity = work ? 4 : indoors ? 1.5 : 1.1;
 }
 
 // ---- overlay: dimensions, measurements and room names, drawn like a drawing's dimension lines

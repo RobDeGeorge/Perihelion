@@ -6,7 +6,7 @@ from scipy.optimize import linprog
 D = sys.argv[1]; Q = json.load(open(f'{D}/outside.json')); random.seed(1); bad = 0
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f'{D}/perihelion_lod0.glb'); P, F, N = [], [], []
 for o in bpy.data.objects:
-    if o.type == 'MESH': b = len(P); P += [o.matrix_world @ v.co for v in o.data.vertices]; F += [[b+i for i in f.vertices] for f in o.data.polygons]; N += [o.name]*len(o.data.polygons)
+    if o.type == 'MESH' and not o.name.startswith('EngineGlow'): b = len(P); P += [o.matrix_world @ v.co for v in o.data.vertices]; F += [[b+i for i in f.vertices] for f in o.data.polygons]; N += [o.name]*len(o.data.polygons)
 T = BVHTree.FromPolygons(P, F)
 def say(ok, *a):
     global bad; bad += not ok; print('ok  ' if ok else 'BAD ', *a)

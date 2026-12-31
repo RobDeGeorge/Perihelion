@@ -61,18 +61,19 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 - **Windows at bends**: none nearer than 50 cm to a bend, so that the closing strip has room.
 - **Radiators on the spine**: the two banks of sheet M-224, 90 m wide on top and underneath, 24 panels a side, for the 42 degC ammonia loops. They face opposite ways, so the sun can only be on one.
 - **Radiators on the reactor housing**: one flat white wall on the centre line, 144 m long and 54 m high, for the 37.3 MW of waste heat of the generators (sodium, 662 to 442 K). White takes in 20 % of the sunlight; black would lose about 40 % in full sun. It sees 77 % of space; hull and nacelles pass on most of what they catch, so 91 % of the heat gets away. The roof beside it runs at about 150 degC.
-- **Engines**: flared nozzles with hoops, turbopumps and gimbal actuators. All five on the block end at Y -500, so that none blows on its neighbour. The irises work as before.
+- **Engines**: flared nozzles with hoops, turbopumps and gimbal actuators. All five on the block end at Y -500, so that none blows on its neighbour. In them stand 18 fixed engines on their lattice frames, six in each big bell and two in each small one, with a dark plate against the heat behind them (`source/engines.py`, places from `cad/equipment/engine_places.csv`).
+- **Light of the engines**: node `EngineGlow` with the materials `JetCore` and `EngineGlow` (see-through, picture `jets.png`): cores, gas that fills the bell, light on the liner and jets 26 m long. It is no part of the solid ship: checks and shading leave it out. The website makes it weaker near by and stronger far off (`burn()` in `web/src/viewer.js`).
 - **Control thrusters**: eight pods of five jets at the ends of the ship, leaning 20 degrees outwards. They turn it either way about every axis without pushing it, and still turn it with one pod dead.
 - **Dishes**: two on the command tower, one under the front of the engineering block, each on a mast with a turning table and fork. The two on the tower stand clear of it, so that they can turn (`cad/equipment/dishes_limits.csv`). They must not send where the beam meets the tower and its windows: low down, dish 1 (port) is free from bearing 120 to 330 and dish 2 (starboard) from 15 to 195. All three together reach 99.9 % of the sky.
 - **Thrust collar** (Z 187 to 213): takes the push of the engines into the spine and closes the hull over the corners of the jump drive hall.
 - **Checks round the bow, engineering block and nacelles**: marks to measure distance and roll by, as on Saturn V.
 - **Test**: `python check_outside.py out` follows rays from every nozzle, port, dish and radiator, looks for holes in the skin, and stops with an error if something is wrong. It needs the `outside.json` that the LOD 0 build writes.
-- **Not worked out**: mass, centre of mass, and strength of the new parts. The turrets, coil strips, irises and glowing cores are fiction.
+- **Not worked out**: mass, centre of mass, and strength of the new parts. The turrets, coil strips, the irises of the nacelles and the gas glowing in the bells are fiction.
 
 ## Iris thrusters
-Each of the 7 thrusters has 14 leaves (`Iris_<thruster>_<00-13>`) that work like a camera diaphragm (LOD0 and LOD1).
+Each of the two nacelle thrusters has 14 leaves (`Iris_<thruster>_<00-13>`) that work like a camera diaphragm (LOD0 and LOD1).
 Copy `src/thrusters.rs`, add `ThrusterPlugin`, and set the `Throttle` resource from 0 (shut) to 1 (open).
-It moves the leaves and scales the core glow and engine lights. Remove `throttle_keys` once your own controls set it.
+It moves the leaves and scales the core glow, the jets in the five bells and the engine lights. At 0 the bells are dark. Remove `throttle_keys` once your own controls set it.
 Without the script the irises stay fully open.
 
 ## Turrets
