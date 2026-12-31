@@ -20,7 +20,7 @@ def floor(pdf):
     for k in (1, -1):
         for y in (-375., -312.): draw(a, Point(k*31, y).buffer(.85), 'w', ORA, 1., 8); label(a, k*27.6, y+2.4, 'RHV', 1.9, ORA, 9)
         for y in (-354., -334.): label(a, k*28, y, 'generator\ncell', 1.9, SOFT, 9)
-    label(a, 0, -324.6, 'reactor on eight feet, 7,700 to 27,200 t (estimate)', 2.4, INK, 9); label(a, 0, C.YC, 'dump\npipes', 1.9, ORA, 9); dim(a, (C.X0, C.Y1+1.3), (C.X1, C.Y1+1.3), 0, 9); dim(a, (C.X0-1.2, C.Y0), (C.X0-1.2, C.Y1), 0, 9); dim(a, (-22, -367.2), (22, -367.2), 0, 9)
+    label(a, 0, -324.6, 'reactor on eight feet, 7,700 to 27,200 t (estimate), and 7,700 t of lead', 2.4, INK, 9); label(a, 0, C.YC, 'dump\npipes', 1.9, ORA, 9); dim(a, (C.X0, C.Y1+1.3), (C.X1, C.Y1+1.3), 0, 9); dim(a, (C.X0-1.2, C.Y0), (C.X0-1.2, C.Y1), 0, 9); dim(a, (-22, -367.2), (22, -367.2), 0, 9)
     b = s.view(325, 385, 355, 165, -35.5, -49.5, 200); s.t(327, 566, 'B  Across the ship at y -344, looking to the bow, 1:200', 10, w='bold'); draw(b, box(-34, -32, 34, -18), '#fafbfc', SOFT, .4, 1); draw(b, box(-34, -48, 34, -36), '#eef0f2', SOFT, .4, 1); draw(b, box(-34, -36, 34, -32), 'w', INK, .5, 2)
     for x0, x1, t in ((-34, -22, .1), (-22, 22, .22), (22, 34, .1)): draw(b, box(x0, -32-t, x1, -32), INK, 'none', .1, 5); draw(b, box(x0, -36, x1, -36+t), INK, 'none', .1, 5)
     for i in range(-6, 7):
