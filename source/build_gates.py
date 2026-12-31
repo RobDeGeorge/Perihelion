@@ -114,6 +114,15 @@ def tight(w, h):                                                                
 X5 = X4+len(ways); tl = {}
 for i, (x, y, z, along, w, h) in enumerate(halls.UNDER_DOORS):
     tl.setdefault((w, h), None); tl[w, h] = tl[w, h] or tight(w, h); o = add(f'Gate_{X5+i:02d}_A', tl[w, h], root, M.Translation((x, y, z)) @ M.Rotation(along*math.pi/2, 4, 'Z')); o['slide'] = w+.02; o['width'] = w+.06; o['height'] = h+.04; o['from'] = -(w+.06)/2
+def wicket(w, h):                                                                          # small pressure door in the gate of the hangar passage (A-845, A195): opens only when the air is equal on both sides
+    s = Sec('WicketLeaf'); w += .06; h += .04; box(s, (0, 0, h/2), (w, 2*D, h), HULL, (.50, .20, .08), .012); [box(s, (e*(w/2-.012), 0, h/2), (.024, 2*D+.012, h-.02), MECH, BLK) for e in (-1, 1)]
+    for e in (-1, 1):
+        n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z))
+        for z in (.36, .98, h-.16): box(s, f(0, z, .010), (w-.12, .025, .06), HULL, STEEL, .006)
+        box(s, f(0, .18, .006), (w-.10, .012, .18), PAINT, YEL); cyl(s, f(0, 1.62, 0), f(0, 1.62, .03), .20, None, 20, MECH, GUN); cyl(s, f(0, 1.62, .03), f(0, 1.62, .034), .15, None, 20, GLASS, OFF); cyl(s, f(w/2-.15, 1.16, 0), f(w/2-.15, 1.16, .05), .06, None, 12, MECH, GUN); box(s, f(w/2-.15, 1.16, .055), (.03, .03, .10), PAINT, DRED, .006)
+        text(s, 'LOOK, THEN READ THE GAUGE', .04, f(0, 1.32, .003), r, UP, PAINT, WHT, 2); text(s, 'EQUAL AIR OR NO DOOR', .05, f(0, .76, .003), r, UP, PAINT, WHT, 2)
+    s.fine = (0, 0); return mesh(s)
+X6 = X5+len(halls.UNDER_DOORS); o = add(f'Gate_{X6:02d}_A', wicket(1.10, 2.10), root, M.Translation((-.15-D-.02, 219.6, -60.)) @ M.Rotation(math.pi/2, 4, 'Z')); o['slide'] = 1.12; o['width'] = 1.16; o['height'] = 2.14; o['from'] = -.58
 print('gates', len([o for o in bpy.data.objects if o.name.startswith('Gate_') and o.name.endswith('_A')]), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
 if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(q for q in w.node_tree.nodes if q.type == 'BACKGROUND').inputs[0].default_value = (.5, .5, .52, 1)

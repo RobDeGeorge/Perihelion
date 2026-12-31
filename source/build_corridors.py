@@ -121,7 +121,7 @@ for d in DECKS:
             u = 11.                                # pressure frames every 22 m
             while u < L-4:
                 q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']+d.get('windows', [])]+[(x-q).length for x in p]+[9.])
-                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4) and not (d['section'] == 'equator' and any(math.dist(q, e) < 3 for _, e in K.bulk(z)+K.SINGLE.get(z, []))):
+                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4) and not (d['section'] == 'equator' and any(math.dist(q, e) < 3 for _, e in K.bulk(z)+K.SINGLE.get(z, []))) and not any(math.dist(q, e) < 3 for _, e in K.MORE.get(z, [])):
                     o = TWO(q, z)
                     for k_ in (-1, 1): obox(s, o+N_*k_*(w/2-.17), T, N_, up, .16, .19, H, HULL, OCH, .0); obox(s, o+N_*k_*(w/2-.385), T, N_, up, .10, .03, H, PAINT, BLK)
                     side_ = 1 if len(s.f) % 2 else -1; display(s, ('life', 'log', 'reactor', 'comms', 'radar', 'planet')[round(q.x*7+q.y*3) % 6], o+N_*side_*(w/2-.415)+up*1.58, T*side_, up, .22, .22, 4, .014); keys(s, o+N_*side_*(w/2-.415)+up*1.27, T*side_, up, .15, .12, 3, 3, .3)      # wall terminal
@@ -182,6 +182,33 @@ for d in DECKS:
             for w_, h, q_, cc in ((name, 1.85, .11, WHT), ('PRESSURE DOOR.  KEEP CLEAR', 1.69, .048, YEL), ('HATCH IN THE LEAF OPENS BY HAND,', 1.60, .036, WHT), ('WHEN THE AIR IS EQUAL', 1.545, .036, WHT), (SAYS[(i+(k > 0)*2+(z < 0)) % 4], 1.44, .036, YEL)): text(s, w_, q_, w(1.10, h), r_, UP_, PAINT, cc)
         for lo, hi in (((S1, -SD, 0), (SP, SD, H)), ((S0-.10, -SD, 0), (S0, SD, H)), ((S0, -SD, SH_), (S1, SD, H))): c.mat(at); box(c, (V(lo)+V(hi))/2, V(hi)-V(lo)); c.mat(M())
     cur.vis.append(s); cur.col.append(c)
+# the other pressure doors, on every deck: the same frame and leaves, held open. Left out where one would stand in a crossing, at a room door or before a refuge; those are listed for the drawings
+LEFT = {}; PUT = set()
+for d in DECKS:
+    z = d['floor']
+    if z not in K.MORE: continue
+    cur = SECT[d['section']]; poly = K.shape(d); s = c = None; segs = [(V(a), V(b), w) for q, w, loop in d['paths'] for a, b in zip(q, (q[1:]+q[:1]) if loop else q[1:])]
+    for i, (name, p) in enumerate(K.MORE[z]):
+        if name in PUT or not segs: continue
+        a, b, w = min(segs, key=lambda e: K.LineString([e[0], e[1]]).distance(K.Point(p)))
+        if K.LineString([a, b]).distance(K.Point(p)) > .45: continue
+        t = (b-a).normalized(); n = V((-t.y, t.x)); q = V(p); near = min([(V(e['p'])-q).length-e.get('w', 1.1)/2 for e in d['doors']+d.get('windows', [])]+[9.])
+        why = 'a room door %.1f m away' % near if near < .75 else 'a crossing' if junction(q, n, w, poly) else 'a refuge' if any(abs(r['p'][2]-z) < .1 and math.dist(r['p'][:2], p) < 3 for r in halls.REFUGES) else 'another pressure door' if any(math.dist(p, e) < 3 for _, e in K.bulk(z)+K.SINGLE.get(z, [])) else ''
+        if why: LEFT[name] = why; continue
+        LEFT.pop(name, None); PUT.add(name)
+        if s is None: s, c = proto(f"Bulkheads{round((92-z)/4)}{d['section']}{len(cur.vis)}"), proto(f"BulkheadCollision{round((92-z)/4)}{d['section']}{len(cur.vis)}")
+        at = M.Translation((*p, z)) @ M.Rotation(math.atan2(t.y, t.x)-math.pi/2, 4, 'Z'); cur.items.append((f'BulkheadFrame_{name}', bf, at, {})); T_ = at.to_3x3(); hw = max(K.HW, w/2)
+        for e in (-1, 1):
+            for j, (rest, run) in enumerate(((BW+.255, .84), (BW+.27, .46))): cur.items.append((f'Bulkhead_{name}_{(e+1)+j+1}', bl, at @ M.Translation((e*rest, (-.05, .05)[j], 0)), dict(shuts=-e*run, width=.42, height=BH)))
+            if hw > K.HW+.05: s.mat(at); box(s, (e*(K.HW+.02+hw)/2, 0, H/2), (hw-K.HW-.02, 2*BD, H), HULL, YEL); s.mat(M())      # a wider corridor: the bulkhead goes on to its walls
+        for k in (-1, 1): w_ = lambda y, h: at @ V((0, k*(BD+y), h)); r_ = T_ @ V((-k, 0, 0)); text(s, name, .10, w_(.0125, 2.465), r_, UP_, PAINT, WHT); text(s, JOKES[(i*2+(k > 0)) % 5], .042, w_(.0125, 2.365), r_, UP_, PAINT, YEL)
+        o = V((*p, z)); X, Y = T_ @ V((1, 0, 0)), T_ @ V((0, 1, 0))
+        for e in (-1, 1):
+            q_ = [o+X*e*BW-Y*BD, o+X*e*BW+Y*BD]; ends = [o+X*e*(hw+.02)-Y*BD, o+X*e*(hw+.02)+Y*BD]
+            for a_, b_ in ((q_[0], q_[1]), (q_[1], ends[1]), (ends[0], q_[0])): g = [a_, b_, b_+UP_*2.7, a_+UP_*2.7]; m = sum(g, V())/4; g = g if (g[1]-g[0]).cross(g[2]-g[0]).dot(m-(sum(ends, V())+sum(q_, V()))/4) > 0 else g[::-1]; c.face(g)
+    if s is not None: cur.vis.append(s); cur.col.append(c)
+NOWHERE = [n for z in K.MORE for n, _ in K.MORE[z] if n not in PUT and n not in LEFT]
+print('pressure doors put', len(PUT), 'left out', sorted(LEFT.items()), 'no corridor there', NOWHERE)
 # ================================================================== THE COUNT: gate HD-23-7 across the main corridor, leaves in build_gates.py. Nobody may be aft of it during a jump
 s, c = proto('CountGate'), proto('CountGate_Collision'); y0, UP_ = halls.COUNT, V((0, 0, 1)); DRED, NAVY, WOOD = (.6, .05, .03), (.05, .09, .16), (.46, .28, .13)
 for e in (-1, 1):

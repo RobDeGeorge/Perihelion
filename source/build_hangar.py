@@ -301,7 +301,7 @@ cyl(isl, (0, 217.5, DK), (0, 217.5, DK+.85), 1.1, 1.35, 24, HULL, DARK); cyl(isl
 for i in range(12): a = math.pi*(i+.5)/6; r_ = V((-math.sin(a), math.cos(a), 0)); keys(isl, V((1.245*math.cos(a), 217.5+1.245*math.sin(a), DK+.9)), r_, (-math.cos(a), -math.sin(a), 0), .34, .13, 6, 2, .4)
 box(col, (0, 217.5, DK+.5), (2.4, 2.4, 1.))
 # pressure gate in the middle of the passage between the bays (A-845, row A195): two leaves of 5 x 6 m, shut; they open for a transfer and stand along the walls then. People use the wicket in the port-side leaf
-GT, WY, WW_, WH_ = .30, 219.6, .90, 2.0; GC_ = (.50, .20, .08)
+GT, WY, WW_, WH_ = .30, 219.6, 1.10, 2.10; GC_ = (.50, .20, .08)
 for y0, y1 in ((PS[0], 217.), (217., PS[1])):
     cut_ = y0 < WY < y1; parts = [((y0, y1, WH_, 6.), ), ((y0, WY-WW_/2, 0, WH_), (WY+WW_/2, y1, 0, WH_))] if cut_ else [((y0, y1, 0, 6.), )]
     for a_, b_, c_, d_ in [q for g in parts for q in g]: box(isl, (0, (a_+b_)/2, F0+(c_+d_)/2), (GT, b_-a_-.02, d_-c_), HULL, GC_); box(col, (0, (a_+b_)/2, F0+(c_+d_)/2), (GT, b_-a_, d_-c_))
@@ -309,11 +309,11 @@ for y0, y1 in ((PS[0], 217.), (217., PS[1])):
         for z in (1.0, 3.0, 5.0): box(isl, (e*(GT/2+.06), (y0+y1)/2, F0+z+(1.3 if cut_ and z == 1.0 else 0)), (.12, y1-y0-.3, .18), HULL, shade(GC_, .8))
         for y in (y0+.4, y1-.4): box(isl, (e*(GT/2+.06), y, F0+3), (.12, .18, 5.6), HULL, shade(GC_, .8))
         for k in range(12): box(isl, (e*(GT/2+.012), y0+(y1-y0)*(k+.5)/12, F0+.2), (.02, (y1-y0)/12, .4), PAINT, YEL if k % 2 else BLK)
-        text(isl, 'PRESSURE GATE', .42, (e*(GT/2+.125), (y0+y1)/2, F0+3.9), (0, e, 0), (0, 0, 1), PAINT, WHT, 2); text(isl, 'OPENS FOR A TRANSFER. ASK CONTROL NICELY' if y0 < 215 else 'PEOPLE: THE SMALL DOOR. SHUT IT BEHIND YOU', .13, (e*(GT/2+.125), (y0+y1)/2, F0+3.45), (0, e, 0), (0, 0, 1), PAINT, YEL, 1)
+        text(isl, 'PRESSURE GATE', .42, (e*(GT/2+.125), (y0+y1)/2, F0+3.9), (0, e, 0), (0, 0, 1), PAINT, WHT, 2); text(isl, 'OPENS FOR A TRANSFER. ASK CONTROL NICELY' if y0 < 215 else 'PEOPLE: THE SMALL DOOR, WHEN THE AIR IS EQUAL', .13, (e*(GT/2+.125), (y0+y1)/2, F0+3.45), (0, e, 0), (0, 0, 1), PAINT, YEL, 1)
     for z in (.9, 3., 5.1): cyl(isl, (0, y0+.06 if y0 < 215 else y1-.06, F0+z-.35), (0, y0+.06 if y0 < 215 else y1-.06, F0+z+.35), .22, None, 12, MECH, GUN)
 for a_, b_, c_ in ((WY-WW_/2-.05, 0, WH_+.05), (WY+WW_/2+.05, 0, WH_+.05)): box(isl, (0, a_, F0+c_/2), (GT+.08, .10, c_), MECH, GUN)
-box(isl, (0, WY, F0+WH_+.05), (GT+.08, WW_+.2, .10), MECH, GUN); box(isl, (-GT/2-.48, WY+WW_/2+.06, F0+WH_/2), (.92, .07, WH_-.04), HULL, shade(GC_, 1.3), .02); box(col, (-GT/2-.48, WY+WW_/2+.06, F0+WH_/2), (.92, .1, WH_))      # the wicket, standing open towards the port bay
-cyl(isl, (-GT/2-.5, WY+WW_/2+.02, F0+1.05), (-GT/2-.5, WY+WW_/2-.08, F0+1.05), .16, None, 16, MECH, STEEL); cyl(isl, (0, 217, F0), (0, 217, F0+6), .07, None, 8, PAINT, BLK)
+box(isl, (0, WY, F0+WH_+.05), (GT+.08, WW_+.2, .10), MECH, GUN)      # the wicket's leaf slides along the port face; it is Gate in build_gates.py
+cyl(isl, (0, 217, F0), (0, 217, F0+6), .07, None, 8, PAINT, BLK)
 
 for y, d in ((203.35, 1), (230.65, -1)):
     box(isl, (0, y+d*.03, DK+2.05), (9.8, .06, 2.15), PAINT, GUN)
