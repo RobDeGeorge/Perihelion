@@ -37,7 +37,7 @@ def jw_pipes():
     """warm part of the jump drive: from the helium compressors JHC-32 up the aft wall, under the roof over the crane, through the front wall to IFHX-A-7"""
     j = JHW; o = []
     for i in (0, 1):
-        x, y, z = j.x[i], j.y[i], j.z[i]; xe = -26.6+(.22, -.22)[i]; ze = MC.Z_AHX+1.6; o.append(((MC.IN, MC.OUT)[i], 'JHW-P', [(j.jhc[0]+.3, y, z), (x, y, z), (x, j.y[0], z), (x, j.y[0], j.up), (x, -188.3-.4*i, j.up), (xe, -188.3-.4*i, j.up), (xe, -188.3-.4*i, ze)], .1397))
+        x, y, z = j.x[i], j.y[i], j.z[i]; xe = -26.6+(.22, -.22)[i]; ze = MC.Z_AHX+1.6; o.append(((MC.IN, MC.OUT)[i], 'JHW-P', [(j.jhc[0]+.3, y, z), (x, y, z), (x, j.y[0], z), (x, j.y[0], j.up), (x, -188.7-.4*i, j.up), (xe, -188.7-.4*i, j.up), (xe, -188.7-.4*i, ze)], .1397))
         o += [((MC.IN, MC.OUT)[i], 'JHW-P', [(q+.3-.6*i, y, z), (q+.3-.6*i, y, -33.6)], .0889) for q in j.jhc]
     return o
 @functools.lru_cache(None)
@@ -55,7 +55,7 @@ def new_clash():
             m = 'jump' if t[0] == 'J' and min(a[1], b[1]) > -262 else 'heat_s' if a[0] > 0 else 'heat_p'; h = BG.hits(m, a, b, d+2*l, d+2*l); wall = m == 'jump' and (abs(a[2]-b[2]) > 40 or abs(a[1]-b[1]) > 40); h and not (wall and h <= 4) and bad.append((n, t, m, h, [round(v, 1) for v in (*a, *b)]))
             for i in np.flatnonzero(((np.minimum(A, B)-.6 < np.maximum(a, b)) & (np.maximum(A, B)+.6 > np.minimum(a, b))).all(1)):
                 g = LI.seg(np.array(a), np.array(b), A[i], B[i])-W[i]/2-d/2-l
-                if g < .02 and I[i][2][:3] not in ('SHP', 'JHW', 'RFV', 'NCH') and I[i][2] not in ('CHW NAC', 'CWH-P', 'CWH-S'): bad.append((n, t, str(I[i]), round(float(g), 2)))
+                if g < .02 and I[i][2][:3] not in ('SHP', 'JHW', 'RFV', 'NCH') and (I[i][2] not in ('CHW NAC', 'CWH-P', 'CWH-S') or t[:3] == 'JHW' and I[i][2][:3] == 'CWH'): bad.append((n, t, str(I[i]), round(float(g), 2)))
     x, y, z, l, w, h = JHW.pump; q = BG.hits('jump', (x-l/2, y, z+.1+h/2), (x+l/2, y, z+.1+h/2), w, h-.15); q and bad.append(('pumps', q)); return bad
 @functools.lru_cache(None)
 def hp_clash():

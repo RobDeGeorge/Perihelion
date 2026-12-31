@@ -39,11 +39,17 @@ def clash(P, d, skip=(), tol=.005):
     return o
 # ---------------------------------------------------------------- outside: height of the hull under a pipe
 @functools.lru_cache(None)
-def hull(): import trimesh; m = trimesh.load(f'{BG.SHIP}/perihelion_collider.glb', force='mesh'); v = m.vertices; return np.c_[v[:, 0], -v[:, 2], v[:, 1]][m.faces]
+def hull():
+    """plates of the ship as they are seen: they stand up to 0.6 m proud of the coarse model used for collisions"""
+    import trimesh; m = trimesh.load(f'{BG.SHIP}/perihelion_lod0.glb', force='mesh'); v = m.vertices; return np.c_[v[:, 0], -v[:, 2], v[:, 1]][m.faces]
+@functools.lru_cache(None)
+def _cells():
+    """triangles in strips of 4 m along the ship"""
+    t = hull(); a, b = t[:, :, 1].min(1), t[:, :, 1].max(1); return {k: t[(a < 4*k+6) & (b > 4*k-2)] for k in range(-130, 130)}
 @functools.lru_cache(None)
 def top(x, y, r=.7):
     """highest point of the ship model within r of (x, y), pads and frames of the hull included"""
-    t = hull(); q = t[(t[:, :, 0].min(1) < x+r) & (t[:, :, 0].max(1) > x-r) & (t[:, :, 1].min(1) < y+r) & (t[:, :, 1].max(1) > y-r)]; z = -99.
+    t = _cells()[int(math.floor(y/4))]; q = t[(t[:, :, 0].min(1) < x+r) & (t[:, :, 0].max(1) > x-r) & (t[:, :, 1].min(1) < y+r) & (t[:, :, 1].max(1) > y-r)]; z = -99.
     for a, b, c in q:
         P = Polygon([p[:2] for p in (a, b, c)])
         if P.area < 1e-6:
