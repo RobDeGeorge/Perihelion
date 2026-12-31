@@ -16,4 +16,4 @@ OP-32-1,P,GO-32-S from the turbine,oxygen gas,0.000
 OP-32-1,M,OXR,exhaust air,0.300
 OP-32-2,P,LO-31-P to the engines,liquid oxygen,0.000
 OP-32-2,P,GO-32-P from the turbine,oxygen gas,0.000
-OP-32-2,M,OXR,exhaust air,0.237
+OP-32-2,M,OXR,exhaust air,0.060

@@ -1,0 +1,99 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"fore: column, catch pan",1,steel S355,7850.0,0.164,1.29,1.3,46.991,-341.000,-23.883
+"fore: column, brick in the pan",1,"insulating brick, dense",2300.0,0.670,1.54,1.5,46.987,-341.000,-23.900
+"fore: column, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.05,0.1,48.950,-341.000,-24.235
+"fore: hot pipe, lead",1,"lead, molten, 1,380 K",9675.29,67.518,653.26,653.3,55.309,-331.690,10.478
+"fore: hot pipe, lining",1,silicon carbide,3100.0,11.591,35.93,35.9,55.294,-331.716,10.502
+"fore: hot pipe, brick and heaters",1,"insulating brick, dense",2300.0,55.671,128.04,128.0,55.271,-331.754,10.535
+"fore: hot pipe, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,15.997,123.98,124.0,55.231,-331.816,10.590
+"fore: hot pipe, insulation",1,ceramic fibre,130.0,146.955,19.10,19.1,55.209,-331.857,10.627
+"fore: hot pipe, second wall",1,"steel, jacket",7850.0,13.716,107.67,107.7,55.137,-331.972,10.729
+"fore: cold pipe to the column, lead",1,"lead, molten, 1,380 K",9675.29,47.585,460.40,460.4,56.954,-331.305,-7.050
+"fore: cold pipe to the column, lining",1,silicon carbide,3100.0,8.169,25.32,25.3,56.921,-331.352,-7.050
+"fore: cold pipe to the column, brick and heaters",1,"insulating brick, dense",2300.0,39.142,90.03,90.0,56.899,-331.398,-7.050
+"fore: cold pipe to the column, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,11.156,86.46,86.5,56.904,-331.439,-7.050
+"fore: cold pipe to the column, insulation",1,ceramic fibre,130.0,102.397,13.31,13.3,56.860,-331.504,-7.050
+"fore: cold pipe to the column, second wall",1,"steel, jacket",7850.0,9.383,73.66,73.7,56.896,-331.559,-7.050
+"fore: cold pipe to the reactor, lead",1,"lead, molten, 1,380 K",9675.29,47.447,459.06,459.1,46.241,-341.000,-3.685
+"fore: cold pipe to the reactor, lining",1,silicon carbide,3100.0,1.685,5.22,5.2,43.335,-341.000,-17.460
+"fore: cold pipe to the reactor, brick and heaters",1,"insulating brick, dense",2300.0,6.799,15.64,15.6,42.615,-341.000,-17.450
+"fore: cold pipe to the reactor, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,1.920,14.88,14.9,42.522,-341.000,-17.450
+"fore: cold pipe to the reactor, insulation",1,ceramic fibre,130.0,17.927,2.33,2.3,42.563,-341.000,-17.450
+"fore: cold pipe to the reactor, second wall",1,"steel, jacket",7850.0,1.596,12.53,12.5,42.343,-341.000,-17.450
+"fore: exchanger 1, bundle of 7,200 tubes 33 x 4, 14 m",1,"tube bundle, silicon carbide, without lead",4687.7766547964475,144.405,676.94,676.9,51.000,-324.800,-1.350
+"fore: exchanger 1, lead",1,"lead, molten, 1,380 K",9675.29,14.197,137.36,137.4,51.000,-324.800,-1.350
+"fore: exchanger 1, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,51.000,-324.800,-8.525
+"fore: exchanger 1, upper tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,51.000,-324.800,5.825
+"fore: exchanger 1, lining",1,silicon carbide,3100.0,22.384,69.39,69.4,50.977,-324.800,-1.350
+"fore: exchanger 1, brick and heaters",1,"insulating brick, dense",2300.0,48.200,110.86,110.9,50.961,-324.800,-1.350
+"fore: exchanger 1, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.576,159.47,159.5,50.956,-324.800,-1.350
+"fore: exchanger 1, insulation",1,ceramic fibre,130.0,101.372,13.18,13.2,50.905,-324.800,-1.151
+"fore: exchanger 1, second wall",1,"steel, jacket",7850.0,8.863,69.57,69.6,50.905,-324.800,-1.152
+"fore: exchanger 1, hot gas out: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,51.000,-336.139,9.600
+"fore: exchanger 1, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,51.000,-336.236,9.600
+"fore: exchanger 1, hot gas out: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,51.000,-336.460,9.600
+"fore: exchanger 1, gas back, colder: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,51.000,-336.139,-12.200
+"fore: exchanger 1, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,51.000,-336.236,-12.200
+"fore: exchanger 1, gas back, colder: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,51.000,-336.460,-12.200
+"fore: exchanger 1, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,51.000,-324.800,-9.175
+"fore: exchanger 1, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,9.927,77.92,77.9,51.000,-324.800,-16.001
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,47.600,-328.200,-23.975
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,47.600,-321.400,-23.975
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,54.400,-328.200,-23.975
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,54.400,-321.400,-23.975
+"fore: exchanger 1, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.503,11.65,11.6,51.000,-324.800,-11.599
+"fore: exchanger 1, catch pan",1,steel S355,7850.0,0.952,7.48,7.5,51.000,-324.800,-23.913
+"fore: exchanger 1, brick in the pan",1,"insulating brick, dense",2300.0,4.923,11.32,11.3,51.000,-324.800,-23.900
+"fore: exchanger 1, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.05,0.1,51.000,-324.800,-24.235
+"fore: exchanger 2, bundle of 7,200 tubes 33 x 4, 14 m",1,"tube bundle, silicon carbide, without lead",4687.7766547964475,144.405,676.94,676.9,69.000,-324.800,-1.350
+"fore: exchanger 2, lead",1,"lead, molten, 1,380 K",9675.29,14.197,137.36,137.4,69.000,-324.800,-1.350
+"fore: exchanger 2, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.000,-324.800,-8.525
+"fore: exchanger 2, upper tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.000,-324.800,5.825
+"fore: exchanger 2, lining",1,silicon carbide,3100.0,22.384,69.39,69.4,69.023,-324.800,-1.350
+"fore: exchanger 2, brick and heaters",1,"insulating brick, dense",2300.0,48.200,110.86,110.9,69.039,-324.800,-1.350
+"fore: exchanger 2, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.576,159.47,159.5,69.044,-324.800,-1.350
+"fore: exchanger 2, insulation",1,ceramic fibre,130.0,101.372,13.18,13.2,69.095,-324.800,-1.151
+"fore: exchanger 2, second wall",1,"steel, jacket",7850.0,8.863,69.57,69.6,69.095,-324.800,-1.152
+"fore: exchanger 2, hot gas out: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,69.000,-336.139,9.600
+"fore: exchanger 2, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,69.000,-336.236,9.600
+"fore: exchanger 2, hot gas out: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,69.000,-336.460,9.600
+"fore: exchanger 2, gas back, colder: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,69.000,-336.139,-12.200
+"fore: exchanger 2, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,69.000,-336.236,-12.200
+"fore: exchanger 2, gas back, colder: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,69.000,-336.460,-12.200
+"fore: exchanger 2, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,69.000,-324.800,-9.175
+"fore: exchanger 2, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,9.927,77.92,77.9,69.000,-324.800,-16.001
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,65.600,-328.200,-23.975
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,65.600,-321.400,-23.975
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,72.400,-328.200,-23.975
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,72.400,-321.400,-23.975
+"fore: exchanger 2, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.503,11.65,11.6,69.000,-324.800,-11.599
+"fore: exchanger 2, catch pan",1,steel S355,7850.0,0.952,7.48,7.5,69.000,-324.800,-23.913
+"fore: exchanger 2, brick in the pan",1,"insulating brick, dense",2300.0,4.923,11.32,11.3,69.000,-324.800,-23.900
+"fore: exchanger 2, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.05,0.1,69.000,-324.800,-24.235
+"fore: column, lead in the ring and round the pump",1,"lead, molten, 1,380 K",9675.29,69.779,675.14,675.1,47.000,-341.000,8.383
+"fore: column, inner pipe",1,silicon carbide,3100.0,6.542,20.28,20.3,46.999,-341.000,-0.109
+"fore: column, flap that lets the lead out when the pump stops, bore 400",1,silicon carbide,3100.0,0.021,0.07,0.1,47.553,-341.000,-16.405
+"fore: column, lining",1,silicon carbide,3100.0,19.843,61.51,61.5,47.016,-341.004,-0.707
+"fore: column, brick and heaters",1,"insulating brick, dense",2300.0,60.517,139.19,139.2,47.008,-341.008,3.242
+"fore: column, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.349,157.71,157.7,47.009,-341.009,3.025
+"fore: column, insulation",1,ceramic fibre,130.0,164.005,21.32,21.3,47.019,-341.019,2.906
+"fore: column, second wall",1,"steel, jacket",7850.0,13.960,109.59,109.6,47.019,-341.019,2.539
+"fore: column, stool",1,steel S355,7850.0,2.394,18.79,18.8,47.000,-341.000,-21.636
+"fore: column, foot plate",1,steel S355,7850.0,0.481,3.78,3.8,47.000,-341.000,-23.975
+"fore: column, guide ring under the ceiling",1,steel S355,7850.0,2.220,17.43,17.4,47.000,-341.000,22.400
+fore: lid,1,"steel 9Cr-1Mo, aluminised",7750.0,1.215,9.42,9.4,46.994,-341.029,23.130
+"fore: lid, insulation under it",1,ceramic fibre,130.0,2.714,0.35,0.4,46.989,-341.049,22.750
+"fore: lid, neck to the disc DN600",1,"steel 9Cr-1Mo, aluminised",7750.0,0.025,0.20,0.2,47.704,-340.519,23.100
+"fore: lid, neck air valve DN500",1,"steel 9Cr-1Mo, aluminised",7750.0,0.021,0.16,0.2,46.229,-340.636,23.100
+"fore: lid, neck argon DN100",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,46.904,-341.847,23.100
+"fore: pump casing, silicon carbide",1,silicon carbide,3100.0,0.438,1.36,1.4,47.000,-341.000,17.103
+"fore: impeller, 1.08 m",1,silicon carbide,3100.0,0.324,1.00,1.0,47.000,-341.000,17.122
+fore: shaft of the pump,1,molybdenum alloy TZM,10200.0,0.619,6.31,6.3,47.000,-341.000,21.975
+"fore: seal of the shaft, gas",1,steel S690QL,7850.0,0.072,0.56,0.6,47.000,-341.000,23.405
+"fore: stool of the drive, on the roof of the hall",1,steel S355,7850.0,0.357,2.80,2.8,47.000,-341.000,27.050
+fore: coupling,1,steel S690QL,7850.0,0.060,0.47,0.5,47.000,-341.000,26.800
+"fore: gear, 200 to 1,500 rpm",1,"gear, mean",6000.0,1.532,9.19,9.2,47.000,-341.000,27.852
+fore: housing of the flywheel,1,steel S355,7850.0,0.479,3.76,3.8,47.000,-341.000,28.676
+"fore: flywheel, 1.60 m, 1,500 rpm",1,steel S690QL,7850.0,0.196,1.54,1.5,47.000,-341.000,28.519
+"fore: motor 1,900 kW, 1,500 rpm",1,"motor, mean",3900.0,2.656,10.36,10.4,47.000,-341.000,30.100
+TOTAL,,,,,,6498.7,55.213,-331.379,0.591
