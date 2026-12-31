@@ -32,17 +32,17 @@ say(f'The girders FG1 run from column to column, 10 m. Between floor (-32) and r
 say(f'The lifting frame of {LIFT:.0f} t for A1, B1 and B2 runs on the cell wall and on a rail 6 m in front of the cell. Two wheels of {WHEEL:.0f} kN are too much for the plate, so a beam FR1 lies under the rail, on the floor beams. A2 is served by the hall crane.')
 say('To set a part down, the strip in front of the cell must be free. Today the pipes of the cell cross it. They have to run along the outer wall of the cell to one end, at most 6.5 m over the floor, and leave there: aft end for A1, bow end for B1, port end for B2. No rail or crane higher up helps, a steam main of the big turbines lies over A1 and B1 at -14 to -12.')
 # ---- radiator
-Y0, Y1, NP, Z0, Z1 = -428., -284., 15, 94., 148.; W_ = (Y1-Y0)/NP; YM = [Y0+3*W_*i for i in range(6)]; ZS, XS, ZX = 122., 16., 84.; KGM = 100.
+Y0, Y1, NP, Z0, Z1 = -428., -284., 15, 94., 148.; W_ = (Y1-Y0)/NP; YM = [Y0+3*W_*i for i in range(6)]; ZS, XS, ZX = 122., 16., 84.; KGM = 62.; FRM = 519.
 head('20  Radiator of the generators (S-145)')
 MB = KGM*3*W_*(Z1-Z0)/1e3; D, C, T = 1000., 700., 20.; Ix = (C*D**3-(C-2*T)*(D-2*T)**3)/12; Iy = (D*C**3-(D-2*T)*(C-2*T)**3)/12; Zx, Zy = Ix/(D/2), Iy/(C/2)
-q = KGM*3*W_*1.0/1e3; Lt = Z1-ZS; ML = 1.5*q*Lt**2/2; say(f'Fifteen panels, {W_-.35:.2f} x {Z1-Z0:.0f} m, hang between six masts, box 1,000 x 700 x 20. With tubes and sodium {KGM:.0f} kg/m² are assumed: {MB:.0f} t for each bay between two masts.')
+q = KGM*3*W_*1.0/1e3; Lt = Z1-ZS; ML = 1.5*q*Lt**2/2; say(f'Fifteen panels, {W_-.35:.2f} x {Z1-Z0:.0f} m, stand between six masts, box 1,000 x 700 x 20, and slide in grooves of the masts. The 3D CAD set gives {KGM:.0f} kg/m² with tubes, tiles and sodium: {MB:.0f} t for each bay between two masts. Masts, stays, headers and 25 girts 280 x 300 inside the panels weigh {FRM:.0f} t more.')
 check('Mast RM1, across the ship', f'{Lt:.0f} m free above the stays, 1.0 m/s² x 1.5', ML*1e6/Zx, FD, 'MPa'); dl = q*(Lt*1e3)**4/(8*E*Ix); say(f'At 1.0 m/s² across the ship the top moves {dl:.0f} mm.')
 H = 1.5*q*(Z1-Z0)*((Z1+Z0)/2-92)/(ZS-92); LS = math.hypot(XS-.4, ZS-ZX); NS = H/((XS-.4)/LS)/1.; ts = 14.; da = 640.; A = math.pi*(da**2-(da-2*ts)**2)/4; r = math.sqrt(da**2+(da-2*ts)**2)/4; lam = LS*1e3/r/math.pi*math.sqrt(FD/E); ph = .5*(1+.21*(lam-.2)+lam**2); NR = A*FD/1e3/(ph+math.sqrt(ph**2-lam**2))
 check('Stay RS1, tube 640 x 14', f'pressed, {LS:.0f} m long, one stay takes all', NS, NR, 'kN')
 ME = 1.5*MB*.5*((Z1+Z0)/2-92); check('Mast RM1, along the ship', 'thrust 0.5 m/s² x 1.5, every mast on its own', ME*1e6/Zy, FD, 'MPa')
-NM = 1.35*(MB+2*(ZS-ZX)*.22+(Z1-92)*2*(D+C)*T*Q.RHO/1e9)*G; Lw = .7+2*3.7; check('Wall under the masts, x 0', f'mast foot spread over {Lw:.1f} m, with the floors of 5 decks', NM/Lw+451, 1114., 'kN/m')
+NM = 1.35*(MB+FRM/6)*G; Lw = .7+2*3.7; check('Wall under the masts, x 0', f'mast foot spread over {Lw:.1f} m, with the floors of 5 decks', NM/Lw+451, 1114., 'kN/m')
 say(f'A mast brings {NM:,.0f} kN down on the centre line. A wall between rooms stands there on every deck from +80 to +64 (x 0, plans of decks 3 to 7), a bulkhead LB1. The foot spreads over {Lw:.1f} m of it in the first storey. Below +64 nothing is designed yet. The feet of the stays, x 16 at +84, do not stand over a wall everywhere: the corridors lean in towards the bow. Each needs a stiff cross beam in the roof, from the corridor wall to the hull, not designed: {NS*(ZS-ZX)/LS:,.0f} kN down or up.')
-say('Not checked: swinging of the wall of panels, heat growth (54 m of steel from 20 to 370 °C grow by about 0.24 m, so the panels hang from the top and slide at the foot), a hit by grit, and the joints.')
+say('Not checked: swinging of the wall of panels, a hit by grit, and the joints. A panel grows 245 mm when hot. It stands on its foot and grows upwards: top at 147.63 cold, 147.88 hot. Each panel has a bellows of 62 mm to the headers.')
 MYG = CHECKS[N0:]; bad = [c for c in MYG if c[2] > c[3]]
 if __name__ == '__main__':
     for l in B.LINES[next(i for i, l in enumerate(B.LINES) if l.startswith('#19')):]: print(l)
