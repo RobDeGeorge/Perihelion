@@ -231,7 +231,7 @@ put(3.2, CA+.45, CZ, pi, tea); put(-6.2, CA+.6, CZ, 2.6, lambda s, c: (s.mat(s.M
 # ================================================================== FLOOR, DECK 32
 GX, GY = H['switch']
 for e in (-1, 1):
-    leads.lead(wk, [(e*GX, YA, 3.6), (e*GX, GY-1, 3.6), (e*GX, GY-1, F+2.95)]); put(e*GX, GY, F, -e*pi/2, lambda s, c: leads.switch(s, c, 'SWITCH ROOM TWO', -e*.8, 1, e), wk)
+    leads.lead(wk, [(e*77, -304.2, -2), (e*77, -302, -2), (e*GX, -302, -2), (e*GX, -296, -2), (e*GX, -272, 3.6), (e*GX, YA, 3.6)], words=('JUMP LEAD', 'NOBODY WILL EVER READ THIS')); leads.lead(wk, [(e*GX, YA, 3.6), (e*GX, GY-1, 3.6), (e*GX, GY-1, F+2.95)]); put(e*GX, GY, F, -e*pi/2, lambda s, c: leads.switch(s, c, 'SWITCH ROOM TWO', -e*.8, 1, e), wk)
     leads.duct(wk, [(e*GX, GY+1.95, F+1.8), (e*GX, GY+2.6, F+1.8), (e*GX, GY+2.6, F+11.5), (e*7.9, GY+2.6, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5, True, 8., ('RING, THIS WAY', 'NOT A HANDRAIL'))      # lead from the energy store in through the roof of the switch room, bars out through its side and to the foot of the ring
 def golf(s, c, n, L, words, trick):
     """one hole of the golf course that stands where the energy store used to be; along y"""

@@ -196,14 +196,16 @@ fn corridor_doors(time: Res<Time>, rooms: Res<Rooms>, walker: Option<Single<&Wal
     for (mut transform, mut door) in &mut doors {
         if door.slide == 0.0 { continue }
         let ready = rooms.in_place.contains(&door.room) || loaded.iter().any(|l| l.ready >= 5 && rooms.rooms[l.index].id == door.room);
-        let d = walker.feet - door.shut;
+        let middle = door.shut + if door.swing != 0.0 { door.rest * Vec3::X * 0.55 } else { Vec3::ZERO };
+        let d = walker.feet - middle;
         let near = ready && d.xz().length() < DOOR_OPENS_AT && d.y.abs() < 1.5;
         let open = (door.open + if near { 2.2 } else { -1.6 } * time.delta_secs().min(0.05)).clamp(0.0, 1.0);
         if open != door.open {
             door.open = open;
-            transform.translation = door.shut + transform.rotation * Vec3::X * door.slide * open * open * (3.0 - 2.0 * open);
+            let eased = open * open * (3.0 - 2.0 * open);
+            if door.swing != 0.0 { transform.rotation = door.rest * Quat::from_rotation_y(door.swing * eased) } else { transform.translation = door.shut + door.rest * Vec3::X * door.slide * eased }
         }
-        if door.open < 0.7 { solids.boxes.push(Solid { centre: door.shut + Vec3::Y * 1.2, rotation: transform.rotation, half: Vec3::new(0.56, 1.2, 0.06) }) }
+        if door.open < 0.7 { solids.boxes.push(Solid { centre: middle + Vec3::Y * 1.2, rotation: door.rest, half: Vec3::new(0.56, 1.2, 0.06) }) }
         if now.is_some_and(|r| r.id == door.room) { inside.door = Some(door.open) }
     }
 }

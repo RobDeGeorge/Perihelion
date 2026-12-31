@@ -44,8 +44,9 @@ struct Lamp;
 struct Hud;
 
 /// A corridor door. `slide` is 0 while the room behind it is not built; otherwise rooms.rs opens it along its local X.
+/// With a `swing` it hangs on a hinge at its origin instead and turns by that angle.
 #[derive(Component)]
-pub struct RoomDoor { pub room: String, pub kind: String, pub shut: Vec3, pub slide: f32, pub open: f32 }
+pub struct RoomDoor { pub room: String, pub kind: String, pub shut: Vec3, pub slide: f32, pub swing: f32, pub rest: Quat, pub open: f32 }
 
 /// A lift car. Heights are floor levels in ship space. `open` runs from 0 to 1.
 #[derive(Component)]
@@ -115,7 +116,7 @@ fn find_parts(mut commands: Commands, new: Query<(Entity, &Name, &Transform, &Gl
         let Ok(x) = serde_json::from_str::<Value>(&extras.value) else { continue };
         let text = |k: &str| x[k].as_str().unwrap_or_default().to_string();
         if name.starts_with("RoomDoor_") {
-            commands.entity(entity).insert(RoomDoor { room: text("room"), kind: text("type"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, open: 0.0 });
+            commands.entity(entity).insert(RoomDoor { room: text("room"), kind: text("type"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, swing: x["swing"].as_f64().unwrap_or_default() as f32, rest: transform.rotation, open: 0.0 });
         } else if name.starts_with("LiftDoor_") {
             commands.entity(entity).insert(LiftDoor { lift: text("lift"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, half: x["half"].as_f64().unwrap_or(0.34) as f32 });
         } else if name.starts_with("Lift_") {

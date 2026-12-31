@@ -11,7 +11,7 @@ bpy.context.view_layer.update()
 v, f = [], []
 for o in bpy.data.objects:
     if o.type == 'MESH': k = len(v); v += [o.matrix_world @ q.co for q in o.data.vertices]; f += [[k+i for i in p.vertices] for p in o.data.polygons]
-from placing import room_meshes, placements, SPOTS
+from placing import room_meshes, placements, spots
 for r, n, q, g in room_meshes(OUT): k = len(v); v += q; f += [[k+i for i in p] for p in g]
 T = BVHTree.FromPolygons(v, f); G = .36; up = V((0, 0, 1)); key = lambda p: (round(p.x/G), round(p.y/G), round(p.z/1.5))
 start = V((14, 208, -60)); seen = {key(start)}; Q = deque([start]); pts = []; fell = 0; EDGE = []
@@ -51,7 +51,7 @@ for r in P['rooms']:
 bad += len(far); print('room doors reached on foot', sum('door' in r for r in P['rooms'])-len(far), 'not reached', len(far), far[:20])
 shut_in = []
 for r, t, m in placements(OUT):
-    for n, q in SPOTS[r['type']].items():
+    for n, q in spots(r).items():
         q = m @ V(q); c = [p for i in (-1, 0, 1) for j in (-1, 0, 1) for p in grid.get((round(q.x/2)+i, round(q.y/2)+j, round(q.z/4)), [])]
         if min(((p-q).length for p in c), default=99) > .45: shut_in.append((r['id'], n))
 bad += len(shut_in); print('places inside furnished rooms not reached', len(shut_in), shut_in[:8])
