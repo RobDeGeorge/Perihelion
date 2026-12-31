@@ -7,8 +7,9 @@ SSTG-A1,door 1,24.300,-338.050,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards
 SSTG-A1,door 2,24.300,-350.200,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-A1,"opening for sodium, hot",24.300,-341.050,-28.85,0.48 x 0.48
 SSTG-A1,"opening for sodium, cold",24.300,-339.450,-28.85,0.48 x 0.48
-SSTG-A1,middle of the relief panels,21.225,-345.622,-27.90,25 m2
-SSTG-A1,inside height,21.000,-344.000,-28.2,"roof panels and beams above, top at -27.90"
+SSTG-A1,"hood, open end 1",21.225,-343.203,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-A1,"hood, open end 2",21.225,-347.983,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-A1,inside height,21.000,-344.000,-28.2,"roof panels and beams above, top at -27.84"
 SSTG-A2,outside corner 1,-7.300,-325.850,-32,
 SSTG-A2,outside corner 2,7.300,-325.850,-32,
 SSTG-A2,outside corner 3,7.300,-319.700,-32,
@@ -17,8 +18,9 @@ SSTG-A2,door 1,-5.950,-319.700,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards
 SSTG-A2,door 2,6.200,-319.700,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-A2,"opening for sodium, hot",-2.950,-319.700,-28.85,0.48 x 0.48
 SSTG-A2,"opening for sodium, cold",-4.550,-319.700,-28.85,0.48 x 0.48
-SSTG-A2,middle of the relief panels,1.622,-322.775,-27.90,25 m2
-SSTG-A2,inside height,0.000,-323.000,-28.2,"roof panels and beams above, top at -27.90"
+SSTG-A2,"hood, open end 1",-0.797,-322.775,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-A2,"hood, open end 2",3.983,-322.775,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-A2,inside height,0.000,-323.000,-28.2,"roof panels and beams above, top at -27.84"
 SSTG-B1,outside corner 1,-18.150,-351.300,-32,
 SSTG-B1,outside corner 2,-18.150,-336.700,-32,
 SSTG-B1,outside corner 3,-24.300,-336.700,-32,
@@ -27,8 +29,9 @@ SSTG-B1,door 1,-24.300,-349.950,-32,"clear 1.10 x 2.10, sill 0.10, opens outward
 SSTG-B1,door 2,-24.300,-337.800,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-B1,"opening for sodium, hot",-24.300,-346.950,-28.85,0.48 x 0.48
 SSTG-B1,"opening for sodium, cold",-24.300,-348.550,-28.85,0.48 x 0.48
-SSTG-B1,middle of the relief panels,-21.225,-342.378,-27.90,25 m2
-SSTG-B1,inside height,-21.000,-344.000,-28.2,"roof panels and beams above, top at -27.90"
+SSTG-B1,"hood, open end 1",-21.225,-344.797,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-B1,"hood, open end 2",-21.225,-340.017,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-B1,inside height,-21.000,-344.000,-28.2,"roof panels and beams above, top at -27.84"
 SSTG-B2,outside corner 1,7.300,-362.150,-32,
 SSTG-B2,outside corner 2,-7.300,-362.150,-32,
 SSTG-B2,outside corner 3,-7.300,-368.300,-32,
@@ -37,5 +40,6 @@ SSTG-B2,door 1,5.950,-368.300,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-B2,door 2,-6.200,-368.300,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-B2,"opening for sodium, hot",2.950,-368.300,-28.85,0.48 x 0.48
 SSTG-B2,"opening for sodium, cold",4.550,-368.300,-28.85,0.48 x 0.48
-SSTG-B2,middle of the relief panels,-1.622,-365.225,-27.90,25 m2
-SSTG-B2,inside height,0.000,-365.000,-28.2,"roof panels and beams above, top at -27.90"
+SSTG-B2,"hood, open end 1",0.797,-365.225,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-B2,"hood, open end 2",-3.983,-365.225,-27.94,"gas blows out along the roof of the cell, 5.85 x 2.10 m, top of the hood at -25.63"
+SSTG-B2,inside height,0.000,-365.000,-28.2,"roof panels and beams above, top at -27.84"

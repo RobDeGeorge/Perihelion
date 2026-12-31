@@ -1,13 +1,15 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"Cell, walls",1,cell panel,500.0,20.321,10.16,10.2,3.427,0.164,1.924
-"Cell, post 150 x 150 x 8",24,steel S355,7850.0,0.017,0.14,3.3,3.400,-0.025,1.900
+"Cell, walls",1,cell panel,500.0,18.702,9.35,9.4,3.446,0.146,1.927
+"Cell, post 150 x 150 x 12.5",43,steel S355,7850.0,0.026,0.21,8.8,3.311,0.155,1.900
 "Cell, door 1",1,cell panel,500.0,0.194,0.10,0.1,-2.532,3.340,1.150
 "Cell, door 2",1,cell panel,500.0,0.194,0.10,0.1,9.617,3.340,1.150
 "Cell, sleeve with bellows, turbine",1,steel S355,7850.0,0.009,0.07,0.1,3.410,-2.835,1.550
 "Cell, sleeve with bellows, heat source",1,steel S355,7850.0,0.008,0.06,0.1,-1.270,-2.835,1.550
 "Second wall of the hot duct, turbine",1,steel S355,7850.0,0.102,0.80,0.8,4.308,-4.520,1.550
 "Second wall of the hot duct, source",1,steel S355,7850.0,0.104,0.81,0.8,-0.341,-4.751,1.550
-"Cell, roof beam HEB 200",10,steel S355,7850.0,0.046,0.36,3.6,3.400,0.225,3.900
-"Cell, roof panel, to lift off",6,cell panel,500.0,0.992,0.50,3.0,2.589,0.225,4.050
-"Cell, relief panel, held by springs and chains",3,cell panel,500.0,0.992,0.50,1.5,5.022,0.225,4.050
-TOTAL,,,,,,23.4,3.302,-0.161,2.598
+"Cell, roof beam HEB 260",10,steel S355,7850.0,0.070,0.55,5.5,3.400,0.225,3.930
+"Cell, roof panel, to lift off",6,cell panel,500.0,0.992,0.50,3.0,2.589,0.225,4.110
+"Cell, relief flap, hinged on one long side",24,relief flap,350.0,0.022,0.01,0.2,4.993,0.225,4.070
+"Hood, frame HEB 200 on posts, hood lifts off with the roof",4,steel S355,7850.0,0.107,0.84,3.4,4.993,0.225,5.609
+"Hood, plates 12 mm, open at both ends",1,steel S355,7850.0,0.621,4.87,4.9,4.993,0.225,5.879
+TOTAL,,,,,,37.0,3.618,-0.018,3.237
