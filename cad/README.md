@@ -27,7 +27,7 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | 17 | Engineer has checked the creep life of the hot pipe, grade 91, and the stress at its bends. If it fails: blowers of 310 kW and a new power sum on E-720 | engineer, CAD, M, E | open |
 | 18 | Both emergency blowers of each bay ready; hours over 823 K under 14 days | M, E | on the drawings M-271, C-740 |
 | 19 | Less than 1 m³ of lead in each argon bottle (two thermometers show it), else empty it in a port first | M, C | in work |
-| 20 | Gas for the shells of the lead vessels in service: where it is taken and that the pressure is enough | M, CAD | open |
+| 20 | Gas for the shells of the lead vessels in service: from the generator sets between compressor and recuperator, one pair of mains a side; valves, throttle and holes in SW2 to be drawn | M, CAD, S | decided, in work |
 
 Points the crew meets every day (blades open, doors locked, bottles full) are not here but in the start lock of set C.
 
