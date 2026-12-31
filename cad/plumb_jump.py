@@ -35,6 +35,7 @@ XE_, YE_ = 152.65, -144.5                         # pit of an energy hall
 JSW = ((47., -378.), (55., -378.)); ZLOW, ZHIGH = 38.5, 51.          # shield water of set M: connections in the floor of the tank; mouths of the pipes inside the tank
 NB = (30., -260.7); NE = (152.7, -127.)          # racks of nitrogen bottles: gallery of the jump hall; floor of an energy hall
 TRUNK = {'S': dict(H2=(76.025, 301.946), O2=(75.932, 302.21), water=(76.164, 301.549), vent=(75.84, 302.474)), 'P': dict(H2=(-76.091, 301.757), O2=(-75.998, 302.021), water=(-76.19, 301.474), vent=(-75.906, 302.285))}          # ends of the trunks in the fuel cell rooms, z -1.10 (set D, fuel_cells_connections.csv)
+GAS_B, ZGAS, ZEV = .90, -24.1, -24.5          # m from the end of the trunk to the riser under it; level piece under the hull; top of the evaporator
 PW = dict(kgh=2360., kgh_op=2160., t1=70., t2=25., dn=40, id=.0409)          # product water of one unit at 4,800 and at 4,400 kW
 q_ = lambda k, *P: [(k*x, y, z) for x, y, z in P]
 @functools.lru_cache(None)
@@ -50,8 +51,8 @@ def pipes():
         x = 30. if k > 0 else 29.; o.append(('liquid oxygen', f'OF-24-{s} to the fuel cells', JACK[DN()['O2']], q_(k, (x, -279., -35.5), (x, -279., -44.8), (x, -178., -44.8), (1.2, -178., -44.8), (1.2, -178., -26.), (1.2, 123., -26.), (66., 123., -26.), (66., 123., -31.), (66., 298., -31.), (74., 298., -31.), (74., 300., -31.))))
         # evaporator under the hull, then warm gas up through the floor to the trunks of set D at the corridor wall; product water. The vent is HYV-24 of set M
         T = TRUNK[s]; u = lambda a, b, c=0.: (T[c_][0]*k+.944*a-.330*b, T[c_][1]+.330*a+.944*b, c)
-        for c_, n, tag, t, d, b_ in (('H2', 'hydrogen gas', f'HG-24-{s} to the fuel cells', -1.6, .114, .35), ('O2', 'oxygen gas', f'OG-24-{s} to the fuel cells', -2.2, .073, .58)):
-            o.append((n, tag, d, q_(k, u(b_, 0, -1.1), u(b_, t, -1.1), u(b_, t, -24.5))))
+        for c_, n, tag, d, low in (('H2', 'hydrogen gas', f'HG-24-{s} to the fuel cells', .114, [(76.6, 300.)]), ('O2', 'oxygen gas', f'OG-24-{s} to the fuel cells', .073, [(75.4, None), (75.4, 300.)])):          # straight up under its own trunk (sleeves of set D); level only under the hull, over the evaporator
+            o.append((n, tag, d, q_(k, u(GAS_B, 0, -1.1), u(GAS_B, 0, ZGAS), *[(x_, y_ or u(GAS_B, 0)[1], ZGAS) for x_, y_ in low], (*low[-1], ZEV))))
         c_ = 'water'; P_ = [u(0, 0, -1.1), u(-.95, 0, -1.1), (74., 304.4, -1.1), (68.6, 304.4, -1.1), (68.6, 304.4, -.70), (67.94, 304.4, -.70), (67.94, 201.78, -.70)]
         o.append(('product water', f'PW-24-{s} from the fuel cells', .048, q_(k, *P_)+([(15., 201.78, -.70), (15., 200.95, -.70), (15., 200.95, -.60), (15., 198.6, -.60)] if k > 0 else [(15., 201.78, -.70)])))
     return o
@@ -80,7 +81,8 @@ def calc():
         rho, mu, h1, h2 = LIQ[g]; m = FC_DAY[g]*1000/86400/2; dn = DN()[g]; L = max(CR.plen(p) for t_, t, dd, p in pipes() if t.startswith('LF-24' if g == 'H2' else 'OF-24')); dp, v = drop(g, dn, L); lift = rho*G9*(-3.4+(29.5 if g == 'H2' else 35.2))/1000; need = FC_KPA+dp+lift; kw = m/rho*need/FC_ETA; bar, rg = STORE_BAR[g]
         o.fc[g] = N(m=m, dn=dn, L=L, v=v, dp=dp, lift=lift, need=need, kw=kw, motor=std(kw), inv=math.pi/4*DNS[dn]**2*L*rho, boil=LINE_W*L/1000/h1*86400, heat=m*(h1+h2), store=FC_DAY[g]*1000/rg, tonnes=FC_DAY[g], bar=bar, chill=L)
     check(o.fc['H2'].L <= L_LINE+25 and o.fc['O2'].L <= L_LINE+25, 'Lines to the fuel cells: length used for the size, m', f"{o.fc['H2'].L:.0f}, {o.fc['O2'].L:.0f}"); o.TJ = FC_DAY['H2']*.12; o.ratio = FC_DAY['H2']*1000/(2*o.fc['H2'].inv); p = o.pw = N(q=PW['kgh']/3600, heat=PW['kgh']/3600*4.19*(PW['t1']-PW['t2']), day=2*PW['kgh_op']*24/1000, L=max(CR.plen(q) for s_, t, dd, q in pipes() if t.startswith('PW-24'))); p.v = p.q/1000/(math.pi/4*PW['id']**2); p.loss = CR.water_loss(p.q, PW['id'], p.L*1.3)*G9; p.kw = p.q*(p.loss+100.)/1000/.4; p.motor = next(k for k in (.37, .55, .75) if k >= p.kw)
-    g_ = o.riser = {g: FC_DAY[g]*1000/86400/2/((FC_KPA+101.3)*1000/R_/288/1.0)/(math.pi/4*d_*d_) for g, R_, d_ in (('H2', 4124., .1023), ('O2', 259.8, .0627))}; check(max(g_['H2']/30, g_['O2']/20) <= 1, 'Fuel cells: gas in the risers, m/s, hydrogen at most 30, oxygen at most 20', f"{g_['H2']:.0f}, {g_['O2']:.0f}"); return o
+    g_ = o.riser = {g: FC_DAY[g]*1000/86400/2/((FC_KPA+101.3)*1000/R_/288/1.0)/(math.pi/4*d_*d_) for g, R_, d_ in (('H2', 4124., .1023), ('O2', 259.8, .0627))}; check(max(g_['H2']/30, g_['O2']/20) <= 1, 'Fuel cells: gas in the risers, m/s, hydrogen at most 30, oxygen at most 20', f"{g_['H2']:.0f}, {g_['O2']:.0f}")
+    g_ = {t[:7]: (p, d) for s_, t, d, p in pipes() if t[:3] in ('HG-', 'OG-')}; o.gas_c = {s: math.dist(g_['HG-24-'+s][0][0][:2], g_['OG-24-'+s][0][0][:2]) for s in 'SP'}; o.gas_gap = min(o.gas_c.values())-(.114+.073)/2; check(o.gas_gap >= .15, 'Gas risers of the fuel cells: free between hydrogen and oxygen, all welded, m at least 0.15', f'{o.gas_gap:.2f}'); return o
 @functools.lru_cache(None)
 def field(q):
     """T at a point of the jump hall with 0.37 TJ in the ring, which is taken as one plain wire (as set S does)"""
