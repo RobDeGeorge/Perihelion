@@ -293,6 +293,7 @@ Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks w
 - **Steel piece of the tunnel, y -358.95 to -353.45:** the glass tunnel is an arch with a flat floor and cannot take a round ring, so 5.5 m become a steel tube 4.80 m wide. This changes what visitors see. Joints to the glass are not drawn.
 - **Doors:** opening 1.40 x 2.10, bulkheads at y -354.40..-354.15 and -358.40..-358.15, 210 kPa from either side, both leaves open into the steel piece. Drives and the way they shut without power are not drawn.
 - **Feet:** with the bow side flooded and the stern side empty the steel piece is pushed with 4.3 MN along the ship; 5.2 MN up and down at the feet, floor to be checked by set S.
+- **Openings (S-151):** three of 0.8 x 0.6 m for steam under the roof, x -1.5, -0.5 and 0.5, z 55.30 to 55.90, rim on the stern side, bottom edge 0.09 m over the highest water; one DN200 at x 30.5, z 50.6, that joins the halves. The rod that shuts it is not drawn.
 - **Free:** 160 mm to truss TT1, 83 mm at the diagonal when the wall bows.
 
 ## Weight of the reactor: an estimate

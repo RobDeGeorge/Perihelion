@@ -6,7 +6,7 @@ from generators import overlaps
 S6, SS = 'steel S690QL', 'steel 1.4404'; MAT[SS] = (7950., (.80, .82, .84)); MAT['rubber'] = (1200., (.08, .08, .09)); MAT['glass'] = (2500., (.70, .88, .92)); MAT['lamp'] = (900., (1., .98, .90)); FH, FS, E = 627., 170., 2.1e5; BAD = []
 HX, F, C, WL, YW, X, ZT, G = 57., 36., 56., 55.4, -355.30, 16.5, 40., 39.; T, H1, TW, BF, TF = .020, 1.0, .014, .35, .035; TW2, BF2, TF2 = .050, .65, .070; RO, A_ = 2.75, 3.20; YS = YW-T; YF = YS-H1; ST = .08
 RT, TT = 2.40, .025; Y0, Y1 = -358.95, -353.45; DOOR = dict(bow=(-354.40, -354.15, -1), stern=(-358.40, -358.15, 1)); W, HD, DB = 1.40, 2.10, .016     # tube; bulkheads from y, to y, side on which the leaf hangs; opening
-B = dict(n=8, q=.080, w=.120, t=.0015, plies=2, r=2.50, cuff=.05); P0, G1 = .167, 1.10*9.81e-3; BOW = 114.                      # MPa at the tunnel, MPa per m of water, mm to each side
+B = dict(n=8, q=.080, w=.120, t=.0015, plies=2, r=2.50, cuff=.05); P0, G1 = .167, 1.10*9.81e-3; BOW = 114.; STEAM = (55.30, 55.90, (-1.5, -.5, .5)); JOIN = (30.5, 50.6)                      # MPa at the tunnel, MPa per m of water, mm to each side
 def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or BAD.append(what)
 DY_ = (0, 1, 0); C_ = lambda y0, y1, r: cyl((X, y0, ZT), (X, y1, ZT), r); ann = lambda y0, y1, a, b: cut(C_(y0, y1, b), C_(y0-.1, y1+.1, a))
 XU = sorted([-56.825, 56.825]+[float(i) for i in range(-56, 57) if not 13 <= i <= 20]+[12.65, 20.35]); XS = [float(i) for i in range(14, 20)]                      # full uprights; those cut by the hole. 13 and 20 step aside for the wide flanges of the frame
@@ -14,7 +14,9 @@ def upright(z0, z1, f0=None, f1=None, tw=TW, bf=BF, tf=TF):
     w = box((-tw/2, YF, z0), (tw/2, YS, z1)); w = cut(w, *[box((-1, YW-.30, a), (1, YS+1, b)) for a, b in ((F-1, F+ST), (C-ST, C+1))]); return w, box((-bf/2, YF-tf, f0 or z0), (bf/2, YF, f1 or z1))
 def wall():
     L = []; add = lambda *a, **k: L.append(Part(*a, **k)); at = lambda xs: [move((x, 0, 0)) for x in xs]
-    add('Plate 20, bow face smooth', cut(box((-HX, YS, F+ST), (HX, YW, C-ST)), C_(YS-1, YW+1, RO)), S6, None, (.75, .79, .80)); add('Strip 300 x 80 at floor and roof', box((-HX, YW-.30, F), (HX, YW, F+ST)), S6, [move((0, 0, 0)), move((0, 0, C-F-ST))])
+    add('Plate 20, bow face smooth', cut(box((-HX, YS, F+ST), (HX, YW, C-ST)), C_(YS-1, YW+1, RO), *[box((x-.4, YS-1, STEAM[0]), (x+.4, YW+1, STEAM[1])) for x in STEAM[2]], cyl((JOIN[0], YS-1, JOIN[1]), (JOIN[0], YW+1, JOIN[1]), .15)), S6, None, (.75, .79, .80)); add('Strip 300 x 80 at floor and roof', box((-HX, YW-.30, F), (HX, YW, F+ST)), S6, [move((0, 0, 0)), move((0, 0, C-F-ST))])
+    x, z = JOIN; add('Opening DN200 between the halves, sleeve 219 x 10', tube((x, YS-.10, z), (x, YW+.10, z), .1095, .010), S6); add('Opening DN200, ring 100 x 20 on both faces', cut(cyl((x, YS-.02, z), (x, YS, z), .2095), cyl((x, -400, z), (x, -300, z), .1096)), S6, [move((0, 0, 0)), move((0, T+.02, 0))])
+    a, b, xs = STEAM; add('Rim 100 x 20 of the steam openings, 0.8 x 0.6 m', cut(box((-.42, YS-.10, a-.02), (.42, YS, b+.02)), box((-.4, YS-1, a), (.4, YW+1, b))), S6, at(xs))
     w, f = upright(F, C); add('Upright UW1, web 1,000 x 14', w, S6, at(XU)); add('Upright UW1, flange 350 x 35', f, S6, at(XU))
     w, f = upright(F, C, tw=TW2, bf=BF2, tf=TF2); add('Upright UW2 beside the tunnel, web 1,000 x 50', w, S6, at((X-A_, X+A_)), (.80, .55, .48)); add('Upright UW2, flange 650 x 70', f, S6, at((X-A_, X+A_)), (.80, .55, .48))
     for n, z0, z1, f0, f1 in (('under', F, ZT-A_-TW2/2, F, ZT-A_-BF2/2), ('over', ZT+A_+TW2/2, C, ZT+A_+BF2/2, C)): w, f = upright(z0, z1, f0, f1); add(f'Upright {n} the hole, web', w, S6, at(XS)); add(f'Upright {n} the hole, flange', f, S6, at(XS))
@@ -61,6 +63,7 @@ def beam(q, I, n=2000):
     for v in m: s += v*d; y += s*d; Y.append(y)
     return max(m), max(abs(v-Y[-1]*(i+1)/n) for i, v in enumerate(Y))*1e12/(E*I)*1e0, R
 def strength():
+    a = STEAM[1]-STEAM[0]; check('steam openings between the uprights, over the water', f'{(1-TW-.84)/2*1e3:.0f} mm from rim to web, {STEAM[0]-55.21:.2f} m over the highest water 55.21, {len(STEAM[2])*.8*a:.2f} m2', (1-TW-.84)/2 > .05 and STEAM[0] > 55.21 and all(abs(x % 1-.5) < 1e-9 for x in STEAM[2]))
     p = lambda z: max(0, G1*1e3*(WL-z)); I, c = sect(TW, BF, TF, 1.); M, dv, R = beam(lambda z: p(z), I); check('upright UW1, one half empty', f'{M:,.0f} kNm, {M*1e6*c/I:.0f} MPa of {FH:.0f}, bows {dv:.0f} mm, {R:,.0f} kN at the floor', M*1e6*c/I < FH and dv < 120)
     top = ZT+A_; h = C-top; Rt = sum(p(top+h*(i+.5)/500)*h/500*(1-(i+.5)/500) for i in range(500)); hu = ZT-A_-F; Ru = p(F+hu/2)*hu/2; Ip, cp = sect(TW2, BF2, TF2, .96); own = (.65+.70)/2; Mb = (Rt+p(ZT)*A_/2)*(2*A_)**2/8; check('beam over the hole', f'{Mb:,.0f} kNm, {Mb*1e6*cp/Ip:.0f} MPa', Mb*1e6*cp/Ip < FH)
     P1, P2 = (Rt+p(ZT+2)*A_/2)*A_, (Ru+p(ZT-2)*A_/2)*A_; w = .2; q = lambda z: p(z)*own+(P1/w if abs(z-top) < w/2 else 0)+(P2/w if abs(z-(F+hu)) < w/2 else 0); M, d2, R2 = beam(q, Ip); check('upright UW2 beside the hole', f'{M:,.0f} kNm, {M*1e6*cp/Ip:.0f} MPa of {FH:.0f}, bows {d2:.0f} mm, {R2:,.0f} kN at the floor', M*1e6*cp/Ip < .8*FH)
