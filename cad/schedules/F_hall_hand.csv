@@ -15,8 +15,8 @@ FH-PRP-13,Propellant halls,-44.4,-224.4,0.0
 FH-PRP-14,Propellant halls,-45.9,-270.2,24.0
 FH-OXU-1,Upper oxygen room,36.2,-299.4,24.0
 FH-OXU-2,Upper oxygen room,-36.2,-299.4,24.0
-FH-OXL-1,Lower oxygen room,36.2,-299.4,-36.0
-FH-OXL-2,Lower oxygen room,-36.2,-299.4,-36.0
+FH-OXL-1,Lower oxygen room,38.6,-295.2,-36.0
+FH-OXL-2,Lower oxygen room,-38.6,-295.2,-36.0
 FE-PRP-1,Propellant halls,44.4,-289.8,-36.0
 FE-PRP-2,Propellant halls,44.4,-249.8,-36.0
 FE-PRP-3,Propellant halls,56.6,-299.3,0.0
@@ -32,8 +32,8 @@ FE-PRP-12,Propellant halls,-44.4,-289.8,24.0
 FE-OXU-1,Upper oxygen room,34.8,-299.4,24.0
 FE-OXU-2,Upper oxygen room,-34.8,-299.4,24.0
 FE-OXU-3,Upper oxygen room,10.0,-286.2,8.0
-FE-OXL-1,Lower oxygen room,34.8,-299.4,-36.0
-FE-OXL-2,Lower oxygen room,-34.8,-299.4,-36.0
+FE-OXL-1,Lower oxygen room,38.7,-295.9,-36.0
+FE-OXL-2,Lower oxygen room,-38.7,-295.9,-36.0
 FE-SHD-1,Shield tank tunnel,15.0,-382.4,39.0
 FE-SHD-2,Shield tank tunnel,12.5,-310.0,39.0
 FE-CST-1,Cistern,-17.7,-383.6,-48.0
@@ -47,7 +47,8 @@ FH-JMP-6,Jump drive hall,-37.1,-253.0,-36.0
 FH-JMP-7,Jump drive hall,37.1,-221.0,-36.0
 FH-JMP-8,Jump drive hall,-37.1,-221.0,-36.0
 FH-JMP-9,Jump drive hall,-10.5,-261.55,-36.0
-FH-JMP-10,Jump drive hall,11.0,-190.75,-36.0
+FH-JMP-10,Jump drive hall,37.1,-194.1,-36.0
+FH-JMP-11,Jump drive hall,-37.1,-194.1,-36.0
 FH-ENS-1,"Energy hall, starboard",152.6,-139.4,-12.0
 FH-ENS-2,"Energy hall, starboard",152.6,-117.6,-12.0
 FH-ENS-3,"Energy hall, starboard",152.6,-139.4,-24.0
@@ -77,8 +78,8 @@ FE-JMP-6,Jump drive hall,-37.2,-255.0,-36.0
 FE-JMP-7,Jump drive hall,37.2,-223.0,-36.0
 FE-JMP-8,Jump drive hall,-37.2,-223.0,-36.0
 FE-JMP-9,Jump drive hall,5.6,-254.6,4.9
-FE-JMP-10,Jump drive hall,27.0,-190.6,-36.0
-FE-JMP-11,Jump drive hall,-27.0,-190.6,-36.0
+FE-JMP-10,Jump drive hall,27.0,-194.0,-36.0
+FE-JMP-11,Jump drive hall,-27.0,-194.0,-36.0
 FE-ENS-1,"Energy hall, starboard",152.6,-119.4,-12.0
 FE-ENS-2,"Energy hall, starboard",152.6,-119.4,-24.0
 FE-ENS-3,"Energy hall, starboard",152.6,-119.4,-36.0

@@ -25,7 +25,7 @@ ZV-08-1,8,08TV01,100,riser,all
 ZV-09-1,9,09TV01,100,riser,all
 ZV-10-1,10,10TV01,100,riser,port
 ZV-10-2,10,10TV01,100,riser,starboard
-ZV-10-3,10,"-6.1, 171.7",100,port,starboard
+ZV-10-3,10,"-5.8, 171.7",100,port,starboard
 ZV-10-4,10,"-5.8, 221.2",100,port,starboard
 ZV-10-5,10,"-5.8, 261.5",100,port,starboard
 ZV-10-6,10,"-5.8, 284.4",100,starboard,port
@@ -123,6 +123,8 @@ ZV-38-9,38,"corridor, deck 36",100,main of deck 36,hoses of bay B
 ZV-07R-1,7,"-4.9, -269.0",100,aft riser,aft corridor
 ZV-14-1,14,"-4.7, 200.8",80,riser,lift lobby
 ZV-15-1,15,"0.5, -420.9",100,SP-07,corridor at stairs L
+ZV-17-1,17,"10.2, -268.9",65,SP-23,landing of stairs Down
+ZV-21-1,21,"10.2, -268.9",65,SP-23,landing of stairs Down
 ZV-22-1,22,"-4.7, 200.8",65,riser,lift lobby
 ZV-23R-1,23,"0.5, -420.9",100,SP-07,corridor at stairs L
 ZV-25-1,25,"-44.0, 362.5",65,SP-24,corridor H to K
@@ -133,6 +135,7 @@ ZV-29-3,29,"29.9, 333.5",65,deck 25,corridor to the cold s
 ZV-29-4,29,"-70.4, 220.2",65,SP-24,end of stairs E
 ZV-29-5,29,"70.4, 220.2",65,SP-24,end of stairs E
 ZV-30-1,30,"0.5, -420.9",100,SP-07,corridor at stairs L
+ZV-32-1,32,"10.2, -268.9",65,SP-23,landing of stairs Down
 ZV-35R-1,35,"0.5, -420.9",100,SP-07,corridor at stairs L
 ZR-23EN27,23,door of 23EN27,100,forward side starboard,23EN27
 ZR-23EN28,23,door of 23EN28,100,forward side port,23EN28
@@ -166,3 +169,92 @@ ZR-24EN96,24,door of 24EN96,65,aft starboard,24EN96
 ZR-24EN99,24,door of 24EN99,65,aft port,24EN99
 ZR-24EN102,24,door of 24EN102,65,aft port,24EN102
 ZR-24EN106,24,door of 24EN106,80,aft side port,24EN106
+FV-22-S001,22,"21.5, -169.0, z +10.0",300,hall fire main,spine cargo bay
+FV-22-S002,22,"21.5, -21.0, z +10.0",300,hall fire main,spine cargo bay
+FV-22-S003,22,"22.3, 152.2, z +8.0",300,hall fire main,to the spine
+FV-22-S004,22,"21.5, 151.4, z +8.0",300,hall fire main,spine cargo bay
+FV-22-S005,22,"20.7, 152.2, z +8.0",300,hall fire main,"tie, spine"
+FV-22-S006,22,"48.5, 155.7, z +8.0",250,hall fire main,fabrication hall
+FV-22-S007,22,"48.5, 154.9, z +8.8",250,hall fire main,fabrication hall
+FV-22-S008,22,"48.5, 154.1, z +8.0",300,hall fire main,to the spine
+FV-22-S009,22,"47.0, 154.9, z +23.3",250,hall fire main,fabrication hall
+FV-22-S010,22,"46.2, 155.7, z +23.3",200,hall fire main,"fabrication hall, side"
+FV-22-S011,22,"45.4, 154.9, z +23.3",250,hall fire main,"tie, fabrication hall"
+FV-22-S012,29,"50.8, 157.3, z -8.2",300,hall fire main,down
+FV-22-S013,29,"50.8, 158.1, z -9.0",250,hall fire main,vehicle hold
+FV-22-S014,29,"50.0, 157.3, z -9.0",250,hall fire main,"tie, fore stores"
+FV-22-S015,22,"48.5, 158.1, z +8.0",300,hall fire main,main
+FV-22-S016,22,"49.3, 157.3, z +8.0",300,hall fire main,down
+FV-22-S017,22,"48.5, 156.5, z +8.0",250,hall fire main,fabrication hall
+FV-22-S018,22,"46.2, 190.0, z +23.3",200,hall fire main,"fabrication hall, side"
+FV-22-S019,22,"51.3, 205.1, z +7.2",200,hall fire main,discharge FP-22-1
+FV-22-S020,22,"51.3, 205.9, z +8.0",300,hall fire main,collector
+FV-22-S021,22,"50.5, 205.1, z +8.0",300,hall fire main,to the main
+FV-22-S022,22,"49.3, 205.1, z +8.0",300,hall fire main,to the main
+FV-22-S023,22,"48.5, 204.3, z +8.0",300,hall fire main,main
+FV-22-S024,22,"48.5, 205.9, z +8.0",300,hall fire main,main
+FV-22-S025,22,"51.3, 210.1, z +7.2",200,hall fire main,discharge FP-22-2
+FV-22-S026,22,"51.3, 209.3, z +8.0",300,hall fire main,collector
+FV-22-S027,22,"50.5, 210.1, z +8.0",300,hall fire main,to the main
+FV-22-S028,22,"49.3, 210.1, z +8.0",300,hall fire main,to the main
+FV-22-S029,22,"48.5, 209.3, z +8.0",300,hall fire main,main
+FV-22-S030,22,"48.5, 210.9, z +8.0",300,hall fire main,main
+FV-22-S031,29,"69.4, 261.4, z -8.6",250,hall fire main,vehicle hold
+FV-22-S032,29,"49.8, 261.4, z -8.6",250,hall fire main,vehicle hold
+FV-22-S033,29,"48.2, 261.4, z -8.6",250,hall fire main,vehicle hold
+FV-22-S034,29,"49.0, 260.8, z -8.6",150,hall fire main,cold store
+FV-22-S035,22,"48.5, 266.4, z +8.0",300,hall fire main,main
+FV-22-S036,22,"48.5, 268.0, z +8.0",300,hall fire main,main
+FV-22-S037,22,"48.5, 267.2, z +8.8",250,hall fire main,"cargo hold, aft"
+FV-22-S038,22,"45.5, 313.0, z +19.4",250,hall fire main,"cargo hold, aft"
+FV-22-S039,22,"45.5, 357.8, z +19.4",250,hall fire main,"cargo hold, aft"
+FV-22-S040,22,"46.3, 358.6, z +19.4",250,hall fire main,"cargo hold, forward"
+FV-22-S041,22,"44.7, 358.6, z +19.4",250,hall fire main,"tie, cargo hold"
+FV-22-P001,22,"-21.5, -169.0, z +10.0",300,hall fire main,spine cargo bay
+FV-22-M001,22,"0.0, -169.0, z +10.0",300,hall fire main,"tie, aft end of the spine"
+FV-22-P002,22,"-21.5, -21.0, z +10.0",300,hall fire main,spine cargo bay
+FV-22-P003,22,"-22.3, 152.2, z +8.0",300,hall fire main,to the spine
+FV-22-P004,22,"-21.5, 151.4, z +8.0",300,hall fire main,spine cargo bay
+FV-22-P005,22,"-20.7, 152.2, z +8.0",300,hall fire main,"tie, spine"
+FV-22-M002,22,"0.0, 152.2, z +8.0",300,hall fire main,"tie, spine"
+FV-22-P006,22,"-48.5, 155.7, z +8.0",250,hall fire main,fabrication hall
+FV-22-P007,22,"-48.5, 154.9, z +8.8",250,hall fire main,fabrication hall
+FV-22-P008,22,"-48.5, 154.1, z +8.0",300,hall fire main,to the spine
+FV-22-P009,22,"-47.0, 154.9, z +23.3",250,hall fire main,fabrication hall
+FV-22-P010,22,"-46.2, 155.7, z +23.3",200,hall fire main,"fabrication hall, side"
+FV-22-P011,22,"-45.4, 154.9, z +23.3",250,hall fire main,"tie, fabrication hall"
+FV-22-M003,22,"0.0, 154.9, z +23.3",250,hall fire main,"tie, fabrication hall"
+FV-22-P012,29,"-50.8, 157.3, z -8.2",300,hall fire main,down
+FV-22-P013,29,"-50.8, 158.1, z -9.0",250,hall fire main,vehicle hold
+FV-22-P014,29,"-50.0, 157.3, z -9.0",250,hall fire main,"tie, fore stores"
+FV-22-M004,29,"0.0, 157.3, z -9.0",250,hall fire main,"tie, fore stores"
+FV-22-P015,22,"-48.5, 158.1, z +8.0",300,hall fire main,main
+FV-22-P016,22,"-49.3, 157.3, z +8.0",300,hall fire main,down
+FV-22-P017,22,"-48.5, 156.5, z +8.0",250,hall fire main,fabrication hall
+FV-22-P018,22,"-46.2, 190.0, z +23.3",200,hall fire main,"fabrication hall, side"
+FV-22-M005,22,"0.0, 190.0, z +23.3",200,hall fire main,"tie, fabrication hall, forward"
+FV-22-P019,22,"-51.3, 205.1, z +7.2",200,hall fire main,discharge FP-22-3
+FV-22-P020,22,"-51.3, 205.9, z +8.0",300,hall fire main,collector
+FV-22-P021,22,"-50.5, 205.1, z +8.0",300,hall fire main,to the main
+FV-22-P022,22,"-49.3, 205.1, z +8.0",300,hall fire main,to the main
+FV-22-P023,22,"-48.5, 204.3, z +8.0",300,hall fire main,main
+FV-22-P024,22,"-48.5, 205.9, z +8.0",300,hall fire main,main
+FV-22-P025,22,"-51.3, 210.1, z +7.2",200,hall fire main,discharge FP-22-4
+FV-22-P026,22,"-51.3, 209.3, z +8.0",300,hall fire main,collector
+FV-22-P027,22,"-50.5, 210.1, z +8.0",300,hall fire main,to the main
+FV-22-P028,22,"-49.3, 210.1, z +8.0",300,hall fire main,to the main
+FV-22-P029,22,"-48.5, 209.3, z +8.0",300,hall fire main,main
+FV-22-P030,22,"-48.5, 210.9, z +8.0",300,hall fire main,main
+FV-22-M006,29,"0.0, 233.0, z -8.6",250,hall fire main,"tie, vehicle hold"
+FV-22-P031,29,"-69.4, 261.4, z -8.6",250,hall fire main,vehicle hold
+FV-22-P032,29,"-49.8, 261.4, z -8.6",250,hall fire main,vehicle hold
+FV-22-P033,29,"-48.2, 261.4, z -8.6",250,hall fire main,vehicle hold
+FV-22-P034,29,"-49.0, 260.8, z -8.6",150,hall fire main,cold store
+FV-22-P035,22,"-48.5, 266.4, z +8.0",300,hall fire main,main
+FV-22-P036,22,"-48.5, 268.0, z +8.0",300,hall fire main,main
+FV-22-P037,22,"-48.5, 267.2, z +8.8",250,hall fire main,"cargo hold, aft"
+FV-22-P038,22,"-45.5, 313.0, z +19.4",250,hall fire main,"cargo hold, aft"
+FV-22-P039,22,"-45.5, 357.8, z +19.4",250,hall fire main,"cargo hold, aft"
+FV-22-P040,22,"-46.3, 358.6, z +19.4",250,hall fire main,"cargo hold, forward"
+FV-22-P041,22,"-44.7, 358.6, z +19.4",250,hall fire main,"tie, cargo hold"
+FV-22-M007,22,"0.0, 358.6, z +19.4",250,hall fire main,"tie, cargo hold"

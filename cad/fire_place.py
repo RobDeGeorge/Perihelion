@@ -80,7 +80,7 @@ def filters():
             for j, P in enumerate(L):
                 pair = f'{FAN[k]}{1 if k == "PLU" else 2}' if k[:2] == 'PL' else f'{FAN[k]}{n+1}'; f = 'AB'[n] if k[:2] == 'PL' else 'AB'[j]; Q = [(sx*x, y, z) for x, y, z in P]; e = Q[-1]; o.append((k, pair, f, Q, [(e[0], e[1], e[2]-1.2), (e[0], e[1], FLOOR[k]+.15)]))
     import json, os; W = json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schedules/F_refuge_ways.json'))
-    for t, k, c in __import__('fire_refuge').fans(): e = tuple(c); P = [tuple(q) for q in W[t]['pts']]; o.append((k, f'SXF-{NEW[k]}-{t[3:-1]}', t[-1], P, [(e[0], e[1], e[2]-1.2), (e[0], e[1], FLOOR[k]+.15)]))
+    for t, k, c in __import__('fire_refuge').fans(): e = tuple(c); P = [tuple(q) for q in W[t]['pts']]; xd = e[0]-(math.copysign(.2, e[0]) if len(P) > 1 and math.dist(P[-2][:2], e[:2]) < .02 and P[-2][2] < e[2] else 0.); o.append((k, f'SXF-{NEW[k]}-{t[3:-1]}', t[-1], P, [(xd, e[1], e[2]-1.2), (xd, e[1], FLOOR[k]+.15)]))          # water that comes from below: the drain goes down 0.2 m beside it
     return o
 # ------------------------------------------------ places
 def places():

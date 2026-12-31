@@ -38,6 +38,7 @@ def jump_plan(pdf):
         ax = s.view(xv, 284, 246, 264, J['y0']-1, -h-1.6, k, z=zf); s.t(xv, 551, m+', bow to the right, 1:300', 8.6, w='bold'); draw(ax, T2(R_), '#fbf9f5' if zf < 0 else '#ffffff', INK, .6, 1); bg(ax, 'jump', zf, R_, cut=1.2 if zf < 0 else 1.); pl = Placer(s, ax)
         if zf < 0: [(lambda q, i: (label(ax, *q, 'switch\nroom', 1.8, INK), pl.mark(q, 5)))(swroom(ax, e, 'JMP'), e) for e in (1, -1)]; [leader(ax, t2((e*PJ.XS, PJ.YS)), t2((e*29., -197.5)), f'SU-32-{i}', 1.8, SOFT) for e, i in ((1, 5), (-1, 6))]
         else: draw(ax, T2(box(-2.7, J['y0'], 2.7, J['y1'])), '#e9e2cf', INK, .4, 4); label(ax, *t2((0, -215)), 'corridor, deck 23, between the two gates', 1.9); c = FJ.CAB; draw(ax, T2(box(c[0], c[2], c[1], c[3])), '#dcebf7', RED, .5, 5); label(ax, *t2((3.4, -257.8)), 'cab', 2., INK); [leader(ax, t2((e*FJ.SX, -255.)), t2((e*22., -249.)), 'round lead', 1.8, HV) for e in (1, -1)]; [line(ax, [t2((e*FJ.SX, -262)), t2((e*FJ.SX, -248))], HV, 2.0, 5) for e in (1, -1)]
+        if zf < 0: [(draw(ax, T2(box(e*FJ.HXB[0]-1.1, FJ.HXB[1]-.75, e*FJ.HXB[0]+1.1, FJ.HXB[1]+.75)), '#e3dcf0', INK, .4, 5), leader(ax, t2((e*FJ.HXB[0], FJ.HXB[1]+.75)), t2((e*FJ.HXB[0]-3.2, -252.6)), 'HXB-'+('S' if e > 0 else 'P'), 1.8, SOFT)) for e in (1, -1)]
         K_ = PJ.COIL; Rr = math.sqrt((K_.R+K_.r)**2-J['z']**2)
         for e in (1, -1):
             if zf < 0: draw(ax, T2(box(min(e*10.84, e*24.84), J['y']-4.2, max(e*10.84, e*24.84), J['y']+4.2)), 'none', '#8a959f', .4, 4, ls=(0, (4, 3)))
