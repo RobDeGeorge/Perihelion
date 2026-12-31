@@ -606,6 +606,6 @@ IV-36HM01,Washroom,WC4 LAV4 SH2 FD1,18.0,32,1.07,32,1.01,50,6.8,0.8,yes
 IV-36HM04,Air handling room,FD1,0.0,,,,,50,0.4,,
 IV-38HC01,Ready room,SK1 WC2 LAV2,6.4,20,0.59,20,0.50,50,3.0,0.8,yes
 IV-38HC02,Drive-through,FD4,0.0,,,,,50,1.6,,
-IV-38HC03,Hangar workshop,SK1 EW1 FD4,1.4,32,1.17,20,0.47,50,2.0,2.3,
+IV-38HC03,Hangar workshop,SK1 EW1 FD4,1.4,32,1.17,20,0.47,50,2.0,0.8,yes
 IV-38HP01,Hangar bay B,FD12,0.0,,,,,50,4.8,,
 IV-38HS01,Hangar bay A,FD12,0.0,,,,,50,4.8,,

@@ -1639,6 +1639,13 @@ PDT-V-22-2,pressure across the vent filter,AI,kPa,over 0.5: alarm
 LS-15-2,water on the tunnel floor,DI,,"flood alarm: tunnel door shuts, XV-15-24 shuts, SU-15-3 runs"
 LS-15-3,water on the dome floor,DI,,"flood alarm: tunnel door shuts, XV-15-24 shuts, SU-15-3 runs"
 LS-15-4,water on the floor of the end room,DI,,"flood alarm: tunnel door shuts, XV-15-24 shuts, SU-15-3 runs"
+QT-35-2,"oxygen in the nitrogen of the slot between cistern and SC1, through a tube to the cold side",AI,%,"1 %: alarm; 4 % at two of three: XV-32-31, 32 and XV-35-6, 7 shut, XV-35-2, 3 open"
+QT-35-3,"oxygen in the nitrogen of the slot between cistern and SC1, through a tube to the cold side",AI,%,"1 %: alarm; 4 % at two of three: XV-32-31, 32 and XV-35-6, 7 shut, XV-35-2, 3 open"
+QT-35-4,"oxygen in the nitrogen of the slot between cistern and SC1, through a tube to the cold side",AI,%,"1 %: alarm; 4 % at two of three: XV-32-31, 32 and XV-35-6, 7 shut, XV-35-2, 3 open"
+PT-35-11,"nitrogen between the two walls of the bellows at SC1, LO-31-S",AI,kPa,under 110: alarm
+PT-35-12,"nitrogen between the two walls of the bellows at SC1, LO-31-P",AI,kPa,under 110: alarm
+PT-35-13,"nitrogen between the two walls of the bellows at SC1, GO-35-S",AI,kPa,under 110: alarm
+PT-35-14,"nitrogen between the two walls of the bellows at SC1, GO-35-P",AI,kPa,under 110: alarm
 QT-06-1,shield water conductivity,AI,uS/cm,
 QT-06-2,radioactivity of the shield water,AI,Bq/L,
 SU-15-3A,running,DI,,

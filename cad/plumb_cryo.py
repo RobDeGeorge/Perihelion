@@ -69,7 +69,7 @@ XA_, ZA_, XE, XHE, YEH = 39., -34.5, 19.5, 40.5, -390.5          # ways that kee
 T35 = 189., 398.          # K in the space under the cistern: -84 degC on normal days, about 125 degC at worst after a dump (set M)
 FLOOR35 = .2          # m the floor of the cistern lies higher than in the 3D model: 100 mm magnesia on 300 mm insulating brick, decided
 XOB, ZOB, YOF, YOA = 79., -30., -298.4, -385.          # way of the hydrogen outboard under the heat exchanger halls, away from the drains of hot lead (M-267), through SW4 and LW6 between two webs: x, height, y where it goes out in the propellant hall, y where it drops
-XL, ZL, YL, YLD = 13., -52., -391., -302.                                          # oxygen way under the cistern: x, height, y where it climbs, y of the drain at its low point
+XL, ZL, YL, YLD = 13., -52., -391., -297.6                                          # oxygen way under the cistern: x, height, y where it climbs, y of the drain at its low point
 CELLS = dict(A1=(18.15, -351.30, 24.30, -336.70), A2=(-7.30, -325.85, 7.30, -319.70), B1=(-24.30, -351.30, -18.15, -336.70), B2=(-7.30, -368.30, 7.30, -362.15)); CELL_Z = (-32., -25.75)          # generator cells in the reactor hall, cad/equipment/generator_cell_place.csv of the 3D CAD set, commit edf864f
 NA_WAY = (35.5, -386., -26., 61.); XDM, XSO = 6.6, 26.                              # sodium pipes behind the shield tank: x, y, heights (set M); x of the common drain and of the overflow, clear of them
 # spill of one tank in an oxygen room. From set M (M-233, mech_prop.spills): gas kg/s in the first minutes, m2 of relief for it at the wall of the room, kPa over the ship at which it opens, K of the gas

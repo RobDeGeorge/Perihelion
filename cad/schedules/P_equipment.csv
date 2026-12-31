@@ -26,8 +26,8 @@ DP-24A-1,"Discharge pumps, 2",24EN116,1.40 x 0.60 x 1.00
 DP-24B-1,"Discharge pumps, 2",24EN116,1.40 x 0.60 x 1.00
 DT-24-1,Drain tank 6 m3,24EN108,2.60 x 2.00 x 2.40
 DT-24-2,Drain tank 6 m3,24EN122,2.60 x 2.00 x 2.40
-DWT-22-1,"Pump set of the drinking water tank: two pumps round the filters, 1 + 1, one outlet pump, UV lamps",Tank gallery,"x +54.3, y 198.1, 1.8 x 3.0 x 2.0"
-DWT-22-2,"Pump set of the drinking water tank: two pumps round the filters, 1 + 1, one outlet pump, UV lamps",Tank gallery,"x -54.3, y 198.1, 1.8 x 3.0 x 2.0"
+DWT-22-1,"Pump set of the drinking water tank, P-238",Tank gallery,"x +54.3, y 198.1, 1.8 x 3.0 x 2.0"
+DWT-22-2,"Pump set of the drinking water tank, P-238",Tank gallery,"x -54.3, y 198.1, 1.8 x 3.0 x 2.0"
 EP-24-1,"Lift pumps to the bioreactor, 2",24EN135,1.20 x 0.60 x 1.00
 EQ-24-1,Equalising tank 19.7 m3,24EN135,3.10 x 3.10 x 3.00
 EQ-24-2,Equalising tank 19.7 m3,24EN135,3.10 x 3.10 x 3.00
@@ -139,7 +139,8 @@ PWX-24-1,Cooler for product water,24EN113,1.0 x 0.6 x 1.4
 RC-13-1,Tank recirculation and UV,13TC04,1.80 x 0.80 x 1.60
 RO-24-1,"Reverse osmosis, two pass",24EN113,3.00 x 0.90 x 1.90
 RO-24-2,"Reverse osmosis, two pass",24EN113,3.00 x 0.90 x 1.90
-RP-23-1 and 2,"Refill pumps for the shield tank, 1 + 1",Beside the upper oxygen room,0.6 x 0.4 x 0.8
+RP-23-1,Refill pump of the shield tank,Beside the upper oxygen room,0.6 x 0.4 x 0.8
+RP-23-2,"Refill pump of the shield tank, standby",Beside the upper oxygen room,0.6 x 0.4 x 0.8
 RP-24-1,RO pumps,24EN113,1.40 x 0.70 x 1.20
 SC-24-1,Fine screen 2 mm and grease,24EN116,1.40 x 0.80 x 1.80
 SD-24-1,Sludge dryer,24EN116,1.60 x 1.20 x 1.80
