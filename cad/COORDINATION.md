@@ -182,6 +182,7 @@ Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in th
 - Solids now 1d5fcaf (same values). Change of a coil segment, idea of the 3D CAD set: rails under the ceiling with strand jacks, cranes parked at the ends, heaviest piece 361 t, about 5 MN on the ceiling: to be taken by the roof of the hall, whose depth of 3.8 m is open (S).
 - Leads and helium to the outer coil: both coils in series, way between the clamps at y -229 or -223, 103 mm of growth to follow. Number and size: E (leads), M (helium).
 - **Holding the ring**: 0.5 m/s2 with 1.35, 11 MN, along y, across x and up; full in one direction with 30 % in the other two. Ties against lifting, stops along the ship at the four lower shoes (5.5 MN a saddle, 2.5 m above the floor). Open: shocks from docking, a broken cable or a jump.
+- Solids now 8245f5c: stops, ties and pistons 570 added. **For the floor (S): a saddle carries 86 MN at 1.10 g, 116 MN with 1.35** (the 79 MN above are at 1 g without a factor).
 - **Coil segments are changed only at 3.6 km (1.2 m/s2) or without weight.** Nine rails along the ship under the ceiling, x 0, +-9, +-18, +-27, +-33, y -252 to -199, each for 1.5 MN over 3 m instead of about 5 MN.
 - 138 refuges are built; 141 is the count of numbers, three oxygen refuges were taken out (e4ee526).
 
