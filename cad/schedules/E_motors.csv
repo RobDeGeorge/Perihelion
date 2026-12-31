@@ -176,57 +176,33 @@ SF-06-1B,Supply fan,06TC10,1.1,480,3,HB-06-B/13,1.5,15,12 AWG,27,0.1,
 SF-06-1D,"Supply fan, standby",06TC10,1.1,480,3,HB-06-B/14,1.5,15,12 AWG,27,0.1,yes
 CVF-35-1,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-A/56,2.8,15,8 AWG,346,0.8,
 CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-A/61,2.8,15,8 AWG,346,0.8,
-HCWP-29-1,"Condenser water pump of the cold bay, starboard",aft halls,17.0,480,4,HB-06R-A/62,23.8,45,3 AWG,371,2.6,
-HCWP-29-2,"Condenser water pump of the cold bay, starboard.",aft halls,17.0,480,4,HB-06R-A/67,23.8,45,3 AWG,371,2.6,yes
-LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/68,5.6,15,8 AWG,309,1.4,
-LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/73,5.6,15,8 AWG,309,1.4,
-LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/74,5.6,15,8 AWG,309,1.4,
-NCH-32-1,Chiller of the nacelle units,aft halls,36.3,480,4,HB-06R-A/79,50.8,90,1/0 AWG,349,2.7,
-NCH-32-3,Chiller of the nacelle units,aft halls,36.3,480,4,HB-06R-A/80,50.8,90,1/0 AWG,349,2.7,
-NCHP-32-1,Chilled water pump of the nacelle units,aft halls,2.5,480,4,HB-06R-A/85,3.5,15,8 AWG,352,1.0,
-NCHP-32-3,Chilled water pump of the nacelle units,aft halls,2.5,480,4,HB-06R-A/86,3.5,15,8 AWG,352,1.0,
-NCWP-32-1,Condenser water pump of the nacelle chillers,aft halls,1.1,480,4,HB-06R-A/91,1.6,15,8 AWG,352,0.5,
-NCWP-32-3,Condenser water pump of the nacelle chillers,aft halls,1.1,480,4,HB-06R-A/92,1.6,15,8 AWG,352,0.5,
-OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater.",aft halls,1.1,480,3,HB-06R-A/97,1.5,15,10 AWG,201,0.4,
-RP-23-1,"Refill pump, list of set P",aft halls,4.0,480,3,HB-06R-A/98,5.6,15,12 AWG,156,1.8,
+LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/62,5.6,15,8 AWG,309,1.4,
+LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/67,5.6,15,8 AWG,309,1.4,
+LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/68,5.6,15,8 AWG,309,1.4,
+OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater.",aft halls,1.1,480,3,HB-06R-A/73,1.5,15,10 AWG,201,0.4,
+RP-23-1,"Refill pump, list of set P",aft halls,4.0,480,3,HB-06R-A/74,5.6,15,12 AWG,156,1.8,
 SH-06-1A,Shield water pump,06RC19,18.5,480,3,HB-06R-A/302,25.9,50,10 AWG,16,0.5,
-SU-29-3A,"Sump pump, starboard hall, hot bay",23SV06,1.1,480,4,HB-06R-A/103,1.5,15,12 AWG,102,0.3,
-SU-29-4A,"Sump pump, starboard hall, cold bay",23SV06,1.1,480,4,HB-06R-A/104,1.5,15,12 AWG,102,0.3,
-SU-29-5A,"Sump pump, port hall, hot bay",23SV06,1.1,480,4,HB-06R-A/109,1.5,15,12 AWG,102,0.3,
-SU-29-6A,"Sump pump, port hall, cold bay",23SV06,1.1,480,4,HB-06R-A/110,1.5,15,12 AWG,102,0.3,
-SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/115,25.9,50,4 AWG,282,2.6,
-SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/116,21.0,40,4 AWG,373,2.8,
-XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/121,1.0,15,10 AWG,236,0.3,
-XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/122,1.0,15,10 AWG,236,0.3,
-XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/127,1.0,15,10 AWG,236,0.3,
+SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/79,25.9,50,4 AWG,282,2.6,
+SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/80,21.0,40,4 AWG,373,2.8,
+XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/85,1.0,15,10 AWG,236,0.3,
+XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/86,1.0,15,10 AWG,236,0.3,
+XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/91,1.0,15,10 AWG,236,0.3,
 BP-06-1B,"Domestic booster, reactor housing",06RC03,4.0,480,2,HB-06R-B/49,5.6,15,12 AWG,32,0.4,
-CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/141,2.8,15,12 AWG,44,0.5,yes
+CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/105,2.8,15,12 AWG,44,0.5,yes
 CVF-35-2,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-B/50,2.8,15,8 AWG,346,0.8,
 CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-B/55,2.8,15,8 AWG,346,0.8,
 DP-06-1B,Soil transfer from VS-06 to deck 24 (standby),06RC03,0.8,480,2,HB-06R-B/56,1.0,15,12 AWG,32,0.1,yes
 HCP-06-1B,"Hot water circulation, reactor housing (standby)",06RC03,0.8,480,2,HB-06R-B/61,1.0,15,12 AWG,32,0.1,yes
-HCWP-29-3,"Condenser water pump of the cold bay, port",aft halls,22.7,480,4,HB-06R-B/62,31.7,60,1 AWG,371,2.2,
-HCWP-29-4,"Condenser water pump of the cold bay, port, stan.",aft halls,22.7,480,4,HB-06R-B/67,31.7,60,1 AWG,371,2.2,yes
-LP-32-4,Hydrogen feed pump of HT-32-4: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/68,5.6,15,8 AWG,309,1.4,
-LP-32-5,Hydrogen feed pump of HT-32-5: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/73,5.6,15,8 AWG,309,1.4,
-LP-32-6,Hydrogen feed pump of HT-32-6: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/74,5.6,15,8 AWG,309,1.4,
-NCH-32-2,"Chiller of the nacelle units, standby",aft halls,36.3,480,4,HB-06R-B/79,50.8,90,1/0 AWG,351,2.7,yes
-NCH-32-4,"Chiller of the nacelle units, standby",aft halls,36.3,480,4,HB-06R-B/80,50.8,90,1/0 AWG,351,2.7,yes
-NCHP-32-2,"Chilled water pump of the nacelle units, standby",aft halls,2.5,480,4,HB-06R-B/85,3.5,15,8 AWG,354,1.0,yes
-NCHP-32-4,"Chilled water pump of the nacelle units, standby",aft halls,2.5,480,4,HB-06R-B/86,3.5,15,8 AWG,354,1.0,yes
-NCWP-32-2,"Condenser water pump of the nacelle chillers, sta.",aft halls,1.1,480,4,HB-06R-B/91,1.6,15,8 AWG,354,0.5,yes
-NCWP-32-4,"Condenser water pump of the nacelle chillers, sta.",aft halls,1.1,480,4,HB-06R-B/92,1.6,15,8 AWG,354,0.5,yes
-OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater.",aft halls,1.1,480,3,HB-06R-B/97,1.5,15,10 AWG,201,0.4,
-RP-23-2,"Refill pump, list of set P, standby",aft halls,4.0,480,3,HB-06R-B/98,5.6,15,12 AWG,156,1.8,yes
+LP-32-4,Hydrogen feed pump of HT-32-4: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/62,5.6,15,8 AWG,309,1.4,
+LP-32-5,Hydrogen feed pump of HT-32-5: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/67,5.6,15,8 AWG,309,1.4,
+LP-32-6,Hydrogen feed pump of HT-32-6: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/68,5.6,15,8 AWG,309,1.4,
+OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater.",aft halls,1.1,480,3,HB-06R-B/73,1.5,15,10 AWG,201,0.4,
+RP-23-2,"Refill pump, list of set P, standby",aft halls,4.0,480,3,HB-06R-B/74,5.6,15,12 AWG,156,1.8,yes
 SH-06-1B,Shield water pump (standby),06RC19,18.5,480,3,HB-06R-B/302,25.9,50,10 AWG,16,0.5,yes
-SHPP-29-1,Shield water pump of the heat pump,aft halls,2.5,480,4,HB-06R-B/103,3.5,15,8 AWG,386,1.1,
-SU-29-3B,"Sump pump, starboard hall, hot bay (standby)",23SV06,1.1,480,4,HB-06R-B/104,1.5,15,12 AWG,102,0.3,yes
-SU-29-4B,"Sump pump, starboard hall, cold bay (standby)",23SV06,1.1,480,4,HB-06R-B/109,1.5,15,12 AWG,102,0.3,yes
-SU-29-5B,"Sump pump, port hall, hot bay (standby)",23SV06,1.1,480,4,HB-06R-B/110,1.5,15,12 AWG,102,0.3,yes
-SU-29-6B,"Sump pump, port hall, cold bay (standby)",23SV06,1.1,480,4,HB-06R-B/115,1.5,15,12 AWG,102,0.3,yes
-SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/116,25.9,50,4 AWG,282,2.6,
-SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/121,21.0,40,4 AWG,373,2.8,yes
-VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/122,4.2,15,12 AWG,32,0.3,
+SHPP-29-1,Shield water pump of the heat pump,aft halls,2.5,480,4,HB-06R-B/79,3.5,15,8 AWG,386,1.1,
+SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/80,25.9,50,4 AWG,282,2.6,
+SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/85,21.0,40,4 AWG,373,2.8,yes
+VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/86,4.2,15,12 AWG,32,0.3,
 RF-07-2A,Return fan,07TC15,0.8,480,3,HB-07-A/2,1.1,15,12 AWG,26,0.1,
 SF-07-2A,Supply fan,07TC15,0.8,480,3,HB-07-A/7,1.2,15,12 AWG,26,0.1,
 SF-07-2C,Supply fan,07TC15,0.8,480,3,HB-07-A/8,1.2,15,12 AWG,26,0.1,

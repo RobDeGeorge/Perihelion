@@ -1,4 +1,5 @@
 """Sheet E-718: supply for the molten lead of the reactor (M-260): heating of the dump valves, magnets that hold them shut, heating from cold. Numbers of the lead: set M, mech_lead.py; of the valves: 3D CAD set, equipment/README and lead_dump_connections.csv, copied to E_lead_dump_places.csv"""
+from elec_model import SQ3
 import sheet as K; from elec_balance_draw import *
 N_ = Q.N; LEAD = N_(heat=20., pipes=4, up=2800., days=14, keep=620., pumps=7.1, start=50., fly=10., loss=5.5, oil=11.)       # M-260: kW a valve, dump pipes, kW from cold, days, kW to stay liquid, MW of the pumps, kW at a tenth of the flow, s of the flywheel, kW a pipe that are really lost, kW of one oil pump
 MAG = N_(kw=.1, h=48., freeze=66.); MAG.bat = 4*MAG.kw*MAG.h/.8       # kW of the magnet of one valve, h that the battery of a row holds, h until lead without heaters freezes; kWh with 80 % used
