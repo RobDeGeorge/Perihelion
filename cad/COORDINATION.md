@@ -190,7 +190,24 @@ Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in th
 Starts after rounds 4 and 5 are published. First: mass of the ship, the way of the cable pull into the hull, a list per set. No sheets before that.
 - Noted at once (lead): the bearings of the flywheels were sized for a ship turning at 0.01 rad/s (S-142). One turn a minute is 0.105 rad/s, ten times as much. Wheels whose axis does not lie along the axis of the turn need other bearings or another direction.
 
+### First answers (lead, first order, 31 December). To be worked out with the round itself
+- **Mass: 760,000 to 960,000 t**, Captain's estimate holds (730,000 to 930,000). Missing there: armour of the flywheels (16,100 t in each nacelle nose), steel of the shield tank (22,700 t), the jump drive at 17,100 t. Hull at 350 kg/m2 is still an assumption and the largest part.
+- **Can today's hull hang from cables? Not from the eight cables of the study; yes, with more and better placed ones, by this first calculation.** The ship was taken as one beam, loads as in twin.py plus the missing parts; the best split of the pull was looked for.
+
+| Holding | Greatest bending | Core of the spine, plate 25 mm, with factor 1.35 |
+|---|---|---|
+| y 300, 215, -60, -330, nacelles on their pylons | 134 to 172 GNm (spine 59 to 150) | 1,400 MPa and more, fails |
+| the same, nacelles on cables of their own | 109 to 144 GNm (spine 62 to 144) | fails |
+| five or six places along the hull | 52 to 53 GNm | 1,250 MPa, fails; 50 mm of plate would do (about 11,000 t more) |
+| **seven places: y 330, 215, 90, -30, -150, -290, -410** | **20 to 25 GNm** | **480 to 590 of 627 MPa** |
+- Core of the spine: outline about 60 m wide and 55 to 60 m high, its frames at x 82 to 84 not counted; modulus about 57 m3 at 25 mm. Doors, holes and the shear at the holding points (up to 1.3 GN) are not checked.
+- **The nacelles need cables of their own.** 52,000 to 61,000 t each. The nose with the energy stores stands 145 m ahead of the pylon: 629 MPa at 1 g from the stores alone (S-142), with the shell more than the steel bears. Two places on each, about y -130 and -370, about 0.3 GN each. They also pull outward with 0.155 g: about 80 to 90 MN of tension in the pylons of one side.
+- So 14 cables on the hull and 4 on the nacelles, thinner than the 8 of the study. 0.2 to 1.05 GN a cable on the hull: 0.7 to 1.65 m of carbon fibre. Whether they pass tower, radiator and each other is not checked. The places are a proposal: the outside is not built before the pull is followed into the hull at each of them.
+- **Tanks**: the shield water (167,170 t, 1.6 GN) stands on the double wall, which stands on the cistern, and with cables nothing stands on anything: the double wall has to pull upwards to the roof. All welds of it carry tension then. The side tanks (0.35 GN each) hang on the hull under the holding point y 215.
+- Radiator of the generators: 1 g downwards is in S-145 already (mast foot 2,677 kN, wall 70 %). It stands at x 0, so it feels no slope.
+- **For the owner, later**: 18 thinner cables instead of 8 change the look.
+
 ## Round 4, radiator: how much of space it sees (lead)
-The exterior set measured with rays: 76.9 % of space for the 54 m wall, not 83.5. The rest falls on the housing and hull (11.9), masts, stays and own parts (5.7) and the nacelles (4.9). A blocked direction is not lost, though: the surface behind it gets warm, and gives most of the heat on to space. Estimate: the hull passes on about half, the nacelles nearly all, masts and stays about 40 %: 90 % in effect, 88 % if masts and stays give nothing. Full sun: 37.8 MW with 76.9 %, 41.2 with 83.5, 43.5 with 88; needed 37.3. **54 m stays. M calculates with 83.5 %, on the safe side.**
+The exterior set measured with rays: 76.9 % of space for the 54 m wall, not 83.5. The rest falls on the housing and hull (11.9), masts, stays and own parts (5.7) and the nacelles (4.9). A blocked direction is not lost, though: the surface behind it gets warm, and gives most of the heat on to space. Estimate: the hull passes on about half, the nacelles nearly all, masts and stays about 40 %: 90 % in effect, 88 % if masts and stays give nothing. The exterior set then followed the rays over several bounces: 91.3 %, with everything that comes back to wall, masts, stays and pump housing counted as lost. Full sun: 37.8 MW with 76.9 %, 41.2 with 83.5, 43.5 with 88; needed 37.3. **54 m stays. M calculates with 83.5 %, on the safe side.**
 - The roof beside the wall gets hot, about 150 degC at its foot: insulation and finish for 200 degC there, no plastics, nobody outside on that roof while it runs.
 
