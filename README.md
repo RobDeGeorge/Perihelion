@@ -1,6 +1,6 @@
 # ISV Perihelion
 
-1000 m deep-space vessel for Bevy. Exterior shell, a walkable bridge and hangar, 77 furnished crew cabins, five mess halls, the main galley, eight observation rooms, seven lounges, 21 machinery rooms, two gyms, 54 store rooms, six escape pod rooms, eight EVA prep rooms, five laboratories, six computer rooms, 12 pilot cabins, 10 officer cabins, four briefing rooms, two operations rooms, three senior cabins, 13 laundries, 25 vaults, 21 power rooms, 22 air plants, 21 tank rooms, 27 deep stores, 20 storm shelters, 36 offices, 16 workshops, five medbays, three hydroponics bays, four reactor control rooms, and 9 km of walkable corridors with stairs and lifts. Every window on the shell belongs to a room in the deck plan.
+1000 m deep-space vessel for Bevy. Exterior shell, a walkable bridge and hangar, 77 furnished crew cabins, five mess halls, the main galley, eight observation rooms, six lounges, 14 machinery rooms, two gyms, 54 store rooms, 22 escape pod rooms, eight EVA prep rooms, five laboratories, six computer rooms, 12 pilot cabins, 10 officer cabins, two briefing rooms, two operations rooms, three senior cabins, 13 laundries, 25 vaults, 21 power rooms, 22 air plants, 21 tank rooms, 27 deep stores, 20 storm shelters, 36 offices, ten workshops, five medbays, three hydroponics bays, four reactor control rooms, and 9 km of walkable corridors with stairs and lifts. Every window on the shell belongs to a room in the deck plan.
 
 | File (`bevy_demo/assets/ships/`) | Triangles | Use |
 |---|---|---|
@@ -18,24 +18,24 @@
 | `room_reactor_control.glb` | 82k to 84k shown | reactor control, used for all four (collider: `room_reactor_control_collider.glb`) |
 | `room_medbay.glb` | 64k to 67k shown | the medbay, used for all five (collider: `room_medbay_collider.glb`) |
 | `room_hydroponics.glb` | 151k to 166k shown | hydroponics, used for all three (collider: `room_hydroponics_collider.glb`) |
-| `room_lounge.glb` | 79k to 89k shown | crew lounge, used for all seven (collider: `room_lounge_collider.glb`) |
-| `room_machinery.glb` | 73k to 75k shown | machinery room, used for 17 (collider: `room_machinery_collider.glb`) |
-| `room_generator.glb` | 48k to 50k shown | generator room with sodium, used for four (collider: `room_generator_collider.glb`) |
+| `room_lounge.glb` | 79k to 89k shown | crew lounge, used for all six (collider: `room_lounge_collider.glb`) |
+| `room_machinery.glb` | 73k to 75k shown | machinery room, used for all 14 (collider: `room_machinery_collider.glb`) |
+| `room_generator.glb` | 48k to 50k shown | old generator room, not used now (collider: `room_generator_collider.glb`) |
 | `room_gym.glb` | 57k to 63k shown | gym, used for both (collider: `room_gym_collider.glb`) |
 | `room_office.glb` | 48k to 51k shown | office, used for all 36 (collider: `room_office_collider.glb`) |
 | `room_laboratory.glb` | 95k to 110k shown | laboratory, used for all 5 (collider: `room_laboratory_collider.glb`) |
 | `room_computer.glb` | 116k to 134k shown | computer room, used for all 6 (collider: `room_computer_collider.glb`) |
 | `room_pilot_cabin.glb` | 52k to 55k shown | pilot cabin, used for all 12 (collider: `room_pilot_cabin_collider.glb`) |
 | `room_officer_cabin.glb` | 70k to 83k shown | officer cabin, used for all 10 (collider: `room_officer_cabin_collider.glb`) |
-| `room_briefing.glb` | 59k to 74k shown | briefing room, used for all 4 (collider: `room_briefing_collider.glb`) |
+| `room_briefing.glb` | 59k to 74k shown | briefing room, used for both (collider: `room_briefing_collider.glb`) |
 | `room_operations.glb` | 95k to 103k shown | operations room, used for both (collider: `room_operations_collider.glb`) |
 | `room_senior_cabin.glb` | 83k to 99k shown | senior cabin, used for all three (collider: `room_senior_cabin_collider.glb`) |
 | `room_eva_prep.glb` | 95k to 101k shown | EVA prep room, used for all 8 (collider: `room_eva_prep_collider.glb`) |
-| `room_escape_pods.glb` | 61k to 68k shown | escape pod room, used for all 6 (collider: `room_escape_pods_collider.glb`) |
+| `room_escape_pods.glb` | 61k to 68k shown | escape pod room, used for all 22 (collider: `room_escape_pods_collider.glb`) |
 | `room_stores.glb` | 85k to 101k shown | store room, used for all 54 (collider: `room_stores_collider.glb`) |
 | `room_observation.glb` | 82k to 94k shown | observation room, used for all 8 (collider: `room_observation_collider.glb`) |
 | `room_galley.glb` | 130k to 131k shown | main galley, there is one (collider: `room_galley_collider.glb`) |
-| `room_workshop.glb` | 69k to 74k shown | workshop, used for all 16 (collider: `room_workshop_collider.glb`) |
+| `room_workshop.glb` | 69k to 74k shown | workshop, used for all ten (collider: `room_workshop_collider.glb`) |
 | `room_<laundry, vault, power_room, air_plant, tank_room, deep_store, storm_shelter>.glb` | 25k to 77k shown | the rooms without windows inside the command tower (each has a `_collider.glb`) |
 | `textures/` | | 14 pictures shared by all interior models. Keep the folder beside them |
 | `rooms.json` | | where each furnished room stands and how it is dressed |
@@ -161,7 +161,7 @@ Three on deck 9, each 28.5 m long with 16 windows. The heaviest rooms aboard, be
 - **Change it**: `source/hydro.py` is the model. `python build_room.py tex out 0 hydro renders racks,beds` also draws pictures of it. Each crop is its own small function, so they can be reused elsewhere.
 
 ## Lounges
-Seven: two each on decks 8 and 12, three on deck 36 by the hangar. Each is 23.7 m long with 13 windows.
+Six: two each on decks 8 and 12 and on deck 36 by the hangar. Each is 23.7 m long with 13 windows.
 
 - **Layout**: a film corner with a big screen and a library wall at one end; a glass hearth with curved sofas opposite the door; piano, chess table, jukebox and three arcade machines; a pool table and dartboard; and a bar at the other end. A padded seat runs under the windows and there is a telescope at the middle one.
 - **Settings**: `Setting_A` quiet evening, `Setting_B` the morning after a party, `Setting_C` film night with a blanket fort. `rooms.json` picks one per room as `variant`; hide the other two.
@@ -169,7 +169,7 @@ Seven: two each on decks 8 and 12, three on deck 36 by the hangar. Each is 23.7 
 - **Change it**: `source/lounge.py` is the model. `python build_room.py tex out 0 lounge renders bar,films` also draws pictures of it.
 
 ## Machinery rooms
-Twenty-one, four of them empty since the generators moved out (next section): 17 in the reactor housing and four in the equator gallery. Each is 23.7 m long with three windows; the equator ones have only one that sees out, so the other two are shuttered (`Shutter_1` to `Shutter_3`, listed per room as `shut`).
+Fourteen: 12 in the reactor housing and two in the equator gallery. Each is 23.7 m long with three windows; the equator ones have only one that sees out, so the other two are shuttered (`Shutter_1` to `Shutter_3`, listed per room as `shut`).
 
 - **Layout**: a turbine and generator behind a rail, with a pipe wall, control panel and switch cabinets facing it; four pumps, two coolers and parts shelves at the other end, and a 2.3 m air fan in the end wall. A workbench sits under the windows.
 - **Moving parts**: `Spin_<axis>_<speed>_<name>` nodes turn about their own axis (X, Y or Z in Bevy's axes), speed in tenths of a radian per second: `Spin_X_22_Fan` is 2.2 rad/s about X. The fan, the turbine shaft and the four pump couplings use it. `rooms.rs` turns any node named this way, so other rooms can use it too.
@@ -183,7 +183,7 @@ Four turbine generators of 5,500 kW stand round the foot of the reactor, on floo
 - **Machine**: vessel with cooler and recuperator, turbine, compressor, gear, generator and exciter in one line, 12.7 x 4.0 x 2.9 m. Two hot ducts with a bend each lead to the foot of the reactor and close the strip between its step and the cell.
 - **Pipes**: sodium in white jackets over a steel gutter, argon outlet, oil and cables. A1 and A2 go to the starboard side wall, B1 and B2 to port; those of A2 and B2 cross over the big turbines. The sodium of A1 bends aft, so that it does not pass over the door of refuge 29.
 - **In the hall**: two banks of 75 argon bottles, four red release panels, closed sides 2 m high on the bridges and the ring walkway of deck 23. The crane is parked at the bow end, because its middle travels only from y -329 to -308.
-- **Old rooms**: 06RS04, 06RS07, 06RP04 and 06RP07 on deck 6 are empty (`source/genroom.py`: marks on the floor, crane beam, a cactus) and keep the type "Machinery room" until they get a new use. The argon stores 06RS06 and 06RP06 have ordinary doors, and the four outlets through the hull are gone.
+- **Old rooms**: 06RS04, 06RS07, 06RP04 and 06RP07 on deck 6 are escape pod rooms now; `source/genroom.py` still has the empty room with its marks and cactus. The argon stores 06RS06 and 06RP06 have ordinary doors, and the four outlets through the hull are gone.
 - In the game a `RoomDoor_` node with the extra `swing` turns about its origin by that angle instead of sliding. No room door uses it now.
 
 ## Gyms
@@ -204,7 +204,7 @@ Thirty-six, in the command tower, reactor housing, hangar block and equator gall
 - **Change it**: `source/office.py` is the model. `python build_room.py tex out 0 office renders desks,boss` also draws pictures of it.
 
 ## Workshops
-Sixteen, in the equator gallery, command tower and reactor housing. Each is 23.7 m long. The hull gives them four to six windows out of seven places; the rest are shuttered.
+Ten, in the equator gallery, command tower and reactor housing. Each is 23.7 m long. The hull gives them four to six windows out of seven places; the rest are shuttered.
 
 - **Layout**: a welding bay behind orange curtains, then lathe, milling machine, drill and band saw along the corridor wall, with a fighter engine on its stand opposite. Past the door are the tool wall, part drawers, bar stock and a large printer. Work benches run under the windows.
 - **Lift table**: the project on it belongs to the setting. `Setting_A` hover bike, `Setting_B` robot league, `Setting_C` a boat that is wider than the door.
@@ -236,7 +236,7 @@ Two rooms on deck 3, one each side of the ship, 23.7 m wide with eleven windows 
 - **Change it**: `source/ops.py` is the model. `console()` in it makes a console for any room. `python build_room.py tex out 0 ops renders door,map,golf2` also draws pictures of it.
 
 ## Briefing rooms
-Three on deck 6 and one on deck 36 beside the hangar, 18.9 m wide with eight windows each.
+One on deck 6 and one on deck 36 beside the hangar, 18.9 m wide with eight windows each.
 
 - **Rooms**: 24 folding seats on four levels face a stage with curtains, a lectern and a 4 m screen. Behind the seats are a film projector, a planning table with a landscape on it, a coffee counter, chart drawers, prizes and a pin board. Each level is 0.18 m higher than the one in front, and there are steps beside the door.
 - **Settings**: `Setting_A` about to start, `Setting_B` plan B to plan Z, `Setting_C` the captain practises a speech on the toys. `rooms.json` picks one per room as `variant`; hide the other two. Toys, flip charts and paper have no collision.
@@ -291,9 +291,14 @@ Eight rooms on the main deck (deck 23), four each side, 18.9 m long with two to 
 - **Change it**: `source/eva.py` is the model. `python build_room.py tex out 0 eva renders door,lock,guest` also draws pictures of it.
 
 ## Escape pods
-Six rooms on the main deck (deck 23), three each side, 18.9 m long with three or four windows. Four pods in each, six seats a pod: 144 seats aboard.
+Twenty-two rooms, 18.9 m long with one to four windows. Four pods in each, six seats a pod: 528 seats aboard.
 
-- **Pods**: 2.3 m across, two each side of the windows, with their noses through the hull. On the shell each one shows as an orange cap with a porthole, a hazard ring and its number, exactly outside the pod it belongs to. The trench ribs there are slimmer and stand between the caps. `PODX` and `AX` in `source/pods.py` and `pod_port()` in `source/deckplan.py` must agree.
+- **Forward** (17 rooms, 408 seats): six on deck 23 and eight on deck 24 in the equator trench, two on deck 6 of the command tower, one on deck 36 above the hangar. Before a jump everybody is forward.
+- **Aft** (5 rooms, 120 seats): four on deck 6 of the reactor housing and one on deck 3, above the aft cabins.
+- **Way out**: a pod leaves level. The floor of the trench is 0.6 m deeper than its roof is high (`DIG` in `source/kit.py`), so that the pods of deck 24 clear it. In the leaning walls the caps sit on level tubes. `check_outside.py` follows all 88 pods out, up to 3 degrees off line past the ribs and 6 degrees after that.
+- **More or fewer**: `SWAP` in `source/deckplan.py` lists the 16 rooms that were something else before. No other room moved or changed its number.
+
+- **Pods**: 2.3 m across, two each side of the windows, with their noses through the hull. On the shell each one shows as an orange cap with a porthole, a hazard ring and its number, exactly outside the pod it belongs to. The trench ribs there are slimmer and stand clear of the caps, airlocks and windows of both decks (`bay_rib()` in `source/build_ship.py`). `PODX` and `AX` in `source/pods.py` and `pod_port()` in `source/deckplan.py` must agree.
 - **Pod 2 is open** and can be walked into: step up, seats, console, porthole with a view out. The other hatches are shut and do not open yet; no pod launches yet.
 - **Along the corridor wall**: survival suits in three sizes and one for the cat, launch desk, roll-call board, instructions in three pictures, ration shelf, spare air and a cutaway model.
 - **Settings**: `Setting_A` a practice drill with test dummies, `Setting_B` somebody has moved into pod 2, `Setting_C` pod 4 came back. `rooms.json` picks one per room as `variant`; hide the other two.
@@ -324,7 +329,7 @@ The displays now need two pictures. `screens_emissive.png` is 2048 x 8192, the l
 
 ## Deck plan: rooms and windows
 `source/deckplan.py` is the single source for rooms and windows. It lists the rooms on each deck, and the shell build places the windows from it.
-The current plan has 1,226 rooms of 79 types and 1,926 windows. Rooms of one type can share an interior.
+The current plan has 1,226 rooms of 79 types and 1,908 windows. Rooms of one type can share an interior.
 
 - **Deck grid**: a floor at every multiple of 4 m. Deck n is at Y = 92 - 4n, so deck 1 is the bridge and deck 38 the hangar.
 - **Rooms**: a multiple of 4.8 m wide (less 0.3 m for the wall between), 6 m deep, 3.4 m high, starting 0.6 m inside the hull.

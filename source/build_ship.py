@@ -51,13 +51,17 @@ cyl(cmd, (0, 412, 0), (0, 413.2, 0), 5.4, 4.8, 24, STRIP, OFF); cyl(cmd, (0, 413
 for a in range(4):
     c, sn = math.cos(a*math.pi/2+.785), math.sin(a*math.pi/2+.785); cyl(cmd, (c*9, 395, sn*9), (c*3, 436, sn*3), .5, .3, 6, HULL, GREY)
 # trench structures at the equator
+RIBS = []
 def bay_rib(x, y, sx):
-    """ribs beside an escape pod room stand square to the wall, slim, in the gaps between the pods"""
-    for o, e, n, z, slots in deckplan.BAYS:
-        u = (V((sx*x, y, 0))-o).dot(e)
-        if abs(u) < 10.6 and (V((sx*x, y, 0))-o).length < 11:
-            u = min(slots, key=lambda q: abs(q-u)); w = .34 if abs(u) in (6.2, 5.35) else .62; old = cmd.M; c = o+e*u; cmd.mat(M(((e.x, n.x, 0, c.x), (e.y, n.y, 0, c.y), (0, 0, 1, 0), (0, 0, 0, 1)))); box(cmd, (0, 1.2, 0), (w, 3.0, 7.5), HULL, GREY); [box(cmd, (0, 2.72, q), (w+.12, .10, .5), HULL, RUST) for q in (.4, 1.6, 2.8)]; cmd.mat(old); return True
-    return False
+    """a rib of the trench near escape pods or an airlock, on either deck: it stands square to the wall, slim, at the nearest place that is clear of pods, locks and windows"""
+    p = V((sx*x, y, 0)); near = [b for b in deckplan.BAYS if (V((*b[0].xy, 0))-p).length < 11.5]
+    if not near: return False
+    o, e, n, _, _ = min(near, key=lambda b: (V((*b[0].xy, 0))-p).length); o = V((*o.xy, 0)); U = lambda q: (V((q.x, q.y, 0))-o).dot(e); mine = lambda q: abs((V((q.x, q.y, 0))-o).dot(n)) < 3
+    stop = [(U(c), 1.47) for c, d in deckplan.PODS if abs(c.z) < 5 and c.x*sx > 0 and mine(c)]+[(U(q[0]+q[1]*k), 1.95) for q in near for k in q[4]]+[(U(q), .80) for r in deckplan.ROOMS if r['area'] == 'Equator gallery' for q in r['wins'] if q.x*sx > 0 and mine(q)]+[(U(q), 2.4) for q in RIBS if q.x*sx > 0 and mine(q)]
+    u0 = U(p); u = next((u for k in range(100) for u in (u0+k*.05, u0-k*.05) if all(abs(u-a) >= r-1e-6 for a, r in stop)), None)
+    if u is None: print('RIB left out at', [round(q) for q in p]); return True
+    c = o+e*u; RIBS.append(c); w = .34 if any(abs(u-a) < 1.75 and r == 1.47 for a, r in stop) else .62; old = cmd.M
+    cmd.mat(M(((e.x, n.x, 0, c.x), (e.y, n.y, 0, c.y), (0, 0, 1, 0), (0, 0, 0, 1)))); box(cmd, (0, 1.2, -DIG/2), (w, 3.0, 7.5+DIG), HULL, GREY); [box(cmd, (0, 2.72, q), (w+.12, .10, .5), HULL, RUST) for q in (.4, 1.6, 2.8)]; cmd.mat(old); return True
 if LOD < 2:
     for sx in (1, -1):
         cmd.mat(M.Diagonal((sx, 1, 1, 1)))
@@ -65,8 +69,10 @@ if LOD < 2:
             L = int((y1-y0)/9)
             for i in range(L):
                 t = (i+.5)/L; y = lerp(y0, y1, t); x = lerp(a[4][0], b[4][0], t)
-                if not bay_rib(x, y, sx): box(cmd, (x+1.9, y, 0), (4.4, 1.2, 7.6), HULL, GREY)
+                if not bay_rib(x, y, sx): box(cmd, (x+1.9, y, -DIG/2), (4.4, 1.2, 7.6+DIG), HULL, GREY)
     cmd.mat(M())
+
+if RIBS: print('RIBS beside pods and locks, x y:', [(round(c.x, 1), round(c.y, 1)) for c in RIBS if c.x > 0], 'port alike:', len(RIBS))
 
 # ------------------------------------------------------------------ SUPERSTRUCTURE + BRIDGE
 sup = Sec('Bridge'); ENV = []                       # outlines of the blocks with rooms in them: (area, bottom corners, top corners)
@@ -382,7 +388,7 @@ def env(area, z):
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
 if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))
-if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(q), IRIS[n][0]] for n, q in SOCK if n in IRIS], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
+if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(q), IRIS[n][0]] for n, q in SOCK if n in IRIS], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES, pods=[[list(a), list(b)] for a, b in deckplan.PODS]), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
 if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls

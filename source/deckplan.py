@@ -21,6 +21,9 @@ DECKS = {'T': {40: ['Stores', 'Workshop'], 44: ['Mess hall', 'Galley', 'Lounge',
          'E': {0: ['EVA prep', 'Escape pods', 'Crew cabin', 'Crew cabin', 'Stores'], -4: ['Workshop', 'Stores', 'Machinery room', 'Escape pods']},
          'H': {-44: ['Office', 'Stores'], -48: ['Pilot cabin']*3+['Stores'], -52: ['Lounge', 'Briefing room']},
          'R': {68: ['Machinery room', 'Workshop', 'Stores'], 72: ['Reactor control', 'Computer room', 'Machinery room'], 76: ['Crew cabin', 'Crew cabin', 'Office'], 80: ['Machinery room', 'Observation room']}}
+# rooms that became escape pod rooms. Written as a list by id, so that no other room moves or changes its number
+SWAP = {*(f'24E{s}{i}' for s in 'SP' for i in ('03', '05', '08', '10')), '06TS02', '06TP02', '36HF01',      # forward: workshops and bow machinery rooms on deck 24, two briefing rooms on deck 6, a lounge above the hangar
+        '06RS04', '06RS07', '06RP04', '06RP07', '03RS01'}                                                 # aft: the four empty generator rooms on deck 6, one machinery room on deck 3 above the cabins
 AREA = {'T': 'Command tower', 'E': 'Equator gallery', 'H': 'Hangar block', 'R': 'Reactor housing', 'B': 'Bridge'}
 ROOMS = []; _n = {}
 deck_no = lambda z: round((92-z)/4)
@@ -44,7 +47,9 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
             kind = seq[i % len(seq)]; i += 1; w = TYPES[kind][0]
             if w > n-k: kind = next((t for t in ('Office' if area != 'H' else 'Office', 'Stores') if TYPES[t][0] <= n-k), None); w = TYPES[kind][0] if kind else 0
             if not kind: break
-            a, b = (u1-(u1-u0-n*MOD)-(k+w)*MOD, u1-(u1-u0-n*MOD)-k*MOD) if rev else (u0+k*MOD, u0+(k+w)*MOD); k += w
+            key = f'{deck_no(z):02d}{area}{side}'; trim = 0.
+            if f'{key}{_n.get(key, 0)+1:02d}' in SWAP: kind = 'Escape pods'; trim = (w-TYPES[kind][0])*MOD/2; assert trim >= 0, key      # a pod room is 4 modules wide; what is left of a wider room is locker space at both ends
+            a, b = (u1-(u1-u0-n*MOD)-(k+w)*MOD, u1-(u1-u0-n*MOD)-k*MOD) if rev else (u0+k*MOD, u0+(k+w)*MOD); k += w; a += trim; b -= trim
             if any(skip(at(lerp(a, b, q/8), z+2)) for q in range(9)): continue
             nw = TYPES[kind][1]; slots = round((b-a)/PITCH)
             # windows sit on a 1.6 m grid, grouped about the middle of the room, never on a party wall
@@ -55,14 +60,14 @@ def window_wall(s, p, area, side, rev=False, turn=(0, 0), blocked=lambda q: Fals
                 wins.append((q, mid))
             if not wins: continue                              # nothing visible from outside: not an outer room
             inner = min((at((a+b)/2, zz)-O).dot(out) for zz in (z, z+3.4))-SKIN; g = lambda u, d: O+e*(u-0)+out*(inner-d)
-            fp = [s.M @ V((*g(u, d).xy, z)) for u, d in ((a+.15, 0), (b-.15, 0), (b-.15, DEPTH), (a+.15, DEPTH))]
-            key = f'{deck_no(z):02d}{area}{side}'; _n[key] = _n.get(key, 0)+1; rid = f'{key}{_n[key]:02d}'; rg = _r.Random(rid); lit = rg.random() < .7; tone = rg.choice((0, 0, 0, 1))
-            ROOMS.append(dict(id=rid, type=kind, area=AREA[area], deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'F': 'forward', 'A': 'aft'}[side], width=round(b-a-.3, 2), depth=DEPTH, height=3.4, fp=fp, wins=[s.M @ m_ for _, m_ in wins], status='modelled' if kind in MODELLED else 'to model'))
+            fp, claim = ([s.M @ V((*g(u, d).xy, z)) for u, d in ((a-t+.15, 0), (b+t-.15, 0), (b+t-.15, DEPTH), (a-t+.15, DEPTH))] for t in (0, trim))
+            _n[key] = _n.get(key, 0)+1; rid = f'{key}{_n[key]:02d}'; rg = _r.Random(rid); lit = rg.random() < .7; tone = rg.choice((0, 0, 0, 1))
+            ROOMS.append(dict(id=rid, type=kind, area=AREA[area], deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'F': 'forward', 'A': 'aft'}[side], width=round(b-a-.3, 2), depth=DEPTH, height=3.4, fp=fp, claim=claim, wins=[s.M @ m_ for _, m_ in wins], status='modelled' if kind in MODELLED else 'to model'))
             if kind == 'Escape pods':
                 r_ = 1 if BAYSIDE(s, e, out) > 0 else -1           # pods are numbered from the left as seen inside
-                BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (-10.2, -6.2, -3.0, 3.0, 6.2, 10.2))); [pod_port(s, at((a+b)/2+k_*q, z+1.30), e, nrm, n_) for n_, (k_, q) in enumerate(((-r_, 7.7), (-r_, 4.7), (r_, 4.7), (r_, 7.7)))]
+                BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, ())); [pod_port(s, at((a+b)/2+k_*q, z+1.30), e, nrm, n_) for n_, (k_, q) in enumerate(((-r_, 7.7), (-r_, 4.7), (r_, 4.7), (r_, 7.7)))]
             if kind == 'EVA prep':
-                r_ = 1 if BAYSIDE(s, e, out) > 0 else -1; AIRLOCKS.append(rid); air_port(s, at((a+b)/2+r_*7.40, z), e, nrm, len(AIRLOCKS)); BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (-9.75, -5.35, 5.35, 9.75)))
+                r_ = 1 if BAYSIDE(s, e, out) > 0 else -1; AIRLOCKS.append(rid); air_port(s, at((a+b)/2+r_*7.40, z), e, nrm, len(AIRLOCKS)); BAYS.append((s.M @ at((a+b)/2, z), (s.M.to_3x3() @ e).normalized(), (s.M.to_3x3() @ out).normalized(), z, (r_*7.40,)))
             wall['wins'].setdefault(z, []).append((rid, [q for q, _ in wins], lit, tone, rg))
     for z, seq in DECKS[area].items():
         if z < zlo-.5 or z+4 > zhi+.6: continue
@@ -181,17 +186,20 @@ def draw_walls():
 
 BAYSIDE = lambda s, e, out: (s.M.to_3x3() @ out).cross(V((0, 0, 1))).dot(s.M.to_3x3() @ e)
 AIRLOCKS = []
-BAYS = []                                              # escape pod rooms: middle of the outer wall at the floor, direction along it, outward, floor height
+BAYS = []                                              # escape pod and EVA rooms: middle of the outer wall at the floor, direction along it, outward, floor height, places of the airlocks along the wall
+PODS = []                                              # outer end of every pod: middle of the cap and the way out, in ship space
 def pod_port(s, c, e, n, k):
-    """outside end of one escape pod (see pods.py): hazard ring, bolts and an orange nose cap with a porthole. c = centre on the hull, e along it, n outward"""
+    """outside end of one escape pod (see pods.py): hazard ring, bolts and an orange nose cap with a porthole. c = centre on the hull, e along it, n outward.
+    Pods lie level. In a wall that leans, the ring sits on the end of a level tube, as far out as the lean needs"""
+    lean = 1.42*abs(n.z)/math.hypot(n.x, n.y); n = V((n.x, n.y, 0)).normalized(); c = c+n*lean; back = -2*lean-.05 if lean > .02 else 0.; PODS.append((s.M @ c, (s.M.to_3x3() @ n).normalized()))
     up = n.cross(e) if n.cross(e).z > 0 else e.cross(n); P = lambda r, t, d: c+(e*math.cos(t)+up*math.sin(t))*r+n*d; N = (24, 16, 10)[LOD]; T = [2*math.pi*i/N for i in range(N+1)]; ccw = e.cross(up).dot(n) > 0
     def turn(prof, col, m_=IRISM):
         for (r0, d0), (r1, d1) in zip(prof, prof[1:]):
             for i, (t, u) in enumerate(zip(T, T[1:])):
                 q = [P(r0, t, d0), P(r0, u, d0), P(r1, u, d1), P(r1, t, d1)] if r1 > 1e-6 else [P(r0, t, d0), P(r0, u, d0), P(0, 0, d1)]; s.face(q if ccw else q[::-1], m_, col[i % len(col)], len(col) == 1)
     BK = (.03, .03, .035); Y = (.95, .60, .05); OR = (.95, .26, .03); CR = (.85, .80, .68)
-    if LOD == 2: turn([(1.25, .05), (1.25, .25), (0, .45)], (OR,)); return
-    turn([(1.42, 0), (1.42, .14)], (GREY,)); turn([(1.42, .14), (1.18, .14)], (Y, BK) if LOD else (Y, Y, BK, BK)); turn([(1.18, .14), (1.15, .06)], (BK,)); turn([(1.15, .06), (1.08, .06)], (OFF,), BAY); turn([(1.08, .06), (1.06, .30), (.94, .46), (.62, .58), (.60, .56)], (OR,)); turn([(.60, .56), (0, .57)], (CR,))
+    if LOD == 2: turn([(1.25, back or .05), (1.25, .25), (0, .45)], (OR,)); return
+    turn([(1.42, back), (1.42, .14)], (GREY,)); turn([(1.42, .14), (1.18, .14)], (Y, BK) if LOD else (Y, Y, BK, BK)); turn([(1.18, .14), (1.15, .06)], (BK,)); turn([(1.15, .06), (1.08, .06)], (OFF,), BAY); turn([(1.08, .06), (1.06, .30), (.94, .46), (.62, .58), (.60, .56)], (OR,)); turn([(.60, .56), (0, .57)], (CR,))
     disc_ = lambda o, r, d, m_, col, n_=16: s.face([o+(e*math.cos(t)+up*math.sin(t))*r+n*d for t in [2*math.pi*i/n_ for i in range(n_)]][::1 if ccw else -1], m_, col)
     o = c+up*.50; q = o-c; disc_(o-up*.16, .24, .585, IRISM, BK); b = len(s.f); disc_(o-up*.16, .17, .600, RWIN, OFF, 12); s.uvs[b] = [((1+.5+.40*math.cos(2*math.pi*i/12))/8, .5+.40*math.sin(2*math.pi*i/12)) for i in range(12)][::1 if ccw else -1]
     if LOD: return
