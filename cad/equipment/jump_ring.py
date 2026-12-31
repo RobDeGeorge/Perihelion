@@ -49,8 +49,12 @@ def bar(a, b, w, h, side, t=None):
     u = n([q-p for p, q in zip(a, b)]); s = n(side); v = x(u, s)
     f = lambda w, h: prism([[a[i]+s[i]*w/2*i0+v[i]*h/2*i1 for i in range(3)] for i0, i1 in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [q-p for p, q in zip(a, b)]); return cut(f(w, h), f(w-2*t, h-2*t)) if t else f(w, h)
 STEP = 1.5                                                                                 # the arms run level this far before and behind a hoop, so that it clears them
-def way(stepped=True): return [(2.45, R-RC+.25)]+[(y+e, r+1.75) for y, r in HO for e in ((-STEP, STEP) if stepped and y != HO[-1][0] else (-STEP, 0) if stepped else (0,))]
+def way(stepped=True): return [(3.10, R-1.5)]+[(y+e, r+1.75) for y, r in HO for e in ((-STEP, STEP) if stepped and y != HO[-1][0] else (-STEP, 0) if stepped else (0,))]
 def arm(d, stepped=True, t=.02): w = way(stepped); s = (0, 0, 1); return [bar(P(0, r0, d*d0), P(0, r1, d*d1), .64, .64, s, t) for (d0, r0), (d1, r1) in zip(w, w[1:])]
+PW, PT = .50, .06                                                                          # each arm ends in a post along the radius, which slides in a sleeve on the clamp: ring and cage grow and shrink apart, eight posts a side keep the middle
+def post(d): b = lambda h, r0, r1: box((r0, min(d*(3.05-h), d*(3.05+h))+Y, Z-h), (r1, max(d*(3.05-h), d*(3.05+h))+Y, Z+h)); return cut(b(PW/2, R-1.9, R+.6), b(PW/2-PT, R-1.84, R+.54)), b(PW/2, R-1.9, R+.6)
+def guide(d):
+    g, t = PW/2+.006, .06; b = lambda y0, y1, h: box((R-.9, Y+min(d*y0, d*y1), Z-h), (R+.4, Y+max(d*y0, d*y1), Z+h)); return cut(cut(b(2.4, 3.05+g+t, g+t), box((R-2, Y+min(d*(3.05-g), d*(3.05+g)), Z-g), (R+2, Y+max(d*(3.05-g), d*(3.05+g)), Z+g))), revolve(octagon(RC+.561, 0), O, AX))
 def machine():
     L = []
     for j, (y, r) in enumerate(HO):
@@ -58,7 +62,7 @@ def machine():
         v = box((r-.1-(.75-.12*j), Y+y-.75, Z-.10), (r-.1, Y+y+.75, Z+.10)); L.append(Part(f'Vane of hoop {j+1}', v, 'copper', [m.Multiplied(t) for m in sides for t in spin(VANES, VANES)]))
         o = [(r+1.1, Y+y-1.25, Z-1.1), (r+1.6, Y+y+1.25, Z+1.1)]; g = .025; pad = cut(box(*o), box([c+g for c in o[0]], [c-g for c in o[1]])); half = rot(O, AX, pi/8); L.append(Part(f'Magnet housing of hoop {j+1}', pad, 'steel S690QL', [m.Multiplied(half).Multiplied(t) for m in sides for t in spin(8, 8)]))
         q = lambda a, b, h: [(a, Y+y-h, Z), (b, Y+y-h, Z), (b, Y+y+h, Z), (a, Y+y+h, Z)]; L.append(Part(f'Tie ring {j+1}', cut(revolve(q(r+1.75-.16, r+1.75+.16, .16), O, AX), revolve(q(r+1.75-.144, r+1.75+.144, .144), O, AX)), 'steel S690QL', sides))
-    for d in (-1, 1): L.append(Part(f'Cage arm {"aft" if d < 0 else "fore"}', compound(arm(d)), 'steel S690QL', [rot(O, AX, pi/8).Multiplied(t) for t in spin(8, 8)]))
+    for d in (-1, 1): L.append(Part(f'Cage arm {"aft" if d < 0 else "fore"}', compound([post(d)[0]]+[cut(q, post(d)[1]) for q in arm(d)]), 'steel S690QL', [rot(O, AX, pi/8).Multiplied(t) for t in spin(8, 8)])); L.append(Part(f'Guide of a cage arm {"aft" if d < 0 else "fore"}', guide(d), 'steel S690QL', [rot(O, AX, pi/8).Multiplied(t) for t in spin(8, 8)], (.80, .45, .15)))
     return L
 # ---- saddles and arms to the walls, plates of S-141
 ARM_Z = 12.; AP = RC+.56; L0 = 5.6; HW, AJ, ROWS, SY = .95, .42, (-1.7, 0, 1.7), 2.3; GROW = 500e6/165e9*R2; GN, ACC = 1.10*9.81, .5; TR = .55; PJ, HJ, JH, STROKE = .285, .375, 1.0, .30      # saddles and arms hold the outer coil, the links hold the ring; half length of a shoe, places of its jacks; growth of the outer coil at full charge; jacks: piston and housing radius, height at rest, stroke
@@ -105,10 +109,13 @@ def carry(R=R2, AP=AP2):
 YC = AP2+.35+3.2                                                                          # middle of a crane from the plane of the coils, nearest place
 def cranes():
     at = [move((0, e*YC, 0)) for e in (-1, 1)]; g = [cut(box((-36.3, Y+e*2.4-.45, 32.5), (36.3, Y+e*2.4+.45, 36.5)), box((-36.26, Y+e*2.4-.41, 32.54), (36.26, Y+e*2.4+.41, 36.46))) for e in (-1, 1)]
-    return [Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
+    tr = [box((7, Y-2.85, 36.56), (11, Y+2.85, 36.62)), box((7, Y-2.85, 36.90), (11, Y+2.85, 36.95))]+[box((7+i, Y-2.85, 36.62), (7.04+i, Y+2.85, 36.90)) for i in (0, .98, 1.98, 2.98, 3.96)]
+    cl = [fuse(box((min(e*36.50, e*36.56), Y+q-.4, 34.55), (max(e*36.50, e*36.56), Y+q+.4, 35.62)), box((min(e*36.50, e*36.85), Y+q-.4, 34.55), (max(e*36.50, e*36.85), Y+q+.4, 34.64))) for e in (-1, 1) for q in (-2.4, 2.4)]
+    return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
 def build(): return ring(), outer(), machine(), carry(), cranes()
 if __name__ == '__main__':
     A, D, B, C, E = build(); ALL = A+D+B+C+E; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
+    from generators import overlaps
     bad = []; by = lambda n, L=ALL: [p for p in L if p.name.startswith(n)]
     def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or bad.append(what)
     fib = by('Outer coil, bands')[0].m*N; check('fibre of the outer coil', f'{fib:,.0f} t, field needs {FO["F2"]/500*2*pi*R2*1.6:,.0f}; {FO["F2"]:,.0f} MN round the coil', fib >= .999*FO['F2']/500*2*pi*R2*1.6)
@@ -117,6 +124,8 @@ if __name__ == '__main__':
     cage = compound([p.all() for p in by('Cage')+by('Magnet')+by('Tie')])
     for j, (y, r) in enumerate(HO):
         for d in (-1, 1): g = gap(swept(r, d*y, j), cage); check(f'hoop {j+1} {"aft" if d < 0 else "fore"} turns free of the cage', f'{g:.3f} m', g > .1)
+    G_ = by('Guide'); g = min(gap(a.all(), b.all()) for a, b in zip(by('Cage arm'), G_)); check('posts slide in the guides', f'gap {g*1e3:.0f} mm, 200 mm of way each way', .003 < g < .01); g = min(gap(p.all(), q.all()) for p in by('Cage arm') for q in by('Clamp')+by('Bands')); check('arms and posts clear of the ring', f'{g:.2f} m', g > .1); o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in G_+by('Clamp')+by('Cage arm')]); check('guides clear of clamps and arms', len(o_), not o_)
+    Q_ = 1.35*mb*GN/8/1e3; MB_ = Q_*(HO[0][0]-3.05)/2; wb = (.64**4-.60**4)/12/.32; check('cage arms carry the cage', f'{Q_:.1f} MN across an arm at 1.10 g, arm {MB_/wb:.0f} MPa, post {MB_/(2*(PW-PT)**2*PT):.0f} in shear, limits 627 and 362', MB_/wb < 627 and MB_/(2*(PW-PT)**2*PT) < 362); sh = .003*R; check('way of the guides', f'{sh*1e3:.0f} mm if the ring cools to 20 K and the cage stays warm, {-FO["F1"]/RO.FIB1/165e3*R*1e3:.0f} mm at 0.28 TJ', sh+.03 < .2)
     clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
     g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)
     g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in E); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)
@@ -131,6 +140,6 @@ if __name__ == '__main__':
     g = min(gap(by(f'Stop {k+1}')[0].all(), by(f'Shoe {k+1} under')[0].all()) for k in (0, 1)); check('stops beside the shoes', f'gap {g*1e3:.0f} mm', .005 < g < .03); T_ = compound([p.all() for p in by('Tie 1')+by('Tie 2') if 'lug' not in p.name]); g = min(gap(T_, p.all()) for p in by('Outer coil, bands')+by('Outer coil, clamp')+by('Shoe')+by('Stop')); check('rods clear of coil, shoes and stops', f'{g:.2f} m', g > .02)
     NL = 1.35*(mr+mb)*GN/12/1e3; k1 = 1/(2*LL/(80e9*LW*.06)+(2*LL)**3/(12*206e9*.06*LW**3/12))/1e9; b = LW/9-.008; check('links hold the coils in one plane', f'{24*k1:.0f} MN/mm without pins and lugs, needed more than {FO["k"]:.2f}', 24*k1 > 10*FO['k'])
     check('links carry the ring', f'{NL:.1f} MN in the most loaded: strut {NL/(LW*.06):.0f} MPa, necks {NL/(5*b*.20):.0f}, pin {NL/8/(pi*.1**2):.0f} in shear, lugs {NL*.83/(4*b*.52**2/6):.0f} in bending, limit 627', NL*.83/(4*b*.52**2/6) < 627 and NL/(LW*.06) < 627); rel = GROW-FO['F1']/RO.FIB1/165e3*R; print(f'   the coils move {rel*1e3:.0f} mm apart in radius; the struts turn by {math.degrees(rel/2/LL):.1f} degrees')
-    from generators import overlaps; from OCP.gp import gp_Trsf as _T; one = lambda p: Part(p.name, p.shape, p.rho if isinstance(p.rho, str) else 'steel S690QL', p.at[:max(1, len(p.at)//2)]); o_ = overlaps([one(p) for p in C]); [print('     ', *q) for q in o_]; check('no two parts of the saddles and arms in the same place', len(o_), not o_)
+    from OCP.gp import gp_Trsf as _T; one = lambda p: Part(p.name, p.shape, p.rho if isinstance(p.rho, str) else 'steel S690QL', p.at[:max(1, len(p.at)//2)]); o_ = overlaps([one(p) for p in C]); [print('     ', *q) for q in o_]; check('no two parts of the saddles and arms in the same place', len(o_), not o_)
     K_ = [Part(p.name, p.shape, 'steel S690QL', p.at[:1]) for p in by('Link')]+[Part(p.name, p.shape, 'steel S690QL', p.at) for p in by('Clamp')+by('Outer coil, clamp')]; o_ = overlaps(K_); [print('     ', *q) for q in o_]; check('links clear of each other and the clamps', len(o_), not o_)
     print('failed:', bad or 'none'); None if os.environ.get('NOSTEP') or bad else print(write('jump_ring', ALL)); sys.exit(bool(bad))
