@@ -1,0 +1,35 @@
+"""Step 31, sheet S-156: floor FL7 under the reactor. Field plates pull it up as the reactor presses it down.   run: python struct_react.py"""
+import math, numpy as np, struct_big as B, struct_floor as C, struct_calc as Q
+from struct_big import head, say, check, CHECKS, LINES
+from struct_calc import E, FH, PD
+N0 = len(CHECKS); H = B._H.HALL; X0, X1, Y0, Y1 = -34., 34., H['y0'], H['y1']; LA, LB = X1-X0, Y1-Y0
+RW = (7700., 15800., 27200.); RF, YC = 11.3, -344.; NF = 47.; D7 = 3.9          # weight, t: least, middle, most (CAD, reactor_weight.py); circle of the feet; MN a foot at most, drives pushing
+FT = [(RF*math.cos(a), YC+RF*math.sin(a)) for a in (math.pi*k/4+math.pi/8 for k in range(8))]; MID = (-22., 22., -366., -322.)          # thick field
+G_ = 1.35; Hh = 13.5          # m, height of the centre of mass over the floor is in NF already
+head('31  Floor FL7 under the reactor (S-156)')
+say(f'The 3D CAD set estimates the reactor at {RW[0]:,.0f} to {RW[2]:,.0f} t, middle {RW[1]:,.0f}, most of it in nine magnet rings. The floor of 25 kPa cannot carry that. The first idea was eight legs through the cistern down into the frames of the hull. But the field plates under the reactor are in the hall floor: they pull the reactor down and are pulled up themselves. Legs to the hull would leave that upward pull in the hall floor, {RW[2]*9.81/1e3:.0f} MN, and it would have to come back to the hull through the columns of the cistern.')
+say(f'So the floor itself takes both. Between the hall floor at -32 and the roof of the cistern at -36 there are 4 m, free of pipes. One piece fills them: plate, webs, plate, {D7} m deep over the whole hall. The reactor stands on it with eight feet on a circle of {2*RF:.1f} m. Nothing stands in the cistern, so hot coolant drained into it finds no leg of the reactor.')
+res = {}
+def solve(F, tot_all, q):
+    """F MN a foot with the factor; uplift over the whole hall (even), or only within the thick field (near)"""
+    P = [(f, x-X0, y-Y0) for f, (x, y) in zip(F, FT)]; return C.plate(LA, LB, [(f, x, y, 2.4) for f, x, y in P], -sum(F)/LA/LB+q, 69, 81)
+nv = lambda x, y: math.sqrt(x*x-x*y+y*y)
+gx, gy = np.linspace(X0, X1, 69), np.linspace(Y0, Y1, 81); inn = (abs(gx[:, None]) <= 22) & (abs(gy[None, :]-YC) <= 22)
+Nv = RW[2]*9.81/8/1e3; dN = NF-Nv; lean = [G_*(Nv-dN*(y-YC)/(RF*math.cos(math.pi/8))) for _, y in FT]; even = [G_*Nv]*8
+Ms = Vs = Mo = Vo = 0.; WM = np.zeros((69, 81))
+for F in (even, lean):
+    for q in (0., PD, -PD): a, b, v = solve(F, 0, q); m = np.sqrt(a*a-a*b+b*b); WM = np.maximum(WM, m); Ms, Mo, Vs, Vo = max(Ms, m[inn].max()), max(Mo, m[~inn].max()), max(Vs, v[inn].max()), max(Vo, v[~inn].max())
+TM, TO, WMx, WOx, SPM, SPO = 40., 25., 30., 20., 2.5, 5.
+cap = lambda t, b: min(FH, 4*math.pi**2*E/12/.91*(t/b)**2/1.1); vc = lambda tw, b=1000.: min(FH/math.sqrt(3), 5.34*math.pi**2*E/12/.91*(tw/b)**2/1.1)
+check('Floor FL7, middle 44 x 44 m, plates 40', f'{Ms:.0f} MNm/m, feet and air on one side', Ms/D7/TM*1e3, cap(TM, 625), 'MPa'); check('Floor FL7, outside, plates 25', f'{Mo:.0f} MNm/m', Mo/D7/TO*1e3, cap(TO, 625), 'MPa')
+check('Webs in the middle, 30', f'every {SPM} m both ways, stiffener every 1.0 m', Vs*SPM/(D7*WMx)*1e3, vc(WMx), 'MPa'); check('Webs outside, 20', f'every {SPO:.0f} m both ways, stiffener every 1.0 m', Vo*SPO/(D7*WOx)*1e3, vc(WOx), 'MPa')
+FM = G_*NF; LW = 4*2.4; TRG = 50.; check('Foot of the reactor', f'{FM:.0f} MN on cross and ring webs of {TRG:.0f}, foot 2.4 x 2.4 m', FM/(LW*TRG)*1e3, FH, 'MPa'); check('Cross and ring webs, shear', '4 faces, 3.9 m', FM/(4*D7*TRG)*1e3, FH/math.sqrt(3), 'MPa')
+SH_ = 1.35*RW[2]*.5/1e3; check('Keys of the feet', f'{SH_:.0f} MN along the ship from the drives, 8 keys 300 x 1,000', SH_/8/(.3*1.)*1.5, FH/math.sqrt(3), 'MPa')
+W7 = ((44*44)*(2*TM+WMx*D7*2/SPM)+(LA*LB-44*44)*(2*TO+WOx*D7*2/SPO))*7.85/1e3*1.18+8*2.4*4*D7*TRG*7.85/1e3
+say(f'The reactor presses with {G_*RW[2]*9.81/1e3:.0f} MN, factor {G_}. The drives push the ship with 0.5 m/s²: the aft feet get up to {NF:.0f} MN each, the fore feet {2*Nv-NF:.0f}. No foot lifts. Taken: the plates pull evenly over the hall. If they pull mostly right under the reactor, the floor has less to do.')
+say(f'The beams FB1 and FG1 of S-144 and S-154 become a part of this floor: FB1 stiffens the upper plate every 2.5 m, the webs stand on the lines of FG1 and between. The shafts of the reactor cooling and the sleeves of the cells go through between two webs. The columns CC4 below stay: they prop the floor and hold its lower plate if the cistern is under pressure.')
+say(f'Heat: when hot coolant lies in the cistern, the lower plate is the ceiling over it. It needs the lining of the cistern on its underside, 0.3 m of brick on anchors, and air through the webs. What the coolant is and how hot, is not known, so this is not calculated.')
+say(f'Steel about {round(W7, -2):,.0f} t in place of 750 t of beams. Not checked: the base of the reactor above its feet, one drive failing (it pushes less than both together), holes near a foot. The weight is an estimate with a wide range; the floor is made for its top.')
+MYF = CHECKS[N0:]; bad = [c for c in MYF if c[2] > c[3]]
+if __name__ == '__main__':
+    print('\n'.join(LINES[next(i for i, l in enumerate(LINES) if l.startswith('#31')):])); [print(f'{a:44s} {b:62s} {d:8.0f} {c:8.0f} {u:4s} {d/c:5.2f}', '<<<' if d > c else '') for a, b, d, c, u in MYF]; print(W7)

@@ -43,7 +43,7 @@ say(f'Small items. Under each cooling shaft the cistern floor gets a plate of 25
 say('Bulkhead PB1 on deck 23 may step beside the doors: 2.3 m at x 67.42, y 321.65, and 0.3 m at x 58.62, y 346.27, both sides. Four corners each side get a post, box 300 x 16, welded to floor and ceiling; the return wall is PB1 too, and floor and ceiling between the two lines must hold pressure like the rest.')
 WTF = 2*FP_['W']*.82+FO1['W']+FO2['W']; WH_ = (G.FB.kg*68*80/G.SPB+G.FG.kg*68*8)/1e3
 say(f'Steel: {round(2*FP_["W"]*.82, -2):,.0f} t for both hydrogen floors, {round(FO1["W"], -1):,.0f} t and {round(FO2["W"], -1):,.0f} t for the oxygen floors, {round(WH_, -1):,.0f} t of beams in the reactor hall. It was not in any count before.')
-say('Assumed: edges as hinges, hydrogen floor as a full rectangle (on the safe side), feet of the drums as four points each, legs of the balls as in the 3D model, 8.62 m from the middle. The reactor itself: weight not known, taken as 25 kPa over the floor. Not checked: pipe holes near a leg, a tank that slips off its feet.')
+say('Assumed: edges as hinges, hydrogen floor as a full rectangle (on the safe side), feet of the drums as four points each, legs of the balls as in the 3D model, 8.62 m from the middle. The reactor hall is taken with 25 kPa here; the reactor itself stands on floor FL7, S-156. Not checked: pipe holes near a leg, a tank that slips off its feet.')
 MYQ = CHECKS[N0:]; bad = [c for c in MYQ if c[2] > c[3]]
 if __name__ == '__main__':
     print('\n'.join(LINES[next(i for i, l in enumerate(LINES) if l.startswith('#29')):])); [print(f'{a:40s} {b:58s} {d:8.0f} {c:8.0f} {u:4s} {d/c:5.2f}', '<<<' if d > c else '') for a, b, d, c, u in MYQ]
