@@ -129,3 +129,11 @@ Decided by the owner on 31 December: hot gas (helium and xenon) instead of steam
 - GR panels: GR-A1, -A2, -B1, -B2 in the hall, not on a cell wall. IL-NA-1 to -4 stay, one a cell.
 - Rooms on deck 6 that become free: drawn as reserve stores, with normal sprinklers and detection, until the owner gives them a use.
 
+**Hood, bridges and cell coolers, study of set M, 31 December; decided by the lead. Goes before the hood of the 3D CAD set where they differ.**
+- The hood with two open ends goes: its gas needs 25 m to people, and the hall does not have it. New for all four cells: a closed hood over the whole roof, about 90 m2, with a top of stainless wire mesh (0.5 mm wire, 85 mm thick, 33 kg/m2, about 3 t) that takes the heat out of the gas, and a plate over the flaps that spreads it. Gas behind it about 110 degC and 22 m/s upwards, both ends open; peak in the cell about 48 kPa. Lifts off with the roof. To be calculated by the 3D CAD set, to be confirmed by a maker.
+- The gaps beside the cells stay open. Nobody on the roof of a cell while its set runs.
+- Bridges and the ring walkway over the cells: tight steel floor, closed sides 2.0 m high, 1 kPa from below. No lock, they stay open. Up there about 20 K more and 7 m/s for some seconds.
+- Two fan coils in every cell, one runs, 60 kW, 3.3 m3/s: 1.45 x 0.95 x 1.05 m, 550 kg each. In A1 at x 18.35 to 19.30, y -351.05 to -348.05, z -29.75 to -28.25; the other cells turned. An oil loop of their own, DN65, 12 to 22 degC, cooled by chilled water in the cold bay; opening 0.50 x 0.30 at (24.30, -349.00, -28.80). So the DN125 loop carries 243 kW, not 303.
+- Load of the whole change: about +20 kW, plus or minus 40. The aft radiators are short by about 1,540 kW.
+- Open: what cools the four big generators of the hall. If it is hydrogen, a burst beside them is a serious risk.
+
