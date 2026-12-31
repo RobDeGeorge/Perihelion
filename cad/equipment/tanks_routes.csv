@@ -1,37 +1,19 @@
 tank,set,run,system,m3 shared
 OT-32-1,M,HE OXY,helium cold,0.0010
 OT-32-1,P,GO-32 to OT-32-1,oxygen gas,0.0001
-OT-32-1,P,OT-32-1 outlet,liquid oxygen,0.0035
-OT-32-1,P,OT-32-1 vent,oxygen vent,0.0054
 OT-32-2,M,HE OXY,helium cold,0.0010
 OT-32-2,P,GO-32 to OT-32-2,oxygen gas,0.0001
-OT-32-2,P,OT-32-2 outlet,liquid oxygen,0.0035
-OT-32-2,P,OT-32-2 vent,oxygen vent,0.0054
 OT-32-3,M,HE OXY,helium cold,0.0010
 OT-32-3,P,GO-32 to OT-32-3,oxygen gas,0.0001
-OT-32-3,P,OT-32-3 outlet,liquid oxygen,0.0035
-OT-32-3,P,OT-32-3 vent,oxygen vent,0.0054
 OT-32-4,M,HE OXY,helium cold,0.0010
 OT-32-4,P,GO-32 to OT-32-4,oxygen gas,0.0001
-OT-32-4,P,OT-32-4 outlet,liquid oxygen,0.0035
-OT-32-4,P,OT-32-4 vent,oxygen vent,0.0054
 OT-32-5,M,HE OXY,helium cold,0.0010
 OT-32-5,P,GO-32 to OT-32-5,oxygen gas,0.0001
-OT-32-5,P,OT-32-5 outlet,liquid oxygen,0.0035
-OT-32-5,P,OT-32-5 vent,oxygen vent,0.0054
 OT-32-6,M,HE OXY,helium cold,0.0010
 OT-32-6,P,GO-32 to OT-32-6,oxygen gas,0.0001
-OT-32-6,P,OT-32-6 outlet,liquid oxygen,0.0035
-OT-32-6,P,OT-32-6 vent,oxygen vent,0.0054
 OT-32-7,M,HE OXY,helium cold,0.0010
 OT-32-7,P,GO-32 to OT-32-7,oxygen gas,0.0001
-OT-32-7,P,OT-32-7 outlet,liquid oxygen,0.0035
-OT-32-7,P,OT-32-7 vent,oxygen vent,0.0054
 OT-32-8,M,HE OXY,helium cold,0.0010
 OT-32-8,P,GO-32 to OT-32-8,oxygen gas,0.0001
-OT-32-8,P,OT-32-8 outlet,liquid oxygen,0.0035
-OT-32-8,P,OT-32-8 vent,oxygen vent,0.0054
 OT-32-9,M,HE OXY,helium cold,0.0010
 OT-32-9,P,GO-32 to OT-32-9,oxygen gas,0.0001
-OT-32-9,P,OT-32-9 outlet,liquid oxygen,0.0035
-OT-32-9,P,OT-32-9 vent,oxygen vent,0.0054

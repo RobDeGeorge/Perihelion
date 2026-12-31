@@ -8,10 +8,10 @@ const OPENS_AT: f32 = 3.4;
 /// The doors of a lock stand 3.4 m apart, so they open for somebody closer.
 const LOCK_OPENS_AT: f32 = 2.2;
 
-/// A leaf stands with its lower inner corner at `shut` and slides along its own X. `lock` is 0, or the number of an air lock: of its two doors
+/// A leaf stands with its lower inner corner at `shut` and slides along its own X. A leaf in one piece begins at `from` beside that point instead. `lock` is 0, or the number of an air lock: of its two doors
 /// (`door` 0 and 1) only the one nearer to you opens, and only while the other is shut. With `swing` a leaf turns about its hinge, the corner at `shut`, by that angle.
 #[derive(Component, Default)]
-struct Leaf { shut: Vec3, rest: Quat, slide: f32, swing: f32, width: f32, height: f32, open: f32, lock: usize, door: usize }
+struct Leaf { shut: Vec3, rest: Quat, slide: f32, swing: f32, from: f32, width: f32, height: f32, open: f32, lock: usize, door: usize }
 
 #[derive(Component)]
 struct Gates;
@@ -36,7 +36,7 @@ fn find_leaves(mut commands: Commands, new: Query<(Entity, &Name, &Transform, &G
         if !name.starts_with("Gate_") { continue }
         let Ok(x) = serde_json::from_str::<Value>(&extras.value) else { continue };
         let number = |k: &str| x[k].as_f64().unwrap_or_default() as f32;
-        commands.entity(entity).insert(Leaf { shut: transform.translation, rest: transform.rotation, slide: number("slide"), swing: number("swing"), width: number("width"), height: number("height"), open: 0.0, lock: number("lock") as usize, door: number("door") as usize });
+        commands.entity(entity).insert(Leaf { shut: transform.translation, rest: transform.rotation, slide: number("slide"), swing: number("swing"), from: number("from"), width: number("width"), height: number("height"), open: 0.0, lock: number("lock") as usize, door: number("door") as usize });
     }
 }
 
@@ -63,7 +63,7 @@ fn gates(time: Res<Time>, walker: Option<Single<&Walker>>, mut solids: ResMut<Dy
             transform.translation = leaf.shut + leaf.rest * Vec3::X * leaf.slide * eased;
         }
         if leaf.open < 0.8 {
-            let centre = transform.translation + leaf.rest * Vec3::X * leaf.width / 2.0 + Vec3::Y * leaf.height / 2.0;
+            let centre = transform.translation + leaf.rest * Vec3::X * (leaf.from + leaf.width / 2.0) + Vec3::Y * leaf.height / 2.0;
             solids.boxes.push(Solid { centre, rotation: leaf.rest, half: Vec3::new(leaf.width / 2.0, leaf.height / 2.0, 0.07) });
         }
     }

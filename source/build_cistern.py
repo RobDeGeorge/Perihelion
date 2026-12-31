@@ -40,7 +40,7 @@ def path(x0, y0, x1, y1):
     a, b, c, d = (min(x0, x1), ya-WAY/2, max(x0, x1), ya+WAY/2) if al else (xa-WAY/2, min(y0, y1), xa+WAY/2, max(y0, y1)); fc(col, [(a, b, F+.215), (c, b, F+.215), (c, d, F+.215), (a, d, F+.215)], UP, HULL, OFF)
 XP = [-50, -20, 0, 20, 50]; PY = [YA+3.0, YA+30, YA+60, YB-4]
 for y in PY: e = 57.1 if y == PY[1] else 54; path(-e, y, e, y)
-for x in XP: [path(x, a+WAY/2, x, b-WAY/2) for a, b in zip(PY, PY[1:])]
+for x in XP: [path(x, a+WAY/2, x, b-WAY/2) for a, b in zip(PY, PY[1:]) if (x, a) != (0, PY[1])]      # none under the dump pipes
 
 # ================================================================== COLUMNS AND ARCHES
 ZS = C-3.4                                                                                 # where the arches start
@@ -49,6 +49,9 @@ def head(s, up):
     k = shade(STONE, 1.15); u = up; b = lambda p, r, c=k, n=14: cabin.blob(s, (p[0], p[1], .85+u*p[2]), r, HULL, c, 1, n)
     b((0, 0, 0), (.62, .70, .84), k, 22); b((0, -.68, -.05), (.11, .16, .24)); b((0, -.72, -.18), (.16, .13, .10)); [(b((e*.25, -.60, .13), (.13, .09, .075), WHT), b((e*.25, -.675, .13), (.05, .04, .05), BLK, 8), b((e*.26, -.60, .29), (.18, .10, .045), OAK), b((e*.64, 0, .02), (.08, .17, .24))) for e in (-1, 1)]; b((0, -.60, -.42), (.24, .09, .05), shade(DRED, .7)); b((0, -.5, -.64), (.24, .2, .16))
     for i in range(11): a = pi*(i/10); b((.52*math.cos(a), .10-.12, .62+.1*math.sin(a)), (.17, .5, .17), OAK, 8)
+def coolant(x, y, h):
+    """how high 25,000 t of lead would stand: a yellow line 0.3 m over the floor round the foot of every column"""
+    box(cl, (x, y, F+.30), (2*h+.012, 2*h+.012, .05), PAINT, YEL); [text(cl, 'LEAD TO HERE.  HOT', .10, (x, y+e*(h+.004), F+.17), (-e, 0, 0), UP, PAINT, YEL, 1) for e in (-1, 1)]
 ODD = {(4, 3): 'head', (8, 5): 'head2', (2, 5): 'paint', (6, 1): 'new'}
 for i, x in enumerate(XC):
     for j, y in enumerate(YC):
@@ -57,6 +60,7 @@ for i, x in enumerate(XC):
         if abs(x) == halls.CIST['heavy']:                                                  # these two rows carry the double walls beside the reactor (S-133): steel boxes, 1.50 m square
             q = (.10, .45, .42) if kind == 'paint' else shade((.40, .46, .47), R.uniform(.9, 1.1)); solid(cl, (x-.75, y-.75, F), (x+.75, y+.75, C), HULL, q, .04); solid(cl, (x-1.15, y-1.15, F), (x+1.15, y+1.15, F+.12), MECH, GUN); [cyl(cl, (x+a*.97, y+b*.97, F+.12), (x+a*.97, y+b*.97, F+.24), .07, None, 6, MECH, STEEL) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
             for z in (F+3.2, F+6.4): box(cl, (x, y, z), (1.58, 1.58, .10), HULL, shade(q, .85))
+            coolant(x, y, .755)
             for e in (-1, 1): box(cl, (x-e*0, y+e*.755, F+1.1), (1.5, .02, .5), PAINT, YEL); text(cl, ('THE REACTOR IS UP THERE', 'I AM NOT DECORATIVE', 'OLDER BROTHER OF THE OTHERS', 'STRONG BUT SENSITIVE')[(i+j) % 4], .10, (x, y+e*.77, F+1.1), (-e, 0, 0), UP, PAINT, BLK, 1)
             continue
         solid(cl, (x-.85, y-.85, z0), (x+.85, y+.85, z0+.35), HULL, shade(k, .8)); lathe(cl, (x, y, z0+.35), [(.80, 0), (.84, .1), (.80, .2), (.68, .26), (.74, .34), (.68, .42), (.60, .5)], 20, HULL, k); r0, r1 = .60, .52; zt = ZS-1.05
@@ -66,8 +70,7 @@ for i, x in enumerate(XC):
         cyl(col, (x, y, F), (x, y, ZS), .72, None, 8)
         lathe(cl, (x, y, zt), [(.52, 0), (.60, .06), (.54, .12), (.56, .3), (.78, .72), (.95, .82)], 20, HULL, shade(k, 1.08)); [obox(cl, V((x+.66*math.cos(a), y+.66*math.sin(a), zt+.40)), V((-math.sin(a), math.cos(a), 0)), V((math.cos(a)*.5, math.sin(a)*.5, .86)), V((math.cos(a)*.86, math.sin(a)*.86, -.5)), .13, .24, .05, HULL, shade(k, .95)) for a in [q*pi/4 for q in range(8)]]
         box(cl, (x, y, ZS-.115), (1.9, 1.9, .23), HULL, shade(k, .85))
-        cyl(cl, (x+.0, y, F+7.2), (x, y, F+7.32), .585, None, 16, PAINT, (.85, .85, .8)) if (i+j) % 4 == 0 else None
-        if (i+j) % 4 == 0: [text(cl, 'FULL TO HERE: RUN', .11, (x, y+e*.60, F+7.22), (-e, 0, 0), UP, PAINT, DRED, 1) for e in (-1, 1)]
+        coolant(x, y, .85)
 def arch(p, d, L0, L1, w=.8):
     """round arch from p along d, clear span from L0 to L1, with the wall over it up to the roof"""
     n = 12; m, r = (L0+L1)/2, (L1-L0)/2; t = V((-d[1], d[0], 0)); d = V((*d, 0)); at = lambda u, z, e: V(p)+d*u+t*e*w/2+UP*z; A = [(m-r*math.cos(pi*i/n), ZS+min(r*.62*math.sin(pi*i/n), C-ZS-.35)) for i in range(n+1)]
@@ -93,15 +96,20 @@ for wx in WX:                                                                   
     for e in (-1, 1): fc(sh, [(wx+e*.96, WL, F), (wx+e*.96, YA, F), (wx+e*.96, YA, F+2.6), (wx+e*.96, WL, F+2.6)], (-e, 0, 0), HULL, CREAM, True); solid(sh, (wx+e*.96, YA, F), (wx+e*1.3, YA+.4, F+2.9), PAINT, YEL)
     solid(sh, (wx-1.3, YA, F+2.6), (wx+1.3, YA+.4, F+2.9), PAINT, YEL); sign(sh, (wx, YA+.02, F+3.5), YV, 3., .7, [('ENGINE PLANT  WAY OUT', .22, 0)], GO); solid(sh, (wx-1.2, YA-.3, F), (wx+1.2, YA+2.3, F+.1), HULL, GREY, 0); solid(sh, (wx-1.2, YA+.2, F+.1), (wx+1.2, YA+2.3, F+.2), PAINT, OAK, 0)
     sign(sh, (wx+.955, WL+2., F+1.7), (-1, 0, 0), 2.4, .8, [('CISTERN', .26, .18), ('MIND THE PUDDLE', .14, -.08, YEL), ('IT IS STEEL.  IT IS SHY', .13, -.27, YEL)], NAVY, WHT, .02); [cyl(sh, (wx-.96, WL+.75, F+2.2-.26*i), (wx-.90, WL+.75, F+2.2-.26*i), .09, .075, 14, m) for i, m in enumerate((RED, GREEN))]
-    sign(sh, (wx-.955, WL+2.2, F+1.6), (1, 0, 0), 2.3, 1.05, [('GREEN: COME IN', .19, .32, YEL), ('THE REACTOR IS OFF AND THE FOUR', .09, .08), ('DUMP VALVES ARE LOCKED BY HAND', .09, -.07), ('RED: THIS DOOR WILL NOT OPEN', .10, -.26, YEL), ('IT HAS SEEN THE FILM', .08, -.41)], DRED, WHT, .02)
+    sign(sh, (wx-.955, WL+2.2, F+1.6), (1, 0, 0), 2.3, 1.05, [('GREEN: COME IN', .19, .32, YEL), ('THE REACTOR IS OFF AND THE FOUR', .09, .08), ('LEAD VALVES ARE LOCKED BY HAND', .09, -.07), ('RED: THIS DOOR WILL NOT OPEN', .10, -.26, YEL), ('IT HAS SEEN THE FILM', .08, -.41)], DRED, WHT, .02)
     print('door cut', [hall_out.escape.cut(s, hall_out.escape.frame((wx, YA, F), (0, 1)), (-.955, -.05, .012), (.955, .8, 2.595)) for s in (sh, col)])
 
 # ================================================================== WHAT IT IS FOR: the dump pipes from the reactor
-for x in (-10, 10):
-    for y in (PY[1]+5.2, PY[2]-5.2):
-        cyl(pr, (x, y, C), (x, y, F+5.4), 1.3, None, 28, HULL, COPPER); cyl(pr, (x, y, F+5.4), (x, y, F+5.0), 1.3, 1.7, 28, HULL, COPPER, False); cyl(pr, (x, y, F+5.01), (x, y, F+5.0), 1.68, None, 28, PAINT, BLK); [cyl(pr, (x, y, F+z), (x, y, F+z+.24), 1.5, None, 28, MECH, GUN) for z in (6.4, 9.2)]; [box(pr, (x+1.42*math.cos(a), y+1.42*math.sin(a), F+5.75), (.16, .16, .2), RED) for a in (0, pi/2, pi, -pi/2)]
-        lathe(pr, (x, y, F), [(2.1, 0), (2.1, .1), (1.9, .1), (1.9, .16)], 32, PAINT, YEL, False)
-sign(pr, (0, (PY[1]+PY[2])/2+.0, F+3.4), (0, -1, 0), 7., 2.6, [('IF THESE OPEN: RUN', .62, .75, YEL), ('4,000 TONNES A MINUTE OF REACTOR COOLANT', .26, .1), ('FULL IN 25 MINUTES.  THE STAIRS TAKE 4', .26, -.3), ('LAST TIME: NEVER.  FINGERS: CROSSED', .24, -.8)], DRED); [cyl(pr, (e*3.2, (PY[1]+PY[2])/2+.1, F), (e*3.2, (PY[1]+PY[2])/2+.1, F+4.7), .07, None, 8, PAINT, STEEL) for e in (-1, 1)]; box(pr, (0, (PY[1]+PY[2])/2+.1, F+3.4), (7, .08, 2.6), PAINT, NAVY); [text(pr, t, z, (0, (PY[1]+PY[2])/2+.15, F+h), (-1, 0, 0), UP, PAINT, k, 2) for t, z, h, k in (('THE OTHER SIDE OF THE SIGN', .4, 3.8, WHT), ('ALSO SAYS RUN', .4, 3.0, YEL))]
+for x, y in halls.CIST['dump']:                                                            # all four under the middle of the reactor (S-156): bore 0.6 m, 2.6 m over the heating and the insulation
+    cyl(pr, (x, y, C), (x, y, F+5.4), 1.3, None, 28, HULL, COPPER); cyl(pr, (x, y, F+5.4), (x, y, F+5.0), 1.3, 1.7, 28, HULL, COPPER, False); cyl(pr, (x, y, F+5.01), (x, y, F+5.0), 1.68, None, 28, PAINT, BLK); cyl(pr, (x, y, F+5.0), (x, y, F+4.99), .30, None, 20, PAINT, (.60, .16, .04))
+    [cyl(pr, (x, y, F+z), (x, y, F+z+.24), 1.5, None, 28, MECH, GUN) for z in (6.4, 9.2)]; [box(pr, (x+1.42*math.cos(a), y+1.42*math.sin(a), F+5.75), (.16, .16, .2), RED) for a in (0, pi/2, pi, -pi/2)]
+    lathe(pr, (x, y, ZS), [(1.35, C-ZS), (1.35, 1.4), (1.78, 1.4), (1.78, C-ZS)], 28, MECH, STEEL, False); lathe(pr, (x, y, ZS), [(1.78, 1.4), (1.92, 1.4), (1.92, 1.55), (1.78, 1.55)], 28, PAINT, YEL, False)      # steel ring where the arches end, 50 mm free of the pipe, which grows when it gets hot
+    lathe(pr, (x, y, F), [(2.1, 0), (2.1, .1), (1.9, .1), (1.9, .16)], 32, PAINT, YEL, False)
+    box(pr, (x, y, F+.03), (2.4, 2.4, .06), MECH, STEEL); box(col, (x, y, F+.03), (2.4, 2.4, .06)); [cyl(pr, (x+i*1.05, y+j*1.05, F+.06), (x+i*1.05, y+j*1.05, F+.10), .06, None, 6, MECH, GUN) for i in (-1, 1) for j in (-1, 1)]      # splash plate
+WARN = [('IF THESE OPEN: RUN', .62, .82, YEL), ('4,000 TONNES A MINUTE OF MOLTEN LEAD', .27, .22), ('EMPTY IN 7 MINUTES.  THE STAIRS TAKE 4', .26, -.24), ('LAST TIME: NEVER.  FINGERS: CROSSED', .24, -.78)]
+for y, e in ((PY[1]+2.2, -1), (PY[2]-2.2, 1)):                                             # the same words towards either path
+    sign(pr, (0, y+e*.05, F+2.7), (0, e, 0), 7., 2.6, WARN, DRED); box(pr, (0, y-e*.02, F+2.7), (7., .08, 2.6), PAINT, NAVY); text(pr, 'THE OTHER SIDE OF THE SIGN ALSO SAYS RUN', .24, (0, y-e*.07, F+2.6), (e, 0, 0), UP, PAINT, YEL, 2)
+    for k in (-1, 1): cyl(pr, (k*3.2, y-e*.12, F), (k*3.2, y-e*.12, F+4.0), .07, None, 8, PAINT, STEEL); box(col, (k*3.2, y-e*.12, F+1), (.2, .2, 2))
 
 # ================================================================== PEOPLE FOUND IT
 def post(x, y, a, lines, bg, w=2.2, h=1.2):
@@ -144,6 +152,7 @@ put(WX[1]-2.6, YA+1.2, F, 0, lambda s, c: ([(cyl(s, (.32*i-.9, f*.13, 0), (.32*i
 sign(sh, (WX[1]-3.1, YA+.02, F+2.1), YV, 2.6, .8, [('WELLIES', .26, .14), ('RETURN THEM DRY.  EASY NOW', .11, -.18, YEL)], NAVY); put(-8.2, YA+1.4, F, 0, lambda s, c: pods.bucket(s, 0, 0, YEL)); put(XP[2]+.4, PY[3]+.2, F+.215, 2.6, lambda s, c: cabin.cat(s, 0, 0, 0)); sign(sh, (0, YB-.02, F+3.6), (0, -1, 0), 8., 2., [('END OF THE CISTERN', .55, .5), ('ABOVE YOU: ONE REACTOR.  THEN YOU GO HOME', .24, -.15, YEL), ('ECHO TESTED DAILY.  DAILY.  DAILY.', .22, -.6)], NAVY)
 
 SOCK += [(f'Light_Niche_W{i}', V((x, WL+2, F+2.2))) for i, x in enumerate(WX)]+[(f'Light_Soft_{i}{j}', V((x, y, F+4.6))) for i, x in enumerate((-50, -30, -10, 10, 30, 50)) for j, y in enumerate((YA+10, YA+40, YA+70)) if (i+j) % 2 == 0 or j == 1]
+SOCK += [('Light_Room_Dump1', V((0, PY[1]-1.4, F+4.8))), ('Light_Room_Dump2', V((0, PY[2]+1.4, F+4.8)))]
 for g_n in 'NS':                                                                            # feet of the two cooling shafts of the reactor, M-251: two flaps that open if a pipe bursts in the shaft
     (x, y), _ = halls.RCL[g_n]; z = halls.RCL['foot']; q = .865
     for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1)): box(sh, (x+sx*q, y+sy*q, (C+z-.55)/2), (2*q+.03 if sy else .03, 2*q+.03 if sx else .03, C-z+.55), PAINT, YEL)      # a collar reaches down out of the vault
@@ -151,4 +160,4 @@ for g_n in 'NS':                                                                
     for e in (-1, 1): box(sh, (x+e*(q-.05), y, z-.40), (.05, 1.3, .06), BAY)
     SOCK.append(('Light_Niche_Shaft'+g_n, V((x, y, z-1.2))))
     for w_, h_, k in (('SHAFT '+g_n, .24, .40), ('IF THIS OPENS,', .15, 0), ('BE SOMEWHERE ELSE', .12, -.40)): text(sh, w_, h_, (x, y-k, z-.026), (1, 0, 0), (0, -1, 0), PAINT, WHT, 1)
-E = 1.7; hall_out.finish('cistern', 'Coolant cistern', [sh, cl, pr, wa], ITEMS, SOCK, (-HX, WL+.05, F), (HX, YB, C), {'flap': ((-13.6, -331.2, F+E), (-14.25, -332.4, C-1), 24), 'in': ((WX[1], YA+1.2, F+E), (4, -350, F+4), 13), 'long': ((50, PY[1], F+E), (-50, PY[1], F+3), 14), 'dump': ((0, PY[1]-6, F+E), (0, -340, F+5), 13), 'head': ((XC[4]+3., YC[3]-5, F+E), (XC[4], YC[3], F+1.6), 15), 'head2': ((XC[8]-1., YC[5]-4.2, F+E), (XC[8], YC[5], F+1.6), 15), 'music': ((32, PY[1]-1, F+E), (35, YC[4]+4, F+1.6), 14), 'boat': ((-24, PY[1], F+E), (-31, PY[1]+13, F+1), 14), 'ducks': ((0, PY[2], F+E), (4, PY[2]+4.6, F+.6), 14), 'golf': ((-20, PY[3]-1, F+E), (-25, PY[3]-5, F+.7), 14), 'fore': ((20, PY[3], F+E), (0, YB, F+3), 13)})
+E = 1.7; hall_out.finish('cistern', 'Coolant cistern', [sh, cl, pr, wa], ITEMS, SOCK, (-HX, WL+.05, F), (HX, YB, C), {'flap': ((-13.6, -331.2, F+E), (-14.25, -332.4, C-1), 24), 'in': ((WX[1], YA+1.2, F+E), (4, -350, F+4), 13), 'long': ((50, PY[1], F+E), (-50, PY[1], F+3), 14), 'dump': ((2, PY[1]-6, F+E), (0, -344, F+4.5), 13), 'head': ((XC[4]+3., YC[3]-5, F+E), (XC[4], YC[3], F+1.6), 15), 'head2': ((XC[8]-1., YC[5]-4.2, F+E), (XC[8], YC[5], F+1.6), 15), 'music': ((32, PY[1]-1, F+E), (35, YC[4]+4, F+1.6), 14), 'boat': ((-24, PY[1], F+E), (-31, PY[1]+13, F+1), 14), 'ducks': ((0, PY[2], F+E), (4, PY[2]+4.6, F+.6), 14), 'golf': ((-20, PY[3]-1, F+E), (-25, PY[3]-5, F+.7), 14), 'fore': ((20, PY[3], F+E), (0, YB, F+3), 13)})

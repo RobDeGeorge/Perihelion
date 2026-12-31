@@ -2,10 +2,11 @@
 Figures: gas_cycle.py. Own first design; stresses, flow and heat transfer by hand formulas. Axes: x along the shaft of the set, measured from the old middle of the machine (of the electrical set), y away from the reactor, z = 0 on the floor."""
 from kit import *
 import gas_cycle as GC
+from gas_values import *
 from OCP.gp import gp_Circ
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge as ME, BRepBuilderAPI_MakeWire as MW, BRepBuilderAPI_MakeFace as MF
 MAT.update({'steel P91': (7770., (.50, .52, .56)), 'nickel alloy 617': (8360., (.62, .55, .42)), 'titanium alloy': (4450., (.70, .72, .76)), 'SiC fibre composite': (2800., (.22, .24, .27)), 'ceramic fibre': (200., (.94, .92, .86)), 'recuperator core': (3360., (.72, .50, .34)), 'cooler core with sodium': (2600., (.45, .60, .72)), 'steel, forged': (7850., (.50, .52, .54)), 'steel, cast': (7850., (.62, .56, .42)), 'steel S355': (7850., (.16, .30, .33))})
-P2, R_, T1, T3, BLEED = 4.0, 2.0, 480., 1500., .02; C = GC.cycle(R_, T1=T1, T3=T3, bleed=BLEED); P1 = P2/R_; RPT = 10000.; OM = RPT*pi/30; X = (1, 0, 0); ZT = 1.55; SHIFT = 6.4
+P2, R_, T1, T3, BLEED = P_GAS/1e6, 2.0, 480., T_HOT, .02; C = GC.cycle(R_, T1=T1, T3=T3, bleed=BLEED); P1 = P2/R_; RPT = 10000.; OM = RPT*pi/30; X = (1, 0, 0); ZT = 1.55; SHIFT = 6.4
 rho = lambda p, T: p*1e6*.040/8.314/T
 STATE = dict(comp_out=(P2, C['T2']), to_source=(P2*.985, C['T5']), from_source=(P2*.97, T3), turb_out=(P1*1.03, C['T4']), comp_in=(P1, T1)); QV = {k: C['m']/rho(*v) for k, v in STATE.items()}
 BORE = dict(comp_out=.170, to_source=.200, from_source=.210, comp_in=.205)                 # m, inside radius of the four ducts
