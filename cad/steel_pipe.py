@@ -1,7 +1,7 @@
 """S-164 feet of the pipe holders and holes for pipes. The numbers come from struct_pipe.py."""
 import struct_pipe as C, steel_big as SB
 from sheet import *
-from shapely.geometry import Polygon, box
+from shapely.geometry import Polygon, LineString, box
 from shapely.ops import unary_union
 RED, BLUE, SOFT, ORA = SB.RED, SB.BLUE, SB.SOFT, '#c7761a'; NEW, STL = '#e6b3a8', '#a9c6dd'
 COL = dict(PF1='#9aa7b3', PF2='#5b8db8', PF3='#2f9e6b', PF4='#e09b2d', PF5='#d2562a', PF6='#a3122a'); SZ = dict(PF1=.5, PF2=.7, PF3=.9, PF4=1.5, PF5=2., PF6=2.6)
@@ -42,7 +42,7 @@ def inside(pdf):
         if r['tube'] != 'bracket' and float(r['x']) > 0: draw(a, Point_((float(r['x']), float(r['y'])), .13), BLUE, 'none', 0, 6)
     n = 0
     for q in C.STAND:
-        if q['x'] > 0: n += 1; draw(a, box(q['x']-.35, q['y']-.35, q['x']+.35, q['y']+.35), ORA if q['stop'] else NEW, RED, .5, 5); q['stop'] and draw(a, box(min(q['x'], q['two'][0])-.12, min(q['y'], q['two'][1])-.12, max(q['x'], q['two'][0])+.12, max(q['y'], q['two'][1])+.12), ORA, RED, .4, 4); label(a, q['x']+.2, q['y']-.75, f"{'SD6' if q['stop'] else 'SD5'} {q['x']:.1f} / {q['y']:.1f}", 1.7, INK, 8)
+        if q['x'] > 0: n += 1; draw(a, box(q['x']-.35, q['y']-.35, q['x']+.35, q['y']+.35), ORA if q['stop'] else NEW, RED, .5, 5); q['stop'] and draw(a, LineString([(q['x'], q['y']), q['two']]).buffer(.13, cap_style=3), ORA, RED, .4, 4); label(a, q['x']+.2, q['y']-.75, f"{'SD6' if q['stop'] else 'SD5'} {q['x']:.1f} / {q['y']:.1f}", 1.7, INK, 8)
     draw(a, box(76.22, -362.88, 76.58, -362.52), RED, INK, .5, 7); draw(a, box(76.58, -362.78, 83, -362.62), NEW, RED, .4, 5); label(a, 79.6, -362.1, 'mast MA1', 2., RED, 9); label(a, 83.7, -371, 'XW3', 2.1, INK, 9, rotation=90); label(a, 60, -383.1, 'EW1', 2.1, INK, 9)
     b = s.view(440, 262, 130, 300, 72.5, -26, 300); s.t(440, 570, 'B  Mast MA1 behind the riser, looking to the bow, 1:300', 10, w='bold')
     draw(b, box(72.5, -26, 85.4, -24), STL, INK, .5, 3); draw(b, box(72.5, 24, 83, 26), STL, INK, .5, 3); draw(b, box(83, -24, 85.4, 24), STL, INK, .5, 3); draw(b, box(76.3, -16, 76.5, 47), '#dfe8ee', BLUE, .5, 6); draw(b, box(76.05, -24, 76.75, 23.7), NEW, RED, .5, 5); draw(b, box(76.05, 26, 76.75, 46), NEW, RED, .5, 5); draw(b, box(75.75, 23.7, 77.05, 24), ORA, RED, .4, 7)
@@ -66,7 +66,7 @@ def inside(pdf):
     s.table(300, 178, [('Member', 84, 'l'), ('Found', 15, 'r'), ('Limit', 15, 'r'), ('Unit', 11, 'l'), ('Use', 12, 'r')], [(m, f'{f:,.0f}', f'{l:,.0f}', u, f'{f/l*100:.0f}%') for m, k, f, l, u in C.MYR_], 7., head='Checks')
     SB.working(s, 300, 98, ['41'], 260)
     s.key([(NEW, RED, None, 'Stand SD5, bracket BK1'), (ORA, RED, None, 'Stand SD6, bracket BK2: takes a stop'), (BLUE, None, None, 'Pipe or holder'), (STL, INK, None, 'Steel as today')], 566)
-    s.notes(['#What this is', 'Steel for the cooling pipes that run far from every wall. Port stands: mirrored but for the last metres, see the list.', '#Lists', 'cad/schedules/S_pipe_steel.csv: every piece with both ends.', '#How far to trust it', 'Hand calculation. Second posts of SD6 are not yet checked against machines.', '#See', 'S-164 posts and holes, S-155 floor XF2, S-146 jump hall.'], 500, size=7.8, width=62); s.save(pdf)
+    s.notes(['#What this is', 'Steel for the cooling pipes that run far from every wall. Port stands: mirrored but for the last metres, see the list.', '#Lists', 'cad/schedules/S_pipe_steel.csv: every piece with both ends.', '#How far to trust it', 'Hand calculation. Places checked by the 3D CAD set.', '#See', 'S-164 posts and holes, S-155 floor XF2, S-146 jump hall.'], 500, size=7.8, width=62); s.save(pdf)
 def Point_(q, r):
     from shapely.geometry import Point; return Point(q).buffer(r)
 if __name__ == '__main__':
