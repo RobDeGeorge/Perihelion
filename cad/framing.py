@@ -7,9 +7,7 @@ def chord(p, o, g):
     """the part of the line through p along o that lies in g and holds p"""
     L = LineString([np.subtract(p, np.multiply(o, 200)), np.add(p, np.multiply(o, 200))]).intersection(g); L = [q for q in getattr(L, 'geoms', [L]) if q.geom_type == 'LineString']; q = min(L, key=lambda q: q.distance(Point(p)), default=None); return None if q is None or q.distance(Point(p)) > .02 else [np.array(c) for c in (q.coords[0], q.coords[-1])]
 TANKS = {'Tank room': 30., 'Water plant': Q.TANK_EQ['Water plant'], 'Recycling plant': Q.TANK_EQ['Recycling plant']}      # kPa. Tank rooms: 3 m of water over the whole floor. Plants: one tank in the middle of the span, 12 kPa beside it, as an even load with the same moment
-GENR = ('06RP04', '06RP07', '06RS04', '06RS07')          # rooms of the turbine generators
-ARGON = ('06RP06', '06RS06')          # argon bottles, 14 kPa under the racks (A-508)
-def live(r): return Q.GEN_EQ if r.id in GENR else 15. if r.id in ARGON else TANKS.get(r.type) or (TYPES[r.type]['live'] if r.type in TYPES else 5.)
+def live(r): return TANKS.get(r.type) or (TYPES[r.type]['live'] if r.type in TYPES else 5.)
 from basis import TYPES
 @functools.lru_cache(None)
 def frame(z):

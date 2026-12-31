@@ -172,7 +172,25 @@ Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in th
 - Inside the line of 0.5 mT, floors of deck and hull not counted: with 0.61 TJ plain 110 of 138 refuges; with 0.28 TJ and a second winding 34 of 138, all in the halls round the jump drive.
 - Wheels, leads, switches: 100 kV and 193 kA a side stay. The ring fills first (31 s for 0.61 TJ, 14 s for 0.28 TJ), then the wheels push the rest through at full power (44 or 53 s): the jump takes about 76 or 67 s, not 120 s. This assumes that the drive takes the power at 100 kV while the ring stands full: for the maker. Leads are sized for the same current; the copper bars warm 8 K a minute, so about 10 K. The resistor (1.5 MJ) never took the energy of the ring and still does not: 280 to 610 GJ in a quench stay open.
 
+## Second winding: decided and settled (31 December)
+**Decided by the owner, typed in the Captain session: "Add second winding".** These values go before all earlier ones of this round.
+- Solids: 3D CAD set, 559b6de (jump_ring.py, step/jump_ring.step). Outer coil at 34.0 m, currents 1 to 0.654 in series, winding 0.57, fibre 1.45, clamps 1.94 m in radius, 1,897 t of fibre. Ring 8,656 t, second coil with links 6,400, hoops and cage 974, saddles and arms 1,106: 17,100 t. Two cranes, one on each side, hook 5.49 m from the plane of the ring.
+- **Built for 0.28 TJ, run at 0.17 TJ** (Captain chose 0.17 for the owner, may be changed; lead: keep the strong solids). By the lead's own calculation the outer coil would see 543 MPa at 0.28 TJ, over the 500; at 0.17 TJ it is 330 MPa and the stretch 0.20 % instead of 0.30, which more superconductors bear. A quench stays below about 60 kJ/kg.
+- 0.5 mT at 121 m on the axis and 107 m to the side, 0.6 T in the corridor. Two calculations agree within 2 m.
+- Time: the ring fills in 9 s, the wheels push the rest through in 56 s: the jump takes about 65 s. Leads and switches as before, 100 kV and 193 kA a side. Whether the jump works with 0.17 TJ in the ring is for the maker of the drive.
+- Saddles 79 MN each, middle at x +-17.84, foot 14.0 x 8.4 m. Arms at z 13.4 and -10.6, plates 4.6 x 3.4 m at y -226, 5.4 MN each. Walkways at 0 about 1.9 m past the coil, less a guard (F, A). Leads and helium lines to the outer coil (E, M) and the way to change a coil segment are open.
+- 138 refuges are built; 141 is the count of numbers, three oxygen refuges were taken out (e4ee526).
+
 # ROUND 6: aft radiators, once and for all
 - Cooling of the hydrogen and oxygen tanks: B of M-238, second screen at 90 K in the hydrogen tanks (Captain, for the owner, may be changed).
 - Set M sizes the aft panels once for: helium machines after the screen, oil and cells of the generators (Round 4, about 560 kW more), jump drive standing by (M-243). Then outside sizes and an outline for the owner, before anything is built: it changes the look.
+
+# ROUND 7: gravity from twin ships
+**Decided by the owner, typed in the Captain session on 31 December: "Go with twin ships".** The field plates go. Perihelion turns with an identical ship, Aphelion, on cables: one turn a minute, 894.6 m from the middle. 1 g at the centre of mass, about 0.87 g at the top of the tower, 1.10 g at the keel. The floor feels tilted by atan(x / 895 m). No weight while docking, jumping, starting and stopping the turn. Study of Captain: study/twin/ on branch claude/relaxed-allen-zaxhav.
+Starts after rounds 4 and 5 are published. First: mass of the ship, the way of the cable pull into the hull, a list per set. No sheets before that.
+- Noted at once (lead): the bearings of the flywheels were sized for a ship turning at 0.01 rad/s (S-142). One turn a minute is 0.105 rad/s, ten times as much. Wheels whose axis does not lie along the axis of the turn need other bearings or another direction.
+
+## Round 4, radiator: how much of space it sees (lead)
+The exterior set measured with rays: 76.9 % of space for the 54 m wall, not 83.5. The rest falls on the housing and hull (11.9), masts, stays and own parts (5.7) and the nacelles (4.9). A blocked direction is not lost, though: the surface behind it gets warm, and gives most of the heat on to space. Estimate: the hull passes on about half, the nacelles nearly all, masts and stays about 40 %: 90 % in effect, 88 % if masts and stays give nothing. Full sun: 37.8 MW with 76.9 %, 41.2 with 83.5, 43.5 with 88; needed 37.3. **54 m stays. M calculates with 83.5 %, on the safe side.**
+- The roof beside the wall gets hot, about 150 degC at its foot: insulation and finish for 200 degC there, no plastics, nobody outside on that roof while it runs.
 
