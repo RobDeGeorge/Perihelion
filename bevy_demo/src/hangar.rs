@@ -22,6 +22,10 @@ pub struct SpaceFill;
 #[derive(Component)]
 struct StandIn;
 
+/// A lamp of a hall, with its full strength in lumens. Shadowless too: interior.rs lights it only near its own hall.
+#[derive(Component)]
+pub struct HallLight(pub f32);
+
 #[derive(Component)]
 struct Door { shut: Vec3, open: f32 }
 
@@ -73,7 +77,7 @@ fn find_parts(mut commands: Commands, names: Query<(Entity, &Name, &Transform), 
                 Some("Niche") => (1.2e5, 8.0, warm), // refuges and other small places
                 _ => (1.6e5, 18.0, warm), // control room, kept dim so the bays read through the glass
             };
-            commands.entity(entity).with_child(PointLight { color, intensity, range, radius: 0.4, ..default() });
+            commands.entity(entity).with_child((HallLight(intensity), PointLight { color, intensity, range, radius: 0.4, ..default() }));
         }
     }
 }

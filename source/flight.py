@@ -112,21 +112,100 @@ def marks(*rows):
 
 # ------------------------------------------------------------------ RADIATORS
 BANK_Z = 35.72                               # surface, from mech_sheets.bank_levels: 1.5 m clear of spine and cargo
-BANKS = (('F', 134., -1, 18.), ('A', -176., 1, 7.))      # loop, first edge, direction, panel length; 12 panels each, 90 m wide, top and bottom
+BANKS = (('F', 134., -1, 18., 45.), ('A', -176., 1, 7., 63.))      # loop, first edge, direction, panel length, half width; 12 panels each, top and bottom. The aft one is 18 m wider on each side (sheet M-256): it also cools the tank machines and the generators
 def spine_radiators(s, frames):
     """hotel heat, 42 degC ammonia: two banks that face opposite ways, so the sun can only ever be on one. White: gives off heat, takes in little sun"""
     for sz in (1, -1):
-        for _, y, d, L in BANKS:
+        for _, y, d, L, W in BANKS:
             for i in range(12):
-                a = y+d*i*(L+.3); y0, y1 = sorted((a, a+d*L)); n = 1 if LOD == 2 else 9; w = 90./n; gap = .5 if n > 1 else 0
-                for j in range(n): x = -45+w*(j+.5); box(s, (x, (y0+y1)/2, sz*(BANK_Z-.12)), (w-gap, L-gap, .24), RAD, WHITE_PAINT)
+                a = y+d*i*(L+.3); y0, y1 = sorted((a, a+d*L)); e = [-45+10*j for j in range(10)] if LOD < 2 else [-W, W]; wide = LOD < 2 and W > 45; gap = .5 if LOD < 2 else 0
+                for x0, x1 in list(zip(e, e[1:]))+([(sg*a, sg*b) if sg > 0 else (-b, -a) for sg in (1, -1) for a, b in ((46.8, 55.), (55., W+.25))] if wide else []): x, w = (x0+x1)/2, x1-x0; box(s, (x, (y0+y1)/2, sz*(BANK_Z-.12)), (w-gap, L-gap, .24), RAD, WHITE_PAINT)
         if LOD == 2: continue
         for x in (-44, -15, 15, 44): box(s, (x, -21, sz*(BANK_Z-.72)), (.7, 310, .9), HULL, GREY)                      # rails the panels slide on
         for sx in (1, -1):
-            for k in (0, 1): cyl(s, (sx*(45.7+k*.8), -176, sz*(BANK_Z-.3)), (sx*(45.7+k*.8), 134, sz*(BANK_Z-.3)), .31, None, 8, METAL, (WHITE_PAINT, NICKEL)[k], True)      # flow and return headers
+            for k in (0, 1): cyl(s, (sx*(45.7+k*.8), -176, sz*(BANK_Z-.3)), (sx*(45.7+k*.8), 134, sz*(BANK_Z-.3)), .31, None, 8, METAL, (WHITE_PAINT, NICKEL)[k], True)      # flow and return headers; in the aft bank the wide strips begin outside them
+            box(s, (sx*59, -124.5, sz*35), (.7, 103, .9), HULL, GREY)      # rail under the wide strips (RR1, sheet S-163)
         for yf in frames:                    # carried by the ring frames, in the gaps between the containers
-            box(s, (0, yf, sz*34.1), (90, 1.2, 1.1), HULL, GREY)
+            box(s, (0, yf, sz*34.1), (120 if yf < -70 else 90, 1.2, 1.1), HULL, GREY)      # RB2 where the bank is wide
             for sx in (1, -1): cyl(s, (sx*31, yf, sz*19), (sx*43, yf, sz*33.7), .5, None, 8, HULL, GREY); cyl(s, (sx*15, yf, sz*32.5), (sx*15, yf, sz*34), .6, None, 8, HULL, GREY)
+def slab(s, q, up, h, mat, col, back=True):
+    """flat plate: q = outer face, up = the way it looks, h = thickness"""
+    q = [V(p) for p in q]; q = q if (q[1]-q[0]).cross(q[2]-q[0]).dot(up) > 0 else q[::-1]; b = [p-up*h for p in q]; s.face(q, mat, col); n = len(q)
+    if back: s.face(b[::-1], mat, col)
+    for i in range(n): j = (i+1) % n; s.face([b[i], b[j], q[j], q[i]], mat, shade(col, .85))
+FIELD = dict(x0=14., x1=45., y=(-264., -259.2, -249.6, -240., -230., -220., -210., -200.), z=(-54.17, -53.82, -53.05, -50.18, -47.19, -45.15, -45.15, -45.15))      # sheet M-256: hotel heat again, flat under the belly in front of the oxygen tanks. z = outer face, from cad/equipment/rad_outside_belly.csv: .5 m clear of the hull panels, more ahead of y -220, where the oxygen line of the fuel cells runs behind them (z -44.8)
+def low(rows, y):
+    """rows: (y, height) along a line of the hull, straight between them"""
+    for (a, p), (b, q) in zip(rows, rows[1:]):
+        if a <= y <= b: return lerp(p, q, (y-a)/(b-a))
+    return 1e9
+def belly_radiators(s, es):
+    """the joints follow the panels of the hull above, so that the black and white checks run on across them"""
+    field_z = lambda y: low(list(zip(FIELD['y'], FIELD['z'])), y); Y = FIELD['y'] if LOD < 2 else FIELD['y'][::3]+FIELD['y'][-1:]; X0, X1 = FIELD['x0'], FIELD['x1']; g = .12; wid = lambda y: .1*low([(a, 2*p[-2][0]) for a, p in es], min(y, -240.))
+    for sx in (1, -1):
+        for ya, yb in zip(Y, Y[1:]):
+            za, zb = field_z(ya), field_z(yb); up = V((0, zb-za, -(yb-ya))).normalized(); X = lambda k, y: {1: X0, 5: X1}.get(k, wid(y)*k); K = range(1, 5) if LOD < 2 else (0,)
+            for k in K:
+                a0, a1, b0, b1 = (X(k, ya), X(k+1, ya), X(k, yb), X(k+1, yb)) if LOD < 2 else (X0, X1, X0, X1)
+                slab(s, [(sx*(a0+g), ya+g, za), (sx*(a1-g), ya+g, za), (sx*(b1-g), yb-g, zb), (sx*(b0+g), yb-g, zb)], up, .24, RAD, BLACK if marks(-259.2)(V((0, (ya+yb)/2, 0)), 0) is CHECK and LOD < 2 and (k+int((ya+yb)/2//9.6)) % 2 else WHITE_PAINT)
+            if LOD: continue
+            for x in (16, 29.5, 43): obox(s, V((sx*x, (ya+yb)/2, (za+zb)/2))-up*.24, V((1, 0, 0)), V((0, yb-ya, zb-za)).normalized(), -up, .25, (yb-ya)/2, .35, HULL, GREY)      # rails
+        for y in Y[1:-1] if not LOD else ():
+            for x in (16, 29.5, 43): cyl(s, (sx*x, y, field_z(y)+.3), (sx*x, y, field_z(y)+4.), .084, None, 6, HULL, GREY, False)      # posts RP1
+CHANNEL = dict(y0=-384.2, y1=-380.6, foot=-387.8, h=1.2, x=37.2)      # sheet M-259: four sodium pipes a side from the shoulder of the hull over the reactor housing to the pumps of the radiator
+def sodium_channel(s, wall, es):
+    """a lid of hull plates over the pipes, bolted down along both edges; wider on the shoulder, where the pipes come up. wall(y, z): x of the side of the housing"""
+    c = CHANNEL; h, r = c['h'], .15 if not LOD else 0.; zs = low([(a, p[0][1]) for a, p in es], c['y0']); zr = 84.
+    for sx in (1, -1):
+        def run(y, x):                       # foot and lid of one edge: x = where it begins on the shoulder
+            xa, xb = wall(y, zs), wall(y, zr); w = V((zr-zs, 0, xa-xb)).normalized(); o = lambda k: [V((sx*p, y, z)) for p, z in ((x, zs+k), (xa+(k/w.x-(xa-xb)*k/(zr-zs) if k else 0), zs+k), (xb+(k/w.x-(xa-xb)*k/(zr-zs) if k else 0), zr+k), (3.5, zr+k))]; return o
+        def f(q, out):      # out: about where the plate looks
+            n = (q[1]-q[0]).cross(q[2]-q[0]); s.face(q if n.dot(out) > 0 else q[::-1], HULL, OFF)
+        y0, y1 = c['y0'], c['y1']; A, B = run(y0, c['x']), run(y1, c['x']); lines = [A(0), A(h-r), [p+V((0, r, 0)) for p in A(h)], [p-V((0, r, 0)) for p in B(h)], B(h-r), B(0)]
+        for j, (l, m) in enumerate(zip(lines, lines[1:])):
+            if (l[1]-m[1]).length > .01: [f([m[i+1], m[i], l[i], l[i+1]], V(((0, sx, 0)[i], 0, (1, 0, 1)[i]))*(j not in (0, 4))+V((0, (-3, -.5, 0, .5, 3)[j], 0))) for i in range(3)]
+        end = V((sx, 0, 0)); up_ = V((0, 0, 1)); aft = V((0, -1, 0)); f([l[0] for l in lines], end)
+        yf = c['foot']; xw = wall(yf, zs)-.3; T = lambda x, y, z: V((sx*x, y, z)); X = c['x']      # the wide part of the foot
+        f([T(X, yf+r, zs+h), T(X, y0, zs+h), T(xw, y0, zs+h), T(xw, yf+r, zs+h)], up_); r and f([T(X, yf, zs+h-r), T(X, yf+r, zs+h), T(xw, yf+r, zs+h), T(xw, yf, zs+h-r)], up_+aft); f([T(X, yf, zs), T(X, yf, zs+h-r), T(xw, yf, zs+h-r), T(xw, yf, zs)], aft); f([T(X, y0, zs), T(X, y0, zs+h), T(X, yf+r, zs+h), T(X, yf, zs+h-r)], end)
+        if LOD: continue
+        for i in (1, 2):                     # joints of the lids, about every 3 m, the seam along the middle where the two halves meet, and the bolted edges
+            p0, p1 = (lines[2][i]+lines[3][i])/2, (lines[2][i+1]+lines[3][i+1])/2; d = p1-p0; n = max(1, round(d.length/3)); u = d.normalized(); up = V((0, 1, 0)).cross(u); up = up if up.dot(V((sx, 0, 1))) > 0 else -up
+            for k in range(1, n): obox(s, p0+d*k/n, u, V((0, 1, 0)), up, .08, 1.66, .04, HULL, GREY)
+            obox(s, (p0+p1)/2, u, V((0, 1, 0)), up, d.length/2-.1, .06, .05, HULL, GREY)
+            for l, k in ((lines[0], -1), (lines[5], 1)): q0, q1 = [l[j]+up*(.62 if i == 2 else 0.) for j in (i, i+1)]; obox(s, (q0+q1)/2+V((0, k*.17, 0)), u, V((0, 1, 0)), up, d.length/2-.7, .17, .07, HULL, GREY)
+        for y0_, y1_, x0, x1 in ((yf-.34, yf, xw+1.4, X+.34), (y1, y1+.34, xw+1.4, X+.34), (yf, y1, X, X+.34)): obox(s, T((x0+x1)/2, (y0_+y1_)/2, zs+.6), V((1, 0, 0)), V((0, 1, 0)), V((0, 0, 1)), (x1-x0)/2, (y1_-y0_)/2, .07, HULL, GREY)
+        for x in (35., 36.): cyl(s, (sx*x, -388.4, zs+.6), (sx*x, -388.4, 64.65), .215, None, 12, METAL, NICKEL, True); cyl(s, (sx*x, -388.4, zs+.6), (sx*x, -388.4, zs+.7), .33, None, 12, HULL, GREY)      # outlets of the argon that fills the channel
+RELIEF = dict(round_=[(sx*47., y) for sx in (1, -1) for y in (-376., -312.)], square=[(sx*42., y) for sx in (1, -1) for y in (-375., -312.)])      # relief of the coolant cistern (S-162) and of the reactor hall (M-252)
+MARK = (.80, .36, .06)
+def relief(s, es):
+    """covers that a fault pushes open, shut in normal times: flush in the belly, a seam round them and an orange mark so that nobody parks a craft there"""
+    if LOD: return
+    b = [(a, p[-1][1]) for a, p in es]
+    for kind, places in RELIEF.items():
+        for x, y in places:
+            z = low(b, y); dz = (low(b, y+.5)-low(b, y-.5)); n = V((0, dz, -1)).normalized(); o = V((x, y, z))+n*(.6/-n.z); u, v = V((1, 0, 0)), V((0, 1, dz)).normalized()
+            ring = lambda r: [o+(u*math.cos(math.pi*(i+.5)/10)+v*math.sin(math.pi*(i+.5)/10))*r for i in range(20)] if kind == 'round_' else [o+u*a*r+v*c*r for a, c in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+            R = .65 if kind == 'round_' else .95
+            for r, h, c in ((R+.16, .015, MARK), (R+.08, .03, DARK)): slab(s, [p+n*h for p in ring(r)], n, h, HULL, c, False)
+            if kind == 'round_':             # six petals that stay fixed at the rim
+                for i in range(6): e = [(u*math.cos(math.pi/3*(i+k/3))+v*math.sin(math.pi/3*(i+k/3)))*R for k in range(4)]; m = (e[0]+e[3]).normalized()*.03; slab(s, [o+n*.06+m+q*.96 for q in [V()]+e], n, .03, HULL, WHITE_PAINT, False)
+            else:
+                for k in (-1, 1): slab(s, [o+u*a*.93+v*(k*.485+c*.465)+n*.06 for a, c in ((1, 1), (-1, 1), (-1, -1), (1, -1))], n, .03, HULL, WHITE_PAINT, False)
+SHIELD = dict(lines=((76., 152.4, 16.), (66., 163., 1.2)), y1=300., w=.6, h=.5)      # sheet P-237: hydrogen and oxygen of the fuel cells, x, y where the line crosses over, x where it leaves the spine
+def fuel_shield(s, under, breaks):
+    """half pipe against stones over lines that run outside, .35 m from the hull. under(x, y): height of the panels of the bow over it. breaks(y): x of its bends"""
+    if LOD: return
+    c = SHIELD; a, b, h = c['w']/2, c['w']/3, c['h']
+    for sx in (1, -1):
+        for x, y0, x0 in c['lines']:
+            way = [(k, y0) for k in sorted({x0, *(q for q in breaks(y0) if x0+1 < q < x-1)})]+[(x, y0)]; Q = []; y = y0
+            while y < c['y1']:               # the longest straight piece that stays within 5 cm of the hull
+                e = next(e for e in [min(c['y1'], y+k*1.2) for k in range(40, 0, -1)] if e-y <= 1.2 or all(abs(under(x, lerp(y, e, k/12))-lerp(under(x, y), under(x, e), k/12)) < .05 for k in range(1, 12))); way.append((x, e)); y = e
+            for i, (px, py) in enumerate(way):
+                p = V((px, py, under(px, py)+.02)); u = V((1, 0, 0)) if py > y0 else V((0, -1, 0)); u = (V((1, -1, 0)) if (px, py) == (x, y0) else u); Q.append([V((sx*(p+u*k).x, (p+u*k).y, p.z-z)) for k, z in ((-a, 0), (-b, h), (b, h), (a, 0))])
+            for q, r in zip(Q, Q[1:]):
+                for i in range(3): f = [q[i], q[i+1], r[i+1], r[i]]; s.face(f if sx < 0 else f[::-1], HULL, WHITE_PAINT)
+            for q, d in ((Q[0], V((-sx, 0, 0))), (Q[-1], V((0, 1, 0)))): s.face(q if (q[1]-q[0]).cross(q[2]-q[0]).dot(d) > 0 else q[::-1], HULL, GREY)
 FIN = dict(y0=-428., y1=-284., z0=94., z1=148., n=15)
 def reactor_radiators(s):
     """generator heat: 37.3 MW, sodium from 662 down to 442 K (cad/COORDINATION.md, round 4). One flat wall on the centre line, both faces see only space; the old louvres faced, and heated, each other. White, because black would lose about 40 % in full sun"""

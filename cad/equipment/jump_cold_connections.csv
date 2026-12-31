@@ -1,0 +1,15 @@
+connection,x,y,z,size,note
+"Cold feed of the ring, starboard",6.200,-231.400,-25.000,"jacket 250, inside 2 x DN80 at 80 K and 2 x DN25 at 20 K",from below; each feed is good for the whole coil
+"Cold feed of the ring, port",-6.200,-231.400,-25.000,"jacket 250, inside 2 x DN80 at 80 K and 2 x DN25 at 20 K",from below; each feed is good for the whole coil
+"Cold feed of the outer coil, starboard",9.900,-231.400,-33.600,the same,"from below, unchanged"
+"Cold feed of the outer coil, port",-9.900,-231.400,-33.600,the same,"from below, unchanged"
+Vent of the ring,-21.602,-229.000,21.500,"DN250, 273 x 9.3, jacket 356",24 ways DN50; pipe of set M goes on from here to port
+Vent of the outer coil,-23.205,-229.000,21.500,"DN250, 273 x 9.3, jacket 356",24 ways DN50; joins the same pipe
+"Relief plate, case of the ring, 1 of 2",-14.333,-228.328,25.229,DN150,opens at 0.05 MPa over the vacuum side; neck 219; upwards
+"Relief plate, case of the ring, 2 of 2",-19.919,-228.328,20.720,DN150,opens at 0.05 MPa over the vacuum side; neck 219; upwards
+"Relief plate, case of the outer coil, 1 of 2",-29.793,-227.966,18.142,DN150,opens at 0.05 MPa over the vacuum side; neck 219; upwards
+"Relief plate, case of the outer coil, 2 of 2",-33.018,-227.966,9.872,DN150,opens at 0.05 MPa over the vacuum side; neck 219; upwards
+"Relief plate, jacket of the cold line of the ring",-15.320,-228.420,22.118,DN150,opens at 0.05 MPa over the vacuum side; neck 89; upwards
+"Relief plate, jacket of the vent of the ring",-17.706,-228.511,25.298,DN150,opens at 0.05 MPa over the vacuum side; neck 89; upwards
+"Relief plate, jacket of the vent of the outer coil",-25.108,-223.928,22.223,DN150,opens at 0.05 MPa over the vacuum side; neck 89; upwards
+"Relief plate, jacket of the cold line of the outer coil",-25.137,-227.981,22.247,DN150,opens at 0.05 MPa over the vacuum side; neck 89; upwards

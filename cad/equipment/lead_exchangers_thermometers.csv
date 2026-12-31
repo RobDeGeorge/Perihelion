@@ -1,0 +1,47 @@
+bay,place,x,y,z,thermometers
+fore,"exchanger 1, under the lower tube plate",49.206,-323.392,-10.0,3
+fore,"exchanger 1, shell, half way",49.206,-323.392,-1.5,3
+fore,"exchanger 1, shell under the hot gas pipe",49.206,-323.392,7.6,3
+fore,"exchanger 1, shell, other side",52.794,-326.208,5.5,3
+fore,"exchanger 1, upper end",49.206,-323.392,10.7,3
+fore,"exchanger 1, hot gas pipe, underside",51.0,-334.8,8.55,3
+fore,"exchanger 2, under the lower tube plate",70.408,-323.006,-10.0,3
+fore,"exchanger 2, shell, half way",70.408,-323.006,-1.5,3
+fore,"exchanger 2, shell under the hot gas pipe",70.408,-323.006,7.6,3
+fore,"exchanger 2, shell, other side",67.592,-326.594,5.5,3
+fore,"exchanger 2, upper end",70.408,-323.006,10.7,3
+fore,"exchanger 2, hot gas pipe, underside",69.0,-334.8,8.55,3
+fore,"hot pipe, leg 1, underside",40.7,-341.0,12.25,3
+fore,"hot pipe, leg 2, underside",42.4,-339.3,12.25,3
+fore,"hot pipe, leg 3, underside",51.2,-337.6,12.25,3
+fore,"hot pipe, leg 4, underside",60.0,-331.2,12.25,3
+fore,"hot pipe, leg 5",60.0,-323.9,8.75,3
+fore,"cold pipe to the column, leg 1, underside",60.0,-330.8,-7.95,3
+fore,"cold pipe to the column, leg 2, underside",53.5,-336.8,-7.95,3
+fore,"cold pipe to the column, leg 3, underside",47.0,-338.9,-7.95,3
+fore,"cold pipe to the reactor, underside",43.0,-341.0,-18.35,3
+fore,"column, foot",47.145,-342.21,-18.9,3
+fore,"column, half way",47.145,-342.21,-1.0,3
+fore,"column, wide top",47.194,-342.62,18.0,3
+aft,"exchanger 1, under the lower tube plate",52.092,-362.994,-10.0,3
+aft,"exchanger 1, shell, half way",52.092,-362.994,-1.5,3
+aft,"exchanger 1, shell under the hot gas pipe",52.092,-362.994,7.6,3
+aft,"exchanger 1, shell, other side",54.908,-359.406,5.5,3
+aft,"exchanger 1, upper end",52.092,-362.994,10.7,3
+aft,"exchanger 1, hot gas pipe, underside",53.5,-351.2,8.55,3
+aft,"exchanger 2, under the lower tube plate",71.294,-362.608,-10.0,3
+aft,"exchanger 2, shell, half way",71.294,-362.608,-1.5,3
+aft,"exchanger 2, shell under the hot gas pipe",71.294,-362.608,7.6,3
+aft,"exchanger 2, shell, other side",67.706,-359.792,5.5,3
+aft,"exchanger 2, upper end",71.294,-362.608,10.7,3
+aft,"exchanger 2, hot gas pipe, underside",69.5,-351.2,8.55,3
+aft,"hot pipe, leg 1, underside",40.7,-360.0,12.25,3
+aft,"hot pipe, leg 2, underside",42.4,-361.925,12.25,3
+aft,"hot pipe, leg 3, underside",51.95,-363.85,12.25,3
+aft,"hot pipe, leg 5",61.5,-360.3,8.75,3
+aft,"cold pipe to the column, leg 1, underside",61.5,-359.15,-7.95,3
+aft,"cold pipe to the column, leg 2, underside",54.25,-357.1,-7.95,3
+aft,"cold pipe to the reactor, underside",43.0,-360.0,-18.35,3
+aft,"column, foot",47.145,-361.21,-18.9,3
+aft,"column, half way",47.145,-361.21,-1.0,3
+aft,"column, wide top",47.194,-361.62,18.0,3

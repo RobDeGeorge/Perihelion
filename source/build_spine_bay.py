@@ -217,6 +217,7 @@ for i, c in enumerate(SL):                                                      
     q = [lambda s, c_: bench(s, c_, 0, 0), lambda s, c_: cabin.plant(s, 0, 0, 0, 1.4, R), lambda s, c_: bench(s, c_, 0, 0), lambda s, c_: pods.bucket(s, 0, 0, YEL)][i % 4]; place(pr, M.Translation(P3(3.05 if i % 2 == 0 else 3.3, c-6, G)) @ M.Rotation(math.pi/2, 4, 'Z'), q)
     if i % 2: place(pr, M.Translation(P3(20.4, c-9, G)), lambda s, c_: mach.chest(s, 0, 0, sx*1.57))
 SOCK += [(f'Light_Bay_{i}{k}', P3(x, c+d, z)) for i, c in enumerate(SL) for k, (x, d, z) in enumerate(((9.5, -11, 7.), (9.5, 11, 7.), (12, 0, -2.6)))]
+masts(pr, SOCK, [P3(21.4, y, F) for y in ((-168.4, -22.) if STAR else (-168.3, -24., 126.))], P3(10, -20, F), 5.)
 escape.fit('spine', [sh, gal, mc, pr], SOCK, sx)
 for y in SL:                                                                                # the windows of the main corridor
     for d in H['win']: T = escape.frame((sx*X0, y+d, G), (sx, 0)); w = H['win_w']/2; n = escape.cut(sh, T, (-w, -.1, H['win_z'][0]), (w, .28, H['win_z'][1])); assert n, (y, d); escape.report([sh, gal, mc, pr], T, (-w, -1., H['win_z'][0]), (w, .28, H['win_z'][1]), f'window {y+d}')

@@ -1,0 +1,29 @@
+connection,x,y,z,size,note
+"Relief 1 of the cistern, mouth",47.000,-376.000,-44.000,"clear 1,100","hood 0.8 m over it, 2.1 m across; 4.0 m over the floor"
+"Relief 1 of the cistern, hull",47.000,-376.000,-57.807,"hole 1,310, ring 1,560 x 60","push up 157 kN when it blows; cover flush, six petals"
+"Relief 1 of the cistern, sensors",47.000,-376.000,-56.907,2 x DN 15,"pressure between the discs, 0 to 200 kPa: alarm if it is not empty"
+"Relief 2 of the cistern, mouth",-47.000,-376.000,-44.000,"clear 1,100","hood 0.8 m over it, 2.1 m across; 4.0 m over the floor"
+"Relief 2 of the cistern, hull",-47.000,-376.000,-57.807,"hole 1,310, ring 1,560 x 60","push up 157 kN when it blows; cover flush, six petals"
+"Relief 2 of the cistern, sensors",-47.000,-376.000,-56.907,2 x DN 15,"pressure between the discs, 0 to 200 kPa: alarm if it is not empty"
+"Relief 3 of the cistern, mouth",47.000,-312.000,-44.000,"clear 1,100","hood 0.8 m over it, 2.1 m across; 4.0 m over the floor"
+"Relief 3 of the cistern, hull",47.000,-312.000,-57.250,"hole 1,310, ring 1,560 x 60","push up 157 kN when it blows; cover flush, six petals"
+"Relief 3 of the cistern, sensors",47.000,-312.000,-56.350,2 x DN 15,"pressure between the discs, 0 to 200 kPa: alarm if it is not empty"
+"Relief 4 of the cistern, mouth",-47.000,-312.000,-44.000,"clear 1,100","hood 0.8 m over it, 2.1 m across; 4.0 m over the floor"
+"Relief 4 of the cistern, hull",-47.000,-312.000,-57.250,"hole 1,310, ring 1,560 x 60","push up 157 kN when it blows; cover flush, six petals"
+"Relief 4 of the cistern, sensors",-47.000,-312.000,-56.350,2 x DN 15,"pressure between the discs, 0 to 200 kPa: alarm if it is not empty"
+"RHV-1, flange",42.000,-375.000,-54.825,"clear 1,600, 32 x M24",duct of set M comes from above; 261 kN
+"RHV-1, hull",42.000,-375.000,-57.825,"square 1,910, ring 2,190 x 50","two leaves, seam along the ship in the middle; open they hang 0.95 m under the belly"
+"RHV-1, hall gas to the cylinder",42.300,-373.600,-55.625,DN 50,"line of its own from the hall, shielded, so that a hot jet does not cool it"
+"RHV-1, vent of the cylinder",42.300,-373.600,-55.005,DN 25,to space through the box under the valve
+"RHV-2, flange",-42.000,-375.000,-54.825,"clear 1,600, 32 x M24",duct of set M comes from above; 261 kN
+"RHV-2, hull",-42.000,-375.000,-57.825,"square 1,910, ring 2,190 x 50","two leaves, seam along the ship in the middle; open they hang 0.95 m under the belly"
+"RHV-2, hall gas to the cylinder",-41.700,-373.600,-55.625,DN 50,"line of its own from the hall, shielded, so that a hot jet does not cool it"
+"RHV-2, vent of the cylinder",-41.700,-373.600,-55.005,DN 25,to space through the box under the valve
+"RHV-3, flange",42.000,-312.000,-54.250,"clear 1,600, 32 x M24",duct of set M comes from above; 261 kN
+"RHV-3, hull",42.000,-312.000,-57.250,"square 1,910, ring 2,190 x 50","two leaves, seam along the ship in the middle; open they hang 0.95 m under the belly"
+"RHV-3, hall gas to the cylinder",42.300,-310.600,-55.050,DN 50,"line of its own from the hall, shielded, so that a hot jet does not cool it"
+"RHV-3, vent of the cylinder",42.300,-310.600,-54.430,DN 25,to space through the box under the valve
+"RHV-4, flange",-42.000,-312.000,-54.250,"clear 1,600, 32 x M24",duct of set M comes from above; 261 kN
+"RHV-4, hull",-42.000,-312.000,-57.250,"square 1,910, ring 2,190 x 50","two leaves, seam along the ship in the middle; open they hang 0.95 m under the belly"
+"RHV-4, hall gas to the cylinder",-41.700,-310.600,-55.050,DN 50,"line of its own from the hall, shielded, so that a hot jet does not cool it"
+"RHV-4, vent of the cylinder",-41.700,-310.600,-54.430,DN 25,to space through the box under the valve

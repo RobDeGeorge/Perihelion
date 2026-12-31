@@ -32,13 +32,13 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 03RK07,Long store,Reactor housing,3,80,corner,9.98,8.37,0,shell
 03RK08,Long store,Reactor housing,3,80,corner,9.98,9.42,0,shell
 03RP01,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
-03RP02,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
+03RP02,Observation room,Reactor housing,3,80,port,28.5,6.0,15,modelled
 03RP03,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
 03RP04,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
 03RP05,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
 03RP06,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
 03RS01,Escape pods,Reactor housing,3,80,starboard,18.9,6.0,4,modelled
-03RS02,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
+03RS02,Observation room,Reactor housing,3,80,starboard,28.5,6.0,15,modelled
 03RS03,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
 03RS04,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
 03RS05,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
@@ -278,7 +278,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 06RP05,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
 06RP06,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
 06RP07,Escape pods,Reactor housing,6,68,port,18.9,6.0,4,modelled
-06RP08,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
+06RP08,Suit store,Reactor housing,6,68,port,23.7,6.0,6,modelled
 06RP09,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
 06RS01,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
 06RS02,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
@@ -287,7 +287,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 06RS05,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
 06RS06,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
 06RS07,Escape pods,Reactor housing,6,68,starboard,18.9,6.0,4,modelled
-06RS08,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
+06RS08,First aid,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
 06RS09,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
 06RV04,Aft riser,Reactor housing,6,68,riser,4.55,1.8,0,shell
 06TA01,Office,Command tower,6,68,aft,14.1,6.0,5,modelled
@@ -493,7 +493,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 10TA04,Crew cabin,Command tower,10,52,aft,9.3,6.0,4,modelled
 10TC01,Storm shelter,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC02,Storm shelter,Command tower,10,52,core,14.1,12.0,0,modelled
-10TC03,Tank room,Command tower,10,52,core,14.1,12.0,0,shell
+10TC03,Tank room,Command tower,10,52,core,12.0,6.31,0,shell
 10TC04,Tank room,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC05,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
 10TC06,Deep store,Command tower,10,52,core,14.1,12.0,0,modelled
@@ -537,6 +537,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 10TC44,Small store,Command tower,10,52,core,10.41,2.54,0,shell
 10TC45,Study,Command tower,10,52,core,9.02,5.3,0,shell
 10TC46,Study,Command tower,10,52,core,8.99,5.14,0,shell
+10TC47,Pump room,Command tower,10,52,core,12.0,5.09,0,shell
 10TF01,Office,Command tower,10,52,forward,14.1,6.0,5,modelled
 10TK01,Winter garden,Command tower,10,52,corner,18.53,6.86,9,shell
 10TK02,Winter garden,Command tower,10,52,corner,18.53,6.86,9,shell

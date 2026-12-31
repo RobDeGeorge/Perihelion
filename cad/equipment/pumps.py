@@ -6,7 +6,7 @@ Hydrogen pump: x towards the suction pipe, turbine at -x, discharge pipe under t
 from generators import *
 from ship import *
 D = json.load(open(f'{HERE}/places_pumps.json')); G = 9.81; P0 = 101.3; ETA_M = .95
-MAT.update({'motor, mean': (3900., (.25, .45, .30)), 'pump casing, cast steel, with water': (6300., (.80, .20, .15)), 'pump casing with liquid hydrogen, mean': (5200., (.55, .70, .85)), 'pump casing with liquid oxygen, mean': (6200., (.90, .75, .45)), 'gear, mean': (6000., (.45, .47, .50)), 'gas turbine, mean': (5500., (.70, .35, .30)), 'electronics': (750., (.80, .82, .80)), 'steel, shell': (7850., (.35, .50, .60))})
+MAT.update({'motor, mean': (3900., (.25, .45, .30)), 'pump casing, cast steel, with water': (6300., (.80, .20, .15)), 'pump casing with liquid hydrogen, mean': (5200., (.55, .70, .85)), 'pump casing with liquid oxygen, mean': (6200., (.90, .75, .45)), 'gear, mean': (6000., (.45, .47, .50)), 'gas turbine, mean': (5500., (.70, .35, .30)), 'liquid oxygen': (1141., (.55, .75, .95)), 'bronze for oxygen': (8800., (.80, .55, .25)), 'electronics': (750., (.80, .82, .80)), 'steel, shell': (7850., (.35, .50, .60))})
 SHORT = {'FP-03-2': 'the panels FC-03-1, -2 and the pump JP-03-1 of set F must move 0.5 m to starboard'}   # reported to set F
 
 def duty(Q, gH, rpm, psi):
@@ -40,21 +40,32 @@ def small(k=.7):
     return P_, [z(f) for f in FP], [(n, z(p), d, round(dn*k/50)*50 if dn > 100 else dn) for n, p, d, dn in C], dict(S, Q=S['Q']*k*k, D=S['D']*k)
 def oxygen():
     """electric motor instead of the gas turbine (Captain); duty of set P: 872 kg/s, 1,330 kPa, one stage at 1,790 rpm. A solid wall parts pump and motor; the double seal with gas between sits on a warm length of shaft"""
-    m, rho, dp, kW = 872., 1141.2, 1330e3, 1452.; Q, gH = m/rho, dp/rho; S = duty(Q, gH, 1790, .44); P_ = []; add = lambda n, sh, mt, **q: P_.append(Part(n, sh, mt, **q)); zs = .80; rv = S['D']/2+.20; Z = lambda a, b, r: cyl((0, 0, a), (0, 0, b), r); T = lambda a, b, r, t: tube((0, 0, a), (0, 0, b), r, t); no = 'steel 304L'; rs = .05
-    add('Volute with impeller', Z(zs-.24, zs+.24, rv), 'pump casing with liquid oxygen, mean')
-    for nm, s, e in (('Suction', 1, 1.21), ('Discharge', -1, .86)):
+    m, rho, dp, kW = 872., 1141.2, 1330e3, 1452.; Q, gH = m/rho, dp/rho; S = duty(Q, gH, 1790, .44); P_ = []; add = lambda n, sh, mt, **q: P_.append(Part(n, sh, mt, **q)); zs, zv, rc = .80, 1.52, .42; rv = S['D']/2+.20; Z = lambda a, b, r: cyl((0, 0, a), (0, 0, b), r); T = lambda a, b, r, t: tube((0, 0, a), (0, 0, b), r, t); no = 'steel 304L'; rs = .05
+    add('Volute with impeller', Z(zv-.24, zv+.24, rv), 'pump casing with liquid oxygen, mean')
+    for nm, s, e, zs, rv in (('Suction', 1, 1.21, .80, rc), ('Discharge', -1, .86, zv, rv)):
         a = rv-.12; n = lambda x0, x1, r, t: tube((min(s*x0, s*x1), 0, zs), (max(s*x0, s*x1), 0, zs), r, t); add(nm+' box', cut(box((min(s*a, s*(rv+.06)), -.238, zs-.238), (max(s*a, s*(rv+.06)), .238, zs+.238)), Z(0, 3, rv+.0005), n(0, 2, .2226, .2225)), no); add(nm+' pipe, inner', n(rv+.06, e, .2286, .006), no); add(nm+' pipe, vacuum jacket', n(rv+.06, e, .32, .005), no)
-    z1, zw, zm = zs+.24, 1.86, 2.46; add('Shaft, long enough to be warm at the seal', Z(z1, zw+.22, rs), 'steel S690QL')
+    # inducer: a screw on the same shaft, below the impeller; it drinks from a chamber of its own
+    zs, rv = .80, S['D']/2+.20; zi, hi, phi, bt = 1.09, .17, .12, math.radians(10.); Di = (Q/(phi*S['w']/2*pi/4*(1-.31**2)))**(1/3); lead = pi*Di*math.tan(bt); wrap = 2*pi*hi/lead; rt = Di/2+.004; rh = .31*Di/2
+    from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections; from OCP.BRepBuilderAPI import BRepBuilderAPI_MakePolygon
+    def blade(a0):
+        m_ = BRepOffsetAPI_ThruSections(True, False); k_ = max(8, int(wrap/.2))
+        for i_ in range(k_+1):
+            a_, z_ = a0+wrap*i_/k_, zi+hi*i_/k_; w_ = BRepBuilderAPI_MakePolygon(); [w_.Add(pt((q_*math.cos(a_), q_*math.sin(a_), z_+h_))) for q_, h_ in ((rh-.012, -.004), (Di/2, -.002), (Di/2, .002), (rh-.012, .004))]; w_.Close(); m_.AddWire(w_.Wire())
+        m_.Build(); return m_.Shape()
+    hub = revolve([(0, 0, zi-.09), (rh*.6, 0, zi-.06), (rh, 0, zi-.01), (rh, 0, zv-.2405), (0, 0, zv-.2405)], (0, 0, 0), (0, 0, 1)); add('Inducer, three blades, on the shaft under the impeller', fuse(hub, *[blade(2*pi*k/3) for k in range(3)]), 'bronze for oxygen')
+    add('Suction chamber', cut(Z(.52, 1.10, rc), Z(.54, 1.08, rc-.02), Z(1., 2, rt), cyl((0, 0, zs), (1, 0, zs), .2226)), no); add('Throat round the inducer', T(1.1005, zv-.2405, rt+.012, .012), no); add('Ring between chamber and volute', T(1.1005, zv-.2405, .40, .02), no); add('Liquid oxygen in the chamber', cut(Z(.5405, 1.0795, rc-.0205), Z(zi-.10, 2, rt)), 'liquid oxygen')
+    ui = S['w']*Di/2; check('OP-32: inducer', f"{Di*1e3:.0f} mm, tip {ui:.0f} m/s, blades 10 degrees at the tip, wrap {math.degrees(wrap):.0f} degrees; needs {npsh(Q, S['w'], 8.)*rho/1e3:.0f} kPa over the vapour pressure, there are 91 at the end of a tank", npsh(Q, S['w'], 8.)*rho/1e3 < 84)
+    z1, zw, zm = zv+.24, 2.58, 3.18; add('Shaft, long enough to be warm at the seal', Z(z1, zw+.22, rs), 'steel S690QL')
     port = [cyl((0, 0, zw-.10), (0, 1, zw-.10), .0135), cyl((0, 0, zw-.24), (0, -1, zw-.24), .0170)]; add('Stool, thin and long against the cold', cut(T(z1, zw, .30, .010), *port), no); add('Wall between pump and motor, 40 thick, no opening but the shaft', cut(Z(zw, zw+.04, .56), Z(0, 5, rs+.002)), no, col=(.75, .30, .22))
     add('Double seal with gas between', cut(Z(zw-.34, zw-.0005, .15), Z(0, 5, rs+.0005), *port), no, col=(.85, .65, .20)); add('Seal gas in, DN20', tube((0, .1505, zw-.10), (0, .60, zw-.10), .01335, .0028), no); add('Drain of the seal to the open, DN25, with oxygen and flow sensor', tube((0, -.60, zw-.24), (0, -.1505, zw-.24), .0168, .0028), no)
     win = [moved(box((.2, -.17, zw+.12), (.7, .17, zm-.10)), rot((0, 0, 0), (0, 0, 1), k*pi/2)) for k in range(4)]; add('Lantern of the motor', cut(fuse(T(zw+.0405, zm-.0005, .36, .014), cut(Z(zm-.0405, zm-.0005, .56), Z(0, 5, .30))), *win), 'steel S355'); add('Coupling, all metal, no oil or grease', cut(Z(zw+.10, zm-.05, .15), Z(0, zw+.2205, rs+.0005)), 'steel S690QL')
     add('Motor 1,700 kW, 1,790 rpm, stands on its flange', Z(zm, zm+1.85, .50), 'motor, mean'); add('Terminal box', cut(box((-.30, .30, zm+.60), (.30, .74, zm+1.20)), Z(0, 6, .5005)), 'steel S355')
-    add('Foot ring', T(.06, zs-.24, .40, .02), 'steel S355'); add('Foot plate', box((-.72, -.72, .03), (.72, .72, .06)), 'steel S355'); FP = [(a, c) for a in (-.61, .61) for c in (-.61, .61)]; add('Foot, glass fibre and steel', box((-.10, -.10, 0), (.10, .10, .03)), 'glass fibre G10', at=[move((*q, 0)) for q in FP]); add('Rib of the foot', cut(box((.4005, -.01, .0605), (.70, .01, .40)), prism([(.44, -1, .41), (.71, -1, .41), (.71, -1, .10)], (0, 2, 0))), 'steel S355', at=[rot((0, 0, 0), (0, 0, 1), pi/4+k*pi/2) for k in range(4)])
+    add('Foot ring', T(.06, .52, .40, .02), 'steel S355'); add('Foot plate', box((-.72, -.72, .03), (.72, .72, .06)), 'steel S355'); FP = [(a, c) for a in (-.61, .61) for c in (-.61, .61)]; add('Foot, glass fibre and steel', box((-.10, -.10, 0), (.10, .10, .03)), 'glass fibre G10', at=[move((*q, 0)) for q in FP]); add('Rib of the foot', cut(box((.4005, -.01, .0605), (.70, .01, .40)), prism([(.44, -1, .41), (.71, -1, .41), (.71, -1, .10)], (0, 2, 0))), 'steel S355', at=[rot((0, 0, 0), (0, 0, 1), pi/4+k*pi/2) for k in range(4)])
     add('Chill-down and bearing pump, 1.1 kW', cyl((-.20, -.57, .22), (.20, -.57, .22), .08), 'motor, mean'); add('Chill-down pump, foot', cut(box((-.13, -.62, .0605), (.13, -.52, .22)), cyl((-9, -.57, .22), (9, -.57, .22), .0805)), 'steel S355')
     add('Bottle of seal gas, 20 l, keeps the seal under pressure until the pump is drained', cyl((.10, .59, .0605), (.10, .59, .55), .10), 'steel S355', col=(.20, .45, .70))
     tau = 16*kW*1e3/S['w']/(pi*(2*rs)**3); S.update(Q=Q, need=[npsh(Q, S['w'], n)/G for n in (3.2, 8.)], v=Q/(pi*.2226**2)); check('OP-32: shaft in torsion', f"{kW*1e3/S['w']/1e3:.1f} kNm, {tau/1e6:.0f} MPa", tau < 60e6); check('OP-32: speed in the pipes DN 450', f"{S['v']:.1f} m/s", S['v'] < 6)
     q = 15.*(pi*rs**2+pi*(.30**2-.29**2)*1.)/(zw-.34-z1)*(300-94); print(f'      heat that comes down shaft and stool: {q:.0f} W; the seal stays warm by itself only with the gas flowing or a heater; trip on its temperature')
-    C = [('Liquid oxygen in', (1.21, 0, zs), (1, 0, 0), 450), ('Liquid oxygen out', (-.86, 0, zs), (-1, 0, 0), 450), ('Power of the motor, 1,700 kW', (0, .74, zm+.90), (0, 1, 0), ''), ('Seal gas in, nitrogen or helium', (0, .60, zw-.10), (0, 1, 0), 20), ('Drain of the seal, to the open', (0, -.60, zw-.24), (0, -1, 0), 25)]; return P_, FP, C, S
+    C = [('Liquid oxygen in', (1.21, 0, zs), (1, 0, 0), 450), ('Liquid oxygen out', (-.86, 0, zv), (-1, 0, 0), 450), ('Power of the motor, 1,700 kW', (0, .74, zm+.90), (0, 1, 0), ''), ('Seal gas in, nitrogen or helium', (0, .60, zw-.10), (0, 1, 0), 20), ('Drain of the seal, to the open', (0, -.60, zw-.24), (0, -1, 0), 25)]; return P_, FP, C, S
 _T = {}
 def tank_solids(*names):
     """[(box, solid)] of the tanks from their STEP files (run tanks.py first)"""
