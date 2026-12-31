@@ -84,7 +84,7 @@ def over(W, gap=.55, step=4.):
     o.append(P[-1]); return [(round(x, 2), round(y, 2), round(z, 2)) for x, y, z in o]
 # ---------------------------------------------------------------- pipes
 DF, DA, DH = OD('DN250'), OD('DN200')+LAG, OD('DN250')+LAG      # forward, bare inside the ship; aft chillers; pair of the cold bays
-DOWN = {'CH-24-1': ((63.0, 182.06), (63.45, 181.62), 'y'), 'CH-24-4': ((-58.6, 182.06), (-58.15, 181.62), 'y'), 'CH-24-3': ((39.5, 162.77), (39.95, 162.33), 'y'), 'CH-24-6': ((-35.1, 162.77), (-34.65, 162.33), 'y'), 'CH-24-5': ((53.53, 183.45), (53.98, 183.45), 'x'), 'CH-24-2': ((-44.57, 183.45), (-44.12, 183.45), 'x')}      # through the floor of the room: cold pipe, warm pipe; first bend along x or y
+DOWN = {'CH-24-1': ((63.0, 181.99), (63.45, 181.62), 'y'), 'CH-24-4': ((-58.6, 181.99), (-58.15, 181.62), 'y'), 'CH-24-3': ((39.5, 162.77), (39.95, 162.33), 'y'), 'CH-24-6': ((-35.1, 162.77), (-34.65, 162.33), 'y'), 'CH-24-5': ((53.53, 183.45), (53.98, 183.45), 'x'), 'CH-24-2': ((-44.57, 183.45), (-44.12, 183.45), 'x')}      # through the floor of the room: cold pipe, warm pipe; first bend along x or y
 Z_CW, Z_VOID, Y_FHX, Y_NOZ = -1.5, -5.4, 144.6, 146.4      # height of the pipes over the chiller; axis in the closed space under deck 24; middle of the exchangers outside, their nozzles
 HXS = (2., 2.2, 3.)                                    # m of an exchanger with its frame: assumed
 UP = {'CH-03-1': None, 'CH-06-4': ((-6.17, -306.), (-6.97, -306.)), 'CH-04-2': ((10.03, -306.), (10.48, -306.)), 'CH-05-3': ((8.65, -306.), (9.1, -306.))}      # through the plant rooms above, between the deck beams
@@ -94,7 +94,7 @@ HMX = N(z=(-16.2, -15.5), y=(-367.1, -366.5), up=76.4, hx=30.4, over=((76.4, -35
 def chillers():
     o = []
     for t, F in FL.items():
-        dk = {'03': 80., '04': 76., '05': 72., '06': 68.}.get(t[3:5], -4.); zf = dk+1.204
+        dk = {'03': 80., '04': 76., '05': 72., '06': 68.}.get(t[3:5], -4.); zf = dk+(1.204 if dk < 0 else 1.124)      # flanges of the aft chillers 80 mm lower, cad/equipment/loops.py
         for i, nm in enumerate((IN, OUT)):
             f = F[2+i]
             if dk < 0:
@@ -113,8 +113,9 @@ def bays():
     for s, nm in ((1, 'S'), (-1, 'P')):
         X = lambda P: [(s*x, y, z) for x, y, z in P]; add = lambda i, P, d: o.append((f'CWH-{nm}', (IN, OUT)[i], X(P), d)); x0 = 38.9
         for i in (0, 1):
-            y, z = h.y[i], h.z[i]; W = over([(a-(.55 if i == 0 else 0), b) for a, b in h.over], .6); W = [(a, b, c) for a, b, c in W]; add(i, [(x0, y, z), (77.6-.5*i, y, z)], DH); add(i, [(h.up, y, z), (h.up, y, W[0][2]), *W, (h.hx-(.55 if i == 0 else 0), -188.3, W[-1][2]), (h.hx-(.55 if i == 0 else 0), -188.3, Z_AHX+1.6)], DH)
-            d8, d10 = OD('DN80')+.04, OD('DN100')+.04; xt = (77.6, 77.1)[i]; H_ = [(abs(v[i][0]), v[i][1], v[2]) for k, v in HE.items() if k[:3] == 'HHC' and (v[0][0] > 0) == (s > 0)]; ye = min(q[1] for q in H_); add(i, [(xt, y, z), (xt, ye, z)], d10)
+            y, z = h.y[i], h.z[i]; W = over([(a-(.55 if i == 0 else 0), b) for a, b in h.over], .6); hz = next(c for a, b, c in W if b > -354); W = [(a, b, hz if b < -354 else c) for a, b, c in W];      # the hull has a step of 1.7 m at y -354: over it from the riser on
+            add(i, [(x0, y, z), (77.6-.5*i, y, z)], DH); add(i, [(h.up, y, z), (h.up, y, W[0][2]+.4*(1-i)), *W, (h.hx-(.55 if i == 0 else 0), -188.3, W[-1][2]), (h.hx-(.55 if i == 0 else 0), -188.3, Z_AHX+1.6)], DH)
+            d8, d10 = OD('DN80')+.04, OD('DN100')+.04; xt = (77.6, 77.1)[i]; H_ = [(abs(v[i][0]), v[i][1], v[2]) for k, v in HE.items() if k[:3] == 'HHC' and (v[0][0] > 0) == (s > 0)]; ys = sorted([y, *(q[1] for q in H_)]); add(i, [(xt, ys[-1], z), (xt, ys[0], z)], d10)
             for q in H_: add(i, [(xt, q[1], z), (78.3, q[1], z), (78.3, q[1], -20.82), (q[0], q[1], -20.82), q], d8)      # under the helium pipe beside the flange
             if s > 0:
                 xt = (40.0, 40.45)[i]; H_ = [(v[i][0], v[i][1], v[2]) for k, v in HE.items() if k[:3] == 'OHC']; add(i, [(xt, y, z), (xt, min(q[1] for q in H_), z)], OD('DN65')+.04); [add(i, [(xt, q[1], z), (q[0], q[1], z), q], OD('DN65')+.04) for q in H_]
@@ -242,7 +243,7 @@ def sheet(no, pdf):
     import mech_prop as PP; Q = [q for q in PP.tie_sleeves() if q[2] > 0]; s.table(24, 90, [('Through the tie TB1, y -265.5', 74, 'l'), ('x', 20, 'r'), ('z', 18, 'r'), ('Pipe', 18, 'r'), ('Sleeve', 22, 'r')], [(q[1], f'{q[2]:.2f}', f'{q[3]:.2f}', f'{q[4]:.0f}', f'{q[5]:.0f}') for q in Q], size=6.6, head='8  Holes in the tie, starboard; port the same')
     s.table(440, 104, [('Reducer at the flange of the machine', 90, 'l'), ('Pipe', 30, 'r'), ('Flange', 30, 'r')], [('HHC-29 and HCB-23, helium return', '273', '219 / 220'), ('HHC-29 and HCB-23, helium 1,600 kPa', '139.7', '89 / 90'), ('OHC-29-U, OCB-21-U, return / 1,600 kPa', '76 / 35', '114 / 42'), ('OHC-29-L, OCB-32-L, return / 1,600 kPa', '114 / 60', '114 / 42')], size=6.6, head='9  Helium pipes: outside mm')
     s.key([('line', WARM, '-', 'Condenser water, warm', .8), ('line', COLD_, '-', 'Condenser water, cooled', .8), ('line', CHF, '-', 'Chilled water, 6 degC', .8), ('line', CHR, '-', 'Chilled water back, 12 degC', .8), ('#dfeee9', INK, None, 'Exchanger water / ammonia'), ('#fdf0d8', INK, None, 'Chiller room, oil coolers'), ('line', SOFT, '--', 'Edge of the hull at x 60 to 76', .5)], 566)
-    s.notes(['#Flanges', '3D CAD set: chillers_connections.csv, helium_connections.csv.', '#Tested', 'Against the runs of all sets, the model of the halls and the hull.', '#Assumed', f'Exchangers {HXS[0]:g} x {HXS[1]:g} x {HXS[2]:g} m. Water ends of oil coolers, BHX and nacelle chillers.', '#Not tested', 'Equipment on the floors of the plant rooms. Growth and supports. Insulation outside.', '#Set S', 'Sleeves in deck 24, decks 3 to 6, roof, shoulder and roof of the cold bays; feet on the hull.', '#Set P', 'Glycol fill, 28 m3 for each cold bay.', '#Sheets', 'M-227, M-238, M-703, M-704.'], 430); s.save(pdf)
+    s.notes(['#Flanges', '3D CAD set: chillers_connections.csv, helium_connections.csv.', '#Outside', 'All pipes outside: stainless steel 304L, because of the cold.', '#Tested', 'Against the runs of all sets, the model of the halls and the hull.', '#Assumed', f'Exchangers {HXS[0]:g} x {HXS[1]:g} x {HXS[2]:g} m. Water ends of oil coolers, BHX and nacelle chillers.', '#Not tested', 'Equipment on the floors of the plant rooms. Growth and supports. Insulation outside.', '#Set S', 'Sleeves in deck 24, decks 3 to 6, roof, shoulder and roof of the cold bays; feet on the hull.', '#Set P', 'Glycol fill, 28 m3 for each cold bay.', '#Sheets', 'M-227, M-238, M-703, M-704.'], 430); s.save(pdf)
 def open_points():
     o = size(); return [('Condenser water: places of the exchangers outside', f'Forward they move to the shoulder of the hull at y {Y_FHX:g}, aft to the front of the jump hall at y {Y_AHX:g}, M-254. Ammonia headers forward get 12 m longer. IFHX-A-5 and A-6 grow from 799 to {o.hx:,.0f} kW, one for each cold bay', 'Exterior, structure'),
         ('Sleeves for the condenser water', f'14 in the floor of deck 24, 14 in the shoulder at y 150, 2 in the floors and roof of decks 3 to 6 for each aft chiller, 4 DN250 in the roof of the cold bays at x 76.4, y -365.6 and -366.2: schedules/mech_cond.csv', 'Structure'),

@@ -19,7 +19,7 @@ MAIN_H, MAIN_W = .25, 1.25                            # m, largest clear main: 1
 WET_M = (3.08, 3.34)                                  # agreed with P and F: M has the upper part of the wet lane
 CHILLERS_F = ('24EN109', '24EN120', '24EN131', '24EN121', '24EN110', '24EN138'); CHILLERS_A = ('03RC08', '04RC08', '05RC08', '06RC10')
 KEEP = {'24ES07', '24EP07'}; EXTRA = {9: ['09TK03'], 10: ['10TK04'], 11: ['11TC30'], 12: ['12TK06']}      # rooms that take one more air unit on the decks where the mains of the listed air handling rooms cannot carry the flow; found by trying every store, lounge and garden of the deck                                          # stores that must stay stores
-AHR = 'Air handling room'; CRAH_TYPES = ('Computer room', 'Telecom room'); CROP = 'Crop hall'; CROP_EVAP, CROP_T, CROP_RH = .55, 26., 75.      # share of the lamp heat that ends in water vapour of the plants, room air of the crop halls
+AHR = 'Air handling room'; CRAH_TYPES = ('Computer room', 'Telecom room'); CROP = 'Crop hall'; PLATE = 5.; LIT = 2/3; CROP_EVAP, CROP_T, CROP_RH = .55, 26., 75.      # share of the lamp heat that ends in water vapour of the plants, room air of the crop halls
 BULK_Y, BULK_X = (202.85, 280.85, 346.55), 66.65      # pressure bulkheads of decks 23 and 24 (source/shaping.py BULKHEAD)
 def bulk_cross(z, a, b):
     """point where a corridor segment goes through a pressure bulkhead, or None"""
@@ -152,10 +152,11 @@ def room_data(r, D, x):
     n = N(id=r.id, type=r.type, deck=r.deck.no, z=r.deck.z, area=a, vol=l['volume'], people=p, press=q['press'], nc=q['nc'], basis_supply=l['supply'], total=l['supply']+l['coil'], sens=l['sensible'], lat=l['latent'], loss=l['loss'], exh=float(q['exhaust']))
     n.qmin = f5(a*B.OA_AREA); n.s = max(f5(a*B.OA_AREA+p*D*B.OA_PERSON), f5(x*n.exh)); n.qmax = max(n.s, f5(max(l['fresh'], p*Q_CO2))); n.p_eff = p*D; n.kx = 0.; n.exh_all = n.exh
     n.clean = n.clean_kw = 0.
+    n.plate = PLATE*a; n.sens += n.plate; n.total += 10*math.ceil(n.plate/(RC*(B.T_DB[1]-B.T_SUPPLY))/10-1e-6)
     if r.type in CLEAN and r.deck.z in (0, -4): n.clean = f5(.7*n.exh); n.exh -= n.clean; n.exh_all = n.exh; n.clean_kw = n.clean/1000*600/.60/1000; n.sens += n.clean_kw*1000; n.s = max(f5(a*B.OA_AREA+p*D*B.OA_PERSON), f5(x*n.exh)); n.qmax = max(n.s, f5(p*Q_CO2)); n.clean_tag = f'LAC-{r.id}'       # a local air cleaner takes 70 % of the exhaust at the source, cleans it and gives it back; 30 % leaves by the exhaust main and keeps the room under the corridor
     n.absorb = 0.
     if r.type == 'Muster hall' and n.qmax > 1400: n.qmax = 1400.; n.absorb = p*CO2_LS*1e6-n.qmax*(B.CO2_MAX-CO2_SUP)          # one duct cannot bring the air of 190 people: CO2 cartridges in the hall take the rest, 1e-6 L/s
-    if r.type == CROP: lamp = a*q['equip']*(2/3 if pond(r.deck.z, r.fp, 0.) or r.fp.intersects(box(*POND)) and r.deck.z == -4 else 1.); n.lat = lamp*CROP_EVAP+l['latent']; n.sens = lamp*(1-CROP_EVAP)+a*q['light']+l['people']*B.PERSON_S
+    if r.type == CROP: lamp = a*q['equip']*(2/3 if pond(r.deck.z, r.fp, 0.) or r.fp.intersects(box(*POND)) and r.deck.z == -4 else 1.); n.lat = lamp*CROP_EVAP+l['latent']; n.sens = lamp*(1-CROP_EVAP)+a*q['light']+l['people']*B.PERSON_S+n.plate
     if r.type == 'Galley': n.kx = l['supply']; n.s = n.qmax = f5(l['fresh']); n.exh = n.exh-n.kx; n.qmin = f5(a*B.OA_AREA)       # its own kitchen unit cleans the hood air and gives it back (NFPA 96 pattern: no shared grease duct); the network sees only the rest
     return n
 def finish_room(n):
@@ -164,7 +165,7 @@ def finish_room(n):
     if n.type == CROP:
         n.w_off = w_of(T_OFF, RH_OFF); q = max(n.sens*1.05/(RC*(CROP_T-T_OFF-1.)), n.lat/(3.01*(w_of(CROP_T, CROP_RH)-n.w_off))); n.unit = 'CAU'; n.n = n.duty = 2 if q <= 2*CROP_SIZES[-1][0] else math.ceil(q/CROP_SIZES[-1][0]); n.unit_q = 10*math.ceil(q/n.n/10); n.size = next(i for i, c in enumerate(CROP_SIZES) if c[0] >= n.unit_q-1e-6); n.fan = n.unit_q*n.n; n.fan_kw = .5*n.unit_q/1000; n.cool_s = n.sens; n.cool_l = n.lat; n.cool = (n.sens+n.lat)/1000+n.fan_kw*n.n; n.unit_kw = n.cool/n.n; n.heat = 0.; n.w_room = n.w_off+n.lat/(3.01*n.fan); n.tags = [f'CAU-{n.id}-{j+1}' for j in range(n.n)]
     elif n.type in CRAH_TYPES:
-        k = n.sens*1.1/1000; o = min((max(1, math.ceil(k/c)), i) for i, (c, *_ ) in enumerate(CRAH_SIZES) if math.ceil(k/c) <= 2)
+        k = ((n.sens-n.plate)*1.1+n.plate)/1000; o = min((max(1, math.ceil(k/c)), i) for i, (c, *_ ) in enumerate(CRAH_SIZES) if math.ceil(k/c) <= 3)
         N_, i = o; i = next(j for j, c in enumerate(CRAH_SIZES) if math.ceil(k/c[0]) == N_ or c[0]*N_ >= k); c = CRAH_SIZES[i]; n.unit = 'CRAH'; n.duty = N_; n.n = N_+1; n.size = i; n.unit_kw = c[0]; n.unit_q = c[1]; n.kw = k; n.cool = max(k, 1.3); n.heat = 0.; n.fan_kw = .40*c[1]/1000; n.tags = [f'CRAH-{n.id}-{j+1}' for j in range(n.n)]; n.fan = c[1]*N_
     elif n.type.startswith('Hangar bay'): n.unit = 'HRU'; n.n = 4; n.duty = 4; n.unit_q = math.ceil(n.fan/4/100)*100; n.cool = (n.cool_s+n.cool_l+n.fan*.45)/1000; n.unit_kw = n.cool/4; n.fan_kw = .45*n.unit_q/1000; n.tags = [f'HRU-{n.id}-{j+1}' for j in range(4)]; n.size = 0; n.heat /= 1000
     else:
@@ -301,7 +302,7 @@ def plan_text():
     """what the calculation needs of the plan, so that new furniture or meshes do not start it again"""
     return repr([deck_text(z) for z in sorted(DK)]).encode()
 def deck_text(z): d = DK[z]; return (d.z, round(d.hall.area, 1), [(n, [round(v, 1) for v in b.bounds]) for n, _, b in d.shaft], sorted((r.id, r.type, [round(v, 1) for v in r.fp.bounds], round(r.fp.area, 1), len(r.wins), *([r.h] if abs(r.h-3.4) > .01 else [])) for r in d.rooms))
-VER = b'10'                                            # raise by one when room data, balance or routing change
+VER = b'11'                                                 # raise by one when room data, balance or routing change
 def keep(job):
     """one deck, read from .mechd_*.pkl if nothing it depends on has changed"""
     z, nm = job[:2]; t = (repr(sorted(OWN)).encode() if z in (0, -4) else b'')+VER+open(os.path.join(HERE, 'route.py'), 'rb').read()+basis_text()+repr([deck_text(q) for q in (z, 88 if z == 80 else z, -52 if z == -48 else z)]).encode(); f = f'{HERE}/.mechd_{DK[z].no}{nm}.pkl'; key = hashlib.sha1(t).hexdigest()
