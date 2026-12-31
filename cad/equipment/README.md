@@ -97,6 +97,14 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 - The valves hang on the reactor (58 t each, without lead) and move with it; their spout moves freely in the lower pipe, which hangs on floor FL7.
 - **Not done:** how a flap is shut again, wear by lead at 19 m/s, the reactor against the empty space the lead leaves (gas has to flow in), welds, creep, shocks.
 
+## Interfaces of the reactor (`reactor_interfaces.py`, `reactor_interfaces.csv`, `reactor_lead.csv`, `step/reactor_interfaces.step`, `pictures/reactor_interfaces.png`)
+**Not a design of the reactor. The outside is the shape in the ship model; the inside is for its maker.** 46 connections with place, direction, size, medium, heat, pressure, load, and how far the reactor moves there when it is 120 K warmer than cold (drain: 400 K).
+- **From the sets:** feet (S-156), cooling loops RCL (M-251), drain and lead (M-260), gas of the four generators.
+- **Proposed here:** the four lead loops. Hot at z 13.15, cold at z -17.45, between two magnet rings and between two posts; the two fore loops go through the double wall at y -341, the two aft ones at y -360. Holes of 2.7 m in the double wall. In the way: the helium lines of the oxygen room at z 12.4 and 12.8 behind the wall. Not checked: crane, look of the hall, supports, growth of the lead pipes themselves.
+- **Lead, 25,000 t:** reactor 7,700, exchangers 8,900, pipes 6,100, pumps and tanks 1,000, reserve 1,300 (volumes of M-260).
+- **The maker has to answer:** the level of the lead (taken: z 22), what the arms of the cooling loops join (they end at 13.2 m from the middle, the magnet rings at 10.3), whether the outside stays within 120 K, two openings of 3.3 x 4.0 m in the base for the drain valves.
+- **Open for the exchanger halls:** lead that stands under the cold pipes cannot reach the drain, about 1,100 t if the exchangers stand on the floor.
+
 ## Fuel cells
 - **Connections checked:** all 298 points in `fuel_cells_connections.csv` lie in the middle of a pipe end of the STEP files, so routes can go straight to them.
 - **From the sets:** places and outline of the modules, 3,586 kW of heat (at 4,383 kW, the load with both sides lost; the panels of M-228 hold 4,400 of the 4,800 kW), 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
