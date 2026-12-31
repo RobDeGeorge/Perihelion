@@ -220,6 +220,9 @@ In this order. 1 to 3 first, all else after.
 - **Conditions, no jump before both are met:** C shows that reactor and plant run from the tower; the quench heaters are designed and shown to act in time.
 - Practice run with count, without charge, before the first jump and after every change of crew.
 
+**Escape pods.** Ten more rooms with four pods of six: 24ES03, 24ES05, 24ES08 and the same on port (pod axis 1.9 m over the floor), 06RS02, 06RS08, 06RP02, 06RP08. With the six of today 288 seats forward and 96 aft. Lead: during a jump everybody is forward, so 384 are needed there: four more rooms, places from the exterior session. Until then a jump with everybody on board leaves 92 people without a seat.
+**Hangar bays A and B** follow the hull now (branch claude/hangar-bays, bc71a9a): draw from the footprint, not from its bounding box (arch_holes.py, line 56).
+
 **Helium of the outer coil (M):** two cold lines 250 mm outside at x +-9.9, y -231.4, z -33.6 to the coil at y -229; vent 273 mm to the pipe at x -31.5, y -229, z 21.5. The vent pipe of the ring is at x -31.5 now.
 
 **Open points, 476 rows.** 80 rows of set P are notes on drains that keep their fall, not open: they go into a schedule of their own. Of the other 396 must be closed before the ship counts as finished: those on life safety, on structure that is missing, and on places where two sets or the model do not agree. Points that only a maker or a test can answer (coil, reactor, thrusters, wheels, armour, sodium) stay open for good and are marked "maker". Each row gets one of four marks in round 10: must, agree, maker, accepted.
