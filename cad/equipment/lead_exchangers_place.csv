@@ -1,7 +1,7 @@
 what,x,y,z of the floor,t with lead,"kN down at 1.1 g, with its share of the pipes",where,kN sideways at 1 m/s2
-fore exchanger 1,51.0,-324.8,-24.0,1464,22074,"4 sliding legs at +-3.4, +-3.4: 5519 each, 8978 at most",2046
-fore exchanger 2,69.0,-324.8,-24.0,1464,22075,"4 sliding legs at +-3.4, +-3.4: 5519 each, 8978 at most",2046
-fore column,47.0,-341.0,-24.0,1245,19709,"sliding plate 3.5 m round; four dampers under the ceiling, z 22.4","1826, half of it at the dampers"
-aft exchanger 1,53.5,-361.2,-24.0,1416,20547,"4 sliding legs at +-1.9, +-2.9: 5137 each, 5137 at most","2293 at rails and dampers on the spar, z -4.9"
-aft exchanger 2,69.5,-361.2,-24.0,1416,20549,"4 sliding legs at +-1.9, +-2.9: 5137 each, 5137 at most","2293 at rails and dampers on the spar, z -4.9"
-aft column,47.0,-360.0,-24.0,1245,18698,"sliding plate 3.5 m round; four dampers under the ceiling, z 22.4","1733, half of it at the dampers"
+fore exchanger 1,51.0,-324.8,-24.0,1594,23190,"4 sliding legs at +-3.4, +-3.4: 5797 each, 9432 at most",2149
+fore exchanger 2,69.0,-324.8,-24.0,1594,23191,"4 sliding legs at +-3.4, +-3.4: 5798 each, 9432 at most",2149
+fore column,47.0,-341.0,-24.0,1194,18881,"sliding plate 3.5 m round; four dampers under the ceiling, z 21.4","1750, half of it at the dampers"
+aft exchanger 1,53.5,-361.2,-24.0,1547,21771,"4 sliding legs at +-1.9, +-2.9: 5443 each, 5443 at most","2429 at rails and dampers on the spar, z -4.9"
+aft exchanger 2,69.5,-361.2,-24.0,1547,21772,"4 sliding legs at +-1.9, +-2.9: 5443 each, 5443 at most","2430 at rails and dampers on the spar, z -4.9"
+aft column,47.0,-360.0,-24.0,1194,17965,"sliding plate 3.5 m round; four dampers under the ceiling, z 21.4","1665, half of it at the dampers"

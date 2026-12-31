@@ -110,14 +110,16 @@ def carry(R=R2, AP=AP2):
     S = solids(shoe)
     L.append(Part('Shoe between arm and clamp', max(S, key=lambda s: cog(s)[0]), 'steel S690QL', four)); L.append(Part('Wall plate of an arm', boxed((HX-.7, Y-2.3, Z+ARM_Z-1.7), (HX, Y+2.3, Z+ARM_Z+1.7), .04, (5, 4), 0), 'steel S690QL', four)); return L
 YC = AP2+.35+3.2                                                                          # middle of a crane from the plane of the coils, nearest place
-def cranes():
-    at = [move((0, e*YC, 0)) for e in (-1, 1)]; g = [cut(box((-36.3, Y+e*2.4-.45, 32.5), (36.3, Y+e*2.4+.45, 36.5)), box((-36.26, Y+e*2.4-.41, 32.54), (36.26, Y+e*2.4+.41, 36.46))) for e in (-1, 1)]
+PARK = -197.2                                                                             # middle of the crane on the bow side, parked and locked: y -194.0 to -200.4, 0.5 m from the front wall FW1 of the hall
+def cranes(parked=True):
+    """parked: the crane on the bow side at its locked place, the other one beside the coils; else both as near to the coils as they go"""
+    at = [move((0, -YC, 0)), move((0, PARK-Y if parked else YC, 0))]; g = [cut(box((-36.3, Y+e*2.4-.45, 32.5), (36.3, Y+e*2.4+.45, 36.5)), box((-36.26, Y+e*2.4-.41, 32.54), (36.26, Y+e*2.4+.41, 36.46))) for e in (-1, 1)]
     tr = [box((7, Y-2.85, 36.56), (11, Y+2.85, 36.62)), box((7, Y-2.85, 36.90), (11, Y+2.85, 36.95))]+[box((7+i, Y-2.85, 36.62), (7.04+i, Y+2.85, 36.90)) for i in (0, .98, 1.98, 2.98, 3.96)]
     cl = [fuse(box((min(e*36.50, e*36.56), Y+q-.4, 34.55), (max(e*36.50, e*36.56), Y+q+.4, 35.62)), box((min(e*36.50, e*36.85), Y+q-.4, 34.55), (max(e*36.50, e*36.85), Y+q+.4, 34.64))) for e in (-1, 1) for q in (-2.4, 2.4)]
     return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
 RX, RY, RB = (0, 9, -9, 18, -18, 27, -27, 33, -33), (-254., -198.), .45                     # rails under the ceiling for changing a segment of a coil: 900 deep, half of it inside the ceiling; webs of the ceiling every 4.0 m under them (set S)
 def rails():
-    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = b-5; yy = (y0-.8, y0+.8); wh, hp = [], []
+    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = -212.; yy = (y0-.8, y0+.8); wh, hp = [], []
     rail = compound([box((-.30, a, c-RB), (.30, b, c-RB+.05)), box((-.20, a, c+.90-RB-.05), (.20, b, c+.90-RB))]+[box((e*.17-.01, a, c-RB+.05), (e*.17+.01, b, c+.90-RB-.05)) for e in (-1, 1)])
     for x in (0, 9):
         for e in (-1, 1):
@@ -211,8 +213,8 @@ if __name__ == '__main__':
     check('growth of the coil, 103 mm', f'{2*pi*103/24:.0f} mm in each of 24 bellows of the ring line; feeds of {Z-math.sqrt((R2-LO)**2-9.9**2)-F-2.4:.1f} and {5.4-LO:.1f} m turn {math.degrees(.103/3.9):.1f} deg in two bellows', True)
     clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
     g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)
-    g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in E); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)
-    g = min(gap(p.all(), by('Clamp')[0].all()) for p in E); check('cranes pass the ring', f'{g:.2f} m', g > .3)
+    g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in cranes(False)); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)
+    g = min(gap(p.all(), by('Clamp')[0].all()) for p in cranes(False)); check('cranes pass the ring', f'{g:.2f} m', g > .3)
     MO = mr+md+mb; W = MO*GN/2/1e3; nj = 4*len(ROWS); NJ = W*1.35*1.25/nj; pj = NJ/(pi*PJ**2); sn = [math.sin(q) for q in QS]; cs = [math.cos(q) for q in QS]; print(f'   a saddle carries {W:.0f} MN at 1.10 g; friction of the slides {.05*W:.1f} MN at 5 %')
     check(f'jacks, {nj} to a saddle, joined', f'{NJ:.1f} MN each with 1.35 and 1.25, {pj:.0f} MPa oil, wall {pj*PJ/(HJ-PJ):.0f} MPa', pj < 50 and pj*PJ/(HJ-PJ) < 300); cr = NJ/(4*HJ*.04); check('plates of the box under a jack', f'{cr:.0f} MPa', cr < 300)
     print(f'   the outer coil grows by up to {GROW*1e3:.0f} mm in radius at full charge, {2*pi*GROW/N*1e3:.0f} mm in a segment'); check('joints of the outer coil', '30 mm open', 2*pi*GROW/N < .029); check('stroke of the jacks', f'{GROW*cs[0]*1e3:.0f} of {STROKE*1e3:.0f} mm', GROW*cs[0] < STROKE)

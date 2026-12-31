@@ -19,8 +19,8 @@ def beam(N, El, fix, disp, spring):
     u[free] = np.linalg.solve(K_[np.ix_(free, free)], (f-K_@u)[free]); o = []
     for k, T, d, fl in keep: q = k@T@u[d]-fl; o.append((max(math.hypot(q[4], q[5]), math.hypot(q[10], q[11])), abs(q[0]), q))
     return u.reshape(-1, 6), o, (K_@u-f).reshape(-1, 6)
-W_V, W_C = 21.9e6, 19.5e6                                                                         # N on the feet of an exchanger and of a column, 1.1 g
-def loop(bay, slide, soft_col, mu=.05, mv=None):
+W_V, W_C = 23.2e6, 18.9e6                                                                         # N on the feet of an exchanger and of a column, 1.1 g
+def loop(bay, slide, soft_col, mu=.05, mv=None, extra=(0., 0., 0.)):
     """slide: exchangers stand on sliding plates; soft_col: foot of the column may slide; mu: friction of the slides, as a spring that reaches the friction at the movement mv (from the run before)"""
     B = X.BAYS[bay]; dT = TS-T0; N, El, tag, fix, disp, spring = [], [], [], set(), {}, {}; idx = {}
     def node(p):
@@ -43,17 +43,18 @@ def loop(bay, slide, soft_col, mu=.05, mv=None):
     for k, (x, y) in enumerate(B['v']):
         for z, nm in ((X.ZN1, 'hot tee'), (X.ZN0, 'cold tee')): way([(m[0], m[1], z), (x-math.copysign(X.RV[3], x-m[0]), y, z), (x, y, z)][:2], PIPE, dT, nm); a = node((x-math.copysign(X.RV[3], x-m[0]), y, z)); El.append((a, node((x, y, z)), dT, SHELL, 1.)); tag.append((f'exchanger {k+1}', False))
         zs = X.ZS0; way([(x, y, X.ZN1), (x, y, X.ZN0), (x, y, zs)], SHELL, dT, f'exchanger {k+1}', False); b = node((x, y, zs)); fix |= {(b, d) for d in ((2, 3, 4) if slide else (0, 1, 2, 3, 4, 5))}; disp |= {(b, 2): 0.}
-        if slide: spring |= {(b, d): mu*W_V/(mv[k]/1e3) if mv else 2e5 for d in (0, 1)}
+        if slide: spring |= {(b, d): (mu*W_V+extra[k])/(mv[k]/1e3) if mv else 2e5 for d in (0, 1)}
     way([(cx, cy, z) for z in sorted({-24., zb, X.ZN0, za, 15.2})], COL, dT, 'column', False); f = node((cx, cy, -24.)); fix |= {(f, d) for d in ((2,) if soft_col else range(6))}
-    if soft_col: spring |= {(f, d): mu*W_C/(mv[2]/1e3) if mv else 2e5 for d in (0, 1)}
+    if soft_col: spring |= {(f, d): (mu*W_C+extra[2])/(mv[2]/1e3) if mv else 2e5 for d in (0, 1)}
     u, o, F = beam(N, El, fix, disp, spring); s = {}
     for (nm, near), e, (M, Nn, _) in zip(tag, El, o): v = (SIF if near else 1.)*M/(e[3]['I']/e[3]['ro'])/1e6+Nn/e[3]['A']/1e6; s[nm] = max(s.get(nm, 0.), v)
     base = [node((x, y, X.ZS0)) for x, y in B['v']]; r0 = node(RI.way(name, za)[0]); r1 = node(RI.way(name, zb)[0]); return s, [1e3*math.hypot(*u[b][:2]) for b in base], [np.linalg.norm(F[q][:3])/1e6 for q in (r0, r1)], [np.linalg.norm(F[q][3:])/1e6 for q in (r0, r1)], [F[b][2]/1e6 for b in base], 1e3*math.hypot(*u[f][:2])
+PIN = 1.6e6                                                                                         # N, shear pin of a damper; the quick push of 1 m/s2 with factor needs 1.37
 def main():
     R = []; out = []
     for bay in ('fore', 'aft'):
         q = loop(bay, True, True); q = [*q[1], q[5]]
-        for nm, a in (('all feet fixed', (False, False)), ('exchangers slide', (True, False)), ('all slide, no friction', (True, True, 0., None)), ('all slide, friction 5 %', (True, True, .05, q)), ('all slide, friction 10 %', (True, True, .10, q))):
+        for nm, a in (('all feet fixed', (False, False)), ('exchangers slide', (True, False)), ('all slide, no friction', (True, True, 0., None)), ('all slide, friction 5 %', (True, True, .05, q)), ('all slide, friction 10 %', (True, True, .10, q)), *[(f'friction 5 %, {w} held by {PIN/1e6:.1f} MN: damper seized until its pin shears', (True, True, .05, q, tuple(PIN if j == i else 0. for j in range(3)))) for i, w in enumerate(('exchanger 1', 'exchanger 2', 'column'))]):
             s, mv, F, M, V, c = loop(bay, *a); w = max(s, key=s.get); print(f'   {bay}, {nm}: {s[w]:.0f} MPa in {w} (allowed about {ALLOW:.0f}); '+', '.join(f'{k} {v:.0f}' for k, v in s.items())); print(f'       feet of the exchangers move {mv[0]:.0f} and {mv[1]:.0f} mm, of the column {c:.0f}; reactor nozzles hot {F[0]:.1f} MN {M[0]:.1f} MNm, cold {F[1]:.1f} MN {M[1]:.1f} MNm; feet up or down {V[0]:.1f} and {V[1]:.1f} MN'); out.append((bay, nm, round(s[w]), w, *(round(v) for v in mv), round(c), *(round(v, 1) for v in F+M+V)))
     with open(f'{HERE}/lead_growth.csv', 'w', newline='') as f: c = csv.writer(f); c.writerow(['bay', 'feet', 'MPa at most', 'where', 'exchanger 1 moves, mm', 'exchanger 2 moves, mm', 'column moves, mm', 'MN on the hot nozzle of the reactor', 'MN on the cold one', 'MNm hot', 'MNm cold', 'MN on the feet of exchanger 1 from growth', 'MN exchanger 2']); c.writerows(out)
 if __name__ == '__main__': main()

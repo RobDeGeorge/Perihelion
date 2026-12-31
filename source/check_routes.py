@@ -45,7 +45,7 @@ p_ = H.PROP; hall('propellant hall', p_['x0'], 80.5, -304., p_['y1'], p_['floor'
 o_ = H.OXY; [hall(f'oxygen room, {n}', -41.9, 41.9, o_['y0'], o_['y1'], o_[k][0], o_[k][1]-4) for n, k in (('upper', 'up'), ('lower', 'low'))]
 t_ = H.SHIELD; hall('shield tank tunnel', t_['x']-9, t_['x']+9, t_['wall'], t_['y1'], t_['deck'], t_['deck']+3); t_ = H.CIST; hall('cistern', -t_['hx'], t_['hx'], t_['wall'], t_['y1'], t_['z0'], t_['z1']-4)
 t_ = H.ENERGY; hall('energy store', t_['x']+t_['corner'][0], t_['x']+t_['front'], t_['wall'], t_['y1'], t_['z0'], t_['z1'], True)
-t_ = H.JUMP; hall('jump drive', -t_['hx'], t_['hx'], t_['y0'], t_['y1'], t_['z0'], t_['z1'])
+t_ = H.JUMP; hall('jump drive', -t_['hx'], t_['hx'], t_['y0'], t_['front'], t_['z0'], t_['z1'])
 w_ = H.TANK; hall('water tank, gallery', w_['x0'], w_['xg'], w_['y0'], w_['yg'], w_['z0'], w_['deck']-1, True); hall('water tank, walkways', w_['x0'], 90., w_['y0'], w_['y1'], w_['deck'], w_['z1'], True); hall('water tank, cell 2', w_['xg'], 90., w_['cells'][0], w_['cells'][1], w_['z0'], w_['water']-3)
 bad = 0
 def far(q):
