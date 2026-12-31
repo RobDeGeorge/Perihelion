@@ -1,7 +1,7 @@
 """The pressure doors of the big halls: two leaves in every doorway of halls.WAYS, and thick wide ones in the ways to the cold store and the fore stores. They stand shut, slide into the wall when somebody comes near and shut again behind them (gates.rs).
 One leaf is modelled; every doorway has two copies of it, back to back. Writes interior_gates.glb: nodes Gate_<number>_<A|B>, each sliding along its own X, with slide, width and height in its extras.   usage: python build_gates.py <texdir> <outdir> 0 [render_dir]"""
 from hall_kit import *
-import halls, gencell
+import halls, gencell, corridors as K
 from carve import frame
 W, H_, D, BACK = .945, 2.44, .055, .10                          # width and height of a leaf, half its thickness, how far behind the face of the hall wall it runs
 s = Sec('GateLeaf'); CREAM = (.58, .52, .41); DRED = (.6, .05, .03); NAVY = (.05, .09, .16); GREEN_ = (.10, .42, .24)
@@ -41,6 +41,11 @@ def gate(i, T, m, w, h):
     for k, a in (('A', 0.), ('B', math.pi)): o = add(f'Gate_{i:02d}_{k}', m, root, T @ M.Rotation(a, 4, 'Z')); o['slide'] = w-.03; o['width'] = w; o['height'] = h
 for i, (hall, p, n, words) in enumerate(halls.WAYS): gate(i, frame(p, n) @ M.Translation((0, BACK, 0)), me, W, H_)
 NG = len(halls.WAYS)
+X2 = NG+21                                                                                 # second door of each way between hydrogen and oxygen: with the first one it makes a lock 2.8 m long, never both open (gates.rs)
+for j, i in enumerate(i for i, w in enumerate(halls.WAYS) if w[3] == 'OXYGEN'):
+    p = halls.WAYS[i][1]; e = 1 if p[0] > 0 else -1; gate(X2+j, frame((e*halls.OXY['hx'], p[1], p[2]), (-e, 0)) @ M.Translation((0, BACK, 0)), me, W, H_)
+    for k, g in enumerate((i, X2+j)):
+        for a in 'AB': o = bpy.data.objects[f'Gate_{g:02d}_{a}']; o['lock'] = 4+j; o['door'] = k
 q_ = halls.OXY_OUT; LW, LH = q_['door']+.02, 2.09; ls = Sec('LockLeaf'); box(ls, (LW/2+.004, 0, LH/2+.012), (LW-.008, 2*D, LH-.012), HULL, CREAM, .010); box(ls, (.005, 0, LH/2+.012), (.010, 2*D-.03, LH-.03), MECH, BLK)      # doors of the locks at the oxygen rooms: two a lock, never open together (gates.rs)
 for e in (-1, 1):
     n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z)); m = LW/2+.02
@@ -58,7 +63,19 @@ lf = {h: mesh(q) for h, q in lf.items()}
 for i, (T, x, h) in enumerate((T, x, h) for T in gencell.PLACES.values() for x, h in gencell.DOORS):
     o = add(f'Gate_{NG+12+i:02d}_A', lf[h], root, T @ M.Translation((x+h*(gencell.DW/2+.025), gencell.Y1+.08, gencell.SILL-.03)) @ M.Rotation(math.pi if h > 0 else 0, 4, 'Z')); o['swing'] = -1.75*h; o['width'] = gencell.DW+.05; o['height'] = gencell.DH+.06
 for i, y in enumerate(halls.JUMP['gates']): gate(NG+4+i, M.Translation((0, y, 0)), me, W, H_)      # across the main corridor, before and behind the jump drive
+gate(NG+20, M.Translation((0, halls.COUNT, 0)), me, W, H_)                                 # HD-23-7, where everybody is counted before a jump
 for i, (x, y, m) in enumerate([(k*halls.COLD['way_x'], halls.COLD['y0']-1.4, mc) for k in (1, -1)]+[(k*halls.FORE['way_x'], halls.FORE['y1']+1.6, mf) for k in (1, -1)]): T = M.Translation((x, y, Z0)); gate(len(halls.WAYS)+i, T, m, GW, GH); add(f'Frame_{i}', mr, root, T)
+def stair_leaf():
+    s = Sec('StairLeaf'); LW, LH = .57, 2.13; box(s, (LW/2+.004, 0, LH/2+.012), (LW-.008, 2*D, LH-.012), HULL, CREAM, .010); box(s, (.005, 0, LH/2+.012), (.010, 2*D-.03, LH-.03), MECH, BLK)      # narrow leaves for the stairs on the hangar deck
+    for e in (-1, 1):
+        n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z)); m = LW/2+.02
+        for z in (.44, 1.92): box(s, f(m, z, .010), (LW-.10, .025, .06), HULL, STEEL, .006)
+        box(s, f(m, .22, .006), (LW-.08, .012, .22), PAINT, YEL); box(s, f(m, 1.56, .008), (.26, .03, .42), MECH, GUN, .01); box(s, f(m, 1.56, .016), (.17, .03, .32), GLASS, OFF)
+        cyl(s, f(.12, 1.12, 0), f(.12, 1.12, .05), .045, None, 10, MECH, GUN); box(s, f(.12, 1.12, .055), (.03, .03, .22), PAINT, DRED, .006); text(s, 'STAIRS', .085, f(m, .84, .003), r, UP, PAINT, NAVY, 2); text(s, 'HOLDS AIR IN.  OR OUT', .030, f(m, .75, .003), r, UP, PAINT, DRED, 2)
+    s.fine = (0, 0); return mesh(s)
+mn = stair_leaf(); X3 = X2+4; A_, D_ = K.CORES['Fore'], K.CORES['Low']; hz = -60.                 # hangar deck: stairs A and D, the way through the workshop, the ends of the bays
+for i, (x, y, turn) in enumerate(((A_['stair'], A_['y']-.15, 0), (D_['stair'], D_['y']-.15, 0), (D_['stair']-K.HW-.15, 242.5, math.pi/2))): gate(X3+i, M.Translation((x, y, hz)) @ M.Rotation(turn, 4, 'Z'), mn, .57, 2.13)
+for i, (x, y) in enumerate(((D_['stair'], 245.675), *[(k*20, 185.85) for k in (1, -1)], *[(k*18, 248.55) for k in (1, -1)])): gate(X3+3+i, M.Translation((x, y, hz)), me, W, H_)
 print('gates', len([o for o in bpy.data.objects if o.name.startswith('Gate_') and o.name.endswith('_A')]), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
 if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(q for q in w.node_tree.nodes if q.type == 'BACKGROUND').inputs[0].default_value = (.5, .5, .52, 1)

@@ -146,15 +146,20 @@ function stand(r) {
 }
 function unstand(id) { const n = standing.get(id); S.remove(n); turning.delete(n); standing.delete(id); stir(); }
 
-const look = V3(), focus = V3(), tmp = V3(); let wantFull = false, fullHull = false;
+const sight = new T.Frustum(), tmpM = new T.Matrix4(), look = V3(), focus = V3(), tmp = V3(); let wantFull = false, fullHull = false;
 function stream() {
   const p = cam.position; cam.getWorldDirection(look); let outside = !indoors && !open(), near = outside ? 75 : 42, most = outside ? touch ? 8 : 22 : touch ? 5 : 12, deck = null; focus.copy(p);
   if (st.cut === 'deck') { // what matters is the spot on the deck you are looking at
     deck = DECKS[st.at.deck]; const y = floorOf(deck); if (p.y > y + 3 && look.y < -.05) focus.addScaledVector(look, Math.min(400, (p.y - y) / -look.y)); focus.y = y; near = 75; most = touch ? 8 : 26;
   } else if (open()) { near = 70; most = touch ? 6 : 20; }
-  // nearest first; the ones left far behind go again, or a long flight would fill the memory
-  const due = [];
-  for (const [k, h] of Object.entries(halls)) { const far = h.box.distanceToPoint(p), called = deck ? h.box.min.y < floorOf(deck) + 3 && h.box.max.y > floorOf(deck) - 1 : open() || far < 60; if (h.node) { if (!called && far > 130) leaveHall(k); } else if (called && !h.busy && !(h.retry > performance.now())) due.push([far, k]); }
+  // What is wholly on the side cut away is neither loaded nor drawn. The rest comes in the order you see it: what the cut goes through, or what is near and in view, then the far ends.
+  // On a whole ship, sections left far behind go again, or a long flight would fill the memory
+  const due = [], opened = open(); if (opened) sight.setFromProjectionMatrix(tmpM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
+  for (const [k, h] of Object.entries(halls)) {
+    const b = h.box, far = b.distanceToPoint(p), called = deck ? b.min.y < floorOf(deck) + 3 && b.max.y > floorOf(deck) - 1 : st.cut === 'long' ? b.min.x < st.at.long + 3 : st.cut === 'cross' ? b.max.z > st.at.cross - 3 : opened || far < 60;
+    if (h.node) { if (!called && !opened && far > 130) leaveHall(k); else { const on = called || !opened; if (h.node.visible !== on) { h.node.visible = on; stir(); } } }
+    else if (called && !h.busy && !(h.retry > performance.now())) due.push([st.cut === 'long' ? Math.max(0, st.at.long - b.max.x) : st.cut === 'cross' ? Math.max(0, b.min.z - st.at.cross) : far + (opened && !sight.intersectsBox(b) ? 1000 : 0), k]);
+  }
   due.sort((a, b) => a[0] - b[0]); for (const [, k] of due) if (loading < 4) loadHall(k);
   const flat = r => { tmp.copy(focus).sub(r.mid); if (!deck) tmp.y *= 3; return tmp.length() - r.reach; };
   const cutaway = r => st.cut === 'long' && r.mid.x - r.reach > st.at.long || st.cut === 'cross' && r.mid.z + r.reach < st.at.cross;
@@ -398,8 +403,8 @@ function readout() {
 function address() { const p = cam.position, n = v => +v.toFixed(2), q = [`at=${[p.x, p.y, p.z, yaw, pitch].map(n)}`]; if (st.hull !== 'solid') q.push(`hull=${st.hull}`); if (st.cut !== 'none') q.push(`cut=${st.cut},${st.cut === 'deck' ? DECKS[st.at.deck] : st.at[st.cut]}`); return `#${q.join('&')}`; }
 function arrive() {
   const q = new URLSearchParams(location.hash.slice(1)), at = q.get('at')?.split(',').map(Number), [c, v] = (q.get('cut') ?? (q.has('deck') ? `deck,${q.get('deck')}` : '')).split(',');
-  if (['ghost', 'off'].includes(q.get('hull'))) { st.hull = q.get('hull'); press('hull', st.hull); }
-  if (['deck', 'long', 'cross'].includes(c) && Number.isFinite(+v)) { if (c === 'deck') { const i = DECKS.indexOf(+v); if (i >= 0) st.at.deck = i; } else st.at[c] = +v; setCut(c, !at); } else applyCut();
+  st.hull = ['ghost', 'off'].includes(q.get('hull')) ? q.get('hull') : 'solid'; press('hull', st.hull);      // what the address does not name is back to normal
+  if (['deck', 'long', 'cross'].includes(c) && Number.isFinite(+v)) { if (c === 'deck') { const i = DECKS.indexOf(+v); if (i >= 0) st.at.deck = i; } else st.at[c] = +v; setCut(c, !at); } else setCut('none', false);
   if (at?.length === 5 && at.every(Number.isFinite)) { cam.position.set(at[0], at[1], at[2]); [, , , yaw, pitch] = at; } else if (byId.has(q.get('room'))) enter(byId.get(q.get('room'))); else if (!c) home();
   return location.hash.length > 1;
 }
@@ -409,13 +414,12 @@ addEventListener('hashchange', arrive);
 const linked = arrive(); let seen = false; try { seen = !!localStorage.getItem('perihelion-help'); } catch { /* private window */ } if (!linked && !seen) help();
 for (const t of ['pointerdown', 'pointerup', 'click', 'keydown', 'keyup', 'wheel', 'input']) addEventListener(t, () => stir(), { capture: true, passive: true });
 document.fonts?.ready.then(() => stir()); S.updateMatrixWorld(true);
-let then = performance.now(), tick = 0, slow = 0, frames = 0, drawn = 0, busyTill = 0, cost = 0; const was = new T.Matrix4(), sight = new T.Frustum(), active = [];
+let then = performance.now(), tick = 0, slow = 0, frames = 0, drawn = 0, busyTill = 0, cost = 0; const was = new T.Matrix4(), active = [];
 /** Fans, cranes and the like turn only while they are on screen and near enough to see it */
 function pickMovers() {
   active.length = 0; if (still) return; sight.setFromProjectionMatrix(tmpM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
-  for (const n of turning) for (const m of n.userData.moving) if (m.ball.center.distanceTo(cam.position) < 40 + m.ball.radius * 30 && sight.intersectsSphere(m.ball)) active.push(m);
+  for (const n of turning) if (n.visible) for (const m of n.userData.moving) if (m.ball.center.distanceTo(cam.position) < 40 + m.ball.radius * 30 && sight.intersectsSphere(m.ball)) active.push(m);
 }
-const tmpM = new T.Matrix4();
 function frame(now) {
   const raw = (now - then) / 1e3, dt = Math.min(.05, raw); then = now; fly(dt); cam.updateMatrixWorld(true);
   if (!was.equals(cam.matrixWorld)) { was.copy(cam.matrixWorld); stir(); }
@@ -424,7 +428,7 @@ function frame(now) {
   const stirred = now < awake, work = loading + fetching + preparing > 0;
   if (!warmed && !work && !stirred && hull && now > busyTill + 1000 && now - moved > 1500) warm();
   if (now - drawn < raw * 1500) cost = raw * 1e3;      // how long a picture takes here
-  if (work && cost > 40 && now - moved > 400 && now - drawn < Math.min(600, cost * 3)) return;      // a slow computer that shows a still view gives its time to loading
+  if (work && cost > 40 && now - moved > 400 && now - drawn < Math.min(2500, cost * 3)) return;      // a slow computer that shows a still view gives its time to loading
   if (!stirred && !(active.length && now - drawn > 30)) { slow = frames = 0; return; }      // machines alone turn at 30 pictures a second
   for (const m of active) { if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531)); sync(m.o); }
   drawn = now; E.render(); overlay();

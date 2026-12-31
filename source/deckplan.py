@@ -246,7 +246,7 @@ def finish(outdir, plan=()):
     for rs in by.values():
         for a, b in combinations(rs, 2):
             if not sep(a['fp'], b['fp']) if not (a.get('shaped') or b.get('shaped')) else SP(a).intersection(SP(b)).area > .05: bad.append((a['id'], b['id']))
-    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], status='shell' if r.get('shaped') else r['status'], **({'door': B(r['door'])} if 'door' in r else {}), **({'shaped': True} if r.get('shaped') else {})) for r in ROOMS]
+    out = [dict(id=r['id'], type=r['type'], area=r['area'], deck=r['deck'], floor_y=r['floor'], side=r['side'], width=r['width'], depth=r['depth'], height=r['height'], footprint=[B(q) for q in r['fp']], windows=[B(q) for q in r['wins']], **({'cut': r['cut']} if 'cut' in r else {}), status='shell' if r.get('shaped') else r['status'], **({'door': B(r['door'])} if 'door' in r else {}), **({'shaped': True} if r.get('shaped') else {})) for r in ROOMS]
     halls = [dict(section=d['section'], deck=deck_no(d['floor']), floor_y=d['floor'], paths=[dict(points=[B(V((*q, d['floor']))) for q in p], width=w, loop=c) for p, w, c in d['paths']]) for d in plan]
     json.dump(dict(units='metres, ship space, Bevy axes (x starboard, y up, -z bow)', window=dict(width=WW, sill=SILL, head=HEAD), rooms=out, corridors=halls), open(f'{outdir}/deck_plan.json', 'w'), indent=1)
     with open(f'{outdir}/deck_plan.csv', 'w') as f:

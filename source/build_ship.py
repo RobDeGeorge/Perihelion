@@ -391,6 +391,7 @@ def env(area, z):
     from shapely.geometry import Polygon
     if area == 'E': q = [(x, y) for x, (y, _) in zip(TRX, st)]; return Polygon(q+[(-x, y) for x, y in q[::-1]]).buffer(-SKIN, join_style=2)
     A, B = next((a, b) for k, a, b in ENV if k == area and a[0][2]-.1 <= z < b[0][2]-.1); at = lambda h: Polygon([V(a).lerp(V(b), (h-a[2])/(b[2]-a[2])).xy for a, b in zip(A, B)]); return at(z).intersection(at(z+3.4)).buffer(-SKIN, join_style=2)
+for r in ROOMS: r['id'] in ('38HC01', '38HC03') and r.update(cut=[(.9, 194.95, 4.1, 202.6)] if r['id'] == '38HC01' else [(1.6, 234.75, 4.8, 245.5)])      # shafts of stairs A and D, with the lobby and the passage in front of them
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
 if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))

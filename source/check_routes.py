@@ -68,6 +68,7 @@ from shapely.geometry import Polygon
 far = []; inf = len(P); st = [i for n, _, i in near if n.startswith('STAIRS') or 'STAIRS' in n]; DS = dijkstra(G, indices=st, min_only=True)      # rooms: to a stair, refuges do not count
 for r in json.load(open(f'{sys.argv[1]}/deck_plan.json'))['rooms']:
     q = [(p[0], -p[2]) for p in r['footprint']]; xs, ys = zip(*q); m = np.where((np.abs(P[:, 2]-r['floor_y']) < .3) & (P[:, 0] > min(xs)) & (P[:, 0] < max(xs)) & (P[:, 1] > min(ys)) & (P[:, 1] < max(ys)))[0]
+    if r['type'].startswith('Hangar bay'): m = m[np.abs(P[m, 0]) < 41.6-.1*(P[m, 1]-186)-.6]      # inside the containment field, not on the ledge of the hull outside it
     m = m[contains_xy(Polygon(q), P[m, 0], P[m, 1])]; m = m[np.isfinite(DS[m])]
     if len(m): k = m[np.argmax(DS[m])]; far.append((round(float(DS[k]), 1), r['id'], r['type'], [round(float(e), 1) for e in P[k]]))
 far.sort(reverse=True); over = [f for f in far if f[0] > LIMIT]; print('rooms measured', len(far), 'farther than', LIMIT, 'm from a stair', len(over), Counter(f[1][:2] for f in over)); [print('  ', *f) for f in over[:60]]

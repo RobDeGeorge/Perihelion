@@ -1,7 +1,7 @@
 """Walkable hangar interior for ISV Perihelion. Same origin, axes and 4 m deck grid as the shell, so spawn it at the ship's transform.
 Writes interior_hangar.glb and interior_hangar_collider.glb.   usage: python build_hangar.py <texdir> <outdir> 0 [render_dir [views]]"""
 from interior_kit import *
-import fighter
+import fighter, carve
 from mathutils import Quaternion as Q
 F0, DK, CEIL = -60., -52., -42.            # bay floor, gallery / control-room deck, underside of ceiling
 YA, YB = 186., 248.                        # aft and forward end walls
@@ -215,21 +215,31 @@ for y in (YA+.5, YB-.85): wall(isl, 'y', y, .35, -I, I, F0, DK+4, [(4.78, 7.42, 
 for y in (RD[0]-.0, RD[1], WS[0]-.35, WS[1]): solid(isl, (-i_, y, F0), (i_, y+.35, G1), HULL, WARM)
 quads = lambda y0, y1, z, up, mat, c: [isl.face(([(x, y, z), (x+x_, y, z), (x+x_, y+y_, z), (x, y+y_, z)] if up else [(x, y, z), (x, y+y_, z), (x+x_, y+y_, z), (x+x_, y, z)]), mat, c) for x_ in [2*i_/8] for y_ in [(y1-y0)/max(1, round((y1-y0)/2))] for x in [-i_+k*x_ for k in range(8)] for y in [y0+k*y_ for k in range(max(1, round((y1-y0)/2)))]]
 quads(YA, YB, F0, True, FLOOR, WARM); quads(RD[0], RD[1], F0+3.6, False, HULL, OFF); quads(WS[0], WS[1], F0+5.4, False, HULL, STEEL); quads(PS[0]-.2, PS[1]+.2, F0+6.4, False, HULL, STEEL)
+box(col, (0, 217, DK-.3), (2*I, 61, .6)); box(col, (0, 217, F0-.2), (2*I-1, 62, .4))
+SA_, SD_ = (1.2, 3.8, 195.25, 202.3), (1.9, 4.5, 235.05, 247.9)      # stairs A with their lobby, stairs D with the passage past the workshop to the forward corridor (corridors.py): out of floors, ceilings and walls
+for (x0, x1, y0, y1), ys in ((SA_, 199.8), (SD_, 239.6)): print('stairs cut', [carve.cut(s, M(), (x0, a, z0), (x1, b, z1)) for a, b, z1 in ((y0, ys, DK+.05), (ys, y1, F0+2.65)) for s, z0 in ((isl, F0-.05), (col, F0+.02))])
+for (x0, x1, y0, y1), top in ((SA_, 3.6), ((*SD_[:3], WS[1]), 5.4)):
+    t = .3; a = top == 3.6; wall(isl, 'y', y0-t, t, x0-t, x1+t, F0, F0+top, (), HULL, WARM); wall(isl, 'x', x1, t, y0, y1, F0, F0+top, (), HULL, WARM); wall(isl, 'x', x0-t, t, y0, y1, F0, F0+top, () if a else [(241.79, 243.21, F0, F0+2.6)], HULL, WARM)
+    if a: wall(isl, 'y', y1, t, x0-t, x1+t, F0, F0+top, [(1.54, 3.46, F0, F0+2.6)], HULL, WARM)
+def board(o, n, w_, h_, lines, bg):
+    o, n = V(o), V(n); r = V((0, 0, 1)).cross(n); obox(isl, o, r, V((0, 0, 1)), n, w_/2, h_/2, .05, PAINT, bg)
+    for t, z, dz, c in lines: text(isl, t, min(z, .9*w_/len(t)*1.5), o+n*.06+V((0, 0, dz)), r, (0, 0, 1), PAINT, c)
+GO_ = (.03, .30, .14); board((2.5, 202.6, F0+3.05), (0, 1, 0), 2.2, .7, [('STAIRS A', .3, .08, WHT), ('ALL THE WAY UP.  148 METRES', .12, -.22, YEL)], GO_); board((.9, 198.6, F0+1.9), (-1, 0, 0), 2.4, 1.0, [('LAST ONE OUT', .22, .2, WHT), ('OF A BAY WITHOUT AIR', .13, -.05, YEL), ('SHUTS THE DOOR.  POLITELY', .13, -.28, WHT)], (.05, .09, .16)); board((4.1, 198.6, F0+1.9), (1, 0, 0), 2.4, 1.0, [('PILOTS TAKE THE STAIRS', .18, .15, WHT), ('IT IS THE ONLY EXERCISE THEY GET', .11, -.15, YEL)], (.05, .09, .16))
+board((1.6, 242.5, F0+3.05), (-1, 0, 0), 2.2, .7, [('STAIRS D', .3, .08, WHT), ('LEAVE THE SPANNER HERE', .12, -.22, YEL)], GO_); board((2.6, 234.75, F0+1.9), (0, -1, 0), 1.7, 1.1, [('BEHIND THIS WALL:', .13, .28, WHT), ('A STAIRCASE', .19, .02, YEL), ('DO NOT DRILL.  AGAIN', .11, -.28, WHT)], (.6, .05, .03))
 for x0, x1 in ((-I, -I+w), (I-w, I)):       # floor under the walls, seen in the doorways
     for k in range(30): y = YA+.5+k*61/30; quad(isl, x0, y, x1, y+61/30, F0, FLOOR, WARM); quad(isl, x0, y, x1, y+61/30, DK, FLOOR, WARM)
 for x in (-I+w+.01, I-w-.01):       # sills of the passage sides (threshold strips)
     for y0, y1 in ((PS[0], PS[1]), (230, 236)): quad(isl, x-.4, y0, x+.4, y1, F0+.012, PAINT, YEL)
 quads(203., 231., DK, True, FLOOR, WARM); quads(203., 231., DK+3.55, False, HULL, OFF)
-box(col, (0, 217, DK-.3), (2*I, 61, .6)); box(col, (0, 217, F0-.2), (2*I-1, 62, .4))
 for y, d in ((203., 1), (230.65, -1)):        # flight control, with a door to the corridor at each end
     wall(isl, 'y', y, .35, -i_, i_, DK, DK+4, [(5.3, 6.9, DK, DK+2.4)], HULL, WARM); yi = y+.35 if d > 0 else y
     for a, b, e, f in ((5.12, 5.3, DK, DK+2.58), (6.9, 7.08, DK, DK+2.58), (5.3, 6.9, DK+2.4, DK+2.58)): box(isl, ((a+b)/2, yi+d*.05, (e+f)/2), (b-a, .1, f-e), PAINT, YEL)
     for k_ in (1, -1): item(f'Door_Control{"Aft" if d > 0 else "Fwd"}_{1 if k_ > 0 else 2}', leaf, M.Translation((6.1+k_*.4, y+.175, DK)) @ M.Rotation(k_*math.pi/2, 4, 'Z'), {'slide': .76})
 for y0, y1, z, st_ in ((RD[0], RD[1], F0+3.55, 4), (203.35, 230.6, DK+3.5, 4)):
     for k in range(st_):
-        for x in (-4, 0, 4): yy = y0+(k+.5)*(y1-y0)/st_; box(isl, (x, yy, z), (.45, 3.2, .1), BAY)
+        for x in (-4, 0, 4): yy = y0+(k+.5)*(y1-y0)/st_; x += 1.75*(x > 0 and z < -55 and k in (1, 2)); box(isl, (x, yy, z), (.45, 3.2, .1), BAY)
 for x in (-4, 4):
-    for y in (227., 234., 241.): box(isl, (x, y, F0+5.3), (.5, 3, .12), BAY)
+    for y in (227., 234., 241.): x += 2.2*(x > 0 and y == 234.); box(isl, (x, y, F0+5.3), (.5, 3, .12), BAY)
 for y in (214.5, 219.5): box(isl, (0, y, F0+6.3), (10, .4, .12), BAY)
 # ---- ready room
 for sx in (1, -1):
@@ -245,23 +255,23 @@ def bench(x, y, lx, ly, h=.46):
     for sx in (-1, 1): box(isl, (x+sx*(lx/2-.15) if lx > ly else x, y+(sx*(ly/2-.15) if ly >= lx else 0), F0+h/2-.03), (.1 if lx > ly else lx*.8, ly*.8 if lx > ly else .1, h-.07), PAINT, DARK)
 for y in (191.2, 208.8):
     for x in (-3.6, 3.6): bench(x, y, 4.2, .42)
-solid(isl, (-2.6, 198.6, F0+.78), (2.6, 201.4, F0+.86), PAINT, STEEL, .02); box(isl, (0, 200, F0+.4), (3.2, .7, .78), HULL, DARK)
-display(isl, 'nav', (0, 200, F0+.86), (1, 0, 0), (0, 1, 0), 4.2, 2.1, 0, .06, GUN)
-for y in (197.8, 202.2): bench(0, y, 4.6, .42)
+solid(isl, (-5.4, 198.6, F0+.78), (-.2, 201.4, F0+.86), PAINT, STEEL, .02); box(isl, (-2.8, 200, F0+.4), (3.2, .7, .78), HULL, DARK)
+display(isl, 'nav', (-2.8, 200, F0+.86), (1, 0, 0), (0, 1, 0), 4.2, 2.1, 0, .06, GUN)
+for y in (197.8, 202.2): bench(-2.8, y, 4.6, .42)
 # ---- workshop: benches, racks, engine on a stand
 for y in (WS[0]+.35, WS[1]-.35):
-    d = 1 if y < 230 else -1; solid(isl, (-6.5, min(y, y+d*.8), F0+.86), (6.5, max(y, y+d*.8), F0+.94), PAINT, OCH, .02); box(isl, (0, y+d*.36, F0+.43), (12.6, .7, .86), HULL, GREY)
-    box(isl, (0, y+d*.03, F0+1.75), (12, .06, 1.3), PAINT, DARK)
+    d = 1 if y < 230 else -1; x1 = 6.5 if d > 0 else 1.5; xm = (x1-6.5)/2; solid(isl, (-6.5, min(y, y+d*.8), F0+.86), (x1, max(y, y+d*.8), F0+.94), PAINT, OCH, .02); box(isl, (xm, y+d*.36, F0+.43), (x1+6.1, .7, .86), HULL, GREY)
+    box(isl, (xm, y+d*.03, F0+1.75), (x1+5.5, .06, 1.3), PAINT, DARK)
     for i in range(34):
-        x = R.uniform(-5.8, 5.8); h = R.uniform(.15, .5); box(isl, (x, y+d*.09, F0+1.9+R.uniform(-.35, .3)), (R.uniform(.04, .12), .05, h), PAINT, R.choice((STEEL, RUST, WHT, OCH)))
-    for i in range(9): x = R.uniform(-6, 6); box(isl, (x, y+d*.45, F0+1.05), (R.uniform(.15, .6), R.uniform(.15, .4), .22), R.choice((MECH, PAINT)), R.choice((STEEL, RUST, GREY)))
-    for x in (-3.5, 3.5): box(isl, (x, y+d*.07, F0+2.75), (2.2, .1, .08), BAY)
+        x = R.uniform(-5.8, x1-.7); h = R.uniform(.15, .5); box(isl, (x, y+d*.09, F0+1.9+R.uniform(-.35, .3)), (R.uniform(.04, .12), .05, h), PAINT, R.choice((STEEL, RUST, WHT, OCH)))
+    for i in range(9): x = R.uniform(-6, x1-.5); box(isl, (x, y+d*.45, F0+1.05), (R.uniform(.15, .6), R.uniform(.15, .4), .22), R.choice((MECH, PAINT)), R.choice((STEEL, RUST, GREY)))
+    for x in ((-3.5, 3.5) if d > 0 else (-4.6, -.6)): box(isl, (x, y+d*.07, F0+2.75), (2.2, .1, .08), BAY)
 def engine_stand(x, y):
     for dy in (-1.1, 1.1): box(isl, (x, y+dy, F0+.45), (1.3, .12, .9), PAINT, OCH); box(isl, (x, y+dy, F0+.06), (1.8, .2, .12), PAINT, DARK)
     z = F0+1.45; cyl(isl, (x, y-1.6, z), (x, y+1.0, z), .62, .7, 24, HULL, STEEL); cyl(isl, (x, y+1.0, z), (x, y+1.35, z), .78, None, 24, MECH, GUN); bell(isl, (x, y-1.6, z), (x, y-2.5, z), .4, .68, 24, MECH, RUST)
     for i in range(10): a = 2*math.pi*i/10; c, s_ = math.cos(a), math.sin(a); cyl(isl, (x+c*.74, y-1.2, z+s_*.74), (x+c*.78, y+.9, z+s_*.78), .045, None, 6, PAINT, R.choice((RUST, OCH, STEEL)))
     box(col, (x, y-.5, F0+1), (1.7, 3.6, 2))
-engine_stand(0, 235.)
+engine_stand(-1.6, 235.)
 for sx in (1, -1):
     for z in (.1, .9, 1.7, 2.5): box(isl, (sx*6.9, 226.3, F0+z), (1.1, 3.6, .06), PAINT, OCH)
     for y in (224.55, 228.05):
