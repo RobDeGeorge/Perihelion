@@ -92,6 +92,7 @@ def drums():
             o.append(Part(p.name, q, p.mat, None, p.col))
         return o+[Part('Stubs of outlet and vent', compound([tube(z(y, e, 5.90), z(y, e, 6.10), ro, .006) for y, e, ro, _ in N]), 'aluminium 2219'), Part('Jacket, rims of the two holes', compound([tube(z(y, e, 6.20), z(y, e, 6.42), jk/2+.016, .014) for y, e, _, jk in N]), 'steel 304L')]
     import cold_vent as CV; cv, holes, CI = CV.build(prof, A0, RK, RC_, HS, HD, T_-.012-WALL, GO); v_ = CV.overlaps(CI); check('drum, cold vent', f"{len(CI['R'])} rings, {sum(CI['len']):.0f} m in 8 tubes of {min(CI['len']):.0f} to {max(CI['len']):.0f} m, shared with one another {v_*1e6:.2f} cm3", v_ < 1e-8 and sum(CI['len']) >= CV.TOTAL)
+    n_, m_ = CV.closed(CI); check('drum, cold vent open from the nozzles into every tube', f'{m_} pieces looked through, {n_} shut', n_ == 0)
     q_ = compound([p.all() for p in cv[:3]]); s_ = cut(b, a, *man, cyl((0, 3.1, 5.), (0, 3.1, 7.), .1155)); g_ = gap(q_, s_); check('drum, cold vent on the inner shell, not in it', f'{g_*1e3:.1f} mm', 1e-6 < g_ < .002); s_ = cut(d, c, *man, *holes, cyl((0, 3.1, 5.), (0, 3.1, 7.), .296)); g_ = gap(q_, s_); check('drum, cold vent off the warm jacket', f'{g_*1e3:.0f} mm', g_ > .02)
     v_ = cyl((0, 3.1, 5.9), (0, 3.1, 6.4), .28); g_ = gap(q_, v_); check('drum, cold vent beside the vent pipe', f'{g_*1e3:.0f} mm', g_ > .01)
     L = [Part(p.name, cut(p.shape, *holes) if p.name in ('Jacket', 'Filling of the vacuum space') else p.shape, p.mat, None, p.col) for p in L]+cv

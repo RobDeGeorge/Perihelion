@@ -72,9 +72,15 @@ def build(prof, A0, RK, RC, HS, HD, inside, jacket):
     holes = [cyl((0, sn, 5.), (0, sn, 8.), .0445) for sn in (SIN, SOUT)]; sl = []; rj = lambda s: p(min(np.arange(0, MR_, .002), key=lambda v: abs(p(v)[1]-s)))[0]+jacket
     for sn in (SIN, SOUT): sl += [tube((0, sn, rj(sn)-.004), (0, sn, ZTOP-.02), .0445, .003), tube((0, sn, ZTOP-.02), (0, sn, ZTOP-.014), .0445, .0445-HO/2)]
     parts = [Part(f'Cold vent, {NT} tubes DN15 on the inner shell', compound([t for T in tubes for t in T]), 'aluminium 5083'), Part('Cold vent, two headers DN25', compound([x for h in heads for x in (h['h'], *h['caps'])]), 'aluminium 5083'), Part('Cold vent, two nozzles DN25', compound([h['nz'] for h in heads]), 'steel 304L', None, (.80, .35, .25)), Part('Cold vent, sleeves in the jacket', compound(sl), 'steel 304L')]
-    return parts, holes, dict(G=G, len=info, R=R, tot=tot, p=p, tubes=tubes, heads=heads)
+    return parts, holes, dict(G=G, len=info, R=R, tot=tot, p=p, tubes=tubes, heads=heads, stub=stub)
 def overlaps(I):
     """m3 that a tube, header or nozzle shares with another"""
     from OCP.Bnd import Bnd_Box; from OCP.BRepBndLib import BRepBndLib
     def bx(s): b = Bnd_Box(); BRepBndLib.Add_s(s, b); return b
     A = [(s, bx(s)) for T in I['tubes'] for s in T]+[(s, bx(s)) for h in I['heads'] for s in (h['h'], h['nz'])]; return sum(vol(common(a, b)) for i, (a, p) in enumerate(A) for b, q in A[i+1:] if not p.IsOut(q))
+def closed(I):
+    """ways from the nozzles to the tubes that a wall stands in: a thin rod through each nozzle, each hole of a header and each header from end to end"""
+    B = [x for h in I['heads'] for x in (h['h'], h['nz'])]+[T[k] for T in I['tubes'] for k in (1, len(T)-1)]; un = lambda v: v/np.linalg.norm(v); e_ = lambda W, k, i: W[k] if k in (0, len(W)-1) else W[k]+un(W[i]-W[k])*.052      # not through the corners, the pipe is round there
+    rods = [(a, b, .006) for h in I['heads'] for a, b in zip(h['W'], h['W'][1:])]+[(e_(h['N'], k, k+1), e_(h['N'], k+1, k), .006) for h in I['heads'] for k in (0, 1)]+[(W[-1], (W[-1]+W[-2])/2, .004) for e in (1, -1) for W in I['stub'][e]]; n = 0
+    for a, b, r in rods: R_ = cyl(tuple(a), tuple(b), r); n += any(vol(common(R_, s)) > 1e-10 for s in B)
+    return n, len(rods)

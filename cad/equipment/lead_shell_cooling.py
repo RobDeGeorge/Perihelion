@@ -6,7 +6,7 @@ from gas_values import *
 pi = math.pi; HERE = os.path.dirname(os.path.abspath(__file__)); BAD = []
 LIMIT = 823.          # K, steel 9Cr-1Mo for its whole life at the stress it has here (ASME codes go to about 920 K with less stress)
 TG, DTG = 660., 50.  # K, gas from the outlet of the compressor, and how much it warms
-CP, KB, KW = CP_GAS, .35, .10     # He/Xe 40 g/mol; insulating brick, W/mK (set M counts 0.30); fibre
+CP, KB, KW, KF = CP_GAS, .20, .034, .10     # He/Xe 40 g/mol; board inside that bears the lead (assumed, for the maker), microporous board outside, W/mK; fibre in the gas pipes
 RHO = P_GAS*MOL/8.314/(TG+DTG/2)
 # name: radii inside lining, brick, steel; outside of steel, of the fibre; heat that stays in the core when the lead has gone, J/K per metre; steel MPa with lead at rest
 def W(R, core, kin=None): return dict(R=R[:5], core=core, kin=kin)
@@ -39,9 +39,9 @@ def when(o, lim=LIMIT): return next((h for h, T in o if T > lim), None)
 def table(LEN):
     """LEN: metres of wall, from lead_exchangers.py: (name, radii, core J/K m, inside K, m in the fore bay, m in the aft bay)"""
     tot = {0: [0., 0.], 1: [0., 0.]}; R = []
-    print(f'   wall with brick of {KB} W/mK; gas {TG:.0f} K in, {TG+DTG:.0f} K out; steel allowed {LIMIT:.0f} K for life')
+    print(f'   wall with board of {KB} W/mK inside, {KW} outside; gas {TG:.0f} K in, {TG+DTG:.0f} K out; steel allowed {LIMIT:.0f} K for life')
     for nm, r, core, T, *m in LEN:
-        w = W(r, core, KW if nm.startswith('gas pipe') else None); rs = r[3]; Tg = TG+DTG; x, qg, qh, s = steady(w, T, Tg); pitch = .5; vch = qg*pitch/2/CP/DTG/RHO/(.06*.012); Re = RHO*vch*.02/6e-5; h = .023*Re**.8*.25**.4*.10/.02; film = qg*pitch/(2*pi*rs)/(.06*h); fin = qg/(2*pi*rs)*pitch**2/(8*28*(rs-r[2])); hot = s+film+fin
+        w = W(r, core, KF if nm.startswith('gas pipe') else None); rs = r[3]; Tg = TG+DTG; x, qg, qh, s = steady(w, T, Tg); pitch = .5; vch = qg*pitch/2/CP/DTG/RHO/(.06*.012); Re = RHO*vch*.02/6e-5; h = .023*Re**.8*.25**.4*.10/.02; film = qg*pitch/(2*pi*rs)/(.06*h); fin = qg/(2*pi*rs)*pitch**2/(8*28*(rs-r[2])); hot = s+film+fin
         x0 = steady(w, T, None)[3]; y = steady(w, T, Tg+film+fin)[0]; o = run(w, T, y, 60); t = when(o); a = run(w, T, y, 200, .15); pk = max(v for _, v in a); wh = when(a); cold = max(v for h_, v in run(w, T, y, 200, .15, lambda h_: None if h_ < 2 else Tg+film+fin))
         for i in (0, 1): tot[i][0] += qg*m[i]; tot[i][1] += qh*m[i]
         R.append([nm, f'{T:.0f}', f'{x0:.0f}', f'{hot:.0f}', f'{qg/1e3:.1f}', f'{qh/1e3:.2f}', f'{m[0]:.0f}', f'{m[1]:.0f}', f'{vch:.1f}', f'{t:.1f}' if t else 'over 60', f'{wh:.1f}' if wh else 'never', f'{pk:.0f}', f'{cold:.0f}'])
