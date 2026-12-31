@@ -1,0 +1,5 @@
+valve,duct,x,y,z,bore mm,shuts at kPa over vacuum,holds kPa,from outside kPa,time s
+CVD-35-1A,supply air CVS of the cistern,23.40,-388.75,-37.10,900,115.0,152.0,101,3.0
+CVD-35-1B,supply air CVS of the cistern,23.40,-389.65,-37.10,900,115.0,152.0,101,3.0
+CVD-35-2A,exhaust air CVE of the cistern,-23.40,-388.75,-37.10,900,115.0,152.0,101,3.0
+CVD-35-2B,exhaust air CVE of the cistern,-23.40,-389.65,-37.10,900,115.0,152.0,101,3.0

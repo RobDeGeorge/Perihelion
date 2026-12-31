@@ -5,6 +5,7 @@ from mech_model import N
 H = CY.H; J, E, NA = H.JUMP, H.ENERGY, H.NAC
 # ---------------------------------------------------------------- given by the round 3 basis, assumed until the owner says otherwise
 MASS, WHEELS, WHEEL_T, WHEEL_GJ, T_OUT = 9600., 8, 300., 145., 60.        # t of ring and hoops; wheels a side; t and GJ of a wheel; s to empty them
+P_OUT = 55.      # kW for the cold of the outer coil, over the 300
 P_CHG, T_CHG, Q_CHG, P_JMP, P_ENS, AIR_J, AIR_E, SCREEN = 950., 40., 48., 300., 150., 60., 30., 24.      # MW, min and MW of heat while charging; kW when ready: jump hall, one energy hall; of that to the air; kW of the round screens in one energy hall (set E, owner), into the air as well
 V_LEAD, I_LEAD = 100., 190.                                              # kV, kA
 # ---------------------------------------------------------------- assumed here, printed on the sheets
@@ -30,7 +31,7 @@ def pipe_of(q):
     raise ValueError(q)
 # the lead of the starboard side as source/leads.py and the build files have it: round, 0.60 m; and the square ducts of the bars between switch room and machine
 EX = E['x']+E['switch'][0]; SX, SY = J['switch']
-VENT_X = -31.5      # between two webs of the double roof, which stand every 3.0 m across; source/halls.py still has -33
+VENT_X, Z_DISCS = -31.5, 44.      # between two webs of the double roof, which stand every 3.0 m across; source/halls.py still has -33
 LEAD = [[(EX-1, E['y0']+2.9, -33.05), (EX-1, E['y0']+2.9, -14.4), (149, E['y0']+2.9, -14.4), (149, E['y0']-.4, -14.4)], [(149, -153, -14.4), (149, -155, -14.4), (144.6, -161.5, -14.4), (144.6, -380, -14.4), (141.4, -380, -14.4)], [(141.4, -380, -14.4), (83, -377, -2), (77, -377, -2), (77, -304, -2)], [(77, -304, -2), (77, -302, -2), (SX, -302, 3.6), (SX, -262, 3.6)], [(SX, -262, 3.6), (SX, SY-8, 3.6), (SX, SY-8, -34.3), (SX, SY-1.95, -34.3)]]
 BARS = [([(167.5, -100.6, -12.8), (167.5, -148.4, -12.8), (167.5, -148.4, -34.2), (EX+1.95, -148.4, -34.2)], .84), ([(SX, SY-1, -33.05), (SX, SY-1, -24.5), (7.9, SY-1, -24.5), (7.9, -228.2, -24.5)], 1.)]
 def lead_len(): return sum(math.dist(a, b) for P in LEAD for a, b in zip(P, P[1:]))
@@ -42,9 +43,9 @@ def size():
     R, r = J['R'], J['r']; a_ring = 4*math.pi**2*R*r; a_hoop = sum(2*2*math.pi*(q+.35)*2*(2+.9) for _, q in J['hoops']); c = D.cold = N(a=a_ring+a_hoop, ring=a_ring, hoop=a_hoop, L=2*lead_len(), m=MASS*COLD_PART)
     sup = 1.35*1.12*1.25*c.m*9.81e3/1e8/.30; c.q20 = [c.a*MLI[0], sup*20., c.L*LEAD_W[0]]; c.q80 = [c.a*MLI[1], sup*130., c.L*LEAD_W[1], 8*TERM_W]
     co = lambda tc, eta: eta*tc/(CY.T_REJ-tc); c.cop20, c.cop80 = co(19., .25), co(78., .30); c.kw20, c.kw80 = sum(c.q20)/1000/c.cop20*SPARE, sum(c.q80)/1000/c.cop80*SPARE; c.kw = c.kw20+c.kw80
-    c.cool_GJ = c.m*1000*H_293/1e6; c.days = c.cool_GJ*1e6/(sum(c.q80)/1000*6)/86400      # the 80 K machine gives about six times as much cold while the coil is still warm
+    c.cool_GJ = c.m*1000*H_293/1e6
     vol = 2*math.pi**2*R*(r-.4)**2+a_hoop*.10; c.he_coil = vol*HE_PART*RHO_20; c.he_lead = c.L*LEAD_HE*RHO_20; c.he = c.he_coil+c.he_lead; c.v293 = lambda m: m*R_HE*293/101325; c.tank_v = 7*math.pi*1.55**2*5.6; c.tank = c.tank_v*P_TANK*1e6/(R_HE*293); c.sector = c.he_coil/12
-    c.vent_kgs = c.he_coil/60.; c.vent_a = c.vent_kgs/(.7262*5e5/math.sqrt(R_HE*80)); c.vent_d = math.sqrt(c.vent_a*4/math.pi); c.hoop_w = a_hoop*1.0; c.hoop_m = c.m*a_hoop/c.a; c.hoop_h = c.hoop_m*1e3*8.*5./c.hoop_w/3600
+    c.hoop_w = a_hoop*1.0; c.hoop_m = c.m*a_hoop/c.a; c.hoop_h = c.hoop_m*1e3*8.*5./c.hoop_w/3600
     # halls
     V = (2*J['hx'])*(J['y1']-J['y0'])*(J['z1']-J['z0']); tube = 2*J['tube'][0]*(J['tube'][2]-J['tube'][1])*(J['y1']-J['y0']); D.J = N(k='JMP', name='Jump drive hall', no='V14', vol=V-tube-2*math.pi**2*R*r*r-a_hoop*.3, area=2*J['hx']*(J['y1']-J['y0']), kw=P_JMP, air=AIR_J, hgt=J['z1']-J['z0'], he=c.he, n=1)
     a = (E['front']+E['half'])*(E['y1']-E['y0']); D.E = N(k='EN', name='Energy hall', no='V15, V16', vol=a*(E['z1']-E['z0'])+5.5*7*8, area=a, kw=P_ENS, air=AIR_E+SCREEN, hgt=E['z1']-E['z0'], he=c.he_lead/2, n=2)
@@ -61,7 +62,8 @@ def size():
     # water
     w_ = D.W = N(); w_.side = Q_CHG/2*1000; w_.q = w_.side/(4.18*DT_W); w_.t1 = T_SH+APP; w_.t2 = w_.t1+DT_W; w_.qs = w_.side/(4.18*DT_S); w_.ts2 = T_SH+DT_S; w_.p, w_.ps = pipe_of(w_.q), pipe_of(w_.qs); w_.lm = ((w_.t2-w_.ts2)-APP)/math.log((w_.t2-w_.ts2)/APP); w_.A = w_.side*1000/3000/w_.lm
     w_.L = route_len('JCW'); w_.Ls = route_len('JSW'); w_.dp = 5*math.ceil((2*w_.L*1.25*w_.p.r/1000+60+100)/5); w_.dps = 5*math.ceil((2*w_.Ls*1.5*w_.ps.r/1000+60+20)/5); w_.kw = w_.q*w_.dp/1000/.78; w_.kws = w_.qs*w_.dps/1000/.78; w_.vol = 2*2*w_.L*math.pi/4*DN[w_.p.n][0]**2/1e6 if w_.p.n in DN else 0.
-    w_.rj, w_.re = P_JMP/(4.18*10), P_ENS/(4.18*5); w_.pj = pipe_of(w_.rj); w_.kwr = [(w_.re+(w_.rj if s else 0))*150/1000/.60 for s in (1, 0)]; w_.wheel = w_.q/WHEELS; w_.pw = pipe_of(w_.wheel); w_.pd = pipe_of(2*w_.wheel)
+    w_.rj, w_.re = P_JMP/(4.18*10), P_ENS/(4.18*5); w_.pj = pipe_of(w_.rj); w_.kwr = [(w_.re+(w_.rj if s else 0))*150/1000/.60 for s in (1, 0)]; PJ = [p for t, nm, p, _ in pipes() if t == 'JCW J' and nm.endswith('flow')]; w_.Lj = sum(math.dist(a, b) for p in PJ for a, b in zip(p, p[1:])); w_.rq = w_.rj+(P_OUT+X_COOL)/(4.18*10)
+    h_ = lambda q: 5*math.ceil((2*w_.Lj*1.25*w_.pj.r*(q/w_.rj)**1.85/1000+60+60)/5); w_.dpj, w_.dpq = h_(w_.rj+P_OUT/41.8), h_(w_.rq); w_.vq = w_.pj.v*w_.rq/w_.rj; w_.kwj = (w_.rj+P_OUT/41.8)*(w_.dpj-150)/1000/.60; w_.kwq = w_.rq*w_.dpq/1000/.60; w_.wheel = w_.q/WHEELS; w_.pw = pipe_of(w_.wheel); w_.pd = pipe_of(2*w_.wheel)
     # where the heat goes
     import mech_props; m = 167170e3; x = D.X = N(m=m, dT=D.heat*1e9/(m*4186), day=(P_JMP+2*P_ENS)*86400e3/(m*4186), room=SH_MAX-T_SH); x.jumps = x.room/x.dT; x.days = x.room/x.day; x.buffer = D.heat*1e6/2/(4.186*40)/1000; x.disch = 2*D.E1*DISCH; x.dT2 = x.disch*1e9/(m*4186); x.wheel = WHEEL_GJ*DISCH
     x.rad = lambda kw: D.heat*1e6/kw/3600
@@ -75,13 +77,16 @@ def size():
     x.re_J = x.re_MW*1e6*D.t_chg*60; x.re_q = x.re_MW*1e3/(4.186*DT_RE); x.re_pipe = math.sqrt(x.re_q/1000/4/V_RE*4/math.pi); x.re_top = T_SH+x.re_K+x.dT; x.slow_MW = (g.cap-g.q)/1000*g.eff/(1-g.eff); x.slow_h = D.Etot*1e12/(x.slow_MW*1e6*(1-Q_CHG/P_CHG))/3600; return D
 def smoke_kw(): D = size(); return max(D.J.fan_kw, D.E.fan_kw)
 # ---------------------------------------------------------------- places, starboard: x, y, z of the floor, size x, y, height
-UNIT = dict(JHX=[(51., -382.4, -24., 5.0, 1.6, 3.2), (60.5, -382.4, -24., 5.0, 1.6, 3.2)], JCP=[(66.6, -382.4, -24., 1.2, 2.0, 1.6), (69.2, -382.4, -24., 1.2, 2.0, 1.6), (71.6, -382.4, -24., .8, 1.4, 1.2)], EAU=[(154.0, y, -36., 1.6, 2.4, 2.4) for y in (-109.6, -106.4, -103.2)], EVP=[(154.2, y, -36., 1.4, 2.0, 1.6) for y in (-125.4, -122.4)])
-JU = dict(JAU=[(x, -259.6, -36., 3.0, 2.6, 3.0) for x in (34., 30.4, 26.8)], JCB=[(22.4, -258.8, -36., 3.0, 3.0, 4.2), (18.2, -258.8, -36., 3.0, 3.0, 4.2)], JHC=[(-x, -259.6, -36., 2.2, 3.4, 2.4) for x in (27.6, 30.8, 34.)])
+UNIT = dict(JHX=[(51., -382.4, -24., 5.0, 1.6, 3.2), (60.5, -382.4, -24., 5.0, 1.6, 3.2)], JCP=[(66.6, -382.4, -24., 1.2, 2.0, 1.6), (69.2, -382.4, -24., 1.2, 2.0, 1.6), (71.6, -382.4, -24., .8, 1.4, 1.2), (77.5, -382.4, -24., .8, 1.4, 1.2)], EAU=[(154.0, y, -36., 1.6, 2.4, 2.4) for y in (-109.6, -106.4, -103.2)], EVP=[(154.2, y, -36., 1.4, 2.0, 1.6) for y in (-125.4, -122.4)])
+JU = dict(JAU=[(x, -259.6, -36., 3.0, 2.6, 3.0) for x in (34., 30.4, 26.8)], JCB=[(22.4, -258.8, -36., 3.0, 3.0, 4.2), (18.2, -258.8, -36., 3.0, 3.0, 4.2), (14.0, -259.2, -36., 3.0, 3.0, 4.2)], JHC=[(-x, -259.6, -36., 2.2, 3.4, 2.4) for x in (27.6, 30.8, 34.)])
+KEEP = dict(JHC=[(x, -259.6, -36., 2.2, 3.4, 2.4) for x in (-7., -3.4, 6.4)], JCB=[(10., -259.2, -36., 3.0, 3.0, 4.2)])      # places kept free for a full second set of cooling machines; its other cold box is JCB-32-3
+X_JW = -30.6      # relief of the vacuum jackets: a pipe of its own to space
 ARM = 2.2; BAY_P = (E['y1']-E['y0']-ARM)/4; BAY_W, BAY_H, BAY_D = BAY_P-ARM, (E['z1']-E['z0']+E['slab']*0-4)/2-ARM, E['half']-E['front']-ARM; BAYS = [E['y0']+ARM+BAY_W/2+i*BAY_P for i in range(4)]; BAY_Z = (E['z0']+6, E['levels'][0]+6); WX = E['x']+9.55      # armour of fibre, 2.2 m for every wall and slab, sheet S-142: clear width, height and depth of a bay, middles along the ship and in height; x of the middle of a wheel. The ship model still has the older bays
-YN = -157.2; JRA_FREE = 2.3      # m from the aft wall that the crane must keep free: return duct, 1.1 wide at y -260.4, and the helium vent
+YN = -157.2; X_COOL = 210.; JRA_FREE = 2.3      # m from the aft wall that the crane must keep free: return duct, 1.1 wide at y -260.4, and the helium vent
 def hull_x(y, z): return 192.3-(y+146.3)*.0757-(4.6 if z > -24 else 0.)      # outer skin of the nacelle beside the wheel bays, from the hull model
 def way_z(x): return float(np.interp(x, (83., 95., 114., 136.), (5.8, 5.3, 2.2, -1.9)))
 def way_y(x, o): return NA['way_y']-1.2-o+NA['k']*(x-NA['u1'])
+YRP = -230.4; RP_ = [tuple(map(float, r[1:4])) for r in __import__('csv').reader(open(MM.HERE+'/equipment/jump_cold_connections.csv')) if r[0].startswith('Relief plate')]      # eight relief plates DN150 of cases and jackets, 3D CAD set
 @functools.lru_cache(None)
 def pipes():
     """[(tag, system, points, diameter)] of both sides; tags end with S or P"""
@@ -100,8 +105,16 @@ def pipes():
     for i, nm in enumerate(two):
         f = .25*i; z = 7.2+f; y = -379.-.5*i; x = 29.+f; yj = -261.4+f; add('JCW J', nm, [(71.+.5*i, y, 5.8), (71.+.5*i, y, z), (79.05+f, y, z), (79.05+f, -305.6+f, z), (38.2+f, -305.6+f, z), (38.2+f, -305.6+f, 6.4+f), (38.2+f, -298.6+f, 6.4+f), (38.2+f, -298.6+f, 5.+f), (x, -298.6+f, 5.+f), (x, yj, 5.+f), (x, yj, -32.4), (35., yj, -32.4)], W.j); add('JCW J', nm, [(x, yj, -32.4), (-34.6, yj, -32.4)], W.j)
     add('JRA', 'return air', [(36.2, -260.4, 33.6), (36.2, -260.4, -32.2)], 1.1); add('JRA', 'return air', [(36.2, -260.4, -32.2), (26.8, -260.4, -32.2)], .8); add('JSA', 'supply air', [(35., -257.6, -34.8), (26., -257.6, -34.8)], .9)
-    add('JHE', 'helium cold', [(18.2, -257.2, -33.6), (18.2, -255.4, -33.6), (9.9, -255.4, -33.6), (9.9, -231.4, -33.6)], .25); add('JHE', 'helium cold', [(9.9, -255.4, -33.6), (-9.9, -255.4, -33.6), (-9.9, -231.4, -33.6)], .25)
-    add('JHV', 'helium vent', [(-21.5, -229., 21.5), (VENT_X, -229., 21.5), (VENT_X, J['y0']+.8, 21.5), (VENT_X, J['y0']+.8, 58.9)], .273); add('JHP', 'helium high pressure', [(-27.6, -258.2, -33.0), (-27.6, -257.4, -33.0), (22.4, -257.4, -33.0)], .114)
+    add('JHE', 'helium cold', [(18.2, -257.2, -33.6), (18.2, -255.4, -33.6), (9.9, -255.4, -33.6), (9.9, -231.73, -33.6)], .25); add('JHE', 'helium cold', [(9.9, -255.4, -33.6), (-9.9, -255.4, -33.6), (-9.9, -231.73, -33.6)], .25)      # to the feeds of the outer coil, 3D CAD set
+    add('JHE', 'helium cold', [(14., -257.7, -33.6), (14., -255.4, -33.6)], .25); add('JHP', 'helium high pressure', [(14., -257.4, -33.0), (14., -257.7, -33.0)], .114); add('JHP', 'helium high pressure', [(-34., -258.2, -33.0), (-27.6, -258.2, -33.0)], .114)
+    add('JHL', 'helium return', [(22.4, -257.1, -33.0), (-34., -257.1, -33.0)], .219); add('JHL', 'helium return', [(14., -257.1, -33.0), (14., -257.1, -32.6), (14., -257.7, -32.6)], .219)
+    add('JVR', 'helium vent', [(X_JW, -230.2, 21.5), (X_JW, J['y0']+.8, 21.5), (X_JW, J['y0']+.8, 60.2)], .457)
+    for x, y, z in RP_:
+        zu = 29. if y > -226 else z+.35      # the plate on the bow side goes up over the outer coil
+        add('JVR', 'helium vent', [(x, y, z), (x, y, zu), (x, YRP, zu), (x, YRP, 26.)], .1683)      # from the relief plates of cases and jackets
+    add('JVR', 'helium vent', [(max(p[0] for p in RP_), YRP, 26.), (X_JW, YRP, 26.), (X_JW, YRP, 21.5)], .273)
+    for k in (1, -1): add('JHR', 'helium cold', [(k*9.9, -233., -33.6), (k*6.2, -233., -33.6), (k*6.2, -231.4, -33.6), (k*6.2, -231.4, -25.0)], .25)      # to the feeds of the ring, equipment/jump_cold_connections.csv
+    add('JHV', 'helium vent', [(-21.602, -229., 21.5), (VENT_X, -229., 21.5), (VENT_X, J['y0']+.8, 21.5), (VENT_X, J['y0']+.8, Z_DISCS)], .356); add('JHV', 'helium vent', [(VENT_X, J['y0']+.8, Z_DISCS), (VENT_X, J['y0']+.8, 60.2)], .273); add('JHP', 'helium high pressure', [(-27.6, -258.2, -33.0), (-27.6, -257.4, -33.0), (22.4, -257.4, -33.0)], .114)
     return o
 def route_len(tag):
     """m one way of the starboard main"""
@@ -118,11 +131,14 @@ def pieces(a, b, step=.05):
         if m != (cur and cur[0]): cur = [m, p, p] if m else None; m and o.append(cur)
         elif m: cur[2] = p
     return [q for q in o if np.linalg.norm(q[2]-q[1]) > .15]
+def seen(m, p, q, d):
+    """triangles of the model as it is seen, not the coarse one, in a pipe along an axis"""
+    import mech_guard as G; h = np.where(np.abs(q-p) < .01, d/2, 0.); return G.inside(m, np.minimum(p, q)-h, np.maximum(p, q)+h)
 def model_hits():
     bad = []; n = 0; ub = []; nu = 0
     for tag, nm, P, d in pipes():
         for a, b in zip(P, P[1:]):
-            for m, p, q in pieces(a, b): e = (q-p)/np.linalg.norm(q-p)*.06; n += 1; k = BG.hits(m, p+e, q-e, d, d); k and bad.append((tag, nm, m, [round(float(v), 2) for v in (*p, *q)], k))
+            for m, p, q in pieces(a, b): e = (q-p)/np.linalg.norm(q-p)*.06; n += 1; k = BG.hits(m, p+e, q-e, d, d); k = seen(m, p+e, q-e, d) if k and d in (.1683, .273) and tag == 'JVR' else k; k and bad.append((tag, nm, m, [round(float(v), 2) for v in (*p, *q)], k))
     for U, ss in ((UNIT, (1, -1)), (JU, (1,))):
         for k, u in U.items():
             for x, y, z, dx, dy, dh in u:
@@ -151,6 +167,7 @@ def route_hits(new=None):
         r = max(w, h)/2; k = ((lo < np.maximum(a, b)+r) & (hi > np.minimum(a, b)-r)).all(1)
         for i in np.nonzero(k)[0]:
             t, nm, p, q, d = new[i]; g = seg_dist(p, q, a, b)-d/2-min(w, h)/2
+            if (t[:3], name.split(' ')[-1][:3]) in (('JHV', 'JHB'), ('JHP', 'JHF')) or t[:3] == 'JSW' and ('SHP-W' in name or ' LMS-' in name): continue      # they join there
             if g < -.01: bad.append((round(g*1000), t, nm, L, name, [round(float(v), 1) for v in a], [round(float(v), 1) for v in p]))
     for a, b, w in leads(): test('lead', 'duct of the jump lead', a, b, w, w)
     mine = {t for t, *_ in pipes()}
@@ -165,7 +182,7 @@ def route_hits(new=None):
             for a, b in zip(P, P[1:]): test(L, f"{q['sys']} {q['tag']}", a, b, w, h)
     for i, (t, nm, a, b, d) in enumerate(() if other else new):
         for t2, nm2, p, q, d2 in new[:i]:
-            if (t, nm) == (t2, nm2) or (t[:3] in ('JCW',) and t2[:3] == 'JCW' and nm == nm2): continue
+            if (t, nm) == (t2, nm2) or {t, t2} == {'JHE', 'JHR'} or (t[:3] in ('JCW',) and t2[:3] == 'JCW' and nm == nm2): continue
             g = seg_dist(a, b, p, q)-d/2-d2/2
             if g < -.01: bad.append((round(g*1000), t, nm, 'self', t2+' '+nm2, [round(float(v), 1) for v in a], [round(float(v), 1) for v in p]))
     return bad
@@ -192,16 +209,17 @@ def old_runs(runs):
 OWN = ('JAU-32-1', 'EAU-32-S1', 'EAU-32-P1')      # one fan a hall stays on the ship's net, so that smoke is filtered when the turbines are off
 def loads():
     """(rows for the ship's own net, rows for the transformer of the reactor turbines): tag, name, deck, kW, when"""
-    D = size(); W = D.W; o = []; r = []; c = D.cold
+    D = size(); W = D.W; o = []; r = []; c = D.cold; e = outer(); K20, K80 = c.kw20+e.w20/1000/c.cop20*SPARE, c.kw80+e.w80/1000/c.cop80*SPARE      # with the outer coil
     for i in range(D.J.units): r.append((f'JAU-32-{i+1}', 'Air unit of the jump drive hall'+(', standby' if i == D.J.duty else ''), 32, D.J.fan_kw, 'ready'))
     for s in 'SP': r += [(f'EAU-32-{s}{i+1}', 'Air unit of an energy hall'+(', standby' if i == D.E.duty else ''), 32, D.E.fan_kw, 'ready') for i in range(D.E.units)]+[(f'EVP-32-{s}{i+1}', 'Vacuum pump of the wheel bays, runs only after service', 32, D.V.kw, 'after service') for i in range(2)]
-    r += [(f'JHC-32-{i+1}', ('Helium compressor of the 20 K machine', 'Helium compressor of the 80 K machine', 'Helium compressor, standby for both')[i], 32, (c.kw20, c.kw80, max(c.kw20, c.kw80))[i], 'ready') for i in range(3)]
-    for j, s in enumerate('SP'): r += [(f'JCP-29-{s}1', 'Cooling water pump, charging', 29, W.kw, 'charging'), (f'JSP-29-{s}1', 'Shield water pump, charging', 29, W.kws, 'charging'), (f'JCP-29-{s}2', 'Small cooling and shield water pumps, ready', 29, 2*W.kwr[j], 'ready')]
+    r += [(f'JHC-32-{i+1}', ('Helium compressor of the 20 K machine', 'Helium compressor of the 80 K machine', 'Helium compressor, standby for both; after a quench it runs with them')[i], 32, (K20, K80, max(K20, K80))[i], 'ready') for i in range(3)]
+    for j, s in enumerate('SP'): r += [(f'JCP-29-{s}1', 'Cooling water pump, charging', 29, W.kw, 'charging'), (f'JSP-29-{s}1', 'Shield water pump, charging', 29, W.kws, 'charging'), (f'JCP-29-{s}2', 'Small cooling and shield water pumps, ready', 29, 2*W.kwr[j]+(0 if j else W.kwj), 'ready')]
+    r += [('JCP-29-S3', 'Water pump of the jump hall, cooling after a quench', 29, W.kwq, 'cooling')]
     r += [(f'JSF-32-{i+1}', 'Fan of a switch room of the jump leads', 32, D.SW.fan, 'ready') for i in range(4)]
     return [q[:4] for q in r if q[0] in OWN], [q for q in r if q[0] not in OWN]
 def load_rows():
     """rows for loads_M: the ship's net on side A or B; side JD is the transformer of the jump drive on the reactor turbines"""
-    v = lambda kw: (277, 1) if kw < .75 else (480, 3); o, r = loads(); return [(t, n+', stays on the net of the ship', '', d, round(k, 3), *v(k), 'life safety', 'A' if t == 'EAU-32-S1' else 'B', 'yes') for t, n, d, k in o]+[(t, n, '', d, round(k, 3), *v(k), {'ready': 'jump drive, ready', 'charging': 'jump drive, charging'}.get(w, 'jump drive, service'), 'JD', 'yes') for t, n, d, k, w in r]
+    v = lambda kw: (277, 1) if kw < .75 else (480, 3); o, r = loads(); return [(t, n+', stays on the net of the ship', '', d, round(k, 3), *v(k), 'life safety', 'A' if t == 'EAU-32-S1' else 'B', 'yes') for t, n, d, k in o]+[(t, n, '', d, round(k, 3), *v(k), {'ready': 'jump drive, ready', 'charging': 'jump drive, charging', 'cooling': 'jump drive, cooling after a quench'}.get(w, 'jump drive, service'), 'JD', 'yes') for t, n, d, k, w in r]
 def ready_kw():
     D = size(); r = loads()[1]; s = lambda f: sum(k for t, n, _, k, w in r if w == 'ready' and 'standby' not in n and f(t)); return N(jump=s(lambda t: t[:3] in ('JAU', 'JHC') or t[:3] == 'JCP' and t[7] == 'S')+2*D.SW.fan, ens=s(lambda t: t[:6] == 'EAU-32' and t[7] == 'S')+D.SW.fan)
 def own_kw(): return sum(k for *_, k in loads()[0])
@@ -210,12 +228,27 @@ def check(D_):
     D = size(); b, n, ub, nu = model_hits(); K = [dict(sys=s, tag=t, pts=p, d=d) for t, s, p, d in pipes()]; dh = PP.door_hits(K); rh = route_hits(); r = ready_kw(); c, W, X, V = D.cold, D.W, D.X, D.V; rad = D_.plant['aft']; spare = rad.a_bank*(rad.dark+rad.sun)/1000-rad.rej
     ab = {s_: sum(q[4] for q in load_rows() if q[8] == s_) for s_ in 'AB'}
     return [('Jump and energy halls: machines stand clear of the ship model', not ub, f'{nu} units {ub[:4] or ""}'), ('Jump and energy halls: ducts and pipes clear the ship model, starboard and port', not b, f'{n} pieces {b[:4] or ""}'), ('Jump and energy halls: new runs clear the lead ducts and the runs of all sets', not rh, f'{len(K)} runs {rh[:3] or ""}'), ('Shield water pipes end at the four connections of the tank (set P)', len(JOINTS()) == 4, f'{len(JOINTS())} of 4'), ('Jump and energy halls: no run in the opening or pocket of a hall door', not dh, f'{len(PP.keepouts())} doors {dh[:3] or ""}'),
-        ('Jump drive, ready: this set stays inside the 300 and 150 kW', r.jump <= P_JMP and r.ens+W.re*0 <= P_ENS, f'{r.jump:.0f} and {r.ens:.1f} kW'), ('Small water loop takes the heat of bearings, converters and air units of an energy hall', D.B.both+D.E.fan_kw*2+SCREEN <= P_ENS, f'{D.B.kw:.0f} kW of bearings, {D.B.conv:.0f} kW of converters, {SCREEN:.0f} kW of screens, room for {P_ENS:.0f} kW'), ('Helium of all coils and leads fits in the coolant tanks', c.tank >= c.he, f'{c.he:.0f} kg, room for {c.tank:.0f} kg at {P_TANK:g} MPa'), ('All helium let into the jump hall: air can still be breathed', D.J.o2 > 100*PP.O2_LO, f'{D.J.o2:.1f} % oxygen when mixed'), ('Helium of one side let into an energy hall: air can still be breathed', D.E.o2 > 100*PP.O2_LO, f'{D.E.o2:.1f} % oxygen when mixed'),
+        ('Jump drive, ready: this set stays inside the 300 kW and 55 for the outer coil, and 150 kW', r.jump <= P_JMP+P_OUT and r.ens+W.re*0 <= P_ENS, f'{r.jump:.0f} and {r.ens:.1f} kW'), ('Small water loop takes the heat of bearings, converters and air units of an energy hall', D.B.both+D.E.fan_kw*2+SCREEN <= P_ENS, f'{D.B.kw:.0f} kW of bearings, {D.B.conv:.0f} kW of converters, {SCREEN:.0f} kW of screens, room for {P_ENS:.0f} kW'), ('Helium of all coils and leads fits in the coolant tanks', c.tank >= c.he, f'{c.he:.0f} kg, room for {c.tank:.0f} kg at {P_TANK:g} MPa'), (lambda k: ('Quench: vent of both coils keeps the channels under 6 MPa', k.p < 6., f'{k.p:.1f} MPa, {k.q:.0f} kg/s, 90 % out in {k.t:.1f} s'))(quench()), ('All helium let into the jump hall: air can still be breathed', D.J.o2 > 100*PP.O2_LO, f'{D.J.o2:.1f} % oxygen when mixed'), ('Helium of one side let into an energy hall: air can still be breathed', D.E.o2 > 100*PP.O2_LO, f'{D.E.o2:.1f} % oxygen when mixed'),
         ('Wheel bays hold their vacuum with the pipe to space', V.p <= P_BAY, f'{V.p*1000:.1f} mPa, {P_BAY*1000:g} wanted'), ('Heat of one charge into the shield tank', X.dT < X.room, f'{X.dT:.2f} K a charge, {int(X.jumps)} charges for {X.room:g} K'), ('Heat of one charge into the aft radiators would take', X.rad(max(spare, 1)) > 24, f'{X.rad(rad.a_bank*(rad.dark+rad.sun)/1000):.1f} h with all of them, {X.rad(max(spare, 1)):.0f} h with their spare {spare:.0f} kW'), ('Fans on the ship\'s net: at most 10 kW a side', max(ab.values()) <= 10., f'side A {ab["A"]:.2f} kW, side B {ab["B"]:.2f} kW')]
+WARM_T = ((1.2, 60), (1.5, 63), (2, 67), (3, 77), (5, 97), (8, 132), (12, 179), (20, 241), (40, 266), (300, 267))      # s and K of all windings after a quench, both heater circuits, E-199F
+RISER, BR = N(d=.25, L=72., k=5.), {'ring': N(d=.2544, L=12., k=4.), 'outer': N(d=.2544, L=14., k=4.)}      # common vent pipe from (-31.5, -229, 21.5) to space, and the DN250 of each coil to there, 273 x 9.3, equipment/jump_cold.py: bore, length m, bends and discs in heads of speed, assumed
+@functools.lru_cache(None)
+def quench():
+    """both coils go warm at once: the helium cannot leave as fast as it warms. Helium as warm as the winding, channels of fixed size, pipes with friction; the common pipe blows at the speed of sound into space"""
+    import numpy as np
+    M = {'ring': size().cold.he_coil, 'outer': outer().he}; V = {k: m/RHO_20 for k, m in M.items()}; m0 = sum(M.values()); T_, K_ = zip(*WARM_T); T = lambda s: float(np.interp(s, (0, .7)+T_, (20, 20)+K_)); ar = lambda b: math.pi*b.d**2/4; fr = lambda b: .013*b.L/b.d+b.k; n = fr(RISER); lo, hi = 1e-6, 1.
+    for _ in range(60): x = (lo+hi)/2; lo, hi = (x, hi) if 1/x-1-math.log(1/x) > n else (lo, x)
+    psi = math.sqrt(lo); m = dict(M); s, pk, q, t90 = .7, 0., 0., None
+    while sum(m.values()) > .05*m0 and s < 300:
+        k = T(s); c = math.sqrt(R_HE*k); p = {b: m[b]*R_HE*k/V[b] for b in m}; f = lambda b, h: ar(BR[b])/c*math.sqrt(max(0., p[b]**2-h*h)/(fr(BR[b])+2*math.log(max(p[b]/h, 1.)))) if p[b] > h else 0.; a, z = 1e3, max(p.values())
+        for _ in range(30): h = (a+z)/2; a, z = (h, z) if sum(f(b, h) for b in m) > h*ar(RISER)*psi/c else (a, h)
+        w = {b: f(b, h) for b in m}; pk, q = max(pk, *p.values()), max(q, sum(w.values())); m = {b: m[b]-w[b]*.005 for b in m}; s += .005
+        if t90 is None and sum(m.values()) < .1*m0: t90 = s
+    return N(m=m0, V=sum(V.values()), p=pk/1e6, q=q, t=t90, F=2*q*math.sqrt(R_HE*60.)/1000, shut=RHO_20*R_HE*T(300)/1e6)      # F: kN on the outlet, blowing straight up
 def outer():
     """outer coil of the ring, COORDINATION.md round 5: 34.0 m, clamps 1.94 m, fibre 1.45 m in radius, 6,400 t with links, all taken as cold; helium channels as in the ring"""
     c = size().cold; R, rc, rf, m = 34., 1.94, 1.45, 6400.; a = 4*math.pi**2*R*rc; sup = 1.35*1.12*1.25*m*9.81e3/1e8/.30; o = N(w20=a*MLI[0]+sup*20, w80=a*MLI[1]+sup*130, he=2*math.pi**2*R*rf**2*HE_PART*RHO_20)
-    o.kw = (o.w20/1000/c.cop20+o.w80/1000/c.cop80)*SPARE; o.d = math.sqrt(o.he/30/(.7262*5e5/math.sqrt(R_HE*80))*4/math.pi); return o
+    o.kw = (o.w20/1000/c.cop20+o.w80/1000/c.cop80)*SPARE; return o
 def open_points(D_):
     import mech_prop as PP; D = size(); X, W, c, V = D.X, D.W, D.cold, D.V; q = D_.plant['aft']; cap = q.a_bank*(q.dark+q.sun)/1000; r = PP.radiators(D_.plant); kw = P_JMP+2*P_ENS; month = (D.heat+X.disch)*1e6/(30*86400)
     return [('Heat of the jump drive needs more radiators', f'One charge gives {D.heat:.0f} GJ. The shield tank takes it and warms by {X.dT:.2f} K. But {kw:.0f} kW when ready and {month:.0f} kW for one jump a month have to leave the ship, and the aft radiators lack {r.short:.0f} kW already: {kw/cap*100:.0f} to {(kw+month)/cap*100:.0f} % more area, M-243', 'Owner, structure'),
@@ -226,15 +259,16 @@ def open_points(D_):
         ('Outer wall of the wheel bays', f'A bay full of air for service pushes outward with {V.F:.0f} MN on a panel that shall blow out. S-142 lets the panel hold it; then it must still open for a burst wheel. Eight holes DN400 a side to space, M-242', 'Structure'),
         ('Pipes through the armour of the wheel bays', f'Four a bay through the front wall, {ARM:g} m of fibre, with two bends inside it. The ship model still has bays with walls of 1.2 m, M-242', 'Structure, maker of the armour'),
         ('Heat of the machines while the wheels empty', f'{X.wheel:.1f} GJ in each machine in {T_OUT:.0f} s at {100*DISCH:g} % loss, assumed. About {X.wheel*1e3/45:.0f} t of metal must take it, M-242', 'Maker of the machines, electrical'),
-        ('Resistor of the switch rooms', f'It is large enough for the {D.SW.lead_MJ:.1f} MJ in a lead. The {D.SW.ring_GJ:.0f} GJ of the ring stay in its two windings in a quench, under 60 kJ/kg, if heaters make both warm within about 3 s. Not confirmed. A quench in one place only and the helium that then boils off are not covered, M-244', 'Maker of the coils'),
-        ('Helium lines to the outer coil', (lambda o: f'Not drawn yet. Three lines: two cold ones, 250 mm outside, one at each foot beside x +-9.9 on the floor side, y -229, each good for the whole coil; one vent, DN150 in a jacket of 273 mm, from the top to the vent pipe at x {VENT_X:g}. In a cold line four tubes: two DN25 at 20 K, two DN80 at 80 K. Each takes the 103 mm of growth in a loop. Worked out for {o.w20:.0f} W at 20 K, {o.w80/1000:.1f} kW at 80 K, {o.he:.0f} kg of helium out in 30 s through {o.d*1000:.0f} mm. The cooling machines need about {o.kw:.0f} kW more, not in the {P_JMP:.0f} kW')(outer()), '3D CAD set, maker of the coils, electrical'),
+        ('Resistor of the switch rooms', f'It is large enough for the {D.SW.lead_MJ:.1f} MJ in a lead. The {D.SW.ring_GJ:.0f} GJ of the ring stay in its two windings in a quench, 178 GJ with the heaters in 2,989 t, 60 kJ/kg, if heaters make both warm within 5 s. E-199F shows heaters that need 1.2 to 1.6 s, on paper. The helium that then leaves is on M-241', 'Maker of the coils'),
+        ('Outer coil: cold machines', f'{outer().kw:.0f} kW more than the {P_JMP:.0f}, in the loads of JHC-32: {outer().w20:.0f} W at 20 K, {outer().w80/1000:.1f} kW at 80 K. Its cold lines end at the heads of the feeds, (9.9, -231.4, -33.6) and (-9.9, -231.4, -33.6), its vent at (-31.5, -229, 21.5): there the parts of the 3D CAD set begin, which take the 103 mm of growth', 'Electrical'),
+        (lambda k: ('Helium in a quench', f'The heaters of E-199F warm all windings in 1.2 to 1.6 s. Then {k.m:.0f} kg of helium push out at up to {k.p:.1f} MPa and {k.q:.0f} kg/s; 90 % are gone after {k.t:.0f} s. Channels in both coils must hold {k.p:.0f} MPa in every quench and {k.shut:.0f} MPa if the vent stays shut. Recommended: steel tubes made for {k.shut:.0f} MPa, so that the vent is not what keeps the coil whole. The outlet pushes {k.F:.0f} kN down into the roof. The spare filling is on M-264', 'Maker of the coils, structure, owner'))(quench()),
         ('Heat of the reactor turbines while they charge', f'{P_CHG:.0f} MW at {100*X.re_eff:.0f} % efficiency leave {X.re_MW:,.0f} MW of heat, {X.re_n:.0f} times what the generator radiator gives away at {X.re_T:.0f} K. Proposed: condenser water into the shield tank, {X.re_K:.1f} K a charge. The radiators need weeks to take that out again, and this sets how often the ship can jump. Or charge slowly with {X.slow_MW:.0f} MW in {X.slow_h:.0f} hours: then the generator radiator is enough. M-243', 'Owner, reactor designer'),
         ('Crane of the jump hall', f'Return duct and helium vent stand at the aft wall up to the roof. The crane must stop {JRA_FREE:.1f} m before that wall, M-240', 'Structure, owner'),
         ('Pipes in the head of the two gates of deck 23', 'The refill and sprinkler mains and three pipes of plumbing pass the bulkheads between 2.86 and 3.00 m. Tight sleeves, M-244', 'Plumbing, fire protection, structure')]
 def hall_rows():
     D = size(); o = []; f = lambda v, n=1: f'{v:.{n}f}'; c, W, X, V = D.cold, D.W, D.X, D.V
     for v, h in (('V14', D.J), ('V15', D.E), ('V16', D.E)): o += [(v, a, b) for a, b in (('floor m2', f(h.area, 0)), ('air m3', f(h.vol, 0)), ('heat to the air, ready kW', f(h.air, 0)), ('fans', f'{h.duty}+1 x {h.fan_q:g} m3/s, {h.fan_kw:.2f} kW'), ('air m3/s', f(h.q)), ('air changes an hour', f(h.ach, 2)), ('helium that can come out kg', f(h.he, 0)), ('oxygen when mixed %', f(h.o2)), ('pressure rise by helium kPa', f(h.dp_he, 2)))]
-    o += [('V14', a, b) for a, b in (('surface of ring and hoops m2', f(c.a, 0)), ('length of leads m', f(c.L, 0)), ('heat at 20 K W', f(sum(c.q20), 0)), ('heat at 80 K W', f(sum(c.q80), 0)), ('power of the cooling machines kW', f(c.kw, 0)), ('days to cool down', f(c.days, 0)), ('helium kg', f(c.he, 0)))]
+    o += [('V14', a, b) for a, b in (('surface of ring and hoops m2', f(c.a, 0)), ('length of leads m', f(c.L, 0)), ('heat at 20 K W', f(sum(c.q20), 0)), ('heat at 80 K W', f(sum(c.q80), 0)), ('power of the cooling machines kW', f(c.kw, 0)), ('days to cool down', f(__import__('mech_quench').cool(warm=True)[0], 0)), ('helium kg', f(c.he, 0)))]
     return o+[('V15', a, b) for a, b in (('time to charge min', f(D.t_chg)), ('heat of one charge GJ', f(D.heat, 0)), ('cooling water L/s, pipe', f'{W.q:.0f}, {W.p.n}'), ('shield water L/s, pipe', f'{W.qs:.0f}, {W.ps.n}'), ('exchangers m2', f(W.A, 0)), ('shield tank warms K a charge', f(X.dT, 2)), ('charges until the tank is at 24 degC', f(X.jumps, 0)), ('shield tank warms K a day, ready', f(X.day, 3)), ('air in a wheel bay m3', f(V.vol, 0)), ('hours to empty a bay', f(V.t1/60)), ('pressure in a bay mPa', f(V.p*1000)), ('drag of a wheel kW', f(V.drag, 2)))]
 if __name__ == '__main__':
     D = size()

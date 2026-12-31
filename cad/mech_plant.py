@@ -35,6 +35,7 @@ def split_ret(ret, exh):
     raise AssertionError(('return main does not fit its layer', ret, exh))
 import mech_fuel as FU
 CW_CP, CW_RHO = 3.85, 1.01                            # kJ/kgK, kg/L: water with 30 % propylene glycol at 42 degC
+NH3_A = (181., 150.)                                 # L/s, kPa of an ammonia pump of the aft loops, checked on M-261
 NH3_CP, NH3_RHO = 4.87, .583                          # kJ/kgK, kg/L: liquid ammonia at 38 degC
 KW_CW, KW_NH3 = CW_CP*CW_RHO*7, NH3_CP*NH3_RHO*7      # kW per L/s at 7 K
 import mech_cold as CO; HX, FO = CO.HX, CO.H_.FORE; HX_ = dict(w=HX['x1']-HX['x0'], d=HX['aft'][1]-HX['aft'][0]+HX['fore'][1]-HX['fore'][0])
@@ -42,12 +43,14 @@ FAB_A, FAB_B = CO.fab_heat()
 PLT_ = CO.H_.PLANT
 HALLS = [dict(k='HLD', name='Cargo hold', rooms='Main cargo hold and its wells', part='fwd', tapkey='HOLD', at=(0, 313.5), z=0, n=1, area=92*94., vol=92*94*16.+2*36.5*57*8., light=10., heat=43., people=20), dict(k='ENH', name='Engine halls', rooms='Port and starboard engine hall', part='aft', tapkey='ENGINE', at=(0, -1000), z=0, n=2, area=72*37., vol=72*37*56., light=10., heat=150., people=5), dict(k='VEH', name='Vehicle hold', rooms='Starboard and port hall of deck 29, with the road between them', part='fwd', tapkey='VEHICLE', at=(38, 181), z=-4, n=2, area=63*86., vol=63*86*16., light=10., heat=60., people=12), dict(k='FAB', name='Fabrication hall', rooms='Hall over deck 23 with its two entry pits', part='fwd', tapkey='FABRICATION', at=(0, 170.), z=0, n=1, area=94*37., vol=94*37*20.+2*16*18.8*4., light=15., heat=150., people=15), dict(k='PLT', name='Engine plants', rooms='Upper engine plant on deck 15 and lower one on deck 35, off stairs L', part='aft', tapkey='ENGPLANT', at=(0, -1000), z=0, n=2, area=2*PLT_['hx']*(PLT_['y1']-PLT_['y0']), vol=2*PLT_['hx']*(PLT_['y1']-PLT_['y0'])*(PLT_['up'][1]-PLT_['up'][0]+PLT_['low'][1]-PLT_['low'][0])/2, light=10., heat=60., people=4), dict(k='HEH', name='Heat exchangers', rooms='Port and starboard heat exchanger hall', part='aft', tapkey='HEATEX', at=(0, -1000), z=0, n=2, area=HX_['w']*HX_['d'], vol=HX_['w']*HX_['d']*(HX['z1']-HX['z0']), light=10., heat=150., people=4), dict(k='FST', name='Fore stores', rooms='Fore stores of deck 29, before the vehicle hold', part='fwd', tapkey='FORESTORE', at=(-38, 176), z=-4, n=1, area=2*FO['x']*(FO['y1']-FO['y0']), vol=2*FO['x']*(FO['y1']-FO['y0'])*(FO['z1']-FO['z0']), light=10., heat=15., people=6)]      # sizes from source/halls.py; W/m2 of light; kW of machines per hall (allowance)
 import mech_big as BG; HALLS += BG.halls()                                # spine cargo bays, nacelle drives, tank galleries
+CORR_M2 = dict(fwd=26000., aft=7100.)             # floor of the corridors: 33,075 m2 (set E) in the ratio of the rooms
 def big_halls(L=None):
     """recirculating units and smoke extract of the halls that have no rooms: an allowance"""
     out = []
     for h in L or HALLS:
         g = N(h); g.no = h.get('no') or (29 if g.k in ('VEH', 'FST') else 15 if g.k == 'PLT' else 23); g.u = h.get('u', 8000.); g.big = h.get('big', 0); g.own = h.get('own', 0); lat = h.get('lat', 0.); g.sp = 420.; g.kw_fan = g.u/1000*g.sp/FAN_EFF/1000; g.motor = motor(g.kw_fan); s0 = g.area*g.light/1000+g.heat+g.people*B.PERSON_S/1000; g.duty = h.get('dmin', 1)
         while g.duty*g.u/1000*RC*8. < s0+g.duty*g.kw_fan: g.duty += 1
+        g.plate = g.area*g.n*MM.PLATE/1000; s0 += g.plate/g.n if g.part == 'fwd' else 0.; g.dt = (s0+g.duty*g.kw_fan)/(g.duty*g.u/1000*RC)      # heat of the field plates; the same units with colder air
         g.units = g.duty+1; g.sens = s0; g.fans = g.duty*g.kw_fan*g.n; g.cool1 = s0+g.duty*g.kw_fan+g.people*B.PERSON_L/1000+lat; g.cool = g.cool1*g.n; g.water = FAB_B if g.k == 'FAB' else 0.; g.cool += g.water; g.chw = g.cool/KW_CHW; g.cond = g.n*(g.people*B.PERSON_L/1000+lat)/HFG*3600; g.trans = 10*math.ceil(g.n*g.people*Q_CO2/10); g.prim = 0 if h.get('prim0') else g.trans; g.ach = g.duty*g.u*3.6/g.vol
         qc = h.get('qc', 3500.); zc = 4.; g.sm_qc = qc; m = .071*qc**(1/3)*zc**(5/3)+.0018*qc; dt = qc/m; g.sm_m = m; g.sm_q = m*(297+dt)/353.; g.sm_t = 24+dt; g.sm_sp = 900.; g.sm_kw = g.sm_q*g.sm_sp/FAN_EFF/1000; g.sm_motor = motor(g.sm_kw/2); out.append(g)
     return out
@@ -253,17 +256,19 @@ def _design(M):
     D.plant = {}
     for part in ('fwd', 'aft'):
         rr = [r for r in M.rooms.values() if ('fwd' if r.id not in {q.id for z in DK for q in DK[z].rooms if R.AREA_OF(q) == 'aft'} else 'aft') == part]; us = [u for u in D.units if u.part == part]; q = N(part=part); T_ = B.TYPES
-        q.people = min(B.PEAK_ABOARD, sum(r.people for r in rr)); r2 = [r for r in rr if r.unit != 'CAU']; q.crop = sum(r.cool for r in rr if r.unit == 'CAU'); q.crop_n = sum(r.unit == 'CAU' for r in rr); q.eq = sum(r.area*(T_[r.type]['equip']+T_[r.type]['light']) for r in r2)/1000; glass = sum(r.sens-r.people*B.PERSON_S-r.clean_kw*1000 for r in r2)/1000-q.eq; q.glass = max(0, glass); q.fans = (D.kxu.kw if part == 'fwd' else 0)+sum(r.fan_kw*r.duty+r.clean_kw for r in r2)+sum(u.kw_s+u.kw_r+u.kw_e+u.kw_c for u in us)
+        q.people = min(B.PEAK_ABOARD, sum(r.people for r in rr)); r2 = [r for r in rr if r.unit != 'CAU']; q.crop = sum(r.cool for r in rr if r.unit == 'CAU'); q.crop_n = sum(r.unit == 'CAU' for r in rr); q.eq = sum(r.area*(T_[r.type]['equip']+T_[r.type]['light']) for r in r2)/1000; glass = sum(r.sens-r.people*B.PERSON_S-r.clean_kw*1000-r.plate for r in r2)/1000-q.eq; q.glass = max(0, glass); q.fans = (D.kxu.kw if part == 'fwd' else 0)+sum(r.fan_kw*r.duty+r.clean_kw for r in r2)+sum(u.kw_s+u.kw_r+u.kw_e+u.kw_c for u in us)
         q.conn = sum(r.cool for r in rr)+sum(u.cool for u in us)+(D.kxu.cool if part == 'fwd' else 0)
         q.rows = [('Equipment and lights, connected %.0f kW x %.2f' % (q.eq, DIV_EQ), q.eq*DIV_EQ), ('Sun through windows, connected %.0f kW x %.2f' % (q.glass, DIV_SUN), q.glass*DIV_SUN), ('People, %d at %.0f W' % (q.people, B.PERSON_S+B.PERSON_L), q.people*(B.PERSON_S+B.PERSON_L)/1000), ('Fans of units and rooms', q.fans)]
-        if part == 'fwd': q.rows.append(('Garden: panels and lamps, fans, people, dehumidifying reheat', Gd.cool)); q.conn += Gd.cool; q.rows.append((f'Crop halls: {q.crop_n} halls, all lamps on, with their fans', q.crop))
+        if part == 'fwd': q.rows.append(('Garden: panels and lamps, fans, people, dehumidifying reheat', Gd.cool)); q.conn += Gd.cool; q.rows.append((f'Crop halls: {q.crop_n} halls, two thirds of the lamps on at once, with their fans', q.crop*MM.LIT))
         for h in D.taps:
             if h.part == part: q.rows.append((h.name+', allowance', h.cool)); q.conn += h.cool
         if part == 'fwd' and D.lobby: q.rows.append(('Lift lobby of deck 29', D.lobby.cool)); q.conn += D.lobby.cool
+        q.plates = (sum(r.plate for r in rr)/1000, CORR_M2[part]*MM.PLATE/1000, sum(h.plate for h in D.halls if h.part == part and h.k != 'NAC'), sum(h.plate for h in D.halls if h.part == part and h.k == 'NAC'))      # kW of the field plates: rooms, corridors, halls, nacelle halls
+        if part == 'fwd': q.rows.append((f'Field plates, {MM.PLATE:g} W/m2: rooms and corridors; halls are in their rows', sum(q.plates[:2])))      # corridors have no coils of their own: not in q.conn
         cc = sum(c.cool for c in D.corr if c.part == part); q.rows.append(('Corridors without rooms', cc)); q.conn += cc
         q.sub = sum(v for _, v in q.rows); q.pumps = .035*q.sub; q.rows.append(('Chilled water pumps, 3.5 %', q.pumps)); q.block = q.sub+q.pumps; q.loss = sum(r.loss for r in rr)/1000
         q.heat = (Gd.reheat if part == 'fwd' else 0)+q.loss+sum(u.q for u in us)/1000*RC*(T_HEAT-T_OFF)*.35+sum(RC*r.s*(B.T_DB[0]-T_HEAT) for r in rr)/1000    # third term: DOAS reheat is needed only while the block runs at part load
-        n = 5 if part == 'fwd' else 3; size = 50*math.ceil(q.block*(1. if part == 'fwd' else 1.10)/n/50); q.n_ch = n; q.ch_kw = size; te, tc = 4+273.15, 47+273.15; q.cop = .60*te/(tc-te); q.comp = size/q.cop; q.ext = FAB_A if part == 'fwd' else D.fuel.gen_water; q.ext_nm = ('fabrication hall', 'FWP') if part == 'fwd' else ('generator oil coolers', 'GCP'); q.own = 2*D.nac.rej if part == 'aft' else 0.; q.rej = q.block*(1+1/q.cop)+q.ext+q.own; q.te, q.tc = te, tc; q.chw = q.block/KW_CHW; q.ch_chw = size/KW_CHW; q.rooms = CHILLERS_F if part == 'fwd' else CHILLERS_A
+        n = 5 if part == 'fwd' else 3; size = 50*math.ceil(max(q.block*(1. if part == 'fwd' else 1.10), 0. if part == 'fwd' else q.block+4*87.)/n/50); q.n_ch = n; q.ch_kw = size; te, tc = 4+273.15, 47+273.15; q.cop = .60*te/(tc-te); q.comp = size/q.cop; q.ext = FAB_A if part == 'fwd' else D.fuel.gen_water; q.ext_nm = ('fabrication hall', 'FWP') if part == 'fwd' else ('generator oil coolers', 'GCP'); q.own = 2*D.nac.rej if part == 'aft' else 0.; q.rej = q.block*(1+1/q.cop)+q.ext+q.own; q.te, q.tc = te, tc; q.chw = q.block/KW_CHW; q.ch_chw = size/KW_CHW; q.rooms = CHILLERS_F if part == 'fwd' else CHILLERS_A
         # heat recovery heat pumps for the heating water, evaporator in the chilled water return
         q.hp_n = 2; q.hp_kw = 25*math.ceil(q.heat/2/25); tch = 52+273.15; q.hp_cop = .60*tch/(tch-te); q.hp_ev = q.hp_kw*(1-1/q.hp_cop); q.hp_comp = q.hp_kw/q.hp_cop; q.hhw = q.heat/KW_HHW
         # condenser water and radiators
@@ -344,10 +349,10 @@ def _design(M):
         for i, rm in enumerate(q.rooms): q.pumps_.append(pump(f'SCHP-{dk(rm):02d}-{i+1}', 'Secondary chilled water pump', q.ch_chw, q.head_kpa, 1, 0, rm, side='AB'[i % 2]))
         ha, hb = (HP_ROOM, HP_ROOM) if part == 'fwd' else (a, b); q.hp_rooms = (ha, hb)
         for i, rm in enumerate((ha, hb)): q.pumps_ += [pump(f'HHWP-{dk(rm):02d}-{i+1}', 'Heating water pump', q.hhw, q.hhead_kpa, 1, 0, rm, side='AB'[i])]
-        for i in range(3): q.pumps_.append(pump(f'NH3P-{k}-{i+1}', 'Ammonia loop pump, outside the pressure hull', q.nh3/2, q.nh3_dp, 1, 0, 'OUTSIDE', side='ABA'[i]))
+        for i in range(3 if part == 'fwd' else 4): q.pumps_.append(pump(f'NH3P-{k}-{i+1}', 'Ammonia loop pump, outside the pressure hull', q.nh3/2 if part == 'fwd' else NH3_A[0], q.nh3_dp if part == 'fwd' else NH3_A[1], 1, 0, 'OUTSIDE', side='ABA'[i] if part == 'fwd' else 'AABB'[i]))
         q.ext_q = q.ext/KW_CW
         if part == 'fwd': q.pumps_ += [pump(f'{q.ext_nm[1]}-{dk(d_):02d}-{i+1}', 'Condenser water pump, '+q.ext_nm[0], q.ext_q, q.cw_dp, 1, 0, d_, side='AB'[i]) for i in range(2)]
-        q.stand = {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-3'}
+        q.stand = {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-3'} if part == 'fwd' else {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-2', f'NH3P-{k}-4'}
         q.chs = [N(tag=f'CH-{dk(rm):02d}-{i+1}', room=rm, kw=size, comp=q.comp, side='AB'[i % 2], stand=i == n) for i, rm in enumerate(q.rooms)]; q.hps = [N(tag=f'HP-{dk(rm):02d}-{i+1}', room=rm, kw=q.hp_kw, comp=q.hp_comp, side='AB'[i % 2], stand=False) for i, rm in enumerate((ha, hb))]; q.ifhx = [N(tag=f'IFHX-{k}-{i+1}', kw=size*(1+1/q.cop), room='OUTSIDE', n=i) for i in range(n+1)]+([N(tag=f'IFHX-{k}-{n+2+i}', kw=q.ext+q.own, room='OUTSIDE', n=(n+5, n)[i]) for i in range(2)] if q.ext else [])
         D.plant[part] = q
     D.fin = CO.fin(D); FU.finish(D); D.inlets = BG.inlets(D)

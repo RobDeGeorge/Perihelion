@@ -107,4 +107,5 @@ def lift_24(o):
             v = np.array(p[:2], float)-a; s = float(v@u); near = abs(float(v[0]*u[1]-v[1]*u[0])) < .22 and .01 < s < L+.22 and abs(p[2]+.723) < .0015; n += near; P.append([*p[:2], round(float(p[2])+up*min(1., s/S), 4)] if near else list(p))
         if len(P) == 2 and n and math.dist(P[0][:2], a) < .01 and math.dist(P[1][:2], b) < .01: P.insert(1, [round(float(c), 3) for c in a+u*S]+[P[1][2]])
         r['pts'] = P
+    if any(r['tag'] == 'CHW-24' and r['sys'] == 'chilled water return' and any(math.dist(p[:2], a) < .01 and abs(p[2]+.715) < .0015 for p in r['pts']) for r in o): return 0      # pipe of 110 mm: its foot already lies where the lifted pipe of 126 mm had it
     n = int(n); assert n == 4, ('deck 24, pipe under the ladder', n); return n

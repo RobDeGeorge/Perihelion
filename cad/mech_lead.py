@@ -23,6 +23,9 @@ GC = 68e3; dt = .025; ms = 2*GC*math.pi*dt*dt/4; vs = .55; DB = .6; put('Burst w
 HD = 50.; vd = .41*math.sqrt(2*9.81*HD); Dd = .4; md = lambda n: n*math.pi*Dd**2/4*vd*rho(TM_); put('Dump', 'Bore of each of the four pipes', f'{Dd:.2f}', 'm', 'decided by the Captain; outside 2.6 m, valves for 6 MPa'); put('Dump', 'Four pipes open, three pipes open', f'{md(4)*.06:,.0f} / {md(3)*.06:,.0f}', 't/min', '50 m of lead over the valve, 5 MPa; losses by the 3D CAD set'); put('Dump', 'Time for 25,000 t with three', f'{STOCK/md(3)/60:.0f}', 'min', 'the last part slower')
 vf = math.sqrt(vd**2+2*9.81*11); put('Dump', 'Push of one jet on the floor, at most', '0.5', 'MN', f'{md(1)*vf/1e6:.2f} at {vf:.0f} m/s; more if the pipe is short of losses'); put('Dump', 'Gas that has to flow into the reactor', f'{md(4)/9500:.0f}', 'm³/s', 'argon from the tanks with free surface'); put('Dump', 'Frozen without heaters after', '68', 'h', '3D CAD set; magnets let go after 48 h')
 air = 115200*1.2; hq = 10*9500*2*900; dT = hq/air/718; PV = 150e3; need = air*dT/293/(.0404*PV/math.sqrt(400)); put('Dump', 'Air of the cistern warms by', f'{dT:.1f}', 'K/s', 'over 25,000 t of hot lead'); put('Dump', 'Left closed, its pressure would reach', f'{101*1000/293:.0f}', 'kPa', 'at 1,000 K: FL7 is made for 152 with factor'); put('Dump', 'Relief to space, open at 130 kPa', f'{need:.1f}', 'm²', 'three of four discs of 1.1 m = 2.9 m²')
+def _P(i):
+    """argon that pushes the lead when there is no gravity: bar absolute in all vessels when empty, 5,046 kg of bottles at 900 K; t a minute through three pipes against 1 bar in the cistern; minutes for half of the lead"""
+    p = 5046*208.13*900/(STOCK/rho(TM_)); v = .41*math.sqrt(2*(p-1e5)/rho(TM_)); q = md(3)*v/vd*.06; return (p/1e5, q, STOCK/2e3/q)[i]
 def sheet(no, pdf):
     from sheet import Sheet, draw, label, dim, INK
     from shapely.geometry import box, Point
@@ -38,7 +41,7 @@ def sheet(no, pdf):
     for x in (165, 182, 199, 216):
         L([(x, 70), (x, 30)], INK, 2.4); [draw(a, box(x-3.6, z, x+3.6, z+4), 'w', RED, 1.1, 6) for z in (60, 50)]
     label(a, 262, 55, 'four dump pipes, two valves each,\nheld shut by current, open by weight', 2.1, RED, 9)
-    draw(a, box(24, 6, 400, 30), '#f2f3f4', INK, 1., 2); draw(a, box(24, 6, 400, 11), '#c9ced2', 'none', .1, 3); label(a, 215, 20, 'cistern: 25,000 t = 2,580 m³, 0.27 m deep, floor of magnesia brick and steel', 2.3, INK, 9, box_=False); L([(372, 30), (372, 60), (410, 60)], GRN, 1.8); draw(a, box(368, 42, 376, 45), 'w', GRN, 1.2, 6); label(a, 372, 68, 'four discs 1.1 m to space, 130 kPa', 2.1, GRN, 9)
+    draw(a, box(24, 6, 400, 30), '#f2f3f4', INK, 1., 2); draw(a, box(24, 6, 400, 11), '#c9ced2', 'none', .1, 3); label(a, 215, 20, 'cistern: 25,000 t = 2,580 m³, 0.27 m deep; floor 100 magnesia, 300 insulating brick, steel: M-268', 2.3, INK, 9, box_=False); L([(372, 30), (372, 60), (410, 60)], GRN, 1.8); draw(a, box(368, 42, 376, 45), 'w', GRN, 1.2, 6); label(a, 372, 68, 'four discs 1.1 m to space, 130 kPa', 2.1, GRN, 9)
     b = s.view(460, 430, 220, 126, -2.6, -1.55, 40); s.t(462, 566, 'B  Dump pipe, cut, 1:40', 10, w='bold')
     for r, c, n in ((1.3, '#e4e7ea', None), (1.27, '#f4ead9', None), (.62, '#f3c9a5', None), (.5, '#8a8f94', None), (.2, 'w', None)): draw(b, Point(-1, 0).buffer(r), c, INK, .6, 4+int(20*(1.4-r)))
     for t_, y in (('bore 0.40 m', 1.15), ('silicon carbide and graphite, 300 mm', .7), ('heaters, two circuits, always on, 120 mm', .25), ('insulation 650 mm', -.2), ('second wall, steel 30 mm, leak sensor in the gap', -.65), ('outside 2.60 m, as in the 3D model', -1.1)): b.text(.65, y, t_, fontsize=7, va='center', color=INK, zorder=30)
@@ -53,7 +56,10 @@ def sheet(no, pdf):
         ('3', 'Start from cold', '14 days with 2.8 MW, then 0.6 MW to stay liquid. No room for it in the balance with one set lost: from the shore, or with all four sets and crop lights off.'),
         ('4', 'Dump valves', 'Two in a row on each pipe, shut by current, open by weight. Heated always, 8 x 20 kW. Magnets on batteries for 48 h, then they let go, while the lead is still liquid (68 h).'),
         ('', '', 'The room between two valves is full of lead on purpose, through a hole of 5 mm: no hammer. Leak sensor at the foot of the second wall. By hand: pin at the valve. Melting link too.'),
-        ('5', 'Three of four pipes are enough', f'{md(3)*.06:,.0f} t a minute with three, {STOCK/md(3)/60:.0f} minutes; with all four {STOCK/md(4)/60:.0f}. Splash plate of 60 mm under each, 0.5 MN.'),
+        ('5', 'Three of four pipes are enough', f'{md(3)*.06:,.0f} t a minute with three, {STOCK/md(3)/60:.0f} minutes; with all four {STOCK/md(4)/60:.0f}. Splash plate of 60 mm with 100 mm of silicon carbide under each, 0.5 MN, M-268.'),
+        ('', 'Field plates fail while it runs, at half time', f'No weight drives the lead any more. Argon pushes it on: 5.0 t of the bottles, warmed to 900 K, give {_P(0):.1f} bar in the empty vessels.'),
+        ('', '', f'That is {_P(1):,.0f} t a minute through three pipes, {_P(2):.0f} minutes for the half that is left. But gas also breaks through beside the lead: a part stays, not counted.'),
+        ('', '', 'What stays is cooled by RCL into the shield tank, with its pumps: without gravity nothing rises by itself. So the field plates need their own supply for 15 minutes.'),
         ('6', 'Weight and thrust', 'S-156: 82 % with 7,700 t of lead on top of the heaviest reactor. 24 MN along the ship from the drives. Pumps run down in 10 s: a quick stop would give 25 MPa.'),
         ('7', 'Brake of the magnets', 'About 0.5 MPa and 7 MW of pumps with a lining that insulates; 9 MPa without. Field and speed are assumed.'),
         ('8', 'Air of the cistern', 'Hot lead heats it by 1.7 K a second. Four discs of 1.1 m to space, 130 kPa. F: way to the hull, outside push in balance.'),

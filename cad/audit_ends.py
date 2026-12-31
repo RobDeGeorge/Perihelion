@@ -138,7 +138,7 @@ def gather():
         c6(f'JSP-29-{sd}1', J['JCP'][2], sx, 'mech_jump.UNIT')
         for i in range(3): c6(f'EAU-32-{sd}{i+1}', J['EAU'][i], sx, 'mech_jump.UNIT')
     for i, u in enumerate('UL'): c6(f'OHC-29-{u}', U['OHC'][i], 1, 'mech_prop.UNIT'); c6(f"OCB-{'21' if u == 'U' else '32'}-{u}", U['OCB_'+u], 1, 'mech_prop.UNIT'); c6('OXU-21' if u == 'U' else 'OXL-32', U['OX'+u], 1, 'mech_prop.UNIT')
-    for i in range(3): c6(f'JAU-32-{i+1}', J['JAU'][i], 1, 'mech_jump.UNIT'); c6(f'JHC-32-{i+1}', J['JHC'][i], 1, 'mech_jump.UNIT'); i < 2 and c6(f'JCB-32-{i+1}', J['JCB'][i], 1, 'mech_jump.UNIT')
+    for i in range(3): c6(f'JAU-32-{i+1}', J['JAU'][i], 1, 'mech_jump.UNIT'); c6(f'JHC-32-{i+1}', J['JHC'][i], 1, 'mech_jump.UNIT'); c6(f'JCB-32-{i+1}', J['JCB'][i], 1, 'mech_jump.UNIT')
     [c6(t, U['TUF'], 1, 'mech_prop.UNIT') for t in ('TUF-13-A', 'TUF-13-B')]
     for t, g, z0, z1 in LN.solids(): put(t, g, z0, z1, 'mech_lines.solids')
     X = safe('plumb_calc', PC.run)

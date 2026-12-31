@@ -37,7 +37,7 @@ Shaft RCL-N,"pipe RCL-N4-C, place in the shaft x, y","-14.80, -331.80",FINAL,"co
 Shaft RCL-N,"pipe RCL-N3-C, place in the shaft x, y","-14.80, -332.35",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -19.30, at the reactor (-9.84, -335.18)"
 Shaft RCL-N,"pipe RCL-N2-C, place in the shaft x, y","-14.25, -332.90",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -18.10, at the reactor (-9.84, -335.18)"
 Shaft RCL-N,supports,"one fixed point for each pipe at z 0, guides every 4 m, whip holders at every second guide",MAY MOVE,"growth up 74, down 48 mm"
-Shaft RCL-N,"weight with pipes and water, t",105,MAY MOVE,plate 15 and frames instead of 10
+Shaft RCL-N,"weight with pipes and water, t",133,MAY MOVE,plate 15 and frames instead of 10
 Arms of RCL-N,from shaft to reactor shell r 13.2,"box round four pipes: hot z +19.6 to +22.6, cold -19.9 to -16.9; 0.60 MPa abs, open to the shaft",MAY MOVE,height with the insulation; bellows of the box at the reactor by its maker
 Head box N,"inside x, y, z","x -15.70 to -12.80, y -333.70 to -328.55, z 32.05 to 35.95",MAY MOVE,"under the cooler and over the shaft, one box: this is also the box under the cooler"
 Head box N,holds,from outside or inside 0.23 MPa of tank water; 0.60 MPa abs as accident,FINAL,"roof is the tank floor, tied to the box floor by the walls"
@@ -85,7 +85,7 @@ Shaft RCL-S,"pipe RCL-S2-C, place in the shaft x, y","12.50, -361.55",FINAL,"col
 Shaft RCL-S,"pipe RCL-S1-C, place in the shaft x, y","13.05, -361.55",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -18.10, at the reactor (8.30, -354.28)"
 Shaft RCL-S,"pipe RCL-S4-C, place in the shaft x, y","13.05, -361.00",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -17.50, at the reactor (8.30, -354.28)"
 Shaft RCL-S,supports,"one fixed point for each pipe at z 0, guides every 4 m, whip holders at every second guide",MAY MOVE,"growth up 74, down 48 mm"
-Shaft RCL-S,"weight with pipes and water, t",105,MAY MOVE,plate 15 and frames instead of 10
+Shaft RCL-S,"weight with pipes and water, t",133,MAY MOVE,plate 15 and frames instead of 10
 Arms of RCL-S,from shaft to reactor shell r 13.2,"box round four pipes: hot z +19.6 to +22.6, cold -19.9 to -16.9; 0.60 MPa abs, open to the shaft",MAY MOVE,height with the insulation; bellows of the box at the reactor by its maker
 Head box S,"inside x, y, z","x 11.05 to 24.35, y -362.35 to -358.55, z 32.05 to 35.95",MAY MOVE,"under the cooler and over the shaft, one box: this is also the box under the cooler"
 Head box S,holds,from outside or inside 0.23 MPa of tank water; 0.60 MPa abs as accident,FINAL,"roof is the tank floor, tied to the box floor by the walls"
