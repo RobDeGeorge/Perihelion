@@ -140,6 +140,8 @@ def gather():
     for i, u in enumerate('UL'): c6(f'OHC-29-{u}', U['OHC'][i], 1, 'mech_prop.UNIT'); c6(f"OCB-{'21' if u == 'U' else '32'}-{u}", U['OCB_'+u], 1, 'mech_prop.UNIT'); c6('OXU-21' if u == 'U' else 'OXL-32', U['OX'+u], 1, 'mech_prop.UNIT')
     for i in range(3): c6(f'JAU-32-{i+1}', J['JAU'][i], 1, 'mech_jump.UNIT'); c6(f'JHC-32-{i+1}', J['JHC'][i], 1, 'mech_jump.UNIT'); c6(f'JCB-32-{i+1}', J['JCB'][i], 1, 'mech_jump.UNIT')
     [c6(t, U['TUF'], 1, 'mech_prop.UNIT') for t in ('TUF-13-A', 'TUF-13-B')]
+    for t, q in PR.fans().items(): put(t, bx(q[0], q[1], q[3], q[4]), q[2], q[2]+q[5], 'mech_prop.fans')      # set M: places of HXF-17, OXF, LKF, CVF
+    for r in rows('M_smoke_fans'): x, y, z = (float(r[k]) for k in ('x', 'y', 'z middle of the fan')); put(r['fan'], bx(x, y, 1.6, 1.6), z-.8, z+.8, 'M_smoke_fans.csv')      # set M: 22 smoke fans SXF of the halls, body as for mech_big.places
     for t, g, z0, z1 in LN.solids(): put(t, g, z0, z1, 'mech_lines.solids')
     X = safe('plumb_calc', PC.run)
     for rm, F in (X or {}).get('fit', {}).items():
