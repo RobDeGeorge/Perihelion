@@ -14,21 +14,21 @@ PARTS = [('GR1', 'Garden, roof', -g['hx'], g['hx'], g['y0'], g['y1'], g['z1'], 1
          ('LR1', 'Upper engine plant, roof', -l['hx'], l['hx'], l['y0'], l['y1'], l['up'][1], 1, 2.4, 1),
          ('SR1', 'Spine cargo bays, roof and floor', s['x0'], s['x1'], s['y0'], s['y1'], s['z1'], 1, 1.2, 4), ('NR1', 'Sensor bays, roof and floor', n['xi'][0], n['xo'][0], n['y0'], n['y1'], n['z1'][0], 1, 1.2, 4)]
 SP, RIB = 3., 600.; OUT = []; XLD = {}      # XLD: lead exchangers and pump columns (3D CAD set, 31 December), t and places of one side
-LX = dict(XF1=([(1420., 51., -324.8), (1420., 69., -324.8)], [(1225., 47., -341.)]), XF2=([(1420., 53.5, -361.2), (1420., 69.5, -361.2)], [(1225., 47., -360.)])); HALF = (2.2, 1.6)      # half the distance of the legs: assumed until the solids come
+LX = dict(XF1=[(5.477, x, y, .9) for x in (47.6, 54.4, 65.6, 72.4) for y in (-328.2, -321.4)]+[(19.525, 47., -341., 3.1)], XF2=[(5.125, x, y, .9) for x in (51.6, 55.4, 67.6, 71.4) for y in (-364.1, -358.3)]+[(18.514, 47., -360., 3.1)])      # MN at 1.1 g, place, side of the foot: lead_exchangers_feet.csv, 3D CAD set 149a9fe
 def lead(m, x0, x1, y0, y1, d, t, tw):
-    P = [(w*9.81*1.1*1.35/4e3, x+a*h_-x0, y+b*h_-y0) for h_, q in zip(HALF, LX[m]) for w, x, y in q for a in (1, -1) for b in (1, -1)]; W = sum(q[0] for q in P); s = v = 0.
+    P = [(1.35*w, x-x0, y-y0, max(l, d)) for w, x, y, l in LX[m]]; W = sum(q[0] for q in P); s = v = 0.
     for field in (1, 0):
-        for q in (0., PD, -PD): a, b, c = C.plate(x1-x0, y1-y0, [(f_, x, y, 1.6) for f_, x, y in P], q-field*W/(x1-x0)/(y1-y0)); a, b = a/d/t*1e3, b/d/t*1e3; s = max(s, float(np.sqrt(a*a-a*b+b*b).max())); v = max(v, float(c.max())*SP/(d*tw)*1e3)
-    return W, max(q[0] for q in P), s, v
+        for q in (0., PD, -PD): a, b, c = C.plate(x1-x0, y1-y0, P, q-field*W/(x1-x0)/(y1-y0), 93, 85); a, b = a/d/t*1e3, b/d/t*1e3; s = max(s, float(np.sqrt(a*a-a*b+b*b).max())); v = max(v, float(c.max())*SP/(d*tw)*1e3)
+    return W, s, v
 for m, nm, x0, x1, y0, y1, z, up, d, k in PARTS:
     LA, LB = x1-x0, y1-y0; r = C.plate(LA, LB, [], PD, 41, 41); M = max(float(np.sqrt(a*a-a*b+b*b).max()) for a, b in [r[:2]]); V = float(r[2].max())
     for t in (12., 14., 16., 20., 25., 30., 35., 40., 50.):
         cap = min(FH, 4*math.pi**2*E/12/.91*(t/RIB)**2/1.1); sg = M/d/t*1e3; loc = PD*RIB**2/12/(t*t/6); u = max(sg/cap, math.sqrt(sg*sg+loc*loc)/FH)
-        if u <= .8: break
+        if u <= .8 and not (m in LX and t < 20.): break
     for tw in (8., 10., 12., 14., 16., 20., 25., 30.):
         vc = min(FH/math.sqrt(3), 5.34*math.pi**2*E/12/.91*(tw/1000.)**2/1.1); tau = V*SP/(d*tw)*1e3
-        if tau/vc <= .8 and not (m in ('XF1', 'XF2') and tw < 20.): break
-    if m in LX: W, F1, s_, v_ = lead(m, x0, x1, y0, y1, d, t, tw); XLD[m] = W; check(f'{m} with lead exchangers', f'{W:.0f} MN on one side, plates', s_, cap, 'MPa'); check(f'{m} with lead exchangers', f'webs {tw:.0f}, with or without field plates', v_, vc, 'MPa'); check(f'{m} leg', f'{F1:.1f} MN on crossed webs 30, foot 1.2 x 1.2 m', F1*1e6/(2*1200*30.), FH, 'MPa')
+        if tau/vc <= .8 and not (m in ('XF1', 'XF2') and tw < 25.): break
+    if m in LX: W, s_, v_ = lead(m, x0, x1, y0, y1, d, t, tw); XLD[m] = W; check(f'{m} with lead exchangers', f'{W:.0f} MN on one side, plates', s_, cap, 'MPa'); check(f'{m} with lead exchangers', f'webs {tw:.0f}, with or without field plates', v_, vc, 'MPa'); check(f'{m} leg', '8.9 MN with 1 m/s² sideways, crossed webs 30, foot 0.9 x 0.9 m', 8.91e6/(2*900*30.), FH, 'MPa'); check(f'{m} pump column', '26 MN on a ring web 25, 3.2 m across, in the floor', 1.35*LX[m][-1][0]*1e6/(math.pi*3200*25), FH/math.sqrt(3), 'MPa')
     W_ = k*LA*LB*(2*t+tw*d*2/SP)*7.85/1e3*1.2; OUT.append(dict(m=m, n=nm, x0=x0, x1=x1, y0=y0, y1=y1, z=z, up=up, d=d, k=k, t=t, tw=tw, u=u, v=tau/vc, W=W_, M=M, V=V)); check(f'{m} {nm}', f'{LA:.0f} x {LB:.0f} m, {d:.1f} deep, plates {t:.0f}, webs {tw:.0f}, {M:.0f} MNm/m', max(u, tau/vc)*100, 100., '%')
 # floors that stand on decks with rooms (garden 0, hold and fabrication hall +4): no height for two plates, so beams held by the walls of the deck below
 LOW = [('GF1', 'Garden, floor', 0., 2*g['hx']*(g['y1']-g['y0'])), ('HF1', 'Main cargo hold, floor', 4., 2*h['hx']*(h['y1']-h['y0'])), ('AF1', 'Fabrication hall, floor', 4., 2*f['hx']*(f['y1']-f['y0']))]; SL, LS = .8, 6.
@@ -40,7 +40,8 @@ WT = sum(q['W'] for q in OUT)+sum(WL)
 head('30  Roofs and floors of the big halls (S-155)')
 say('The big halls had walls and a hull round them, but no steel over and under them on any sheet. The weight on a floor stays between the floor and its field plates. What sizes them is cabin air: if a hall loses its air, or the space beside it does, 152 kPa with the factor push on the whole surface, from either side.')
 say(f'All are built alike: two plates with webs every {SP:.0f} m both ways and ribs every {RIB/1e3:.1f} m between, so that a surface has no columns and people can crawl inside to look at the welds. The hull is far enough away everywhere except over the forward corners of the cargo hold, the sensor bays and the bow end of the hydrogen halls: there the depth goes down with the hull.')
-say(f'The floors of the heat exchanger halls carry the lead exchangers (3D CAD set, 31 December): on each side four of 1,420 t and two pump columns of 1,225 t, lead included, {XLD["XF1"]:.0f} MN in each bay with 1.35 at 1.10 g. The plates of the first design are enough; the webs grow from 16 to 20, and under each leg two webs of 30 cross with stiffeners. This holds with the field plates and without. Places of the legs are assumed 4.4 and 3.2 m apart until the solids come. The drives push 0.5 m/s\u00b2: no leg lifts while the field plates work; for the case that they fail, bolts at the feet and a stay at the top are needed, which nobody has drawn yet.')
+say(f'The floors of the heat exchanger halls carry the lead exchangers and pump columns (3D CAD set, lead_exchangers_feet.csv): on each side {XLD["XF1"]/1.35:.0f} MN in the fore bay and {XLD["XF2"]/1.35:.0f} in the aft bay at 1.10 g, {XLD["XF1"]:.0f} and {XLD["XF2"]:.0f} with 1.35. That is no more than cabin air over the whole floor, but it stands on few feet. Plates 20 and webs 25 every 3 m carry both at once, with the field plates and without; no post is needed below. Under a leg two webs of 30 cross; under a column a ring web of 25. The feet may still move by 1.5 m, if a web of 30 goes with them.')
+say('Sideways: the aft exchangers lean on the pylon spar with 2.27 MN each at z -4.9 (S-147), the columns are held under the ceiling at z 22.4 with 0.9 MN each. The shafts of the pumps need holes of 0.6 m in the ceiling at (±47, -341) and (±47, -360). Catch pans drain through six holes for DN300 a side.')
 say('Between the engine halls and the engine plants there are 4.0 m. One piece fills them: roof of one hall and floor of the other. Between the two engine halls it runs on, port to starboard, under the plant.')
 say(f'The floors of garden, cargo hold and fabrication hall lie on decks with rooms and pipes: no height for two plates. There, beams PF1, 400 deep, every {SL:.1f} m, S690QL, take the place of the deck beams. The walls below, at most {LS:.0f} m apart, hold them down. Rooms that are wider get beams PF2 or PF3, S-158, where also stands what holds these decks as a whole.')
 say(f'Together about {round(WT, -2):,.0f} t. Whether a part of this stands in the first estimate of the mass (hull and decks by area) has to be settled in the mass list.')
