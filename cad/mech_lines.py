@@ -156,7 +156,7 @@ def model_hits():
     cw = BG.cw_at(); S = [(t, g) for t, g, z0, z1 in solids() if t[:3] in ('OCS', 'CCS')]
     for t, g in S:
         for x, y in cw['ch']+cw['pump']:
-            if g.distance(rect(math.copysign(x, g.centroid.x), y, 3.2 if x < 42 else 1.4, 1.3)) < .8: bad.append((t, 'nacelle chiller or pump'))
+            if g.distance(rect(math.copysign(x, g.centroid.x), y, 1.3 if (x, y) in cw['ch'] else 1.4, 3.2 if (x, y) in cw['ch'] else 1.3)) < .8: bad.append((t, 'nacelle chiller or pump'))
     return bad
 def self_hits():
     """own pipes of different tags against each other, gap under 30 mm; hot against cold of one set too"""

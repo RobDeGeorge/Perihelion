@@ -144,7 +144,7 @@ def pipes():
         d1 = MM.PIPE_OD[h.pipe[0]]+.05
         for i, (nm, k) in enumerate((('chilled water flow', 'chf'), ('chilled water return', 'chr'))): xs = 81.4-.24*i; ys = -356.-.24*i; add('CHW PRH', nm, X([(xs, ys, 2.6-.2*i), (79.3, ys, 2.6-.2*i), (79.3, ys, LEV[k]), (79.3, -304., LEV[k]), *[(x, y, LEV[k]) for x, y in rack(0)[:-1]], (rack(0)[-1][0], -263.9+.3*i, LEV[k]), (75.9, -263.9+.3*i, LEV[k]), (75.9, -263.9+.3*i, 25.2), (cx+dx/2, -263.9+.3*i, 25.2)]), d1)
         side = 0 if sx > 0 else 1
-        for i, (nm, k, p, y0) in enumerate((('helium high pressure', 'hhp', m.phi, -358.6), ('helium return', 'hlp', m.plo, -357.9))):
+        for i, (nm, k, p, y0) in enumerate((('helium high pressure', 'hhp', m.phi, -358.2), ('helium return', 'hlp', m.plo, -357.5))):
             xm, zm = 79.3-.45*i, -20.1-.4*i; zc = (3.28, 3.56)[i]; ye = min(FL_C[side][i]); xe = (72.95, 73.435)[i]
             add('HE PRH', nm, X([(xm, ye, zm), (xm, y0, zm), (xm, y0, LEV[k]), (79.3, y0, LEV[k]), (79.3, -304., LEV[k]), *[(x, y, LEV[k]) for x, y in rack(0)[:-1]], (rack(0)[-1][0], -263.2, LEV[k]), (75.6, -263.2, LEV[k]), (75.6, -261.9+.55*i, LEV[k]), (75.6, -261.9+.55*i, zc), (xe, -261.9+.55*i, zc)]), p[2]/1000)
             for y in FL_C[side][i]: add('HE PRH', nm, X([(xm, y, zm), ((78.38, 79.62)[i], y, zm), ((78.38, 79.62)[i], y, -21.0)]), p[2]/1000)
@@ -167,7 +167,7 @@ def pipes():
     a('exhaust air', [(-36.2, -299.05, 9.4), (37.5, -299.05, 9.4)], .8); a('exhaust air', [(ux+1.8, -299.05, 9.4), (ux+1.8, uy-dy/2, 9.4)], .8); a('supply air', [(ux+1.5, uy+.4, uz+dh), (ux+1.5, uy+.4, 31.6)], .9); a('supply air', [(-37., uy+.4, 31.6), (37., uy+.4, 31.6)], .8)
     ux, uy, uz, dx, dy, dh = U['OXL']; a('exhaust air', [(DROPS[0], -296.4, -31.9), (DROPS[-1], -296.4, -31.9)], .8); [a('exhaust air', [(x, -296.4, -31.9), (x, -296.4, -35.8)], STUB) for x in DROPS]; a('exhaust air', [(ux+1.6, -296.4, -31.9), (ux+1.6, uy, -31.9), (ux+1.6, uy, uz+dh)], .8); a('supply air', [(ux-1.5, uy, uz+dh), (ux-1.5, uy, -8.2)], .9); a('supply air', [(-37., uy+.4, -8.2), (37., uy+.4, -8.2)], .8)
     m1, m2 = D.M[2], D.M[3]
-    for m, k, zz, x0 in ((m1, 'U', 12.4, 38.1), (m2, 'L', -6.6, 38.1)):
+    for m, k, zz, x0 in ((m1, 'U', 10.1, 38.1), (m2, 'L', -6.6, 38.1)):
         bx, by, bz, dx, dy, dh = U['OCB_'+k]; j = 0 if k == 'U' else 1
         zf = bz+dh; fx, fy = (bx+.14, by-.362), (bx+.14, by+.282); yo = U['OHC'][j][1]
         add('HE OXY', 'helium high pressure', [(41.6, yo-.86, -21.8), (41.6, yo-.86, -21.3), (38.1, yo-.86, -21.3), (38.1, yo-.86, zz), (38.1, -299.2, zz), (bx+.42, -299.2, zz), (bx+.42, -299.2, zf+.25), (bx+.42, fy[1], zf+.25), (*fy, zf+.25), (*fy, zf)], m.phi[2]/1000)

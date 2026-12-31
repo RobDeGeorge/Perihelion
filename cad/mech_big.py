@@ -75,7 +75,7 @@ SHAFT = (-3.4, -422.95)                                                    # pip
 def pyl(x, v): return (x, NA['way_y']+v+NA['k']*(x-NA['u1']))
 def way():
     """the pipe way from the cold bay to the nacelle, starboard: [(x, y, z)]"""
-    v = 1.65; o = [(44.5, -360.5, -17.), (44.5, -356., -17.), (81.4, -356., -17.), (81.4, -356., 3.6), (81.4, NA['way_y']+v, 3.6), (*pyl(NA['ceil'][0][0]+.3, v), 3.6)]
+    v = 1.65; o = [(42.8, -381., -20.4), (42.8, -381., -17.6), (42.8, -380., -17.6), (81.4, -380., -17.6), (81.4, -356., -17.6), (81.4, -356., 3.6), (81.4, NA['way_y']+v, 3.6), (*pyl(NA['ceil'][0][0]+.3, v), 3.6)]
     for (a, b, t), (_, _, t2_) in zip(NA['ceil'], (*NA['ceil'][1:], (0, 0, None))):
         if t2_ is not None: o += [(*pyl(b-.6, v), t-.55), (*pyl(b-.6, v), t2_-.55)]
     return o+[(*pyl(143.05, v), NA['ceil'][-1][2]-.55), (143.05, -426., NA['ceil'][-1][2]-.55)]
@@ -89,7 +89,7 @@ def places():
     dx, dy, h = SIZE['PLT']
     for k, n, z, t in (('PLU', 'plant_u', PT['up'][0], PT['up'][1]), ('PLL', 'plant_l', PT['low'][0], PT['low'][1])): o[k] = N(z=z, units=[spot(n, sx*x, y, z, dx, dy, h, (sx*.5, 0)) for sx, x, y in ((1, 11.5, -423.), (-1, 11.5, -423.), (-1, 14.5, -393.2))], fans=[(sx*14., -424., t-1.5) for sx in (1, -1)])
     return o
-def cw_at(): return dict(ch=[(40.6, -358.2), (40.6, -361.2)], size=(3.2, 1.3, 2.0), pump=[(43.9, -358.2), (43.9, -361.2)])      # chillers and pump sets on the floor of the cold bay
+def cw_at(): return dict(ch=[(38.6, -381.8), (40.7, -381.8)], size=(1.3, 3.2, 2.0), pump=[(42.6, -382.6), (42.6, -381.)])      # chillers and pump sets on the floor of the cold bay, at its aft wall: the lead pipes to the reactor pass over y -364 to -356
 def pipes(D):
     """[(tag, system, points, diameter, through walls)] of the new mains, both sides"""
     g = {h.k: h for h in D.halls}; o = []; od = lambda s: MM.PIPE_OD[s[0]]+.05; P = places(); pair = ('chilled water flow', 'chilled water return')
@@ -103,7 +103,7 @@ def pipes(D):
     c = D.nac; d = od(c.sc); W = way()
     for sx in (1, -1):
         for i, nm in enumerate(pair):
-            q = [(sx*(x+(-.24*i if 80 < x < 82 else 0)), y+(-.24*i if x < 142 or j < len(W)-1 and False else 0) if x < 143 or j < len(W)-1 else y, z) if not 44 < x < 45 else (sx*(x-.24*i), y+(-.24*i if y > -358 else 0), z) for j, (x, y, z) in enumerate(W)]; q[-2] = (sx*(143.05+.24*i), pyl(143.05+.24*i, 1.65)[1]-.24*i, W[-2][2]); q[-1] = (sx*(143.05+.24*i), P['NAC'].units[0][1], W[-1][2])
+            q = [(sx*(x+(-.24*i if x < 82 else 0)), y+(.24*i if y == -380. else 0 if y < -380. else -.24*i if x < 142 else 0) if x < 143 or j < len(W)-1 else y, z) for j, (x, y, z) in enumerate(W)]; q[-2] = (sx*(143.05+.24*i), pyl(143.05+.24*i, 1.65)[1]-.24*i, W[-2][2]); q[-1] = (sx*(143.05+.24*i), P['NAC'].units[0][1], W[-1][2])
             o.append(('CHW NAC', nm, q, d, 1)); o.append(('CHW NAC', nm, [q[-2], (sx*(143.05+.24*i), P['NAC'].units[-1][1], W[-1][2])], d, 0))
             for x, yu in P['NAC'].units: o.append(('CHW NAC', nm, [(sx*(143.05+.24*i), yu, W[-1][2]), (sx*(143.05+.24*i), yu, NA['walk']+SIZE['NAC'][2]+.15)], od(size_pipe(c.q/g['NAC'].duty)), 0))
     s = size_pipe(g['TNK'].chw/2); d = od(s)

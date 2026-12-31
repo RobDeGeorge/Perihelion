@@ -105,7 +105,7 @@ def bays():
             if s > 0:
                 xt = (40.0, 40.45)[i]; H_ = [(v[i][0], v[i][1], v[2]) for k, v in HE.items() if k[:3] == 'OHC']; add(i, [(xt, y, z), (xt, min(q[1] for q in H_), z)], OD('DN65')+.04); [add(i, [(xt, q[1], z), (q[0], q[1], z), q], OD('DN65')+.04) for q in H_]
             for c, xs in SKW.items(): add(i, [(xs[i], y, z), (xs[i], -364.3, z), (xs[i], -364.3, -21.7)], d10)
-            yn = (-358.2, -361.2); xn = (41.5, 41.9)[i]; add(i, [(xn, y, z), (xn, yn[0], z), (xn, yn[0], -21.9)], d8); add(i, [(xn, yn[1], z), (xn, yn[1], -21.9)], d8)
+            xn = (45.3, 45.75)[i]; add(i, [(xn, y, z), (xn, -380.6, z), (38.4+.4*i, -380.6, z), (38.4+.4*i, -380.6, -21.9)], d8); add(i, [(40.5+.4*i, -380.6, z), (40.5+.4*i, -380.6, -21.9)], d8)      # the two chillers of the nacelle at the aft wall
             xb = (60.6, 61.6)[i]; add(i, [(xb, y, z), (xb, -369.2, z), (xb, -369.2, -21.3)], DH)
     return o
 MAIN = {'CH-24-1': ('x', 67.11, 67.78, (184.4, 1.15, 0), (184.85, 1.15, .38)), 'CH-24-4': ('x', -69.09, -68.41, (184.8, 2.9, 0), (192.6, 1.95, .8)), 'CH-24-5': ('y', 200.4, 201.07, (46.2, 1.15, 0), (46.6, 1.15, 0)), 'CH-24-2': ('y', 200.4, 201.07, (-51.5, 1.15, 0), (-47.9, 1.15, 0)), 'CH-24-3': ('x', 29.01, 30.12, (165.6, 2.5, 0), (166.8, 1.55, .6)), 'CH-24-6': ('x', -30.99, -30.31, (165.6, 1.15, 0), (165.2, 1.15, .16)), 'CH-03-1': ('x', -13.42, -12.72, (-311., 2.5, 0), (-309., 1.95, 0)),
@@ -217,8 +217,8 @@ def sheet(no, pdf):
     for t, (x, y, l, w) in dict(S1=(79., -364.4, 2.4, 5.), S2=(79., -373.4, 2.4, 5.)).items(): draw(a, T2(box(x-l/2, y-w/2, x+l/2, y+w/2)), '#efe3f3', INK, .3, 3); label(a, *X(81.4, y), 'HHC-\n29-'+t, 1.9)
     for t, y in (('U', -375.5), ('L', -372.1)): draw(a, T2(box(40.2, y-.8, 41.8, y+.8)), '#efe3f3', INK, .3, 3); label(a, *X(38.4, y-(.6 if t == 'U' else -.6)), 'OHC-'+t, 1.7)
     for c, x in (('A1', 40.4), ('A2', 44.8)): draw(a, T2(box(x-1.8, -365.25, x+1.8, -363.95)), '#fdf0d8', INK, .3, 3); label(a, *X(x+.3, -367.), f'oil {c}', 1.8)
-    for i, y in enumerate((-358.2, -361.2)): draw(a, T2(box(39., y-.65, 42.2, y+.65)), '#e6f0f8', INK, .3, 3)
-    label(a, *X(46., -359.7), 'chillers of the\nnacelle hall', 1.9); draw(a, T2(box(60., -370.4, 62.2, -368.)), '#dfeee9', INK, .4, 3); label(a, *X(61, -372.4), 'BHX, to the\nshield tank', 1.9); draw(a, T2(box(55.3, -379.3, 59.7, -365.3)), 'w', SOFT, .3, 2); label(a, *X(57.5, -374), 'tank', 1.9, SOFT); leader(a, X(76.4, -363.6), X(73, -358), 'up through the roof', 1.9); s.bar(510, 354, 250)
+    for x, y in BG.cw_at()['ch']: draw(a, T2(box(x-.65, y-1.6, x+.65, y+1.6)), '#e6f0f8', INK, .3, 3)
+    label(a, *X(46.5, -381.), 'chillers of the\nnacelle hall', 1.9); draw(a, T2(box(60., -370.4, 62.2, -368.)), '#dfeee9', INK, .4, 3); label(a, *X(61, -372.4), 'BHX, to the\nshield tank', 1.9); draw(a, T2(box(55.3, -379.3, 59.7, -365.3)), 'w', SOFT, .3, 2); label(a, *X(57.5, -374), 'tank', 1.9, SOFT); leader(a, X(76.4, -363.6), X(73, -358), 'up through the roof', 1.9); s.bar(510, 354, 250)
     # tables
     f = lambda v: f'{v:.0f}'; mx = lambda t: max(v for (k, n), v in o.L.items() if k == t); R = [(t, o.a.cw_sz[0] if '-24-' not in t else o.f.cw_sz[0], f'{(o.f if "-24-" in t else o.a).cw:.1f}', f(l), f(o.dp[t])) for t, (l, p) in sorted(o.cw.items(), key=lambda e: e[0][3:5] != '24')]
     y1 = s.table(436, 268, [('Condenser water', 40, 'l'), ('Pipe', 24, 'c'), ('L/s', 20, 'r'), ('One way, m', 28, 'r'), ('Pump, kPa', 26, 'r')], R+[('Cold bay S', o.sz[0], f(o.lps['S']), f(o.Lh), f(o.dph)), ('Cold bay P', o.sz[0], f(o.lps['P']), f(o.Lh), f(o.dph))], size=7.4, head='6  Circuits, glycol 45/38 degC')

@@ -35,6 +35,7 @@ def split_ret(ret, exh):
     raise AssertionError(('return main does not fit its layer', ret, exh))
 import mech_fuel as FU
 CW_CP, CW_RHO = 3.85, 1.01                            # kJ/kgK, kg/L: water with 30 % propylene glycol at 42 degC
+NH3_A = (180., 145.)                                 # L/s, kPa of an ammonia pump of the aft loops, checked on M-261
 NH3_CP, NH3_RHO = 4.87, .583                          # kJ/kgK, kg/L: liquid ammonia at 38 degC
 KW_CW, KW_NH3 = CW_CP*CW_RHO*7, NH3_CP*NH3_RHO*7      # kW per L/s at 7 K
 import mech_cold as CO; HX, FO = CO.HX, CO.H_.FORE; HX_ = dict(w=HX['x1']-HX['x0'], d=HX['aft'][1]-HX['aft'][0]+HX['fore'][1]-HX['fore'][0])
@@ -344,10 +345,10 @@ def _design(M):
         for i, rm in enumerate(q.rooms): q.pumps_.append(pump(f'SCHP-{dk(rm):02d}-{i+1}', 'Secondary chilled water pump', q.ch_chw, q.head_kpa, 1, 0, rm, side='AB'[i % 2]))
         ha, hb = (HP_ROOM, HP_ROOM) if part == 'fwd' else (a, b); q.hp_rooms = (ha, hb)
         for i, rm in enumerate((ha, hb)): q.pumps_ += [pump(f'HHWP-{dk(rm):02d}-{i+1}', 'Heating water pump', q.hhw, q.hhead_kpa, 1, 0, rm, side='AB'[i])]
-        for i in range(3): q.pumps_.append(pump(f'NH3P-{k}-{i+1}', 'Ammonia loop pump, outside the pressure hull', q.nh3/2, q.nh3_dp, 1, 0, 'OUTSIDE', side='ABA'[i]))
+        for i in range(3 if part == 'fwd' else 4): q.pumps_.append(pump(f'NH3P-{k}-{i+1}', 'Ammonia loop pump, outside the pressure hull', q.nh3/2 if part == 'fwd' else NH3_A[0], q.nh3_dp if part == 'fwd' else NH3_A[1], 1, 0, 'OUTSIDE', side='ABA'[i] if part == 'fwd' else 'AABB'[i]))
         q.ext_q = q.ext/KW_CW
         if part == 'fwd': q.pumps_ += [pump(f'{q.ext_nm[1]}-{dk(d_):02d}-{i+1}', 'Condenser water pump, '+q.ext_nm[0], q.ext_q, q.cw_dp, 1, 0, d_, side='AB'[i]) for i in range(2)]
-        q.stand = {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-3'}
+        q.stand = {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-3'} if part == 'fwd' else {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-2', f'NH3P-{k}-4'}
         q.chs = [N(tag=f'CH-{dk(rm):02d}-{i+1}', room=rm, kw=size, comp=q.comp, side='AB'[i % 2], stand=i == n) for i, rm in enumerate(q.rooms)]; q.hps = [N(tag=f'HP-{dk(rm):02d}-{i+1}', room=rm, kw=q.hp_kw, comp=q.hp_comp, side='AB'[i % 2], stand=False) for i, rm in enumerate((ha, hb))]; q.ifhx = [N(tag=f'IFHX-{k}-{i+1}', kw=size*(1+1/q.cop), room='OUTSIDE', n=i) for i in range(n+1)]+([N(tag=f'IFHX-{k}-{n+2+i}', kw=q.ext+q.own, room='OUTSIDE', n=(n+5, n)[i]) for i in range(2)] if q.ext else [])
         D.plant[part] = q
     D.fin = CO.fin(D); FU.finish(D); D.inlets = BG.inlets(D)
