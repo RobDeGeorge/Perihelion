@@ -1,6 +1,9 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"Plate 20, bow face smooth",1,steel S690QL,7850.0,44.760,351.37,351.4,-0.175,-355.310,46.064
+"Plate 20, bow face smooth",1,steel S690QL,7850.0,44.730,351.13,351.1,-0.176,-355.310,46.057
 Strip 300 x 80 at floor and roof,2,steel S690QL,7850.0,2.736,21.48,43.0,-0.000,-355.450,46.000
+"Opening DN200 between the halves, sleeve 219 x 10",1,steel S690QL,7850.0,0.001,0.01,0.0,30.500,-355.310,50.600
+"Opening DN200, ring 100 x 20 on both faces",2,steel S690QL,7850.0,0.002,0.02,0.0,30.500,-355.310,50.600
+"Rim 100 x 20 of the steam openings, 0.8 x 0.6 m",3,steel S690QL,7850.0,0.006,0.05,0.1,-0.500,-355.370,55.600
 "Upright UW1, web 1,000 x 14",109,steel S690QL,7850.0,0.279,2.19,239.0,-0.908,-355.821,46.000
 "Upright UW1, flange 350 x 35",109,steel S690QL,7850.0,0.245,1.92,209.6,-0.908,-356.337,46.000
 "Upright UW2 beside the tunnel, web 1,000 x 50",2,steel S690QL,7850.0,0.998,7.83,15.7,16.500,-355.821,46.000
@@ -38,4 +41,4 @@ Hinges of the stern door,1,steel S690QL,7850.0,0.001,0.01,0.0,17.390,-358.124,40
 Holder of the sign,1,steel S690QL,7850.0,0.003,0.03,0.0,14.398,-356.350,40.699
 "Foot, stern",1,steel S690QL,7850.0,1.017,7.98,8.0,16.500,-358.275,36.889
 "Foot, bow",1,steel S690QL,7850.0,0.650,5.10,5.1,16.500,-354.950,36.933
-TOTAL,,,,,,996.2,1.196,-355.774,45.729
+TOTAL,,,,,,996.1,1.197,-355.774,45.728
