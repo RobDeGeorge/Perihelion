@@ -140,6 +140,7 @@ def aft_wall(s, col):
     for k in (-1, 1): solid(s, col, (k*1.0-.15, y, 0), (k*1.0+.15, y+.16, h+.15), PAINT, OCH)
     box(s, (0, y+.08, h+.28), (2.3, .16, .26), PAINT, OCH); text(s, 'LIFTS AND STAIRS', .15, (0, y+.165, h+.28), BK, UP, PAINT, BLK, 2); text(s, 'ISV PERIHELION', .46, (0, y+.02, 3.18), BK, UP, PAINT, GUN, 3)
     for k in (-1, 1): keys(s, (k*1.42, y, 1.35), BK, UP, .18, .24, 3, 4, .35); box(s, (k*1.42, y+.015, 1.56), (.18, .03, .05), GREEN)
+    import notices; notices.lead_loops(s, (-1.56, y, 2.02), BK)
     # wall displays, then equipment racks out to the windows
     for k, a, b in ((1, 'ship', 'reactor'), (-1, 'nav', 'planet')):
         box(s, (k*6.1, y+.05, 1.95), (8.3, .10, 2.9), PAINT, GUN); display(s, a, (k*4.65, y+.10, 2.0), BK, UP, 4.9, 2.45, 0, .05); display(s, b, (k*8.5, y+.10, 2.0), BK, UP, 2.45, 2.45, 0, .05); box(s, (k*6.1, y+.12, .62), (8.3, .24, .10), PAINT, OCH); keys(s, (k*6.1, y+.10, .40), BK, UP, 5.0, .14, 50, 1, .3)
