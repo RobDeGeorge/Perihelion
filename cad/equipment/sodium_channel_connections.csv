@@ -1,0 +1,39 @@
+connection,x,y,z,size,note
+"NAL-A1 cold, from below",35.000,-386.000,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-A1 cold, into the pump housing",3.500,-383.650,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-A1 cold, way at the lower corner",30.156,-383.650,63.660,,
+"NAL-A1 cold, way at the upper corner",23.306,-383.650,84.560,,
+"NAL-A1 hot, from below",35.000,-385.200,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-A1 hot, into the pump housing",3.500,-382.900,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-A1 hot, way at the lower corner",30.156,-382.900,63.660,,
+"NAL-A1 hot, way at the upper corner",23.306,-382.900,84.560,,
+"NAL-A2 hot, from below",36.000,-385.200,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-A2 hot, into the pump housing",3.500,-381.900,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-A2 hot, way at the lower corner",30.156,-381.900,63.660,,
+"NAL-A2 hot, way at the upper corner",23.306,-381.900,84.560,,
+"NAL-A2 cold, from below",36.000,-386.000,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-A2 cold, into the pump housing",3.500,-381.150,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-A2 cold, way at the lower corner",30.156,-381.150,63.660,,
+"NAL-A2 cold, way at the upper corner",23.306,-381.150,84.560,,
+"Heating starboard, box in the pump housing",3.200,-380.600,84.600,8 circuits,"37 kW in all, two feeds A and B, each 19 kW"
+Leak detectors starboard,34.600,-380.600,63.200,8 pairs of wire,"two of a loop together: stop its pump, shut both valves; one: alarm"
+"Channel starboard, vents",36.900,-384.000,64.000,2 x DN 80,open to space with a baffle; in a dock argon comes in here before a lid is opened
+"NAL-B2 cold, from below",-35.000,-386.000,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-B2 cold, into the pump housing",-3.500,-383.650,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-B2 cold, way at the lower corner",-30.156,-383.650,63.660,,
+"NAL-B2 cold, way at the upper corner",-23.306,-383.650,84.560,,
+"NAL-B2 hot, from below",-35.000,-385.200,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-B2 hot, into the pump housing",-3.500,-382.900,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-B2 hot, way at the lower corner",-30.156,-382.900,63.660,,
+"NAL-B2 hot, way at the upper corner",-23.306,-382.900,84.560,,
+"NAL-B1 hot, from below",-36.000,-385.200,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-B1 hot, into the pump housing",-3.500,-381.900,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-B1 hot, way at the lower corner",-30.156,-381.900,63.660,,
+"NAL-B1 hot, way at the upper corner",-23.306,-381.900,84.560,,
+"NAL-B1 cold, from below",-36.000,-386.000,63.100,DN200 in jacket 600,hole of 624 in the shoulder with a rim
+"NAL-B1 cold, into the pump housing",-3.500,-381.150,84.560,DN200 in jacket 600,"hole of 624 in the housing, seal round the jacket"
+"NAL-B1 cold, way at the lower corner",-30.156,-381.150,63.660,,
+"NAL-B1 cold, way at the upper corner",-23.306,-381.150,84.560,,
+"Heating port, box in the pump housing",-3.200,-380.600,84.600,8 circuits,"37 kW in all, two feeds A and B, each 19 kW"
+Leak detectors port,-34.600,-380.600,63.200,8 pairs of wire,"two of a loop together: stop its pump, shut both valves; one: alarm"
+"Channel port, vents",-36.900,-384.000,64.000,2 x DN 80,open to space with a baffle; in a dock argon comes in here before a lid is opened

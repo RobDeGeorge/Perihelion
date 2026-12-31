@@ -313,17 +313,20 @@ for i in range(15): cyl(pr, (sx0+.3, sy1+.1, F+.3*i+.2), (sx0+.8, sy1+.1, F+.3*i
 for x in (sx0+.3, sx0+.8): cyl(pr, (x, sy1+.1, F), (x, sy1+.1, F+5.2), .028, None, 5, PAINT, YEL, False)
 box(col, ((sx0+sx1)/2, (sy0+sy1)/2, F+1.2), (sx1-sx0+.1, sy1-sy0+.4, 2.4)); box(pr, (sx0+1, sy0+1.2, F+4.66), (.6, .35, .26), PAINT, (.6, .05, .03)); cabin.mug(pr, sx0+1.3, sy0+2.4, F+4.525, TEAL); label(pr, 'MIND THE CASING', .22, (sx1+.06, (sy0+sy1)/2, F+5.0) if False else (sx1+.05, sy0+1.8, F+5.25), (0, 1, 0), YEL)
 for sx in (-1, 1): SOCK += [(f'Light_Hall_{"R" if sx > 0 else "L"}{k}', (sx*23, YC+y, z)) for k, (y, z) in enumerate(((-26, 15), (26, 15), (-26, -14), (26, -14)))]
+masts(pr, SOCK, ((31, -379, F), (19.2, -379.9, F), (-31, -308, F), (-31, -380, F), (31, -308, F)), (0, YC, F), 6.)
 
 import escape; escape.fit('reactor', [sh, re, tu, pr, gal, ce], SOCK)      # doors to the stairs, and the refuges
 
 # ------------------------------------------------------------------ COOLING AFTER A STOP: two shafts from the cistern to the coolers in the shield tank, sheet M-251
 def shaft(g, words):
     Q = halls.RCL; (x, y), _ = Q[g]; h = Q['half']; c = V((x, y, 0)); d = (V((0, YC, 0))-c); L = d.length; d /= L; t = UP.cross(d)
-    LV = [(F, YEL, .5), (F+.5, shade(LAG, .95), 0), *[(z, LAG if i % 2 else shade(LAG, .93), 0) for i, z in enumerate(range(-28, 29, 4))], (C, None, 0)]
+    BZ = C-1.24      # the shaft stands on the floor and grows upwards when it gets hot: a round bellows closes the gap to the head box, which hangs from the floor of the tank
+    LV = [(F, YEL, .5), (F+.5, shade(LAG, .95), 0), *[(z, LAG if i % 2 else shade(LAG, .93), 0) for i, z in enumerate(range(-28, 29, 4))], (BZ, None, 0)]
     for (z0, k, w), (z1, *_) in zip(LV, LV[1:]): e = w and .06; box(pr, (x, y, (z0+z1)/2), (2*h+2*e, 2*h+2*e, z1-z0), HULL, k); w or box(pr, (x, y, z0+.05), (2*h+.07, 2*h+.07, .10), MECH, STEEL)
     for sx in (-1, 1):
-        for sy in (-1, 1): box(pr, (x+sx*h, y+sy*h, (F+C)/2+.3), (.10, .10, C-F-.6), PAINT, shade(TEAL, 1.1))
-    box(pr, (x, y, C-.25), (2*h+.7, 2*h+.7, .5), HULL, GREY); box(col, (x, y, (F+8)/2), (2*h, 2*h, 8-F))
+        for sy in (-1, 1): box(pr, (x+sx*h, y+sy*h, (F+BZ)/2+.2), (.10, .10, BZ-F-.4), PAINT, shade(TEAL, 1.1))
+    box(pr, (x, y, F+.02), (2.4, 2.4, .04), MECH, STEEL); [cyl(pr, (x+i*1.12, y+j*1.12, F+.04), (x+i*1.12, y+j*1.12, F+.09), .05, None, 6, MECH, GUN) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
+    cyl(pr, (x, y, BZ), (x, y, BZ+.04), 1.56, None, 40, MECH, STEEL); lathe(pr, (x, y, BZ+.04), [(1.555 if i % 2 else 1.445, .035*i) for i in range(21)], 40, MECH, (.75, .72, .62), True); cyl(pr, (x, y, BZ+.74), (x, y, BZ+.80), 1.56, None, 40, MECH, STEEL); box(pr, (x, y, C-.22), (2.25, 2.25, .44), HULL, GREY); box(col, (x, y, (F+8)/2), (2*h, 2*h, 8-F))
     for (z0, z1), k, w in ((Q['hot'], ORANGE, 'HOT, GOING UP'), (Q['cold'], (.12, .32, .50), 'COLD, COMING DOWN')):      # arms with four pipes each, to the first and the last magnet ring
         a = h*1.05; e = L-9.8; m = c+d*(a+e)/2; obox(pr, m+UP*z0, d, t, UP, (e-a)/2, .72, z1-z0, HULL, LAG, 0, True); obox(pr, m+UP*(z0+.95), d, t, UP, (e-a)/2-.05, .735, .35, PAINT, k)
         for u in (.02, .5, .98): obox(pr, c+d*(a+(e-a)*u)+UP*(z0-.05), d, t, UP, .09, .78, z1-z0+.1, MECH, STEEL, .02, True)
