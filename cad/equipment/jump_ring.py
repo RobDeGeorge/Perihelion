@@ -22,9 +22,9 @@ def ring():
     for q in range(9): u = A0+(A1-A0)*(q+.5)/9; w = .011; bands.append(cut(torus(BAND, u-w, u+w), torus(CASE, u-w, u+w)))
     L.append(Part('Cooling bands of one segment', compound(bands), 'copper', spin(N, N)))
     w = .62/R; e = ST/2; L.append(Part('Clamp', cut(octring(RC+.56, e-w, e+w), torus(CASE+.001, e-w, e+w)), 'steel S690QL', spin(N, N))); return L
-# ---- second coil round the first, against its field. Owner, 31 December: "Add second winding". Currents 1 to QC, so that the far field nearly cancels; forces from ring_options.py; fibre at 500 MPa; same current density, case and cooling as the ring
+# ---- second coil round the first, against its field. Owner, 31 December: "Add second winding". Built for 0.28 TJ, runs at 0.17 TJ: the second calculation of the drawings set gives 9 % more pull, and the rest is reserve. Currents 1 to QC, so that the far field nearly cancels; forces from ring_options.py; fibre at 500 MPa; same current density, case and cooling as the ring
 import ring_options as RO
-E2, R2, QC = .17, 34., .654; FO = RO.case(E2, QC, R2); W2 = math.sqrt((R_W**2-BORE**2)*QC+.2**2); F2 = math.sqrt(W2**2+FO['F2']/500/pi/(1-24*.030/(2*pi*R2))); C2 = F2+CASE_T; B2 = C2+.062; AP2 = math.ceil((B2+.38)*50)/50; LW, LL, LR = 1.6, 1.0, (R+RC+.56+R2-AP2)/2      # radii of winding, fibre, case, bands, clamp; link: width along the ship, half length, radius of its middle
+E2, R2, QC = .28, 34., .654; FO = RO.case(E2, QC, R2); W2 = math.sqrt((R_W**2-BORE**2)*QC+.2**2); F2 = math.sqrt(W2**2+FO['F2']/500/pi/(1-24*.030/(2*pi*R2))); C2 = F2+CASE_T; B2 = C2+.062; AP2 = math.ceil((B2+.38)*50)/50; LW, LL, LR = 1.6, 1.0, (R+RC+.56+R2-AP2)/2      # radii of winding, fibre, case, bands, clamp; link: width along the ship, half length, radius of its middle
 def outer():
     j = .015/R2; a0, a1 = -ST/2+j, ST/2-j; g = .55/R2; A0, A1 = -ST/2+g, ST/2-g; t = lambda q, a=a0, b=a1: torus(q, a, b, R2); s = spin(N, N); w = .62/R2; e = ST/2; bands = []
     for q in range(11): u = A0+(A1-A0)*(q+.5)/11; bands.append(cut(t(B2, u-.011, u+.011), t(C2, u-.011, u+.011)))
