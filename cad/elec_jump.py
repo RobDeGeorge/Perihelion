@@ -6,6 +6,7 @@ J, E = HL.JUMP, HL.ENERGY; MU0 = 4e-7*math.pi
 WHEELS, GJ, T_OUT, KV, KA, P_CHG, Q_CHG = 8, 145., 60., 100., 190., 950., 48.
 LIMIT = .5e-3                                                    # T for people
 TWO, OFF, COAX = .50, .002, (.10, .16)                           # m between the two leads of the ship model; how far a coaxial lead may be out of centre; radii of its inner and outer conductor
+FACE = -193.5                                                    # inner face of the front wall FW1 of the jump drive hall (S-150); the 3D model still has -190
 READY, TX_KVA, PF = {'JMP': 370., 'ENS': 140., 'ENP': 140.}, 1000., .95
 HAND = {'JMP': 17., 'ENS': 8., 'ENP': 8.}                        # kW of normal lights and sockets, inside READY
 SHIP = {'emergency lights and signs': {'JMP': 2.6, 'ENS': .9, 'ENP': .9}, 'lock, warning lights, count of people': {'JMP': .3, 'ENS': .15, 'ENP': .15}, 'fire alarm, set F: DPS-32, PA-23-J': {'JMP': .75, 'ENS': .15, 'ENP': .15}, 'cameras, radio, network': {'JMP': .5, 'ENS': .25, 'ENP': .25}, 'switch rooms: control, light': {'JMP': .4, 'ENS': .2, 'ENP': .2}, 'switch rooms: fire alarm, DPS-32-SW': {'JMP': .1, 'ENS': .05, 'ENP': .05}}      # kW on the ship's own net; refuges come from the refuge list
@@ -86,7 +87,7 @@ def setting():
     """(names that elec_prop needs to work in these halls instead of its own, {area: its hall is on}, refuges)"""
     if _S: return _S
     import elec_prop as Q, arch_tanks as TK, arch_routes as RT; from shapely.geometry import box, Point; from shapely.ops import unary_union, polygonize, linemerge; from elec_refuges import refuge_list
-    XC, HF = E['x'], E['half']; ROOM = {'JMP': box(-J['hx'], J['y0'], J['hx'], J['y1']).difference(box(-J['tube'][0], J['y0'], J['tube'][0], J['y1'])), 'ENS': unary_union([box(XC-HF, E['y0'], XC+E['front'], E['y1']), box(XC+E['corner'][0], E['y0'], XC-HF, E['corner'][1])])}
+    XC, HF = E['x'], E['half']; ROOM = {'JMP': box(-J['hx'], J['y0'], J['hx'], FACE).difference(box(-J['tube'][0], J['y0'], J['tube'][0], FACE)), 'ENS': unary_union([box(XC-HF, E['y0'], XC+E['front'], E['y1']), box(XC+E['corner'][0], E['y0'], XC-HF, E['corner'][1])])}
     R_ = [(i+1, q) for i, q in refuge_list() if q['hall'] in ('jump', 'energy_s')]; refs = lambda z: [(i, q) for i, q in R_ if abs(q['p'][2]-z) < 1.5 and (q['hall'] == 'jump') == hall[0]]; hall = [True]
     DJ = [(k*J['tube'][0], y, 0., (k, 0)) for k in (1, -1) for y in J['ways']]; DE = [(XC+r, E['y0'], z, (0, 1)) for r, z in E['ways']]
     def exits(a):

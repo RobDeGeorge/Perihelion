@@ -80,6 +80,7 @@ SNP_KW = 41.; SNP_AT = {'A1': (1.5, -379.5, 86.), 'A2': (1.5, -375.5, 86.), 'B1'
 def loads(div):
     """the sodium pumps count with three full sets: 123 kW after the coincidence factor `div`"""
     o = [(f'SNP-{k}', k[0], SNP_KW, 3, f'Sodium pump of set SSTG-{k}, in the cold pipe on the roof', SNP_AT[k], f'HB-06R-{k[0]}', .75/div) for k in SETS]
+    o += [(f'FPB-36-{s}', s, 15., 3, f'Batteries of the field plates, half {s}: charger', (q*6., -300., 68.), f'HB-06R-{s}', .07) for s, q in (('A', 1), ('B', -1))]      # E-720
     for i, s in enumerate('AB'): o += [(f'RCH-32-LN{i+1}', s, LAMP_KW[0], 4, f'Reactor hall, floor and cells: normal lights {s}', (0., -309., Z), f'HB-06R-{s}', .9), (f'RCH-32-SO{i+1}', s, 10., 4, f'Reactor hall, floor and cells: sockets {s}, in the cells dead while a set runs', (0., -309., Z), f'HB-06R-{s}', .1), (f'RCH-32-LE{i+1}', s, LAMP_KW[1], 1, f'Reactor hall, floor and cells: emergency lights and signs {s}', (0., -309., Z), f'LS-06R-{s}', 1.), (f'RCH-32-LK{i+1}', s, LOCK_KW, 1, f'Generator cells: locks, lamps and signs at the doors, interlock IL-NA {s}', (0., -309., Z), f'LS-06R-{s}', 1.)]
     return o
 def points():

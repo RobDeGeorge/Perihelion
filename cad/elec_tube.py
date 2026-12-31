@@ -25,6 +25,16 @@ def over_gates(runs):
 def gap():
     """distance of 13.8 kV cable A (in the corridor void, x 0.75, z 3.17) and cable B in the tube, m"""
     return math.hypot(.75-MV_X, 3.17-Z)
+def fw1():
+    """drawn runs of sets E and T through the front wall FW1 (y -190 to -193.5, S-150): all, and those outside the box of the main corridor, which would need a sleeve of 3.5 m"""
+    import json, os; n, out = set(), []
+    for q in 'ET':
+        for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'routes', q+'.json'))):
+            h = (r.get('h') or r.get('d') or 0)/2; w = (r.get('w') or r.get('d') or 0)/2
+            for a, b in zip(r['pts'], r['pts'][1:]):
+                if min(a[1], b[1]) < -190 and max(a[1], b[1]) > -193.5 and max(abs(a[0]), abs(b[0])) < 44:
+                    n.add(r['tag']); (max(abs(a[0]), abs(b[0]))+w > 2.7 or min(a[2], b[2])-h < -1.6 or max(a[2], b[2])+h > 4.4) and out.append(r['tag'])
+    return sorted(n), out
 def lift_24(runs):
     """deck 24, x 69, y 314: ladder CL-24-Aa crosses the chilled water 20 mm higher, together with CHW-24 of set M (15 mm)"""
     n = 0

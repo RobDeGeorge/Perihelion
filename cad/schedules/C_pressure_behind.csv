@@ -1,0 +1,7 @@
+zone,"hall behind doors, had no row","doors, shut in service",zone m3,hall m3,limit of the zone kPa/s,500 mm hole with a door open kPa/s
+23-A,"Spine cargo bays, one of two",D-23-207 to 218,"19,904","134,448",0.060,0.015
+23-A,Jump drive hall,D-23-229 to 232,"19,904","415,872",0.060,0.005
+23-A,Reactor hall,"D-23-205, 206","19,904","347,328",0.060,0.006
+23-A,Fabrication hall,"D-23-219, 220","19,904","69,300",0.060,0.027
+23-D,Main cargo hold,"D-23-225, 226","9,672","138,368",0.123,0.016
+23-B,"Sensor bays, one of two","D-23-227, 228","11,379","31,040",0.105,0.056

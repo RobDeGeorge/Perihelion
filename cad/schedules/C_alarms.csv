@@ -1,4 +1,31 @@
 alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+Damper of a lead vessel still locked while it cools,IL-DP,P1,x,x,,,Valve in the piston lets oil pass over 30 MPa,"Open it by hand at the cylinder, keep the lead hot"
+Field plates of the cistern off after a dump,IL-LD,P1,x,x,,,The other changer takes over,"Back within 22 h, step 4 of E-714 off"
+Oxygen low at a hatch of the space under the cistern,NSP,P1,x,x,x,,Horn and lamp at the hatch,Leave; nobody goes in without a breathing set
+Floor FL7 over 80 °C,FL7,P1,x,x,,,No hall beside it can be emptied of air,Keep air in the halls until it is under 80
+Lead dumped: engines locked for ten days,IL-LD,P1,x,x,x,,"Engines shut, LO-31 emptied, ten days of small push only",Plan the path of the ship; nobody near the cistern
+Steel under the cistern over 120 °C,IL-LD,P1,x,x,,,None,Is LO-31 empty? Look at the other thermometers
+Somebody in the cistern when its doors have to lock,CLK,P1,x,x,x,,"Doors stay free, reactor start locked, voice ""leave now""","Call them out, count, search"
+Burn of 28 days reached,IL-ME,P2,,x,,,None. At 30 days the engines are brought down,Plan the end of the burn
+"Shell of a lead exchanger, pump or pipe too hot",LEAD,P1,x,x,x,,"Reactor stops, two of three",Read which place; keep out of the hall
+Aft radiators: loop loses ammonia,RAS,P1,x,x,,,"Cross line shuts in 5 s, sections without pressure in 2 s",Read which section; helium machines and jump drive down first
+Outside line to the fuel cells: trip,OFL,P1,x,x,,,"Valves at both ends shut, pump stops",Is the unit needed? The other side carries on alone
+"Lead leaks, freezes, or a dump valve opens",LEAD,P1,x,x,x,x,"None, except the order to dump; the other row holds the lead",Look at the other row first; do not switch any supply
+"Oxygen under 19.5 % at the argon banks, refuges R41, R49 or in the reactor hall",LEAD,P1,x,x,x,x,Horn and red lamp at the place,"Out by the way you came. In a refuge: stay, read the display at the door"
+Lead in the air over 0.05 mg/m3,LEAD,P1,x,x,x,,Extract with filter to full speed,"Masks on, leave the place"
+One half of the shield tank under 53.5 m,SHT,P1,x,x,x,x,No permit to start; stop of the reactor proposed,Look which half; close its drain; fill it
+Water under or beside the shield tank,SHT,P1,x,x,,x,Tunnel cleared if the ring leaks,Go to the length that is shown
+Flow of a reactor cooling loop lost,RCL,P1,x,x,,,Pumps start from the battery of the group,Read all eight flows; never stop a pump
+Crane of the reactor hall leaves its place,IL-R,P1,x,x,x,,"Crane switch open, brakes on",Lock it by hand
+Blade of a generator cell not in its place,BLD,P1,x,x,x,x,"Set stops, or argon held back",Use the crank from outside
+Sodium burst disc open or cushion low,SLO,P1,x,x,x,x,"Set and pump stop, valves shut; CHW-03 and HHW-03 on deck 3 shut",Clear the hall
+Oxygen pump OP-32 tripped,OP-32,P1,x,x,,,"Its side shuts, the other nine follow at once",Read the first cause; no reset from the bridge
+Iris of a bell leaves its stop,IL-ME,P1,x,x,,,Engines of the bell and of the one across shut,No start until the pin is seen
+Opening of the reactor hall free with people inside,RHV,P1,x,x,x,x,Pins are driven in; loops stop,Everybody out by the nearest door
+Motor valve of the fire main not in its place,FV-22,P1,x,x,,,None: water comes from the other side,Turn it by hand
+One person alone in the upper oxygen room or shield tunnel,QC,P1,x,x,x,x,Lamp at the door red,Speak to the person; send a second one
+"People in a refuge, or bad air in it",REF,P1,x,x,x,,"Oxygen flows, fan runs from the battery",Call them by telephone; clear the way to the door
+Escape pod not ready or seal leaks,POD,P1,x,x,,x,None,Send its people to another room
 Low oxygen in a hall of the jump drive: 19.5 %,set F,P1,x,x,x,x,No way in; permit to charge lost; fans full,Leave the hall; nobody goes in without a breathing set
 Somebody counted while the permit is asked,JIL,P1,x,x,x,x,"No permit to charge, IL-J-1",Search all four zones again
 Cooling water of the jump drive lost while charging,JCW,P1,,x,,,"Charge stops, by hard wire",Do not start again before the cause is found
