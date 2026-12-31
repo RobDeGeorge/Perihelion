@@ -7,7 +7,7 @@ N = types.SimpleNamespace; G = 'NS'
 KW, DAYS, ETA, LHV, OH = 25., 30., .50, 120.0, 7.94          # set E, sheet E-716: electricity of one cell; days; share of the lower heating value; MJ/kg; kg oxygen a kg hydrogen
 APART = dict(H2=2500., O2=20000.); PURGE = .02          # kg set apart for both cells together; part blown off to keep the cells clean, assumed
 K = {'N': -1, 'S': 1}; ROOM = {'N': '06RP06', 'S': '06RS03'}; YR = {'N': (-314.5, -321.5), 'S': (-372., -379.)}; XR = {'N': (-22.3, -20.0), 'S': (24.6, 22.2)}
-TANK = {'N': ('HT-32-6', 'OT-21-1'), 'S': ('HT-32-3', 'OT-21-3')}; XH, XO, YH, YO, ZT = 44.2, 28., -304., -304.6, 66.3          # risers behind the halls; level in the ceiling of deck 7
+TANK = {'N': ('HT-32-6', 'OT-21-1'), 'S': ('HT-32-3', 'OT-21-3')}; XH, XO, YH, YO, ZT = 44.2, 28., -304., -304.6, 60.6          # risers behind the halls; level between the roof of the shield tank and the hull, which is at z 61.7 here
 IN = .0266; JACK = .0603          # DN 25 inside; outer pipe DN 50 with nitrogen
 KEEP = N(kpa=130., q=2., area=9.)          # kPa absolute the cell wants, assumed; W/m2K and m2 of the case of an evaporator
 WALL = dict(H2=N(rho=70.8, ev=446., cp=14.0, mu=8.8e-6, R=4124.), O2=N(rho=1141., ev=213., cp=.92, mu=2.0e-5, R=259.8))
