@@ -27,7 +27,7 @@ Dump of oxygen pushes the ship,Flight control needs a signal before the valves o
 Fans and cooling machines of the jump drive hall during the jump,"The field on the floor reaches 24 mT. We stop them for about 3 min and hold the last values; whether motors, valves and sensors live through it is for their makers, C-724","Makers, electrical"
 Limit of the shield tank,"24 degC, no charge over 23.7. Nothing takes the heat out of the tank again today. With the heat of the reactor turbines in it 27 degC are reached after one charge, C-727","Owner, mechanical"
 Lead: causes of a dump,"Two of three detectors are a proposal. A false dump freezes 25,000 t in the cistern: how the ship gets rid of it is on no sheet","Reactor designer, Mechanical, owner"
-Reactor: what stops it,"C-729 blocks a start by twenty conditions. Which of them also stop a running reactor is only proposed there: level under 53.5 m, both cooling groups lost","Reactor designer, owner"
+Reactor: what stops it,"C-729 blocks a start by twenty-two conditions. Which of them also stop a running reactor is only proposed there: level under 53.5 m, both cooling groups lost","Reactor designer, owner"
 Shield tank: small leaks,"The level shows a leak of 1 L/s only after 16 h in the forward half and 9 h in the aft half, so leak cables are drawn as well. Drains, fill lines and overflow once for each half: set P",Plumbing
 Tunnel doors at the tank wall,"Two pressure doors, one each side of the wall at y -355.30: no tag and no place in the ship model yet. Here ZS-3 of IL-R-1","Architecture, ship model"
 Blades of the generator cells,"233 switches a cell, 932 in all, in gas of a burst duct and beside a hot turbine: type not chosen. A blade that jams in both rows at once is not covered","3D CAD set, maker"

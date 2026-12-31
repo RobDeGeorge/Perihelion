@@ -1,4 +1,10 @@
 alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+"Field plates fail, dump runs",PLD,P1,x,x,x,,Lead is dumped by itself,Look at panel XPL. False? Turn the hold key
+"Dump valve cools, hours left",LED,P1,x,x,,,The other heater of the valve works alone,Repair. Under 12 h: dump while it still runs
+"Plates lost, turn not begun by day 10",SHH,P1,x,x,,,Clock runs since the plates were lost,Begin the flat turn before day 12
+Thrusters: jet does not burn,THR,P1,x,x,,,"Both valves shut, the twin pod takes over",Test the igniter
+Reserve of the fuel cells not locked,RSV,P1,x,x,,,Oxygen pumps of the engines stop at the lock level,Who has the keys?
+Leak in the jacket of a fuel cell feed,FED,P1,x,x,,,Nothing shuts by itself,"Other unit takes over, then shut by hand"
 Exchanger shells without gas flow,LXB,P1,x,x,,,"Emergency blower of the bay starts, then the second",Both dead: 4 h to get one running
 Pin of a damper has sheared,LED,P1,x,x,,,Reactor start is locked,"Look at the foot, new pin"
 Start battery of a fuel cell not ready,FCS,P1,x,,,,Tie to the other battery by key,Repair within 24 h
@@ -32,6 +38,14 @@ Motor valve of the fire main not in its place,FV-22,P1,x,x,,,None: water comes f
 One person alone in the upper oxygen room or shield tunnel,QC,P1,x,x,x,x,Lamp at the door red,Speak to the person; send a second one
 "People in a refuge, or bad air in it",REF,P1,x,x,x,,"Oxygen flows, fan runs from the battery",Call them by telephone; clear the way to the door
 Escape pod not ready or seal leaks,POD,P1,x,x,,x,None,Send its people to another room
+Airlock: opens or loses pressure,ALK,P1,x,x,x,,"The other door stays locked, pump stops",Shut it. Fill the lock by hand if somebody is inside
+Pressure door blocked,HDR,P1,x,x,,,All other doors of both parts beside it shut,Look at the camera. Clear the door
+Hangar field weak,HNG,P1,x,x,x,,"Horn, leaves shut, inner doors shut","Mask on, leave the bay"
+Leaves of the mouth not shut,HNG,P1,x,x,x,,"Inner doors shut, field stays on its battery",Leave the bay. Then shut the leaves by hand
+"Ship at the collar, order to push",DCK,P1,x,x,,,"Push, turn and charge are locked",Let the ship go first
+Window shutter open in a hull alarm,WSH,P1,x,x,,,Doors of the zone shut,Shut it by hand if the room still has air
+Emergency stop at a pad,PAD,P1,x,x,,,Power and fuel of the pad off,"Look, then reset at the pad"
+Alarm of a patient monitor,PCL,P1,x,x,,,none,Nurse goes to the bed
 Low oxygen in a hall of the jump drive: 19.5 %,set F,P1,x,x,x,x,No way in; permit to charge lost; fans full,Leave the hall; nobody goes in without a breathing set
 Somebody counted while the permit is asked,JIL,P1,x,x,x,x,"No permit to charge, IL-J-1",Search all four zones again
 Cooling water of the jump drive lost while charging,JCW,P1,,x,,,"Charge stops, by hard wire",Do not start again before the cause is found

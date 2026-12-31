@@ -1,5 +1,5 @@
 ﻿part,set,hall,circuit,tag,m in the hall,"m, no steel or roof within 0.5 m","m, no steel or roof within 1 m","m, no steel or roof within 2 m","m, no steel or roof within 4 m","m, also no wall or floor within 0.5 m",largest distance m,from,to,"kg a metre, assumed",tray width m,safety
-sum,E,all halls,,,10465,3660,3460,2939,1684,287,,,,,,
+sum,E,all halls,,,10465,3660,3460,2939,1685,287,,,,,,
 sum,T,all halls,,,318,318,318,8,0,7,,,,,,
 hall,E,reactor hall,,,4011,843,730,634,216,212,,,,,,
 hall,E,heat exchanger hall,,,1567,35,0,0,0,35,,,,,,
@@ -133,11 +133,11 @@ safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-5,137,20,19,15,4,9,5.0
 safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-6,123,20,18,15,4,9,5.1,"(-13.6, -304.2, 7.6)","(-33.0, -337.2, -29.2)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-1,124,20,18,15,4,9,4.8,"(13.2, -304.2, 7.1)","(33.0, -337.5, -29.2)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-2,137,20,18,15,4,9,4.9,"(13.2, -304.2, 7.2)","(33.0, -350.8, -29.2)",,,yes
+safety,E,upper engine plant,"doors, airlocks, outside",DV-D-35-36,20,19,18,16,12,0,5.0,"(6.0, -420.0, 51.0)","(6.0, -420.0, 32.5)",,,yes
+safety,E,upper engine plant,"doors, airlocks, outside",DV-D-30-02,20,19,18,16,12,0,5.0,"(6.0, -420.0, 51.0)","(6.0, -420.0, 32.5)",,,yes
 safety,E,upper engine plant,"doors, airlocks, outside",DV-D-23-204,20,19,18,16,12,0,5.0,"(-6.0, -420.0, 51.0)","(-6.0, -420.0, 32.5)",,,yes
 safety,E,upper engine plant,"doors, airlocks, outside",DV-D-35-37,20,19,18,16,12,0,5.0,"(-6.0, -420.0, 51.4)","(-6.0, -420.0, 33.0)",,,yes
-safety,E,upper engine plant,"doors, airlocks, outside",DV-D-35-36,20,19,18,16,12,0,5.0,"(6.0, -420.0, 51.4)","(6.0, -420.0, 33.0)",,,yes
 safety,E,upper engine plant,"doors, airlocks, outside",DV-D-30-03,20,19,18,16,12,0,5.0,"(-6.0, -420.0, 51.5)","(-6.0, -420.0, 33.0)",,,yes
-safety,E,upper engine plant,"doors, airlocks, outside",DV-D-30-02,20,19,18,16,12,0,5.0,"(6.0, -420.0, 51.4)","(6.0, -420.0, 33.0)",,,yes
 safety,E,upper engine plant,"doors, airlocks, outside",DV-D-23-203,20,19,18,16,12,0,5.0,"(6.0, -420.0, 51.5)","(6.0, -420.0, 33.0)",,,yes
 safety,E,spine cargo bays,"doors, airlocks, outside",DV-HD-23-6,18,18,18,18,0,0,3.2,"(-3.0, -152.2, 3.0)","(-3.0, -169.8, 3.0)",,,yes
 safety,E,spine cargo bays,"doors, airlocks, outside",DV-D-23-231,18,18,18,18,0,0,3.2,"(-3.0, -152.2, 3.0)","(-3.0, -169.8, 3.0)",,,yes
@@ -148,8 +148,8 @@ safety,E,vehicle hold,"doors, airlocks, outside",DV-D-29-12,13,13,12,11,8,0,8.0,
 safety,E,vehicle hold,"doors, airlocks, outside",DV-D-29-13,13,13,12,11,8,0,8.0,"(-70.0, 221.2, -8.5)","(-70.0, 221.2, -21.0)",,,yes
 safety,E,cold store,"doors, airlocks, outside",DV-D-29-14,13,13,12,11,8,0,7.9,"(34.6, 326.0, -8.8)","(34.6, 326.0, -21.0)",,,yes
 safety,E,cold store,"doors, airlocks, outside",DV-D-29-15,13,13,12,11,8,0,7.9,"(-34.6, 326.0, -8.8)","(-34.6, 326.0, -21.0)",,,yes
-safety,E,lower engine plant,"doors, airlocks, outside",DV-D-35-37,13,12,12,11,8,0,5.0,"(-6.0, -420.0, -33.0)","(-6.0, -420.0, -45.0)",,,yes
 safety,E,lower engine plant,"doors, airlocks, outside",DV-D-35-36,13,12,12,11,8,0,5.0,"(6.0, -420.0, -33.0)","(6.0, -420.0, -45.0)",,,yes
+safety,E,lower engine plant,"doors, airlocks, outside",DV-D-35-37,13,12,12,11,8,0,5.0,"(-6.0, -420.0, -33.0)","(-6.0, -420.0, -45.0)",,,yes
 safety,E,fore stores,"doors, airlocks, outside",DV-D-29-09,13,12,12,11,8,0,7.9,"(5.4, 172.0, -9.0)","(5.4, 172.0, -21.0)",,,yes
 safety,E,spine cargo bays,"doors, airlocks, outside",DV-CHH-1,32,11,10,8,4,0,5.8,"(3.0, -147.9, 3.2)","(22.3, -147.9, 11.1)",,,yes
 safety,E,spine cargo bays,"doors, airlocks, outside",DV-CHH-3,32,11,10,8,4,0,5.8,"(3.0, -97.9, 3.2)","(22.3, -97.9, 11.1)",,,yes
