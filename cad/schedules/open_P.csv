@@ -48,6 +48,7 @@ Half push,"Agreed: main engines 1, 3 and 5 of each group, one engine of each low
 Start of the rear engines,Times and the flow of an engine while it starts are assumed; helium bottles for three starts a side.,"Engine maker, Controls"
 Space y -425 to -468 behind the engine halls,"No room number, no word on air in it. We recommend no air, open to space.","Architect, lead"
 Rings of the rear engines,Not compared with the tubes of the engine frames.,3D CAD set
+Shield tank: steam outlets and level in the audit,"Steam to space: the two outlets DN 200 on each half are pipes of set M (P-231); this set draws none, so the audit finds no line. Level: LT-15-1 to 6 and LS-15-1 and 5 of both halves are in points_P.csv; C_points.csv of set C still knows one tank SHT-15.","Lead, Mechanical, Controls"
 Fill of the shield tank by hose,"Hose connections HV-15-23 and 38 at x 82, y -380 and -330, z 36.8: the space over the starboard heat exchanger hall needs a floor, a ladder and light there, and a way in that does not pass the reactor hall.",Architect
 Shield tank: water for the refill,"It is the drinking and fire water of the ship. At 5 kg/s all of it lasts 167 days, one side less 30 % for people and fire 59 days.",Owner
 Shield tank: gas space of each half,"Air pipes open at 10 kPa. Roof and wall have to stand that, S-151.",Structure
