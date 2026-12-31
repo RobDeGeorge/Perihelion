@@ -85,7 +85,7 @@ def places():
     """{k: N(units=[(x, y)], fans=[(x, y, z)])} of the starboard side; for the plants PLU and PLL"""
     o = {}; dx, dy, h = SIZE['SPB']; o['SPB'] = N(z=SP['z0'], units=[spot('spine_s', 3.65, y-8, SP['z0'], dx, dy, h) for y in SP['slots']], fans=[(SMK_X+.2, y, SMK_Z) for y in (SP['y0']+1.6, SP['y1']-1.6)])
     dx, dy, h = SIZE['NAC']; o['NAC'] = N(z=NA['walk'], units=[spot('nacelle_s', 143.15, y, NA['walk'], dx, dy, h) for y in (-407., -358., -308., -258., -208.)], fans=[(NA['x']+s, y, -1.) for s, y in ((-7., NA['y0']+2.), (-7., NA['y1']-2.))])
-    dx, dy, h = SIZE['TNK']; o['TNK'] = N(z=TK['z0'], units=[spot('water_s', 51.0, y, TK['z0'], dx, dy, h, (0, .25)) for y in (205.2, 209.4)], fans=[(54., y, TK['z1']-1.3) for y in (178., 187.)])
+    dx, dy, h = SIZE['TNK']; o['TNK'] = N(z=TK['z0'], units=[spot('water_s', 51.0, y, TK['z0'], dx, dy, h, (0, .25)) for y in (234.4, 238.6)], fans=[(54., y, TK['z1']-1.3) for y in (178., 187.)])
     dx, dy, h = SIZE['PLT']
     for k, n, z, t in (('PLU', 'plant_u', PT['up'][0], PT['up'][1]), ('PLL', 'plant_l', PT['low'][0], PT['low'][1])): o[k] = N(z=z, units=[spot(n, sx*x, y, z, dx, dy, h, (sx*.5, 0)) for sx, x, y in ((1, 11.5, -423.), (-1, 11.5, -423.), (-1, 14.5, -393.2))], fans=[(sx*14., -424., t-1.5) for sx in (1, -1)])
     return o
@@ -109,7 +109,7 @@ def pipes(D):
     s = size_pipe(g['TNK'].chw/2); d = od(s)
     for sx in (1, -1):
         for i, nm in enumerate(pair):
-            y = 201.97 if sx > 0 else 200.78; z = 7.15-.14*i; xg = 50.75+.14*i; xc = (49.28 if sx > 0 else 49.0)+.14*i; o.append(('CHW TNK', nm, [(sx*xc, 201.4, 3.0), (sx*xc, y, 3.0), (sx*xc, y, z)], d, 1)); o.append(('CHW TNK', nm, [(sx*xc, y, z), (sx*xg, y, z)], d, 1)); o.append(('CHW TNK', nm, [(sx*xg, y, z), (sx*xg, P['TNK'].units[-1][1], z)], d, 0)); [o.append(('CHW TNK', nm, [(sx*xg, yu, z), (sx*xg, yu, TK['z0']+SIZE['TNK'][2]+.15)], d, 0)) for _, yu in P['TNK'].units]
+            y = 201.97 if sx > 0 else 200.78; z = 9.95-.14*i; xg = 50.75+.14*i; xc = (49.28 if sx > 0 else 49.0)+.14*i; o.append(('CHW TNK', nm, [(sx*xc, 201.4, 3.0), (sx*xc, y, 3.0), (sx*xc, y, z)], d, 1)); o.append(('CHW TNK', nm, [(sx*xc, y, z), (sx*xg, y, z)], d, 1)); zl = 6.78-.14*i; xo = 52.85+.14*i; ys = 223.+.3*i; o.append(('CHW TNK', nm, [(sx*xg, y, z), (sx*xg, ys, z), (sx*xo, ys, z), (sx*xo, ys, zl), (sx*xo, P['TNK'].units[-1][1]+.3*i, zl)], d, 0)); [o.append(('CHW TNK', nm, [(sx*xo, yu+.3*i, zl), (sx*(xo-1.1), yu+.3*i, zl), (sx*(xo-1.1), yu+.3*i, TK['z0']+SIZE['TNK'][2]+.15)], od(s), 0)) for _, yu in P['TNK'].units]      # over the pump room of set F, then under the stair to the units forward of it
     qe, qp = g['ENH'].chw, g['PLT'].chw; tz = lambda z: z+3.35; X, Y = SHAFT; st = [(68+3.21, 32, qe+qp), (tz(32), 0, qe+qp/2), (tz(0), -28, qe/2+qp/2), (tz(-28), -48, qp/2)]
     for i, nm in enumerate(pair):
         o.append(('CHW aft plants', nm, [(X+.32*i, -421.1, 71.21), (X+.32*i, Y, 71.21)], od(size_pipe(qe+qp)), 1))

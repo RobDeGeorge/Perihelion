@@ -76,8 +76,8 @@ def size():
     return D
 # ---------------------------------------------------------------- places, starboard; port is the mirror
 UNIT = dict(HXU=(73.7, -262., 24., 2.6, 8.4, 3.0), HCB=[(73.7, -263.4, 0., 2.4, 2.6, 3.2), (73.7, -259.9, 0., 2.4, 2.6, 3.2)], HHC=[(79., -364.6, -24., 2.6, 5.8, 3.0), (79., -373.6, -24., 2.6, 5.8, 3.0)],
-            OHC=[(40.9, -375.6, -24., 2.2, 2.4, 2.2), (40.9, -372.2, -24., 2.2, 2.4, 2.2)], OXU=(-21., -297., 8., 5.0, 1.3, 2.4), OXL=(25.0, -298.6, -36., 5.0, 1.3, 2.4), OCB_U=(-14.5, -297., 8., 1.6, 1.3, 2.4), OCB_L=(29.5, -298.35, -36., 1.6, 1.3, 2.4), TUF=(20.4, -390., 39., 1.6, .9, 1.4))      # x, y, z of the floor, size x, y, height
-DUCT_D, STUB, HEZ = 1.2, .45, 33.0; DROPS = (-33., -26., -14.5, -7.25, 0., 8.0, 14.5, 27., 33.)      # x of the pipes that take the air from the floor of the lower oxygen room
+            OHC=[(40.9, -375.6, -24., 2.2, 2.4, 2.2), (40.9, -372.2, -24., 2.2, 2.4, 2.2)], OXU=(-21., -297., 8., 5.0, 1.3, 2.4), OXL=(19.6, -298.6, -36., 5.0, 1.3, 2.4), OCB_U=(-14.5, -297., 8., 1.6, 1.3, 2.4), OCB_L=(29.5, -298.35, -36., 1.6, 1.3, 2.4), TUF=(20.4, -390., 39., 1.6, .9, 1.4))      # x, y, z of the floor, size x, y, height
+DUCT_D, STUB, HEZ = 1.2, .45, 33.0; Z_OXR = -27.7; DROPS = (-33., -27.4, -14.5, -7.25, 0., 8.0, 14.5, 27.4, 33.)      # header over the hoist space of the pumps OP-32, free up to -28.4; x of the pipes that take the air from the floor of the lower oxygen room
 def wall(y):
     """x of the outer wall of a propellant hall at y"""
     P = [p for p in PR['outer'][1:]]; return next(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]) for a, b in zip(P, P[1:]) if a[1] <= y <= b[1])
@@ -165,7 +165,7 @@ def pipes():
             yy = -285.+1.2*i+(0 if up else 3.0); xv = -6.1; add(f'XFR {key}', nm, [(-7.2, yy, 3.4), (xv, yy, 3.4), (xv, yy, 9.6 if up else -4.9)], .2)
     ux, uy, uz, dx, dy, dh = U['OXU']; a = lambda nm, P, d: add('OXR' if nm[0] == 'e' else 'OXS', nm, P, d)
     a('exhaust air', [(-36.2, -299.05, 9.4), (37.5, -299.05, 9.4)], .8); a('exhaust air', [(ux+1.8, -299.05, 9.4), (ux+1.8, uy-dy/2, 9.4)], .8); a('supply air', [(ux+1.5, uy+.4, uz+dh), (ux+1.5, uy+.4, 31.6)], .9); a('supply air', [(-37., uy+.4, 31.6), (37., uy+.4, 31.6)], .8)
-    ux, uy, uz, dx, dy, dh = U['OXL']; a('exhaust air', [(DROPS[0], -296.4, -31.9), (DROPS[-1], -296.4, -31.9)], .8); [a('exhaust air', [(x, -296.4, -31.9), (x, -296.4, -35.8)], STUB) for x in DROPS]; a('exhaust air', [(ux+1.6, -296.4, -31.9), (ux+1.6, uy, -31.9), (ux+1.6, uy, uz+dh)], .8); a('supply air', [(ux-1.5, uy, uz+dh), (ux-1.5, uy, -8.2)], .9); a('supply air', [(-37., uy+.4, -8.2), (37., uy+.4, -8.2)], .8)
+    ux, uy, uz, dx, dy, dh = U['OXL']; a('exhaust air', [(DROPS[0], -296.4, Z_OXR), (DROPS[-1], -296.4, Z_OXR)], .8); [a('exhaust air', [(x, -296.4, Z_OXR), (x, -296.4, -35.8)], STUB) for x in DROPS]; a('exhaust air', [(ux+1.6, -296.4, Z_OXR), (ux+1.6, uy, Z_OXR), (ux+1.6, uy, uz+dh)], .8); a('supply air', [(ux-1.5, uy, uz+dh), (ux-1.5, uy, -8.2)], .9); a('supply air', [(-37., uy+.4, -8.2), (37., uy+.4, -8.2)], .8)
     m1, m2 = D.M[2], D.M[3]
     for m, k, zz, x0 in ((m1, 'U', 10.1, 38.1), (m2, 'L', -6.6, 38.1)):
         bx, by, bz, dx, dy, dh = U['OCB_'+k]; j = 0 if k == 'U' else 1
