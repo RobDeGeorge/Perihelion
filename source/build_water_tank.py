@@ -256,7 +256,7 @@ for y in (195., 206.5, 219.): put(55.3, y, F, math.pi/2, bench)
 put(54.2, 214.2, F, 0, lambda s, c: cabin.plant(s, 0, 0, 0, 1.5, R)); put(55.3, 218.4, F+.47, 1., lambda s, c: cabin.cat(s, 0, 0, 0))
 sign(wk, (XG-T/2, 212., F+2.0), WESTW, 2.4, 1.6, [('NIGHT SHIFT RULES', .19, .55, YEL), ('NO TAPPING ON THE GLASS', .13, .24), ('NO FISH.  WE MEAN IT', .13, .02), ('NO LEMON SLICES', .13, -.2), ('THE CAT MAY WATCH', .13, -.42)], NAVY)
 [box(wk, (X0+.3 if i % 2 else XG-.42, Y0+6+i*8.8 if i % 2 else bay(Y0+6+i*8.8), G-.24), (.3, 1.6, .06), BAY, OFF) for i in range(8) if i % 2 or i > 2]
-for i, y in enumerate((180, 196, 212, 228, 243)): i and box(wk, (56.4, y, G-.22), (.4, 3., .06), BAY); SOCK.append((f'Light_Room_Gal{i}', W(54.2, y, F+4.4)))
+for i, y in enumerate((180, 196, 212, 228, 243)): i and box(wk, (56.4, y, G-.22), (.4, 3., .06), BAY); SOCK.append((f'Light_Work_Gal{i}', W(54.2, y, F+4.4)))
 SOCK += [('Light_Bay_Deck1', W(62, 200, C-1.2)), ('Light_Bay_Deck2', W(70, 252, C-1.2))]
 [put(56.9, 188.2, F, .3, lambda s, c: pods.bucket(s, 0, 0, YEL)), put(56.4, 188.6, F, 0, lambda s, c: mach.cone(s, 0, 0))]
 

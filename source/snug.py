@@ -372,18 +372,18 @@ def deal(plan):
         area = lambda r: Polygon([(p[0], p[2]) for p in r['footprint']]).area; rs = sorted((r for r in plan if r['type'] == typ), key=area); jobs = sorted([(NEEDS.get(k, 0), n, i, k) for i in range(3) for n, k in enumerate(kinds)][:len(rs)], key=lambda j: (-j[0], j[2], j[1])); had = {}
         for need, n, i, k in jobs:
             ok = [r for r in rs if area(r) >= need-.5] or rs[-1:]; r = min(ok, key=lambda r: ((r['deck'], n) in had, rs.index(r))); had[r['deck'], n] = 1; rs.remove(r); PLACE[r['id']] = (k, i)
-def floor(r):
+def floor(r, p=None):
     """floor boards along the longest wall"""
-    p = PAL[PLACE[r.id][1]]; e = max(r.edges, key=lambda e: e['L']); t, n = e['t'], e['n']; g = random.Random(r.id); N = [(V(q)-e['a']).dot(n) for q in r.poly.exterior.coords]; y = min(N)
+    p = p or PAL[PLACE[r.id][1]]; e = max(r.edges, key=lambda e: e['L']); t, n = e['t'], e['n']; g = random.Random(r.id); N = [(V(q)-e['a']).dot(n) for q in r.poly.exterior.coords]; y = min(N)
     while y < max(N):
         q = Polygon([tuple(e['a']+t*a+n*b) for a, b in ((-40, y+.006), (40, y+.006), (40, y+.274), (-40, y+.274))]).intersection(r.poly); y += .28
         for f in getattr(q, 'geoms', [q]):
             if f.is_empty or f.geom_type != 'Polygon': continue
             f = [V((*c, r.z)) for c in list(f.exterior.coords)[:-1]]; r.s.face(f if sum(a.x*b.y-b.x*a.y for a, b in zip(f, f[1:]+f[:1])) > 0 else f[::-1], PAINT, shade(p['wood'], g.uniform(.50, .72)))
     q = [V((*c, r.z-.004)) for c in list(r.poly.exterior.coords)[:-1]]; r.s.face(q if sum(a.x*b.y-b.x*a.y for a, b in zip(q, q[1:]+q[:1])) > 0 else q[::-1], PAINT, INKW)
-def panels(r, w, u0, u1, H):
+def panels(r, w, u0, u1, H, p=None):
     """wooden panels up to the rail, paint over it, a second rail for pictures"""
-    p = PAL[PLACE[r.id][1]]; k = shade(p['wood'], .72); n = max(1, round((u1-u0)/.62)); d = (u1-u0)/n; m = min(.07, d*.2); w(u0, u1, 0, .16, shade(k, .55), PAINT); w(u0, u1, 1.02, 1.10, shade(k, .7), PAINT); w(u0, u1, 1.10, 2.62, None, SKIN); w(u0, u1, 2.62, 2.68, shade(k, .7), PAINT); w(u0, u1, 2.68, H, shade(p['w'], 1.18), SKIN)
+    p = p or PAL[PLACE[r.id][1]]; k = shade(p['wood'], .72); n = max(1, round((u1-u0)/.62)); d = (u1-u0)/n; m = min(.07, d*.2); w(u0, u1, 0, .16, shade(k, .55), PAINT); w(u0, u1, 1.02, 1.10, shade(k, .7), PAINT); w(u0, u1, 1.10, 2.62, None, SKIN); w(u0, u1, 2.62, 2.68, shade(k, .7), PAINT); w(u0, u1, 2.68, H, shade(p['w'], 1.18), SKIN)
     for i in range(n): a, b = u0+i*d, u0+(i+1)*d; w(a, a+m, .16, 1.02, k, PAINT); w(b-m, b, .16, 1.02, k, PAINT); w(a+m, b-m, .16, .26, k, PAINT); w(a+m, b-m, .92, 1.02, k, PAINT); w(a+m, b-m, .26, .92, shade(k, 1.28), PAINT)
 def tint(r): return PAL[PLACE[r.id][1]]['w'] if r.id in PLACE else None
 def fit(r):

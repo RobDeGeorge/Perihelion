@@ -226,7 +226,8 @@ for y in (334, 340, 346): box(sh, (0, y, C-.3), (40, .5, .4), HULL, GREY)
 for x in (-15.2, -11.6, 0, 11.6, 15.2):
     for y in (331, 337, 343, 349): x and box(sh, (x, y, C-.5), (.3, 4.6, .12), SEED)
 for x in (-6.2, 6.2): [box(sh, (x, y, C-.5), (.8, 4., .12), BAY) for y in (331, 337, 343, 349)]
-SOCK += [(f'Light_Cold_{i}', V(p)) for i, p in enumerate(((-34, 276, F+12), (0, 277, F+12), (40, 275, F+12), (0, 291.5, F+9.6), (0, 309, F+9.6), (-32, 298, F+12), (-32, 316, F+12), (22, 303, F+13), (38, 296, F+12), (38, 314, F+12)))]+[('Light_Room_VaultA', V((0, 332, VZ+6))), ('Light_Room_VaultB', V((-11.6, 340, VZ+5))), ('Light_Room_VaultC', V((11.6, 340, VZ+5))), ('Light_Room_Tree', V((0, TY-3.6, VZ+4.5))), ('Light_Room_Door', V((-3, YB-3, VZ+4.6)))]
+SOCK += [(f'Light_Cold_{i}', V(p)) for i, p in enumerate(((-34, 276, F+12), (0, 277, F+12), (40, 275, F+12), (0, 291.5, F+9.6), (0, 309, F+9.6), (-32, 298, F+12), (-32, 316, F+12), (22, 303, F+13), (38, 296, F+12), (38, 314, F+12)))]+[('Light_Work_VaultA', V((0, 332, VZ+6))), ('Light_Room_VaultB', V((-11.6, 340, VZ+5))), ('Light_Room_VaultC', V((11.6, 340, VZ+5))), ('Light_Room_Tree', V((0, TY-3.6, VZ+4.5))), ('Light_Room_Door', V((-3, YB-3, VZ+4.6)))]
+masts(pr, SOCK, ((12., 350., VZ), (-12., 350., VZ)), (0, 340, VZ), 5.)
 
 JOKES = [('DO NOT LICK',), ('HOLDS UP', 'DECK 24'), ('COLD', 'SHOULDER'), ('STAND BY ME',), ('MINUS 24', 'EVERY DAY'), ('ALMOST', 'THE END'), ('REALLY.', 'DO NOT LICK'), ('NOT', 'A FREEZER'), ('MIND', 'THE COLUMN'), ('ICE TO', 'MEET YOU'), ('FROZEN', 'TO THE SPOT'), ('SOMEBODY', 'LICKED THIS')]
 for i, (x, y) in enumerate(halls.COLS['cold']): column(sh, x, y, F, C, shade(FROST, .8), i+1, JOKES[i], -1 if x > 0 else 1)      # the numbers face the avenue

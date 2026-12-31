@@ -1,0 +1,17 @@
+bay,feet,MPa at most,where,"exchanger 1 moves, mm","exchanger 2 moves, mm","column moves, mm",MN on the hot nozzle of the reactor,MN on the cold one,MNm hot,MNm cold,MN on the feet of exchanger 1 from growth,MN exchanger 2
+fore,all feet fixed,1996,cold pipe,0,0,0,2.6,107.7,8.7,114.4,-2.7,2.6
+fore,exchangers slide,2046,column,360,476,0,1.1,89.8,2.1,98.4,0.8,-0.1
+fore,"all slide, no friction",139,return pipe,252,363,222,0.0,0.2,1.0,1.6,-0.3,-0.0
+fore,"all slide, friction 5 %",319,return pipe,113,279,220,0.4,1.8,3.4,2.1,-0.9,0.3
+fore,"all slide, friction 10 %",394,return pipe,89,249,213,0.6,3.2,4.3,2.4,-1.1,0.5
+fore,"friction 5 %, exchanger 1 held by 1.6 MN: damper seized until its pin shears",345,return pipe,78,278,224,0.5,1.9,3.7,2.1,-1.0,0.4
+fore,"friction 5 %, exchanger 2 held by 1.6 MN: damper seized until its pin shears",373,return pipe,101,230,234,0.7,2.2,4.8,2.4,-1.2,0.5
+fore,"friction 5 %, column held by 1.6 MN: damper seized until its pin shears",361,return pipe,123,296,190,0.3,3.3,3.1,3.9,-0.7,0.3
+aft,all feet fixed,1875,cold pipe,0,0,0,7.4,16.1,46.3,87.4,-8.2,7.3
+aft,exchangers slide,1674,cold pipe,196,362,0,1.4,14.3,9.7,76.8,-2.0,1.8
+aft,"all slide, no friction",280,return pipe,284,375,229,0.1,0.3,1.5,2.6,-0.8,0.2
+aft,"all slide, friction 5 %",319,return pipe,233,324,200,1.0,1.7,6.1,11.6,-2.0,1.2
+aft,"all slide, friction 10 %",398,return pipe,195,285,179,1.9,2.9,11.6,19.7,-2.9,2.1
+aft,"friction 5 %, exchanger 1 held by 1.6 MN: damper seized until its pin shears",409,return pipe,205,296,204,1.7,2.1,10.1,14.1,-2.7,1.8
+aft,"friction 5 %, exchanger 2 held by 1.6 MN: damper seized until its pin shears",427,return pipe,203,292,205,1.7,2.1,10.4,14.7,-2.7,1.8
+aft,"friction 5 %, column held by 1.6 MN: damper seized until its pin shears",336,cold pipe,237,328,159,1.0,2.8,5.6,18.4,-1.8,1.2

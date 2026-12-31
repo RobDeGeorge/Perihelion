@@ -176,7 +176,7 @@ def oil(s, tag, hx, col):
     if ye:
         far = [xw*k for k in (.33, .58, .83)]; d = 1 if ye < CORE_Y else -1
         for x in far:                                                                           # tall posts beside the run along the end of the hall, an arm under each pipe
-            yp = ye+d*.7; box(s, (x, yp, (F+zs[0]+.2)/2), (.2, .2, zs[0]+.2-F), PAINT, YEL); box(col, (x, yp, F+1.2), (.24, .24, 2.4)); box(s, (x, yp, F+.03), (.5, .5, .06), PAINT, STEEL)
+            yp = ye+d*.7; box(s, (x, yp, (F+zs[0]+.2)/2), (.2, .2, zs[0]+.2-F), PAINT, YEL); box(col, (x, yp, F+1.2), (.24, .24, 2.4)); box(s, (x, yp, F+.0125), (.45, .45, .025), PAINT, STEEL); [cyl(s, (x+i*.165, yp+j*.165, F+.025), (x+i*.165, yp+j*.165, F+.055), .024, None, 6, PAINT, STEEL) for i in (-1, 1) for j in (-1, 1)]
             for r, z in zip((.10, .10, .075, .075), zs): box(s, (x, ye+d*.28, z-r-.03), (.1, .94, .06), PAINT, YEL)
     ys = [y for y in range(-376, -308, 6) if min(yw, ye or (m @ V((7, 0, 0))).y)-.5 < y < max(yw, ye or (m @ V((7, 0, 0))).y)+.5]
     for y in ys:                                                                                # brackets on the side wall

@@ -205,7 +205,7 @@ def tie():
         for y, s_ in ((fa, -1), (fb, 1)): x = 77.-.12+(y+268)*(76.33-77.)/5.6; lathe(wk, (0, 0, 0), [(0, 0)], 3) if 0 else None; cyl(wk, (x, y-s_*.05, z), (x, y+s_*.24, z), r_+.055, None, 18, MECH, STEEL); cyl(wk, (x, y-s_*.05, z), (x, y+s_*.17, z), r_+.10, None, 18, PAINT, YEL)
     solid(wk, (75.75, -262.5, 4.6), (76.75, -261.9, 6.6), PAINT, CREAM, .03); [box(wk, (x, -261.89, 5.6), (.42, .02, 1.7), PAINT, shade(CREAM, .85)) for x in (76., 76.5)]; box(wk, (77., -262.2, 4.9), (.8, .12, .14), HULL, GREY); txt(wk, 'COLD BOX', .14, (76.25, -261.875, 6.25), (-1, 0, 0), BLK)
     for p, q in STOOLS:                                                                     # walkway arms that stand on the lower box
-        m = min((p.lerp(q, e/8) for e in range(9)), key=lambda v: abs(v.y-TY)); y = min(fb-.12, max(fa+.12, m.y)); zz = TBOX[0][1]+.2-.1*abs(y-TY)/(TH+.1); cyl(wk, (m.x, y, zz), (m.x, y, -.26), .09, None, 10, PAINT, TEAM); cyl(wk, (m.x, y, zz-.02), (m.x, y, zz+.03), .17, None, 12, MECH, STEEL)
+        m = min((p.lerp(q, e/8) for e in range(9)), key=lambda v: abs(v.y-TY)); y = min(fb-.12, max(fa+.12, m.y)); zz = TBOX[0][1]+.2-.1*abs(y-TY)/(TH+.1); cyl(wk, (m.x, y, TBOX[0][1]), (m.x, y, -.26), .09, None, 10, PAINT, TEAM); lathe(wk, (m.x, y, zz-.03), [(.17, 0), (.17, .03), (.115, .06), (.115, .16), (.09, .16)], 14, MECH, STEEL)      # through the sloping roof to the steel, a tight collar where it passes
     st = [math.hypot(x-TK[0][0], y-TK[0][1])-TK[0][2] for x, y in ((M1+.05, SA-1.6), (M1+.05, SB+1.6), (M1+.39, SA-1.89), (M1+.39, SB+1.89))]; print('tie: arms on it', len(STOOLS), ' free between the stairs and tank 1:', [round(q, 2) for q in st])
 tie()
 

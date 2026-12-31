@@ -1,0 +1,78 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"walls and floor of the channel, 8 mm",1,hull plate steel,7850.0,2.481,19.48,19.5,23.612,-382.888,74.851
+"steel wall between the two loops, 8 mm",1,steel 304L tray,7900.0,0.463,3.66,3.7,23.226,-382.677,75.913
+rim 0.18 m round the pipes from below,1,steel 304L tray,7900.0,0.009,0.07,0.1,35.500,-385.600,63.194
+"half lid on the slope, 3.13 x 1.69 m",14,hull plate steel,7850.0,0.038,0.30,4.2,27.197,-382.400,74.714
+"half lid on the roof, 2.89 x 1.69 m",14,hull plate steel,7850.0,0.035,0.28,3.9,13.600,-382.400,85.190
+"lids on the shoulder, eight",1,hull plate steel,7850.0,0.345,2.71,2.7,33.352,-384.410,64.290
+"hinge, two on each half lid, on the outer walls",56,"frame, steel S690QL",7850.0,0.000,0.00,0.1,20.352,-382.400,79.888
+"captive bolts M24 on the middle wall, quarter turn, three on each half lid",84,"frame, steel S690QL",7850.0,0.000,0.00,0.0,20.352,-382.400,79.888
+corner strip between slope and roof,1,hull plate steel,7850.0,0.003,0.02,0.0,23.757,-382.400,85.182
+"frame with seats for two pipes, slope",12,"frame, steel S690QL",7850.0,0.019,0.15,1.8,26.246,-382.400,74.402
+"frame with seats for two pipes, roof, seats 15 higher",2,"frame, steel S690QL",7850.0,0.019,0.15,0.3,20.814,-382.400,84.191
+"frame with seats for two pipes, roof, seats 29 higher",2,"frame, steel S690QL",7850.0,0.019,0.15,0.3,17.929,-382.400,84.192
+"frame with seats for two pipes, roof, seats 44 higher",2,"frame, steel S690QL",7850.0,0.020,0.15,0.3,15.043,-382.400,84.193
+"frame with seats for two pipes, roof, seats 59 higher",2,"frame, steel S690QL",7850.0,0.020,0.15,0.3,12.157,-382.400,84.194
+"frame with seats for two pipes, roof, seats 73 higher",2,"frame, steel S690QL",7850.0,0.020,0.16,0.3,9.271,-382.400,84.196
+"frame with seats for two pipes, roof, seats 88 higher",2,"frame, steel S690QL",7850.0,0.020,0.16,0.3,6.386,-382.400,84.197
+"A1 cold, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.891,3.53,3.5,22.502,-383.873,76.494
+"A1 cold, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,19.951,-383.650,79.361
+"A1 cold, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,20.301,-383.650,78.949
+"A1 cold, insulation",1,"insulation, mineral wool",120.0,11.926,1.43,1.4,22.521,-383.874,76.473
+"A1 cold, jacket 600",1,"jacket, stainless",7900.0,0.188,1.49,1.5,22.480,-383.870,76.520
+"A1 hot, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.889,3.52,3.5,22.532,-383.076,76.507
+"A1 hot, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,19.951,-382.900,79.361
+"A1 hot, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,20.301,-382.900,78.949
+"A1 hot, insulation",1,"insulation, mineral wool",120.0,11.914,1.43,1.4,22.552,-383.077,76.486
+"A1 hot, jacket 600",1,"jacket, stainless",7900.0,0.188,1.48,1.5,22.510,-383.073,76.533
+"A2 hot, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.965,3.67,3.7,23.174,-382.080,76.010
+"A2 hot, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,19.951,-381.900,79.361
+"A2 hot, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,20.301,-381.900,78.949
+"A2 hot, insulation",1,"insulation, mineral wool",120.0,12.404,1.49,1.5,23.205,-382.081,75.978
+"A2 hot, jacket 600",1,"jacket, stainless",7900.0,0.195,1.54,1.5,23.159,-382.078,76.027
+"A2 cold, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.835,3.42,3.4,22.271,-381.179,76.906
+"A2 cold, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,19.951,-381.150,79.361
+"A2 cold, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,20.301,-381.150,78.949
+"A2 cold, insulation",1,"insulation, mineral wool",120.0,13.327,1.60,1.6,24.165,-381.576,75.121
+"A2 cold, jacket 600",1,"jacket, stainless",7900.0,0.206,1.63,1.6,23.886,-381.522,75.387
+"leak detector on the floor, two electrodes, four",1,detector,3000.0,0.004,0.01,0.0,34.987,-384.838,63.133
+"leak detector in the jacket, at its lowest point",1,detector,3000.0,0.001,0.00,0.0,35.500,-385.920,62.650
+"walls and floor of the channel, 8 mm, port",1,hull plate steel,7850.0,2.481,19.48,19.5,-23.612,-382.888,74.851
+"steel wall between the two loops, 8 mm, port",1,steel 304L tray,7900.0,0.463,3.66,3.7,-23.226,-382.677,75.913
+"rim 0.18 m round the pipes from below, port",1,steel 304L tray,7900.0,0.009,0.07,0.1,-35.500,-385.600,63.194
+"half lid on the slope, 3.13 x 1.69 m, port",1,hull plate steel,7850.0,0.534,4.19,4.2,-27.197,-382.400,74.714
+"half lid on the roof, 2.89 x 1.69 m, port",1,hull plate steel,7850.0,0.496,3.89,3.9,-13.600,-382.400,85.190
+"lids on the shoulder, eight, port",1,hull plate steel,7850.0,0.345,2.71,2.7,-33.352,-384.410,64.290
+"hinge, two on each half lid, on the outer walls, port",1,"frame, steel S690QL",7850.0,0.008,0.06,0.1,-20.352,-382.400,79.888
+"captive bolts M24 on the middle wall, quarter turn, three on each half lid, port",1,"frame, steel S690QL",7850.0,0.002,0.01,0.0,-20.352,-382.400,79.888
+"corner strip between slope and roof, port",1,hull plate steel,7850.0,0.003,0.02,0.0,-23.757,-382.400,85.182
+"frame with seats for two pipes, slope, port",1,"frame, steel S690QL",7850.0,0.227,1.78,1.8,-26.246,-382.400,74.402
+"frame with seats for two pipes, roof, seats 15 higher, port",1,"frame, steel S690QL",7850.0,0.038,0.30,0.3,-20.814,-382.400,84.191
+"frame with seats for two pipes, roof, seats 29 higher, port",1,"frame, steel S690QL",7850.0,0.039,0.30,0.3,-17.929,-382.400,84.192
+"frame with seats for two pipes, roof, seats 44 higher, port",1,"frame, steel S690QL",7850.0,0.039,0.31,0.3,-15.043,-382.400,84.193
+"frame with seats for two pipes, roof, seats 59 higher, port",1,"frame, steel S690QL",7850.0,0.039,0.31,0.3,-12.157,-382.400,84.194
+"frame with seats for two pipes, roof, seats 73 higher, port",1,"frame, steel S690QL",7850.0,0.040,0.31,0.3,-9.271,-382.400,84.196
+"frame with seats for two pipes, roof, seats 88 higher, port",1,"frame, steel S690QL",7850.0,0.040,0.32,0.3,-6.386,-382.400,84.197
+"B2 cold, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.891,3.53,3.5,-22.502,-383.873,76.494
+"B2 cold, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,-19.951,-383.650,79.361
+"B2 cold, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,-20.301,-383.650,78.949
+"B2 cold, insulation",1,"insulation, mineral wool",120.0,11.926,1.43,1.4,-22.521,-383.874,76.473
+"B2 cold, jacket 600",1,"jacket, stainless",7900.0,0.188,1.49,1.5,-22.480,-383.870,76.520
+"B2 hot, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.889,3.52,3.5,-22.532,-383.076,76.507
+"B2 hot, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,-19.951,-382.900,79.361
+"B2 hot, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,-20.301,-382.900,78.949
+"B2 hot, insulation",1,"insulation, mineral wool",120.0,11.914,1.43,1.4,-22.552,-383.077,76.486
+"B2 hot, jacket 600",1,"jacket, stainless",7900.0,0.188,1.48,1.5,-22.510,-383.073,76.533
+"B1 hot, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.965,3.67,3.7,-23.174,-382.080,76.010
+"B1 hot, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,-19.951,-381.900,79.361
+"B1 hot, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,-20.301,-381.900,78.949
+"B1 hot, insulation",1,"insulation, mineral wool",120.0,12.404,1.49,1.5,-23.205,-382.081,75.978
+"B1 hot, jacket 600",1,"jacket, stainless",7900.0,0.195,1.54,1.5,-23.159,-382.078,76.027
+"B1 cold, pipe DN200 with sodium",1,"pipe filled with sodium, 304L",1865.9089474575567,1.835,3.42,3.4,-22.271,-381.179,76.906
+"B1 cold, bellows with guard, four",1,"bellows, stainless",7900.0,0.152,1.20,1.2,-19.951,-381.150,79.361
+"B1 cold, two heating cables, each enough alone",1,heating cable,6000.0,0.005,0.03,0.0,-20.301,-381.150,78.949
+"B1 cold, insulation",1,"insulation, mineral wool",120.0,13.327,1.60,1.6,-24.165,-381.576,75.121
+"B1 cold, jacket 600",1,"jacket, stainless",7900.0,0.206,1.63,1.6,-23.886,-381.522,75.387
+"leak detector on the floor, two electrodes, four, port",1,detector,3000.0,0.004,0.01,0.0,-34.987,-384.838,63.133
+"leak detector in the jacket, at its lowest point, port",1,detector,3000.0,0.001,0.00,0.0,-35.500,-385.920,62.650
+TOTAL,,,,,,137.8,-0.000,-382.705,76.163

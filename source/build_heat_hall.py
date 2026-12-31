@@ -125,11 +125,11 @@ V1, V2 = 51., 69.
 for x, f, n, t in ((V1, 1, 'HOT' if ONE else 'WARM', f'EXCHANGER {NO[0]}'), (V2, -1, 'HOTTER' if ONE else 'VERY WARM', f'EXCHANGER {NO[1]}')): vessel(x, f, n, t)
 pipe(ma, [(X0, VY, 20.1), (V2, VY, 20.1), (V2, VY, 19.0)], 1.15, LAG, HULL, 18, 7, ORANGE); cyl(ma, (V1, VY, 19.), (V1, VY, 20.1), 1.15, None, 18, HULL, LAG); cyl(ma, (X0+.1, VY, 20.1), (X0+.7, VY, 20.1), 1.7, None, 20, MECH, GUN)
 for x in (V1, V2):                                                                       # out to the pylon and back
-    for z, r, c, t in ((-12.2, 1.25, COPPER, 'OUT.  HOT'), (9.6, 1.05, FROST, 'BACK.  COLD')):
-        pipe(ma, [(x, VY-RV+.2, z), (x, HA, z)], r, c, HULL, 18, 6, ORANGE if z < 0 else SKYB); cyl(ma, (x, HA+.1, z), (x, HA+.55, z), r*1.6, None, 24, MECH, GUN); mach_y = HA+.55
+    for z, r, c, t in ((9.6, 1.05, COPPER, 'OUT.  HOT'), (-12.2, 1.25, FROST, 'BACK.  COLD')):
+        pipe(ma, [(x, VY-RV+.2, z), (x, HA, z)], r, c, HULL, 18, 6, ORANGE if z > 0 else SKYB); cyl(ma, (x, HA+.1, z), (x, HA+.55, z), r*1.6, None, 24, MECH, GUN); mach_y = HA+.55
         for k in range(14): a = 2*math.pi*k/14; q = V((x+r*1.42*math.cos(a), mach_y, z+r*1.42*math.sin(a))); cyl(ma, q, q+YV*.12, .09, None, 6, MECH, STEEL)
-        sign(ma, (x+3.6, HA+.2, z), YV, 3.2, .8, [(t, .36, 0)], RUST if z < 0 else SKYB)
-for z, c in ((-10.4, COPPER), (12., FROST)):                                             # to the hot plates in the outer wall
+        sign(ma, (x+3.6, HA+.2, z), YV, 3.2, .8, [(t, .36, 0)], RUST if z > 0 else SKYB)
+for z, c in ((-10.4, FROST), (12., COPPER)):                                             # to the hot plates in the outer wall
     pipe(ma, [(V2+RV-.2, VY, z), (X1-.9, VY, z)], .6, c, HULL, 14, 4, ORANGE); cyl(ma, (X1-.9, HA+1.4, z), (X1-.9, HB-1.4, z), .5, None, 14, HULL, c)
 def comb(name, h):
     """sliding half of a shutter: it opens and closes the gaps over the glow"""
@@ -249,6 +249,7 @@ def coats(s, c):
 sign(sh, (X0+.45, DC+6.8, 2.75), XV, 3.4, .7, [('TAKE A COAT', .26, .1), ('BRING IT BACK WARM', .14, -.2, YEL)], NAVY)
 place(pr, M.Translation(W(X0+.2, DC+6.8, 0)) @ M.Rotation(sx*math.pi/2, 4, 'Z'), coats)
 SOCK += [(f'Light_Hall_{i}', W(*p)) for i, p in enumerate(((60, -317, 20), (60, -336, 19), (43.5, -316, -12), (77.5, -318, -12), (60, -340, -13), (60, -362, 19), (52, -380.5, -8), (71, -380.5, -8)))]+[(f'Light_Hot_{i}', W(*p)) for i, p in enumerate(((60, VY, 4), (60, VY, -12), (X1-3, VY-6, 6)))]+[('Light_Room_Desk', W(AX, HB-1.4, 3.6))]
+masts(pr, SOCK, [(x, y, F) for x in (39., 81.) for y in (-357., -371., -342.5)], (60, -358, F), 6., lambda p: W(*p))
 
 import double_wall; ITEMS.append(('Heat_DoubleWall', double_wall.build(sx), M()))      # the steel behind the lining towards the reactor hall
 import leads; leads.lead(ma, [(sx*(X1+.2), -362-19.5*(X1+.2-77)/65.4, -2-2.5*(X1+.2-77)/65.4), (sx*77, -362, -2), (sx*77, -304.2, -2)], (0, 0, 1), 1.7)      # jump leads, out of the aft pylon (build_nacelle.py) and on under the gallery
