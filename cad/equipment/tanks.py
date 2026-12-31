@@ -91,6 +91,10 @@ def drums():
                 if p.name in ('Inner shell', 'Jacket', 'Filling of the vacuum space'): q = cut(q, cyl(z(y, e, 5.), z(y, e, 7.), ro if p.name == 'Inner shell' else jk/2+(.016 if p.name == 'Jacket' else 0.)))
             o.append(Part(p.name, q, p.mat, None, p.col))
         return o+[Part('Stubs of outlet and vent', compound([tube(z(y, e, 5.90), z(y, e, 6.10), ro, .006) for y, e, ro, _ in N]), 'aluminium 2219'), Part('Jacket, rims of the two holes', compound([tube(z(y, e, 6.20), z(y, e, 6.42), jk/2+.016, .014) for y, e, _, jk in N]), 'steel 304L')]
+    import cold_vent as CV; cv, holes, CI = CV.build(prof, A0, RK, RC_, HS, HD, T_-.012-WALL, GO); v_ = CV.overlaps(CI); check('drum, cold vent', f"{len(CI['R'])} rings, {sum(CI['len']):.0f} m in 8 tubes of {min(CI['len']):.0f} to {max(CI['len']):.0f} m, shared with one another {v_*1e6:.2f} cm3", v_ < 1e-8 and sum(CI['len']) >= CV.TOTAL)
+    q_ = compound([p.all() for p in cv[:3]]); s_ = cut(b, a, *man, cyl((0, 3.1, 5.), (0, 3.1, 7.), .1155)); g_ = gap(q_, s_); check('drum, cold vent on the inner shell, not in it', f'{g_*1e3:.1f} mm', 1e-6 < g_ < .002); s_ = cut(d, c, *man, *holes, cyl((0, 3.1, 5.), (0, 3.1, 7.), .296)); g_ = gap(q_, s_); check('drum, cold vent off the warm jacket', f'{g_*1e3:.0f} mm', g_ > .02)
+    v_ = cyl((0, 3.1, 5.9), (0, 3.1, 6.4), .28); g_ = gap(q_, v_); check('drum, cold vent beside the vent pipe', f'{g_*1e3:.0f} mm', g_ > .01)
+    L = [Part(p.name, cut(p.shape, *holes) if p.name in ('Jacket', 'Filling of the vacuum space') else p.shape, p.mat, None, p.col) for p in L]+cv
     body, body_up = ports(3.1), ports(2.1); wide = lambda s: prof(max(0., min(abs(s)-.4, HS)))+.03; round_ = lambda s, g: cyl((0, s-1, 0), (0, s+1, 0), wide(s)+g)      # a saddle has a plain round seat, 30 mm off the widest place of the drum over it
     def seat(s, half, w, zb, nx, hole=None):                                                          # saddle of plate with a bearing plate that follows the drum
         o = ((-half, s-w/2, zb), (half, s+w/2, -2.0 if half > 2 else zb+1.2)); top = box((-half, s-w/2, zb), (half, s+w/2, 0)); solid_ = box(*o); inn = box((-half+.04, s-w/2+.04, zb+.04), (half-.04, s+w/2-.04, 1)); ribs = [box((-half+2*half*k/nx-.02, s-w/2, zb), (-half+2*half*k/nx+.02, s+w/2, 1)) for k in range(1, nx) if not (hole and k == nx//2)]+([box((e*(HO_+.055)-.02, s-w/2, zb), (e*(HO_+.055)+.02, s+w/2, 1)) for e in (-1, 1)] if hole else [])
@@ -106,6 +110,7 @@ def drums():
         if i < 5: feet(tag, [(x+u, YC+s, F, 1) for s in (-RY, 0., RY) for u in (-4.4, -2.2, 0, 2.2, 4.4)], dry, liq, 'block 0.3 x 0.3, G10', 'three cradles, equal share assumed')
         else: feet(tag, [(x+e*.4, YC+s+g*.6, F, 1) for s in (-RY, RY) for e in (-1, 1) for g in (-1, 1)], dry, liq, 'block 0.3 x 0.3, G10', 'post OP1; the foot also takes a moment, S-133')
         for what, w_, d_, dn, jk in (('liquid outlet and fill', 'outlet', -1, 250, .45), ('vent and relief', 'vent', 1, 200, .56)): conn(tag, what, next(q['pts'][0] for q in PIPES if q['tag'] == f'{tag} {w_}'), (0, 0, d_), dn, jk, 'P: first point of its route')
+        for what, s in (('cold vent, inlet', CV.SIN), ('cold vent, outlet', CV.SOUT)): conn(tag, what, (x, YC+s, z+CV.ZTOP), (0, 0, 1), 25, 0, 'P: P_oxygen_drum_fittings')
         ENV.append([tag, f'{x:.3f}', f'{YC:.3f}', f'{R0+.132:.3f}', f'{F:.2f}', f'{z+R0+.132:.2f}', f'y {YC-HS-HD:.2f} to {YC+HS+HD:.2f}', 'envelope from the model, heads round'])
     return body, cradle, rack, low, up, YC, a, dict(liq=liq, R=R0, dry=dry, up=body_up)
 PIPES = json.load(open(f'{HERE}/../routes/P.json'))

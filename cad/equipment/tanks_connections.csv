@@ -19,19 +19,37 @@ OT-21-3,liquid outlet and fill,26.000,-288.600,11.688,0,0,-1,400,0.8,"P: place, 
 OT-21-3,vent and relief,26.000,-288.600,29.312,0,0,1,200,0.6,"P: place, jacket; DN assumed"
 OT-32-1,liquid outlet and fill,-29.000,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-1,vent and relief,-29.000,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-1,"cold vent, inlet",-29.000,-283.900,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-1,"cold vent, outlet",-29.000,-285.300,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-2,liquid outlet and fill,-14.500,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-2,vent and relief,-14.500,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-2,"cold vent, inlet",-14.500,-283.900,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-2,"cold vent, outlet",-14.500,-285.300,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-3,liquid outlet and fill,0.000,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-3,vent and relief,0.000,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-3,"cold vent, inlet",0.000,-283.900,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-3,"cold vent, outlet",0.000,-285.300,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-4,liquid outlet and fill,14.500,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-4,vent and relief,14.500,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-4,"cold vent, inlet",14.500,-283.900,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-4,"cold vent, outlet",14.500,-285.300,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-5,liquid outlet and fill,29.000,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-5,vent and relief,29.000,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-5,"cold vent, inlet",29.000,-283.900,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-5,"cold vent, outlet",29.000,-285.300,-22.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-6,liquid outlet and fill,-21.750,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-6,vent and relief,-21.750,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-6,"cold vent, inlet",-21.750,-283.900,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-6,"cold vent, outlet",-21.750,-285.300,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-7,liquid outlet and fill,-7.250,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-7,vent and relief,-7.250,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-7,"cold vent, inlet",-7.250,-283.900,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-7,"cold vent, outlet",-7.250,-285.300,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-8,liquid outlet and fill,7.250,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-8,vent and relief,7.250,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-8,"cold vent, inlet",7.250,-283.900,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-8,"cold vent, outlet",7.250,-285.300,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
 OT-32-9,liquid outlet and fill,21.750,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
 OT-32-9,vent and relief,21.750,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-9,"cold vent, inlet",21.750,-283.900,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings
+OT-32-9,"cold vent, outlet",21.750,-285.300,-11.050,0,0,1,25,0,P: P_oxygen_drum_fittings

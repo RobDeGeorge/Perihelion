@@ -21,11 +21,10 @@ def ways():
         if t[:3] == 'CWH' and len(P) > 10: k0 = next(i for i, p in enumerate(P) if p[1] > -354); P = [(*p[:2], P[k0][2]) if p[2] > 40 and p[1] < -354 else p for p in P]      # the hull has a step of 1.7 m at y -354: over it from the riser on
         if t[:3] == 'CWH' and nm == 'return' and len(P) > 10: k = max(range(2), key=lambda i: P[i][2]); P[k] = (*P[k][:2], round(P[k][2]+.4, 3))      # head of the riser 0.4 m higher: 29 mm over the other pipe is too near for pipes that move
         if t == 'JHW-P' and nm == 'flow': P = [(-34.3, *p[1:]) if math.dist(p[:2], (-34.25, -260.35)) < .01 else p for p in P]      # M-262: the third compressor stands 50 mm beside the end of this line
-        if t == 'CWH-P' and nm == 'return' and len(P) == 2 and P[0][0] < -77 and P[1][0] < -77: P = [(P[0][0], -363.0, P[0][2]), P[1]]      # M-254: the branch to compressor P1 begins 0.9 m beside this line
-        if t == 'CWH-S':                                                                                                    # M-254 has the pair at y -363.9 and -363.3, through both lead exchangers: here 3.2 m further aft
-            yo, yn = (-363.3, -366.5) if nm == 'flow' else (-363.9, -367.1); z = -15.5 if nm == 'flow' else -16.2
-            if len(P) > 10: x = 75.7 if nm == 'flow' else 76.4; P = [(x, yn, z), (x, yo, z)]+([(76.4, yo, z)] if x != 76.4 else [])+P[1:]
-            elif len(P) == 2 and P[0][0] > 77 and P[1][0] > 77: P = [(P[0][0], -364.9 if nm == 'flow' else -366.2, z), P[1]]      # the line along the hull side starts at compressor S1
+        if t[:3] == 'CWH':                                                                                                  # M-254 has the pairs at y -363.9 and -363.3, through the lead exchangers: here 3.2 m further aft (set M agrees)
+            e = 1 if t == 'CWH-S' else -1; yo, yn = (-363.3, -366.5) if nm == 'flow' else (-363.9, -367.1); z = -15.5 if nm == 'flow' else -16.2
+            if len(P) > 10: x = 75.7*e if nm == 'flow' else 76.4*e; P = [(x, yn, z), (x, yo, z)]+([(76.4*e, yo, z)] if nm == 'flow' else [])+P[1:]
+            elif len(P) == 2 and P[0][0]*e > 77 and P[1][0]*e > 77: P = [(P[0][0], ((-364.9, -366.2) if e > 0 else (-364.3, -363.0))[nm == 'return'], z), P[1]]      # the line along the hull side starts at the first compressor; the branch to P1 begins 0.9 m beside M's line
             else: P = [(p[0], yn, p[2]) if abs(p[1]-yo) < 1e-3 else p for p in P]
         o.append((f"{'ammonia' if t[:3] == 'NH3' else t} {nm}", t, P, r['d']))
     return o
@@ -161,9 +160,12 @@ class Net:
 @functools.lru_cache(None)
 def _top(x, y):
     from hull_line import heights; return max(heights(x, y) or [-99.])
+@functools.lru_cache(None)
+def _low(x, y):
+    from hull_line import heights; return min(heights(x, y) or [99.])
 def outside(a, b):
-    """a piece of pipe in the cold: over the hull, or on the ammonia side"""
-    m = (np.array(a)+np.array(b))/2; return abs(m[1]+184.6) < 1.5 or m[2] > _top(round(m[0]), round(m[1]))-.3 or (m[1] > -189 and m[1] < 0)
+    """a piece of pipe in the cold: over the hull, under its belly, or on the ammonia side"""
+    m = (np.array(a)+np.array(b))/2; return abs(m[1]+184.6) < 1.5 or m[2] > _top(round(m[0]), round(m[1]))-.3 or m[2] < _low(round(m[0]), round(m[1]))+.1 or (m[1] > -189 and m[1] < 0)
 MOVE = .42                                                                      # m a pipe may move when it is empty and cold
 SA, SR = 172., 400.                                                            # MPa: every day; seldom, some ten times: yield warm and yield cold together
 def one(q): return Net(*q).run()
