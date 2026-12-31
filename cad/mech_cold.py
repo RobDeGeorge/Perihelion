@@ -43,12 +43,15 @@ def fin(D):
     t.ss = size_pipe(t.qf); t.Ls = MJ.route_len('JSW')+abs(x-51.)+abs(y+382.); t.dps = 5*math.ceil((2*t.Ls*1.5*t.ss[2]/1000+50+20)*1.1/5); t.kws = t.qf*t.dps/1000/PUMP_EFF; t.motors = motor(t.kws); t.m = MJ.size().X.m; t.day = q.rej*86400e3/(t.m*4186); t.room = MJ.SH_MAX-MJ.T_SH; t.days = t.room/t.day; t.g = gen_radiator(); return t
 VIEW_GR = .835                                                       # part of space that both faces of the flat radiator see, measured with rays on the hull model
 FIN_H = 148.                                                         # m: top of the radiator, decided by the owner on 31 December. source/flight.py still says 136 until the outside is built anew; then this line does nothing and can go
-GEN = dict(kw=12430., n=3, eff=.29, Th=662., Tc=442., white=.20, aged=.30, drop=10.)      # heat of one set, sets that run, efficiency, K of the sodium in and out, part of the sunlight that the white coating takes in, new and old, K from the sodium to the surface
-def gen_cap(A, al=0., view=VIEW_GR, eps=.88, drop=GEN['drop'], back=0., n=400):
-    """MW that the radiator gives away with sodium from Th to Tc; al: part of the sunlight taken in, sun straight on one face; back: W/m2 from hot parts of the ship"""
-    from mech_plant import SIG; e = eps*.93*view*SIG; s = 1361*al*.93/2+back; d = (GEN['Th']-GEN['Tc'])/n; return A/sum(d/(e*(GEN['Th']-drop-d*(i+.5))**4-s) for i in range(n))*(GEN['Th']-GEN['Tc'])/1e6
+GEN = dict(kw=12430., n=3, eff=.29, Th=672., Tc=452., white=.20, aged=.30, drop=6., q=.0524, fin=.97, tiles=.973)      # heat of one set, sets that run, efficiency, K of the sodium in and out, part of the sunlight that the white coating takes in, new and old, K from the tube to the tile, m3/s of a loop, fin efficiency, part of the face that has tiles: 3D CAD set, cad/equipment/radiator.py
+def gen_out(A, al=0., view=VIEW_GR, eps=.88, drop=GEN['drop'], back=0., loops=GEN['n'], n=800):
+    """(MW, K) that the radiator gives away and how cold the sodium comes back: full flow of the loops from Th on, followed along the tubes in steps, as the 3D CAD set does; al: part of the sunlight taken in, sun straight on one face; back: W/m2 from hot parts of the ship"""
+    from mech_plant import SIG; e = eps*view*SIG; s = 1361*al/2+back; mc = loops*GEN['q']*850*1270; T, q, a = GEN['Th'], 0., A*GEN['tiles']*GEN['fin']/n
+    for _ in range(n): d = a*(e*(T-drop*(T/552)**4)**4-s); q += d; T -= d/mc
+    return q/1e6, T
+def gen_cap(A, al=0., **k): return gen_out(A, al, **k)[0]
 @functools.lru_cache(None)
 def gen_radiator():
     """the flat radiator of the turbine generators: place from source/flight.py, height and coating as decided; what it gives away in full sun and edge-on"""
     import re; from mech_plant import N; F = eval(re.search(r'FIN = (dict\(.*?\))', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source/flight.py')).read()).group(1)); g = N(F); g.z1 = max(g.z1, FIN_H); g.q = GEN['kw']*GEN['n']; g.eff = GEN['eff']; g.hot, g.cold = GEN['Th']-273.15, GEN['Tc']-273.15
-    g.w = (g.y1-g.y0)/g.n-.35; g.h = g.z1-g.z0; g.A = 2*g.n*g.w*g.h; g.edge, g.sun, g.old = (gen_cap(g.A, a)*1000 for a in (0., GEN['white'], GEN['aged'])); g.cap = g.sun; a, b = GEN['Tc']-GEN['drop'], GEN['Th']-GEN['drop']; g.T = (3*(b-a)/(a**-3-b**-3))**.25; return g
+    g.w = (g.y1-g.y0)/g.n-.35; g.h = g.z1-g.z0; g.A = 2*g.n*g.w*g.h; g.edge, g.sun, g.old = (gen_cap(g.A, a)*1000 for a in (0., GEN['white'], GEN['aged'])); g.off, g.old_off = (gen_cap(g.A*(g.n-1)/g.n, a)*1000 for a in (GEN['white'], GEN['aged'])); g.cap = g.sun; a, b = GEN['Tc']-GEN['drop'], GEN['Th']-GEN['drop']; g.T = (3*(b-a)/(a**-3-b**-3))**.25; return g
