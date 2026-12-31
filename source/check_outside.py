@@ -40,7 +40,8 @@ import re; SRC = open(__file__.replace('check_outside', 'flight')).read(); FIN =
 for nm, y0, y1, L, need, tm in (('forward', -85.6, 134., 18., 10723., 311.65-1.5), ('aft', -176., -88.4, 7., 4083., 311.65-1.5)):
     A = 12*9*9.5*(L-.5); v = [view([V((random.uniform(-44, 44), random.uniform(y0+1, y1-1), sz*35.75)) for _ in range(120)], V((0, 0, sz))) for sz in (1, -1)]
     k = (sum(A*.88*.93*SIG*(q*tm**4-(1-q)*250**4) for q in v)-A*.15*1361*.95*.93)/1000; say(k >= need, 'hotel radiators', nm, 'see', [f'{q:.0%}' for q in v], f'of space, reject {k:,.0f} kW with one bank in full sun, needed {need:,.0f}')
-w = (FIN['y1']-FIN['y0'])/FIN['n']; A = FIN['n']*(w-.35)*(FIN['z1']-FIN['z0']); v = [view([V((sx*.25, random.uniform(FIN['y0'], FIN['y1']), random.uniform(FIN['z0']+1, FIN['z1']-1))) for _ in range(200)], V((sx, 0, 0))) for sx in (1, -1)]; k = sum(v)*A*.88*.93*SIG*620**4/1000; say(k > 1.25*38500, 'generator radiators see', [f'{q:.0%}' for q in v], f'of space, reject {k:,.0f} kW at 620 K, needed 38,500 kW and a quarter to spare')
+w = (FIN['y1']-FIN['y0'])/FIN['n']; A = FIN['n']*(w-.35)*(FIN['z1']-FIN['z0']); v = [view([V((sx*.25, random.uniform(FIN['y0'], FIN['y1']), random.uniform(FIN['z0']+1, FIN['z1']-1))) for _ in range(200)], V((sx, 0, 0))) for sx in (1, -1)]; k = 37300*(1.18*sum(v)/2/.835-.07)      # cad/COORDINATION.md, round 4: 18 % to spare edge-on and 11 % with one white face in full sun, both for 83.5 % of space in view
+say(k > 1.05*37300, 'generator radiators see', [f'{q:.1%}' for q in v], f'of space, reject {k:,.0f} kW with one face in full sun, needed 37,300 kW, {k/37300-1:.0%} to spare')
 # holes: a line of sight from outside must meet the front of a surface first. Seeing the back of one means that the skin is open there.
 # About 100 hits in 300,000 are normal: open ends of thin pipes and joints between parts. A real opening adds hundreds or a cluster in one 20 m cell
 from collections import Counter

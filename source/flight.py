@@ -127,17 +127,17 @@ def spine_radiators(s, frames):
         for yf in frames:                    # carried by the ring frames, in the gaps between the containers
             box(s, (0, yf, sz*34.1), (90, 1.2, 1.1), HULL, GREY)
             for sx in (1, -1): cyl(s, (sx*31, yf, sz*19), (sx*43, yf, sz*33.7), .5, None, 8, HULL, GREY); cyl(s, (sx*15, yf, sz*32.5), (sx*15, yf, sz*34), .6, None, 8, HULL, GREY)
-FIN = dict(y0=-428., y1=-284., z0=94., z1=136., n=15)
+FIN = dict(y0=-428., y1=-284., z0=94., z1=148., n=15)
 def reactor_radiators(s):
-    """generator heat: 38.5 MW at about 620 K. One flat wall on the centre line, both faces see only space; the old louvres faced, and heated, each other. Black, because hot radiators gain nothing from being white"""
+    """generator heat: 37.3 MW, sodium from 662 down to 442 K (cad/COORDINATION.md, round 4). One flat wall on the centre line, both faces see only space; the old louvres faced, and heated, each other. White, because black would lose about 40 % in full sun"""
     w = (FIN['y1']-FIN['y0'])/FIN['n']; z0, z1 = FIN['z0'], FIN['z1']
     box(s, (0, (FIN['y0']+FIN['y1'])/2, 88.6), (7, FIN['y1']-FIN['y0']+3, 9.4), HULL, OFF, 1.)      # pump and valve housing; hot and cold headers on top
-    for i in range(FIN['n']): y = FIN['y0']+w*(i+.5); box(s, (0, y, (z0+z1)/2), (.4, w-.35, z1-z0), RAD, BLACK)
+    for i in range(FIN['n']): y = FIN['y0']+w*(i+.5); box(s, (0, y, (z0+z1)/2), (.4, w-.35, z1-z0), RAD, (.88, .88, .86))
     if LOD == 2: return
     for x in (-1.2, 1.2): cyl(s, (x, FIN['y0']-1, 94.1), (x, FIN['y1']+1, 94.1), .75, None, 10, METAL, NICKEL)
     for i in range(0, FIN['n']+1, 3):        # masts and stays carry the 0.5 m/s2 of the main engines and the turns
         y = FIN['y0']+w*i; box(s, (0, y, (92+z1)/2), (1., .7, z1-92+.8), HULL, GREY)
-        for sx in (1, -1): cyl(s, (sx*16, y, 84), (sx*.4, y, 116), .32, None, 6, HULL, GREY)
+        for sx in (1, -1): cyl(s, (sx*16, y, 84), (sx*.4, y, 122), .32, None, 6, HULL, GREY)
 
 # ------------------------------------------------------------------ ENGINES
 def bell(s, x, y, z, r, L):
