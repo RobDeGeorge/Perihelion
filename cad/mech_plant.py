@@ -35,7 +35,7 @@ def split_ret(ret, exh):
     raise AssertionError(('return main does not fit its layer', ret, exh))
 import mech_fuel as FU
 CW_CP, CW_RHO = 3.85, 1.01                            # kJ/kgK, kg/L: water with 30 % propylene glycol at 42 degC
-NH3_A = (180., 145.)                                 # L/s, kPa of an ammonia pump of the aft loops, checked on M-261
+NH3_A = (181., 150.)                                 # L/s, kPa of an ammonia pump of the aft loops, checked on M-261
 NH3_CP, NH3_RHO = 4.87, .583                          # kJ/kgK, kg/L: liquid ammonia at 38 degC
 KW_CW, KW_NH3 = CW_CP*CW_RHO*7, NH3_CP*NH3_RHO*7      # kW per L/s at 7 K
 import mech_cold as CO; HX, FO = CO.HX, CO.H_.FORE; HX_ = dict(w=HX['x1']-HX['x0'], d=HX['aft'][1]-HX['aft'][0]+HX['fore'][1]-HX['fore'][0])

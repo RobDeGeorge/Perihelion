@@ -5,7 +5,7 @@ XF, XR, XM, XN = 31., 32., 34., 35.; ZB, Y0, Y1, YE = 35.0, -176., -88.7, -184.6
 GX, ZG = (30., 29.), 43.45; BELLY = ((-213., -43.26), (-216.2, -42.17), (-249.5, -52.2), (-263.6, -53.28))      # flow and return header of the belly field, height under the collar of the jump hall; line under the plates, 0.26 m off
 X_IF = {'S': (8.6, 11.9, 30.1), 'P': (-8.6, -11.9, -26.6, -30.1)}      # exchangers outside at y -186.4, z 36: M-254, new at -26.6: IFHX-A-7 for the helium compressors of the jump drive, ready
 RAIL, FRAMES, KG = (15., 44., 59.), (-173., -123., -73.), 13.      # m from the middle; ring frames of the spine that carry the rails; kg/m2 of a panel full of ammonia
-READY, LOOPS, COLD = 600., 500., 170.        # kW: jump drive ready; reactor cooling loops while the reactor runs, into the shield tank; part of the ready heat that is colder than 45 degC: air units, screens
+READY, LOOPS, COLD = 655., 500., 170.        # kW: jump drive ready; reactor cooling loops while the reactor runs, into the shield tank; part of the ready heat that is colder than 45 degC: air units, screens
 HP = N(at=(-75., -381.05), size=(3.4, 1.5, 2.2), z=-24., t=5., tw=(20., 12.))      # heat pump of the shield tank in the port cold bay, on floor -24: middle, size, weight t, shield water in and out degC
 JHW = N(x=(-36.3, -35.85), y=(-260.75, -260.35), z=(-33.2, -32.85), up=38.2, jhc=(-27.6, -30.8, -34.), pump=(-36.5, -258.7, -36., .9, 1.8, 1.4))      # pair of the helium compressors of the jump hall, 38 and 45 degC: risers at the aft wall, headers, height under the roof, over the crane; pumps
 RFV = N(y=-381., z=-20.5, x=77.5, yr=-382., d=.0761)      # relief of the refrigerant from the cold bays: height, riser, pipe DN65
