@@ -199,6 +199,8 @@ In this order. 1 to 3 first, all else after.
 5. **Round 9, ways out and life support (A, F, C)**: escape pods with 144 seats for 380 people, hangar deck 168 m to a stair, dead ends, single doors, second ways out, crew numbers of the halls, smoke, pressure doors in the model.
 6. **Round 10, last pass of all sets**: rooms for boards, air units and telecom, holes and shafts agreed between A, S and the model, pipes up to every machine, overlaps, one count of windows.
 
+**Decided by the Captain for the owner, 31 December:** escape pods for everybody, 384 seats (we give number, size and directions; the owner sees a picture before the outside changes). Free rooms of deck 6: storm shelter, first aid, workshop, suit store, two battery rooms, these not beside the shelter, with own fire walls and exhaust; list of rooms to agree with the modeller. Stair T as in A-839. Point 5 goes before point 4 where they do not depend on each other; point 4 begins with the ship as one beam and what stands under the big columns. Outside views and count of windows new: the model has 1,926.
+
 **Open points, 476 rows.** 80 rows of set P are notes on drains that keep their fall, not open: they go into a schedule of their own. Of the other 396 must be closed before the ship counts as finished: those on life safety, on structure that is missing, and on places where two sets or the model do not agree. Points that only a maker or a test can answer (coil, reactor, thrusters, wheels, armour, sodium) stay open for good and are marked "maker". Each row gets one of four marks in round 10: must, agree, maker, accepted.
 
 # ROUND 7: gravity from twin ships. PARKED
