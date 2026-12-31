@@ -111,7 +111,7 @@ const halls = {}; for (const s of [...ship.sections, ...ship.shells.map(s => ({ 
   if (s.shell) { h.rooms = s.rooms.filter(id => byId.has(id) && (!q.deck || id.startsWith(q.deck))).map(id => byId.get(id)); for (const r of h.rooms) r.shell = q.deck ? `${s.name}.${q.deck}` : s.name; }
 }
 halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
-halls.gates = { file: 'interior_gates', box: new T.Box3(V3(-90, -50, -480), V3(90, 45, 430)), lights: [], fittings: true };      // the pressure doors of all the big halls
+halls.gates = { file: 'interior_gates', box: new T.Box3(V3(-90, -58, -480), V3(90, 45, 430)), lights: [], fittings: true };      // the pressure doors of all the big halls
 const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Night: [100, 45, [.55, .7, 1]], Store: [330, 48, WARM], Soft: [330, 40, WARM], Work: [160, 30, WARM], Room: [45, 18, WARM], Niche: [12, 8, WARM], Water: [300, 48, [.35, .85, .95]], Cold: [340, 55, [.78, .9, 1]], Hot: [260, 26, [1, .4, .12]], Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
 /** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name>, Slide_ the same with the reach in cm. A part's own pieces repeat its name with a number after it */
 function movers(root) {
@@ -125,7 +125,7 @@ async function loadHall(k) {
   try {
     const t = await fetchModel(h.file), moving = movers(t); if (k === POOL) mirror?.fit(t, 'MirrorSteel', h.box); h.fixed ??= h.lights; h.lights = [...h.fixed];
     const node = await ready(await pack(t)); if (k === POOL) mirror?.reflect(node); h.node = node; S.add(node); stir();
-    t.traverse(o => { if ((o.userData.room || h.fittings) && o.userData.slide) doors.push({ hall: h, o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
+    t.traverse(o => { if ((o.userData.room || h.fittings) && o.userData.slide) doors.push({ hall: h, o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, held: o.userData.held, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
     node.userData.moving = moving; if (moving.length) turning.add(node);
     if (k === 'hangar_in') dress();
   } catch (e) { console.warn(e); h.retry = performance.now() + 8000; } h.busy = false;
@@ -438,7 +438,7 @@ function frame(now) {
   const raw = (now - then) / 1e3, dt = Math.min(.05, raw); then = now; fly(dt); cam.updateMatrixWorld(true);
   if (!was.equals(cam.matrixWorld)) { was.copy(cam.matrixWorld); stir(); }
   if (now > tick) { tick = now + 200; stream(); light(); readout(); pickMovers(); if (st.dims || marks.length) measureCovers(); }
-  for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < (d.room ? 10 : 16) && (!d.room || present(d.room)), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); sync(d.o); stir(); } }
+  for (const d of doors) { const near = (d.held || cam.position.distanceToSquared(d.at) < (d.room ? 10 : 16)) && (!d.room || present(d.room)), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); sync(d.o); stir(); } }
   const stirred = now < awake, work = loading + fetching + preparing > 0;
   if (!warmed && !work && !stirred && hull && now > busyTill + 1000 && now - moved > 1500) warm();
   if (now - drawn < raw * 1500) cost = raw * 1e3;      // how long a picture takes here

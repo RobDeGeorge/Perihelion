@@ -175,7 +175,7 @@ for x in (50, 56, 62.5, 69, 75): cyl(ma, (x-.35, DY, DZ), (x+.35, DY, DZ), DR+.1
 for _ in range(70): x, a = R.uniform(48.5, 76.5), R.uniform(-.55, .55); l = R.uniform(.3, 1.5); q = V((x, DY+DR*math.sin(a), DZ-DR*math.cos(a)+.05)); cyl(ma, q, q-UP*l, .09, .005, 6, PAINT, WHT, False)
 for y, r in ((DY+DR+.03, (-1, 0, 0)), (DY-DR-.03, (1, 0, 0))): txt(ma, 'COLD' if ONE else 'COLDER', 1.45 if ONE else 1.15, (59.25, y, DZ-.05), r, SKYB)
 for x in SX: pipe(ma, [(x+(.0), DY, DZ-DR+.2), (x, DY, F+6.4)], .45, FROST, HULL, 12, 6, SKYB)
-pipe(ma, [(46.4, DY, DZ), (43., DY, DZ), (43., CB, DZ)], .9, FROST, HULL, 16, 6, SKYB); cyl(ma, (43, CB-.6, DZ), (43, CB-.1, DZ), 1.5, None, 20, MECH, GUN)
+ZE = DZ-.80; pipe(ma, [(46.4, DY, DZ), (43., DY, DZ), (43., DY+5.5, ZE), (43., CB, ZE)], .9, FROST, HULL, 16, 6, SKYB); cyl(ma, (43, CB-.6, ZE), (43, CB-.1, ZE), 1.5, None, 20, MECH, GUN)      # lower at the bow end: the hot lead pipe of the aft loop passes over it, axis z 13.15, 2.60 thick
 FAN = proto('Fan'); cyl(FAN, (0, -.35, 0), (0, .5, 0), .8, .55, 18, HULL, ORANGE)
 for k in range(7): a = 2*math.pi*k/7; e = V((math.cos(a), 0, math.sin(a))); t = V((-e.z, 0, e.x)); obox(FAN, e*2.2, e, (t+YV*.55).normalized(), e.cross((t+YV*.55).normalized()), 1.5, .62, .07, HULL, CREAM, 0, True)
 for i, x in enumerate((54, 71)):
@@ -253,6 +253,8 @@ masts(pr, SOCK, [(x, y, F) for x in (39., 81.) for y in (-357., -371., -342.5)],
 
 import double_wall; ITEMS.append(('Heat_DoubleWall', double_wall.build(sx), M()))      # the steel behind the lining towards the reactor hall
 import leads; leads.lead(ma, [(sx*(X1+.2), -362-19.5*(X1+.2-77)/65.4, -2-2.5*(X1+.2-77)/65.4), (sx*77, -362, -2), (sx*77, -304.2, -2)], (0, 0, 1), 1.7)      # jump leads, out of the aft pylon (build_nacelle.py) and on under the gallery
+if sx > 0:                                                                                   # the shaft from under the cistern comes up through the floor here; its cabin belongs to build_under.py
+    import carve; q = halls.UNDER['shaft']; print('shaft', [(s.name, carve.cut(s, M(), (q[0], q[2], F-.1), (q[1], q[3], F+2.75))) for s in (sh, ma, gal, pr, col)])
 import escape; escape.fit('heat', [sh, ma, gal, pr], SOCK, sx)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER

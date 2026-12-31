@@ -53,9 +53,10 @@ struct Lamp;
 struct Hud;
 
 /// A corridor door. `slide` is 0 while the room behind it is not built; otherwise rooms.rs opens it along its local X.
+/// One that is `held` stands open by day: it opens as soon as the room is there.
 /// With a `swing` it hangs on a hinge at its origin instead and turns by that angle.
 #[derive(Component)]
-pub struct RoomDoor { pub room: String, pub kind: String, pub shut: Vec3, pub slide: f32, pub swing: f32, pub rest: Quat, pub open: f32 }
+pub struct RoomDoor { pub room: String, pub kind: String, pub shut: Vec3, pub slide: f32, pub swing: f32, pub rest: Quat, pub open: f32, pub held: bool }
 
 /// A lift car. Heights are floor levels in ship space. `open` runs from 0 to 1.
 #[derive(Component)]
@@ -127,7 +128,7 @@ fn find_parts(mut commands: Commands, new: Query<(Entity, &Name, &Transform, &Gl
         let Ok(x) = serde_json::from_str::<Value>(&extras.value) else { continue };
         let text = |k: &str| x[k].as_str().unwrap_or_default().to_string();
         if name.starts_with("RoomDoor_") {
-            commands.entity(entity).insert(RoomDoor { room: text("room"), kind: text("type"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, swing: x["swing"].as_f64().unwrap_or_default() as f32, rest: transform.rotation, open: 0.0 });
+            commands.entity(entity).insert(RoomDoor { room: text("room"), kind: text("type"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, swing: x["swing"].as_f64().unwrap_or_default() as f32, rest: transform.rotation, open: 0.0, held: x["held"].as_bool().unwrap_or(false) });
         } else if name.starts_with("LiftDoor_") {
             commands.entity(entity).insert(LiftDoor { lift: text("lift"), shut: transform.translation, slide: x["slide"].as_f64().unwrap_or_default() as f32, half: x["half"].as_f64().unwrap_or(0.34) as f32 });
         } else if name.starts_with("Lift_") {
@@ -329,7 +330,7 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 68);
+        assert_eq!(i.sections.len(), 70);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));

@@ -433,6 +433,10 @@ import halls
 for h_, z0, z1 in ((halls.HALL, halls.HALL['z0']-.4, halls.HALL['z1']+.2), (halls.GARDEN, -1.7, halls.GARDEN['z1']+.3)): hollow_tier(*[[(x, y, z) for x, y in ((-h_['hx']-.3, h_['y0']-.2), (h_['hx']+.3, h_['y0']-.2), (h_['hx']+.3, h_['y1']+.3), (-h_['hx']-.3, h_['y1']+.3))] for z in (z0, z1)], 0.)      # the reactor hall and the garden
 for n_, p_, z0, z1 in __import__('volumes').V:                                       # the end wall of the aft block at y -279 stands in the fuel rooms, and a wall at y -354 in a refuge of the reactor hall
     if n_.startswith(('propellant hall', 'oxygen room', 'shield tank', 'cistern', 'jump drive')) or (n_.endswith('reactor') and n_.startswith('refuge')): q = [(x, y) for x, y in list(p_.exterior.coords)[:-1]]; hollow_tier([(*k, z0-.03) for k in q], [(*k, z1+.03) for k in q], 0.)
+u_ = halls.UNDER; pl = [(max(a[0], u_['wall']), a, b, b[0]) for a, b in zip(u_['plate'], u_['plate'][1:]) if b[0] > u_['wall']]          # the three reserve tanks end at the hull plate: nothing of them stands in the cold space under the cistern
+for ya, a, b, yb in pl:
+    n_ = max(1, math.ceil(abs(b[1]-a[1])/.15)); z_ = lambda y: a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]); cu = [ya+(yb-ya)*i/n_ for i in range(n_+1)]      # in short steps: the bottom of such a piece is level, and it has to stay in the 0.65 m between the plate inside and the skin
+    for c_, d_ in zip(cu, cu[1:]): hollow_tier(*[[(x, y, z) for x, y in ((-u_['knee'], c_), (u_['knee'], c_), (u_['knee'], d_), (-u_['knee'], d_))] for z in (max(z_(c_), z_(d_))-.18, u_['top']+.05)], 0.)
 clip_all()
 
 # ------------------------------------------------------------------ -> BLENDER

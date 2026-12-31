@@ -21,6 +21,10 @@ def leafmesh(name, w, c):
         box(s, (0, d, 1.25), (w*.92, .02, .10), PAINT, YEL); box(s, (0, d, .32), (w*.8, .02, .34), PAINT, DARK)
         for x in (-w*.36, w*.36): box(s, (x, d, 1.7), (.05, .025, .55), PAINT, STEEL)
     return s
+PRESS_LEAF = proto('PressureLeaf'); box(PRESS_LEAF, (0, 0, 1.09), (1.20, .11, 2.16), HULL, (.44, .47, .49), .010); [box(PRESS_LEAF, (e*.592, 0, 1.09), (.02, .112, 2.10), MECH, BLK) for e in (-1, 1)]
+for k in (-1, 1):
+    [box(PRESS_LEAF, (0, k*.060, z_), (1.0, .014, .07), PAINT, STEEL, .004) for z_ in (.38, 1.05, 1.98)]; box(PRESS_LEAF, (0, k*.058, .19), (1.04, .010, .17), PAINT, YEL); [box(PRESS_LEAF, (-.45+.15*i, k*.0635, .19), (.06, .004, .17), PAINT, BLK) for i in range(7)]
+    box(PRESS_LEAF, (0, k*.060, 1.52), (.40, .016, .40), MECH, GUN, .006); box(PRESS_LEAF, (0, k*.066, 1.52), (.30, .012, .30), GLASS, OFF); box(PRESS_LEAF, (.42, k*.075, 1.22), (.04, .035, .30), PAINT, (.6, .05, .03), .008)
 ROOM_LEAF, WIDE_LEAF, LIFT_LEAF = leafmesh('RoomLeaf', 1.1, GREY), leafmesh('WideLeaf', .8, GREY), leafmesh('LiftLeaf', .66, (.42, .33, .12))
 
 def wall_run(s, c, poly, z, doors, skips, stripe):
@@ -66,7 +70,7 @@ import notices
 TURNING = {'23ES02': '23ES06', '23EP02': '23EP06'}      # pods that do not leave free while the bow goes to the other side (A-840), and the nearest pod room that may be used
 def doorway(s, c, p, t, n, z, q):
     """hatch frame that runs from the corridor face through the wall behind it"""
-    w, dep, kind = q['w'], q.get('depth', .3), q['kind']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); shut = kind in ('room', 'sealed') and q.get('room') not in OPEN; col_ = YEL if kind in ('stair', 'lift') else OCH if kind == 'open' else GUN
+    w, dep, kind = q['w'], q.get('depth', .3), q['kind']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); shut = kind in ('room', 'sealed') and q.get('room') not in OPEN; press = kind == 'room' and any(math.dist(p, e) < .1 for e in K.PRESS.get(z, ())); col_ = YEL if kind in ('stair', 'lift') else OCH if kind == 'open' else (.40, .43, .45) if press else GUN
     mid, half = (.34-dep)/2, (.34+dep)/2
     for k in (-1, 1): obox(s, o+T*k*(w/2+.08)+N_*mid, T, N_, up, .08, half, H, PAINT, col_)
     obox(s, o+N_*mid+up*DOOR_H, T, N_, up, w/2, half, H-DOOR_H, PAINT, col_, 0, True)
@@ -85,6 +89,12 @@ def doorway(s, c, p, t, n, z, q):
         if shut: c.face([o-T*(w/2+.16), o+T*(w/2+.16), o+T*(w/2+.16)+up*2.7, o-T*(w/2+.16)+up*2.7][::-1])
         rot = M(((T.x, N_.x, 0, 0), (T.y, N_.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))); ex = dict(room=q.get('room', ''), slide=0. if shut else w-.02, type=q['label'].capitalize(), width=w); tag = q.get('room', '')+('B' if q.get('second') else '') or q['label'].title().replace(' ', '')
         if w > 1.2: [cur.items.append((f'RoomDoor_{tag}_{i+1}', WIDE_LEAF, M.Translation(o+T*k*w/4-N_*.12) @ rot, dict(ex, slide=k*(w/2-.02) if ex['slide'] else 0.))) for i, k in enumerate((1, -1))]
+        elif press:                                 # one leaf of 0.11 m, shut in daily use, with a valve and a gauge on both faces
+            held = q['room'] in K.HELD; cur.items.append((f'RoomDoor_{tag}', PRESS_LEAF, M.Translation(o-N_*.10) @ rot, dict(ex, slide=w+.04, **({'held': True} if held else {}))))
+            for e in (1, -1):
+                g = o-T*(w/2+.08)+(N_*.345 if e > 0 else -N_*(dep+.005)); r_ = -T*e; nn = N_*e; obox(s, g+up*1.28, r_, up, nn, .07, .20, .012, PAINT, OFF); cyl(s, g+nn*.012+up*1.38, g+nn*.035+up*1.38, .045, None, 14, MECH, GUN); cyl(s, g+nn*.035+up*1.38, g+nn*.037+up*1.38, .038, None, 14, PAINT, WHT); obox(s, g+nn*.038+up*1.39, r_, up, nn, .004, .018, .002, PAINT, (.6, .05, .03))
+                cyl(s, g+nn*.012+up*1.20, g+nn*.06+up*1.20, .016, None, 8, MECH, STEEL); obox(s, g+nn*.055+up*1.20, r_, up, nn, .05, .010, .014, PAINT, (.6, .05, .03)); text(s, 'AIR', .035, g+nn*.0135+up*1.45, r_, up, PAINT, BLK)
+            text(s, 'PRESSURE DOOR'+('.  OPEN BY DAY' if held else '.  SHUTS BY ITSELF'), .045, f+up*2.185, right, up, PAINT, BLK)
         else: cur.items.append((f'RoomDoor_{tag}', ROOM_LEAF, M.Translation(o-N_*.12) @ rot, ex))
 
 def junction(q, n, w, poly):
@@ -111,7 +121,7 @@ for d in DECKS:
             u = 11.                                # pressure frames every 22 m
             while u < L-4:
                 q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']+d.get('windows', [])]+[(x-q).length for x in p]+[9.])
-                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4) and not (d['section'] == 'equator' and any(math.dist(q, e) < 3 for _, e in K.bulk(z))):
+                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4) and not (d['section'] == 'equator' and any(math.dist(q, e) < 3 for _, e in K.bulk(z)+K.SINGLE.get(z, []))):
                     o = TWO(q, z)
                     for k_ in (-1, 1): obox(s, o+N_*k_*(w/2-.17), T, N_, up, .16, .19, H, HULL, OCH, .0); obox(s, o+N_*k_*(w/2-.385), T, N_, up, .10, .03, H, PAINT, BLK)
                     side_ = 1 if len(s.f) % 2 else -1; display(s, ('life', 'log', 'reactor', 'comms', 'radar', 'planet')[round(q.x*7+q.y*3) % 6], o+N_*side_*(w/2-.415)+up*1.58, T*side_, up, .22, .22, 4, .014); keys(s, o+N_*side_*(w/2-.415)+up*1.27, T*side_, up, .15, .12, 3, 3, .3)      # wall terminal
@@ -138,6 +148,18 @@ box(bf, (0, 0, BH+.03), (2*BW+.02, 2*BD-.18, .06), MECH, BLK); box(bf, (0, 0, .0
 for k in (-1, 1): [box(bf, (-.7+.2*i, k*(BD+.16), .006), (.2, .12, .006), PAINT, (YEL, BLK)[i % 2]) for i in range(8)]
 bl = proto('BulkheadLeaf'); box(bl, (0, 0, BH/2), (.42, .07, BH-.01), HULL, GREY, .008)
 for k in (-1, 1): [box(bl, (0, k*.038, z_), (.34, .012, .06), PAINT, STEEL) for z_ in (.4, 1.1, 1.95)]; box(bl, (0, k*.037, 1.55), (.20, .008, .36), GLASS, OFF); box(bl, (0, k*.038, .2), (.36, .008, .2), PAINT, YEL)
+# one leaf that slides into the bulkhead itself, for the corridors that run across the ship (A-844). x: to the bow, 0 in the middle of the clear way
+S0, S1, SP, SH_, SD = -.60, .60, 2.02, 2.40, .175; sf = proto('SingleFrame')
+for k in (-1, 1):
+    box(sf, ((S1+SP)/2, k*(SD-.0225), H/2), (SP-S1, .045, H), HULL, YEL); box(sf, ((S0-.02+S1)/2, k*(SD-.0225), (SH_+H)/2), (S1-S0+.02, .045, H-SH_), HULL, YEL); box(sf, (S1+.02, k*(SD-.0225), SH_/2), (.045, .06, SH_), MECH, GUN); box(sf, (S0-.05, 0, H/2), (.10, 2*SD, H), HULL, YEL) if k > 0 else None
+    [box(sf, (S1+.12+.13*i, k*(SD+.002), .55), (.055, .008, .7), PAINT, BLK) for i in range(10)]; box(sf, (1.72, k*(SD+.012), 1.36), (.20, .03, .34), PAINT, OFF, .006); box(sf, (1.72, k*(SD+.03), 1.30), (.035, .05, .16), PAINT, BRED, .005); box(sf, (1.72, k*(SD+.028), 1.48), (.10, .012, .05), GREEN)
+    box(sf, (1.10, k*(SD+.004), 1.66), (.86, .012, .62), PAINT, (.05, .09, .16)); cyl(sf, (.76, k*SD, 2.27), (.76, k*(SD+.05), 2.27), .05, .04, 10, RED); [box(sf, (S0+.075+.15*i, k*(SD+.14), .006), (.15, .12, .006), PAINT, (YEL, BLK)[i % 2]) for i in range(8)]
+box(sf, (SP-.02, 0, H/2), (.05, 2*SD-.08, H), MECH, BLK); box(sf, (0, 0, .004), (S1-S0, .20, .010), MECH, STEEL); [box(sf, (0, y, .010), (S1-S0, .015, .012), MECH, BLK) for y in (-.065, .065)]; box(sf, (0, 0, SH_+.01), (S1-S0, 2*SD-.08, .04), MECH, BLK)
+sl = proto('SingleLeaf'); LW_ = 1.30; box(sl, (0, 0, 1.25), (LW_, .11, 2.48), HULL, GREY, .008); box(sl, (-LW_/2+.004, 0, 1.25), (.016, .112, 2.40), PAINT, YEL); [box(sl, (-LW_/2-.003, 0, .25+.3*i), (.010, .113, .14), PAINT, BLK) for i in range(8)]
+for k in (-1, 1):
+    box(sl, (0, k*.058, 1.00), (.70, .012, 1.30), PAINT, STEEL, .02); box(sl, (0, k*.064, 1.00), (.60, .014, 1.20), HULL, (.46, .10, .05), .02); [cyl(sl, (-.33, k*.075, z_-.07), (-.33, k*.075, z_+.07), .022, None, 8, MECH, STEEL) for z_ in (.62, 1.38)]; cyl(sl, (0, k*.07, 1.38), (0, k*.078, 1.38), .10, None, 18, GLASS, OFF); box(sl, (.20, k*.09, 1.0), (.05, .03, .26), PAINT, YEL, .008); cyl(sl, (.47, k*.055, 1.4), (.47, k*.085, 1.4), .045, None, 14, PAINT, WHT); cyl(sl, (.47, k*.055, 1.22), (.47, k*.10, 1.22), .02, None, 8, PAINT, BRED)
+    box(sl, (0, k*.058, 2.05), (1.0, .012, .06), PAINT, STEEL)
+SAYS = ('IF IT SHUTS: HATCH IN THE LEAF', 'NO AIR ON THE OTHER SIDE?  THEN NO', 'THE LEAF LIVES IN THIS WALL', 'IT WALKS 1.2 M A YEAR.  LET IT')
 JOKES = ('IF IT SHUTS, IT IS NOT PERSONAL', 'DO NOT RACE THIS DOOR', 'NO LEANING.  NO LUNCHES', 'IT HAS NEVER LOST AN ARGUMENT', 'OPEN IS ITS FAVOURITE')
 for d in DECKS:
     if d['section'] != 'equator' or d['floor'] not in K.BULK: continue
@@ -153,6 +175,12 @@ for d in DECKS:
         for e in (-1, 1):
             q = [o+X*e*BW-Y*BD, o+X*e*BW+Y*BD]; ends = [o+X*e*(K.HW+.02)-Y*BD, o+X*e*(K.HW+.02)+Y*BD]
             for a, b in ((q[0], q[1]), (q[1], ends[1]), (ends[0], q[0])): g = [a, b, b+UP_*2.7, a+UP_*2.7]; m = sum(g, V())/4; g = g if (g[1]-g[0]).cross(g[2]-g[0]).dot(m-(sum(ends, V())+sum(q, V()))/4) > 0 else g[::-1]; c.face(g)
+    for i, (name, p) in enumerate(K.SINGLE[z]):
+        at = M.Translation((*p, z)) @ M.Rotation(math.pi/2, 4, 'Z'); T_ = at.to_3x3(); cur.items.append((f'BulkheadFrame_{name}', sf, at, {})); cur.items.append((f'Bulkhead_{name}_1', sl, at @ M.Translation((1.27, 0, 0)), dict(shuts=-1.24, width=LW_, height=2.5)))
+        for k in (-1, 1):
+            r_ = T_ @ V((-k, 0, 0)); w = lambda x, h: at @ V((x, k*(SD+.0125), h))
+            for w_, h, q_, cc in ((name, 1.85, .11, WHT), ('PRESSURE DOOR.  KEEP CLEAR', 1.69, .048, YEL), ('HATCH IN THE LEAF OPENS BY HAND,', 1.60, .036, WHT), ('WHEN THE AIR IS EQUAL', 1.545, .036, WHT), (SAYS[(i+(k > 0)*2+(z < 0)) % 4], 1.44, .036, YEL)): text(s, w_, q_, w(1.10, h), r_, UP_, PAINT, cc)
+        for lo, hi in (((S1, -SD, 0), (SP, SD, H)), ((S0-.10, -SD, 0), (S0, SD, H)), ((S0, -SD, SH_), (S1, SD, H))): c.mat(at); box(c, (V(lo)+V(hi))/2, V(hi)-V(lo)); c.mat(M())
     cur.vis.append(s); cur.col.append(c)
 # ================================================================== THE COUNT: gate HD-23-7 across the main corridor, leaves in build_gates.py. Nobody may be aft of it during a jump
 s, c = proto('CountGate'), proto('CountGate_Collision'); y0, UP_ = halls.COUNT, V((0, 0, 1)); DRED, NAVY, WOOD = (.6, .05, .03), (.05, .09, .16), (.46, .28, .13)

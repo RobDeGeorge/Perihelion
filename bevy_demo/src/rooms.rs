@@ -198,7 +198,7 @@ fn corridor_doors(time: Res<Time>, rooms: Res<Rooms>, walker: Option<Single<&Wal
         let ready = rooms.in_place.contains(&door.room) || loaded.iter().any(|l| l.ready >= 5 && rooms.rooms[l.index].id == door.room);
         let middle = door.shut + if door.swing != 0.0 { door.rest * Vec3::X * 0.55 } else { Vec3::ZERO };
         let d = walker.feet - middle;
-        let near = ready && d.xz().length() < DOOR_OPENS_AT && d.y.abs() < 1.5;
+        let near = ready && (door.held || d.xz().length() < DOOR_OPENS_AT && d.y.abs() < 1.5);
         let open = (door.open + if near { 2.2 } else { -1.6 } * time.delta_secs().min(0.05)).clamp(0.0, 1.0);
         if open != door.open {
             door.open = open;
