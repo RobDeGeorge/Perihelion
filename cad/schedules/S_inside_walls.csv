@@ -1,7 +1,5 @@
 set,in,tag,system,size_m,length_inside_m,x,y,z
-E,OW1,MV-RA-A,13.8 kV A,0.1,28.0,8.0,-302.0,36.0
-E,OW1,MV-SSTG-A1/up,13.8 kV A,0.2,28.0,8.2,-302.0,8.0
-E,OW1,MV-SSTG-A2/up,13.8 kV A,0.2,28.0,8.5,-302.0,8.0
+E,LW1,RCW-S,reactor cooling S,0.2,18.0,23.0,-386.0,52.0
 F,EW1,FW-30-P main,fire main,0.273,54.6,-9.2,-386.5,28.0
 F,EW1,FW-30-S main,fire main,0.273,54.6,9.2,-386.5,28.0
 F,EW1,FW-35 main,fire main,0.168,1.4,-9.2,-386.5,-26.6

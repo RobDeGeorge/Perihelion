@@ -3438,36 +3438,36 @@ ENP-26-LE1,"Energy hall, port: emergency lights and signs A, allowance",06RC01,6
 ENP-26-LE2,"Energy hall, port: emergency lights and signs B, allowance",06RC01,6,0.45,277,1,life safety,B,no
 ENP-26-SG1,"Energy hall, port: lock, count of people, cameras, radio, control of the switch rooms A, allowance",06RC01,6,0.3,277,1,life safety,A,no
 ENP-26-SG2,"Energy hall, port: lock, count of people, cameras, radio, control of the switch rooms B, allowance",06RC01,6,0.3,277,1,life safety,B,no
-RFG-06R-A1,"Refuges R27, R55, R57, R31, R47, R49, R131, R129: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A2,"Refuges R87, R95, R91, R127, R51, R53, R117, R119: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A3,"Refuges R121, R133, R135, R89, R97, R93, R139, R141: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A4,"Refuges R71, R25, R143, R33, R39, R41, R145, R37: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A5,"Refuges R29, R75, R83, R79, R35, R43, R45, R111: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A6,"Refuges R113, R115, R77, R85, R81, R137, R67: light, fan and scrubber",,6,0.7,277,1,life safety,A,no
-RFG-06R-B1,"Refuges R86, R144, R90, R94, R28, R46, R48, R146: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B2,"Refuges R142, R36, R30, R50, R52, R124, R116, R118: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B3,"Refuges R120, R88, R96, R92, R70, R62, R140, R74: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B4,"Refuges R54, R56, R78, R82, R26, R32, R38, R40: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B5,"Refuges R130, R126, R128, R34, R42, R44, R110, R112: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B6,"Refuges R114, R76, R84, R134, R80, R132, R66, R58: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B7,"Refuges R136, R138: light, fan and scrubber",,6,0.2,277,1,life safety,B,no
-RFG-23-A1,"Refuges R9, R101, R3, R99, R1, R5: light, fan and scrubber",,23,0.6,277,1,life safety,A,no
-RFG-23-B1,"Refuges R100, R4, R8, R98, R102, R2: light, fan and scrubber",,23,0.6,277,1,life safety,B,no
-RFG-23F-A1,"Refuges R59, R69: light, fan and scrubber",,23,0.2,277,1,life safety,A,no
-RFG-23F-B1,"Refuge R68: light, fan and scrubber",,23,0.1,277,1,life safety,B,no
-RFG-23G-A1,"Refuges R103, R63, R73: light, fan and scrubber",,23,0.3,277,1,life safety,A,no
-RFG-23G-B1,"Refuge R72: light, fan and scrubber",,23,0.1,277,1,life safety,B,no
-RFG-23H-B1,"Refuge R106: light, fan and scrubber",,23,0.1,277,1,life safety,B,no
-RFG-23J-B1,"Refuge R108: light, fan and scrubber",,23,0.1,277,1,life safety,B,no
-RFG-24D-B1,"Refuges R20, R22, R14, R12: light, fan and scrubber",,24,0.4,277,1,life safety,B,no
-RFG-24E-A1,"Refuges R17, R19, R13, R11: light, fan and scrubber",,24,0.4,277,1,life safety,A,no
-RFG-24F-A1,"Refuges R61, R23: light, fan and scrubber",,24,0.2,277,1,life safety,A,no
-RFG-24F-B1,"Refuges R18, R60: light, fan and scrubber",,24,0.2,277,1,life safety,B,no
-RFG-24G-A1,"Refuges R65, R21: light, fan and scrubber",,24,0.2,277,1,life safety,A,no
-RFG-24G-B1,"Refuges R24, R64: light, fan and scrubber",,24,0.2,277,1,life safety,B,no
-RFG-24H-A1,"Refuge R107: light, fan and scrubber",,24,0.1,277,1,life safety,A,no
-RFG-24H-B1,"Refuges R6, R16, R10, R104: light, fan and scrubber",,24,0.4,277,1,life safety,B,no
-RFG-24J-A1,"Refuges R7, R15, R109, R105: light, fan and scrubber",,24,0.4,277,1,life safety,A,no
+RFG-06R-A1,"Refuges R27, R55, R57, R31, R47, R49, R131, R129: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A2,"Refuges R87, R95, R91, R127, R51, R53, R117, R119: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A3,"Refuges R121, R133, R135, R89, R97, R93, R139, R141: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A4,"Refuges R71, R25, R143, R33, R39, R41, R145, R37: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A5,"Refuges R29, R75, R83, R79, R35, R43, R45, R111: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A6,"Refuges R113, R115, R77, R85, R81, R137, R67: cooler of the salt, charger, lamps, telephone",,6,1.05,277,1,life safety,A,no
+RFG-06R-B1,"Refuges R86, R144, R90, R94, R28, R46, R48, R146: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B2,"Refuges R142, R36, R30, R50, R52, R124, R116, R118: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B3,"Refuges R120, R88, R96, R92, R70, R62, R140, R74: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B4,"Refuges R54, R56, R78, R82, R26, R32, R38, R40: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B5,"Refuges R130, R126, R128, R34, R42, R44, R110, R112: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B6,"Refuges R114, R76, R84, R134, R80, R132, R66, R58: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B7,"Refuges R136, R138: cooler of the salt, charger, lamps, telephone",,6,0.3,277,1,life safety,B,no
+RFG-23-A1,"Refuges R9, R101, R3, R99, R1, R5: cooler of the salt, charger, lamps, telephone",,23,0.9,277,1,life safety,A,no
+RFG-23-B1,"Refuges R100, R4, R8, R98, R102, R2: cooler of the salt, charger, lamps, telephone",,23,0.9,277,1,life safety,B,no
+RFG-23F-A1,"Refuges R59, R69: cooler of the salt, charger, lamps, telephone",,23,0.3,277,1,life safety,A,no
+RFG-23F-B1,"Refuge R68: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
+RFG-23G-A1,"Refuges R103, R63, R73: cooler of the salt, charger, lamps, telephone",,23,0.45,277,1,life safety,A,no
+RFG-23G-B1,"Refuge R72: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
+RFG-23H-B1,"Refuge R106: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
+RFG-23J-B1,"Refuge R108: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
+RFG-24D-B1,"Refuges R20, R22, R14, R12: cooler of the salt, charger, lamps, telephone",,24,0.6,277,1,life safety,B,no
+RFG-24E-A1,"Refuges R17, R19, R13, R11: cooler of the salt, charger, lamps, telephone",,24,0.6,277,1,life safety,A,no
+RFG-24F-A1,"Refuges R61, R23: cooler of the salt, charger, lamps, telephone",,24,0.3,277,1,life safety,A,no
+RFG-24F-B1,"Refuges R18, R60: cooler of the salt, charger, lamps, telephone",,24,0.3,277,1,life safety,B,no
+RFG-24G-A1,"Refuges R65, R21: cooler of the salt, charger, lamps, telephone",,24,0.3,277,1,life safety,A,no
+RFG-24G-B1,"Refuges R24, R64: cooler of the salt, charger, lamps, telephone",,24,0.3,277,1,life safety,B,no
+RFG-24H-A1,"Refuge R107: cooler of the salt, charger, lamps, telephone",,24,0.15,277,1,life safety,A,no
+RFG-24H-B1,"Refuges R6, R16, R10, R104: cooler of the salt, charger, lamps, telephone",,24,0.6,277,1,life safety,B,no
+RFG-24J-A1,"Refuges R7, R15, R109, R105: cooler of the salt, charger, lamps, telephone",,24,0.6,277,1,life safety,A,no
 PDP-03R,"3 power pressure doors, allowance",,3,1.11,208,3,critical,A,no
 PDP-03RD,"3 power pressure doors, allowance",,3,1.11,208,3,critical,A,no
 PDP-04R,"3 power pressure doors, allowance",,4,1.11,208,3,critical,A,no
@@ -3509,6 +3509,8 @@ SHP-29-1,"Heat pump of the shield tank, port cold bay, only while the arc furnac
 SHPP-29-1,Shield water pump of the heat pump,06RC01,6,2.5,480,3,normal,B,yes
 RP-23-1,"Refill pump, list of set P",06RC01,6,4.0,480,3,essential,A,yes
 RP-23-2,"Refill pump, list of set P, standby",06RC01,6,4.0,480,3,essential,B,yes
+SXF-29-CSTC,"Smoke fan of the dock of the cold store, standby (runs only in a fire)",24EM02,24,18.268,480,3,essential,A,yes
+SXF-29-CSTD,"Smoke fan of the dock of the cold store, standby (runs only in a fire)",24EM02,24,18.268,480,3,essential,B,yes
 NH3P-A-1,"Ammonia pump of the aft radiators, M-261, outside",23EM02,23,37.0,480,3,essential,A,yes
 NH3P-A-2,"Ammonia pump of the aft radiators, M-261, outside, standby",23EM02,23,37.0,480,3,essential,A,yes
 NH3P-A-3,"Ammonia pump of the aft radiators, M-261, outside",23EM02,23,37.0,480,3,essential,B,yes
@@ -4263,3 +4265,7 @@ LXF-29-2,"Heat exchanger hall: Extract with filter for lead dust, hall port, for
 LXF-29-3,"Heat exchanger hall: Extract with filter for lead dust, hall starboard, aft, allowance",,23,4.0,480,3,normal,A,no
 LXF-29-4,"Heat exchanger hall: Extract with filter for lead dust, hall port, aft, allowance",,23,4.0,480,3,normal,B,no
 LXF-29-5,"Heat exchanger hall: Extract with filter for lead dust, reactor hall, allowance",,23,4.0,480,3,normal,A,no
+LPM-1J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,A,no
+LPM-2J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,A,no
+LPM-3J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,B,no
+LPM-4J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,B,no
