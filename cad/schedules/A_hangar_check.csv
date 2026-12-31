@@ -1,0 +1,17 @@
+Item,Result,Fits,Proposed
+1 Crane rails at x 13 and 38,"3.85 m from the new wall, 4.75 before. Reach across the bay as before",yes,
+"1 Hook, rails 5 m shorter","x 14.2 to 36.8, y 192.4 to 241.6; y 187.7 to 246.3 before",yes,
+1 Three pads with fighters,"under the hook, 5.75 m spare in x, 1.25 m in y. Outer 1.0 m of the end rings not",yes,
+1 Goods in front of the alcoves,"hook ends 5.9 m before the cross walls, 1.2 m before",no,"set down fields under the hook, x 32.0 to 36.8 at y 192.4 to 195.0 and x 32.0 to 34.6 at y 238.6 to 241.6; the loader takes the goods on"
+"2 Pads, fighters, pylons, walk lane","all stay. From the new wall: pylons 1.70 m, lane 3.10 m, pad rings 9.50 m, fighters 11.05 m",yes,
+2 Posts 0.9 x 0.9 beside the passage,"y 211.1 to 212.0 and 222.0 to 222.9, inside the wall: nothing in the bay is touched",yes,
+"2 At the old wall, each bay","three desks, four mask boxes, signs, lamps move 0.9 m. Gallery at z -52: 1.70 m wide, 2.60 before",yes,
+2 Fighters to the parked panels,"2.75 m at stern and bow, as before",yes,
+"3 Free way past the panels, stern, bow","0.08 and 1.07 m with 3.19 m of floor a panel; 1.20 asked, 0.98 and 1.97 before",no,"park the panels upright, 3.00 m each as S-167 counts them: 2.00 and 2.60 m. Set S: head rail over the floor rail there"
+3 Stern strip behind the panels,"110 m² with door D-38-03, gallery stair and stern alcove are cut off while the mouth is open",no,the same fix; goods to the alcoves only with the mouth shut
+4 Farthest place to a tight door,"36 m panels shut, 36 m open, 36 m open and upright; limit 60 m",yes,
+4 Farthest place to stairs A or D,"51 m panels shut, 57 m open, 56 m open and upright. A alone 68, D alone 79 m",yes,
+5 Openings of set A in the two walls,"14: 4 doors, 4 gates, 6 windows; none on deck 35",open,A_hangar_wall_openings.csv
+"5 Flight control window, 21.0 m","both posts run through it: three windows, 19.2 m of glass",open,three fixed pressure windows
+"5 Mouth of the passage, 10 x 6","the gate stands in the middle of the passage, the new walls have no leaf there",open,a pressure gate between the posts of each wall. For the Captain
+"5 Ducts, pipes, cables of other sets","22 go through: M 2, P 12, F 6, E 2, T 0. 53 more run inside the new depth: P 46, F 7",open,"tight sleeves, each set its own"
