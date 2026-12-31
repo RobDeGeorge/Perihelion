@@ -119,11 +119,12 @@ OP = dict(tag='OP-32', shaft=1452., at80=1056., motor=1700., rpm=1790, coup=1., 
 OP_KW = OP['motor']/OP['eff']/OP['drive']/OP['tx']       # kW one pump takes from the 13.8 kV when its motor gives all it can: this is what the net is sized for
 op_kw = lambda shaft: shaft/OP['coup']/OP['eff']/OP['drive']/OP['tx']
 LATE31 = [('RCC-N', 'Charger of the reactor cooling group N, 60 kW', '06RP06', 60., 3, 'B'), ('RCC-S', 'Charger of the reactor cooling group S, 60 kW', '06RS03', 60., 3, 'A')]+[(f'HCWP-23-{k}{i}', f"Condenser water pump of the cold bay, {'starboard' if k == 'S' else 'port'}"+(', standby' if i == 2 else ''), '', 17., 3, 'AB'[(k == 'P') ^ (i == 2)]) for k in 'SP' for i in (1, 2)]      # chargers of the two groups of E-716; pumps of sheet M-254, taken from here as long as loads_M.csv does not have them
+POD_KW = .5; HD29 = {1: (44.5, 264.6), 2: (-44.5, 264.6), 3: (38.5, 173.6), 4: (-38.5, 173.6)}      # kW of the charger of one escape pod, assumed, four a room; powered doors of the cold store and of the fore stores
 def late(out, t_):
     """the oxygen pumps hang on 13.8 kV: only their helpers stay on 480 V, whatever the list of set P says"""
     for q in out:
         if q['tag'].startswith('OP-32'): q.update(kw=OP['aux'], v=480, ph=3, cls=3, side='A' if q['tag'].endswith('1') else 'B', name=f"Helpers of the oxygen pump {q['tag']}: oil, heater of the motor at rest, cooling of its drive. The motor of {OP['motor']:,.0f} kW is on 13.8 kV, E-715")
-    return [dict(tag=t, name=n, room=r, deck='6' if r else '23', kw=k, v=480, ph=3, cls=c, side=s, motor=not r, src='E', at=None, standby='standby' in n) for t, n, r, k, c, s in LATE31 if t not in t_]
+    return [dict(tag=t, name=n, room=r, deck='6' if r else '23', kw=k, v=480, ph=3, cls=c, side=s, motor=not r, src='E', at=None, standby='standby' in n) for t, n, r, k, c, s in LATE31 if t not in t_]+[dict(tag=f'POD-{r.id}', name='Chargers, hatch drives and lamps of four escape pods', room=r.id, deck=str(d.no), kw=4*POD_KW, v=208, ph=3, cls=1, side='AB'[r.fp.centroid.x < 0], motor=False, src='E', at=None, standby=False) for d in DK.values() for r in d.rooms if r.type == 'Escape pods']+[dict(tag=f'HD-29-{i}', name='Powered pressure door 3.18 x 3.60 of the halls on deck 29', room=min((r for r in DK[-4].rooms if r.type == 'Electrical room'), key=lambda r: math.dist((r.c.x, r.c.y) if hasattr(r.c, 'x') else (r.fp.centroid.x, r.fp.centroid.y), (x, y))).id, deck='24', kw=1.5, v=208, ph=3, cls=1, side='AB'[x < 0], motor=True, src='E', at=(x, y, -23.), standby=False) for i, (x, y) in HD29.items()]
 # ---------------------------------------------------------------- loads of the other trades
 GONE = ('GR-06R', 'GOP-RP', 'GOP-RS')      # panels and oil pumps of the generator rooms on deck 6, which are gone; for lists of other sets that still have them
 def others(quiet=False):
@@ -235,7 +236,7 @@ def niche(rid, w):
             c = np.array(q.interpolate(min(max(q.project(dp), w/2+.1), q.length-w/2-.1)).coords[0]); t = np.subtract(b, a)/math.dist(a, b); n = np.array((-t[1], t[0])); n = n if r.fp.contains(Point(c+n*.4)) else -n; body = Polygon([c-t*w/2+n*.02, c+t*w/2+n*.02, c+t*w/2+n*.55, c-t*w/2+n*.55])
             if r.fp.buffer(.03).contains(body) and (best is None or Point(c).distance(dp) < best[0]): best = (Point(c).distance(dp), tuple(c), tuple(t), tuple(n))
     return best and best[1:]
-HALL_DF = {'LP-': .1, 'OP-': .5, 'RCC-': .05, 'SU-': .1, 'CVF': 0., 'XV-': 0.}      # demand factors of machines that run seldom: chill-down pumps only before the engines start, sump pumps, fans of a permit, valves on the move
+HALL_DF = {'LP-': .1, 'OP-': .5, 'RCC-': .05, 'POD-': .25, 'HD-29': .05, 'SU-': .1, 'CVF': 0., 'XV-': 0.}      # demand factors of machines that run seldom: chill-down pumps only before the engines start, sump pumps, fans of a permit, valves on the move
 COOLERS = ('HHC-29-', 'OHC-29-', 'HWP-29-', 'OWP-29-')      # cooling machines that keep the propellant liquid, and their pumps: on transformers of their own in the heat halls
 LATE = ('SPB-26-', 'SXF-26-', 'TNK-22-', 'SXF-22-', 'SBP-', 'EHB-', 'DPC-', 'GR-A', 'GR-B')       # loads that came after the closets were placed: they go to the nearest closet, and move none
 CLOSET_SIDE = {'06R-1': 'B', '06R-2': 'A', '06R-3': 'B', '06R-4': 'A'}       # sides as laid out in routes/E.json
@@ -355,7 +356,7 @@ def build(quiet=False):
         if q['kw'] <= 0: continue
         pair = cl == 2 and q['motor'] and q['side'] == 'B' and (base_tag(q['tag']), q['room']) in twin and not q['tag'].startswith(('FCU', 'BV-')); bcls = 3 if pair else 2 if dual and q['motor'] and q['kw'] > 1 else cl; s = twin_side(code) if pair else s      # the second of two critical motors keeps off the critical board of the first: it hangs on deck board B
         l = add(kind='motor' if q['motor'] else 'rack' if q['src'] == 'T' else 'equip', room=rid, z=r.deck.z, code=code, desc=q['name'], tag=q['tag'], kw=q['kw'], v=q['v'], ph=q['ph'], pf=PF['motor'] if q['motor'] else PF['it'] if q['src'] == 'T' else PF['equip'], cls=cl, side=s, L=reach3(c['elec'][s], r), board=UPM[q['tag']] and f"AX-24-{UPM[q['tag']]}" if q['tag'] in UPM else f'LM-{code}-{s}' if cl == 1 and q['motor'] and q['v'] >= 240 else board(code, q['v'], bcls, s), df=0. if q['standby'] else DF_MOTOR if q['motor'] else .9, standby=q['standby'], motor=q['motor'], src=q['src'], two=q['src'] == 'T')      # two: a rack takes half from each of its two circuits, each can carry the whole
-        if (hall_ or q['tag'].startswith('RCC')) and not q['standby']: l.df = next((v for k, v in HALL_DF.items() if q['tag'].startswith(k)), l.df)
+        if (hall_ or q['tag'].startswith(('RCC', 'POD-', 'HD-29'))) and not q['standby']: l.df = next((v for k, v in HALL_DF.items() if q['tag'].startswith(k)), l.df)
         if hall_: l.L = hall_m(rid, at_hall(q['tag'], q['deck'])); l.place = 'aft halls'
         if q['tag'] in UPM: l.side = UPM[q['tag']]; l.L = reach3(EPU[l.side], r); l.code = EC_[l.side]; continue
         if q['src'] == 'T' and (s != nsd[code] or q.get('at')):
