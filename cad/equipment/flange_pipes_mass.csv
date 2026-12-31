@@ -1,0 +1,200 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"HHC-29-S1 Helium return, reducer",1,steel 304L,7900.0,0.001,0.01,0.0,79.620,-365.028,-20.869
+"HHC-29-S1 Helium return, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,79.335,-365.028,-20.520
+"HHC-29-S1 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,78.380,-362.400,-20.865
+"HHC-29-S1 Helium, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,78.667,-362.400,-20.243
+"HHC-29-S2 Helium return, reducer",1,steel 304L,7900.0,0.001,0.01,0.0,79.620,-374.028,-20.869
+"HHC-29-S2 Helium return, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,79.335,-374.028,-20.520
+"HHC-29-S2 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,78.380,-371.400,-20.865
+"HHC-29-S2 Helium, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,78.667,-371.400,-20.243
+"HCB-23-S1 Cold helium to coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,74.506,-263.062,4.084
+"HCB-23-S1 Cold helium to coil 1, vacuum jacket",1,steel 304L,7900.0,0.004,0.03,0.0,74.503,-263.062,4.087
+"HCB-23-S1 Helium from coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,74.480,-264.278,4.252
+"HCB-23-S1 Helium from coil 1, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,74.478,-264.278,4.255
+"HCB-23-S1 Cold helium to coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,74.187,-262.761,3.794
+"HCB-23-S1 Cold helium to coil 2, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,74.174,-262.761,3.799
+"HCB-23-S1 Helium from coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,74.130,-264.571,4.009
+"HCB-23-S1 Helium from coil 2, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,74.119,-264.570,4.015
+"HCB-23-S1 Helium return, reducer",1,steel 304L,7900.0,0.001,0.00,0.0,73.435,-263.062,3.294
+"HCB-23-S1 Helium return, pipe",1,steel 304L,7900.0,0.006,0.05,0.1,73.435,-262.286,3.557
+"HCB-23-S1 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,73.435,-264.278,3.222
+"HCB-23-S1 Helium, pipe",1,steel 304L,7900.0,0.007,0.05,0.1,73.003,-263.279,3.280
+"HCB-23-S2 Cold helium to coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,73.774,-260.738,4.239
+"HCB-23-S2 Cold helium to coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,73.773,-260.738,4.241
+"HCB-23-S2 Helium from coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,73.717,-259.522,4.439
+"HCB-23-S2 Helium from coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.06,0.1,73.716,-259.522,4.441
+"HCB-23-S2 Cold helium to coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,74.250,-260.914,3.777
+"HCB-23-S2 Cold helium to coil 2, vacuum jacket",1,steel 304L,7900.0,0.004,0.03,0.0,74.247,-260.914,3.780
+"HCB-23-S2 Helium from coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,74.180,-259.346,3.985
+"HCB-23-S2 Helium from coil 2, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,74.178,-259.346,3.987
+"HCB-23-S2 Helium return, reducer",1,steel 304L,7900.0,0.001,0.00,0.0,73.965,-260.738,3.294
+"HCB-23-S2 Helium return, pipe",1,steel 304L,7900.0,0.003,0.02,0.0,73.965,-260.965,3.554
+"HCB-23-S2 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,73.965,-259.522,3.222
+"HCB-23-S2 Helium, pipe",1,steel 304L,7900.0,0.007,0.05,0.1,74.438,-260.503,3.280
+"HHC-29-P1 Helium return, reducer",1,steel 304L,7900.0,0.001,0.01,0.0,-79.620,-364.173,-20.869
+"HHC-29-P1 Helium return, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,-79.335,-364.173,-20.520
+"HHC-29-P1 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,-78.380,-366.800,-20.865
+"HHC-29-P1 Helium, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,-78.667,-366.800,-20.243
+"HHC-29-P2 Helium return, reducer",1,steel 304L,7900.0,0.001,0.01,0.0,-79.620,-373.173,-20.869
+"HHC-29-P2 Helium return, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,-79.335,-373.173,-20.520
+"HHC-29-P2 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,-78.380,-375.800,-20.865
+"HHC-29-P2 Helium, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,-78.667,-375.800,-20.243
+"HCB-23-P1 Cold helium to coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-73.774,-263.062,4.239
+"HCB-23-P1 Cold helium to coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,-73.773,-263.062,4.241
+"HCB-23-P1 Helium from coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-73.717,-264.278,4.439
+"HCB-23-P1 Helium from coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.06,0.1,-73.716,-264.278,4.441
+"HCB-23-P1 Cold helium to coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-74.250,-262.886,3.777
+"HCB-23-P1 Cold helium to coil 2, vacuum jacket",1,steel 304L,7900.0,0.004,0.03,0.0,-74.247,-262.886,3.780
+"HCB-23-P1 Helium from coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-74.180,-264.454,3.985
+"HCB-23-P1 Helium from coil 2, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,-74.178,-264.454,3.987
+"HCB-23-P1 Helium return, reducer",1,steel 304L,7900.0,0.001,0.00,0.0,-73.965,-263.062,3.294
+"HCB-23-P1 Helium return, pipe",1,steel 304L,7900.0,0.006,0.05,0.1,-73.965,-262.286,3.557
+"HCB-23-P1 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,-73.965,-264.278,3.222
+"HCB-23-P1 Helium, pipe",1,steel 304L,7900.0,0.007,0.05,0.1,-74.438,-263.297,3.280
+"HCB-23-P2 Cold helium to coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-74.506,-260.738,4.084
+"HCB-23-P2 Cold helium to coil 1, vacuum jacket",1,steel 304L,7900.0,0.004,0.03,0.0,-74.503,-260.738,4.087
+"HCB-23-P2 Helium from coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-74.480,-259.522,4.252
+"HCB-23-P2 Helium from coil 1, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,-74.478,-259.522,4.255
+"HCB-23-P2 Cold helium to coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-74.187,-261.039,3.794
+"HCB-23-P2 Cold helium to coil 2, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,-74.174,-261.039,3.799
+"HCB-23-P2 Helium from coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-74.131,-259.235,4.008
+"HCB-23-P2 Helium from coil 2, vacuum jacket",1,steel 304L,7900.0,0.005,0.04,0.0,-74.121,-259.235,4.015
+"HCB-23-P2 Helium return, reducer",1,steel 304L,7900.0,0.001,0.00,0.0,-73.435,-260.738,3.294
+"HCB-23-P2 Helium return, pipe",1,steel 304L,7900.0,0.003,0.02,0.0,-73.435,-260.965,3.554
+"HCB-23-P2 Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,-73.435,-259.522,3.222
+"HCB-23-P2 Helium, pipe",1,steel 304L,7900.0,0.007,0.05,0.1,-73.003,-260.521,3.280
+"OHC-29-U Helium return, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,40.220,-375.829,-21.685
+"OHC-29-U Helium return, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,38.835,-375.829,-20.535
+"OHC-29-U Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,41.600,-376.460,-21.679
+"OHC-29-U Helium, pipe",1,steel 304L,7900.0,0.002,0.01,0.0,39.571,-376.460,-21.200
+"OCB-21-U Cold helium to coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-14.822,-297.362,12.900
+"OCB-21-U Cold helium to coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,-14.822,-297.362,12.900
+"OCB-21-U Helium from coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-14.822,-296.718,12.900
+"OCB-21-U Helium from coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,-14.822,-296.718,12.900
+"OCB-21-U Cold helium to coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-14.500,-297.456,12.900
+"OCB-21-U Cold helium to coil 2, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,-14.500,-297.456,12.900
+"OCB-21-U Helium from coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,-14.500,-296.624,12.900
+"OCB-21-U Helium from coil 2, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,-14.500,-296.624,12.900
+"OCB-21-U Helium return, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,-14.360,-297.362,10.457
+"OCB-21-U Helium return, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,-14.291,-298.806,11.450
+"OCB-21-U Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,-14.360,-296.718,10.460
+"OCB-21-U Helium, pipe",1,steel 304L,7900.0,0.002,0.01,0.0,-14.088,-298.370,11.047
+"OHC-29-L Helium return, pipe",1,steel 304L,7900.0,0.005,0.04,0.0,38.901,-372.429,-20.586
+"OHC-29-L Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,41.600,-373.060,-21.667
+"OHC-29-L Helium, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,39.569,-373.060,-21.200
+"OCB-32-L Cold helium to coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,29.178,-298.712,-31.100
+"OCB-32-L Cold helium to coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,29.178,-298.712,-31.100
+"OCB-32-L Helium from coil 1, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,29.178,-298.068,-31.100
+"OCB-32-L Helium from coil 1, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,29.178,-298.068,-31.100
+"OCB-32-L Cold helium to coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,29.500,-298.806,-31.100
+"OCB-32-L Cold helium to coil 2, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,29.500,-298.806,-31.100
+"OCB-32-L Helium from coil 2, inner pipe",1,steel 304L,7900.0,0.001,0.01,0.0,29.500,-297.974,-31.100
+"OCB-32-L Helium from coil 2, vacuum jacket",1,steel 304L,7900.0,0.007,0.05,0.1,29.500,-297.974,-31.100
+"OCB-32-L Helium return, pipe",1,steel 304L,7900.0,0.005,0.04,0.0,29.640,-299.155,-31.493
+"OCB-32-L Helium, reducer",1,steel 304L,7900.0,0.000,0.00,0.0,29.640,-298.068,-33.533
+"OCB-32-L Helium, pipe",1,steel 304L,7900.0,0.003,0.03,0.0,29.906,-298.985,-32.184
+"LP-32-1 Liquid hydrogen in, inner pipe",1,steel 304L,7900.0,0.127,1.00,1.0,53.240,-281.500,-34.500
+"LP-32-1 Liquid hydrogen in, vacuum jacket",1,steel 304L,7900.0,0.125,0.98,1.0,53.240,-281.500,-34.500
+"LP-32-1 Liquid hydrogen out, inner pipe",1,steel 304L,7900.0,0.057,0.45,0.4,46.200,-281.500,-33.050
+"LP-32-1 Liquid hydrogen out, vacuum jacket",1,steel 304L,7900.0,0.084,0.67,0.7,46.200,-281.500,-33.050
+"LP-32-2 Liquid hydrogen in, inner pipe",1,steel 304L,7900.0,0.127,1.00,1.0,53.240,-252.500,-34.500
+"LP-32-2 Liquid hydrogen in, vacuum jacket",1,steel 304L,7900.0,0.125,0.98,1.0,53.240,-252.500,-34.500
+"LP-32-2 Liquid hydrogen out, inner pipe",1,steel 304L,7900.0,0.057,0.45,0.4,46.200,-252.500,-33.050
+"LP-32-2 Liquid hydrogen out, vacuum jacket",1,steel 304L,7900.0,0.084,0.67,0.7,46.200,-252.500,-33.050
+"LP-32-3 Liquid hydrogen in, inner pipe",1,steel 304L,7900.0,0.022,0.18,0.2,49.410,-231.000,-34.950
+"LP-32-3 Liquid hydrogen in, vacuum jacket",1,steel 304L,7900.0,0.030,0.24,0.2,49.410,-231.000,-34.950
+"LP-32-3 Liquid hydrogen out, inner pipe",1,steel 304L,7900.0,0.031,0.24,0.2,45.400,-231.000,-33.260
+"LP-32-3 Liquid hydrogen out, vacuum jacket",1,steel 304L,7900.0,0.045,0.36,0.4,45.400,-231.000,-33.260
+"LP-32-4 Liquid hydrogen in, inner pipe",1,steel 304L,7900.0,0.127,1.00,1.0,-53.240,-281.500,-34.500
+"LP-32-4 Liquid hydrogen in, vacuum jacket",1,steel 304L,7900.0,0.125,0.98,1.0,-53.240,-281.500,-34.500
+"LP-32-4 Liquid hydrogen out, inner pipe",1,steel 304L,7900.0,0.057,0.45,0.4,-46.200,-281.500,-33.050
+"LP-32-4 Liquid hydrogen out, vacuum jacket",1,steel 304L,7900.0,0.084,0.67,0.7,-46.200,-281.500,-33.050
+"LP-32-5 Liquid hydrogen in, inner pipe",1,steel 304L,7900.0,0.127,1.00,1.0,-53.240,-252.500,-34.500
+"LP-32-5 Liquid hydrogen in, vacuum jacket",1,steel 304L,7900.0,0.125,0.98,1.0,-53.240,-252.500,-34.500
+"LP-32-5 Liquid hydrogen out, inner pipe",1,steel 304L,7900.0,0.057,0.45,0.4,-46.200,-252.500,-33.050
+"LP-32-5 Liquid hydrogen out, vacuum jacket",1,steel 304L,7900.0,0.084,0.67,0.7,-46.200,-252.500,-33.050
+"LP-32-6 Liquid hydrogen in, inner pipe",1,steel 304L,7900.0,0.022,0.18,0.2,-49.410,-231.000,-34.950
+"LP-32-6 Liquid hydrogen in, vacuum jacket",1,steel 304L,7900.0,0.030,0.24,0.2,-49.410,-231.000,-34.950
+"LP-32-6 Liquid hydrogen out, inner pipe",1,steel 304L,7900.0,0.031,0.24,0.2,-45.400,-231.000,-33.260
+"LP-32-6 Liquid hydrogen out, vacuum jacket",1,steel 304L,7900.0,0.045,0.36,0.4,-45.400,-231.000,-33.260
+"OP-32-1 Liquid oxygen in, inner pipe",1,steel 304L,7900.0,0.031,0.25,0.2,28.310,-295.200,-35.200
+"OP-32-1 Liquid oxygen in, vacuum jacket",1,steel 304L,7900.0,0.047,0.37,0.4,28.310,-295.200,-35.200
+"OP-32-1 Liquid oxygen out, inner pipe",1,steel 304L,7900.0,0.031,0.25,0.2,21.240,-295.200,-35.200
+"OP-32-1 Liquid oxygen out, vacuum jacket",1,steel 304L,7900.0,0.047,0.37,0.4,21.240,-295.200,-35.200
+"OP-32-2 Liquid oxygen in, inner pipe",1,steel 304L,7900.0,0.031,0.25,0.2,-28.310,-295.200,-35.200
+"OP-32-2 Liquid oxygen in, vacuum jacket",1,steel 304L,7900.0,0.047,0.37,0.4,-28.310,-295.200,-35.200
+"OP-32-2 Liquid oxygen out, inner pipe",1,steel 304L,7900.0,0.031,0.25,0.2,-21.240,-295.200,-35.200
+"OP-32-2 Liquid oxygen out, vacuum jacket",1,steel 304L,7900.0,0.047,0.37,0.4,-21.240,-295.200,-35.200
+"HT-32-1 liquid outlet, inner pipe",1,steel 304L,7900.0,0.065,0.51,0.5,61.500,-281.500,-33.225
+"HT-32-1 liquid outlet, vacuum jacket",1,steel 304L,7900.0,0.096,0.76,0.8,61.500,-281.500,-33.225
+"HT-32-1 vent and relief, inner pipe",1,steel 304L,7900.0,0.023,0.18,0.2,60.979,-281.500,33.695
+"HT-32-1 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.057,0.45,0.4,60.994,-281.500,33.710
+"HT-32-2 liquid outlet, inner pipe",1,steel 304L,7900.0,0.103,0.81,0.8,58.500,-252.500,-32.475
+"HT-32-2 liquid outlet, vacuum jacket",1,steel 304L,7900.0,0.152,1.20,1.2,58.500,-252.500,-32.475
+"HT-32-2 vent and relief, inner pipe",1,steel 304L,7900.0,0.024,0.19,0.2,58.458,-252.500,32.657
+"HT-32-2 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.062,0.49,0.5,58.477,-252.500,32.707
+"HT-32-3 liquid outlet, inner pipe",1,steel 304L,7900.0,0.101,0.80,0.8,51.000,-231.000,-32.950
+"HT-32-3 liquid outlet, vacuum jacket",1,steel 304L,7900.0,0.150,1.18,1.2,51.000,-231.000,-32.950
+"HT-32-3 vent and relief, inner pipe",1,steel 304L,7900.0,0.024,0.19,0.2,50.859,-231.000,33.042
+"HT-32-3 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.059,0.47,0.5,50.873,-231.000,33.056
+"HT-32-4 liquid outlet, inner pipe",1,steel 304L,7900.0,0.065,0.51,0.5,-61.500,-281.500,-33.225
+"HT-32-4 liquid outlet, vacuum jacket",1,steel 304L,7900.0,0.096,0.76,0.8,-61.500,-281.500,-33.225
+"HT-32-4 vent and relief, inner pipe",1,steel 304L,7900.0,0.023,0.18,0.2,-60.979,-281.500,33.695
+"HT-32-4 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.057,0.45,0.4,-60.994,-281.500,33.710
+"HT-32-5 liquid outlet, inner pipe",1,steel 304L,7900.0,0.103,0.81,0.8,-58.500,-252.500,-32.475
+"HT-32-5 liquid outlet, vacuum jacket",1,steel 304L,7900.0,0.152,1.20,1.2,-58.500,-252.500,-32.475
+"HT-32-5 vent and relief, inner pipe",1,steel 304L,7900.0,0.024,0.19,0.2,-58.458,-252.500,32.657
+"HT-32-5 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.062,0.49,0.5,-58.477,-252.500,32.707
+"HT-32-6 liquid outlet, inner pipe",1,steel 304L,7900.0,0.101,0.80,0.8,-51.000,-231.000,-32.950
+"HT-32-6 liquid outlet, vacuum jacket",1,steel 304L,7900.0,0.150,1.18,1.2,-51.000,-231.000,-32.950
+"HT-32-6 vent and relief, inner pipe",1,steel 304L,7900.0,0.024,0.19,0.2,-50.859,-231.000,33.042
+"HT-32-6 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.059,0.47,0.5,-50.873,-231.000,33.056
+"OT-21-1 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.028,0.22,0.2,-26.000,-287.937,9.860
+"OT-21-1 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.056,0.44,0.4,-26.000,-287.950,9.847
+"OT-21-1 vent and relief, inner pipe",1,steel 304L,7900.0,0.014,0.11,0.1,-26.000,-288.603,31.802
+"OT-21-1 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.038,0.30,0.3,-26.000,-288.600,31.850
+"OT-21-2 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.028,0.22,0.2,0.000,-287.937,9.860
+"OT-21-2 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.056,0.44,0.4,-0.000,-287.950,9.847
+"OT-21-2 vent and relief, inner pipe",1,steel 304L,7900.0,0.014,0.11,0.1,-0.000,-288.603,31.802
+"OT-21-2 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.038,0.30,0.3,-0.000,-288.600,31.850
+"OT-21-3 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.028,0.22,0.2,26.000,-287.937,9.860
+"OT-21-3 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.056,0.44,0.4,26.000,-287.950,9.847
+"OT-21-3 vent and relief, inner pipe",1,steel 304L,7900.0,0.014,0.11,0.1,26.000,-288.603,31.802
+"OT-21-3 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.038,0.30,0.3,26.000,-288.600,31.850
+"OT-32-1 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,-29.000,-282.549,-35.084
+"OT-32-1 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-29.000,-282.577,-35.090
+"OT-32-1 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-29.000,-282.632,-21.626
+"OT-32-1 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-29.000,-282.669,-21.616
+"OT-32-2 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,-14.500,-282.549,-35.084
+"OT-32-2 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-14.500,-282.577,-35.090
+"OT-32-2 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-14.500,-282.632,-21.626
+"OT-32-2 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-14.500,-282.669,-21.616
+"OT-32-3 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,-0.000,-282.549,-35.084
+"OT-32-3 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,0.000,-282.577,-35.090
+"OT-32-3 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,0.000,-282.632,-21.626
+"OT-32-3 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-0.000,-282.669,-21.616
+"OT-32-4 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,14.500,-282.549,-35.084
+"OT-32-4 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,14.500,-282.577,-35.090
+"OT-32-4 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,14.500,-282.632,-21.626
+"OT-32-4 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,14.500,-282.669,-21.616
+"OT-32-5 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,29.000,-282.549,-35.084
+"OT-32-5 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,29.000,-282.577,-35.090
+"OT-32-5 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,29.000,-282.632,-21.626
+"OT-32-5 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,29.000,-282.669,-21.616
+"OT-32-6 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,-22.572,-284.601,-24.397
+"OT-32-6 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,-22.572,-284.605,-24.400
+"OT-32-6 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-21.750,-282.632,-10.626
+"OT-32-6 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-21.750,-282.669,-10.616
+"OT-32-7 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,-8.072,-284.601,-24.397
+"OT-32-7 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,-8.072,-284.605,-24.400
+"OT-32-7 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-7.250,-282.632,-10.626
+"OT-32-7 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-7.250,-282.669,-10.616
+"OT-32-8 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,8.072,-284.601,-24.397
+"OT-32-8 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,8.072,-284.605,-24.400
+"OT-32-8 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,7.250,-282.632,-10.626
+"OT-32-8 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,7.250,-282.669,-10.616
+"OT-32-9 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,22.572,-284.601,-24.397
+"OT-32-9 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,22.572,-284.605,-24.400
+"OT-32-9 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,21.750,-282.632,-10.626
+"OT-32-9 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,21.750,-282.669,-10.616
+TOTAL,,,,,,43.7,0.218,-267.340,-20.822
