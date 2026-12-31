@@ -1,0 +1,37 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"section, outer skin 1.5, white",96,aluminium 6061,2700.0,0.331,0.89,85.7,0.000,-132.487,0.000
+"section, inner skin 1.5",96,aluminium 6061,2700.0,0.331,0.89,85.7,0.000,-132.487,0.000
+"section, honeycomb",96,"honeycomb, aluminium",30.0,51.051,1.53,147.0,0.000,-132.487,0.000
+"section, edge frame",96,aluminium 6061,2700.0,0.084,0.23,21.7,0.000,-132.487,0.000
+"section, loops of pipe",96,"pipe filled with ammonia, section",1203.7119113573406,0.318,0.38,36.7,0.000,-132.487,0.000
+"section, manifold in",96,aluminium 6061,2700.0,0.031,0.08,8.1,0.000,-132.487,0.000
+"section, manifold out",96,aluminium 6061,2700.0,0.031,0.08,8.1,0.000,-132.487,0.000
+"plates 300 x 2 over the joints, bolted",2,aluminium 6061,2700.0,0.302,0.82,1.6,0.000,-132.488,0.000
+"feet on the rails, sliding, held at x 15",2,steel S690QL,7850.0,1.033,8.11,16.2,0.000,-132.488,0.000
+"hoses DN50 from the headers, stainless with braid",24,"ammonia pipe, stainless",7900.0,0.072,0.57,13.7,0.000,-132.412,0.000
+"belly panel 4.5 m, outer skin 1.5, white",4,aluminium 6061,2700.0,0.105,0.28,1.1,0.000,-261.600,-54.003
+"belly panel 4.5 m, inner skin 1.5",4,aluminium 6061,2700.0,0.105,0.28,1.1,0.000,-261.610,-53.865
+"belly panel 4.5 m, honeycomb",4,"honeycomb, aluminium",30.0,9.190,0.28,1.1,0.000,-261.605,-53.933
+"belly panel 4.5 m, edge frame",4,aluminium 6061,2700.0,0.028,0.07,0.3,0.000,-261.605,-53.934
+"belly panel 4.5 m, loops of pipe",4,"pipe filled with ammonia, belly panel 4.5 m",1203.7119113573406,0.097,0.12,0.5,0.000,-261.601,-53.992
+"belly panel 4.5 m, manifold in",4,aluminium 6061,2700.0,0.020,0.05,0.2,0.000,-261.614,-53.819
+"belly panel 4.5 m, manifold out",4,aluminium 6061,2700.0,0.020,0.05,0.2,0.000,-261.614,-53.819
+"belly panel 9.3 m, outer skin 1.5, white",8,aluminium 6061,2700.0,0.216,0.58,4.7,0.000,-249.600,-52.536
+"belly panel 9.3 m, inner skin 1.5",8,aluminium 6061,2700.0,0.216,0.58,4.7,0.000,-249.625,-52.401
+"belly panel 9.3 m, honeycomb",8,"honeycomb, aluminium",30.0,19.183,0.58,4.6,0.000,-249.613,-52.468
+"belly panel 9.3 m, edge frame",8,aluminium 6061,2700.0,0.034,0.09,0.7,0.000,-249.613,-52.469
+"belly panel 9.3 m, loops of pipe",8,"pipe filled with ammonia, belly panel 9.3 m",1203.7119113573406,0.194,0.23,1.9,0.000,-249.602,-52.526
+"belly panel 9.3 m, manifold in",8,aluminium 6061,2700.0,0.042,0.11,0.9,0.000,-249.634,-52.356
+"belly panel 9.3 m, manifold out",8,aluminium 6061,2700.0,0.042,0.11,0.9,0.000,-249.634,-52.356
+"belly panel 9.7 m, outer skin 1.5, white",16,aluminium 6061,2700.0,0.225,0.61,9.7,0.000,-220.000,-46.289
+"belly panel 9.7 m, inner skin 1.5",16,aluminium 6061,2700.0,0.225,0.61,9.7,0.000,-220.017,-46.152
+"belly panel 9.7 m, honeycomb",16,"honeycomb, aluminium",30.0,20.016,0.60,9.6,0.000,-220.009,-46.220
+"belly panel 9.7 m, edge frame",16,aluminium 6061,2700.0,0.035,0.09,1.5,0.000,-220.009,-46.220
+"belly panel 9.7 m, loops of pipe",16,"pipe filled with ammonia, belly panel 9.7 m",1203.7119113573406,0.202,0.24,3.9,0.000,-220.001,-46.278
+"belly panel 9.7 m, manifold in",16,aluminium 6061,2700.0,0.044,0.12,1.9,0.000,-220.023,-46.107
+"belly panel 9.7 m, manifold out",16,aluminium 6061,2700.0,0.044,0.12,1.9,0.000,-220.023,-46.107
+rod 30 mm with ball ends,1,"rod, steel S690QL",7850.0,0.099,0.78,0.8,0.038,-223.855,-46.211
+fixed posts beside the headers,1,steel S690QL,7850.0,0.190,1.49,1.5,-0.319,-222.521,-45.903
+"guide posts, let the sections grow outwards",1,steel S690QL,7850.0,0.267,2.10,2.1,0.053,-219.127,-44.677
+hoses DN50 from the headers of the field,1,"ammonia pipe, stainless",7900.0,0.290,2.29,2.3,-0.000,-228.107,-47.471
+TOTAL,,,,,,492.5,-0.001,-146.074,-6.667

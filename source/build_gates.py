@@ -17,6 +17,14 @@ for e in (-1, 1):
         for dz in (-.25, 0, .25): cyl(s, f(W/2+.02+dx, 1.55+dz, .02), f(W/2+.02+dx, 1.55+dz, .036), .014, None, 6, MECH, STEEL, False)
     cyl(s, f(.15, 1.22, 0), f(.15, 1.22, .05), .05, None, 10, MECH, GUN); box(s, f(.15, 1.22, .055), (.035, .03, .24), PAINT, DRED, .006)      # handle for when the power is out
     text(s, 'PRESSURE DOOR', .062, f(W/2+.02, 2.2, .003), r, UP, PAINT, NAVY, 2); text(s, 'IT KNOWS YOU ARE THERE', .042, f(W/2+.02, 2.11, .003), r, UP, PAINT, DRED, 2); text(s, 'NO KNOCKING', .05, f(W/2+.02, .74, .003), r, UP, PAINT, NAVY, 2)
+W1 = 1.70; s1 = Sec('SingleLeaf')                                                          # one leaf for a doorway with a wall close on one side of it: the two fore doors of the jump drive hall. It hangs in the middle of the doorway and slides one way
+box(s1, (0, 0, H_/2+.012), (W1, 2*D, H_-.012), HULL, CREAM, .012); [box(s1, (e*(W1/2-.004), 0, H_/2+.012), (.012, 2*D-.03, H_-.03), MECH, BLK) for e in (-1, 1)]
+for e in (-1, 1):
+    n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z))
+    for z in (.42, 1.02, 1.98): box(s1, f(0, z, .012), (W1-.14, .03, .07), HULL, STEEL, .008)
+    box(s1, f(0, .22, .006), (W1-.1, .012, .22), PAINT, YEL); box(s1, f(0, 1.55, .008), (.60, .03, .56), MECH, GUN, .01); box(s1, f(0, 1.55, .016), (.48, .03, .44), GLASS, OFF)
+    for i in range(8): x = -.74+.19*i; q = [f(x+a, z, .0135) for a, z in ((0, .115), (.09, .115), (.17, .325), (.08, .325))]; s1.face(q if (q[1]-q[0]).cross(q[2]-q[0]).dot(n) > 0 else q[::-1], PAINT, BLK)
+    cyl(s1, f(.68, 1.22, 0), f(.68, 1.22, .05), .05, None, 10, MECH, GUN); box(s1, f(.68, 1.22, .055), (.035, .03, .24), PAINT, DRED, .006); text(s1, 'JUMP DRIVE', .10, f(0, 2.19, .003), r, UP, PAINT, NAVY, 2); text(s1, 'ONE LEAF.  THE OTHER ONE IS NEXT WEEK', .042, f(0, 2.10, .003), r, UP, PAINT, DRED, 2); text(s1, 'NO KNOCKING', .06, f(0, .74, .003), r, UP, PAINT, NAVY, 2)
 GW, GH, GD = halls.COLD['way']+.02, halls.COLD['way_h']+.02, .14                          # the wide doors in the ways to the cold store and the fore stores: insulated, 28 cm thick
 def wide(name, c, band, big, small, low):
     s = Sec(name); box(s, (GW/2+.008, 0, GH/2+.012), (GW-.016, 2*GD, GH-.024), HULL, c, .03); box(s, (.008, 0, GH/2+.012), (.016, 2*GD-.06, GH-.06), MECH, BLK)
@@ -35,11 +43,14 @@ for e in (-1, 1): [box(fr, (e*(GW-.05), b*(GD+.07), GH/2), (.10, .08, GH), PAINT
 [box(fr, (0, b*(GD+.07), GH-.07), (2*GW-.2, .08, .1), PAINT, YEL) for b in (-1, 1)]
 cold = wide('ColdLeaf', (.62, .66, .68), (.12, .32, .50), 'COLD', 'WERE YOU BORN IN A CARGO BAY', 'THE PEAS ARE ASLEEP'); fore = wide('ForeLeaf', CREAM, (.05, .16, .09), 'STORES', 'TAKE ONE.  PUT TWO BACK', 'THIS DOOR IS NOT FOR LOAN')
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-for q in (s, cold, fore, fr): q.fine = (0, 0)
-me, mc, mf, mr = mesh(s), mesh(cold), mesh(fore), mesh(fr); root = add('Gates', None); Z0 = halls.COLD['z0']
+for q in (s, s1, cold, fore, fr): q.fine = (0, 0)
+m1 = mesh(s1); me, mc, mf, mr = mesh(s), mesh(cold), mesh(fore), mesh(fr); root = add('Gates', None); Z0 = halls.COLD['z0']
 def gate(i, T, m, w, h):
     for k, a in (('A', 0.), ('B', math.pi)): o = add(f'Gate_{i:02d}_{k}', m, root, T @ M.Rotation(a, 4, 'Z')); o['slide'] = w-.03; o['width'] = w; o['height'] = h
-for i, (hall, p, n, words) in enumerate(halls.WAYS): gate(i, frame(p, n) @ M.Translation((0, BACK, 0)), me, W, H_)
+ONE = lambda hall, p: hall == 'jump' and p[1] == halls.JUMP['ways'][1]
+for i, (hall, p, n, words) in enumerate(halls.WAYS):
+    if ONE(hall, p): o = add(f'Gate_{i:02d}_A', m1, root, M.Translation(frame(p, n) @ V((0, BACK, 0))) @ M.Rotation(-math.pi/2, 4, 'Z')); o['slide'] = W1-.06; o['width'] = W1; o['height'] = H_; o['from'] = -W1/2      # towards the stern, away from the front wall
+    else: gate(i, frame(p, n) @ M.Translation((0, BACK, 0)), me, W, H_)
 NG = len(halls.WAYS)
 X2 = NG+21                                                                                 # second door of each way between hydrogen and oxygen: with the first one it makes a lock 2.8 m long, never both open (gates.rs)
 for j, i in enumerate(i for i, w in enumerate(halls.WAYS) if w[3] == 'OXYGEN'):

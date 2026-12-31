@@ -82,7 +82,7 @@ def draw(path):
     for r, c, w in ((118, AM, 3), (96, dim(AM, .5), 2), (62, WH, 3), (34, AM, 10)): p.d.ellipse((cx-r, cy-r, cx+r, cy+r), outline=c, width=w)
     for i in range(12): a = math.pi*i/6; p.l([(cx+64*math.cos(a), cy+64*math.sin(a)), (cx+94*math.cos(a), cy+94*math.sin(a))], GR if i != 4 else RD, 7)
     p.t(cx, cy, '81', 30, WH, 'mm')
-    for i, (a, b) in enumerate((('OUTPUT', '1.62 TW'), ('CORE', '4,210 K'), ('COOLANT', '318 K'), ('FIELD', '12.4 T'), ('PUMPS', '4 OF 4'))): p.t(300, 62+i*50, a, 15, dim(AM, .7)); p.t(300, 78+i*50, b, 23, WH)
+    for i, (a, b) in enumerate((('OUTPUT', '1.62 TW'), ('CORE', '4,210 K'), ('COOLANT', '1,200 K'), ('FIELD', '12.4 T'), ('PUMPS', '4 OF 4'))): p.t(300, 62+i*50, a, 15, dim(AM, .7)); p.t(300, 78+i*50, b, 23, WH)
     for i in range(7): k = (.8, .8, .79, .82, .8, .62, .8)[i]; x = 26+i*66; p.d.rectangle((x, 350, x+40, 450), dim(AM, .14)); p.d.rectangle((x, 450-100*k, x+40, 450), AM if i != 5 else RD); p.t(x+20, 458, i+1, 20, WH, 'ma')
     p.t(26, 324, 'THRUSTERS', 16, dim(AM, .7)); p.done()
     # ---- life support
@@ -203,8 +203,8 @@ def draw(path):
     for sd in (-1, 1):
         for k, y in ((0, 170), (1, 320)):
             X = lambda u: 500+sd*u; p.l([(X(100), y), (X(330), y)], HOT, 7); p.l([(X(330), y+44), (X(100), y+44)], COLD, 7); hx = X(380); p.box(min(X(330), X(470)), y-26, 140, 96, dim(WH, .6), dim(CY, .12)); [p.l([(X(340+i*20), y-14), (X(350+i*20), y+56)], dim(HOT if i < 3 else COLD, .9), 4) for i in range(6)]
-            px = X(215); p.d.ellipse((px-22, y+22, px+22, y+66), fill=(8, 14, 18), outline=GR, width=4); p.d.polygon([(px+sd*12, y+32), (px+sd*12, y+56), (px-sd*14, y+44)], GR); n = k+1+(0 if sd < 0 else 2); p.t(px, y+70, f'P{n}', 18, GR, 'ma'); p.t(X(165), y-26, f'{(912, 905, 918, 897)[n-1]} K', 18, HOT, 'ma'); p.t(hx, y-52, f'EXCHANGER {n}', 17, dim(WH, .8), 'ma')
-    for i, (a, b, c) in enumerate((('FLOW', '88.4 t/s', GR), ('PRESSURE', '14.9 MPa', GR), ('MAKE-UP', '0.02 t/s', GR), ('FINS', '604 K', AM))): p.t(24+i*246, 440, a, 18, dim(WH, .7)); p.t(24+i*246, 460, b, 25, c)
+            px = X(215); p.d.ellipse((px-22, y+22, px+22, y+66), fill=(8, 14, 18), outline=GR, width=4); p.d.polygon([(px+sd*12, y+32), (px+sd*12, y+56), (px-sd*14, y+44)], GR); n = k+1+(0 if sd < 0 else 2); p.t(px, y+70, f'P{n}', 18, GR, 'ma'); p.t(X(165), y-26, f'{('1,561', '1,558', '1,564', '1,556')[n-1]} K', 18, HOT, 'ma'); p.t(hx, y-52, f'EXCHANGER {n}', 17, dim(WH, .8), 'ma')
+    for i, (a, b, c) in enumerate((('LEAD', '66.0 t/s', GR), ('COLD LEG', '1,200 K', GR), ('ARGON OVER IT', '104 kPa', GR), ('FINS', '604 K', AM))): p.t(24+i*246, 440, a, 18, dim(WH, .7)); p.t(24+i*246, 460, b, 25, c)
     p.done()
     # ---- annunciator
     p = P('alarms', 'ALARMS', RD, '3 STANDING   0 NEW'); L_ = ('FIELD LOW', 'FLOW LOW', 'PUMP 1 TRIP', 'PUMP 2 TRIP', 'PUMP 3 TRIP', 'PUMP 4 TRIP', 'ROD DRIVE', 'CORE TEMP', 'FLUX HIGH', 'FLUX RATE', 'EXCH 1 LEAK', 'EXCH 2 LEAK', 'EXCH 3 LEAK', 'EXCH 4 LEAK', 'FIN TEMP', 'BUS A', 'BUS B', 'BATTERY', 'RAD LEVEL', 'DOOR OPEN', 'FIRE AFT', 'FILTERS', 'DRAIN TANK', 'CHAT FAULT')
