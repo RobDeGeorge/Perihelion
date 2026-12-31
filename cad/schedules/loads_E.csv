@@ -4273,18 +4273,21 @@ LC-06R-24,Corridor lights deck 17,,17,0.013,277,1,essential,B,no
 LW-06R-13,Stair lights deck 17,,17,0.016,277,1,life safety,B,no
 LW-06R-14,Stair lights deck 17,,17,0.016,277,1,life safety,A,no
 LX-06R-10,Exit signs deck 17,,17,0.004,277,1,life safety,B,no
+SC-06R-15,Corridor sockets deck 17,,17,0.171,120,1,normal,A,no
 LC-06R-25,Corridor lights deck 21,,21,0.013,277,1,life safety,B,no
 LC-06R-26,Corridor lights deck 21,,21,0.013,277,1,essential,A,no
 LC-06R-27,Corridor lights deck 21,,21,0.013,277,1,essential,B,no
 LW-06R-15,Stair lights deck 21,,21,0.016,277,1,life safety,B,no
 LW-06R-16,Stair lights deck 21,,21,0.016,277,1,life safety,A,no
 LX-06R-11,Exit signs deck 21,,21,0.004,277,1,life safety,B,no
+SC-06R-16,Corridor sockets deck 21,,21,0.171,120,1,normal,A,no
 LC-06R-28,Corridor lights deck 32,,32,0.013,277,1,life safety,B,no
 LC-06R-29,Corridor lights deck 32,,32,0.013,277,1,essential,A,no
 LC-06R-30,Corridor lights deck 32,,32,0.013,277,1,essential,B,no
 LW-06R-17,Stair lights deck 32,,32,0.016,277,1,life safety,B,no
 LW-06R-18,Stair lights deck 32,,32,0.016,277,1,life safety,A,no
 LX-06R-12,Exit signs deck 32,,32,0.004,277,1,life safety,B,no
+SC-06R-17,Corridor sockets deck 32,,32,0.171,120,1,normal,A,no
 LC-13-5,Corridor lights deck 14,,14,0.052,277,1,life safety,B,no
 LC-13-6,Corridor lights deck 14,,14,0.065,277,1,essential,A,no
 LC-13-7,Corridor lights deck 14,,14,0.065,277,1,essential,B,no

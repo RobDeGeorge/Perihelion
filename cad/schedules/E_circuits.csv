@@ -635,22 +635,25 @@ DB-06-B,11,11,Corridor sockets deck 6,120,0.171,1.5,20,12 AWG,12 AWG,68,0.98,2.1
 DB-06-B,12,12,Corridor sockets deck 6,120,0.171,1.5,20,12 AWG,12 AWG,68,0.98,2.14,1.2,100
 DB-06-B,13,13,Corridor sockets deck 6,120,0.171,1.5,20,10 AWG,10 AWG,73,0.68,1.85,1.2,150
 DB-06-B,15,15,Corridor sockets deck 6,120,0.171,1.5,20,10 AWG,10 AWG,73,0.68,1.85,1.2,150
-DB-06R-A,1,1/3/5,PDP-06R-1 10 power pressure doors: motors that open them,208,3.46,11.2,20,6 AWG,6 AWG,178,2.47,4.88,1.2,149
-DB-06R-A,2,2/4/6,PDP-06R-2 10 power pressure doors: motors that open them,208,3.7,11.9,20,4 AWG,4 AWG,218,2.12,4.53,1.2,183
-DB-06R-A,7,7/9/11,PDP-06R-3 10 power pressure doors: motors that open them,208,3.7,11.9,20,3 AWG,3 AWG,276,2.2,4.61,1.2,178
-DB-06R-A,8,8/10/12,PDP-06R-4 10 power pressure doors: motors that open them,208,3.34,10.8,20,6 AWG,6 AWG,190,2.54,4.95,1.2,140
-DB-06R-A,13,13/15/17,PDP-06R-5 10 power pressure doors: motors that open them,208,3.7,11.9,20,4 AWG,4 AWG,193,1.88,4.28,1.2,203
-DB-06R-A,14,14/16/18,PDP-06R-6 7 power pressure doors: motors that open them,208,2.47,8.0,20,6 AWG,6 AWG,190,1.88,4.29,1.2,140
-DB-06R-A,19,19,Corridor sockets deck 23,120,1.026,9.0,20,4 AWG,4 AWG,167,2.11,4.52,1.2,228
-DB-06R-A,20,20,Corridor sockets deck 23,120,0.855,7.5,20,2 AWG,2 AWG,286,2.0,4.41,1.2,214
-DB-06R-A,21,21,Corridor sockets deck 6,120,1.026,9.0,20,10 AWG,10 AWG,62,2.3,4.71,1.2,174
-DB-06R-A,22,22,Sockets 06RC04,120,0.855,7.5,20,10 AWG,10 AWG,37,1.75,4.15,1.2,270
-DB-06R-A,23,23,Corridor sockets deck 7,120,1.026,9.0,20,4 AWG,4 AWG,200,1.86,4.27,1.2,197
-DB-06R-A,24,24,Sockets 06RC04,120,0.684,6.0,20,12 AWG,12 AWG,37,2.35,4.76,1.2,174
-DB-06R-A,25,25,Corridor sockets deck 7,120,0.171,1.5,20,6 AWG,6 AWG,227,0.91,3.31,1.2,119
-DB-06R-A,26,26,Corridor sockets deck 15,120,0.171,1.5,20,6 AWG,6 AWG,239,0.95,3.36,1.2,114
-DB-06R-A,27,27,Corridor sockets deck 30,120,0.171,1.5,20,4 AWG,4 AWG,299,0.77,3.18,1.2,139
-DB-06R-A,29,29,Corridor sockets deck 6,120,0.342,3.0,20,10 AWG,10 AWG,90,1.67,4.08,1.2,125
+DB-06R-A,1,1/3/5,PDP-06R-1 10 power pressure doors: motors that open them,208,3.46,11.2,20,6 AWG,6 AWG,178,2.47,2.47,1.2,149
+DB-06R-A,2,2/4/6,PDP-06R-2 10 power pressure doors: motors that open them,208,3.7,11.9,20,4 AWG,4 AWG,218,2.12,2.12,1.2,183
+DB-06R-A,7,7/9/11,PDP-06R-3 10 power pressure doors: motors that open them,208,3.7,11.9,20,4 AWG,4 AWG,276,2.68,2.68,1.2,149
+DB-06R-A,8,8/10/12,PDP-06R-4 10 power pressure doors: motors that open them,208,3.34,10.8,20,6 AWG,6 AWG,190,2.54,2.54,1.2,140
+DB-06R-A,13,13/15/17,PDP-06R-5 10 power pressure doors: motors that open them,208,3.7,11.9,20,6 AWG,6 AWG,193,2.86,2.86,1.2,138
+DB-06R-A,14,14/16/18,PDP-06R-6 7 power pressure doors: motors that open them,208,2.47,8.0,20,6 AWG,6 AWG,190,1.88,1.88,1.2,140
+DB-06R-A,19,19,Corridor sockets deck 23,120,1.026,9.0,20,4 AWG,4 AWG,167,2.11,2.11,1.2,228
+DB-06R-A,20,20,Corridor sockets deck 23,120,0.855,7.5,20,3 AWG,3 AWG,286,2.59,2.6,1.2,173
+DB-06R-A,21,21,Corridor sockets deck 6,120,1.026,9.0,20,10 AWG,10 AWG,62,2.3,2.3,1.2,174
+DB-06R-A,22,22,Sockets 06RC04,120,0.855,7.5,20,12 AWG,12 AWG,37,2.94,2.94,1.2,174
+DB-06R-A,23,23,Corridor sockets deck 7,120,1.026,9.0,20,6 AWG,6 AWG,200,2.87,2.88,1.2,134
+DB-06R-A,24,24,Sockets 06RC04,120,0.684,6.0,20,12 AWG,12 AWG,37,2.35,2.35,1.2,174
+DB-06R-A,25,25,Corridor sockets deck 7,120,0.171,1.5,20,6 AWG,6 AWG,227,0.91,0.91,1.2,119
+DB-06R-A,26,26,Corridor sockets deck 15,120,0.171,1.5,20,6 AWG,6 AWG,239,0.95,0.95,1.2,114
+DB-06R-A,27,27,Corridor sockets deck 30,120,0.171,1.5,20,4 AWG,4 AWG,299,0.77,0.77,1.2,139
+DB-06R-A,28,28,Corridor sockets deck 17,120,0.171,1.5,20,10 AWG,10 AWG,84,0.79,0.79,1.2,134
+DB-06R-A,29,29,Corridor sockets deck 6,120,0.342,3.0,20,10 AWG,10 AWG,90,1.67,1.68,1.2,125
+DB-06R-A,30,30,Corridor sockets deck 32,120,0.171,1.5,20,8 AWG,8 AWG,144,0.9,0.9,1.2,120
+DB-06R-A,31,31,Corridor sockets deck 21,120,0.171,1.5,20,10 AWG,10 AWG,100,0.94,0.94,1.2,114
 DB-06R-B,1,1,Corridor sockets deck 6,120,1.026,9.0,20,10 AWG,10 AWG,73,2.2,3.53,1.2,151
 DB-06R-B,2,2,Corridor sockets deck 23,120,0.513,4.5,20,6 AWG,6 AWG,182,1.74,3.07,1.2,146
 DB-06R-B,3,3,Corridor sockets deck 7,120,1.026,9.0,20,4 AWG,4 AWG,214,2.18,3.51,1.2,186
@@ -666,7 +669,7 @@ DB-06RD-A,6,6,Sockets 06RK07,120,0.855,7.5,20,12 AWG,12 AWG,28,2.2,3.44,1.2,222
 DB-06RD-A,7,7,Corridor sockets deck 6,120,0.513,4.5,20,10 AWG,10 AWG,84,1.23,2.47,1.2,133
 DB-06RD-A,9,9,Sockets 06RK08,120,0.684,6.0,20,12 AWG,12 AWG,31,1.94,3.19,1.2,204
 DB-06RD-A,11,11,Corridor sockets deck 6,120,0.513,4.5,20,10 AWG,10 AWG,84,1.23,2.47,1.2,133
-DB-06RD-A,12,12,Corridor sockets deck 6,120,0.171,1.5,20,10 AWG,10 AWG,88,0.83,2.08,1.2,127
+DB-06RD-A,12,12,Corridor sockets deck 6,120,0.171,1.5,20,10 AWG,10 AWG,88,0.83,2.07,1.2,127
 DB-06RD-B,1,1,Corridor sockets deck 6,120,0.513,4.5,20,10 AWG,10 AWG,99,1.6,2.47,1.2,114
 DB-06RD-B,2,2,Corridor sockets deck 6,120,0.171,1.5,20,10 AWG,10 AWG,99,0.53,1.4,1.2,114
 DB-06RD-B,3,3,Sockets 06RK05,120,0.513,4.5,20,12 AWG,12 AWG,41,1.95,2.81,1.2,158
@@ -1757,10 +1760,10 @@ DL-06R-3,6,6,Sockets 06RS05,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,2.66,1.2,258
 DL-06R-5,1,1,Sockets 06RC06,120,0.855,7.5,20,6 AWG,6 AWG,121,2.42,3.03,1.2,205
 DL-06R-5,3,3,Sockets 06RC06,120,0.855,7.5,20,6 AWG,6 AWG,121,2.42,3.03,1.2,205
 DL-06R-5,5,5,Sockets 06RK01,120,0.855,7.5,20,6 AWG,6 AWG,110,2.19,2.81,1.2,222
-DL-06RD-2,1,1,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.07,1.2,245
-DL-06RD-2,2,2,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.07,1.2,245
-DL-06RD-2,3,3,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.07,1.2,245
-DL-06RD-2,5,5,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.07,1.2,245
+DL-06RD-2,1,1,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.06,1.2,245
+DL-06RD-2,2,2,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.06,1.2,245
+DL-06RD-2,3,3,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.06,1.2,245
+DL-06RD-2,5,5,Sockets 06RS03,120,0.171,1.5,20,12 AWG,12 AWG,24,0.39,1.06,1.2,245
 DL-06RD-3,1,1,Sockets 06RS02,120,1.197,10.5,20,12 AWG,12 AWG,23,2.52,3.65,1.2,259
 DL-06RD-3,2,2,Sockets 06RS02,120,0.171,1.5,20,12 AWG,12 AWG,23,0.36,1.5,1.2,259
 DL-06RD-3,3,3,Sockets 06RS02,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,2.21,1.2,259
@@ -1768,7 +1771,7 @@ DL-06RD-3,4,4,Sockets 06RS02,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,2.21,1.2,259
 DL-06RD-3,5,5,Sockets 06RS02,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,2.21,1.2,259
 DL-06RD-3,6,6,Sockets 06RS02,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,2.21,1.2,259
 DL-06RD-3,9,9,Sockets 06RS02,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,2.21,1.2,259
-DL-06RD-3,11,11,Sockets 06RS02,120,0.342,3.0,20,12 AWG,12 AWG,23,0.72,1.86,1.2,259
+DL-06RD-3,11,11,Sockets 06RS02,120,0.342,3.0,20,12 AWG,12 AWG,23,0.72,1.85,1.2,259
 DL-06RD-4,1,1,Sockets 06RP02,120,1.197,10.5,20,12 AWG,12 AWG,23,2.52,4.51,1.2,258
 DL-06RD-4,2,2,Sockets 06RP02,120,0.171,1.5,20,12 AWG,12 AWG,23,0.36,2.35,1.2,258
 DL-06RD-4,3,3,Sockets 06RP02,120,0.513,4.5,20,12 AWG,12 AWG,23,1.08,3.07,1.2,258
@@ -3308,7 +3311,7 @@ HB-06R-A,32,32/34/36,"OXR-21-LN1 Oxygen room, upper: normal lights, allowance",4
 HB-06R-A,37,37/39/41,"PRH-32-LN1 Propellant hall, starboard: normal lights, off at 1.0 % hydrogen, allowance",480,8.4,11.2,20,8 AWG,8 AWG,268,2.6,3.05,35.3,160
 HB-06R-A,38,38/40/42,"PRH-32-SO1 Propellant hall, starboard: sockets and welding outlets, live only with a permit, allowance",480,10.0,13.4,20,6 AWG,6 AWG,268,1.99,2.44,35.3,253
 HB-06R-A,43,43/45/47,"RBT-23-1 Reactor hall: dock of the robot on the crane rail, allowance",480,1.0,1.3,20,8 AWG,8 AWG,390,0.45,0.9,35.3,110
-HB-06R-A,44,44/46/48,"RCH-32-LN1 Reactor hall, floor and cells: normal lights A, allowance",480,5.5,7.4,20,10 AWG,10 AWG,188,1.8,2.24,35.3,150
+HB-06R-A,44,44/46/48,"RCH-32-LN1 Reactor hall, floor and cells: normal lights A, allowance",480,5.5,7.4,20,10 AWG,10 AWG,188,1.8,2.25,35.3,150
 HB-06R-A,49,49/51/53,"RCH-32-SO1 Reactor hall, floor and cells: sockets A, in the cells dead while a set runs, allowance",480,10.0,13.4,20,8 AWG,8 AWG,188,2.18,2.62,35.3,228
 HB-06R-A,50,50/52/54,"RSB-23-S Valve boxes of the aft radiators, starboard loop: 64 sections, 128 valves, chargers of their batteries, allowance",480,0.7,0.9,20,10 AWG,10 AWG,184,0.22,0.67,35.3,154
 HB-06R-A,55,55/57/59,"SHT-13-LN1 Shield tank, tunnel and dome: normal lights, allowance",480,1.1,1.5,20,8 AWG,8 AWG,296,0.38,0.82,35.3,146
@@ -3334,7 +3337,7 @@ HB-06R-A,110,110/112/114,"XV-15-34 Motor valve, fill and drain of the bow half, 
 HB-06R-A,115,115/117/119,"XV-15-35 Motor valve, riser to the top of the bow half",480,0.75,1.0,15,10 AWG,10 AWG,236,0.31,0.76,35.3,120
 HB-06R-A,116,116/118/120,"XV-32-42 Motor valve, cross line LO-36",480,1.5,2.1,15,8 AWG,8 AWG,316,0.55,1.0,35.3,136
 HB-06R-A,121,121/123/125,"XV-35-1 Motor valve, cistern drain",480,0.37,0.5,15,8 AWG,8 AWG,316,0.14,0.58,35.3,136
-HB-06R-A,122,122/124/126,"TX-06R-A, 15 kVA, to DB-06R-A",480,10.534,18.0,25,10 AWG,10 AWG,6,0.11,,35.3,
+HB-06R-A,122,122/124/126,"TX-06R-A, 15 kVA, to DB-06R-A",480,11.057,18.0,25,10 AWG,10 AWG,6,0.11,,35.3,
 HB-06R-A,127,127/129/131,Feeder to LM-06R-A,480,75.68,442.8,600,2 x 350 kcmil,1 AWG,6,0.03,,35.3,
 HB-06R-A,128,128/130/132,Feeder to LMV-06R-A,480,0.0,47.6,60,6 AWG,10 AWG,6,0.0,,35.3,
 HB-06R-A,133,133/135/137,Other supply to CB-06R,480,0.0,10.8,60,6 AWG,10 AWG,6,0.04,,35.3,
@@ -4276,7 +4279,7 @@ HL-06R-2,1,1/3/5,EQ-06RP05 Equipment,480,5.682,7.4,20,12 AWG,12 AWG,48,0.8,1.73,
 HL-06R-2,2,2/4/6,"TX-06R-2, 15 kVA, to DL-06R-2",480,5.011,18.0,25,10 AWG,10 AWG,6,0.05,,7.1,
 HL-06R-2,7,7,Fan coils 06RC10 RC12 RP05 RP06,277,1.014,4.3,20,12 AWG,12 AWG,48,0.67,1.6,7.1,327
 HL-06R-2,9,9,Lights 06RP05,277,0.848,3.2,20,12 AWG,12 AWG,48,0.71,1.64,7.1,327
-HL-06R-2,11,11,Lights 06RP06,277,0.16,0.6,20,12 AWG,12 AWG,24,0.07,1.0,7.1,615
+HL-06R-2,11,11,Lights 06RP06,277,0.16,0.6,20,12 AWG,12 AWG,24,0.07,0.99,7.1,615
 HL-06R-3,1,1/3/5,EQ-06RS05 Equipment,480,5.682,7.4,20,12 AWG,12 AWG,23,0.37,1.05,6.8,653
 HL-06R-3,2,2/4/6,"TX-06R-3, 15 kVA, to DL-06R-3",480,5.011,18.0,25,10 AWG,10 AWG,6,0.05,,6.8,
 HL-06R-3,7,7,Lights 06RS05 RS06,277,1.008,3.8,20,12 AWG,12 AWG,35,0.43,1.11,6.8,443
@@ -4354,9 +4357,9 @@ HL-06RD-5,14,14/16/18,HEH-23-3 Heat exchangers unit fan,480,5.6,7.8,15,12 AWG,12
 HL-06RD-5,19,19/21/23,HEH-23-5 Heat exchangers unit fan,480,5.6,7.8,15,12 AWG,12 AWG,40,0.65,1.97,12.0,408
 HL-06RD-5,20,20/22/24,HEH-23-7 Heat exchangers unit fan,480,5.6,7.8,15,12 AWG,12 AWG,40,0.65,1.97,12.0,408
 HL-06RD-5,25,25/27/29,"LDO-29-1 Oil unit that shuts the valves of the dump, starboard, only when the lead is at rest",480,1.5,2.1,15,12 AWG,12 AWG,40,0.17,1.5,12.0,408
-HL-06RD-5,26,26/28/30,LMP-26-P1 Water pump of the lead pump motors,480,1.394,1.9,15,12 AWG,12 AWG,40,0.16,1.49,12.0,408
+HL-06RD-5,26,26/28/30,LMP-26-P1 Water pump of the lead pump motors,480,1.394,1.9,15,12 AWG,12 AWG,40,0.16,1.48,12.0,408
 HL-06RD-5,31,31/33/35,LMP-26-P3 Shield water pump of the exchanger LMX,480,0.929,1.3,15,12 AWG,12 AWG,40,0.11,1.43,12.0,408
-HL-06RD-5,32,32/34/36,LMP-26-S1 Water pump of the lead pump motors,480,1.394,1.9,15,12 AWG,12 AWG,40,0.16,1.49,12.0,408
+HL-06RD-5,32,32/34/36,LMP-26-S1 Water pump of the lead pump motors,480,1.394,1.9,15,12 AWG,12 AWG,40,0.16,1.48,12.0,408
 HL-06RD-5,37,37/39/41,LMP-26-S3 Shield water pump of the exchanger LMX,480,0.929,1.3,15,12 AWG,12 AWG,40,0.11,1.43,12.0,408
 HL-06RD-5,38,38/40/42,NAC-32-1 Nacelle drives unit fan,480,2.8,3.9,15,12 AWG,12 AWG,40,0.32,1.65,12.0,408
 HL-06RD-5,43,43/45/47,"NAC-32-10 Nacelle drives unit fan, standby",480,2.8,3.9,15,12 AWG,12 AWG,40,0.32,1.65,12.0,408
@@ -4364,7 +4367,7 @@ HL-06RD-5,44,44/46/48,NAC-32-3 Nacelle drives unit fan,480,2.8,3.9,15,12 AWG,12 
 HL-06RD-5,49,49/51/53,"NAC-32-5 Nacelle drives unit fan, standby",480,2.8,3.9,15,12 AWG,12 AWG,40,0.32,1.65,12.0,408
 HL-06RD-5,50,50/52/54,NAC-32-6 Nacelle drives unit fan,480,2.8,3.9,15,12 AWG,12 AWG,40,0.32,1.65,12.0,408
 HL-06RD-5,55,55/57/59,NAC-32-8 Nacelle drives unit fan,480,2.8,3.9,15,12 AWG,12 AWG,40,0.32,1.65,12.0,408
-HL-06RD-5,56,56/58/60,"NGP-34-S Pump, glycol of the nitrogen heater, lower engine plant starboard",480,5.365,7.5,15,12 AWG,12 AWG,40,0.62,1.95,12.0,408
+HL-06RD-5,56,56/58/60,"NGP-34-S Pump, glycol of the nitrogen heater, lower engine plant starboard",480,5.365,7.5,15,12 AWG,12 AWG,40,0.62,1.94,12.0,408
 HL-06RD-5,61,61/63/65,PLT-15-1 Engine plants unit fan,480,5.6,7.8,15,12 AWG,12 AWG,40,0.65,1.97,12.0,408
 HL-06RD-5,62,62/64/66,"PLT-15-3 Engine plants unit fan, standby",480,5.6,7.8,15,12 AWG,12 AWG,40,0.65,1.97,12.0,408
 HL-06RD-5,67,67/69/71,PLT-15-4 Engine plants unit fan,480,5.6,7.8,15,12 AWG,12 AWG,40,0.65,1.97,12.0,408
@@ -5015,7 +5018,7 @@ LM-06R-A,7,7/9/11,"LDH-A2 Heating of both lead dump valves of pipe 2, circuit A,
 LM-06R-A,8,8/10/12,"LDH-A3 Heating of both lead dump valves of pipe 3, circuit A, always on, allowance",480,10.0,13.4,20,6 AWG,6 AWG,358,2.66,3.14,32.7,190
 LM-06R-A,13,13/15/17,"LDH-A4 Heating of both lead dump valves of pipe 4, circuit A, always on, allowance",480,10.0,13.4,20,6 AWG,6 AWG,358,2.66,3.14,32.7,190
 LM-06R-A,14,14/16/18,"BL-15-HS Hydrogen blower for FCR-S, on the bus of RCB-S",480,0.25,0.3,15,10 AWG,10 AWG,236,0.1,0.58,32.7,120
-LM-06R-A,19,19/21/23,"EAU-32-S1 Air unit of an energy hall, stays on the net of the ship",480,1.75,2.4,15,6 AWG,6 AWG,615,0.81,1.28,32.7,111
+LM-06R-A,19,19/21/23,"EAU-32-S1 Air unit of an energy hall, stays on the net of the ship",480,1.75,2.4,15,6 AWG,6 AWG,615,0.81,1.29,32.7,111
 LM-06R-A,20,20/22/24,EF-06-2A Exhaust and smoke fan,480,1.798,2.5,15,12 AWG,12 AWG,65,0.34,0.82,32.7,257
 LM-06R-A,25,25/27/29,"EHB-30-1 Spray booster, engine hall starboard (concept), no spark; gravity through a bypass if it fails",480,3.0,4.2,15,8 AWG,8 AWG,365,1.28,1.75,32.7,118
 LM-06R-A,26,26/28/30,"EV-15-HS Heater of the evaporator, reserve, on the bus of RCB-S",480,2.0,2.8,15,10 AWG,10 AWG,236,0.82,1.3,32.7,120
@@ -5023,7 +5026,7 @@ LM-06R-A,31,31/33/35,"EV-15-OS Heater of the evaporator, reserve, on the bus of 
 LM-06R-A,32,32/34/36,"FP2-32-S Hydrogen pump of the line to fuel cell A, runs only with the fuel cell",480,3.0,4.2,15,10 AWG,10 AWG,192,1.01,1.48,32.7,147
 LM-06R-A,37,37/39/41,"FPO-32-S Oxygen pump of the line to fuel cell A, runs only with the fuel cell",480,3.0,4.2,15,10 AWG,10 AWG,192,1.01,1.48,32.7,147
 LM-06R-A,38,38/40/42,"FSB-24-A Charger of the start battery for fuel cell unit A, E-721",480,10.0,14.0,25,10 AWG,10 AWG,156,2.73,3.2,32.7,181
-LM-06R-A,43,43/45/47,"HXF-06-2A Hydrogen extract fan, spark-proof",480,0.918,1.3,15,12 AWG,12 AWG,108,0.29,0.76,32.7,154
+LM-06R-A,43,43/45/47,"HXF-06-2A Hydrogen extract fan, spark-proof",480,0.918,1.3,15,12 AWG,12 AWG,108,0.29,0.77,32.7,154
 LM-06R-A,44,44/46/48,"HXF-17-P1 Roof exhaust fan of a propellant hall, explosion-proof",480,10.125,14.2,25,6 AWG,4 AWG,306,2.33,2.81,32.7,271
 LM-06R-A,49,49/51/53,"HXF-17-P3 Roof exhaust fan of a propellant hall, explosion-proof, standby",480,10.125,14.2,25,6 AWG,4 AWG,306,2.33,2.81,32.7,271
 LM-06R-A,50,50/52/54,"HXF-17-S1 Roof exhaust fan of a propellant hall, explosion-proof",480,10.125,14.2,25,6 AWG,4 AWG,306,2.33,2.81,32.7,271
