@@ -9,11 +9,13 @@ XN = 166.; MN = (51.8e6, 60.8e6)
 import json
 _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedules/ship_mass.json'); MASS = json.load(open(_f)); Y = np.array(MASS['y']); W = [np.array(MASS['light'])*1e3, np.array(MASS['heavy'])*1e3]      # kg in each slice of 2 m, without nacelles
 # steel added since the masses were counted, t from y to y (S-144 to S-154); its places stay
-ADD = [(14800, -418, -246, 'pylons'), (9100, -185, 130, 'spine, 50 mm'), (1300, -185, 130, 'hatches'), (11400, -302, -170, 'hull aft of the spine, joints'), (3300, -412, -302, 'stiffeners aft'), (1212, -267, -264, 'tie TB1'), (10100, -262, -190, 'jump hall, floor and roof'), (970, -357, -354, 'wall of the shield tank'), (2800, -468, -462, 'behind the rear engines'), (4860, -300, -213, 'floors, hydrogen'), (2740, -300, -278, 'floors, oxygen'), (5870, -384, -304, 'floor FL7 under the reactor')]
+ADD = [(14800, -418, -246, 'pylons'), (10800, -185, 130, 'spine, 55 and 38 mm'), (1300, -185, 130, 'hatches'), (11400, -302, -170, 'hull aft of the spine, joints'), (3300, -412, -302, 'stiffeners aft'), (1212, -267, -264, 'tie TB1'), (10100, -262, -190, 'jump hall, floor and roof'), (970, -357, -354, 'wall of the shield tank'), (2800, -468, -462, 'behind the rear engines'), (4860, -300, -213, 'floors, hydrogen'), (2740, -300, -278, 'floors, oxygen'), (6150, -384, -304, 'floor FL7 under the reactor')]
 _R = [(5153, 205, 265), (9776, 266, 360), (2359, 154, 191), (3614*2, -425, -388), (2077*2, -346, -304), (2736, -386, -356), (4544, -300, -213), (1656, -300, -278), (2208, -425, -388), (10618, -170, 128), (5431, 395, 470), (1197, 205, 265), (1829, 266, 360), (735, 154, 191)]          # S-155; in the light ship a third is taken as already in the allowance for the halls (Captain)
 for _t, _a, _b in _R:
     _k = (Y >= _a) & (Y <= _b)
     for _w, _f in zip(W, (39.4/59.4, 1.)): _w[_k] += _f*_t*1e3/_k.sum()
+_H = [(3700, 205, 265), (1960, 266, 360), (2200, 154, 191), (21280, -425, -384), (6280, -386, -300), (4130, -304, -278)]          # walls of the big halls, S-157
+for _t, _a, _b in _H: _i = (Y >= _a) & (Y <= _b); [_w.__setitem__(_i, _w[_i]+_t*1e3/_i.sum()) for _w in W]
 _k, _c = (Y >= -470) & (Y <= -300), (Y >= -356) & (Y <= -332)          # the reactor stands at y -344, not spread over the allowance
 for _w, _t in zip(W, (7700., 27200.)): _w[_k] -= _t*1e3/_k.sum(); _w[_c] += _t*1e3/_c.sum(); assert _w.min() >= 0
 for _t, _a, _b, _n in ADD: _k = (Y >= _a) & (Y <= _b); [_w.__setitem__(_k, _w[_k]+_t*1e3/_k.sum()) for _w in W]
@@ -91,7 +93,7 @@ VS = max(sum(abs(c[n][0]['V']) for n in PYL) for c in (C1, C2)); tq = VS/(2*.025
 head('23  The ship as one beam (S-148)')
 SR = 25.; OCT = [(k*x, z) for k, L_ in ((1, 1), (-1, -1)) for x, z in [(.42*SR, SR), (SR, .42*SR), (SR, -.42*SR), (.42*SR, -SR)][::L_]]; YCH = -60.          # outline of the spine as in source/build_ship.py
 PER = sum(math.dist(OCT[i], OCT[(i+1) % 8]) for i in range(8)); IU = sum(math.dist(p, q)*(p[0]**2+q[0]**2+p[0]*q[0])/3 for p, q in zip(OCT, OCT[1:]+OCT[:1]))          # round, m; second moment for 1 m of plate
-TA_, TF_, T0_ = 50., 35., 25.          # plate aft of YCH, ahead of it, plate of the rest of the hull
+TA_, TF_, T0_ = 55., 38., 25.          # plate aft of YCH, ahead of it, plate of the rest of the hull
 tsp = lambda y: TA_ if y < YCH else TF_
 ASP = lambda y: PER*tsp(y)/1e3; ZSP = lambda y: IU*tsp(y)/1e3/SR
 def cut(i, case, y):
@@ -109,7 +111,7 @@ def ls1(tp, hw=180., tw=12., bf=140., tf=20.):
 say(f'Weight does not bend the ship: each deck and its field plates pull on what stands between them, so the pull closes in place. What bends the ship is the push of the drives. The narrow part is the spine, y -185 to 130, a tube with eight sides, 50 m across and {PER:.0f} m round. The beams outside it at x 83, which hold the containers, have no diagonals to the spine and are not counted.')
 say(f'Both drives push the hull ahead of them with up to {max(t[1] for t in TAB)/1e6:.0f} MN. One drive alone turns the ship with {AL*1e4:.1f} x 10⁻⁴ rad/s² and bends the spine with up to {max(t[3] for t in TAB)/1e9:.1f} GNm, factor 2.0 included. At the bow that is {AL*(500-CG):.2f} m/s² sideways, under the 0.5 m/s² all equipment is made for.')
 say(f'The usual hull plate of 25 mm is not enough here: {S25B:.0f} MPa of {FH:.0f}. So the plate is {TA_:.0f} mm from the reactor to y {YCH:.0f} and {TF_:.0f} mm from there to the tower. Pushed along the ship, 25 mm between ring frames 1.60 m apart gives way at {SCR0:.0f} MPa. Stiffeners LS1 along the ship, T 180 x 12 + 140 x 20 every {b_/1e3:.1f} m, run through the ring frames and prevent that: {ls1(TA_)[1]:.0f} and {ls1(TF_)[1]:.0f} MPa.')
-for nm, tp, f in (('Spine aft, plate 50', TA_, lambda y: y < YCH), ('Spine fore, plate 35', TF_, lambda y: y >= YCH)):
+for nm, tp, f in ((f'Spine aft, plate {TA_:.0f}', TA_, lambda y: y < YCH), (f'Spine fore, plate {TF_:.0f}', TF_, lambda y: y >= YCH)):
     for m, k in (('one drive fails', 6), ('both drives, with 1.35', 5)): check(nm, m, max(t[k] for t in TAB if f(t[0])), ls1(tp)[1], 'MPa')
 VQ = max(t[4]/ (ASP(t[0])/2) for t in TAB)/1e6; check('Spine', 'shear, one drive fails', VQ, FH/math.sqrt(3), 'MPa')
 WM = [(m.sum()/1e3) for m in W]
