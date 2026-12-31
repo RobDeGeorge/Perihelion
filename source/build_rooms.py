@@ -65,7 +65,7 @@ for r in PLAN['rooms']:
     kind = r['type']; mv = door_move.MOVES.get(r['id'])
     if mv and mv[0]: t = templates[kind]; kind += ' '+r['id']; templates[kind] = {**t, 'file': t['file'][:-4]+f"_{r['id'].lower()}.glb", 'collider': t['file'][:-4]+f"_{r['id'].lower()}_collider.glb", 'variants': [f'Setting_{mv[2]}']}      # a model of its own, made by build_room.py with DOOR=<room id>
     gen = genroom.ROOMS.get(r['id'])
-    if gen is not None: kind += ' '+r['id']; templates[kind] = dict(file='room_generator.glb', collider='room_generator_collider.glb', half=[mach.HX, mach.HY], height=[-.5, 3.4], variants=['Setting_A', 'Setting_B'], lamps=[dict(at=B(V(p)), strength=round(q*2.4, 2), range=w, colour=mach.COLOUR[c_]) for p, q, w, c_ in genroom.LAMPS])      # the four with a turbine generator and sodium
+    if gen is not None: kind += ' '+r['id']; templates[kind] = dict(file='room_generator.glb', collider='room_generator_collider.glb', half=[mach.HX, mach.HY], height=[-.5, 3.4], variants=['Setting_A', 'Setting_B'], lamps=[dict(at=B(V(p)), strength=round(q*2.4, 2), range=w, colour=mach.COLOUR[c_]) for p, q, w, c_ in genroom.LAMPS])      # the four that held the turbine generators
     place.append(dict(id=r['id'], type=kind, at=B(o), yaw=round(math.atan2(out.y, out.x)-math.pi/2, 5), door=round(door, 3), variant=(2*k if r['type'] == 'Operations room' else k) % max(3, len(templates[r['type']]['variants'])) if kind == r['type'] else gen or 0, shut=[i+1 for i in miss]))
 json.dump(dict(templates=templates, rooms=place), open(f'{OUT}/rooms.json', 'w')); print('rooms placed', len(place), 'shuttered windows', sum(len(p['shut']) for p in place), 'doors off centre', [(p['id'], p['door']) for p in place if abs(p['door']) > .1])
 
