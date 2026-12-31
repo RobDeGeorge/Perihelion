@@ -53,6 +53,54 @@ def oxygen_ways(pkl):
     f1, f2 = (at(k*PX, O_['y1']-3.3, O_['low'][0]) for k in (1, -1)); D1 = dj(G, indices=lo); two = np.minimum(D1, dj(G, indices=f2)+D1[f1])          # a second lock like the first at x -8.3: the same way from the foot of its steps
     for n, d in (('lower to stairs P or a second lock', two), ('lower to the second lock alone', dj(G, indices=f2)+D1[f1])): d = np.where(np.isfinite(d[L]), d[L], -1); k = int(np.argmax(d)); o[n] = [round(float(d[k]), 1), *[round(float(q), 1) for q in P[L[k]]]]
     json.dump(dict(key=key(), walks=o), open(OUT, 'w'), indent=0); return o
+COUNT_ = f'{HERE}/schedules/A_ways_count.json'; SPEED = dict(healthy=(1.0, .5), carried=(.4, .25))          # m/s on the level and along a stair, cad/COORDINATION.md, rule before a jump
+def count_ways(pkl, part):
+    """Before a jump everybody aft of the count line walks forward to gate HD-23-7, and in an evacuation to the nearest escape pod room. Metres, metres of stair in them and minutes, place by place. The fastest way is taken, stairs at their own speed. Run: python arch_routes.py count walk.pkl"""
+    import pickle, numpy as np, halls as H; from scipy.sparse import coo_matrix
+    lo, hi = (-9e9, -40.) if part == 'aft' else (-300., 9e9); pts, keys, ed = pickle.load(open(pkl, 'rb')); ok = [i for i, p in enumerate(pts) if lo < p[1] < hi]; K = {keys[i] for i in ok}; tmp = f'{pkl}.count{os.getpid()}'; pickle.dump(([pts[i] for i in ok], [keys[i] for i in ok], [e for e in ed if e[0] in K and e[1] in K]), open(tmp, 'wb')); del pts, keys, ed, K, ok
+    src = open(f'{SRC_}/check_routes.py').read().split('safe = []')[0].replace('import json, sys, json', 'import json, json'); v = dict(sys=type('S', (), dict(argv=['', SHIP, tmp], exit=None))); exec(compile(src, 'check_routes.py', 'exec'), v); P, G, T, dj = (v[k] for k in ('P', 'G', 'T', 'dijkstra')); os.remove(tmp); C = G.tocoo(); del G; up = abs(P[C.row, 2]-P[C.col, 2]) > .05; t_ = {k: coo_matrix((C.data/np.where(up, b, a), (C.row, C.col)), shape=C.shape).tocsr() for k, (a, b) in SPEED.items()}
+    L = json.load(open(f'{SHIP}/layout.json')); R = json.load(open(f'{SHIP}/deck_plan.json'))['rooms']; pod = {r['id'] for r in R if r['type'] == 'Escape pods'}; door = {}
+    for d in L:
+        for q in d['doors']:
+            if q['kind'] == 'room': door.setdefault(q['room'], []).append((*q['p'], d['floor']))
+    at = lambda p, m=1.2: (lambda q: int(q[1]) if q[0] < m else None)(T.query(p)); pods = {}
+    for i in sorted(pod):
+        for p in door[i]:
+            n = at(p)
+            if n is not None and (P[n, 1] < H.COUNT) == (part == 'aft'): pods[n] = i
+    def walk(src):
+        """minutes both ways, and along the fastest way of a healthy person its metres and its metres of stair"""
+        D, pr, S = dj(t_['healthy'], indices=src, min_only=True, return_predecessors=True); c = dj(t_['carried'], indices=src, min_only=True); return D, pr, S, c
+    def worst(q, m):
+        D, pr, S, c = q; m = m[np.isfinite(D[m])]
+        if not len(m): return None
+        k = int(m[np.argmax(D[m])]); i = k; a = b = 0.
+        while pr[i] >= 0: j = int(pr[i]); l = float(np.linalg.norm(P[i]-P[j])); a += l; b += l*(abs(P[i, 2]-P[j, 2]) > .05); i = j
+        return dict(m=round(a, 1), stair=round(b, 1), min=round(float(D[k])/60, 2), carried=round(float(c[m].max())/60, 2), at=[round(float(e), 1) for e in P[k]], to=pods.get(int(S[k]), ''), places=int(len(m)))
+    x, y, z = P.T; box = lambda x0, x1, y0, y1, z0, z1: np.where((abs(x) > x0) & (abs(x) < x1) & (y > y0) & (y < y1) & (z > z0-.6) & (z < z1))[0]; h = H.HALL; e = H.ENGINE; p = H.PLANT; pr_ = H.PROP; o = H.OXY; n_ = H.NAC; en = H.ENERGY; ht = H.HEAT; ja = H.JUMP; sp = H.SPINE; g_ = H.SHIELD; k_ = H.CIST
+    HA = {'Reactor hall': (0, h['hx'], h['y0'], h['y1'], h['z0'], h['z1']), 'Heat exchanger halls': (ht['x0'], ht['x1'], ht['aft'][0], ht['fore'][1], ht['z0'], ht['z1']), 'Engine halls': (e['x0'], e['x1'], e['y0'], e['y1'], e['z0'], e['z1']), 'Upper engine plant': (0, p['hx'], p['y0'], p['y1'], *p['up']), 'Lower engine plant': (0, p['hx'], p['y0'], p['y1'], *p['low']), 'Nacelle drives': (n_['x']-n_['half'], n_['x']+n_['half'], n_['y0'], n_['y1'], n_['floor'], n_['top']), 'Energy stores': (en['x']-20, en['x']+3.2, en['y0'], en['y1'], en['z0'], en['z1']), 'Propellant halls': (pr_['x0'], 81, pr_['y0'], pr_['y1'], pr_['floor'], pr_['top']), 'Upper oxygen room': (0, o['hx'], o['y0'], o['y1'], *o['up']), 'Lower oxygen room': (0, o['hx'], o['y0'], o['y1'], *o['low']), 'Shield tank, tunnel': (abs(g_['x'])-9, abs(g_['x'])+9, g_['y0'], g_['y1'], g_['deck'], g_['deck']+3), 'Coolant cistern': (0, k_['hx'], k_['y0'], k_['y1'], k_['z0'], k_['z1']), 'Jump drive hall': (3.2, ja['hx'], ja['y0'], ja['y1'], ja['z0'], ja['z1']), 'Spine cargo bays': (sp['x0'], sp['x1'], sp['y0'], sp['y1'], sp['z0'], sp['z1'])} if part == 'aft' else {}
+    fl = lambda r: np.where((abs(z-r['floor_y']) < .3) & (y < 1e9) & (x > min(a[0] for a in r['footprint'])) & (x < max(a[0] for a in r['footprint'])) & (y > min(-a[2] for a in r['footprint'])) & (y < max(-a[2] for a in r['footprint'])))[0]; own = [r for r in R if (sum(-a[2] for a in r['footprint'])/len(r['footprint']) < H.COUNT) == (part == 'aft')]; out = dict(key=key())
+    q = walk(sorted(pods)); out['pod_rooms'] = sorted(set(pods.values())); out['pods'] = {r['id']: w for r in own for w in [worst(q, fl(r))] if w}; out['pods_halls'] = {k: w for k, b in HA.items() for w in [worst(q, box(*b))] if w}
+    if part == 'aft':
+        i = at((0., H.COUNT+1., 0.)); q = walk([i]); side = lambda m: m[y[m] < H.COUNT]; out['gate'] = {k: w for k, b in HA.items() for w in [worst(q, box(*b) if k != 'Spine cargo bays' else side(box(*b)))] if w}; out['gate']['Main corridor aft of the line'] = worst(q, side(box(-1, 2.7, -500, H.COUNT, 0, 1)))
+        out['gate_rooms'] = {r['id']: w for r in own for w in [worst(q, fl(r))] if w}; out['gate_all'] = worst(q, np.where((y < H.COUNT) & np.isfinite(dj(t_['healthy'], indices=[i], min_only=True)))[0])
+        # with a wheelchair: the lifts at the aft lobby serve decks 3 to 6 and 23. On the level to a lift door, then from the lobby of deck 23 to the gate
+        lift = {}; dj1 = lambda n: dj(t_['healthy'], indices=[n], min_only=True)
+        for d in L:
+            for u in d['doors']:
+                if u['kind'] == 'lift' and u['p'][1] < H.COUNT and d['floor'] in (0, 68, 72, 76, 80):
+                    n = at((*u['p'], d['floor']))
+                    if n is not None: lift.setdefault(round(d['floor']), []).append(n)
+        base = min(float(q[0][n]) for n in lift[0]); wh = {}; e_ = abs(P[C.row, 2]-P[C.col, 2]) < .05; flat = coo_matrix((C.data[e_], (C.row[e_], C.col[e_])), shape=C.shape).tocsr()
+        for f_, ns in lift.items():
+            if f_: d_ = dj(flat, indices=ns, min_only=True); m = np.concatenate([fl(r) for r in own if abs(r['floor_y']-f_) < .1]); m = m[np.isfinite(d_[m])]; wh[f_] = dict(m=round(float(d_[m].max()), 1), places=int(len(m)))
+        out['wheels'] = dict(decks=wh, corridor=round(base, 1))
+    else: m = [at((s*3.6, b, 0.), 1.) for s in (1, -1) for b in sp['slots'] if b > H.COUNT]; assert None not in m; out['bays_out'] = worst(walk(m), box(sp['x0'], sp['x1'], sp['y0'], sp['y1'], sp['z0'], sp['z1']))          # the cargo bays, one hall on each side, out by the eight doors forward of the line
+    json.dump(out, open(f'{COUNT_}.{part}', 'w'), indent=0)
+def count_join():
+    A_, B_ = (json.load(open(f'{COUNT_}.{p}')) for p in ('aft', 'fore')); assert A_['key'] == B_['key'] == key(); json.dump({**B_, **A_, 'pods': {**A_['pods'], **B_['pods']}, 'pod_rooms': [B_['pod_rooms'], A_['pod_rooms']]}, open(COUNT_, 'w'), indent=0); [os.remove(f'{COUNT_}.{p}') for p in ('aft', 'fore')]
+@__import__('functools').lru_cache(None)
+def count(): return json.load(open(COUNT_))
 @__import__('functools').lru_cache(None)
 def ox(): return {k: v[0] for k, v in json.load(open(OUT))['walks'].items()}
 _d = {}
@@ -113,5 +161,10 @@ def dot(ax, T, h, off=(8, 4)):
     """the worst place of a hall on its plan"""
     from sheet import t2; ax.plot(*t2(h['at'][:2]), marker='o', ms=4.5, c='#d0202e', zorder=9, clip_on=False); import arch_plan as P; P.side_label(T, t2(h['at'][:2]), [f"{h['safe']:.0f} m"], 7, '#d0202e', reach=(6, 9, 12, 16, 22))
 if __name__ == '__main__' and sys.argv[1] == 'oxygen': print(oxygen_ways(sys.argv[2])); sys.exit()
+if __name__ == '__main__' and sys.argv[1] == 'count':
+    import subprocess
+    if len(sys.argv) > 3: count_ways(sys.argv[2], sys.argv[3])
+    else: [subprocess.run([sys.executable, __file__, 'count', sys.argv[2], p], check=True) for p in PARTS]; count_join()
+    sys.exit()
 if __name__ == '__main__' and len(sys.argv) > 2: measure(sys.argv[1], sys.argv[2]); sys.exit()          # each half in a process of its own, to give the memory back
 if __name__ == '__main__': import subprocess; [subprocess.run([sys.executable, __file__, sys.argv[1], p], check=True) for p in PARTS]; join(); print(json.dumps(data()['halls'], indent=0)[:6000]); print(data()['not_reached'], sum(v > 60 for v in data()['rooms'].values()), 'rooms over 60 m')

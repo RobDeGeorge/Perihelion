@@ -1,0 +1,23 @@
+Room,Deck,Part,Leaves to,x,y,m²,Doors,Seats,Stair,m to it
+06TP02,6,forward,port,-22,206,113,1,24,Stairs A,23
+06TS02,6,forward,starboard,22,206,113,1,24,Stairs A,18
+23EP02,23,forward,port,-93,172,113,1,24,Stairs JP,24
+23EP06,23,forward,port,-84,289,113,1,24,Stairs GP,26
+23EP10,23,forward,port,-63,349,113,1,24,Stairs HP,23
+23ES02,23,forward,starboard,93,172,113,1,24,Stairs JS,24
+23ES06,23,forward,starboard,84,289,113,1,24,Stairs GS,26
+23ES10,23,forward,starboard,63,349,113,1,24,Stairs HS,23
+24EP03,24,forward,port,-103,195,113,1,24,Stairs JP,39
+24EP05,24,forward,port,-89,273,113,1,24,Stairs GP,43
+24EP08,24,forward,port,-68,333,113,1,24,Stairs GP,29
+24EP10,24,forward,port,-57,365,113,1,24,Stairs HP,9
+24ES03,24,forward,starboard,103,195,113,1,24,Stairs JS,39
+24ES05,24,forward,starboard,89,273,113,1,24,Stairs GS,43
+24ES08,24,forward,starboard,68,333,113,1,24,Stairs GS,29
+24ES10,24,forward,starboard,57,365,113,1,24,Stairs HS,9
+36HF01,36,forward,bow,19,254,113,1,24,Stairs D,21
+03RS01,3,aft,starboard,20,-412,113,1,24,Stairs L,20
+06RP04,6,aft,port,-22,-359,113,1,24,Stairs M,15
+06RP07,6,aft,port,-20,-301,113,1,24,Stairs R,48
+06RS04,6,aft,starboard,22,-359,113,1,24,Stairs N,15
+06RS07,6,aft,starboard,20,-301,113,1,24,Stairs R,43

@@ -34,9 +34,9 @@ EC-06-U1,06TS03,Computer room,1.90,"furniture, 3D"
 EC-06-U2,06TK04,Corner lounge,1.90,free
 EC-06R-1,06RC05,Air handling room,1.90,free
 EC-06R-2,06RC10,Plant room,1.90,free
-EC-06R-3,06RS08,Workshop,1.90,"furniture, 3D"
+EC-06R-3,06RS08,First aid,1.90,a partition
 EC-06R-4,06RS05,Workshop,1.90,"furniture, 3D"
-EC-06R-C1,06RP08,Workshop,2.30,"furniture, 3D"
+EC-06R-C1,06RP08,Suit store,2.30,"furniture, 3D"
 EC-06R-5,06RC08,Plant room,1.90,free
 EC-06R-6,06RP06,Stores,1.90,"furniture, 3D"
 EC-06R-U1,06RP09,Stores,1.90,"furniture, 3D"
@@ -131,14 +131,14 @@ EC-24-C2,24EM02,Air handling room,2.30,free
 EC-24-3,24EN98,Harvest room,1.90,free
 EC-24D-1,24EP04,Stores,1.90,"furniture, 3D"
 EC-24D-2,24EN33,Warehouse,1.90,free
-EC-24D-3,24EP05,Workshop,1.90,"furniture, 3D"
+EC-24D-3,24EP05,Escape pods,1.90,free
 EC-24D-C1,24EK06,Long store,2.30,free
 EC-24D-4,24EK08,Long store,1.90,free
 EC-24D-U1,24EN30,Warehouse,1.90,free
 EC-24F-1,24EN129,Air handling room,1.90,free
 EC-24F-2,24EN96,Harvest room,1.90,free
 EC-24F-3,24EN108,Water plant,1.90,free
-EC-24F-4,24ES03,Workshop,1.90,"furniture, 3D"
+EC-24F-4,24ES03,Escape pods,1.90,free
 EC-24F-5,24ES01,Workshop,1.90,"furniture, 3D"
 EC-24F-C1,24EN116,Recycling plant,2.30,free
 EC-24F-C2,24EN113,Water plant,2.30,free
@@ -147,7 +147,7 @@ EC-24F-U1,24EN110,Chiller room,1.90,free
 EC-24G-1,24EN140,Air handling room,1.90,free
 EC-24G-2,24EN99,Harvest room,1.90,free
 EC-24G-3,24EN121,Chiller room,1.90,free
-EC-24G-4,24EP03,Workshop,1.90,"furniture, 3D"
+EC-24G-4,24EP03,Escape pods,1.90,free
 EC-24G-C1,24EN118,Recycling plant,2.30,free
 EC-24G-5,24EN126,Washroom,1.90,free
 EC-24G-6,24EN117,Recycling plant,1.90,free

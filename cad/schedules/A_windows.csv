@@ -4,15 +4,15 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 3,03TP01,Operations room,port,11,13.4,9
 3,03TP02,Stores,port,1,1.2,2
 3,03TA01,Office,aft,5,6.1,7
-3,03RS01,Machinery room,starboard,3,3.6,3
-3,03RS02,Observation room,starboard,17,20.7,12
+3,03RS01,Escape pods,starboard,4,4.9,4
+3,03RS02,Observation room,starboard,15,18.2,11
 3,03RS03,Machinery room,starboard,3,3.6,3
 3,03RS04,Observation room,starboard,17,20.7,12
 3,03RS05,Machinery room,starboard,3,3.6,3
 3,03RS06,Observation room,starboard,17,20.7,12
 3,03RF01,Office,forward,5,6.1,7
 3,03RP01,Machinery room,port,3,3.6,3
-3,03RP02,Observation room,port,17,20.7,12
+3,03RP02,Observation room,port,15,18.2,11
 3,03RP03,Machinery room,port,3,3.6,3
 3,03RP04,Observation room,port,17,20.7,12
 3,03RP05,Machinery room,port,3,3.6,3
@@ -103,12 +103,12 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 5,05RK01,Reading room,corner,4,4.9,9
 5,05RK02,Reading room,corner,4,4.9,9
 6,06TS01,Office,starboard,5,6.1,7
-6,06TS02,Briefing room,starboard,8,9.7,9
+6,06TS02,Escape pods,starboard,4,4.9,4
 6,06TS03,Computer room,starboard,2,2.4,2
 6,06TS04,Office,starboard,5,6.1,7
 6,06TF01,Stores,forward,1,1.2,2
 6,06TP01,Office,port,5,6.1,7
-6,06TP02,Briefing room,port,8,9.7,9
+6,06TP02,Escape pods,port,4,4.9,4
 6,06TP03,Computer room,port,2,2.4,2
 6,06TP04,Office,port,5,6.1,7
 6,06TA01,Office,aft,5,6.1,7
@@ -116,21 +116,21 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 6,06RS01,Machinery room,starboard,3,3.6,3
 6,06RS02,Workshop,starboard,6,7.3,5
 6,06RS03,Stores,starboard,1,1.2,2
-6,06RS04,Machinery room,starboard,3,3.6,3
+6,06RS04,Escape pods,starboard,4,4.9,4
 6,06RS05,Workshop,starboard,6,7.3,5
 6,06RS06,Stores,starboard,1,1.2,2
-6,06RS07,Machinery room,starboard,3,3.6,3
-6,06RS08,Workshop,starboard,6,7.3,5
+6,06RS07,Escape pods,starboard,4,4.9,4
+6,06RS08,First aid,starboard,6,7.3,5
 6,06RS09,Stores,starboard,1,1.2,2
 6,06RF01,Machinery room,forward,3,3.6,3
 6,06RP01,Machinery room,port,3,3.6,3
 6,06RP02,Workshop,port,6,7.3,5
 6,06RP03,Stores,port,1,1.2,2
-6,06RP04,Machinery room,port,3,3.6,3
+6,06RP04,Escape pods,port,4,4.9,4
 6,06RP05,Workshop,port,6,7.3,5
 6,06RP06,Stores,port,1,1.2,2
-6,06RP07,Machinery room,port,3,3.6,3
-6,06RP08,Workshop,port,6,7.3,5
+6,06RP07,Escape pods,port,4,4.9,4
+6,06RP08,Suit store,port,6,7.3,5
 6,06RP09,Stores,port,1,1.2,2
 6,06TK01,Corner lounge,corner,9,10.9,12
 6,06TK02,Corner lounge,corner,9,10.9,12
@@ -175,7 +175,7 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 8,08TA04,Crew cabin,aft,4,4.9,9
 8,08TK01,Reading room,corner,11,13.4,15
 8,08TK02,Reading room,corner,11,13.4,15
-8,08TK03,Reading room,corner,10,12.2,13
+8,08TK03,Reading room,corner,12,14.6,16
 8,08TK04,Reading room,corner,9,10.9,17
 9,09TS01,Hydroponics,starboard,16,19.4,11
 9,09TS02,Laboratory,starboard,7,8.5,7
@@ -192,7 +192,7 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 9,09TA02,Office,aft,5,6.1,7
 9,09TK01,Corner lounge,corner,9,10.9,13
 9,09TK02,Corner lounge,corner,9,10.9,13
-9,09TK03,Corner lounge,corner,7,8.5,12
+9,09TK03,Corner lounge,corner,8,9.7,13
 9,09TK04,Corner lounge,corner,8,9.7,13
 10,10TS01,Medbay,starboard,8,9.7,7
 10,10TS02,Laboratory,starboard,7,8.5,8
@@ -317,25 +317,25 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 23,23EK10,Lookout,corner,2,2.4,9
 24,24ES01,Workshop,starboard,4,4.9,3
 24,24ES02,Stores,starboard,1,1.2,2
-24,24ES03,Workshop,starboard,4,4.9,3
+24,24ES03,Escape pods,starboard,3,3.6,3
 24,24ES04,Stores,starboard,1,1.2,2
-24,24ES05,Workshop,starboard,4,4.9,3
+24,24ES05,Escape pods,starboard,3,3.6,3
 24,24ES06,Stores,starboard,1,1.2,2
 24,24ES07,Machinery room,starboard,1,1.2,1
-24,24ES08,Workshop,starboard,4,4.9,3
+24,24ES08,Escape pods,starboard,3,3.6,3
 24,24ES09,Stores,starboard,1,1.2,2
-24,24ES10,Machinery room,starboard,1,1.2,1
+24,24ES10,Escape pods,starboard,1,1.2,1
 24,24ES11,Office,starboard,3,3.6,4
 24,24EP01,Workshop,port,4,4.9,3
 24,24EP02,Stores,port,1,1.2,2
-24,24EP03,Workshop,port,4,4.9,3
+24,24EP03,Escape pods,port,3,3.6,3
 24,24EP04,Stores,port,1,1.2,2
-24,24EP05,Workshop,port,4,4.9,3
+24,24EP05,Escape pods,port,3,3.6,3
 24,24EP06,Stores,port,1,1.2,2
 24,24EP07,Machinery room,port,1,1.2,1
-24,24EP08,Workshop,port,4,4.9,3
+24,24EP08,Escape pods,port,3,3.6,3
 24,24EP09,Stores,port,1,1.2,2
-24,24EP10,Machinery room,port,1,1.2,1
+24,24EP10,Escape pods,port,1,1.2,1
 24,24EP11,Office,port,3,3.6,4
 24,24EK01,Lookout,corner,2,2.4,7
 24,24EK02,Lookout,corner,2,2.4,7
@@ -366,6 +366,6 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 36,36HA02,Office,aft,5,6.1,7
 36,36HA03,Lounge,aft,13,15.8,11
 36,36HA04,Office,aft,5,6.1,7
-36,36HF01,Lounge,forward,13,15.8,11
+36,36HF01,Escape pods,forward,4,4.9,4
 36,36HF02,Briefing room,forward,8,9.7,9
 36,36HF03,Office,forward,5,6.1,7

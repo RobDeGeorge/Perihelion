@@ -1,0 +1,97 @@
+Door,Hall,Leads to,Limit on the sign and at the counter,Rule
+HD-13-1,Upper engine plant,"Shield tank, tunnel",4,
+HD-13-1,"Shield tank, tunnel",Upper engine plant,4,never alone
+D-15-02,Upper engine plant,Stairs L,4,
+D-15-03,Upper engine plant,Stairs L,4,
+HD-17-1,Propellant halls,Oxygen room,10,each of the two halls has its own count
+HD-17-1,Upper oxygen room,Propellant halls,6,never alone
+HD-17-2,Propellant halls,Oxygen room,10,each of the two halls has its own count
+HD-17-2,Upper oxygen room,Propellant halls,6,never alone
+HD-17-4,Upper oxygen room,"Lock, propellant hall to oxygen room",6,never alone
+HD-17-5,Upper oxygen room,"Lock, propellant hall to oxygen room",6,never alone
+D-22-04,Fabrication hall,Stairs A,15,
+D-22-05,Fabrication hall,Stairs A,15,
+D-22-06,Water tanks,Stairs A,2,each of the two halls has its own count
+D-22-07,Water tanks,Stairs A,2,each of the two halls has its own count
+D-23-203,Engine halls,Stairs L,5,each of the two halls has its own count
+D-23-204,Engine halls,Stairs L,5,each of the two halls has its own count
+D-23-205,Reactor hall,Reactor hall,64,only when the reactor is shut down
+D-23-206,Reactor hall,Reactor hall,64,only when the reactor is shut down
+D-23-207,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-208,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-209,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-210,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-211,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-212,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-213,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-214,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-215,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-216,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-217,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-218,Spine cargo bays,Main corridor,6,each of the two halls has its own count
+D-23-219,Fabrication hall,"Fabrication hall, entry pit",15,
+D-23-220,Fabrication hall,"Fabrication hall, entry pit",15,
+D-23-221,Garden,Garden,60,"the rest leaves, see text"
+D-23-222,Garden,Garden,60,"the rest leaves, see text"
+D-23-223,Garden,Garden,60,"the rest leaves, see text"
+D-23-224,Garden,Garden,60,"the rest leaves, see text"
+D-23-225,Main cargo hold,Cargo hold,20,
+D-23-226,Main cargo hold,Cargo hold,20,
+D-23-227,Sensor bays,Listening bay,8,"proposed, no number given"
+D-23-228,Sensor bays,Observatory,8,"proposed, no number given"
+D-23-229,Jump drive hall,Main corridor,10,
+D-23-230,Jump drive hall,Main corridor,10,
+D-23-231,Jump drive hall,Main corridor,10,
+D-23-232,Jump drive hall,Main corridor,10,
+HD-23-1,Heat exchanger halls,Nacelle drive,4,each of the two halls has its own count
+HD-23-2,Heat exchanger halls,Nacelle drive,4,each of the two halls has its own count
+HD-23-3,Heat exchanger halls,Propellant hall,4,each of the two halls has its own count
+HD-23-4,Heat exchanger halls,Propellant hall,4,each of the two halls has its own count
+HD-23-7,Jump drive hall,"Main corridor, count line",10,
+HD-23-8,Heat exchanger halls,Reactor hall,4,each of the two halls has its own count
+HD-23-9,Heat exchanger halls,Reactor hall,4,each of the two halls has its own count
+HD-23-10,Heat exchanger halls,Reactor hall,4,each of the two halls has its own count
+HD-23-11,Heat exchanger halls,Reactor hall,4,each of the two halls has its own count
+HD-23-12,Engine halls,Reactor hall,5,each of the two halls has its own count
+HD-23-13,Engine halls,Reactor hall,5,each of the two halls has its own count
+HD-26-1,Nacelle drives,Energy store,2,each of the two halls has its own count
+HD-26-1,"Energy store, starboard",Nacelle drives,8,
+HD-26-2,Nacelle drives,Energy store,2,each of the two halls has its own count
+HD-26-2,"Energy store, port",Nacelle drives,8,
+HD-26-3,Nacelle drives,Way through the pylon to the ship,2,each of the two halls has its own count
+HD-26-4,Nacelle drives,Way through the pylon to the ship,2,each of the two halls has its own count
+D-29-09,Fore stores,Stairs F and A,6,
+D-29-10,Vehicle hold,Vehicle hold,12,each of the two halls has its own count
+D-29-11,Vehicle hold,Vehicle hold,12,each of the two halls has its own count
+D-29-12,Vehicle hold,Stairs E,12,each of the two halls has its own count
+D-29-13,Vehicle hold,Stairs E,12,each of the two halls has its own count
+D-29-14,Cold store,Stairs K,6,
+D-29-15,Cold store,Stairs K,6,
+HD-29-1,Cold store,Vehicle hold,6,
+HD-29-2,Cold store,Vehicle hold,6,
+HD-29-3,Fore stores,Vehicle hold,6,
+HD-29-4,Fore stores,Vehicle hold,6,
+D-30-02,Engine halls,Stairs L,5,each of the two halls has its own count
+D-30-03,Engine halls,Stairs L,5,each of the two halls has its own count
+HD-32-1,Propellant halls,Oxygen room,10,each of the two halls has its own count
+HD-32-1,Lower oxygen room,Propellant halls,6,"lock of stairs P, no refuge"
+HD-32-2,Propellant halls,Oxygen room,10,each of the two halls has its own count
+HD-32-2,Lower oxygen room,Propellant halls,6,"lock of stairs P, no refuge"
+HD-32-3,Nacelle drives,Energy store,2,each of the two halls has its own count
+HD-32-3,"Energy store, starboard",Nacelle drives,8,
+HD-32-4,Nacelle drives,Energy store,2,each of the two halls has its own count
+HD-32-4,"Energy store, port",Nacelle drives,8,
+HD-32-6,Lower oxygen room,"Lock, propellant hall to oxygen room",6,"lock of stairs P, no refuge"
+HD-32-7,Lower oxygen room,"Lock, propellant hall to oxygen room",6,"lock of stairs P, no refuge"
+D-35-36,Lower engine plant,Stairs L,4,
+D-35-37,Lower engine plant,Stairs L,4,
+HD-35-1,Lower engine plant,Coolant cistern,4,
+HD-35-1,Coolant cistern,Lower engine plant,10,with permit
+HD-35-2,Lower engine plant,Coolant cistern,4,
+HD-35-2,Coolant cistern,Lower engine plant,10,with permit
+HD-17-3,Upper oxygen room,Lock to stairs P,6,never alone
+D-17-02,Upper oxygen room,Stairs P,6,never alone
+HD-21-1,Upper oxygen room,Lock to stairs P,6,never alone
+D-21-02,Upper oxygen room,Stairs P,6,never alone
+HD-32-5,Lower oxygen room,Lock to stairs P,6,"lock of stairs P, no refuge"
+D-32-02,Lower oxygen room,Stairs P,6,"lock of stairs P, no refuge"
