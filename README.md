@@ -63,7 +63,7 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 - **Radiators on the reactor housing**: one flat white wall on the centre line, 144 m long and 54 m high, for the 37.3 MW of waste heat of the generators (sodium, 662 to 442 K). White takes in 20 % of the sunlight; black would lose about 40 % in full sun. It sees 77 % of space; hull and nacelles pass on most of what they catch, so 91 % of the heat gets away. The roof beside it runs at about 150 degC.
 - **Engines**: flared nozzles with hoops, turbopumps and gimbal actuators. All five on the block end at Y -500, so that none blows on its neighbour. The irises work as before.
 - **Control thrusters**: eight pods of five jets at the ends of the ship, leaning 20 degrees outwards. They turn it either way about every axis without pushing it, and still turn it with one pod dead.
-- **Dishes**: two on the command tower, one under the front of the engineering block. Together they reach the whole sky.
+- **Dishes**: two on the command tower, one under the front of the engineering block, each on a mast with a turning table and fork. The two on the tower stand clear of it, so that they can turn. Together they reach the whole sky.
 - **Thrust collar** (Z 187 to 213): takes the push of the engines into the spine and closes the hull over the corners of the jump drive hall.
 - **Checks round the bow, engineering block and nacelles**: marks to measure distance and roll by, as on Saturn V.
 - **Test**: `python check_outside.py out` follows rays from every nozzle, port, dish and radiator, looks for holes in the skin, and stops with an error if something is wrong. It needs the `outside.json` that the LOD 0 build writes.
