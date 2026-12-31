@@ -194,6 +194,8 @@ for d in DECKS:
         if K.LineString([a, b]).distance(K.Point(p)) > .45: continue
         t = (b-a).normalized(); n = V((-t.y, t.x)); q = V(p); near = min([(V(e['p'])-q).length-e.get('w', 1.1)/2 for e in d['doors']+d.get('windows', [])]+[9.])
         why = 'a room door %.1f m away' % near if near < .75 else 'a crossing' if junction(q, n, w, poly) else 'a refuge' if any(abs(r['p'][2]-z) < .1 and math.dist(r['p'][:2], p) < 3 for r in halls.REFUGES) else 'another pressure door' if any(math.dist(p, e) < 3 for _, e in K.bulk(z)+K.SINGLE.get(z, [])) else ''
+        if why and __import__('os').environ.get('SEEK'):      # SEEK=1: say where along the corridor the nearest free place is, stern first
+            free = [u for u in [k*.25*sg for k in range(0, 25) for sg in (-1, 1)] if not junction(q+t*u*(1 if t.y > 0 else -1), n, w, poly) and min([(V(e['p'])-(q+t*u*(1 if t.y > 0 else -1))).length-e.get('w', 1.1)/2 for e in d['doors']+d.get('windows', [])]+[9.]) > .75]; print('SEEK', name, p, why, 'free along the ship at', free[:8])
         if why: LEFT[name] = why; continue
         LEFT.pop(name, None); PUT.add(name)
         if s is None: s, c = proto(f"Bulkheads{round((92-z)/4)}{d['section']}{len(cur.vis)}"), proto(f"BulkheadCollision{round((92-z)/4)}{d['section']}{len(cur.vis)}")
