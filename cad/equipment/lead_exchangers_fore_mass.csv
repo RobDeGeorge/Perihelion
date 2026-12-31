@@ -4,52 +4,60 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "fore: column, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,48.950,-341.000,-24.205
 "fore: hot pipe, lead",1,"lead, molten, 1,380 K",9675.29,67.518,653.26,653.3,55.309,-331.690,10.478
 "fore: hot pipe, lining",1,silicon carbide,3100.0,11.591,35.93,35.9,55.294,-331.716,10.502
-"fore: hot pipe, brick and heaters",1,"insulating brick, dense",2300.0,55.671,128.04,128.0,55.271,-331.754,10.535
-"fore: hot pipe, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,15.997,123.98,124.0,55.231,-331.816,10.590
-"fore: hot pipe, insulation",1,ceramic fibre,130.0,146.955,19.10,19.1,55.209,-331.857,10.627
-"fore: hot pipe, second wall",1,"steel, jacket",7850.0,13.716,107.67,107.7,55.137,-331.972,10.729
+"fore: hot pipe, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,55.671,72.37,72.4,55.271,-331.754,10.535
+"fore: hot pipe, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,15.997,123.98,124.0,55.231,-331.816,10.590
+"fore: hot pipe, insulation",1,ceramic fibre,130.0,130.979,17.03,17.0,55.201,-331.870,10.638
+"fore: hot pipe, second wall",1,"steel, jacket",7850.0,13.715,107.66,107.7,55.137,-331.971,10.729
 "fore: cold pipe to the column, lead",1,"lead, molten, 1,380 K",9675.29,47.585,460.40,460.4,56.954,-331.305,-7.050
 "fore: cold pipe to the column, lining",1,silicon carbide,3100.0,8.169,25.32,25.3,56.921,-331.352,-7.050
-"fore: cold pipe to the column, brick and heaters",1,"insulating brick, dense",2300.0,39.142,90.03,90.0,56.899,-331.398,-7.050
-"fore: cold pipe to the column, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,11.156,86.46,86.5,56.904,-331.439,-7.050
-"fore: cold pipe to the column, insulation",1,ceramic fibre,130.0,102.397,13.31,13.3,56.860,-331.504,-7.050
-"fore: cold pipe to the column, second wall",1,"steel, jacket",7850.0,9.383,73.66,73.7,56.896,-331.559,-7.050
+"fore: cold pipe to the column, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,39.142,50.88,50.9,56.899,-331.398,-7.050
+"fore: cold pipe to the column, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,11.156,86.46,86.5,56.904,-331.439,-7.050
+"fore: cold pipe to the column, insulation",1,ceramic fibre,130.0,91.108,11.84,11.8,56.860,-331.513,-7.050
+"fore: cold pipe to the column, second wall",1,"steel, jacket",7850.0,9.383,73.65,73.7,56.897,-331.559,-7.050
 "fore: cold pipe to the reactor, lead",1,"lead, molten, 1,380 K",9675.29,47.447,459.06,459.1,46.241,-341.000,-3.685
 "fore: cold pipe to the reactor, lining",1,silicon carbide,3100.0,1.685,5.22,5.2,43.335,-341.000,-17.460
-"fore: cold pipe to the reactor, brick and heaters",1,"insulating brick, dense",2300.0,6.799,15.64,15.6,42.615,-341.000,-17.450
-"fore: cold pipe to the reactor, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,1.920,14.88,14.9,42.522,-341.000,-17.450
-"fore: cold pipe to the reactor, insulation",1,ceramic fibre,130.0,17.927,2.33,2.3,42.563,-341.000,-17.450
-"fore: cold pipe to the reactor, second wall",1,"steel, jacket",7850.0,1.596,12.53,12.5,42.343,-341.000,-17.450
+"fore: cold pipe to the reactor, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,6.799,8.84,8.8,42.615,-341.000,-17.450
+"fore: cold pipe to the reactor, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,1.920,14.88,14.9,42.522,-341.000,-17.450
+"fore: cold pipe to the reactor, insulation",1,ceramic fibre,130.0,15.920,2.07,2.1,42.544,-341.000,-17.450
+"fore: cold pipe to the reactor, second wall",1,"steel, jacket",7850.0,1.595,12.52,12.5,42.343,-341.000,-17.450
 "fore: exchanger 1, bundle of 7,200 tubes 33 x 4, 14 m",1,"tube bundle, silicon carbide, without lead",4687.7766547964475,144.405,676.94,676.9,51.000,-324.800,-1.350
 "fore: exchanger 1, lead",1,"lead, molten, 1,380 K",9675.29,14.197,137.36,137.4,51.000,-324.800,-1.350
 "fore: exchanger 1, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,51.000,-324.800,-8.525
 "fore: exchanger 1, upper tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,51.000,-324.800,5.825
-"fore: exchanger 1, lining",1,silicon carbide,3100.0,22.384,69.39,69.4,50.977,-324.800,-1.350
-"fore: exchanger 1, brick and heaters",1,"insulating brick, dense",2300.0,48.200,110.86,110.9,50.961,-324.800,-1.350
-"fore: exchanger 1, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.576,159.47,159.5,50.956,-324.800,-1.350
-"fore: exchanger 1, insulation",1,ceramic fibre,130.0,101.372,13.18,13.2,50.905,-324.800,-1.151
-"fore: exchanger 1, second wall",1,"steel, jacket",7850.0,8.863,69.57,69.6,50.905,-324.800,-1.152
+"fore: exchanger 1, lining",1,silicon carbide,3100.0,32.186,99.78,99.8,50.984,-324.769,-1.300
+"fore: exchanger 1, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,70.316,91.41,91.4,50.973,-324.761,-1.299
+"fore: exchanger 1, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,30.463,236.09,236.1,50.970,-324.759,-1.299
+"fore: exchanger 1, insulation",1,ceramic fibre,130.0,139.064,18.08,18.1,50.937,-324.742,-1.168
+"fore: exchanger 1, second wall",1,"steel, jacket",7850.0,13.831,108.58,108.6,50.939,-324.744,-1.171
 "fore: exchanger 1, hot gas out: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,51.000,-336.139,9.600
 "fore: exchanger 1, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,51.000,-336.236,9.600
-"fore: exchanger 1, hot gas out: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,51.000,-336.460,9.600
+"fore: exchanger 1, hot gas out: insulation",1,ceramic fibre,130.0,19.759,2.57,2.6,51.000,-336.277,9.600
 "fore: exchanger 1, gas back, colder: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,51.000,-336.139,-12.200
 "fore: exchanger 1, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,51.000,-336.236,-12.200
-"fore: exchanger 1, gas back, colder: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,51.000,-336.460,-12.200
+"fore: exchanger 1, gas back, colder: insulation",1,ceramic fibre,130.0,19.759,2.57,2.6,51.000,-336.277,-12.200
 "fore: exchanger 1, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,51.000,-324.800,-9.175
-"fore: exchanger 1, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,9.909,77.78,77.8,51.000,-324.800,-15.986
-"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,47.600,-328.200,-23.925
-"fore: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,47.600,-328.200,-23.960
+"fore: exchanger 1, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,9.443,74.13,74.1,51.000,-324.800,-16.921
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,47.600,-328.200,-23.915
+"fore: exchanger 1, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,47.600,-328.200,-23.935
+"fore: exchanger 1, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,47.600,-328.200,-23.950
+"fore: exchanger 1, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,47.600,-328.200,-23.965
 "fore: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.042,0.33,0.3,47.475,-328.265,-23.985
-"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,47.600,-321.400,-23.925
-"fore: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,47.600,-321.400,-23.960
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,47.600,-321.400,-23.915
+"fore: exchanger 1, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,47.600,-321.400,-23.935
+"fore: exchanger 1, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,47.600,-321.400,-23.950
+"fore: exchanger 1, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,47.600,-321.400,-23.965
 "fore: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.042,0.33,0.3,47.475,-321.465,-23.985
-"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,54.400,-328.200,-23.925
-"fore: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,54.400,-328.200,-23.960
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,54.400,-328.200,-23.915
+"fore: exchanger 1, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,54.400,-328.200,-23.935
+"fore: exchanger 1, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,54.400,-328.200,-23.950
+"fore: exchanger 1, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,54.400,-328.200,-23.965
 "fore: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.042,0.33,0.3,54.275,-328.265,-23.985
-"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,54.400,-321.400,-23.925
-"fore: exchanger 1, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,54.400,-321.400,-23.960
+"fore: exchanger 1, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,54.400,-321.400,-23.915
+"fore: exchanger 1, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,54.400,-321.400,-23.935
+"fore: exchanger 1, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,54.400,-321.400,-23.950
+"fore: exchanger 1, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,54.400,-321.400,-23.965
 "fore: exchanger 1, polished plate on the floor",1,steel S355,7850.0,0.042,0.33,0.3,54.275,-321.465,-23.985
-"fore: exchanger 1, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.503,11.65,11.6,51.000,-324.800,-11.599
+"fore: exchanger 1, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.927,14.94,14.9,51.000,-324.800,-12.248
 "fore: exchanger 1, catch pan with a rim round every leg",1,steel S355,7850.0,0.998,7.83,7.8,50.998,-324.801,-23.843
 "fore: exchanger 1, brick in the pan",1,"insulating brick, dense",2300.0,4.795,11.03,11.0,51.004,-324.798,-23.840
 "fore: exchanger 1, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,51.000,-324.800,-24.205
@@ -59,32 +67,40 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "fore: exchanger 2, lead",1,"lead, molten, 1,380 K",9675.29,14.197,137.36,137.4,69.000,-324.800,-1.350
 "fore: exchanger 2, lower tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.000,-324.800,-8.525
 "fore: exchanger 2, upper tube plate, silicon carbide",1,silicon carbide,3100.0,3.956,12.26,12.3,69.000,-324.800,5.825
-"fore: exchanger 2, lining",1,silicon carbide,3100.0,22.384,69.39,69.4,69.023,-324.800,-1.350
-"fore: exchanger 2, brick and heaters",1,"insulating brick, dense",2300.0,48.200,110.86,110.9,69.039,-324.800,-1.350
-"fore: exchanger 2, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.576,159.47,159.5,69.044,-324.800,-1.350
-"fore: exchanger 2, insulation",1,ceramic fibre,130.0,101.372,13.18,13.2,69.095,-324.800,-1.151
-"fore: exchanger 2, second wall",1,"steel, jacket",7850.0,8.863,69.57,69.6,69.095,-324.800,-1.152
+"fore: exchanger 2, lining",1,silicon carbide,3100.0,32.185,99.77,99.8,69.016,-324.769,-1.300
+"fore: exchanger 2, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,70.316,91.41,91.4,69.027,-324.761,-1.299
+"fore: exchanger 2, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,30.463,236.09,236.1,69.030,-324.759,-1.299
+"fore: exchanger 2, insulation",1,ceramic fibre,130.0,139.063,18.08,18.1,69.063,-324.742,-1.168
+"fore: exchanger 2, second wall",1,"steel, jacket",7850.0,13.831,108.58,108.6,69.061,-324.744,-1.171
 "fore: exchanger 2, hot gas out: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,69.000,-336.139,9.600
 "fore: exchanger 2, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,69.000,-336.236,9.600
-"fore: exchanger 2, hot gas out: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,69.000,-336.460,9.600
+"fore: exchanger 2, hot gas out: insulation",1,ceramic fibre,130.0,19.759,2.57,2.6,69.000,-336.277,9.600
 "fore: exchanger 2, gas back, colder: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,69.000,-336.139,-12.200
 "fore: exchanger 2, gas back, colder: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,69.000,-336.236,-12.200
-"fore: exchanger 2, gas back, colder: insulation",1,ceramic fibre,130.0,24.986,3.25,3.2,69.000,-336.460,-12.200
+"fore: exchanger 2, gas back, colder: insulation",1,ceramic fibre,130.0,19.759,2.57,2.6,69.000,-336.277,-12.200
 "fore: exchanger 2, support ring welded to the steel shell, box of 40",1,"steel 9Cr-1Mo, aluminised",7750.0,1.506,11.67,11.7,69.000,-324.800,-9.175
-"fore: exchanger 2, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,9.909,77.78,77.8,69.000,-324.800,-15.986
-"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,65.600,-328.200,-23.925
-"fore: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,65.600,-328.200,-23.960
+"fore: exchanger 2, frame on four legs 600 x 600 x 40",1,steel S355,7850.0,9.443,74.13,74.1,69.000,-324.800,-16.921
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,65.600,-328.200,-23.915
+"fore: exchanger 2, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,65.600,-328.200,-23.935
+"fore: exchanger 2, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,65.600,-328.200,-23.950
+"fore: exchanger 2, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,65.600,-328.200,-23.965
 "fore: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.048,0.38,0.4,65.425,-328.300,-23.985
-"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,65.600,-321.400,-23.925
-"fore: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,65.600,-321.400,-23.960
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,65.600,-321.400,-23.915
+"fore: exchanger 2, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,65.600,-321.400,-23.935
+"fore: exchanger 2, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,65.600,-321.400,-23.950
+"fore: exchanger 2, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,65.600,-321.400,-23.965
 "fore: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.048,0.38,0.4,65.425,-321.500,-23.985
-"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,72.400,-328.200,-23.925
-"fore: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,72.400,-328.200,-23.960
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,72.400,-328.200,-23.915
+"fore: exchanger 2, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,72.400,-328.200,-23.935
+"fore: exchanger 2, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,72.400,-328.200,-23.950
+"fore: exchanger 2, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,72.400,-328.200,-23.965
 "fore: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.048,0.38,0.4,72.225,-328.300,-23.985
-"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.040,0.32,0.3,72.400,-321.400,-23.925
-"fore: exchanger 2, slide plate under a foot, PTFE",1,PTFE on steel,6500.0,0.015,0.10,0.1,72.400,-321.400,-23.960
+"fore: exchanger 2, foot plate",1,steel S355,7850.0,0.024,0.19,0.2,72.400,-321.400,-23.915
+"fore: exchanger 2, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,72.400,-321.400,-23.935
+"fore: exchanger 2, polished plate between the two slides",1,steel S355,7850.0,0.016,0.13,0.1,72.400,-321.400,-23.950
+"fore: exchanger 2, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.008,0.05,0.0,72.400,-321.400,-23.965
 "fore: exchanger 2, polished plate on the floor",1,steel S355,7850.0,0.048,0.38,0.4,72.225,-321.500,-23.985
-"fore: exchanger 2, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.503,11.65,11.6,69.000,-324.800,-11.599
+"fore: exchanger 2, four arms to the frame, sliding",1,"steel 9Cr-1Mo, aluminised",7750.0,1.927,14.94,14.9,69.000,-324.800,-12.248
 "fore: exchanger 2, catch pan with a rim round every leg",1,steel S355,7850.0,0.997,7.82,7.8,68.997,-324.802,-23.842
 "fore: exchanger 2, brick in the pan",1,"insulating brick, dense",2300.0,4.759,10.95,10.9,69.008,-324.796,-23.840
 "fore: exchanger 2, drain of the pan to the cistern, DN300",1,steel S355,7850.0,0.007,0.06,0.1,69.000,-324.800,-24.205
@@ -93,23 +109,29 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "fore: column, lead in the ring and round the pump",1,"lead, molten, 1,380 K",9675.29,69.779,675.14,675.1,47.000,-341.000,8.383
 "fore: column, inner pipe",1,silicon carbide,3100.0,6.542,20.28,20.3,46.999,-341.000,-0.109
 "fore: column, flap that lets the lead out when the pump stops, bore 400",1,silicon carbide,3100.0,0.021,0.07,0.1,47.553,-341.000,-16.405
-"fore: column, lining",1,silicon carbide,3100.0,19.843,61.51,61.5,47.016,-341.004,-0.707
-"fore: column, brick and heaters",1,"insulating brick, dense",2300.0,60.517,139.19,139.2,47.008,-341.008,3.242
-"fore: column, steel, kept at 750 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.349,157.71,157.7,47.009,-341.009,3.025
-"fore: column, insulation",1,ceramic fibre,130.0,164.005,21.32,21.3,47.019,-341.019,2.906
-"fore: column, second wall",1,"steel, jacket",7850.0,13.960,109.59,109.6,47.019,-341.019,2.539
-"fore: column, stool",1,steel S355,7850.0,2.367,18.58,18.6,47.000,-341.000,-21.610
-"fore: column, foot plate",1,steel S355,7850.0,0.481,3.78,3.8,47.000,-341.000,-23.925
-"fore: column, slide plate under the foot, PTFE",1,PTFE on steel,6500.0,0.181,1.17,1.2,47.000,-341.000,-23.960
+"fore: column, lining",1,silicon carbide,3100.0,19.781,61.32,61.3,47.016,-341.006,-0.780
+"fore: column, light brick and heaters",1,"insulating brick, light, 0.35 W/mK",1300.0,60.310,78.40,78.4,47.008,-341.011,3.176
+"fore: column, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,20.931,162.22,162.2,47.008,-341.012,2.274
+"fore: column, insulation",1,ceramic fibre,130.0,146.989,19.11,19.1,47.011,-341.015,3.022
+"fore: column, second wall",1,"steel, jacket",7850.0,13.834,108.59,108.6,47.018,-341.022,2.648
+"fore: column, foot: the steel shell goes on down to the floor",1,"steel 9Cr-1Mo, aluminised",7750.0,1.852,14.36,14.4,47.000,-341.000,-21.706
+"fore: column, insulation inside the foot",1,ceramic fibre,130.0,2.323,0.30,0.3,47.000,-341.000,-19.880
+"fore: column, foot plate",1,steel S355,7850.0,0.289,2.27,2.3,47.000,-341.000,-23.915
+"fore: column, upper slide plate, PTFE",1,PTFE on steel,6500.0,0.090,0.58,0.6,47.000,-341.000,-23.935
+"fore: column, polished plate between the two slides",1,steel S355,7850.0,0.191,1.50,1.5,47.000,-341.000,-23.950
+"fore: column, lower slide plate, PTFE",1,PTFE on steel,6500.0,0.090,0.58,0.6,47.000,-341.000,-23.965
 "fore: column, polished plate on the floor",1,steel S355,7850.0,0.423,3.32,3.3,46.870,-341.000,-23.985
-"fore: column, guide ring under the ceiling",1,steel S355,7850.0,2.220,17.43,17.4,47.000,-341.000,22.400
-"fore: column, brackets under the ceiling",1,steel S355,7850.0,1.216,9.55,9.5,47.000,-341.000,23.050
-"fore: column, four dampers under the ceiling",1,steel S690QL,7850.0,0.417,3.27,3.3,47.000,-341.000,22.400
-fore: lid,1,"steel 9Cr-1Mo, aluminised",7750.0,1.215,9.42,9.4,46.994,-341.029,23.130
-"fore: lid, insulation under it",1,ceramic fibre,130.0,2.714,0.35,0.4,46.989,-341.049,22.750
-"fore: lid, neck to the disc DN600",1,"steel 9Cr-1Mo, aluminised",7750.0,0.025,0.20,0.2,47.704,-340.519,23.100
-"fore: lid, neck air valve DN500",1,"steel 9Cr-1Mo, aluminised",7750.0,0.021,0.16,0.2,46.229,-340.636,23.100
-"fore: lid, neck argon DN100",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,46.904,-341.847,23.100
+"fore: column, guide ring under the ceiling",1,steel S355,7850.0,2.220,17.43,17.4,47.000,-341.000,21.400
+"fore: column, brackets under the ceiling",1,steel S355,7850.0,2.900,22.76,22.8,47.000,-341.000,22.550
+"fore: column, four dampers under the ceiling",1,steel S690QL,7850.0,0.414,3.25,3.2,47.000,-341.000,21.400
+fore: lid,1,"steel 9Cr-1Mo, aluminised",7750.0,1.302,10.09,10.1,47.000,-341.000,23.130
+"fore: lid, insulation under it",1,ceramic fibre,130.0,2.212,0.29,0.3,46.990,-341.175,22.769
+"fore: neck at the side, to the disc DN600",1,"steel 9Cr-1Mo, aluminised",7750.0,0.046,0.36,0.4,48.418,-339.582,22.620
+"fore: neck at the side, to the disc DN600, insulation inside",1,ceramic fibre,130.0,0.195,0.03,0.0,48.418,-339.582,22.620
+"fore: neck at the side, air valve DN500",1,"steel 9Cr-1Mo, aluminised",7750.0,0.040,0.31,0.3,45.582,-339.582,22.620
+"fore: neck at the side, air valve DN500, insulation inside",1,ceramic fibre,130.0,0.167,0.02,0.0,45.582,-339.582,22.620
+"fore: neck at the side, argon DN100",1,"steel 9Cr-1Mo, aluminised",7750.0,0.005,0.04,0.0,45.582,-342.418,22.620
+"fore: neck at the side, argon DN100, insulation inside",1,ceramic fibre,130.0,0.022,0.00,0.0,45.582,-342.418,22.620
 "fore: pump casing, silicon carbide",1,silicon carbide,3100.0,0.438,1.36,1.4,47.000,-341.000,17.103
 "fore: impeller, 1.08 m",1,silicon carbide,3100.0,0.324,1.00,1.0,47.000,-341.000,17.122
 fore: shaft of the pump,1,molybdenum alloy TZM,10200.0,0.453,4.62,4.6,47.000,-341.000,20.625
@@ -122,4 +144,62 @@ fore: coupling,1,steel S690QL,7850.0,0.060,0.47,0.5,47.000,-341.000,26.800
 fore: housing of the flywheel,1,steel S355,7850.0,0.479,3.76,3.8,47.000,-341.000,28.676
 "fore: flywheel, 1.60 m, 1,500 rpm",1,steel S690QL,7850.0,0.196,1.54,1.5,47.000,-341.000,28.519
 "fore: motor 1,900 kW, 1,500 rpm",1,"motor, mean",3900.0,2.656,10.36,10.4,47.000,-341.000,30.100
-TOTAL,,,,,,6548.5,55.212,-331.375,0.511
+"fore: gas along the steel, hot pipe, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.939,7.28,7.3,54.970,-332.017,10.720
+"fore: gas along the steel, hot pipe, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.249,1.93,1.9,55.400,-331.174,11.275
+"fore: gas along the steel, hot pipe, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,51.200,-337.600,14.406
+"fore: gas along the steel, hot pipe, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.233,1.80,1.8,55.079,-332.378,9.846
+"fore: gas along the steel, hot pipe, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,51.200,-337.600,11.894
+"fore: gas along the steel, cold pipe to the column, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.635,4.92,4.9,56.880,-331.554,-7.050
+"fore: gas along the steel, cold pipe to the column, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.166,1.29,1.3,57.036,-331.313,-6.056
+"fore: gas along the steel, cold pipe to the column, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,53.500,-336.800,-5.794
+"fore: gas along the steel, cold pipe to the column, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.166,1.29,1.3,57.036,-331.313,-8.044
+"fore: gas along the steel, cold pipe to the column, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,53.500,-336.800,-8.306
+"fore: gas along the steel, cold pipe to the reactor, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.104,0.81,0.8,42.315,-341.000,-17.450
+"fore: gas along the steel, cold pipe to the reactor, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.027,0.21,0.2,42.295,-341.000,-16.456
+"fore: gas along the steel, cold pipe to the reactor, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,43.000,-341.000,-16.194
+"fore: gas along the steel, cold pipe to the reactor, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.027,0.21,0.2,42.295,-341.000,-18.444
+"fore: gas along the steel, cold pipe to the reactor, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,43.000,-341.000,-18.706
+"fore: gas along the steel, exchanger 1, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.947,7.34,7.3,50.995,-324.794,-3.031
+"fore: gas along the steel, exchanger 1, lower part, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.016,0.13,0.1,52.679,-326.479,-11.515
+"fore: gas along the steel, exchanger 1, lower part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,52.864,-326.664,-10.600
+"fore: gas along the steel, exchanger 1, lower part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.016,0.13,0.1,49.321,-323.121,-11.515
+"fore: gas along the steel, exchanger 1, lower part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,49.136,-322.936,-10.600
+"fore: gas along the steel, exchanger 1, upper part, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,52.679,-326.479,1.040
+"fore: gas along the steel, exchanger 1, upper part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,52.864,-326.664,-2.000
+"fore: gas along the steel, exchanger 1, upper part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,49.321,-323.121,1.040
+"fore: gas along the steel, exchanger 1, upper part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,49.136,-322.936,-2.000
+"fore: gas along the steel, exchanger 1, hot gas out, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.337,2.61,2.6,51.000,-336.420,9.600
+"fore: gas along the steel, exchanger 1, hot gas out, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,51.000,-336.440,10.744
+"fore: gas along the steel, exchanger 1, hot gas out, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,51.000,-327.980,10.906
+"fore: gas along the steel, exchanger 1, hot gas out, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,51.000,-336.440,8.456
+"fore: gas along the steel, exchanger 1, hot gas out, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,51.000,-327.980,8.294
+"fore: gas along the steel, exchanger 1, gas back, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.337,2.61,2.6,51.000,-336.420,-12.200
+"fore: gas along the steel, exchanger 1, gas back, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,51.000,-336.440,-11.056
+"fore: gas along the steel, exchanger 1, gas back, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,51.000,-327.980,-10.894
+"fore: gas along the steel, exchanger 1, gas back, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,51.000,-336.440,-13.344
+"fore: gas along the steel, exchanger 1, gas back, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,51.000,-327.980,-13.506
+"fore: gas along the steel, exchanger 2, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,1.047,8.11,8.1,69.004,-324.790,-1.204
+"fore: gas along the steel, exchanger 2, lower part, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.016,0.13,0.1,67.321,-326.479,-11.515
+"fore: gas along the steel, exchanger 2, lower part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,67.136,-326.664,-10.600
+"fore: gas along the steel, exchanger 2, lower part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.016,0.13,0.1,70.679,-323.121,-11.515
+"fore: gas along the steel, exchanger 2, lower part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,70.864,-322.936,-10.600
+"fore: gas along the steel, exchanger 2, upper part, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,67.321,-326.479,1.040
+"fore: gas along the steel, exchanger 2, upper part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,67.136,-326.664,-2.000
+"fore: gas along the steel, exchanger 2, upper part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,70.679,-323.121,1.040
+"fore: gas along the steel, exchanger 2, upper part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,70.864,-322.936,-2.000
+"fore: gas along the steel, exchanger 2, hot gas out, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.337,2.61,2.6,69.000,-336.420,9.600
+"fore: gas along the steel, exchanger 2, hot gas out, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,69.000,-336.440,10.744
+"fore: gas along the steel, exchanger 2, hot gas out, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,69.000,-327.980,10.906
+"fore: gas along the steel, exchanger 2, hot gas out, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,69.000,-336.440,8.456
+"fore: gas along the steel, exchanger 2, hot gas out, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,69.000,-327.980,8.294
+"fore: gas along the steel, exchanger 2, gas back, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.337,2.61,2.6,69.000,-336.420,-12.200
+"fore: gas along the steel, exchanger 2, gas back, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,69.000,-336.440,-11.056
+"fore: gas along the steel, exchanger 2, gas back, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,69.000,-327.980,-10.894
+"fore: gas along the steel, exchanger 2, gas back, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,69.000,-336.440,-13.344
+"fore: gas along the steel, exchanger 2, gas back, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,69.000,-327.980,-13.506
+"fore: gas along the steel, column, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.918,7.12,7.1,47.001,-341.001,2.250
+"fore: gas along the steel, column, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.171,1.32,1.3,48.383,-341.000,1.382
+"fore: gas along the steel, column, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,48.586,-341.000,-12.000
+"fore: gas along the steel, column, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.171,1.32,1.3,47.000,-342.383,1.382
+"fore: gas along the steel, column, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,47.000,-342.586,-13.000
+TOTAL,,,,,,6716.4,55.473,-331.035,0.419

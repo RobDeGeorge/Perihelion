@@ -117,7 +117,7 @@ def cranes():
     return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
 RX, RY, RB = (0, 9, -9, 18, -18, 27, -27, 33, -33), (-254., -198.), .45                     # rails under the ceiling for changing a segment of a coil: 900 deep, half of it inside the ceiling; webs of the ceiling every 4.0 m under them (set S)
 def rails():
-    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = b-5; yy = (y0-.8, y0+.8); wh, hp = [], []
+    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = -212.; yy = (y0-.8, y0+.8); wh, hp = [], []
     rail = compound([box((-.30, a, c-RB), (.30, b, c-RB+.05)), box((-.20, a, c+.90-RB-.05), (.20, b, c+.90-RB))]+[box((e*.17-.01, a, c-RB+.05), (e*.17+.01, b, c+.90-RB-.05)) for e in (-1, 1)])
     for x in (0, 9):
         for e in (-1, 1):

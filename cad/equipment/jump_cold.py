@@ -96,12 +96,19 @@ def apart(T, q):
     import numpy as np; o, w, Y, Z = T; rho = np.hypot(q[:, 0], q[:, 2]-Z); d = [float(np.hypot(rho-r, q[:, 1]-Y-y).min()-k) for r, y, k in o]
     for A, B, k in w: A, B = np.array(A), np.array(B); s = np.clip((q-A)@(B-A)/((B-A)@(B-A)), 0, 1); d.append(float(np.linalg.norm(q-A-s[:, None]*(B-A), axis=1).min()-k))
     return min(d)
+HEL = []
 def numbers(J, check):
     lr, lo = J.ST*J.R, J.ST*J.R2; n1, n2 = sum(LAYERS['ring'][::2]), sum(LAYERS['outer'][::2]); L = 12*(lr*n1+lo*n2); Rk = RHO_S*L/ASTRIP; m = L*ASTRIP*7900; r1, L1 = layout('ring', J.BORE, J.R_W); r2, L2 = layout('outer', .2, J.W2)
     print(f'   strips: a circuit goes {n1} times through each segment of the ring, {n2} times through each of the outer coil, {L:,.0f} m of {ASTRIP*1e6:,.0f} mm2, {m/1e3:.0f} t, four {4*m/1e3:.0f} t; {Rk:.3f} ohm cold, {Rk*I0/1e3:.0f} kV at 193 kA, wanted {VH/1e3:.0f}')
     print(f'   bore of the ring {2*r1*1e3:.0f} mm (was {2*J.BORE*1e3:.0f}), of the outer coil {2*r2*1e3:.0f} (was 400); strips {min(2*h for _, h, _ in L1+L2)*1e3:.1f} to {max(2*h for _, h, _ in L1+L2)*1e3:.1f} mm thick; winding between two strips {(L1[1][0]-L1[0][0])*1e3:.0f} and {(L2[1][0]-L2[0][0])*1e3:.0f} mm')
     check('strips and tubes fit inside the old windings', f'bores of {2*r1*1e3:.0f} and {2*r2*1e3:.0f} mm left', min(r1, r2) > .05); check('volts of a circuit', f'{Rk*I0/1e3:.0f} kV', .75 < Rk*I0/VH < 1.25)
     V = pi*TI**2*24*(TUBES['ring']*lr+TUBES['outer']*lo); s = 26*TI/(TO-TI); check('steel tubes 12 x 1.25', f'{TUBES["ring"]} and {TUBES["outer"]} in a section, {V:.2f} m3 of helium, {V*145:.0f} kg at 145 kg/m3; {s:.0f} MPa at 26 MPa', s < 115)
+    # cooling: the helium runs in the steel tubes, never in the bore; the bore is empty and may be as small as the maker likes
+    for T_, Pk in ((300., 100.), (80., 60.), (22., 6.)):
+        mu = {300.: 2.0e-5, 80.: 8.5e-6, 22.: 3.7e-6}[T_]; k_ = {300.: .152, 80.: .064, 22.: .028}[T_]; ro_ = 2.0e6/2077/T_*(1.0 if T_ > 30 else 1.05); mt = Pk*1e3/5250/max(5., .15*T_); o_ = []; dq = Pk*1e3/48
+        for nm, l in (('ring', lr), ('outer', lo)): n = TUBES[nm]; m1 = mt/48/n; v = m1/ro_/(pi*TI**2); Re = 2*ro_*v*TI/mu; f = 64/Re if Re < 2300 else .316/Re**.25; Nu = 4. if Re < 2300 else .023*Re**.8*.7**.4; o_.append((f*l/2/TI*ro_*v*v/2, dq/(Nu*k_/2/TI*n*2*pi*TI*l), v))
+        vl = mt/4/ro_/(pi*(.0412)**2); dl = .018*(pi*34/2)/.0825*ro_*vl*vl/2; print(f'   cooling at {T_:.0f} K with {Pk:.0f} kW: {mt:.2f} kg/s for both coils; in the tubes {max(q[2] for q in o_):.2f} m/s, {max(q[0] for q in o_):.0f} Pa, winding {max(q[1] for q in o_):.2f} K warmer than the gas; ring line DN80, a quarter of the way round {vl:.1f} m/s, {dl/1e3:.1f} kPa'); HEL.append((max(q[0] for q in o_), max(q[1] for q in o_), dl))
+    check('helium cools every segment, little pressure lost', f'{max(q[0] for q in HEL)/1e3:.2f} kPa in the tubes, {max(q[2] for q in HEL)/1e3:.1f} in the ring line, of 2,000; the lines share evenly only if every segment has a throttle, {max(q[2] for q in HEL)/1e3*3:.0f} kPa', max(q[2] for q in HEL) < 6e4)
     f = 163/48; v = f/(35*pi*(.03015-.0039)**2); check('way out of a segment, DN50', f'{f:.1f} kg/s, {v:.0f} m/s at 60 K and 4.8 MPa', v < 150); s = 6*(LVI-TV)/TV; check('vent DN250 at 6 MPa', f'{s:.0f} MPa', s < 115)
     need = 2*.7*26e6/math.sqrt(2077*60)*pi*TI**2; have = .7*1.5e5/math.sqrt(2077*60)*pi*.1055**2; check('relief plate DN200 of a case', f'one broken tube, both ends, 26 MPa: {need:.1f} kg/s; one plate passes {have:.1f} at 150 kPa', have > need); s = 2.0*J.LJ/.005; check('jackets of the cold lines bear the 2 MPa of a broken pipe', f'{s:.0f} MPa; their bellows have to be made for it', s < 115)
 def table(J):
