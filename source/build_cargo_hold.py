@@ -304,7 +304,7 @@ for sx in (-1, 1):                                                              
         cyl(pr, (sx*(X-1.35), y+.3, F+.9), (sx*(X-1.35), y+.3, F+1.45), .1, None, 10, PAINT, DRED)
 for x, y in ((14.8, 280.2), (31.4, 280.2), (-11, 349), (-19.5, 349), (3.4, 309), (-3.4, 318)): place(pr, M.Translation((x, y, F)) @ M.Scale(1.8, 4), lambda s, c: mach.cone(s, 0, 0))
 solid(pr, (-3.2, 356.8, F), (3.2, 357.6, F+.45), PAINT, WOOD, .03); cabin.mug(pr, 2.5, 357.2, F+.45, ORANGE); [box(pr, (x, 357.2, F+.5), (.6, .5, .1), CLOTH, c, .03) for x, c in ((-2.2, ORANGE), (-.6, YEL))]    # bench under the big screen
-SOCK += [(f'Light_Bay_{"R" if sx > 0 else "L"}{i}', (sx*23, y, 13.8 if i != 2 else 14.5)) for sx in (-1, 1) for i, y in enumerate((273.5, 295, 313.5, 332, 353))]+[(f'Light_Soft_Lane{i}', (0, y, 14.5)) for i, y in enumerate((279, 304, 326, 348))]+[(f'Light_Room_Under{sx}', (sx*9, WY, -1.2)) for sx in (-1, 1)]
+SOCK += [(f'Light_Bay_{"R" if sx > 0 else "L"}{i}', (sx*23, y, 13.8 if i != 2 else 14.5)) for sx in (-1, 1) for i, y in enumerate((273.5, 295, 313.5, 332, 353))]+[(f'Light_Soft_Lane{i}', (0, y, 14.5)) for i, y in enumerate((279, 304, 326, 348))]+[(f'Light_Soft_Edge{i}', (x, y, 8.)) for i, (x, y) in enumerate(((-39, 288), (-39, 340)))]+[(f'Light_Room_Under{sx}', (sx*9, WY, -1.2)) for sx in (-1, 1)]
 
 import escape; escape.fit('cargo', [sh, wl, pr], SOCK)      # doors to the stairs, and the refuges
 

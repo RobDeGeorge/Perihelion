@@ -53,7 +53,9 @@ def pipe(s, pts, r, c=GUN, mat=HULL, n=12, flange=9., fc=None):
         for i in range(m+1): e = a+d*(L/2+(i-m/2)*flange); cyl(s, e-d*.09, e+d*.09, r*1.22, None, n, MECH, fc or c)
 def column(s, x, y, z0, z1, c, k, words, d=1):
     """steel column with a yellow and black guard and a number; words on the face towards d along x"""
-    solid(s, (x-.45, y-.45, z0), (x+.45, y+.45, z1), HULL, c, .08); box(s, (x, y, z0+1.05), (.98, .98, 2.1), PAINT, YEL); [box(s, (x, y, z0+.3+.5*q), (1.0, 1.0, .22), PAINT, BLK) for q in range(4)]; box(s, (x, y, z0+.06), (1.24, 1.24, .12), MECH, GUN)
+    solid(s, (x-.36, y-.36, z0), (x+.36, y+.36, z1-.3), HULL, c, .06); solid(s, (x-.45, y-.45, z0), (x+.45, y+.45, z1-1.5), HULL, c, .08)
+    for e in (-1, 1): box(s, (x+e*.42, y, z1-.55), (.08, .92, 1.1), MECH, STEEL); box(s, (x, y+e*.42, z1-.55), (.76, .08, 1.1), MECH, STEEL)      # the head slides in a sleeve, 0.76 m clear and 1.1 m long (S-160): it holds the column upright and carries nothing
+    box(s, (x, y, z1-1.13), (.94, .94, .05), PAINT, YEL); box(s, (x, y, z0+1.05), (.98, .98, 2.1), PAINT, YEL); [box(s, (x, y, z0+.3+.5*q), (1.0, 1.0, .22), PAINT, BLK) for q in range(4)]; box(s, (x, y, z0+.06), (1.24, 1.24, .12), MECH, GUN)
     n = V((d, 0, 0)); r = UP.cross(n); f = V((x, y, z0))+n*.49; box(s, f+UP*2.75, (.05, .8, .95), PAINT, WHT); text(s, str(k), .42, f+n*.03+UP*2.96, r, UP, PAINT, BLK, 2)
     for i, w in enumerate(words): text(s, w, min(.13, .74/len(w)*1.45), f+n*.03+UP*(2.62-.15*i), r, UP, PAINT, (.6, .05, .03), 2)
 def label(s, t, size, o, right, c=WHT, mat=PAINT): text(s, t, size, o, right, (0, 0, 1), mat, c, 2)
@@ -66,3 +68,12 @@ def place(s, m, fn):
     p, c = proto('p'), proto('c'); fn(p, c)
     for q, t in ((p, s), (c, col)):
         b, n = len(t.v), len(t.f); t.v += [m @ v for v in q.v]; t.f += [[b+i for i in f] for f in q.f]; t.m += q.m; t.c += q.c; t.s += q.s; t.uvs.update({n+k: u for k, u in q.uvs.items()})
+
+def masts(s, sock, places, aim, h=6., name=lambda p: V(p), tag='Mast'):
+    """standing floodlights in dark corners: a foot, a pole and two heads that look towards aim (a point, or what gives one for a place). places: feet; name: where the lamp's socket goes when the section mirrors"""
+    for i, p in enumerate(places):
+        p = V(p); d = V(aim(p) if callable(aim) else aim)-p; d.z = 0; d.normalize(); t = V((-d.y, d.x, 0))
+        for e in (d, t): obox(s, p, e, UP.cross(e), UP, .42, .05, .06, PAINT, YEL, 0, True)
+        cyl(s, p, p+UP*h, .045, .035, 10, PAINT, STEEL); obox(s, p+UP*(h-.06), t, d, UP, .62, .04, .07, PAINT, YEL, 0, True); obox(s, p+UP*.9+d*.06, t, d, UP, .13, .05, .30, PAINT, BLK, 0, True)
+        for e in (-1, 1): q = p+t*.40*e+UP*(h+.05); n = (d-UP*.55).normalized(); u = t.cross(n); obox(s, q, t, u, n, .19, .15, .14, PAINT, BLK, 0, True); obox(s, q+n*.14, t, u, n, .16, .12, .012, BAY, OFF, 0, True)
+        box(col, p+UP*1.0, (.3, .3, 2.)); sock.append((f'Light_Soft_{tag}{i}', name(p+d*.7+UP*(h-.1))))
