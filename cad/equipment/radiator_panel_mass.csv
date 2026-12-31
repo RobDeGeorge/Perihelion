@@ -5,11 +5,11 @@ Tubes of loop B1,40,steel 304L,7930.0,0.009,0.07,3.0,0.000,-0.058,120.697
 Tubes of loop A2,40,steel 304L,7930.0,0.009,0.07,3.0,0.000,0.058,120.782
 Tubes of loop B2,40,steel 304L,7930.0,0.009,0.07,3.0,0.000,0.173,120.867
 Bend between tube and manifold,320,steel 304L,7930.0,0.000,0.00,0.0,0.000,0.000,120.740
-"Manifold at the foot, hot",4,steel 304L,7930.0,0.006,0.05,0.2,0.000,-2.312,94.100
-"Manifold at the foot, cold",4,steel 304L,7930.0,0.006,0.05,0.2,0.000,2.313,94.100
-Manifold at the top,4,steel 304L,7930.0,0.013,0.10,0.4,0.000,0.000,147.379
+"Manifold at the foot, hot",4,steel 304L,7930.0,0.007,0.05,0.2,0.000,-2.312,94.100
+"Manifold at the foot, cold",4,steel 304L,7930.0,0.007,0.05,0.2,0.000,2.313,94.100
+Manifold at the top,4,steel 304L,7930.0,0.013,0.10,0.4,0.000,-0.000,147.379
 Branch to a header pipe,8,steel 304L,7930.0,0.001,0.00,0.0,0.000,0.000,94.100
 Valve of a loop,8,steel 304L,7930.0,0.008,0.06,0.5,0.000,0.000,94.100
 Feet of the manifolds on the housing,1,steel S690QL,7850.0,0.010,0.08,0.1,0.000,0.000,93.678
 Rung that holds 40 tubes,108,steel 304L,7930.0,0.002,0.01,1.4,-0.000,0.000,121.087
-TOTAL,,,,,,28.9,-0.000,-0.000,120.352
+TOTAL,,,,,,28.9,-0.000,-0.000,120.349
