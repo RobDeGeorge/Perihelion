@@ -116,3 +116,22 @@ Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks w
 - **Links:** 24 struts of 2.0 m, set along the ring, hinged on pins, 3.2 m wide along the ship, two plates of 30 mm. Together about 160 MN/mm against 2.0 that push the coils out of line, before the give of pins and brackets. They turn on their pins when the coils move apart by up to 121 mm, and carry the weight of the inner ring to the outer coil.
 - **Supports:** the outer coil stands on the saddles: about 16,100 t, 79 MN each, was about 48. Twenty jacks a saddle would do. Wall arms made anew.
 - With a ratio of 0.635 between the currents the far field nearly cancels. At 0.5 the line of 0.5 mT is at about 240 m again, so both coils have to be in series.
+
+## Bridge between the twin ships: ways to stow and slide out one half
+Study (`bridge_options.py`), nothing drawn. The owner has added the bridge to the design. One half: 859 m, 10 m across, 101 kPa inside.
+
+| | mass of a half | stowed | time | verdict |
+|---|---|---|---|---|
+| telescope, steel 12 mm | about 4,300 t | 20 tubes with steps of 150 mm, the inner one 4 m wide, about 45 m deep | about 1 h | does not fit: 31 m from the roof of the main corridor to the top of the hull |
+| segments of 12 m from a store | about 4,300 t | 72 drums, three quarters of both spine holds | about 24 h at 20 min a joint | takes the holds, and a day before each jump |
+| **fabric tube with steel rings, hanging** | about 1,700 t | 143 folds of 6 m, 0.20 m each: 29 m deep, 10.8 m across | about 1 h out, 1 h to fill with air | recommended |
+
+- **Standing on its foot does not work at 1.8 km.** A steel tube of 12 mm with 5 t/m buckles at 0.99 of its load across the plane of the turn and at 0.28 in it, because the turning pushes it further out. Even 20 mm gives only 0.47. Held at the top it has 3.0.
+- **So it hangs.** Both halves hang on each other at the hub, where nothing weighs. Each ship pulls the hub half of the other one to the middle with eight ropes. Weight of a half 8.1 MN. The ropes have to pull at the feet too: under 5.2 MN the bridge drifts out sideways, 10 MN are planned (18 MN at the hub). Pressure does not count for that.
+- **Seal:** no sliding joints. Bladder and fabric run through from hull to hub; only the ring at the hub closes on seals. The folds near the foot also take up the stretch of the ship cables.
+- **Lift:** it runs on ropes that go through from foot to hub, held at every ring, so there are no joints of rails. A lift of 10 t at 5 m/s bows the bridge by about 0.5 m.
+- **Air:** 75 t a half, stored under pressure and pumped back: about 15 MW for an hour. Doors that close by themselves every 60 m.
+- **Sliding out at 0.25 m/s:** 57 minutes, bow about 2.4 m from the turning.
+- **Place:** x 0, y -30. Nothing is modelled there between z 12.5 and 35.5. A well of 23 m leaves corridor and holds alone; the last 6 m of the stack stand on the hull inside the hub half.
+- **Foot, for the drawings set:** opening 10.8 m, frame 14 x 14 m. Up 10 MN from the ropes, plus 8 MN of pressure between ring and hatch; down 19 MN from stack and hub half when stowed; sideways about 1 MN; without the factor 1.35. It should break away at about 20 MN.
+- Assumed: 20 kg/m² for fabric and shield, folds of 0.20 m, hub 500 t in all. For the maker: folds that stay tight after many uses, fire, small meteorites. Not looked at: swinging while it is hauled, a rope that breaks, one ship without power.
