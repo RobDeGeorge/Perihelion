@@ -113,7 +113,7 @@ def cranes():
     tr = [box((7, Y-2.85, 36.56), (11, Y+2.85, 36.62)), box((7, Y-2.85, 36.90), (11, Y+2.85, 36.95))]+[box((7+i, Y-2.85, 36.62), (7.04+i, Y+2.85, 36.90)) for i in (0, .98, 1.98, 2.98, 3.96)]
     cl = [fuse(box((min(e*36.50, e*36.56), Y+q-.4, 34.55), (max(e*36.50, e*36.56), Y+q+.4, 35.62)), box((min(e*36.50, e*36.85), Y+q-.4, 34.55), (max(e*36.50, e*36.85), Y+q+.4, 34.64))) for e in (-1, 1) for q in (-2.4, 2.4)]
     return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
-RX, RY, RB = (0, 9, -9, 18, -18, 27, -27, 33, -33), (-252., -199.), .45                     # rails under the ceiling for changing a segment of a coil: 900 deep, half of it inside the ceiling; webs of the ceiling every 4.0 m under them (set S)
+RX, RY, RB = (0, 9, -9, 18, -18, 27, -27, 33, -33), (-254., -198.), .45                     # rails under the ceiling for changing a segment of a coil: 900 deep, half of it inside the ceiling; webs of the ceiling every 4.0 m under them (set S)
 def rails():
     c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = b-5; yy = (y0-.8, y0+.8); wh, hp = [], []
     rail = compound([box((-.30, a, c-RB), (.30, b, c-RB+.05)), box((-.20, a, c+.90-RB-.05), (.20, b, c+.90-RB))]+[box((e*.17-.01, a, c-RB+.05), (e*.17+.01, b, c+.90-RB-.05)) for e in (-1, 1)])
