@@ -236,7 +236,7 @@ def vac_levels(V):
     return up, k, out
 def room_pipes(q, i):
     """{system: DN} of the pipes that enter a room from the corridor"""
-    m = q['rooms'].get(i, {}); out = {s: m[s] for s in ('cw', 'hw', 'vac') if m.get(s)}; m.get('loop') and out.update(hwr=15); v = q['val']; [out.update({s: 15}) for s, k in (('air', 'nair'), ('o2', 'no2'), ('n2', 'nn2'), ('cond', 'ncd')) if i in v[k]]; i in q.get('crop', ()) and out.update(irr=q['crop'][i][0], gd=q['crop'][i][1]); return out
+    m = q['rooms'].get(i, {}); out = {s: m[s] for s in ('cw', 'hw', 'vac') if m.get(s)}; m.get('loop') and out.update(hwr=15); v = q['val']; [out.update({s: 15}) for s, k in (('air', 'nair'), ('o2', 'no2'), ('n2', 'nn2'), ('cond', 'ncd')) if i in v[k]]; i in q.get('crop', ()) and out.update(irr=q['crop'][i][0], gd=q['crop'][i][1]); i == '06RC03' and out.update(cond=20); return out
 def lane_fit(q, k, e):
     """places the pipes of one corridor edge. If they do not fit, the sprinkler main steps down 150, 125, 100; then hot and cold water one size, as long as the speed stays under the limit"""
     W = q['W']; w = W.edges.get(k) or W.edges.get((k[1], k[0])) or {}; tries = []
