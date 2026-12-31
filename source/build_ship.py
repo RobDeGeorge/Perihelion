@@ -270,27 +270,35 @@ for x in (-26, 0, 26):
     cyl(en, (x, -425, -61), (x, -285, -61), 11.5, None, 24, HULL, PALE, False); cyl(en, (x, -285, -61), (x, -273, -58), 11.5, 5, 24, HULL, GREY); cyl(en, (x, -437, -58), (x, -425, -61), 5, 11.5, 24, HULL, GREY)
     for y in range(-415, -285, 24): cyl(en, (x, y-1.2, -61), (x, y+1.2, -61), 12.2, None, 24, MECH, GUN)
 # main engines
-SOCK = []; IRIS = {}
-def engine(s, x, y, z, r, L, name, drv=DRIVE):
-    """bell opening toward -Y; exit plane at y-L"""
-    flight.bell(s, x, y, z, r, L)
-    n = 32 >> LOD if LOD < 2 else 8; prof = [(1.05, L), (.82, L*.84), (.72, L*.7), (.5, L*.45)]
+SOCK = []; IRIS = {}; NOZ = []; gl = Sec('EngineGlow')      # light of the engines in the bells: no part of the solid ship
+import engines
+def collar(s, x, y, z, r, L, n):
+    """retaining ring that covers the iris pivots"""
+    a, b = [(x+math.sin(2*math.pi*i/n)*.675*r, y-L*.80-.13*r, z+math.cos(2*math.pi*i/n)*.675*r) for i in range(n)], [(x+math.sin(2*math.pi*i/n)*.80*r, y-L*.80-.15*r, z+math.cos(2*math.pi*i/n)*.80*r) for i in range(n)]
+    s.shared(a+b, [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)], HULL, GREY)
+def engine(s, x, y, z, r, L, name, drv=DRIVE, kind=None):
+    """bell opening toward -Y; exit plane at y-L. kind: a bell with fixed engines in it (engines.py). In the main bells they stand before an iris, the small ones have none"""
+    flight.bell(s, x, y, z, r, L); NOZ.append([name, [x, y-L, z], r]); SOCK.append((name, (x, y-L, z)))
+    n = 32 >> LOD if LOD < 2 else 8
+    if kind:
+        engines.inside(s, gl, kind, x, z, name)
+        if kind == 'main': IRIS[name] = (r, L); LOD < 2 and collar(s, x, y, z, r, L, n)
+        return
+    prof = [(1.05, L), (.82, L*.84), (.72, L*.7), (.5, L*.45)]
     for (a, ya), (b, yb), m in zip(prof, prof[1:], (HULL, MECH, MECH)):   # lip + interior
         pts = [(x+math.sin(2*math.pi*i/n)*q*r, y-yy, z+math.cos(2*math.pi*i/n)*q*r) for q, yy in ((a, ya), (b, yb)) for i in range(n)]
         s.shared(pts, [(i, n+i, n+(i+1) % n, (i+1) % n) for i in range(n)], flight.METAL, flight.NICKEL if m == HULL else GUN)
     ring = lambda q, yy: [(x+math.sin(2*math.pi*i/n)*q*r, y-yy, z+math.cos(2*math.pi*i/n)*q*r) for i in range(n)]
     s.face(ring(.73, L*.66)[::-1], drv, OFF)
     if LOD < 2:
-        # retaining ring that covers the iris pivots
-        a, b = [(x+math.sin(2*math.pi*i/n)*.675*r, y-L*.80-.13*r, z+math.cos(2*math.pi*i/n)*.675*r) for i in range(n)], [(x+math.sin(2*math.pi*i/n)*.80*r, y-L*.80-.15*r, z+math.cos(2*math.pi*i/n)*.80*r) for i in range(n)]
-        s.shared(a+b, [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)], HULL, GREY)
+        collar(s, x, y, z, r, L, n)
         for q0, q1 in ((.24, .27), (.46, .49)):       # injector rings in front of the core
             a, b = [[(x+math.sin(2*math.pi*i/n)*q*r, y-L*.69, z+math.cos(2*math.pi*i/n)*q*r) for i in range(n)] for q in (q0, q1)]
             s.shared(a+b, [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)], HULL, DARK)
-    SOCK.append((name, (x, y-L, z))); IRIS[name] = (r, L)
-for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*36, -464, 5, 29, 36, 'Thruster_Main_'+nm)
-for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*17, -464, -33, 11, 36, 'Thruster_Lower_'+nm); 
-engine(en, 0, -464, 38, 11.5, 36, 'Thruster_Upper')      # all five nozzles end at y -500: a shorter one would blow on its neighbours
+    IRIS[name] = (r, L)
+for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*36, -464, 5, 29, 36, 'Thruster_Main_'+nm, kind='main')
+for sx, nm in ((1, 'R'), (-1, 'L')): engine(en, sx*17, -464, -33, 11, 36, 'Thruster_Lower_'+nm, kind='lower')
+engine(en, 0, -464, 38, 11.5, 36, 'Thruster_Upper', kind='upper')      # all five nozzles end at y -500: a shorter one would blow on its neighbours
 
 # ------------------------------------------------------------------ NACELLES + PYLONS
 def nacelle(name, sx):
@@ -426,7 +434,7 @@ for r in ROOMS: r['id'] in ('38HC01', '38HC03') and r.update(cut=[(.9, 194.95, 4
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
 if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))
-if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(q), IRIS[n][0]] for n, q in SOCK if n in IRIS], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES, pods=[[list(a), list(b)] for a, b in deckplan.PODS]), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
+if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(next(q for m, q in SOCK if m == n)), r_] for n, _, r_ in NOZ], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES, pods=[[list(a), list(b)] for a, b in deckplan.PODS]), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
 if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls
@@ -443,7 +451,7 @@ clip_all()
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 def img(f, data):
     i = bpy.data.images.load(f'{TEX}/{f}.png', check_existing=True); i.colorspace_settings.name = 'Non-Color' if data else 'sRGB'; return i
-def mk(name, tex=None, base=(1, 1, 1), rough=.5, metal=0., em=None, es_=0., vc=False, emtex=None):
+def mk(name, tex=None, base=(1, 1, 1), rough=.5, metal=0., em=None, es_=0., vc=False, emtex=None, clear=False):
     m = bpy.data.materials.new(name); m.use_nodes = True; m.use_backface_culling = True; nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); L = nt.links.new; N = nt.nodes.new
     b.inputs['Base Color'].default_value = (*base, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
     if tex:
@@ -454,13 +462,14 @@ def mk(name, tex=None, base=(1, 1, 1), rough=.5, metal=0., em=None, es_=0., vc=F
         n = N('ShaderNodeTexImage'); n.image = img(tex+'_normal', True); nm = N('ShaderNodeNormalMap'); L(n.outputs[0], nm.inputs['Color']); L(nm.outputs[0], b.inputs['Normal'])
     if vc: a = N('ShaderNodeVertexColor'); a.layer_name = 'Color'; L(a.outputs[0], b.inputs['Base Color'])
     if emtex: t = N('ShaderNodeTexImage'); t.image = img(emtex, False); L(t.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = es_
+    if clear: L(t.outputs[1], b.inputs['Alpha']); m.surface_render_method = 'BLENDED'
     if em: b.inputs['Emission Color'].default_value = (*em, 1); b.inputs['Emission Strength'].default_value = es_
     return m
 mats = [mk('Hull', 'skin'), mk('HullWindows', 'walls'), mk('Machinery', 'bulkhead'), mk('BridgeGlass', None, (.02, .02, .02), .08, 0, (1, .72, .38), 2.2),
         mk('EngineCore', None, (0, 0, 0), 1, 0, (.16, .48, 1), 9), mk('FieldCoil', None, (0, 0, 0), 1, 0, (.10, .46, 1), 6), mk('BayLight', None, (0, 0, 0), 1, 0, (1, .80, .52), 8),
-        mk('NavRed', None, (0, 0, 0), 1, 0, (1, .03, .02), 12), mk('NavWhite', None, (0, 0, 0), 1, 0, (1, 1, 1), 10), mk('NavGreen', None, (0, 0, 0), 1, 0, (.03, 1, .2), 10), mk('IrisBlade', None, (1, 1, 1), .42, .6, vc=True), mk('IrisEdge', None, (.55, .5, .46), .35, .8, (1, .40, .12), .55), None, None, None, None, mk('RoomWindow', None, (.02, .022, .026), .12, 0, None, 4, emtex='roomwindow_emissive'), mk('Radiator', None, (1, 1, 1), .45, 0, vc=True), mk('EngineMetal', None, (1, 1, 1), .38, .85, vc=True)]
+        mk('NavRed', None, (0, 0, 0), 1, 0, (1, .03, .02), 12), mk('NavWhite', None, (0, 0, 0), 1, 0, (1, 1, 1), 10), mk('NavGreen', None, (0, 0, 0), 1, 0, (.03, 1, .2), 10), mk('IrisBlade', None, (1, 1, 1), .42, .6, vc=True), mk('IrisEdge', None, (.55, .5, .46), .35, .8, (1, .40, .12), .55), None, None, None, None, mk('RoomWindow', None, (.02, .022, .026), .12, 0, None, 4, emtex='roomwindow_emissive'), mk('Radiator', None, (1, 1, 1), .45, 0, vc=True), mk('EngineMetal', None, (1, 1, 1), .38, .85, vc=True), mk('JetCore', None, (0, 0, 0), 1, 0, (.26, .62, 1), 14), mk('EngineGlow', None, (0, 0, 0), 1, 0, None, 9, emtex='jets', clear=True)]
 if HULLONLY: mats = [mk('Collider', None, (.6, .6, .6))]*1
-if HULLONLY: Sec.all.remove(dt)
+if HULLONLY: Sec.all.remove(dt); Sec.all.remove(gl)
 root = bpy.data.objects.new('Perihelion', None); bpy.context.collection.objects.link(root); tris = 0; obs = []
 blade = iris_blade() if LOD < 2 else None
 tparts = () if HULLONLY else turret_parts()
@@ -484,7 +493,7 @@ for s in Sec.all+([blade] if blade else [])+list(tparts):
     if s is blade: blade_mesh = me; continue
     ob = bpy.data.objects.new(s.name, me); bpy.context.collection.objects.link(ob); ob.parent = root; obs.append(ob)
     if s in tparts: ob.location = (V((0, 0, 3000)) + (TRUN if s is tparts[1] else V()))      # parked clear of the ship for the AO bake
-allv = [v for s in Sec.all for v in s.v]; print('tris', tris, 'min', [round(min(v[i] for v in allv), 1) for i in range(3)], 'max', [round(max(v[i] for v in allv), 1) for i in range(3)])
+allv = [v for s in Sec.all if s is not gl for v in s.v]; print('tris', tris, 'min', [round(min(v[i] for v in allv), 1) for i in range(3)], 'max', [round(max(v[i] for v in allv), 1) for i in range(3)])
 if not HULLONLY:
     SOCK += [('Bridge_View', (0, 238, 89.7)), ('Hangar_Deck', (0, 188, -60)), ('Hangar_R', (56, 217, -48)), ('Hangar_L', (-56, 217, -48))]
     for n, p in SOCK: e = bpy.data.objects.new('Socket_'+n, None); e.location = p; bpy.context.collection.objects.link(e); e.parent = root
@@ -493,8 +502,8 @@ sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 # ambient occlusion baked into the vertex colours
 if not HULLONLY:
     w = bpy.data.worlds.new('w'); sc.world = w; w.light_settings.distance = 35; sc.cycles.samples = 24 if LOD else 32
-    whole = obs; obs = [o for o in obs if not o.name.startswith(('Pane_', 'FuelLines'))]      # lit panes need no shading
-    for o in whole: o.hide_render = o.name == 'FuelLines'
+    whole = obs; obs = [o for o in obs if not o.name.startswith(('Pane_', 'FuelLines', 'EngineGlow'))]      # lit panes need no shading
+    for o in whole: o.hide_render = o.name.startswith(('FuelLines', 'EngineGlow'))      # light throws no shadow
     for ob in obs: ob.data.color_attributes.new('AO', 'FLOAT_COLOR', 'CORNER'); ob.data.color_attributes.active_color = ob.data.color_attributes['AO']; ob.select_set(True)
     bpy.context.view_layer.objects.active = obs[0]; sc.render.bake.target = 'VERTEX_COLORS'; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
     import numpy as np
@@ -502,7 +511,7 @@ if not HULLONLY:
     from mathutils.bvhtree import BVHTree
     V_, F_ = [], []
     for s in Sec.all:
-        if s.name.startswith(('Pane_', 'FuelLines')) or s in tparts: continue
+        if s.name.startswith(('Pane_', 'FuelLines')) or s in tparts or s is gl: continue
         b = len(V_); V_ += s.v; F_ += [[b+i for i in f] for f in s.f]
     tree = BVHTree.FromPolygons(V_, F_); rays = [(math.sqrt(t), 2.399963*i, math.sqrt(1-t)) for i in range(64) for t in ((i+.5)/64,)]; known = {}
     def sky(p, n):
@@ -532,7 +541,8 @@ if tparts:
     from mathutils.bvhtree import BVHTree
     def new(name, data, parent, mat): o = bpy.data.objects.new(name, data); bpy.context.collection.objects.link(o); o.parent = parent; o.matrix_local = mat; return o
     V_, F_ = [], []
-    for s in Sec.all: b = len(V_); V_ += s.v; F_ += [[b+i for i in f] for f in s.f]
+    for s in Sec.all:
+        if s is not gl: b = len(V_); V_ += s.v; F_ += [[b+i for i in f] for f in s.f]
     tree = BVHTree.FromPolygons(V_, F_); head, guns = (next(o for o in obs if o.name == s.name) for s in tparts); D = math.radians
     for name, m, k in TUR:
         # firing arc: for each 10 deg of yaw, the lowest elevation from which everything above is clear of the ship

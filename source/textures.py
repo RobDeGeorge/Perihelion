@@ -149,3 +149,6 @@ for k in e[:-1]:
     for m in e[:-1]:
         for a in (8, 42, 76): base[k+6:k+8, m+a:m+a+2] *= .8; base[m+a:m+a+2, k+6:k+8] *= .8
 base *= 1+.03*noise(rng, n, 60); save('skin', base, h, np.clip(ro, .2, .95), me, .5)
+
+# ---- light of the engines in the bells
+import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engines.py'), out], check=True)
