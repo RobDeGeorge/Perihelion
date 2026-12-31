@@ -204,7 +204,7 @@ def files():
 def checks():
     """raises when plans, schedules and diagrams disagree; what is only out of the wanted range is an open point"""
     M = model(); Q, TX, S, MV = M['Q'], M['TX'], M['S'], M['MV']; bad = []; ok = lambda c, m: c or bad.append(m)
-    [ok(c, f'{m}: {t}') for m, c, t in __import__('elec_leadpump_draw').checks()]
+    [ok(c, f'{m}: {t}') for m, c, t in __import__('elec_leadpump_draw').checks()+__import__('elec_plates_draw').checks()]
     ids = [r.id for d in DK.values() for r in d.rooms]; lit = {l.room for l in M['loads'] if l.kind in ('light', 'em')}; ok(set(ids) == lit, f'rooms without lights {set(ids)-lit}'); tags = [l.tag for l in M['loads'] if l.tag]; own = {l.tag for l in M['loads'] if l.tag and src_of(l) in ('E', 'allow')}; two = twice(); ok(not own & set(two), sorted(own & set(two))[:5]); two and print('tags used by two other trades', two); ok(len(set(Q)|set(TX)|set(S)) == len(Q)+len(TX)+len(S), 'a tag twice')
     lk = sum(l.kw for l in M['loads']); pk = sum(c.kw for p in Q.values() for c in p.circuits if not c.sub)+sum(l.kw for l in M['big']); ok(abs(lk-pk) < .01*1+1e-6*lk, f'load list {lk:.2f} against panels {pk:.2f}'); on = {id(0)}; ok(all('ckt' in l or l.kind == 'socket' and l['items'] > 8 for l in M['loads']), 'a load without a circuit')
     for t, p in Q.items():

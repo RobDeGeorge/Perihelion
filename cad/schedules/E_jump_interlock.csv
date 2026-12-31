@@ -8,6 +8,7 @@ input RF,Refuges R132 to R141 empty,"door shut, bolt outside, light cell and sca
 input CL,"Cold: lead and ring under 25 K, vacuum good",from set M
 input AL,"No fire alarm, oxygen over 19.5 %",from sets F and C
 input QH,"Quench heaters ready, both sides, E-199F","4 circuits whole, S1 to S8 answer, holding currents, both BP-2"
+input TK,"Shield tank not over 24 °C, C-738","3 thermometers a side, 2 of 3; a dead one counts as warm"
 trip,Emergency button,"converters block in 10 ms, all horns, count again"
 trip,A door opened from inside or by force,the same; the wheels stay full: danger light stays
 trip,Lead warm,"IL-S: bypass first, then the lead is opened"

@@ -76,7 +76,7 @@ def lamps():
 # ---- light in a cell: lamps on the wall, 3.0 m up, off while the set runs
 CL = N(n=8, lm=5000, w=45, em=2, elm=3000, ew=24); CL.area = 14.2*5.75; CL.lux = CL.n*CL.lm*.5*.81/CL.area; CL.elux = CL.em*CL.elm*.5*.81/CL.area
 # ---- loads: (tag, side, kW, class, name, end of the feeder, board, demand factor), as elec_model.NEW_HALLS
-SNP_KW = 41.; SNP_AT = {'A1': (1.5, -379.5, 86.), 'A2': (1.5, -375.5, 86.), 'B1': (-1.5, -379.5, 86.), 'B2': (-1.5, -375.5, 86.)}; LAMP_KW = (5.2, 1.2); LOCK_KW = .9      # with cameras, wireless and repeaters of T-196B
+SNP_KW = 41.; SNP_AT = {'A1': (1.5, -379.5, 86.), 'A2': (1.5, -375.5, 86.), 'B1': (-1.5, -379.5, 86.), 'B2': (-1.5, -375.5, 86.)}; LAMP_KW = (5.5, 1.2); LOCK_KW = .9      # with cameras, wireless and repeaters of T-196B
 def loads(div):
     """the sodium pumps count with three full sets: 123 kW after the coincidence factor `div`"""
     o = [(f'SNP-{k}', k[0], SNP_KW, 3, f'Sodium pump of set SSTG-{k}, in the cold pipe on the roof', SNP_AT[k], f'HB-06R-{k[0]}', .75/div) for k in SETS]
