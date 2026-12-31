@@ -1,0 +1,70 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Neck to the reactor, shell",1,"steel 9Cr-1Mo, aluminised",7750.0,0.042,0.32,0.3,-0.000,-0.000,-28.160
+"Neck to the reactor, lining",1,silicon carbide,3100.0,0.211,0.65,0.7,-0.000,-0.000,-28.210
+Plate over the upper valve,1,"steel 9Cr-1Mo, aluminised",7750.0,0.351,2.72,2.7,0.013,0.000,-28.408
+"Plate over the upper valve, seat",1,silicon carbide,3100.0,0.039,0.12,0.1,0.009,-0.000,-28.460
+Plate between the valves,1,"steel 9Cr-1Mo, aluminised",7750.0,0.351,2.72,2.7,-0.013,-0.000,-29.788
+"Plate between the valves, seat",1,silicon carbide,3100.0,0.090,0.28,0.3,-0.004,-0.000,-29.789
+Plate under the lower valve,1,"steel 9Cr-1Mo, aluminised",7750.0,0.358,2.78,2.8,-0.000,0.000,-31.170
+"Spout, open downwards",1,silicon carbide,3100.0,0.201,0.62,0.6,-0.000,0.000,-31.464
+"Upper valve, flap",1,"steel 9Cr-1Mo, aluminised",7750.0,0.151,1.17,1.2,-0.157,0.000,-28.670
+"Upper valve, face of the flap",1,silicon carbide,3100.0,0.018,0.06,0.1,-0.000,0.000,-28.520
+"Upper valve, shaft",1,"steel 9Cr-1Mo, aluminised",7750.0,0.301,2.34,2.3,-0.560,0.960,-28.700
+"Upper valve, shell with the bearings of the shaft",1,"steel 9Cr-1Mo, aluminised",7750.0,0.398,3.08,3.1,-0.226,0.099,-29.044
+"Upper valve, lining of the room",1,silicon carbide,3100.0,0.541,1.68,1.7,-0.113,-0.000,-29.141
+"Upper valve, bearing of the shaft, blind end",1,silicon carbide,3100.0,0.023,0.07,0.1,-0.600,-0.600,-28.700
+"Upper valve, bearing of the shaft, open end",1,silicon carbide,3100.0,0.023,0.07,0.1,-0.600,0.600,-28.700
+"Upper valve, packing of graphite, kept over 650 K",1,graphite,1800.0,0.018,0.03,0.0,-0.560,1.200,-28.700
+"Upper valve, collar that holds the shaft against the lead",1,"steel 9Cr-1Mo, aluminised",7750.0,0.025,0.19,0.2,-0.560,1.451,-28.700
+"Upper valve, lever",1,steel S690QL,7850.0,0.082,0.64,0.6,-0.079,1.890,-28.700
+"Upper valve, weight that opens it, lead",1,lead,11300.0,0.074,0.83,0.8,0.500,2.000,-28.399
+"Upper valve, upper link of the knee, 1",1,steel S690QL,7850.0,0.006,0.05,0.0,0.666,1.770,-29.074
+"Upper valve, upper link of the knee, 2",1,steel S690QL,7850.0,0.006,0.05,0.0,0.666,2.010,-29.074
+"Upper valve, lower link of the knee, 1",1,steel S690QL,7850.0,0.006,0.05,0.0,0.666,1.835,-29.822
+"Upper valve, lower link of the knee, 2",1,steel S690QL,7850.0,0.006,0.05,0.0,0.666,1.945,-29.822
+"Upper valve, pin at the lever",1,steel S690QL,7850.0,0.003,0.02,0.0,0.640,1.890,-28.700
+"Upper valve, pin of the knee",1,steel S690QL,7850.0,0.003,0.02,0.0,0.692,1.927,-29.448
+"Upper valve, pin at the frame",1,steel S690QL,7850.0,0.003,0.02,0.0,0.640,1.890,-30.196
+"Upper valve, trip bar",1,steel S690QL,7850.0,0.004,0.03,0.0,0.788,2.090,-29.764
+"Upper valve, pin of the trip bar",1,steel S690QL,7850.0,0.000,0.00,0.0,0.788,2.115,-29.568
+"Upper valve, plate of the magnet",1,steel S690QL,7850.0,0.004,0.03,0.0,0.853,2.160,-30.048
+"Upper valve, magnet with its coil",1,copper,8960.0,0.016,0.14,0.1,0.949,2.160,-30.048
+"Upper valve, frame",1,steel S690QL,7850.0,0.595,4.67,4.7,-0.118,1.836,-29.937
+"Upper valve, damper with oil on the shaft",1,steel S690QL,7850.0,0.250,1.96,2.0,-0.560,2.420,-28.700
+"Upper valve, ram with argon, second way to open it",1,steel S690QL,7850.0,0.010,0.08,0.1,-0.010,1.890,-28.348
+"Lower valve, flap",1,"steel 9Cr-1Mo, aluminised",7750.0,0.151,1.17,1.2,0.157,-0.000,-30.050
+"Lower valve, face of the flap",1,silicon carbide,3100.0,0.018,0.06,0.1,-0.000,-0.000,-29.900
+"Lower valve, shaft",1,"steel 9Cr-1Mo, aluminised",7750.0,0.301,2.34,2.3,0.560,-0.960,-30.080
+"Lower valve, shell with the bearings of the shaft",1,"steel 9Cr-1Mo, aluminised",7750.0,0.398,3.08,3.1,0.226,-0.099,-30.424
+"Lower valve, lining of the room",1,silicon carbide,3100.0,0.541,1.68,1.7,0.113,0.000,-30.521
+"Lower valve, bearing of the shaft, blind end",1,silicon carbide,3100.0,0.023,0.07,0.1,0.600,0.600,-30.080
+"Lower valve, bearing of the shaft, open end",1,silicon carbide,3100.0,0.023,0.07,0.1,0.600,-0.600,-30.080
+"Lower valve, packing of graphite, kept over 650 K",1,graphite,1800.0,0.018,0.03,0.0,0.560,-1.200,-30.080
+"Lower valve, collar that holds the shaft against the lead",1,"steel 9Cr-1Mo, aluminised",7750.0,0.025,0.19,0.2,0.560,-1.451,-30.080
+"Lower valve, lever",1,steel S690QL,7850.0,0.082,0.64,0.6,0.079,-1.890,-30.080
+"Lower valve, weight that opens it, lead",1,lead,11300.0,0.074,0.83,0.8,-0.500,-2.000,-29.779
+"Lower valve, upper link of the knee, 1",1,steel S690QL,7850.0,0.006,0.05,0.0,-0.666,-1.770,-30.454
+"Lower valve, upper link of the knee, 2",1,steel S690QL,7850.0,0.006,0.05,0.0,-0.666,-2.010,-30.454
+"Lower valve, lower link of the knee, 1",1,steel S690QL,7850.0,0.006,0.05,0.0,-0.666,-1.835,-31.202
+"Lower valve, lower link of the knee, 2",1,steel S690QL,7850.0,0.006,0.05,0.0,-0.666,-1.945,-31.202
+"Lower valve, pin at the lever",1,steel S690QL,7850.0,0.003,0.02,0.0,-0.640,-1.890,-30.080
+"Lower valve, pin of the knee",1,steel S690QL,7850.0,0.003,0.02,0.0,-0.692,-1.927,-30.828
+"Lower valve, pin at the frame",1,steel S690QL,7850.0,0.003,0.02,0.0,-0.640,-1.890,-31.576
+"Lower valve, trip bar",1,steel S690QL,7850.0,0.004,0.03,0.0,-0.788,-2.090,-31.144
+"Lower valve, pin of the trip bar",1,steel S690QL,7850.0,0.000,0.00,0.0,-0.788,-2.115,-30.948
+"Lower valve, plate of the magnet",1,steel S690QL,7850.0,0.004,0.03,0.0,-0.853,-2.160,-31.428
+"Lower valve, magnet with its coil",1,copper,8960.0,0.016,0.14,0.1,-0.949,-2.160,-31.428
+"Lower valve, frame",1,steel S690QL,7850.0,0.595,4.67,4.7,0.118,-1.836,-31.317
+"Lower valve, damper with oil on the shaft",1,steel S690QL,7850.0,0.250,1.96,2.0,0.560,-2.420,-30.080
+"Lower valve, ram with argon, second way to open it",1,steel S690QL,7850.0,0.010,0.08,0.1,0.010,-1.890,-29.728
+"Heaters, two circuits, round the valves",1,heater mat,900.0,2.087,1.88,1.9,-0.000,0.000,-29.812
+Insulation round the valves,1,ceramic fibre,130.0,12.446,1.62,1.6,0.000,0.000,-29.810
+"Second wall, 30 mm, with leak sensors at its bottom",1,steel 304L,7930.0,1.179,9.35,9.4,0.000,-0.000,-30.134
+"Lower pipe, lining",1,graphite,1800.0,4.199,7.56,7.6,-0.000,-0.000,-37.300
+"Lower pipe, shell",1,steel 304L,7930.0,0.746,5.92,5.9,0.000,-0.000,-37.300
+"Lower pipe, insulation",1,ceramic fibre,130.0,42.649,5.54,5.5,0.000,-0.000,-37.300
+"Lower pipe, outer wall",1,steel 304L,7930.0,2.810,22.29,22.3,-0.000,-0.000,-37.300
+Collar on floor FL7,1,steel S690QL,7850.0,0.164,1.29,1.3,0.000,0.000,-32.050
+"Boot between valves and floor, folded sheet 2 mm",1,steel 304L,7930.0,0.007,0.06,0.1,0.000,0.000,-31.800
+Splash plate on the floor of the cistern,1,steel 304L,7930.0,0.346,2.74,2.7,-0.000,0.000,-47.970
+TOTAL,,,,,,103.1,-0.000,0.000,-33.352
