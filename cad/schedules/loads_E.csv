@@ -661,10 +661,10 @@ LE-06TS03,Emergency lights,06TS03,6,0.081,277,1,life safety,A,no
 SO-06TS03,Sockets,06TS03,6,1.026,120,1,life safety,B,no
 EQ-06TS03-1,Data equipment 1/2,06TS03,6,23.653,480,3,life safety,B,no
 EQ-06TS03-2,Data equipment 2/2,06TS03,6,23.653,480,3,life safety,B,no
-LT-06TS04,Lights,06TS04,6,0.456,277,1,essential,A,no
-SO-06TS04,Sockets,06TS04,6,2.052,120,1,essential,A,no
-LT-06TF01,Lights,06TF01,6,0.16,277,1,normal,A,no
-SO-06TF01,Sockets,06TF01,6,0.684,120,1,normal,A,no
+LT-06TS04,Lights,06TS04,6,0.456,277,1,essential,B,no
+SO-06TS04,Sockets,06TS04,6,2.052,120,1,essential,B,no
+LT-06TF01,Lights,06TF01,6,0.16,277,1,normal,B,no
+SO-06TF01,Sockets,06TF01,6,0.684,120,1,normal,B,no
 LT-06TP01,Lights,06TP01,6,0.456,277,1,essential,B,no
 SO-06TP01,Sockets,06TP01,6,2.052,120,1,essential,B,no
 LT-06TP02,Lights,06TP02,6,0.22,277,1,life safety,A,no
@@ -675,8 +675,8 @@ LE-06TP03,Emergency lights,06TP03,6,0.081,277,1,life safety,B,no
 SO-06TP03,Sockets,06TP03,6,1.026,120,1,life safety,A,no
 EQ-06TP03-1,Data equipment 1/2,06TP03,6,28.353,480,3,life safety,A,no
 EQ-06TP03-2,Data equipment 2/2,06TP03,6,28.353,480,3,life safety,A,no
-LT-06TP04,Lights,06TP04,6,0.456,277,1,essential,A,no
-SO-06TP04,Sockets,06TP04,6,2.052,120,1,essential,A,no
+LT-06TP04,Lights,06TP04,6,0.456,277,1,essential,B,no
+SO-06TP04,Sockets,06TP04,6,2.052,120,1,essential,B,no
 LT-06TA01,Lights,06TA01,6,0.456,277,1,essential,B,no
 SO-06TA01,Sockets,06TA01,6,2.052,120,1,essential,B,no
 LT-06TA02,Lights,06TA02,6,0.297,277,1,essential,B,no
@@ -718,42 +718,42 @@ SO-06TC12,Sockets,06TC12,6,0.342,120,1,life safety,A,no
 LT-06TC13,Lights,06TC13,6,0.064,277,1,critical,A,no
 LE-06TC13,Emergency lights,06TC13,6,0.064,277,1,life safety,B,no
 SO-06TC13,Sockets,06TC13,6,0.513,120,1,critical,A,no
-LT-06TC14,Lights,06TC14,6,0.054,277,1,essential,A,no
+LT-06TC14,Lights,06TC14,6,0.054,277,1,essential,B,no
 LE-06TC14,Emergency lights,06TC14,6,0.018,277,1,life safety,B,no
-SO-06TC14,Sockets,06TC14,6,0.684,120,1,essential,A,no
+SO-06TC14,Sockets,06TC14,6,0.684,120,1,essential,B,no
 LT-06TC15,Lights,06TC15,6,0.054,277,1,essential,B,no
 LE-06TC15,Emergency lights,06TC15,6,0.018,277,1,life safety,A,no
 SO-06TC15,Sockets,06TC15,6,0.684,120,1,essential,B,no
-LT-06TC16,Lights,06TC16,6,0.04,277,1,normal,A,no
-SO-06TC16,Sockets,06TC16,6,0.342,120,1,normal,A,no
+LT-06TC16,Lights,06TC16,6,0.04,277,1,normal,B,no
+SO-06TC16,Sockets,06TC16,6,0.342,120,1,normal,B,no
 LT-06TC17,Lights,06TC17,6,0.06,277,1,normal,B,no
 SO-06TC17,Sockets,06TC17,6,0.513,120,1,normal,B,no
 LT-06TC18,Lights,06TC18,6,0.12,277,1,normal,B,no
 SO-06TC18,Sockets,06TC18,6,0.684,120,1,normal,B,no
 LT-06TC19,Lights,06TC19,6,0.096,277,1,normal,A,no
 SO-06TC19,Sockets,06TC19,6,0.855,120,1,normal,A,no
-LT-06TC20,Lights,06TC20,6,0.091,277,1,normal,A,no
-SO-06TC20,Sockets,06TC20,6,0.855,120,1,normal,A,no
-LT-06TC21,Lights,06TC21,6,0.324,277,1,essential,A,no
-SO-06TC21,Sockets,06TC21,6,1.539,120,1,essential,A,no
-LT-06TC22,Lights,06TC22,6,0.162,277,1,essential,A,no
-SO-06TC22,Sockets,06TC22,6,1.197,120,1,essential,A,no
-LT-06TC23,Lights,06TC23,6,0.081,277,1,essential,A,no
+LT-06TC20,Lights,06TC20,6,0.091,277,1,normal,B,no
+SO-06TC20,Sockets,06TC20,6,0.855,120,1,normal,B,no
+LT-06TC21,Lights,06TC21,6,0.324,277,1,essential,B,no
+SO-06TC21,Sockets,06TC21,6,1.539,120,1,essential,B,no
+LT-06TC22,Lights,06TC22,6,0.162,277,1,essential,B,no
+SO-06TC22,Sockets,06TC22,6,1.197,120,1,essential,B,no
+LT-06TC23,Lights,06TC23,6,0.081,277,1,essential,B,no
 LE-06TC23,Emergency lights,06TC23,6,0.027,277,1,life safety,B,no
-SO-06TC23,Sockets,06TC23,6,0.855,120,1,essential,A,no
-LT-06TC24,Lights,06TC24,6,0.081,277,1,essential,A,no
+SO-06TC23,Sockets,06TC23,6,0.855,120,1,essential,B,no
+LT-06TC24,Lights,06TC24,6,0.081,277,1,essential,B,no
 LE-06TC24,Emergency lights,06TC24,6,0.027,277,1,life safety,B,no
-SO-06TC24,Sockets,06TC24,6,0.855,120,1,essential,A,no
-LT-06TC25,Lights,06TC25,6,0.08,277,1,normal,A,no
-SO-06TC25,Sockets,06TC25,6,0.513,120,1,normal,A,no
-LT-06TC26,Lights,06TC26,6,0.08,277,1,normal,A,no
-SO-06TC26,Sockets,06TC26,6,0.513,120,1,normal,A,no
-LT-06TK01,Lights,06TK01,6,0.18,277,1,normal,A,no
+SO-06TC24,Sockets,06TC24,6,0.855,120,1,essential,B,no
+LT-06TC25,Lights,06TC25,6,0.08,277,1,normal,B,no
+SO-06TC25,Sockets,06TC25,6,0.513,120,1,normal,B,no
+LT-06TC26,Lights,06TC26,6,0.08,277,1,normal,B,no
+SO-06TC26,Sockets,06TC26,6,0.513,120,1,normal,B,no
+LT-06TK01,Lights,06TK01,6,0.18,277,1,normal,B,no
 LE-06TK01,Emergency lights,06TK01,6,0.04,277,1,life safety,A,no
-SO-06TK01,Sockets,06TK01,6,1.539,120,1,normal,A,no
-LT-06TK02,Lights,06TK02,6,0.18,277,1,normal,A,no
+SO-06TK01,Sockets,06TK01,6,1.539,120,1,normal,B,no
+LT-06TK02,Lights,06TK02,6,0.18,277,1,normal,B,no
 LE-06TK02,Emergency lights,06TK02,6,0.04,277,1,life safety,B,no
-SO-06TK02,Sockets,06TK02,6,1.539,120,1,normal,A,no
+SO-06TK02,Sockets,06TK02,6,1.539,120,1,normal,B,no
 LT-06TK03,Lights,06TK03,6,0.221,277,1,normal,B,no
 LE-06TK03,Emergency lights,06TK03,6,0.052,277,1,life safety,A,no
 SO-06TK03,Sockets,06TK03,6,1.539,120,1,normal,B,no
@@ -852,19 +852,19 @@ SO-06RS01,Sockets,06RS01,6,1.197,120,1,critical,B,no
 LT-06RS02,Lights,06RS02,6,0.848,277,1,essential,A,no
 SO-06RS02,Sockets,06RS02,6,4.275,120,1,essential,A,no
 EQ-06RS02,Equipment,06RS02,6,5.686,480,3,essential,A,no
-LT-06RS03,Lights,06RS03,6,0.16,277,1,normal,B,no
-SO-06RS03,Sockets,06RS03,6,0.684,120,1,normal,B,no
+LT-06RS03,Lights,06RS03,6,0.16,277,1,normal,A,no
+SO-06RS03,Sockets,06RS03,6,0.684,120,1,normal,A,no
 LT-06RS04,Lights,06RS04,6,0.22,277,1,life safety,B,no
 LE-06RS04,Emergency lights,06RS04,6,0.06,277,1,life safety,A,no
 SO-06RS04,Sockets,06RS04,6,1.539,120,1,life safety,B,no
 LT-06RP01,Lights,06RP01,6,0.448,277,1,critical,A,no
 LE-06RP01,Emergency lights,06RP01,6,0.064,277,1,life safety,B,no
 SO-06RP01,Sockets,06RP01,6,1.197,120,1,critical,A,no
-LT-06RP02,Lights,06RP02,6,0.848,277,1,essential,B,no
-SO-06RP02,Sockets,06RP02,6,4.275,120,1,essential,B,no
-EQ-06RP02,Equipment,06RP02,6,5.686,480,3,essential,B,no
-LT-06RP03,Lights,06RP03,6,0.16,277,1,normal,B,no
-SO-06RP03,Sockets,06RP03,6,0.684,120,1,normal,B,no
+LT-06RP02,Lights,06RP02,6,0.848,277,1,essential,A,no
+SO-06RP02,Sockets,06RP02,6,4.275,120,1,essential,A,no
+EQ-06RP02,Equipment,06RP02,6,5.686,480,3,essential,A,no
+LT-06RP03,Lights,06RP03,6,0.16,277,1,normal,A,no
+SO-06RP03,Sockets,06RP03,6,0.684,120,1,normal,A,no
 LT-06RP04,Lights,06RP04,6,0.22,277,1,life safety,A,no
 LE-06RP04,Emergency lights,06RP04,6,0.06,277,1,life safety,B,no
 SO-06RP04,Sockets,06RP04,6,1.539,120,1,life safety,A,no
@@ -1519,7 +1519,6 @@ SO-10TV05,Sockets,10TV05,10,0.342,120,1,life safety,B,no
 LT-10TC47,Lights,10TC47,10,0.128,277,1,critical,A,no
 LE-10TC47,Emergency lights,10TC47,10,0.064,277,1,life safety,B,no
 SO-10TC47,Sockets,10TC47,10,0.684,120,1,critical,A,no
-EQ-10TC47,Equipment,10TC47,10,1.772,208,3,critical,A,no
 LT-11TS01,Lights,11TS01,11,0.12,277,1,essential,A,no
 SO-11TS01,Sockets,11TS01,11,1.539,120,1,essential,A,no
 LT-11TS02,Lights,11TS02,11,0.12,277,1,essential,A,no
@@ -2512,9 +2511,9 @@ SO-23EN97,Sockets,23EN97,23,1.197,120,1,normal,B,no
 LT-23EN98,Lights,23EN98,23,0.384,277,1,normal,B,no
 LE-23EN98,Emergency lights,23EN98,23,0.096,277,1,life safety,A,no
 SO-23EN98,Sockets,23EN98,23,1.197,120,1,normal,B,no
-LT-23EN99,Lights,23EN99,23,0.76,277,1,essential,A,no
+LT-23EN99,Lights,23EN99,23,0.76,277,1,essential,B,no
 LE-23EN99,Emergency lights,23EN99,23,0.152,277,1,life safety,B,no
-SO-23EN99,Sockets,23EN99,23,2.907,120,1,essential,A,no
+SO-23EN99,Sockets,23EN99,23,2.907,120,1,essential,B,no
 LT-23EN100,Lights,23EN100,23,1.242,277,1,essential,A,no
 LE-23EN100,Emergency lights,23EN100,23,0.27,277,1,life safety,B,no
 SO-23EN100,Sockets,23EN100,23,3.42,120,1,essential,A,no
@@ -3443,19 +3442,20 @@ ENP-26-SG2,"Energy hall, port: lock, count of people, cameras, radio, control of
 RFG-06R-A1,"Refuges R27, R55, R57, R31, R47, R49, R131, R129: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
 RFG-06R-A2,"Refuges R87, R95, R91, R127, R51, R53, R117, R119: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
 RFG-06R-A3,"Refuges R121, R133, R135, R89, R97, R93, R139, R141: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
-RFG-06R-A4,"Refuges R71, R25, R33, R39, R41, R37, R29, R75: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
-RFG-06R-A5,"Refuges R83, R79, R35, R43, R45, R111, R113, R115: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
-RFG-06R-A6,"Refuges R77, R85, R81, R137, R67: cooler of the salt, charger, lamps, telephone",,6,0.75,277,1,life safety,A,no
-RFG-06R-B1,"Refuges R86, R90, R94, R28, R46, R48, R36, R30: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
-RFG-06R-B2,"Refuges R50, R52, R124, R116, R118, R120, R88, R96: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
-RFG-06R-B3,"Refuges R92, R70, R62, R140, R74, R54, R56, R78: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
-RFG-06R-B4,"Refuges R82, R26, R32, R38, R40, R130, R126, R128: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
-RFG-06R-B5,"Refuges R34, R42, R44, R110, R112, R114, R76, R84: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
-RFG-06R-B6,"Refuges R134, R80, R132, R66, R58, R136, R138: cooler of the salt, charger, lamps, telephone",,6,1.05,277,1,life safety,B,no
-RFG-23-A1,"Refuges R9, R101, R3, R99, R1, R5: cooler of the salt, charger, lamps, telephone",,23,0.9,277,1,life safety,A,no
+RFG-06R-A4,"Refuges R71, R25, R143, R33, R39, R41, R145, R37: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A5,"Refuges R29, R75, R83, R79, R35, R43, R45, R111: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,A,no
+RFG-06R-A6,"Refuges R113, R115, R77, R85, R81, R137, R67: cooler of the salt, charger, lamps, telephone",,6,1.05,277,1,life safety,A,no
+RFG-06R-B1,"Refuges R86, R144, R90, R94, R28, R46, R48, R146: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B2,"Refuges R36, R30, R50, R52, R124, R116, R118, R120: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B3,"Refuges R88, R96, R92, R70, R62, R140, R74, R54: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B4,"Refuges R56, R78, R82, R26, R32, R38, R40, R130: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B5,"Refuges R126, R128, R34, R42, R44, R110, R112, R114: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B6,"Refuges R76, R84, R134, R80, R132, R66, R58, R136: cooler of the salt, charger, lamps, telephone",,6,1.2,277,1,life safety,B,no
+RFG-06R-B7,"Refuge R138: cooler of the salt, charger, lamps, telephone",,6,0.15,277,1,life safety,B,no
+RFG-23-A1,"Refuges R9, R147, R101, R3, R99, R1, R5: cooler of the salt, charger, lamps, telephone",,23,1.05,277,1,life safety,A,no
 RFG-23-B1,"Refuges R100, R4, R8, R98, R102, R2: cooler of the salt, charger, lamps, telephone",,23,0.9,277,1,life safety,B,no
 RFG-23F-A1,"Refuges R59, R69: cooler of the salt, charger, lamps, telephone",,23,0.3,277,1,life safety,A,no
-RFG-23F-B1,"Refuge R68: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
+RFG-23F-B1,"Refuges R142, R68: cooler of the salt, charger, lamps, telephone",,23,0.3,277,1,life safety,B,no
 RFG-23G-A1,"Refuges R103, R63, R73: cooler of the salt, charger, lamps, telephone",,23,0.45,277,1,life safety,A,no
 RFG-23G-B1,"Refuge R72: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
 RFG-23H-B1,"Refuge R106: cooler of the salt, charger, lamps, telephone",,23,0.15,277,1,life safety,B,no
@@ -3607,14 +3607,6 @@ SRV-36-7,"Relief valve of the shield tank DN300: heater of pipe, valve and mouth
 SRV-36-8,"Relief valve of the shield tank DN300: heater of pipe, valve and mouth, E-722",06RC08,6,1.0,480,3,life safety,B,yes
 THP-32-S,"Pumps of the thrusters, oxygen and hydrogen, set P, standby (only to start and to stop the turn)",06RC01,6,26.0,480,3,life safety,A,yes
 THP-32-P,"Pumps of the thrusters, oxygen and hydrogen, set P, standby (only to start and to stop the turn)",06RC01,6,26.0,480,3,life safety,B,yes
-BK-32-S1,"Boiler of the life drum, oxygen, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
-BK-32-S2,"Boiler of the life drum, oxygen, spare, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
-BK-32-S3,"Boiler of the life tank, hydrogen, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
-BK-32-S4,"Boiler of the life tank, hydrogen, spare, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
-BK-32-P1,"Boiler of the life drum, oxygen, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
-BK-32-P2,"Boiler of the life drum, oxygen, spare, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
-BK-32-P3,"Boiler of the life tank, hydrogen, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
-BK-32-P4,"Boiler of the life tank, hydrogen, spare, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
 LXB-29-1,"Emergency blower of the lead exchanger shells, starboard fore, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
 LXB-29-2,"Emergency blower of the lead exchanger shells, starboard fore, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
 LXB-29-3,"Emergency blower of the lead exchanger shells, starboard aft, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
@@ -3623,16 +3615,6 @@ LXB-29-5,"Emergency blower of the lead exchanger shells, port fore, first, stand
 LXB-29-6,"Emergency blower of the lead exchanger shells, port fore, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
 LXB-29-7,"Emergency blower of the lead exchanger shells, port aft, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
 LXB-29-8,"Emergency blower of the lead exchanger shells, port aft, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
-SGP-SA,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, starboard, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,A,yes
-SGP-SB,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, starboard, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,B,yes
-SGP-PA,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, port, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,A,yes
-SGP-PB,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, port, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,B,yes
-SHP-29-1,"Heat pump of the shield tank, port cold bay, only while the arc furnace is off",06RC08,6,136.0,480,3,normal,B,yes
-SHPP-29-1,Shield water pump of the heat pump,06RC01,6,2.5,480,3,normal,B,yes
-RP-23-1,"Refill pump, list of set P",06RC01,6,4.0,480,3,essential,A,yes
-RP-23-2,"Refill pump, list of set P, standby",06RC01,6,4.0,480,3,essential,B,yes
-SXF-29-CSTC,"Smoke fan of the dock of the cold store, standby (runs only in a fire)",24EM02,24,18.268,480,3,essential,A,yes
-SXF-29-CSTD,"Smoke fan of the dock of the cold store, standby (runs only in a fire)",24EM02,24,18.268,480,3,essential,B,yes
 NH3P-A-1,"Ammonia pump of the aft radiators, M-261, outside",23EM02,23,37.0,480,3,essential,A,yes
 NH3P-A-2,"Ammonia pump of the aft radiators, M-261, outside, standby",23EM02,23,37.0,480,3,essential,A,yes
 NH3P-A-3,"Ammonia pump of the aft radiators, M-261, outside",23EM02,23,37.0,480,3,essential,B,yes
@@ -3681,21 +3663,21 @@ OLT-23-A,"Position lights, starboard and bow: 25 of 60 W",23ES13,23,1.5,480,3,li
 OLT-23-B,"Position lights, port, spine and nacelles: 24 of 60 W",23EP13,23,1.5,480,3,life safety,B,no
 PCL-10-1,"Patient call and alarm of the monitors, medbay",10TS01,10,0.2,480,3,life safety,A,no
 PCL-06-1,"Patient call, quarantine and first aid",06RS01,6,0.2,480,3,life safety,B,no
-WSM-03,Magnets of the window shutters of deck 3: 200 of 3 W,03TS01,3,0.6,480,3,life safety,A,no
+WSM-03,Magnets of the window shutters of deck 3: 197 of 3 W,03TS01,3,0.591,480,3,life safety,A,no
 WSM-04,Magnets of the window shutters of deck 4: 231 of 3 W,04TS01,4,0.693,480,3,life safety,B,no
 WSM-05,Magnets of the window shutters of deck 5: 188 of 3 W,05TS01,5,0.564,480,3,life safety,A,no
-WSM-06,Magnets of the window shutters of deck 6: 161 of 3 W,06TS01,6,0.483,480,3,life safety,B,no
+WSM-06,Magnets of the window shutters of deck 6: 157 of 3 W,06TS01,6,0.471,480,3,life safety,B,no
 WSM-07,Magnets of the window shutters of deck 7: 104 of 3 W,07TS01,7,0.312,480,3,life safety,A,no
-WSM-08,Magnets of the window shutters of deck 8: 135 of 3 W,08TS01,8,0.405,480,3,life safety,B,no
-WSM-09,Magnets of the window shutters of deck 9: 127 of 3 W,09TS01,9,0.381,480,3,life safety,A,no
+WSM-08,Magnets of the window shutters of deck 8: 137 of 3 W,08TS01,8,0.411,480,3,life safety,B,no
+WSM-09,Magnets of the window shutters of deck 9: 128 of 3 W,09TS01,9,0.384,480,3,life safety,A,no
 WSM-10,Magnets of the window shutters of deck 10: 126 of 3 W,10TS01,10,0.378,480,3,life safety,B,no
 WSM-11,Magnets of the window shutters of deck 11: 138 of 3 W,11TS01,11,0.414,480,3,life safety,A,no
 WSM-12,Magnets of the window shutters of deck 12: 170 of 3 W,12TS01,12,0.51,480,3,life safety,B,no
 WSM-13,Magnets of the window shutters of deck 13: 52 of 3 W,13TS01,13,0.156,480,3,life safety,A,no
 WSM-23,Magnets of the window shutters of deck 23: 106 of 3 W,23ES01,23,0.318,480,3,life safety,B,no
-WSM-24,Magnets of the window shutters of deck 24: 74 of 3 W,24ES01,24,0.222,480,3,life safety,A,no
+WSM-24,Magnets of the window shutters of deck 24: 68 of 3 W,24ES01,24,0.204,480,3,life safety,A,no
 WSM-35,Magnets of the window shutters of deck 35: 51 of 3 W,35HA01,35,0.153,480,3,life safety,B,no
-WSM-36,Magnets of the window shutters of deck 36: 62 of 3 W,36HA01,36,0.186,480,3,life safety,A,no
+WSM-36,Magnets of the window shutters of deck 36: 53 of 3 W,36HA01,36,0.159,480,3,life safety,A,no
 POD-23ES02,"Chargers, hatch drives and lamps of four escape pods",23ES02,23,2.0,208,3,life safety,A,no
 POD-23ES02/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23ES02,23,2.0,208,3,life safety,B,no
 POD-23ES06,"Chargers, hatch drives and lamps of four escape pods",23ES06,23,2.0,208,3,life safety,A,no
@@ -4390,6 +4372,9 @@ FACP-23,Fire alarm and door control,23EM03,23,0.8,277,1,life safety,A,no
 FACP-24,Fire alarm and door control,24EM06,24,0.8,277,1,life safety,A,no
 FACP-35,Fire alarm and door control,35HM08,35,0.8,277,1,life safety,A,no
 FACP-36,Fire alarm and door control,36HM03,36,0.8,277,1,life safety,A,no
+FACP-17,"Fire alarm and door control, corridor lobby of deck 17 at x 10, y -269",,6,0.8,277,1,life safety,A,no
+FACP-21,"Fire alarm and door control, corridor lobby of deck 21 at x 10, y -269",,6,0.8,277,1,life safety,A,no
+FACP-32,"Fire alarm and door control, corridor lobby of deck 32 at x 10, y -269",,6,0.8,277,1,life safety,A,no
 FAB-23-LT1,"Fabrication hall: Lights, side A, allowance",,23,11.8,480,3,normal,A,no
 FAB-23-LT2,"Fabrication hall: Lights, side B, allowance",,23,11.8,480,3,normal,B,no
 FAB-23-SO1,"Fabrication hall: Benches and sockets A, allowance",,23,20.0,480,3,normal,A,no
@@ -4417,17 +4402,26 @@ HHF-23-4,"Heat exchanger hall: Hall fan 4, 8 m, port, allowance",,23,22.0,480,3,
 HXL-23-3,"Heat exchanger hall: Lights A, port, allowance",,23,6.7,480,3,normal,A,no
 HXL-23-4,"Heat exchanger hall: Lights B, port, allowance",,23,6.5,480,3,normal,B,no
 HXS-23-2,"Heat exchanger hall: Sockets, desk, shutters, port, allowance",,23,15.0,480,3,essential,B,no
+HCWP-29-1,"Heat exchanger hall: Condenser water pump of the cold bay, starboard, allowance",,23,17.4,480,3,normal,A,no
+HCWP-29-2,"Heat exchanger hall: Condenser water pump of the cold bay, starboard, standby, allowance",,23,17.4,480,3,normal,A,no
+HCWP-29-3,"Heat exchanger hall: Condenser water pump of the cold bay, port, allowance",,23,23.3,480,3,normal,B,no
+HCWP-29-4,"Heat exchanger hall: Condenser water pump of the cold bay, port, standby, allowance",,23,23.3,480,3,normal,B,no
+LXF-29-1,"Heat exchanger hall: Extract with filter for lead dust, hall starboard, fore, allowance",,23,4.0,480,3,normal,A,no
+LXF-29-2,"Heat exchanger hall: Extract with filter for lead dust, hall port, fore, allowance",,23,4.0,480,3,normal,B,no
+LXF-29-3,"Heat exchanger hall: Extract with filter for lead dust, hall starboard, aft, allowance",,23,4.0,480,3,normal,A,no
+LXF-29-4,"Heat exchanger hall: Extract with filter for lead dust, hall port, aft, allowance",,23,4.0,480,3,normal,B,no
+LXF-29-5,"Heat exchanger hall: Extract with filter for lead dust, reactor hall, allowance",,23,4.0,480,3,normal,A,no
 NCH-32-1,"Heat exchanger hall: Chiller of the nacelle units, allowance",,23,36.3,480,3,normal,A,no
-NCHP-32-1,"Heat exchanger hall: Chilled water pump of the nacelle units, allowance",,23,2.5,480,3,normal,A,no
+NCHP-32-1,"Heat exchanger hall: Chilled water pump of the nacelle units, allowance",,23,2.6,480,3,normal,A,no
 NCWP-32-1,"Heat exchanger hall: Condenser water pump of the nacelle chillers, allowance",,23,1.1,480,3,normal,A,no
 NCH-32-2,"Heat exchanger hall: Chiller of the nacelle units, standby, allowance",,23,36.3,480,3,normal,B,no
-NCHP-32-2,"Heat exchanger hall: Chilled water pump of the nacelle units, standby, allowance",,23,2.5,480,3,normal,B,no
+NCHP-32-2,"Heat exchanger hall: Chilled water pump of the nacelle units, standby, allowance",,23,2.6,480,3,normal,B,no
 NCWP-32-2,"Heat exchanger hall: Condenser water pump of the nacelle chillers, standby, allowance",,23,1.1,480,3,normal,B,no
 NCH-32-3,"Heat exchanger hall: Chiller of the nacelle units, allowance",,23,36.3,480,3,normal,A,no
-NCHP-32-3,"Heat exchanger hall: Chilled water pump of the nacelle units, allowance",,23,2.5,480,3,normal,A,no
+NCHP-32-3,"Heat exchanger hall: Chilled water pump of the nacelle units, allowance",,23,2.6,480,3,normal,A,no
 NCWP-32-3,"Heat exchanger hall: Condenser water pump of the nacelle chillers, allowance",,23,1.1,480,3,normal,A,no
 NCH-32-4,"Heat exchanger hall: Chiller of the nacelle units, standby, allowance",,23,36.3,480,3,normal,B,no
-NCHP-32-4,"Heat exchanger hall: Chilled water pump of the nacelle units, standby, allowance",,23,2.5,480,3,normal,B,no
+NCHP-32-4,"Heat exchanger hall: Chilled water pump of the nacelle units, standby, allowance",,23,2.6,480,3,normal,B,no
 NCWP-32-4,"Heat exchanger hall: Condenser water pump of the nacelle chillers, standby, allowance",,23,1.1,480,3,normal,B,no
 SU-29-3A,"Heat exchanger hall: Sump pump, starboard hall, hot bay, allowance",,23,1.1,480,3,normal,A,no
 SU-29-3B,"Heat exchanger hall: Sump pump, starboard hall, hot bay (standby), allowance",,23,1.1,480,3,normal,B,no
@@ -4439,15 +4433,6 @@ SU-29-6A,"Heat exchanger hall: Sump pump, port hall, cold bay, allowance",,23,1.
 SU-29-6B,"Heat exchanger hall: Sump pump, port hall, cold bay (standby), allowance",,23,1.1,480,3,normal,B,no
 LPB-6-S,"Heat exchanger hall: Lead pumps starboard: brakes, power holds them open, and pumps of the seal gas, standby: kW waits for set M, allowance",,23,3.0,480,3,normal,A,no
 LPB-6-P,"Heat exchanger hall: Lead pumps port: brakes, power holds them open, and pumps of the seal gas, standby: kW waits for set M, allowance",,23,3.0,480,3,normal,B,no
-HCWP-29-1,"Heat exchanger hall: Condenser water pump of the cold bay, starboard, allowance",,23,17.0,480,3,normal,A,no
-HCWP-29-2,"Heat exchanger hall: Condenser water pump of the cold bay, starboard, standby, allowance",,23,17.0,480,3,normal,A,no
-HCWP-29-3,"Heat exchanger hall: Condenser water pump of the cold bay, port, allowance",,23,22.7,480,3,normal,B,no
-HCWP-29-4,"Heat exchanger hall: Condenser water pump of the cold bay, port, standby, allowance",,23,22.7,480,3,normal,B,no
-LXF-29-1,"Heat exchanger hall: Extract with filter for lead dust, hall starboard, fore, allowance",,23,4.0,480,3,normal,A,no
-LXF-29-2,"Heat exchanger hall: Extract with filter for lead dust, hall port, fore, allowance",,23,4.0,480,3,normal,B,no
-LXF-29-3,"Heat exchanger hall: Extract with filter for lead dust, hall starboard, aft, allowance",,23,4.0,480,3,normal,A,no
-LXF-29-4,"Heat exchanger hall: Extract with filter for lead dust, hall port, aft, allowance",,23,4.0,480,3,normal,B,no
-LXF-29-5,"Heat exchanger hall: Extract with filter for lead dust, reactor hall, allowance",,23,4.0,480,3,normal,A,no
 LPM-1J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,A,no
 LPM-2J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,A,no
 LPM-3J,"Heat exchanger hall: Small motor of a lead pump, a tenth of the flow, standby (only for a start), allowance",,23,15.0,480,3,normal,B,no

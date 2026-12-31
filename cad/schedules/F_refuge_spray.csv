@@ -26,15 +26,13 @@ R25,Engine halls,8,water,2,57,161,40,34.7,FW-30-S hose,64.0,-389.72,-22.65,2.6,5
 R26,Engine halls,8,water,2,57,161,40,1.6,FW-30-S hoses,61.35,-389.72,2.4,2.5,3.4,no limit,
 R27,Engine halls,8,water,2,57,161,40,34.7,FW-30-P hose,-64.0,-389.72,-22.65,2.6,5.9,no limit,
 R28,Engine halls,8,water,2,57,161,40,1.6,FW-30-P hoses,-61.35,-389.72,2.4,2.5,3.4,no limit,
-R29,Reactor hall,4,water,2,160,453,50,66.2,FW-32-J main,37.5,-305.0,7.3,0.8,2.7,no limit,
-R30,Reactor hall,8,water,2,57,161,40,85.3,FW-30-P hoses,-33.4,-389.72,2.4,0.5,3.4,no limit,
+R29,Reactor hall,4,water,2,160,453,50,136.4,FW-15-P hose riser,-39.0,-328.5,34.8,0.1,3.4,no limit,
+R30,Reactor hall,8,water,2,57,161,40,70.3,FW-15-P hose riser,-39.0,-336.0,34.8,0.0,3.7,no limit,
 R31,Reactor hall,8,water,2,57,161,40,25.7,FW-30-P main,-9.2,-386.5,-25.6,2.4,6.2,no limit,
 R32,Reactor hall,8,water,2,57,161,40,23.7,FW-30-S main,9.2,-386.5,-26.6,2.5,6.3,no limit,
 R33,Reactor hall,8,water,2,57,161,40,10.6,FW-30-S main,9.2,-386.5,2.85,2.5,3.4,no limit,
 R34,Reactor hall,8,water,2,57,161,40,71.2,FW-32-J main,37.5,-303.6,6.3,0.0,3.1,no limit,
 R35,Reactor hall,8,water,2,57,161,40,32.3,FW-15-P hose riser,2.0,-305.0,34.8,0.0,3.7,no limit,
-R36,Reactor hall,8,water,2,57,161,50,49.0,FW-30-P hoses,-32.4,-389.72,2.4,2.7,3.4,no limit,
-R37,Reactor hall,8,water,2,57,161,50,38.2,FW-30-S hoses,33.4,-389.72,2.4,2.6,3.4,no limit,
 R38,Heat exchanger halls,8,water,2,57,161,40,26.3,FW-30-S hose,64.0,-389.72,-21.15,2.8,5.7,no limit,
 R39,Heat exchanger halls,8,water,2,57,161,40,15.9,FW-32-ES main,81.2,-371.415,5.733,2.3,3.1,no limit,
 R40,Heat exchanger halls,8,water,2,57,161,40,6.8,FW-30-S hoses,39.5,-389.72,2.4,2.5,3.4,no limit,
@@ -130,13 +128,15 @@ R138,"Energy store, starboard",4,water,2,43,122,40,24.6,FW-32-ES main,152.6,-117
 R139,"Energy store, port",4,water,2,43,122,40,50.7,FW-32-EP main,-152.6,-118.9,-9.35,0.5,4.6,no limit,
 R140,"Energy store, port",4,water,2,43,122,40,37.2,FW-32-EP main,-152.6,-118.6,-9.35,1.6,4.6,no limit,
 R141,"Energy store, port",4,water,2,43,122,40,24.6,FW-32-EP main,-152.6,-117.6,-9.35,2.6,4.6,no limit,
-R142,Reactor hall,4,water,2,160,453,50,62.4,FW-30-P hoses,-32.85,-389.72,2.4,1.2,3.2,no limit,
 R143,Engine halls,4,water,2,160,453,50,20.2,FW-30-S hose,11.6,-389.72,-22.25,2.7,5.6,no limit,
 R144,Engine halls,4,water,2,160,453,50,20.2,FW-30-P hose,-11.6,-389.72,-22.25,2.7,5.6,no limit,
 R145,Way to the nacelle,4,water,2,160,453,50,5.3,FW-32-ES main,101.871,-377.053,4.179,2.1,3.0,no limit,
 R146,Way to the nacelle,4,water,2,160,453,50,5.3,FW-32-EP main,-101.871,-377.053,4.179,2.1,3.0,no limit,
 R147,Fabrication hall,8,water,2,242,684,65,6.1,SP-23,-14.0,158.834,2.944,2.9,8.8,6.7,
+R142,Reactor hall,4,water,2,160,453,50,134.9,FW-15-P hose riser,-39.0,-333.0,34.8,0.1,3.4,no limit,
 R10,Seed vault,8,no water: Air with 14.5 % oxygen: card and paper do not burn,,,,,,,,,,,,,nothing
+R36,Reactor hall,8,"no water: Its spray would run 28 m down the hall wall, 2.7 m beside the open sodium gutter of cell B1",,,,,,,,,,,,,"NAL-B1 at 26.9 m; fire rated box, 2 h, with its own air and powder for metal fires"
+R37,Reactor hall,8,"no water: Its nozzles would stand over the open sodium gutter of cell A1, 27 m up",,,,,,,,,,,,,"NAL-A1 at 25.9 m; fire rated box, 2 h, with its own air and powder for metal fires"
 R126,"Shield tank, tunnel",4,no water: Nothing in it that burns,,,,,,,,,,,,,nothing
 R127,Coolant cistern,4,"no water: Lead of 1,200 K over the whole floor after a dump",,,,,,,,,,,,,"use only when the reactor is cold, asked to the Captain"
 R128,Coolant cistern,4,"no water: Lead of 1,200 K over the whole floor after a dump",,,,,,,,,,,,,"use only when the reactor is cold, asked to the Captain"

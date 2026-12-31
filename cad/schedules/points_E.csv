@@ -449,10 +449,6 @@ HB-24D-B,"Main, tie and shed contactor state",DI,,
 HB-24D-B,Shed class 4,DO,,from the power management system
 CB-24D,Transfer switch position,DI,,
 CB-24D,Other supply available,DI,,alarm if not
-LM-24D-A,Transfer switch position,DI,,
-LM-24D-A,Other supply available,DI,,alarm if not
-LM-24D-B,Transfer switch position,DI,,
-LM-24D-B,Other supply available,DI,,alarm if not
 HB-24E-A,kW and kWh,network,kW,Modbus TCP
 HB-24E-A,"Main, tie and shed contactor state",DI,,
 HB-24E-A,Shed class 4,DO,,from the power management system
@@ -461,10 +457,6 @@ HB-24E-B,"Main, tie and shed contactor state",DI,,
 HB-24E-B,Shed class 4,DO,,from the power management system
 CB-24E,Transfer switch position,DI,,
 CB-24E,Other supply available,DI,,alarm if not
-LM-24E-A,Transfer switch position,DI,,
-LM-24E-A,Other supply available,DI,,alarm if not
-LM-24E-B,Transfer switch position,DI,,
-LM-24E-B,Other supply available,DI,,alarm if not
 HB-24F-A,kW and kWh,network,kW,Modbus TCP
 HB-24F-A,"Main, tie and shed contactor state",DI,,
 HB-24F-A,Shed class 4,DO,,from the power management system
@@ -569,6 +561,8 @@ CB-06R-C1,Transfer switch position,DI,,
 CB-06R-C1,Other supply available,DI,,alarm if not
 CB-06RD-C1,Transfer switch position,DI,,
 CB-06RD-C1,Other supply available,DI,,alarm if not
+CB-06RD-C2,Transfer switch position,DI,,
+CB-06RD-C2,Other supply available,DI,,alarm if not
 CB-07-C1,Transfer switch position,DI,,
 CB-07-C1,Other supply available,DI,,alarm if not
 CB-08-C1,Transfer switch position,DI,,

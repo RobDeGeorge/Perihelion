@@ -9348,8 +9348,6 @@ FA-ENP-1-012,S,refuge R140,in the refuge,-160.00,-98.85,FACP-06R
 FA-ENP-1-013,RC,refuge R140,door shut and room in use,-160.80,-99.90,FACP-06R
 FA-ENP-1-014,S,refuge R141,in the refuge,-160.00,-98.85,FACP-06R
 FA-ENP-1-015,RC,refuge R141,door shut and room in use,-160.80,-99.90,FACP-06R
-FA-RCT-1-053,S,refuge R142,in the refuge,-32.85,-358.50,FACP-06R
-FA-RCT-1-054,RC,refuge R142,door shut and room in use,-31.80,-359.30,FACP-06R
 FA-ENG-1-047,S,refuge R143,in the refuge,7.55,-403.40,FACP-06R
 FA-ENG-1-048,RC,refuge R143,door shut and room in use,8.60,-404.20,FACP-06R
 FA-ENG-1-049,S,refuge R144,in the refuge,-7.55,-403.40,FACP-06R
@@ -9360,6 +9358,8 @@ FA-NAC-2-009,S,refuge R146,in the refuge,-102.10,-377.15,FACP-06R
 FA-NAC-2-010,RC,refuge R146,door shut and room in use,-101.30,-376.10,FACP-06R
 FA-FAB-1-019,S,refuge R147,in the refuge,-14.00,160.65,FACP-23
 FA-FAB-1-020,RC,refuge R147,door shut and room in use,-14.80,159.60,FACP-23
+FA-RCT-1-053,S,refuge R142,in the refuge,-32.85,-358.50,FACP-06R
+FA-RCT-1-054,RC,refuge R142,door shut and room in use,-31.80,-359.30,FACP-06R
 FA-ENG-1-051,GH,Engine halls,under the roof,10.50,-420.38,FACP-06R
 FA-ENG-1-052,GH,Engine halls,under the roof,19.50,-420.38,FACP-06R
 FA-ENG-1-053,GH,Engine halls,under the roof,28.50,-420.38,FACP-06R
@@ -9579,9 +9579,9 @@ FA-PRP-2-040,GH,Propellant halls,in the exhaust air at the inlet of HXU-17-P,-73
 FA-OXU-1-049,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.20,-298.05,FACP-06R
 FA-OXU-1-050,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.20,-298.45,FACP-06R
 FA-OXU-1-051,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.20,-298.85,FACP-06R
-FA-OXL-1-044,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
-FA-OXL-1-045,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
-FA-OXL-1-046,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
+FA-OXL-1-044,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,21.20,-298.60,FACP-06R
+FA-OXL-1-045,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,21.20,-298.60,FACP-06R
+FA-OXL-1-046,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,21.20,-298.60,FACP-06R
 FA-JMP-1-037,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",-19.00,-244.00,FACP-06R
 FA-JMP-1-038,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",-19.00,-208.00,FACP-06R
 FA-JMP-1-039,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",19.00,-244.00,FACP-06R
@@ -9666,10 +9666,10 @@ FA-RCT-1-059,AS,Reactor hall,"cell B1: sampling unit 1, over the sodium cooler",
 FA-RCT-1-060,AS,Reactor hall,cell B1: sampling unit 2,-21.23,-340.40,FACP-06R
 FA-RCT-1-061,AS,Reactor hall,"cell B2: sampling unit 1, over the sodium cooler",2.20,-366.93,FACP-06R
 FA-RCT-1-062,AS,Reactor hall,cell B2: sampling unit 2,-3.60,-365.23,FACP-06R
-FA-RCT-1-063,AS,Reactor hall,over the sodium pipes of A1,30.10,-346.75,FACP-06R
+FA-RCT-1-063,AS,Reactor hall,over the sodium pipes of A1,25.45,-345.80,FACP-06R
 FA-RCT-1-064,AS,Reactor hall,over the sodium pipes of A2,15.53,-309.20,FACP-06R
-FA-RCT-1-065,AS,Reactor hall,over the sodium pipes of B1,-30.10,-341.25,FACP-06R
-FA-RCT-1-066,AS,Reactor hall,over the sodium pipes of B2,-15.53,-378.80,FACP-06R
+FA-RCT-1-065,AS,Reactor hall,over the sodium pipes of B1,-29.73,-349.98,FACP-06R
+FA-RCT-1-066,AS,Reactor hall,over the sodium pipes of B2,-20.65,-378.80,FACP-06R
 FA-RCT-1-067,H,Reactor hall,"cell A1: heat, sodium side",19.62,-339.20,FACP-06R
 FA-RCT-1-068,H,Reactor hall,"cell A1: heat, generator side",19.23,-347.20,FACP-06R
 FA-RCT-1-069,H,Reactor hall,"cell A2: heat, sodium side",-4.80,-324.38,FACP-06R
@@ -9761,10 +9761,10 @@ FA-HX-1-117,IR,Heat exchanger halls,"flame, FAX-PL-5",-60.00,-354.80,FACP-06R
 FA-HX-1-118,IR,Heat exchanger halls,"flame, FAX-PL-5",-65.65,-354.80,FACP-06R
 FA-HX-1-119,IR,Heat exchanger halls,"flame, FAX-PL-5",-60.00,-383.60,FACP-06R
 FA-HX-1-120,IR,Heat exchanger halls,"flame, FAX-PL-5",-76.95,-354.80,FACP-06R
-FA-RCT-1-126,H,Reactor hall,"heat cable 105 degC over the sodium pipes of A1, FAX-PL-1",30.10,-346.75,FACP-06R
+FA-RCT-1-126,H,Reactor hall,"heat cable 105 degC over the sodium pipes of A1, FAX-PL-1",25.45,-345.80,FACP-06R
 FA-RCT-1-127,H,Reactor hall,"heat cable 105 degC over the sodium pipes of A2, FAX-PL-1",15.53,-309.20,FACP-06R
-FA-RCT-1-128,H,Reactor hall,"heat cable 105 degC over the sodium pipes of B1, FAX-PL-1",-30.10,-341.25,FACP-06R
-FA-RCT-1-129,H,Reactor hall,"heat cable 105 degC over the sodium pipes of B2, FAX-PL-1",-15.53,-378.80,FACP-06R
+FA-RCT-1-128,H,Reactor hall,"heat cable 105 degC over the sodium pipes of B1, FAX-PL-1",-29.73,-349.98,FACP-06R
+FA-RCT-1-129,H,Reactor hall,"heat cable 105 degC over the sodium pipes of B2, FAX-PL-1",-20.65,-378.80,FACP-06R
 FA-RCT-1-130,H,Reactor hall,"heat cable 105 degC along the plate cables FPC-A, FAX-PL-1",12.00,-304.20,FACP-06R
 FA-RCT-1-131,H,Reactor hall,"heat cable 105 degC along the plate cables FPC-B, FAX-PL-1",-12.00,-304.20,FACP-06R
 FA-RCT-1-132,H,Reactor hall,"heat cable 105 degC along the plate cables FPC-A-S, FAX-PL-1",33.60,-332.00,FACP-06R

@@ -120,6 +120,7 @@ def to_at(src, p):
     s = room(src); zs = Z(src); z = min(DK, key=lambda z: abs(z-p[2])); g = L.near(z, p[:2]) if DK[z].paths else None
     if g is not None and abs(z-p[2]) < 2 and math.dist(g, p[:2]) < 6 and not (z == 0 and g[1] < -350): return reach_pt(src, z, p[:2])
     return abs(s.c.x-p[0])+abs(s.c.y-p[1])+abs(zs-p[2])+20.
+FACP_LOBBY, FACP_AT = (17, 21, 32), (10., -269.)          # decks and place of the fire alarm panels FACP-17, -21 and -32 of set F: fed like the other panels, from the life safety board A of the nearest load centre
 def home(C, z, p):
     """the load centres that may feed a point of a corridor, a stair or a hall"""
     if p[1] < -60 and z < 68: return [c for c in C if c['code'] == '06R']
@@ -154,7 +155,7 @@ def others(quiet=False):
         if k == 'E': continue
         have.add(k[0])
         for q in csv.DictReader(open(f)):
-            if not q.get('tag') or (q.get('side') or '').strip() == 'JD' or q['tag'].startswith(GONE): continue      # side JD hangs on the transformer of the jump drive, not on the net of the ship
+            if not q.get('tag') or (q.get('side') or '').strip() == 'JD' or q['tag'].startswith(GONE) or (q.get('volts') or '').strip().lower() == 'by set e': continue      # volts 'by set E': the list names a load that set E feeds itself and has already (main motors of the oxygen pumps, 13.8 kV, E-715). Side JD hangs on the transformer of the jump drive, not on the net of the ship
             es = 'normal' if q['tag'].startswith('WH-13') else (q.get('essential') or 'normal').strip().lower(); fl = lambda v, d=0.: float(v) if str(v).strip() not in ('', 'None') else d; v = int(fl(q.get('volts'), 480)); v = 480 if v in (460, 480, 440, 277) and int(fl(q.get('phases'), 3)) == 3 else v; ph = int(fl(q.get('phases'), 3)); v = 208 if ph == 3 and v < 400 else v; v = 277 if ph == 1 and v > 240 else 120 if ph == 1 else v
             out.append(dict(tag=q['tag'], name=q['name'], room=(q.get('room') or '').strip(), deck=(q.get('deck') or '').strip(), kw=fl(q['kw']), v=v, ph=ph, cls=next((c for n, c in CLS.items() if es.startswith(n[:6])), 4), side=(q.get('side') or 'A').strip().upper().replace(' ', ''), motor=(q.get('motor') or '').strip().lower().startswith('y'), src=k, at=tuple(float(q[c]) for c in 'xyz') if q.get('x') and q.get('z') else None, standby='standby' in q['name'].lower() or 'stand-by' in q['name'].lower()))
     t_ = {q['tag'] for q in out}; out += [dict(tag=t, name=n+', stays on the net of the ship', room='', deck='32', kw=k, v=480, ph=3, cls=1, side=s, motor=True, src='M', at=None, standby=False) for t, n, k, s in JFAN if t not in t_ and 'M' in have]
@@ -420,6 +421,8 @@ def build(quiet=False):
         for i in (1, 2): kw = round(1000*.5*B.GRAVITY*v_/.70/1000+1.0, 1); add(kind='motor', room=by[code]['elec']['A'], z=Z(by[code]['elec']['A']), code=code, desc=f'{n} lift {i}, 1000 kg, {v_} m/s', tag=f'LIFT-{n[0]}{i}', kw=kw, v=480, ph=3, pf=PF['motor'], cls=2, side='AB'[i-1], L=30., board=f'CB-{code}' if i == 1 else f'HB-{code}-{twin_side(code)}', df=DF_LIFT, motor=True, src='E')
     for c in C:
         if c['main']: add(kind='equip', room=c['tele'], z=c['z'], code=c['code'], desc='Fire alarm and door control', tag=f"FACP-{c['code']}", kw=.8, v=277, ph=1, pf=.92, cls=1, side='A', L=L.reach(c['z'], c['elec']['A'], room(c['tele']))+2, board=f"LS-{c['code']}-A")
+    for n in FACP_LOBBY:                                                                                # panels of set F in the corridor lobbies at y -269 of decks that have no rooms and no board
+        z = 92-4*n; c = home(C, z, FACP_AT)[0]; e = room(c['elec']['A']).fp.centroid; add(kind='equip', room=None, z=c['z'], code=c['code'], desc=f'Fire alarm and door control, corridor lobby of deck {n} at x {FACP_AT[0]:.0f}, y {FACP_AT[1]:.0f}', tag=f'FACP-{n:02d}', kw=.8, v=277, ph=1, pf=.92, cls=1, side='A', via=via_(z, FACP_AT, c['z']), L=abs(e.x-FACP_AT[0])+abs(e.y-FACP_AT[1])+abs(c['z']-z)+10, board=f"LS-{c['code']}-A")
     LC = locals_(C, loads, side); L.keep()
     # ---------------------------------------------------------- panels
     Q = {}; need = {l.board for l in loads if not l.board.startswith('USS')}; need |= {f'UB-{q.code}' for q in LC if q.typ == 'U'}
@@ -556,7 +559,7 @@ def build(quiet=False):
             need_a = c.brk if not c.motor else max(c.amps*1.25, 15); n = 1 if need_a <= 420 else math.ceil(need_a/380); c.n = n; c.wire = next(w[0] for w in WIRE if (w[1] if w[0] not in ('12', '10') else {'12': 20 if not c.motor else 25, '10': 30 if not c.motor else 35}[w[0]])*n >= need_a-1e-6); c.minwire = c.wire
     # split of three-phase and one-phase circuits over the poles
     for t, p in Q.items():
-        inb = [c for c in p.circuits if not c.get('tap')]; used = sum(c.ph for c in inb); n3 = sum(c.ph == 3 for c in inb); most = max(sum(c.ph == 1 and c.phx == k for c in inb) for k in range(3)); size = next(q for q in [18, 30, 42, 54, 66, 84, 126, 168, 210, 252, 294] if q >= max(used*(1+B.SPARE), 12, 3*(n3+most))); p.poles = size; p.sections = math.ceil(size/84); p.used = used; free = [i for i in range(size)]
+        inb = [c for c in p.circuits if not c.get('tap')]; used = sum(c.ph for c in inb); n3 = sum(c.ph == 3 for c in inb); most = max(sum(c.ph == 1 and c.phx == k for c in inb) for k in range(3)); size = next(q for q in [18, 30, 42, 54, 66, 84, 126, 168, 210, 252, 294, 336, 378, 420] if q >= max(used*(1+B.SPARE), 12, 3*(n3+most))); p.poles = size; p.sections = math.ceil(size/84); p.used = used; free = [i for i in range(size)]
         for c in [c for c in inb if c.ph == 3]: i = next(i for i in free if i+4 in free and i+2 in free and (i//2) % 3 == 0); c.pole = [i+1, i+3, i+5]; [free.remove(q) for q in (i, i+2, i+4)]
         for c in sorted([c for c in inb if c.ph == 1], key=lambda c: -c.va): i = next(i for i in free if (i//2) % 3 == c.phx); c.pole = [i+1]; free.remove(i)
         for i, c in enumerate(c for c in p.circuits if c.get('tap')): c.pole = [301+i]                       # tap boxes on the deck busway are numbered from 301
