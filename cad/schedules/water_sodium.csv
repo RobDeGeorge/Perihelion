@@ -1,0 +1,25 @@
+﻿set,tag,system,where,metres,reason or OPEN
+F,SP-03RS02,sprinkler,"x 20.1, y -381.8, z 83.7",0.91 from NAL-A2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+F,SP-03RP02,sprinkler,"x -20.1, y -381.8, z 83.7",0.91 from NAL-B1,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+F,SP-03RC18,sprinkler,"x 8.2, y -381.9, z 83.7",0.96 from NAL-A2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+F,SP-03RC07,sprinkler,"x -8.2, y -381.9, z 83.7",0.96 from NAL-B1,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+F,SP-03,sprinkler,"x -16.0, y -383.7, z 82.9",1.68 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+F,SP-04RP04,sprinkler,"x -22.3, y -383.7, z 79.7",2.49 from NAL-B2,stays: the sloped outer wall of the reactor housing at deck 4 stands between; the sodium runs outside it
+F,SP-06RP02,sprinkler,"x -24.9, y -383.7, z 71.7",2.54 from NAL-B2,stays: the sloped outer wall of the reactor housing at deck 6 stands between; the sodium runs outside it
+F,SP-04RS05,sprinkler,"x 22.2, y -381.1, z 79.7",2.57 from NAL-A2,stays: the sloped outer wall of the reactor housing at deck 4 stands between; the sodium runs outside it
+F,SP-06RS02,sprinkler,"x 24.8, y -382.5, z 71.7",2.59 from NAL-A1,stays: the sloped outer wall of the reactor housing at deck 6 stands between; the sodium runs outside it
+F,RW-R48 nozzles,fire main,"x -38.0, y -383.4, z 2.9",2.65 from NAL-B1,stays: the sodium runs inside wall EW1 of set S; the plate of that wall stands between
+F,RW-R40 nozzles,fire main,"x 38.0, y -383.4, z 2.9",2.65 from NAL-A2,stays: the sodium runs inside wall EW1 of set S; the plate of that wall stands between
+F,SP-04RS04,sprinkler,"x 21.9, y -383.8, z 79.7",2.88 from NAL-A1,stays: the sloped outer wall of the reactor housing at deck 4 stands between; the sodium runs outside it
+F,SP-04RP05,sprinkler,"x -21.8, y -381.0, z 79.7",2.96 from NAL-B1,stays: the sloped outer wall of the reactor housing at deck 4 stands between; the sodium runs outside it
+M,CHW-03,chilled water flow,"x -14.1, y -384.1, z 83.6",1.07 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+M,CHW-03,chilled water return,"x -14.0, y -384.2, z 83.6",1.13 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+M,HHW-03,heating water flow,"x -13.9, y -384.4, z 83.6",1.20 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+M,HHW-03,heating water return,"x -13.8, y -384.5, z 83.6",1.28 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium"
+P,IV-03RC18,condensate,"x 14.1, y -383.6, z 83.7",0.93 from NAL-A1,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"
+P,IV-03RC18,vacuum drain,"x 14.0, y -383.7, z 83.6",0.98 from NAL-A1,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"
+P,IV-03RC07,vacuum drain,"x -13.8, y -383.5, z 83.6",0.99 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"
+P,CD-03,condensate,"x -15.8, y -383.7, z 83.0",1.61 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"
+P,VD-03,vacuum drain,"x -15.9, y -383.7, z 83.0",1.62 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"
+P,IV-03RS02,condensate,"x 16.6, y -385.5, z 83.6",2.10 from NAL-A1,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"
+P,IV-03RP02,condensate,"x -16.6, y -385.5, z 83.6",2.10 from NAL-B2,"stays: the roof plate of the reactor housing, z +84, stands between; it must be tight against sodium; no pressure in this pipe"

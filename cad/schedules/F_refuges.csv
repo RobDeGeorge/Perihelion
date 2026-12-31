@@ -137,9 +137,9 @@ R138,"Energy hall, starboard",-12,4,24,20,FA-ENS-1-014,FE-R138
 R139,"Energy hall, port",-36,4,24,20,FA-ENP-1-010,FE-R139
 R140,"Energy hall, port",-24,4,24,20,FA-ENP-1-012,FE-R140
 R141,"Energy hall, port",-12,4,24,20,FA-ENP-1-014,FE-R141
-R142,Reactor hall,-32,4,24,20,FA-RCT-1-053,FE-R142
 R143,Engine halls,-28,4,24,20,FA-ENG-1-047,FE-R143
 R144,Engine halls,-28,4,24,20,FA-ENG-1-049,FE-R144
 R145,Nacelle drives,-4,4,24,20,FA-NAC-2-007,FE-R145
 R146,Nacelle drives,-4,4,24,20,FA-NAC-2-009,FE-R146
 R147,Fabrication hall,+4,8,48,40,FA-FAB-1-019,FE-R147
+R142,Reactor hall,-32,4,24,20,FA-RCT-1-053,FE-R142

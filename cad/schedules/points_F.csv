@@ -1118,12 +1118,6 @@ RV-34,water flows,DI,,flow switch
 RV-35,spray valve open,DO,,"both heat sensors of refuge R35, or the handle inside it"
 RV-35,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
 RV-35,water flows,DI,,flow switch
-RV-36,spray valve open,DO,,"both heat sensors of refuge R36, or the handle inside it"
-RV-36,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
-RV-36,water flows,DI,,flow switch
-RV-37,spray valve open,DO,,"both heat sensors of refuge R37, or the handle inside it"
-RV-37,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
-RV-37,water flows,DI,,flow switch
 RV-38,spray valve open,DO,,"both heat sensors of refuge R38, or the handle inside it"
 RV-38,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
 RV-38,water flows,DI,,flow switch
@@ -1409,9 +1403,6 @@ RV-140,water flows,DI,,flow switch
 RV-141,spray valve open,DO,,"both heat sensors of refuge R141, or the handle inside it"
 RV-141,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
 RV-141,water flows,DI,,flow switch
-RV-142,spray valve open,DO,,"both heat sensors of refuge R142, or the handle inside it"
-RV-142,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
-RV-142,water flows,DI,,flow switch
 RV-143,spray valve open,DO,,"both heat sensors of refuge R143, or the handle inside it"
 RV-143,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
 RV-143,water flows,DI,,flow switch
@@ -1427,6 +1418,9 @@ RV-146,water flows,DI,,flow switch
 RV-147,spray valve open,DO,,"both heat sensors of refuge R147, or the handle inside it"
 RV-147,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
 RV-147,water flows,DI,,flow switch
+RV-142,spray valve open,DO,,"both heat sensors of refuge R142, or the handle inside it"
+RV-142,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-142,water flows,DI,,flow switch
 WF-26-SPB1A,water valve open,DO,,with the fan
 WF-26-SPB1A,level in the filter low,DI,,"fan runs on, alarm"
 WF-26-SPB1B,water valve open,DO,,with the fan

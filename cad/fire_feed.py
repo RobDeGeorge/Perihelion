@@ -213,8 +213,24 @@ def points_c():
 # ------------------------------------------------ water near sodium
 WET = ('heating', 'chilled', 'cooling', 'shield water', 'domestic', 'hot water return', 'irrigation', 'cold feed', 'fire', 'sprinkler', 'water mist', 'product', 'tested', 'soil', 'garden', 'filtered', 'condensate', 'vacuum drain', 'cistern')
 DRY = ('condensate', 'vacuum drain', 'cistern')          # no pressure over the room
-OVER = {'RW-R29', 'RW-R36', 'RW-R36 nozzles'}          # FAULT still open, F-233 and open_F: they pass over the gutters of A2, B1 and B2. Take them out here when they are moved
 REACH = 3.0          # m between the axes: nearer than this a leak can spray a pipe
+@functools.lru_cache(None)
+def _sodium():
+    """sodium pipes of set M as segments, and the plan of the cells and their gutters with 1 m round them"""
+    import json, os; import fire_sodium as FS; from shapely.geometry import box; from shapely.ops import unary_union
+    H = os.path.dirname(os.path.abspath(__file__)); S = [(np.array(a, float), np.array(b, float)) for r in json.load(open(f'{H}/routes/M.json')) if r['sys'].startswith('sodium') for a, b in zip(r['pts'], r['pts'][1:]) if a != b]; return S, unary_union([box(*q) for q in FS.CELLS.values()]+[FS.gutter(c) for c in FS.NAMES]).buffer(1.)
+def bad_way(p, step=.25):
+    """why a new water pipe may not run along the points p: over a cell or an open gutter, within REACH of a sodium pipe, or over a sodium pipe at any height. '' if it may"""
+    from shapely.geometry import Point; S, C = _sodium()
+    for a, b in zip(p, p[1:]):
+        a, b = np.array(a, float), np.array(b, float); n = max(1, math.ceil(float(np.linalg.norm(b-a))/step))
+        for q in (a+(b-a)*i/n for i in range(n+1)):
+            if -32 < q[2] < 36 and C.contains(Point(q[0], q[1])): return f'over a cell or gutter at x {q[0]:.1f}, y {q[1]:.1f}'
+            for u, v in S:
+                d = v-u; t = min(1., max(0., float((q-u)@d)/float(d@d))); m = u+d*t
+                if np.linalg.norm(q-m) < REACH: return f'{np.linalg.norm(q-m):.2f} m from sodium at x {q[0]:.1f}, y {q[1]:.1f}, z {q[2]:.1f}'
+                if q[2] > m[2] and math.hypot(q[0]-m[0], q[1]-m[1]) < 1.55: return f'over a sodium pipe at x {q[0]:.1f}, y {q[1]:.1f}'
+    return ''
 @functools.lru_cache(None)
 def near_sodium():
     """every water pipe of M, P and F within REACH of a sodium pipe, or over a generator cell or its gutters: [N(set, sys, tag, d, m, at, na, how)]"""
@@ -224,7 +240,7 @@ def near_sodium():
         for a, b in zip(r['pts'], r['pts'][1:]): A.append(a); B.append(b); I.append(i)
     A, B, I = np.array(A), np.array(B), np.array(I); lo, hi = np.minimum(A, B), np.maximum(A, B); o = {}
     def put(i, m, at, na, how):
-        s, r = W[i]; k = (s, r['sys'], r['tag'])
+        s, r = W[i]; k = (s, r['sys'], r['tag'], na == 'cells')          # a place over a gutter is kept beside the nearest sodium pipe: one does not hide the other
         if k not in o or m < o[k].m: o[k] = N(set=s, sys=r['sys'], tag=r['tag'], d=r.get('d') or max(r['w'], r['h']), m=float(m), at=tuple(round(float(v), 1) for v in at), na=na, how=how)
     for n in NA:
         for a, b in zip(n['pts'], n['pts'][1:]):
@@ -236,7 +252,7 @@ def near_sodium():
     for q in k:
         g = LineString([tuple(A[q]), tuple(B[q]+1e-6)])
         if g.intersects(C): p = g.intersection(C).centroid if g.length > .01 else None; put(I[q], max(0., (lo[q][2])-(-24.5)), (p.x if p else A[q][0], p.y if p else A[q][1], (A[q][2]+B[q][2])/2), 'cells', 'over a cell or its gutter')
-    check({r.tag for r in o.values() if r.na == 'cells' and r.set == 'F'} <= OVER, 'No fire pipe passes over a generator cell or its gutters, but the known ones of F-233', 'none new'); check(not [r for r in o.values() if r.how == 'above'], 'No water pipe within 3 m above a sodium pipe', 'none')
+    check(not [r for r in o.values() if r.na == 'cells' and r.set == 'F'], 'No fire pipe passes over a generator cell or its gutters', ', '.join(sorted(r.tag for r in o.values() if r.na == 'cells' and r.set == 'F')) or 'none'); check(not [r for r in o.values() if r.how == 'above'], 'No water pipe within 3 m above a sodium pipe', 'none')
     return sorted(o.values(), key=lambda r: (r.set, r.how, r.m))
 if __name__ == '__main__':
     o = calc(); [print(r.k, r.Q, round(r.two, 2), round(r.port, 2), round(r.worst.p, 2), r.worst.sec, r.worst.out, 'need', r.need) for r in o.rows]; print({k: v for k, v in vars(o).items() if k != 'rows'}); print(len(valves()), 'valves', len(sections()[0]), 'sections'); [print(v) for v in valves()[:6]]; print(len(near_sodium())); [print(vars(r)) for r in near_sodium()]
