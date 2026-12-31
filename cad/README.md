@@ -9,7 +9,7 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | No. | Point | Who | State, 31 December |
 |---|---|---|---|
 | 1 | Field plates of reactor hall, cistern and the four heat exchanger halls on the same batteries and the same switch, half of the rows on A, half on B: weight in reactor and loops is always the same. Else the lead runs backwards into the loops | E, C | decided, being drawn |
-| 2 | Five battery cabinets in each room, about 23 minutes at the end of life and in the cold; fuel cells take over in about 4 minutes, tested every month | E, C | decided, place in the rooms to check |
+| 2 | Five battery cabinets in each room, about 23 minutes at the end of life and in the cold; fuel cells take over in about 4 minutes, tested every month | E, C | decided, fits in both rooms (E), 864 kW in six floors; being drawn |
 | 3 | The case that one hall has weight and another has none: does the dump make the back flow worse, or do all plates of the loops go off together? | M, C | open |
 | 4 | Shock in pipes, bellows and discs when the flow of the lead turns | M, CAD | open |
 | 5 | Flap in the cold pipe, and in the hot pipe the other way: possible or not; if yes, position seen from outside, moved by hand at every stop | CAD, M | open |
