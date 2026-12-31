@@ -137,9 +137,9 @@ R138,"Energy store, starboard",26,-12.0,160.0,-100.0,4,in the wall
 R139,"Energy store, port",32,-36.0,-160.0,-100.0,4,in the wall
 R140,"Energy store, port",29,-24.0,-160.0,-100.0,4,in the wall
 R141,"Energy store, port",26,-12.0,-160.0,-100.0,4,in the wall
+R143,Engine halls,30,-28.0,8.7,-403.4,4,cabin on the floor
+R144,Engine halls,30,-28.0,-8.7,-403.4,4,cabin on the floor
+R145,Way to the nacelle,24,-4.0,102.1,-376.0,4,cabin on the floor
+R146,Way to the nacelle,24,-4.0,-102.1,-376.0,4,cabin on the floor
+R147,Fabrication hall,22,+4.0,-14.0,159.5,8,cabin on the floor
 R142,Reactor hall,31,-32.0,-31.7,-358.5,4,"cabin, decided, not built"
-R143,Engine halls,30,-28.0,8.7,-403.4,4,"cabin, built 3d9ab67"
-R144,Engine halls,30,-28.0,-8.7,-403.4,4,"cabin, built 3d9ab67"
-R145,Way to the nacelle,24,-4.0,102.1,-376.0,4,"cabin, built 3d9ab67"
-R146,Way to the nacelle,24,-4.0,-102.1,-376.0,4,"cabin, built 3d9ab67"
-R147,Fabrication hall,22,+4.0,-14.0,159.5,8,"cabin, decided, not built"
