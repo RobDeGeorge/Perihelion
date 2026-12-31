@@ -23,7 +23,7 @@ def z_wire(w, n, L_): _, _, r, x, _ = WIRE[WI[w]]; return complex(r, x)*L_/1000/
 def amps(kw, v, ph, pf): return kw*1000/(v*pf*(SQ3 if ph == 3 else 1))
 # ---------------------------------------------------------------- demand factors and power factors (mine: basis.py has none)
 PF = dict(light=.95, socket=.95, equip=.92, it=.98, motor=.86, tx=.95)
-DF_EQ = {'Crop hall': .9, 'Simulator room': .5, 'Repair shop': .4, 'Galley': .65, 'Laboratory': .6, 'Laundry': .6, 'Workshop': .4, 'Hangar workshop': .4, 'Computer room': .9, 'Operations room': .9, 'Bridge': .9, 'Reactor control': .9, 'Flight control': .9, 'Medbay': .5, 'Hydroponics': .9, 'Hangar bay A': .5, 'Hangar bay B': .5, 'Telecom room': .9, 'Data riser': .9}
+DF_EQ = {'Crop hall': .9, 'Simulator room': .5, 'Repair shop': .4, 'Galley': .65, 'First aid': .5, 'Suit store': .4, 'Laboratory': .6, 'Laundry': .6, 'Workshop': .4, 'Hangar workshop': .4, 'Computer room': .9, 'Operations room': .9, 'Bridge': .9, 'Reactor control': .9, 'Flight control': .9, 'Medbay': .5, 'Hydroponics': .9, 'Hangar bay A': .5, 'Hangar bay B': .5, 'Telecom room': .9, 'Data riser': .9}
 DF_MOTOR, DF_LIFT, DIV = .80, .5, .9     # running motors; lifts; coincidence between deck switchboards at a substation
 IT = {'Computer room', 'Operations room', 'Bridge', 'Reactor control', 'Flight control', 'Telecom room', 'Data riser', 'Simulator room'}
 OWN = {'Power room', 'Electrical room', 'Power riser', 'Switchgear room', 'Battery room'}   # their W/m2 in the basis is heat from this equipment itself, not a load
@@ -33,7 +33,7 @@ CLS = {'life safety': 1, 'critical': 2, 'essential': 3, 'normal': 4}; CNAME = {1
 load()
 def at(z, typ, x, y): """id of the room of this type nearest to a place: rooms are never named by a fixed number"""; return min((r for r in DK[z].rooms if r.type == typ), key=lambda r: math.dist(r.c.coords[0], (x, y))).id
 _sd = lambda z, typ, x, y: {'A': at(z, typ, x, y), 'B': at(z, typ, -x, y)}
-MSG = _sd(68, 'Plant room', 6.9, -297.6); FREE = {f'{s}{i+1}': r for i, y in enumerate((-301.3, -358.9)) for s, r in _sd(68, 'Machinery room', 21., y).items()}; EPU = _sd(-4, 'Machinery room', 78.3, 304.5)
+MSG = _sd(68, 'Plant room', 6.9, -297.6); FREE = {}; EPU = _sd(-4, 'Machinery room', 78.3, 304.5)
 SUB = {'U': {'A': at(68, 'Power room', -6.4, 207.5), 'B': at(68, 'Power room', -6.3, 227.3)}, 'L': {'A': at(40, 'Power room', 18.8, 227.3), 'B': at(40, 'Power room', -9.4, 255.4)}, 'R': MSG, 'M': _sd(-4, 'Switchgear room', 37., 190.), 'C': _sd(-4, 'Switchgear room', 49., 171.)}; TSG = SUB['M']; GROUPS = 'ULMCR'      # U decks 1 to 6, L decks 7 to 13, M decks 23 to 38, C crop lights, R reactor housing
 UPS = {'U': {'A': at(68, 'Power room', 6.4, 207.5), 'B': at(68, 'Power room', 6.1, 227.6)}, 'L': {'A': at(44, 'Power room', 6.1, 282.4), 'B': at(44, 'Power room', -9.4, 255.4)}, 'R': _sd(68, 'Plant room', 8., -341.), 'M': _sd(-4, 'Battery room', 75., 170.)}
 REMOTE_R = {z: at(z, 'Plant room', -8., -412.1) for z in (80, 76, 72, 68)}; MINE = {*MSG.values(), *REMOTE_R.values(), *UPS['R'].values()}; HANGAR_BOARD = at(-60, 'Hangar workshop', 0., 234.)
@@ -209,7 +209,7 @@ def ups_up(p, s='A'):
     return L.near(p.z, L.tap(68, UPS['R'][s])) if p.code in ('05R', '05RD') and p.kind == 'UB' and not p.get('loc') else None
 def panel(P_, tag, **k): P_[tag] = P(tag=tag, circuits=[], loads=[], subs=[], **k); return P_[tag]
 HOSTS = {'Stores': 0, 'Long store': 0, 'Small store': 0, 'Deep store': 0, 'Parts store': 0, 'Warehouse': 0, 'Cleaners room': 0, 'Workshop': 2, 'Washroom': 3, 'Locker room': 3, 'Plant room': 0, 'Machinery room': 0, 'Laundry': 3, 'Air handling room': 3}      # whose corridor wall a board closet goes into first; m of extra cable it may cost to spare any other room
-NOHOST = {'Storm shelter', 'Vault', 'Cold room', 'Crop hall', 'Escape pods', 'Tank room', 'Reactor control', 'Bridge', 'Electrical room', 'Telecom room', 'Power room', 'Battery room', 'Switchgear room', 'Power riser', 'Data riser', 'Wet riser', 'Aft riser', 'Quarantine room', 'Medbay', 'Pump room', 'Freight lobby'}
+NOHOST = {'Storm shelter', 'Vault', 'Cold room', 'Crop hall', 'Escape pods', 'Tank room', 'Reactor control', 'Bridge', 'Electrical room', 'Telecom room', 'Power room', 'Battery room', 'Switchgear room', 'Power riser', 'Data riser', 'Wet riser', 'Aft riser', 'Quarantine room', 'Medbay', 'First aid', 'Pump room', 'Freight lobby'}
 CLOSET = {'N': (1.90, .55), 'C': (2.30, .55), 'U': (1.90, .55)}; NEAR_, CAP_ = 15., 32.      # board closet in the corridor wall, width and depth; rooms this near stay on the boards of the electrical room; poles for one closet
 @functools.lru_cache(None)
 def niche(rid, w):
