@@ -1,0 +1,10 @@
+item,number,x from,x to,y from,y to,z,size,look,sheet
+Rear radiator bank over the spine,1,-63,63,-176.0,-88.7,35.6 (as today),"12 panels of 7.0 x 126 m, pitch 7.275",white as today,M-256
+Rear radiator bank under the spine,1,-63,63,-176.0,-88.7,-35.6 (as today),"12 panels of 7.0 x 126 m, pitch 7.275",white as today,M-256
+Belly panels,2 x 8,+-14,+-45,-264.0,-200.0,0.5 m outside the hull plates and parallel to them,"31 x 7.7 m each, pitch 8.0","white; the black and white chequers of the belly run on across them",M-256
+Sodium channel on slope and roof,2,+-30.62,+-3.5,-384.2,-380.6,"outer face x z: (30.62 64.3) (23.77 85.2) (3.5 85.2)","3.6 m wide, 1.2 m high at right angles to the hull, edges rounded 0.15",hull plates,M-259
+Sodium channel on the shoulder,2,+-37.2,+-30.62,-387.8,-380.6,"outer face x z: (37.2 63.1) (36.8 64.3) (30.62 64.3)","7.2 m wide, 1.2 m high",hull plates,M-259
+Argon outlets,4,+-35 and +-36,,-388.4,,top 64.65,0.43 m,steel,M-259
+Relief covers of the cistern,4,+-47,,-376 and -312,,on the flat belly,"round, 1.3 m, flush",mark RELIEF STAND CLEAR,S-162
+Shutters of the reactor hall,4,+-42,,-375 and -312,,on the flat belly,"1.9 x 1.9 m, flush",hull plates with a seam,M-252
+Shield of the fuel cell lines,4,+-66 and +-76,,128,300,follows the hull,"0.6 m wide, 0.35 m high",hull colour,P-228
