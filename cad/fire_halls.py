@@ -39,7 +39,7 @@ def relay_rooms():
 def kept():
     """numbers of the refuges that set A keeps: the 3D model still has three more, in the liquid of the oxygen rooms"""
     return {r['Refuge'] for r in csv.DictReader(open(f'{os.path.dirname(os.path.abspath(__file__))}/schedules/A_refuges.csv'))}
-def refuges(): k = kept(); return [(f'R{i+1}', r, WAYN[r['hall']]) for i, r in enumerate(HL.REFUGES) if f'R{i+1}' in k]+[(t, r, WAYN[r['hall']]) for t, r in __import__('plumb_halls').NEW_REF.items()]
+def refuges(): return [(t, r, WAYN[r['hall']]) for t, r in __import__('plumb_halls').refuge_list()]
 def devices(X):
     """adds the release relays to the deck lists, and the strobes, manual stations and refuge detectors of the big halls to the list of the ship. A hall device has the code of its hall in its address"""
     RS = by_id(); D_ = {q['no']: q for q in X['dk'].values()}; last = collections.Counter()
