@@ -5,7 +5,8 @@ import numpy as np
 from generators import overlaps
 MAT['honeycomb'] = (60., (.80, .80, .72))                                                     # aluminium honeycomb, assumed
 #        vertex as drawn     drawn direction  radius  foot and top of the mast as drawn, radius at both; up: +1 stands, -1 hangs
-SET = {1: dict(o=(-26, 176, 80), d=(-.5, -.4, .8), r=7., foot=71., rm=(1.4, 1.4), up=1), 2: dict(o=(36, 176, 65), d=(.8, -.3, .6), r=9., foot=55., rm=(1.8, 1.8), up=1), 3: dict(o=(0, -208, -74), d=(0, .3, -1), r=9., foot=-36., rm=(1.6, 1.1), up=-1)}
+SET = {1: dict(o=(-26, 176, 80), d=(-.5, -.4, .8), r=7., foot=71., rm=(1.4, 1.4), up=1), 2: dict(o=(36, 176, 65), d=(.8, -.3, .6), r=9., foot=55., rm=(1.8, 1.8), up=1), 3: dict(o=(0, -208, -74), d=(0, .3, -1), r=9., foot=-43., drawn_foot=-36., rm=(1.494, 1.1), up=-1)}
+# dish 3: the ship model starts its mast at z -36, the floor of the jump hall; the skin under it is at z -43.0
 S690, FH, EC, ES = 'steel S690QL', 627., 70e9, 210e9                                           # EC: carbon fibre laid in all directions, assumed
 Q, BACK, SK, HC, BS, NR = .42, .03, .0015, .037, .002, 24                                      # pivot behind the vertex and depth of the bowl, both in radii; skins, honeycomb, back skin; ribs
 G0 = 1.10*9.81; ASHIP = 1.0                                                                    # 1.10 g as on the decks: not known whether the field reaches out here, so the safe side; push of the drive with reserve
@@ -76,7 +77,7 @@ def hull(c):
     T = np.concatenate(T); T = np.stack([T[..., 0], -T[..., 2], T[..., 1]], -1); o = np.array(c['o'], float); r = c['r']; u = c['up']; lo, hi = T.min(1), T.max(1); c['far'] = T[np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > 8.]; T = T[((lo < o+2.2*r) & (hi > o-2.2*r)).all(1)]
     gone, D_ = np.zeros(len(T), bool), np.array(unit(c['d']))                                  # only what lies on the drawn bowl, its hub and feed, or its mast; a ball round the dish would take pieces of the tower with it
     for q in c['drawn']:
-        q = np.array(q, float); h = (T-q)@D_; rho = np.linalg.norm(T-q-h[..., None]*D_, axis=2); gone |= ((abs(h-.44*rho**2/r) < .07*r) & (rho < 1.02*r)).all(1) | ((rho < .15*r) & (h > -.52*r) & (h < .66*r)).all(1) | ((np.hypot(T[..., 0]-q[0], T[..., 1]-q[1]) < max(c['rm'])+.05) & ((T[..., 2]-c['foot'])*u > -.1)).all(1)
+        q = np.array(q, float); h = (T-q)@D_; rho = np.linalg.norm(T-q-h[..., None]*D_, axis=2); gone |= ((abs(h-.44*rho**2/r) < .07*r) & (rho < 1.02*r)).all(1) | ((rho < .15*r) & (h > -.52*r) & (h < .66*r)).all(1) | ((np.hypot(T[..., 0]-q[0], T[..., 1]-q[1]) < max(c['rm'])+.15) & ((T[..., 2]-c.get('drawn_foot', c['foot']))*u > -.1)).all(1)
     c['gone'] = int(gone.sum()); return T[~gone]
 def hits(T, a, b):
     """does a line from a to b cross a triangle"""
