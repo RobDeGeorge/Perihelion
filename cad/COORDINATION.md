@@ -84,3 +84,13 @@ Basis, all of it assumed until the owner says otherwise:
 Tags: jump hall JMP, energy halls ENS and ENP. Sheet numbers follow the last hall sheets of each set.
 Leftovers of round 2: see the lists above (fuel line to the fuel cells, LP-32, 24 V supply, sensor cables, CHW-24, fire mains of the engine halls, lockers and radios).
 Order: A refuges, ways and plans; then M, P, F with routes; then E, T with routes (13.8 kV B and fibre BB-S-B go under the corridor floor in the tube); then C; last run of A; S by the lead (S-141 jump hall, S-142 energy halls).
+
+# ROUND 4: the four turbine generators move from deck 6 to the reactor hall
+Decided by the owner on 31 December: hot gas (helium and xenon) instead of steam; the sets stand beside the reactor, only 13.8 kV cables go up; the reactor gives the gas 1,500 K at the turbine. This part goes before rounds 1 to 3 where they differ.
+- **Machine** (solids of the 3D CAD set, cad/equipment, generators_*.csv): 5,500 kW each, efficiency 29 %, 19.0 MW of heat in and 12.4 MW out into sodium for each set, 37.3 MW for three. Loop 109 kg/s, 2 to 4 MPa. 12.7 x 4.0 x 2.9 m, 64 t. 37 kW of heat to the air of its cell through the insulation, besides generator and gear.
+- **Place**: floor -32 of the reactor hall, A1 and A2 starboard, B1 and B2 port, each in a closed gas-tight steel cell. The places come from the 3D CAD set; nobody draws before they are fixed and written here.
+- **Cells**: sodium and argon rules of F-228 and M-246 stay (no water in or over a cell, tray, argon, overpressure outlet, interlock IL-NA). The outlet cannot blow into the hall while people are in it.
+- **Hot gas ducts**: from the reactor to the cell, 1,500 K out and 1,157 K back, insulated inside, second wall, at least one bend. A burst duct at 4 MPa counts for the outlet of the cell.
+- **Sodium**: to the heat exchanger halls next door through the double wall, proposed. NAL up to the flat radiator goes. How the heat gets from those halls to space is the first thing M checks; until it does, 38.5 MW of radiator is not proven.
+- **Deck 6**: 06RP04, 06RP07, 06RS04, 06RS07 and the argon stores 06RP06, 06RS06 become free. Hull sleeves NAL and OPV, DB4 beams, panels WP-06, hull hatches, doors GD1 there go.
+- **E**: main switchgear MSG stays on deck 6 unless E finds a better place; new 13.8 kV cables by two separate ways, A and B.
