@@ -4,7 +4,7 @@ use crate::hangar::SpaceFill;
 use crate::rooms::InRoom;
 use crate::thrusters::ThrusterLight;
 use crate::walk::{DynamicSolids, Solid, WalkCollider, WalkSet, Walker};
-use bevy::{gltf::GltfExtras, prelude::*};
+use bevy::{gltf::{GltfExtras, GltfMaterialName}, post_process::bloom::Bloom, prelude::*};
 use serde_json::Value;
 
 const LOAD_WITHIN: f32 = 60.0;
@@ -60,7 +60,7 @@ pub struct InteriorPlugin;
 impl Plugin for InteriorPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(Startup, setup)
-            .add_systems(Update, (find_parts, stream.before(WalkSet), lamps.after(WalkSet), daylight, hud.after(WalkSet)))
+            .add_systems(Update, (find_parts, dull_floors, stream.before(WalkSet), lamps.after(WalkSet), daylight, hud.after(WalkSet)))
             .add_systems(Update, (lifts, lift_doors).chain().before(WalkSet));
     }
 }
@@ -208,12 +208,22 @@ pub fn unlit_unless(light: &mut Mut<PointLight>, intensity: f32) {
     if light.intensity != intensity { light.intensity = intensity }
 }
 
+/// Floor plates duller than their picture says, or every lamp leaves a white patch on them. The same number as in web/src/viewer.js.
+fn dull_floors(new: Query<(&GltfMaterialName, &MeshMaterial3d<StandardMaterial>), Added<GltfMaterialName>>, mut materials: ResMut<Assets<StandardMaterial>>) {
+    for (name, handle) in &new {
+        if name.0 == "Deck" && materials.get(handle).is_some_and(|m| m.perceptual_roughness != 1.5) && let Some(mut m) = materials.get_mut(handle) { m.perceptual_roughness = 1.5 }
+    }
+}
+
 /// The inside surfaces are one-sided and stop no sunlight, so the sun is off in corridors and rooms. The hangar keeps its own lighting (see hangar.rs).
-fn daylight(mut commands: Commands, cam: Single<(Entity, Option<&Walker>, Has<AmbientLight>), With<Camera3d>>, mut suns: Query<&mut Visibility, (With<DirectionalLight>, Without<SpaceFill>)>, mut engines: Query<&mut Visibility, (With<ThrusterLight>, Without<DirectionalLight>)>) {
-    let (entity, walker, lit) = cam.into_inner();
+fn daylight(mut commands: Commands, cam: Single<(Entity, Option<&Walker>, Has<AmbientLight>, Option<&mut Bloom>), With<Camera3d>>, mut suns: Query<&mut Visibility, (With<DirectionalLight>, Without<SpaceFill>)>, mut engines: Query<&mut Visibility, (With<ThrusterLight>, Without<DirectionalLight>)>) {
+    let (entity, walker, lit, bloom) = cam.into_inner();
     // the engines' glow reaches 220 m and casts no shadows, so it would shine through the rooms aft
     for mut v in &mut engines { v.set_if_neq(if walker.is_some() { Visibility::Hidden } else { Visibility::Inherited }); }
     let indoors = walker.is_some_and(|w| !crate::hangar::contains(w.feet));
+    // the glow of the lamps would lie over a room like fog
+    let glow = Bloom::NATURAL.intensity * if indoors { 0.35 } else { 1.0 };
+    if let Some(mut b) = bloom && b.intensity != glow { b.intensity = glow }
     if indoors && !lit { commands.entity(entity).insert(AmbientLight { color: Color::srgb(1.0, 0.95, 0.88), brightness: 260.0, ..default() }); }
     if !indoors && lit { commands.entity(entity).remove::<AmbientLight>(); }
     for mut v in &mut suns { v.set_if_neq(if indoors { Visibility::Hidden } else { Visibility::Inherited }); }
@@ -292,7 +302,7 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 50);
+        assert_eq!(i.sections.len(), 64);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));

@@ -43,8 +43,11 @@ def view(pts, n, k=40):
     return o/len(pts)/k
 import re; SRC = open(__file__.replace('check_outside', 'flight')).read(); FIN = eval(re.search(r'FIN = (dict\(.*?\))', SRC).group(1)); SIG = 5.67e-8
 for nm, y0, y1, L, need, tm in (('forward', -85.6, 134., 18., 10723., 311.65-1.5), ('aft', -176., -88.4, 7., 4083., 311.65-1.5)):
-    A = 12*9*9.5*(L-.5); v = [view([V((random.uniform(-44, 44), random.uniform(y0+1, y1-1), sz*35.75)) for _ in range(120)], V((0, 0, sz))) for sz in (1, -1)]
+    W = 63 if nm == 'aft' else 45; A = 12*(9*9.5+(2*15.2 if nm == 'aft' else 0))*(L-.5); v = [view([V((random.uniform(1-W, W-1), random.uniform(y0+1, y1-1), sz*35.75)) for _ in range(120)], V((0, 0, sz))) for sz in (1, -1)]
     k = (sum(A*.88*.93*SIG*(q*tm**4-(1-q)*250**4) for q in v)-A*.15*1361*.95*.93)/1000; say(k >= need, 'hotel radiators', nm, 'see', [f'{q:.0%}' for q in v], f'of space, reject {k:,.0f} kW with one bank in full sun, needed {need:,.0f}')
+# the panels under the belly, part of the aft loop: how much of space each square metre sees
+lo_ = [q for x in range(16, 45, 3) for y in range(-262, -200, 3) for sx in (1, -1) for q in [T.ray_cast(V((sx*x, y, -200)), V((0, 0, 1)), 300)] if q[0] is not None and q[1].z < 0]
+print('    belly panels see', f'{sum(view([q[0]], q[1], 20) for q in lo_)/len(lo_):.0%} of space')
 # generator radiator. What it does not send straight to space warms the hull and the nacelles, which send it on in all directions: each ray is followed until it reaches space or comes back.
 # Lost: whatever meets the wall itself, its masts, stays or pump housing (above the roof, within 16.5 m of the centre line)
 def bounce(d, n):

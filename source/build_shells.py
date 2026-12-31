@@ -8,12 +8,13 @@ from shapely.ops import unary_union
 from mathutils.geometry import tessellate_polygon
 PLAN = json.load(open(f'{OUT}/deck_plan.json')); GL = json.load(open(f'{OUT}/windows.json')); DOORS = {}; [DOORS.setdefault(q['room'], []).append(q) for d in json.load(open(f'{OUT}/layout.json')) for q in d['doors'] if q['kind'] == 'room']
 H, SILL, HEAD, HALF, DOOR_TOP = 3.4, 1.25, 2.6, .45, 2.6
-import links; LINK = links.places({r['id']: [V((p[0], -p[2])) for p in r['footprint']] for r in PLAN['rooms'] if r.get('shaped')})
+import snug, wash, changing, commons, crops as farm; snug.deal(PLAN['rooms']); wash.deal(PLAN['rooms']); farm.deal(PLAN['rooms']); changing.deal(PLAN['rooms']); commons.deal(PLAN['rooms']); OWN = {**{i: snug for i in snug.PLACE}, **{i: wash for i in wash.PLACE}, **{i: farm for i in farm.PLACE}, **{i: changing for i in changing.PLACE}, **{i: commons for i in commons.PLACE}}      # rooms with walls, floor and furniture of their own
+ONLY = os.environ.get('ONLY', '').split(','); import links; LINK = links.places({r['id']: [V((p[0], -p[2])) for p in r['footprint']] for r in PLAN['rooms'] if r.get('shaped')})
 KIND = {r['id']: r['type'] for r in PLAN['rooms']}
 for a, b, m, n, g, no in LINK: DOORS.setdefault(a, []).insert(0, dict(p=tuple(m), n=tuple(-n), depth=g/2, w=1.1)); DOORS.setdefault(b, []).insert(0, dict(p=tuple(m), n=tuple(n), depth=g/2, w=1.1))
 for m in (HULL, FLOOR): SCALE[m] = 4.
 WOOD = (.33, .20, .11); GREENS = ((.10, .28, .08), (.16, .36, .10), (.08, .22, .10)); CUSHION = {'Corner lounge': (.50, .20, .10), 'Reading room': (.12, .26, .22), 'Winter garden': (.62, .52, .36), 'Lookout': (.10, .22, .36), 'Quiet room': (.25, .28, .40)}
-TINT = {'Reading room': (.72, .66, .56), 'Corner lounge': (.78, .70, .60), 'Winter garden': (.76, .80, .72), 'Washroom': (.80, .84, .86), 'Locker room': (.70, .76, .80)}; TECH = ('riser', 'Switchgear', 'Battery', 'Chiller', 'plant', 'Warehouse', 'Crop', 'Freight', 'Parts', 'Repair', 'Cold', 'Electrical', 'Telecom', 'Air handling', 'Pump', 'Plant', 'store', 'Cleaners')
+TINT = {'Reading room': (.72, .66, .56), 'Corner lounge': (.78, .70, .60), 'Winter garden': (.76, .80, .72)}; TECH = ('riser', 'Switchgear', 'Battery', 'Chiller', 'plant', 'Warehouse', 'Crop', 'Freight', 'Parts', 'Repair', 'Cold', 'Electrical', 'Telecom', 'Air handling', 'Pump', 'Plant', 'store', 'Cleaners')
 T3 = lambda q, z: V((q[0], q[1], z)); UP = V((0, 0, 1)); Z = [0]
 def solid(s, c, o, t, n, w, d, h, mat, col, ch=0., z0=0.):
     """box w along the wall, d deep, h high; o = middle of its foot"""
@@ -24,7 +25,7 @@ class Room:
         global H; H = r['height']      # 3.4 m, lower under the pond of the garden
         s.r = r; s.id, s.type, s.z = r['id'], r['type'], r['floor_y']; P = [V((p[0], -p[2])) for p in r['footprint']]
         if sum(a.x*b.y-b.x*a.y for a, b in zip(P, P[1:]+P[:1])) < 0: P = P[::-1]
-        s.P = P; s.poly = Polygon([tuple(p) for p in P]); s.s, s.c = proto(f'Shell_{s.id}'), proto(f'ShellCollision_{s.id}'); s.tech = any(k in s.type for k in TECH); s.wall = TINT.get(s.type, shade(STEEL, 1.35) if s.tech else WARM); s.used = []; s.rg = random.Random(s.id); s.lamps = []; s.edges = []
+        s.P = P; s.poly = Polygon([tuple(p) for p in P]); s.s, s.c = proto(f'Shell_{s.id}'), proto(f'ShellCollision_{s.id}'); s.tech = any(k in s.type for k in TECH); s.wall = (OWN[s.id].tint(s) if s.id in OWN else None) or TINT.get(s.type, shade(STEEL, 1.35) if s.tech else WARM); s.used = []; s.kids = []; s.rg = random.Random(s.id); s.lamps = []; s.edges = []
         for a, b in zip(P, P[1:]+P[:1]): t = (b-a).normalized(); s.edges.append(dict(a=a, b=b, L=(b-a).length, t=t, n=V((-t.y, t.x)), cut=[], win=[], door=False))          # n points into the room
         s.door = None
         for d in DOORS.get(s.id, []):
@@ -37,20 +38,21 @@ class Room:
             if e['t'].dot(w) < 0: g = [g[1], g[0], g[3], g[2]]
             e['cut'].append((u-HALF, u+HALF, SILL, HEAD, g)); e['win'].append(u)
     def shell(s):
-        S, C, z = s.s, s.c, s.z; pts = [T3(p, z) for p in s.P]
+        S, C, z = s.s, s.c, s.z; pts = [T3(p, z) for p in s.P]; snug_ = OWN.get(s.id); snug_ and snug_.floor(s)
         for up, zz, m, c in ((1, 0, FLOOR, WARM if not s.tech else GREY), (0, H, HULL, shade(STEEL, .8) if s.tech else shade(OFF, 1.05))):
             q = [p+UP*zz for p in pts]
             for tri in tessellate_polygon([q]):
                 f = [q[i] for i in tri]; k = (f[1]-f[0]).cross(f[2]-f[0]).z
-                if abs(k) > 1e-5: f = f if (k > 0) == bool(up) else f[::-1]; S.face(f, m, c); C.face(f)
+                if abs(k) > 1e-5: f = f if (k > 0) == bool(up) else f[::-1]; (up and snug_) or S.face(f, m, c); C.face(f)
         for e in s.edges:
             a, t, n, L = e['a'], e['t'], e['n'], e['L']; at = lambda u, h: T3(a+t*u, z+h); cut = sorted(e['cut'], key=lambda q: q[0]); us = [0.]+[v for q in cut for v in q[:2]]+[L]
             def w(u0, u1, h0, h1, col=None, mat=HULL):
                 if u1-u0 > .004 and h1-h0 > .004: S.face([at(u0, h0), at(u1, h0), at(u1, h1), at(u0, h1)][::-1], mat, col or s.wall)
-            for u0, u1 in zip(us[::2], us[1::2]):
+            if snug_: [snug_.panels(s, w, u0, u1, H) for u0, u1 in zip(us[::2], us[1::2]) if u1-u0 > .004]
+            for u0, u1 in () if snug_ else zip(us[::2], us[1::2]):
                 w(u0, u1, 0, .14, DARK, PAINT); w(u0, u1, .14, 1.05, shade(s.wall, .72)); w(u0, u1, 1.05, 1.10, GUN, PAINT); w(u0, u1, 1.10, H)
             for u0, u1, h0, h1, g in cut:
-                if H > h1+.01: w(u0, u1, h1, H)
+                if H > h1+.01: w(u0, u1, h1, H, None, SKIN if snug_ else HULL)
                 if g is None: continue
                 w(u0, u1, 0, .14, DARK, PAINT); w(u0, u1, .14, 1.05, shade(s.wall, .72)); w(u0, u1, 1.05, 1.10, GUN, PAINT); w(u0, u1, 1.10, h0); q = [at(u0, h0), at(u1, h0), at(u1, h1), at(u0, h1)]
                 for i in range(4): j = (i+1) % 4; f = [q[i], q[j], g[j], g[i]]; S.face(f, PAINT, shade(OFF, .9))        # the deep reveal out to the glass
@@ -154,21 +156,9 @@ class Room:
                 display(S, 'life', T3(g+n*.012-t*(L_/2-.45), s.z+1.55), T3(-t, 0), UP, .26, .18, 3, .012)
                 for i, x in enumerate((-L_*.32, L_*.32)): deco(o+t*x, t, n, 1.0, .5, 3.38-h_, PAINT, STEEL, z0=h_)
             return f
-        def stall(o, t, n, k): [sol(o+t*i*.46, t, n, .03, 1.45, 2.05, PAINT, BLUE, z0=.0) for i in (-1, 1)]; deco(o+n*.72, t, n, .62, .03, 1.85, PAINT, shade(BLUE, 1.5), z0=.15); solid(S, None, o-n*.45, t, n, .38, .5, .40, PAINT, WHT, .05)
-        def basin(o, t, n, k): deco(o, t, n, .62, .48, .14, PAINT, WHT, .03, z0=.72); deco(o-n*.2, t, n, .5, .02, .7, FOIL, OFF, z0=1.15); cyl(S, T3(o-n*.17, s.z+.86), T3(o-n*.17, s.z+1.0), .015, None, 8, PAINT, STEEL); obox(C, T3(o, s.z), T3(t, 0), T3(n, 0), UP, .3, .24, .86, HULL, OFF)
         def pipes(cols):
             def f(o, t, n, k): r_ = (.10, .08, .06, .05)[k % 4]; cyl(S, T3(o, s.z), T3(o, s.z+H), r_, None, 14, PAINT, cols[k % len(cols)]); deco(o-n*.1, t, n, .3, .06, .05, PAINT, GUN, z0=1.1); deco(o-n*.1, t, n, .3, .06, .05, PAINT, GUN, z0=2.6)
             return f
-        def crops(o, t, n, k):
-            """a rack of three planted levels, 2.4 x 1.2 m, lit from the level above"""
-            for i in (-1, 1): [deco(o+t*i*1.17+n*j*.56, t, n, .05, .05, 2.75 if H > 3 else 1.95, PAINT, OFF) for j in (-1, 1)]
-            g = GREENS[(hash(s.id[-2:]) if False else sum(map(ord, s.id)))%3]
-            for h in (.30, 1.12, 1.94) if H > 3 else (.30, 1.12):
-                deco(o, t, n, 2.36, 1.14, .10, PAINT, OFF, z0=h); led(o, t, h+.76, .02, .02, WHITE); S.face([T3(o+t*i*1.1+n*j*.07, s.z+h+.77) for i, j in ((-1, 1), (1, 1), (1, -1), (-1, -1))], BAY)
-                for q in range(6):
-                    p = o+t*(-.98+q*.39); y_ = rg.uniform(.22, .42); b = T3(p, s.z+h+.10); L_, N_ = T3(t, 0)*.19, T3(n, 0)*rg.uniform(.42, .52); u = UP*y_; c_ = shade(g, rg.uniform(.8, 1.25))
-                    for f in ([b-L_*.5, b-L_-N_+u*.7, b-N_*.3+u], [b+L_*.5, b+N_*.3+u, b+L_+N_+u*.7], [b-L_-N_+u*.7, b+L_-N_+u*.75, b+u], [b+L_+N_+u*.7, b-L_+N_+u*.72, b+u], [b+L_-N_+u*.75, b+L_+N_+u*.7, b+u], [b-L_+N_+u*.72, b-L_-N_+u*.7, b+u]): S.face(f, PAINT, c_); S.face(f[::-1], PAINT, shade(c_, .7))
-            obox(C, T3(o, s.z), T3(t, 0), T3(n, 0), UP, 1.2, .6, 2.6, HULL, OFF)
         def pallets(o, t, n, k):
             """pallet racking, 2.7 x 1.1 m, three levels"""
             for i in (-1, 1): [deco(o+t*i*1.30+n*j*.5, t, n, .09, .08, 2.9, PAINT, BLUE) for j in (-1, 1)]
@@ -199,6 +189,7 @@ class Room:
             r_ = s.poly.buffer(-1.0, join_style=2); q = [V(p) for p in list(r_.exterior.coords)[:-1]]
             for a, b in zip(q, q[1:]+q[:1]):
                 if (b-a).length > .5: u = (b-a).normalized(); m = V((-u.y, u.x))*.04; S.face([T3(p, s.z+.004) for p in (a-m, b-m, b+m, a+m)], PAINT, OFF)
+        def basin(o, t, n, k): deco(o, t, n, .62, .48, .14, PAINT, WHT, .03, z0=.72); deco(o-n*.2, t, n, .5, .02, .7, FOIL, OFF, z0=1.15); cyl(S, T3(o-n*.17, s.z+.86), T3(o-n*.17, s.z+1.0), .015, None, 8, PAINT, STEEL); obox(C, T3(o, s.z), T3(t, 0), T3(n, 0), UP, .3, .24, .86, HULL, OFF)
         def screen():
             e = max(s.edges, key=lambda e: (not e['door'], e['L'])); m = (e['a']+e['b'])/2+e['n']*.06; display(S, 'planet', T3(m, s.z+1.9), T3(e['t'], 0), UP, 3.0, 1.6, 0, .03)
         back = [e for e in s.edges if not e['door']]; col = CUSHION.get(y, (.3, .3, .35))
@@ -209,7 +200,6 @@ class Room:
         elif y in ('Electrical room', 'Power riser'): s.along(.8, .6, 2.1, cabinet(.8, .6, 2.1, (.52, .56, .58), True), edges=back, most=14)
         elif y in ('Telecom room', 'Data riser'): s.along(.62, .92, 2.1, rack, edges=back, most=8) or s.along(.62, .92, 2.1, rack, most=3)
         elif y in ('Pump room', 'Tank room'): s.along(1.5, .85, 1.0, pump, gap=.5, most=6); s.along(1.5, 1.5, 2.1, tank(.6, 2.2, OFF), most=2)
-        elif y == 'Crop hall': s.rows(2.4, 1.2, 1.15, crops); s.along(.8, .6, 1.9, cabinet(.8, .6, 1.9, OFF, True), most=2)
         elif y in ('Warehouse', 'Cold room'): s.rows(2.7, 1.1, 1.9, pallets)
         elif y == 'Parts store': s.rows(1.62, .55, 1.3, shelf)
         elif y == 'Freight lobby': s.rows(2.7, 1.1, 3.2, pallets, wall=1.6)
@@ -218,7 +208,6 @@ class Room:
         elif y == 'Chiller room': s.rows(5.4, 1.7, 1.7, chiller, 6, 1.5); s.along(1.5, .85, 1.0, pump, gap=.7, most=6); s.along(.8, .5, 2.0, cabinet(.8, .5, 2.0, GREY, True), most=3)
         elif y == 'Water plant': s.rows(2.6, 1.9, 1.5, tank(.9, 2.7, shade(BLUE, 1.6)), 10, 1.6); s.along(1.5, .85, 1.0, pump, gap=.6, most=8); s.along(.8, .5, 2.0, cabinet(.8, .5, 2.0, GREY, True), most=3)
         elif y == 'Recycling plant': s.rows(3.6, 1.6, 1.8, ahu(3.2, 1.5, 1.9), 4, 1.5); s.rows(2.4, 1.9, 1.5, tank(.8, 2.5, shade(GREENS[2], 1.5)), 6, 1.5); s.along(1.5, .85, 1.0, pump, gap=.6, most=6)
-        elif y == 'Harvest room': s.rows(2.6, .85, 1.6, worktable); s.along(1.6, .55, 2.1, shelf, most=8)
         elif y == 'Repair shop': s.rows(2.8, .85, 2.0, worktable, 16); s.along(1.6, .55, 2.1, shelf, most=8); s.along(.8, .6, 1.9, cabinet(.8, .6, 1.9, OCH, False), most=6)
         elif y == 'Quarantine room': s.rows(3.0, 2.6, 2.0, pod, 6, 1.6); s.along(.75, .5, .9, basin, most=3); s.along(.8, .5, 2.0, cabinet(.8, .5, 2.0, OFF, True), most=5)
         elif y == 'Muster hall': screen(); s.rows(.58, .5, .75, seat((.16, .24, .36)), 190, 1.3)
@@ -233,20 +222,19 @@ class Room:
         elif y == 'Plant room': s.grid(1.8, 1.8, tank(.85, 2.6, shade(OFF, .95)), 3.4, 3.4, 4); s.grid(3.2, 1.6, ahu(3.2, 1.5, 1.9), 5.0, 3.2, 4); s.along(1.5, .85, 1.0, pump, gap=.7, most=6); s.along(.8, .6, 2.1, cabinet(.8, .6, 2.1, (.52, .56, .58), True), most=5)
         elif y in ('Wet riser', 'Aft riser'): s.along(.36, .34, 2.1, pipes((BLUE, RUST, GREENS[2], STEEL, OCH, (.5, .06, .05))), edges=back, most=12)
         elif 'store' in y or y == 'Cleaners room': s.along(1.6, .55, 2.1, shelf, windows=False)
-        elif y == 'Locker room': s.along(.42, .5, 1.95, cabinet(.42, .5, 1.95, (.24, .38, .48), False), most=60); s.grid(1.6, .45, lambda o, t, n, k: sol(o, t, n, 1.6, .42, .44, PAINT, WOOD, .02), 2.2, 1.9, 6)
-        elif y == 'Washroom': s.along(.98, 1.5, 2.05, stall, gap=0, edges=[max(back, key=lambda e: e['L'])], most=6); s.along(.75, .5, .9, basin, most=5)
-        elif y == 'Study': s.along(1.4, .7, 1.1, desk, gap=.25, most=10)
-        elif y == 'Quiet room': s.along(1.6, .6, .45, bench(col), most=6); s.grid(2.4, 2.4, chairs(col, 3), 3.0, 3.0, 3)
-        elif y == 'Reading room': s.along(1.6, .6, .45, bench(col), windows=True, most=14); s.along(1.6, .55, 2.1, shelf, windows=False, most=10); s.grid(2.5, 2.5, chairs(col, 3), 3.4, 3.1, 5)
+        elif s.id in OWN: print(s.id, *OWN[s.id].fit(s))      # studies, quiet rooms, washrooms
         elif y == 'Winter garden': s.along(1.6, .65, .5, planter, most=18); s.grid(2.5, 2.5, chairs(col, 3), 3.4, 3.1, 4)
-        elif y == 'Corner lounge': s.along(1.6, .6, .45, bench(col), windows=True, most=14); s.grid(2.5, 2.5, chairs(col, 4), 3.4, 3.2, 6)
         elif y == 'Lookout': s.along(1.6, .6, .45, bench(col), windows=True, most=5)
-PART = lambda r: {'Command tower': 'tower_high' if r['floor_y'] >= 60 else 'tower_low', 'Reactor housing': 'reactor'}.get(r['area']) or (('deck23' if r['floor_y'] == 0 else 'deck24')+('_aft' if -r['footprint'][0][2] < 241 else '_bow') if r['side'] == 'middle' else 'rest'); parts = {}
+PART = lambda r: ('tower_snug_high' if r['deck'] < 11 else 'tower_snug_low') if r['id'] in snug.PLACE else ('wash_tower' if r['area'] == 'Command tower' else 'wash_reactor' if r['area'] == 'Reactor housing' else 'wash_middle') if r['id'] in wash.PLACE else 'crops_'+('port' if r['footprint'][0][0] < 0 else 'starboard')+('_out' if abs(sum(p[0] for p in r['footprint'])/len(r['footprint'])) > 58 else '_in') if r['id'] in farm.PLACE else 'lockers_tower' if r['id'] in changing.PLACE else commons.part(r) if r['id'] in commons.PLACE else {'Command tower': 'tower_high' if r['floor_y'] >= 60 else 'tower_low', 'Reactor housing': 'reactor'}.get(r['area']) or (('deck23' if r['floor_y'] == 0 else 'deck24')+('_aft' if -r['footprint'][0][2] < 241 else '_bow') if r['side'] == 'middle' else 'rest'); parts = {}
 for r in PLAN['rooms']:
-    if r.get('shaped'): q = Room(r); q.shell(); [q.link(m, n, g, no, KIND[b]) for a, b, m, n, g, no in LINK if a == q.id]; q.furnish(); parts.setdefault(PART(r), []).append(q)
+    if r.get('shaped') and (ONLY == [''] or r['id'] in ONLY or r['type'] in ONLY): q = Room(r); q.shell(); [q.link(m, n, g, no, KIND[b]) for a, b, m, n, g, no in LINK if a == q.id]; q.furnish(); parts.setdefault(PART(r), []).append(q)
 info = {}
 for n, rs in parts.items():
-    root = add('Shells_'+n, None); obs = [root]+[add(q.s.name, mesh(q.s), root) for q in rs]; export(f'{OUT}/shells_{n}.glb', obs)
+    root = add('Shells_'+n, None); obs = [root]; HOLD = {}
+    for q in rs:
+        o = add(q.s.name, mesh(q.s), root); obs.append(o)
+        for j, (k, m) in enumerate(q.kids): HOLD[k] = HOLD.get(k) or mesh(farm.UNITS[k][0]); obs.append(add(f'{q.s.name}_{j}', HOLD[k], o, m))
+    export(f'{OUT}/shells_{n}.glb', obs)
     cr = add('ShellCollision_'+n, None); cs = [cr]+[add(q.c.name, mesh(q.c, True), cr) for q in rs]; export(f'{OUT}/shells_{n}_collider.glb', cs, export_materials='NONE'); P = [p for q in rs for p in q.P]; zz = [q.z for q in rs]
     info[n] = dict(file=f'shells_{n}.glb', collider=f'shells_{n}_collider.glb', min=[round(min(p.x for p in P), 2), min(zz), round(-max(p.y for p in P), 2)], max=[round(max(p.x for p in P), 2), max(zz)+4, round(-min(p.y for p in P), 2)], rooms={q.id: [[round(v, 2) for v in l] for l in q.lamps] for q in rs}); T_ = {}; [T_.__setitem__(q.type, T_.get(q.type, 0)+sum(len(f)-2 for f in q.s.f)) for q in rs]; print(sorted(T_.items(), key=lambda q: -q[1])[:5]); print(n, len(rs), 'rooms, triangles', sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in obs if o.data))
     for o in obs+cs: bpy.data.objects.remove(o)

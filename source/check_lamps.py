@@ -3,12 +3,12 @@ From each lamp 1500 rays go out. Where one meets a floor, wall or machine with m
 Ceilings do not count, nor do pieces so near and small that they are the lamp's own holder. Coloured lamps (Core, Hot, Night, Water, Cold) are left alone.
 A lamp is never made so weak that the middle of what it lights gets less than ENOUGH. The hangar stays as it is: its light was approved.
 --fix only renames the lamp nodes, Socket_Light_Bay_L0 to Socket_Light_Soft_L0 and so on: run it after building halls.   usage: python check_lamps.py <ships dir> [part of a hall's name] [--fix] [--dark]
---dark also lists places where people walk that get less than DIM from all lamps together (lit strips and screens not counted, so a listed place may still be fine: look)."""
+--dark also lists places where people walk that get less than DIM from the ten nearest lamps, which is what the website lights (lit strips and screens not counted, so a listed place may still be fine: look)."""
 import json, struct
 import bpy, sys, glob, os, re, math
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
-FIX = '--fix' in sys.argv; DARK = '--dark' in sys.argv; DIM = .35; allDark = 0; arg = [a for a in sys.argv[1:] if a[:2] != '--']; A = arg[0]; only = arg[1] if len(arg) > 1 else ''; STEPS = ('Hall', 'Sun', 'Bay', 'Soft', 'Work', 'Room', 'Niche'); BURNT = 10.; ENOUGH = 1.5; OKAY = lambda I: 30. if I > 100 else 3.; LEAVE = ('hangar',); t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/src/viewer.js')).read(); LAMP = {k: float(v) for k, v in re.findall(r'(\w+): \[(\d+), \d+, ', re.search(r'SOCKET = \{(.*?)\};', t, re.S)[1])}; ROOM = 45.
+FIX = '--fix' in sys.argv; DARK = '--dark' in sys.argv; DIM = 1.5; allDark = 0; arg = [a for a in sys.argv[1:] if a[:2] != '--']; A = arg[0]; only = arg[1] if len(arg) > 1 else ''; STEPS = ('Hall', 'Sun', 'Bay', 'Soft', 'Store', 'Work', 'Room', 'Niche'); BURNT = 10.; ENOUGH = 1.5; OKAY = lambda I: 30. if I > 100 else 3.; LEAVE = ('hangar',); t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/src/viewer.js')).read(); LAMP = {k: float(v) for k, v in re.findall(r'(\w+): \[(\d+), \d+, ', re.search(r'SOCKET = \{(.*?)\};', t, re.S)[1])}; ROOM = 45.; REACH = {k: float(v) for k, v in re.findall(r'(\w+): \[\d+, (\d+), ', re.search(r'SOCKET = \{(.*?)\};', t, re.S)[1])}
 n = 1500; g = math.pi*(3-5**.5); RAYS = [V((math.sqrt(1-z*z)*math.cos(g*i), math.sqrt(1-z*z)*math.sin(g*i), z)) for i in range(n) for z in (1-2*(i+.5)/n,)]; bad = 0; total = 0
 for f in sorted(glob.glob(f'{A}/interior_*.glb')):
     name = os.path.basename(f)[9:-4]
@@ -33,10 +33,8 @@ for f in sorted(glob.glob(f'{A}/interior_*.glb')):
                     z = h[0].z-.05
                     if abs(h[1].z) < .8 or (u := C.ray_cast(h[0]+V((0, 0, .05)), -dn, 2))[0] or not C.ray_cast(h[0]+V((0, 0, 1)), -dn)[0]: continue
                     if any((e := C.ray_cast(h[0]+V((i, j, .5)), dn, 1))[0] is None or abs(e[0].z-h[0].z) > .15 for i, j in ((.9, 0), (-.9, 0), (0, .9), (0, -.9))): continue       # the top of a pipe or a beam is no floor
-                    q = h[0]+V((0, 0, 1.3)); stood += 1; s = 0
-                    for nm, l in L:
-                        w = l-q; d = w.length
-                        if d < 60 and not T.ray_cast(q, w/d, d-.5)[0]: s += LAMP.get(nm.split('_')[0], ROOM)/max(1, d*d)
+                    q = h[0]+V((0, 0, 1.3)); stood += 1; s = 0      # as the website does: the ten nearest lamps, no shadows, fading out at each lamp's reach
+                    for nm, l in sorted(L, key=lambda e: (e[1]-q).length_squared)[:10]: d = max(1, (l-q).length); k = nm.split('_')[0]; s += LAMP.get(k, ROOM)/d**2*max(0, 1-(d/REACH.get(k, 18))**4)**2
                     s < DIM and dark.append((s, h[0]))
         if dark: allDark += len(dark); w = sorted(dark, key=lambda e: e[0])[:int(os.environ.get('LIST', 4))]; print(f'{name:18s} too dark to walk: {len(dark)} of {stood} places, the darkest', '  '.join(f'({q.x:.0f}, {q.y:.0f}, {q.z:.0f}) {s:.2f}' for s, q in w))
     new = {}
@@ -57,5 +55,20 @@ for f in sorted(glob.glob(f'{A}/interior_*.glb')):
         b = open(f, 'rb').read(); k = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20+k])
         for o in j['nodes']: o['name'] = new.get(o.get('name'), o.get('name'))
         t = json.dumps(j, separators=(',', ':')).encode(); t += b' '*(-len(t) % 4); b = b[:8]+struct.pack('<III', 20+len(t)+len(b)-20-k, len(t), 0x4E4F534A)+t+b[20+k:]; open(f, 'wb').write(b)
-print('lamps', total, 'that burn something', bad)
+# the lamps of the rooms (rooms.json): bare metres from a wall or a table. Counted apart; to weaken one, change LAMPS in the room's own source
+BR = 60.; R_ = json.load(open(f'{A}/rooms.json')); rt = rb = 0
+for kind, t in sorted(R_['templates'].items()) if not only or only == 'rooms' else ():
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=f"{A}/{os.path.basename(t['file'])}"); bpy.context.view_layer.update(); v, p = [], []
+    for o in bpy.data.objects:
+        if o.type == 'MESH': k = len(v); v += [o.matrix_world @ q.co for q in o.data.vertices]; p += [[k+i for i in q.vertices] for q in o.data.polygons]
+    T = BVHTree.FromPolygons(v, p)
+    for i, l in enumerate(t['lamps']):
+        rt += 1; q = V((l['at'][0], -l['at'][2], l['at'][1])); I = l['strength']*5.6; hits = []      # 5.6: web/src/viewer.js
+        for r in RAYS:
+            h = T.ray_cast(q, r, math.sqrt(I/BR))
+            if h[0] is not None and h[3] > .08 and not (r.z > .35 and abs(h[1].z) > .5): hits.append((h[3], max(.02, abs(h[1].dot(r))), h[0]))
+        burn = [(4*math.pi/n*d*d/c, I/d**2*c, w) for d, c, w in hits if I/d**2*c > BR]; m2 = sum(b[0] for b in burn)
+        if m2 < float(os.environ.get('ROOMOK', .05)): continue
+        rb += 1; w = max(burn, key=lambda b: b[1]); print(f'{kind:24s} lamp {i:2d} strength {l["strength"]:4.2f} burnt {m2:5.2f} m2  at {q.x:6.2f} {q.y:6.2f} {q.z:5.2f}  worst {w[1]:5.0f} at {w[2].x:.2f} {w[2].y:.2f} {w[2].z:.2f}')
+print('lamps', total, 'that burn something', bad, ' room lamps', rt, 'close to something', rb)
 sys.exit(0 if FIX else min(bad, 1))

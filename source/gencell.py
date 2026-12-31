@@ -41,6 +41,10 @@ def cell(s, c):
         if i % 2: bx(s, a+.02, AY, RT, a+BP-.02, BY, RT+.08, PANEL)
         else:
             for j in range(8): y = AY+e*j; bx(s, a+.03, y+.012, RT, a+BP-.03, y+e-.012, RT+.02, ORNG if j % 2 else shade(ORNG, 1.3)); bx(s, a+.5, y+.03, RT-.012, a+1.09, y+.06, RT, STEEL)
+            m = 25                                                                          # below the flaps: steel blades standing on edge, which turn and shut the roof when the blow is over, with their rod and spring
+            for j in range(m): y = AY+(BY-AY)*(j+.5)/m; bx(s, a+.16, y-.011, H+.035, a+BP-.16, y+.011, H+.225, STEEL)
+            bx(s, a+.135, AY+.1, H+.12, a+.155, BY-.1, H+.15, YEL)
+        for y in (AY, BY): bx(s, a+.13, y-.008, H+.018, a+BP-.13, y+.008, RT-.018, FRM)           # the gap over the long walls is shut
     for y, k in ((Y0, -1), (Y1, 1)):                                                       # hood
         bx(s, X0, min(y, y-k*.02), H, X1, max(y, y-k*.02), HT, (.44, .47, .48))
         for i in range(BAYS+1): x = min(max(AX+BP*i, X0+.09), X1-.09); bx(s, x-.09, min(y, y+k*.07), H, x+.09, max(y, y+k*.07), HT, FRM)
@@ -172,7 +176,7 @@ def oil(s, tag, hx, col):
     if ye:
         far = [xw*k for k in (.33, .58, .83)]; d = 1 if ye < CORE_Y else -1
         for x in far:                                                                           # tall posts beside the run along the end of the hall, an arm under each pipe
-            yp = ye+d*.7; box(s, (x, yp, (F+zs[0]+.2)/2), (.2, .2, zs[0]+.2-F), PAINT, YEL); box(col, (x, yp, F+1.2), (.24, .24, 2.4)); box(s, (x, yp, F+.03), (.5, .5, .06), PAINT, STEEL)
+            yp = ye+d*.7; box(s, (x, yp, (F+zs[0]+.2)/2), (.2, .2, zs[0]+.2-F), PAINT, YEL); box(col, (x, yp, F+1.2), (.24, .24, 2.4)); box(s, (x, yp, F+.0125), (.45, .45, .025), PAINT, STEEL); [cyl(s, (x+i*.165, yp+j*.165, F+.025), (x+i*.165, yp+j*.165, F+.055), .024, None, 6, PAINT, STEEL) for i in (-1, 1) for j in (-1, 1)]
             for r, z in zip((.10, .10, .075, .075), zs): box(s, (x, ye+d*.28, z-r-.03), (.1, .94, .06), PAINT, YEL)
     ys = [y for y in range(-376, -308, 6) if min(yw, ye or (m @ V((7, 0, 0))).y)-.5 < y < max(yw, ye or (m @ V((7, 0, 0))).y)+.5]
     for y in ys:                                                                                # brackets on the side wall

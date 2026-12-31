@@ -28,6 +28,16 @@ def hull_top(x, y):
                 if x0 <= abs(x) <= x1: return lerp(z0, z1, (abs(x)-x0)/(x1-x0))
     return -99
 loft(cmd, st, WK, OFF, 19, stripe, wall=trench_wall)
+def hull_low(x, y):      # height of the underside of the bow
+    for (y0, a), (y1, b) in zip(st, st[1:]):
+        if y0 <= y <= y1:
+            g = [(lerp(p[0], q[0], (y-y0)/(y1-y0)), lerp(p[1], q[1], (y-y0)/(y1-y0))) for p, q in zip(a[6:], b[6:])]
+            for (x0, z0), (x1, z1) in zip(g[1:], g):
+                if x0 <= x <= x1: return lerp(z0, z1, (x-x0)/(x1-x0))-.6*math.hypot(1, (z1-z0)/(x1-x0))
+def hull_bends(y):
+    for (y0, a), (y1, b) in zip(st, st[1:]):
+        if y0 <= y <= y1: return [lerp(p[0], q[0], (y-y0)/(y1-y0)) for p, q in zip(a[6:], b[6:])]
+ln = Sec('FuelLines'); flight.fuel_shield(ln, hull_low, hull_bends)      # a part of its own: so thin a thing would throw smudges over whole panels in the shading, which is worked out at their corners only
 # twin prongs round the sensor well
 for sx in (1, -1):
     cmd.mat(M.Diagonal((sx, 1, 1, 1)))
@@ -177,6 +187,24 @@ for sx in (1, -1):
             for e in (-1, 1): box(cg, (0, e*13, 0), (w+.8, 2, h+.8), HULL, shade(GREY, .8), .6)
             cg.mat(M())
 
+# round hatches of the spine bays, sheet S-149: 4.40 m clear, a ring 100 x 700 mm through the plate, half of it outside. A loaded berth has a tunnel with bellows to its container, an empty one a shut lid, a tank a lid with pipes
+for sx in (1, -1):
+    for iy, y in enumerate(SLOTS):
+        for z in (5.6, -7.2):
+            free = (sx, iy, 1 if z > 0 else -1) in ((1, 1, 1), (-1, 3, -1), (-1, 4, 1)); X = lambda x: V((sx*x, y, z)); n = 32 if LOD == 0 else 20
+            cyl(sp, X(24.9), X(25.35), 2.3, None, n, HULL, shade(OCH, .9)); cyl(sp, X(24.95), X(25.06), 2.95, None, n, HULL, PALE)
+            if free:
+                cyl(sp, X(25.35), X(25.42), 2.1, 1.9, n, HULL, (.55, .06, .04)); LOD < 2 and [box(sp, X(25.46)+V((0, 1.55*math.cos(a), 1.55*math.sin(a))), (.14, .3, .3), HULL, GUN) for a in (.8, 2.37, 3.94, 5.5)]; continue
+            if (iy*3+(sx > 0)+(z > 0)*2) % 7 == 0:                                                  # a tank: nobody walks in, two filling pipes go through the lid
+                cyl(sp, X(25.35), X(25.42), 2.1, 1.9, n, HULL, OCH)
+                for d in (-.8, .8):
+                    P = [V((sx*x, y+d, q)) for x, q in ((25.4, z), (33., z), (33., 19 if z > 0 else -19), (38.4, 19 if z > 0 else -19))]
+                    for a, b in zip(P, P[1:]): cyl(sp, a, b, .38, None, 12, HULL, GREY); LOD < 2 and cyl(sp, b-(b-a).normalized()*.55, b+(b-a).normalized()*.45, .56, None, 12, MECH, GUN)
+                continue
+            cyl(sp, X(25.35), X(38.6), 1.95, None, n, HULL, OFF, False)
+            if LOD < 2:
+                for x in (25.6, 38.0): cyl(sp, X(x-.25), X(x+.25), 2.2, None, n, HULL, GREY)
+                for k in range(8): cyl(sp, X(30.6+.35*k), X(30.6+.35*k+.17), 2.1, None, n, MECH, GUN)
 # ------------------------------------------------------------------ HANGAR (ventral, open to both sides)
 hg = Sec('Hangar'); hd = Sec('HangarDressing')      # dressing = distant stand-in, hidden once the real interior loads
 y0, y1, zt, zb, W = 172, 262, -33, -65, 52
@@ -229,9 +257,12 @@ _k = [(66.-l_[2])/(h_[2]-l_[2]) for l_, h_ in zip(lo, hi)]; ENV.append(('R', [V(
 for i in range(4):
     j = (i+1) % 4; q = [lo[i], lo[j], hi[j], hi[i]]
     if i == 0: machinery(en, q)
-    else: window_wall(en, q, 'R', ' SFP'[i], i == 3, (90, 90), lambda p: p.z < 66.5)
+    else: window_wall(en, q, 'R', ' SFP'[i], i == 3, (90, 90), lambda p: p.z < 66.5 or flight.CHANNEL['y0'] < p.y < flight.CHANNEL['y1'])      # no windows behind the lid of the sodium pipes
 plate(en, hi, OFF, 14, 1, .3)
 flight.reactor_radiators(en)
+def housing_x(y, z):      # side of the reactor housing
+    a, b = (V(p).lerp(V(q), (z-p[2])/(q[2]-p[2])) for p, q in zip(lo[1:3], hi[1:3])); return lerp(a.x, b.x, (y-a.y)/(b.y-a.y))
+flight.sodium_channel(en, housing_x, es); flight.belly_radiators(en, es); flight.relief(en, es)
 feet.stand(en, [[lo[i], lo[(i+1) % 4], hi[(i+1) % 4], hi[i]] for i in range(4)], [en])
 mast(en, 0, -268, 84, 30, 1.2)
 # ventral fuel tanks
@@ -458,7 +489,8 @@ sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 # ambient occlusion baked into the vertex colours
 if not HULLONLY:
     w = bpy.data.worlds.new('w'); sc.world = w; w.light_settings.distance = 35; sc.cycles.samples = 24 if LOD else 32
-    whole = obs; obs = [o for o in obs if not o.name.startswith('Pane_')]      # lit panes need no shading
+    whole = obs; obs = [o for o in obs if not o.name.startswith(('Pane_', 'FuelLines'))]      # lit panes need no shading
+    for o in whole: o.hide_render = o.name == 'FuelLines'
     for ob in obs: ob.data.color_attributes.new('AO', 'FLOAT_COLOR', 'CORNER'); ob.data.color_attributes.active_color = ob.data.color_attributes['AO']; ob.select_set(True)
     bpy.context.view_layer.objects.active = obs[0]; sc.render.bake.target = 'VERTEX_COLORS'; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
     import numpy as np
@@ -466,7 +498,7 @@ if not HULLONLY:
     from mathutils.bvhtree import BVHTree
     V_, F_ = [], []
     for s in Sec.all:
-        if s.name.startswith('Pane_') or s in tparts: continue
+        if s.name.startswith(('Pane_', 'FuelLines')) or s in tparts: continue
         b = len(V_); V_ += s.v; F_ += [[b+i for i in f] for f in s.f]
     tree = BVHTree.FromPolygons(V_, F_); rays = [(math.sqrt(t), 2.399963*i, math.sqrt(1-t)) for i in range(64) for t in ((i+.5)/64,)]; known = {}
     def sky(p, n):
@@ -483,6 +515,7 @@ if not HULLONLY:
         A = ob.data.color_attributes['AO']; C = ob.data.color_attributes['Color']; n = len(A.data); a = np.empty(n*4, 'f'); c = np.empty(n*4, 'f'); A.data.foreach_get('color', a); C.data.foreach_get('color', c)
         a = a.reshape(-1, 4); c = c.reshape(-1, 4); c[:, :3] *= (.22+.78*np.clip(a[:, :1], 0, 1)**.8); C.data.foreach_set('color', c.ravel()); ob.data.color_attributes.remove(A); ob.data.color_attributes.active_color = ob.data.color_attributes['Color']; ob.select_set(False)
     obs = whole
+    for o in whole: o.hide_render = False
 if blade:                                    # instances share one mesh; rest pose = fully open
     from mathutils import Quaternion as Q
     for name, (x, y, z) in list(SOCK):
