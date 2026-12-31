@@ -1,6 +1,6 @@
 """Electrical design of the halls V08 to V13: propellant halls, oxygen rooms, shield tank with its tunnel, cistern. Numbers only: classified areas, lamps with a lux check, signs, circuits, trips, cooling of the tanks, bonding. The sheets are in elec_prop_draw.py.
 Floors, walkways and what stands on them are cut out of the collision models by arch_fuel.py and arch_tanks.py (set A); doors, tanks and refuges come from source/halls.py."""
-import os, csv, math, shapely, functools, collections, pickle, hashlib, numpy as np, arch_routes as RT, basis as B, arch_tanks as TK, arch_fuel as FU, halls as HL; from types import SimpleNamespace as N; from shapely.geometry import Point, LineString, box; from shapely.ops import unary_union; from shapely import affinity, contains_xy
+import os, csv, math, shapely, functools, collections, pickle, hashlib, numpy as np, arch_routes as RT, basis as B, arch_tanks as TK, arch_fuel as FU, halls as HL; from shapely.ops import polygonize; from types import SimpleNamespace as N; from shapely.geometry import Point, LineString, box; from shapely.ops import unary_union; from shapely import affinity, contains_xy
 PR, OX, SH, CI = HL.PROP, HL.OXY, HL.SHIELD, HL.CIST; HERE = os.path.dirname(os.path.abspath(__file__)); SCH = f'{HERE}/schedules'; LLF, EM_AVG, EM_MIN, SIGN = .81, 10.8, 1.1, 30.
 F0, W0, W1 = PR['floor'], *PR['walk']; ZTOP = PR['top']-3.; ROUND = 1.5                                  # Division 1: the top 3 m and 1.5 m round flanges, valves and vents
 LAMP = {'P1': ('Floodlight, Class I Division 1 Group B, 24 V control', 5000, 45, 'Class I, Div. 1, Group B, T1'), 'P2': ('Floodlight, Class I Division 2 Group B', 8000, 60, 'Class I, Div. 2, Group B, T1'),
@@ -35,7 +35,7 @@ def ground(a):
     if h == 'CST': import arch_shield as AS; return unary_union(AS.planks())
     return FU.floor(n, z)[1]
 def key():
-    s = hashlib.sha1(open(__file__, 'rb').read().split(b'# ==== end of the lamps')[0]); s.update(open(f'{HERE}/../source/halls.py', 'rb').read()); s.update(repr([refs(z) for z in (F0, W0, W1, OX['up'][0], SH['deck'], CI['z0'])]).encode()); return s.hexdigest()[:12]
+    s = hashlib.sha1(open(__file__, 'rb').read().split(b'# ==== end of the lamps')[0]); s.update(open(f'{HERE}/../source/halls.py', 'rb').read()); s.update(repr([refs(z) for z in (F0, W0, W1, OX['up'][0], SH['deck'], CI['z0'])]).encode()); [s.update(open(f'{TK.SHIP}/interior_{n}_collider.glb', 'rb').read()) for n in sorted({q[4] for q in AREA.values()})]; return s.hexdigest()[:12]
 _L = {}
 def lamps():
     """{area: lamps [(x, y, z, type, emergency)], lux}. Greedy: each new lamp goes where it adds most to the dark places. Direct light only, lamps look straight down, tanks and columns throw shadows"""
@@ -45,7 +45,7 @@ def lamps():
     for a in AREA: _L[a] = solve(a)
     pickle.dump(dict(_L), open(f, 'wb')); return _L
 def solve(a):
-    h, z, nm, dk, n, lux, up, ln, le = AREA[a]; g = ground(a); g = unary_union([q for q in getattr(g, 'geoms', [g]) if q.area > 3.]).difference(unary_union([RT.shape(q).buffer(.05) for _, q in refs(z)])); st = 1. if g.area > 250 else .5; x0, y0, x1, y1 = g.bounds; P = np.array([(x, y) for x in np.arange(x0+st/2, x1, st) for y in np.arange(y0+st/2, y1, st) if g.contains(Point(x, y))]); R = block(a); R is None or shapely.prepare(R); keep = unary_union([Point(d[0], d[1]).buffer(.95+.94) for d in doors_at(z)]+[Point(q['p'][0]+q['n'][0]*.5, q['p'][1]+q['n'][1]*.5).buffer(1.) for _, q in refs(z)]+[Point(x, y).buffer(.8) for x, y, k in exits(a) if k == 'stair'])
+    h, z, nm, dk, n, lux, up, ln, le = AREA[a]; R = block(a); g = ground(a); g = g if R is None else g.difference(unary_union([q.buffer(.05) for q in polygonize(unary_union(R)) if q.area < 30.])); g = unary_union([q for q in getattr(g, 'geoms', [g]) if q.area > 3.]).difference(unary_union([RT.shape(q).buffer(.05) for _, q in refs(z)])); st = 1. if g.area > 250 else .5; x0, y0, x1, y1 = g.bounds; P = np.array([(x, y) for x in np.arange(x0+st/2, x1, st) for y in np.arange(y0+st/2, y1, st) if g.contains(Point(x, y))]); R is None or shapely.prepare(R); keep = unary_union([Point(d[0], d[1]).buffer(.95+.94) for d in doors_at(z)]+[Point(q['p'][0]+q['n'][0]*.5, q['p'][1]+q['n'][1]*.5).buffer(1.) for _, q in refs(z)]+[Point(x, y).buffer(.8) for x, y, k in exits(a) if k == 'stair'])
     if h == 'PRP' and z == F0: keep = keep.union(FU.d1(F0).buffer(.3))
     C = []
     if h == 'CST': C = [(x+q*1.0, y) for x in (-55.+10*i for i in range(12)) for y in (CI['y0']+5+10*j for j in range(8)) for q in (1, -1) if g.distance(Point(x, y)) < 6]

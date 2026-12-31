@@ -1,0 +1,8 @@
+switch,what,place
+52-J,"Turbine breaker, 24 kV",reactor turbines
+DS-C,Charging switch,"switch chamber SC-C, our proposal"
+DS-W,"Wheel switches, eight a side","at the converters, energy hall"
+DS-1,"Lead switch, wheel end","switch room one, energy hall"
+DS-2,"Lead switch, ring end","switch room two, jump hall"
+BP,"Bypass: four vacuum switches of 48 kA, bars to return",switch rooms one and two
+ES,"Earth switches, one in each room",switch rooms one and two

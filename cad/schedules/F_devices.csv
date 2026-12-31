@@ -8571,6 +8571,48 @@ FA-GDN-1-012,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",-1
 FA-GDN-1-013,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",0.00,255.17,FACP-23
 FA-GDN-1-014,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",18.80,255.17,FACP-23
 FA-GDN-1-015,ST,Garden,"185 cd, at +0 m, on the nearest wall, column or rail",37.60,255.17,FACP-23
+FA-JMP-1-001,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-28.50,-253.00,FACP-06R
+FA-JMP-1-002,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-9.50,-253.00,FACP-06R
+FA-JMP-1-003,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",9.50,-253.00,FACP-06R
+FA-JMP-1-004,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",28.50,-253.00,FACP-06R
+FA-JMP-1-005,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-28.50,-235.00,FACP-06R
+FA-JMP-1-006,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-9.50,-235.00,FACP-06R
+FA-JMP-1-007,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",9.50,-235.00,FACP-06R
+FA-JMP-1-008,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",28.50,-235.00,FACP-06R
+FA-JMP-1-009,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-28.50,-217.00,FACP-06R
+FA-JMP-1-010,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-9.50,-217.00,FACP-06R
+FA-JMP-1-011,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",9.50,-217.00,FACP-06R
+FA-JMP-1-012,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",28.50,-217.00,FACP-06R
+FA-JMP-1-013,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-28.50,-199.00,FACP-06R
+FA-JMP-1-014,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",-9.50,-199.00,FACP-06R
+FA-JMP-1-015,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",9.50,-199.00,FACP-06R
+FA-JMP-1-016,ST,Jump drive hall,"185 cd, at -36 m, on the nearest wall, column or rail",28.50,-199.00,FACP-06R
+FA-JMP-1-017,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",-35.60,-253.00,FACP-06R
+FA-JMP-1-018,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",-35.60,-235.00,FACP-06R
+FA-JMP-1-019,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",-35.60,-217.00,FACP-06R
+FA-JMP-1-020,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",-35.60,-199.00,FACP-06R
+FA-JMP-1-021,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",35.60,-253.00,FACP-06R
+FA-JMP-1-022,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",35.60,-235.00,FACP-06R
+FA-JMP-1-023,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",35.60,-217.00,FACP-06R
+FA-JMP-1-024,ST,Jump drive hall,"185 cd, at +0 m, on the nearest wall, column or rail",35.60,-199.00,FACP-06R
+FA-ENS-1-001,ST,"Energy hall, starboard","185 cd, at -36 m, on the nearest wall, column or rail",160.50,-141.67,FACP-06R
+FA-ENS-1-002,ST,"Energy hall, starboard","185 cd, at -36 m, on the nearest wall, column or rail",160.50,-125.00,FACP-06R
+FA-ENS-1-003,ST,"Energy hall, starboard","185 cd, at -36 m, on the nearest wall, column or rail",160.50,-108.33,FACP-06R
+FA-ENS-1-004,ST,"Energy hall, starboard","185 cd, at -24 m, on the nearest wall, column or rail",160.50,-141.67,FACP-06R
+FA-ENS-1-005,ST,"Energy hall, starboard","185 cd, at -24 m, on the nearest wall, column or rail",160.50,-125.00,FACP-06R
+FA-ENS-1-006,ST,"Energy hall, starboard","185 cd, at -24 m, on the nearest wall, column or rail",160.50,-108.33,FACP-06R
+FA-ENS-1-007,ST,"Energy hall, starboard","185 cd, at -12 m, on the nearest wall, column or rail",160.50,-141.67,FACP-06R
+FA-ENS-1-008,ST,"Energy hall, starboard","185 cd, at -12 m, on the nearest wall, column or rail",160.50,-125.00,FACP-06R
+FA-ENS-1-009,ST,"Energy hall, starboard","185 cd, at -12 m, on the nearest wall, column or rail",160.50,-108.33,FACP-06R
+FA-ENP-1-001,ST,"Energy hall, port","185 cd, at -36 m, on the nearest wall, column or rail",-160.50,-141.67,FACP-06R
+FA-ENP-1-002,ST,"Energy hall, port","185 cd, at -36 m, on the nearest wall, column or rail",-160.50,-125.00,FACP-06R
+FA-ENP-1-003,ST,"Energy hall, port","185 cd, at -36 m, on the nearest wall, column or rail",-160.50,-108.33,FACP-06R
+FA-ENP-1-004,ST,"Energy hall, port","185 cd, at -24 m, on the nearest wall, column or rail",-160.50,-141.67,FACP-06R
+FA-ENP-1-005,ST,"Energy hall, port","185 cd, at -24 m, on the nearest wall, column or rail",-160.50,-125.00,FACP-06R
+FA-ENP-1-006,ST,"Energy hall, port","185 cd, at -24 m, on the nearest wall, column or rail",-160.50,-108.33,FACP-06R
+FA-ENP-1-007,ST,"Energy hall, port","185 cd, at -12 m, on the nearest wall, column or rail",-160.50,-141.67,FACP-06R
+FA-ENP-1-008,ST,"Energy hall, port","185 cd, at -12 m, on the nearest wall, column or rail",-160.50,-125.00,FACP-06R
+FA-ENP-1-009,ST,"Energy hall, port","185 cd, at -12 m, on the nearest wall, column or rail",-160.50,-108.33,FACP-06R
 FA-PRP-1-001,GH,Propellant halls,"under the roof, one in each field between two beams",47.12,-298.00,FACP-06R
 FA-PRP-1-002,GH,Propellant halls,"under the roof, one in each field between two beams",54.36,-298.00,FACP-06R
 FA-PRP-1-003,GH,Propellant halls,"under the roof, one in each field between two beams",61.60,-298.00,FACP-06R
@@ -8832,10 +8874,10 @@ FA-OXL-1-002,GO,Lower oxygen room,at 0.3 m over the floor,14.50,-292.70,FACP-06R
 FA-OXL-1-003,GO,Lower oxygen room,at 0.3 m over the floor,-14.50,-292.70,FACP-06R
 FA-OXL-1-004,GO,Lower oxygen room,at 0.3 m over the floor,29.00,-282.70,FACP-06R
 FA-OXL-1-005,GO,Lower oxygen room,at 0.3 m over the floor,-29.00,-282.70,FACP-06R
-FA-OXL-1-006,GO,Lower oxygen room,at 0.3 m over the floor,7.25,-282.70,FACP-06R
-FA-OXL-1-007,GO,Lower oxygen room,at 0.3 m over the floor,-7.25,-282.70,FACP-06R
-FA-OXL-1-008,GO,Lower oxygen room,at 0.3 m over the floor,21.75,-292.70,FACP-06R
-FA-OXL-1-009,GO,Lower oxygen room,at 0.3 m over the floor,-21.75,-292.70,FACP-06R
+FA-OXL-1-006,GO,Lower oxygen room,at 0.3 m over the floor,7.25,-283.10,FACP-06R
+FA-OXL-1-007,GO,Lower oxygen room,at 0.3 m over the floor,-7.25,-283.10,FACP-06R
+FA-OXL-1-008,GO,Lower oxygen room,at 0.3 m over the floor,21.75,-292.30,FACP-06R
+FA-OXL-1-009,GO,Lower oxygen room,at 0.3 m over the floor,-21.75,-292.30,FACP-06R
 FA-OXL-1-010,GO,Lower oxygen room,at 0.3 m over the floor,2.00,-299.20,FACP-06R
 FA-OXL-1-011,GO,Lower oxygen room,at 0.3 m over the floor,-2.00,-299.20,FACP-06R
 FA-OXL-1-012,GO,Lower oxygen room,at 0.3 m over the floor,20.00,-299.20,FACP-06R
@@ -8862,8 +8904,8 @@ FA-OXL-1-032,IR,Lower oxygen room,triple infrared,38.40,-278.70,FACP-06R
 FA-OXL-1-033,IR,Lower oxygen room,triple infrared,-38.40,-299.30,FACP-06R
 FA-OXL-1-034,IR,Lower oxygen room,triple infrared,-38.40,-278.70,FACP-06R
 FA-OXL-1-035,AS,Lower oxygen room,sampling pipe under the roof,0.00,-299.40,FACP-06R
-FA-OXL-1-036,H,Lower oxygen room,heat cable round a pump,21.75,-294.40,FACP-06R
-FA-OXL-1-037,H,Lower oxygen room,heat cable round a pump,-21.75,-294.40,FACP-06R
+FA-OXL-1-036,H,Lower oxygen room,heat cable round a pump,24.60,-295.20,FACP-06R
+FA-OXL-1-037,H,Lower oxygen room,heat cable round a pump,-24.60,-295.20,FACP-06R
 FA-OXL-1-038,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",-32.00,-299.60,FACP-06R
 FA-OXL-1-039,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",-11.00,-299.60,FACP-06R
 FA-OXL-1-040,ST,Lower oxygen room,"185 cd, at -36 m, on the nearest wall, column or rail",11.00,-299.60,FACP-06R
@@ -8920,6 +8962,10 @@ FA-VEH-1-032,MS,Vehicle hold,"at -24 m, beside the way out",-69.80,222.60,FACP-2
 FA-FST-1-008,MS,Fore stores,"at -24 m, beside the way out",6.80,171.80,FACP-24
 FA-CLD-1-018,MS,Cold store and seed vault,"at -24 m, beside the way out",36.00,325.80,FACP-24
 FA-CLD-1-019,MS,Cold store and seed vault,"at -24 m, beside the way out",-33.20,325.80,FACP-24
+FA-JMP-1-025,MS,Jump drive hall,"at +0 m, beside the way out",2.90,-255.60,FACP-06R
+FA-JMP-1-026,MS,Jump drive hall,"at +0 m, beside the way out",2.90,-193.60,FACP-06R
+FA-JMP-1-027,MS,Jump drive hall,"at +0 m, beside the way out",-2.90,-258.40,FACP-06R
+FA-JMP-1-028,MS,Jump drive hall,"at +0 m, beside the way out",-2.90,-196.40,FACP-06R
 FA-PLU-1-011,MS,Upper engine plant,"at +32 m, beside the way out",6.20,-418.60,FACP-03R
 FA-PLU-1-012,MS,Upper engine plant,"at +32 m, beside the way out",-6.20,-421.40,FACP-03R
 FA-PLL-1-011,MS,Lower engine plant,"at -48 m, beside the way out",6.20,-418.60,FACP-06R
@@ -9229,6 +9275,26 @@ FA-CST-1-043,S,refuge R130,in the refuge,58.35,-354.00,FACP-06R
 FA-CST-1-044,RC,refuge R130,door shut and room in use,57.30,-353.20,FACP-06R
 FA-CST-1-045,S,refuge R131,in the refuge,0.00,-382.81,FACP-06R
 FA-CST-1-046,RC,refuge R131,door shut and room in use,0.80,-381.76,FACP-06R
+FA-JMP-1-029,S,refuge R132,in the refuge,39.15,-211.00,FACP-06R
+FA-JMP-1-030,RC,refuge R132,door shut and room in use,38.10,-210.20,FACP-06R
+FA-JMP-1-031,S,refuge R133,in the refuge,-39.15,-232.00,FACP-06R
+FA-JMP-1-032,RC,refuge R133,door shut and room in use,-38.10,-232.80,FACP-06R
+FA-JMP-1-033,S,refuge R134,in the refuge,39.15,-243.00,FACP-06R
+FA-JMP-1-034,RC,refuge R134,door shut and room in use,38.10,-242.20,FACP-06R
+FA-JMP-1-035,S,refuge R135,in the refuge,-39.15,-210.00,FACP-06R
+FA-JMP-1-036,RC,refuge R135,door shut and room in use,-38.10,-210.80,FACP-06R
+FA-ENS-1-010,S,refuge R136,in the refuge,160.00,-98.85,FACP-06R
+FA-ENS-1-011,RC,refuge R136,door shut and room in use,159.20,-99.90,FACP-06R
+FA-ENS-1-012,S,refuge R137,in the refuge,160.00,-98.85,FACP-06R
+FA-ENS-1-013,RC,refuge R137,door shut and room in use,159.20,-99.90,FACP-06R
+FA-ENS-1-014,S,refuge R138,in the refuge,160.00,-98.85,FACP-06R
+FA-ENS-1-015,RC,refuge R138,door shut and room in use,159.20,-99.90,FACP-06R
+FA-ENP-1-010,S,refuge R139,in the refuge,-160.00,-98.85,FACP-06R
+FA-ENP-1-011,RC,refuge R139,door shut and room in use,-160.80,-99.90,FACP-06R
+FA-ENP-1-012,S,refuge R140,in the refuge,-160.00,-98.85,FACP-06R
+FA-ENP-1-013,RC,refuge R140,door shut and room in use,-160.80,-99.90,FACP-06R
+FA-ENP-1-014,S,refuge R141,in the refuge,-160.00,-98.85,FACP-06R
+FA-ENP-1-015,RC,refuge R141,door shut and room in use,-160.80,-99.90,FACP-06R
 FA-ENG-1-047,GH,Engine halls,under the roof,10.50,-420.38,FACP-06R
 FA-ENG-1-048,GH,Engine halls,under the roof,19.50,-420.38,FACP-06R
 FA-ENG-1-049,GH,Engine halls,under the roof,28.50,-420.38,FACP-06R
@@ -9451,6 +9517,78 @@ FA-OXU-1-051,GO,Upper oxygen room,in the exhaust air at the inlet of OXU-21,-19.
 FA-OXL-1-044,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
 FA-OXL-1-045,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
 FA-OXL-1-046,GO,Lower oxygen room,in the exhaust air at the inlet of OXL-32,26.60,-298.60,FACP-06R
+FA-JMP-1-037,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",-19.00,-244.00,FACP-06R
+FA-JMP-1-038,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",-19.00,-208.00,FACP-06R
+FA-JMP-1-039,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",19.00,-244.00,FACP-06R
+FA-JMP-1-040,AS,Jump drive hall,"sampling pipes under the roof, 16 holes, 22 m apart at most",19.00,-208.00,FACP-06R
+FA-JMP-1-041,AS,Jump drive hall,"sampling pipe in the control cab, its cabinets and under its floor",0.00,-258.00,FACP-06R
+FA-JMP-1-042,AS,Jump drive hall,switch room: sampling pipe in the cabinets and under the floor,26.40,-238.40,FACP-06R
+FA-JMP-1-043,AS,Jump drive hall,switch room: sampling pipe in the cabinets and under the floor,-26.40,-238.40,FACP-06R
+FA-JMP-1-044,BD,Jump drive hall,"beam along the side wall, 70 m; the ring and the hoops stay clear of it",35.20,-226.00,FACP-06R
+FA-JMP-1-045,BD,Jump drive hall,"beam along the side wall, 70 m; the ring and the hoops stay clear of it",-35.20,-226.00,FACP-06R
+FA-JMP-1-046,BD,Jump drive hall,"beam along the side wall, 70 m; the ring and the hoops stay clear of it",35.20,-226.00,FACP-06R
+FA-JMP-1-047,BD,Jump drive hall,"beam along the side wall, 70 m; the ring and the hoops stay clear of it",-35.20,-226.00,FACP-06R
+FA-JMP-1-048,VF,Jump drive hall,"camera and infrared, sees flames and smoke on the floor",37.30,-260.90,FACP-06R
+FA-JMP-1-049,VF,Jump drive hall,"camera and infrared, sees flames and smoke on the floor",37.30,-191.10,FACP-06R
+FA-JMP-1-050,VF,Jump drive hall,"camera and infrared, sees flames and smoke on the floor",-37.30,-260.90,FACP-06R
+FA-JMP-1-051,VF,Jump drive hall,"camera and infrared, sees flames and smoke on the floor",-37.30,-191.10,FACP-06R
+FA-JMP-1-052,VF,Jump drive hall,"camera and infrared, sees the upper half",37.30,-260.90,FACP-06R
+FA-JMP-1-053,VF,Jump drive hall,"camera and infrared, sees the upper half",-37.30,-191.10,FACP-06R
+FA-JMP-1-054,GO,Jump drive hall,at 1.5 m on the gallery: helium takes the air away,37.20,-251.80,FACP-06R
+FA-JMP-1-055,GO,Jump drive hall,at 1.5 m on the gallery: helium takes the air away,37.20,-203.80,FACP-06R
+FA-JMP-1-056,GO,Jump drive hall,at 1.5 m on the gallery: helium takes the air away,-37.20,-251.80,FACP-06R
+FA-JMP-1-057,GO,Jump drive hall,at 1.5 m on the gallery: helium takes the air away,-37.20,-203.80,FACP-06R
+FA-JMP-1-058,GO,Jump drive hall,under the roof: helium gathers here,19.00,-226.00,FACP-06R
+FA-JMP-1-059,GO,Jump drive hall,under the roof: helium gathers here,-19.00,-226.00,FACP-06R
+FA-JMP-1-060,GO,Jump drive hall,in the control cab,0.00,-255.00,FACP-06R
+FA-JMP-1-061,GO,Jump drive hall,at the helium cold boxes and compressors,24.40,-258.20,FACP-06R
+FA-JMP-1-062,GO,Jump drive hall,at the helium cold boxes and compressors,-24.40,-258.20,FACP-06R
+FA-JMP-1-063,GO,Jump drive hall,switch room: nitrogen takes the air away,24.60,-238.40,FACP-06R
+FA-JMP-1-064,GO,Jump drive hall,switch room: nitrogen takes the air away,-24.60,-238.40,FACP-06R
+FA-JMP-1-065,S,Jump drive hall,"control cab, ceiling",-3.60,-257.80,FACP-06R
+FA-JMP-1-066,S,Jump drive hall,"control cab, ceiling",3.60,-257.80,FACP-06R
+FA-JMP-1-067,S,Jump drive hall,"switch room, ceiling",25.50,-240.60,FACP-06R
+FA-JMP-1-068,S,Jump drive hall,"switch room, ceiling",-25.50,-240.60,FACP-06R
+FA-JMP-1-069,H,Jump drive hall,heat cable in the square duct of the bars,25.20,-241.00,FACP-06R
+FA-JMP-1-070,H,Jump drive hall,heat cable in the square duct of the bars,-25.20,-241.00,FACP-06R
+FA-JMP-1-071,H,Jump drive hall,"switch room, ceiling",25.50,-238.80,FACP-06R
+FA-JMP-1-072,H,Jump drive hall,"switch room, ceiling",-25.50,-238.80,FACP-06R
+FA-ENS-1-016,AS,"Energy hall, starboard",sampling pipes under the roof and under both galleries,161.00,-126.00,FACP-06R
+FA-ENS-1-017,AS,"Energy hall, starboard",switch room: sampling pipe in the cabinets and under the floor,160.20,-147.20,FACP-06R
+FA-ENS-1-018,VF,"Energy hall, starboard",camera and infrared along the wells,152.70,-149.30,FACP-06R
+FA-ENS-1-019,VF,"Energy hall, starboard",camera and infrared along the wells,152.70,-100.70,FACP-06R
+FA-ENS-1-020,VF,"Energy hall, starboard",camera and infrared along the wells,152.70,-149.30,FACP-06R
+FA-ENS-1-021,GO,"Energy hall, starboard",at 1.5 m: helium or nitrogen takes the air away,152.70,-141.00,FACP-06R
+FA-ENS-1-022,GO,"Energy hall, starboard",at 1.5 m: helium or nitrogen takes the air away,152.70,-107.60,FACP-06R
+FA-ENS-1-023,GO,"Energy hall, starboard",at 1.5 m: helium or nitrogen takes the air away,152.70,-141.00,FACP-06R
+FA-ENS-1-024,GO,"Energy hall, starboard",under the roof: helium gathers here,161.00,-147.00,FACP-06R
+FA-ENS-1-025,GO,"Energy hall, starboard",switch room: nitrogen takes the air away,160.20,-149.00,FACP-06R
+FA-ENS-1-026,H,"Energy hall, starboard",heat cable in the square duct of the bars,167.50,-125.00,FACP-06R
+FA-ENS-1-027,H,"Energy hall, starboard",heat cable in the square duct of the bars,167.50,-125.00,FACP-06R
+FA-ENS-1-028,H,"Energy hall, starboard","switch room, ceiling",159.80,-148.10,FACP-06R
+FA-ENS-1-029,S,"Energy hall, starboard","switch room, ceiling",158.00,-148.10,FACP-06R
+FA-ENP-1-016,AS,"Energy hall, port",sampling pipes under the roof and under both galleries,-161.00,-126.00,FACP-06R
+FA-ENP-1-017,AS,"Energy hall, port",switch room: sampling pipe in the cabinets and under the floor,-160.20,-147.20,FACP-06R
+FA-ENP-1-018,VF,"Energy hall, port",camera and infrared along the wells,-152.70,-149.30,FACP-06R
+FA-ENP-1-019,VF,"Energy hall, port",camera and infrared along the wells,-152.70,-100.70,FACP-06R
+FA-ENP-1-020,VF,"Energy hall, port",camera and infrared along the wells,-152.70,-149.30,FACP-06R
+FA-ENP-1-021,GO,"Energy hall, port",at 1.5 m: helium or nitrogen takes the air away,-152.70,-141.00,FACP-06R
+FA-ENP-1-022,GO,"Energy hall, port",at 1.5 m: helium or nitrogen takes the air away,-152.70,-107.60,FACP-06R
+FA-ENP-1-023,GO,"Energy hall, port",at 1.5 m: helium or nitrogen takes the air away,-152.70,-141.00,FACP-06R
+FA-ENP-1-024,GO,"Energy hall, port",under the roof: helium gathers here,-161.00,-147.00,FACP-06R
+FA-ENP-1-025,GO,"Energy hall, port",switch room: nitrogen takes the air away,-160.20,-149.00,FACP-06R
+FA-ENP-1-026,H,"Energy hall, port",heat cable in the square duct of the bars,-167.50,-125.00,FACP-06R
+FA-ENP-1-027,H,"Energy hall, port",heat cable in the square duct of the bars,-167.50,-125.00,FACP-06R
+FA-ENP-1-028,H,"Energy hall, port","switch room, ceiling",-159.80,-148.10,FACP-06R
+FA-ENP-1-029,S,"Energy hall, port","switch room, ceiling",-158.00,-148.10,FACP-06R
+FA-NAC-2-007,MS,Nacelle drives,"at -12 m, beside the door to the energy hall",149.40,-153.20,FACP-06R
+FA-ENS-1-030,MS,"Energy hall, starboard","at -12 m, beside the way out",149.60,-149.85,FACP-06R
+FA-NAC-2-008,MS,Nacelle drives,"at -36 m, beside the door to the energy hall",156.40,-153.20,FACP-06R
+FA-ENS-1-031,MS,"Energy hall, starboard","at -36 m, beside the way out",156.60,-149.85,FACP-06R
+FA-NAC-2-009,MS,Nacelle drives,"at -12 m, beside the door to the energy hall",-146.60,-153.20,FACP-06R
+FA-ENP-1-030,MS,"Energy hall, port","at -12 m, beside the way out",-146.40,-149.85,FACP-06R
+FA-NAC-2-010,MS,Nacelle drives,"at -36 m, beside the door to the energy hall",-153.60,-153.20,FACP-06R
+FA-ENP-1-031,MS,"Energy hall, port","at -36 m, beside the way out",-153.40,-149.85,FACP-06R
 FA-38-1-091,WF,"corridor, deck 36",flow switch of ZV-38-6,-5.20,182.84,FACP-36
 FA-38-1-092,TS,"corridor, deck 36",position of ZV-38-6,-4.40,182.84,FACP-36
 FA-38-1-093,CM,"corridor, deck 36",motor of ZV-38-6,-4.80,182.84,FACP-36

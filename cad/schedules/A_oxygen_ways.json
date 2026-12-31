@@ -1,5 +1,5 @@
 {
-"key": "44cf8048b2df",
+"key": "f3edb0f2d824",
 "walks": {
 "floor to R124": [
 110.0,
@@ -80,13 +80,13 @@
 -36.0
 ],
 "lower to one hall refuge": [
-102.5,
+102.4,
 -38.5,
 -278.6,
 -36.0
 ],
 "lower to deck 23 through a hall": [
-201.6,
+201.5,
 0.0,
 -278.6,
 -36.0
@@ -106,7 +106,7 @@
 "lower to stairs P or a hall refuge": [
 38.0,
 -26.3,
--288.4,
+-287.3,
 -36.0
 ]
 }

@@ -48,7 +48,7 @@ V13,exhaust m3/s,9.0
 V13,normal m3/s,2.25
 V13,largest hole held mm2,17.8
 V13,fans,2+1 x 3.75 kW
-V13,cooling kW,0.0
+V13,cooling kW,0.1
 V13,pressure Pa,-15
 V13,exchange L/s,80
 V10,cold boxes,2 x 7.5 kW
@@ -60,24 +60,70 @@ V11,helium compressors,2 x 472 kW
 V11,heat to cooling water kW,604
 V11,cooling water L/s,22.9
 V12,cold boxes,1 x 5 kW
-V12,helium compressors,1 x 44 kW
-V12,heat to cooling water kW,33
-V12,cooling water L/s,1.2
+V12,helium compressors,1 x 55 kW
+V12,heat to cooling water kW,40
+V12,cooling water L/s,1.4
 V13,cold boxes,1 x 12.5 kW
-V13,helium compressors,1 x 111 kW
-V13,heat to cooling water kW,91
-V13,cooling water L/s,2.9
+V13,helium compressors,1 x 137 kW
+V13,heat to cooling water kW,107
+V13,cooling water L/s,3.6
 V12,spill of one tank t,2504
 V12,"spill gone, bare floor h",27 to 161
 V12,"spill gone, insulated basin h",523
 V12,"spill, gas at first kg/s",233
 V12,relief to space m2,0.75
-V13,spill of one tank t,1800
-V13,"spill gone, bare floor h",19 to 106
-V13,"spill gone, insulated basin h",347
+V13,spill of one tank t,1542
+V13,"spill gone, bare floor h",16 to 87
+V13,"spill gone, insulated basin h",291
 V13,"spill, gas at first kg/s",233
 V13,relief to space m2,0.75
 V08 tunnel,supply L/s,400
 V08 tunnel,dew point degC,14.4
 V09,entry air m3/s,8.0
 V09,coolant it can take m3,97762
+V14,floor m2,5472
+V14,air m3,410295
+V14,"heat to the air, ready kW",60
+V14,fans,"2+1 x 5 m3/s, 3.50 kW"
+V14,air m3/s,10.0
+V14,air changes an hour,0.09
+V14,helium that can come out kg,495
+V14,oxygen when mixed %,20.8
+V14,pressure rise by helium kPa,0.73
+V15,floor m2,850
+V15,air m3,24108
+V15,"heat to the air, ready kW",54
+V15,fans,"2+1 x 2.5 m3/s, 1.75 kW"
+V15,air m3/s,5.0
+V15,air changes an hour,0.75
+V15,helium that can come out kg,127
+V15,oxygen when mixed %,20.3
+V15,pressure rise by helium kPa,3.21
+V16,floor m2,850
+V16,air m3,24108
+V16,"heat to the air, ready kW",54
+V16,fans,"2+1 x 2.5 m3/s, 1.75 kW"
+V16,air m3/s,5.0
+V16,air changes an hour,0.75
+V16,helium that can come out kg,127
+V16,oxygen when mixed %,20.3
+V16,pressure rise by helium kPa,3.21
+V14,surface of ring and hoops m2,5746
+V14,length of leads m,1105
+V14,heat at 20 K W,1440
+V14,heat at 80 K W,15800
+V14,power of the cooling machines kW,265
+V14,days to cool down,37
+V14,helium kg,495
+V15,time to charge min,42.9
+V15,heat of one charge GJ,123
+V15,"cooling water L/s, pipe","221, DN400"
+V15,"shield water L/s, pipe","359, DN500"
+V15,exchangers m2,1002
+V15,shield tank warms K a charge,0.18
+V15,charges until the tank is at 24 degC,34
+V15,"shield tank warms K a day, ready",0.074
+V15,air in a wheel bay m3,567
+V15,hours to empty a bay,1.9
+V15,pressure in a bay mPa,1.2
+V15,drag of a wheel kW,0.50

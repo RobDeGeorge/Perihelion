@@ -43,7 +43,8 @@ ZS-1|Door on the hydrogen side is shut|DI|end switch, Ex ia|closed = shut|P2 ope
 ZS-2|Door on the oxygen side is shut|DI|end switch|closed = shut|P1 both doors open|change|this door is not in the ship model yet; hardwired: one door locks the other'''
 HCL_T = '''PT-1|Helium behind the compressor|AI|4-20 mA|0-3000 kPa|P2 off by 10 %|1 min|
 PT-2|Helium before the compressor|AI|4-20 mA|0-500 kPa|P2 under 105, P1 under 101.3|1 min|under the ship pressure air can be drawn in
-TT-1|Helium leaving the cold box|AI|silicon diode, 4-20 mA|0-300 K|P2 over {t2:.0f} K, 1 h|1 min|normal {t1:.0f} K
+TT-1|Helium into the first coil of the tanks|AI|silicon diode, 4-20 mA|0-300 K|P2 under {tl:.1f}, over {t2:.0f} K, 1 h|10 s|normal {t1:.1f} K; the liquid freezes at {tf:.1f} K
+TT-4|Helium into the second coil of the tanks|AI|silicon diode, 4-20 mA|0-300 K|P2 under {tl:.1f}, over {t2:.0f} K, 1 h|10 s|normal {t4:.1f} K
 TT-2|Helium coming back|AI|silicon diode, 4-20 mA|0-300 K||1 min|
 TT-3|Cooling water leaving the compressors|AI|Pt1000|0-100 degC|P2 over 48|1 min|
 FT-1|Cooling water flow|AI|4-20 mA|0-120 %|P2 under 85 %, 30 s|1 min|also hardwired: compressor off
@@ -108,12 +109,14 @@ def add_all(D, add, pan, T):
     for t, q in (('OXU-21', k.u), ('OXL-32', k.l)): add(t, 'OHX', r, d, p, P(OHX_T+(OHU_X if t[2] == 'U' else ''), hi=PP.O2_HI*100, lo=PP.O2_LO*100, dp=q.dp_room))
     for dk in (17, 32):
         for s in 'SP': add(f'LCK-{dk}-{s}', 'LCK', r, d, p, P(LCK_T, dp=PP.DP['lock']))
-    for t, n, z in (('HCL-29-S', 2, 'H2'), ('HCL-29-P', 2, 'H2'), ('HCL-29-U', 1, 'O2'), ('HCL-29-L', 1, 'O2')): t1 = COLD_T[z]; add(t, 'HCL', r, d, p, P(HCL_T, n=n, t1=t1, t2=t1+TREX))
+    for t, n, z in (('HCL-29-S', 2, 'H2'), ('HCL-29-P', 2, 'H2'), ('HCL-29-U', 1, 'O2'), ('HCL-29-L', 1, 'O2')): c = COLD_T(z); add(t, 'HCL', r, d, p, P(HCL_T, n=n, t1=c.T1, t4=c.T2, t2=c.T1+TREX, tl=c.low, tf=c.fr))
     add('TUN-13', 'TUN', r, d, p, P(TUN_T, tw=k.t.dew+2, q=k.t.q, n=k.inside)); add('CIS-35', 'CIS', r, d, p, P(CIS_T, q=k.c.q, n=k.c.people))
     for t, *_ in SAFE: add(t, 'SAF', r, d, p, P(SAF_T))
 def valves(picv):
     k = num(); v = lambda t, h: (f'{t}.TV-1', 'Cooling coil', 'PICV', picv(h.chw), f'{h.chw:.2f}', '2-10 V', 'spring', 'shut'); return [v('HXU-17-S', k.h), v('HXU-17-P', k.h), v('OXU-21', k.u)]
-COLD_T = {'H2': 20., 'O2': 85.}                                           # K, helium that leaves the cold box: under the liquid at 21 and 90 K
+def COLD_T(g):
+    """helium cycle of set M with the low alarm half way between the normal value and the freezing point, at most 5 K under the normal value"""
+    import mech_cryo as CY; c = CY.cycle(g); c.fr = CY.FREEZE[g]; m = min(c.T1, c.T2); c.low = max(m-5., (m+c.fr)/2); return c
 def places():
     """[(tag, triangles in the box, runs of all sets in the box, in front of a hall door)]"""
     import json, numpy as np, mech_big as BG, mech_prop as PP; o = []; R = [r for s in 'SMPFET' for r in json.load(open(f'{HERE}/routes/{s}.json'))]
@@ -164,7 +167,7 @@ def seq_c():
     import controls_text as CT; from controls_diag import bay
     k = num(); cy = k.cy; C_ = k.EP.charge(); import controls_model as C; b = bay(C.system().D); hp = load_kw('HPD-38-1'); ch = load_kw('VEH-29-CH1')+load_kw('VEH-29-CH2')
     return ['#1  Four loops', f'Two compressors for each hydrogen hall, one for each oxygen room. {cy.H2.q:.1f} kW and {cy.O2.q:.1f} kW of cold are needed. Together the machines draw {k.D.run:,.0f} kW on average.',
-      '#2  Tank pressure rules', f'The tanks of set P give the pressure. Set point 150 kPa in hydrogen tanks, 180 kPa in oxygen tanks. TV-1 gives cold to the tank with the highest pressure first. All tanks 5 kPa under the set point: the loop stops. No tank may fall under 110 kPa: air could be drawn in.',
+      '#2  Tank pressure rules', f'The tanks of set P give the pressure. Two circuits a loop, each with its own turbine and its own tanks, M-238. Set point 150 kPa in hydrogen tanks, 180 kPa in oxygen tanks. TV-1 gives cold to the tank with the highest pressure first. All tanks 5 kPa under the set point: the loop stops. No tank may fall under 110 kPa: air could be drawn in. The helium must not freeze the tank: TT-1 or TT-4 under {COLD_T("H2").low:.1f} K in a hydrogen loop or {COLD_T("O2").low:.0f} K in an oxygen loop slows the cold turbines, and the package stops them if it goes on for 1 min.',
       '#3  Start and stop', 'HS-3 asks interlock IL-23-1. XS-1 says free. Then: water pump, 30 s flow, oil pump, compressor one, 5 min, compressor two, cold box in 4 h. Stop: cold box warm end shut, compressor off, water 10 min more. At most two starts a day.',
       '#4  Interlock IL-23-1', f'Tank cooling, arc furnace and hangar pumps are three large loads. Only one group may be on. Set E holds the breakers {x("E", "52-HC-A")}, {x("E", "52-HC-B")[-1]}, {x("E", "52-AF")} and {x("E", "52-HP")} by relays, two wires on two ways. A broken wire opens the cooling breakers. The BAS sends the request of the cooling, shows whose turn it is and asks for the change in good time. It cannot close a breaker.',
       '#5  Whose turn', f'Cooling runs when nobody else asks. Hangar pumps or furnace ask: cooling stops in the right order within 10 min, then the turn goes over. A melt or a pump-down that has begun is never stopped by a request. The turn comes back by itself. A closed hydrogen tank holds {cy.H2.hold:.0f} days without cooling, an oxygen tank {cy.O2.hold:.0f} days, so waiting does no harm. Alarm P3 after 3 days without a turn, P2 after 7 days.',
@@ -246,9 +249,9 @@ def oxy_ctl(no, pdf):
 def cool_ctl(no, pdf):
     from controls_diag import kinds_key; from mech_draw import wrap_text, INK, SUP, HHW, CHW, FIRE, EXH
     k = num(); D = k.D; s, d, b = _start(no, 'Cooling machines of the tanks, interlock of large loads', 'Loops HCL-29, interlock IL-23-1, vehicle charging', HEAT()); y = 500; COLD = '#7a5bc0'
-    s.t(24, 566, '1  Helium loop, typical of four', 11, w='bold'); d.box(30, y-22, 66, 44, f'Compressor\n{D.M[0].kw:.0f} kW, two at\neach hydrogen loop', INK, '#cfd8e0', .5, 6.6); d.box(158, y-22, 56, 44, 'Cold box,\nturbine', INK, '#e2daf3', .5, 6.8); d.box(280, y-24, 66, 48, 'Tank\n(set P)', INK, '#fdf4e3', .5, 7); d.line([(96, y+12), (158, y+12)], EXH, .9, arrow=.5); d.line([(158, y-12), (96, y-12)], EXH, .9, '--', arrow=.5); d.line([(214, y+12), (280, y+12)], COLD, .9, arrow=.35); d.line([(280, y-12), (214, y-12)], COLD, .9, '--', arrow=.4); d.valve(256, y+12, COLD, act='M')
+    s.t(24, 566, '1  Helium loop, typical of four', 11, w='bold'); d.box(30, y-22, 66, 44, f'Compressor\n{D.M[0].kw:.0f} kW, two at\neach hydrogen loop', INK, '#cfd8e0', .5, 6.6); d.box(158, y-22, 56, 44, 'Cold box,\ntwo turbines', INK, '#e2daf3', .5, 6.8); d.box(280, y-24, 66, 48, 'Tank\n(set P)', INK, '#fdf4e3', .5, 7); d.line([(96, y+12), (158, y+12)], EXH, .9, arrow=.5); d.line([(158, y-12), (96, y-12)], EXH, .9, '--', arrow=.5); d.line([(214, y+12), (280, y+12)], COLD, .9, arrow=.35); d.line([(280, y-12), (214, y-12)], COLD, .9, '--', arrow=.4); d.valve(256, y+12, COLD, act='M')
     d.line([(48, y-22), (48, y-46), (150, y-46)], HHW, .7, arrow=.8); d.line([(150, y-56), (72, y-56), (72, y-22)], HHW, .7, '--', arrow=.4); d.pump(110, y-56, 4.5, HHW, right=False); s.t(154, y-48, 'condenser water, aft plant', 6.4, c=HHW)
-    for X, Y, m, n, to, t in ((40, y+38, 'HS', '1', (40, y+22), 'DO'), (54, y+38, 'YS', '1', (54, y+22), 'DI'), (68, y+38, 'XA', '1', (68, y+22), 'DI'), (82, y+38, 'NW', '1', (82, y+22), 'network'), (112, y+28, 'PT', '1', (112, y+12), 'AI'), (112, y-28, 'PT', '2', (112, y-12), 'AI'), (228, y+28, 'TT', '1', (228, y+12), 'AI'), (228, y-28, 'TT', '2', (228, y-12), 'AI'), (256, y+30, 'TV', '1', (256, y+18), 'AO'), (244, y-28, 'VT', '1', (244, y-12), 'AI'), (34, y-40, 'TT', '3', (48, y-40), 'AI'), (92, y-68, 'FT', '1', (92, y-56), 'AI'), (110, y-70, 'HS', '2', (110, y-61), 'DO'), (124, y-70, 'YS', '2', None, 'DI'), (140, y+38, 'AT', '1', None, 'AI'), (182, y+38, 'HS', '3', (182, y+22), 'DO'), (198, y+38, 'XS', '1', (198, y+22), 'DI')): b(X, Y, m, n, to, t)
+    for X, Y, m, n, to, t in ((40, y+38, 'HS', '1', (40, y+22), 'DO'), (54, y+38, 'YS', '1', (54, y+22), 'DI'), (68, y+38, 'XA', '1', (68, y+22), 'DI'), (82, y+38, 'NW', '1', (82, y+22), 'network'), (112, y+28, 'PT', '1', (112, y+12), 'AI'), (112, y-28, 'PT', '2', (112, y-12), 'AI'), (228, y+28, 'TT', '1', (228, y+12), 'AI'), (214, y+42, 'TT', '4', None, 'AI'), (228, y-28, 'TT', '2', (228, y-12), 'AI'), (256, y+30, 'TV', '1', (256, y+18), 'AO'), (244, y-28, 'VT', '1', (244, y-12), 'AI'), (34, y-40, 'TT', '3', (48, y-40), 'AI'), (92, y-68, 'FT', '1', (92, y-56), 'AI'), (110, y-70, 'HS', '2', (110, y-61), 'DO'), (124, y-70, 'YS', '2', None, 'DI'), (140, y+38, 'AT', '1', None, 'AI'), (182, y+38, 'HS', '3', (182, y+22), 'DO'), (198, y+38, 'XS', '1', (198, y+22), 'DI')): b(X, Y, m, n, to, t)
     s.t(24, 418, '2  Interlock IL-23-1 of set E: one group at a time', 11, w='bold'); Y = 374
     G = [('Tank cooling', f'52-HC-A, 52-HC-B\n{D.run:,.0f} kW mean', 'waits for days'), ('Arc furnace', f'52-AF\n{load_kw("FAB-23-AF1"):,.0f} kW', 'a melt is not stopped'), ('Hangar pumps', f'52-HP\n{load_kw("HPD-38-1"):,.0f} kW', 'a pump-down is not stopped')]
     for i, (a, m, w) in enumerate(G): X = 30+i*110; d.box(X, Y-4, 92, 34, a+'\n'+m, FIRE, 'w', .5, 6.8); d.text(X+46, Y-9, w, 6.2); d.line([(X+46, Y-14), (X+46, Y-28)], FIRE, .7, arrow=(.9,))

@@ -10,7 +10,7 @@ SPACE = {'LH': 4.6, 'OH1': 4.6, 'OH2': 4.6, 'EH1': 3.7}; KF = {'LH': 80., 'OH1':
 SYS_MAX = {'LH': 4831, 'OH1': 4831, 'OH2': 4831, 'EH1': 3716}   # m2 one control assembly may serve on a deck
 P_MIN, WALL_MIN, HEAD_MIN = .5, .10, 1.8
 SMOKE, HEAT = (9.1, 6.4), (6.1, 4.3)      # spacing and the furthest any ceiling point may be from a detector (0.7 x spacing)
-haz = lambda r: B.TYPES[r.type]['hazard']
+haz = lambda r: 'ARGON' if r.id in PC.SODIUM_ROOMS else B.TYPES[r.type]['hazard']
 # ---- points in a room
 def grid_points(g, u, S, A, wall=None):
     """points in polygon g on rows square to u: spacing at most S, half of that to the walls, floor area per point at most A. Rows follow the shape of the room, so oblique walls are served too"""
@@ -246,6 +246,7 @@ def run_():
             if h in HZ:
                 rm['heads'] = P = heads(r); p, n, t = entry(r); rm['start'] = tuple(map(float, p+n*.25)) if r.door else tuple(map(float, min(((x, y) for x, y, _ in P), key=lambda c: math.dist(c, p)))); rm['pipes'] = comb(r, P, rm['start']); rm['max'] = max(a for _, _, a in P)
             elif h == 'AGENT': rm.update(agent(r))
+            elif h == 'ARGON': rm.update(__import__('fire_sodium').room(r))
             else:
                 g_ = r.fp; rm['mist'] = grid_points(g_, axes(r)[1], 4.0, 16.)
             rm['det'] = detect(r); cd, n, lf = strobe(r); rm['strobe'] = None if r.type in QUIET else (cd, n, lf)
@@ -359,7 +360,9 @@ def supply(X):
     for no, v in S['pstat'].items(): check(v <= 12.1, f'Deck {no}: highest standing pressure in the fire mains, bar', round(v, 1))
     a = S['aft']; r = by_id()['03RC03']; a['need'] = a['vol']; tk, tk2 = (9.0, 4.2, 2.8, 2.55), (12.0, 4.2, 2.8, 2.55); a['tank'] = tk; a['V1'], a['V2'] = (t[0]*t[1]*t[3] for t in (tk, tk2)); a['Va'] = a['V1']+a['V2']; short = a['vol']-a['Va']; a['refill'] = 50*math.ceil(max(0., short/a['big']['mins']*1000*1.13)/50); a['late'] = a['big']['mins']-short*1000/a['refill']; check(a['late'] >= 10, 'Reactor housing: the refill can start this late, min after the fire pump, and the tank still never runs dry, at least 10', f"{a['late']:.0f}"); L = nx.shortest_path_length(R.net(0), R.net(0).graph['tap']['23EV01'], R.net(0).graph['tap']['23SV06'], weight='length'); a['L'] = L; dp = hazen(a['refill'], pid(SPINE_DN))*(L+85)*1.2+hazen(a['refill'], pid(200))*50*1.3+(n2z[3]+2.9-z0)*bar+.5; a['refill_p'] = dp; x = a['refill']/S['fwd']['rated']; have = S['fwd']['p']*(CURVE[0]-CURVE[1]*x*x); a['refill_have'] = have; check(have >= dp, f'Aft tank is filled up through the spine at {a["refill"]:.0f} L/min, needs {dp:.1f} bar', f'{have:.1f} bar'); check(S['V']+a['Va'] >= a['vol'], 'Reactor housing: tank plus refill cover the largest demand, m3', f"{a['Va']:.0f}+{S['V']:.0f} >= {a['vol']:.0f}")
     X['fit'] = {}; f1 = pack(by_id()['12TC03'], [('FP-12-1', 2.6, 1.2, 1.5), ('FP-12-2', 2.6, 1.2, 1.5), ('JP-12-1', .6, .5, 1.2), ('MP-12-1', 2.6, 1.2, 2.0), ('FC-12-1', 1.0, .6, 2.0), ('FC-12-2', 1.0, .6, 2.0)], PC.tank_plan('12TC03'), .9); X['fit']['12TC03'] = f1
-    f2 = pack(r, [('FT-03-1', tk[0], tk[1], tk[2]), ('FP-03-1', 2.6, 1.2, 1.5), ('FP-03-2', 2.6, 1.2, 1.5), ('JP-03-1', .6, .5, 1.2), ('FC-03-1', 1.0, .6, 2.0), ('FC-03-2', 1.0, .6, 2.0)], (), .9); X['fit']['03RC03'] = f2; X['fit']['03RC09'] = pack(by_id()['03RC09'], [('FT-03-2', tk2[0], tk2[1], tk2[2])], (), .9); a['load'] = max((t[0]*t[1]*(t[3]*998+250))*9.81/1000/by_id()[i].fp.area for t, i in ((tk, '03RC03'), (tk2, '03RC09'))); check(a['load'] <= B.LIVE['plant'], '03RC03 and 03RC09: floor load of a fire tank over the room, kPa', f"{a['load']:.1f} <= {B.LIVE['plant']:.0f}")
+    f2 = pack(r, [('FT-03-1', tk[0], tk[1], tk[2]), ('FP-03-1', 2.6, 1.2, 1.5), ('FP-03-2', 2.6, 1.2, 1.5), ('JP-03-1', .6, .5, 1.2), ('FC-03-1', 1.0, .6, 2.0), ('FC-03-2', 1.0, .6, 2.0)], (), .9)
+    for t in ('JP-03-1', 'FC-03-1', 'FC-03-2'): g_ = __import__('shapely.affinity', fromlist=['x']).translate(f2[t][0], .5, 0); f2[t] = (g_, *f2[t][1:]); check(r.fp.buffer(.01).contains(g_) and all(g_.distance(q[0]) > .0 for u, q in f2.items() if u != t and u not in ('JP-03-1', 'FC-03-1', 'FC-03-2')), f'03RC03: {t} moved 0.5 m to starboard for the suction of FP-03-2, stands free in the room', 'yes')          # flange of the pump, set D
+    X['fit']['03RC03'] = f2; X['fit']['03RC09'] = pack(by_id()['03RC09'], [('FT-03-2', tk2[0], tk2[1], tk2[2])], (), .9); a['load'] = max((t[0]*t[1]*(t[3]*998+250))*9.81/1000/by_id()[i].fp.area for t, i in ((tk, '03RC03'), (tk2, '03RC09'))); check(a['load'] <= B.LIVE['plant'], '03RC03 and 03RC09: floor load of a fire tank over the room, kPa', f"{a['load']:.1f} <= {B.LIVE['plant']:.0f}")
 def mist(X):
     RS = by_id(); X['mist'] = []
     for q in X['dk'].values():

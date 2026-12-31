@@ -48,7 +48,7 @@ def draw_deck(ax, z, clip, T=None, fs=7):
     if z in (0, -4): shaft(ax, SHAFT); T is not None and T.put(*t2(SHAFT.centroid.coords[0]), ['Freight lift', f'{F:+.0f} to {TOP:+.0f}'], fs, 0, INK, 'w'); return
     if z != Z: return
     halls_(ax); import arch_stores as ST; ST.draw_deck(ax, z, clip, T, fs)
-    x0, x1, y1 = WET29; draw(ax, T2(box(x0-.3, y1-4.85, x1+.3, y1+.3)), P.W3C, 'none', 0, 4.4); draw(ax, T2(box(x0, y1-4.55, x1, y1)), 'w', INK, .2, 4.5); T is not None and P.side_label(T, t2(((x0+x1)/2, y1-2.3)), [f'Wet riser {x1-x0:.1f} x 4.55'], 6, reach=(6, 9, 13, 18, 25, 35))
+    x0, x1, y1 = WET29; draw(ax, T2(box(x0-.3, y1-4.85, x1+.3, y1+.3)), P.W3C, 'none', 0, 4.4); draw(ax, T2(box(x0, y1-4.55, x1, y1)), 'w', INK, .2, 4.5); T is not None and P.side_label(T, t2(((x0+x1)/2, y1-2.3)), [f'Wet riser {x1-x0:.1f} x 4.55'], 6, reach=(6, 9, 13, 18, 25, 35), clear=T2(unary_union([DK[Z].wall, *[b for _, _, b in DK[Z].shaft], box(x0-.3, y1-4.85, x1+.3, y1+.3), *[box(min(q*X0, q*X1), YA, max(q*X0, q*X1), YB).exterior.buffer(.5) for q in (1, -1)], *[v[0].buffer(.4) for v in __import__('arch_props').boards29().values() if v]])))
     if T is not None:
         for q, m in ((1, 'Vehicle hold, ground vehicles'), (-1, 'Vehicle hold, fighter spares')): T.put(*t2((q*(X0+X1)/2, YA+12)), [m, f'{(X1-X0)*(YB-YA):,.0f} m², floor {F:+.0f}, roof {C:+.0f}'], fs+1, 0, INK, None); T.put(*t2((q*(GX+X1)/2, YA+24)), ['Gallery', f'{G_:+.0f}'], fs, 90, INK, None)
         T.put(*t2((0, (CA+CB)/2)), ['Road'], fs, 0, INK, None); T.put(*t2(SHAFT.centroid.coords[0]), ['Freight lift', f'to {TOP:+.0f}'], fs, 0, INK, 'w'); T.put(*t2((-(X0+5), WY)), ['Way out through the lift lobby', 'to stairs A'], fs, 0, '#0f7a4a', None)

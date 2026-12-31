@@ -318,7 +318,7 @@ FTANK = [('Tie, deck 10', FTIE, [(-16.65, 182.31, 10, .42), (-12.53, 182.31, 10,
          ('LV-12-1', FDROP, [(-6.75, 177.0, 11, .35), (-7.53, 177.0, 11, .35), (-7.53, 177.0, 12, 3.435), (-6.73, 177.0, 12, 3.435), (-6.73, 177.0, 12, 2.95)]),
          ('LV-12-2', FDROP, [(-19.85, 178.4, 10, .35), (-21.11, 178.4, 10, .35), (-21.11, 178.4, 12, 3.435), (-21.11, 177.5, 12, 3.435), (-21.11, 177.5, 12, 2.95)])]
 FLONG = [('LV-12-3', 11, [(-4.75, 241.3, 10, .35), (-2.15, 241.3, 10, .35), (-2.15, 243.5, 10, .35), (-2.15, 243.5, 11, 3.47), (-2.15, 244.2, 11, 3.47), (-2.15, 244.2, 11, 3.643)], [(-8.29, 174.4, 11, 3.643), (-8.29, 174.4, 12, 3.435), (-8.29, 176.0, 12, 3.435), (-6.73, 176.0, 12, 3.435), (-6.73, 176.0, 12, 2.95)]),
-         ('LV-12-4', 12, [(-4.75, 241.0, 10, .35), (-1.95, 241.0, 10, .35), (-1.95, 243.45, 10, .35), (-1.95, 243.45, 12, 3.643), (-1.95, 242.75, 12, 3.643)], [(-9.13, 171.3, 12, 3.643), (-9.13, 176.6, 12, 3.643), (-9.13, 176.6, 12, 2.95)])]
+         ('LV-12-4', 12, [(-4.75, 241.0, 10, .35), (-1.95, 241.0, 10, .35), (-1.95, 243.45, 10, .35), (-1.95, 243.45, 12, 3.643), (-1.95, 243.68, 12, 3.643)], [(-9.13, 171.3, 12, 3.643), (-9.13, 176.6, 12, 3.643), (-9.13, 176.6, 12, 2.95)])]
 SPINE_DN = 150                             # refill of the aft tanks: under the return main in the corridors, beside the sprinkler main in the spine
 UNDER = 2.705                              # middle of the refill pipe over the floor where it leaves a riser room or enters a plant room: under all rows of the lane, which end at 2.80
 FWD_OUT = (-6.777, -4.72, 198.40)          # its way out of the wet riser: x between the risers VS and VT, x between the last heating riser and the wall, y of the leg between them
@@ -346,7 +346,8 @@ def refill(s):
     a = out[23]; c = out[3]; z23, z3 = no(23), no(3); lo = UNDER; X1, X2, Y1 = FWD_OUT; v = AFT_OUT
     a = [(X2, *a[0][1:]), *[p for i, p in enumerate(a) if i and p[0] > X2+.01 or p[1] < a[0][1]-1]]; c = [(v, *c[0][1:]), *[p for p in c if p[0] > v+.01]]; V = a[-1]; U = c[0]; N = c[-1]; W = a[0]     # the corridor runs start beside the pipe that comes out of the riser room
     a[-1] = (v, V[1], V[2]) if abs(V[0]-v) < 1. else V
-    s.put(f, nm, 'Refill riser', [(x, y, no(13)+.35), (fx, fy, no(13)+.35), (fx, fy, z23+lo), (X1, fy, z23+lo), (X1, Y1, z23+lo), (X2, Y1, z23+lo), (X2, W[1], z23+lo), W], d); s.put(f, nm, 'Refill, deck 23 and spine', a, d); s.put(f, nm, 'Refill, aft riser', [a[-1], (v, V[1], z23+lo), (v, ay+.5, z23+lo), (ax_, ay+.5, z23+lo), (ax_, ay, z23+lo), (ax_, ay, z3+lo), (ax_, ay+.5, z3+lo), (v, ay+.5, z3+lo), (v, U[1], z3+lo), U], d); s.put(f, nm, 'Refill, deck 3', [*c, (N[0], N[1], z3+lo)], d); return out
+    s.put(f, nm, 'Refill riser', [(x, y+od('spr', 200)/2, no(13)+.35),          # welded to the side of the fire riser
+         (fx, fy, no(13)+.35), (fx, fy, z23+lo), (X1, fy, z23+lo), (X1, Y1, z23+lo), (X2, Y1, z23+lo), (X2, W[1], z23+lo), W], d); s.put(f, nm, 'Refill, deck 23 and spine', a, d); s.put(f, nm, 'Refill, aft riser', [a[-1], (v, V[1], z23+lo), (v, ay+.5, z23+lo), (ax_, ay+.5, z23+lo), (ax_, ay, z23+lo), (ax_, ay, z3+lo), (ax_, ay+.5, z3+lo), (v, ay+.5, z3+lo), (v, U[1], z3+lo), U], d); s.put(f, nm, 'Refill, deck 3', [*c, (N[0], N[1], z3+lo)], d); return out
 def fire_long(s, M):
     """both pipes of 10TC10 from the tank into the corridor below and from the corridor into 12TC03"""
     for t, n, a, b in FLONG:
@@ -355,7 +356,7 @@ def fire_long(s, M):
         D = M[z, 'fil']; ab = lambda L: [(x, y, at_deck(m)+h) for x, y, m, h in L]
         for L, end in ((ab(a), False), (ab(b)[::-1], True)):
             e = L[-1]; k = min(D, key=lambda k: LineString([D[k][2][0][:2], D[k][2][-1][:2]]).distance(Point(e[:2])) if math.dist(D[k][2][0][:2], D[k][2][-1][:2]) > .01 else 9e9); q, h = at_main(D, k, e[:2]); d = D[k][3]
-            r_ = L if e[2] > z+3.5 else [*L, (*e[:2], z+3.643)]; s.put('F', NAME['fil'], t, [*r_, (*q, z+3.643), (*q, h)], d)
+            r_ = L if e[2] > z+3.5 else [*L, (*e[:2], z+3.643)]; s.put('F', NAME['fil'], t, [*r_, (*q, z+3.643), (*q, h+d/2)], d)          # it ends on the top of the ring main, which plumbing draws
 def clear_depth(s, r, d, z):
     """how far a branch goes into the room before it may step down: where a DB5 or DB6 beam starts right at the wall it steps down in the sleeve of the wall"""
     p, n, t = ent(r); n = np.array(n, float)/np.linalg.norm(n); c = np.array(r.fp.representative_point().coords[0]); n = n if (c-np.array(p))@n > 0 else -n

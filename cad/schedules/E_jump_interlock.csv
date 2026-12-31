@@ -1,0 +1,33 @@
+part,text,detail
+input GS,10 doors and gates shut and bolted,two cam switches on each bolt
+input KX,All 10 keys are in the key box KX-J,a key opens one door; a missing key keeps the box locked
+input PC,People count is zero in every zone,two counters of different kind at each door
+input SR,Search buttons pressed in order,"two persons, last button outside"
+input EB,No emergency button pressed,"40 buttons, on every floor and gallery"
+input RF,Refuges R132 to R141 empty,"door shut, bolt outside, light cell and scale"
+input CL,"Cold: lead and ring under 25 K, vacuum good",from set M
+input AL,"No fire alarm, oxygen over 19.5 %",from sets F and C
+trip,Emergency button,"converters block in 10 ms, all horns, count again"
+trip,A door opened from inside or by force,the same; the wheels stay full: danger light stays
+trip,Lead warm,"IL-S: bypass first, then the lead is opened"
+trip,Quench of the ring,"bypass shut and heaters, no new start by itself"
+trip,Vacuum lost in a wheel bay,"that wheel brakes, its converter gives back"
+trip,Vibration of a wheel,all wheels of the hall brake
+trip,Speed sensors of a wheel differ,"counts as ""turns"": doors stay locked"
+trip,Voltage on the return over 60 V,converters block
+trip,Earth current over 5 A,converters block
+trip,"Helium or nitrogen in the hall, oxygen low","the charge stops (input AL), alarm, nobody enters"
+IL-S step 1,"Converters block, no more voltage on the lead",IL-J-1
+IL-S step 2,Bypass BP shuts,IL-S
+IL-S step 3,Two contacts and the current in BP prove that it is shut,IL-S
+IL-S step 4,"Only then DS is free: main contact opens, the vacuum switches take over",IL-S
+IL-S step 5,"Capacitor pushes the current to zero, vacuum switches open",IL-S
+IL-S step 6,Resistor across the switch takes what is in the lead. It is NOT isolated,
+IL-S step -,"BP does not shut: DS stays locked shut, the converters carry the ring down",IL-S
+"gate HD-23-5, 6","Loss of pressure, from set C, hard wire","both gates shut at once, by a spring or stored air"
+"gate HD-23-5, 6","Pressure switches on both sides, two of three",the same without set C and without power
+"gate HD-23-5, 6","Order to shut for a jump, IL-J-1","both shut after the last call, then bolted"
+"gate HD-23-5, 6",Pressure differs on the two sides,"motor blocked, gate cannot be opened by power"
+"gate HD-23-5, 6","Pressure equal, IL-J-1 not in charge",motor may open
+"gate HD-23-5, 6",Power or signal lost,gate shuts
+"gate HD-23-5, 6",Loss of pressure while charging,gates are shut already: they stay shut

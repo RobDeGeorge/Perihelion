@@ -22,6 +22,8 @@ Deck,Place,x,y,"Pipes, mm",Set,What
 22,corridor,-49.07,200.78,2 x 92,M,CHW TNK
 22,corridor,-9.33,201.90,4 x 276,M,"CHW corridor 22, R corridor 22, S corridor 22"
 22,corridor,49.35,201.97,2 x 92,M,CHW TNK
+24,24EP07,-77.10,300.26,2 x 114,P,"HG-24-P to the fuel cells, OG-24-P to the fuel cells"
+24,24ES07,77.03,300.45,2 x 114,P,"HG-24-S to the fuel cells, OG-24-S to the fuel cells"
 24,corridor,-44.30,363.95,4 x 186,M,"CHW corridor 25, R corridor 25, S corridor 25"
 24,corridor,44.00,363.95,4 x 186,M,"CHW corridor 25, R corridor 25, S corridor 25"
 35,35HV01,-7.00,197.08,168,F,SP-38 main of bay B

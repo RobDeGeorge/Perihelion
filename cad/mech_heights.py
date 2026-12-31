@@ -97,3 +97,14 @@ def open_points():
         import csv; R_ = [r for r in csv.DictReader(open(f)) if r['Set'] == 'M']; dk_ = 'Door within 1 m' if R_ and 'Door within 1 m' in R_[0] else 'In front of door'; dr = [r for r in R_ if 'left' in r[dk_]]; lo = min(R_, key=lambda r: float(r['Left, m']), default=None)
         if lo: P.append((f'{len(R_)} groups of upright pipes and ducts stand in corridors'+(f', {len(dr)} of them in front of a door' if dr else ''), '; '.join(f"deck {r['Deck']}, {r['What']}: door {r[dk_].replace(' left', ' m left')}" for r in dr)+('; ' if dr else '')+f"narrowest corridor {lo['Left, m']} m, deck {lo['Deck']} at x {lo['x']}, y {lo['y']}. All places in A_in_corridors.csv", 'Architecture: accept, or a place beside the door'))
     return P
+def lift_24(o):
+    """deck 24, x 69, y 314: the chilled water return rises 15 mm in 6.2 m, then runs level under ladder CL-24-Aa, which set E lifts by 20 mm. -> number of points moved"""
+    a, b, up, n, S = np.array((71.672, 306.601)), np.array((68.926, 314.446)), .015, 0, 6.2; L = np.linalg.norm(b-a); u = (b-a)/L
+    for r in o:
+        if r['tag'] != 'CHW-24' or r['sys'] != 'chilled water return': continue
+        P = []
+        for p in r['pts']:
+            v = np.array(p[:2], float)-a; s = float(v@u); near = abs(float(v[0]*u[1]-v[1]*u[0])) < .22 and .01 < s < L+.22 and abs(p[2]+.723) < .0015; n += near; P.append([*p[:2], round(float(p[2])+up*min(1., s/S), 4)] if near else list(p))
+        if len(P) == 2 and n and math.dist(P[0][:2], a) < .01 and math.dist(P[1][:2], b) < .01: P.insert(1, [round(float(c), 3) for c in a+u*S]+[P[1][2]])
+        r['pts'] = P
+    n = int(n); assert n == 4, ('deck 24, pipe under the ladder', n); return n

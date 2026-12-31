@@ -121,6 +121,6 @@ def draw_halls(ax, z, clip, T=None, fs=7):
     if z == HL.EF and clip.intersects(HL.ENG[0]):
         for g in HL.ENG: draw(ax, T2(g.buffer(.3, join_style=2)), P.BWALL['W2'], 'none', 0, 1.2); draw(ax, T2(g), FLOORC, INK, .3, 1.35)
         [draw(ax, T2(g), '#f3e0dc', INK, .15, 1.6) for g in HL.THR]; [draw(ax, T2(g), 'w', INK, .13, 2) for g in HL.STR]
-        if T is not None: [T.put(*t2((q*62, -398)), [f'Engine hall {1 if q > 0 else 2}', f'floor {HL.EF:+.0f}'], fs, 0, INK, None) for q in (1, -1)]; [T.put(*t2((q*HL.AX, -415)), ['Thruster'], fs, 0, INK, None) for q in (1, -1)]
+        if T is not None: [T.put(*t2((q*62, -398)), [f'Engine hall {1 if q > 0 else 2}', f'floor {HL.EF:+.0f}'], fs, 0, INK, None) for q in (1, -1)]; [T.put(*t2((q*HL.AX, -419)), ['Thruster'], fs, 0, INK, None) for q in (1, -1)]
 def points(): q = RT.hall('upper engine plant', 'lower engine plant'); return [('Engine plants: stairs L are the only way in and out', f"No lift, no corridor. If the stairs are lost, people stay in a refuge. Fuel and oxidiser tanks of the upper plant stand in the same room as its only stair. The route for a spare pump is not shown", 'Lead, fire, mechanical'), ('Water tanks: a broken window floods the gallery', f'Up to {max(TONS):,.0f} t in the largest cell, {GAL.area:,.0f} m² of gallery floor, one stair. Drains, doors against water and an alarm are not designed', 'Lead, mechanical')]
 def jobs(): return [('A-278', tank_sheet, ('A-278',)), ('A-279', plant_sheet, ('A-279',))]

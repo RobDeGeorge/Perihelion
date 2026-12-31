@@ -105,7 +105,7 @@ def plan(ax, d, clip, scale, labels=True, furn=True):
         line(ax, [t2(p) for p in l.coords], PBC, .8, 4.6, (0, (10, 2.5, 2, 2.5))); e = max(l.coords, key=lambda p: (p[1] if nm[3:] else -p[0])); T.put(*t2(np.add(e, (0, 5) if nm[3:] else (-6, 3.2))), [nm], 7, 0, PBC)
     stairs(ax, d, clip, scale, T=T)
     if labels:
-        R = sorted([r for r in d.rooms if clip.contains(r.fp.centroid)], key=lambda r: r.fp.area); [room_label(T, r, items.get(r.id, ())) for r in R]; lost = [r for r in T.lost]; T.lost = []; door_tags(T, d, clip, scale)
+        R = sorted([r for r in d.rooms if clip.contains(r.fp.centroid)], key=lambda r: r.fp.area); racks = __import__('arch_sodium').racks if d.z == 68 else lambda i: []; [room_label(T, r, [*items.get(r.id, ()), *racks(r.id)], avoid=bool(racks(r.id))) for r in R]; lost = [r for r in T.lost]; T.lost = []; door_tags(T, d, clip, scale)
         for n, k, b in d.shaft:
             if clip.contains(b.centroid): x0, y0, x1, y1 = b.bounds; shaft_label(T, d, b, 'Stairs '+A.STAIRS[n] if k == 'stair' else k.capitalize())
         for r in lost:
@@ -131,7 +131,7 @@ def adim(ax, a, b, off, size=6, txt=None):
     return t
 def lobby_view(s, d, kind):
     """the aft lift lobby of deck 23 again, 1:150, in the free corner of the sheet that is drawn at 1:1000"""
-    c = box(-13, -285, 16, -254); b = T2(c).bounds; k = 150; x, y = VX+338, 372; w, h = (b[2]-b[0])*1000/k, (b[3]-b[1])*1000/k; s.white(x-3, y-3, w+6, h+18) if hasattr(s, 'white') else None; ax = s.view(x, y, w, h, b[0], b[1], k, z=d.z); draw(ax, T2(c), 'w', INK, .25, .5); plan(ax, d, c, k); s.t(x, y+h+4, 'Aft lift lobby and stairs R, 1:150', 9, w='bold')
+    c = box(-13, -285, 16, -254); b = T2(c).bounds; k = 150; x, y = VX+364, 372; w, h = (b[2]-b[0])*1000/k, (b[3]-b[1])*1000/k; s.white(x-3, y-3, w+6, h+18) if hasattr(s, 'white') else None; ax = s.view(x, y, w, h, b[0], b[1], k, z=d.z); draw(ax, T2(c), 'w', INK, .25, .5); plan(ax, d, c, k); s.t(x, y+h+4, 'Aft lift lobby and stairs R, 1:150', 9, w='bold')
     return ax
 def deck_view(no, title, z, nm, c, extra):
     """as sheet.deck_view for the full plan, on a frame that also shows extra"""

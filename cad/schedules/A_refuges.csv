@@ -127,3 +127,13 @@ R128,Coolant cistern,35,-47.8,30.0,-307.2,4,cabin on the floor
 R129,Coolant cistern,35,-47.8,-57.2,-354.0,4,cabin on the floor
 R130,Coolant cistern,35,-47.8,57.2,-354.0,4,cabin on the floor
 R131,Coolant cistern,35,-47.8,0.0,-381.7,4,cabin on the floor
+R132,Jump drive hall,23,+0.0,38.0,-211.0,8,in the wall
+R133,Jump drive hall,23,+0.0,-38.0,-232.0,8,in the wall
+R134,Jump drive hall,32,-36.0,38.0,-243.0,8,in the wall
+R135,Jump drive hall,32,-36.0,-38.0,-210.0,8,in the wall
+R136,"Energy store, starboard",32,-36.0,160.0,-100.0,4,in the wall
+R137,"Energy store, starboard",29,-24.0,160.0,-100.0,4,in the wall
+R138,"Energy store, starboard",26,-12.0,160.0,-100.0,4,in the wall
+R139,"Energy store, port",32,-36.0,-160.0,-100.0,4,in the wall
+R140,"Energy store, port",29,-24.0,-160.0,-100.0,4,in the wall
+R141,"Energy store, port",26,-12.0,-160.0,-100.0,4,in the wall

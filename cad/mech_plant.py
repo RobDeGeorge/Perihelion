@@ -217,7 +217,7 @@ def _design(M):
     for t, x in (('PS-1', 49.), ('PS-2', -49.)): tap0[t] = nr(x)
     D.hyd = {}; D.riser = {'fwd': collections.OrderedDict(), 'aft': collections.OrderedDict()}
     coils = collections.defaultdict(lambda: np.zeros(3))
-    for r in M.rooms.values(): coils[r.id] += (r.chw, r.hhw, r.cond)
+    for r in M.rooms.values(): coils[FU.HOST.get(r.id, r.id)] += (r.chw, r.hhw, r.cond)
     for u in D.units: coils[u.room] += (u.chw, u.hhw, u.cond)
     coils[D.kxu.room] += (D.kxu.chw, 0, D.kxu.cond)
     gn = R._r(min(R.net(0).nodes, key=lambda n: math.dist(n, (0, 262)))); tap[0]['GARDEN'] = gn; coils['GARDEN'] = np.array((Gd.chw, Gd.hhw, Gd.cond))

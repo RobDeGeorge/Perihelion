@@ -127,3 +127,13 @@ R128,Cistern,-48,4,24,20,FA-CST-1-039,FE-R128
 R129,Cistern,-48,4,24,20,FA-CST-1-041,FE-R129
 R130,Cistern,-48,4,24,20,FA-CST-1-043,FE-R130
 R131,Cistern,-48,4,24,20,FA-CST-1-045,FE-R131
+R132,Jump drive hall,+0,8,48,40,FA-JMP-1-029,FE-R132
+R133,Jump drive hall,+0,8,48,40,FA-JMP-1-031,FE-R133
+R134,Jump drive hall,-36,8,48,40,FA-JMP-1-033,FE-R134
+R135,Jump drive hall,-36,8,48,40,FA-JMP-1-035,FE-R135
+R136,"Energy hall, starboard",-36,4,24,20,FA-ENS-1-010,FE-R136
+R137,"Energy hall, starboard",-24,4,24,20,FA-ENS-1-012,FE-R137
+R138,"Energy hall, starboard",-12,4,24,20,FA-ENS-1-014,FE-R138
+R139,"Energy hall, port",-36,4,24,20,FA-ENP-1-010,FE-R139
+R140,"Energy hall, port",-24,4,24,20,FA-ENP-1-012,FE-R140
+R141,"Energy hall, port",-12,4,24,20,FA-ENP-1-014,FE-R141

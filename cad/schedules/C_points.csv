@@ -26925,26 +26925,30 @@ FWP-24,CP-24-P6,24EN138,YS-1,Pump 1 runs,DI,current switch,closed = run,P2,chang
 FWP-24,CP-24-P6,24EN138,YS-2,Pump 2 runs,DI,current switch,closed = run,P2,change,
 BHX-23-1,CP-06-4,06RC07,TT-1,Condenser water to the exchanger,AI,"Pt1000, well",0-100 degC,P2 over 48,1 min,
 BHX-23-1,CP-06-4,06RC07,TT-2,Condenser water from the exchanger,AI,"Pt1000, well",0-100 degC,"P2 over 40, 10 min",1 min,
-BHX-23-1,CP-06-4,06RC07,TT-3,Fin loop to the exchanger,AI,"Pt1000, well",0-100 degC,P2 over 35 while in use,1 min,above 35 the second way out is not free
+BHX-23-1,CP-06-4,06RC07,TT-3,Shield water to the exchanger,AI,"Pt1000, well",0-50 degC,"P3 over 22, P2 over 24 while in use",1 min,the tank is full of heat at 24; the jump drive uses it too
 BHX-23-1,CP-06-4,06RC07,FT-1,Condenser water flow,AI,"4-20 mA, magnetic",0-120 %,"P2 under 85 %, 30 s",1 min,
-BHX-23-1,CP-06-4,06RC07,DPT-1,Condenser water over fin loop pressure,AI,4-20 mA,-300-+300 kPa,P1 under 30,1 min,a leak must run towards the fin loop
+BHX-23-1,CP-06-4,06RC07,DPT-1,Condenser water over shield water pressure,AI,4-20 mA,-300-+300 kPa,P1 under 30,1 min,a leak must run towards the shield tank
 BHX-23-1,CP-06-4,06RC07,RT-1,Gamma radiation at the condenser water pipe,AI,4-20 mA,0.1-1000 uSv/h,P1 over 2 x background,1 min,also hardwired: shuts XV-1
 BHX-23-1,CP-06-4,06RC07,XV-1,"Two shut-off valves, condenser water",DO,24 V relay,on = open,,change,spring return; shut without power
 BHX-23-1,CP-06-4,06RC07,ZSC-1,Shut-off valves shut,DI,end switches in series,closed = shut,"P2 not as ordered, 60 s",change,
 BHX-23-1,CP-06-4,06RC07,SC-1,Pump speed,AO,0-10 V,0-100 %,,1 min,
-BHX-23-1,CP-06-4,06RC07,HS-1,"Pump, start",DO,24 V relay,on = run,,change,
-BHX-23-1,CP-06-4,06RC07,YS-1,Pump runs,DI,current switch,closed = run,P2,change,
+BHX-23-1,CP-06-4,06RC07,HS-1,"Condenser water pump, start",DO,24 V relay,on = run,,change,
+BHX-23-1,CP-06-4,06RC07,YS-1,Condenser water pump runs,DI,current switch,closed = run,P2,change,
+BHX-23-1,CP-06-4,06RC07,HS-2,"Shield water pump BSWP, start",DO,24 V relay,on = run,,change,"IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P"
+BHX-23-1,CP-06-4,06RC07,YS-2,Shield water pump BSWP runs,DI,current switch,closed = run,P2,change,
 BHX-23-2,CP-06-4,06RC07,TT-1,Condenser water to the exchanger,AI,"Pt1000, well",0-100 degC,P2 over 48,1 min,
 BHX-23-2,CP-06-4,06RC07,TT-2,Condenser water from the exchanger,AI,"Pt1000, well",0-100 degC,"P2 over 40, 10 min",1 min,
-BHX-23-2,CP-06-4,06RC07,TT-3,Fin loop to the exchanger,AI,"Pt1000, well",0-100 degC,P2 over 35 while in use,1 min,above 35 the second way out is not free
+BHX-23-2,CP-06-4,06RC07,TT-3,Shield water to the exchanger,AI,"Pt1000, well",0-50 degC,"P3 over 22, P2 over 24 while in use",1 min,the tank is full of heat at 24; the jump drive uses it too
 BHX-23-2,CP-06-4,06RC07,FT-1,Condenser water flow,AI,"4-20 mA, magnetic",0-120 %,"P2 under 85 %, 30 s",1 min,
-BHX-23-2,CP-06-4,06RC07,DPT-1,Condenser water over fin loop pressure,AI,4-20 mA,-300-+300 kPa,P1 under 30,1 min,a leak must run towards the fin loop
+BHX-23-2,CP-06-4,06RC07,DPT-1,Condenser water over shield water pressure,AI,4-20 mA,-300-+300 kPa,P1 under 30,1 min,a leak must run towards the shield tank
 BHX-23-2,CP-06-4,06RC07,RT-1,Gamma radiation at the condenser water pipe,AI,4-20 mA,0.1-1000 uSv/h,P1 over 2 x background,1 min,also hardwired: shuts XV-1
 BHX-23-2,CP-06-4,06RC07,XV-1,"Two shut-off valves, condenser water",DO,24 V relay,on = open,,change,spring return; shut without power
 BHX-23-2,CP-06-4,06RC07,ZSC-1,Shut-off valves shut,DI,end switches in series,closed = shut,"P2 not as ordered, 60 s",change,
 BHX-23-2,CP-06-4,06RC07,SC-1,Pump speed,AO,0-10 V,0-100 %,,1 min,
-BHX-23-2,CP-06-4,06RC07,HS-1,"Pump, start",DO,24 V relay,on = run,,change,
-BHX-23-2,CP-06-4,06RC07,YS-1,Pump runs,DI,current switch,closed = run,P2,change,
+BHX-23-2,CP-06-4,06RC07,HS-1,"Condenser water pump, start",DO,24 V relay,on = run,,change,
+BHX-23-2,CP-06-4,06RC07,YS-1,Condenser water pump runs,DI,current switch,closed = run,P2,change,
+BHX-23-2,CP-06-4,06RC07,HS-2,"Shield water pump BSWP, start",DO,24 V relay,on = run,,change,"IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P"
+BHX-23-2,CP-06-4,06RC07,YS-2,Shield water pump BSWP runs,DI,current switch,closed = run,P2,change,
 GWP-06,CP-06-P4,06RC10,TT-1,Condenser water to the exchangers,AI,"Pt1000, well",0-100 degC,"P2 over 40, 5 min",1 min,
 GWP-06,CP-06-P4,06RC10,TT-2,Condenser water from the exchangers,AI,"Pt1000, well",0-100 degC,P2 over 48,1 min,
 GWP-06,CP-06-P4,06RC10,FT-1,Condenser water flow,AI,"4-20 mA, magnetic",0-120 %,"P2 under 85 %, 30 s",1 min,
@@ -27225,7 +27229,8 @@ LCK-32-P,CP-06-4,06RC07,ZS-1,Door on the hydrogen side is shut,DI,"end switch, E
 LCK-32-P,CP-06-4,06RC07,ZS-2,Door on the oxygen side is shut,DI,end switch,closed = shut,P1 both doors open,change,this door is not in the ship model yet; hardwired: one door locks the other
 HCL-29-S,CP-06-4,06RC07,PT-1,Helium behind the compressor,AI,4-20 mA,0-3000 kPa,P2 off by 10 %,1 min,
 HCL-29-S,CP-06-4,06RC07,PT-2,Helium before the compressor,AI,4-20 mA,0-500 kPa,"P2 under 105, P1 under 101.3",1 min,under the ship pressure air can be drawn in
-HCL-29-S,CP-06-4,06RC07,TT-1,Helium leaving the cold box,AI,"silicon diode, 4-20 mA",0-300 K,"P2 over 25 K, 1 h",1 min,normal 20 K
+HCL-29-S,CP-06-4,06RC07,TT-1,Helium into the first coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 14.2, over 20 K, 1 h",10 s,normal 15.0 K; the liquid freezes at 13.8 K
+HCL-29-S,CP-06-4,06RC07,TT-4,Helium into the second coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 14.2, over 20 K, 1 h",10 s,normal 14.6 K
 HCL-29-S,CP-06-4,06RC07,TT-2,Helium coming back,AI,"silicon diode, 4-20 mA",0-300 K,,1 min,
 HCL-29-S,CP-06-4,06RC07,TT-3,Cooling water leaving the compressors,AI,Pt1000,0-100 degC,P2 over 48,1 min,
 HCL-29-S,CP-06-4,06RC07,FT-1,Cooling water flow,AI,4-20 mA,0-120 %,"P2 under 85 %, 30 s",1 min,also hardwired: compressor off
@@ -27242,7 +27247,8 @@ HCL-29-S,CP-06-4,06RC07,XS-1,"Free to run, from interlock IL-23-1",DI,contact of
 HCL-29-S,CP-06-4,06RC07,NW-1,"Package: 30 values, fault code",network,BACnet/IP,,,15 min,
 HCL-29-P,CP-06-4,06RC07,PT-1,Helium behind the compressor,AI,4-20 mA,0-3000 kPa,P2 off by 10 %,1 min,
 HCL-29-P,CP-06-4,06RC07,PT-2,Helium before the compressor,AI,4-20 mA,0-500 kPa,"P2 under 105, P1 under 101.3",1 min,under the ship pressure air can be drawn in
-HCL-29-P,CP-06-4,06RC07,TT-1,Helium leaving the cold box,AI,"silicon diode, 4-20 mA",0-300 K,"P2 over 25 K, 1 h",1 min,normal 20 K
+HCL-29-P,CP-06-4,06RC07,TT-1,Helium into the first coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 14.2, over 20 K, 1 h",10 s,normal 15.0 K; the liquid freezes at 13.8 K
+HCL-29-P,CP-06-4,06RC07,TT-4,Helium into the second coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 14.2, over 20 K, 1 h",10 s,normal 14.6 K
 HCL-29-P,CP-06-4,06RC07,TT-2,Helium coming back,AI,"silicon diode, 4-20 mA",0-300 K,,1 min,
 HCL-29-P,CP-06-4,06RC07,TT-3,Cooling water leaving the compressors,AI,Pt1000,0-100 degC,P2 over 48,1 min,
 HCL-29-P,CP-06-4,06RC07,FT-1,Cooling water flow,AI,4-20 mA,0-120 %,"P2 under 85 %, 30 s",1 min,also hardwired: compressor off
@@ -27259,7 +27265,8 @@ HCL-29-P,CP-06-4,06RC07,XS-1,"Free to run, from interlock IL-23-1",DI,contact of
 HCL-29-P,CP-06-4,06RC07,NW-1,"Package: 30 values, fault code",network,BACnet/IP,,,15 min,
 HCL-29-U,CP-06-4,06RC07,PT-1,Helium behind the compressor,AI,4-20 mA,0-3000 kPa,P2 off by 10 %,1 min,
 HCL-29-U,CP-06-4,06RC07,PT-2,Helium before the compressor,AI,4-20 mA,0-500 kPa,"P2 under 105, P1 under 101.3",1 min,under the ship pressure air can be drawn in
-HCL-29-U,CP-06-4,06RC07,TT-1,Helium leaving the cold box,AI,"silicon diode, 4-20 mA",0-300 K,"P2 over 90 K, 1 h",1 min,normal 85 K
+HCL-29-U,CP-06-4,06RC07,TT-1,Helium into the first coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 59.8, over 73 K, 1 h",10 s,normal 67.6 K; the liquid freezes at 54.4 K
+HCL-29-U,CP-06-4,06RC07,TT-4,Helium into the second coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 59.8, over 73 K, 1 h",10 s,normal 64.8 K
 HCL-29-U,CP-06-4,06RC07,TT-2,Helium coming back,AI,"silicon diode, 4-20 mA",0-300 K,,1 min,
 HCL-29-U,CP-06-4,06RC07,TT-3,Cooling water leaving the compressors,AI,Pt1000,0-100 degC,P2 over 48,1 min,
 HCL-29-U,CP-06-4,06RC07,FT-1,Cooling water flow,AI,4-20 mA,0-120 %,"P2 under 85 %, 30 s",1 min,also hardwired: compressor off
@@ -27276,7 +27283,8 @@ HCL-29-U,CP-06-4,06RC07,XS-1,"Free to run, from interlock IL-23-1",DI,contact of
 HCL-29-U,CP-06-4,06RC07,NW-1,"Package: 30 values, fault code",network,BACnet/IP,,,15 min,
 HCL-29-L,CP-06-4,06RC07,PT-1,Helium behind the compressor,AI,4-20 mA,0-3000 kPa,P2 off by 10 %,1 min,
 HCL-29-L,CP-06-4,06RC07,PT-2,Helium before the compressor,AI,4-20 mA,0-500 kPa,"P2 under 105, P1 under 101.3",1 min,under the ship pressure air can be drawn in
-HCL-29-L,CP-06-4,06RC07,TT-1,Helium leaving the cold box,AI,"silicon diode, 4-20 mA",0-300 K,"P2 over 90 K, 1 h",1 min,normal 85 K
+HCL-29-L,CP-06-4,06RC07,TT-1,Helium into the first coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 59.8, over 73 K, 1 h",10 s,normal 67.6 K; the liquid freezes at 54.4 K
+HCL-29-L,CP-06-4,06RC07,TT-4,Helium into the second coil of the tanks,AI,"silicon diode, 4-20 mA",0-300 K,"P2 under 59.8, over 73 K, 1 h",10 s,normal 64.8 K
 HCL-29-L,CP-06-4,06RC07,TT-2,Helium coming back,AI,"silicon diode, 4-20 mA",0-300 K,,1 min,
 HCL-29-L,CP-06-4,06RC07,TT-3,Cooling water leaving the compressors,AI,Pt1000,0-100 degC,P2 over 48,1 min,
 HCL-29-L,CP-06-4,06RC07,FT-1,Cooling water flow,AI,4-20 mA,0-120 %,"P2 under 85 %, 30 s",1 min,also hardwired: compressor off
@@ -27331,6 +27339,210 @@ SL-35-1,CP-06-4,06RC07,XA-1,Safety controller healthy,DI,safety relay contact,op
 SL-35-1,CP-06-4,06RC07,XS-1,Safety controller has tripped,DI,safety relay contact,open = tripped,P1,change,
 SL-35-1,CP-06-4,06RC07,HS-1,A bypass key is turned,DI,safety relay contact,open = bypass,"P2, repeats every hour",change,at most one input of a vote at a time
 SL-35-1,CP-06-4,06RC07,NW-1,"First cause, inputs, votes, end switches, days to the next test",network,"BACnet/IP, read only",,P3 test due,change,
+JAU-32,CP-06-4,06RC07,TT-1,"Air back to the units, under the roof",AI,Pt1000,0-60 degC,"P3 over 32, 30 min; P2 over 38",5 min,
+JAU-32,CP-06-4,06RC07,TT-2,Supply air,AI,Pt1000,0-50 degC,,15 min,
+JAU-32,CP-06-4,06RC07,DPS-1,Flow proof of each fan,DI,differential switch,closed = flow,"P2 no flow, 10 s",change,3 inputs; also hardwired: starts the standby fan
+JAU-32,CP-06-4,06RC07,DPT-1,"Filter pressure drop, fine filter and carbon",AI,4-20 mA,0-1000 Pa,P4 at the limit,1 h,3 inputs
+JAU-32,CP-06-4,06RC07,PDT-1,Pressure of the hall against the way outside its door,AI,4-20 mA,-5-+5 kPa,P2 over +0.5 or under -0.5,1 min,"helium that comes out raises it, by 0.7 kPa at most"
+JAU-32,CP-06-4,06RC07,SC-1,Speed of the fans,AO,4-20 mA,0-100 %,,1 min,a hardwired relay of the fire alarm overrides it: full speed
+JAU-32,CP-06-4,06RC07,HS-1,"Fan, duty order",DO,24 V relay,on = run,,change,3 outputs; the fans run on without the BAS
+JAU-32,CP-06-4,06RC07,YS-1,Fan runs,DI,current switch,closed = run,P2,change,3 inputs
+JAU-32,CP-06-4,06RC07,TV-1,"Cooling water valve, PICV",AO,2-10 V,0-100 %,,15 min,opens without power
+JAU-32,CP-06-4,06RC07,LSH-1,Water on the floor at the units,DI,leak cable relay,open = wet,P2,change,
+JAU-32,CP-06-4,06RC07,NW-1,"Three drives: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
+EAU-32-S,CP-06-4,06RC07,TT-1,"Air back to the units, under the roof",AI,Pt1000,0-60 degC,"P3 over 32, 30 min; P2 over 38",5 min,
+EAU-32-S,CP-06-4,06RC07,TT-2,Supply air,AI,Pt1000,0-50 degC,,15 min,
+EAU-32-S,CP-06-4,06RC07,DPS-1,Flow proof of each fan,DI,differential switch,closed = flow,"P2 no flow, 10 s",change,3 inputs; also hardwired: starts the standby fan
+EAU-32-S,CP-06-4,06RC07,DPT-1,"Filter pressure drop, fine filter and carbon",AI,4-20 mA,0-1000 Pa,P4 at the limit,1 h,3 inputs
+EAU-32-S,CP-06-4,06RC07,PDT-1,Pressure of the hall against the way outside its door,AI,4-20 mA,-5-+5 kPa,P2 over +0.5 or under -0.5,1 min,"helium that comes out raises it, by 3.2 kPa at most"
+EAU-32-S,CP-06-4,06RC07,SC-1,Speed of the fans,AO,4-20 mA,0-100 %,,1 min,a hardwired relay of the fire alarm overrides it: full speed
+EAU-32-S,CP-06-4,06RC07,HS-1,"Fan, duty order",DO,24 V relay,on = run,,change,3 outputs; the fans run on without the BAS
+EAU-32-S,CP-06-4,06RC07,YS-1,Fan runs,DI,current switch,closed = run,P2,change,3 inputs
+EAU-32-S,CP-06-4,06RC07,TV-1,"Cooling water valve, PICV",AO,2-10 V,0-100 %,,15 min,opens without power
+EAU-32-S,CP-06-4,06RC07,LSH-1,Water on the floor at the units,DI,leak cable relay,open = wet,P2,change,
+EAU-32-S,CP-06-4,06RC07,NW-1,"Three drives: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
+EAU-32-P,CP-06-4,06RC07,TT-1,"Air back to the units, under the roof",AI,Pt1000,0-60 degC,"P3 over 32, 30 min; P2 over 38",5 min,
+EAU-32-P,CP-06-4,06RC07,TT-2,Supply air,AI,Pt1000,0-50 degC,,15 min,
+EAU-32-P,CP-06-4,06RC07,DPS-1,Flow proof of each fan,DI,differential switch,closed = flow,"P2 no flow, 10 s",change,3 inputs; also hardwired: starts the standby fan
+EAU-32-P,CP-06-4,06RC07,DPT-1,"Filter pressure drop, fine filter and carbon",AI,4-20 mA,0-1000 Pa,P4 at the limit,1 h,3 inputs
+EAU-32-P,CP-06-4,06RC07,PDT-1,Pressure of the hall against the way outside its door,AI,4-20 mA,-5-+5 kPa,P2 over +0.5 or under -0.5,1 min,"helium that comes out raises it, by 3.2 kPa at most"
+EAU-32-P,CP-06-4,06RC07,SC-1,Speed of the fans,AO,4-20 mA,0-100 %,,1 min,a hardwired relay of the fire alarm overrides it: full speed
+EAU-32-P,CP-06-4,06RC07,HS-1,"Fan, duty order",DO,24 V relay,on = run,,change,3 outputs; the fans run on without the BAS
+EAU-32-P,CP-06-4,06RC07,YS-1,Fan runs,DI,current switch,closed = run,P2,change,3 inputs
+EAU-32-P,CP-06-4,06RC07,TV-1,"Cooling water valve, PICV",AO,2-10 V,0-100 %,,15 min,opens without power
+EAU-32-P,CP-06-4,06RC07,LSH-1,Water on the floor at the units,DI,leak cable relay,open = wet,P2,change,
+EAU-32-P,CP-06-4,06RC07,NW-1,"Three drives: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
+JHC-32,CP-06-4,06RC07,TT-1,"Coil temperature, warmest place of 24",AI,4-20 mA from the winding monitor,0-300 K,"P2 over 22, P1 over 25",1 s,normal 20 K; at 25 K the maker's own chain takes the permit
+JHC-32,CP-06-4,06RC07,TT-2,"Shield temperature, warmest place",AI,4-20 mA from the winding monitor,0-300 K,"P3 over 85, P2 over 95",1 min,normal 80 K
+JHC-32,CP-06-4,06RC07,TT-3,"Lead, warmest place, starboard and port",AI,"4-20 mA, fibre in the lead",0-300 K,"P2 over 22, P1 over 25",1 s,2 inputs
+JHC-32,CP-06-4,06RC07,PT-1,Helium in the warm tanks,AI,4-20 mA,0-3000 kPa,P2 if the stock falls by 5 kg in 24 h,1 min,"the BAS works out the stock from PT-1, TT-4, TT-1"
+JHC-32,CP-06-4,06RC07,TT-4,Helium in the warm tanks,AI,Pt1000,-50-80 degC,,1 min,
+JHC-32,CP-06-4,06RC07,PT-2,Helium before the compressors,AI,4-20 mA,0-500 kPa,"P2 under 105, P1 under 101.3",1 min,under the pressure of the hall air is drawn in and freezes
+JHC-32,CP-06-4,06RC07,VT-1,Vacuum of the coils and of both leads,AI,4-20 mA,0-100 Pa,"P2 over 0.01 Pa, P1 over 1 Pa",1 min,3 inputs
+JHC-32,CP-06-4,06RC07,FT-1,Cooling water of the compressors,AI,4-20 mA,0-120 %,"P2 under 85 %, 30 s",1 min,also hardwired: compressor off
+JHC-32,CP-06-4,06RC07,HS-1,"Compressor, start",DO,24 V relay,on = run,,change,"3 outputs, third is standby"
+JHC-32,CP-06-4,06RC07,YS-1,Compressor runs,DI,contact of the starter,closed = run,P2,change,3 inputs
+JHC-32,CP-06-4,06RC07,XA-1,Compressor fault,DI,dry contact,open = fault,P2,change,3 inputs
+JHC-32,CP-06-4,06RC07,ZS-1,Helium vent valve to space is shut,DI,cam switch,closed = shut,P1 open,change,"opens by itself at its pressure, no order from here"
+JHC-32,CP-06-4,06RC07,NW-1,"Package: 60 values, fault code, quench record",network,BACnet/IP,,,15 min,
+EVB-32-S,CP-06-4,06RC07,PT-1,Vacuum of each wheel bay,AI,"4-20 mA, two gauges in one head",0.0001-1000 Pa,"P2 over 0.01 Pa, P1 over 0.1 Pa",1 s,8 inputs; normal 0.0012 Pa
+EVB-32-S,CP-06-4,06RC07,ZS-1,Valve of each bay to space is open,DI,cam switch,closed = open,P2 not as ordered 30 s,change,8 inputs
+EVB-32-S,CP-06-4,06RC07,ZD-1,"Valve of each bay to space, open",DO,"24 V, over a contact of IL-E",on = open,,change,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-S,CP-06-4,06RC07,HS-1,"Vacuum pump, start",DO,24 V relay,on = run,,change,2 outputs; after service only
+EVB-32-S,CP-06-4,06RC07,YS-1,Vacuum pump runs,DI,current switch,closed = run,P3,change,2 inputs
+EVB-32-S,CP-06-4,06RC07,TT-1,Water leaving the bearings of each wheel,AI,Pt1000,0-100 degC,"P3 over 40, P2 over 50",1 min,8 inputs; normal 27
+EVB-32-S,CP-06-4,06RC07,FT-1,Water to the bearings of each wheel,AI,4-20 mA,0-120 %,"P2 under 70 %, 1 min",1 min,8 inputs
+EVB-32-S,CP-06-4,06RC07,XS-1,Air into a bay is allowed,DI,contact of IL-E,closed = allowed,,change,8 inputs; wheel stands still and is pinned
+EVB-32-S,CP-06-4,06RC07,SI-1,"Speed of each wheel, vibration, temperature of the rim",network,BACnet/IP from the wheel controller,0-3000 rpm,P1 vibration high,1 s,"8 wheels; for the screen only, never for a lock"
+EVB-32-P,CP-06-4,06RC07,PT-1,Vacuum of each wheel bay,AI,"4-20 mA, two gauges in one head",0.0001-1000 Pa,"P2 over 0.01 Pa, P1 over 0.1 Pa",1 s,8 inputs; normal 0.0012 Pa
+EVB-32-P,CP-06-4,06RC07,ZS-1,Valve of each bay to space is open,DI,cam switch,closed = open,P2 not as ordered 30 s,change,8 inputs
+EVB-32-P,CP-06-4,06RC07,ZD-1,"Valve of each bay to space, open",DO,"24 V, over a contact of IL-E",on = open,,change,8 outputs; shuts without power: the bay stays under vacuum
+EVB-32-P,CP-06-4,06RC07,HS-1,"Vacuum pump, start",DO,24 V relay,on = run,,change,2 outputs; after service only
+EVB-32-P,CP-06-4,06RC07,YS-1,Vacuum pump runs,DI,current switch,closed = run,P3,change,2 inputs
+EVB-32-P,CP-06-4,06RC07,TT-1,Water leaving the bearings of each wheel,AI,Pt1000,0-100 degC,"P3 over 40, P2 over 50",1 min,8 inputs; normal 27
+EVB-32-P,CP-06-4,06RC07,FT-1,Water to the bearings of each wheel,AI,4-20 mA,0-120 %,"P2 under 70 %, 1 min",1 min,8 inputs
+EVB-32-P,CP-06-4,06RC07,XS-1,Air into a bay is allowed,DI,contact of IL-E,closed = allowed,,change,8 inputs; wheel stands still and is pinned
+EVB-32-P,CP-06-4,06RC07,SI-1,"Speed of each wheel, vibration, temperature of the rim",network,BACnet/IP from the wheel controller,0-3000 rpm,P1 vibration high,1 s,"8 wheels; for the screen only, never for a lock"
+JGD-23,CP-06-4,06RC07,ZD-1,"Damper JGD of the corridor, hold open",DO,"24 V, over relays of the fire alarm and pressure controllers",on = open,,change,4 outputs; spring shut
+JGD-23,CP-06-4,06RC07,ZS-1,Damper JGD is open,DI,cam switch,closed = open,P2 not as ordered 20 s,change,4 inputs
+JGD-23,CP-06-4,06RC07,ZS-2,Damper JGD is shut,DI,cam switch,closed = shut,"P1 not shut 15 s after smoke, 3 s after loss of pressure",change,4 inputs
+JGD-23,CP-06-4,06RC07,ZS-3,Gate HD-23-5 and HD-23-6 is shut and bolted,DI,second contact of the relays of IL-J-1,closed = shut,P2 open for 60 s in service,change,"2 inputs, read only"
+JGD-23,CP-06-4,06RC07,ZSC-1,Gates HD-23-5 and HD-23-6 shut after an order of the pressure controllers,DI,safety switch,closed = shut,P1 not shut 10 s after the order,change,"2 inputs, as at every pressure door; the gates also have pressure switches of their own"
+JGD-23,CP-06-4,06RC07,AT-1,CO2 in the corridor between the gates,AI,"4-20 mA, infrared",0-5000 ppm,P2 rises while the count is zero,1 min,somebody breathes: third way of counting
+JGD-23,CP-06-4,06RC07,AT-2,CO2 in the aft lobby,AI,"4-20 mA, infrared",0-5000 ppm,"P3 over 1000, P2 over 2500",5 min,
+JGD-23,CP-06-4,06RC07,PDT-1,"Corridor against the spine, corridor against the aft lobby",AI,4-20 mA,-5-+5 kPa,P1 over 1 either way,1 s,2 inputs; the fast switches of set C trip by themselves
+JIL-23,CP-06-4,06RC07,XS-1,"Permit to charge is given, channel 1 and 2",DI,second contact of IL-J-1,closed = given,P2 channels differ,change,"2 inputs, read only"
+JIL-23,CP-06-4,06RC07,XS-2,Each of the eight conditions of the permit,DI,second contact of IL-J-1,closed = good,,change,8 inputs; shows which one is missing
+JIL-23,CP-06-4,06RC07,XS-3,"Wheels slow, bolts of the hall free, starboard and port",DI,"second contact of IL-E-1, 2",closed = slow,,change,"2 inputs, read only"
+JIL-23,CP-06-4,06RC07,QT-1,"People inside, four zones, counter one",network,"two light curtains in each door, they see the direction; set E",0-56,P1 not zero while the permit is asked,change,4 values
+JIL-23,CP-06-4,06RC07,QT-2,"People inside, four zones, counter two",network,camera over each door; set E,0-56,P2 differs from QT-1 for 60 s,change,4 values
+JIL-23,CP-06-4,06RC07,QT-3,Refuge R132 to R141 is empty,network,"light cell and scale, set E",0-8,P1 not empty while the permit is asked,change,10 values
+JIL-23,CP-06-4,06RC07,HS-1,"BAS ready: cooling, helium, tank, oxygen are good",DO,"24 V relay, to input CL of IL-J-1",on = good,,change,"one of several contacts in line; the BAS can take the permit away, not give it"
+JIL-23,CP-06-4,06RC07,TL-1,Clock of the walk out and of the search,network,soft point,0-30 min,,change,for the voice message and the record
+JCW-29-S,CP-06-4,06RC07,TT-1,Cooling water to the drive,AI,"Pt1000, well",0-100 degC,P2 over 27,1 min,normal 22 while charging
+JCW-29-S,CP-06-4,06RC07,TT-2,Cooling water back from the drive,AI,"Pt1000, well",0-100 degC,"P2 over 55, P1 over 60",1 s,also hardwired: at 60 the charge stops
+JCW-29-S,CP-06-4,06RC07,TT-3,Shield water to the exchanger,AI,"Pt1000, well",0-50 degC,,1 min,
+JCW-29-S,CP-06-4,06RC07,TT-4,Shield water back to the tank,AI,"Pt1000, well",0-50 degC,P2 over 40,1 min,
+JCW-29-S,CP-06-4,06RC07,FT-1,Cooling water flow,AI,"4-20 mA, magnetic",0-250 L/s,"P1 under 85 % while charging, 5 s",1 s,also hardwired: the charge stops
+JCW-29-S,CP-06-4,06RC07,FT-2,Shield water flow,AI,"4-20 mA, magnetic",0-400 L/s,"P2 under 85 % while charging, 30 s",1 s,
+JCW-29-S,CP-06-4,06RC07,DPT-1,Cooling water over shield water pressure,AI,4-20 mA,-300-+300 kPa,P1 under 30,1 min,a leak must run towards the shield tank
+JCW-29-S,CP-06-4,06RC07,RT-1,Gamma radiation at the cooling water pipe,AI,4-20 mA,0.1-1000 uSv/h,P1 over 2 x background,1 min,also hardwired: shuts the tank valves XV-15-25 to XV-15-32 of set P
+JCW-29-S,CP-06-4,06RC07,PT-1,Pressure of the loop at the pump,AI,4-20 mA,0-1000 kPa,P2 under 150,1 min,
+JCW-29-S,CP-06-4,06RC07,LSH-1,Water on the floor at the exchangers,DI,leak cable relay,open = wet,P2,change,
+JCW-29-S,CP-06-4,06RC07,HS-1,"Large cooling water pump, large shield water pump, start",DO,24 V relay,on = run,,change,2 outputs
+JCW-29-S,CP-06-4,06RC07,YS-1,Large pumps run,DI,current switch,closed = run,P1 stops while charging,change,2 inputs
+JCW-29-S,CP-06-4,06RC07,HS-2,"Small pump, start",DO,24 V relay,on = run,,change,
+JCW-29-S,CP-06-4,06RC07,YS-2,Small pump runs,DI,current switch,closed = run,"P1 stands while a wheel turns, 1 min",change,fed by the wheels when the turbines are off
+JCW-29-S,CP-06-4,06RC07,NW-1,"Drives of the large pumps: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
+JCW-29-P,CP-06-4,06RC07,TT-1,Cooling water to the drive,AI,"Pt1000, well",0-100 degC,P2 over 27,1 min,normal 22 while charging
+JCW-29-P,CP-06-4,06RC07,TT-2,Cooling water back from the drive,AI,"Pt1000, well",0-100 degC,"P2 over 55, P1 over 60",1 s,also hardwired: at 60 the charge stops
+JCW-29-P,CP-06-4,06RC07,TT-3,Shield water to the exchanger,AI,"Pt1000, well",0-50 degC,,1 min,
+JCW-29-P,CP-06-4,06RC07,TT-4,Shield water back to the tank,AI,"Pt1000, well",0-50 degC,P2 over 40,1 min,
+JCW-29-P,CP-06-4,06RC07,FT-1,Cooling water flow,AI,"4-20 mA, magnetic",0-250 L/s,"P1 under 85 % while charging, 5 s",1 s,also hardwired: the charge stops
+JCW-29-P,CP-06-4,06RC07,FT-2,Shield water flow,AI,"4-20 mA, magnetic",0-400 L/s,"P2 under 85 % while charging, 30 s",1 s,
+JCW-29-P,CP-06-4,06RC07,DPT-1,Cooling water over shield water pressure,AI,4-20 mA,-300-+300 kPa,P1 under 30,1 min,a leak must run towards the shield tank
+JCW-29-P,CP-06-4,06RC07,RT-1,Gamma radiation at the cooling water pipe,AI,4-20 mA,0.1-1000 uSv/h,P1 over 2 x background,1 min,also hardwired: shuts the tank valves XV-15-25 to XV-15-32 of set P
+JCW-29-P,CP-06-4,06RC07,PT-1,Pressure of the loop at the pump,AI,4-20 mA,0-1000 kPa,P2 under 150,1 min,
+JCW-29-P,CP-06-4,06RC07,LSH-1,Water on the floor at the exchangers,DI,leak cable relay,open = wet,P2,change,
+JCW-29-P,CP-06-4,06RC07,HS-1,"Large cooling water pump, large shield water pump, start",DO,24 V relay,on = run,,change,2 outputs
+JCW-29-P,CP-06-4,06RC07,YS-1,Large pumps run,DI,current switch,closed = run,P1 stops while charging,change,2 inputs
+JCW-29-P,CP-06-4,06RC07,HS-2,"Small pump, start",DO,24 V relay,on = run,,change,
+JCW-29-P,CP-06-4,06RC07,YS-2,Small pump runs,DI,current switch,closed = run,"P1 stands while a wheel turns, 1 min",change,fed by the wheels when the turbines are off
+JCW-29-P,CP-06-4,06RC07,NW-1,"Drives of the large pumps: kW, speed, fault",network,BACnet MS/TP,,P3 fault,15 min,
+SHT-15,CP-06-4,06RC07,TT-1,"Water of the shield tank at three heights, both ends",AI,"Pt1000, well",0-50 degC,P3 under 16; P3 over 22; P2 over 24,15 min,6 inputs; the mean gives the heat in the tank
+SHT-15,CP-06-4,06RC07,QH-1,"Heat that still fits into the tank, and charges",network,soft point,0-23,P3 under 5 charges,15 min,worked out here
+JSR-32-1,CP-06-4,06RC07,HS-1,"Fan of the switch room, start",DO,24 V relay,on = run,,change,also runs without the BAS
+JSR-32-1,CP-06-4,06RC07,YS-1,Fan of the switch room runs,DI,current switch,closed = run,P2,change,
+JSR-32-1,CP-06-4,06RC07,TT-1,Air of the switch room,AI,Pt1000,0-100 degC,"P3 over 35, P2 over 45",1 min,
+JSR-32-1,CP-06-4,06RC07,TT-2,Resistor inside the room,AI,"thermocouple, 4-20 mA",0-300 degC,"P2 over 60, P1 over 100",1 s,a switching warms it by 14 K; over 60 no new charge
+JSR-32-1,CP-06-4,06RC07,ZS-1,Door of the room is shut and locked,DI,cam switch,closed = shut,P2 open 60 s,change,
+JSR-32-1,CP-06-4,06RC07,ZD-1,Door may be opened,DO,"24 V, over a contact of the gas panel and of IL-J-1",on = free,,change,lock stays shut without power; from inside it always opens
+JSR-32-2,CP-06-4,06RC07,HS-1,"Fan of the switch room, start",DO,24 V relay,on = run,,change,also runs without the BAS
+JSR-32-2,CP-06-4,06RC07,YS-1,Fan of the switch room runs,DI,current switch,closed = run,P2,change,
+JSR-32-2,CP-06-4,06RC07,TT-1,Air of the switch room,AI,Pt1000,0-100 degC,"P3 over 35, P2 over 45",1 min,
+JSR-32-2,CP-06-4,06RC07,TT-2,Resistor inside the room,AI,"thermocouple, 4-20 mA",0-300 degC,"P2 over 60, P1 over 100",1 s,a switching warms it by 14 K; over 60 no new charge
+JSR-32-2,CP-06-4,06RC07,ZS-1,Door of the room is shut and locked,DI,cam switch,closed = shut,P2 open 60 s,change,
+JSR-32-2,CP-06-4,06RC07,ZD-1,Door may be opened,DO,"24 V, over a contact of the gas panel and of IL-J-1",on = free,,change,lock stays shut without power; from inside it always opens
+JSR-32-3,CP-06-4,06RC07,HS-1,"Fan of the switch room, start",DO,24 V relay,on = run,,change,also runs without the BAS
+JSR-32-3,CP-06-4,06RC07,YS-1,Fan of the switch room runs,DI,current switch,closed = run,P2,change,
+JSR-32-3,CP-06-4,06RC07,TT-1,Air of the switch room,AI,Pt1000,0-100 degC,"P3 over 35, P2 over 45",1 min,
+JSR-32-3,CP-06-4,06RC07,TT-2,Resistor inside the room,AI,"thermocouple, 4-20 mA",0-300 degC,"P2 over 60, P1 over 100",1 s,a switching warms it by 14 K; over 60 no new charge
+JSR-32-3,CP-06-4,06RC07,ZS-1,Door of the room is shut and locked,DI,cam switch,closed = shut,P2 open 60 s,change,
+JSR-32-3,CP-06-4,06RC07,ZD-1,Door may be opened,DO,"24 V, over a contact of the gas panel and of IL-J-1",on = free,,change,lock stays shut without power; from inside it always opens
+JSR-32-4,CP-06-4,06RC07,HS-1,"Fan of the switch room, start",DO,24 V relay,on = run,,change,also runs without the BAS
+JSR-32-4,CP-06-4,06RC07,YS-1,Fan of the switch room runs,DI,current switch,closed = run,P2,change,
+JSR-32-4,CP-06-4,06RC07,TT-1,Air of the switch room,AI,Pt1000,0-100 degC,"P3 over 35, P2 over 45",1 min,
+JSR-32-4,CP-06-4,06RC07,TT-2,Resistor inside the room,AI,"thermocouple, 4-20 mA",0-300 degC,"P2 over 60, P1 over 100",1 s,a switching warms it by 14 K; over 60 no new charge
+JSR-32-4,CP-06-4,06RC07,ZS-1,Door of the room is shut and locked,DI,cam switch,closed = shut,P2 open 60 s,change,
+JSR-32-4,CP-06-4,06RC07,ZD-1,Door may be opened,DO,"24 V, over a contact of the gas panel and of IL-J-1",on = free,,change,lock stays shut without power; from inside it always opens
+NAR-06RP04,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RP04, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RP04,CP-06-4,06RC07,XS-2,"Release panel GR-06RP04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-06RP04,CP-06-4,06RC07,XS-3,"Interlock IL-NA-4 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-06RP04,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RP04: a jacket leaks
+NAR-06RP04,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RP04",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RP04,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
+NAR-06RP04,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
+NAR-06RP04,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-06RP04,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RP04",on = run,,change,"2 outputs, one on duty"
+NAR-06RP04,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-06RP04,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RP04",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RP04,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
+NAR-06RP04,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
+NAR-06RP04,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
+NAR-06RP04,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-06RP04,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
+NAR-06RP04,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
+NAR-06RP07,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RP07, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RP07,CP-06-4,06RC07,XS-2,"Release panel GR-06RP07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-06RP07,CP-06-4,06RC07,XS-3,"Interlock IL-NA-2 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-06RP07,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RP07: a jacket leaks
+NAR-06RP07,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RP07",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RP07,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
+NAR-06RP07,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
+NAR-06RP07,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-06RP07,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RP07",on = run,,change,"2 outputs, one on duty"
+NAR-06RP07,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-06RP07,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RP07",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RP07,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
+NAR-06RP07,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
+NAR-06RP07,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
+NAR-06RP07,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-06RP07,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
+NAR-06RP07,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
+NAR-06RS04,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RS04, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RS04,CP-06-4,06RC07,XS-2,"Release panel GR-06RS04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-06RS04,CP-06-4,06RC07,XS-3,"Interlock IL-NA-3 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-06RS04,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RS04: a jacket leaks
+NAR-06RS04,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RS04",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RS04,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
+NAR-06RS04,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
+NAR-06RS04,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-06RS04,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RS04",on = run,,change,"2 outputs, one on duty"
+NAR-06RS04,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-06RS04,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RS04",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RS04,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
+NAR-06RS04,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
+NAR-06RS04,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
+NAR-06RS04,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-06RS04,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
+NAR-06RS04,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
+NAR-06RS07,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RS07, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
+NAR-06RS07,CP-06-4,06RC07,XS-2,"Release panel GR-06RS07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-06RS07,CP-06-4,06RC07,XS-3,"Interlock IL-NA-1 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-06RS07,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RS07: a jacket leaks
+NAR-06RS07,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RS07",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RS07,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
+NAR-06RS07,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
+NAR-06RS07,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-06RS07,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RS07",on = run,,change,"2 outputs, one on duty"
+NAR-06RS07,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-06RS07,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RS07",on = open,,change,"2 outputs; spring shut, shut without power"
+NAR-06RS07,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
+NAR-06RS07,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
+NAR-06RS07,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
+NAR-06RS07,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-06RS07,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
+NAR-06RS07,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
 LOB-29,CP-24-1,24EM01,TT-1,Hall temperature (4 in average),AI,10k thermistor,0-50 degC,"P3 +-4 K, 30 min",15 min,
 LOB-29,CP-24-1,24EM01,MT-1,Hall humidity,AI,4-20 mA,0-100 %,"P3 over 75, 1 h",15 min,
 LOB-29,CP-24-1,24EM01,AT-1,CO2 in the hall,AI,"4-20 mA, infrared",0-5000 ppm,"P2 over 1000 or, garden, under 300",5 min,
@@ -27360,9 +27572,6 @@ SZ-29,CP-24-1,24EM01,HS-2,"Fire command panel: zone off, by hand",DI,key switch,
 SZ-29,CP-24-1,24EM01,PT-1,Pressure of the deck to the stair,AI,4-20 mA,-60-+60 Pa,"P1 wrong sign in smoke mode, 60 s",1 s,
 SZ-29,CP-24-1,24EM01,XL-1,Lamp: smoke mode proved,DO,24 V,on,,change,"flow proof, dampers and pressure all right"
 SZ-29,CP-24-1,24EM01,XL-2,Lamp: smoke mode fault,DO,24 V,on,,change,
-PD-23-1,CP-23-6,23EN106,ZSC-1,Pressure door shut and latched,DI,safety switch,closed = shut,P1 not shut 10 s after the order,change,also to the safety controller
-PD-23-1,CP-23-6,23EN106,ZSO-1,Pressure door held open,DI,contact of the door magnet,closed = held,,change,
-PD-23-1,CP-23-6,23EN106,XA-1,"Door fault, light curtain or closer",DI,dry contact,open = fault,P2,change,
 PD-23-2,CP-23-6,23EN106,ZSC-1,Pressure door shut and latched,DI,safety switch,closed = shut,P1 not shut 10 s after the order,change,also to the safety controller
 PD-23-2,CP-23-6,23EN106,ZSO-1,Pressure door held open,DI,contact of the door magnet,closed = held,,change,
 PD-23-2,CP-23-6,23EN106,XA-1,"Door fault, light curtain or closer",DI,dry contact,open = fault,P2,change,

@@ -15,10 +15,10 @@ IFHX-F-5,"Interface heat exchanger, water / ammonia, double wall",outside,1951,-
 IFHX-F-6,"Interface heat exchanger, water / ammonia, double wall",outside,1951,-,-,standby,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 296 m2"
 IFHX-F-7,"Interface heat exchanger, water / ammonia, double wall",outside,1020,-,-,duty,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 155 m2"
 IFHX-F-8,"Interface heat exchanger, water / ammonia, double wall",outside,1020,-,-,standby,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 155 m2"
-FCX-24-1,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,586",-,A,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 239 m2; sheet M-228"
-FCX-24-2,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,586",-,B,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 239 m2; sheet M-228"
-RAD-F-A,Radiator bank on top of the spine,outside,5361,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
-RAD-F-B,Radiator bank under the spine,outside,5361,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
+FCX-24-1,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,593",-,A,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 240 m2; sheet M-228"
+FCX-24-2,"Exchanger of the fuel cell loop, water / ammonia, double wall",outside,"3,593",-,B,emergency,"Cell water 70/55, NH3 50/65 degC, log mean 5 K, U 3000: 240 m2; sheet M-228"
+RAD-F-A,Radiator bank on top of the spine,outside,5359,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
+RAD-F-B,Radiator bank under the spine,outside,5359,-,-,duty,"12 panels 90 x 18.0 m, 19,440 m2, 399 W/m2 in shade, 218 in sun"
 CH-03-1,"Chiller, magnetic bearing centrifugal",03RC08,1000,259,A,duty,CHW 12/6 degC 39.8 L/s; CW 38/45 degC 46.2 L/s; COP 3.87
 CH-04-2,"Chiller, magnetic bearing centrifugal",04RC08,1000,259,B,duty,CHW 12/6 degC 39.8 L/s; CW 38/45 degC 46.2 L/s; COP 3.87
 CH-05-3,"Chiller, magnetic bearing centrifugal",05RC08,1000,259,A,duty,CHW 12/6 degC 39.8 L/s; CW 38/45 degC 46.2 L/s; COP 3.87
@@ -31,8 +31,8 @@ IFHX-A-3,"Interface heat exchanger, water / ammonia, double wall",outside,1259,-
 IFHX-A-4,"Interface heat exchanger, water / ammonia, double wall",outside,1259,-,-,standby,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 191 m2"
 IFHX-A-5,"Interface heat exchanger, water / ammonia, double wall",outside,799,-,-,duty,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 121 m2"
 IFHX-A-6,"Interface heat exchanger, water / ammonia, double wall",outside,799,-,-,standby,"CW 45/38, NH3 35/42 degC, log mean 3.0 K, U 2200: 121 m2"
-BHX-23-1,"Second way out, water / fin loop of the reactor",-,2042,-,-,standby,"Port hall, cold bay: CW 45/38, fin loop 35/42 degC, 227 m2"
-BHX-23-2,"Second way out, water / fin loop of the reactor",-,2042,-,-,standby,"Starboard hall, cold bay: CW 45/38, fin loop 35/42 degC, 227 m2"
+BHX-23-1,"Second way out, condenser water / shield water",-,2042,-,-,standby,"Port hall, cold bay: CW 45/38, shield water 18/30 degC, 39 m2"
+BHX-23-2,"Second way out, condenser water / shield water",-,2042,-,-,standby,"Starboard hall, cold bay: CW 45/38, shield water 18/30 degC, 39 m2"
 RAD-A-A,Radiator bank on top of the spine,outside,2042,-,-,duty,"12 panels 90 x 7.0 m, 7,560 m2, 399 W/m2 in shade, 218 in sun"
 RAD-A-B,Radiator bank under the spine,outside,2042,-,-,duty,"12 panels 90 x 7.0 m, 7,560 m2, 399 W/m2 in shade, 218 in sun"
 NCH-32-1,"Chiller of the nacelle units, screw",-,160,36,A,duty,Starboard cold bay: CHW 12/6 degC 5.5 L/s; CW 38/45 degC 6.5 L/s; COP 3.87

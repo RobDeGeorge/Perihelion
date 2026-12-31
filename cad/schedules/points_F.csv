@@ -1059,3 +1059,153 @@ SBP-15-1,pressure behind the pump low,DI,,"starts the pump, by hard wire"
 SBP-15-2,running,DI,,
 SBP-15-2,fault,DI,,
 SBP-15-2,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+PA-23-J,open,DO,,pre-action valve of the control cab
+PA-23-J,open and shut,DI,,pre-action valve of the control cab
+KS-23-J,open,DO,,key switch that frees the hoses
+KS-23-J,open and shut,DI,,key switch that frees the hoses
+GR-32-J-S,gas released,DI,,"switch room, jump hall, starboard"
+GR-32-J-S,"gas blocked, door open",DI,,"switch room, jump hall, starboard"
+GR-32-J-S,pressure of the bottles,AI,bar,"switch room, jump hall, starboard"
+GR-32-J-S,stop charging,DO,,"switch room, jump hall, starboard"
+GR-32-J-P,gas released,DI,,"switch room, jump hall, port"
+GR-32-J-P,"gas blocked, door open",DI,,"switch room, jump hall, port"
+GR-32-J-P,pressure of the bottles,AI,bar,"switch room, jump hall, port"
+GR-32-J-P,stop charging,DO,,"switch room, jump hall, port"
+GR-32-ES,gas released,DI,,"switch room, energy hall, starboard"
+GR-32-ES,"gas blocked, door open",DI,,"switch room, energy hall, starboard"
+GR-32-ES,pressure of the bottles,AI,bar,"switch room, energy hall, starboard"
+GR-32-ES,stop charging,DO,,"switch room, energy hall, starboard"
+GR-32-EP,gas released,DI,,"switch room, energy hall, port"
+GR-32-EP,"gas blocked, door open",DI,,"switch room, energy hall, port"
+GR-32-EP,pressure of the bottles,AI,bar,"switch room, energy hall, port"
+GR-32-EP,stop charging,DO,,"switch room, energy hall, port"
+N2-32-S,oxygen 1,AI,%,"gap of the round lead, starboard"
+N2-32-S,oxygen 2,AI,%,"gap of the round lead, starboard"
+N2-32-S,oxygen 3,AI,%,"gap of the round lead, starboard"
+N2-32-S,pressure,AI,kPa,"gap of the round lead, starboard"
+N2-32-S,"stop charging, by hard wire",DO,,"gap of the round lead, starboard"
+N2-32-P,oxygen 1,AI,%,"gap of the round lead, port"
+N2-32-P,oxygen 2,AI,%,"gap of the round lead, port"
+N2-32-P,oxygen 3,AI,%,"gap of the round lead, port"
+N2-32-P,pressure,AI,kPa,"gap of the round lead, port"
+N2-32-P,"stop charging, by hard wire",DO,,"gap of the round lead, port"
+N2-32-JS,oxygen 1,AI,%,"duct of the bars, jump hall starboard"
+N2-32-JS,oxygen 2,AI,%,"duct of the bars, jump hall starboard"
+N2-32-JS,oxygen 3,AI,%,"duct of the bars, jump hall starboard"
+N2-32-JS,pressure,AI,kPa,"duct of the bars, jump hall starboard"
+N2-32-JS,"stop charging, by hard wire",DO,,"duct of the bars, jump hall starboard"
+N2-32-JP,oxygen 1,AI,%,"duct of the bars, jump hall port"
+N2-32-JP,oxygen 2,AI,%,"duct of the bars, jump hall port"
+N2-32-JP,oxygen 3,AI,%,"duct of the bars, jump hall port"
+N2-32-JP,pressure,AI,kPa,"duct of the bars, jump hall port"
+N2-32-JP,"stop charging, by hard wire",DO,,"duct of the bars, jump hall port"
+N2-32-ES,oxygen 1,AI,%,"duct of the bars, energy hall starboard"
+N2-32-ES,oxygen 2,AI,%,"duct of the bars, energy hall starboard"
+N2-32-ES,oxygen 3,AI,%,"duct of the bars, energy hall starboard"
+N2-32-ES,pressure,AI,kPa,"duct of the bars, energy hall starboard"
+N2-32-ES,"stop charging, by hard wire",DO,,"duct of the bars, energy hall starboard"
+N2-32-EP,oxygen 1,AI,%,"duct of the bars, energy hall port"
+N2-32-EP,oxygen 2,AI,%,"duct of the bars, energy hall port"
+N2-32-EP,oxygen 3,AI,%,"duct of the bars, energy hall port"
+N2-32-EP,pressure,AI,kPa,"duct of the bars, energy hall port"
+N2-32-EP,"stop charging, by hard wire",DO,,"duct of the bars, energy hall port"
+GA-06-3,oxygen at FA-JMP-1-054,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-055,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-056,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-057,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-058,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-JMP-1-059,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-JMP-1-060,AI,%,in the control cab
+GA-06-3,oxygen at FA-JMP-1-061,AI,%,at the helium cold boxes and compressors
+GA-06-3,oxygen at FA-JMP-1-062,AI,%,at the helium cold boxes and compressors
+GA-06-3,oxygen at FA-JMP-1-063,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-JMP-1-064,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-021,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-022,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-023,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-024,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-ENS-1-025,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-021,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-022,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-023,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-024,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-ENP-1-025,AI,%,switch room: nitrogen takes the air away
+GA-06-3,jump drive hall: under 20.2 % at one,DI,,notice
+GA-06-3,jump drive hall: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
+GA-06-3,jump drive hall: under 18 % at two,DO,,breathing set only
+GA-06-3,jump drive hall: sensor faulty,DI,,
+GA-06-3,energy hall starboard: under 20.2 % at one,DI,,notice
+GA-06-3,energy hall starboard: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
+GA-06-3,energy hall starboard: under 18 % at two,DO,,breathing set only
+GA-06-3,energy hall starboard: sensor faulty,DI,,
+GA-06-3,energy hall port: under 20.2 % at one,DI,,notice
+GA-06-3,energy hall port: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
+GA-06-3,energy hall port: under 18 % at two,DO,,breathing set only
+GA-06-3,energy hall port: sensor faulty,DI,,
+GR-06RP04,sodium smoke 1,AI,%,sampling unit at the ceiling
+GR-06RP04,sodium smoke 2,AI,%,sampling unit over the tray
+GR-06RP04,wire on the tray,DI,,sodium closes the circuit
+GR-06RP04,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-06RP04,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
+GR-06RP04,door shut,DI,,argon only with the door shut
+GR-06RP04,hold button,DI,,"inside, beside the door"
+GR-06RP04,argon released,DI,,
+GR-06RP04,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-06RP04,"oxygen 2, 1.5 m",AI,%,
+GR-06RP04,oxygen in the corridor at the door,AI,%,0.3 m over the floor
+GR-06RP04,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
+GR-06RP04,outlet to space open,DI,,
+GR-06RP04,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
+GR-06RP07,sodium smoke 1,AI,%,sampling unit at the ceiling
+GR-06RP07,sodium smoke 2,AI,%,sampling unit over the tray
+GR-06RP07,wire on the tray,DI,,sodium closes the circuit
+GR-06RP07,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-06RP07,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
+GR-06RP07,door shut,DI,,argon only with the door shut
+GR-06RP07,hold button,DI,,"inside, beside the door"
+GR-06RP07,argon released,DI,,
+GR-06RP07,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-06RP07,"oxygen 2, 1.5 m",AI,%,
+GR-06RP07,oxygen in the corridor at the door,AI,%,0.3 m over the floor
+GR-06RP07,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
+GR-06RP07,outlet to space open,DI,,
+GR-06RP07,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
+GR-06RS04,sodium smoke 1,AI,%,sampling unit at the ceiling
+GR-06RS04,sodium smoke 2,AI,%,sampling unit over the tray
+GR-06RS04,wire on the tray,DI,,sodium closes the circuit
+GR-06RS04,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-06RS04,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
+GR-06RS04,door shut,DI,,argon only with the door shut
+GR-06RS04,hold button,DI,,"inside, beside the door"
+GR-06RS04,argon released,DI,,
+GR-06RS04,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-06RS04,"oxygen 2, 1.5 m",AI,%,
+GR-06RS04,oxygen in the corridor at the door,AI,%,0.3 m over the floor
+GR-06RS04,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
+GR-06RS04,outlet to space open,DI,,
+GR-06RS04,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
+GR-06RS07,sodium smoke 1,AI,%,sampling unit at the ceiling
+GR-06RS07,sodium smoke 2,AI,%,sampling unit over the tray
+GR-06RS07,wire on the tray,DI,,sodium closes the circuit
+GR-06RS07,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-06RS07,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
+GR-06RS07,door shut,DI,,argon only with the door shut
+GR-06RS07,hold button,DI,,"inside, beside the door"
+GR-06RS07,argon released,DI,,
+GR-06RS07,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-06RS07,"oxygen 2, 1.5 m",AI,%,
+GR-06RS07,oxygen in the corridor at the door,AI,%,0.3 m over the floor
+GR-06RS07,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
+GR-06RS07,outlet to space open,DI,,
+GR-06RS07,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
+GR-06RP07,"pressure of the main bottles, store 06RP06",AI,bar,
+GR-06RP07,"pressure of the reserve, store 06RP06",AI,bar,
+GR-06RP07,"oxygen, store 06RP06",AI,%,horn and lamp under 19.5 %
+GR-06RS07,"pressure of the main bottles, store 06RS06",AI,bar,
+GR-06RS07,"pressure of the reserve, store 06RS06",AI,bar,
+GR-06RS07,"oxygen, store 06RS06",AI,%,horn and lamp under 19.5 %
+GA-06-3,"oxygen at the foot of stairs L, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
+GA-06-3,"oxygen at the foot of stairs M, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
+GA-06-3,"oxygen at the foot of stairs N, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
+GA-06-3,"oxygen at the foot of stairs P, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
+GA-06-3,"oxygen at the foot of the lift pit, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %

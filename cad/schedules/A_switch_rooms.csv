@@ -1,0 +1,5 @@
+Door,Room,Hall,Side,Deck,"Floor, m",x,y,"Clear, m",Opens,"Walk to a refuge or stair, m",To,Sign outside,State
+SW-1S,Switch room one,Energy store starboard,S,32,-36,160.05,-146.62,1.00 x 2.10,"outward, bar inside",50.3,refuge R136,DANGER 100 000 V DC. OPEN ONLY DEAD AND EARTHED,proposed
+SW-2S,Switch room two,Jump drive hall,S,32,-36,24.02,-238.55,1.00 x 2.10,"outward, bar inside",20.8,refuge R134,DANGER 100 000 V DC. OPEN ONLY DEAD AND EARTHED,proposed
+SW-1P,Switch room one,Energy store port,P,32,-36,-160.05,-146.62,1.00 x 2.10,"outward, bar inside",49.5,refuge R139,DANGER 100 000 V DC. OPEN ONLY DEAD AND EARTHED,proposed
+SW-2P,Switch room two,Jump drive hall,P,32,-36,-24.02,-238.55,1.00 x 2.10,"outward, bar inside",36.3,refuge R135,DANGER 100 000 V DC. OPEN ONLY DEAD AND EARTHED,proposed

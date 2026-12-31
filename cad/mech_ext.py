@@ -18,11 +18,12 @@ def size_unit(q):
 def inlet(rid, a, b, far):
     """place of an inlet near the end a of the duct from a to b, where its neck passes beside the deep beams"""
     bm = [(l, hw) for l, hw in MR.beams(rid)]; v = np.subtract(b[:2], a[:2]); v = v/max(np.linalg.norm(v), 1e-9); f = lambda s: (*map(float, np.add(a[:2], v*s)), a[2]); return f(next((s for s in np.arange(0., far+.01, .05) if all(l.distance(Point(f(s)[:2])) > hw+.17 for l, hw in bm)), 0.))
+SIDE = {'24EP07': -1}                                  # the unit hangs on this side of the door: mirror of 24ES07, on the other side it would block the headers of module EPU-B/9
 def place(D, x):
     if x.get('geo'): return x.geo
     r = D.byid[x.room]; q = x.q; t, p, n, a, y0 = MR.frame(r); inn = r.fp.buffer(-.10); L, W, cat, carb = size_unit(q); top = TOP[1] if MR.beams(r.id) else TOP[0]; far = max(float(np.dot(np.subtract(c, p), n)) for c in r.fp.exterior.coords); P = lambda u, v: tuple(map(float, p+a*u+n*v)); an = math.degrees(math.atan2(a[1], a[0])); z = r.deck.z
     rect = lambda u0, u1, v0, v1: box(0, 0, 0, 0) if u1 <= u0 else affinity.affine_transform(box(u0, v0, u1, v1), [a[0], n[0], a[1], n[1], p[0], p[1]]); w0, wa = w_of_(q, H_D), w_of_(q/2, H_D); wo, wi = w_of_(q, H_OUT, 3.5), w_of_(q, H_IN, 2.5); best = None
-    for s in (1, -1):
+    for s in ((SIDE[x.room],) if x.room in SIDE else (1, -1)):
         for off in np.arange(.9, 4.01, .15):
             body = rect(*sorted((s*off, s*(off+L))), y0+.20, y0+.20+W)
             if not inn.contains(body): continue

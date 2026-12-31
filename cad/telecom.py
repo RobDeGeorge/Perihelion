@@ -153,7 +153,7 @@ def inward(p, rs):
     r = min(rs, key=lambda r: box(*r).distance(Point(p))); d = [(abs(p[0]-r[0]), (1., 0.)), (abs(p[0]-r[2]), (-1., 0.)), (abs(p[1]-r[1]), (0., 1.)), (abs(p[1]-r[3]), (0., -1.))]; return min(d)[1]
 if __name__ == '__main__':
     import telecom_sheets as TS
-    K.load(); model(); J = [(no, data_plan, (no, z, nm, c)) for no, z, nm, c in deck_sheets('T', 100)]+[(no, safety_plan, (no, z, nm, c)) for no, z, nm, c in deck_sheets('T', 150)]+[('T-190', halls_sheet, ('T-190',)), ('T-191', horn_sheet, ('T-191',)), ('T-192', spine_sheet, ('T-192',)), ('T-193', long_sheet, ('T-193',))]+__import__('telecom_prop_draw').jobs()+TS.jobs()
+    K.load(); model(); J = [(no, data_plan, (no, z, nm, c)) for no, z, nm, c in deck_sheets('T', 100)]+[(no, safety_plan, (no, z, nm, c)) for no, z, nm, c in deck_sheets('T', 150)]+[('T-190', halls_sheet, ('T-190',)), ('T-191', horn_sheet, ('T-191',)), ('T-192', spine_sheet, ('T-192',)), ('T-193', long_sheet, ('T-193',))]+__import__('telecom_prop_draw').jobs()+__import__('telecom_jump_draw').jobs()+TS.jobs()
     if sys.argv[1:] == ['check']: print(TS.files(), 'runs'); TS.checks(); sys.exit()
     K.run('T', 'Telecom', J, procs=2)
     if not sys.argv[1:]: print(TS.files(), 'runs'); TS.checks()

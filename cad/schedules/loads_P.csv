@@ -209,3 +209,21 @@ XV-15-22,"Motor valve, shield water",,15,0.75,480,3,normal,A,yes
 XV-15-23,"Motor valve, shield water",,15,0.75,480,3,normal,A,yes
 XV-15-24,"Motor valve, tunnel drain",,15,0.75,480,3,life safety,A+B,yes
 XV-35-1,"Motor valve, cistern drain",,35,0.37,480,3,normal,A,yes
+SU-32-5,"Sump pump, jump drive hall, starboard",,32,1.1,480,3,"jump drive, ready",JD,yes
+SU-32-6,"Sump pump, jump drive hall, port",,32,1.1,480,3,"jump drive, ready",JD,yes
+SU-32-7,"Sump pump, energy hall, starboard",,32,1.1,480,3,"jump drive, ready",JD,yes
+SU-32-8,"Sump pump, energy hall, port",,32,1.1,480,3,"jump drive, ready",JD,yes
+FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs only with the fuel cell",,32,1.5,480,3,life safety,A,yes
+FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs only with the fuel cell",,32,1.5,480,3,life safety,B,yes
+FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only with the fuel cell",,32,1.5,480,3,life safety,A,yes
+FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only with the fuel cell",,32,1.5,480,3,life safety,B,yes
+PW-24-1,"Product water pump, fuel cell A, runs only with it",24ES07,24,0.37,480,3,life safety,A,yes
+PW-24-2,"Product water pump, fuel cell B, runs only with it",24EP07,24,0.37,480,3,life safety,B,yes
+XV-15-25,"Motor valve, Shield water of the charge, starboard, suction, on the tank",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-26,"Motor valve, Shield water of the charge, starboard, suction, second",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-27,"Motor valve, Shield water of the charge, starboard, return, on the tank",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-28,"Motor valve, Shield water of the charge, starboard, return, second",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-29,"Motor valve, Shield water of the charge, port, suction, on the tank",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-30,"Motor valve, Shield water of the charge, port, suction, second",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-31,"Motor valve, Shield water of the charge, port, return, on the tank",,15,1.1,480,3,"jump drive, ready",JD,yes
+XV-15-32,"Motor valve, Shield water of the charge, port, return, second",,15,1.1,480,3,"jump drive, ready",JD,yes

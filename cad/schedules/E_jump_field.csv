@@ -1,0 +1,10 @@
+place,m from the axis,m along the axis,mT with 0.37 TJ in the field,mT with 2.32 TJ in the field
+"Corridor, middle of the ring",0.1,0.0,1944.45,4874.08
+"Corridor, aft gate",0.1,-33.7,491.39,1231.75
+"Corridor, bow gate",0.1,34.4,473.39,1186.62
+Control cab over the corridor,5.1,-31.0,562.03,1408.82
+"Reactor hall, aft cross corridor",0.1,-41.0,336.08,842.43
+Middle of the propellant halls,60.0,-54.0,59.05,148.02
+Energy hall,167.9,101.0,3.64,9.13
+"Cargo bays of the spine, middle",0.1,206.0,4.5,11.29
+Command tower and bow decks,58.6,526.0,0.27,0.68

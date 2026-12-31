@@ -12,7 +12,7 @@ _g = _num('build_engine_hall.py', r'GF, GI, GO = YB-([\d.]+), X0\+([\d.]+), X1-(
 L0, L1, M0, M1, SA, SB = _num('build_engine_hall.py', r'L0, L1, M0, M1, SA, SB = ([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+), (-[\d.]+), (-[\d.]+)'); FLIGHTS = int(_num('build_engine_hall.py', r'for i in range\((\d+)\): +# switchback stair')[0])
 GAL = [g for q in ((EX0, GF, EX1, EYB), (EX0, EYA+.4, GI, GF), (GO, EYA+.4, EX1, GF), (GI, BY-1.4, BI, BY+1.4), (BO, BY-1.4, GO, BY+1.4)) for g in both(*q)]; GAL = unary_union(GAL); STR = both(L0, SB-1.6, M1, SA+1.6); THR = both(AX-17, EYA, AX+17, -413)+both(AX-10, -413, AX+10, -395.3)
 PASS = both(EWX-.96, EYB, EWX+.96, R_['y0'])+[box(-EX0, ECY-.96, EX0, ECY+.96)]
-import arch_stores as ST; import arch_bays as BA; AFT = unary_union([*ENG, REACT, ST.HEATS, BA.ALL, *__import__('arch_fuel').HALLS])                          # what the aft sheet of deck 23 has to show beside its own rooms
+import arch_stores as ST; import arch_bays as BA; AFT = unary_union([*ENG, REACT, ST.HEATS, BA.ALL, *__import__('arch_fuel').HALLS, box(-42, -304, 42, -190)])                          # what the aft sheet of deck 23 has to show beside its own rooms
 rampz = lambda x: F*min(max((abs(x)-RX0)/(RX1-RX0), 0), 1)
 def frame_line(ax, g, c=HO, lw=.35, z=4.4, ls=(0, (9, 4))): draw(ax, g, 'none', c, lw, z, ls=ls)
 def draw_deck(ax, z, clip, T=None, fs=7):

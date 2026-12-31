@@ -81,7 +81,7 @@ XY-1|Fire and smoke dampers of the room, hold open|DO|24 V relay|on = open||chan
 SP-1|Set point, mode and lights from the wall unit (6 values)|network|room bus|||change|'''
 CROP_X = [('AT-1', 'CO2 in the hall', 'AI', '0-10 V, infrared', '0-2000 ppm', 'P2 over 1000 or under 250, 10 min', '5 min', 'plants take CO2 up while the lamps are on'), ('TT-3', 'Air at the lowest plant level', 'AI', '10k thermistor', '0-50 degC', 'P3 over 29, 15 min', '15 min', ''), ('MT-2', 'Humidity between the plants', 'AI', '0-10 V', '0-100 %', 'P3 over 85, 1 h', '15 min', ''), ('LC-1', 'Lamps: level, energy, order to dim or shed (4 values)', 'network', 'BACnet/IP', '', 'P3 no answer', '15 min', 'to the lighting panel of the hall')]
 from controls_fuel import FCL_T
-import controls_big as BIG, controls_prop as PRO
+import controls_big as BIG, controls_prop as PRO, controls_jump as JMP
 def T(txt, **k):
     o = []
     for l in txt.strip().split('\n'):
@@ -345,15 +345,17 @@ YS-1|Pump 1 runs|DI|current switch|closed = run|P2|change|
 YS-2|Pump 2 runs|DI|current switch|closed = run|P2|change|'''
 BHX_T = '''TT-1|Condenser water to the exchanger|AI|Pt1000, well|0-100 degC|P2 over 48|1 min|
 TT-2|Condenser water from the exchanger|AI|Pt1000, well|0-100 degC|P2 over 40, 10 min|1 min|
-TT-3|Fin loop to the exchanger|AI|Pt1000, well|0-100 degC|P2 over 35 while in use|1 min|above 35 the second way out is not free
+TT-3|Shield water to the exchanger|AI|Pt1000, well|0-50 degC|P3 over 22, P2 over 24 while in use|1 min|the tank is full of heat at 24; the jump drive uses it too
 FT-1|Condenser water flow|AI|4-20 mA, magnetic|0-120 %|P2 under 85 %, 30 s|1 min|
-DPT-1|Condenser water over fin loop pressure|AI|4-20 mA|-300-+300 kPa|P1 under 30|1 min|a leak must run towards the fin loop
+DPT-1|Condenser water over shield water pressure|AI|4-20 mA|-300-+300 kPa|P1 under 30|1 min|a leak must run towards the shield tank
 RT-1|Gamma radiation at the condenser water pipe|AI|4-20 mA|0.1-1000 uSv/h|P1 over 2 x background|1 min|also hardwired: shuts XV-1
 XV-1|Two shut-off valves, condenser water|DO|24 V relay|on = open||change|spring return; shut without power
 ZSC-1|Shut-off valves shut|DI|end switches in series|closed = shut|P2 not as ordered, 60 s|change|
 SC-1|Pump speed|AO|0-10 V|0-100 %||1 min|
-HS-1|Pump, start|DO|24 V relay|on = run||change|
-YS-1|Pump runs|DI|current switch|closed = run|P2|change|'''
+HS-1|Condenser water pump, start|DO|24 V relay|on = run||change|
+YS-1|Condenser water pump runs|DI|current switch|closed = run|P2|change|
+HS-2|Shield water pump BSWP, start|DO|24 V relay|on = run||change|IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P
+YS-2|Shield water pump BSWP runs|DI|current switch|closed = run|P2|change|'''
 H2X_T = '''AT-1|Hydrogen at the ceiling, sensor 1|AI|4-20 mA, catalytic|0-4 %|P2 over 0.4 %, P1 over 1.0 %|1 min|also hardwired: battery off line at 1.0 %
 AT-2|Hydrogen at the ceiling, sensor 2|AI|4-20 mA, catalytic|0-4 %|P2 over 0.4 %, P1 over 1.0 %|1 min|also hardwired: battery off line at 1.0 %
 TT-1|Air leaving the hydrogen catalyst|AI|Pt1000|0-300 degC|P2 over 120|1 min|warmer than the room = hydrogen is burned
@@ -453,7 +455,7 @@ XY-1|Tie dampers, open|DO|24 V relay|on = open||change|stay where they are witho
     ra = D.plant['aft'].rooms[-1]; add('GWP-%02d' % byid[ra].deck.no, 'FWP', ra, byid[ra].deck.no, next(v for v in pan.values() if v.room == ra and v.tag[-3:-1] == '-P'), T(FWP_T))
     import mech_fuel as FU
     for i, rm in enumerate(FU.FC_ROOMS): u = of[rm]; add(f'FCL-24-{i+1}', 'FCL', rm, 24, pan['CP-'+u.tag[5:]], T(FCL_T, n=f'{D.fuel.n//2}'))
-    BIG.add_all(D, add, pan, T); PRO.add_all(D, add, pan, T)
+    BIG.add_all(D, add, pan, T); PRO.add_all(D, add, pan, T); JMP.add_all(D, add, pan, T)
     if D.lobby: u = next(u for u in D.units if u.tag == D.lobby.unit); p = pan['CP-'+u.tag[5:]]; add('LOB-29', 'HALL', u.room, 29, p, T(HALL_T)); add(D.lobby.tag, 'HRU', u.room, 29, p, T(HRU_T)); zones.append(('29', -24, 'fwd')); add('PZ-29', 'CAB', u.room, 29, p, T(CAB_T)); add('SZ-29', 'SMK', u.room, 29, p, T(SMK_T))
     for e in E:
         if e.kind == 'SMK' and e.tag[3:] in vz: e.pts += T(VNT_T)
@@ -483,4 +485,4 @@ def points_rows(S):
     return o
 def unit(r):
     q = r.split(' '); return ' '.join(q[1:]) if len(q) > 1 else r if r in ('litres',) else ''
-CTRL_NAMES = {'DOAS': 'Air units (DOAS)', 'TIE': 'Tie dampers between duct zones', 'ROOM': 'Rooms: fan coil, flow controllers, fire dampers', 'CRAH': 'Precision coolers', 'HRU': 'Hangar, garden and hall units', 'KXU': 'Kitchen unit', 'CH': 'Chiller modules', 'CHW': 'Chilled water distribution', 'HHW': 'Heating water', 'RAD': 'Ammonia loop and radiators', 'DECKV': 'Deck valves, meters and leak detection', 'OGA': 'Oxygen makers', 'SAB': 'CO2 reduction', 'GAS': 'Gas store and make-up', 'TCC': 'Trace gas cleaning', 'CPR': 'Scrubber regeneration', 'CAB': 'Cabin pressure, per zone', 'SMK': 'Smoke control, per zone', 'BHD': 'Bulkhead dampers', 'H2X': 'Extract of battery and fuel cell rooms', 'SPF': 'Stair pressurisation', 'BAY': 'Hangar bays', 'HALL': 'Garden, holds and machine halls', 'RFG': 'Refrigeration racks of the cold store', 'RFC': 'Air coolers of the cold store', 'RFZ': 'Zones of the cold store and seed vault', 'FWP': 'Condenser water of the fabrication hall and of the generators', 'FCL': 'Fuel cell cooling loops', 'PDR': 'Pressure doors', 'BHX': 'Second way out through the heat exchanger halls', **BIG.NAMES, **PRO.NAMES}
+CTRL_NAMES = {'DOAS': 'Air units (DOAS)', 'TIE': 'Tie dampers between duct zones', 'ROOM': 'Rooms: fan coil, flow controllers, fire dampers', 'CRAH': 'Precision coolers', 'HRU': 'Hangar, garden and hall units', 'KXU': 'Kitchen unit', 'CH': 'Chiller modules', 'CHW': 'Chilled water distribution', 'HHW': 'Heating water', 'RAD': 'Ammonia loop and radiators', 'DECKV': 'Deck valves, meters and leak detection', 'OGA': 'Oxygen makers', 'SAB': 'CO2 reduction', 'GAS': 'Gas store and make-up', 'TCC': 'Trace gas cleaning', 'CPR': 'Scrubber regeneration', 'CAB': 'Cabin pressure, per zone', 'SMK': 'Smoke control, per zone', 'BHD': 'Bulkhead dampers', 'H2X': 'Extract of battery and fuel cell rooms', 'SPF': 'Stair pressurisation', 'BAY': 'Hangar bays', 'HALL': 'Garden, holds and machine halls', 'RFG': 'Refrigeration racks of the cold store', 'RFC': 'Air coolers of the cold store', 'RFZ': 'Zones of the cold store and seed vault', 'FWP': 'Condenser water of the fabrication hall and of the generators', 'FCL': 'Fuel cell cooling loops', 'PDR': 'Pressure doors', 'BHX': 'Second way out through the heat exchanger halls', **BIG.NAMES, **PRO.NAMES, **JMP.NAMES}

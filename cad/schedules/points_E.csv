@@ -742,3 +742,101 @@ PTW-35,Cistern: power off,DO,,"normal lights, tools and fans, as soon as a dump 
 BM-32-S,"Bond at the fill coupling, starboard",AI,ohm,over 10 ohm: XV-32-15 and 17 stay shut
 BM-32-P,"Bond at the fill coupling, port",AI,ohm,over 10 ohm: XV-32-16 and 18 stay shut
 BM-32-O,"Bond at the fill coupling, oxygen",AI,ohm,over 10 ohm: XV-32-33 and 34 stay shut
+IL-NA-1,"Sodium smoke, room 06RS07, detector 1 and 2",BI,,to the bridge
+IL-NA-1,"Trip: sodium pumps stop, valves shut, SSTG-A1 stops",BI,,hard wire
+IL-NA-1,Valves of the loop shut,BI,,
+IL-NA-1,"Argon: 30 s run, released, held",BI,,from GR-06RS07
+IL-NA-2,"Sodium smoke, room 06RP07, detector 1 and 2",BI,,to the bridge
+IL-NA-2,"Trip: sodium pumps stop, valves shut, SSTG-B1 stops",BI,,hard wire
+IL-NA-2,Valves of the loop shut,BI,,
+IL-NA-2,"Argon: 30 s run, released, held",BI,,from GR-06RP07
+IL-NA-3,"Sodium smoke, room 06RS04, detector 1 and 2",BI,,to the bridge
+IL-NA-3,"Trip: sodium pumps stop, valves shut, SSTG-A2 stops",BI,,hard wire
+IL-NA-3,Valves of the loop shut,BI,,
+IL-NA-3,"Argon: 30 s run, released, held",BI,,from GR-06RS04
+IL-NA-4,"Sodium smoke, room 06RP04, detector 1 and 2",BI,,to the bridge
+IL-NA-4,"Trip: sodium pumps stop, valves shut, SSTG-B2 stops",BI,,hard wire
+IL-NA-4,Valves of the loop shut,BI,,
+IL-NA-4,"Argon: 30 s run, released, held",BI,,from GR-06RP04
+IL-BS-1,"BSWP-23-1, 2 free to start: ammonia pumps NH3P-A off",BI,,"hard wire between the starters, both ways"
+IL-BS-1,"BSWP-23-1, 2 run",BI,,
+IL-J-1,"10 doors and gates shut and bolted, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"All 10 keys are in the key box KX-J, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"People count is zero in every zone, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Search buttons pressed in order, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"No emergency button pressed, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Refuges R132 to R141 empty, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Cold: lead and ring under 25 K, vacuum good, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"No fire alarm, oxygen over 19.5 %, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,Permit to charge,BI,,hard wire
+IL-J-1,Channels differ,BI,,alarm after 0.5 s
+IL-E-1,Wheel 1: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 2: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 3: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 4: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 5: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 6: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 7: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 8: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Doors free,BI,,
+IL-E-2,Wheel 1: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 2: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 3: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 4: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 5: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 6: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 7: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 8: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Doors free,BI,,
+SR-ES,Switch shut,BI,,
+SR-ES,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-ES,Main contact free to open,BI,,IL-S
+SR-ES,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-ES,Earth switch shut,BI,,
+SR-ES,"End of the lead, temperature",AI,K,alarm over 25
+SR-ES,"Resistor, temperature",AI,degC,
+SR-ES,Battery of LCP-J low,BI,,
+SR-EP,Switch shut,BI,,
+SR-EP,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-EP,Main contact free to open,BI,,IL-S
+SR-EP,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-EP,Earth switch shut,BI,,
+SR-EP,"End of the lead, temperature",AI,K,alarm over 25
+SR-EP,"Resistor, temperature",AI,degC,
+SR-EP,Battery of LCP-J low,BI,,
+SR-JS,Switch shut,BI,,
+SR-JS,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-JS,Main contact free to open,BI,,IL-S
+SR-JS,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-JS,Earth switch shut,BI,,
+SR-JS,"End of the lead, temperature",AI,K,alarm over 25
+SR-JS,"Resistor, temperature",AI,degC,
+SR-JS,Battery of LCP-J low,BI,,
+SR-JP,Switch shut,BI,,
+SR-JP,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-JP,Main contact free to open,BI,,IL-S
+SR-JP,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-JP,Earth switch shut,BI,,
+SR-JP,"End of the lead, temperature",AI,K,alarm over 25
+SR-JP,"Resistor, temperature",AI,degC,
+SR-JP,Battery of LCP-J low,BI,,
+HD-23-5,Loss of pressure: shut the gate,BO,,hard wire; the gate does the work of the old pressure door PD-23-1
+HD-23-5,Shut for a jump,BI,,"hard wire, IL-J-1"
+HD-23-5,Gate shut,BI,,two cam switches
+HD-23-5,Pressure on both sides equal,BI,,motor free only then
+HD-23-6,Loss of pressure: shut the gate,BO,,hard wire; the gate does the work of the old pressure door PD-23-1
+HD-23-6,Shut for a jump,BI,,"hard wire, IL-J-1"
+HD-23-6,Gate shut,BI,,two cam switches
+HD-23-6,Pressure on both sides equal,BI,,motor free only then
+TX-JD,Load,AI,kW,
+TX-JD,Winding temperature,AI,degC,
+JDS-1,"Main breaker, kW and kWh",network,kW,
+JDP-JMP,"Main breaker, kW and kWh",network,kW,
+JDP-ENS,"Main breaker, kW and kWh",network,kW,
+JDP-ENP,"Main breaker, kW and kWh",network,kW,
+JDP-HXS,"Main breaker, kW and kWh",network,kW,
+JDP-HXP,"Main breaker, kW and kWh",network,kW,
+AX-S,Converter from the wheels: fault,BI,,
+AX-P,Converter from the wheels: fault,BI,,
+BAT-S,Battery low,BI,,
+BAT-P,Battery low,BI,,

@@ -1,0 +1,5 @@
+Mark,What,Hall,Deck,x,y,Floor,"Size, m",For
+L1S,"Locker for telephones, 24 boxes of 0.30 x 0.30","Heat exchanger hall, hot bay, starboard",23,56.75,-304.23,+0,1.20 x 0.45 x 1.80,"propellant hall, starboard, and the oxygen rooms"
+L2S,"Rack for 24 radios, with charger","Heat exchanger hall, hot bay, starboard",23,57.70,-304.23,+0,0.60 x 0.45 x 1.80,"propellant hall, starboard, and the oxygen rooms"
+L1P,"Locker for telephones, 24 boxes of 0.30 x 0.30","Heat exchanger hall, hot bay, port",23,-56.75,-304.23,+0,1.20 x 0.45 x 1.80,"propellant hall, port, and the oxygen rooms"
+L2P,"Rack for 24 radios, with charger","Heat exchanger hall, hot bay, port",23,-57.70,-304.23,+0,0.60 x 0.45 x 1.80,"propellant hall, port, and the oxygen rooms"

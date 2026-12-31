@@ -1,23 +1,23 @@
 tag,kind,hall,made for,x,y,z,fibre m
 SP-PRS-1,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",63.84,-253.02,-31.5,
 SP-PRS-2,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",64.57,-268.21,-31.5,
-SP-PRS-3,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",45.92,-228.34,-31.5,
+SP-PRS-3,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",56.13,-228.96,-31.5,
 SP-PRS-4,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",53.67,-299.79,-31.5,
-SP-PRS-5,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",43.99,-266.28,-31.5,
-SP-PRS-6,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",44.7,-241.83,-31.5,
-SP-PRS-7,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",59.02,-268.2,-31.5,
-SP-PRS-8,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.64,-283.88,-31.5,
-SP-PRS-9,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",74.14,-246.63,-31.5,
-SP-PRS-10,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.94,-241.1,-31.5,
+SP-PRS-5,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",48.35,-217.38,-31.5,
+SP-PRS-6,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",72.7,-273.92,-31.5,
+SP-PRS-7,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-262.6,-31.5,
+SP-PRS-8,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",44.68,-288.19,-31.5,
+SP-PRS-9,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-231.73,-31.5,
+SP-PRS-10,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-274.62,-31.5,
 ET-PRS-1,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.48,-268.67,-34.6,
 ET-PRS-2,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-254.2,-34.6,
 ET-PRS-3,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.33,-294.07,-34.6,
 CAM-PRS-1,camera,"Propellant hall, starboard","Class I, Division 1, Group B",65.8,-260.86,-31.0,93
-CAM-PRS-2,camera,"Propellant hall, starboard","Class I, Division 1, Group B",76.66,-263.56,-31.0,100
-CAM-PRS-3,camera,"Propellant hall, starboard","Class I, Division 1, Group B",43.99,-267.48,-31.0,108
-CAM-PRS-4,camera,"Propellant hall, starboard","Class I, Division 1, Group B",42.63,-229.68,-31.0,147
+CAM-PRS-2,camera,"Propellant hall, starboard","Class I, Division 1, Group B",43.99,-266.28,-31.0,109
+CAM-PRS-3,camera,"Propellant hall, starboard","Class I, Division 1, Group B",78.39,-279.14,-31.0,87
+CAM-PRS-4,camera,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-225.23,-31.0,152
 RA-PRS-1,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",64.99,-252.66,-31.5,102
-RA-PRS-2,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",58.02,-267.85,-31.5,94
+RA-PRS-2,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",63.59,-267.82,-31.5,88
 GR-PRS-1,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",45.33,-270.46,-33.4,106
 SP-PRS-11,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-270.37,4.5,
 SP-PRS-12,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",74.05,-299.79,4.5,
@@ -43,40 +43,40 @@ GR-PRS-2,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, G
 GR-PRS-3,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",58.51,-299.73,2.6,33
 SP-PRS-20,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",45.84,-265.64,28.5,
 SP-PRS-21,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",73.94,-299.79,28.5,
-SP-PRS-22,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",67.85,-242.16,28.5,
+SP-PRS-22,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",68.7,-243.0,28.5,
 SP-PRS-23,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.94,-224.24,28.5,
-SP-PRS-24,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-291.79,28.5,
-SP-PRS-25,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",44.7,-261.86,28.5,
-SP-PRS-26,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",70.18,-244.88,28.5,
+SP-PRS-24,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",44.68,-288.19,28.5,
+SP-PRS-25,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",65.95,-240.7,28.5,
+SP-PRS-26,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-279.42,28.5,
 ET-PRS-7,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",44.43,-270.34,25.4,
-ET-PRS-8,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",45.83,-262.04,25.4,
+ET-PRS-8,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",44.7,-261.86,25.4,
 ET-PRS-9,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.33,-294.07,25.4,
 CAM-PRS-10,camera,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-258.48,29.0,117
 CAM-PRS-11,camera,"Propellant hall, starboard","Class I, Division 1, Group B",78.99,-296.64,29.0,68
-CAM-PRS-12,camera,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-237.21,29.0,138
-CAM-PRS-13,camera,"Propellant hall, starboard","Class I, Division 1, Group B",70.79,-245.92,29.0,110
+CAM-PRS-12,camera,"Propellant hall, starboard","Class I, Division 1, Group B",70.18,-244.88,29.0,111
+CAM-PRS-13,camera,"Propellant hall, starboard","Class I, Division 1, Group B",42.64,-229.16,29.0,146
 RA-PRS-6,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",47.54,-299.79,28.5,70
 RA-PRS-7,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",69.49,-243.91,28.5,110
 GR-PRS-4,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",43.23,-270.34,26.6,101
 SP-PRP-1,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-63.84,-253.02,-31.5,
 SP-PRP-2,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-64.57,-268.21,-31.5,
-SP-PRP-3,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-45.92,-228.34,-31.5,
+SP-PRP-3,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-56.13,-228.96,-31.5,
 SP-PRP-4,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-53.67,-299.79,-31.5,
-SP-PRP-5,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-43.99,-266.28,-31.5,
-SP-PRP-6,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-44.7,-241.83,-31.5,
-SP-PRP-7,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-59.02,-268.2,-31.5,
-SP-PRP-8,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.64,-283.88,-31.5,
-SP-PRP-9,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-74.14,-246.63,-31.5,
-SP-PRP-10,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.94,-241.1,-31.5,
+SP-PRP-5,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-48.35,-217.38,-31.5,
+SP-PRP-6,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-72.7,-273.92,-31.5,
+SP-PRP-7,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-262.6,-31.5,
+SP-PRP-8,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-44.68,-288.19,-31.5,
+SP-PRP-9,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-231.73,-31.5,
+SP-PRP-10,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-274.62,-31.5,
 ET-PRP-1,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.48,-268.67,-34.6,
 ET-PRP-2,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-254.2,-34.6,
 ET-PRP-3,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.33,-294.07,-34.6,
 CAM-PRP-1,camera,"Propellant hall, port","Class I, Division 1, Group B",-65.8,-260.86,-31.0,93
-CAM-PRP-2,camera,"Propellant hall, port","Class I, Division 1, Group B",-76.66,-263.56,-31.0,100
-CAM-PRP-3,camera,"Propellant hall, port","Class I, Division 1, Group B",-43.99,-267.48,-31.0,108
-CAM-PRP-4,camera,"Propellant hall, port","Class I, Division 1, Group B",-42.63,-229.68,-31.0,147
+CAM-PRP-2,camera,"Propellant hall, port","Class I, Division 1, Group B",-43.99,-266.28,-31.0,109
+CAM-PRP-3,camera,"Propellant hall, port","Class I, Division 1, Group B",-78.39,-279.14,-31.0,87
+CAM-PRP-4,camera,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-225.23,-31.0,152
 RA-PRP-1,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-64.99,-252.66,-31.5,102
-RA-PRP-2,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-58.02,-267.85,-31.5,94
+RA-PRP-2,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-63.59,-267.82,-31.5,88
 GR-PRP-1,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-45.33,-270.46,-33.4,106
 SP-PRP-11,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.43,-261.91,4.5,
 SP-PRP-12,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-60.79,-299.52,4.5,
@@ -101,102 +101,104 @@ CAM-PRP-11,camera,"Propellant hall, port","Class I, Division 1, Group B",-77.66,
 RA-PRP-3,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-252.58,4.5,98
 RA-PRP-4,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-79.44,-296.64,4.5,44
 RA-PRP-5,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-48.27,-270.56,4.5,74
-GR-PRP-2,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-42.58,-270.34,2.6,78
+GR-PRP-2,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-44.98,-270.34,2.6,76
 GR-PRP-3,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-62.85,-299.79,2.6,28
 SP-PRP-21,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-45.84,-265.64,28.5,
 SP-PRP-22,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-73.94,-299.79,28.5,
-SP-PRP-23,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-67.85,-242.16,28.5,
+SP-PRP-23,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-68.7,-243.0,28.5,
 SP-PRP-24,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.94,-224.24,28.5,
-SP-PRP-25,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-291.79,28.5,
-SP-PRP-26,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-44.7,-261.86,28.5,
-SP-PRP-27,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-70.18,-244.88,28.5,
+SP-PRP-25,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-44.68,-288.19,28.5,
+SP-PRP-26,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-65.95,-240.7,28.5,
+SP-PRP-27,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-279.42,28.5,
 ET-PRP-7,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-44.43,-270.34,25.4,
-ET-PRP-8,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-45.83,-262.04,25.4,
+ET-PRP-8,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-44.7,-261.86,25.4,
 ET-PRP-9,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.33,-294.07,25.4,
 CAM-PRP-12,camera,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-258.48,29.0,117
 CAM-PRP-13,camera,"Propellant hall, port","Class I, Division 1, Group B",-78.99,-296.64,29.0,68
-CAM-PRP-14,camera,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-237.21,29.0,138
-CAM-PRP-15,camera,"Propellant hall, port","Class I, Division 1, Group B",-70.79,-245.92,29.0,110
+CAM-PRP-14,camera,"Propellant hall, port","Class I, Division 1, Group B",-70.18,-244.88,29.0,111
+CAM-PRP-15,camera,"Propellant hall, port","Class I, Division 1, Group B",-42.64,-229.16,29.0,146
 RA-PRP-6,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-47.54,-299.79,28.5,70
 RA-PRP-7,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-69.49,-243.91,28.5,110
 GR-PRP-4,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-43.23,-270.34,26.6,101
-SP-OXU-1,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-12.63,-288.33,12.5,
-SP-OXU-2,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",36.33,-287.71,12.5,
-SP-OXU-3,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-26.4,-280.46,12.5,
-SP-OXU-4,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",10.48,-285.55,12.5,
-SP-OXU-5,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-295.79,12.5,
-SP-OXU-6,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",12.25,-298.61,12.5,
+SP-OXU-1,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-14.95,-288.92,12.5,
+SP-OXU-2,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",17.66,-286.49,12.5,
+SP-OXU-3,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",10.76,-279.39,12.5,
+SP-OXU-4,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-23.21,-298.61,12.5,
+SP-OXU-5,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",11.64,-293.03,12.5,
+SP-OXU-6,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-290.99,12.5,
 ET-OXU-1,emergency telephone,"Oxygen room, upper","stainless steel, clean for oxygen",0.47,-299.47,9.4,
 ET-OXU-2,emergency telephone,"Oxygen room, upper","stainless steel, clean for oxygen",5.96,-279.39,9.4,
 ET-OXU-3,emergency telephone,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-298.19,9.4,
-CAM-OXU-1,camera,"Oxygen room, upper","stainless steel, clean for oxygen",-11.59,-290.04,13.0,72
-CAM-OXU-2,camera,"Oxygen room, upper","stainless steel, clean for oxygen",11.64,-293.03,13.0,46
-CAM-OXU-3,camera,"Oxygen room, upper","stainless steel, clean for oxygen",3.56,-279.39,13.0,67
-RA-OXU-1,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",-20.49,-281.99,12.5,88
-RA-OXU-2,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",13.16,-279.39,12.5,57
+CAM-OXU-1,camera,"Oxygen room, upper","stainless steel, clean for oxygen",-13.79,-288.63,13.0,76
+CAM-OXU-2,camera,"Oxygen room, upper","stainless steel, clean for oxygen",38.79,-285.29,13.0,74
+CAM-OXU-3,camera,"Oxygen room, upper","stainless steel, clean for oxygen",-9.09,-279.39,13.0,80
+RA-OXU-1,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",-11.59,-290.04,12.5,71
 GR-OXU-1,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",0.44,-297.58,10.6,50
-GR-OXU-2,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",10.76,-279.39,10.6,58
+GR-OXU-2,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",4.76,-279.39,10.6,64
 SP-OXU-7,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-5.15,-299.41,28.5,
 SP-OXU-8,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",31.62,-280.26,28.5,
 SP-OXU-9,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-32.94,-278.47,28.5,
 SP-OXU-10,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",21.42,-297.44,28.5,
-SP-OXU-11,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-282.73,28.5,
+SP-OXU-11,horn speaker,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-283.93,28.5,
 ET-OXU-4,emergency telephone,"Oxygen room, upper","stainless steel, clean for oxygen",38.85,-296.8,25.4,
 ET-OXU-5,emergency telephone,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-296.53,25.4,
 ET-OXU-6,emergency telephone,"Oxygen room, upper","stainless steel, clean for oxygen",-37.31,-278.21,25.4,
 CAM-OXU-4,camera,"Oxygen room, upper","stainless steel, clean for oxygen",-1.58,-297.44,29.0,70
 CAM-OXU-5,camera,"Oxygen room, upper","stainless steel, clean for oxygen",-5.15,-278.6,29.0,93
 CAM-OXU-6,camera,"Oxygen room, upper","stainless steel, clean for oxygen",-38.79,-294.73,29.0,110
-RA-OXU-3,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",-11.6,-299.44,28.5,78
-RA-OXU-4,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",10.77,-278.63,28.5,76
+RA-OXU-2,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",-11.6,-299.44,28.5,78
+RA-OXU-3,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",10.77,-278.63,28.5,76
 GR-OXU-3,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",38.85,-298.0,26.6,75
 GR-OXU-4,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",-38.57,-298.07,26.6,104
-SP-OXL-1,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",7.59,-298.77,-31.5,
+SP-OXL-1,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",7.59,-298.79,-31.5,
 SP-OXL-2,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-280.33,-31.5,
 SP-OXL-3,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-279.46,-31.5,
 SP-OXL-4,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-8.56,-299.79,-31.5,
-SP-OXL-5,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",22.58,-278.64,-31.5,
-SP-OXL-6,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-282.57,-31.5,
-SP-OXL-7,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-22.71,-282.83,-31.5,
-SP-OXL-8,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-17.85,-288.29,-31.5,
-SP-OXL-9,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",25.67,-283.29,-31.5,
+SP-OXL-5,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-282.55,-31.5,
+SP-OXL-6,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",20.79,-287.83,-31.5,
+SP-OXL-7,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-20.23,-283.29,-31.5,
+SP-OXL-8,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",16.22,-278.41,-31.5,
+SP-OXL-9,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-7.19,-278.21,-31.5,
 SP-OXL-10,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-292.57,-31.5,
-SP-OXL-11,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-292.55,-31.5,
-SP-OXL-12,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-3.09,-278.21,-31.5,
-SP-OXL-13,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",9.97,-283.29,-31.5,
-SP-OXL-14,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-291.46,-31.5,
-SP-OXL-15,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-293.53,-31.5,
-SP-OXL-16,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",23.25,-288.29,-31.5,
-SP-OXL-17,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-8.76,-292.11,-31.5,
-SP-OXL-18,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",8.77,-288.29,-31.5,
-SP-OXL-19,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-14.89,-278.21,-31.5,
-SP-OXL-20,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-289.93,-31.5,
-SP-OXL-21,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-19.0,-278.21,-31.5,
-SP-OXL-22,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-10.65,-278.35,-31.5,
-SP-OXL-23,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-281.86,-31.5,
+SP-OXL-11,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-282.57,-31.5,
+SP-OXL-12,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-20.23,-288.29,-31.5,
+SP-OXL-13,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",8.21,-287.55,-31.5,
+SP-OXL-14,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-293.53,-31.5,
+SP-OXL-15,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-3.07,-292.11,-31.5,
+SP-OXL-16,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-287.86,-31.5,
+SP-OXL-17,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",24.47,-283.29,-31.5,
+SP-OXL-18,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-4.53,-283.29,-31.5,
+SP-OXL-19,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",26.63,-299.79,-31.5,
+SP-OXL-20,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.51,-278.21,-31.5,
+SP-OXL-21,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",9.95,-288.29,-31.5,
+SP-OXL-22,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",7.84,-282.63,-31.5,
+SP-OXL-23,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-287.53,-31.5,
+SP-OXL-24,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",22.71,-287.57,-31.5,
+SP-OXL-25,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-293.86,-31.5,
 ET-OXL-1,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",38.85,-296.8,-34.6,
 ET-OXL-2,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-296.53,-34.6,
 ET-OXL-3,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",-37.31,-278.21,-34.6,
-CAM-OXL-1,camera,"Oxygen room, lower","stainless steel, clean for oxygen",6.61,-299.07,-31.0,63
+CAM-OXL-1,camera,"Oxygen room, lower","stainless steel, clean for oxygen",5.19,-299.38,-31.0,64
 CAM-OXL-2,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-5.15,-278.6,-31.0,95
-CAM-OXL-3,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-287.53,-31.0,120
+CAM-OXL-3,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-285.13,-31.0,122
 CAM-OXL-4,camera,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-285.46,-31.0,92
-CAM-OXL-5,camera,"Oxygen room, lower","stainless steel, clean for oxygen",20.79,-287.83,-31.0,71
-CAM-OXL-6,camera,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-287.57,-31.0,78
-CAM-OXL-7,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-20.25,-283.29,-31.0,105
-CAM-OXL-8,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-9.96,-292.11,-31.0,86
-CAM-OXL-9,camera,"Oxygen room, lower","stainless steel, clean for oxygen",24.63,-278.21,-31.0,85
-CAM-OXL-10,camera,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-287.57,-31.0,68
-CAM-OXL-11,camera,"Oxygen room, lower","stainless steel, clean for oxygen",11.43,-292.11,-31.0,65
-CAM-OXL-12,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-282.57,-31.0,98
-CAM-OXL-13,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-19.96,-292.11,-31.0,96
-CAM-OXL-14,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-38.51,-278.21,-31.0,129
-RA-OXL-1,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-5.31,-299.36,-31.5,75
+CAM-OXL-5,camera,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-292.57,-31.0,73
+CAM-OXL-6,camera,"Oxygen room, lower","stainless steel, clean for oxygen",23.53,-292.11,-31.0,70
+CAM-OXL-7,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-19.97,-292.11,-31.0,96
+CAM-OXL-8,camera,"Oxygen room, lower","stainless steel, clean for oxygen",11.44,-292.11,-31.0,65
+CAM-OXL-9,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-8.21,-287.83,-31.0,89
+CAM-OXL-10,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-23.26,-287.11,-31.0,105
+CAM-OXL-11,camera,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-287.57,-31.0,68
+CAM-OXL-12,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-287.57,-31.0,93
+CAM-OXL-13,camera,"Oxygen room, lower","stainless steel, clean for oxygen",15.22,-278.21,-31.0,75
+CAM-OXL-14,camera,"Oxygen room, lower","stainless steel, clean for oxygen",25.93,-287.11,-31.0,77
+RA-OXL-1,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",4.19,-299.07,-31.5,66
 RA-OXL-2,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-32.94,-278.47,-31.5,123
-RA-OXL-3,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-280.66,-31.5,97
-RA-OXL-4,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",7.52,-278.21,-31.5,83
-RA-OXL-5,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",23.27,-283.29,-31.5,79
-RA-OXL-6,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-292.57,-31.5,74
+RA-OXL-3,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-281.86,-31.5,96
+RA-OXL-4,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",1.99,-294.05,-31.5,73
+RA-OXL-5,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",7.52,-278.21,-31.5,83
+RA-OXL-6,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-291.13,-31.5,117
+RA-OXL-7,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",20.23,-292.11,-31.5,67
 GR-OXL-1,gas alarm repeater,"Oxygen room, lower","stainless steel, clean for oxygen",38.85,-298.0,-33.4,82
 GR-OXL-2,gas alarm repeater,"Oxygen room, lower","stainless steel, clean for oxygen",-38.41,-298.56,-33.4,111
 SP-SHD-1,horn speaker,Shield tank tunnel,IP67,18.37,-324.56,41.4,
@@ -218,26 +220,128 @@ SP-CST-3,horn speaker,Cistern,"IP67, power only with a permit",-5.0,-379.75,-43.
 SP-CST-4,horn speaker,Cistern,"IP67, power only with a permit",5.0,-328.25,-43.5,
 SP-CST-5,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-309.75,-43.5,
 SP-CST-6,horn speaker,Cistern,"IP67, power only with a permit",45.0,-378.25,-43.5,
-SP-CST-7,horn speaker,Cistern,"IP67, power only with a permit",-5.0,-369.75,-43.5,
+SP-CST-7,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-359.75,-43.5,
 SP-CST-8,horn speaker,Cistern,"IP67, power only with a permit",45.0,-309.75,-43.5,
-SP-CST-9,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-359.75,-43.5,
-SP-CST-10,horn speaker,Cistern,"IP67, power only with a permit",5.0,-379.75,-43.5,
+SP-CST-9,horn speaker,Cistern,"IP67, power only with a permit",15.0,-379.75,-43.5,
 ET-CST-1,emergency telephone,Cistern,"IP67, power only with a permit",-15.0,-379.75,-46.6,
-ET-CST-2,emergency telephone,Cistern,"IP67, power only with a permit",15.0,-379.75,-46.6,
+ET-CST-2,emergency telephone,Cistern,"IP67, power only with a permit",25.0,-379.75,-46.6,
 ET-CST-3,emergency telephone,Cistern,"IP67, power only with a permit",15.0,-328.25,-46.6,
 ET-CST-4,emergency telephone,Cistern,"IP67, power only with a permit",-55.0,-328.25,-46.6,
-ET-CST-5,emergency telephone,Cistern,"IP67, power only with a permit",15.0,-368.25,-46.6,
 CAM-CST-1,camera,Cistern,"IP67, power only with a permit",15.0,-339.75,-43.0,98
 CAM-CST-2,camera,Cistern,"IP67, power only with a permit",-25.0,-349.75,-43.0,67
 CAM-CST-3,camera,Cistern,"IP67, power only with a permit",-15.0,-338.25,-43.0,70
-CAM-CST-4,camera,Cistern,"IP67, power only with a permit",25.0,-379.75,-43.0,68
+CAM-CST-4,camera,Cistern,"IP67, power only with a permit",15.0,-349.75,-43.0,88
 CAM-CST-5,camera,Cistern,"IP67, power only with a permit",25.0,-328.25,-43.0,120
-CAM-CST-6,camera,Cistern,"IP67, power only with a permit",-55.0,-349.75,-43.0,97
-CAM-CST-7,camera,Cistern,"IP67, power only with a permit",25.0,-349.75,-43.0,98
+CAM-CST-6,camera,Cistern,"IP67, power only with a permit",-15.0,-369.75,-43.0,38
+CAM-CST-7,camera,Cistern,"IP67, power only with a permit",55.0,-369.75,-43.0,108
 RA-CST-1,radio antenna,Cistern,"IP67, power only with a permit",5.0,-329.75,-43.5,98
 RA-CST-2,radio antenna,Cistern,"IP67, power only with a permit",5.0,-368.25,-43.5,59
 GR-CST-1,gas alarm repeater,Cistern,"IP67, power only with a permit",-25.0,-379.75,-45.4,35
 GR-CST-2,gas alarm repeater,Cistern,"IP67, power only with a permit",15.0,-378.25,-45.4,57
+SP-JMP-1,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-227.28,-31.5,
+SP-JMP-2,horn speaker,Jump drive hall,"no iron, power off before the jump",-25.93,-224.14,-31.5,
+SP-JMP-3,horn speaker,Jump drive hall,"no iron, power off before the jump",20.39,-225.55,-31.5,
+SP-JMP-4,horn speaker,Jump drive hall,"no iron, power off before the jump",-16.14,-255.59,-31.5,
+SP-JMP-5,horn speaker,Jump drive hall,"no iron, power off before the jump",-21.43,-201.31,-31.5,
+SP-JMP-6,horn speaker,Jump drive hall,"no iron, power off before the jump",37.47,-250.47,-31.5,
+SP-JMP-7,horn speaker,Jump drive hall,"no iron, power off before the jump",26.8,-190.47,-31.5,
+SP-JMP-8,horn speaker,Jump drive hall,"no iron, power off before the jump",29.71,-242.87,-31.5,
+SP-JMP-9,horn speaker,Jump drive hall,"no iron, power off before the jump",-9.18,-190.6,-31.5,
+SP-JMP-10,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-216.36,-31.5,
+SP-JMP-11,horn speaker,Jump drive hall,"no iron, power off before the jump",-2.85,-245.03,-31.5,
+ET-JMP-1,emergency telephone,Jump drive hall,"no iron, power off before the jump",-29.71,-208.64,-34.6,
+ET-JMP-2,emergency telephone,Jump drive hall,"no iron, power off before the jump",31.49,-242.8,-34.6,
+ET-JMP-3,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.85,-226.67,-34.6,
+ET-JMP-4,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.85,-211.56,-34.6,
+ET-JMP-5,emergency telephone,Jump drive hall,"no iron, power off before the jump",-37.79,-261.39,-34.6,
+CAM-JMP-1,camera,Jump drive hall,"no iron, power off before the jump",2.85,-226.08,-31.0,167
+CAM-JMP-2,camera,Jump drive hall,"no iron, power off before the jump",-2.85,-240.23,-31.0,159
+CAM-JMP-3,camera,Jump drive hall,"no iron, power off before the jump",-19.83,-204.3,-31.0,211
+RA-JMP-1,radio antenna,Jump drive hall,"no iron, power off before the jump",2.85,-224.88,-31.5,169
+GR-JMP-1,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-31.49,-208.54,-33.4,221
+GR-JMP-2,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",31.49,-244.0,-33.4,169
+SP-JMP-12,horn speaker,Jump drive hall,"no iron, power off before the jump",-23.02,-200.26,4.5,
+SP-JMP-13,horn speaker,Jump drive hall,"no iron, power off before the jump",22.01,-200.26,4.5,
+SP-JMP-14,horn speaker,Jump drive hall,"no iron, power off before the jump",26.35,-251.74,4.5,
+SP-JMP-15,horn speaker,Jump drive hall,"no iron, power off before the jump",-20.33,-251.74,4.5,
+SP-JMP-16,horn speaker,Jump drive hall,"no iron, power off before the jump",-33.44,-226.37,4.5,
+SP-JMP-17,horn speaker,Jump drive hall,"no iron, power off before the jump",6.2,-261.79,4.5,
+SP-JMP-18,horn speaker,Jump drive hall,"no iron, power off before the jump",30.41,-200.26,4.5,
+SP-JMP-19,horn speaker,Jump drive hall,"no iron, power off before the jump",-13.13,-251.74,4.5,
+SP-JMP-20,horn speaker,Jump drive hall,"no iron, power off before the jump",-31.67,-190.5,4.5,
+SP-JMP-21,horn speaker,Jump drive hall,"no iron, power off before the jump",37.58,-201.51,4.5,
+ET-JMP-6,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-260.3,1.4,
+ET-JMP-7,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-192.42,1.4,
+ET-JMP-8,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.89,-253.5,1.4,
+ET-JMP-9,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.89,-197.81,1.4,
+ET-JMP-10,emergency telephone,Jump drive hall,"no iron, power off before the jump",-33.44,-210.32,1.4,
+ET-JMP-11,emergency telephone,Jump drive hall,"no iron, power off before the jump",7.16,-254.98,1.4,
+ET-JMP-12,emergency telephone,Jump drive hall,"no iron, power off before the jump",33.44,-241.94,1.4,
+CAM-JMP-4,camera,Jump drive hall,"no iron, power off before the jump",-33.44,-225.17,5.0,168
+CAM-JMP-5,camera,Jump drive hall,"no iron, power off before the jump",33.62,-226.36,5.0,150
+RA-JMP-2,radio antenna,Jump drive hall,"no iron, power off before the jump",-33.44,-227.57,4.5,166
+RA-JMP-3,radio antenna,Jump drive hall,"no iron, power off before the jump",33.44,-224.91,4.5,152
+GR-JMP-3,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",2.89,-253.26,2.6,106
+GR-JMP-4,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",2.89,-197.78,2.6,162
+GR-JMP-5,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-2.89,-260.55,2.6,105
+GR-JMP-6,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-2.89,-191.96,2.6,173
+GR-JMP-7,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-33.44,-207.92,2.6,188
+GR-JMP-8,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",8.94,-254.63,2.6,100
+GR-JMP-9,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",33.44,-244.34,2.6,135
+SP-ENS-1,horn speaker,"Energy hall, starboard",IP65,168.81,-116.55,-32.6,
+SP-ENS-2,horn speaker,"Energy hall, starboard",IP65,152.54,-135.95,-32.6,
+SP-ENS-3,horn speaker,"Energy hall, starboard",IP65,168.72,-148.81,-32.6,
+SP-ENS-4,horn speaker,"Energy hall, starboard",IP65,156.88,-100.19,-32.6,
+SP-ENS-5,horn speaker,"Energy hall, starboard",IP65,168.81,-105.02,-32.6,
+ET-ENS-1,emergency telephone,"Energy hall, starboard",IP65,157.9,-149.81,-34.6,
+ET-ENS-2,emergency telephone,"Energy hall, starboard",IP65,158.64,-114.51,-34.6,
+CAM-ENS-1,camera,"Energy hall, starboard",IP65,152.19,-140.48,-32.0,142
+CAM-ENS-2,camera,"Energy hall, starboard",IP65,166.44,-100.19,-32.0,196
+RA-ENS-1,radio antenna,"Energy hall, starboard",IP65,152.19,-133.81,-32.6,149
+GR-ENS-1,gas alarm repeater,"Energy hall, starboard",IP65,152.19,-148.34,-33.4,135
+GR-ENS-2,gas alarm repeater,"Energy hall, starboard",IP65,156.91,-115.12,-33.4,173
+SP-ENS-6,horn speaker,"Energy hall, starboard",IP65,156.81,-130.61,-20.6,
+SP-ENS-7,horn speaker,"Energy hall, starboard",IP65,166.19,-109.28,-20.6,
+SP-ENS-8,horn speaker,"Energy hall, starboard",IP65,165.8,-149.81,-20.6,
+ET-ENS-3,emergency telephone,"Energy hall, starboard",IP65,152.19,-113.66,-22.6,
+CAM-ENS-3,camera,"Energy hall, starboard",IP65,156.81,-135.41,-20.0,140
+RA-ENS-2,radio antenna,"Energy hall, starboard",IP65,156.81,-136.61,-20.6,139
+SP-ENS-9,horn speaker,"Energy hall, starboard",IP65,156.81,-130.77,-8.6,
+SP-ENS-10,horn speaker,"Energy hall, starboard",IP65,166.19,-117.82,-8.6,
+SP-ENS-11,horn speaker,"Energy hall, starboard",IP65,152.35,-143.39,-8.6,
+ET-ENS-4,emergency telephone,"Energy hall, starboard",IP65,151.74,-149.81,-10.6,
+ET-ENS-5,emergency telephone,"Energy hall, starboard",IP65,156.81,-113.18,-10.6,
+CAM-ENS-4,camera,"Energy hall, starboard",IP65,168.81,-138.08,-8.0,137
+RA-ENS-3,radio antenna,"Energy hall, starboard",IP65,168.81,-139.28,-8.6,136
+GR-ENS-3,gas alarm repeater,"Energy hall, starboard",IP65,146.69,-145.81,-9.4,108
+GR-ENS-4,gas alarm repeater,"Energy hall, starboard",IP65,156.81,-116.78,-9.4,148
+SP-ENP-1,horn speaker,"Energy hall, port",IP65,-168.81,-116.55,-32.6,
+SP-ENP-2,horn speaker,"Energy hall, port",IP65,-152.54,-135.95,-32.6,
+SP-ENP-3,horn speaker,"Energy hall, port",IP65,-168.72,-148.81,-32.6,
+SP-ENP-4,horn speaker,"Energy hall, port",IP65,-156.88,-100.19,-32.6,
+SP-ENP-5,horn speaker,"Energy hall, port",IP65,-168.81,-105.02,-32.6,
+ET-ENP-1,emergency telephone,"Energy hall, port",IP65,-157.9,-149.81,-34.6,
+ET-ENP-2,emergency telephone,"Energy hall, port",IP65,-158.64,-114.51,-34.6,
+CAM-ENP-1,camera,"Energy hall, port",IP65,-152.19,-140.48,-32.0,142
+CAM-ENP-2,camera,"Energy hall, port",IP65,-166.44,-100.19,-32.0,196
+RA-ENP-1,radio antenna,"Energy hall, port",IP65,-152.19,-133.81,-32.6,149
+GR-ENP-1,gas alarm repeater,"Energy hall, port",IP65,-152.19,-148.34,-33.4,135
+GR-ENP-2,gas alarm repeater,"Energy hall, port",IP65,-156.91,-115.12,-33.4,173
+SP-ENP-6,horn speaker,"Energy hall, port",IP65,-156.81,-130.61,-20.6,
+SP-ENP-7,horn speaker,"Energy hall, port",IP65,-166.19,-109.28,-20.6,
+SP-ENP-8,horn speaker,"Energy hall, port",IP65,-165.8,-149.81,-20.6,
+ET-ENP-3,emergency telephone,"Energy hall, port",IP65,-152.19,-113.66,-22.6,
+CAM-ENP-3,camera,"Energy hall, port",IP65,-156.81,-135.41,-20.0,140
+RA-ENP-2,radio antenna,"Energy hall, port",IP65,-156.81,-136.61,-20.6,139
+SP-ENP-9,horn speaker,"Energy hall, port",IP65,-156.81,-130.77,-8.6,
+SP-ENP-10,horn speaker,"Energy hall, port",IP65,-166.19,-117.82,-8.6,
+SP-ENP-11,horn speaker,"Energy hall, port",IP65,-152.35,-143.39,-8.6,
+ET-ENP-4,emergency telephone,"Energy hall, port",IP65,-151.74,-149.81,-10.6,
+ET-ENP-5,emergency telephone,"Energy hall, port",IP65,-156.81,-113.18,-10.6,
+CAM-ENP-4,camera,"Energy hall, port",IP65,-168.81,-138.08,-8.0,137
+RA-ENP-3,radio antenna,"Energy hall, port",IP65,-168.81,-139.28,-8.6,136
+GR-ENP-3,gas alarm repeater,"Energy hall, port",IP65,-146.69,-145.81,-9.4,108
+GR-ENP-4,gas alarm repeater,"Energy hall, port",IP65,-156.81,-116.78,-9.4,148
 GR-PRS-5,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",56.4,-304.35,2.6,30
 GR-PRP-5,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-56.4,-304.35,2.6,30
 GR-OXU-5,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",40.5,-295.1,26.6,79

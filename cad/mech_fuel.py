@@ -3,6 +3,7 @@ heat_list() = the only input from the electrical set: schedules/E_heat.csv, the 
 import csv, math, os, re, collections, basis as B
 HERE = os.path.dirname(os.path.abspath(__file__)); SCH = os.path.join(HERE, 'schedules')
 GEN_ROOMS = ('06RP04', '06RP07', '06RS04', '06RS07'); FC_ROOMS = ('24EP07', '24ES07')
+HOST = {'06RP04': '06RP03', '06RP07': '06RP06', '06RS04': '06RS03', '06RS07': '06RS06'}      # generator rooms with sodium: no water in them, their fan coils stand in this store, M-246
 FC_EFF, TO_WATER, FC_AIR = .55, .90, .01              # efficiency as in the electrical set; share of the generator loss that its water cooler takes; share of the fuel cell heat that reaches the room, the housings are cooled by the loop
 FC_T, FC_NH3 = (70., 55.), (65., 50.)                 # degC, flow and return: cell loop, ammonia
 LEAK_A, LEAK_CD, LEAK_P, H2_LIM, H2_MIX = 1.0, .8, 500., .04, 1.25      # hydrogen leak for the extract: hole in mm2, flow factor, kPa over the room; lower limit 4 %; factor for uneven mixing

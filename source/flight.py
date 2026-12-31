@@ -1,7 +1,7 @@
 """The outside of the ship, built the way flight hardware is: everything has a job and a size that follows from it. Import before `from kit import *`: it replaces kit's random armour plates and clutter for the hull build only.
 Sources of the numbers: radiator banks from cad/mech_plant.py (sheet M-224), panel pitch from the web frames in cad/basis.py, waste heat of the generators from cad/elec_model.py.
 check_outside.py measures the result."""
-import math, kit
+import math, kit, feet
 from kit import V, M, HULL, MECH, GLASS, WHITE, OFF, PALE, GREY, DARK, GUN, Skin, Sec, lerp, shade, frame, box, cyl, obox, LOD
 WEBF = 4.8                                   # m, web frames of the hull (basis.WEB): every shield panel ends on one, because that is where its standoffs are bolted
 PANEL = 2*WEBF*(2 if LOD else 1)
@@ -69,13 +69,24 @@ def plate(s, p, col=OFF, size=17, h=.9, gre=0, base=DARK, mat=HULL, var=0, paint
     f, a, b, n, la, lb = frame(p)
     if n.length < 1e-6: return
     if LOD == 2 or min(la, lb) < 1.5: c = paint(s.M @ f(.5, .5), col) if paint else col; s.face(p, mat, col if c is CHECK else c); return
-    n.normalize(); s.face(p, HULL, DARK); P = [V(x) for x in p]; U = cuts((P[0]+P[3])/2, (P[1]+P[2])/2); W = cuts((P[0]+P[1])/2, (P[3]+P[2])/2); W = W if rows is None else [i/rows for i in range(rows+1)]; hh = min(h, .6); g = .09
+    n.normalize(); s.face(p, HULL, DARK); P = [V(x) for x in p]; U = cuts((P[0]+P[3])/2, (P[1]+P[2])/2); W = cuts((P[0]+P[1])/2, (P[3]+P[2])/2); W = W if rows is None else [i/rows for i in range(rows+1)]; hh = min(h, .6); g = .09; done = []
     for u0, u1 in zip(U, U[1:]):
         for iv, (v0, v1) in enumerate(zip(W, W[1:])):
             du, dv = min(g/la, (u1-u0)*.2), min(g/lb, (v1-v0)*.2); c = paint(s.M @ f((u0+u1)/2, (v0+v1)/2), col) if paint else col
             if c is CHECK: c = BLACK if (iv+int((s.M @ f((u0+u1)/2, .5)).y//PANEL)) % 2 else WHITE_PAINT
-            q = [f(u0+du, v0+dv), f(u1-du, v0+dv), f(u1-du, v1-dv), f(u0+du, v1-dv)]; t = [k+n*hh for k in q]; _count[0] += 7; bays = lambda x: max(1, round(x/WEBF)); s.face(t, mat, Skin(c, bilinear([s.M @ k for k in t], _count[0] % 24, _count[0]//24 % 24, bays((u1-u0)*la), bays((v1-v0)*lb))) if mat == HULL else c)
+            q = [f(u0+du, v0+dv), f(u1-du, v0+dv), f(u1-du, v1-dv), f(u0+du, v1-dv)]; t = [k+n*hh for k in q]; _count[0] += 7; i0 = len(s.f); bays = lambda x: max(1, round(x/WEBF)); s.face(t, mat, Skin(c, bilinear([s.M @ k for k in t], _count[0] % 24, _count[0]//24 % 24, bays((u1-u0)*la), bays((v1-v0)*lb))) if mat == HULL else c)
             for i in range(4): j = (i+1) % 4; s.face([q[i], q[j], t[j], t[i]], mat, shade(c, .7))
+            done.append((i0, len(s.f), [s.M @ k for k in q], c))
+    if mat == HULL: up = 1 if (s.M.to_3x3() @ n).z > 0 else -1; feet.FIELDS.append(feet.Field(s, [s.M @ k for k in P], hh, done, up))
+def roof(s, B, col):
+    """flat roof: panels on the web frames, cut to the outline of the roof, clear of the parapet"""
+    if LOD: return
+    z = B[0][2]; edge = feet.plan(B).buffer(-1.3, join_style=2); x0, y0, x1, y1 = edge.bounds; f = feet.Field(s, [V((x, y, z)) for x, y in list(edge.exterior.coords)[:-1]], .5, [], 1); feet.FIELDS.append(f); a = 2*WEBF; s_ = []
+    for i in range(math.floor(x0/a), math.ceil(x1/a)):
+        for j in range(math.floor(y0/a), math.ceil(y1/a)):
+            q = [V((i*a+.09, j*a+.09, z)), V((i*a+a-.09, j*a+.09, z)), V((i*a+a-.09, j*a+a-.09, z)), V((i*a+.09, j*a+a-.09, z))]
+            for p in feet.pieces(feet.plan(q).intersection(edge)): s_.append((p, q))
+    f.raw = [(p, q, col) for p, q in s_]
 def clutter(*a, **k): return
 def machinery(s, p, dens=0, hmax=0, col=GUN):
     """service trough: straight runs of pipe and cable tray, clamped at every second web frame, open for repair from outside"""

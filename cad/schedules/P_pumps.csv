@@ -17,7 +17,7 @@ VP-24A-1,24EN116,"Vacuum pumps, VS-24A",3,1,24.525665103811534,58.0,"Liquid ring
 VP-24B-1,24EN116,"Vacuum pumps, VS-24B",3,1,17.441154911285015,58.0,"Liquid ring, sealed on treated water",4.598122658429685,5.5,critical,
 VP-36-1,36HV01,"Vacuum pumps, VS-36",3,1,2.2266,58.0,"Liquid ring, sealed on treated water",0.5870127272727272,0.75,critical,
 VP-38-1,38HC03,"Vacuum pumps, VS-38",3,1,0.37250000000000005,58.0,"Liquid ring, sealed on treated water",0.09820454545454546,0.37,critical,
-VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.627555780432758,58.0,"Liquid ring, sealed on treated water",2.538173796659545,3.0,critical,
+VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.587555780432757,58.0,"Liquid ring, sealed on treated water",2.52762834211409,3.0,critical,
 MP-24-1,24EN116,Membrane suction,2,1,0.5514771541950112,60.0,Rotary lobe,0.061275239355001246,0.37,critical,
 RP-24-1,24EN113,Reverse osmosis feed,2,1,0.5432049968820861,1500.0,High pressure multistage,1.508902769116906,2.2,critical,
 PP-24-1,24EN113,Product up to the test tanks on deck 13,2,1,0.8411212576279902,575.7556458086084,Horizontal multistage,0.8968153942388006,1.1,critical,
