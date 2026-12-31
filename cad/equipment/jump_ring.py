@@ -168,10 +168,36 @@ def apart(q):
     for A, B, k in [((v*math.cos(av), Y-LO, zv), (-31.5, Y-LO, zv), w), ((-31.5, Y-LO, zv), (-31.5, -229., zv), w)]+[j for x in (-9.9, 9.9) for j in (((x, Y-5.4, F+2.4), (x, Y-5.4, z1), r), ((x, Y-5.4, z1), (x, Y-LO, z1), r))]:
         A, B = np.array(A), np.array(B); s = np.clip((q-A)@(B-A)/((B-A)@(B-A)), 0, 1); d.append(np.linalg.norm(q-A-s[:, None]*(B-A), axis=1)-k)
     return float(np.min(d))
+# ---- leads between ring and outer coil, sizes from set E: 193 kA each, 100 kV, 20 K, conductors on radii 100 and 160 mm, jacket 600
+LQ, LB, LX, LD = .30, .60, 2.2, 3.0                                                         # jacket, bend, half of the sideways piece, distance of the lead from the middle of the coils along the ship
+def route(d): zz = lambda r, x: Z-math.sqrt(r*r-x*x); m = Z-(R+R2)/2-.05; return [(-LX*d, Y+d*2.0, zz(R, LX)), (-LX*d, Y+d*LD, zz(R, LX)), (-LX*d, Y+d*LD, m), (LX*d, Y+d*LD, m), (LX*d, Y+d*LD, zz(R2, LX)), (LX*d, Y+d*(B2+.02), zz(R2, LX))]
+def rounded(p, b=LB):
+    """pieces of a way with round bends: ('line', a, b) and ('arc', a, middle, b)"""
+    import numpy as np; p = [np.array(q, float) for q in p]; u = lambda v: v/np.linalg.norm(v); o = []; at = p[0]
+    for a, c, e in zip(p, p[1:], p[2:]): s, t = u(a-c), u(e-c); q0, q1, m = c+b*s, c+b*t, c+b*(s+t)-b*u(s+t); o += [('line', at, q0), ('arc', q0, m, q1)]; at = q1
+    return o+[('line', at, p[-1])]
+def swept_pipe(p, q):
+    from OCP.GC import GC_MakeArcOfCircle; from OCP.BRepOffsetAPI import BRepOffsetAPI_MakePipe; from OCP.gp import gp_Circ; w = BRepBuilderAPI_MakeWire(); L = rounded(p)
+    for k in L: w.Add(BRepBuilderAPI_MakeEdge(pt(k[1]), pt(k[2])).Edge() if k[0] == 'line' else BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(pt(k[1]), pt(k[2]), pt(k[3])).Value()).Edge())
+    d = L[0][2]-L[0][1]; c = BRepBuilderAPI_MakeEdge(gp_Circ(gp_Ax2(pt(L[0][1]), gp_Dir(*d)), q*K)).Edge(); return BRepOffsetAPI_MakePipe(w.Wire(), BRepBuilderAPI_MakeFace(BRepBuilderAPI_MakeWire(c).Wire(), True).Face()).Shape()
+def leads():
+    J_, F_, C1, C2_, I_ = [], [], [], [], []; pipe = lambda p, q, t: cut(swept_pipe(p, q), swept_pipe(p, q-t))
+    for d in (-1, 1):
+        p = route(d); m = p[2][2]; b = [((e*(LX-LB-.05), Y+d*LD, m), (e*(LX-LB-.55), Y+d*LD, m)) for e in (-1, 1)]; J_.append(cut(pipe(p, LQ, .006), *[box((min(a[0], c[0]), Y+d*LD-.4, m-.4), (max(a[0], c[0]), Y+d*LD+.4, m+.4)) for a, c in b])); F_ += [straight(a, c, LQ) for a, c in b]
+        C1.append(pipe(p, .105, .010)); C2_.append(pipe(p, .165, .010)); I_.append(pipe(p, .1548, .0496))
+    G = 'steel 304L'; return [Part('Lead to the outer coil, jackets', compound(J_), G, None, (.90, .55, .20)), Part('Lead to the outer coil, bellows', compound(F_), G, None, (.65, .45, .25)), Part('Lead, inner conductors', compound(C1), 'copper'), Part('Lead, outer conductors', compound(C2_), 'copper'), Part('Lead, insulation', compound(I_), 'glass fibre G10')]
+def lead_apart(q, rad=LQ+.022):
+    """least distance of points from the outside of the leads"""
+    import numpy as np; from scipy.spatial import cKDTree; c = []
+    for d in (-1, 1):
+        for k in rounded(route(d)):
+            if k[0] == 'line': n = int(np.linalg.norm(k[2]-k[1])/.02)+2; c += [k[1]+(k[2]-k[1])*t for t in np.linspace(0, 1, n)]
+            else: e = (k[1]+k[3])/2; o = e+(e-k[2])/np.linalg.norm(e-k[2])*(LB-np.linalg.norm(e-k[2])); c += [o+LB*(v/np.linalg.norm(v)) for t in np.linspace(0, 1, 40) for v in [(k[1]-o)*(1-t)+(k[3]-o)*t]]
+    return float(cKDTree(np.array(c)).query(q)[0].min()-rad)
 def mirrored(q): t = gp_Trsf(); t.SetMirror(gp_Ax2(pt((0, 0, 0)), gp_Dir(1, 0, 0))); return BRepBuilderAPI_Transform(q, t, True).Shape()
-def build(): return ring(), outer(), machine(), carry(), cranes(), rails(), lines()
+def build(): return ring(), outer(), machine(), carry(), cranes(), rails(), lines(), leads()
 if __name__ == '__main__':
-    A, D, B, C, E, V, W = build(); ALL = A+D+B+C+E+V+W; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  drive without cranes and rails {mr+md+mb+mc:,.0f} t, rails and carriage {total(V)[0]:,.0f} t, helium lines {total(W)[0]:,.1f} t'); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
+    A, D, B, C, E, V, W, U = build(); ALL = A+D+B+C+E+V+W+U; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  drive without cranes and rails {mr+md+mb+mc:,.0f} t, rails and carriage {total(V)[0]:,.0f} t, helium lines {total(W)[0]:,.1f} t, leads {total(U)[0]:,.1f} t'); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
     from generators import overlaps
     bad = []; by = lambda n, L=ALL: [p for p in L if p.name.startswith(n)]
     def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or bad.append(what)
@@ -187,7 +213,9 @@ if __name__ == '__main__':
     Wb = 2*(.4*1.-.32*.88*.88*.88/1.)/6; check('carriage, segment between two rails', f'{PR*9/4/Wb:.0f} MPa', PR*9/4/Wb < 500); g = min(gap(p.all(), q.all()) for p in V for q in by('Outer coil, clamp')+E); check('rails and carriage pass coil and cranes', f'{g:.2f} m; {40-1.55-(Z+R2+AP2):.2f} m left between beam and clamps for the jacks', g > .3)
     o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in V]); [print('     ', *q) for q in o_]; check('carriage runs free on the rails', len(o_), not o_)
     o_ = overlaps([Part(p.name, p.shape, p.mat, p.at if len(p.at) == 1 else [p.at[i] for i in (4, 5, 6)]) for p in W]); [print('     ', *q) for q in o_]; check('helium lines do not cut one another', len(o_), not o_)
-    near = sorted((min(apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in W and p not in V); print('      nearest to the lines:', ', '.join(f'{n} {g:.2f}' for g, n in near[:7])); check('lines clear everything', f'{near[0][0]:.2f} m', near[0][0] > .04)
+    near = sorted((min(apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in W+V+U); print('      nearest to the lines:', ', '.join(f'{n} {g:.2f}' for g, n in near[:7])); check('lines clear everything', f'{near[0][0]:.2f} m', near[0][0] > .04)
+    near = sorted((min(lead_apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in V+U and p.name not in ('Winding pack', 'Bands of carbon fibre', 'Outer coil, winding pack', 'Outer coil, bands of carbon fibre')); print('      nearest to the leads:', ', '.join(f'{n} {g:.2f}' for g, n in near[:8])); far = [q for q in near if 'ooling bands' not in q[1] and 'ase' not in q[1]]; check('leads of 600 mm fit', f'{far[0][0]:.2f} m to the nearest part besides the two cases they end on', far[0][0] > .05)
+    o_ = overlaps(U); [print('     ', *q) for q in o_]; check('parts of the leads do not cut one another', len(o_), not o_); check('growth in the leads', f'20 mm between the coils when both are cold, 103 when only the outer one is: {math.degrees(.103/(2*(LX-LB-.3))):.1f} deg in each of two bellows; the conductors have to be corrugated or braided, stiff tubes would break', True)
     check('growth of the coil, 103 mm', f'{2*pi*103/24:.0f} mm in each of 24 bellows of the ring line; feeds of {Z-math.sqrt((R2-LO)**2-9.9**2)-F-2.4:.1f} and {5.4-LO:.1f} m turn {math.degrees(.103/3.9):.1f} deg in two bellows', True)
     clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
     g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)

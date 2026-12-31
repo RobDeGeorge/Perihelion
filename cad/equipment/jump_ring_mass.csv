@@ -71,4 +71,9 @@ Branches to the segments,1,steel 304L,7900.0,0.020,0.16,0.2,0.000,-227.275,1.400
 "Vent, branch from the coil",1,steel 304L,7900.0,0.001,0.01,0.0,-0.000,-227.274,36.674
 "Vent, bracket on a clamp",1,steel 304L,7900.0,0.052,0.41,0.4,-16.995,-227.492,30.836
 "Vent, inner pipe DN150",1,steel 304L,7900.0,0.079,0.63,0.6,-17.243,-227.558,30.686
-TOTAL,,,,,,18680.1,0.025,-225.972,2.159
+"Lead to the outer coil, jackets",1,steel 304L,7900.0,0.253,2.00,2.0,-0.000,-226.000,-29.427
+"Lead to the outer coil, bellows",1,steel 304L,7900.0,0.069,0.54,0.5,-0.000,-226.000,-29.400
+"Lead, inner conductors",1,copper,8960.0,0.155,1.39,1.4,0.000,-226.000,-29.425
+"Lead, outer conductors",1,copper,8960.0,0.248,2.22,2.2,-0.000,-226.000,-29.425
+"Lead, insulation",1,glass fibre G10,1900.0,0.998,1.90,1.9,-0.000,-226.000,-29.425
+TOTAL,,,,,,18688.2,0.025,-225.972,2.146

@@ -22,6 +22,6 @@ Oil to the set DN125,1,steel 304L,7930.0,0.011,0.09,0.1,6.025,1.692,2.642
 Oil from the set DN125,1,steel 304L,7930.0,0.012,0.09,0.1,6.562,1.758,2.665
 Oil to the fan coils DN65,1,steel 304L,7930.0,0.005,0.04,0.0,8.374,0.348,3.400
 Oil from the fan coils DN65,1,steel 304L,7930.0,0.005,0.04,0.0,8.642,0.271,3.297
-Cable ladder 200 x 80 with 3 x 1C 500 kcmil,1,cable,3500.0,0.089,0.31,0.3,8.201,1.562,3.154
+Cable ladder 200 x 80 with 3 x 1C 750 kcmil,1,cable,3500.0,0.089,0.31,0.3,8.201,1.562,3.154
 Neutral cable,1,cable,3500.0,0.005,0.02,0.0,7.383,0.079,2.706
 TOTAL,,,,,,52.3,3.558,0.044,3.752
