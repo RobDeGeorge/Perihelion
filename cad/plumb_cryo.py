@@ -189,8 +189,8 @@ def shield():
     pane = (math.pi+2*math.asin(1/r))*r/14*3.; s.pane = pane; s.head = wl-G_; s.q_pane = .6*pane*math.sqrt(2*G9*(wl-h1)); s.t1 = s.floor*1./s.q_pane; s.t_full = s.vol/s.q_pane; s.t_walk = s.walk/1.2; s.p = s.head*G9; s.door = 1.92*2.6*(s.head-1.3)*G9
     s.pump = 10.; s.hole = s.pump/1000/(.6*math.sqrt(2*G9*s.head)); s.hole_d = math.sqrt(4*s.hole/math.pi)*1000; return s
 def cistern(o):
-    a = 2*CI['hx']*(CI['y1']-CI['y0']); h = CI['z1']-CI['z0']; mark = h-1.7; col = 96*math.pi/4*1.2**2; c = N(a=a, h=h, mark=mark, V=a*h, V_mark=(a-col)*mark, V_net=(a-col)*h, kpa=9.81*h, tm=h); c.lines = 4; c.d = 2.5; c.v = .8*math.sqrt(2*G9*(HL.HALL['z0']-(CI['z0']+5.))); c.q = 4*math.pi/4*c.d**2*c.v; c.min = c.V_mark/c.q/60
-    c.table = [(r, min(mark, c.tm*1000/r), min(mark, c.tm*1000/r)*(a-col)) for r in (800, 1000, 2000, 5000, 10000)]; c.puddle = .01*(a-col); c.pump = 5.; c.hours = c.puddle/c.pump*1000/3600; c.rise = 20/1000*a; return c
+    a = 2*CI['hx']*(CI['y1']-CI['y0']); h = CI['z1']-CI['z0']; mark = h-1.7; col = 96*math.pi/4*1.2**2; c = N(a=a, h=h, mark=mark, V=a*h, V_mark=(a-col)*mark, V_net=(a-col)*h, kpa=9.81*h, tm=h); c.lines = 4; c.d = 2.5; ML = __import__('mech_lead'); c.v = ML.vf; c.t = ML.STOCK/1000; c.rho = ML.rho(ML.TM_); c.q = ML.md(4)/c.rho; c.tmin = ML.md(4)*.06; c.deep = ML.STOCK/c.rho/(a-col); c.min = ML.STOCK/ML.md(3)/60; c.burst = 3.8
+    c.table = [(r, min(mark, c.tm*1000/r), min(mark, c.tm*1000/r)*(a-col)) for r in (1000, 5000, 9675, 10000)]; c.puddle = .01*(a-col); c.pump = 5.; c.hours = c.puddle/c.pump*1000/3600; c.rise = 20/1000*a; return c
 def rules(o):
     for t in o.T:
         r = o.R[t.tag]; assert r.orf, t.tag
