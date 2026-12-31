@@ -21,10 +21,13 @@ ACROSS = (-309.6, -308.8, -310.4)                                     # y of A2 
 # in front of A1, B1 and B2 all pipes run along the outside of the cell, within 1.5 m of its wall, over the doors, and leave at the end of door 2: the lifting frame and the parts it sets down need the floor in front. Places in the axes of A1
 STACK = N(cells=('A1', 'B1', 'B2'), x=25.45, z=(-25.85, -26.50, -27.10), y=(-350.55, -349.40, -349.40), xo=24.60, zo=(-27.90, -27.60, -28.38, -28.15), yo=(-351.00, -350.75, -351.50, -351.25), off={'A1': 0., 'B1': 0., 'B2': -.75}, argon=(25.05, -28.43), cable=(25.50, -28.80), top=-25.5, deep=1.5)      # sodium and argon outlet: x, heights and y where they turn away (hot, cold, argon); oil: x, heights, y where it rises; how much further out the sodium and argon of B2 turn; places kept free for the argon of set F and the 13.8 kV cable of set E: x, z
 OUTSIDE = ((35., 64.0), (30.4, 64.9), (24.0, 84.3), (23.2, 85.0)); STEP = ((1., .8), (.9, .5), (.9, .4), (.4, .85)); X_HS = 2.4      # x, z outside the hull of the inner set of a side; how much further out the other set lies; end inside the pump housing
+B1_Y = (-349.40, -350.55)      # y where hot and cold sodium of B1 turn to the side wall
 def way(c, i):
     """points of hot (0), cold (1) sodium or argon outlet (2) of a cell"""
     y0, z0, s = (P_HOT, P_COLD, P_AR)[i], (Z_OP, Z_OP, Z_AR)[i], side(c); X, z, yu = X_UP[c], Z_HALL[i], Y_UP[i]; a = at(c, 22.9 if i < 2 else 24.1, y0, z0)
-    if c in STACK.cells:
+    if c == 'B1' and i < 2:      # sodium of B1 leaves at the aft end of the cell, away from the doors of the refuges R30 and R142; the cold pipe goes under the hot one
+        x_, y_, q = -STACK.x, a[1], B1_Y[i]; L = [a, (x_, y_, z0), (x_, y_, STACK.z[1]), (x_, q, STACK.z[1]), (x_, q, z)] if i == 0 else [a, (x_, y_, z0), (x_, q, z0), (x_, q, z)]; b = L[-1]
+    elif c in STACK.cells:
         q = STACK.y[i]+STACK.off[c]; zs = STACK.z[(1, 0, 2)[i]]; L = [a, at(c, STACK.x, y0, z0), at(c, STACK.x, y0, zs), at(c, STACK.x, q, zs)]; b = L[-1]      # the cold pipe is the upper one: it comes first from the bow and passes over the riser of the hot one
         if i == 0: L.append((*b[:2], z))
     else: b = at(c, 24.9, y0, z0); L = [a, b, (*b[:2], z)]
@@ -37,6 +40,7 @@ leng = lambda P: sum(math.dist(a, b) for a, b in zip(P, P[1:]))
 # ---------------------------------------------------------------- sodium: sizes
 NA = N(kw=12430., q=52.4, T=(672., 452.), cp=1.27, rho=850., nu=3.3e-7, cooler=290., core=1.9, p_max=16., melt=98.)      # one set at full power, 5,500 kW at 29 %; L/s; K hot and cold; kJ/kgK, kg/m3, m2/s; kPa lost in the cooler of the set and m3 in it, 3D CAD set; bar at the cell with the height of the riser, loop at rest; degC
 RG = N(tubes=40, bore=.020, L=53.2, man=18.2, man_d=.106, hdr=139., hdr_d=.2065, panels=15, tube_kpa=16., branch=.070, top=147.6, house=90., cell=-28.85)      # one loop in the radiator, 3D CAD set, cad/equipment/radiator.py: tubes in a panel, their bore and length m, manifolds of a panel m, bore; each header pipe m, bore; panels; kPa in the tubes; bore of a branch with its valve; heights: top of the tubes, pump and cushion, cell
+P_TOP, P_DES = 1.5, (28., 16.)      # bar abs. of argon at the top of the radiator; bar over the outside that the loop is made for: cell and lower riser, from the roof up (3D CAD set)
 rho_na = lambda T: 219+275.32*(1-T/2503.7)+511.58*math.sqrt(1-T/2503.7)      # kg/m3 at T in K, published formula for liquid sodium
 KW_SET, EFF_SET, RUN, HOLD, K_INS, T_AIR_, EXP = 5500., .29, 3, 120., .05, 30., 17.5e-6      # kW, efficiency, sets that run; degC of a standing loop; W/mK; degC round the pipes; 1/K stainless
 @functools.lru_cache(None)
@@ -48,7 +52,7 @@ def sodium():
     R_ = lambda t: rho_na(t); s.grow_v = s.vmax*(R_(HOLD+273)/((R_(s.T[0])+R_(s.T[1])+2*R_(sum(s.T)/2))/4)-1); s.grow_hot = s.vmax*(R_(HOLD+273)/R_(s.T[0])-1); s.cushion = math.ceil(2*s.grow_hot)/2+s.grow_hot
     far = 100/144; vb = s.q/1000/q.panels/c2(q.branch); s.hdr_kpa = 2*100*far**2*s.r/3/1000*1.0; s.branch_kpa = 8*s.rho*vb*vb/2/1000; s.nav_kpa = 4*1.5*s.rho*s.v**2/2/1000; s.own = q.tube_kpa+s.hdr_kpa+s.branch_kpa+s.nav_kpa; s.other = 10*math.ceil(s.own*1.3/10)
     s.g = CO.gen_radiator(); s.head = 10*math.ceil((s.cooler+s.other+100*max(s.loss.values()))*1.1/10); s.pkw = s.q/1000*s.head/.65/.93
-    s.p_suck = 1.3+R_(sum(s.T)/2)*9.81*1.1*(q.top-q.house)/1e5; s.p_cell = s.p_suck+s.head/100+R_(s.T[1])*9.81*1.1*(q.house-q.cell)/1e5-1.013; s.p_out = s.p_cell-s.cooler/100; s.p_max = math.ceil(s.p_cell); return s      # bar abs. at the pump inlet so that the top of the radiator keeps 1.3 bar abs. at 1.1 g; bar over the outside at the cold flange of the cell, pump running
+    s.p_suck = P_TOP+R_(sum(s.T)/2)*9.81*1.1*(q.top-q.house)/1e5; s.p_cell = s.p_suck+s.head/100+R_(s.T[1])*9.81*1.1*(q.house-q.cell)/1e5-1.013; s.p_out = s.p_cell-s.cooler/100; s.p_max = math.ceil(s.p_cell); return s      # bar abs. at the pump inlet so that the top of the radiator keeps P_TOP, 1.5 bar abs. at 1.1 g; bar over the outside at the cold flange of the cell, pump running
 def flex(c, i):
     """[(m, mm growth, MPa)] of the straight pieces of a sodium pipe from the cell to the shaft: each piece pushes the pieces square to it at its two ends, shared by their stiffness; hand check, no pipe program"""
     s = sodium(); P = [p for p in way(c, i) if p[2] < 0]; D_ = s.p[2]/1000; o = []; S_ = [(np.subtract(b, a), math.dist(a, b)) for a, b in zip(P, P[1:])]; S_ = [(v/l, l) for v, l in S_ if l > .05]
