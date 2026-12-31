@@ -74,17 +74,13 @@ def main():
         print(f'Group {g}'); L, line, arms, zf, area = group(g); m, c = schedule(f'reactor_cooling_{g}', L); strength(g, area); o = RP.best(g); v = [RP.upper(g, k, o[2], RP.ZA) for k in RP.G[g]['hot']]; a = [max(RP.lower(g, q, k, RP.ZA)[0] for k in RP.G[g][q]) for q in ('hot', 'cold')]
         check(f'growth, fixed at z {RP.ZA:.0f}', f'head box {max(max(x[:2]) for x in v):.0f}, hot arms {a[0]:.0f}, cold arms {a[1]:.0f} MPa of {RP.ALLOW:.0f}', max(a+[max(x[:2]) for x in v]) < RP.ALLOW); check('pipes in the sleeves of the tank floor', f'{max(max(x[2].values()) for x in v):.0f} mm sideways of 53, cooler rises {max(x[3] for x in v):.0f} mm', max(max(x[2].values()) for x in v) < 53)
         ps = [p for p in L if p.name.startswith('Insulation')]; q = min((gap(a.all(), b.all()), a.name, b.name) for i, a in enumerate(ps) for b in ps[i+1:]); check('insulated pipes clear of each other', f'{1e3*q[0]:.0f} mm, {q[1]} and {q[2]}', q[0] > .01); st = [p for p in L if p.name.startswith(('Head box, plate', 'Shaft, plate 15'))]; q = min((gap(a.all(), b.all()), a.name, b.name) for a in ps for b in st); check('insulated pipes clear of shaft and box', f'{1e3*q[0]:.0f} mm, {q[1]} at {q[2]}', q[0] > .02)
-        w = [];                                                                             # every weld of a pipe: at 100 mm round it nothing but its own insulation
-        for (k, n), P in line.items():
-            for i in range(1, len(P)-1): w.append((n, k, P[i]))
-        r = cut(cyl((0, 0, -.05), (0, 0, .05), RP.OD/2+.10), cyl((0, 0, -1), (0, 0, 1), RP.OD/2+.001)); bad = []
-        for n, k, p in w:
-            if p[2] < 32: continue
-            s = moved(r, move((p[0], p[1], p[2]+.40 if p[2] < 35 else p[2]))) if False else None
-        D = RP.G[g]; near = []
+        r = cut(cyl((0, 0, -.05), (0, 0, .05), RP.OD/2+.10), cyl((0, 0, -1), (0, 0, 1), RP.OD/2+.001)); D = RP.G[g]; near = []
         for (q1, k1), P in line.items():
             others = [x for x in L if x.name.startswith(('Pipe', 'Shaft, plate 15', 'Head box, plate')) and f'{k1}, {q1}' not in x.name]; x, y = D[q1][k1][0]; z = 31.; t = moved(r, move((x, y, z))); near.append((min(gap(t, u.all()) for u in others), f'{k1} {q1} at z 31')); X, Y = P[-1][:2]; t = moved(r, move((X, Y, 35.10))) if P[-2][2] < 34.7 else None
         b = min(near); check('site weld over the fixed point, 100 mm round the bare pipe', f'{1e3*b[0]:.0f} mm left at {b[1]}', b[0] > .005)
+        pp = {p.name: p.all() for p in L if p.name.startswith('Pipe')}; WL = {n: s_ for n, s_ in ((p.name, p.all()) for p in L) if n.startswith(('Shaft, plate 15', 'Head box, plate', 'Arm of', 'Tie plates'))}; q1 = min((gap(pp[a], pp[b]), a, b) for a in pp for b in pp if a < b); q2 = min((gap(s1, s2), a, b) for a, s1 in pp.items() for b, s2 in WL.items() if not b.startswith(('Arm', 'Tie'))); q3 = min((gap(s1, s2), a, b) for a, s1 in pp.items() for b, s2 in WL.items() if b.startswith(('Arm', 'Tie')))
+        check('welds of the pipes in shaft and head box: 100 mm round every bare pipe', f'{1e3*q1[0]:.0f} mm to the next pipe, {1e3*q2[0]:.0f} mm to a wall', min(q1[0], q2[0]) > .10); print(f'      in the arms: {1e3*q3[0]:.0f} mm between {q3[1]} and {q3[2]}')
+        fr_ = min(math.dist(D['s'], D[q][k][0]) for q in ('hot', 'cold') for k in D[q])-RP.RO; check('person in the middle of the shaft', f'{2e3*fr_:.0f} mm free between the insulated pipes', 2*fr_ > .60)
         ov = overlaps(L); [print('     ', *z[:2], f'{z[2]*1e6:,.0f} cm3') for z in ov[:14]]; check('no two parts in the same place', len(ov), not ov)
         if ST:
             body = [(p.name, s, ) for p in L if p.name.startswith(('Shaft, frame', 'Shaft, plate', 'Head box', 'Arm')) for s in [p.all()]]; from ship import bb; hit = {}
