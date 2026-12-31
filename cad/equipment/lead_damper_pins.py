@@ -4,6 +4,7 @@ First order, formulas from memory. LIFE SAFETY: an engineer has to check it.
 usage: python lead_damper_pins.py [find]   find: reads the places of the dampers out of lead_exchangers.py anew (slow) and writes lead_dampers.csv"""
 import csv, math, os, sys, numpy as np
 from kit import *
+import lead_exchangers                                                           # brings the steels into the list of materials
 HERE = os.path.dirname(os.path.abspath(__file__)); pi = math.pi; BAD = []
 PIN = 1.6e6; RM = 1000.; TAU = .58*RM                                           # N; MPa: pin of 42CrMo4, heat treated; it shears at about 0.58 of its strength
 def check(n, v, ok): print(f"   {'ok  ' if ok else 'FAIL'} {n} {v}"); ok or BAD.append(n)
