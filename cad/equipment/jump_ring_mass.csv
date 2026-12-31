@@ -54,4 +54,8 @@ Wall plate of an arm,4,steel S690QL,7850.0,2.298,18.04,72.1,0.000,-226.000,1.400
 "Crane, claws under the rail",2,steel S690QL,7850.0,0.289,2.27,4.5,0.000,-226.000,34.943
 "Crane, two girders",2,steel S690QL,7850.0,56.503,443.55,887.1,0.000,-226.000,34.500
 "Crane, end trucks",2,steel S690QL,7850.0,1.577,12.38,24.8,0.000,-226.000,36.060
-TOTAL,,,,,,18201.1,0.022,-226.000,1.440
+Rail under the ceiling,9,steel S690QL,7850.0,4.346,34.12,307.0,0.000,-225.500,39.948
+"Carriage for a segment, two beams",1,steel S690QL,7850.0,2.008,15.76,15.8,4.500,-204.000,38.950
+"Carriage for a segment, trucks",1,steel S690QL,7850.0,0.885,6.95,6.9,4.500,-204.000,39.345
+"Carriage for a segment, wheels",1,steel S690QL,7850.0,0.212,1.66,1.7,4.500,-204.000,39.750
+TOTAL,,,,,,18532.5,0.027,-225.963,2.127

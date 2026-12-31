@@ -112,9 +112,20 @@ def cranes():
     tr = [box((7, Y-2.85, 36.56), (11, Y+2.85, 36.62)), box((7, Y-2.85, 36.90), (11, Y+2.85, 36.95))]+[box((7+i, Y-2.85, 36.62), (7.04+i, Y+2.85, 36.90)) for i in (0, .98, 1.98, 2.98, 3.96)]
     cl = [fuse(box((min(e*36.50, e*36.56), Y+q-.4, 34.55), (max(e*36.50, e*36.56), Y+q+.4, 35.62)), box((min(e*36.50, e*36.85), Y+q-.4, 34.55), (max(e*36.50, e*36.85), Y+q+.4, 34.64))) for e in (-1, 1) for q in (-2.4, 2.4)]
     return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
-def build(): return ring(), outer(), machine(), carry(), cranes()
+RX, RY, RB = (0, 9, -9, 18, -18, 27, -27, 33, -33), (-252., -199.), .45                     # rails under the ceiling for changing a segment of a coil: 900 deep, half of it inside the ceiling; webs of the ceiling every 4.0 m under them (set S)
+def rails():
+    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = b-5; yy = (y0-.8, y0+.8); wh, hp = [], []
+    rail = compound([box((-.30, a, c-RB), (.30, b, c-RB+.05)), box((-.20, a, c+.90-RB-.05), (.20, b, c+.90-RB))]+[box((e*.17-.01, a, c-RB+.05), (e*.17+.01, b, c+.90-RB-.05)) for e in (-1, 1)])
+    for x in (0, 9):
+        for e in (-1, 1):
+            hp.append(box((x+e*.335-.02, y0-1.5, c-.95), (x+e*.335+.02, y0+1.5, c-.15)))
+            for i in range(8): q = y0-1.33+i*.38; wh.append(cyl((x+min(e*.21, e*.305), q, c-RB+.05+.15), (x+max(e*.21, e*.305), q, c-RB+.05+.15), .149))
+        hp.append(cut(box((x-.315, y0-1.5, c-.95), (x+.315, y0+1.5, c-.52)), box((x-.275, y0-1.46, c-.91), (x+.275, y0+1.46, c-.56))))
+    beam = [cut(box((.355, q-.2, c-1.55), (8.645, q+.2, c-.55)), box((.395, q-.16, c-1.49), (8.605, q+.16, c-.61))) for q in yy]
+    return [Part('Rail under the ceiling', rail, G, at, (.45, .60, .45)), Part('Carriage for a segment, two beams', compound(beam), G, None, (.95, .60, .20)), Part('Carriage for a segment, trucks', compound(hp), G), Part('Carriage for a segment, wheels', compound(wh), G)]
+def build(): return ring(), outer(), machine(), carry(), cranes(), rails()
 if __name__ == '__main__':
-    A, D, B, C, E = build(); ALL = A+D+B+C+E; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
+    A, D, B, C, E, V = build(); ALL = A+D+B+C+E+V; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  drive without cranes and rails {mr+md+mb+mc:,.0f} t, rails and carriage {total(V)[0]:,.0f} t'); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
     from generators import overlaps
     bad = []; by = lambda n, L=ALL: [p for p in L if p.name.startswith(n)]
     def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or bad.append(what)
@@ -126,6 +137,9 @@ if __name__ == '__main__':
         for d in (-1, 1): g = gap(swept(r, d*y, j), cage); check(f'hoop {j+1} {"aft" if d < 0 else "fore"} turns free of the cage', f'{g:.3f} m', g > .1)
     G_ = by('Guide'); g = min(gap(a.all(), b.all()) for a, b in zip(by('Cage arm'), G_)); check('posts slide in the guides', f'gap {g*1e3:.0f} mm, 200 mm of way each way', .003 < g < .01); g = min(gap(p.all(), q.all()) for p in by('Cage arm') for q in by('Clamp')+by('Bands')); check('arms and posts clear of the ring', f'{g:.2f} m', g > .1); o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in G_+by('Clamp')+by('Cage arm')]); check('guides clear of clamps and arms', len(o_), not o_)
     Q_ = 1.35*mb*GN/8/1e3; MB_ = Q_*(HO[0][0]-3.05)/2; wb = (.64**4-.60**4)/12/.32; check('cage arms carry the cage', f'{Q_:.1f} MN across an arm at 1.10 g, arm {MB_/wb:.0f} MPa, post {MB_/(2*(PW-PT)**2*PT):.0f} in shear, limits 627 and 362', MB_/wb < 627 and MB_/(2*(PW-PT)**2*PT) < 362); sh = .003*R; check('way of the guides', f'{sh*1e3:.0f} mm if the ring cools to 20 K and the cage stays warm, {-FO["F1"]/RO.FIB1/165e3*R*1e3:.0f} mm at 0.28 TJ', sh+.03 < .2)
+    PR = 5.3; tz, bz = .40*.05, .60*.05; wz = 2*.02*.80; ys = (bz*.025+wz*.45+tz*.875)/(bz+tz+wz); I_ = bz*(ys-.025)**2+tz*(.875-ys)**2+wz*.8**2/12+wz*(ys-.45)**2; check('rail under the ceiling, 5.3 MN between webs 4.0 m apart', f'{PR*4/4*max(ys, .9-ys)/I_:.0f} MPa, webs {PR/wz:.0f} in shear, flange under a wheel {PR/16*.075/(.30*.05**2/6):.0f}; limits 627 and 362', PR*max(ys, .9-ys)/I_ < 400)
+    Wb = 2*(.4*1.-.32*.88*.88*.88/1.)/6; check('carriage, segment between two rails', f'{PR*9/4/Wb:.0f} MPa', PR*9/4/Wb < 500); g = min(gap(p.all(), q.all()) for p in V for q in by('Outer coil, clamp')+E); check('rails and carriage pass coil and cranes', f'{g:.2f} m; {40-1.55-(Z+R2+AP2):.2f} m left between beam and clamps for the jacks', g > .3)
+    o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in V]); [print('     ', *q) for q in o_]; check('carriage runs free on the rails', len(o_), not o_)
     clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
     g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)
     g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in E); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)
