@@ -8,13 +8,14 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Ro
 H = os.path.dirname(os.path.abspath(__file__)); W = 2*math.pi/60; OM = np.array([0, W, 0.]); G = 9.81; RR = G/W**2; EA_ = 230e9; SIG = 500e6
 Y7 = (440, 325, 200, 80, -40, -180, -300)            # hull places of the drawings session, from the centre of mass; the four cables at the nacelles are left out
-def case(M, J, a=0., mw=0., ys=(-300, -100, 100, 300), ye=350., zeta=.02, direct=True, hubonly=False):
+X7 = (52, 52, 30, 30, 30, 52, 52)                     # narrower over the spine, where the carrying core is
+def case(M, J, a=0., mw=0., ys=(-300, -100, 100, 300), ye=350., zeta=.02, xs=None):
     """a, mw: distance and mass of a side weight; ye: where its cables hold on the ships, fore and aft of the centre"""
     n = 4 if mw else 2; m = np.array([M, M]+[mw]*(n-2)); X0 = np.array([[0, 0, -RR], [0, 0, RR], [a, 0, 0], [-a, 0, 0]])[:n]; flip = [np.eye(3), np.diag([-1., 1, -1])]
     C = []                                              # body, point, body, point, share of pull
     zt = 25.
-    for y in ys:
-        for x in (-62., 62.): C.append((0, np.array([x, y, zt]), 1, np.array([-x, y, zt]), M*G/(2*len(ys))))
+    for y, xx in zip(ys, xs or [62.]*len(ys)):
+        for x in (-xx, xx): C.append((0, np.array([x, y, zt]), 1, np.array([-x, y, zt]), M*G/(2*len(ys))))
     if mw:
         for k, sx in ((2, 1), (3, -1)):
             for s in (0, 1):
@@ -51,6 +52,6 @@ def case(M, J, a=0., mw=0., ys=(-300, -100, 100, 300), ye=350., zeta=.02, direct
     return dict(grow=float(ev.real.max()), freq=float(ev[i].imag), efold_s=float(1/ev.real.max()) if ev.real.max() > 1e-6 else None, residual=float(bad), pull_MN=[round(min(pull)), round(max(pull))], yaw_pitch_roll=[float(x) for x in vv[6*n:6*n+3]], rest_deg=[[round(math.degrees(x), 2) for x in s0[6*n+3*i:6*n+3*i+3]] for i in (0, 1)], rest_pos=[[round(float(x), 1) for x in s0[3*i:3*i+3]] for i in range(n)])
 if __name__ == '__main__':
     t = json.load(open(H+'/twin.json')); M = t['mass_t']*1e3; J = (6.05e13, 5.23e12, 6.27e13); out = {}
-    for name, kw in [('pair alone', {}), ('pair alone, seven places', dict(ys=Y7)), ('seven places, side weights 19 kt at 1800 m', dict(ys=Y7, a=1800, mw=19e6))]+[(f'side weights {mw/1e6:.0f} kt at {a} m, held at +-{ye} m', dict(a=a, mw=mw, ye=ye)) for a in (900, 1800) for mw in (19e6, 40e6, 76e6, 120e6) for ye in (350,)]:
+    for name, kw in [('pair alone', {}), ('pair alone, seven places', dict(ys=Y7)), ('seven places, side weights 19 kt at 1800 m', dict(ys=Y7, a=1800, mw=19e6)), ('seven places, x 30 over the spine', dict(ys=Y7, xs=X7)), ('the same with side weights', dict(ys=Y7, xs=X7, a=1800, mw=19e6))]+[(f'side weights {mw/1e6:.0f} kt at {a} m, held at +-{ye} m', dict(a=a, mw=mw, ye=ye)) for a in (900, 1800) for mw in (19e6, 40e6, 76e6, 120e6) for ye in (350,)]:
         r = case(M, J, **kw); out[name] = r; print(name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k != 'yaw_pitch_roll'}, [round(x, 3) for x in r['yaw_pitch_roll']])
     json.dump(out, open(H+'/cables.json', 'w'), indent=1)

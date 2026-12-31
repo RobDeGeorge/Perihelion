@@ -10,7 +10,7 @@ def look(x, y, r):
     if z is None: return None, None
     return z, d[P[:, 2] > z+3].min()
 out = []
-for x in (52, 62, 72):
+for x in (30, 52, 62, 72):
     for y in (330, 215, 90, -30, -150, -290, -410): z, c = look(x, y, .8); out.append((f'hull x {x}', x, y, z, c))
 for x in (150, 166, 180):
     for y in (-130, -370): z, c = look(x, y, .8); out.append((f'nacelle x {x}', x, y, z, c))

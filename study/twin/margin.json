@@ -1,0 +1,242 @@
+[
+ {
+  "distance_m": 1800,
+  "weight_kt": 0.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 0.0,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 0.0,
+  "inertia_factor": 1.1,
+  "growth": 0.02795,
+  "energy_margin": 0.0,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 0.0,
+  "inertia_factor": 1.3,
+  "growth": 0.04617,
+  "energy_margin": 0.0,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 5.0,
+  "inertia_factor": 1,
+  "growth": 0.02332,
+  "energy_margin": 0.29,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 5.0,
+  "inertia_factor": 1.1,
+  "growth": 0.0185,
+  "energy_margin": 0.27,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 5.0,
+  "inertia_factor": 1.3,
+  "growth": 3e-05,
+  "energy_margin": 0.23,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 10.0,
+  "inertia_factor": 1,
+  "growth": 0.03032,
+  "energy_margin": 0.59,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 10.0,
+  "inertia_factor": 1.1,
+  "growth": 0.03012,
+  "energy_margin": 0.53,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 10.0,
+  "inertia_factor": 1.3,
+  "growth": 0.02817,
+  "energy_margin": 0.45,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 19.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 1.11,
+  "steady": true
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 19.0,
+  "inertia_factor": 1.1,
+  "growth": 0.01146,
+  "energy_margin": 1.01,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 19.0,
+  "inertia_factor": 1.3,
+  "growth": 0.02146,
+  "energy_margin": 0.86,
+  "steady": false
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 25.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 1.47,
+  "steady": true
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 25.0,
+  "inertia_factor": 1.1,
+  "growth": 0.0,
+  "energy_margin": 1.33,
+  "steady": true
+ },
+ {
+  "distance_m": 1800,
+  "weight_kt": 25.0,
+  "inertia_factor": 1.3,
+  "growth": 0.0,
+  "energy_margin": 1.13,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 0.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 0.0,
+  "steady": false
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 0.0,
+  "inertia_factor": 1.1,
+  "growth": 0.02795,
+  "energy_margin": 0.0,
+  "steady": false
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 0.0,
+  "inertia_factor": 1.3,
+  "growth": 0.04617,
+  "energy_margin": 0.0,
+  "steady": false
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 5.0,
+  "inertia_factor": 1,
+  "growth": 1e-05,
+  "energy_margin": 0.66,
+  "steady": false
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 5.0,
+  "inertia_factor": 1.1,
+  "growth": 1e-05,
+  "energy_margin": 0.6,
+  "steady": false
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 5.0,
+  "inertia_factor": 1.3,
+  "growth": 2e-05,
+  "energy_margin": 0.51,
+  "steady": false
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 10.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 1.32,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 10.0,
+  "inertia_factor": 1.1,
+  "growth": 0.0,
+  "energy_margin": 1.2,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 10.0,
+  "inertia_factor": 1.3,
+  "growth": 0.0,
+  "energy_margin": 1.01,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 19.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 2.51,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 19.0,
+  "inertia_factor": 1.1,
+  "growth": 0.0,
+  "energy_margin": 2.28,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 19.0,
+  "inertia_factor": 1.3,
+  "growth": 0.0,
+  "energy_margin": 1.93,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 25.0,
+  "inertia_factor": 1,
+  "growth": 0.0,
+  "energy_margin": 3.3,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 25.0,
+  "inertia_factor": 1.1,
+  "growth": 0.0,
+  "energy_margin": 3.0,
+  "steady": true
+ },
+ {
+  "distance_m": 2700,
+  "weight_kt": 25.0,
+  "inertia_factor": 1.3,
+  "growth": 0.0,
+  "energy_margin": 2.54,
+  "steady": true
+ }
+]
