@@ -34,8 +34,11 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 - The bypass (four vacuum switches from the bars to the return) must close before the interrupters open: otherwise the ring sends 1.16 TJ into the room. The bars warm 8 K a minute, so the ring needs its own superconducting bypass for a jump; not designed.
 - The resistor stands inside the room; none is needed on the roof. One drawing serves all four rooms if the lead comes through the roof in the jump drive hall too (the model brings it in from the side) and the bars leave at the far side. Nobody may be inside with current on; 0.5 mT at about 6 m.
 - With 100 kV at most the ring fills in 120 s, not 60 s.
-- Saddles SD1: level shoes on jacks. Seats square to the ring would push the saddles outward with 27 MN each, past the edge of the foot. Each of the four lower clamps sits in a shoe with a flat underside, a slide plate and six jacks (piston 420, stroke 300); the twelve jacks of a saddle are joined, so both clamps carry the same. Middle of the saddle at x 15.0 (was 14), boxes 9.6 m long with a step.
-- Growth of the ring: up to 83 mm in radius at 500 MPa (165 GPa, all fibre round the ring). The jacks let the bottom down by 77 mm so that the middle stays; the shoes slide 32 and 51 mm; the wall arms have a sleeve and a jack for 77 mm. A segment gets 22 mm longer, its joints are 24 mm. Not solved: the arms of the cage are fixed to the clamps.
+- Second coil, decision of the owner ("Add second winding"): 34.0 m to its middle, 0.28 TJ in both coils, currents 1 to 0.654 the other way. 1,897 t of fibre at 500 MPa, case 2.98 m across, 3.88 over the clamps, 6,400 t with links. The inner ring is pressed inwards, 130 MPa if its fibre bears it alone. 2.0 m stay to the side walls, 1.4 to the floor, 2.7 to the ceiling. Whole drive 17,100 t (10,900 before) and two cranes with about 450 t of girders each.
+- Links: 24 struts between the coils, 10.6 MN in the most loaded, hinged on pins of 200 mm, two plates of 30 mm; lugs 288 MPa. 57 MN/mm against 2.4 that push the coils out of one plane, before the give of pins, lugs and clamps.
+- Saddles SD1: they hold the outer coil, the links hold the ring. A saddle carries 79 MN. Each of the four lower clamps sits in a shoe with a flat underside, a slide plate and six jacks (piston 540, stroke 300, 48 MPa); the twelve jacks of a saddle are joined. Middle at x 18, foot 14 x 8.4 m, three boxes with a step. Arms to the walls at 12 m above and below the middle.
+- Growth: up to 103 mm in radius for the outer coil, joints of its segments 30 mm open. The coils move up to 125 mm apart; the struts turn by 3.6 degrees. Not solved: the arms of the cage are fixed to the clamps.
+- Open: the walkways have to be cut at the outer coil and led along the wall; leads and helium lines; hoists and trolleys of the cranes; how a segment of a coil is changed.
 
 ## Tanks: where the numbers come from
 - **Taken from the model and the sheets:** places, outside radii, number and size of the legs, crosshead of the balls, posts OP1 and their places, inner shell of 40 mm in 2219 and vacuum space of 0.30 and 0.25 m, ends of the outlet and vent pipes.
@@ -96,7 +99,7 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.
 
-## Second coil round the jump ring: study, nothing drawn or approved
+## Second coil round the jump ring: study before the decision, at 34.5 m
 `ring_options.py` calculates it and writes `ring_options.png`. Round coils on their middle line, steel of the ship not counted. The masses of case, copper and clamps are scaled from today's ring. The maker of the coil has to confirm everything.
 
 | | energy in the ring | winding in a quench | 0.5 mT, axis / sideways | refuges inside, of 141 | extra coil |
@@ -104,7 +107,7 @@ Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks w
 | ring alone | 0.61 TJ | 366 kJ/kg, burns | 446 / 356 m | 113 | none |
 | ring alone, fallback | 0.17 TJ | 102 kJ/kg, about 80 °C | 360 / 288 m | 105 | none |
 | two coils | 0.28 TJ | 94 kJ/kg | 128 / 111 m | 37 | 6,200 t, 3.0 m thick |
-| **two coils, recommended** | 0.17 TJ | 57 kJ/kg | 121 / 106 m | 35 | 5,000 t, 2.5 m thick |
+| two coils, less energy: lighter, for the maker to say if the jump works with it | 0.17 TJ | 57 kJ/kg | 121 / 106 m | 35 | 5,000 t, 2.5 m thick |
 
 - **Cranes:** one on each side of the ring, about 440 t of girders each. Each hook stays 5.4 m from the plane of the ring, so it reaches hoops, magnets and cabinets on its side, but no coil, link or saddle. A segment of a coil first has to be moved about 6 m along the ship on a carriage. The top segments cannot be lifted by today's crane either: it clears the clamps by 0.14 m. They need the ring turned in its shoes or hoists in the ceiling. Not designed. A ring crane under the ceiling does not fit: 2.2 m are left there.
 - **Walkways:** the coil cuts both at x 32.6 to 36.4. About 1.5 m stay along the wall (1.8 with 0.17 TJ), less a guard. The refuges at y -211 and -232 on this level and the two on the floor keep their doors free. The new way is only a few metres longer.
