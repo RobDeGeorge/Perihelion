@@ -1,4 +1,4 @@
-"""Screen SC1 between the hot forward wall of the cistern (y -304, z -48 to -36) and the oxygen lines under the lower oxygen room. Long slot, 1 m of its length: wall, screen, open below to the cold hull. Radiation only, no fan.   run: python struct_screen.py"""
+"""Screen SC1 between the hot forward wall of the cistern (y -304, z -48 to -36) and the oxygen lines under the lower oxygen room. Long slot, 1 m of its length: wall, screen, open below to the cold hull. Radiation and conduction only: no fan, no rising gas, so it counts without gravity too.   run: python struct_screen.py"""
 import math, numpy as np
 from struct_float import run as wall
 SB = 5.67e-8; H, B, GAP, HUL = 12., 20., 3.5, 20.
@@ -12,6 +12,6 @@ def slot(q_of, eps=.8, Tc=230., d=.15, k=.04, To=250., n=24):
         qw = eps*(SB*W**4-Gw)-q_of(W); qs = eps*(SB*S**4-Gs)+k/d*(S-To); W -= .3*qw/(4*eps*SB*W**3+1.); S -= .3*qs/(4*eps*SB*S**3+k/d); Jw, Js = eps*SB*W**4+(1-eps)*Gw, eps*SB*S**4+(1-eps)*Gs
     return W-273, S-273, k/d*(S-To).mean()
 if __name__ == '__main__':
-    for TL in (600., 700., 800.):          # lead against the whole wall, held at this heat for ever: safe side; M and S have 614 K after 3 days
-        W, S_, q = slot(lambda T: (TL-T)/(.05/4+.35/.3)); print(f'lead {TL:.0f} K: wall {W.min():.0f} to {W.max():.0f} degC, screen {S_.min():.0f} to {S_.max():.0f}, {q:.0f} W/m2 through 150 mm of its insulation, surface to the oxygen {250-273+q/6:.0f} degC')
+    for TL, To in ((600., 250.), (700., 250.), (800., 250.), (614., 290.), (800., 290.)):          # lead against the whole wall, held at this heat for ever: safe side; M and S have 614 K after 3 days
+        W, S_, q = slot(lambda T: (TL-T)/(.05/4+.35/.3), To=To); print(f'lead {TL:.0f} K, oxygen side {To:.0f} K: wall {W.min():.0f} to {W.max():.0f} degC, screen {S_.min():.0f} to {S_.max():.0f}, {q:.0f} W/m2 through 150 mm of its insulation, surface to the oxygen {To-273+q/3.5:.0f} degC (radiation alone)')
     p, s = .020, .5; Z = 1150e3; print('upright HEB 260 every 0.5 m, 304L, 20 kPa over 12 m:', round(p*s*12**2/8*1e9/Z), 'MPa'); print('t', round(120*HUL*(.010*7900+93/.5)/1e3+120*HUL*.15*.12))
