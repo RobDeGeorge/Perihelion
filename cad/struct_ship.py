@@ -14,7 +14,7 @@ _R = [(5153, 205, 265), (9776, 266, 360), (2359, 154, 191), (3614*2, -425, -388)
 for _t, _a, _b in _R:
     _k = (Y >= _a) & (Y <= _b)
     for _w, _f in zip(W, (39.4/59.4, 1.)): _w[_k] += _f*_t*1e3/_k.sum()
-_H = [(4300, 205, 265), (3000, 266, 360), (2600, 154, 191), (16700, -425, -388), (15800, -386, -304), (6000, -300, -278)]          # walls of the big halls, best guess: 96,700 m2 at 0.5 t, before their design
+_H = [(3700, 205, 265), (1960, 266, 360), (2200, 154, 191), (21280, -425, -384), (6280, -386, -300), (4130, -304, -278)]          # walls of the big halls, S-157
 for _t, _a, _b in _H: _i = (Y >= _a) & (Y <= _b); [_w.__setitem__(_i, _w[_i]+_t*1e3/_i.sum()) for _w in W]
 _k, _c = (Y >= -470) & (Y <= -300), (Y >= -356) & (Y <= -332)          # the reactor stands at y -344, not spread over the allowance
 for _w, _t in zip(W, (7700., 27200.)): _w[_k] -= _t*1e3/_k.sum(); _w[_c] += _t*1e3/_c.sum(); assert _w.min() >= 0

@@ -1,0 +1,57 @@
+set,in,tag,system,size_m,length_inside_m,x,y,z
+E,OW1,MV-RA-A,13.8 kV A,0.1,28.0,8.0,-302.0,36.0
+E,OW1,MV-SSTG-A1/up,13.8 kV A,0.2,28.0,8.2,-302.0,8.0
+E,OW1,MV-SSTG-A2/up,13.8 kV A,0.2,28.0,8.5,-302.0,8.0
+F,EW1,FW-30-P main,fire main,0.273,54.6,-9.2,-386.5,28.0
+F,EW1,FW-30-S main,fire main,0.273,54.6,9.2,-386.5,28.0
+F,EW1,FW-35 main,fire main,0.168,1.4,-9.2,-386.5,-26.6
+F,FL6,FW-32-J main,fire main,0.219,22.0,37.5,-300.0,6.3
+F,LW1,FW-30-P main,fire main,0.273,5.0,-9.2,-386.5,37.0
+F,LW1,FW-30-S main,fire main,0.273,5.0,9.2,-386.5,37.0
+M,EW1,ARO-A1,argon outlet,0.426,54.8,35.0,-386.9,-26.8
+M,EW1,ARO-A2,argon outlet,0.426,54.8,36.0,-386.9,-26.8
+M,EW1,ARO-B1,argon outlet,0.426,54.8,-36.0,-386.9,-26.8
+M,EW1,ARO-B2,argon outlet,0.426,54.8,-35.0,-386.9,-26.8
+M,EW1,NAL-A1,sodium cold,0.6,53.7,35.0,-386.0,-25.8
+M,EW1,NAL-A1,sodium hot,0.6,53.0,35.0,-385.2,-24.9
+M,EW1,NAL-A2,sodium cold,0.6,53.8,36.0,-386.0,-25.8
+M,EW1,NAL-A2,sodium hot,0.6,53.0,36.0,-385.2,-24.9
+M,EW1,NAL-B1,sodium cold,0.6,53.8,-36.0,-386.0,-25.8
+M,EW1,NAL-B1,sodium hot,0.6,53.0,-36.0,-385.2,-24.9
+M,EW1,NAL-B2,sodium cold,0.6,53.7,-35.0,-386.0,-25.8
+M,EW1,NAL-B2,sodium hot,0.6,53.0,-35.0,-385.2,-24.9
+M,FL6,JCW J,cooling water flow,0.139,1.4,38.2,-300.0,6.4
+M,FL6,JCW J,cooling water return,0.139,1.6,38.5,-300.0,6.7
+M,LW1,ARO-A1,argon outlet,0.426,20.0,35.0,-386.9,32.0
+M,LW1,ARO-A2,argon outlet,0.426,20.0,36.0,-386.9,32.0
+M,LW1,ARO-B1,argon outlet,0.426,20.0,-36.0,-386.9,32.0
+M,LW1,ARO-B2,argon outlet,0.426,20.0,-35.0,-386.9,32.0
+M,LW1,NAL-A1,sodium cold,0.6,20.0,35.0,-386.0,32.0
+M,LW1,NAL-A1,sodium hot,0.6,20.0,35.0,-385.2,32.0
+M,LW1,NAL-A2,sodium cold,0.6,20.0,36.0,-386.0,32.0
+M,LW1,NAL-A2,sodium hot,0.6,20.0,36.0,-385.2,32.0
+M,LW1,NAL-B1,sodium cold,0.6,20.0,-36.0,-386.0,32.0
+M,LW1,NAL-B1,sodium hot,0.6,20.0,-36.0,-385.2,32.0
+M,LW1,NAL-B2,sodium cold,0.6,20.0,-35.0,-386.0,32.0
+M,LW1,NAL-B2,sodium hot,0.6,20.0,-35.0,-385.2,32.0
+M,OW3,LKS,supply air,0.2,1.6,-40.5,-300.0,26.3
+M,OW3,LKS,supply air,0.2,1.6,40.5,-300.0,26.3
+M,OW4,LKS,supply air,0.2,1.6,-40.5,-300.0,-33.9
+M,OW4,LKS,supply air,0.2,1.6,40.5,-300.0,-33.9
+M,XW1,LKS,supply air,0.2,1.2,-40.5,-301.2,22.8
+M,XW1,LKS,supply air,0.2,1.2,40.5,-301.2,22.8
+M,XW1,LKS,supply air,0.2,4.5,-40.5,-301.2,-19.5
+M,XW1,LKS,supply air,0.2,4.5,40.5,-301.2,-19.5
+P,EF1,LH-31-P to the engines,liquid hydrogen,1.0,1.0,-43.2,-388.0,-29.5
+P,EF1,LH-31-S to the engines,liquid hydrogen,1.0,1.0,43.2,-388.0,-29.5
+P,EW1,SU-35-2 to common drain,cistern drain,0.089,56.0,6.6,-386.0,-28.0
+P,LW1,DM-15 common drain,cistern drain,0.114,1.7,6.6,-386.0,34.2
+P,LW1,DM-15 common drain,cistern drain,0.114,17.8,4.9,-386.0,34.2
+P,LW1,SU-15-3 to common drain,cistern drain,0.114,12.6,19.2,-386.0,34.2
+P,LW1,SU-35-2 to common drain,cistern drain,0.089,2.2,6.6,-386.0,32.0
+P,LW1,SW-15 overflow,shield water,0.324,12.0,26.0,-386.0,52.0
+P,LW2,LO-31-P to the engines,liquid oxygen,0.6,8.8,-13.0,-386.0,-34.0
+P,LW2,LO-31-P to the engines,liquid oxygen,0.6,14.0,-13.0,-386.0,-48.0
+P,LW2,LO-31-S to the engines,liquid oxygen,0.6,8.8,13.0,-386.0,-34.0
+P,LW2,LO-31-S to the engines,liquid oxygen,0.6,14.0,13.0,-386.0,-48.0
+P,LW2,SU-35-2 to common drain,cistern drain,0.089,14.4,6.6,-386.0,-46.4

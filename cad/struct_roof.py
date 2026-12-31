@@ -29,14 +29,6 @@ def low():
     h_, tw, bf, tf, tp = 400., 12., 220., 22., 12.; bp = SL*1e3; a = [(bp*tp, tp/2), (h_*tw, tp+h_/2), (bf*tf, tp+h_+tf/2)]; A = sum(q for q, _ in a); c = sum(q*y for q, y in a)/A; I = bp*tp**3/12+tw*h_**3/12+bf*tf**3/12+sum(q*(y-c)**2 for q, y in a); q = PD*SL
     return dict(t=tp, h=h_, tw=tw, bf=bf, tf=tf, s=q*LS*LS/10*1e9/(I/max(c, tp+h_+tf-c)), v=.6*q*LS/(h_*tw)*1e6, loc=PD*266.7**2/12/(tp*tp/6), W=(tp+(h_*tw+bf*tf)/bp)*7.85/1e3*1.12, hold=PD*LS*1e3)
 LO = low(); check('Beams PF1 in floors over decks with rooms', f'air on one side, {LS:.0f} m, every {SL:.1f} m', LO['s'], FH/1.1, 'MPa'); check('Beams PF1', 'shear', LO['v'], FH/math.sqrt(3), 'MPa'); check('Walls of the deck below', f'held down with {LO["hold"]:.0f} kN/m, plate 8', LO['hold']/8., Q.FD, 'MPa'); WL = [LO['W']*q[3] for q in LOW]
-WALL = []
-def wall(nm, L, dep=.9, sp=1.6, k=1., area=0.):
-    """upright of a hall wall, hinged at floor and roof, with the plate of the wall"""
-    for tp, tw, bf, tf in ((12, 12, 250, 25), (14, 14, 300, 30), (16, 16, 400, 35), (20, 18, 450, 40), (25, 20, 500, 50), (25, 25, 600, 60)):
-        bp = min(sp*1e3, 50*tp); a = [(bp*tp, tp/2), (dep*1e3*tw, tp+dep*500), (bf*tf, tp+dep*1e3+tf/2)]; A = sum(q for q, _ in a); c = sum(q*y for q, y in a)/A; I = bp*tp**3/12+tw*(dep*1e3)**3/12+bf*tf**3/12+sum(q*(y-c)**2 for q, y in a); Z = I/max(c, tp+dep*1e3+tf-c); sg = PD*sp*L*L/8*1e9/Z; loc = PD*533**2/12/(tp*tp/6); lam = 3000/(bf/math.sqrt(12))/93.9*math.sqrt(690/235); ph = .5*(1+.49*(lam-.2)+lam**2); chi = 1/(ph+math.sqrt(ph*ph-lam*lam))
-        if sg/FH/chi < .85 and loc/FH < .85: break
-    wt = (tp+(dep*1e3*tw+bf*tf)/sp/1e3)*7.85*1.15; WALL.append((nm, L, dep, sp, tp, tw, bf, tf, sg/FH/chi, wt)); return sg/FH/chi
-for nm, L, dep, sp in (('Cargo hold', 16., .8, 1.6), ('Fabrication hall', 20., .9, 1.6), ('Garden', 28., 1.2, 1.6), ('Engine plants', 20., .9, 1.6), ('Oxygen rooms', 32., 1.2, 1.2), ('Heat exchanger halls, by galleries every 24 m', 24., 1.1, 1.6), ('Engine halls, by galleries every 28 m', 28., 1.2, 1.6)): u = wall(nm, L, dep, sp); check(f'Wall HW, {nm.split(",")[0].lower()}', f'{L:.0f} m from floor to roof or gallery, {dep:.1f} m deep', u*100, 100., '%')
 WT = sum(q['W'] for q in OUT)+sum(WL)
 head('30  Roofs and floors of the big halls (S-155)')
 say('The big halls had walls and a hull round them, but no steel over and under them on any sheet. The weight on a floor stays between the floor and its field plates. What sizes them is cabin air: if a hall loses its air, or the space beside it does, 152 kPa with the factor push on the whole surface, from either side.')
@@ -44,11 +36,11 @@ say(f'All are built alike: two plates with webs every {SP:.0f} m both ways and r
 say('Between the engine halls and the engine plants there are 4.0 m. One piece fills them: roof of one hall and floor of the other. Between the two engine halls it runs on, port to starboard, under the plant.')
 say(f'The floors of garden, cargo hold and fabrication hall lie on decks with rooms and pipes: no height for two plates. There, beams PF1, 400 deep, every {SL:.1f} m, S690QL, take the place of the deck beams. The walls below, at most {LS:.0f} m apart, hold them down. Rooms that are wider need a girder: open.')
 say(f'Together about {round(WT, -2):,.0f} t. Whether a part of this stands in the first estimate of the mass (hull and decks by area) has to be settled in the mass list.')
-say('Not checked: holes in these surfaces (wells and freight lift of the hold, stairs, ducts), hard points of cranes, walls together with roofs as one frame. Edges are taken as hinges, which is on the safe side in the middle.')
+say('Not checked: holes in these surfaces (wells and freight lift of the hold, stairs, ducts), hard points of cranes, walls (S-157) together with roofs as one frame. Edges are taken as hinges, which is on the safe side in the middle.')
 MYR = CHECKS[N0:]; bad = [c for c in MYR if c[2] > c[3]]
 if __name__ == '__main__':
     import json, collections, os
-    print('\n'.join(LINES[next(i for i, q in enumerate(LINES) if l_ in q):]) if (l_ := '#30') else ''); [print(f'{a:46s} {b:60s} {d:5.0f}', '<<<' if d > c else '') for a, b, d, c, u in MYR]; [print(w) for w in WALL]; [print(q['m'], round(q['W'])) for q in OUT]
+    print('\n'.join(LINES[next(i for i, q in enumerate(LINES) if l_ in q):]) if (l_ := '#30') else ''); [print(f'{a:46s} {b:60s} {d:5.0f}', '<<<' if d > c else '') for a, b, d, c, u in MYR]; [print(q['m'], round(q['W'])) for q in OUT]
     for q in OUT:
         z0, z1 = sorted((q['z'], q['z']+q['up']*q['d'])); c = collections.Counter()
         for L in 'MPFET':

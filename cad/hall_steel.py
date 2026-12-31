@@ -29,6 +29,12 @@ add('Floor FL5 of the lower oxygen room', 'FL5', (0, O['y0'], -37.23), (0, O['y1
 for x in (-26., 0., 26.):
     for i in range(10): a = 2*math.pi*(i+.5)/10; add('Leg of an oxygen ball', '', (x+8.62*math.cos(a), -288.6+8.62*math.sin(a), 8), (x+8.62*math.cos(a), -288.6+8.62*math.sin(a), 21.1), .84, .84)
 add('Floor FL7 under the reactor', 'FL7', (0, -384, -34.03), (0, -304, -34.03), 68., 3.9)
+import struct_hw as HW                                                 # walls of the big halls, S-157
+for q in HW.OUT:
+    for k in ((1, -1) if q['k'] > 1 else (1,)):
+        n, c, zm, w = q['at']+q['sd']*q['d']/2, (q['a0']+q['a1'])/2, (q['z0']+q['z1'])/2, q['z1']-q['z0']
+        if q['ax'] == 'x': add(q['n'], q['m'], (k*n, q['a0'], zm), (k*n, q['a1'], zm), q['d'], w)
+        else: add(q['n'], q['m'], (k*q['a0'], n, zm), (k*q['a1'], n, zm), q['d'], w)
 import struct_roof as RF                                               # roofs and floors of the big halls, S-155
 for q in RF.OUT:
     for k in ((1, -1) if q['k'] > 1 else (1,)):
