@@ -370,7 +370,7 @@ def on_hull(y, i, t, u=.0):    # point + normal on starboard command hull segmen
 for y, i, t in ((372, 1, .45), (268, 1, .8), (212, 2, .4), (300, 7, .5), (225, 6, .55)):
     p, n = on_hull(y, i, t)
     for sx in (1, -1): turret(f'{y}_{"D" if i < 4 else "V"}_{"R" if sx > 0 else "L"}', (p.x*sx, p.y, p.z), (n.x*sx, n.y, n.z), (0, 1, 0), 1.25); SOCK.append((f'Turret_{y}_{"D" if i < 4 else "V"}_{"R" if sx > 0 else "L"}', (p.x*sx, p.y, p.z)))
-for sx, nm in ((1, 'R'), (-1, 'L')): turret('Aft_D_'+nm, (sx*62, -400, 57*.86), (sx*.6, 0, .9), (0, -1, 0), 1.3); turret('Aft_V_'+nm, (sx*62, -300, -47), (sx*.6, 0, -.9), (0, 1, 0), 1.3)
+for sx, nm in ((1, 'R'), (-1, 'L')): turret('Aft_D_'+nm, (sx*62, -400, 57*.86), (sx*.6, 0, .9), (0, -1, 0), 1.3); turret('Aft_V_'+nm, (sx*62, -291.5, -47), (sx*.6, 0, -.9), (0, 1, 0), 1.3)
 for sx in (1, -1):
     for sz in (1, -1): flight.pod(dt, sx*29, 462, sz*13.4, sx, sz); flight.pod(dt, sx*85.3, -442, (36.8, -37.9)[sz < 0], sx, sz)
 for sx, nm in ((1, 'R'), (-1, 'L')):              # docking collars at the equator
@@ -445,6 +445,11 @@ u_ = halls.UNDER; pl = [(max(a[0], u_['wall']), a, b, b[0]) for a, b in zip(u_['
 for ya, a, b, yb in pl:
     n_ = max(1, math.ceil(abs(b[1]-a[1])/.15)); z_ = lambda y: a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]); cu = [ya+(yb-ya)*i/n_ for i in range(n_+1)]      # in short steps: the bottom of such a piece is level, and it has to stay in the 0.65 m between the plate inside and the skin
     for c_, d_ in zip(cu, cu[1:]): hollow_tier(*[[(x, y, z) for x, y in ((-u_['knee'], c_), (u_['knee'], c_), (u_['knee'], d_), (-u_['knee'], d_))] for z in (max(z_(c_), z_(d_))-.18, u_['top']+.05)], 0.)
+    for c_, d_ in zip(cu, cu[1:]):            # outboard of the knee the plate rises: the same in steps of a metre, as far as the side walls of the cistern
+        for sx in (1, -1):
+            for i in range(math.ceil(halls.CIST['hx']-u_['knee'])):
+                xa, xb = u_['knee']+i, min(u_['knee']+i+1, halls.CIST['hx']); zb = max(z_(c_), z_(d_))+u_['rise']*(xb-u_['knee'])-.18
+                if zb < u_['top']: hollow_tier(*[[(sx*x, y, z) for x, y in ((xa, c_), (xb, c_), (xb, d_), (xa, d_))][::sx] for z in (zb, u_['top']+.05)], 0.)
 clip_all()
 
 # ------------------------------------------------------------------ -> BLENDER
@@ -488,7 +493,7 @@ for s in Sec.all+([blade] if blade else [])+list(tparts):
             for q_, vi in enumerate(p.vertices): co = me.vertices[vi].co; uvs += own[q_] if own else [co.dot(u)/k, (co.z if deck else co.dot(w))/k]; cols += [*c, 1.]
         uv.data.foreach_set('uv', uvs); ca.data.foreach_set('color', cols)
     if not HULLONLY:                        # tangents need triangles
-        import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); drop_slivers(bm, .006 if LOD else .002); bm.to_mesh(me); bm.free()
+        import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); drop_slivers(bm, .006 if LOD else .002, (2., .006)); bm.to_mesh(me); bm.free()
     me.update(); me.calc_loop_triangles(); tris += len(me.loop_triangles)
     if s is blade: blade_mesh = me; continue
     ob = bpy.data.objects.new(s.name, me); bpy.context.collection.objects.link(ob); ob.parent = root; obs.append(ob)

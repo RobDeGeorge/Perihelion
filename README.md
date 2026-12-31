@@ -78,7 +78,7 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 ## Iris thrusters
 The two nacelle thrusters and the two main bells each have 14 leaves (`Iris_<thruster>_<00-13>`) that work like a camera diaphragm (LOD0 and LOD1).
 Copy `src/thrusters.rs`, add `ThrusterPlugin`, and set the `Throttle` resource from 0 (shut) to 1 (open).
-It moves the leaves and scales the core glow, the jets in the five bells and the engine lights. The irises of the nacelles follow the throttle. Those of the main bells stand wide open from 12 % on, and only then do the engines before them light. At 0 they are shut and all bells are dark. Remove `throttle_keys` once your own controls set it.
+It moves the leaves and scales the core glow, the jets in the five bells and the engine lights. The irises of the nacelles follow the throttle. Those of the main bells stay open, so with the engines off one sees them, as in the small bells. At 0 all bells are dark. Remove `throttle_keys` once your own controls set it.
 Without the script the irises stay fully open.
 
 ## Turrets
