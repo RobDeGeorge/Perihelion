@@ -26,6 +26,8 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | 16 | Lead pump stands: spring brake at the flywheel (drawn, 1.3 to spare), gas to seal and bearing for 6 hours; the column bears 1,400 K. 200 K in an hour is bearable for the exchanger, 200 K in ten minutes is not: lining in separate staves | CAD, M, E | brake drawn, gas open |
 | 17 | Engineer has checked the creep life of the hot pipe, grade 91, and the stress at its bends. If it fails: blowers of 310 kW and a new power sum on E-720 | engineer, CAD, M, E | open |
 | 18 | Both emergency blowers of each bay ready; hours over 823 K under 14 days | M, E | on the drawings M-271, C-740 |
+| 19 | Less than 1 m³ of lead in each argon bottle (two thermometers show it), else empty it in a port first | M, C | in work |
+| 20 | Gas for the shells of the lead vessels in service: where it is taken and that the pressure is enough | M, CAD | open |
 
 Points the crew meets every day (blades open, doors locked, bottles full) are not here but in the start lock of set C.
 
