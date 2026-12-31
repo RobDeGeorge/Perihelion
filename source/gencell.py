@@ -41,6 +41,10 @@ def cell(s, c):
         if i % 2: bx(s, a+.02, AY, RT, a+BP-.02, BY, RT+.08, PANEL)
         else:
             for j in range(8): y = AY+e*j; bx(s, a+.03, y+.012, RT, a+BP-.03, y+e-.012, RT+.02, ORNG if j % 2 else shade(ORNG, 1.3)); bx(s, a+.5, y+.03, RT-.012, a+1.09, y+.06, RT, STEEL)
+            m = 25                                                                          # below the flaps: steel blades standing on edge, which turn and shut the roof when the blow is over, with their rod and spring
+            for j in range(m): y = AY+(BY-AY)*(j+.5)/m; bx(s, a+.16, y-.011, H+.035, a+BP-.16, y+.011, H+.225, STEEL)
+            bx(s, a+.135, AY+.1, H+.12, a+.155, BY-.1, H+.15, YEL)
+        for y in (AY, BY): bx(s, a+.13, y-.008, H+.018, a+BP-.13, y+.008, RT-.018, FRM)           # the gap over the long walls is shut
     for y, k in ((Y0, -1), (Y1, 1)):                                                       # hood
         bx(s, X0, min(y, y-k*.02), H, X1, max(y, y-k*.02), HT, (.44, .47, .48))
         for i in range(BAYS+1): x = min(max(AX+BP*i, X0+.09), X1-.09); bx(s, x-.09, min(y, y+k*.07), H, x+.09, max(y, y+k*.07), HT, FRM)

@@ -1,0 +1,54 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Seat, cross beams",1,steel 304L,7930.0,0.022,0.17,0.2,0.000,-0.000,36.701
+"Seat, post under the cross",5,steel 304L,7930.0,0.001,0.01,0.1,0.000,-0.000,36.320
+"Seat, post at the outer lugs",8,steel 304L,7930.0,0.002,0.02,0.1,0.000,0.000,36.380
+"Screen against dirt, taken off with four hooks",4,screen,3200.0,0.069,0.22,0.9,-0.000,-0.000,38.250
+Bundle 1: Tube 25 x 2,559,alloy 690,8190.0,0.000,0.00,1.9,-0.650,-0.650,38.230
+Bundle 1: Tube plate at the foot,1,steel SA-508,7850.0,0.073,0.57,0.6,-0.650,-0.650,36.832
+Bundle 1: Tube plate at the top,1,steel SA-508,7850.0,0.073,0.57,0.6,-0.650,-0.650,39.627
+"Bundle 1: Head at the top, ring with nozzle",1,steel SA-508,7850.0,0.053,0.42,0.4,-0.649,-0.649,39.832
+"Bundle 1: Head at the top, cap",1,steel SA-508,7850.0,0.053,0.42,0.4,-0.650,-0.650,40.099
+Bundle 1: Head at the foot,1,steel SA-508,7850.0,0.053,0.41,0.4,-0.650,-0.650,36.636
+Bundle 1: Cold pipe to the floor,1,steel P22,7850.0,0.004,0.03,0.0,-0.650,-0.650,36.224
+Bundle 1: Hot riser,1,steel P22,7850.0,0.033,0.26,0.3,-1.187,-1.187,37.819
+Bundle 1: Hot elbow,1,steel P22,7850.0,0.003,0.02,0.0,-1.146,-1.146,39.775
+Bundle 1: Grid 1 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,-0.650,-0.650,37.865
+Bundle 1: Grid 2 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,-0.650,-0.650,38.815
+Bundle 1: Lug on the lower tube plate,4,steel SA-508,7850.0,0.001,0.01,0.0,-0.650,-0.650,36.832
+Bundle 2: Tube 25 x 2,559,alloy 690,8190.0,0.000,0.00,1.9,0.650,-0.650,38.230
+Bundle 2: Tube plate at the foot,1,steel SA-508,7850.0,0.073,0.57,0.6,0.650,-0.650,36.832
+Bundle 2: Tube plate at the top,1,steel SA-508,7850.0,0.073,0.57,0.6,0.650,-0.650,39.627
+"Bundle 2: Head at the top, ring with nozzle",1,steel SA-508,7850.0,0.053,0.42,0.4,0.649,-0.649,39.832
+"Bundle 2: Head at the top, cap",1,steel SA-508,7850.0,0.053,0.42,0.4,0.650,-0.650,40.099
+Bundle 2: Head at the foot,1,steel SA-508,7850.0,0.053,0.41,0.4,0.650,-0.650,36.636
+Bundle 2: Cold pipe to the floor,1,steel P22,7850.0,0.004,0.03,0.0,0.650,-0.650,36.224
+Bundle 2: Hot riser,1,steel P22,7850.0,0.033,0.26,0.3,1.187,-1.187,37.819
+Bundle 2: Hot elbow,1,steel P22,7850.0,0.003,0.02,0.0,1.146,-1.146,39.775
+Bundle 2: Grid 1 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,0.650,-0.650,37.865
+Bundle 2: Grid 2 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,0.650,-0.650,38.815
+Bundle 2: Lug on the lower tube plate,4,steel SA-508,7850.0,0.001,0.01,0.0,0.650,-0.650,36.832
+Bundle 3: Tube 25 x 2,559,alloy 690,8190.0,0.000,0.00,1.9,-0.650,0.650,38.230
+Bundle 3: Tube plate at the foot,1,steel SA-508,7850.0,0.073,0.57,0.6,-0.650,0.650,36.832
+Bundle 3: Tube plate at the top,1,steel SA-508,7850.0,0.073,0.57,0.6,-0.650,0.650,39.627
+"Bundle 3: Head at the top, ring with nozzle",1,steel SA-508,7850.0,0.053,0.42,0.4,-0.649,0.649,39.832
+"Bundle 3: Head at the top, cap",1,steel SA-508,7850.0,0.053,0.42,0.4,-0.650,0.650,40.099
+Bundle 3: Head at the foot,1,steel SA-508,7850.0,0.053,0.41,0.4,-0.650,0.650,36.636
+Bundle 3: Cold pipe to the floor,1,steel P22,7850.0,0.004,0.03,0.0,-0.650,0.650,36.224
+Bundle 3: Hot riser,1,steel P22,7850.0,0.033,0.26,0.3,-1.187,1.187,37.819
+Bundle 3: Hot elbow,1,steel P22,7850.0,0.003,0.02,0.0,-1.146,1.146,39.775
+Bundle 3: Grid 1 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,-0.650,0.650,37.865
+Bundle 3: Grid 2 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,-0.650,0.650,38.815
+Bundle 3: Lug on the lower tube plate,4,steel SA-508,7850.0,0.001,0.01,0.0,-0.650,0.650,36.832
+Bundle 4: Tube 25 x 2,559,alloy 690,8190.0,0.000,0.00,1.9,0.650,0.650,38.230
+Bundle 4: Tube plate at the foot,1,steel SA-508,7850.0,0.073,0.57,0.6,0.650,0.650,36.832
+Bundle 4: Tube plate at the top,1,steel SA-508,7850.0,0.073,0.57,0.6,0.650,0.650,39.627
+"Bundle 4: Head at the top, ring with nozzle",1,steel SA-508,7850.0,0.053,0.42,0.4,0.649,0.649,39.833
+"Bundle 4: Head at the top, cap",1,steel SA-508,7850.0,0.053,0.42,0.4,0.650,0.650,40.099
+Bundle 4: Head at the foot,1,steel SA-508,7850.0,0.053,0.41,0.4,0.650,0.650,36.636
+Bundle 4: Cold pipe to the floor,1,steel P22,7850.0,0.004,0.03,0.0,0.650,0.650,36.224
+Bundle 4: Hot riser,1,steel P22,7850.0,0.033,0.26,0.3,1.187,1.187,37.819
+Bundle 4: Hot elbow,1,steel P22,7850.0,0.003,0.02,0.0,1.146,1.146,39.775
+Bundle 4: Grid 1 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,0.650,0.650,37.865
+Bundle 4: Grid 2 that holds the tubes,1,alloy 690,8190.0,0.002,0.02,0.0,0.650,0.650,38.815
+Bundle 4: Lug on the lower tube plate,4,steel SA-508,7850.0,0.001,0.01,0.0,0.650,0.650,36.832
+TOTAL,,,,,,20.1,0.000,0.000,38.319

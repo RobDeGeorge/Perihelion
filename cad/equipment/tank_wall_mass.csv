@@ -1,0 +1,41 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Plate 20, bow face smooth",1,steel S690QL,7850.0,44.760,351.37,351.4,-0.175,-355.310,46.064
+Strip 300 x 80 at floor and roof,2,steel S690QL,7850.0,2.736,21.48,43.0,-0.000,-355.450,46.000
+"Upright UW1, web 1,000 x 14",109,steel S690QL,7850.0,0.279,2.19,239.0,-0.908,-355.821,46.000
+"Upright UW1, flange 350 x 35",109,steel S690QL,7850.0,0.245,1.92,209.6,-0.908,-356.337,46.000
+"Upright UW2 beside the tunnel, web 1,000 x 50",2,steel S690QL,7850.0,0.998,7.83,15.7,16.500,-355.821,46.000
+"Upright UW2, flange 650 x 70",2,steel S690QL,7850.0,0.910,7.14,14.3,16.500,-356.355,46.000
+"Upright under the hole, web",6,steel S690QL,7850.0,0.011,0.08,0.5,16.500,-355.831,36.398
+"Upright under the hole, flange",6,steel S690QL,7850.0,0.006,0.05,0.3,16.500,-356.337,36.237
+"Upright over the hole, web",6,steel S690QL,7850.0,0.179,1.40,8.4,16.500,-355.821,49.601
+"Upright over the hole, flange",6,steel S690QL,7850.0,0.153,1.20,7.2,16.500,-356.337,49.763
+"Beam UW2 over and under the hole, web",2,steel S690QL,7850.0,0.317,2.49,5.0,16.500,-355.820,40.000
+"Beam UW2 over and under the hole, flange",2,steel S690QL,7850.0,0.262,2.05,4.1,16.500,-356.355,40.000
+"Holder of the flanges, plate 14, 618 wide",12,steel S690QL,7850.0,0.007,0.05,0.6,16.500,-355.820,46.500
+"Holder of the flanges, plate 14, 636 wide",12,steel S690QL,7850.0,0.007,0.05,0.6,16.500,-355.820,46.500
+"Holder of the flanges, plate 14, 668 wide",8,steel S690QL,7850.0,0.007,0.05,0.4,16.500,-355.820,49.500
+"Holder of the flanges, plate 14, 811 wide",12,steel S690QL,7850.0,0.007,0.06,0.7,-0.000,-355.820,46.500
+"Holder of the flanges, plate 14, 986 wide",638,steel S690QL,7850.0,0.010,0.08,49.3,-0.879,-355.820,46.594
+"Bellows ring, two walls of 1.5, 8 waves",1,steel 1.4404,7950.0,0.115,0.91,0.9,16.500,-355.720,40.000
+"Bellows ring, plate on the wall",1,steel 1.4404,7950.0,0.160,1.28,1.3,16.500,-355.335,40.000
+"Bellows ring, plate on the tunnel",1,steel 1.4404,7950.0,0.060,0.48,0.5,16.500,-356.105,40.000
+"Tunnel piece, tube 25",1,steel S690QL,7850.0,2.063,16.19,16.2,16.500,-356.200,40.000
+"Tunnel piece, floor plate",1,steel S690QL,7850.0,0.430,3.37,3.4,16.500,-356.192,38.990
+"Bulkhead of the bow door, two plates 16 with ribs",1,steel S690QL,7850.0,0.582,4.57,4.6,16.500,-354.275,39.997
+"Leaf of the bow door, open",1,steel S690QL,7850.0,0.092,0.72,0.7,17.390,-355.230,40.136
+"Seal of the bow door, two rings",1,rubber,1200.0,0.001,0.00,0.0,17.326,-355.230,40.127
+"Window of the bow door, glass 60, 250 clear",1,glass,2500.0,0.004,0.01,0.0,17.390,-355.230,40.512
+Hinges of the bow door,1,steel S690QL,7850.0,0.001,0.01,0.0,17.390,-354.426,40.109
+"Bolts of the bow door, 10 x 60, drawn back",1,steel S690QL,7850.0,0.003,0.02,0.0,15.913,-354.466,40.050
+"Bulkhead of the stern door, two plates 16 with ribs",1,steel S690QL,7850.0,0.582,4.57,4.6,16.500,-358.275,39.997
+"Leaf of the stern door, open",1,steel S690QL,7850.0,0.092,0.72,0.7,17.390,-357.320,40.136
+"Seal of the stern door, two rings",1,rubber,1200.0,0.001,0.00,0.0,17.326,-357.320,40.127
+"Window of the stern door, glass 60, 250 clear",1,glass,2500.0,0.004,0.01,0.0,17.390,-357.320,40.512
+Hinges of the stern door,1,steel S690QL,7850.0,0.001,0.01,0.0,17.390,-358.124,40.109
+"Bolts of the stern door, 10 x 60, drawn back",1,steel S690QL,7850.0,0.003,0.02,0.0,15.913,-358.084,40.050
+"Lamp of the lock, 1.2 m",2,lamp,900.0,0.013,0.01,0.0,16.500,-356.350,42.265
+"Sign PRESSURE LOCK, 1.2 x 0.3",1,lamp,900.0,0.022,0.02,0.0,14.595,-356.350,40.700
+Holder of the sign,1,steel S690QL,7850.0,0.003,0.03,0.0,14.398,-356.350,40.699
+"Foot, stern",1,steel S690QL,7850.0,1.017,7.98,8.0,16.500,-358.275,36.889
+"Foot, bow",1,steel S690QL,7850.0,0.650,5.10,5.1,16.500,-354.950,36.933
+TOTAL,,,,,,996.2,1.196,-355.774,45.729

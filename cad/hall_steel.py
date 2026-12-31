@@ -42,6 +42,24 @@ for q in RF.OUT:
             xm, zm = k*(q['x0']+q['x1'])/2, z+u*q['d']/2; ye = -240 if q['m'] == 'PR1' else q['y1']; add(q['n'], q['m'], (xm, q['y0'], zm), (xm, ye, zm), q['x1']-q['x0'], q['d'])
 J = H.JUMP; hx = J['hx']                                              # floor of the jump hall S-146
 add('Floor FL3 of the jump hall', 'FL3', (0, J['y0'], J['z0']-1.9), (0, J['y1'], J['z0']-1.9), 2*hx, 3.8)
+U = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedules/S_under.json')))      # webs and edge walls under vehicle hold and cold store, S-160; roof boxes S-158 use the walls between rooms
+import struct_under as UD, struct_anch as AN, struct_open as OP
+for q in UD.BX:
+    U_ = U['vehicle' if 'ehicle' in q['n'] else 'cold']; X, Y, Z = U_['X'], U_['Y'], U_['Z']; off = 0.
+    for k in ((1, -1) if min(X) > 0 else (1,)):
+        zb = lambda x, y: Z[min(range(len(X)), key=lambda i: abs(X[i]-x))][min(range(len(Y)), key=lambda j: abs(Y[j]-y))]
+        for x in [X[0]+8*i for i in range(int((X[-1]-X[0])/8)+1)]+[X[-1]]:
+            for j in range(int((Y[-1]-Y[0])//8)+1):
+                y0, y1 = Y[0]+8*j, min(Y[0]+8*j+8, Y[-1]); z = max([q for q in (zb(x, y0), zb(x, y1)) if q is not None] or [-24.])
+                if y1-y0 > .5 and z < -24.5: add('Web under a hold', 'S-160', (k*x, y0, (z-24)/2), (k*x, y1, (z-24)/2), .05, -24-z)
+        for y in [Y[0]+8*i for i in range(int((Y[-1]-Y[0])/8)+1)]+[Y[-1]]:
+            for j in range(int((X[-1]-X[0])//8)+1):
+                x0, x1 = X[0]+8*j, min(X[0]+8*j+8, X[-1]); z = max([q for q in (zb(x0, y), zb(x1, y)) if q is not None] or [-24.])
+                if x1-x0 > .5 and z < -24.5: add('Web under a hold', 'S-160', (k*x0, y, (z-24)/2), (k*x1, y, (z-24)/2), .05, -24-z)
+for x, y in OP.RP: add('Relief pipe of the cistern', 'S-162', (x, y, -57), (x, y, -44), 1.2, 1.2)
+for x, y in ((0, -339), (0, -349), (5, -344), (-5, -344)): add('Dump pipe of the lead', 'M-260', (x, y, -42.6), (x, y, -28.5), 2.6, 2.6)
+for k in (1, -1):
+    for x in (33., 38.): add('Side of the sodium shaft', 'S-161', (k*x, -388, 0), (k*x, -384.1, 0), .03, 56.)
 import struct_aft as A                                                # behind the rear engines, S-153
 for g in A.LX: (x, z0), (_, z1) = g.coords[0], g.coords[-1]; add('Web AW1', f'AW1 x{x:+.0f}', (x, A.YF+A.DP/2, z0), (x, A.YF+A.DP/2, z1), .02, A.DP)
 for g in A.LZ: (x0, z), (x1, _) = g.coords[0], g.coords[-1]; add('Web AW1', f'AW1 z{z:+.0f}', (x0, A.YF+A.DP/2, z), (x1, A.YF+A.DP/2, z), .02, A.DP)
