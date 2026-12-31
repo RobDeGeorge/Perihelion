@@ -152,15 +152,17 @@ def re_maps(r, i, j, p, g, A): mid(r, 1.4, 1.4, bigglobe, i, clear=.9, far=24); 
 def re_poems(r, i, j, p, g, A): wall(r, 2.7, 1.55, stage, p); island_at(r, 2.6, 1.6, f'Audience_{j}', audience, j); books(r, j, 7); cosy(r, j, p, 1+(A > 95), A); return (('POETS CORNER', 'ROSES ARE RED. SO IS THE ALARM'), ('OPEN MIC', 'THE MIC IS OPEN. THE DOOR TOO'), ('VERSE AND WORSE', 'MOSTLY WORSE'), ('READING ALOUD', 'ONE AT A TIME, MARCO'))[i]
 KINDS = {'Corner lounge': (lo_film, lo_pool, lo_music, lo_beach, lo_arcade, lo_wool, lo_stars, lo_cards), 'Reading room': (re_stacks, re_comics, re_papers, re_maps, re_poems)}
 ROOMY = (lo_film, lo_pool, lo_beach, re_stacks, re_poems)
+BARE = {'Winter garden', 'Training room'}; COUNT = {}; LOOK = {}                                                                                # room type: (colours, floor, name of the file), filled by wintergarden.py and clubs.py
+def look(r): q = LOOK.get(r.type); return (q[0] if q else PAL)[PLACE[r.id][2] % len(q[0] if q else PAL)]
 def deal(plan):
     """the kinds that need space go into the big rooms; not the same kind twice on one deck"""
     for typ, kinds in KINDS.items():
-        area = lambda r: Polygon([(p[0], p[2]) for p in r['footprint']]).area; rs = sorted((r for r in plan if r['type'] == typ), key=area, reverse=True); had = {}; m = math.ceil(len(rs)/len(kinds)); jobs = sorted(((k not in ROOMY, i, n, k) for n, k in enumerate(kinds) for i in range(m)), key=lambda q: q[:3])
+        area = lambda r: Polygon([(p[0], p[2]) for p in r['footprint']]).area; rs = sorted((r for r in plan if r['type'] == typ), key=area, reverse=True); had = {}; m = math.ceil(len(rs)/len(kinds)); jobs = sorted(((k not in ROOMY, i, n, k) for n, k in enumerate(kinds) for i in range(COUNT.get(k, m))), key=lambda q: q[:3])
         for z, (_, i, n, k) in enumerate(jobs[:len(rs)]): r = next((r for r in rs if (r['deck'], n) not in had), rs[0]); rs.remove(r); had[r['deck'], n] = 1; PLACE[r['id']] = (k, i, (i+n) % 4)
-def part(r): return ('commons_lounge' if r['type'] == 'Corner lounge' else 'commons_reading')+('_tower' if r['area'] == 'Command tower' else '_low')
-def tint(r): return PAL[PLACE[r.id][2]]['w']
-def floor(r): snug.floor(r, PAL[PLACE[r.id][2]])
-def panels(r, w, u0, u1, H): snug.panels(r, w, u0, u1, H, PAL[PLACE[r.id][2]])
+def part(r): return 'commons_'+LOOK[r['type']][2]+('_tower' if r['area'] == 'Command tower' else '_low') if r['type'] in LOOK else ('commons_lounge' if r['type'] == 'Corner lounge' else 'commons_reading')+('_tower' if r['area'] == 'Command tower' else '_low')
+def tint(r): return look(r)['w']
+def floor(r): LOOK[r.type][1](r) if r.type in LOOK and LOOK[r.type][1] else snug.floor(r, look(r))
+def panels(r, w, u0, u1, H): snug.panels(r, w, u0, u1, H, look(r))
 def hidden(r): return [Polygon([tuple(e['a']+e['t']*(u+x)+e['n']*y) for x, y in ((-.72, -.1), (.72, -.1), (.72, .30), (-.72, .30))]) for e in r.edges for u in e['win']]
 def wall(r, w, d, fn, *a, windows=False, **k):
     """as in snug.py, but nothing in front of a window unless it is asked for"""
@@ -172,17 +174,17 @@ def wall(r, w, d, fn, *a, windows=False, **k):
             if r.free(o+e['n']*(d/2+.012), e['t'], e['n'], w, d, .03): put(r, axes(o, e['t'], e['n']), fn, *a); r.used += r.glass; return e
     r.used += r.glass
 def fit(r):
-    k, i, j = PLACE[r.id]; p = PAL[j]; g = random.Random(r.id); A = r.poly.area; n0 = len(r.s.f)
+    k, i, j = PLACE[r.id]; p = look(r); g = random.Random(r.id); A = r.poly.area; n0 = len(r.s.f)
     for e in r.edges:
         for q in e['cut']:
             if q[4] is None: m = e['a']+e['t']*(q[0]+q[1])/2; r.used.append(Polygon([tuple(m+e['t']*x+e['n']*y) for x, y in ((-.9, -.1), (.9, -.1), (.9, 1.7), (-.9, 1.7))]))
     r.glass = hidden(r); r.used += r.glass
     if k is lo_stars: pass
     big, small = k(r, i, j, p, g, A); hang(r, 1.55, plaque, big, small, p['a'], z=1.75) or hang(r, .95, plaque, big, small, p['a'], z=1.75, wide=.9)
-    changing.stand(r, 1.7, .52, f'Coffee_{j}', coffee, j); r.used[:] = [q for q in r.used if not any(q is h for h in r.glass)]; n = 0
+    r.type in BARE or changing.stand(r, 1.7, .52, f'Coffee_{j}', coffee, j); r.used[:] = [q for q in r.used if not any(q is h for h in r.glass)]; n = 0
     for e in r.edges:                                                                    # seats under the windows
         for u in e['win']:
             o = e['a']+e['t']*u
             if r.free(o+e['n']*.30, e['t'], e['n'], 1.56, .56, .0): unit(r, f'Seat_{j}{n % 2}', seat, (j, 1-2*(n % 2)), o+e['n']*.012, e['t'], e['n']); n += 1
-    r.used += r.glass; [wall(r, .5, .5, sidelamp, corner=True) for _ in range(2)]; [hang(r, .7, picture, f'{r.id}{q}', z=1.72) for q in range(3)]; [corner_pot(r, q) for q in range(3)]
+    r.used += r.glass; r.type in BARE or ([wall(r, .5, .5, sidelamp, corner=True) for _ in range(2)], [hang(r, .7, picture, f'{r.id}{q}', z=1.72) for q in range(3)]); [corner_pot(r, q) for q in range(3)]
     return k.__name__, i, j, round(A), 'seats', n, 'units', len(r.kids), sum(len(f)-2 for f in r.s.f[n0:])

@@ -1,6 +1,6 @@
 //! Corridors, stairs and lifts. Sections stream in around someone on foot, the nearest corridor lamps are lit,
 //! and the lifts run. All sections share the ship's origin. Assumes the ship is not moving while you walk in it.
-use crate::hangar::SpaceFill;
+use crate::hangar::{HallLight, SpaceFill};
 use crate::rooms::InRoom;
 use crate::thrusters::ThrusterLight;
 use crate::walk::{DynamicSolids, Solid, WalkCollider, WalkSet, Walker};
@@ -12,19 +12,28 @@ const DROP_BEYOND: f32 = 120.0;
 /// Corridor lamps are drawn from this pool, nearest first. Raise it if your hardware allows.
 const LAMPS: usize = 14;
 const LAMP_LUMENS: f32 = 7.0e4;
+const LAMP_REACH: f32 = 12.0;
+/// The lamps of a hall are at full strength up to 2 m outside it and fade out over this distance.
+const HALL_FADE: f32 = 6.0;
 const LIFT_SPEED: f32 = 6.0;
 const LIFT_ACCEL: f32 = 2.0;
 /// Inside half-width and depth of an ordinary lift car. A lift node can give its own as `half` and `depth`.
 const CAR: Vec2 = Vec2::new(1.0, 2.1);
 
 /// `label` replaces the deck's name on screen while the walker is inside the bounds. `under`: half the width and the height of the corridor
-/// that passes below the hall within those bounds, where the deck's name stays.
-struct Section { file: String, label: String, under: Vec2, bounds: (Vec3, Vec3), lamps: Vec<Vec3> }
+/// that passes below the hall within those bounds, where the deck's name stays. A lamp's `w` is its strength: more than 1 where few lamps light a big room.
+struct Section { file: String, label: String, under: Vec2, bounds: (Vec3, Vec3), lamps: Vec<Vec4> }
 
 #[derive(Resource)]
-struct Interiors { sections: Vec<Section>, decks: Value }
+struct Interiors { sections: Vec<Section>, decks: Value, shaped: Vec<(f32, Vec<Vec2>)> }
 
 impl Interiors {
+    /// Whether the feet stand in one of the rooms that follow the shape of the hull (the `shells_*` files).
+    fn in_shaped_room(&self, feet: Vec3) -> bool {
+        let p = feet.xz();
+        self.shaped.iter().any(|(floor, f)| (feet.y - floor).abs() < 1.5 && f.iter().zip(f.iter().cycle().skip(1)).filter(|(a, b)| (a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x).count() % 2 == 1)
+    }
+
     /// Name of the place the feet stand in: a labelled hall, otherwise the deck.
     fn place(&self, feet: Vec3, deck: i32) -> &str {
         let p = feet + Vec3::Y * 0.5;
@@ -60,7 +69,7 @@ pub struct InteriorPlugin;
 impl Plugin for InteriorPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(Startup, setup)
-            .add_systems(Update, (find_parts, dull_floors, stream.before(WalkSet), lamps.after(WalkSet), daylight, hud.after(WalkSet)))
+            .add_systems(Update, (find_parts, dull_floors, stream.before(WalkSet), lamps.after(WalkSet), hall_lights.after(WalkSet), daylight, hud.after(WalkSet)))
             .add_systems(Update, (lifts, lift_doors).chain().before(WalkSet));
     }
 }
@@ -81,15 +90,17 @@ fn read() -> Interiors {
         label: s["label"].as_str().unwrap_or_default().to_string(),
         under: Vec2::from_array([0, 1].map(|i| s["under"][i].as_f64().unwrap_or_default() as f32)),
         bounds: (vec(&s["min"]), vec(&s["max"])),
-        lamps: s["lights"].as_array().into_iter().flatten().map(vec).collect(),
+        lamps: s["lights"].as_array().into_iter().flatten().map(|v| vec(v).extend(v[3].as_f64().unwrap_or(1.0) as f32)).collect(),
     });
-    Interiors { sections: sections.collect(), decks: json["decks"].clone() }
+    let plan: Value = serde_json::from_str(include_str!("../assets/ships/deck_plan.json")).expect("deck_plan.json");
+    let shaped = plan["rooms"].as_array().into_iter().flatten().filter(|r| r["shaped"] == true).map(|r| (r["floor_y"].as_f64().unwrap_or_default() as f32, r["footprint"].as_array().into_iter().flatten().map(|p| vec(p).xz()).collect()));
+    Interiors { sections: sections.collect(), decks: json["decks"].clone(), shaped: shaped.collect() }
 }
 
 fn setup(mut commands: Commands) {
     commands.insert_resource(read());
     for _ in 0..LAMPS {
-        commands.spawn((Lamp, PointLight { color: Color::srgb(1.0, 0.9, 0.77), intensity: 0.0, range: 12.0, radius: 0.15, ..default() }));
+        commands.spawn((Lamp, PointLight { color: Color::srgb(1.0, 0.9, 0.77), intensity: 0.0, range: LAMP_REACH, radius: 0.15, ..default() }));
     }
     commands.spawn((Hud, Text::default(), TextFont { font_size: FontSize::Px(18.0), ..default() }, TextShadow::default(),
         Node { position_type: PositionType::Absolute, left: px(24), bottom: px(20), ..default() }));
@@ -187,19 +198,35 @@ pub fn lift_doors(lifts: Query<(&Transform, &Lift), Without<LiftDoor>>, mut door
 
 /// Give the lamp pool to the nearest fittings, fading at the edge so none pops on.
 fn lamps(walker: Option<Single<&Walker>>, room: Res<InRoom>, interiors: Res<Interiors>, mut lamps: Query<(&mut Transform, &mut PointLight), With<Lamp>>) {
-    let mut near: Vec<(f32, Vec3)> = Vec::new();
+    let mut near: Vec<(f32, Vec4)> = Vec::new();
     if let Some(w) = walker {
         let eye = w.feet + Vec3::Y * 2.0;
         // lamps on other decks count as further away
-        near = interiors.sections.iter().flat_map(|s| &s.lamps).map(|p| (((*p - eye) * Vec3::new(1.0, 5.0, 1.0)).length(), *p)).filter(|n| n.0 < 45.0).collect();
+        near = interiors.sections.iter().flat_map(|s| &s.lamps).map(|p| (((p.truncate() - eye) * Vec3::new(1.0, 5.0, 1.0)).length(), *p)).filter(|n| n.0 < 45.0).collect();
         near.sort_by(|a, b| a.0.total_cmp(&b.0));
     }
     let edge = near.get(LAMPS).map_or(45.0, |n| n.0);
     for (i, (mut transform, mut light)) in lamps.iter_mut().enumerate() {
         let Some((d, p)) = near.get(i) else { unlit_unless(&mut light, 0.0); continue };
-        transform.translation = *p;
+        transform.translation = p.truncate();
+        if light.range != LAMP_REACH * p.w.sqrt() { light.range = LAMP_REACH * p.w.sqrt() }
         // from inside a room the corridor is lit only through its open door
-        unlit_unless(&mut light, LAMP_LUMENS * ((edge - d) / 6.0).clamp(0.0, 1.0) * room.door.unwrap_or(1.0));
+        unlit_unless(&mut light, LAMP_LUMENS * p.w * ((edge - d) / 6.0).clamp(0.0, 1.0) * room.door.unwrap_or(1.0));
+    }
+}
+
+/// The lamps of the big halls reach far and cast no shadows, so they would shine through the walls into the rooms around.
+/// Each hall is lit while someone walks in it or close by. From inside a room it shows only through the open door.
+fn hall_lights(walker: Option<Single<&Walker>>, room: Res<InRoom>, interiors: Res<Interiors>, loaded: Query<&LoadedSection>, parents: Query<&ChildOf>, mut lights: Query<(Entity, &mut PointLight, &mut Visibility, &HallLight)>) {
+    let Some(walker) = walker else { return };
+    let shut = if interiors.in_shaped_room(walker.feet) { 0.0 } else { room.door.unwrap_or(1.0) };
+    for (e, mut light, mut visibility, full) in &mut lights {
+        let Some(l) = parents.iter_ancestors(e).find_map(|a| loaded.get(a).ok()) else { continue }; // the hangar's own
+        let b = &interiors.sections[l.0].bounds;
+        let away = walker.feet.distance(walker.feet.clamp(b.0, b.1));
+        let share = ((HALL_FADE + 2.0 - away) / HALL_FADE).clamp(0.0, 1.0) * shut;
+        unlit_unless(&mut light, full.0 * share * share);
+        visibility.set_if_neq(if share > 0.0 { Visibility::Inherited } else { Visibility::Hidden });
     }
 }
 
@@ -302,10 +329,12 @@ mod tests {
     #[test]
     fn sections_are_listed() {
         let i = read();
-        assert_eq!(i.sections.len(), 64);
+        assert_eq!(i.sections.len(), 68);
         assert!(i.sections.iter().all(|s| s.bounds.0.cmplt(s.bounds.1).all()));
         // The big halls carry their own lights as `Socket_Light_` nodes, everything else is lit from this list.
         assert!(i.sections.iter().all(|s| s.lamps.is_empty() == s.file.contains("interior_")));
+        assert!(i.in_shaped_room(Vec3::new(60.0, 0.0, -190.0)) || i.in_shaped_room(Vec3::new(-72.0, 0.0, -190.0)));
+        assert!(!i.in_shaped_room(Vec3::new(0.0, 0.0, -230.0)));
         assert_eq!(i.decks["38"], "Hangar");
         assert_eq!(i.place(Vec3::new(0.0, -24.0, -166.0), 29), "Fore stores");
         assert_eq!(i.place(Vec3::new(30.0, -24.0, -220.0), 29), "Vehicle hold");

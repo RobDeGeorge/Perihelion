@@ -224,6 +224,9 @@ These are shaped rooms: each has its own outline, is built in place and streams 
 - **Washrooms** (38): cubicles, basins, urinals, and showers and benches where there is space. The eight on top of the reactor are bath houses with a hot tub, a cold barrel, a sauna and a juice bar. `source/wash.py`, files `shells_wash_*`.
 - **Locker rooms** (33): each belongs to one of eleven crews (reactor, cargo, garden, ball team, galley, spacewalkers, night watch, pilots, medics, band, fire brigade) with their own coats, hats, boots and corner piece. `source/changing.py`, file `shells_lockers_tower`.
 - **Corner lounges** (24): films, pool, music, beach, arcade, wool, stars and cards, three of each, with a seat under every window. **Reading rooms** (20): book stacks, comics, newspapers, maps and poetry, four of each. `source/commons.py`, files `shells_commons_*`.
+- **Winter gardens** (20): jungle, desert, pond, orchard and flowers, four of each, with stone flags and mossy joints. `source/wintergarden.py`.
+- **Club rooms** (10): theatre, model railway, giant chess, art and dancing, two of each. **Training rooms** (10): four class rooms, two each for first aid, emergencies and repairs. `source/clubs.py`.
+- **Single rooms** (20): indoor pitch, table tennis with a climbing wall, bowling lanes, orchestra and band rooms, two muster halls, two quarantine rooms, the market, six lookouts, and the pilots' mess, simulators, suit room and fitness room. `source/singles.py`.
 - **Crop halls** (42) and **harvest rooms** (6) on deck 24: fourteen crops with three halls each, from salad and rice to coffee and vines. `source/crops.py`, files `shells_crops_*`. One unit of a row is stored a few times and placed often: the nodes `Shell_<room>_<n>` share their meshes, so an engine can draw them as instances.
 
 ## Workshops
