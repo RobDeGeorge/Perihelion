@@ -16,7 +16,8 @@ DHC, DHT = C['cp']*1e3*(C['T2']-T1), C['cp']*1e3*(T3-C['TB']); UC, UT = OM*RC, O
 S_WHEEL = .35*4450*UC**2/1e6; S_BLADE = .6*2800*OM**2*2*pi*RM*HB[3]/2/pi/1e6; S_SHAFT = 16*C['m']*DHT/OM/(pi*.17**3)/1e6
 # ---- heat exchangers
 CORE = dict(x=(-1.0, 1.10), y=(.28, .88), z=.60, d=.00095, sigma=.60); VC = 2*(CORE['x'][1]-CORE['x'][0])*(CORE['y'][1]-CORE['y'][0])*2*CORE['z']; UA_R = C['ntu']*C['m']*C['cp']; A_R = CORE['sigma']*VC/2*4/CORE['d']; UA_HAVE = A_R*4.1*GC.LAM/CORE['d']/2*.95/1e3
-QC = C['qout']; NA = dict(q=79.2, cp=1.27, rho=.850, cold=442.); NA['hot'] = NA['cold']+QC/(NA['q']*NA['rho']*NA['cp']); d1, d2 = C['T6']-NA['hot'], T1-NA['cold']; UA_C = QC/((d1-d2)/math.log(d1/d2)); COOL = dict(x=(-1.92, -1.62), r=1.10); VK = pi*COOL['r']**2*.30; UA_K = VK*.5*4/.0015*4.1*GC.LAM/.0015*.85/1e3
+QC = C['qout']; NA = dict(cp=1.27, rho=.850, cold=442., hot=662., bar=15.); NA['q'] = QC/((NA['hot']-NA['cold'])*NA['rho']*NA['cp']); d1, d2 = C['T6']-NA['hot'], T1-NA['cold']; UA_C = QC/((d1+d2)/2)/.95      # hot sodium for the radiator (set M); it must cross the gas in eight passes, back to front, factor .95
+COOL = dict(x=(-2.02, -1.52), r=1.10); VK = pi*COOL['r']**2*(COOL['x'][1]-COOL['x'][0]); UA_K = VK*.5*4/.0015*4.1*GC.LAM/.0015*.85/1e3
 RV, TV, INS = 1.20, .025, .10; HOOP = lambda p, r, t: p*r/t
 KI = .30                                                                                   # W/mK, fibre blanket full of the gas, assumed
 WALL = lambda T, ri, ro, L, Ts=400.: 2*pi*KI*(T-Ts)*L/math.log(ro/ri)/1e3                       # kW through an insulated duct

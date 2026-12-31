@@ -8,7 +8,8 @@ DOORS, DW, DH = ((-2.55, 'door 1'), (9.60, 'door 2')), 1.10, 2.10               
 POST, PW, PITCH = .15, .0125, 1.00                                                         # posts 150 x 150 x 12.5, largest spacing
 HB, BF, NB = .26, .13, 9; BP = (B[0]-A[0]+2*T-2*BF)/NB; BX_ = [A[0]-T+BF+i*BP for i in range(NB+1)]      # roof beams HEB 260
 RELIEF, LEAF, HOOD = (4, 5, 6), 8, 2.10                                                    # bays of the roof with flaps, flaps in each, clear height of the hood
-OPEN = [(x-DW/2-.02, x+DW/2+.02) for x, _ in DOORS]; HOLE = [(GL.XT-.40, GL.XT+.40), (GL.XR-.37, GL.XR+.37)]
+WALLO = [*[(x, GL.NAE[1], .24, .24, f'sodium, {k}') for k, (x, _) in GL.NAF.items()], (1.95, 2.95, .26, .26, 'argon out, DN400'), (5.60, 3.20, .25, .15, 'oil in and out, DN125'), (7.30, 3.20, .15, .15, '13.8 kV cables and neutral')]      # x, z, half width, half height
+OPEN = [(x-DW/2-.02, x+DW/2+.02) for x, _ in DOORS]+[(x-w, x+w) for x, _, w, _, _ in WALLO]; HOLE = [(GL.XT-.40, GL.XT+.40), (GL.XR-.37, GL.XR+.37)]
 def line(a, b, holes):
     """posts from a to b, one on each side of every opening, the others at most PITCH apart"""
     ed = sorted({round(v, 4) for v in [a, b-POST]+[v for p, q in holes for v in (p-POST, q)] if a <= v <= b-POST}); out = []
@@ -20,7 +21,7 @@ def posts():
     X0, Y0, X1, Y1 = A[0]-T, A[1]-T, B[0]+T, B[1]+T; return [(x, Y0) for x in line(X0, X1, HOLE)]+[(x, Y1-POST) for x in line(X0, X1, OPEN)]+[(x, y) for x in (X0, X1-POST) for y in line(Y0, Y1, [])[1:-1]]
 def build():
     L = []; add = lambda *a, **k: L.append(Part(*a, **k)); X0, Y0, X1, Y1 = A[0]-T, A[1]-T, B[0]+T, B[1]+T; P = posts(); w = cut(box((X0, Y0, 0), (X1, Y1, H)), box((*A, -1), (*B, H+1)))
-    w = cut(w, *[box((x-DW/2, B[1]-.1, SILL), (x+DW/2, Y1+.1, SILL+DH)) for x, _ in DOORS], *[box((x-r, Y0-.1, GL.ZT-r), (x+r, A[1]+.1, GL.ZT+r)) for x, r in ((GL.XT, .40), (GL.XR, .37))], *[box((x-.24, B[1]-.1, GL.NAE[1]-.24), (x+.24, Y1+.1, GL.NAE[1]+.24)) for x, _ in GL.NAF.values()], *[box((x, y, -1), (x+POST, y+POST, H+1)) for x, y in P]); add('Cell, walls', w, 'cell panel')
+    w = cut(w, *[box((x-DW/2, B[1]-.1, SILL), (x+DW/2, Y1+.1, SILL+DH)) for x, _ in DOORS], *[box((x-r, Y0-.1, GL.ZT-r), (x+r, A[1]+.1, GL.ZT+r)) for x, r in ((GL.XT, .40), (GL.XR, .37))], *[box((x-w_, B[1]-.1, z-h_), (x+w_, Y1+.1, z+h_)) for x, z, w_, h_, _ in WALLO], *[box((x, y, -1), (x+POST, y+POST, H+1)) for x, y in P]); add('Cell, walls', w, 'cell panel')
     s = cut(box((0, 0, 0), (POST, POST, H)), box((PW, PW, -1), (POST-PW, POST-PW, H+1))); add('Cell, post 150 x 150 x 12.5', s, 'steel S355', [move((x, y, 0)) for x, y in P])
     for x, n in DOORS: add(f'Cell, {n}', box((x-DW/2+.005, Y1, SILL-.03), (x+DW/2+.03, Y1+.08, SILL+DH+.03)), 'cell panel')
     for x, r, ro, n in ((GL.XT, .40, .331, 'turbine'), (GL.XR, .37, .301, 'heat source')): add(f'Cell, sleeve with bellows, {n}', cut(box((x-r+.001, Y0, GL.ZT-r+.001), (x+r-.001, Y0+.03, GL.ZT+r-.001)), cyl((x, Y0-1, GL.ZT), (x, Y0+1, GL.ZT), ro)), 'steel S355')
@@ -32,11 +33,11 @@ def build():
     x0, x1 = HX[0]-.10, HX[-1]+.10; add('Hood, plates 12 mm, open at both ends', fuse(box((x0, Y0-.012, zt+HOOD+.20), (x1, Y1+.012, zt+HOOD+.212)), box((x0, Y0-.012, zt+.02), (x1, Y0, zt+HOOD+.205)), box((x0, Y1, zt+.02), (x1, Y1+.012, zt+HOOD+.205))), 'steel S355'); return L
 TOP = H+HB+HOOD+.212
 def burst(ends=2):
-    """a hot duct breaks right through and the gas comes out of both ends: pressure in the cell against time, kPa at the peak. The whole loop is taken as hot as the hot duct and all mixes at once, both on the safe side. Flaps start at 5 kPa and turn by their own weight of 7 kg/m2; behind them the two ends of the hood."""
+    """a hot duct breaks right through and the gas comes out of both ends: pressure in the cell against time, kPa at the peak. The whole loop is taken as hot as the hot duct and all mixes at once, both on the safe side. Flaps start at 5 kPa, stop at 80 degrees so that they fall shut again and keep the argon in, and turn by their own weight of 7 kg/m2; behind them the two ends of the hood."""
     Rg, g = 8.314/.040, 5/3; F = figures(); V, ml, m0 = F['vol'], F['mass'], F['mass']; T_, p = 330., 101325.; M = p*V/Rg/T_; x = v = t = pk = 0.; dt, b = 2e-5, (B[1]-A[1])/LEAF; op = False
     while t < .6:
         f = ml/m0; q, Th = F['mdot']*ends*f**1.33, GL.T3*f**.667; dp = p-101325; op = op or dp > 5e3
-        if op: v += 1.5*dp*math.cos(min(x, 1.5))/(7*b)*dt; x = min(x+v*dt, 1.45)
+        if op: v += 1.5*dp*math.cos(min(x, 1.5))/(7*b)*dt; x = min(x+v*dt, 1.40)
         a = 1/math.sqrt(1/max(F['area']*(1-math.cos(x)), 1e-6)**2+1/F['hood']**2); r = min(1, max(101325/p, (2/(g+1))**(g/(g-1)))); o = .62*a*p*math.sqrt(2*g/(g-1)/(Rg*T_)*max(0, r**(2/g)-r**((g+1)/g)))
         U = p*V/(g-1)+dt*g/(g-1)*Rg*(q*Th-o*T_); p = U*(g-1)/V; M += dt*(q-o); T_ = p*V/Rg/M; ml = max(ml-q*dt, 1e-3); t += dt; pk = max(pk, p-101325)
     return pk/1e3

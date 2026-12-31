@@ -1,6 +1,6 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"Cell, walls",1,cell panel,500.0,18.702,9.35,9.4,3.446,0.146,1.927
-"Cell, post 150 x 150 x 12.5",43,steel S355,7850.0,0.026,0.21,8.8,3.311,0.155,1.900
+"Cell, walls",1,cell panel,500.0,18.278,9.14,9.1,3.438,0.074,1.922
+"Cell, post 150 x 150 x 12.5",47,steel S355,7850.0,0.026,0.21,9.6,3.356,0.416,1.900
 "Cell, door 1",1,cell panel,500.0,0.194,0.10,0.1,-2.532,3.340,1.150
 "Cell, door 2",1,cell panel,500.0,0.194,0.10,0.1,9.617,3.340,1.150
 "Cell, sleeve with bellows, turbine",1,steel S355,7850.0,0.009,0.07,0.1,3.410,-2.835,1.550
@@ -12,4 +12,4 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "Cell, relief flap, hinged on one long side",24,relief flap,350.0,0.022,0.01,0.2,4.993,0.225,4.070
 "Hood, frame HEB 200 on posts, hood lifts off with the roof",4,steel S355,7850.0,0.107,0.84,3.4,4.993,0.225,5.609
 "Hood, plates 12 mm, open at both ends",1,steel S355,7850.0,0.621,4.87,4.9,4.993,0.225,5.879
-TOTAL,,,,,,37.0,3.618,-0.018,3.237
+TOTAL,,,,,,37.6,3.622,0.035,3.214
