@@ -1,0 +1,26 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"fore: holders: cradles round the insulation, with a hard block inside",1,steel S355,7850.0,0.112,0.88,0.9,55.684,-333.397,-9.227
+fore: holders: rods from the roof,1,steel S355,7850.0,0.138,1.08,1.1,57.879,-331.586,9.814
+fore: holders: spring cans under the roof,1,steel S355,7850.0,0.260,2.04,2.0,57.848,-330.974,23.780
+fore: holders: posts on the floor,1,steel S355,7850.0,0.741,5.81,5.8,55.073,-333.785,-18.268
+"fore: holders: plates on roof and floor, sliding plates",1,steel S355,7850.0,0.236,1.85,1.9,55.994,-333.514,-9.481
+fore: holders: beams under the pipe where two rods or posts bear it,1,steel S355,7850.0,0.089,0.70,0.7,56.354,-330.367,-5.299
+fore: throttle plates in the supply branches,1,steel 304L,7930.0,0.002,0.01,0.0,54.697,-329.673,0.488
+fore: argon supply: stop valve DN100 on the neck of the column,1,steel 304L,7930.0,0.006,0.05,0.0,45.114,-342.886,22.620
+fore: argon supply: disc,1,steel 304L,7930.0,0.000,0.00,0.0,45.162,-342.838,22.620
+fore: argon supply: drive,1,aluminium 2219,2840.0,0.006,0.02,0.0,45.162,-342.838,22.860
+"fore: argon supply: pipe and blind flange, the line from the store comes here",1,steel 304L,7930.0,0.001,0.01,0.0,44.859,-343.141,22.620
+fore: drains DN25 with two stop valves and a cap,1,steel 304L,7930.0,0.002,0.01,0.0,51.441,-339.292,-23.428
+"aft: holders: cradles round the insulation, with a hard block inside",1,steel S355,7850.0,0.110,0.86,0.9,59.728,-358.933,-11.687
+aft: holders: rods from the roof,1,steel S355,7850.0,0.105,0.82,0.8,59.311,-357.630,10.133
+aft: holders: spring cans under the roof,1,steel S355,7850.0,0.189,1.48,1.5,61.762,-357.989,23.780
+aft: holders: posts on the floor,1,steel S355,7850.0,0.562,4.41,4.4,58.031,-359.285,-18.964
+"aft: holders: plates on roof and floor, sliding plates",1,steel S355,7850.0,0.252,1.98,2.0,59.419,-358.891,-13.485
+aft: holders: beams under the pipe where two rods or posts bear it,1,steel S355,7850.0,0.117,0.92,0.9,60.164,-357.741,-5.561
+aft: throttle plates in the supply branches,1,steel 304L,7930.0,0.002,0.01,0.0,62.729,-358.431,-1.410
+aft: argon supply: stop valve DN100 on the neck of the column,1,steel 304L,7930.0,0.006,0.05,0.0,45.114,-361.886,22.620
+aft: argon supply: disc,1,steel 304L,7930.0,0.000,0.00,0.0,45.162,-361.838,22.620
+aft: argon supply: drive,1,aluminium 2219,2840.0,0.006,0.02,0.0,45.162,-361.838,22.860
+"aft: argon supply: pipe and blind flange, the line from the store comes here",1,steel 304L,7930.0,0.001,0.01,0.0,44.859,-362.141,22.620
+aft: drains DN25 with two stop valves and a cap,1,steel 304L,7930.0,0.003,0.02,0.0,66.809,-359.080,-23.521
+TOTAL,,,,,,23.1,57.432,-344.793,-6.754
