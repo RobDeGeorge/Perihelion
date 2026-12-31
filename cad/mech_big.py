@@ -89,7 +89,7 @@ def places():
     dx, dy, h = SIZE['PLT']
     for k, n, z, t in (('PLU', 'plant_u', PT['up'][0], PT['up'][1]), ('PLL', 'plant_l', PT['low'][0], PT['low'][1])): o[k] = N(z=z, units=[spot(n, sx*x, y, z, dx, dy, h, (sx*.5, 0)) for sx, x, y in ((1, 11.5, -423.), (-1, 11.5, -423.), (-1, 14.5, -393.2))], fans=[(sx*14., -424., t-1.5) for sx in (1, -1)])
     return o
-def cw_at(): return dict(ch=[(38.6, -381.8), (40.7, -381.8)], size=(1.3, 3.2, 2.0), pump=[(42.6, -382.6), (42.6, -381.)])      # chillers and pump sets on the floor of the cold bay, at its aft wall: the lead pipes to the reactor pass over y -364 to -356
+def cw_at(): return dict(ch=[(38.6, -381.8), (40.7, -381.8)], size=(1.3, 3.2, 2.0), pump=[(43.0, -382.2), (43.0, -380.2)])      # chillers and pump sets on the floor of the cold bay, at its aft wall: the lead pipes to the reactor pass over y -364 to -356
 def pipes(D):
     """[(tag, system, points, diameter, through walls)] of the new mains, both sides"""
     g = {h.k: h for h in D.halls}; o = []; od = lambda s: MM.PIPE_OD[s[0]]+.05; P = places(); pair = ('chilled water flow', 'chilled water return')
