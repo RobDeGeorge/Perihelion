@@ -1,47 +1,79 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-Pad and shim,8,steel S355,7850.0,0.004,0.04,0.3,0.438,0.000,0.025
-"Base frame, long beam HEB 300",2,steel S355,7850.0,0.096,0.75,1.5,-0.000,0.000,0.200
-"Base frame, cross beam",6,steel S355,7850.0,0.022,0.17,1.0,0.268,-0.000,0.194
-"Base frame, top plate",1,steel S355,7850.0,0.256,2.01,2.0,0.040,-0.000,0.335
-"Generator, housing",1,steel S355,7850.0,0.403,3.17,3.2,1.399,-0.000,1.049
-"Generator, core frame",3,steel S355,7850.0,0.035,0.28,0.8,1.400,-0.000,1.158
-"Generator, stator core",1,electrical steel,7400.0,0.843,6.24,6.2,1.400,0.000,1.150
-"Generator, stator bar",60,copper,8960.0,0.001,0.01,0.4,1.400,-0.000,1.150
-"Generator, end winding",2,copper,8960.0,0.038,0.34,0.7,1.400,-0.000,1.150
-"Generator, rotor",1,"steel, forged",7850.0,0.716,5.62,5.6,1.425,-0.000,1.150
-"Generator, coupling half",1,"steel, forged",7850.0,0.013,0.10,0.1,-0.070,-0.000,1.150
-"Generator, bearing",2,"steel, cast",7850.0,0.026,0.21,0.4,1.400,-0.000,1.150
-"Exciter, rotor",1,electrical steel,7400.0,0.037,0.28,0.3,3.075,-0.000,1.150
-"Exciter, stator",1,electrical steel,7400.0,0.035,0.26,0.3,3.075,-0.000,1.150
-"Exciter, housing",1,steel S355,7850.0,0.022,0.18,0.2,3.119,-0.000,1.150
-"Cooler, housing",1,steel S355,7850.0,0.036,0.28,0.3,1.150,-0.002,2.375
-"Cooler, tubes with oil",1,finned tubes,1500.0,0.504,0.76,0.8,1.200,0.000,2.245
-"Cooler, oil pipe DN100",2,steel 304L,7900.0,0.001,0.01,0.0,1.200,0.958,2.250
-"Terminal box, 13.8 kV",1,steel S355,7850.0,0.010,0.08,0.1,2.425,0.000,2.321
-"Terminal, bushing and bar",3,copper,8960.0,0.002,0.01,0.0,2.420,-0.000,2.010
-Neutral box,1,steel S355,7850.0,0.003,0.02,0.0,1.900,-1.058,1.100
-"Gear, housing",1,"steel, cast",7850.0,0.203,1.60,1.6,-0.805,0.000,1.056
-"Gear, wheel and shaft",1,"steel, forged",7850.0,0.157,1.23,1.2,-0.707,-0.000,1.150
-"Gear, pinion and shaft",1,"steel, forged",7850.0,0.015,0.11,0.1,-0.925,-0.000,1.550
-"Gear, bearing of the wheel",1,"steel, cast",7850.0,0.009,0.07,0.1,-0.413,-0.000,1.150
-"Gear, bearing of the wheel, inner",1,"steel, cast",7850.0,0.008,0.06,0.1,-1.170,0.000,1.150
-"Gear, bearing of the pinion",1,"steel, cast",7850.0,0.004,0.03,0.0,-1.200,0.000,1.550
-"Gear, bearing of the pinion, inner",1,"steel, cast",7850.0,0.004,0.03,0.0,-0.430,0.000,1.550
-"Turbine, exhaust pipe DN400",1,"steel, cast",7850.0,0.011,0.09,0.1,-1.935,-0.000,2.457
-"Turbine, casing",1,"steel, cast",7850.0,0.243,1.91,1.9,-2.284,-0.008,1.550
-"Turbine, rotor",1,"steel, forged",7850.0,0.138,1.08,1.1,-2.252,-0.000,1.550
-"Turbine, blades (ring of the same weight)",5,"steel, forged",7850.0,0.001,0.01,0.0,-2.414,-0.000,1.550
-"Turbine, blades, last four",4,"steel, forged",7850.0,0.002,0.02,0.1,-2.045,-0.000,1.550
-"Turbine, gland, steam end",1,"steel, cast",7850.0,0.022,0.17,0.2,-2.910,-0.000,1.550
-"Turbine, gland, exhaust end",1,"steel, cast",7850.0,0.002,0.01,0.0,-1.715,0.000,1.550
-"Turbine, spacer of the coupling",1,"steel, forged",7850.0,0.002,0.02,0.0,-1.430,-0.000,1.550
-"Turbine, bearing pedestal, outer",1,"steel, cast",7850.0,0.062,0.49,0.5,-3.060,0.000,1.123
-"Turbine, bearing pedestal, gear side",1,"steel, cast",7850.0,0.052,0.41,0.4,-1.630,0.000,1.086
-"Turbine, foot, exhaust end",1,steel S355,7850.0,0.079,0.62,0.6,-1.920,0.000,0.910
-"Turbine, bending plate, steam end",1,steel S355,7850.0,0.016,0.12,0.1,-2.790,0.000,0.798
-Stop and control valve,1,"steel, cast",7850.0,0.056,0.44,0.4,-2.760,-0.799,1.707
-Valve actuator,1,"steel, cast",7850.0,0.013,0.10,0.1,-2.760,-0.800,1.125
-Oil tank,1,steel 304L,7900.0,0.021,0.17,0.2,-2.410,0.000,0.189
-Oil,1,oil,870.0,0.252,0.22,0.2,-2.410,0.000,0.173
-"Oil pumps, filter, cooler",1,finned tubes,1500.0,0.251,0.38,0.4,-1.060,0.000,0.199
-TOTAL,,,,,,33.7,0.359,-0.013,1.069
+Pad and shim,10,steel S355,7850.0,0.004,0.04,0.4,6.036,0.000,0.025
+"Base frame, long beam HEB 300",2,steel S355,7850.0,0.104,0.82,1.6,6.100,0.000,0.200
+"Base frame, cross beam",7,steel S355,7850.0,0.022,0.17,1.2,6.090,-0.000,0.194
+"Base frame, top plate",1,steel S355,7850.0,0.282,2.21,2.2,6.115,0.000,0.335
+"Generator, housing",1,steel S355,7850.0,0.403,3.17,3.2,7.799,-0.000,1.049
+"Generator, core frame",3,steel S355,7850.0,0.035,0.28,0.8,7.800,-0.000,1.158
+"Generator, stator core",1,electrical steel,7400.0,0.843,6.24,6.2,7.800,0.000,1.150
+"Generator, stator bar",60,copper,8960.0,0.001,0.01,0.4,7.800,-0.000,1.150
+"Generator, end winding",2,copper,8960.0,0.038,0.34,0.7,7.800,-0.000,1.150
+"Generator, rotor",1,"steel, forged",7850.0,0.716,5.62,5.6,7.825,-0.000,1.150
+"Generator, coupling half",1,"steel, forged",7850.0,0.013,0.10,0.1,6.330,-0.000,1.150
+"Generator, bearing",2,"steel, cast",7850.0,0.026,0.21,0.4,7.800,-0.000,1.150
+"Exciter, rotor",1,electrical steel,7400.0,0.037,0.28,0.3,9.475,-0.000,1.150
+"Exciter, stator",1,electrical steel,7400.0,0.035,0.26,0.3,9.475,-0.000,1.150
+"Exciter, housing",1,steel S355,7850.0,0.022,0.18,0.2,9.519,-0.000,1.150
+"Cooler, housing",1,steel S355,7850.0,0.036,0.28,0.3,7.550,-0.002,2.375
+"Cooler, tubes with oil",1,finned tubes,1500.0,0.504,0.76,0.8,7.600,0.000,2.245
+"Cooler, oil pipe DN100",2,steel 304L,7900.0,0.001,0.01,0.0,7.600,0.958,2.250
+"Terminal box, 13.8 kV",1,steel S355,7850.0,0.010,0.08,0.1,8.825,0.000,2.321
+"Terminal, bushing and bar",3,copper,8960.0,0.002,0.01,0.0,8.820,-0.000,2.010
+Neutral box,1,steel S355,7850.0,0.003,0.02,0.0,8.300,-1.058,1.100
+"Gear, housing",1,"steel, cast",7850.0,0.203,1.60,1.6,5.595,0.000,1.056
+"Gear, wheel and shaft",1,"steel, forged",7850.0,0.165,1.29,1.3,5.689,-0.000,1.150
+"Gear, pinion and shaft",1,"steel, forged",7850.0,0.013,0.10,0.1,5.459,-0.000,1.550
+"Gear, bearing of the wheel",1,"steel, cast",7850.0,0.009,0.07,0.1,5.987,-0.000,1.150
+"Gear, bearing of the wheel, inner",1,"steel, cast",7850.0,0.008,0.06,0.1,5.230,0.000,1.150
+"Gear, bearing of the pinion",1,"steel, cast",7850.0,0.004,0.03,0.0,5.200,0.000,1.550
+"Gear, bearing of the pinion, inner",1,"steel, cast",7850.0,0.004,0.03,0.0,5.970,0.000,1.550
+Oil tank,1,steel 304L,7900.0,0.021,0.17,0.2,3.990,0.000,0.189
+Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
+"Oil pumps, filter, cooler",1,finned tubes,1500.0,0.251,0.38,0.4,5.340,0.000,0.199
+"Turbine, rotor with four discs",1,nickel alloy 617,8360.0,0.083,0.69,0.7,3.412,0.000,1.550
+"Turbine, blade of stage 4",44,SiC fibre composite,2800.0,0.000,0.00,0.0,2.635,-0.000,1.550
+"Turbine, guide vane of stage 4",40,SiC fibre composite,2800.0,0.000,0.00,0.0,2.700,-0.000,1.550
+"Turbine, blade of stage 3",44,SiC fibre composite,2800.0,0.000,0.00,0.0,2.765,-0.000,1.550
+"Turbine, guide vane of stage 3",40,SiC fibre composite,2800.0,0.000,0.00,0.0,2.830,-0.000,1.550
+"Turbine, blade of stage 2",44,SiC fibre composite,2800.0,0.000,0.00,0.0,2.895,-0.000,1.550
+"Turbine, guide vane of stage 2",40,SiC fibre composite,2800.0,0.000,0.00,0.0,2.960,-0.000,1.550
+"Turbine, blade of stage 1",44,SiC fibre composite,2800.0,0.000,0.00,0.0,3.025,-0.000,1.550
+"Turbine, guide vane of stage 1",40,SiC fibre composite,2800.0,0.000,0.00,0.0,3.090,-0.000,1.550
+"Turbine, insulation inside the casing",1,ceramic fibre,200.0,0.636,0.13,0.1,2.825,0.009,1.550
+"Turbine, casing with bellows",1,steel P91,7770.0,0.186,1.44,1.4,2.792,0.021,1.550
+"Turbine, shield round the shaft",1,SiC fibre composite,2800.0,0.019,0.05,0.1,3.395,-0.000,1.550
+"Compressor, wheel",1,titanium alloy,4450.0,0.017,0.08,0.1,4.014,-0.000,1.550
+"Compressor, blade",22,titanium alloy,4450.0,0.000,0.00,0.0,4.065,-0.000,1.550
+"Compressor, casing",1,"steel, cast",7850.0,0.510,4.00,4.0,4.073,-0.017,1.550
+"Bearing between compressor and turbine, magnetic",1,"steel, forged",7850.0,0.009,0.07,0.1,3.770,-0.000,1.550
+"Bearing at the gear side, magnetic",1,"steel, forged",7850.0,0.010,0.08,0.1,4.710,-0.000,1.550
+"Shaft seal, dry gas, with recovery",1,"steel, forged",7850.0,0.006,0.04,0.0,4.810,0.000,1.550
+"Turbine, spacer of the coupling",1,"steel, forged",7850.0,0.002,0.02,0.0,4.970,-0.000,1.550
+"Compressor, foot",1,steel S355,7850.0,0.055,0.43,0.4,3.960,0.000,0.735
+"Turbine, bending plate",1,steel S355,7850.0,0.013,0.10,0.1,2.730,0.000,0.736
+"Vessel, shell",1,steel P91,7770.0,1.008,7.84,7.8,-0.479,0.005,1.552
+"Vessel, insulation",1,ceramic fibre,200.0,3.993,0.80,0.8,-0.549,0.010,1.593
+"Vessel, saddle",3,steel S355,7850.0,0.072,0.56,1.7,-0.360,0.000,0.283
+"Vessel, foot plate",6,steel S355,7850.0,0.004,0.04,0.2,-0.360,0.000,0.025
+"Recuperator, core",2,recuperator core,3360.0,1.512,5.08,10.2,0.050,0.000,1.550
+"Hot chamber, top and bottom",2,ceramic fibre,200.0,0.047,0.01,0.0,0.050,-0.000,1.550
+"Hot chamber, back wall",1,ceramic fibre,200.0,0.027,0.01,0.0,-1.020,0.000,1.550
+"Hot chamber, front wall",1,ceramic fibre,200.0,0.086,0.02,0.0,1.130,-0.000,1.550
+"Inlet cone from the turbine, insulation",1,ceramic fibre,200.0,0.231,0.05,0.0,1.575,-0.000,1.550
+"Recuperator, hot headers and outlet",1,nickel alloy 617,8360.0,0.072,0.60,0.6,-0.690,-0.252,1.550
+"Recuperator, cold inlet ring",1,steel P91,7770.0,0.094,0.73,0.7,1.333,-0.020,1.550
+"Recuperator, cold header",4,steel P91,7770.0,0.015,0.11,0.5,0.066,0.000,1.550
+"Cooler, core",1,cooler core with sodium,2600.0,1.140,2.97,3.0,-1.770,0.000,1.550
+"Cooler, seal ring",1,steel 304L,7900.0,0.014,0.11,0.1,-1.910,-0.000,1.550
+"Sodium pipe DN200, hot",1,steel 304L,7900.0,0.012,0.09,0.1,-0.318,-0.350,2.580
+"Sodium pipe DN200, cold",1,steel 304L,7900.0,0.005,0.04,0.0,-1.240,0.350,2.687
+"Duct, compressor to recuperator DN350",1,steel P91,7770.0,0.051,0.40,0.4,2.769,1.591,1.550
+"Duct, compressor to recuperator, insulation",1,ceramic fibre,200.0,0.413,0.08,0.1,2.799,1.619,1.550
+"Duct, cooler to compressor DN400",1,steel P91,7770.0,0.127,0.99,1.0,1.232,-1.581,0.687
+"Duct, cooler to compressor, insulation",1,ceramic fibre,200.0,0.715,0.14,0.1,1.246,-1.589,0.675
+"Hot duct to the turbine, pipe",1,steel P91,7770.0,0.052,0.40,0.4,3.410,-1.408,1.550
+"Hot duct to the turbine, insulation",1,ceramic fibre,200.0,0.247,0.05,0.0,3.410,-1.210,1.550
+"Hot duct to the turbine, liner",1,SiC fibre composite,2800.0,0.009,0.02,0.0,3.410,-1.210,1.550
+"Hot duct to the heat source, pipe",1,steel P91,7770.0,0.028,0.22,0.2,-1.270,-1.731,1.550
+"Hot duct to the heat source, insulation",1,ceramic fibre,200.0,0.098,0.02,0.0,-1.270,-1.535,1.550
+TOTAL,,,,,,64.0,3.564,-0.035,1.239

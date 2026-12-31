@@ -3,11 +3,12 @@ Ideal gas, one shaft, one recuperator. Efficiencies, pressure losses and gas val
 import math
 KW, GEN, MECH = 5500., .97, .98; G, k = 5/3, .4; NC, NT = .84, .88                         # generator, bearings and windage; compressor, turbine
 MU, LAM = 5.0e-5, .10                                                                      # Pa s and W/mK near 750 K
-def cycle(r, T1=480., T3=1100., eps=.93, loss=.06, M=.040, nc=NC, nt=NT):
+def cycle(r, T1=480., T3=1100., eps=.93, loss=.06, M=.040, nc=NC, nt=NT, bleed=0.):                       # bleed: share of the gas that cools the turbine and does no work
     cp = 8.314*2.5/M/1e3; T2 = T1*(1+(r**k-1)/nc); rt = r*(1-loss); T4 = T3*(1-nt*(1-rt**-k)); 
+    TB = T4; T4 = (1-bleed)*T4+bleed*T2
     if T4 <= T2: return None
-    T5 = T2+eps*(T4-T2); T6 = T4-(T5-T2); w = cp*((T3-T4)*MECH-(T2-T1)); q = cp*(T3-T5); m = KW/GEN/w if w > 0 else 0
-    return dict(r=r, eta=w*GEN/q, T2=T2, T4=T4, T5=T5, T6=T6, w=w, m=m, cp=cp, qin=m*q, qout=m*cp*(T6-T1), qrec=m*cp*(T5-T2), ntu=eps/(1-eps))
+    T5 = T2+eps*(T4-T2); T6 = T4-(T5-T2); w = cp*((1-bleed)*(T3-TB)*MECH-(T2-T1)); q = cp*(1-bleed)*(T3-T5); m = KW/GEN/w if w > 0 else 0
+    return dict(TB=TB, r=r, eta=w*GEN/q, T2=T2, T4=T4, T5=T5, T6=T6, w=w, m=m, cp=cp, qin=m*q, qout=m*cp*(T6-T1), qrec=m*cp*(T5-T2), ntu=eps/(1-eps))
 def best(**a): return max((c for c in (cycle(1.3+.02*i, **a) for i in range(120)) if c), key=lambda c: c['eta'])
 def sodium(c, dt=150., pinch=20.): return c['T6']-pinch, c['T6']-pinch-dt                  # hottest and coldest sodium that the gas allows at the warm end
 def recuperator(c, p2, d=.0015, sigma=.70, dp=.02, M=.040):

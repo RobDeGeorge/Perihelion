@@ -1,12 +1,12 @@
-"""Turbine generator SSTG as solids: steam turbine, gear, generator of 5,500 kW, base frame; four in place on deck 6.
-Rating, places and the outline of 6.8 x 2.2 x 2.6 m: electrical set (places.json, elec_sheets.equip_of). Steam as in the machinery room of the ship model (source/mach.py, pipe STEAM). The inside is an own first design.
+"""Turbine generator SSTG as solids: gas turbine and compressor, gear, generator of 5,500 kW, recuperator, cooler and ducts; four in place on deck 6.
+Closed loop of helium and xenon with 1,500 K at the turbine (gas_loop.py, gas_cycle.py). Rating and rooms: electrical set (places.json). The set stands 6.4 m, four floor beams, further from the end wall than the electrical set has it, so that the gas circuit has room. Own first design.
 usage: python places.py, then python generators.py   (NOSTEP=1: check only)
-Axes of one set: x along the shaft, exciter to +x, y to the service side, z = 0 on the floor."""
+Axes of one set: x along the shaft, exciter to +x, measured from the place of the machine in the electrical set; y to the corridor, z = 0 on the floor."""
 from kit import *
-import json
+import json, gas_loop as GL
 MAT.update({'steel S355': (7850., (.16, .30, .33)), 'steel, cast': (7850., (.62, .56, .42)), 'steel, forged': (7850., (.50, .52, .54)), 'electrical steel': (7400., (.34, .36, .40)), 'finned tubes': (1500., (.70, .45, .25)), 'oil': (870., (.58, .40, .06))})
-P = json.load(open(f'{HERE}/places.json')); KW, KVA = P['gen_kw'], P['gen_kva']; G9 = 9.81; BOX = (6.8, 2.2, 2.6); BAD = []
-FEET_X = (-1.97, -.36, 1.24, 2.84)                                              # m: over the floor beams DB4, which cross the four rooms every 1.60 m (drawings session, set S)
+P = json.load(open(f'{HERE}/places.json')); KW, KVA = P['gen_kw'], P['gen_kva']; G9 = 9.81; BAD = []
+FEET_X = (-3.57, -1.97, -.36, 1.24, 2.84)                                              # m: over the floor beams DB4, which cross the four rooms every 1.60 m (drawings session, set S)
 def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or BAD.append(what)
 X = (1, 0, 0)
 def turn(p, z): return revolve([(x, 0, z-r) for x, r in p], (0, 0, z), X)                  # outline (x, radius) round the shaft at height z; the seam lies at the bottom, away from the pipes
@@ -18,19 +18,15 @@ def beam(x0, x1, y, z0, h, b, tw, tf):                                          
 RPM, HZ, POLES, V = 1800., 60., 4, 13800.; ZG, ZT = 1.15, 1.55; BORE, GAP, LC, NS, NC = .411, .011, .93, 60, 10; BAR = (.012, .070); W0, DS = .019, .090
 flux = V/3**.5/(4.44*HZ*(NS/3*NC/2)*.92); Bg = flux/(2/pi*(2*pi*BORE/POLES)*LC); amps = KVA*1e3/3**.5/V; J = NC*amps/(BAR[0]*BAR[1]*1e6); AL = NS*NC*amps/(2*pi*BORE)/1e3
 RC = .70; Btooth = Bg*(2*pi*BORE/NS)/((2*pi*(BORE+DS/3)/NS)-W0); Byoke = flux/2/(LC*.95*(RC-BORE-DS))
-# ---- gear and steam
-RPT, A_G = 8000., .40; RW, RP = A_G*RPT/(RPT+RPM), A_G*RPM/(RPT+RPM); FW = .32; Ft = KW*1.03/(RPT*pi/30)/RP; KF = Ft*1e3/(FW*1e3*2*RP*1e3)*(RW/RP+1)/(RW/RP)
-H1, S1, VS = 3476., 6.73, .0355                                                            # live steam 100 bar, 540 degC: kJ/kg, kJ/kgK, m3/kg (steam tables)
-HF3, SF3, HFG, SG, VG = 561.5, 1.672, 2163.5, 6.992, .606                                  # 3 bar, 133.5 degC
-xs = (S1-SF3)/(SG-SF3); H2 = H1-.80*(H1-HF3-xs*HFG); MS = KW/.95/(H1-H2); QOUT = MS*(H2-HF3); EFF = KW/(MS*(H1-HF3))
-VEL = lambda q, d: q/(pi*d*d/4)
-def build():
+# ---- gear
+RPT, A_G = GL.RPT, .40; RW, RP = A_G*RPT/(RPT+RPM), A_G*RPM/(RPT+RPM); FW = .32; Ft = KW*1.03/(RPT*pi/30)/RP; KF = Ft*1e3/(FW*1e3*2*RP*1e3)*(RW/RP+1)/(RW/RP)
+def build(split=False):
     L = []; add = lambda *a, **k: L.append(Part(*a, **k)); F1 = .35                        # top of the base frame
     PX = FEET_X; PY = .80
     add('Pad and shim', box((-.15, -.15, 0), (.15, .15, .05)), 'steel S355', [move((x, s*PY, 0)) for x in PX for s in (-1, 1)])
-    add('Base frame, long beam HEB 300', beam(-3.35, 3.35, 0, .05, .30, .30, .011, .019), 'steel S355', [move((0, s*PY, 0)) for s in (-1, 1)])
+    add('Base frame, long beam HEB 300', beam(-3.95, 3.35, 0, .05, .30, .30, .011, .019), 'steel S355', [move((0, s*PY, 0)) for s in (-1, 1)])
     ym = PY-.0055-1e-3; c = prism([(-.15, -ym, 0), (.15, -ym, 0), (.15, ym, 0), (-.15, ym, 0)], (0, 0, .250)); c = cut(c, box((-.2, -ym, .019), (-.0055, ym, .231)), box((.0055, -ym, .019), (.2, ym, .231)))
-    add('Base frame, cross beam', c, 'steel S355', [move((x, 0, .069)) for x in (-3.06, -1.66, -.45, 1.05, 2.55, 3.18)]); add('Base frame, top plate', box((-3.25, -.649, .320), (3.33, .649, F1)), 'steel S355')
+    add('Base frame, cross beam', c, 'steel S355', [move((x, 0, .069)) for x in (-3.78, -3.06, -1.66, -.45, 1.05, 2.55, 3.18)]); add('Base frame, top plate', box((-3.90, -.649, .320), (3.33, .649, F1)), 'steel S355')
     # ---- generator
     x0, x1 = 0., 2.80; xc = 1.40; a, b = xc-LC/2, xc+LC/2; H = .95; top = 1.95
     fr = cut(box((x0, -H, F1), (x1, H, top)), box((x0+.025, -H+.012, F1+.02), (x1-.025, H-.012, top-.012))); fr = cut(fr, cyl((x0-.1, 0, ZG), (x0+.1, 0, ZG), .24), cyl((x1-.1, 0, ZG), (x1+.1, 0, ZG), .24), box((.35, -.45, top-.1), (.75, .45, top+.1)), box((1.65, -.45, top-.1), (1.95, .45, top+.1)), box((2.2, -.30, top-.1), (2.6, .30, top+.1)))
@@ -56,24 +52,10 @@ def build():
     add('Gear, wheel and shaft', rod([(gx0+.04, .125), (m-FW/2, .125), (m-FW/2, RW-i_), (m+FW/2, RW-i_), (m+FW/2, .125), (-.24, .125), (-.24, .24), (-.14, .24)], ZG), 'steel, forged')
     add('Gear, pinion and shaft', rod([(-1.38, .10), (-1.30, .10), (-1.30, .060), (m-FW/2, .060), (m-FW/2, RP), (m+FW/2, RP), (m+FW/2, .060), (gx1-.04, .060)], ZT), 'steel, forged')
     add('Gear, bearing of the wheel', ring(gx1-.125, gx1, .1265, .20, ZG), 'steel, cast'); add('Gear, bearing of the wheel, inner', ring(gx0+.03, gx0+.13, .1265, .20, ZG), 'steel, cast'); add('Gear, bearing of the pinion', ring(gx0, gx0+.10, .0612, .13, ZT), 'steel, cast'); add('Gear, bearing of the pinion, inner', ring(gx1-.13, gx1-.03, .0612, .13, ZT), 'steel, cast')
-    # ---- turbine: steam in at the outer end, out at the gear
-    ta, tb = -2.95, -1.70; out = [(ta, .30), (ta, .42), (-2.30, .42), (-2.19, .55), (tb, .55), (tb, .16)]; inn = [(tb-.03, .16), (tb-.03, .50), (-2.14, .50), (-2.32, .345), (-2.62, .345), (-2.62, .37), (-2.86, .37), (-2.86, .30)]; cas = turn(out+inn, ZT); xe, xi = -1.935, -2.76
-    port = .165; hood = box((xe-.20, -.21, ZT+.40), (xe+.20, .21, 2.16)); nz = box((xi-.085, -.605, ZT-.085), (xi+.085, -.30, ZT+.085)); hole = turn([(tb-.03, 0), *inn[1:-1], (-2.86, 0)], ZT)      # square ports: round pipes that run into the round casing do not survive STEP in every position
-    cas = cut(fuse(cas, hood, nz), hole, box((xe-port, -port, ZT+.2), (xe+port, port, 2.2)), box((xi-.045, -.7, ZT-.045), (xi+.045, -.2, ZT+.045)))
-    add('Turbine, exhaust pipe DN400', cut(fuse(cyl((xe, 0, 2.16), (xe, 0, 2.60), .2032), cyl((xe, 0, 2.16), (xe, 0, 2.185), .235), cyl((xe, 0, 2.56), (xe, 0, 2.60), .29)), cyl((xe, 0, 2.1), (xe, 0, 2.7), .195)), 'steel, cast')
-    add('Turbine, casing', cas, 'steel, cast')
-    disc = []
-    for k in range(9): xk = -2.60+k*.082; rr = .27 if k < 5 else .29; disc += [(xk, .12), (xk, rr), (xk+.045, rr), (xk+.045, .12)]
-    add('Turbine, rotor', rod([(-3.14, .060), (-2.84, .060), (-2.84, .12), *disc, (-1.80, .12), (-1.80, .075), (-1.56, .075), (-1.56, .10), (-1.48, .10)], ZT), 'steel, forged')
-    add('Turbine, blades (ring of the same weight)', ring(0, .03, .2701, .290, ZT), 'steel, forged', [move((-2.60+k*.082+.0075, 0, 0)) for k in range(5)]); add('Turbine, blades, last four', ring(0, .03, .2901, .325, ZT), 'steel, forged', [move((-2.60+k*.082+.0075, 0, 0)) for k in range(5, 9)])
-    add('Turbine, gland, steam end', ring(ta, -2.87, .0615, .2995, ZT), 'steel, cast'); add('Turbine, gland, exhaust end', ring(tb-.03, tb, .0765, .1595, ZT), 'steel, cast')
-    add('Turbine, spacer of the coupling', ring(-1.48, -1.38, .06, .10, ZT), 'steel, forged')
-    pd = lambda x, w, r: cut(box((x-w/2, -.24, F1), (x+w/2, .24, ZT+.16)), cyl((x-1, 0, ZT), (x+1, 0, ZT), r), box((x-w/2+.03, -.21, F1+.03), (x+w/2-.03, .21, ZT-.20))); add('Turbine, bearing pedestal, outer', pd(-3.06, .16, .0615), 'steel, cast'); add('Turbine, bearing pedestal, gear side', pd(-1.63, .12, .0765), 'steel, cast')
-    leg = cut(box((-2.02, -.62, F1), (-1.82, .62, ZT-.10)), cyl((-3, 0, ZT), (-1, 0, ZT), .5501), box((-2.1, -.55, F1+.05), (-1.7, .55, .95))); add('Turbine, foot, exhaust end', leg, 'steel S355'); fx = cut(box((-2.80, -.45, F1), (-2.78, .45, ZT-.10)), cyl((-3, 0, ZT), (-1, 0, ZT), .4201)); add('Turbine, bending plate, steam end', fx, 'steel S355')
-    vb = cut(fuse(cyl((xi, -.80, 1.30), (xi, -.80, 1.98), .16), cyl((xi, -.605, ZT), (xi, -.70, ZT), .085), cyl((xi, -.80, 1.9), (xi, -.80, 2.60), .057), cyl((xi, -.80, 2.56), (xi, -.80, 2.60), .155)), cyl((xi, -.80, 1.40), (xi, -.80, 2.7), .046), cyl((xi, -.5, ZT), (xi, -.80, ZT), .046)); add('Stop and control valve', vb, 'steel, cast'); add('Valve actuator', cyl((xi, -.80, .95), (xi, -.80, 1.30), .11), 'steel, cast')
     # ---- oil in the base frame
     ta_ = (-2.90, -.62, .06), (-1.92, .62, .318); tk = cut(box(*ta_), box((-2.894, -.614, .066), (-1.926, .614, .312))); add('Oil tank', tk, 'steel 304L'); add('Oil', box((-2.893, -.613, .067), (-1.927, .613, .28)), 'oil'); add('Oil pumps, filter, cooler', box((-1.50, -.60, .08), (-.62, .60, .318)), 'finned tubes')
-    return L
+    for p in L: p.at = [move((GL.SHIFT, 0, 0)).Multiplied(t) for t in p.at]
+    GL.turbo(add); n = len(L); GL.vessel(add); GL.ducts(add); return (L, n) if split else L
 def overlaps(L):
     """pairs of parts that share volume"""
     from OCP.Bnd import Bnd_Box; from OCP.BRepBndLib import BRepBndLib; S = []
@@ -93,36 +75,48 @@ def share(pts, m, c):
     import numpy as np; A = np.array([(1., x, y) for x, y in pts]); W = m*G9; q = np.linalg.solve(A.T@A, np.array([W, W*c[0], W*c[1]])); return A@q
 def place(r):
     q = next(iter(r['items'].values())); (cx, cy), (nx, ny) = q['c'], q['n']; t = gp_Trsf(); a = math.atan2(-nx, ny); u = (math.cos(a), math.sin(a)); R1, R2 = rot((0, 0, 0), (0, 0, 1), a), move((cx, cy, r['z'])); return R2.Multiplied(R1), u, (nx, ny), (cx, cy, r['z'])
+def near(q): tag, s, t, y, a, b, r, i = q; return [tag, s, t, y, f'{gap(cyl(a, b, r), BODY[i-1]):.2f}']
 def table(name, head, rows):
     with open(f'{HERE}/{name}.csv', 'w', newline='') as f: w = csv.writer(f); w.writerow(head); w.writerows(rows)
 if __name__ == '__main__':
     from shapely.geometry import Polygon, Point
     print(f'Generator {KW:,.0f} kW, {KVA:,.0f} kVA: {Bg:.2f} T in the gap, {Btooth:.2f} T in the teeth, {Byoke:.2f} T in the yoke, {J:.1f} A/mm2, {AL:.0f} kA/m'); check('teeth and yoke below 1.85 and 1.6 T', '', Btooth < 1.85 and Byoke < 1.6); check('current below 5 A/mm2', '', J < 5)
     print(f'Gear {RPT:,.0f} to {RPM:,.0f} rpm: K factor {KF:.2f} MPa, {RW*RPM*pi/30:.0f} m/s'); check('gear K below 2.7 MPa', '', KF < 2.7)
-    print(f'Steam 100 bar 540 degC to 3 bar: {MS:.1f} kg/s, {QOUT/1e3:.1f} MW left over, efficiency {EFF*100:.0f} %; live steam {VEL(MS*VS, .092):.0f} m/s, exhaust {VEL(MS*VG*1.02, .39):.0f} m/s'); check('steam speeds below 60 m/s', '', VEL(MS*VS, .092) < 60 and VEL(MS*VG*1.02, .39) < 60)
-    L = build(); m, c = schedule('generators', L); e = extent(L); print('   outline x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f' % (e[0], e[3], e[1], e[4], e[2], e[5])); check('inside 6.8 x 2.2 x 2.6 m of the electrical set', '', e[3] < 3.401 and e[0] > -3.401 and e[4] < 1.101 and e[1] > -1.101 and e[5] < 2.601 and e[2] > -.001)
+    C, U = GL.C, GL; print(f"Gas {U.P1:.0f} to {U.P2:.0f} MPa, {U.T3:.0f} K at the turbine, {U.T1:.0f} K at the compressor: {C['m']:.0f} kg/s, efficiency {C['eta']*100:.1f} %, heat in {C['qin']/1e3:.1f} MW, into sodium {C['qout']/1e3:.1f}; turbine {C['m']*U.DHT/1e6:.1f} MW, compressor {C['m']*U.DHC/1e6:.1f}")
+    print('   ducts: '+', '.join(f'{k} {v:.0f} m/s, {U.STATE[k][1]:.0f} K' for k, v in U.SPEED.items())); check('gas slower than 65 m/s in the ducts', '', max(U.SPEED.values()) < 65)
+    check('compressor wheel', f'{U.UC:.0f} m/s at the rim, {U.ACH:.2f} of the speed of sound, {U.S_WHEEL:.0f} MPa, work {U.PSI:.2f} u2', U.ACH < .95 and U.S_WHEEL < 350 and U.PSI < .8); check('turbine blades of SiC composite', f'{U.UT:.0f} m/s, {U.S_BLADE:.0f} MPa from turning, work {U.LOAD:.2f} u2 in each of 4 stages', U.S_BLADE < 60 and U.LOAD < 1.); check('shaft', f'{U.S_SHAFT:.0f} MPa', U.S_SHAFT < 60)
+    check('recuperator', f"{C['qrec']/1e3:.1f} MW, needs {U.UA_R:.0f} kW/K, has {U.UA_HAVE:.0f}, {U.A_R:,.0f} m2 on both sides", U.UA_HAVE > U.UA_R); check('cooler', f"needs {U.UA_C:.0f} kW/K, has {U.UA_K:.0f}; sodium {U.NA['cold']:.0f} to {U.NA['hot']:.0f} K, {U.NA['q']:.0f} L/s", U.UA_K > 1.5*U.UA_C); check('three sets into the radiator of 38.5 MW', f"{3*C['qout']/1e3:.1f} MW", 3*C['qout'] < 38500)
+    W1, W2, W3 = U.HOOP(U.P1*1.03, U.RV, U.TV), U.HOOP(U.P2, .285, .015), U.HOOP(U.P2, .47, .03); check('hoop stress of vessel, hot ducts, turbine casing', f'{W1:.0f}, {W2:.0f}, {W3:.0f} MPa', max(W1, W2, W3) < 120)
+    lost = [U.WALL(1500, .2145, .315, 1.4), U.WALL(C['T5'], .2085, .285, .85), U.WALL(1350, .36, .47, 1.7), 2*pi*.06*(C['T6']-330)*4.4/math.log(1.325/1.225)/1e3+2*2*pi*1.225**2*.06*(C['T6']-330)/.1/2e3, 2*pi*.06*(C['T2']-330)*3.9/math.log(.262/.182)/1e3, 2*pi*.06*150*10/math.log(.265/.215)/1e3]; print('   heat into the room, kW: turbine duct %.0f, source duct %.0f, casing and diffuser %.0f, vessel %.0f, ducts %.0f and %.0f' % tuple(lost)+f'; {sum(lost):.0f} in all, besides gear and generator')
+    L, n = build(True); m, c = schedule('generators', L); e = extent(L); print('   outline x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f' % (e[0], e[3], e[1], e[4], e[2], e[5])); check('inside the room, 0.4 m to the end wall and 1.9 m to the corridor wall', '', e[0] > -3.0 and e[1] > -1.99 and e[4] < 2.05 and e[5] < 2.95 and e[2] > -.001)
     o = overlaps(L); [print('     ', *q[:2], f'{q[2]*1e6:,.0f} cm3') for q in o]; check('no two parts in the same place', f'{len(o)}', not o)
-    rt = {p.name: p for p in L}; g = gap(rt['Generator, rotor'].shape, rt['Generator, stator core'].shape); check('gap of the rotor', f'{g*1e3:.1f} mm', abs(g-GAP) < 5e-4); tr = compound([p.all() for p in L if p.name.startswith(('Turbine, rotor', 'Turbine, blades'))]); g = gap(tr, rt['Turbine, casing'].shape); check('turbine wheels in the casing', f'{g*1e3:.0f} mm', g > .005)
-    PTS = [(x, s*.80) for x in FEET_X for s in (-1, 1)]; W = share(PTS, m, c); T2 = 1.3/P['xd']*KVA/(RPM*pi/30); DF = T2/1.6/3; print(f'   short circuit between two phases: {T2:.0f} kNm, {DF:.0f} kN up and down at each of the six feet under gear and generator')
-    pair = [W[2*i]+W[2*i+1] for i in range(len(FEET_X))]; wo = sum(p.m*len([1 for q in p.points() if q[0] < FEET_X[0]]) for p in build()); Mo = sum(p.m*G9*(FEET_X[0]-q[0]) for p in build() for q in p.points() if q[0] < FEET_X[0]); print(f'   on the four floor beams: '+', '.join(f'{v:.0f}' for v in pair)+f' kN; {wo:.1f} t beyond the first feet, {Mo:.0f} kNm in two HEB 300'); check('base frame behind the first feet', f'{Mo/2/1.68:.0f} MPa', Mo/2/1.68 < 150)
-    check('all feet pressed down at rest', f'{min(W):.0f} kN', min(W) > 0); print(f'   {m*G9/(6.7*1.9):.1f} kPa on the area of the frame'); FEET, CONN, ENV, MASS, HIT = [], [], [], [], []; PL = []; MET = []
-    CN = [('Live steam, 100 bar 540 degC', (-2.76, -.80, 2.60), (0, 0, 1), 100, f'{MS:.1f} kg/s', 'assumed'), ('Exhaust steam, 3 bar', (-1.935, 0, 2.60), (0, 0, 1), 400, f'{MS:.1f} kg/s', 'assumed'), ('Generator cooler, oil in', (.95, 1.05, 2.25), (0, 1, 0), 100, '8.6 L/s', 'cooler GCO of set M; no water in the sodium rooms'), ('Generator cooler, oil out', (1.45, 1.05, 2.25), (0, 1, 0), 100, '8.6 L/s', 'cooler GCO of set M; no water in the sodium rooms'), ('Lubricating oil to and from a cooler outside the room', (-1.15, .95, .25), (0, 1, 0), 80, f'{KW*.017/(2.0*10)/.865:.1f} L/s', 'open; no water in the sodium rooms, second exchanger in GCO proposed by set M'), ('13.8 kV cables, 3 x 1C 500 kcmil', (2.42, 0, 2.55), (0, 0, 1), 100, f'{amps:.0f} A', 'set E'), ('Neutral, NGR 10 A', (1.90, -1.09, 1.10), (0, -1, 0), 40, '10 A', 'set E')]
+    rt = {p.name: p for p in L}; g = gap(rt['Generator, rotor'].shape, rt['Generator, stator core'].shape); check('gap of the rotor', f'{g*1e3:.1f} mm', abs(g-GAP) < 5e-4); turns = compound([p.all() for p in L if p.name.startswith(('Turbine, rotor', 'Turbine, blade'))]); still = compound([p.all() for p in L if p.name.startswith(('Turbine, guide', 'Turbine, ins', 'Turbine, shield'))]); g = gap(turns, still); check('turning parts of the turbine to the standing ones', f'{g*1e3:.1f} mm', g > .0008); g = gap(compound([p.all() for p in L if p.name.startswith(('Compressor, wheel', 'Compressor, blade'))]), rt['Compressor, casing'].shape); check('compressor wheel to its casing', f'{g*1e3:.1f} mm', g > .0005)
+    on = lambda p: p.name.startswith('Hot duct to the turbine'); frame, rest = L[:n]+[p for p in L[n:] if on(p)], [p for p in L[n:] if not on(p)]; (mf, cf), (mv, cv) = total(frame), total(rest); PTS = [(x+GL.SHIFT, s*.80) for x in FEET_X for s in (-1, 1)]; W = [float(v) for v in share(PTS, mf, cf)]; PV = [(x, s*.75) for x in GL.SAD for s in (-1, 1)]; WV = [float(v) for v in share(PV, mv, cv)]; T2 = 1.3/P['xd']*KVA/(RPM*pi/30); DF = T2/1.6/3; print(f'   short circuit between two phases: {T2:.0f} kNm, {DF:.0f} kN up and down at each of the six feet under gear and generator')
+    pair = [W[2*i]+W[2*i+1] for i in range(len(FEET_X))]; pv = [WV[2*i]+WV[2*i+1] for i in range(3)]; print(f'   {mf:.1f} t on the frame, on the five floor beams: '+', '.join(f'{v:.0f}' for v in pair)+f' kN; vessel and ducts {mv:.1f} t, on three beams: '+', '.join(f'{v:.0f}' for v in pv)+' kN'); check('no floor beam with more than 106 kN', f'{max(pair+pv):.0f} kN', max(pair+pv) <= 106)
+    check('all feet pressed down at rest', f'{min(W+WV):.0f} kN', min(W+WV) > 0); FEET, CONN, ENV, MASS, HIT = [], [], [], [], []; PL = []; MET = []; TODO, BODY = [], []
+    sh = lambda q: (q[0]+GL.SHIFT, *q[1:]); CN = [(nm, q, d, dn, f"{C['m']:.0f} kg/s, {GL.STATE[k][0]:.2f} MPa, {GL.STATE[k][1]:.0f} K", 'new; no line in any set yet') for nm, q, d, dn, k in GL.CONN]+[(f'Sodium {k}', (*GL.NAF[k], 2.90), (0, 0, 1), 200, f"79 L/s, {GL.NA[k]:.0f} K", 'loop NAL of set M, end to move by up to 0.4 m') for k in ('hot', 'cold')]+[(nm, sh(q), *z_) for nm, q, *z_ in [('Generator cooler, oil in', (.95, 1.05, 2.25), (0, 1, 0), 100, '8.6 L/s', 'cooler GCO of set M; no water in the sodium rooms'), ('Generator cooler, oil out', (1.45, 1.05, 2.25), (0, 1, 0), 100, '8.6 L/s', 'cooler GCO of set M; no water in the sodium rooms'), ('Lubricating oil to and from a cooler outside the room', (-1.15, .95, .25), (0, 1, 0), 80, f'{KW*.017/(2.0*10)/.865:.1f} L/s', 'open; no water in the sodium rooms, second exchanger in GCO proposed by set M'), ('13.8 kV cables, 3 x 1C 500 kcmil', (2.42, 0, 2.55), (0, 0, 1), 100, f'{amps:.0f} A', 'set E'), ('Neutral, NGR 10 A', (1.90, -1.09, 1.10), (0, -1, 0), 40, '10 A', 'set E')]]
     for tag, r in ((k, v) for k, v in P['rooms'].items() if k.startswith('SSTG')):
         t, u, n, p0 = place(r); PL.append((tag, t)); g = lambda q: (p0[0]+u[0]*q[0]+n[0]*q[1], p0[1]+u[1]*q[0]+n[1]*q[1], p0[2]+q[2]); d3 = lambda q: (u[0]*q[0]+n[0]*q[1], u[1]*q[0]+n[1]*q[1], q[2]); fp = Polygon(r['fp']); R4 = lambda a, b, c_, d: Polygon([g((x, y, 0))[:2] for x, y in ((a, c_), (b, c_), (b, d), (a, d))]); door = r['door'][0]; a = (door[0]-p0[0])*u[0]+(door[1]-p0[1])*u[1]
-        check(f'{tag}: exciter end to the door', f'{a:.1f} m along the shaft', a > 0); check(f'{tag}: body in the room', '', fp.buffer(.005).contains(R4(-3.4, 3.4, -1.1, 1.1))); free = next((k/10 for k in range(300) if not fp.contains(R4(3.4, 3.4+k/10, -.6, .6))), 0); check(f'{tag}: room to draw the rotor of 3.4 m', f'{free:.1f} m', free > 4.2); ys = [k/20 for k in range(60) if fp.contains(R4(-3.35, 3.35, -1.1-k/20, 0))]; yf = [k/20 for k in range(120) if fp.contains(R4(-3.35, 3.35, 0, 1.1+k/20))]; check(f'{tag}: free behind / in front', f'{max(ys):.2f} / {max(yf):.2f} m', max(ys) >= .8 and max(yf) >= 1.0)
+        X1 = 3.4+GL.SHIFT; check(f'{tag}: vessel, ducts and frame in the room', '', all(fp.buffer(.005).contains(z) for z in (R4(-2.96, 1.9, -1.98, 2.02), R4(-2.55, 4.75, -1.98, 1.1), R4(2.4, X1, -1.1, 1.1)))); free = next((k/10 for k in range(300) if not fp.contains(R4(X1, X1+k/10, -.6, .6))), 0); check(f'{tag}: room to draw the rotor of 3.4 m', f'{free:.1f} m', free > 4.2)
+        way = max(k/20 for k in range(120) if fp.contains(R4(-2.9, X1, 0, 2.02+k/20))); beh = max(k/20 for k in range(60) if fp.contains(R4(5., X1, -1.1-k/20, 0))); check(f'{tag}: way along the corridor wall, and behind gear and generator', f'{way:.2f} and {beh:.2f} m', way > 1.1 and beh >= .8)
         cg = g(c); MASS.append([tag, f'{m:.1f}', *(f'{q:.2f}' for q in cg), f'{sum(p.m*len(p.at) for p in L if p.name.startswith("Generator, rotor")):.1f}', 'one lift of the generator without the cooler: '+f'{sum(p.m*len(p.at) for p in L if p.name.startswith(("Generator", "Exciter"))):.1f} t'])
-        for i, ((x, y), w) in enumerate(zip(PTS, W)): FEET.append([tag, i+1, *(f'{q:.3f}' for q in g((x, y, 0))), '0.30 x 0.30', f'{w:.0f}', f'{DF if x > -.7 else 0:.0f}', f'{w*.5/G9:.1f}'])
+        for i, ((x, y), w) in enumerate(zip(PTS, W)): FEET.append([tag, i+1, *(f'{q:.3f}' for q in g((x, y, 0))), '0.30 x 0.30', f'{w:.0f}', f'{DF if x > GL.SHIFT-.7 else 0:.0f}', f'{w*.5/G9:.1f}'])
+        for i, ((x, y), w) in enumerate(zip(PV, WV)): FEET.append([tag, f'V{i+1}', *(f'{q:.3f}' for q in g((x, y, 0))), '0.30 x 0.30', f'{w:.0f}', '0', f'{w*.5/G9:.1f}'])
         for nm, q, d, dn, fl_, src in CN: CONN.append([tag, nm, *(f'{v:.3f}' for v in g(q)), *(f'{v:.3f}' for v in d3(d)), dn, fl_, src])
-        ENV.append([tag, r['room'], *(f'{v:.3f}' for v in p0), f'{math.degrees(math.atan2(u[1], u[0])):.2f}', *BOX, '0.9 behind, 1.5 in front, 4.2 at the exciter end for the rotor']); body = compound([p.all() for p in L if not p.name.startswith(('Generator, stator', 'Generator, rotor'))]); body = moved(body, t); BB = Polygon([g((x, y, 0))[:2] for x, y in ((-3.4, -1.1), (3.4, -1.1), (3.4, 1.1), (-3.4, 1.1))]).buffer(.4).bounds
+        ENV.append([tag, r['room'], *(f'{v:.3f}' for v in p0), f'{math.degrees(math.atan2(u[1], u[0])):.2f}', f'{e[3]-e[0]:.2f}', f'{e[4]-e[1]:.2f}', f'{e[5]:.2f}', f'from {e[0]:.2f} to {e[3]:.2f} along the shaft; 1.9 to the corridor wall, 4.2 at the exciter end for the rotor']); body = compound([p.all() for p in L if not p.name.startswith(('Generator, stator', 'Generator, rotor'))]); body = moved(body, t); BODY.append(body); BB = Polygon([g((x, y, 0))[:2] for x, y in ((-3., -2.), (9.8, -2.), (9.8, 2.), (-3., 2.))]).buffer(.4).bounds
         for s in 'PMEFT':
             for q in json.load(open(f'{HERE}/../routes/{s}.json')):
                 D = q.get('d') or max(q['w'], q['h'])
                 for a_, b_ in zip(q['pts'], q['pts'][1:]):
-                    if math.dist(a_, b_) < .01 or any(max(a_[k], b_[k]) < BB[k] or min(a_[k], b_[k]) > BB[k+2] for k in (0, 1)) or max(a_[2], b_[2]) < p0[2]-.3 or min(a_[2], b_[2]) > p0[2]+4: continue
-                    own = [c for c in CONN if c[0] == tag and c[1].startswith('Generator cooler') and min(math.dist(a_, [float(v) for v in c[2:5]]), math.dist(b_, [float(v) for v in c[2:5]])) < .005]
-                    if q['tag'].startswith('GCO') and own: MET.append(tag); continue                 # the oil pipe that ends at this flange
-                    dd = gap(cyl(a_, b_, (q.get('d') or min(q['w'], q['h']))/2), body); HIT.append([tag, s, q['tag'], q['sys'], f'{dd:.2f}'])
-    check('oil pipes of set M end at the flanges of the coolers', f'{len(MET)} of 8', len(MET) == 8); HIT.sort(key=lambda q: float(q[-1])); check('no pipe, duct or cable of the ship nearer than 0.1 m', f'{len(HIT)} pieces above or beside, nearest {HIT[0] if HIT else "-"}', not HIT or float(HIT[0][-1]) > .1)
+                    if math.dist(a_, b_) < .01 or any(max(a_[k], b_[k]) < BB[k] or min(a_[k], b_[k]) > BB[k+2] for k in (0, 1)) or max(a_[2], b_[2]) < p0[2]-.0 or min(a_[2], b_[2]) > p0[2]+4: continue
+                    if q['tag'][:4] in ('GCO-', 'NAL-'): MET.append((tag, q['tag'], q['sys'])); continue      # these lines have to move with the machine
+                    TODO.append((tag, s, q['tag'], q['sys'], a_, b_, (q.get('d') or min(q['w'], q['h']))/2, len(BODY)))
+    for tag in sorted({c[0] for c in CONN}):
+        E_ = [(q['sys'], p) for q in json.load(open(f'{HERE}/../routes/M.json')) if q['tag'] in (f'NAL-{tag[5:]}',) for p in (q['pts'][0],)]; print(f'   {tag}: ends of the sodium lines from my flanges, along x and y of the ship: '+', '.join(f"{s_} {p[0]-float(c[2]):+.2f} {p[1]-float(c[3]):+.2f}" for s_, p in E_ for c in CONN if c[0] == tag and c[1] == s_.capitalize()))
+    print('   to move with the machine:', len(set(MET)), 'runs of set M, GCO and NAL'); 
+    from multiprocessing import get_context
+    with get_context('fork').Pool(4) as pool: HIT = pool.map(near, TODO, chunksize=4)
+    HIT.sort(key=lambda q: float(q[-1])); check('no pipe, duct or cable of the ship nearer than 0.1 m', f'{len(HIT)} pieces above or beside, nearest {HIT[0] if HIT else "-"}', not HIT or float(HIT[0][-1]) > .1)
     table('generators_feet', ['tag', 'foot', 'x', 'y', 'z', 'size m', 'kN weight, 1 g', 'kN up and down more, short circuit', 'kN sideways at 0.5 m/s2'], FEET); table('generators_connections', ['tag', 'connection', 'x', 'y', 'z', 'dir x', 'dir y', 'dir z', 'DN', 'flow each', 'source'], CONN); table('generators_envelope', ['tag', 'room', 'x', 'y', 'z floor', 'shaft to the exciter, deg from +x', 'length', 'width', 'height', 'service space m'], ENV); table('generators_place', ['tag', 't', 'cog x', 'cog y', 'cog z', 't rotor of the generator', 'note'], MASS)
     if not os.environ.get('NOSTEP') and not BAD: print(write('turbine_generator', build(), PL))      # built anew: the checks above loosen the tolerances of the solids
     print('failed:', BAD or 'none'); sys.exit(bool(BAD))
