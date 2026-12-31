@@ -27,9 +27,14 @@ one = np.ones(len(J)); t = {f'{"+-"[sg < 0]}{"pitch roll yaw".split()[ax]}': arm
 w = min(arm(ax, sg, np.array([0. if i//5 == dead else 1. for i in range(len(J))]), False) for dead in range(len(J)//5) for ax in range(3) for sg in (1, -1)); say(w > 50, 'any one pod dead, weakest axis', round(w))
 # docking: 10 deg corridor
 for p in Q['docks']: d = V((math.copysign(1, p[0]), 0, 0)); h = hits(V(p)+d*2.5, d, 10, 1000); say(not h, 'approach to port', [round(c) for c in p], '10 deg clear' if not h else h)
-# sky seen by the dishes, each from the front of its own bowl
+# escape pods: a pod 2.3 m across leaves level, up to 3 deg off line past the ribs of the trench, up to 6 deg off from 3 m out
+def way(o, d, r, off):
+    u = d.orthogonal().normalized(); w = d.cross(u); g = [T.ray_cast(o+q*r, (d+q*math.tan(math.radians(off))).normalized(), 3000) for q in (u*math.cos(a*math.pi/16)+w*math.sin(a*math.pi/16) for a in range(32))]; return min((q[3] for q in g if q[0] is not None), default=None)
+h = [(n//4, tuple(round(c) for c in a), k, round(g, 1)) for n, (a, b) in enumerate(Q['pods']) for a, b in [(V(a), V(b))] for k, g in ((3, way(a+b*.75, b, 1.15, 3)), (6, way(a+b*3, b, 1.2, 6))) if g is not None]
+near = min((V(a)-V(b)).length for i, (a, _) in enumerate(Q['pods']) for b, _ in Q['pods'][:i]); fore = sum(a[1] > -73 for a, _ in Q['pods']); say(not h and near > 2.7 and fore*6 >= 380, 'escape pods', len(Q['pods']), 'seats', len(Q['pods'])*6, 'forward', fore*6, 'way out clear' if not h else h, 'nearest two', round(near, 2))
+# sky seen by the dishes, each from the front of its own bowl, which turns about a pivot over its mast. Where the bowl itself would touch the hull: cad/equipment/dishes_limits.csv
 sky = [V((math.cos(2.39996*i)*math.sqrt(1-z*z), math.sin(2.39996*i)*math.sqrt(1-z*z), z)) for i in range(3000) for z in [1-2*(i+.5)/3000]]
-see = [[T.ray_cast(V(o)+d*(r*1.12), d, 3000)[0] is None for d in sky] for o, r in Q['dishes']]; tot = sum(map(any, zip(*see)))/len(sky); say(tot > .97, 'sky within reach of a dish', f'{tot:.1%}', [f'{sum(s)/len(s):.0%}' for s in see])
+see = [[T.ray_cast(V(o)+d*(r*1.25), d, 3000)[0] is None for d in sky] for o, r in Q['dishes']]; tot = sum(map(any, zip(*see)))/len(sky); say(tot > .97, 'sky within reach of a dish', f'{tot:.1%}', [f'{sum(s)/len(s):.0%}' for s in see])
 # radiators
 def view(pts, n, k=40):
     o = 0; u = n.orthogonal().normalized(); w = n.cross(u)

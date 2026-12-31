@@ -37,7 +37,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 03RP04,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
 03RP05,Machinery room,Reactor housing,3,80,port,23.7,6.0,3,modelled
 03RP06,Observation room,Reactor housing,3,80,port,28.5,6.0,17,modelled
-03RS01,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
+03RS01,Escape pods,Reactor housing,3,80,starboard,18.9,6.0,4,modelled
 03RS02,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
 03RS03,Machinery room,Reactor housing,3,80,starboard,23.7,6.0,3,modelled
 03RS04,Observation room,Reactor housing,3,80,starboard,28.5,6.0,17,modelled
@@ -274,19 +274,19 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 06RP01,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
 06RP02,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
 06RP03,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
-06RP04,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
+06RP04,Escape pods,Reactor housing,6,68,port,18.9,6.0,4,modelled
 06RP05,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
 06RP06,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
-06RP07,Machinery room,Reactor housing,6,68,port,23.7,6.0,3,modelled
+06RP07,Escape pods,Reactor housing,6,68,port,18.9,6.0,4,modelled
 06RP08,Workshop,Reactor housing,6,68,port,23.7,6.0,6,modelled
 06RP09,Stores,Reactor housing,6,68,port,9.3,6.0,1,modelled
 06RS01,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
 06RS02,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
 06RS03,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
-06RS04,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
+06RS04,Escape pods,Reactor housing,6,68,starboard,18.9,6.0,4,modelled
 06RS05,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
 06RS06,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
-06RS07,Machinery room,Reactor housing,6,68,starboard,23.7,6.0,3,modelled
+06RS07,Escape pods,Reactor housing,6,68,starboard,18.9,6.0,4,modelled
 06RS08,Workshop,Reactor housing,6,68,starboard,23.7,6.0,6,modelled
 06RS09,Stores,Reactor housing,6,68,starboard,9.3,6.0,1,modelled
 06RV04,Aft riser,Reactor housing,6,68,riser,4.55,1.8,0,shell
@@ -324,11 +324,11 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 06TK03,Corner lounge,Command tower,6,68,corner,16.8,10.71,10,shell
 06TK04,Corner lounge,Command tower,6,68,corner,15.54,7.95,7,shell
 06TP01,Office,Command tower,6,68,port,14.1,6.0,5,modelled
-06TP02,Briefing room,Command tower,6,68,port,18.9,6.0,8,modelled
+06TP02,Escape pods,Command tower,6,68,port,18.9,6.0,4,modelled
 06TP03,Computer room,Command tower,6,68,port,18.9,6.0,2,modelled
 06TP04,Office,Command tower,6,68,port,14.1,6.0,5,modelled
 06TS01,Office,Command tower,6,68,starboard,14.1,6.0,5,modelled
-06TS02,Briefing room,Command tower,6,68,starboard,18.9,6.0,8,modelled
+06TS02,Escape pods,Command tower,6,68,starboard,18.9,6.0,4,modelled
 06TS03,Computer room,Command tower,6,68,starboard,18.9,6.0,2,modelled
 06TS04,Office,Command tower,6,68,starboard,14.1,6.0,5,modelled
 06TV01,Wet riser,Command tower,6,68,riser,4.55,2.7,0,shell
@@ -413,7 +413,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 08TF01,Crew cabin,Command tower,8,60,forward,9.3,6.0,4,modelled
 08TK01,Reading room,Command tower,8,60,corner,19.17,8.0,11,shell
 08TK02,Reading room,Command tower,8,60,corner,19.17,8.0,11,shell
-08TK03,Reading room,Command tower,8,60,corner,16.42,9.04,10,shell
+08TK03,Reading room,Command tower,8,60,corner,16.42,9.04,12,shell
 08TK04,Reading room,Command tower,8,60,corner,14.38,7.18,9,shell
 08TP01,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
 08TP02,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
@@ -470,7 +470,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 09TF01,Office,Command tower,9,56,forward,14.1,6.0,5,modelled
 09TK01,Corner lounge,Command tower,9,56,corner,18.64,6.88,9,shell
 09TK02,Corner lounge,Command tower,9,56,corner,18.64,6.88,9,shell
-09TK03,Corner lounge,Command tower,9,56,corner,15.16,7.86,7,shell
+09TK03,Corner lounge,Command tower,9,56,corner,15.16,7.86,8,shell
 09TK04,Corner lounge,Command tower,9,56,corner,15.16,7.86,8,shell
 09TP01,Hydroponics,Command tower,9,56,port,28.5,6.0,16,modelled
 09TP02,Laboratory,Command tower,9,56,port,18.9,6.0,7,modelled
@@ -1147,25 +1147,25 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 24EN99,Harvest room,Equator gallery,24,-4,middle,16.6,8.65,0,shell
 24EP01,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
 24EP02,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
-24EP03,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP03,Escape pods,Equator gallery,24,-4,port,18.9,6.0,3,modelled
 24EP04,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
-24EP05,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP05,Escape pods,Equator gallery,24,-4,port,18.9,6.0,3,modelled
 24EP06,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
 24EP07,Machinery room,Equator gallery,24,-4,port,23.7,6.0,1,modelled
-24EP08,Workshop,Equator gallery,24,-4,port,23.7,6.0,4,modelled
+24EP08,Escape pods,Equator gallery,24,-4,port,18.9,6.0,3,modelled
 24EP09,Stores,Equator gallery,24,-4,port,9.3,6.0,1,modelled
-24EP10,Machinery room,Equator gallery,24,-4,port,23.7,6.0,1,modelled
+24EP10,Escape pods,Equator gallery,24,-4,port,18.9,6.0,1,modelled
 24EP11,Office,Equator gallery,24,-4,port,14.1,6.0,3,modelled
 24ES01,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
 24ES02,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
-24ES03,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES03,Escape pods,Equator gallery,24,-4,starboard,18.9,6.0,3,modelled
 24ES04,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
-24ES05,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES05,Escape pods,Equator gallery,24,-4,starboard,18.9,6.0,3,modelled
 24ES06,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
 24ES07,Machinery room,Equator gallery,24,-4,starboard,23.7,6.0,1,modelled
-24ES08,Workshop,Equator gallery,24,-4,starboard,23.7,6.0,4,modelled
+24ES08,Escape pods,Equator gallery,24,-4,starboard,18.9,6.0,3,modelled
 24ES09,Stores,Equator gallery,24,-4,starboard,9.3,6.0,1,modelled
-24ES10,Machinery room,Equator gallery,24,-4,starboard,23.7,6.0,1,modelled
+24ES10,Escape pods,Equator gallery,24,-4,starboard,18.9,6.0,1,modelled
 24ES11,Office,Equator gallery,24,-4,starboard,14.1,6.0,3,modelled
 24EV01,Wet riser,Equator gallery,24,-4,riser,4.55,2.7,0,shell
 24EV02,Power riser,Equator gallery,24,-4,riser,4.55,1.3,0,shell
@@ -1208,7 +1208,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 36HA03,Lounge,Hangar block,36,-52,aft,23.7,6.0,13,modelled
 36HA04,Office,Hangar block,36,-52,aft,14.1,6.0,5,modelled
 36HC01,Flight control,Hangar,36,-52,centre,27.2,15.2,0,modelled
-36HF01,Lounge,Hangar block,36,-52,forward,23.7,6.0,13,modelled
+36HF01,Escape pods,Hangar block,36,-52,forward,18.9,6.0,4,modelled
 36HF02,Briefing room,Hangar block,36,-52,forward,18.9,6.0,8,modelled
 36HF03,Office,Hangar block,36,-52,forward,14.1,6.0,5,modelled
 36HM01,Washroom,Hangar block,36,-52,service,6.6,4.6,0,shell

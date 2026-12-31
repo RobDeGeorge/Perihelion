@@ -137,9 +137,9 @@ def loft(s, st, kinds, col=OFF, size=17, paint=None, caps=(MECH, MECH), wall=Non
         s.mat(old)
 
 def wedge_prof(w, t, b, rec=7, slot=4.5):
-    """command hull section: flat back, armoured shoulder, recessed equator trench, keel"""
-    return [(0, t), (.34*w, t), (.72*w, .62*t), (w, slot), (w-rec, slot*.8), (w-rec, -slot*.8), (w, -slot), (.74*w, -.55*b), (.36*w, -b), (0, -b)]
-WK = 'PPPFWFPPP'
+    """command hull section: flat back, armoured shoulder, recessed equator trench, keel. The trench is DIG deeper below, so that the escape pods of the lower deck clear its floor"""
+    return [(0, t), (.34*w, t), (.72*w, .62*t), (w, slot), (w-rec, slot*.8), (w-rec, -slot*.8-DIG), (w, -slot-DIG), (.74*w, -.55*b), (.36*w, -b), (0, -b)]
+WK = 'PPPFWFPPP'; DIG = .6
 
 
 def drop_slivers(bm):
