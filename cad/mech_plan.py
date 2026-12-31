@@ -185,8 +185,8 @@ def bridge(D, ax, P):
         for o in (-1, 1): st((xr+o*(w/2+.025), min(p[1] for p in row)-.4), (xr+o*(w/2+.025), ym), w, '#d5e6f5', SUP, 5.2)
         st((xr, ym), (xr, ye), w, '#d5e6f5', SUP, 5.1)
         P.put([f'S 2 of {w*1000:.0f}x{h*1000:.0f}  {fmt(f/2)}'], [(t2((xr-sx*2.4, y))[0], t2((xr-sx*2.4, y))[1], 0) for y in (ym-6, ym-3)], 2.0, SUP); P.put([f'S {w*1000:.0f}x{h*1000:.0f}  {fmt(f/4)}'], [(t2((xr-sx*1.9, y))[0], t2((xr-sx*1.9, y))[1], 0) for y in (ym+6, ym+8)], 2.0, SUP)
-    r = (-5.85, 197.5); m = MM.size_duct(q.s, B.DUCT_V['main'], hs=(.3,), wmax=2.); yr = ya-.45
-    for dx, col, fc, z in ((-.42, SUP, '#d5e6f5', 6.), (.42, RET, '#fbe8cc', 6.)): st((r[0]+dx, r[1]-.35), (r[0]+dx, yr), m[0], fc, col, z)
+    r = (-5.98, 200.76); m = MM.size_duct(q.s, B.DUCT_V['main'], hs=(.3,), wmax=2.); yr = ya-.45
+    for dx, col, fc, z in ((-.77, SUP, '#d5e6f5', 6.), (.77, RET, '#fbe8cc', 6.)): st((r[0]+dx, r[1]-.35), (r[0]+dx, yr), m[0], fc, col, z)
     st((min(xu)-.4, yr), (max(xu)+.4, yr), .3, '#d5e6f5', SUP, 6.1); draw(ax, T2(box(r[0]-1.1, r[1]-.7, r[0]+1.1, r[1]+.1)), 'none', FIRE, .4, 7, ls=(0, (4, 2)))
     P.put(['Riser BR-1 from deck 3', f'S and R {m[0]*1000:.0f}x{m[1]*1000:.0f}, {fmt(q.s)} L/s', 'new shaft, airtight, 2 h'], around(t2(r), k, rad=(24, 32, 40)), 2.0, tip=t2(r)); P.put(['Treated air to the return side of each unit'], [(t2((x, yr-1.6))[0], t2((x, yr-1.6))[1], 90) for x in (12.5, -13.5, 14)], 1.9, SUP, tip=t2((max(xu), yr)))
 def garden_mark(D, ax, P, k):
@@ -201,11 +201,11 @@ def hru_places(D, rid):
     r = D.byid[rid]; x0, y0, x1, y1 = r.fp.bounds; sg = 1 if x0 > 0 else -1; xi = x0 if sg > 0 else x1; q = D.rooms[rid]; W, Dp = 3.6, 1.8; return [box(*sorted((xi+sg*(4+i*5.0), xi+sg*(4+i*5.0+W)))[:1], y, sorted((xi+sg*(4+i*5.0), xi+sg*(4+i*5.0+W)))[1], y+Dp) for y in (y0+.3, y1-.3-Dp) for i in range(2)]
 def hangar(D, s, ax, P, d):
     k = ax.mm; u = next(u for u in D.units if u.room == '38PLAT')
-    plat = box(-7., 189., 7., 211.); draw(ax, T2(plat), 'none', SUP, .3, 6, ls=(0, (5, 3))); body = box(-1.2, 200., 1.2, 206.); body = affinity.translate(box(-u.W/2, -u.L/2, u.W/2, u.L/2), -3.6, 202.); draw(ax, T2(body), '#cfd8e0', INK, .3, 7); scr = affinity.translate(box(-.6, -u.scr[0]/2, .6, u.scr[0]/2), 1.6, 196.); draw(ax, T2(scr), '#dfe9d8', INK, .25, 7); draw(ax, T2(box(5.6, 192, 6., 193.2)), '#e7dcef', INK, .25, 7); P.block(T2(body))
+    plat = box(-7., 189., 7., 211.); draw(ax, T2(plat), 'none', SUP, .3, 6, ls=(0, (5, 3))); body = box(-1.2, 200., 1.2, 206.); body = affinity.translate(box(-u.W/2, -u.L/2, u.W/2, u.L/2), -3.6, 202.); draw(ax, T2(body), '#cfd8e0', INK, .3, 7); scr = affinity.translate(box(-.6, -u.scr[0]/2, .6, u.scr[0]/2), 5.4, 196.); draw(ax, T2(scr), '#dfe9d8', INK, .25, 7); draw(ax, T2(box(5.6, 192, 6., 193.2)), '#e7dcef', INK, .25, 7); P.block(T2(body))
     P.put([u.tag+' on a platform over the Ready room', f'S {fmt(u.q)}  R {fmt(u.ret)}  E {fmt(u.exh)} L/s'], [(t2((0, y))[0], t2((x, 0))[1], 0) for y in (199, 196, 204) for x in (10., -10., 4.5)], 1.8, tip=t2((-3.6, 202.)))
-    for x, y0, y1, c_, m in ((-2., 205., 235., SUP, 'S 2 no. 1000x500'), (1.4, 205., 235., RET, 'R 1000x500'), (4.6, 205., 235., EXH, 'E 1000x500')): draw(ax, strip(t2((x, y0)), t2((x, y1)), 1.), '#d5e6f5' if c_ == SUP else 'none', c_, .2, 6.5, ls='-' if c_ == SUP else (0, (4, 2))); P.put([m], [(t2((x, y))[0], t2((x, y))[1], 0) for y in (227, 216, 210)], 1.8, c_)
+    for x, y0, y1, c_, m in ((-2.6, 206., 230., SUP, 'S 1200x500'), (4.0, 206., 230., RET, 'R 1000x500'), (6.4, 206., 230., EXH, 'E 1000x500')): draw(ax, strip(t2((x, y0)), t2((x, y1)), 1.), '#d5e6f5' if c_ == SUP else 'none', c_, .2, 6.5, ls='-' if c_ == SUP else (0, (4, 2))); P.put([m], [(t2((x, y))[0], t2((x, y))[1], 0) for y in (227, 216, 210)], 1.8, c_)
     for sx in (1, -1):
-        for x, y, c_ in ((sx*8.6, 209.5, SUP), (sx*8.6, 224.5, RET)): draw(ax, strip(t2((0, y)), t2((x, y)), .8), 'w', c_, .2, 6.45, ls='-' if c_ == SUP else (0, (4, 2))); damper(ax, np.array(t2((sx*7.7, y))), (0, 1), 1.3, FIRE, 'BID')
+        for x, y, c_ in ((sx*8.6, 209.2, SUP), (sx*8.6, 224.6, RET)): draw(ax, strip(t2((0, y)), t2((x, y)), .8), 'w', c_, .2, 6.45, ls='-' if c_ == SUP else (0, (4, 2))); damper(ax, np.array(t2((sx*7.7, y))), (0, 1), 1.3, FIRE, 'BID')
         rid = '38HS01' if sx > 0 else '38HP01'
         for i, g in enumerate(hru_places(D, rid)): draw(ax, T2(g), 'w', INK, .3, 7.5); P.soften(T2(g)); P.put([D.rooms[rid].tags[i]], around(t2(g.centroid.coords[0]), k, rad=(6, 9, 13)), 1.8, tip=t2(g.centroid.coords[0]))
 def pipe_sheet(no, z, nm, c, pdf):
