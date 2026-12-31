@@ -16,8 +16,8 @@ def machines():
     return o
 def steel(boxes):
     o = []
-    H_ = os.environ.get('HALLS') or f'{HERE}/../routes/S_halls.json'                       # steel of the halls, from the drawings session
-    for q in json.load(open(f'{HERE}/../routes/S.json'))+(json.load(open(H_)) if os.path.exists(H_) else []):
+    D_ = os.environ.get('ROUTES') or f'{HERE}/../routes'; H_ = os.environ.get('HALLS') or f'{D_}/S_halls.json'                       # steel of the halls, from the drawings session
+    for q in json.load(open(f'{D_}/S.json'))+(json.load(open(H_)) if os.path.exists(H_) else []):
         for a, b in zip(q['pts'], q['pts'][1:]):
             m = q.get('d') or max(q['w'], q['h']); lo = [min(u, v)-m for u, v in zip(a, b)]; hi = [max(u, v)+m for u, v in zip(a, b)]
             if math.dist(a, b) < .01 or not any(all(lo[i] < c[i+3] and c[i] < hi[i] for i in range(3)) for c in boxes): continue

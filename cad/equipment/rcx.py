@@ -6,7 +6,7 @@ from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakeWire,
 from OCP.gp import gp_Circ, gp_Ax2, gp_Pln
 A6, HD_ = 'alloy 690', 'steel SA-508'; MAT.update({A6: (8190., (.80, .78, .72)), HD_: (7850., (.55, .57, .60)), 'steel P22': (7850., (.75, .30, .22)), 'screen': (3200., (.45, .60, .62))})
 PLACE = {'RCX-N': (-14.25, -330.0), 'RCX-S': (22.9, -360.0)}; Q = .65; P, SM, SA = 17.5, 184., 160.; BAD = []                 # middle of a bundle from the middle; MPa design; MPa allowed: SA-508 and alloy 690 at 350 degC, from memory of the ASME tables
-D, T, PT, NMAX = .025, .002, .034, .432; RI, TP, TC, TE = .445, .135, .065, .045; Z0, Z1 = 37.0, 39.70; ZC = Z1+TP; HC = .275; DP = RI/2; ZN = ZC+HC/2; PD, PW = .1937, .016; HOT = .537; F = 36.; RB = PD                      # tube plate below Z0 and above Z1; cylinder of the top head; elliptic heads; nozzle; hot riser stands at the outer corner of its bundle
+D, T, PT, NMAX = .025, .002, .034, .432; RI, TP, TC, TE = .445, .135, .065, .045; Z0, Z1 = 36.90, 39.56; ZC = Z1+TP; HC = .275; DP = RI/2; ZN = ZC+HC/2; PD, PW = .1937, .016; HOT = .537; F = 36.; RB = PD                      # tube plate below Z0 and above Z1; cylinder of the top head; elliptic heads; nozzle; hot riser stands at the outer corner of its bundle
 LAT = [(i*PT+(j % 2)*PT/2, j*PT*3**.5/2) for j in range(-16, 17) for i in range(-16, 17) if math.hypot(i*PT+(j % 2)*PT/2, j*PT*3**.5/2) <= NMAX-D/2]; NT = len(LAT); SG = [(a, b) for b in (-1, 1) for a in (-1, 1)]
 def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or BAD.append(what)
 def plate(r, z0, z1, holes, d):
@@ -36,7 +36,7 @@ def seat():
     L = []; add = lambda *q, **w: L.append(Part(*q, **w)); S6 = 'steel 304L'; t = Z0-TP-.004; hb = t-.12
     add('Seat, cross beams', cut(fuse(box((-.06, -1.27, hb), (.06, 1.27, t)), box((-1.27, -.06, hb), (1.27, .06, t))), box((-.05, -2, hb+.01), (.05, 2, t-.01)), box((-2, -.05, hb+.01), (2, .05, t-.01))), S6); add('Seat, post under the cross', tube((0, 0, F), (0, 0, hb), .05, .008), S6, [move(p) for p in ((0, 0, 0), (0, 1.20, 0), (0, -1.20, 0), (1.20, 0, 0), (-1.20, 0, 0))])
     add('Seat, post at the outer lugs', boxed((-.05, -.05, F), (.05, .05, t), .008, (1, 1), 2), S6, [move((x, y, 0)) for x, y in [(e*1.215, g*Q) for e in (-1, 1) for g in (-1, 1)]+[(g*Q, e*1.215) for e in (-1, 1) for g in (-1, 1)]])
-    s = box((-.98, 1.285, 37.1), (.98, 1.299, 39.6)); add('Screen against dirt, taken off with four hooks', s, 'screen', [rot((0, 0, 0), (0, 0, 1), i*pi/2) for i in range(4)]); return L
+    s = box((-.98, 1.285, 37.0), (.98, 1.299, 39.5)); add('Screen against dirt, taken off with four hooks', s, 'screen', [rot((0, 0, 0), (0, 0, 1), i*pi/2) for i in range(4)]); return L
 def cooler():
     L = seat()
     for k, (a, b) in enumerate(SG):

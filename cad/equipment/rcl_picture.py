@@ -4,7 +4,7 @@ if __name__ == '__main__':
     L = C.group('N')[0]; x, y = rcx.PLACE['RCX-N']; K_ = EP.cached(rcx.cooler(), .01, .3)
     N = []
     for p in L:
-        cutaway = p.name.startswith(('Head box', 'Shaft', 'Relief', 'Fire', 'Insul'))
+        cutaway = p.name.startswith(('Head box', 'Shaft', 'Relief', 'Fire', 'Insul', 'Flap', 'Collar of the shaft', 'Bellows between', 'Ring over', 'Trunk', 'Foot'))
         for t in p.at:
             z = t.TranslationPart().Z()/K; s = moved(p.shape, t)
             s = common(s, box((-30, -345, 27), (-14.25 if cutaway else 0, -320, 37)))
