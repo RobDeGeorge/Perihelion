@@ -8,7 +8,7 @@ from OCP.gp import gp_Trsf
 MAT.setdefault('microporous board', (130., (.93, .90, .80))); MAT.setdefault('electric motor, mean', (6500., (.25, .45, .40))); G9 = 9.81; BAD = []
 MG, RGAS, CP = .040, 8.314, 2.5*8.314/.040; PG = 4.0e6; RO = lambda T, p=PG: p*MG/RGAS/T
 FLOW = dict(fore=35., aft=30.); HEAT = dict(fore=1.5e6, aft=1.25e6)
-AT = [('fore', 54., -343., 0.), ('fore', 60., -343., 0.), ('aft', 61.5, -360.5, pi/2), ('aft', 77.5, -359., pi/2)]      # middle of each set, turn about z; places of set M
+AT = [('fore', 54., -343., 0.), ('fore', 60., -343., pi), ('aft', 61.5, -360.5, pi/2), ('aft', 77.5, -359., pi/2)]      # middle of each set, turn about z; places of set M
 ZF = -24.; UC, UB, ZT = 1.0, -.85, 2.57                                                                # cooler, blower along the set; axis of the pipe over both
 OD, WT, IN = .3556, .0125, .10; OB, WB = .2191, .010                                                   # DN350, wall, insulation; bypass DN200
 NT_, TO, TI = 850, .016, .012; ZP = (1.13, 1.18, 1.78, 1.83); RS_, TS_ = .38, .020                     # tubes of the cooler, tube plates, shell inside, wall
