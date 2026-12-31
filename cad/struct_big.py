@@ -50,6 +50,10 @@ say(f'Lead loops of the reactor (M-260): eight round holes of {DH} m, at y -341 
 SLV = (-308.4, -342.8, -357.2, -381.2)          # sleeves for the strings of the field plates (E-724): 2 x 100 mm each, middle of a bay between ribs
 assert all(abs((y/.8) % 1-.5) < 1e-6 for y in SLV); check('Sleeves for plate cables in SW2', '2 holes of 124 in one bay, plate 760 x 12 added on each side', 2*124*25, 760*12, 'mm²')
 say('Cables of the field plates (E-724): at y -308.4, -342.8, -357.2 and -381.2, z -34.8, both sides, two sleeves of 100 mm clear go through the double wall, 0.26 m apart, wall of the sleeve 12 mm, midway between two ribs. A plate of 760 x 12, 0.6 m high, on each face puts the steel of the holes back. Each sleeve is packed for 2 hours of fire and tight against gas; half A and half B never share a place.')
+GSH = (-341.2, -338.0, -362.8, -359.6); GZ, GD, GR = -14.0, 560., 20.          # gas for the shells of the lead vessels (M-271): one round hole each, both sides, x 34 and 37
+assert all(abs((-y/.8) % 1-.5) < 1e-6 for y in GSH) and GZ-GD/2e3-GR/1e3 > -17.45+DH/2+1.5
+GN = max(0., (GD+2*GR+20)-(800-220)); GA = (GD+2*GR)*25+GN*30; check('Holes for shell gas in SW2', f'plate and flange cut away; two bars 250 x 40 on the ribs beside', GA, 2*250*40, 'mm²')
+say(f'Gas for the shells of the lead vessels (M-271): four round holes of {GD:.0f} on each side, y -341.2, -338.0, -362.8 and -359.6, z {GZ:.1f}, midway between two ribs and two levels, ring {GR:.0f} from plate to plate. Between the flanges of the ribs there are 580 mm, the ring needs {GD+2*GR:.0f} and 10 beside it for the weld: so each flange is {GN/2:.0f} mm narrower there, over 1.0 m. A bar 250 x 40, 2.0 m high, on the web of each of the two ribs, on the side away from the hole, puts the steel back. The two holes over the cold lead loops stand 1.8 m clear of them. Places from set M, not final.')
 # ------------------------------------------------ 14 cistern
 K = _H.CIST; CH = K['z1']-K['z0']; TR = 10.; VC = 2*K['hx']*(K['y1']-K['y0'])*CH
 head('14  Coolant cistern, floor at -48 (S-133)')
