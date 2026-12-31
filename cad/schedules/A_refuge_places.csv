@@ -1,0 +1,24 @@
+Hall,Refuges,Places,Places with one refuge lost,Limit of people at the doors,Rule
+Main cargo hold,7,48,40,20,enough with one lost
+Fabrication hall,3,24,16,15,enough with one lost
+Cold store with seed vault,7,56,48,6,enough with one lost
+"Vehicle hold, each of 2",3,24,16,12,enough with one lost
+Fore stores,2,16,8,6,enough with one lost
+"Engine halls, each of 2",3,20,12,5,enough with one lost
+Reactor hall,10,72,64,64,only when the reactor is shut down
+"Heat exchanger halls, each of 2",8,64,56,4,enough with one lost
+Upper engine plant,2,16,8,4,enough with one lost
+Lower engine plant,2,16,8,4,enough with one lost
+"Spine cargo bays, each of 2",8,48,40,6,enough with one lost
+"Nacelle drives, each of 2",12,48,44,2,enough with one lost
+"Water tanks, each of 2",2,16,8,2,enough with one lost
+Garden,2,16,8,60,"the rest leaves, see text"
+"Sensor bays, each of 2",3,16,8,8,"proposed, no number given"
+"Propellant halls, each of 2",6,24,20,10,enough with one lost
+Upper oxygen room,1,8,0,6,never alone
+"Shield tank, tunnel",1,4,0,4,never alone
+Coolant cistern,5,20,16,10,enough with one lost
+Jump drive hall,4,32,24,10,enough with one lost
+"Energy store, starboard",3,12,8,8,enough with one lost
+"Energy store, port",3,12,8,8,enough with one lost
+Lower oxygen room,0,0,0,6,lock of stairs P instead

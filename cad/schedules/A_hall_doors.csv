@@ -38,8 +38,8 @@ D-23-227,Bow,Listening bay,23,25.8,394.4,1.83 x 2.40,-,HG1,152,45 min,bow,both s
 D-23-228,Bow,Observatory,23,-26.2,394.4,1.83 x 2.40,-,HG1,152,45 min,bow,both sides
 D-23-229,Jump drive hall,Main corridor,23,2.7,-257.0,1.60 x 2.40,-,HG1,152,45 min,jump drive hall,both sides
 D-23-230,Jump drive hall,Main corridor,23,-2.7,-257.0,1.60 x 2.40,-,HG1,152,45 min,jump drive hall,both sides
-D-23-231,Jump drive hall,Main corridor,23,2.7,-195.0,1.60 x 2.40,-,HG1,152,45 min,jump drive hall,both sides
-D-23-232,Jump drive hall,Main corridor,23,-2.7,-195.0,1.60 x 2.40,-,HG1,152,45 min,jump drive hall,both sides
+D-23-231,Jump drive hall,Main corridor,23,2.7,-195.0,1.60 x 2.40,-,HG1,152,45 min,"jump hall, one leaf, slides aft",both sides
+D-23-232,Jump drive hall,Main corridor,23,-2.7,-195.0,1.60 x 2.40,-,HG1,152,45 min,"jump hall, one leaf, slides aft",both sides
 HD-23-1,Heat exchanger halls,Nacelle drive,23,83.0,-369.2,1.83 x 2.44,2.4,HG1,152,45 min,heat exchanger halls,both sides
 HD-23-2,Heat exchanger halls,Nacelle drive,23,-83.0,-369.2,1.83 x 2.44,2.4,HG1,152,45 min,heat exchanger halls,both sides
 HD-23-3,Heat exchanger halls,Propellant hall,23,60.0,-304.0,1.83 x 2.44,3.9,HG1,152,90 min,heat exchanger halls,both sides

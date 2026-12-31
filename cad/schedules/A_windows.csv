@@ -5,14 +5,14 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 3,03TP02,Stores,port,1,1.2,2
 3,03TA01,Office,aft,5,6.1,7
 3,03RS01,Escape pods,starboard,4,4.9,4
-3,03RS02,Observation room,starboard,17,20.7,12
+3,03RS02,Observation room,starboard,15,18.2,11
 3,03RS03,Machinery room,starboard,3,3.6,3
 3,03RS04,Observation room,starboard,17,20.7,12
 3,03RS05,Machinery room,starboard,3,3.6,3
 3,03RS06,Observation room,starboard,17,20.7,12
 3,03RF01,Office,forward,5,6.1,7
 3,03RP01,Machinery room,port,3,3.6,3
-3,03RP02,Observation room,port,17,20.7,12
+3,03RP02,Observation room,port,15,18.2,11
 3,03RP03,Machinery room,port,3,3.6,3
 3,03RP04,Observation room,port,17,20.7,12
 3,03RP05,Machinery room,port,3,3.6,3

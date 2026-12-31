@@ -22,7 +22,7 @@ WALLS = {
  'H1': dict(name='Hull wall, inside lining', rate=0, mm=600, layers=[('Debris shield, aluminium', 6, 2700, 160.), ('Gap with blanket insulation, open to space', 94, 40, .010), ('Pressure plate HP25, S690QL', 25, 7850, 50.), ('Frame F1 zone, 320 deep. Air', 320, None, None), ('Aerogel insulation and vapour barrier', 90, 100, .016), ('Allowance for building', 40, None, None), ('Lining panel on clips', 25, 700, .15)])}
 for k, w in WALLS.items(): assert sum(l[1] for l in w['layers']) == w['mm'], (k, sum(l[1] for l in w['layers']))
 # steel of S-002 section 7 inside the walls: name, plate, depth of the stiffeners (webs and flange), mm
-STEEL = {'LB1': (8, 110), 'LB2': (10, 132), 'PW1': (10, 132)}
+STEEL = {'LB1': (8, 110), 'LB2': (10, 132), 'PW1': (14, 132)}
 def steel_fit():
     """[(wall, decks, steel, build-up, what is left, mm left, mm needed)]. The plan gives every wall 300; nothing moves"""
     out = []; T = 300
@@ -43,13 +43,16 @@ def spikes(z):
     """sharp points that the plate of the plan throws out through the hull at pointed corners. They are cut off before anything is drawn"""
     d = DK[z]; o = d.plate.difference(d.space.buffer(SPIKE)); e = unary_union([Polygon(p.exterior).exterior for p in polys(d.plate)]).buffer(.02); return unary_union([p.buffer(.01) for p in polys(o) if p.area > .02 and p.intersects(e)]) if z != -60 else Polygon()
 def cuts():
-    """{room: [boxes]}: what stairs T, A and D take out of a room, 'cut' in deck_plan.json. geom.py does not read it"""
+    """{room: [boxes]}: what stairs T, A and D take out of a room, 'cut' in deck_plan.json. geom.py cuts it out of the floor too since 507519b, here the walls round it follow"""
     return {r['id']: [box(*c) for c in r['cut']] for r in json.load(open(f'{G.SRC}/deck_plan.json'))['rooms'] if r.get('cut')}
+SHUT = (-383.33, -381.73)
 def trim():
     """cut the spikes off the plates and the stair shafts out of the rooms. Called once after load(), in memory only"""
     CU = cuts()
     for z, d in DK.items():
         if getattr(d, 'trimmed', False): continue
+        if z == 80:          # two windows a side go under the sodium channels, A-268
+            for r in d.rooms: r.wins_shut = [w for w in r.wins if any(abs(w[1]-y) < .02 for y in SHUT)]; w_ = r.wins_shut; r.wins = [w for w in r.wins if not any(w is q for q in w_)]; d.glaz = [g for g in d.glaz if not any(g.distance(Point(w[:2])) < .7 and abs(g.centroid.y-w[1]) < .3 for w in w_)]
         for r in d.rooms:
             if r.id not in CU: continue
             c = unary_union(CU[r.id]); w = c.intersection(r.fp).difference(unary_union([b for *_, b in d.shaft]+[d.hall, *[o.fp for o in d.rooms if o is not r]])); r.fp = max(polys(r.fp.difference(c)), key=lambda g: g.area); d.wall = unary_union([d.wall, w]); d.wall_cut = unary_union([d.wall_cut, w.difference(unary_union(d.cut))])

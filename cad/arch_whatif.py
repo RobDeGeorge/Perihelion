@@ -16,7 +16,7 @@ CASES = [
  ('1', (-5.5, 3., 140, 340), ['24EN57', '24EN70', '24EK03', '24EK04', '24ES04', '24EP04'], both(lambda s: ((s*84, 242.4, -4.), (s*84, 241.2, -4.))), [], [], 'A door between the crop halls 24EN57 and 24EN73, port 24EN70 and 24EN86, x 84'),
  ('2', (-5.5, 3., 140, 340), ['23EN58', '23EN63'], both(lambda s: ((s*80.4, 251.7, 0.), (s*79.2, 251.7, 0.))), [], [], 'A door between the repair shops 23EN58 and 23EN59, port 23EN63 and 23EN62, y 251.7'),
  ('3', (-5.5, 3., 140, 340), ['24EN60', '24EN67'], both(lambda s: ((s*49, 242.4, -4.), (s*49, 241.2, -4.))), [], [], 'A door between the crop halls 24EN60 and 24EN76, port 24EN67 and 24EN83, x 49'),
- ('4', (-5.5, 3., 140, 340), ['24EN47'], [], [], [((-43.2, 278.6, -29.9, 281.), -4.)], 'Forward wall 1.5 m farther aft, y 278.9, 19 m² less'),
+ ('4', (-5.5, 3., 140, 340), ['24EN47'], [], [], [((-43.2, 278.1, -29.9, 281.), -4.)], 'Forward wall 2.3 m farther aft, y 278.1, 30 m² less'),
  ('5', (38.5, 42.5, 150, 320), ['13TK01', '13TK02'], both(lambda s: ((s*11.5, 299.6, 40.), (s*11.5, 298.2, 40.))), [], [], 'A second door to the corridor ahead, x 11.5, y 298.9'),
  ('6', (46.5, 50.5, 140, 300), ['11TC29', '11TC30'], [], [], [((-6.8, 185., -1.4, 187.5), 48.), ((6.6, 185., 12., 187.5), 48.)], 'Inner end 5 m shorter, given to the room beside it'),
  ('7', (66.5, 70.5, -460, -250), ['06RP02'], [((-20.9, y, 68.), (-19.3, y, 68.)) for y in (-396., -388.)], [], [], 'Two doors, y -388 and -396, in place of the one in the middle'),
@@ -27,8 +27,13 @@ CASES = [
  ('11', (-5.5, 3., 140, 340), ['24EN138'], [((-42.4, 174.2, -4.), (-44., 174.2, -4.)), ((-54.1, 179.1, -4.), (-55.7, 179.1, -4.))], [], [], 'Doors 24EN138 to 24EN139, y 174.2, and 24EN139 to the washroom 24EN126, y 179.1'),
  ('12', (-5.5, 3., 140, 340), ['23EN115'], [((-42.4, 178.7, 0.), (-44., 178.7, 0.)), ((-54.1, 179.1, 0.), (-55.7, 179.1, 0.))], [], [], 'Doors 23EN115 to 23EN116, y 178.7, and 23EN116 to the washroom 23EN103, y 179.1'),
  ('13', (-5.5, 3., 140, 340), ['23EN109'], [((24., 179.7, 0.), (24., 182.4, 0.))], [], [((20., 161., 29., 163.7), 0.)], 'Door 23EN109 to 23EN89, x 24. Aft wall 2.0 m forward'),
- ('14', (-5.5, 3., 140, 340), ['23EN114'], [((-22., 179.7, 0.), (-22., 182.4, 0.)), ((-26.4, 179.7, 0.), (-26.4, 182.4, 0.)), ((-20.2, 193.5, 0.), (-18.8, 193.5, 0.))], [], [((-29., 161., -20., 165.7), 0.)], 'Two doors 23EN114 to 23EN95, x -22.0 and -26.4, and one 23EN95 to 23EN94, y 193.5. Aft wall 4.0 m forward')]
+ ('14', (-5.5, 3., 140, 340), ['23EN114'], [((-22., 179.7, 0.), (-22., 182.4, 0.)), ((-26.4, 179.7, 0.), (-26.4, 182.4, 0.)), ((-20.2, 193.5, 0.), (-18.8, 193.5, 0.))], [], [((-29., 161., -20., 165.7), 0.)], 'Two doors 23EN114 to 23EN95, x -22.0 and -26.4, and one 23EN95 to 23EN94, y 193.5. Aft wall 4.0 m forward'),
+ ('15', (-5.5, 3., 140, 340), ['24EN100'], [((-28.1, 211.3, -4.), (-20.2, 211.3, -4.))], [], [], 'A cross lane 0.90 m wide through the racks, y 211.3, from the corridor door to the far side')]
 # refuges and the sodium pipes in the reactor hall: R29 moved, one more on port, both boxes inside the hall against the side wall, clear of the pipes in that wall
+# refuges of the propellant halls that move away from the hydrogen pipes, decided 31 December, places measured by us against steel, machines, pipes and walks: middle of the front, the way the front faces, m to the nearest hydrogen pipe
+MOVED = {'R110': (49.50, -266.00, -1., 0., 7.5), 'R111': (60.03, -232.22, -.7863, -.6178, 8.0), 'R116': (-49.50, -266.00, 1., 0., 7.5), 'R117': (-60.03, -232.22, .7863, -.6178, 8.0)}; OXMORE = 21.1; MWALK = (55.8, 73.9)          # longest walk in the hall with them, and with R110 or R116 lost; how much farther R110 and R116 are from the doors of the lower oxygen room
+def moved_shape(t):
+    from shapely.geometry import Polygon; x, y, a, b, _ = MOVED[t]; return Polygon([(x-b*u-a*v, y+a*u-b*v) for u, v in ((-1.7, 0), (1.7, 0), (1.7, 2.3), (-1.7, 2.3))])
 NEW_R = {'R29': (32.85, -329.5), 'R142': (-32.85, -358.5)}; BOX = (2.3, 3.4)          # m into the hall, along the wall
 def sodium():
     """[(tag, LineString, z)] level runs of the four loops under the gallery, from routes/M.json"""

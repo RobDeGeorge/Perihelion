@@ -27,7 +27,7 @@ R25,Engine halls,30,-28.0,78.0,-408.5,8,in the wall
 R26,Engine halls,23,+0.0,61.4,-388.0,8,in the wall
 R27,Engine halls,30,-28.0,-78.0,-408.5,8,in the wall
 R28,Engine halls,23,+0.0,-61.4,-388.0,8,in the wall
-R29,Reactor hall,31,-32.0,34.0,-342.0,8,in the wall
+R29,Reactor hall,31,-32.0,31.7,-329.5,4,"cabin, moved, not built"
 R30,Reactor hall,31,-32.0,-34.0,-336.0,8,in the wall
 R31,Reactor hall,31,-32.0,-28.2,-384.0,8,in the wall
 R32,Reactor hall,31,-32.0,27.2,-384.0,8,in the wall
@@ -108,14 +108,14 @@ R106,Sensor bays,23,+0.0,29.1,397.2,4,cabin on the floor
 R107,Sensor bays,25,-8.0,29.1,397.2,4,cabin on the floor
 R108,Sensor bays,23,+0.0,-29.1,397.2,4,cabin on the floor
 R109,Sensor bays,25,-8.0,-29.1,397.2,4,cabin on the floor
-R110,Propellant halls,32,-36.0,44.5,-286.4,4,cabin on the floor
-R111,Propellant halls,32,-36.0,44.5,-243.0,4,cabin on the floor
+R110,Propellant halls,32,-36.0,49.5,-266.0,4,"cabin, moved, not built"
+R111,Propellant halls,32,-36.0,60.0,-232.2,4,"cabin, moved, not built"
 R112,Propellant halls,23,+0.0,44.5,-286.4,4,cabin on the floor
 R113,Propellant halls,23,+0.0,44.5,-243.0,4,cabin on the floor
 R114,Propellant halls,17,+24.0,44.5,-286.4,4,cabin on the floor
 R115,Propellant halls,17,+24.0,44.5,-243.0,4,cabin on the floor
-R116,Propellant halls,32,-36.0,-44.5,-286.4,4,cabin on the floor
-R117,Propellant halls,32,-36.0,-44.5,-243.0,4,cabin on the floor
+R116,Propellant halls,32,-36.0,-49.5,-266.0,4,"cabin, moved, not built"
+R117,Propellant halls,32,-36.0,-60.0,-232.2,4,"cabin, moved, not built"
 R118,Propellant halls,23,+0.0,-44.5,-286.4,4,cabin on the floor
 R119,Propellant halls,23,+0.0,-44.5,-243.0,4,cabin on the floor
 R120,Propellant halls,17,+24.0,-44.5,-286.4,4,cabin on the floor
@@ -137,3 +137,9 @@ R138,"Energy store, starboard",26,-12.0,160.0,-100.0,4,in the wall
 R139,"Energy store, port",32,-36.0,-160.0,-100.0,4,in the wall
 R140,"Energy store, port",29,-24.0,-160.0,-100.0,4,in the wall
 R141,"Energy store, port",26,-12.0,-160.0,-100.0,4,in the wall
+R142,Reactor hall,31,-32.0,-31.7,-358.5,4,"cabin, decided, not built"
+R143,Engine halls,30,-28.0,8.7,-403.4,4,"cabin, built 3d9ab67"
+R144,Engine halls,30,-28.0,-8.7,-403.4,4,"cabin, built 3d9ab67"
+R145,Way to the nacelle,24,-4.0,102.1,-376.0,4,"cabin, built 3d9ab67"
+R146,Way to the nacelle,24,-4.0,-102.1,-376.0,4,"cabin, built 3d9ab67"
+R147,Fabrication hall,22,+4.0,-14.0,159.5,8,"cabin, decided, not built"
