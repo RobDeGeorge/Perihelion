@@ -76,6 +76,22 @@ def stair_leaf():
 mn = stair_leaf(); X3 = X2+4; A_, D_ = K.CORES['Fore'], K.CORES['Low']; hz = -60.                 # hangar deck: stairs A and D, the way through the workshop, the ends of the bays
 for i, (x, y, turn) in enumerate(((A_['stair'], A_['y']-.15, 0), (D_['stair'], D_['y']-.15, 0), (D_['stair']-K.HW-.15, 242.5, math.pi/2))): gate(X3+i, M.Translation((x, y, hz)) @ M.Rotation(turn, 4, 'Z'), mn, .57, 2.13)
 for i, (x, y) in enumerate(((D_['stair'], 245.675), *[(k*20, 185.85) for k in (1, -1)], *[(k*18, 248.55) for k in (1, -1)])): gate(X3+3+i, M.Translation((x, y, hz)), me, W, H_)
+import json                                                                                # the openings from the corridors to the garden, flight control, fabrication hall, cargo hold, both bow rooms, vehicle hold and reactor hall, and the passages from the reactor hall to its neighbours
+HALLS = ('GARDEN', 'FABRICATION', 'CARGO HOLD', 'LISTENING BAY', 'OBSERVATORY', 'GROUND VEHICLES', 'FIGHTER SPARES', 'REACTOR HALL', 'FLIGHT CONTROL'); X4 = X3+8; ways = []
+for d in json.load(open(f'{OUT}/layout.json')):
+    poly = K.shape(d)
+    for q in d['doors']:
+        if q['kind'] != 'open' or q['label'] not in HALLS: continue
+        p = V(q['p'])
+        if any((o.matrix_local.translation-V((*p, d['floor']))).length < 2.2 for o in bpy.data.objects if o.name.startswith('Gate_')): continue
+        n = next(n for n in (V((1, 0)), V((-1, 0)), V((0, 1)), V((0, -1))) if poly.contains(K.Point(*(p+n*.3)))); ways.append((*(p-n*.17), d['floor'], math.atan2(-n.x, n.y)))
+assert len(ways) == 16, len(ways); hx, ya = halls.HALL['hx'], halls.HALL['y0']
+ways += [(k*(hx+.10), y, halls.HALL['gallery'], k*math.pi/2) for k in (1, -1) for y in halls.HEAT['way_y']]+[(k*halls.ENGINE['way_x'], ya-.10, halls.HALL['gallery'], 0) for k in (1, -1)]
+nx = halls.NAC['x']-halls.NAC['half']; nz = halls.NAC['walk']; ny = halls.NAC['door_y']                                     # nacelle end of the ways through the pylons: a wider opening, so a frame fills what the leaves leave open
+nf = Sec('NacelleFrame'); [box(nf, (e*1.07, 0, 1.36), (.28, .24, 2.72), HULL, YEL) for e in (-1, 1)]; box(nf, (0, 0, 2.58), (1.88, .24, .28), HULL, YEL); [text(nf, w_, .13, (0, k*.123, 2.58), UP.cross(V((0, k, 0))), UP, PAINT, BLK, 2) for k, w_ in ((-1, 'NACELLE DRIVE.  IT HUMS BACK'), (1, 'WAY TO THE SHIP.  UPHILL'))]
+nf.fine = (0, 0); mw = mesh(nf)
+for k in (1, -1): add(f'Frame_N{"S" if k > 0 else "P"}', mw, root, M.Translation((k*nx, ny, nz)) @ M.Rotation(k*math.pi/2, 4, 'Z')); ways.append((k*(nx-.19), ny, nz, k*math.pi/2))
+for i, (x, y, z, a) in enumerate(ways): gate(X4+i, M.Translation((x, y, z)) @ M.Rotation(a, 4, 'Z'), me, W, H_)
 print('gates', len([o for o in bpy.data.objects if o.name.startswith('Gate_') and o.name.endswith('_A')]), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
 if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(q for q in w.node_tree.nodes if q.type == 'BACKGROUND').inputs[0].default_value = (.5, .5, .52, 1)

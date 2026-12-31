@@ -3,6 +3,7 @@ So a wall is cut only once, and that place is chosen in a gap between the furnit
 Written for the escape routes: these rooms lie at the aft end of the tower, and the door now faces the stairs."""
 MOVES = {   # room id: (model or None, metres along the room's own x axis, setting)
     '09TA01': ('hydro', 5.4, 'C'), '09TC02': ('shelter', 5.6, 'B'), '08TC03': ('power', 3.4, 'A'), '07TC03': ('power', .45, 'C'), '07TA02': ('officer', -.5, 'B'),
+    '06TC02': ('shelter', 0., 'B'), '07TC02': ('shelter', 0., 'A'), '08TC02': ('shelter', 0., 'C'), '09TC03': ('tankroom', 0., 'A'),      # door in the middle, but stairs T take a corner (notch.py)
     '08TA02': (None, .75, None), '08TA03': (None, -.75, None)}       # crew cabins: their own door panel slides that far
 def moved(at, hy, dx, w=.8):
     """the place of a moving part that hangs on that wall"""

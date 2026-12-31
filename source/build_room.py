@@ -4,12 +4,13 @@ from interior_kit import *
 import importlib
 KIND = sys.argv[4]; NAME, NODE = {'mess': ('mess_hall', 'MessHall'), 'reactor': ('reactor_control', 'ReactorControl'), 'medbay': ('medbay', 'Medbay'), 'hydro': ('hydroponics', 'Hydroponics'), 'lounge': ('lounge', 'Lounge'), 'mach': ('machinery', 'Machinery'), 'genroom': ('generator', 'Generator'), 'gym': ('gym', 'Gym'), 'office': ('office', 'Office'), 'shop': ('workshop', 'Workshop'), 'galley': ('galley', 'Galley'), 'observe': ('observation', 'Observation'), 'stores': ('stores', 'Stores'), 'pods': ('escape_pods', 'EscapePods'), 'eva': ('eva_prep', 'EvaPrep'), 'lab': ('laboratory', 'Laboratory'), 'comp': ('computer', 'Computer'), 'pilot': ('pilot_cabin', 'PilotCabin'), 'officer': ('officer_cabin', 'OfficerCabin'), 'brief': ('briefing', 'Briefing'), 'ops': ('operations', 'Operations'), 'senior': ('senior_cabin', 'SeniorCabin'), 'laundry': ('laundry', 'Laundry'), 'vault': ('vault', 'Vault'), 'power': ('power_room', 'PowerRoom'), 'air': ('air_plant', 'AirPlant'), 'tankroom': ('tank_room', 'TankRoom'), 'deep': ('deep_store', 'DeepStore'), 'shelter': ('storm_shelter', 'StormShelter')}[KIND]; model = importlib.import_module(KIND)
 REN = sys.argv[5] if len(sys.argv) > 5 else None
+ROOM = os.environ.get('DOOR')      # one room with its door in another place or with a corner given to stairs T: a model of its own with one setting
+import notch; ROOM in notch.NOTCH and model.configure(ROOM)
 s, col = proto('Room'), proto('RoomCollision'); model.room(s, col); ABC = getattr(model, 'VARIANTS', 'ABC'); sets = [proto(f'Setting_{v}_') for v in ABC]
 for q, v in zip(sets, ABC): model.setting(q, v)
-ROOM = os.environ.get('DOOR')      # one room with its door in another place, a model of its own with one setting
 if ROOM:
-    import door_move; _, dx, st = door_move.MOVES[ROOM]; ABC = [st]; sets = [q for q in sets if q.name == f'Setting_{st}_']; door_move.shift([s, col]+sets, model.HY, dx); NAME += '_'+ROOM.lower()
-turn = [(n, proto(n), f, at) for n, f, at in getattr(model, 'SPIN', ())]; [f(q) for n, q, f, at in turn]; turn = [(n, q, f, door_move.moved(at, model.HY, dx)) for n, q, f, at in turn] if ROOM else turn; blind = proto('Shutter') if getattr(model, 'BLINDS', False) else None
+    import door_move; _, dx, st = door_move.MOVES[ROOM]; ABC = [st]; sets = [q for q in sets if q.name == f'Setting_{st}_']; dx and door_move.shift([s, col]+sets, model.HY, dx); ROOM in notch.NOTCH and notch.carve_out(ROOM, model, [s, col]+sets, s, col); NAME += '_'+ROOM.lower()
+turn = [(n, proto(n), f, at) for n, f, at in getattr(model, 'SPIN', ())]; [f(q) for n, q, f, at in turn]; turn = [(n, q, f, door_move.moved(at, model.HY, dx)) for n, q, f, at in turn] if ROOM and dx else turn; blind = proto('Shutter') if getattr(model, 'BLINDS', False) else None
 if blind: model.shutter(blind)
 pan = (proto('DoorPanel'), proto('DoorPanelCollision')) if getattr(model, 'PANEL', False) else None               # a door that slides to line up with the corridor's
 if pan: model.door_panel(*pan)

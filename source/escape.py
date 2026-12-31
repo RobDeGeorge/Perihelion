@@ -41,5 +41,5 @@ def fit(hall, secs, SOCK, side=0):
         report(secs[1:], T, (-.8, -1.6, .15), (.8, .2, 2.3), what); report(secs[:1]+[col], T, (-.5, -1.6, .15), (.5, -.01, 2.0), what)
         if not r['wall']: report(secs+[col], T, (-h, 0, .1), (h, 2.3, 2.7), what+' body')
         low = any(inside(s, T, (-.85, -f-.3, 2.4), (.85, -f-.02, 3.05)) for s in secs)      # no height for the board over the door: it goes beside it
-        sh.mat(T); shelter(sh, r['room'], r['wall'], k, f, low); sh.mat(M()); SOCK.append((f'Light_Room_Refuge{k+1}', T @ V((0, 1.1, 2.1)))); VIEWS[f'r{k+1}'] = tuple(T @ V((-1.4, -4.6, 1.7))), tuple(T @ V((0, .6, 1.45))), 22
+        sh.mat(T); shelter(sh, r['room'], r['wall'], k, f, low); sh.mat(M()); SOCK.append((f'Light_Niche_Refuge{k+1}', T @ V((0, 1.1, 2.1)))); VIEWS[f'r{k+1}'] = tuple(T @ V((-1.4, -4.6, 1.7))), tuple(T @ V((0, .6, 1.45))), 22
     [s.mat(m) for s, m in old]; VIEWS.update({k: ((p[0]*(side or 1), *p[1:]), (t[0]*(side or 1), *t[1:]), f) for k, (p, t, f) in VIEWS.items()})

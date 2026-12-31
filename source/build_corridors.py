@@ -108,7 +108,7 @@ for d in DECKS:
             u = 11.                                # pressure frames every 22 m
             while u < L-4:
                 q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']+d.get('windows', [])]+[(x-q).length for x in p]+[9.])
-                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4):
+                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4) and not (d['section'] == 'equator' and any(math.dist(q, e) < 3 for _, e in K.bulk(z))):
                     o = TWO(q, z)
                     for k_ in (-1, 1): obox(s, o+N_*k_*(w/2-.17), T, N_, up, .16, .19, H, HULL, OCH, .0); obox(s, o+N_*k_*(w/2-.385), T, N_, up, .10, .03, H, PAINT, BLK)
                     side_ = 1 if len(s.f) % 2 else -1; display(s, ('life', 'log', 'reactor', 'comms', 'radar', 'planet')[round(q.x*7+q.y*3) % 6], o+N_*side_*(w/2-.415)+up*1.58, T*side_, up, .22, .22, 4, .014); keys(s, o+N_*side_*(w/2-.415)+up*1.27, T*side_, up, .15, .12, 3, 3, .3)      # wall terminal
@@ -123,6 +123,34 @@ for d in DECKS:
         if poly.boundary.distance(K.Point(-4.35, y)) < .02 and poly.boundary.distance(K.Point(-3.4, y)) < .02: o = V((-4.35, y-.10, z+1.62)); box(s, (-4.35, y-.045, z+1.62), (2.1, .09, .62), PAINT, GREY); text(s, f'DECK {round((92-z)/4)}', .42, o, (1, 0, 0), (0, 0, 1), PAINT, DARK); z in K.NAMES and text(s, K.NAMES[z].upper(), .13, o-V((0, 0, .85)), (1, 0, 0), (0, 0, 1), PAINT, BLK)
     cur.vis.append(s); cur.col.append(c)
 
+# ================================================================== PRESSURE DOORS across the corridors at the bulkheads. They stand open; each half is two leaves one behind the other, so they fit into the frame
+BW, BH, BD = .80, 2.25, .19; bf = proto('BulkheadFrame'); UP_ = V((0, 0, 1)); BRED = (.6, .05, .03)                          # half the clear width, clear height, half the depth of the frame. x across the corridor, y along it
+for e in (-1, 1):
+    for k in (-1, 1):
+        box(bf, (e*(BW+K.HW+.04)/2, k*(BD-.045), H/2), (K.HW+.04-BW, .09, H), HULL, YEL); [box(bf, (e*(BW+.10+.13*i), k*(BD+.002), BH/2), (.055, .008, BH-.5), PAINT, BLK) for i in range(3)]
+        box(bf, (e*(BW+.015), k*(BD-.045), BH/2), (.034, .10, BH), MECH, GUN); box(bf, (e*(BW+.27), k*(BD+.012), 1.32), (.20, .03, .34), PAINT, OFF, .006); box(bf, (e*(BW+.27), k*(BD+.03), 1.26), (.035, .05, .16), PAINT, BRED, .005); box(bf, (e*(BW+.27), k*(BD+.028), 1.44), (.10, .012, .05), GREEN)
+    box(bf, (e*(BW+.47), 0, H/2), (.10, 2*BD-.1, H), MECH, BLK)
+for k in (-1, 1): box(bf, (0, k*(BD-.045), (BH+H)/2), (2*BW+.02, .09, H-BH), HULL, YEL); box(bf, (0, k*(BD+.004), 2.43), (1.52, .014, .22), PAINT, (.05, .09, .16)); [cyl(bf, (e*.67, k*BD, 2.43), (e*.67, k*(BD+.05), 2.43), .05, .04, 10, RED) for e in (-1, 1)]
+box(bf, (0, 0, BH+.03), (2*BW+.02, 2*BD-.18, .06), MECH, BLK); box(bf, (0, 0, .004), (2*BW, .24, .010), MECH, STEEL); [box(bf, (0, y, .010), (2*BW, .015, .012), MECH, BLK) for y in (-.05, .05)]
+for k in (-1, 1): [box(bf, (-.7+.2*i, k*(BD+.16), .006), (.2, .12, .006), PAINT, (YEL, BLK)[i % 2]) for i in range(8)]
+bl = proto('BulkheadLeaf'); box(bl, (0, 0, BH/2), (.42, .07, BH-.01), HULL, GREY, .008)
+for k in (-1, 1): [box(bl, (0, k*.038, z_), (.34, .012, .06), PAINT, STEEL) for z_ in (.4, 1.1, 1.95)]; box(bl, (0, k*.037, 1.55), (.20, .008, .36), GLASS, OFF); box(bl, (0, k*.038, .2), (.36, .008, .2), PAINT, YEL)
+JOKES = ('IF IT SHUTS, IT IS NOT PERSONAL', 'DO NOT RACE THIS DOOR', 'NO LEANING.  NO LUNCHES', 'IT HAS NEVER LOST AN ARGUMENT', 'OPEN IS ITS FAVOURITE')
+for d in DECKS:
+    if d['section'] != 'equator' or d['floor'] not in K.BULK: continue
+    cur = SECT['equator']; z = d['floor']; s, c = proto(f'Bulkheads{round((92-z)/4)}'), proto(f'BulkheadCollision{round((92-z)/4)}')
+    for i, (name, p) in enumerate(K.bulk(z)):
+        a, b = min(((V(a), V(b)) for q, w, loop in d['paths'] for a, b in zip(q, (q[1:]+q[:1]) if loop else q[1:])), key=lambda e: K.LineString([e[0], e[1]]).distance(K.Point(p))); t = (b-a).normalized(); at = M.Translation((*p, z)) @ M.Rotation(math.atan2(t.y, t.x)-math.pi/2, 4, 'Z')
+        cur.items.append((f'BulkheadFrame_{name}', bf, at, {}))
+        for e in (-1, 1):
+            for j, (rest, run) in enumerate(((BW+.255, .84), (BW+.27, .46))): cur.items.append((f'Bulkhead_{name}_{(e+1)+j+1}', bl, at @ M.Translation((e*rest, (-.05, .05)[j], 0)), dict(shuts=-e*run, width=.42, height=BH)))      # drawn open; `shuts` is how far it runs along its own X to close
+        T_ = at.to_3x3()
+        for k in (-1, 1): w = lambda y, h: at @ V((0, k*(BD+y), h)); r_ = T_ @ V((-k, 0, 0)); text(s, name, .10, w(.0125, 2.465), r_, UP_, PAINT, WHT); text(s, JOKES[(i*2+(k > 0)+(z < 0)) % 5], .042, w(.0125, 2.365), r_, UP_, PAINT, YEL)
+        o = V((*p, z)); X, Y = T_ @ V((1, 0, 0)), T_ @ V((0, 1, 0))
+        for e in (-1, 1):
+            q = [o+X*e*BW-Y*BD, o+X*e*BW+Y*BD]; ends = [o+X*e*(K.HW+.02)-Y*BD, o+X*e*(K.HW+.02)+Y*BD]
+            for a, b in ((q[0], q[1]), (q[1], ends[1]), (ends[0], q[0])): g = [a, b, b+UP_*2.7, a+UP_*2.7]; m = sum(g, V())/4; g = g if (g[1]-g[0]).cross(g[2]-g[0]).dot(m-(sum(ends, V())+sum(q, V()))/4) > 0 else g[::-1]; c.face(g)
+    cur.vis.append(s); cur.col.append(c)
 # ================================================================== THE COUNT: gate HD-23-7 across the main corridor, leaves in build_gates.py. Nobody may be aft of it during a jump
 s, c = proto('CountGate'), proto('CountGate_Collision'); y0, UP_ = halls.COUNT, V((0, 0, 1)); DRED, NAVY, WOOD = (.6, .05, .03), (.05, .09, .16), (.46, .28, .13)
 for e in (-1, 1):
@@ -159,7 +187,7 @@ for x in (-1, 1):
 box(car, (0, -1.08, 2.385), (1.3, 1.3, .03), BAY); display(car, 'decks', (.955, -.62, 1.55), (0, -1, 0), (0, 0, 1), .42, .42); keys(car, (.955, -.62, 1.17), (0, -1, 0), (0, 0, 1), .30, .22, 5, 3, .6); display(car, 'ship', (-.955, -1.1, 1.6), (0, 1, 0), (0, 0, 1), .92, .46); box(car, (0, -.09, 2.27), (1.1, .06, .26), HULL, STEEL)
 for x in (-.35, .35): box(car, (x, -2.035, 1.25), (.5, .02, 1.7), PAINT, shade(BLUE, 1.3))
 for name, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
-    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = [q for q in K.CORES[cn]['stops'] if q >= z0]; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else {'House1': 'core_house', 'House2': 'core_house', 'Down': 'core_house', 'Court': 'core_fore'}.get(cn, 'core_'+cn.lower())]; s, c = proto(name), proto(name+'_Collision'); turned = V(((x0+x1)/2, (y0+y1)/2, 0)); turned = M.Translation(turned) @ M.Rotation(math.radians(K.CORES[cn].get('turn', 0)), 4, 'Z') @ M.Translation(-turned); s.mat(turned); c.mat(turned); top = z1+2.75; xc = (x0+x1)/2
+    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = [q for q in K.CORES[cn]['stops'] if q >= z0]; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else {'House1': 'core_house', 'House2': 'core_house', 'Down': 'core_house', 'Court': 'core_fore', 'Port': 'core_fore'}.get(cn, 'core_'+cn.lower())]; s, c = proto(name), proto(name+'_Collision'); turned = V(((x0+x1)/2, (y0+y1)/2, 0)); turned = M.Translation(turned) @ M.Rotation(math.radians(K.CORES[cn].get('turn', 0)), 4, 'Z') @ M.Translation(-turned); s.mat(turned); c.mat(turned); top = z1+2.75; xc = (x0+x1)/2
     cur.pts += [V((x0, y0, z0)), V((x1, y1, top))]; w = 1.1 if kind == 'Stairs' else 1.3; lv = list(range(z0, z1+1, 4))
     def face(pts, mat=HULL, cc=OFF, solid=True):
         s.face(pts, mat, cc)
