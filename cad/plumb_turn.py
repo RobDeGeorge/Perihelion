@@ -1,4 +1,4 @@
-"""Control thrusters: jets, pumps in the oxygen room and the propellant halls, two separate ways outside the hull to the bow and to the stern, igniters that hold the axis. Decided by the Captain on 31 December. Sheets P-244 and P-245 (plumb_turn_draw.py).   run: python plumb_turn.py  prints the numbers"""
+"""Control thrusters: the bells of the 3D model at low pressure, pumps in the oxygen room and the propellant halls, two separate ways between the panels and the plate of the hull to the bow and to the stern, igniters that hold the axis. Decided by the Captain on 31 December. Sheets P-244 and P-245 (plumb_turn_draw.py).   run: python plumb_turn.py  prints the numbers"""
 import functools, math, numpy as np, plumb_types
 import plumb_cryo as CR, plumb_feed as PF
 from plumb_cryo import check, plen
@@ -7,6 +7,8 @@ from types import SimpleNamespace as N
 G9, CM, WIRE = 9.81, (0., -158., 0.), 8.08e13          # middle of the mass; kg m2 round the upright axis (set S, struct_turn.py: 8.47e11 Nm s for 0.6 degrees/s)
 H0 = 8.47e11          # Nm s of the turn
 MAX, FLOW, PDEL, PC, PPOD, ETAP, VEI = 15., {'O2': 3.0, 'H2': .5}, 1.2e6, .25e6, .60e6, .5, 3500.          # kN of a bell at most; kg/s of a pump; Pa behind the pump; Pa in the chamber at most; Pa wanted at the pod: chamber, injector and cooling channels; pump; m/s of an igniter with gas
+COVER = {'O2': (.35, .25), 'H2': (.40, .28)}          # m, half pipe of 3 mm aluminium where the line stands free, wide and high
+LOCK = 1500          # t, kept for one turn and one stop; the Captain: raise the reserve, not the risk
 PW = {'O2': 7.5, 'H2': 18.5}; DNL = {'O2': 50, 'H2': 65}; ID = {50: .0525, 65: .0627}; JK = {50: .141, 65: .168}; TUBE = {50: 3.93, 65: 5.26}; COLD = {'O2': 79., 'H2': 83.}; SOAK = {'O2': 270., 'H2': 1450.}; CHILL = {'O2': .5, 'H2': .15}          # motor kW; kg/m of the inner tube; kJ/kg out of the steel; kJ/kg that 1 kg takes up on the way; kg/s while the line gets cold, assumed
 C20, S20 = math.cos(math.radians(20)), math.sin(math.radians(20))
 PODS = [(f'{e}{"S" if sx > 0 else "P"}{"U" if sz > 0 else "L"}', (sx*x, y, z), sx, sz) for e, x, y, Z in (('B', 29., 462., (13.4, -13.4)), ('S', 85.3, -442., (36.8, -37.9))) for sx in (1, -1) for sz, z in ((1, Z[0]), (-1, Z[1]))]          # as source/build_ship.py
@@ -27,7 +29,7 @@ def solve(J, want, lost=(), mx=MAX, most=None):
     if most is not None:
         ax, sg = most; keep = [i for i in range(6) if i != 3+ax]; r = linprog(-sg*A[3+ax], A_eq=(A*S_)[keep], b_eq=np.zeros(5), bounds=ub, method='highs'); return -r.fun if r.status == 0 else 0.
     r = linprog(np.ones(len(J)), A_eq=A*S_, b_eq=np.array(want)*S_[:, 0], bounds=ub, method='highs'); return (r.fun, r.x) if r.status == 0 else None
-# ------------------------------------------------ routes, starboard; port is the mirror image. Outside the hull the axis lies 0.35 m off the plate of the 3D model (collider)
+# ------------------------------------------------ routes, starboard; port is the mirror image. Fore ship and stern block: plumb_turn_way.py, between the panels and the plate
 OB = [(12.5, -279.6, -45.3), (12.5, -277., -45.3), (12.5, -276.5, -44.8), (12.5, -224.8, -44.8), (12.5, -213.35, -41.4), (12.5, -213.35, -43.35), (12.5, -186.35, -43.35), (7., -186.35, -43.35), (7., -186.35, -32.95), (7., -176.41, -29.25), (7., -176.41, -33.35), (7., -169.45, -33.35), (7., -169.45, -25.35), (7., 123.5, -25.35), (7., 123.5, -33.35), (7., 130.4, -33.35), (7., 130.4, -25.35), (7., 131.5, -25.35), (7., 131.5, -27.2), (7., 152.4, -40.7), (7., 152.4, -31.14), (7., 161., -33.63), (7., 161.5, -34.55), (7., 165.5, -34.95)]
 HB = [(46.2, -245.2, -32.2), (46.2, -186.2, -32.2), (26.3, -186.2, -32.2), (26.3, -186.2, -22.08), (26.3, -176.41, -15.55), (26.3, -176.41, -23.64), (26.3, -169.45, -23.64), (19., -169.45, -16.95), (19., 123.5, -16.95), (19., 123.5, -30.42), (19., 130.4, -30.42), (19., 130.4, -16.95), (19., 131.5, -16.95), (19., 131.5, -19.42), (19., 142.5, -31.32), (19., 152., -37.6), (19., 152., -31.6)]
 @functools.lru_cache(None)
@@ -69,7 +71,7 @@ def calc():
         p = PC*F/MAX; h = .026/o.dt**.2*(1e-4**.2*4000/.736)*(p/2300.)**.8; g = lambda D, A, k=1.: h*(o.dt/D)**1.8*2500*A*k/1e6          # Bartz; gas 1e-4 Pa s, 4,000 J/kg K, c* 2,300 m/s, gas 3,300 K, wall 800 K
         q = g(.45, math.pi*.45*.6)+g(o.dt*1.1, math.pi*o.dt*.3)+g(.55, math.pi*.6*.7); mh = F*1000/PF.VE/7; e = q*1000/mh; o.bell[nm] = N(F=F, p=p, flux=h*2500/1e6, q=q, mh=mh, mo=mh*6, lift=e, T=25+max(0., e-450)/14.5)
     check(o.bell['lost'].T < 600 and o.bell['all'].T < 600, 'Thrusters: hydrogen that cooled a bell, K, under 600', f"{o.bell['all'].T:.0f}, {o.bell['lost'].T:.0f}")
-    o.other = solve(J, [0, 0, 0, 0, 0, T], ('BSL', 'SPL'))[0]; o.best = o.used+o.used1; o.slow = 2/3; o.lost04 = o.best*o.slow; check(o.lost04 < 1000, 'Thrusters: start and stop at 0.4 degrees a second with one pod lost, t of 1,000', f'{o.lost04:,.0f}')
+    o.other = solve(J, [0, 0, 0, 0, 0, T], ('BSL', 'SPL'))[0]; o.best = o.used+o.used1; o.slow = 2*o.used1*2/3; o.poor = max(o.best, o.slow)/.9; check(o.poor < LOCK, 'Thrusters: propellant with one pod lost and gas 10 % slower than assumed, t of the locked reserve', f'{o.poor:,.0f} of {LOCK:,}')
     # lines
     o.L = {}; R = {t: (d, p) for _, t, d, p in runs()}
     for g, a in (('O2', 'TO'), ('H2', 'TH')):
@@ -86,6 +88,8 @@ def write():
     import csv, os; r = lambda v: [round(float(q), 3) for q in v]; R = [('what', 'name', 'x', 'y', 'z', 'direction of the gas x', 'y', 'z', 'thrust kN', 'size', 'state')]
     R += [('bell', f'{n} {k}', *r(p), *r(d), MAX, 'mouth 2.30 m, 0.1 m behind the point', 'in the 3D model') for n, k, p, d in jets()]+[('hand valve', f'pod {n}, both gases, bell aft', *r(m), '', '', '', '', '', 'locked shut') for n, m, *_ in PODS if n[0] == 'B']
     for k, s in ((1, 'S'), (-1, 'P')): R += [('pump', f'JP{g}-32-{s}{i}', k*x, y, z, '', '', '', '', '0.6 x 0.6 x 1.0', f'{PW[f]:.0f} kW') for g, f, i, x, y, z in (('O', 'O2', 1, 35.6, -280.6, -35.2), ('O', 'O2', 2, 34.2, -280.6, -35.2), ('H', 'H2', 1, 55., -246.3, -35.2), ('H', 'H2', 2, 56.4, -246.3, -35.2))]+[('hole', n, k*x, y, z, '', '', '', '', f'{d} m', 'for set S') for n, x, y, z, d in (('oxygen room floor', 35.6, -279.6, -36., .25), ('belly, oxygen', 52., -279.6, -52.2, .25), ('hall floor and belly, hydrogen', 60., -245.2, -43.8, .30), ('front of the stern block, hydrogen', 46.2, -204., -32.2, .30), ('belly where the oxygen line comes out', 12.5, -221., -43.7, .25), ('five frames of the spine, oxygen', 7., '', -25.35, .25), ('five frames of the spine, hydrogen', 19., '', -16.95, .30))]
+    from plumb_turn_show import SHOW; h = f'{os.path.dirname(os.path.abspath(__file__))}/schedules/'
+    with open(h+'P_thruster_shows.csv', 'w', newline='', encoding='utf-8-sig') as f: w = csv.writer(f); w.writerow(('line', 'm', 'from x', 'y', 'z', 'to x', 'y', 'z', 'cover wide m', 'high m', 'state')); w.writerows((t if k > 0 else t.replace('-S', '-P'), n, k*a[0], *a[1:], k*b[0], *b[1:], *COVER['O2' if t[0] == 'O' else 'H2'], 'proposed, not modelled') for k in (1, -1) for t, n, a, b in SHOW)
     with open(f'{os.path.dirname(os.path.abspath(__file__))}/schedules/P_thrusters.csv', 'w', newline='', encoding='utf-8-sig') as f: csv.writer(f).writerows(R)
 def points():
     P = []; a = lambda *r: P.append(r)
