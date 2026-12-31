@@ -217,11 +217,13 @@ Two former workshops aft on deck 6, 23.7 m long, six windows each, so that nobod
 - **First aid (06RS08)**: two beds behind curtains, 36 places for first aid kits by the way out, treatment couch, stretchers on the wall, emergency shower and two chairs for giving blood. Settings: quiet day, first aid class, blood day. Model: `source/firstaid.py`.
 - **Suit store (06RP08)**: suits from XS to XXL, sewing table, visor and lens bench, a machine that bends an elbow all day, a tank to find leaks, and a corner for bicycles and musical instruments. Settings: fitting day, leak hunt, band practice. Model: `source/suitstore.py`.
 
-## Studies, quiet rooms, washrooms and crop halls
+## Studies, quiet rooms, washrooms, locker rooms, lounges, reading rooms and crop halls
 These are shaped rooms: each has its own outline, is built in place and streams with the `shells_*` files. The studies, quiet rooms and washrooms keep their free floor wide enough to walk round everything.
 
 - **Studies** (30) and **quiet rooms** (25) in the core of the command tower: ten kinds of study (charts, school, writer, library, model ships, botany, languages, clocks, a thesis, chess) and nine kinds of quiet room (fish, pillows, sand garden, every belief, fireside, rain on the window, naps, tea, cats), each in up to three colours with its own signs. `source/snug.py` is the model; `deal()` decides which room gets what. Files `shells_tower_snug_*`.
 - **Washrooms** (38): cubicles, basins, urinals, and showers and benches where there is space. The eight on top of the reactor are bath houses with a hot tub, a cold barrel, a sauna and a juice bar. `source/wash.py`, files `shells_wash_*`.
+- **Locker rooms** (33): each belongs to one of eleven crews (reactor, cargo, garden, ball team, galley, spacewalkers, night watch, pilots, medics, band, fire brigade) with their own coats, hats, boots and corner piece. `source/changing.py`, file `shells_lockers_tower`.
+- **Corner lounges** (24): films, pool, music, beach, arcade, wool, stars and cards, three of each, with a seat under every window. **Reading rooms** (20): book stacks, comics, newspapers, maps and poetry, four of each. `source/commons.py`, files `shells_commons_*`.
 - **Crop halls** (42) and **harvest rooms** (6) on deck 24: fourteen crops with three halls each, from salad and rice to coffee and vines. `source/crops.py`, files `shells_crops_*`. One unit of a row is stored a few times and placed often: the nodes `Shell_<room>_<n>` share their meshes, so an engine can draw them as instances.
 
 ## Workshops
