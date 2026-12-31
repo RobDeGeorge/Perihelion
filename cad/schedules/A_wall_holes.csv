@@ -1,183 +1,500 @@
 Hall,Side,x,y,z,"Pipes, mm",Set,What
+Bridge,aft wall,-6.75,203.30,91.45,700,M,DOAS-03-1 BR-1
+Bridge,aft wall,-5.21,203.30,91.45,440,M,DOAS-03-1 BR-1
 Bridge,aft wall,5.85,203.30,91.50,114,F,SP-01 hoses
 Coolant cistern,aft wall,-23.40,-384.00,-37.10,900,M,CVE
 Coolant cistern,aft wall,23.40,-384.00,-37.10,900,M,CVS
 Coolant cistern,aft wall,40.00,-384.00,-47.20,114,P,SU-35-2 suction
 Coolant cistern,floor,40.00,-382.80,-48.00,114,P,SU-35-2 suction
-"Hangar bay A, starboard",aft wall,40.00,186.00,-49.20,114,F,SP-38 hoses of bay A
-"Hangar bay A, starboard",slanted wall,41.50,187.00,-49.20,114,F,SP-38 hoses of bay A
-"Hangar bay A, starboard",slanted wall,40.32,198.76,-42.60,42,F,SP-38HS01
+Coolant cistern,floor,-47.00,-376.00,-48.00,1140,F,RF-35-2 relief of the cistern
+Coolant cistern,floor,47.00,-376.00,-48.00,1140,F,RF-35-1 relief of the cistern
+Coolant cistern,floor,-42.00,-375.00,-48.00,1630,M,RHV-2
+Coolant cistern,floor,42.00,-375.00,-48.00,1630,M,RHV-1
+Coolant cistern,roof,-31.00,-375.00,-36.00,1630,M,RHV-2
+Coolant cistern,roof,31.00,-375.00,-36.00,1630,M,RHV-1
+Coolant cistern,floor,-41.70,-373.60,-48.00,110,M,RHV-2-G
+Coolant cistern,roof,-31.00,-373.60,-36.00,110,M,RHV-2-G
+Coolant cistern,roof,31.00,-373.60,-36.00,110,M,RHV-1-G
+Coolant cistern,floor,42.30,-373.60,-48.00,110,M,RHV-1-G
+Coolant cistern,roof,-57.40,-361.20,-36.00,324,M,LPD-P2B
+Coolant cistern,roof,-53.50,-361.20,-36.00,324,M,LPD-P2A
+Coolant cistern,roof,53.50,-361.20,-36.00,324,M,LPD-S2A
+Coolant cistern,roof,57.40,-361.20,-36.00,324,M,LPD-S2B
+Coolant cistern,roof,-48.95,-360.00,-36.00,324,M,LPD-P2C
+Coolant cistern,roof,48.95,-360.00,-36.00,324,M,LPD-S2C
+Coolant cistern,roof,-48.20,-355.60,-36.00,820,M,LRV-P2
+Coolant cistern,roof,48.20,-355.60,-36.00,820,M,LRV-S2
+Coolant cistern,roof,-48.95,-341.00,-36.00,324,M,LPD-P1C
+Coolant cistern,roof,48.95,-341.00,-36.00,324,M,LPD-S1C
+Coolant cistern,roof,-53.80,-334.20,-36.00,820,M,LRV-P1
+Coolant cistern,roof,53.80,-334.20,-36.00,820,M,LRV-S1
+Coolant cistern,roof,-57.40,-324.80,-36.00,324,M,LPD-P1B
+Coolant cistern,roof,-51.00,-324.80,-36.00,324,M,LPD-P1A
+Coolant cistern,roof,51.00,-324.80,-36.00,324,M,LPD-S1A
+Coolant cistern,roof,57.40,-324.80,-36.00,324,M,LPD-S1B
+Coolant cistern,floor,-42.00,-312.00,-48.00,1630,M,RHV-4
+Coolant cistern,floor,42.00,-312.00,-48.00,1630,M,RHV-3
+Coolant cistern,floor,-47.00,-312.00,-48.00,1140,F,RF-35-4 relief of the cistern
+Coolant cistern,roof,-31.00,-312.00,-36.00,1630,M,RHV-4
+Coolant cistern,roof,31.00,-312.00,-36.00,1630,M,RHV-3
+Coolant cistern,floor,47.00,-312.00,-48.00,1140,F,RF-35-3 relief of the cistern
+Coolant cistern,floor,-41.70,-310.60,-48.00,110,M,RHV-4-G
+Coolant cistern,roof,-31.00,-310.60,-36.00,110,M,RHV-4-G
+Coolant cistern,roof,31.00,-310.60,-36.00,110,M,RHV-3-G
+Coolant cistern,floor,42.30,-310.60,-48.00,110,M,RHV-3-G
+"Hangar bay A, starboard",aft wall,26.00,186.00,-48.72,50,E,DV-HPG-38-1
+"Hangar bay A, starboard",aft wall,30.00,186.00,-49.20,114,F,SP-38 hoses of bay A
+"Hangar bay A, starboard",aft wall,34.14,186.00,-48.72,50,E,DV-CFE-38-S
+"Hangar bay A, starboard",roof,8.50,188.00,-42.00,141,P,TO-38-S from the thruster line to the hangar
+"Hangar bay A, starboard",roof,8.85,189.40,-42.00,60,P,OV-38-S gas back from the pads
+"Hangar bay A, starboard",roof,8.90,191.50,-42.00,168,P,TH-38-S from the thruster line to the hangar
+"Hangar bay A, starboard",roof,9.25,193.50,-42.00,60,P,HV-38-S gas back from the pads
 "Hangar bay A, starboard",port wall,8.00,200.15,-42.60,168,F,SP-38 main of bay A
-"Hangar bay A, starboard",slanted wall,39.96,202.41,-42.60,42,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,39.59,206.06,-42.60,42,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,39.23,209.71,-42.60,42,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,38.86,213.35,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",port wall,8.00,200.70,-56.70,42,P,CA-38-S to the pads
+"Hangar bay A, starboard",port wall,8.00,209.20,-54.60,800,M,DOAS-38-1
 "Hangar bay A, starboard",port wall,8.00,216.38,-56.31,15,P,IV-38HS01
-"Hangar bay A, starboard",slanted wall,38.50,217.00,-42.60,42,F,SP-38HS01
+"Hangar bay A, starboard",port wall,8.00,217.00,-44.84,50,E,DV-HPG-38-2
+"Hangar bay A, starboard",slanted wall,38.50,217.00,-48.73,50,E,DV-CFE-38-S
 "Hangar bay A, starboard",port wall,8.00,217.47,-48.38,33,P,IV-36HC01
 "Hangar bay A, starboard",port wall,8.00,217.69,-56.33,2 x 54,P,IV-38HS01
-"Hangar bay A, starboard",slanted wall,38.14,220.65,-42.60,42,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,37.77,224.29,-42.60,48,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,37.41,227.94,-42.60,48,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,37.04,231.59,-42.60,48,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,36.68,235.24,-42.60,48,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,36.31,238.88,-42.60,48,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,35.95,242.53,-42.60,48,F,SP-38HS01
-"Hangar bay A, starboard",slanted wall,35.58,246.18,-42.60,60,F,SP-38HS01
-"Hangar bay A, starboard",port wall,8.00,247.95,-49.08,114,F,SP-36
-"Hangar bay A, starboard",forward wall,19.20,248.00,-48.94,73,F,SP-36HF01
-"Hangar bay B, port",aft wall,-40.00,186.00,-49.20,114,F,SP-38 hoses of bay B
-"Hangar bay B, port",slanted wall,-41.50,187.00,-49.20,114,F,SP-38 hoses of bay B
+"Hangar bay A, starboard",port wall,8.00,224.60,-53.95,800,M,DOAS-38-1
+"Hangar bay A, starboard",port wall,8.00,235.00,-48.84,50,E,DV-HPG-38-3
+"Hangar bay A, starboard",port wall,8.00,247.94,-49.08,114,F,SP-36
+"Hangar bay A, starboard",forward wall,19.20,248.00,-49.08,60,F,SP-36HF01
+"Hangar bay B, port",aft wall,-37.10,186.00,-44.72,50,E,DV-CFE-38-P
+"Hangar bay B, port",aft wall,-30.00,186.00,-49.20,114,F,SP-38 hoses of bay B
+"Hangar bay B, port",aft wall,-26.00,186.00,-48.72,50,E,DV-HPG-38-4
+"Hangar bay B, port",roof,-8.50,188.00,-42.00,141,P,TO-38-P from the thruster line to the hangar
+"Hangar bay B, port",roof,-8.85,189.40,-42.00,60,P,OV-38-P gas back from the pads
+"Hangar bay B, port",roof,-8.90,191.50,-42.00,168,P,TH-38-P from the thruster line to the hangar
+"Hangar bay B, port",roof,-9.25,193.50,-42.00,60,P,HV-38-P gas back from the pads
 "Hangar bay B, port",starboard wall,-8.00,197.07,-42.15,168,F,SP-38 main of bay B
-"Hangar bay B, port",slanted wall,-40.32,198.76,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-39.96,202.41,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-39.59,206.06,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-39.23,209.71,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-38.86,213.35,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",starboard wall,-8.00,216.46,-56.38,2 x 33,P,IV-38HP01
-"Hangar bay B, port",slanted wall,-38.50,217.00,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",starboard wall,-8.00,217.47,-56.37,54,P,IV-38HP01
-"Hangar bay B, port",slanted wall,-38.14,220.65,-42.15,42,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-37.77,224.29,-42.15,48,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-37.41,227.94,-42.15,48,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-37.04,231.59,-42.15,48,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-36.68,235.24,-42.15,48,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-36.31,238.88,-42.15,48,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-35.95,242.53,-42.15,48,F,SP-38HP01
-"Hangar bay B, port",slanted wall,-35.58,246.18,-42.15,60,F,SP-38HP01
-"Hangar bay B, port",starboard wall,-8.00,247.95,-49.08,114,F,SP-36
-"Hangar bay B, port",forward wall,-19.20,248.00,-49.08,60,F,SP-36HF03
+"Hangar bay B, port",starboard wall,-8.00,200.70,-56.70,42,P,CA-38-P to the pads
+"Hangar bay B, port",starboard wall,-8.00,209.20,-54.60,800,M,DOAS-38-1
+"Hangar bay B, port",starboard wall,-8.00,213.80,-56.31,15,P,IV-38HP01
+"Hangar bay B, port",starboard wall,-8.00,214.77,-56.32,33,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.51,216.85,-56.31,15,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.51,216.85,-56.31,15,P,IV-38HP01
+"Hangar bay B, port",starboard wall,-8.00,217.00,-44.84,50,E,DV-HPG-38-5
+"Hangar bay B, port",slanted wall,-38.50,217.00,-44.73,50,E,DV-CFE-38-P
+"Hangar bay B, port",starboard wall,-8.00,217.53,-56.33,54,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.42,217.81,-56.32,33,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.42,217.81,-56.32,33,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.41,217.93,-56.33,54,P,IV-38HP01
+"Hangar bay B, port",slanted wall,-38.15,220.55,-56.33,54,P,IV-38HP01
+"Hangar bay B, port",starboard wall,-8.00,224.60,-53.95,800,M,DOAS-38-1
+"Hangar bay B, port",starboard wall,-8.00,247.94,-49.08,114,F,SP-36
+"Hangar bay B, port",forward wall,-26.00,248.00,-48.72,50,E,DV-HPG-38-6
+"Hangar bay B, port",forward wall,-19.20,248.00,-49.17,60,F,SP-36HF03
+"Heat exchanger hall, port",aft wall,-78.00,-384.00,-21.15,48,F,RW-R49
+"Heat exchanger hall, port",aft wall,-44.00,-384.00,-21.15,48,F,RW-R46
+"Heat exchanger hall, port",aft wall,-39.50,-384.00,2.85,48,F,RW-R48
+"Heat exchanger hall, port",roof,-77.50,-382.00,24.00,76,M,RFV-P
+"Heat exchanger hall, port",roof,-78.50,-378.20,24.00,60,M,LARV-P
 "Heat exchanger hall, port",roof,-55.00,-378.00,24.00,520,M,JSW P
 "Heat exchanger hall, port",roof,-47.00,-378.00,24.00,520,M,JSW P
 "Heat exchanger hall, port",roof,-59.00,-372.00,24.00,168,F,FW-32-EP main
 "Heat exchanger hall, port",port wall,-83.00,-370.88,5.74,3 x 420,"F, M","FW-32-EP main, JCW P"
+"Heat exchanger hall, port",starboard wall,-37.00,-370.00,-20.10,360,M,LDV-P
+"Heat exchanger hall, port",port wall,-83.00,-369.06,2.30,3 x 30,E,"DV-HD-26-2, DV-HD-26-4, DV-HD-32-4"
+"Heat exchanger hall, port",starboard wall,-37.00,-369.00,3.20,30,E,DV-HD-26-4
+"Heat exchanger hall, port",starboard wall,-37.00,-369.00,3.72,2 x 30,E,"DV-HD-26-2, DV-HD-32-4"
+"Heat exchanger hall, port",starboard wall,-37.00,-369.00,4.52,65,E,DV-LXB-29-7
+"Heat exchanger hall, port",starboard wall,-37.00,-369.00,14.12,65,E,DV-LXB-29-8
 "Heat exchanger hall, port",port wall,-83.00,-367.72,3.60,2 x 139,M,CHW NAC
+"Heat exchanger hall, port",roof,-76.40,-366.80,24.00,2 x 323,M,CWH-P
 "Heat exchanger hall, port",starboard wall,-37.00,-366.60,-20.99,4 x 200,M,"CCO-B2, GCO-B2"
 "Heat exchanger hall, port",starboard wall,-37.00,-366.00,-22.49,4 x 200,M,"CCO-B1, GCO-B1"
-"Heat exchanger hall, port",starboard wall,-37.00,-326.47,3.39,4 x 100,"E, T","CH-PRP-A, CH-PRP-B, CF-PRP-A, CF-PRP-B"
-"Heat exchanger hall, port",forward wall,-63.95,-304.00,5.20,2 x 60,T,"CF-PRP-A, CF-PRP-B"
-"Heat exchanger hall, port",forward wall,-56.35,-304.00,5.20,2 x 100,E,"CH-PRP-A, CH-PRP-B"
+"Heat exchanger hall, port",starboard wall,-37.00,-362.80,-14.00,556,M,SGH-P2
+"Heat exchanger hall, port",starboard wall,-37.00,-359.60,-14.00,556,M,SGH-P2
+"Heat exchanger hall, port",roof,-57.00,-358.20,24.00,60,M,HXR-P
+"Heat exchanger hall, port",roof,-63.00,-356.20,24.00,141,M,SGW-P
+"Heat exchanger hall, port",roof,-65.00,-356.20,24.00,141,M,SGW-P
+"Heat exchanger hall, port",floor,-44.70,-355.60,-24.00,820,M,LRV-P2
+"Heat exchanger hall, port",roof,-65.00,-344.20,24.00,141,M,SGW-P
+"Heat exchanger hall, port",roof,-45.00,-344.20,24.00,60,M,HXR-P
+"Heat exchanger hall, port",starboard wall,-37.00,-344.00,23.75,168,M,LAR-P
+"Heat exchanger hall, port",starboard wall,-37.00,-341.20,-14.00,556,M,SGH-P1
+"Heat exchanger hall, port",roof,-63.00,-340.20,24.00,168,M,SGW-P
+"Heat exchanger hall, port",roof,-53.00,-340.20,24.00,141,M,SGW-P
+"Heat exchanger hall, port",starboard wall,-37.00,-338.00,-14.00,556,M,SGH-P1
+"Heat exchanger hall, port",floor,-53.80,-334.20,-24.00,820,M,LRV-P1
+"Heat exchanger hall, port",starboard wall,-37.00,-329.00,14.11,2 x 65,E,"DV-LXB-29-6, DV-SGP-PB"
+"Heat exchanger hall, port",starboard wall,-37.00,-329.00,4.51,2 x 65,E,"DV-LXB-29-5, DV-SGP-PA"
+"Heat exchanger hall, port",roof,-60.00,-304.35,24.00,30,E,DV-HD-23-4
+"Heat exchanger hall, port",forward wall,-78.00,-304.00,-20.15,48,F,RW-R53
+"Heat exchanger hall, port",forward wall,-66.50,-304.00,7.85,48,F,RW-R51
+"Heat exchanger hall, port",forward wall,-59.70,-304.00,-21.15,48,F,RW-R50
+"Heat exchanger hall, port",forward wall,-41.00,-304.00,2.85,48,F,RW-R52
 "Heat exchanger hall, port",forward wall,-40.50,-304.00,-19.50,200,M,LKS
 "Heat exchanger hall, port",forward wall,-40.50,-304.00,22.80,200,M,LKS
+"Heat exchanger hall, port",forward wall,-39.00,-304.00,7.40,60,M,HXR-P
+"Heat exchanger hall, starboard",aft wall,39.50,-384.00,2.85,48,F,RW-R40
+"Heat exchanger hall, starboard",aft wall,44.00,-384.00,-21.15,48,F,RW-R38
+"Heat exchanger hall, starboard",aft wall,78.00,-384.00,-21.15,48,F,RW-R41
+"Heat exchanger hall, starboard",roof,77.50,-382.00,24.00,76,M,RFV-S
+"Heat exchanger hall, starboard",roof,78.50,-378.20,24.00,60,M,LARV-S
 "Heat exchanger hall, starboard",roof,47.00,-378.00,24.00,520,M,JSW S
 "Heat exchanger hall, starboard",roof,55.00,-378.00,24.00,520,M,JSW S
 "Heat exchanger hall, starboard",roof,59.00,-372.00,24.00,168,F,FW-32-ES main
 "Heat exchanger hall, starboard",starboard wall,83.00,-370.88,5.74,3 x 420,"F, M","FW-32-ES main, JCW S"
+"Heat exchanger hall, starboard",port wall,37.00,-370.00,-20.10,360,M,LDV-S
+"Heat exchanger hall, starboard",starboard wall,83.00,-369.06,2.30,3 x 30,E,"DV-HD-26-1, DV-HD-26-3, DV-HD-32-3"
+"Heat exchanger hall, starboard",port wall,37.00,-369.00,3.72,3 x 30,E,"DV-HD-26-1, DV-HD-26-3, DV-HD-32-3"
+"Heat exchanger hall, starboard",port wall,37.00,-369.00,4.52,65,E,DV-LXB-29-3
+"Heat exchanger hall, starboard",port wall,37.00,-369.00,14.12,65,E,DV-LXB-29-4
 "Heat exchanger hall, starboard",starboard wall,83.00,-367.72,3.60,2 x 139,M,CHW NAC
+"Heat exchanger hall, starboard",roof,76.40,-366.80,24.00,2 x 323,M,CWH-S
 "Heat exchanger hall, starboard",port wall,37.00,-366.60,-20.99,4 x 200,M,"CCO-A2, GCO-A2"
 "Heat exchanger hall, starboard",port wall,37.00,-366.00,-22.49,4 x 200,M,"CCO-A1, GCO-A1"
-"Heat exchanger hall, starboard",port wall,37.00,-326.47,3.39,4 x 100,"E, T","CH-PRS-A, CH-PRS-B, CF-PRS-A, CF-PRS-B"
+"Heat exchanger hall, starboard",port wall,37.00,-362.80,-14.00,556,M,SGH-S2
+"Heat exchanger hall, starboard",port wall,37.00,-359.60,-14.00,556,M,SGH-S2
+"Heat exchanger hall, starboard",roof,57.00,-358.20,24.00,60,M,HXR-S
+"Heat exchanger hall, starboard",roof,63.00,-356.20,24.00,141,M,SGW-S
+"Heat exchanger hall, starboard",roof,65.00,-356.20,24.00,141,M,SGW-S
+"Heat exchanger hall, starboard",floor,44.70,-355.60,-24.00,820,M,LRV-S2
+"Heat exchanger hall, starboard",roof,65.00,-344.20,24.00,141,M,SGW-S
+"Heat exchanger hall, starboard",roof,45.00,-344.20,24.00,60,M,HXR-S
+"Heat exchanger hall, starboard",port wall,37.00,-344.00,23.75,168,M,LAR-S
+"Heat exchanger hall, starboard",port wall,37.00,-341.20,-14.00,556,M,SGH-S1
+"Heat exchanger hall, starboard",roof,53.00,-340.20,24.00,141,M,SGW-S
+"Heat exchanger hall, starboard",roof,63.00,-340.20,24.00,168,M,SGW-S
+"Heat exchanger hall, starboard",port wall,37.00,-338.00,-14.00,556,M,SGH-S1
+"Heat exchanger hall, starboard",floor,53.80,-334.20,-24.00,820,M,LRV-S1
+"Heat exchanger hall, starboard",port wall,37.00,-329.00,14.11,2 x 65,E,"DV-LXB-29-2, DV-SGP-SB"
+"Heat exchanger hall, starboard",port wall,37.00,-329.00,4.51,2 x 65,E,"DV-LXB-29-1, DV-SGP-SA"
 "Heat exchanger hall, starboard",roof,37.50,-305.00,24.00,219,F,FW-32-J main
-"Heat exchanger hall, starboard",forward wall,37.50,-304.00,6.30,219,F,FW-32-J main
-"Heat exchanger hall, starboard",forward wall,38.26,-304.00,12.59,2 x 76,M,HE OXY
+"Heat exchanger hall, starboard",port wall,37.00,-304.60,6.40,60,F,RW-R35
+"Heat exchanger hall, starboard",roof,60.00,-304.35,24.00,30,E,DV-HD-23-3
+"Heat exchanger hall, starboard",forward wall,37.50,-304.00,5.90,219,F,FW-32-J main
+"Heat exchanger hall, starboard",forward wall,38.26,-304.00,10.29,2 x 76,M,HE OXY
 "Heat exchanger hall, starboard",forward wall,38.26,-304.00,-6.41,2 x 114,M,HE OXY
 "Heat exchanger hall, starboard",forward wall,38.33,-304.00,6.53,2 x 139,M,JCW J
+"Heat exchanger hall, starboard",forward wall,39.00,-304.00,7.40,60,M,HXR-S
 "Heat exchanger hall, starboard",forward wall,40.50,-304.00,-19.50,200,M,LKS
 "Heat exchanger hall, starboard",forward wall,40.50,-304.00,22.80,200,M,LKS
-"Heat exchanger hall, starboard",forward wall,56.35,-304.00,5.20,2 x 100,E,"CH-PRS-A, CH-PRS-B"
-"Heat exchanger hall, starboard",forward wall,63.95,-304.00,5.20,2 x 60,T,"CF-PRS-A, CF-PRS-B"
+"Heat exchanger hall, starboard",forward wall,59.70,-304.00,-21.15,48,F,RW-R42
+"Heat exchanger hall, starboard",forward wall,66.50,-304.00,7.85,48,F,RW-R43
+"Heat exchanger hall, starboard",forward wall,78.00,-304.00,-20.15,48,F,RW-R45
+Lower engine plant,aft wall,-42.40,-425.00,-33.60,114,P,GH-32-P drive gas
+Lower engine plant,aft wall,-39.00,-425.00,-34.50,1000,P,LH-49-P to the rear engines
+Lower engine plant,aft wall,-21.00,-425.00,-34.00,650,P,LO-49-P to the rear engines
+Lower engine plant,aft wall,21.00,-425.00,-34.00,650,P,LO-49-S to the rear engines
+Lower engine plant,aft wall,39.00,-425.00,-34.50,1000,P,LH-49-S to the rear engines
+Lower engine plant,aft wall,42.40,-425.00,-33.60,114,P,GH-32-S drive gas
 Lower engine plant,roof,-3.24,-422.95,-32.00,2 x 126,M,CHW aft plants
 Lower engine plant,roof,-2.19,-422.95,-32.00,2 x 276,M,"R aft plants, S aft plants"
-Lower engine plant,roof,-43.20,-389.00,-32.00,1000,P,LH-35-P lower plant
-Lower engine plant,roof,-21.75,-389.00,-32.00,600,P,LO-31-P engine hall
-Lower engine plant,roof,21.75,-389.00,-32.00,600,P,LO-31-S engine hall
+Lower engine plant,roof,-6.00,-420.00,-32.00,30,E,DV-D-35-37
+Lower engine plant,roof,6.00,-420.00,-32.00,30,E,DV-D-35-36
+Lower engine plant,roof,-2.80,-411.00,-32.00,270,P,SW-35-P from the gas maker
+Lower engine plant,roof,2.80,-411.00,-32.00,270,P,SW-35-S from the gas maker
+Lower engine plant,roof,-2.80,-409.00,-32.00,270,P,SW-35-P to the gas maker
+Lower engine plant,roof,2.80,-409.00,-32.00,270,P,SW-35-S to the gas maker
+Lower engine plant,port wall,-44.00,-394.60,-39.15,48,F,RW-R57
+Lower engine plant,starboard wall,44.00,-394.60,-39.15,48,F,RW-R56
+Lower engine plant,roof,-19.50,-391.00,-32.00,650,P,LO-31-P engine hall
+Lower engine plant,floor,-13.00,-391.00,-48.00,650,P,LO-31-P to the engines
+Lower engine plant,floor,13.00,-391.00,-48.00,650,P,LO-31-S to the engines
+Lower engine plant,roof,19.50,-391.00,-32.00,650,P,LO-31-S engine hall
+Lower engine plant,port wall,-44.00,-390.50,-34.50,1000,P,LH-31-P to the engines
+Lower engine plant,roof,-40.50,-390.50,-32.00,1000,P,LH-31-P engine hall
+Lower engine plant,roof,40.50,-390.50,-32.00,1000,P,LH-31-S engine hall
+Lower engine plant,starboard wall,44.00,-390.50,-34.50,1000,P,LH-31-S to the engines
+Lower engine plant,roof,10.50,-390.40,-32.00,48,F,WF-15-PLT2A water
+Lower engine plant,roof,-10.50,-390.40,-32.00,2 x 168,F,"FW-35 main, WF-15-PLT2B water"
+Lower engine plant,floor,-14.20,-390.30,-48.00,219,P,GO-35-P from the gas maker
+Lower engine plant,floor,14.20,-390.30,-48.00,219,P,GO-35-S from the gas maker
+Lower engine plant,port wall,-44.00,-389.50,-33.60,114,P,GH-32-P drive gas
+Lower engine plant,starboard wall,44.00,-389.50,-33.60,114,P,GH-32-S drive gas
+Lower engine plant,roof,-10.50,-389.20,-32.00,168,F,FW-35 main
+Lower engine plant,forward wall,-42.50,-388.00,-45.60,1412,M,NCR-P
+Lower engine plant,forward wall,-39.50,-388.00,-45.60,1112,M,NC4-P
+Lower engine plant,forward wall,-36.50,-388.00,-45.60,1112,M,NC5-P
 Lower engine plant,forward wall,-23.40,-388.00,-37.10,900,M,CVE
-Lower engine plant,forward wall,-21.75,-388.00,-34.00,600,P,LO-31-P to the engines
-Lower engine plant,forward wall,-9.20,-388.00,-33.00,168,F,FW-35 main
 Lower engine plant,forward wall,6.60,-388.00,-46.40,89,P,SU-35-2 to common drain
-Lower engine plant,forward wall,21.75,-388.00,-34.00,600,P,LO-31-S to the engines
 Lower engine plant,forward wall,23.40,-388.00,-37.10,900,M,CVS
+Lower engine plant,forward wall,35.20,-388.00,-45.60,1112,M,NC5-S
+Lower engine plant,forward wall,38.20,-388.00,-45.60,1112,M,NC4-S
 Lower engine plant,forward wall,40.00,-388.00,-47.20,114,P,SU-35-2 suction
-Lower oxygen room,aft wall,-12.44,-300.00,-6.50,4 x 100,"E, T","CH-OXL-A, CH-OXL-B, CF-OXL-A, CF-OXL-B"
+Lower engine plant,forward wall,41.60,-388.00,-45.60,1412,M,NCR-S
+Lower oxygen room,aft wall,-25.50,-300.00,-31.00,200,E,MV-OP-B
+Lower oxygen room,aft wall,22.50,-300.00,-31.00,200,E,MV-OP-A
 Lower oxygen room,aft wall,38.26,-300.00,-6.41,2 x 114,M,HE OXY
 Lower oxygen room,roof,-36.90,-299.40,-4.00,450,P,OV-32 overboard
 Lower oxygen room,floor,-36.90,-299.40,-36.00,450,P,OV-32 overboard
 Lower oxygen room,port wall,-39.00,-298.70,-26.50,73,F,FW-32-P oxygen room
 Lower oxygen room,starboard wall,39.00,-298.70,-26.50,73,F,FW-32-S oxygen room
+Lower oxygen room,floor,24.60,-296.35,-36.00,34,P,OV-32-1D drain of the seal of OP-32-1
 Lower oxygen room,roof,13.00,-296.25,-4.00,219,P,GO-21 header
-Lower oxygen room,floor,-13.00,-295.20,-36.00,600,P,LO-31-P to the engines
-Lower oxygen room,floor,13.00,-295.20,-36.00,600,P,LO-31-S to the engines
+Lower oxygen room,floor,-13.00,-295.20,-36.00,650,P,LO-31-P to the engines
+Lower oxygen room,floor,13.00,-295.20,-36.00,650,P,LO-31-S to the engines
+Lower oxygen room,floor,-24.60,-294.05,-36.00,34,P,OV-32-2D drain of the seal of OP-32-2
+Lower oxygen room,floor,-14.20,-293.60,-36.00,219,P,GO-35-P from the gas maker
+Lower oxygen room,floor,14.20,-293.60,-36.00,219,P,GO-35-S from the gas maker
 Lower oxygen room,floor,-38.30,-288.50,-36.00,1010,P,OR-32-P room relief
 Lower oxygen room,floor,38.30,-288.50,-36.00,1010,P,OR-32-S room relief
-Lower oxygen room,roof,-38.30,-285.20,-4.00,600,P,OD-21 dump line
-Lower oxygen room,floor,-38.30,-285.20,-36.00,600,P,OD-21 dump line
+Lower oxygen room,roof,-38.30,-285.20,-4.00,650,P,OD-21 dump line
+Lower oxygen room,floor,-38.30,-285.20,-36.00,650,P,OD-21 dump line
 Lower oxygen room,roof,-38.30,-282.50,-4.00,1010,P,OR-21-P room relief
 Lower oxygen room,floor,-38.30,-282.50,-36.00,1010,P,OR-21-P room relief
 Lower oxygen room,roof,38.30,-282.50,-4.00,1010,P,OR-21-S room relief
 Lower oxygen room,floor,38.30,-282.50,-36.00,1010,P,OR-21-S room relief
 Lower oxygen room,roof,-6.10,-282.00,-4.00,200,M,XFR OXL
 Lower oxygen room,roof,-6.10,-280.80,-4.00,200,M,XFR OXL
+Lower oxygen room,floor,-35.60,-279.60,-36.00,141,P,TO-32-P from the pumps
+Lower oxygen room,floor,35.60,-279.60,-36.00,141,P,TO-32-S from the pumps
 Lower oxygen room,roof,-6.08,-279.20,-4.00,2 x 62,M,CHW OXL
 Lower oxygen room,floor,-29.00,-279.00,-36.00,89,P,OF-24-P to the fuel cells
 Lower oxygen room,floor,30.00,-279.00,-36.00,2 x 450,P,"OF-24-S to the fuel cells, OF-32 fill"
-Lower oxygen room,roof,38.00,-278.50,-4.00,600,P,LO-21 to the lower room
-"Nacelle drive, port",starboard wall,-141.90,-386.44,-7.95,2 x 139,M,CHW NAC
+Lower oxygen room,roof,38.00,-278.50,-4.00,650,P,LO-21 to the lower room
+"Nacelle drive, port",starboard wall,-141.90,-387.95,-7.60,2 x 30,E,"DV-HD-26-2, DV-HD-32-4"
+"Nacelle drive, port",starboard wall,-141.90,-386.42,-7.95,2 x 139,M,CHW NAC
 "Nacelle drive, port",starboard wall,-141.90,-385.60,-3.60,168,F,FW-32-EP main
 "Nacelle drive, port",starboard wall,-141.90,-383.46,-9.00,2 x 420,M,JCW P
 "Nacelle drive, port",forward wall,-153.75,-153.00,-9.00,2 x 420,M,JCW P
 "Nacelle drive, port",forward wall,-152.65,-153.00,-35.00,60,P,SU-32-8 to the nacelle
 "Nacelle drive, port",forward wall,-152.60,-153.00,-9.35,168,F,FW-32-EP main
-"Nacelle drive, starboard",port wall,141.90,-386.44,-7.95,2 x 139,M,CHW NAC
+"Nacelle drive, starboard",port wall,141.90,-387.95,-7.60,2 x 30,E,"DV-HD-26-1, DV-HD-32-3"
+"Nacelle drive, starboard",port wall,141.90,-386.42,-7.95,2 x 139,M,CHW NAC
 "Nacelle drive, starboard",port wall,141.90,-385.60,-3.60,168,F,FW-32-ES main
 "Nacelle drive, starboard",port wall,141.90,-383.46,-9.00,2 x 420,M,JCW S
 "Nacelle drive, starboard",forward wall,152.60,-153.00,-9.35,168,F,FW-32-ES main
 "Nacelle drive, starboard",forward wall,152.65,-153.00,-35.00,60,P,SU-32-7 to the nacelle
 "Nacelle drive, starboard",forward wall,153.75,-153.00,-9.00,2 x 420,M,JCW S
-"Propellant hall, port",aft wall,-63.95,-300.00,5.20,2 x 60,T,"CF-PRP-A, CF-PRP-B"
-"Propellant hall, port",aft wall,-56.35,-300.00,5.20,2 x 100,E,"CH-PRP-A, CH-PRP-B"
+"Propellant hall, port",aft wall,-79.00,-300.00,-30.00,1000,P,LH-31-P to the engines
+"Propellant hall, port",aft wall,-78.00,-300.00,-20.15,48,F,RW-R53
+"Propellant hall, port",aft wall,-77.60,-300.00,-28.50,114,P,GH-32-P drive gas
+"Propellant hall, port",aft wall,-66.50,-300.00,7.85,48,F,RW-R51
+"Propellant hall, port",aft wall,-59.70,-300.00,-21.15,48,F,RW-R50
 "Propellant hall, port",aft wall,-53.60,-300.00,32.60,219,F,FW-15-P main
 "Propellant hall, port",aft wall,-45.90,-300.00,33.70,89,F,FW-17-P hose
+"Propellant hall, port",aft wall,-44.20,-300.00,33.90,60,P,HG-06-N to FCR-N
+"Propellant hall, port",starboard wall,-42.00,-299.40,2.85,48,F,RW-R52
 "Propellant hall, port",port wall,-80.50,-299.30,-32.40,500,P,LF-32-P fill
 "Propellant hall, port",port wall,-80.50,-299.20,34.60,600,P,HV-15-P overboard
 "Propellant hall, port",starboard wall,-42.00,-298.70,-26.50,73,F,FW-32-P oxygen room
+"Propellant hall, port",floor,-60.00,-245.20,-36.00,168,P,TH-32-P to the stern
 "Propellant hall, port",forward wall,-44.60,-213.00,-30.20,89,P,LF-24-P to the fuel cells
+"Propellant hall, starboard",aft wall,44.20,-300.00,33.90,60,P,HG-06-S to FCR-S
 "Propellant hall, starboard",aft wall,45.90,-300.00,33.70,89,F,FW-17-S hose
 "Propellant hall, starboard",aft wall,53.60,-300.00,32.60,219,F,FW-15-S main
-"Propellant hall, starboard",aft wall,56.35,-300.00,5.20,2 x 100,E,"CH-PRS-A, CH-PRS-B"
-"Propellant hall, starboard",aft wall,63.95,-300.00,5.20,2 x 60,T,"CF-PRS-A, CF-PRS-B"
+"Propellant hall, starboard",aft wall,59.70,-300.00,-21.15,48,F,RW-R42
+"Propellant hall, starboard",aft wall,66.50,-300.00,7.85,48,F,RW-R43
+"Propellant hall, starboard",aft wall,77.60,-300.00,-28.50,114,P,GH-32-S drive gas
+"Propellant hall, starboard",aft wall,78.00,-300.00,-20.15,48,F,RW-R45
+"Propellant hall, starboard",aft wall,79.00,-300.00,-30.00,1000,P,LH-31-S to the engines
 "Propellant hall, starboard",starboard wall,80.50,-299.30,-32.40,500,P,LF-32-S fill
 "Propellant hall, starboard",starboard wall,80.50,-299.20,34.60,600,P,HV-15-S overboard
 "Propellant hall, starboard",port wall,42.00,-298.70,-26.50,73,F,FW-32-S oxygen room
+"Propellant hall, starboard",floor,60.00,-245.20,-36.00,168,P,TH-32-S to the stern
 "Propellant hall, starboard",forward wall,44.60,-213.00,-30.20,89,P,LF-24-S to the fuel cells
-Shield tank,aft wall,-9.20,-384.00,37.00,273,F,FW-30-P main
+Shield tank,aft wall,-12.50,-384.00,48.50,270,P,SW-35-P from the gas maker
+Shield tank,aft wall,-10.50,-384.00,37.00,273,F,FW-30-P main
+Shield tank,aft wall,-9.00,-384.00,48.50,270,P,SW-35-P to the gas maker
 Shield tank,aft wall,-0.00,-384.00,36.80,273,F,FW-15 booster suction
-Shield tank,aft wall,9.20,-384.00,37.00,273,F,FW-30-S main
+Shield tank,aft wall,9.00,-384.00,48.50,270,P,SW-35-S to the gas maker
+Shield tank,aft wall,10.50,-384.00,37.00,273,F,FW-30-S main
+Shield tank,aft wall,12.20,-384.00,48.50,270,P,SW-35-S from the gas maker
 Shield tank,aft wall,15.85,-384.00,41.85,315,M,TUR
 Shield tank,aft wall,17.15,-384.00,41.85,315,M,TUS
 Shield tank,aft wall,18.10,-384.00,38.68,114,P,SU-15-3 tunnel drain
-Shield tank,aft wall,26.00,-384.00,54.95,324,P,SW-15 overflow
-Shield tank,starboard wall,57.00,-380.00,36.80,406,P,SW-15 fill and drain
-Shield tank,starboard wall,57.00,-380.00,55.40,406,P,SW-15 fill riser
-Shield tank,roof,1.72,-372.00,56.00,168,P,SW-06 return
-Shield tank,roof,3.31,-372.00,56.00,168,P,SW-06 suction
+Shield tank,aft wall,26.00,-384.00,55.71,324,P,SW-15 overflow A
+Shield tank,starboard wall,57.00,-380.00,36.80,406,P,SW-15 fill and drain A
+Shield tank,starboard wall,57.00,-380.00,55.40,406,P,SW-15 fill riser A
+Shield tank,starboard wall,57.00,-376.00,55.71,168,P,AV-15-A air pipe
+Shield tank,roof,21.00,-376.00,56.00,34,P,PW-06-S from FCR-S into the shield tank
+Shield tank,roof,0.90,-372.00,56.00,168,P,SW-06 return F
+Shield tank,roof,1.72,-372.00,56.00,168,P,SW-06 return A
+Shield tank,roof,2.50,-372.00,56.00,168,P,SW-06 suction F
+Shield tank,roof,3.31,-372.00,56.00,168,P,SW-06 suction A
 Shield tank,port wall,-57.00,-372.00,38.00,168,F,FW-32-EP main
 Shield tank,starboard wall,57.00,-372.00,38.00,168,F,FW-32-ES main
+Shield tank,roof,-46.00,-372.00,56.00,219,M,STO-A-P
+Shield tank,roof,46.00,-372.00,56.00,219,M,STO-A-S
+Shield tank,floor,21.98,-360.92,36.00,2 x 374,M,"RCL-S1-C, RCL-S1-H"
+Shield tank,floor,23.82,-360.92,36.00,2 x 374,M,"RCL-S2-C, RCL-S2-H"
+Shield tank,starboard wall,57.00,-360.00,55.71,114,P,RF-15 into the stern half
+Shield tank,floor,21.98,-359.08,36.00,2 x 374,M,"RCL-S3-C, RCL-S3-H"
+Shield tank,floor,23.82,-359.08,36.00,2 x 374,M,"RCL-S4-C, RCL-S4-H"
+Shield tank,roof,30.50,-354.95,56.00,60,M,SWL-1
+Shield tank,floor,-53.00,-340.20,36.00,168,M,SGW-P
+Shield tank,floor,53.00,-340.20,36.00,168,M,SGW-S
+Shield tank,starboard wall,57.00,-338.00,55.71,324,P,SW-15 overflow F
+Shield tank,port wall,-57.00,-337.40,36.40,168,M,SGW-P
+Shield tank,starboard wall,57.00,-337.40,36.40,168,M,SGW-S
+Shield tank,floor,-15.17,-330.92,36.00,2 x 374,M,"RCL-N1-C, RCL-N1-H"
+Shield tank,floor,-13.33,-330.92,36.00,2 x 374,M,"RCL-N2-C, RCL-N2-H"
+Shield tank,starboard wall,57.00,-330.00,36.80,406,P,SW-15 fill and drain F
+Shield tank,starboard wall,57.00,-330.00,55.40,406,P,SW-15 fill riser F
+Shield tank,floor,-15.17,-329.08,36.00,2 x 374,M,"RCL-N3-C, RCL-N3-H"
+Shield tank,floor,-13.33,-329.08,36.00,2 x 374,M,"RCL-N4-C, RCL-N4-H"
+Shield tank,roof,-46.00,-324.00,56.00,219,M,STO-F-P
+Shield tank,roof,46.00,-324.00,56.00,219,M,STO-F-S
+Shield tank,starboard wall,57.00,-324.00,55.71,168,P,AV-15-F air pipe
+Shield tank,roof,-19.00,-320.00,56.00,34,P,PW-06-N from FCR-N into the shield tank
 Shield tank,forward wall,-53.60,-306.00,36.80,219,F,FW-15-P main
+Shield tank,forward wall,20.00,-306.00,55.71,114,P,RF-15 into the bow half
 Shield tank,forward wall,53.60,-306.00,36.80,219,F,FW-15-S main
 "Spine cargo bay, port",aft wall,-5.20,-170.00,-1.20,50,T,BB-S-B
 "Spine cargo bay, port",aft wall,-4.60,-170.00,-1.20,200,E,MV-23-B/spine
+"Spine cargo bay, port",aft wall,-2.95,-170.00,3.00,3 x 30,E,"DV-D-23-231, DV-D-23-232, DV-HD-23-6"
+"Spine cargo bay, port",starboard wall,-2.70,-169.00,10.00,324,F,"FM-26-T1 tie, aft end of the spine"
+"Spine cargo bay, port",starboard wall,-2.70,-164.00,10.30,2 x 168,F,"FF-26S19B, FF-26S37A"
+"Spine cargo bay, port",port wall,-22.40,-163.80,10.30,168,F,FF-26S37A
+"Spine cargo bay, port",starboard wall,-2.70,-155.81,10.30,2 x 168,F,"FF-26S01B, FF-26S55A"
+"Spine cargo bay, port",port wall,-22.40,-155.21,10.30,168,F,FF-26S37B
+"Spine cargo bay, port",starboard wall,-2.70,-154.00,3.00,30,E,DV-PD-23-2
+"Spine cargo bay, port",starboard wall,-2.70,-148.00,3.00,30,E,DV-D-23-207
+"Spine cargo bay, port",starboard wall,-2.70,-147.61,10.30,2 x 168,F,"FF-26S20B, FF-26S38A"
+"Spine cargo bay, port",starboard wall,-2.70,-140.00,11.40,60,F,RW-R70
+"Spine cargo bay, port",starboard wall,-2.70,-139.42,10.30,2 x 168,F,"FF-26S02B, FF-26S56A"
+"Spine cargo bay, port",starboard wall,-2.70,-132.00,3.44,48,F,RW-R62
+"Spine cargo bay, port",starboard wall,-2.70,-131.22,10.30,2 x 168,F,"FF-26S21B, FF-26S39A"
+"Spine cargo bay, port",starboard wall,-2.70,-123.03,10.30,2 x 168,F,"FF-26S03B, FF-26S57A"
+"Spine cargo bay, port",starboard wall,-2.70,-114.84,10.30,2 x 168,F,"FF-26S22B, FF-26S40A"
+"Spine cargo bay, port",starboard wall,-2.70,-106.64,10.30,2 x 168,F,"FF-26S04B, FF-26S58A"
+"Spine cargo bay, port",starboard wall,-2.70,-98.45,10.30,2 x 168,F,"FF-26S23B, FF-26S41A"
+"Spine cargo bay, port",starboard wall,-2.70,-98.00,3.00,30,E,DV-D-23-209
+"Spine cargo bay, port",starboard wall,-2.70,-90.25,10.30,2 x 168,F,"FF-26S05B, FF-26S59A"
+"Spine cargo bay, port",starboard wall,-2.70,-82.06,10.30,2 x 168,F,"FF-26S24B, FF-26S42A"
+"Spine cargo bay, port",starboard wall,-2.70,-80.20,11.40,60,F,RW-R71
+"Spine cargo bay, port",starboard wall,-2.70,-73.86,10.30,2 x 168,F,"FF-26S06B, FF-26S60A"
+"Spine cargo bay, port",starboard wall,-2.70,-73.00,3.00,30,E,DV-HD-23-7
+"Spine cargo bay, port",starboard wall,-2.70,-65.67,10.30,2 x 168,F,"FF-26S25B, FF-26S43A"
+"Spine cargo bay, port",starboard wall,-2.70,-57.48,10.30,2 x 168,F,"FF-26S07B, FF-26S61A"
+"Spine cargo bay, port",starboard wall,-2.70,-49.28,10.30,2 x 168,F,"FF-26S26B, FF-26S44A"
+"Spine cargo bay, port",starboard wall,-2.70,-48.00,3.00,30,E,DV-D-23-211
+"Spine cargo bay, port",starboard wall,-2.70,-44.00,3.00,30,E,DV-PD-23-3
+"Spine cargo bay, port",starboard wall,-2.70,-41.09,10.30,2 x 168,F,"FF-26S08B, FF-26S62A"
+"Spine cargo bay, port",starboard wall,-2.70,-32.89,10.30,2 x 168,F,"FF-26S27B, FF-26S45A"
+"Spine cargo bay, port",starboard wall,-2.70,-32.00,3.44,48,F,RW-R63
+"Spine cargo bay, port",starboard wall,-2.70,-24.70,10.30,2 x 168,F,"FF-26S09B, FF-26S63A"
+"Spine cargo bay, port",starboard wall,-2.70,-16.50,10.30,2 x 168,F,"FF-26S10B, FF-26S64A"
+"Spine cargo bay, port",starboard wall,-2.70,-8.31,10.30,2 x 168,F,"FF-26S28B, FF-26S46A"
+"Spine cargo bay, port",starboard wall,-2.70,-0.11,10.30,2 x 168,F,"FF-26S11B, FF-26S65A"
+"Spine cargo bay, port",starboard wall,-2.70,2.00,3.00,30,E,DV-D-23-213
+"Spine cargo bay, port",starboard wall,-2.70,8.08,10.30,2 x 168,F,"FF-26S29B, FF-26S47A"
+"Spine cargo bay, port",starboard wall,-2.70,9.00,11.40,60,F,RW-R72
+"Spine cargo bay, port",starboard wall,-2.70,16.28,10.30,2 x 168,F,"FF-26S12B, FF-26S66A"
+"Spine cargo bay, port",starboard wall,-2.70,18.00,3.44,48,F,RW-R64
+"Spine cargo bay, port",starboard wall,-2.70,24.47,10.30,2 x 168,F,"FF-26S30B, FF-26S48A"
+"Spine cargo bay, port",starboard wall,-2.70,32.66,10.30,2 x 168,F,"FF-26S13B, FF-26S67A"
+"Spine cargo bay, port",starboard wall,-2.70,40.86,10.30,2 x 168,F,"FF-26S31B, FF-26S49A"
+"Spine cargo bay, port",starboard wall,-2.70,49.05,10.30,2 x 168,F,"FF-26S14B, FF-26S68A"
+"Spine cargo bay, port",starboard wall,-2.70,52.00,3.00,30,E,DV-D-23-215
+"Spine cargo bay, port",starboard wall,-2.70,56.00,3.00,30,E,DV-PD-23-4
+"Spine cargo bay, port",starboard wall,-2.70,57.25,10.30,2 x 168,F,"FF-26S32B, FF-26S50A"
+"Spine cargo bay, port",starboard wall,-2.70,65.44,10.30,2 x 168,F,"FF-26S15B, FF-26S69A"
+"Spine cargo bay, port",starboard wall,-2.70,71.10,11.40,60,F,RW-R73
+"Spine cargo bay, port",starboard wall,-2.70,73.64,10.30,2 x 168,F,"FF-26S33B, FF-26S51A"
+"Spine cargo bay, port",starboard wall,-2.70,81.83,10.30,2 x 168,F,"FF-26S16B, FF-26S70A"
+"Spine cargo bay, port",starboard wall,-2.70,90.02,10.30,2 x 168,F,"FF-26S34B, FF-26S52A"
+"Spine cargo bay, port",starboard wall,-2.70,98.22,10.30,2 x 168,F,"FF-26S17B, FF-26S71A"
+"Spine cargo bay, port",starboard wall,-2.70,102.00,3.00,30,E,DV-D-23-217
+"Spine cargo bay, port",starboard wall,-2.70,106.41,10.30,2 x 168,F,"FF-26S35B, FF-26S53A"
+"Spine cargo bay, port",starboard wall,-2.70,114.41,10.30,168,F,FF-26S18B
+"Spine cargo bay, port",starboard wall,-2.70,118.00,3.44,48,F,RW-R65
+"Spine cargo bay, port",starboard wall,-2.70,123.00,10.30,3 x 168,F,"FF-26S36B, FF-26S54A, FF-26S72B"
 "Spine cargo bay, port",starboard wall,-2.70,123.47,3.21,2 x 110,M,CHW SPB
+"Spine cargo bay, port",forward wall,-21.50,128.00,8.00,324,F,FM-26-P spine cargo bay
 "Spine cargo bay, port",forward wall,-5.20,128.00,-1.20,50,T,BB-S-B
 "Spine cargo bay, port",forward wall,-4.60,128.00,-1.20,200,E,MV-23-B/spine
+"Spine cargo bay, port",forward wall,-3.78,128.00,2.70,80,E,DV-26-B
+"Spine cargo bay, starboard",roof,19.50,-169.60,12.00,114,P,"RF-23 refill, spine to the tank"
+"Spine cargo bay, starboard",port wall,2.70,-169.00,10.00,324,F,"FM-26-T1 tie, aft end of the spine"
+"Spine cargo bay, starboard",port wall,2.70,-164.20,10.30,3 x 168,F,"FF-26S01A, FF-26S19B, FF-26S37A"
+"Spine cargo bay, starboard",port wall,2.70,-155.61,10.30,168,F,FF-26S55A
+"Spine cargo bay, starboard",port wall,2.70,-147.61,10.30,2 x 168,F,"FF-26S20B, FF-26S38A"
+"Spine cargo bay, starboard",port wall,2.70,-139.42,10.30,2 x 168,F,"FF-26S02B, FF-26S56A"
+"Spine cargo bay, starboard",port wall,2.70,-139.00,11.40,60,F,RW-R66
+"Spine cargo bay, starboard",port wall,2.70,-132.00,-9.15,48,F,RW-R58
+"Spine cargo bay, starboard",port wall,2.70,-131.22,10.30,2 x 168,F,"FF-26S21B, FF-26S39A"
+"Spine cargo bay, starboard",port wall,2.70,-123.03,10.30,2 x 168,F,"FF-26S03B, FF-26S57A"
+"Spine cargo bay, starboard",port wall,2.70,-114.84,10.30,2 x 168,F,"FF-26S22B, FF-26S40A"
+"Spine cargo bay, starboard",port wall,2.70,-106.64,10.30,2 x 168,F,"FF-26S04B, FF-26S58A"
+"Spine cargo bay, starboard",port wall,2.70,-98.45,10.30,2 x 168,F,"FF-26S23B, FF-26S41A"
+"Spine cargo bay, starboard",port wall,2.70,-90.25,10.30,2 x 168,F,"FF-26S05B, FF-26S59A"
+"Spine cargo bay, starboard",port wall,2.70,-82.06,10.30,2 x 168,F,"FF-26S24B, FF-26S42A"
+"Spine cargo bay, starboard",port wall,2.70,-79.20,11.40,60,F,RW-R67
+"Spine cargo bay, starboard",port wall,2.70,-73.86,10.30,2 x 168,F,"FF-26S06B, FF-26S60A"
+"Spine cargo bay, starboard",port wall,2.70,-65.67,10.30,2 x 168,F,"FF-26S25B, FF-26S43A"
+"Spine cargo bay, starboard",port wall,2.70,-57.48,10.30,2 x 168,F,"FF-26S07B, FF-26S61A"
+"Spine cargo bay, starboard",port wall,2.70,-49.28,10.30,2 x 168,F,"FF-26S26B, FF-26S44A"
+"Spine cargo bay, starboard",port wall,2.70,-41.09,10.30,2 x 168,F,"FF-26S08B, FF-26S62A"
+"Spine cargo bay, starboard",port wall,2.70,-32.89,10.30,2 x 168,F,"FF-26S27B, FF-26S45A"
+"Spine cargo bay, starboard",port wall,2.70,-32.00,-9.15,48,F,RW-R59
+"Spine cargo bay, starboard",port wall,2.70,-24.70,10.30,2 x 168,F,"FF-26S09B, FF-26S63A"
+"Spine cargo bay, starboard",port wall,2.70,-16.50,10.30,2 x 168,F,"FF-26S10B, FF-26S64A"
+"Spine cargo bay, starboard",port wall,2.70,-8.31,10.30,2 x 168,F,"FF-26S28B, FF-26S46A"
+"Spine cargo bay, starboard",port wall,2.70,-0.11,10.30,2 x 168,F,"FF-26S11B, FF-26S65A"
+"Spine cargo bay, starboard",port wall,2.70,8.08,10.30,2 x 168,F,"FF-26S29B, FF-26S47A"
+"Spine cargo bay, starboard",port wall,2.70,10.00,11.40,60,F,RW-R68
+"Spine cargo bay, starboard",port wall,2.70,16.28,10.30,2 x 168,F,"FF-26S12B, FF-26S66A"
+"Spine cargo bay, starboard",port wall,2.70,18.00,-9.15,48,F,RW-R60
+"Spine cargo bay, starboard",port wall,2.70,24.47,10.30,2 x 168,F,"FF-26S30B, FF-26S48A"
+"Spine cargo bay, starboard",port wall,2.70,32.66,10.30,2 x 168,F,"FF-26S13B, FF-26S67A"
+"Spine cargo bay, starboard",port wall,2.70,40.86,10.30,2 x 168,F,"FF-26S31B, FF-26S49A"
+"Spine cargo bay, starboard",port wall,2.70,49.05,10.30,2 x 168,F,"FF-26S14B, FF-26S68A"
+"Spine cargo bay, starboard",port wall,2.70,57.25,10.30,2 x 168,F,"FF-26S32B, FF-26S50A"
+"Spine cargo bay, starboard",port wall,2.70,65.44,10.30,2 x 168,F,"FF-26S15B, FF-26S69A"
+"Spine cargo bay, starboard",port wall,2.70,72.10,11.40,60,F,RW-R69
+"Spine cargo bay, starboard",port wall,2.70,73.64,10.30,2 x 168,F,"FF-26S33B, FF-26S51A"
+"Spine cargo bay, starboard",port wall,2.70,81.83,10.30,2 x 168,F,"FF-26S16B, FF-26S70A"
+"Spine cargo bay, starboard",port wall,2.70,90.02,10.30,2 x 168,F,"FF-26S34B, FF-26S52A"
+"Spine cargo bay, starboard",port wall,2.70,98.22,10.30,2 x 168,F,"FF-26S17B, FF-26S71A"
+"Spine cargo bay, starboard",port wall,2.70,106.41,10.30,2 x 168,F,"FF-26S35B, FF-26S53A"
+"Spine cargo bay, starboard",starboard wall,22.40,114.01,10.30,168,F,FF-26S36A
+"Spine cargo bay, starboard",port wall,2.70,114.61,10.30,2 x 168,F,"FF-26S18B, FF-26S72A"
+"Spine cargo bay, starboard",port wall,2.70,118.00,-9.15,48,F,RW-R61
+"Spine cargo bay, starboard",starboard wall,22.40,122.60,10.30,168,F,FF-26S36B
+"Spine cargo bay, starboard",port wall,2.70,122.80,10.30,2 x 168,F,"FF-26S36B, FF-26S54A"
 "Spine cargo bay, starboard",port wall,2.70,124.28,3.66,2 x 110,M,CHW SPB
+"Spine cargo bay, starboard",forward wall,3.78,128.00,2.70,80,E,DV-26-A
+"Spine cargo bay, starboard",forward wall,21.50,128.00,8.00,324,F,FM-26-S spine cargo bay
+Upper engine plant,floor,-43.00,-424.60,32.00,60,E,TW-B2
+Upper engine plant,roof,-20.00,-424.60,52.00,60,E,TW-B2
+Upper engine plant,roof,20.00,-424.60,52.00,60,E,TW-A2
+Upper engine plant,floor,43.00,-424.60,32.00,60,E,TW-A2
 Upper engine plant,roof,-3.24,-422.95,52.00,2 x 190,M,CHW aft plants
 Upper engine plant,floor,-3.24,-422.95,32.00,2 x 190,M,CHW aft plants
 Upper engine plant,roof,-2.19,-422.95,52.00,2 x 276,M,"R aft plants, S aft plants"
 Upper engine plant,floor,-2.19,-422.95,32.00,2 x 276,M,"R aft plants, S aft plants"
-Upper engine plant,floor,-43.20,-389.00,32.00,1000,P,LH-15-P upper plant
-Upper engine plant,floor,21.75,-389.00,32.00,600,P,LO-15-S upper plant
+Upper engine plant,roof,-6.00,-420.00,52.00,4 x 30,E,"DV-D-15-03, DV-D-23-204, DV-D-30-03, DV-D-35-37"
+Upper engine plant,floor,-6.00,-420.00,32.00,3 x 30,E,"DV-D-23-204, DV-D-30-03, DV-D-35-37"
+Upper engine plant,roof,6.00,-420.00,52.00,4 x 30,E,"DV-D-15-02, DV-D-23-203, DV-D-30-02, DV-D-35-36"
+Upper engine plant,floor,6.00,-420.00,32.00,3 x 30,E,"DV-D-23-203, DV-D-30-02, DV-D-35-36"
+Upper engine plant,floor,-2.80,-411.00,32.00,270,P,SW-35-P from the gas maker
+Upper engine plant,floor,2.80,-411.00,32.00,270,P,SW-35-S from the gas maker
+Upper engine plant,floor,-2.80,-409.00,32.00,270,P,SW-35-P to the gas maker
+Upper engine plant,floor,2.80,-409.00,32.00,270,P,SW-35-S to the gas maker
+Upper engine plant,floor,19.50,-391.00,32.00,650,P,LO-15-S upper plant
+Upper engine plant,floor,-40.50,-390.50,32.00,1000,P,LH-15-P upper plant
+Upper engine plant,roof,21.00,-388.35,52.00,200,E,RCW-S
+Upper engine plant,forward wall,-42.00,-388.00,33.60,250,M,LMA-P
+Upper engine plant,forward wall,-41.00,-388.00,33.60,250,M,LMA-P
+Upper engine plant,forward wall,-39.00,-388.00,34.80,114,F,FW-15-P hose riser
+Upper engine plant,forward wall,-12.50,-388.00,48.50,270,P,SW-35-P from the gas maker
+Upper engine plant,forward wall,-10.50,-388.00,36.00,48,F,WF-15-PLT1B water
+Upper engine plant,forward wall,-9.00,-388.00,48.50,270,P,SW-35-P to the gas maker
 Upper engine plant,forward wall,-0.00,-388.00,36.80,273,F,FW-15 booster suction
-Upper engine plant,forward wall,2.20,-388.00,34.37,60,F,SU-15-2 tray drain
-Upper engine plant,forward wall,2.60,-388.00,34.80,114,F,FW-15 hose main
+Upper engine plant,forward wall,5.50,-388.00,34.20,114,P,SU-15-3 to common drain
+Upper engine plant,forward wall,9.00,-388.00,48.50,270,P,SW-35-S to the gas maker
+Upper engine plant,forward wall,10.50,-388.00,36.00,48,F,WF-15-PLT1A water
+Upper engine plant,forward wall,12.20,-388.00,48.50,270,P,SW-35-S from the gas maker
 Upper engine plant,forward wall,15.85,-388.00,41.85,315,M,TUR
 Upper engine plant,forward wall,17.15,-388.00,41.85,315,M,TUS
 Upper engine plant,forward wall,18.10,-388.00,38.61,114,P,SU-15-3 tunnel drain
-Upper engine plant,forward wall,19.20,-388.00,34.20,114,P,SU-15-3 to common drain
-Upper engine plant,forward wall,26.00,-388.00,40.00,324,P,SW-15 overflow
+Upper engine plant,forward wall,21.00,-388.00,34.00,200,E,RCW-S
+Upper engine plant,forward wall,26.00,-388.00,40.00,324,P,SW-15 overflow A
+Upper engine plant,forward wall,39.00,-388.00,34.80,114,F,FW-15-S hose riser
+Upper engine plant,forward wall,41.00,-388.00,33.60,250,M,LMA-S
+Upper engine plant,forward wall,42.00,-388.00,33.60,250,M,LMA-S
+Upper engine plant,forward wall,43.40,-388.00,38.00,324,P,SW-15 overflow F
 Upper oxygen room,aft wall,-36.20,-300.00,34.80,73,F,FW-17-P oxygen room
-Upper oxygen room,aft wall,12.44,-300.00,20.00,4 x 100,"E, T","CH-OXU-A, CH-OXU-B, CF-OXU-A, CF-OXU-B"
+Upper oxygen room,aft wall,-26.00,-300.00,33.50,60,P,OG-06-N to FCR-N
+Upper oxygen room,aft wall,26.00,-300.00,33.50,60,P,OG-06-S to FCR-S
 Upper oxygen room,aft wall,36.20,-300.00,34.80,73,F,FW-17-S oxygen room
-Upper oxygen room,aft wall,38.26,-300.00,12.59,2 x 76,M,HE OXY
+Upper oxygen room,aft wall,38.26,-300.00,10.29,2 x 76,M,HE OXY
 Upper oxygen room,floor,-36.90,-299.40,8.00,450,P,OV-32 overboard
 Upper oxygen room,floor,13.00,-296.25,8.00,219,P,GO-21 header
 Upper oxygen room,floor,-6.10,-285.00,8.00,200,M,XFR OXU
@@ -185,9 +502,47 @@ Upper oxygen room,floor,-6.10,-283.80,8.00,200,M,XFR OXU
 Upper oxygen room,floor,-38.30,-282.50,8.00,1010,P,OR-21-P room relief
 Upper oxygen room,floor,38.30,-282.50,8.00,1010,P,OR-21-S room relief
 Upper oxygen room,floor,-7.47,-280.60,8.00,2 x 78,M,CHW OXU
-Upper oxygen room,floor,38.00,-278.50,8.00,600,P,LO-21 to the lower room
-"Water tank gallery, port",starboard wall,-50.00,200.78,7.08,2 x 92,M,CHW TNK
-"Water tank gallery, starboard",port wall,50.00,201.97,7.08,2 x 92,M,CHW TNK
+Upper oxygen room,floor,38.00,-278.50,8.00,650,P,LO-21 to the lower room
+"Water tank gallery, port",starboard wall,-50.00,177.97,16.70,48,F,WF-22-TNK2A water
+"Water tank gallery, port",starboard wall,-50.00,186.99,16.70,48,F,WF-22-TNK2B water
+"Water tank gallery, port",port wall,-58.00,188.60,12.80,219,P,DW-22-2 return cell 1
+"Water tank gallery, port",floor,-53.00,200.25,4.00,60,P,DW-22-2 drain to the vacuum main of deck 23
+"Water tank gallery, port",floor,-54.70,200.29,4.00,60,P,DW-22-2 outlet to the main of deck 23
+"Water tank gallery, port",floor,-53.60,200.29,4.00,60,P,DW-22-2 fill from the main of deck 23
+"Water tank gallery, port",port wall,-58.00,200.29,14.40,60,P,DW-22-2 fill from the main of deck 23
+"Water tank gallery, port",starboard wall,-50.00,200.78,9.88,2 x 92,M,CHW TNK
+"Water tank gallery, port",port wall,-58.00,204.00,14.40,219,P,DW-22-2 vent over a filter
+"Water tank gallery, port",starboard wall,-50.00,205.07,8.00,324,F,FM-22-P4 to the main
+"Water tank gallery, port",port wall,-58.00,207.60,8.00,219,F,FT-22-P test line
+"Water tank gallery, port",port wall,-58.00,209.20,4.90,219,P,DW-22-2 suction cell 1
+"Water tank gallery, port",starboard wall,-50.00,210.08,8.00,324,F,FM-22-P5 to the main
+"Water tank gallery, port",port wall,-58.00,211.00,6.90,324,F,FS-22-P1 suction FP-22-3
+"Water tank gallery, port",port wall,-58.00,213.00,6.90,324,F,FS-22-P2 suction FP-22-4
+"Water tank gallery, port",floor,-50.60,214.50,4.00,48,F,RW-R100
+"Water tank gallery, port",port wall,-58.00,217.30,4.90,219,P,DW-22-2 suction cell 2
+"Water tank gallery, port",starboard wall,-50.00,220.03,17.85,48,F,RW-R101
+"Water tank gallery, port",port wall,-58.00,231.50,12.80,219,P,DW-22-2 return cell 2
+"Water tank gallery, port",forward wall,-57.40,246.00,12.55,4 x 219,P,"DW-22-2 return cell 3, DW-22-2 return cell 4, DW-22-2 suction cell 3, DW-22-2 suction cell 4"
+"Water tank gallery, starboard",port wall,50.00,177.97,16.70,48,F,WF-22-TNK1A water
+"Water tank gallery, starboard",port wall,50.00,186.99,16.70,48,F,WF-22-TNK1B water
+"Water tank gallery, starboard",starboard wall,58.00,188.60,12.80,219,P,DW-22-1 return cell 1
+"Water tank gallery, starboard",floor,53.00,200.25,4.00,60,P,DW-22-1 drain to the vacuum main of deck 23
+"Water tank gallery, starboard",floor,53.60,200.29,4.00,60,P,DW-22-1 fill from the main of deck 23
+"Water tank gallery, starboard",floor,54.70,200.29,4.00,60,P,DW-22-1 outlet to the main of deck 23
+"Water tank gallery, starboard",starboard wall,58.00,200.29,14.40,60,P,DW-22-1 fill from the main of deck 23
+"Water tank gallery, starboard",port wall,50.00,201.97,9.88,2 x 92,M,CHW TNK
+"Water tank gallery, starboard",starboard wall,58.00,204.00,14.40,219,P,DW-22-1 vent over a filter
+"Water tank gallery, starboard",port wall,50.00,205.07,8.00,324,F,FM-22-S4 to the main
+"Water tank gallery, starboard",starboard wall,58.00,207.60,8.00,219,F,FT-22-S test line
+"Water tank gallery, starboard",starboard wall,58.00,209.20,4.90,219,P,DW-22-1 suction cell 1
+"Water tank gallery, starboard",port wall,50.00,210.08,8.00,324,F,FM-22-S5 to the main
+"Water tank gallery, starboard",starboard wall,58.00,211.00,6.90,324,F,FS-22-S1 suction FP-22-1
+"Water tank gallery, starboard",starboard wall,58.00,213.00,6.90,324,F,FS-22-S2 suction FP-22-2
+"Water tank gallery, starboard",floor,50.60,214.50,4.00,48,F,RW-R98
+"Water tank gallery, starboard",starboard wall,58.00,217.30,4.90,219,P,DW-22-1 suction cell 2
+"Water tank gallery, starboard",starboard wall,58.00,231.50,12.80,219,P,DW-22-1 return cell 2
+"Water tank gallery, starboard",floor,50.60,244.00,4.00,48,F,RW-R99
+"Water tank gallery, starboard",forward wall,57.40,246.00,12.55,4 x 219,P,"DW-22-1 return cell 3, DW-22-1 return cell 4, DW-22-1 suction cell 3, DW-22-1 suction cell 4"
 Reactor hall,cell A1,24.30,-344.20,-28.43,150,F,"argon, asked"
 Reactor hall,cell A2,0.20,-319.70,-28.43,150,F,"argon, asked"
 Reactor hall,cell B1,-24.30,-343.80,-28.43,150,F,"argon, asked"

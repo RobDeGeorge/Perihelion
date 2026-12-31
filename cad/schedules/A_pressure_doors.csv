@@ -122,8 +122,6 @@ PD-06-5,6,15.04,-290.34,1.6,,proposed
 PD-06-6,6,-14.64,-280.54,1.6,,proposed
 PD-06-7,6,-18.65,198.9,1.6,,proposed
 PD-06-8,6,18.65,198.9,1.6,,proposed
-PD-06-9,6,-14.25,222.83,1.6,,proposed
-PD-06-10,6,14.25,222.83,1.6,,proposed
 PD-06-11,6,0.0,224.4,1.6,,proposed
 PD-06-12,6,-4.03,256.55,1.6,,proposed
 PD-05-1,5,0.06,-420.0,1.6,,proposed
@@ -148,3 +146,11 @@ PD-03-5,3,-12.35,-309.41,1.6,,proposed
 PD-03-6,3,11.24,-276.35,1.6,,proposed
 PD-35-1,35,6.1,185.53,1.6,,proposed
 PD-35-2,35,0.0,248.08,1.6,,proposed
+PD-06-9,6,-14.25,222.83,1.6,,"given up: no place at the crossing. Zones 6-7, 6-8 and 6-10 join: 1,953 m2, 6,641 m3, limit 2,000 m2"
+PD-06-10,6,14.25,222.83,1.6,,"given up: no place at the crossing. Zones 6-7, 6-8 and 6-10 join: 1,953 m2, 6,641 m3, limit 2,000 m2"
+D-06-94,6,15.31,224.28,1.1,,"proposed: door of room 06TS03 becomes a pressure door, the room leaves the joined zone"
+D-06-90,6,-15.31,224.28,1.1,,"proposed: door of room 06TP03 becomes a pressure door, the room leaves the joined zone"
+D-06-62,6,1.3,227.6,1.1,,"proposed: door of room 06TC06 becomes a pressure door, the room leaves the joined zone"
+D-06-64,6,-6.34,222.5,1.1,,"proposed: door of room 06TC08 becomes a pressure door, the room leaves the joined zone"
+D-06-77,6,14.16,216.1,1.1,,"proposed: door of room 06TC21 becomes a pressure door, the room leaves the joined zone"
+D-06-66,6,-14.16,216.1,1.1,,"proposed: door of room 06TC10 becomes a pressure door, the room leaves the joined zone"

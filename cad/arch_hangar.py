@@ -13,7 +13,7 @@ PADS, PX, PAD_R = (199., 217., 235.), 26., 7.6; CRAFT = (PX-6.05, PX+5.43, 5.35)
 PYLON = (10.6, 11.8); GALLERY = 10.6; LANE = (12., 15.)          # fuel and power pylons, edge of the gallery at z -52, painted walk lane
 ALCOVE = {'stern': ((29., 38.), YA+.5), 'bow': ((23., 32.), YB-.5)}          # goods alcoves: x of the mouth, y of the face of the cross wall
 SETDOWN = {'stern': (32., HOOK_Y[0], HOOK_X[1], HOOK_Y[0]+2.6), 'bow': (32., HOOK_Y[1]-3., 34.6, HOOK_Y[1])}          # proposed set down fields under the hook, clear of the fighters
-LIMIT = B.WALK_MAX
+LIMIT = B.WALK_MAX; LEAN = L.PW_*L.PL_/(L.TOP-L.F0); WICKET = (1.10, 2.10)          # floor of a panel that leans with the mouth, given up on 31 December; sliding pressure door in each gate
 def park(pitch):
     """parked panels of the starboard bay with a given floor width each: [(box, True at the stern)]"""
     o = []
@@ -46,7 +46,7 @@ def walk(seeds, extra=(), step=.5):
 def ways():
     """{case: (farthest place to a tight door of the bay, to stairs A, to stairs D, to the nearer of the two, m2 of floor cut off)}"""
     D = [((FACE, 200.), 0.), ((FACE, 233.), 0.), ((20., YA+.5), 0.), ((18., YB-.5), 0.)]; o = {}
-    for n, ex in (('panels shut', []), ('panels open, 3.19 m each', [g.buffer(.3) for g, _ in park(L.PITCH)]), ('panels open, upright, 3.00 m each', [g.buffer(.3) for g, _ in park(L.PW_)])):
+    for n, ex in (('panels shut', []), ('panels open, upright in a row, 3.00 m each', [g.buffer(.3) for g, _ in park(L.PITCH)]), ('panels open, leaning, 3.19 m each: given up', [g.buffer(.3) for g, _ in park(LEAN)])):
         f = lambda S: walk(S, ex); d = f(D); a = f([(STAIRS['A'][0], leg(STAIRS['A'][1]))]); dd = f([(STAIRS['D'][0], leg(STAIRS['D'][1]))]); ok = lambda g: [v for v in g.values() if v < 9e8]
         o[n] = (max(ok(d)), max(ok(a)), max(ok(dd)), max(min(a[k], dd[k]) for k in a if min(a[k], dd[k]) < 9e8), sum(v > 9e8 for v in a.values())*.25)
     return o
@@ -55,7 +55,7 @@ OPEN_A = [('Door of the Ready room, D-38-06 starboard, D-38-07 port', 38, 199.2,
           ('Mouth of the passage, D-38-08 starboard, D-38-09 port', 38, PASS_[0], PASS_[1], F0, F0+6, 'gate'), ('Gate of the Hangar workshop, D-38-10 starboard, D-38-11 port', 38, 230., 236., F0, F0+4.2, 'gate'),
           ('Door of Flight control from the gallery, no number', 36, 205.2, 206.8, DK_, DK_+2.4, 'door'), ('Window of Flight control', 36, 208.5, 229.5, DK_+.95, DK_+2.9, 'window')]
 def becomes(n, k, y0, y1):
-    if 'passage' in n: return 'open: one gate in the middle of the passage (A195) leaves the mouth without a leaf, so the side walls and the ceiling of the passage would have to hold the pressure and the posts carry no gate. Proposed: a pressure gate in a tight frame between the two posts of each wall, 10.00 x 6.00, two in all. For the Captain'
+    if 'passage' in n: return f'decided: pressure gate in a tight frame between the two posts, 10.00 x 6.00, shut as the normal state, holds the full pressure alone from both sides. In it a sliding pressure door {WICKET[0]:.2f} x {WICKET[1]:.2f} in one leaf with porthole and gauge. Locked against the gate of the other wall: at most one open unless both bays read full pressure. The gate in the middle of the passage (A195) goes when the two are built; the passage is a lock with a gauge and an equalising valve on each side'
     if k == 'door': return 'pressure door in a tight frame, 0.9 m deep, clear size kept, leaf on the island side'
     if k == 'gate': return 'pressure gate in a tight frame, 0.9 m deep, clear size kept'
     if 'Flight' in n: a, b = POSTS; return f'three fixed pressure windows in tight frames, since the two posts run through it: y {y0:.1f} to {a[0]:.1f}, {a[1]:.1f} to {b[0]:.1f}, {b[1]:.1f} to {y1:.1f}. Glass {y1-y0-2*DEEP:.1f} m long of {y1-y0:.1f}'
@@ -87,27 +87,29 @@ def count():
     c = crossings(); return {k: (sum(q[0] == k and 'through' in q[7] for q in c), sum(q[0] == k and 'inside' in q[7] for q in c)) for k in TRADE}
 @functools.lru_cache(None)
 def results():
-    """[(item, result, fits: yes | no | open, proposed)] for A_hangar_check.csv and table N of A-845"""
-    w = ways(); s3, b3 = free_way(L.PITCH); s0, b0 = free_way(L.PW_); c = count(); thru = sum(v[0] for v in c.values()); ins = sum(v[1] for v in c.values()); ws, wo, wu = (w[k] for k in w); nA = sum(r[1] != 'none' for r in openings())
+    """[(item, result, fits: yes | no | open, decided or proposed)] for A_hangar_check.csv and table N of A-845. Decisions of the Captain of 31 December are in"""
+    w = ways(); s0, b0 = free_way(L.PITCH); s3, b3 = free_way(LEAN); c = count(); thru = sum(v[0] for v in c.values()); ins = sum(v[1] for v in c.values()); ws, wo, wl = (w[k] for k in w); nA = sum(r[1] != 'none' for r in openings()); S_, B_ = SETDOWN['stern'], SETDOWN['bow']
     return [('1 Crane rails at x 13 and 38', f'{RAIL_X[0]-.25-FACE:.2f} m from the new wall, {RAIL_X[0]-.25-I0:.2f} before. Reach across the bay as before', 'yes', ''),
         ('1 Hook, rails 5 m shorter', f'x {HOOK_X[0]:.1f} to {HOOK_X[1]:.1f}, y {HOOK_Y[0]:.1f} to {HOOK_Y[1]:.1f}; y {HOOK_OLD[0]:.1f} to {HOOK_OLD[1]:.1f} before', 'yes', ''),
         ('1 Three pads with fighters', f'under the hook, {CRAFT[0]-HOOK_X[0]:.2f} m spare in x, {PADS[0]-CRAFT[2]-HOOK_Y[0]:.2f} m in y. Outer {HOOK_Y[0]-(PADS[0]-PAD_R):.1f} m of the end rings not', 'yes', ''),
-        ('1 Goods in front of the alcoves', f'hook ends {HOOK_Y[0]-ALCOVE["stern"][1]:.1f} m before the cross walls, {HOOK_OLD[0]-ALCOVE["stern"][1]:.1f} m before', 'no', f'set down fields under the hook, x 32.0 to {SETDOWN["stern"][2]:.1f} at y {SETDOWN["stern"][1]:.1f} to {SETDOWN["stern"][3]:.1f} and x 32.0 to 34.6 at y {SETDOWN["bow"][1]:.1f} to {SETDOWN["bow"][3]:.1f}; the loader takes the goods on'),
+        ('1 Goods for the alcoves', f'hook ends {HOOK_Y[0]-ALCOVE["stern"][1]:.1f} m before the cross walls, so two set down fields under the hook', 'yes', 'decided: set down fields; the loader takes the goods on'),
+        ('1 Set down fields, each bay', f'x {S_[0]:.1f} to {S_[2]:.1f}, y {S_[1]:.1f} to {S_[3]:.1f} and x {B_[0]:.1f} to {B_[2]:.1f}, y {B_[1]:.1f} to {B_[3]:.1f}', 'yes', 'decided'),
         ('2 Pads, fighters, pylons, walk lane', f'all stay. From the new wall: pylons {PYLON[0]-FACE:.2f} m, lane {LANE[0]-FACE:.2f} m, pad rings {PX-PAD_R-FACE:.2f} m, fighters {CRAFT[0]-FACE:.2f} m', 'yes', ''),
         ('2 Posts 0.9 x 0.9 beside the passage', f'y {POSTS[0][0]:.1f} to {POSTS[0][1]:.1f} and {POSTS[1][0]:.1f} to {POSTS[1][1]:.1f}, inside the wall: nothing in the bay is touched', 'yes', ''),
-        ('2 At the old wall, each bay', f'three desks, four mask boxes, signs, lamps move {DEEP} m. Gallery at z -52: {GALLERY-FACE:.2f} m wide, {GALLERY-I0:.2f} before', 'yes', ''),
+        ('2 At the old wall, each bay', f'three desks, four mask boxes, signs, lamps move {DEEP} m. Gallery at z -52: {GALLERY-FACE:.2f} m wide, accepted', 'yes', 'gallery accepted'),
         ('2 Fighters to the parked panels', f'{PADS[0]-CRAFT[2]-L.OPEN[0]-L.PT_:.2f} m at stern and bow, as before', 'yes', ''),
-        ('3 Free way past the panels, stern, bow', f'{s3:.2f} and {b3:.2f} m with {L.PITCH:.2f} m of floor a panel; 1.20 asked, {s3+DEEP:.2f} and {b3+DEEP:.2f} before', 'no', f'park the panels upright, 3.00 m each as S-167 counts them: {s0:.2f} and {b0:.2f} m. Set S: head rail over the floor rail there'),
-        ('3 Stern strip behind the panels', f'{wo[4]:.0f} m² with door D-38-03, gallery stair and stern alcove are cut off while the mouth is open', 'no', 'the same fix; goods to the alcoves only with the mouth shut'),
-        ('4 Farthest place to a tight door', f'{ws[0]:.0f} m panels shut, {wo[0]:.0f} m open, {wu[0]:.0f} m open and upright; limit {LIMIT:.0f} m', 'yes' if max(ws[0], wo[0], wu[0]) <= LIMIT else 'no', ''),
-        ('4 Farthest place to stairs A or D', f'{ws[3]:.0f} m panels shut, {wo[3]:.0f} m open, {wu[3]:.0f} m open and upright. A alone {ws[1]:.0f}, D alone {ws[2]:.0f} m', 'yes' if max(ws[3], wo[3], wu[3]) <= LIMIT else 'no', ''),
+        ('3 Free way past the row of panels', f'{s0:.2f} m at the stern, {b0:.2f} m at the bow; 1.20 asked. Panels upright, {L.PITCH:.2f} m each', 'yes', f'decided. Leaning, {LEAN:.2f} m each, it was {s3:.2f} and {b3:.2f} m. Set S: head rail over the floor rail where they park'),
+        ('4 Farthest place to a tight door', f'{ws[0]:.0f} m panels shut, {wo[0]:.0f} m open; limit {LIMIT:.0f} m', 'yes' if max(ws[0], wo[0]) <= LIMIT else 'no', ''),
+        ('4 Farthest place to stairs A or D', f'{ws[3]:.0f} m panels shut, {wo[3]:.0f} m open; up to 57 m accepted. A alone {ws[1]:.0f}, D alone {ws[2]:.0f} m', 'yes' if max(ws[3], wo[3]) <= 57 else 'no', 'accepted with both stairs'),
+        ('4 Rule, decided', 'if one of the stairs A and D is closed, only people in suits work in the bays', 'yes', 'decided'),
+        ('5 Gate in each inner wall', f'10 x 6 m between the posts, shut; one open at a time unless both bays read full pressure', 'yes', f'decided. Sliding pressure door {WICKET[0]:.2f} x {WICKET[1]:.2f} in each, porthole and gauge. The gate in the middle goes'),
+        ('5 Passage between the gates', 'a lock: gauge and equalising valve on each side', 'yes', 'decided'),
         ('5 Openings of set A in the two walls', f'{nA}: {sum(r[1] == "door" for r in openings())} doors, {sum(r[1] == "gate" for r in openings())} gates, {sum(r[1] == "window" for r in openings())} windows; none on deck 35', 'open', 'A_hangar_wall_openings.csv'),
         ('5 Flight control window, 21.0 m', f'both posts run through it: three windows, {21.-2*DEEP:.1f} m of glass', 'open', 'three fixed pressure windows'),
-        ('5 Mouth of the passage, 10 x 6', 'the gate stands in the middle of the passage, the new walls have no leaf there', 'open', 'a pressure gate between the posts of each wall. For the Captain'),
         ('5 Ducts, pipes, cables of other sets', f'{thru} go through: '+', '.join(f'{k} {c[k][0]}' for k in TRADE)+f'. {ins} more run inside the new depth: '+', '.join(f'{k} {c[k][1]}' for k in TRADE if c[k][1]), 'open', 'tight sleeves, each set its own')]
 def table(s, x, y):
     """table N of A-845"""
-    R = [[a[2:], b, f] for a, b, f, p in results() if a[0] in '1234']+[['Way past, panels parked upright', results()[8][3].split(': ', 1)[1].split('. ')[0]+': proposed, set S to confirm', ''], ['Through the two walls', 'doors, gates, windows, pipes, ducts, cables: schedules/A_hangar_wall_openings.csv', 'open']]
+    R = [[a[2:], b, f] for a, b, f, p in results() if a[0] in '1234' or 'Gate' in a or 'Passage' in a]+[['Through the two walls', 'doors, gates, windows, pipes, ducts, cables: schedules/A_hangar_wall_openings.csv', 'open']]
     return s.table(x, y, [('Counted from the new wall face at x ±8.9', 47, 'l'), ('', 103, 'l'), ('Fits', 8, 'l')], R, 6, head='N  Inner pressure walls 0.9 m deep: what it does to the bays')
 def rows():
     """[(where, deck, what, x, y, size, why)] for A_model_changes.csv, state: not before the Captain says so"""
@@ -117,6 +119,10 @@ def rows():
         for a, b in POSTS: o.append((f'Hangar bay {n}, post beside the passage', 38, f'box post 900 x 900 from floor to roof inside the depth of the wall, x {sx*I0:.1f} to {sx*FACE:.1f}, y {a:.1f} to {b:.1f}. The window of Flight control ends at the post', f'{sx*MID:.2f}', f'{(a+b)/2:.2f}', f'0.90 x 0.90 x {TOP_-F0:.2f}', why))
         o.append((f'Hangar bay {n}, things at the old wall', 38, f'move {DEEP} m into the bay with the wall face: three desks y 225.0 to 229.5 (x {sx*FACE:.1f} to {sx*(FACE+.55):.2f}), mask boxes at y 195.0, 210.5, 225.0, 240.0 (x {sx*(FACE+.3):.1f}), signs, lamps over the doors, the four pipes that stand at x {sx*(I0+.25):.2f}. Pads, pylons, walk lane and crane stay. Gallery at z {DK_:.0f}: x {sx*FACE:.1f} to {sx*GALLERY:.1f}, {GALLERY-FACE:.2f} m wide', f'{sx*FACE:.2f}', f'{(YA+YB)/2:.2f}', f'{DEEP:.2f} m', why))
         for k, (x0, y0, x1, y1) in SETDOWN.items(): o.append((f'Hangar bay {n}, set down field, {k}', 38, f'painted field on the floor under the hook of the crane, for goods on the way to the alcove. No pad moves', f'{sx*(x0+x1)/2:.2f}', f'{(y0+y1)/2:.2f}', f'{x1-x0:.2f} x {y1-y0:.2f}', 'the crane rail is 5 m shorter at each end and no longer reaches the cross walls. A-845 table N'))
+    for sx, n in ((1, 'A'), (-1, 'B')):          # decided after the check; new rows after the first twelve, so their numbers stay
+        o.append((f'Hangar bay {n}, gate in the inner wall', 38, f'pressure gate between the two posts, in the depth of the wall x {sx*I0:.1f} to {sx*FACE:.1f}, y {PASS_[0]:.1f} to {PASS_[1]:.1f}, floor to z {F0+6:.0f}. Shut as the normal state, holds the full pressure alone from both sides. Locked against the gate of the other wall: at most one open, unless both bays read full pressure. In it a sliding pressure door in one leaf with porthole and gauge. Beside it, on the bay side and in the passage, a gauge and an equalising valve', f'{sx*MID:.2f}', f'{sum(PASS_)/2:.2f}', f'10.00 x 6.00 clear; door {WICKET[0]:.2f} x {WICKET[1]:.2f} clear', 'Captain, 31 December. A-845 table N'))
+        o.append((f'Hangar bay {n}, parked panels', 38, f'the 18 panels of the mouth stand upright in a row when open, {L.PITCH:.2f} m of floor each, {L.PT_} m thick: ten at the stern, y {L.OPEN[0]:.1f} to {L.OPEN[0]+L.PT_:.1f}, from x {sx*(L.edge(L.OPEN[0])-.3):.1f} inward to {sx*(L.edge(L.OPEN[0])-.3-10*L.PITCH):.1f}; eight at the bow, y {L.OPEN[1]-L.PT_:.1f} to {L.OPEN[1]:.1f}, from x {sx*(L.edge(L.OPEN[1])-.3):.1f} inward to {sx*(L.edge(L.OPEN[1])-.3-8*L.PITCH):.1f}. Free way to the new wall {free_way(L.PITCH)[0]:.2f} and {free_way(L.PITCH)[1]:.2f} m', f'{sx*(L.edge(L.OPEN[0])-.3-5*L.PITCH):.2f}', f'{L.OPEN[0]+L.PT_/2:.2f}', f'{L.PW_:.2f} x {L.PL_:.2f} x {L.PT_:.2f} each', 'Captain, 31 December. A-845 tables K and N'))
+    o.append(('Hangar, passage between the bays', 38, 'the gate in the middle (A195) goes when the two gates in the inner walls are built. The passage is then a lock between them, x -8.0 to 8.0', '0.00', f'{sum(PASS_)/2:.2f}', '10.00 x 6.00', 'Captain, 31 December. A-845 table N'))
     return o
 STATE = 'not before the Captain says so'
 def write():

@@ -1584,3 +1584,7 @@ HD-31-5,Generator cell B1,1.10,2.10,none,-,CD1,-,HW12
 HD-31-6,Generator cell B1,1.10,2.10,none,-,CD1,-,HW12
 HD-31-7,Generator cell B2,1.10,2.10,none,-,CD1,-,HW12
 HD-31-8,Generator cell B2,1.10,2.10,none,-,CD1,-,HW12
+HD-35-3,"Space under the cistern, starboard stairs",0.80,1.80,-,-,TD1,-,HW12
+HD-35-4,"Space under the cistern, port stairs",0.80,1.80,-,-,TD1,-,HW12
+HD-35-5,Foot of the shaft under the cistern,0.80,1.80,-,-,TD1,-,HW12
+HD-29-7,Cabin in the starboard heat exchanger hall,0.90,2.00,-,-,TD1,-,HW12

@@ -71,7 +71,7 @@ def walls(z):
     v = unary_union([p for p in polys(w.buffer(-.21, join_style=2).buffer(.21, join_style=2)) if p.area > .15]).intersection(w); out['V0'] = v; out['W1'] = w.difference(v); return out
 plan_sheets = lambda base: deck_sheets('A', base)          # without the three decks that are only a lobby, sheet.LOBBIES: they are on A-297
 # ---- doors
-DOOR_T = {'RD1': 'Pressure door from room to room, one leaf into the wall', 'RO1': 'Opening from room to room, no leaf', 'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'LK1': 'Lock at an oxygen room, two sliding leaves, tight, stops against pressure from both sides', 'CD1': 'Generator cell, one hinged leaf, gas tight, opens outward, sill 100 mm', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'HG3': 'The same, narrow, stairs and ways of the hangar deck', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
+DOOR_T = {'TD1': 'Tight pressure door, one leaf that slides, way under the cistern', 'RD1': 'Pressure door from room to room, one leaf into the wall', 'RO1': 'Opening from room to room, no leaf', 'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'LK1': 'Lock at an oxygen room, two sliding leaves, tight, stops against pressure from both sides', 'CD1': 'Generator cell, one hinged leaf, gas tight, opens outward, sill 100 mm', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'HG3': 'The same, narrow, stairs and ways of the hangar deck', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
 HW = {'HW1': 'Cabin: card lock, privacy bolt, push button both sides, hand release', 'HW2': 'Public and office: push button both sides, hold open released by the fire alarm, hand release', 'HW3': 'Plant and store: card lock outside, push button inside, closer, hand release', 'HW4': 'Electrical and data: card lock outside, panic bar inside, closer, warning sign', 'HW5': 'Stair: push button both sides, closer, vision panel, never locked', 'HW6': 'Lift landing: driven by the car, fire service control', 'HW7': 'Washroom: push button both sides, vacant and engaged sign, closer', 'HW8': 'Pressure hatch: hand wheel both sides, equalising valve, open and shut contacts', 'HW10': 'Pressure door: power drive with hand pump on both sides, equalising valve, open and shut contacts, cannot open against more than 1 kPa', 'HW12': 'Generator cell: gas tight, push bar inside, no key to leave, closer, contacts to the set, hold button for the argon inside, signs and red light on both sides', 'HW13': 'Lock at an oxygen room: hand valve beside each leaf makes the pressure equal, then it slides, one door at a time, open and shut contacts, no oil', 'HW11': 'Hall door: opens by itself, shuts behind people, handle on both sides to open it without power, open and shut contacts, stays shut on an alarm but opens by hand. A-617', 'HW9': 'Control rooms and shelters: card lock, hand release, pressure tight seal'}
 def hardware(r):
     t = r.type
@@ -150,10 +150,19 @@ def more_gates():
         out.append(dict(i=i, tag=tag, p=(x, y, h), z=z, deck=dk, hall=('oxy_u' if z > 0 else 'oxy_l') if lock else 'reactor', cell=c, to=('Stairs P' if e['door'] else 'Lock to stairs P') if lock else f'Generator cell {c}', w=2*O_['door'] if lock else 1.10, h=2.10, leaf=(e['width'], e['height'], .10 if lock else .12), type='LK1' if lock else 'CD1', wall='W3' if lock else '-', rate=1.5 if lock else 0, slide=e.get('slide'), swing=e.get('swing')))
     return out
 LATE = [('jump', 'CORRIDOR GATE', 'Main corridor, count line')]+4*[('oxy', 'OXYGEN LOCK', 'Lock, propellant hall to oxygen room')]+[('hangar', 'STAIRS', 'Stairs A'), ('hangar', 'STAIRS', 'Stairs D'), ('hangar', 'WORKSHOP', 'Hangar workshop'), ('hangar', 'PASSAGE', 'Passage of stairs D, middle')]+[('hangar', 'BAY', f'Corridor to bay {b}') for b in 'ABAB']+4*[('garden', 'GARDEN', 'Garden')]+2*[('fab', 'FABRICATION', 'Fabrication hall, entry pit')]+2*[('cargo', 'CARGO HOLD', 'Cargo hold')]+[('bow', 'BOW', 'Listening bay'), ('bow', 'BOW', 'Observatory')]+2*[('vehicle', 'VEHICLE HOLD', 'Vehicle hold')]+2*[('reactor', 'REACTOR HALL', 'Reactor hall')]+2*[('control', 'FLIGHT CONTROL', 'Flight control')]+4*[('heat', 'REACTOR HALL', 'Reactor hall')]+2*[('engine', 'REACTOR HALL', 'Reactor hall')]+2*[('nacelle', 'NACELLE DRIVE', 'Way through the pylon to the ship')]
+UNDER = [('HD-35-3', (10., -386.15, -52.6), 'Space under the cistern, starboard stairs'), ('HD-35-4', (-10., -386.15, -52.6), 'Space under the cistern, port stairs'), ('HD-35-5', (60.33, -325., -51.4), 'Foot of the shaft under the cistern'), ('HD-29-7', (60.46, -325., -24.), 'Cabin in the starboard heat exchanger hall')]          # the four tight doors of A-296B as the ship model aaefdc0 built them: one leaf each, nodes after those of LATE
+@functools.lru_cache(None)
+def under_gates():
+    """the four tight doors of the way under the cistern, from the model: [dict(i, tag, p, z, deck, to, w, h, leaf, type)]. One leaf that slides; clear width is its slide less the lap"""
+    N = _gate_nodes(); out = []
+    for i, (tag, p, to) in enumerate(UNDER, CELLS+len(LATE)):
+        q = N[f'Gate_{i}_A']; e = q['extras']; t = q['translation']; m = (t[0], -t[2], t[1]); assert f'Gate_{i}_B' not in N and math.dist(m, p) < .05, ('tight door off its place', tag, m)
+        out.append(dict(i=i, tag=tag, p=m, z=m[2], deck=int(tag.split('-')[1]), to=to, w=round(e['slide']-.02, 2), h=round(e['height']-.04, 2), leaf=(e['width'], e['height'], .11), type='TD1'))
+    return out
 @functools.lru_cache(None)
 def late_gates():
     """the doors of 31 December in the form of old_gates(): place, direction and size from the model, the names from LATE"""
-    N = _gate_nodes(); out = []; num = {}; assert max(map(NO_, N)) == CELLS+len(LATE)-1 and len(N) == 2*(CELLS+len(LATE))-8-2, 'number of doors in interior_gates.glb'
+    N = _gate_nodes(); out = []; num = {}; assert max(map(NO_, N)) == CELLS+len(LATE)+len(UNDER)-1 and len(N) == 2*(CELLS+len(LATE))-8-2+len(UNDER), 'number of doors in interior_gates.glb'
     for e in old_gates()+more_gates():
         if e['tag'] and e['tag'].startswith('HD'): num[e['deck']] = max(num.get(e['deck'], 0), int(e['tag'].split('-')[2]))
     for i, (h, sg, to) in enumerate(LATE, CELLS):
@@ -180,7 +189,7 @@ def gate_at(z, q):
         if abs(e[2]-z) < .1 and math.dist(e[:2], q['p']) < .5: return dict(type='HG3' if e[3] < .8 else 'HG1', wall='W3' if q['kind'] == 'stair' else 'W2', rate=1.5 if q['kind'] == 'stair' else .75, w=round(2*e[4], 2) if e[3] < .8 else 9.)
     return None
 @functools.lru_cache(None)
-def _late_at(): return [(q['translation'][0], -q['translation'][2], q['translation'][1], q['extras']['width'], q['extras']['slide']) for k, q in _gate_nodes().items() if NO_(k) >= CELLS and k.endswith('_A')]
+def _late_at(): return [(q['translation'][0], -q['translation'][2], q['translation'][1], q['extras']['width'], q['extras']['slide']) for k, q in _gate_nodes().items() if CELLS <= NO_(k) < CELLS+len(LATE) and k.endswith('_A')]
 def no_leaf():
     """openings between a corridor or stair and a big hall that have no leaf"""
     return [e for z in DK for e in doors(z) if e['q']['kind'] == 'open' and e['type'] == 'OP1' and e['q'].get('label') != 'READY ROOM']
@@ -210,7 +219,7 @@ def hang(z, e):
     return ('P' if pocket else 'S') if free >= e['w']+LAP else ('P2' if pocket else 'S2') if free >= e['w']/2+LAP else 'C'
 def stair_name(p): return STAIRS[min(G.CORES, key=lambda n: math.dist((G.CORES[n][0], G.CORES[n][2]), p))]
 floor_note = 'The floor level is the top of the field plate, 20 mm thick. Carpet and vinyl lie on top of it. The threshold where they meet a bare plate is at most 6 mm.'
-def bulk_tag(z, i): return f'PD-{DK[z].no:02d}-{i+1+(z == 0)}'          # PD-23-1 stood between the gates of the jump drive hall and is gone, the others keep their numbers
+def bulk_tag(z, i): return f'PD-{DK[z].no:02d}-{i+1+(z == 0)+2*(z == 68 and i >= 8)}'          # PD-06-9 and PD-06-10 are given up, PD-06-11 and PD-06-12 keep their numbers;          # PD-23-1 stood between the gates of the jump drive hall and is gone, the others keep their numbers
 def corridor_gates(): return sorted(e['p'][1] for e in old_gates() if e['sign'] == 'CORRIDOR GATE')          # the two at the jump drive hall
 def count_gate(): return next(e for e in gates() if e['sign'] == 'CORRIDOR GATE' and e['new'])          # HD-23-7 at y -73
 @functools.lru_cache(None)
