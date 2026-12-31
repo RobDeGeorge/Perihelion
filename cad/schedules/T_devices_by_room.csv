@@ -236,17 +236,17 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 05RC21,Plant room,4,,1,,,,,1,9,2,91,45,ZC-05R-2
 05RC22,Plant room,4,,1,,,,,1,9,2,91,74,ZC-05R-2
 05RC23,Plant room,4,,1,,,,,1,9,2,91,73,ZC-05R-3
-06TS01,Office,12,,1,,,,,,4,0.5,85,69,ZC-06-1
+06TS01,Office,12,,1,,,,,,4,0.5,85,56,ZC-06-1
 06TS02,Escape pods,4,,1,1,,1,,1,5,0.5,85,44,ZC-06-2
 06TS03,Computer room,48,,1,1,1,,,1,5,0.5,85,25,ZC-06-2
 06TS04,Office,12,,1,,,,,,4,0.5,85,42,ZC-06-2
 06TF01,Stores,2,,1,,,,,,3,0.5,85,64,TR-06
-06TP01,Office,12,,1,,,,,,4,0.5,85,58,ZC-06-1
+06TP01,Office,12,,1,,,,,,4,0.5,85,69,TR-06
 06TP02,Escape pods,4,,1,1,,1,,1,5,0.5,85,59,TR-06
 06TP03,Computer room,48,,1,1,1,,,1,5,0.5,85,53,TR-06
 06TP04,Office,12,,1,,,,,,4,0.5,85,67,TR-06
-06TA01,Office,12,,1,,,,,,4,0.5,85,37,ZC-06-1
-06TA02,Briefing room,8,,1,,,,1,,5,0.5,85,35,ZC-06-1
+06TA01,Office,12,,1,,,,,,4,0.5,85,41,ZC-06-1
+06TA02,Briefing room,8,,1,,,,1,,5,0.5,85,31,ZC-06-1
 06RS01,Machinery room,4,,1,1,1,1,,1,6,2,91,62,ZC-06R-1
 06RS02,Workshop,6,,1,,1,,1,,6,0.5,85,44,ZC-06R-2
 06RS03,Stores,2,,1,,,,,,3,0.5,85,18,ZC-06R-2
@@ -266,8 +266,8 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 06RP07,Escape pods,4,,1,1,,1,,1,5,0.5,85,55,TR-06R
 06RP08,Suit store,6,,1,,1,,,,6,0.5,85,34,TR-06R
 06RP09,Stores,2,,1,,,,,,3,0.5,85,34,TR-06R
-06TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,42,ZC-06-1
-06TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,40,ZC-06-1
+06TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,38,ZC-06-1
+06TC02,Storm shelter,6,,2,1,,1,,1,5,0.5,84,40,ZC-06-1
 06TC03,Vault,4,,,1,1,,,1,3,0.5,85,44,TR-06
 06TC04,Power room,4,,1,1,1,1,,1,4,2,91,45,TR-06
 06TC05,Power room,4,,1,1,1,1,,1,4,2,91,45,TR-06
@@ -282,8 +282,8 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 06TC14,Washroom,,,1,,,,,,1,0.5,83,52,TR-06
 06TC15,Washroom,,,1,,,,,,2,0.5,85,42,ZC-06-2
 06TC16,Cleaners room,,,,,,,,,1,0.5,86,0,
-06TC17,Small store,1,,,,,,,,1,0.5,84,24,ZC-06-1
-06TC18,Small store,1,2,,,,,,,2,0.5,83,22,ZC-06-1
+06TC17,Small store,1,,,,,,,,1,0.5,84,17,ZC-06-1
+06TC18,Small store,1,,,,,,,,2,0.5,83,25,ZC-06-1
 06TC19,Quiet room,2,,1,,,,,,2,0.5,84,43,TR-06
 06TC20,Quiet room,2,,1,,,,,,2,0.5,84,35,ZC-06-2
 06TC21,Study,8,,1,,,,,,3,0.5,85,29,ZC-06-2
@@ -294,8 +294,8 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 06TC26,Small store,1,,,,,,,,2,0.5,84,73,TR-06
 06TK01,Corner lounge,4,,1,,,,,,4,0.5,84,48,ZC-06-2
 06TK02,Corner lounge,4,,1,,,,,,4,0.5,84,81,TR-06
-06TK03,Corner lounge,4,,1,,,,,,3,0.5,85,43,ZC-06-1
-06TK04,Corner lounge,4,,1,,,,,,3,0.5,85,46,ZC-06-1
+06TK03,Corner lounge,4,,1,,,,,,3,0.5,85,39,ZC-06-1
+06TK04,Corner lounge,4,,1,,,,,,3,0.5,85,50,ZC-06-1
 06TV01,Wet riser,,,,,,,,,,,,0,
 06TV02,Power riser,,,,,1,,,,,,,25,TR-06
 06TV03,Data riser,,,,,1,,,,,,,17,TR-06
@@ -347,7 +347,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 07TA02,Officer cabin,4,,1,,,,,,4,0.5,85,36,ZC-07-2
 07TA03,Office,12,,1,,,,,,4,0.5,85,22,ZC-07-2
 07TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,31,ZC-07-2
-07TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,55,ZC-07-2
+07TC02,Storm shelter,6,,2,1,,1,,1,5,0.5,84,51,ZC-07-2
 07TC03,Power room,4,,1,1,1,1,,1,4,2,91,39,ZC-07-2
 07TC04,Laundry,2,,1,,,,,,3,0.5,85,80,ZC-07-2
 07TC05,Laundry,2,,1,,,,,,3,0.5,85,68,ZC-07-1
@@ -395,7 +395,7 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 08TA03,Crew cabin,4,,1,,,,,,3,0.5,85,84,TR-08
 08TA04,Crew cabin,4,,1,,,,,,3,0.5,85,72,ZC-08-1
 08TC01,Storm shelter,6,,2,1,,1,,1,7,0.5,85,77,ZC-08-1
-08TC02,Storm shelter,6,,2,1,,1,,1,7,0.5,85,79,TR-08
+08TC02,Storm shelter,6,,2,1,,1,,1,5,0.5,84,79,TR-08
 08TC03,Power room,4,,1,1,1,1,,1,4,2,91,85,TR-08
 08TC04,Laundry,2,,1,,,,,,3,0.5,85,68,TR-08
 08TC05,Laundry,2,,1,,,,,,3,0.5,85,44,TR-08
@@ -1221,8 +1221,8 @@ Room,Type,Data,BAS,AP,Cam,Rdr,Icom,Clk,ET,Spk,Tap W,dBA,m,Served from
 36HM04,Air handling room,4,2,1,,,,,1,3,2,90,45,TR-36T
 36HM05,Electrical room,4,,1,1,1,,,1,1,1,86,25,TR-36T
 36HM06,Telecom room,8,,1,1,1,,,1,1,0.5,83,16,TR-36T
-38HS01,Hangar bay A,12,,8,6,,,,,5,15,87,83,TR-36T
-38HP01,Hangar bay B,12,,8,6,,,,,5,15,87,84,ZC-38-C1
-38HC01,Ready room,8,2,2,,,1,1,,14,0.5,85,73,ZC-38-C1
+38HS01,Hangar bay A,12,,8,6,,,,,5,15,87,71,ZC-38-C1
+38HP01,Hangar bay B,12,,8,6,,,,,5,15,87,84,TR-36T
+38HC01,Ready room,8,2,2,,,1,1,,13,0.5,85,68,TR-36T
 38HC02,Drive-through,2,,1,1,,,,,6,1,86,71,TR-36T
-38HC03,Hangar workshop,8,,2,1,,1,1,1,14,0.5,84,41,ZC-38-1
+38HC03,Hangar workshop,8,,2,1,,1,1,1,13,0.5,84,28,ZC-38-1

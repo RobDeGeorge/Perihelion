@@ -85,7 +85,7 @@ def split(rid):
                     if best is None or left < best['left']: best = dict(wall=W, half=half, new=nd[0], new_side=next(s for s in half if half[s] is new), left=left, pl=pl)
                     if left == 0: _sp[rid] = best; return best
     if best is None and r.fp.area > 200:                                                           # a hall: the two sides stand at its two ends instead
-        k = [float(np.dot(np.subtract(p, c0), u)) for p in r.fp.exterior.coords]; lo, hi = min(k), max(k); st = lambda a, b: Polygon([c0+u*a-v*big, c0+u*b-v*big, c0+u*b+v*big, c0+u*a+v*big]).intersection(r.fp); half = {'A': st(lo, lo+3.), 'B': st(hi-3., hi)}; pl = {s: pack(r, S_[s], poly=half[s]) for s in 'AB'}; left = sum(not (q['kind'] == 'dry' and q['w'] <= .66) for s in 'AB' for q in pl[s][1]); best = dict(wall=Polygon(), half=half, new=Polygon(), new_side=None, left=left, pl=pl, apart=hi-lo-3.)
+        k = [float(np.dot(np.subtract(p, c0), u)) for p in r.fp.exterior.coords]; lo, hi = min(k), max(k); st = lambda a, b: max(polys(Polygon([c0+u*a-v*big, c0+u*b-v*big, c0+u*b+v*big, c0+u*a+v*big]).intersection(r.fp)) or [Polygon()], key=lambda g: g.area); half = {'A': st(lo, lo+3.), 'B': st(hi-3., hi)}; pl = {s: pack(r, S_[s], poly=half[s]) for s in 'AB'}; left = sum(not (q['kind'] == 'dry' and q['w'] <= .66) for s in 'AB' for q in pl[s][1]); best = dict(wall=Polygon(), half=half, new=Polygon(), new_side=None, left=left, pl=pl, apart=hi-lo-3.)
     _sp[rid] = best; return best
 def not_split():
     """[(room, why)]: rooms with both sides of a load centre where no wall fits"""

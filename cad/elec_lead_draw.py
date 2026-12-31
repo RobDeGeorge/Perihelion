@@ -8,7 +8,7 @@ def states():
     d = Q.dark(); g = EG.EPU_MAX*2; F = EM.FC_EFF*SF.H2_KWH; r = []
     t = lambda kw, h: kw*h/F/1000
     a = LEAD.up+d.all; r.append(('From cold, 14 days, from the shore', LEAD.up, d.all, a, 'shore, 13.8 kV', f'{a/(SQ3*13.8*.95):,.0f} A: one breaker of 1,200 A. No shore supply is drawn yet'))
-    a = LEAD.up+d.core; r.append(('From cold, 14 days, fuel cells', LEAD.up, d.core, a, 'fuel cells', f'power fits, fuel not: {t(a, 24*LEAD.days):.0f} t of hydrogen, {d.free_h:.1f} t are there'))
+    a = LEAD.up+d.core; r.append(('From cold, 14 days, fuel cells', LEAD.up, d.core, a, 'fuel cells', (lambda q: f'power fits; {q:.0f} t of hydrogen, {8*q:,.0f} t of oxygen of {d.free_h:.0f} and {d.free_o:,.0f} in the life drums: '+('fuel fits too, fill up after' if q < .8*d.free_h else 'fuel does not fit'))(t(a, 24*LEAD.days))))
     r.append(('From cold, generator sets', LEAD.up, '', '', 'none', 'not possible: the sets take their heat from this reactor. Cold lead, no sets'))
     a = LEAD.keep+d.core; r.append(('Kept liquid, reactor stopped', LEAD.keep, d.core, a, 'fuel cells', f'{t(a, 24):.1f} t of hydrogen a day; {d.left/t(a, 24):.0f} days with what is left after 72 h')); return r
 def e718(no, pdf):
