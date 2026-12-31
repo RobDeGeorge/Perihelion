@@ -84,6 +84,19 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 
 - **Oxygen pump OP-32 (Captain: electric motor, no gas turbine):** 872 kg/s, 1,330 kPa, one stage of 0.55 m at 1,790 rpm, motor 1,700 kW on a flange, 10.9 t, 4.31 m high, pipes DN 450. A wall of 40 mm with no opening but the shaft parts pump and motor. Under it a double seal with gas between, a drain to the open with sensors for oxygen and flow, and a 20 l bottle that holds the pressure until the pump is drained. The seal sits 0.6 m from the cold pump; about 170 W of heat flow down, so it needs the gas or a small heater and a trip on its temperature. No oil or grease on the pump side. Needs 19.4 m of liquid over the vapour pressure at full push. **Oxygen: materials, speeds and the seal must be checked by a maker and an oxygen specialist.**
 
+## Drain of the molten lead (`lead_dump.py`, `step/lead_dump.step`, `pictures/lead_dump.png`, `lead_dump_connections.csv`)
+**LIFE SAFETY. A first design: engineers have to check it, and a valve has to be tested at full size with hot lead before anyone relies on it.**
+- **From the sets:** places, bore 0.60 m, 2.6 m outside, two valves in a row, shut by current, opened by weight, heated (M-260).
+- **How it works:** each valve is a flap that opens downwards. The lead over it pushes it open. A strut with a knee holds it shut, a trip bar and a magnet hold the knee. Without current the knee folds and the flap falls beside the bore; an oil damper takes the blow. A ram with argon is the second way to open it. A pin locks the trip bar by hand while people are in the cistern.
+- **The room between the two valves is always full of lead**, through a hole of 5 mm in the upper flap. Were it empty, a leaking upper valve would let lead fall on the lower one like a hammer. So the lower valve holds the pressure, and the upper one can be tried out at any time. If the lower one opens alone, the upper one holds; 3.7 kg/s come through the hole.
+- **Pressure is higher than on M-260:** the coolers RCL lie in the lead up to z 20 to 22, so 50 m of lead stand over the valves, not 10 m: 5.0 MPa, 6.0 after a burst water tube. The valves are made for that. The maker of the reactor has to confirm the level.
+- **When one jams:** 25,000 t leave in 3.0 min through four pipes, 4.0 through three, 6.1 through two, 12.1 through one. Assumes the lead is spread evenly over the height and flows freely to the outlets.
+- **Hot lead:** the steel behind the lining reaches 720 K at the end of the drain and about 900 K later, when no pressure is left. The valves have to be replaced after a drain.
+- **Without heaters** the lead at the valves begins to freeze after about 68 hours. Frozen valves are the one fault that can hit all four pipes at once.
+- **Without current all four open**: the magnets need batteries of their own.
+- The valves hang on the reactor (58 t each, without lead) and move with it; their spout moves freely in the lower pipe, which hangs on floor FL7.
+- **Not done:** how a flap is shut again, wear by lead at 19 m/s, the reactor against the empty space the lead leaves (gas has to flow in), welds, creep, shocks.
+
 ## Fuel cells
 - **Connections checked:** all 298 points in `fuel_cells_connections.csv` lie in the middle of a pipe end of the STEP files, so routes can go straight to them.
 - **From the sets:** places and outline of the modules, 3,586 kW of heat (at 4,383 kW, the load with both sides lost; the panels of M-228 hold 4,400 of the 4,800 kW), 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
