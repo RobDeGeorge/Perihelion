@@ -14,8 +14,22 @@ for (const s of set.sets) {
 }
 { const f = document.createElement('details'), h = document.createElement('summary'); h.textContent = 'Files'; f.append(h); const z = set.step['hull_massing.step.zip']; if (z) f.append(mkLink(['Hull shape (STEP, zipped)', mb(z)], 'cad/step/hull_massing.step.zip', true)); for (const [n, b] of Object.entries(set.schedules)) if (!/^(loads|points|open)_/.test(n)) f.append(mkLink([`${n.replace('.csv', '').replaceAll('_', ' ')} (CSV)`, mb(b)], `cad/schedules/${n}`, true)); $('index').append(f); }
 
-// ---- one sheet on the desk: only the part in view is drawn, so it stays sharp at any zoom
-const book = s => { if (!files.has(s.id)) files.set(s.id, pdfjs.getDocument({ url: `cad/${s.file}`, disableAutoFetch: true }).promise.catch(e => { files.delete(s.id); $('wait').hidden = false; $('wait').textContent = `The drawings did not open (${e.message}). Reload the page to try again.`; throw e; })); return files.get(s.id); };
+// ---- search: every word must be in the number, the title, the line under it or the discipline
+const said = t => t.toLowerCase().replaceAll('‑', '-'); for (const q of all) q.hay = said(`${q.no} ${q.no.replace('-', '')} ${q.name} ${q.sub} ${q.set.name} ${q.scale}`);
+let found = all;
+function seek() {
+  const words = said($('seek').value).split(/\s+/).filter(Boolean), on = words.length > 0; found = on ? all.filter(q => words.every(w => q.hay.includes(w))) : all; const hit = new Set(found);
+  for (const q of all) q.row.hidden = !hit.has(q);
+  for (const f of $('index').querySelectorAll('details')) { const n = [...f.querySelectorAll('a.sheet[href^="#"]')].filter(a => !a.hidden).length; f.hidden = on && !n; f.open = on ? n > 0 : f === sheet?.set.fold; for (const a of f.querySelectorAll('a[download]')) a.hidden = on; }
+  $('hits').textContent = on ? found.length ? `${found.length} of ${all.length}` : 'No sheet has all these words' : ''; $('index').classList.toggle('seeking', on); if (!on) sheet?.row.scrollIntoView({ block: 'nearest' });
+}
+$('seek').addEventListener('input', seek);
+$('seek').addEventListener('keydown', e => { if (e.key === 'Enter' && found.length && $('seek').value.trim()) { location.hash = found[0].no; if (found[0] === sheet) document.body.classList.remove('index-open'); } if (e.key === 'Escape') { $('seek').value = ''; seek(); $('seek').blur(); } });
+addEventListener('keydown', e => { if (e.key === '/' && !e.target.closest('input, select') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); document.body.classList.add('index-open'); $('sheets').setAttribute('aria-expanded', true); $('seek').focus(); $('seek').select(); } });
+
+// ---- one sheet on the desk: only the part in view is drawn, so it stays sharp at any zoom. Every sheet is a small file of its own, cut from the set by build.mjs
+const book = q => { const url = `cad/${q.set.id}/${q.no}.pdf`; for (const [k, d] of files) if (files.size > 5 && k !== url) { files.delete(k); d.then(f => f.destroy(), () => {}); }      // the last few stay open
+  if (!files.has(url)) files.set(url, pdfjs.getDocument({ url }).promise.catch(e => { files.delete(url); $('wait').hidden = false; $('wait').textContent = `The drawings did not open (${e.message}). Reload the page to try again.`; throw e; })); return files.get(url); };
 let page, sheet, view = { k: 1, x: 0, y: 0 }, drawn, canvas, job, timer;
 const area = () => ({ w: desk.clientWidth, h: desk.clientHeight - $('strip').offsetHeight });
 function place() { follow(); if (canvas && drawn) { const s = view.k / drawn.k; canvas.style.transform = `translate(${view.x - drawn.x * s}px,${view.y - drawn.y * s}px) scale(${s})`; } }
@@ -55,15 +69,15 @@ $('ship').addEventListener('click', e => { const m = $('ship').getScreenCTM(), p
 const link = (text, href, file) => { const a = document.createElement('a'); a.textContent = text; a.href = href; if (file) a.download = ''; $('files').append(a); };
 async function open() {
   const s = all.find(q => q.no === decodeURIComponent(location.hash.slice(1))) ?? all.find(q => q.no === 'G-010') ?? all[0];
-  if (s === sheet) return; sheet?.row.removeAttribute('aria-current'); sheet = s; s.row.setAttribute('aria-current', 'page'); s.set.fold.open = true; document.body.classList.remove('index-open'); $('sheets').setAttribute('aria-expanded', false); $('spot').textContent = ''; s.row.scrollIntoView({ block: 'nearest' });
+  if (s === sheet) return; sheet?.row.removeAttribute('aria-current'); sheet = s; s.row.setAttribute('aria-current', 'page'); if (!s.row.hidden) s.set.fold.open = true; document.body.classList.remove('index-open'); $('sheets').setAttribute('aria-expanded', false); $('spot').textContent = ''; s.row.scrollIntoView({ block: 'nearest' });
   document.title = `${s.no} ${s.name}, ISV Perihelion`; $('name').textContent = `${s.no}  ${s.name}`; $('files').replaceChildren();
   const z = s.views.find(v => v.z !== undefined)?.z, deck = z === undefined ? null : String(Math.round((92 - z) / 4)), room = ship.rooms.find(r => r.type === s.title);
   if (deck) { const n = deck.padStart(2, '0'); link('See it in 3D', `./#deck=${deck}`); const twin = all.filter(q => q === s || q.views.some(v => v.z === z)); $('same').hidden = twin.length < 2; $('trade').replaceChildren(...twin.map(q => new Option(`${q.no} ${q.name}`, q.no, q === s, q === s))); if (s.set.id === 'A') for (const [kind, f] of [['dxf', `deck_${n}.dxf`], ['step', `deck_${n}.step.zip`]]) if (set[kind][f]) link(`${kind.toUpperCase()} (${mb(set[kind][f])}${f.endsWith('zip') ? ', zipped' : ''})`, `cad/${kind}/${f}`, true); }
   else $('same').hidden = true; if (!deck && room) link('See it in 3D', `./#room=${room.id}`);
-  const p = await (await book(s.set)).getPage(s.page); if (s !== sheet) return; page = p; fit(); if (keep) { goTo(...keep); keep = null; } draw(); follow();
+  const p = await (await book(s)).getPage(1); if (s !== sheet) return; page = p; fit(); if (keep) { goTo(...keep); keep = null; } draw(); follow();
 }
 addEventListener('hashchange', open); addEventListener('resize', () => { if (page) { fit(); later(); } });
-$('trade').onchange = e => { keep = lookAt(); location.hash = e.target.value; }; $('sheets').onclick = () => $('sheets').setAttribute('aria-expanded', document.body.classList.toggle('index-open'));
+$('trade').onchange = e => { keep = lookAt(); location.hash = e.target.value; }; $('sheets').onclick = () => { const on = document.body.classList.toggle('index-open'); $('sheets').setAttribute('aria-expanded', on); if (on && matchMedia('(pointer: fine)').matches) $('seek').focus(); };
 $('prev').onclick = () => { const q = all[all.indexOf(sheet) - 1]; if (q) location.hash = q.no; }; $('next').onclick = () => { const q = all[all.indexOf(sheet) + 1]; if (q) location.hash = q.no; };
 new ResizeObserver(() => document.documentElement.style.setProperty('--stripe', `${$('strip').offsetHeight}px`)).observe($('strip'));
 $('fit').onclick = () => { fit(); later(); }; $('in').onclick = () => zoom(1.6); $('out').onclick = () => zoom(1 / 1.6);
@@ -77,5 +91,5 @@ desk.addEventListener('pointermove', e => {
   const b = desk.getBoundingClientRect(), gap = q => Math.hypot(q.clientX - other.clientX, q.clientY - other.clientY); zoom(gap(e) / Math.max(1, gap(was)), (e.clientX + other.clientX) / 2 - b.left, (e.clientY + other.clientY) / 2 - b.top);
 });
 for (const t of ['pointerup', 'pointercancel']) desk.addEventListener(t, e => { fingers.delete(e.pointerId); if (!fingers.size) desk.classList.remove('drag'); });
-addEventListener('keydown', e => { const i = all.indexOf(sheet) + ({ ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key] ?? NaN); if (all[i] && !e.target.closest('select')) { e.preventDefault(); location.hash = all[i].no; } });
+addEventListener('keydown', e => { const i = all.indexOf(sheet) + ({ ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key] ?? NaN); if (all[i] && !e.target.closest('select, input')) { e.preventDefault(); location.hash = all[i].no; } });
 open();
