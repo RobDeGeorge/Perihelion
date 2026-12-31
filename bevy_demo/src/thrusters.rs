@@ -1,6 +1,5 @@
 //! Two kinds of thruster. The five bells of the engineering block hold 18 fixed engines, whose light follows the
-//! throttle. The two main bells close behind their engines with an iris, and the engines light only when it stands
-//! wide open. The two nacelles have iris nozzles that follow the throttle. Each iris has 14 leaves named `Iris_<thruster>_<nn>`, each with its
+//! throttle. The two main bells have an iris behind their engines, which stays open: with the engines off one sees them. The two nacelles have iris nozzles that follow the throttle. Each iris has 14 leaves named `Iris_<thruster>_<nn>`, each with its
 //! origin on its hinge. Turning a leaf about its local Z swings it into the opening.
 //! Set `Throttle` (0 = shut, 1 = wide open) from your own flight code.
 use bevy::{gltf::GltfMaterialName, prelude::*};
@@ -9,8 +8,6 @@ use bevy::{gltf::GltfMaterialName, prelude::*};
 const CLOSED: f32 = 0.757;
 /// How fast the real opening follows the throttle, per second.
 const RESPONSE: f32 = 2.5;
-/// Opening at which the irises of the main bells stand wide open and the engines before them may light.
-const CLEAR: f32 = 0.12;
 
 #[derive(Resource)]
 pub struct Throttle(pub f32);
@@ -87,9 +84,9 @@ fn drive(
     let current = opening.0.unwrap_or(throttle.0);
     let open = current + (throttle.0 - current) * (1.0 - (-RESPONSE * time.delta_secs()).exp());
     opening.0 = Some(open);
-    let fire = ((open - CLEAR) / (1.0 - CLEAR)).max(0.0);
+    let fire = open;
     for (mut transform, leaf) in &mut leaves {
-        transform.rotation = leaf.rest * Quat::from_rotation_z(-CLOSED * (1.0 - if leaf.before_engines { (open / CLEAR).min(1.0) } else { open }));
+        transform.rotation = leaf.rest * Quat::from_rotation_z(-CLOSED * (1.0 - if leaf.before_engines { 1.0 } else { open }));
     }
     for (mut light, full) in &mut lights {
         let on = if full.1 { fire } else { open };
