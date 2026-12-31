@@ -19,14 +19,14 @@ EF-03-2A,Exhaust and smoke fan,03RC05,3,1.358,480,3,life safety,A,yes
 EF-03-2B,"Exhaust and smoke fan, standby",03RC05,3,1.358,480,3,life safety,B,yes
 CF-03-2,Scrubber blower,03RC05,3,1.403,480,3,critical,A+B,yes
 UV-03-2,UV-C lamps,03RC05,3,0.37,277,1,normal,A,no
-SF-03-3A,Supply fan,03RC07,3,1.116,480,3,essential,A,yes
-SF-03-3B,Supply fan,03RC07,3,1.116,480,3,essential,B,yes
-SF-03-3C,Supply fan,03RC07,3,1.116,480,3,essential,A,yes
-SF-03-3D,"Supply fan, standby",03RC07,3,1.116,480,3,essential,B,yes
-RF-03-3A,Return fan,03RC07,3,1.545,480,3,essential,A,yes
-RF-03-3B,"Return fan, standby",03RC07,3,1.545,480,3,essential,B,yes
-CF-03-3,Scrubber blower,03RC07,3,0.885,480,3,critical,A+B,yes
-UV-03-3,UV-C lamps,03RC07,3,0.326,277,1,normal,A,no
+SF-03-3A,Supply fan,03RC07,3,1.103,480,3,essential,A,yes
+SF-03-3B,Supply fan,03RC07,3,1.103,480,3,essential,B,yes
+SF-03-3C,Supply fan,03RC07,3,1.103,480,3,essential,A,yes
+SF-03-3D,"Supply fan, standby",03RC07,3,1.103,480,3,essential,B,yes
+RF-03-3A,Return fan,03RC07,3,1.506,480,3,essential,A,yes
+RF-03-3B,"Return fan, standby",03RC07,3,1.506,480,3,essential,B,yes
+CF-03-3,Scrubber blower,03RC07,3,0.87,480,3,critical,A+B,yes
+UV-03-3,UV-C lamps,03RC07,3,0.324,277,1,normal,A,no
 SF-04-1A,Supply fan,04TC04,4,1.463,480,3,essential,A,yes
 SF-04-1B,Supply fan,04TC04,4,1.463,480,3,essential,B,yes
 SF-04-1C,Supply fan,04TC04,4,1.463,480,3,essential,A,yes
@@ -87,46 +87,36 @@ EF-05-3A,Exhaust and smoke fan,05RC07,5,0.742,277,1,life safety,A,yes
 EF-05-3B,"Exhaust and smoke fan, standby",05RC07,5,0.742,277,1,life safety,B,yes
 CF-05-3,Scrubber blower,05RC07,5,0.72,277,1,critical,A+B,yes
 UV-05-3,UV-C lamps,05RC07,5,0.365,277,1,normal,A,no
-SF-06-1A,Supply fan,06TC10,6,1.108,480,3,essential,A,yes
-SF-06-1B,Supply fan,06TC10,6,1.108,480,3,essential,B,yes
-SF-06-1C,Supply fan,06TC10,6,1.108,480,3,essential,A,yes
-SF-06-1D,"Supply fan, standby",06TC10,6,1.108,480,3,essential,B,yes
-RF-06-1A,Return fan,06TC10,6,0.853,480,3,essential,A,yes
-RF-06-1B,"Return fan, standby",06TC10,6,0.853,480,3,essential,B,yes
-EF-06-1A,Exhaust and smoke fan,06TC10,6,1.493,480,3,life safety,A,yes
-EF-06-1B,"Exhaust and smoke fan, standby",06TC10,6,1.493,480,3,life safety,B,yes
-CF-06-1,Scrubber blower,06TC10,6,1.035,480,3,critical,A+B,yes
-UV-06-1,UV-C lamps,06TC10,6,0.322,277,1,normal,A,no
-SF-06-2A,Supply fan,06TC18,6,0.981,480,3,essential,A,yes
-SF-06-2B,Supply fan,06TC18,6,0.981,480,3,essential,B,yes
-SF-06-2C,Supply fan,06TC18,6,0.981,480,3,essential,A,yes
-SF-06-2D,"Supply fan, standby",06TC18,6,0.981,480,3,essential,B,yes
-RF-06-2A,Return fan,06TC18,6,1.017,480,3,essential,A,yes
-RF-06-2B,"Return fan, standby",06TC18,6,1.017,480,3,essential,B,yes
-EF-06-2A,Exhaust and smoke fan,06TC18,6,0.704,277,1,life safety,A,yes
-EF-06-2B,"Exhaust and smoke fan, standby",06TC18,6,0.704,277,1,life safety,B,yes
-CF-06-2,Scrubber blower,06TC18,6,1.192,480,3,critical,A+B,yes
-UV-06-2,UV-C lamps,06TC18,6,0.3,277,1,normal,A,no
-SF-06-3A,Supply fan,06RC05,6,1.33,480,3,essential,A,yes
-SF-06-3B,Supply fan,06RC05,6,1.33,480,3,essential,B,yes
-SF-06-3C,Supply fan,06RC05,6,1.33,480,3,essential,A,yes
-SF-06-3D,"Supply fan, standby",06RC05,6,1.33,480,3,essential,B,yes
-RF-06-3A,Return fan,06RC05,6,0.863,480,3,essential,A,yes
-RF-06-3B,"Return fan, standby",06RC05,6,0.863,480,3,essential,B,yes
-EF-06-3A,Exhaust and smoke fan,06RC05,6,2.213,480,3,life safety,A,yes
-EF-06-3B,"Exhaust and smoke fan, standby",06RC05,6,2.213,480,3,life safety,B,yes
-CF-06-3,Scrubber blower,06RC05,6,0.787,480,3,critical,A+B,yes
-UV-06-3,UV-C lamps,06RC05,6,0.367,277,1,normal,A,no
-SF-06-4A,Supply fan,06RC07,6,1.867,480,3,essential,A,yes
-SF-06-4B,Supply fan,06RC07,6,1.867,480,3,essential,B,yes
-SF-06-4C,Supply fan,06RC07,6,1.867,480,3,essential,A,yes
-SF-06-4D,"Supply fan, standby",06RC07,6,1.867,480,3,essential,B,yes
-RF-06-4A,Return fan,06RC07,6,1.848,480,3,essential,A,yes
-RF-06-4B,"Return fan, standby",06RC07,6,1.848,480,3,essential,B,yes
-EF-06-4A,Exhaust and smoke fan,06RC07,6,1.68,480,3,life safety,A,yes
-EF-06-4B,"Exhaust and smoke fan, standby",06RC07,6,1.68,480,3,life safety,B,yes
-CF-06-4,Scrubber blower,06RC07,6,1.042,480,3,critical,A+B,yes
-UV-06-4,UV-C lamps,06RC07,6,0.462,277,1,normal,A,no
+SF-06-1A,Supply fan,06TC10,6,1.978,480,3,essential,A,yes
+SF-06-1B,Supply fan,06TC10,6,1.978,480,3,essential,B,yes
+SF-06-1C,Supply fan,06TC10,6,1.978,480,3,essential,A,yes
+SF-06-1D,"Supply fan, standby",06TC10,6,1.978,480,3,essential,B,yes
+RF-06-1A,Return fan,06TC10,6,1.824,480,3,essential,A,yes
+RF-06-1B,"Return fan, standby",06TC10,6,1.824,480,3,essential,B,yes
+EF-06-1A,Exhaust and smoke fan,06TC10,6,2.262,480,3,life safety,A,yes
+EF-06-1B,"Exhaust and smoke fan, standby",06TC10,6,2.262,480,3,life safety,B,yes
+CF-06-1,Scrubber blower,06TC10,6,1.98,480,3,critical,A+B,yes
+UV-06-1,UV-C lamps,06TC10,6,0.472,277,1,normal,A,no
+SF-06-2A,Supply fan,06RC05,6,1.229,480,3,essential,A,yes
+SF-06-2B,Supply fan,06RC05,6,1.229,480,3,essential,B,yes
+SF-06-2C,Supply fan,06RC05,6,1.229,480,3,essential,A,yes
+SF-06-2D,"Supply fan, standby",06RC05,6,1.229,480,3,essential,B,yes
+RF-06-2A,Return fan,06RC05,6,0.902,480,3,essential,A,yes
+RF-06-2B,"Return fan, standby",06RC05,6,0.902,480,3,essential,B,yes
+EF-06-2A,Exhaust and smoke fan,06RC05,6,1.798,480,3,life safety,A,yes
+EF-06-2B,"Exhaust and smoke fan, standby",06RC05,6,1.798,480,3,life safety,B,yes
+CF-06-2,Scrubber blower,06RC05,6,0.698,277,1,critical,A+B,yes
+UV-06-2,UV-C lamps,06RC05,6,0.348,277,1,normal,A,no
+SF-06-3A,Supply fan,06RC07,6,1.84,480,3,essential,A,yes
+SF-06-3B,Supply fan,06RC07,6,1.84,480,3,essential,B,yes
+SF-06-3C,Supply fan,06RC07,6,1.84,480,3,essential,A,yes
+SF-06-3D,"Supply fan, standby",06RC07,6,1.84,480,3,essential,B,yes
+RF-06-3A,Return fan,06RC07,6,1.812,480,3,essential,A,yes
+RF-06-3B,"Return fan, standby",06RC07,6,1.812,480,3,essential,B,yes
+EF-06-3A,Exhaust and smoke fan,06RC07,6,1.68,480,3,life safety,A,yes
+EF-06-3B,"Exhaust and smoke fan, standby",06RC07,6,1.68,480,3,life safety,B,yes
+CF-06-3,Scrubber blower,06RC07,6,1.005,480,3,critical,A+B,yes
+UV-06-3,UV-C lamps,06RC07,6,0.458,277,1,normal,A,no
 SF-07-1A,Supply fan,07TC14,7,1.292,480,3,essential,A,yes
 SF-07-1B,Supply fan,07TC14,7,1.292,480,3,essential,B,yes
 SF-07-1C,Supply fan,07TC14,7,1.292,480,3,essential,A,yes
@@ -197,66 +187,66 @@ EF-09-3A,Exhaust and smoke fan,09TK03,9,1.75,480,3,life safety,A,yes
 EF-09-3B,"Exhaust and smoke fan, standby",09TK03,9,1.75,480,3,life safety,B,yes
 CF-09-3,Scrubber blower,09TK03,9,1.05,480,3,critical,A+B,yes
 UV-09-3,UV-C lamps,09TK03,9,0.312,277,1,normal,A,no
-SF-10-1A,Supply fan,10TC16,10,1.189,480,3,essential,A,yes
-SF-10-1B,Supply fan,10TC16,10,1.189,480,3,essential,B,yes
-SF-10-1C,Supply fan,10TC16,10,1.189,480,3,essential,A,yes
-SF-10-1D,"Supply fan, standby",10TC16,10,1.189,480,3,essential,B,yes
-RF-10-1A,Return fan,10TC16,10,0.816,480,3,essential,A,yes
-RF-10-1B,"Return fan, standby",10TC16,10,0.816,480,3,essential,B,yes
-EF-10-1A,Exhaust and smoke fan,10TC16,10,1.946,480,3,life safety,A,yes
-EF-10-1B,"Exhaust and smoke fan, standby",10TC16,10,1.946,480,3,life safety,B,yes
-CF-10-1,Scrubber blower,10TC16,10,1.02,480,3,critical,A+B,yes
-UV-10-1,UV-C lamps,10TC16,10,0.334,277,1,normal,A,no
-SF-10-2A,Supply fan,10TC17,10,1.292,480,3,essential,A,yes
-SF-10-2B,Supply fan,10TC17,10,1.292,480,3,essential,B,yes
-SF-10-2C,Supply fan,10TC17,10,1.292,480,3,essential,A,yes
-SF-10-2D,"Supply fan, standby",10TC17,10,1.292,480,3,essential,B,yes
-RF-10-2A,Return fan,10TC17,10,0.626,277,1,essential,A,yes
-RF-10-2B,"Return fan, standby",10TC17,10,0.626,277,1,essential,B,yes
-EF-10-2A,Exhaust and smoke fan,10TC17,10,2.754,480,3,life safety,A,yes
-EF-10-2B,"Exhaust and smoke fan, standby",10TC17,10,2.754,480,3,life safety,B,yes
-CF-10-2,Scrubber blower,10TC17,10,1.02,480,3,critical,A+B,yes
-UV-10-2,UV-C lamps,10TC17,10,0.354,277,1,normal,A,no
-SF-10-3A,Supply fan,10TK04,10,1.209,480,3,essential,A,yes
-SF-10-3B,Supply fan,10TK04,10,1.209,480,3,essential,B,yes
-SF-10-3C,Supply fan,10TK04,10,1.209,480,3,essential,A,yes
-SF-10-3D,"Supply fan, standby",10TK04,10,1.209,480,3,essential,B,yes
-RF-10-3A,Return fan,10TK04,10,0.313,277,1,essential,A,yes
-RF-10-3B,"Return fan, standby",10TK04,10,0.313,277,1,essential,B,yes
+SF-10-1A,Supply fan,10TC16,10,1.182,480,3,essential,A,yes
+SF-10-1B,Supply fan,10TC16,10,1.182,480,3,essential,B,yes
+SF-10-1C,Supply fan,10TC16,10,1.182,480,3,essential,A,yes
+SF-10-1D,"Supply fan, standby",10TC16,10,1.182,480,3,essential,B,yes
+RF-10-1A,Return fan,10TC16,10,0.817,480,3,essential,A,yes
+RF-10-1B,"Return fan, standby",10TC16,10,0.817,480,3,essential,B,yes
+EF-10-1A,Exhaust and smoke fan,10TC16,10,1.958,480,3,life safety,A,yes
+EF-10-1B,"Exhaust and smoke fan, standby",10TC16,10,1.958,480,3,life safety,B,yes
+CF-10-1,Scrubber blower,10TC16,10,0.998,480,3,critical,A+B,yes
+UV-10-1,UV-C lamps,10TC16,10,0.333,277,1,normal,A,no
+SF-10-2A,Supply fan,10TC17,10,1.299,480,3,essential,A,yes
+SF-10-2B,Supply fan,10TC17,10,1.299,480,3,essential,B,yes
+SF-10-2C,Supply fan,10TC17,10,1.299,480,3,essential,A,yes
+SF-10-2D,"Supply fan, standby",10TC17,10,1.299,480,3,essential,B,yes
+RF-10-2A,Return fan,10TC17,10,0.644,277,1,essential,A,yes
+RF-10-2B,"Return fan, standby",10TC17,10,0.644,277,1,essential,B,yes
+EF-10-2A,Exhaust and smoke fan,10TC17,10,2.738,480,3,life safety,A,yes
+EF-10-2B,"Exhaust and smoke fan, standby",10TC17,10,2.738,480,3,life safety,B,yes
+CF-10-2,Scrubber blower,10TC17,10,1.042,480,3,critical,A+B,yes
+UV-10-2,UV-C lamps,10TC17,10,0.355,277,1,normal,A,no
+SF-10-3A,Supply fan,10TK04,10,1.2,480,3,essential,A,yes
+SF-10-3B,Supply fan,10TK04,10,1.2,480,3,essential,B,yes
+SF-10-3C,Supply fan,10TK04,10,1.2,480,3,essential,A,yes
+SF-10-3D,"Supply fan, standby",10TK04,10,1.2,480,3,essential,B,yes
+RF-10-3A,Return fan,10TK04,10,0.296,277,1,essential,A,yes
+RF-10-3B,"Return fan, standby",10TK04,10,0.296,277,1,essential,B,yes
 EF-10-3A,Exhaust and smoke fan,10TK04,10,3.135,480,3,life safety,A,yes
 EF-10-3B,"Exhaust and smoke fan, standby",10TK04,10,3.135,480,3,life safety,B,yes
-CF-10-3,Scrubber blower,10TK04,10,1.065,480,3,critical,A+B,yes
-UV-10-3,UV-C lamps,10TK04,10,0.343,277,1,normal,A,no
-SF-11-1A,Supply fan,11TC19,11,1.126,480,3,essential,A,yes
-SF-11-1B,Supply fan,11TC19,11,1.126,480,3,essential,B,yes
-SF-11-1C,Supply fan,11TC19,11,1.126,480,3,essential,A,yes
-SF-11-1D,"Supply fan, standby",11TC19,11,1.126,480,3,essential,B,yes
-RF-11-1A,Return fan,11TC19,11,0.78,480,3,essential,A,yes
-RF-11-1B,"Return fan, standby",11TC19,11,0.78,480,3,essential,B,yes
-EF-11-1A,Exhaust and smoke fan,11TC19,11,1.874,480,3,life safety,A,yes
-EF-11-1B,"Exhaust and smoke fan, standby",11TC19,11,1.874,480,3,life safety,B,yes
+CF-10-3,Scrubber blower,10TK04,10,1.058,480,3,critical,A+B,yes
+UV-10-3,UV-C lamps,10TK04,10,0.342,277,1,normal,A,no
+SF-11-1A,Supply fan,11TC19,11,1.249,480,3,essential,A,yes
+SF-11-1B,Supply fan,11TC19,11,1.249,480,3,essential,B,yes
+SF-11-1C,Supply fan,11TC19,11,1.249,480,3,essential,A,yes
+SF-11-1D,"Supply fan, standby",11TC19,11,1.249,480,3,essential,B,yes
+RF-11-1A,Return fan,11TC19,11,0.376,277,1,essential,A,yes
+RF-11-1B,"Return fan, standby",11TC19,11,0.376,277,1,essential,B,yes
+EF-11-1A,Exhaust and smoke fan,11TC19,11,3.208,480,3,life safety,A,yes
+EF-11-1B,"Exhaust and smoke fan, standby",11TC19,11,3.208,480,3,life safety,B,yes
 CF-11-1,Scrubber blower,11TC19,11,0.922,480,3,critical,A+B,yes
-UV-11-1,UV-C lamps,11TC19,11,0.325,277,1,normal,A,no
-SF-11-2A,Supply fan,11TC20,11,1.029,480,3,essential,A,yes
-SF-11-2B,Supply fan,11TC20,11,1.029,480,3,essential,B,yes
-SF-11-2C,Supply fan,11TC20,11,1.029,480,3,essential,A,yes
-SF-11-2D,"Supply fan, standby",11TC20,11,1.029,480,3,essential,B,yes
-RF-11-2A,Return fan,11TC20,11,0.732,277,1,essential,A,yes
-RF-11-2B,"Return fan, standby",11TC20,11,0.732,277,1,essential,B,yes
-EF-11-2A,Exhaust and smoke fan,11TC20,11,1.653,480,3,life safety,A,yes
-EF-11-2B,"Exhaust and smoke fan, standby",11TC20,11,1.653,480,3,life safety,B,yes
-CF-11-2,Scrubber blower,11TC20,11,0.863,480,3,critical,A+B,yes
-UV-11-2,UV-C lamps,11TC20,11,0.305,277,1,normal,A,no
-SF-11-3A,Supply fan,11TC30,11,1.252,480,3,essential,A,yes
-SF-11-3B,Supply fan,11TC30,11,1.252,480,3,essential,B,yes
-SF-11-3C,Supply fan,11TC30,11,1.252,480,3,essential,A,yes
-SF-11-3D,"Supply fan, standby",11TC30,11,1.252,480,3,essential,B,yes
-RF-11-3A,Return fan,11TC30,11,0.758,480,3,essential,A,yes
-RF-11-3B,"Return fan, standby",11TC30,11,0.758,480,3,essential,B,yes
-EF-11-3A,Exhaust and smoke fan,11TC30,11,2.235,480,3,life safety,A,yes
-EF-11-3B,"Exhaust and smoke fan, standby",11TC30,11,2.235,480,3,life safety,B,yes
-CF-11-3,Scrubber blower,11TC30,11,1.305,480,3,critical,A+B,yes
-UV-11-3,UV-C lamps,11TC30,11,0.344,277,1,normal,A,no
+UV-11-1,UV-C lamps,11TC19,11,0.345,277,1,normal,A,no
+SF-11-2A,Supply fan,11TC20,11,0.903,480,3,essential,A,yes
+SF-11-2B,Supply fan,11TC20,11,0.903,480,3,essential,B,yes
+SF-11-2C,Supply fan,11TC20,11,0.903,480,3,essential,A,yes
+SF-11-2D,"Supply fan, standby",11TC20,11,0.903,480,3,essential,B,yes
+RF-11-2A,Return fan,11TC20,11,0.735,277,1,essential,A,yes
+RF-11-2B,"Return fan, standby",11TC20,11,0.735,277,1,essential,B,yes
+EF-11-2A,Exhaust and smoke fan,11TC20,11,1.233,480,3,life safety,A,yes
+EF-11-2B,"Exhaust and smoke fan, standby",11TC20,11,1.233,480,3,life safety,B,yes
+CF-11-2,Scrubber blower,11TC20,11,0.75,480,3,critical,A+B,yes
+UV-11-2,UV-C lamps,11TC20,11,0.282,277,1,normal,A,no
+SF-11-3A,Supply fan,11TC30,11,1.285,480,3,essential,A,yes
+SF-11-3B,Supply fan,11TC30,11,1.285,480,3,essential,B,yes
+SF-11-3C,Supply fan,11TC30,11,1.285,480,3,essential,A,yes
+SF-11-3D,"Supply fan, standby",11TC30,11,1.285,480,3,essential,B,yes
+RF-11-3A,Return fan,11TC30,11,1.242,480,3,essential,A,yes
+RF-11-3B,"Return fan, standby",11TC30,11,1.242,480,3,essential,B,yes
+EF-11-3A,Exhaust and smoke fan,11TC30,11,1.385,480,3,life safety,A,yes
+EF-11-3B,"Exhaust and smoke fan, standby",11TC30,11,1.385,480,3,life safety,B,yes
+CF-11-3,Scrubber blower,11TC30,11,1.38,480,3,critical,A+B,yes
+UV-11-3,UV-C lamps,11TC30,11,0.348,277,1,normal,A,no
 SF-12-1A,Supply fan,12TC19,12,1.684,480,3,essential,A,yes
 SF-12-1B,Supply fan,12TC19,12,1.684,480,3,essential,B,yes
 SF-12-1C,Supply fan,12TC19,12,1.684,480,3,essential,A,yes
@@ -413,102 +403,94 @@ EF-23-10A,Exhaust and smoke fan,23ES04,23,0.717,277,1,life safety,A,yes
 EF-23-10B,"Exhaust and smoke fan, standby",23ES04,23,0.717,277,1,life safety,B,yes
 CF-23-10,Scrubber blower,23ES04,23,0.855,480,3,critical,A+B,yes
 UV-23-10,UV-C lamps,23ES04,23,0.253,277,1,normal,A,no
-SF-24-1A,Supply fan,24EM01,24,1.304,480,3,essential,A,yes
-SF-24-1B,Supply fan,24EM01,24,1.304,480,3,essential,B,yes
-SF-24-1C,Supply fan,24EM01,24,1.304,480,3,essential,A,yes
-SF-24-1D,"Supply fan, standby",24EM01,24,1.304,480,3,essential,B,yes
-RF-24-1A,Return fan,24EM01,24,0.92,480,3,essential,A,yes
-RF-24-1B,"Return fan, standby",24EM01,24,0.92,480,3,essential,B,yes
-EF-24-1A,Exhaust and smoke fan,24EM01,24,2.117,480,3,life safety,A,yes
-EF-24-1B,"Exhaust and smoke fan, standby",24EM01,24,2.117,480,3,life safety,B,yes
-CF-24-1,Scrubber blower,24EM01,24,0.75,480,3,critical,A+B,yes
-UV-24-1,UV-C lamps,24EM01,24,0.353,277,1,normal,A,no
-SF-24-2A,Supply fan,24EM02,24,0.892,480,3,essential,A,yes
-SF-24-2B,Supply fan,24EM02,24,0.892,480,3,essential,B,yes
-SF-24-2C,Supply fan,24EM02,24,0.892,480,3,essential,A,yes
-SF-24-2D,"Supply fan, standby",24EM02,24,0.892,480,3,essential,B,yes
-RF-24-2A,Return fan,24EM02,24,0.553,277,1,essential,A,yes
-RF-24-2B,"Return fan, standby",24EM02,24,0.553,277,1,essential,B,yes
-EF-24-2A,Exhaust and smoke fan,24EM02,24,1.596,480,3,life safety,A,yes
-EF-24-2B,"Exhaust and smoke fan, standby",24EM02,24,1.596,480,3,life safety,B,yes
-CF-24-2,Scrubber blower,24EM02,24,0.525,277,1,critical,A+B,yes
-UV-24-2,UV-C lamps,24EM02,24,0.284,277,1,normal,A,no
-SF-24-3A,Supply fan,24EN129,24,1.32,480,3,essential,A,yes
-SF-24-3B,Supply fan,24EN129,24,1.32,480,3,essential,B,yes
-SF-24-3C,Supply fan,24EN129,24,1.32,480,3,essential,A,yes
-SF-24-3D,"Supply fan, standby",24EN129,24,1.32,480,3,essential,B,yes
-RF-24-3A,Return fan,24EN129,24,0.809,480,3,essential,A,yes
-RF-24-3B,"Return fan, standby",24EN129,24,0.809,480,3,essential,B,yes
-EF-24-3A,Exhaust and smoke fan,24EN129,24,2.392,480,3,life safety,A,yes
-EF-24-3B,"Exhaust and smoke fan, standby",24EN129,24,2.392,480,3,life safety,B,yes
-CF-24-3,Scrubber blower,24EN129,24,0.863,480,3,critical,A+B,yes
-UV-24-3,UV-C lamps,24EN129,24,0.35,277,1,normal,A,no
-SF-24-4A,Supply fan,24EN140,24,1.305,480,3,essential,A,yes
-SF-24-4B,Supply fan,24EN140,24,1.305,480,3,essential,B,yes
-SF-24-4C,Supply fan,24EN140,24,1.305,480,3,essential,A,yes
-SF-24-4D,"Supply fan, standby",24EN140,24,1.305,480,3,essential,B,yes
-RF-24-4A,Return fan,24EN140,24,0.271,277,1,essential,A,yes
-RF-24-4B,"Return fan, standby",24EN140,24,0.271,277,1,essential,B,yes
-EF-24-4A,Exhaust and smoke fan,24EN140,24,3.63,480,3,life safety,A,yes
-EF-24-4B,"Exhaust and smoke fan, standby",24EN140,24,3.63,480,3,life safety,B,yes
-CF-24-4,Scrubber blower,24EN140,24,0.705,277,1,critical,A+B,yes
-UV-24-4,UV-C lamps,24EN140,24,0.349,277,1,normal,A,no
-SF-24-5A,Supply fan,24EN04,24,1.325,480,3,essential,A,yes
-SF-24-5B,Supply fan,24EN04,24,1.325,480,3,essential,B,yes
-SF-24-5C,Supply fan,24EN04,24,1.325,480,3,essential,A,yes
-SF-24-5D,"Supply fan, standby",24EN04,24,1.325,480,3,essential,B,yes
-RF-24-5A,Return fan,24EN04,24,2.221,480,3,essential,A,yes
-RF-24-5B,"Return fan, standby",24EN04,24,2.221,480,3,essential,B,yes
-CF-24-5,Scrubber blower,24EN04,24,0.562,277,1,critical,A+B,yes
-UV-24-5,UV-C lamps,24EN04,24,0.333,277,1,normal,A,no
-SF-24-6A,Supply fan,24EP04,24,1.327,480,3,essential,A,yes
-SF-24-6B,Supply fan,24EP04,24,1.327,480,3,essential,B,yes
-SF-24-6C,Supply fan,24EP04,24,1.327,480,3,essential,A,yes
-SF-24-6D,"Supply fan, standby",24EP04,24,1.327,480,3,essential,B,yes
-RF-24-6A,Return fan,24EP04,24,1.833,480,3,essential,A,yes
-RF-24-6B,"Return fan, standby",24EP04,24,1.833,480,3,essential,B,yes
-EF-24-6A,Exhaust and smoke fan,24EP04,24,0.311,277,1,life safety,A,yes
-EF-24-6B,"Exhaust and smoke fan, standby",24EP04,24,0.311,277,1,life safety,B,yes
-CF-24-6,Scrubber blower,24EP04,24,0.66,277,1,critical,A+B,yes
-UV-24-6,UV-C lamps,24EP04,24,0.349,277,1,normal,A,no
-SF-24-7A,Supply fan,24ES04,24,1.016,480,3,essential,A,yes
-SF-24-7B,Supply fan,24ES04,24,1.016,480,3,essential,B,yes
-SF-24-7C,Supply fan,24ES04,24,1.016,480,3,essential,A,yes
-SF-24-7D,"Supply fan, standby",24ES04,24,1.016,480,3,essential,B,yes
-RF-24-7A,Return fan,24ES04,24,1.369,480,3,essential,A,yes
-RF-24-7B,"Return fan, standby",24ES04,24,1.369,480,3,essential,B,yes
-EF-24-7A,Exhaust and smoke fan,24ES04,24,0.311,277,1,life safety,A,yes
-EF-24-7B,"Exhaust and smoke fan, standby",24ES04,24,0.311,277,1,life safety,B,yes
-CF-24-7,Scrubber blower,24ES04,24,0.532,277,1,critical,A+B,yes
-UV-24-7,UV-C lamps,24ES04,24,0.295,277,1,normal,A,no
-SF-24-8A,Supply fan,24EN26,24,0.563,277,1,essential,A,yes
-SF-24-8B,Supply fan,24EN26,24,0.563,277,1,essential,B,yes
-SF-24-8C,Supply fan,24EN26,24,0.563,277,1,essential,A,yes
-SF-24-8D,"Supply fan, standby",24EN26,24,0.563,277,1,essential,B,yes
-RF-24-8A,Return fan,24EN26,24,0.699,277,1,essential,A,yes
-RF-24-8B,"Return fan, standby",24EN26,24,0.699,277,1,essential,B,yes
-EF-24-8A,Exhaust and smoke fan,24EN26,24,0.121,277,1,life safety,A,yes
-EF-24-8B,"Exhaust and smoke fan, standby",24EN26,24,0.121,277,1,life safety,B,yes
-CF-24-8,Scrubber blower,24EN26,24,0.33,277,1,critical,A+B,yes
-UV-24-8,UV-C lamps,24EN26,24,0.226,277,1,normal,A,no
-SF-24-9A,Supply fan,24EN25,24,0.567,277,1,essential,A,yes
-SF-24-9B,Supply fan,24EN25,24,0.567,277,1,essential,B,yes
-SF-24-9C,Supply fan,24EN25,24,0.567,277,1,essential,A,yes
-SF-24-9D,"Supply fan, standby",24EN25,24,0.567,277,1,essential,B,yes
-RF-24-9A,Return fan,24EN25,24,0.709,277,1,essential,A,yes
-RF-24-9B,"Return fan, standby",24EN25,24,0.709,277,1,essential,B,yes
-EF-24-9A,Exhaust and smoke fan,24EN25,24,0.121,277,1,life safety,A,yes
-EF-24-9B,"Exhaust and smoke fan, standby",24EN25,24,0.121,277,1,life safety,B,yes
-CF-24-9,Scrubber blower,24EN25,24,0.33,277,1,critical,A+B,yes
-UV-24-9,UV-C lamps,24EN25,24,0.226,277,1,normal,A,no
-SF-24-10A,Supply fan,24EN09,24,0.543,277,1,essential,A,yes
-SF-24-10B,Supply fan,24EN09,24,0.543,277,1,essential,B,yes
-SF-24-10C,Supply fan,24EN09,24,0.543,277,1,essential,A,yes
-SF-24-10D,"Supply fan, standby",24EN09,24,0.543,277,1,essential,B,yes
-RF-24-10A,Return fan,24EN09,24,0.776,480,3,essential,A,yes
-RF-24-10B,"Return fan, standby",24EN09,24,0.776,480,3,essential,B,yes
-CF-24-10,Scrubber blower,24EN09,24,0.367,277,1,critical,A+B,yes
-UV-24-10,UV-C lamps,24EN09,24,0.212,277,1,normal,A,no
+SF-24-1A,Supply fan,24EM01,24,0.7,277,1,essential,A,yes
+SF-24-1B,Supply fan,24EM01,24,0.7,277,1,essential,B,yes
+SF-24-1C,Supply fan,24EM01,24,0.7,277,1,essential,A,yes
+SF-24-1D,"Supply fan, standby",24EM01,24,0.7,277,1,essential,B,yes
+RF-24-1A,Return fan,24EM01,24,0.597,277,1,essential,A,yes
+RF-24-1B,"Return fan, standby",24EM01,24,0.597,277,1,essential,B,yes
+EF-24-1A,Exhaust and smoke fan,24EM01,24,0.884,480,3,life safety,A,yes
+EF-24-1B,"Exhaust and smoke fan, standby",24EM01,24,0.884,480,3,life safety,B,yes
+CF-24-1,Scrubber blower,24EM01,24,0.345,277,1,critical,A+B,yes
+UV-24-1,UV-C lamps,24EM01,24,0.249,277,1,normal,A,no
+SF-24-2A,Supply fan,24EM02,24,1.693,480,3,essential,A,yes
+SF-24-2B,Supply fan,24EM02,24,1.693,480,3,essential,B,yes
+SF-24-2C,Supply fan,24EM02,24,1.693,480,3,essential,A,yes
+SF-24-2D,"Supply fan, standby",24EM02,24,1.693,480,3,essential,B,yes
+RF-24-2A,Return fan,24EM02,24,0.979,480,3,essential,A,yes
+RF-24-2B,"Return fan, standby",24EM02,24,0.979,480,3,essential,B,yes
+EF-24-2A,Exhaust and smoke fan,24EM02,24,3.333,480,3,life safety,A,yes
+EF-24-2B,"Exhaust and smoke fan, standby",24EM02,24,3.333,480,3,life safety,B,yes
+CF-24-2,Scrubber blower,24EM02,24,1.08,480,3,critical,A+B,yes
+UV-24-2,UV-C lamps,24EM02,24,0.423,277,1,normal,A,no
+SF-24-3A,Supply fan,24EN129,24,1.503,480,3,essential,A,yes
+SF-24-3B,Supply fan,24EN129,24,1.503,480,3,essential,B,yes
+SF-24-3C,Supply fan,24EN129,24,1.503,480,3,essential,A,yes
+SF-24-3D,"Supply fan, standby",24EN129,24,1.503,480,3,essential,B,yes
+RF-24-3A,Return fan,24EN129,24,1.187,480,3,essential,A,yes
+RF-24-3B,"Return fan, standby",24EN129,24,1.187,480,3,essential,B,yes
+EF-24-3A,Exhaust and smoke fan,24EN129,24,2.185,480,3,life safety,A,yes
+EF-24-3B,"Exhaust and smoke fan, standby",24EN129,24,2.185,480,3,life safety,B,yes
+CF-24-3,Scrubber blower,24EN129,24,0.825,480,3,critical,A+B,yes
+UV-24-3,UV-C lamps,24EN129,24,0.384,277,1,normal,A,no
+SF-24-4A,Supply fan,24EN140,24,1.705,480,3,essential,A,yes
+SF-24-4B,Supply fan,24EN140,24,1.705,480,3,essential,B,yes
+SF-24-4C,Supply fan,24EN140,24,1.705,480,3,essential,A,yes
+SF-24-4D,"Supply fan, standby",24EN140,24,1.705,480,3,essential,B,yes
+RF-24-4A,Return fan,24EN140,24,0.935,480,3,essential,A,yes
+RF-24-4B,"Return fan, standby",24EN140,24,0.935,480,3,essential,B,yes
+EF-24-4A,Exhaust and smoke fan,24EN140,24,3.437,480,3,life safety,A,yes
+EF-24-4B,"Exhaust and smoke fan, standby",24EN140,24,3.437,480,3,life safety,B,yes
+CF-24-4,Scrubber blower,24EN140,24,0.75,480,3,critical,A+B,yes
+UV-24-4,UV-C lamps,24EN140,24,0.414,277,1,normal,A,no
+SF-24-5A,Supply fan,24EN04,24,0.842,480,3,essential,A,yes
+SF-24-5B,Supply fan,24EN04,24,0.842,480,3,essential,B,yes
+SF-24-5C,Supply fan,24EN04,24,0.842,480,3,essential,A,yes
+SF-24-5D,"Supply fan, standby",24EN04,24,0.842,480,3,essential,B,yes
+RF-24-5A,Return fan,24EN04,24,1.262,480,3,essential,A,yes
+RF-24-5B,"Return fan, standby",24EN04,24,1.262,480,3,essential,B,yes
+CF-24-5,Scrubber blower,24EN04,24,0.472,277,1,critical,A+B,yes
+UV-24-5,UV-C lamps,24EN04,24,0.266,277,1,normal,A,no
+SF-24-6A,Supply fan,24EP04,24,0.941,480,3,essential,A,yes
+SF-24-6B,Supply fan,24EP04,24,0.941,480,3,essential,B,yes
+SF-24-6C,Supply fan,24EP04,24,0.941,480,3,essential,A,yes
+SF-24-6D,"Supply fan, standby",24EP04,24,0.941,480,3,essential,B,yes
+RF-24-6A,Return fan,24EP04,24,1.394,480,3,essential,A,yes
+RF-24-6B,"Return fan, standby",24EP04,24,1.394,480,3,essential,B,yes
+CF-24-6,Scrubber blower,24EP04,24,0.495,277,1,critical,A+B,yes
+UV-24-6,UV-C lamps,24EP04,24,0.285,277,1,normal,A,no
+SF-24-7A,Supply fan,24ES04,24,1.066,480,3,essential,A,yes
+SF-24-7B,Supply fan,24ES04,24,1.066,480,3,essential,B,yes
+SF-24-7C,Supply fan,24ES04,24,1.066,480,3,essential,A,yes
+SF-24-7D,"Supply fan, standby",24ES04,24,1.066,480,3,essential,B,yes
+RF-24-7A,Return fan,24ES04,24,1.599,480,3,essential,A,yes
+RF-24-7B,"Return fan, standby",24ES04,24,1.599,480,3,essential,B,yes
+CF-24-7,Scrubber blower,24ES04,24,0.562,277,1,critical,A+B,yes
+UV-24-7,UV-C lamps,24ES04,24,0.307,277,1,normal,A,no
+SF-24-8A,Supply fan,24EN26,24,0.624,277,1,essential,A,yes
+SF-24-8B,Supply fan,24EN26,24,0.624,277,1,essential,B,yes
+SF-24-8C,Supply fan,24EN26,24,0.624,277,1,essential,A,yes
+SF-24-8D,"Supply fan, standby",24EN26,24,0.624,277,1,essential,B,yes
+RF-24-8A,Return fan,24EN26,24,0.84,480,3,essential,A,yes
+RF-24-8B,"Return fan, standby",24EN26,24,0.84,480,3,essential,B,yes
+CF-24-8,Scrubber blower,24EN26,24,0.285,277,1,critical,A+B,yes
+UV-24-8,UV-C lamps,24EN26,24,0.235,277,1,normal,A,no
+SF-24-9A,Supply fan,24EN25,24,0.548,277,1,essential,A,yes
+SF-24-9B,Supply fan,24EN25,24,0.548,277,1,essential,B,yes
+SF-24-9C,Supply fan,24EN25,24,0.548,277,1,essential,A,yes
+SF-24-9D,"Supply fan, standby",24EN25,24,0.548,277,1,essential,B,yes
+RF-24-9A,Return fan,24EN25,24,0.736,277,1,essential,A,yes
+RF-24-9B,"Return fan, standby",24EN25,24,0.736,277,1,essential,B,yes
+CF-24-9,Scrubber blower,24EN25,24,0.27,277,1,critical,A+B,yes
+UV-24-9,UV-C lamps,24EN25,24,0.222,277,1,normal,A,no
+SF-24-10A,Supply fan,24EN09,24,0.26,277,1,essential,A,yes
+SF-24-10B,Supply fan,24EN09,24,0.26,277,1,essential,B,yes
+SF-24-10C,Supply fan,24EN09,24,0.26,277,1,essential,A,yes
+SF-24-10D,"Supply fan, standby",24EN09,24,0.26,277,1,essential,B,yes
+RF-24-10A,Return fan,24EN09,24,0.336,277,1,essential,A,yes
+RF-24-10B,"Return fan, standby",24EN09,24,0.336,277,1,essential,B,yes
+CF-24-10,Scrubber blower,24EN09,24,0.158,277,1,critical,A+B,yes
+UV-24-10,UV-C lamps,24EN09,24,0.17,277,1,normal,A,no
 SF-35-1A,Supply fan,35HM09,35,0.608,277,1,essential,A,yes
 SF-35-1B,Supply fan,35HM09,35,0.608,277,1,essential,B,yes
 SF-35-1C,Supply fan,35HM09,35,0.608,277,1,essential,A,yes
@@ -519,16 +501,16 @@ EF-35-1A,Exhaust and smoke fan,35HM09,35,1.45,480,3,life safety,A,yes
 EF-35-1B,"Exhaust and smoke fan, standby",35HM09,35,1.45,480,3,life safety,B,yes
 CF-35-1,Scrubber blower,35HM09,35,0.555,277,1,critical,A+B,yes
 UV-35-1,UV-C lamps,35HM09,35,0.229,277,1,normal,A,no
-SF-35-2A,Supply fan,35HF04,35,0.837,480,3,essential,A,yes
-SF-35-2B,Supply fan,35HF04,35,0.837,480,3,essential,B,yes
-SF-35-2C,Supply fan,35HF04,35,0.837,480,3,essential,A,yes
-SF-35-2D,"Supply fan, standby",35HF04,35,0.837,480,3,essential,B,yes
-RF-35-2A,Return fan,35HF04,35,0.627,277,1,essential,A,yes
-RF-35-2B,"Return fan, standby",35HF04,35,0.627,277,1,essential,B,yes
+SF-35-2A,Supply fan,35HF04,35,0.773,480,3,essential,A,yes
+SF-35-2B,Supply fan,35HF04,35,0.773,480,3,essential,B,yes
+SF-35-2C,Supply fan,35HF04,35,0.773,480,3,essential,A,yes
+SF-35-2D,"Supply fan, standby",35HF04,35,0.773,480,3,essential,B,yes
+RF-35-2A,Return fan,35HF04,35,0.541,277,1,essential,A,yes
+RF-35-2B,"Return fan, standby",35HF04,35,0.541,277,1,essential,B,yes
 EF-35-2A,Exhaust and smoke fan,35HF04,35,1.113,480,3,life safety,A,yes
 EF-35-2B,"Exhaust and smoke fan, standby",35HF04,35,1.113,480,3,life safety,B,yes
-CF-35-2,Scrubber blower,35HF04,35,0.885,480,3,critical,A+B,yes
-UV-35-2,UV-C lamps,35HF04,35,0.276,277,1,normal,A,no
+CF-35-2,Scrubber blower,35HF04,35,0.757,480,3,critical,A+B,yes
+UV-35-2,UV-C lamps,35HF04,35,0.264,277,1,normal,A,no
 SF-36-1A,Supply fan,36HM04,36,0.295,277,1,essential,A,yes
 SF-36-1B,Supply fan,36HM04,36,0.295,277,1,essential,B,yes
 SF-36-1C,Supply fan,36HM04,36,0.295,277,1,essential,A,yes
@@ -537,16 +519,16 @@ RF-36-1A,Return fan,36HM04,36,0.4,277,1,essential,A,yes
 RF-36-1B,"Return fan, standby",36HM04,36,0.4,277,1,essential,B,yes
 CF-36-1,Scrubber blower,36HM04,36,0.375,277,1,critical,A+B,yes
 UV-36-1,UV-C lamps,36HM04,36,0.176,277,1,normal,A,no
-SF-38-1A,Supply fan,38HC01,38,2.43,480,3,essential,A,yes
-SF-38-1B,Supply fan,38HC01,38,2.43,480,3,essential,B,yes
-SF-38-1C,Supply fan,38HC01,38,2.43,480,3,essential,A,yes
-SF-38-1D,"Supply fan, standby",38HC01,38,2.43,480,3,essential,B,yes
-RF-38-1A,Return fan,38HC01,38,1.688,480,3,essential,A,yes
-RF-38-1B,"Return fan, standby",38HC01,38,1.688,480,3,essential,B,yes
+SF-38-1A,Supply fan,38HC01,38,2.326,480,3,essential,A,yes
+SF-38-1B,Supply fan,38HC01,38,2.326,480,3,essential,B,yes
+SF-38-1C,Supply fan,38HC01,38,2.326,480,3,essential,A,yes
+SF-38-1D,"Supply fan, standby",38HC01,38,2.326,480,3,essential,B,yes
+RF-38-1A,Return fan,38HC01,38,1.544,480,3,essential,A,yes
+RF-38-1B,"Return fan, standby",38HC01,38,1.544,480,3,essential,B,yes
 EF-38-1A,Exhaust and smoke fan,38HC01,38,3.893,480,3,life safety,A,yes
 EF-38-1B,"Exhaust and smoke fan, standby",38HC01,38,3.893,480,3,life safety,B,yes
-CF-38-1,Scrubber blower,38HC01,38,0.885,480,3,critical,A+B,yes
-UV-38-1,UV-C lamps,38HC01,38,0.552,277,1,normal,A,no
+CF-38-1,Scrubber blower,38HC01,38,0.877,480,3,critical,A+B,yes
+UV-38-1,UV-C lamps,38HC01,38,0.534,277,1,normal,A,no
 FCU-01BF01-1,Fan coil unit,01BF01,1,0.273,277,1,critical,A,yes
 FCU-01BF01-2,Fan coil unit,01BF01,1,0.273,277,1,critical,A,yes
 FCU-01BF01-3,Fan coil unit,01BF01,1,0.273,277,1,critical,A,yes
@@ -611,8 +593,7 @@ FCU-03RP04,Fan coil unit,03RP04,3,0.14,277,1,normal,B,yes
 FCU-03RP05-1,Fan coil unit,03RP05,3,0.175,277,1,normal,B,yes
 FCU-03RP05-2,Fan coil unit,03RP05,3,0.175,277,1,normal,B,yes
 FCU-03RP06,Fan coil unit,03RP06,3,0.14,277,1,normal,B,yes
-FCU-03RS01-1,Fan coil unit,03RS01,3,0.175,277,1,normal,A,yes
-FCU-03RS01-2,Fan coil unit,03RS01,3,0.175,277,1,normal,A,yes
+FCU-03RS01,Fan coil unit,03RS01,3,0.056,277,1,critical,A,yes
 FCU-03RS02,Fan coil unit,03RS02,3,0.14,277,1,normal,A,yes
 FCU-03RS03-1,Fan coil unit,03RS03,3,0.175,277,1,normal,A,yes
 FCU-03RS03-2,Fan coil unit,03RS03,3,0.175,277,1,normal,A,yes
@@ -935,24 +916,20 @@ FCU-06RP01-1,Fan coil unit,06RP01,6,0.175,277,1,normal,B,yes
 FCU-06RP01-2,Fan coil unit,06RP01,6,0.175,277,1,normal,B,yes
 FCU-06RP02,Fan coil unit,06RP02,6,0.189,277,1,normal,B,yes
 FCU-06RP03,Fan coil unit,06RP03,6,0.014,277,1,normal,B,yes
-FCU-06RP04-1,Fan coil unit,06RP04,6,0.175,277,1,normal,B,yes
-FCU-06RP04-2,Fan coil unit,06RP04,6,0.175,277,1,normal,B,yes
+FCU-06RP04,Fan coil unit,06RP04,6,0.056,277,1,critical,B,yes
 FCU-06RP05,Fan coil unit,06RP05,6,0.189,277,1,normal,B,yes
 FCU-06RP06,Fan coil unit,06RP06,6,0.014,277,1,normal,B,yes
-FCU-06RP07-1,Fan coil unit,06RP07,6,0.175,277,1,normal,B,yes
-FCU-06RP07-2,Fan coil unit,06RP07,6,0.175,277,1,normal,B,yes
-FCU-06RP08,Fan coil unit,06RP08,6,0.189,277,1,normal,B,yes
+FCU-06RP07,Fan coil unit,06RP07,6,0.056,277,1,critical,B,yes
+FCU-06RP08,Fan coil unit,06RP08,6,0.031,277,1,normal,B,yes
 FCU-06RP09,Fan coil unit,06RP09,6,0.014,277,1,normal,B,yes
 FCU-06RS01-1,Fan coil unit,06RS01,6,0.175,277,1,normal,A,yes
 FCU-06RS01-2,Fan coil unit,06RS01,6,0.175,277,1,normal,A,yes
 FCU-06RS02,Fan coil unit,06RS02,6,0.189,277,1,normal,A,yes
 FCU-06RS03,Fan coil unit,06RS03,6,0.014,277,1,normal,A,yes
-FCU-06RS04-1,Fan coil unit,06RS04,6,0.175,277,1,normal,A,yes
-FCU-06RS04-2,Fan coil unit,06RS04,6,0.175,277,1,normal,A,yes
+FCU-06RS04,Fan coil unit,06RS04,6,0.056,277,1,critical,A,yes
 FCU-06RS05,Fan coil unit,06RS05,6,0.189,277,1,normal,A,yes
 FCU-06RS06,Fan coil unit,06RS06,6,0.014,277,1,normal,A,yes
-FCU-06RS07-1,Fan coil unit,06RS07,6,0.175,277,1,normal,A,yes
-FCU-06RS07-2,Fan coil unit,06RS07,6,0.175,277,1,normal,A,yes
+FCU-06RS07,Fan coil unit,06RS07,6,0.056,277,1,critical,A,yes
 FCU-06RS08,Fan coil unit,06RS08,6,0.189,277,1,normal,A,yes
 FCU-06RS09,Fan coil unit,06RS09,6,0.014,277,1,normal,A,yes
 FCU-06RV04,Fan coil unit,06RV04,6,0.014,277,1,critical,B,yes
@@ -995,13 +972,13 @@ FCU-06TK02,Fan coil unit,06TK02,6,0.081,277,1,normal,B,yes
 FCU-06TK03,Fan coil unit,06TK03,6,0.102,277,1,normal,A,yes
 FCU-06TK04,Fan coil unit,06TK04,6,0.067,277,1,normal,B,yes
 FCU-06TP01,Fan coil unit,06TP01,6,0.084,277,1,normal,B,yes
-FCU-06TP02,Fan coil unit,06TP02,6,0.154,277,1,normal,B,yes
+FCU-06TP02,Fan coil unit,06TP02,6,0.056,277,1,critical,B,yes
 CRAH-06TP03-1,Precision cooler,06TP03,6,1.06,480,3,critical,A,yes
 CRAH-06TP03-2,Precision cooler,06TP03,6,1.06,480,3,critical,B,yes
 CRAH-06TP03-3,"Precision cooler, standby",06TP03,6,1.06,480,3,critical,A,yes
 FCU-06TP04,Fan coil unit,06TP04,6,0.084,277,1,normal,B,yes
 FCU-06TS01,Fan coil unit,06TS01,6,0.084,277,1,normal,A,yes
-FCU-06TS02,Fan coil unit,06TS02,6,0.154,277,1,normal,A,yes
+FCU-06TS02,Fan coil unit,06TS02,6,0.056,277,1,critical,A,yes
 CRAH-06TS03-1,Precision cooler,06TS03,6,1.06,480,3,critical,A,yes
 CRAH-06TS03-2,Precision cooler,06TS03,6,1.06,480,3,critical,B,yes
 CRAH-06TS03-3,"Precision cooler, standby",06TS03,6,1.06,480,3,critical,A,yes
@@ -1102,7 +1079,7 @@ FCU-08TC31,Fan coil unit,08TC31,8,0.031,277,1,normal,A,yes
 FCU-08TF01,Fan coil unit,08TF01,8,0.035,277,1,normal,A,yes
 FCU-08TK01,Fan coil unit,08TK01,8,0.081,277,1,normal,A,yes
 FCU-08TK02,Fan coil unit,08TK02,8,0.081,277,1,normal,B,yes
-FCU-08TK03,Fan coil unit,08TK03,8,0.077,277,1,normal,A,yes
+FCU-08TK03,Fan coil unit,08TK03,8,0.087,277,1,normal,A,yes
 FCU-08TK04,Fan coil unit,08TK04,8,0.067,277,1,normal,B,yes
 FCU-08TP01,Fan coil unit,08TP01,8,0.035,277,1,normal,B,yes
 FCU-08TP02,Fan coil unit,08TP02,8,0.035,277,1,normal,B,yes
@@ -1169,7 +1146,7 @@ FCU-09TC31,Fan coil unit,09TC31,9,0.014,277,1,normal,A,yes
 FCU-09TF01,Fan coil unit,09TF01,9,0.084,277,1,normal,A,yes
 FCU-09TK01,Fan coil unit,09TK01,9,0.073,277,1,normal,A,yes
 FCU-09TK02,Fan coil unit,09TK02,9,0.073,277,1,normal,B,yes
-FCU-09TK03,Fan coil unit,09TK03,9,0.063,277,1,normal,A,yes
+FCU-09TK03,Fan coil unit,09TK03,9,0.067,277,1,normal,A,yes
 FCU-09TK04,Fan coil unit,09TK04,9,0.067,277,1,normal,B,yes
 FCU-09TP01-1,Fan coil unit,09TP01,9,0.241,277,1,normal,B,yes
 FCU-09TP01-2,Fan coil unit,09TP01,9,0.241,277,1,normal,B,yes
@@ -1198,7 +1175,7 @@ FCU-10TA03,Fan coil unit,10TA03,10,0.035,277,1,normal,A,yes
 FCU-10TA04,Fan coil unit,10TA04,10,0.035,277,1,normal,A,yes
 FCU-10TC01,Fan coil unit,10TC01,10,0.119,277,1,critical,A,yes
 FCU-10TC02,Fan coil unit,10TC02,10,0.119,277,1,critical,A,yes
-FCU-10TC03,Fan coil unit,10TC03,10,0.172,277,1,normal,B,yes
+FCU-10TC03,Fan coil unit,10TC03,10,0.084,277,1,normal,B,yes
 FCU-10TC04,Fan coil unit,10TC04,10,0.189,277,1,normal,B,yes
 FCU-10TC05,Fan coil unit,10TC05,10,0.021,277,1,normal,A,yes
 FCU-10TC06,Fan coil unit,10TC06,10,0.021,277,1,normal,B,yes
@@ -1245,6 +1222,7 @@ FCU-10TC43,Fan coil unit,10TC43,10,0.014,277,1,normal,A,yes
 FCU-10TC44,Fan coil unit,10TC44,10,0.014,277,1,normal,B,yes
 FCU-10TC45,Fan coil unit,10TC45,10,0.031,277,1,normal,A,yes
 FCU-10TC46,Fan coil unit,10TC46,10,0.028,277,1,normal,B,yes
+FCU-10TC47,Fan coil unit,10TC47,10,0.081,277,1,normal,B,yes
 FCU-10TF01,Fan coil unit,10TF01,10,0.084,277,1,normal,A,yes
 FCU-10TK01,Fan coil unit,10TK01,10,0.196,277,1,normal,A,yes
 FCU-10TK02,Fan coil unit,10TK02,10,0.196,277,1,normal,B,yes
@@ -1277,7 +1255,7 @@ FCU-11TA05,Fan coil unit,11TA05,11,0.014,277,1,normal,A,yes
 FCU-11TA06,Fan coil unit,11TA06,11,0.035,277,1,normal,A,yes
 FCU-11TC01,Fan coil unit,11TC01,11,0.119,277,1,critical,A,yes
 FCU-11TC02,Fan coil unit,11TC02,11,0.119,277,1,critical,A,yes
-FCU-11TC03,Fan coil unit,11TC03,11,0.161,277,1,normal,B,yes
+FCU-11TC03,Fan coil unit,11TC03,11,0.168,277,1,normal,B,yes
 FCU-11TC04,Fan coil unit,11TC04,11,0.189,277,1,normal,B,yes
 FCU-11TC05,Fan coil unit,11TC05,11,0.021,277,1,normal,A,yes
 FCU-11TC06,Fan coil unit,11TC06,11,0.021,277,1,normal,B,yes
@@ -1754,10 +1732,10 @@ FCU-24EK05,Fan coil unit,24EK05,24,0.014,277,1,normal,A,yes
 FCU-24EK06,Fan coil unit,24EK06,24,0.014,277,1,normal,B,yes
 FCU-24EK07,Fan coil unit,24EK07,24,0.014,277,1,normal,A,yes
 FCU-24EK08,Fan coil unit,24EK08,24,0.014,277,1,normal,B,yes
-FCU-24EK09,Fan coil unit,24EK09,24,0.112,277,1,normal,A,yes
-FCU-24EK10,Fan coil unit,24EK10,24,0.112,277,1,normal,B,yes
-FCU-24EK11,Fan coil unit,24EK11,24,0.049,277,1,normal,A,yes
-FCU-24EK12,Fan coil unit,24EK12,24,0.049,277,1,normal,B,yes
+FCU-24EK09,Fan coil unit,24EK09,24,0.108,277,1,normal,A,yes
+FCU-24EK10,Fan coil unit,24EK10,24,0.108,277,1,normal,B,yes
+FCU-24EK11,Fan coil unit,24EK11,24,0.045,277,1,normal,A,yes
+FCU-24EK12,Fan coil unit,24EK12,24,0.045,277,1,normal,B,yes
 FCU-24EM01,Fan coil unit,24EM01,24,0.115,277,1,normal,B,yes
 FCU-24EM02,Fan coil unit,24EM02,24,0.115,277,1,normal,A,yes
 FCU-24EM03,Fan coil unit,24EM03,24,0.087,277,1,normal,B,yes
@@ -1789,8 +1767,8 @@ CAU-24EN105-2,Crop air unit,24EN105,24,0.36,277,1,normal,B,yes
 CAU-24EN106-1,Crop air unit,24EN106,24,0.475,277,1,normal,B,yes
 CAU-24EN106-2,Crop air unit,24EN106,24,0.475,277,1,normal,B,yes
 CAU-24EN106-3,Crop air unit,24EN106,24,0.475,277,1,normal,B,yes
-FCU-24EN107-1,Fan coil unit,24EN107,24,0.277,277,1,critical,A,yes
-FCU-24EN107-2,Fan coil unit,24EN107,24,0.277,277,1,critical,A,yes
+FCU-24EN107-1,Fan coil unit,24EN107,24,0.273,277,1,critical,A,yes
+FCU-24EN107-2,Fan coil unit,24EN107,24,0.273,277,1,critical,A,yes
 FCU-24EN108-1,Fan coil unit,24EN108,24,0.168,277,1,critical,A,yes
 FCU-24EN108-2,Fan coil unit,24EN108,24,0.168,277,1,critical,A,yes
 FCU-24EN109-1,Fan coil unit,24EN109,24,0.193,277,1,critical,A,yes
@@ -1823,8 +1801,8 @@ FCU-24EN121-1,Fan coil unit,24EN121,24,0.193,277,1,critical,B,yes
 FCU-24EN121-2,Fan coil unit,24EN121,24,0.193,277,1,critical,B,yes
 FCU-24EN122-1,Fan coil unit,24EN122,24,0.168,277,1,critical,B,yes
 FCU-24EN122-2,Fan coil unit,24EN122,24,0.168,277,1,critical,B,yes
-FCU-24EN123-1,Fan coil unit,24EN123,24,0.277,277,1,critical,B,yes
-FCU-24EN123-2,Fan coil unit,24EN123,24,0.277,277,1,critical,B,yes
+FCU-24EN123-1,Fan coil unit,24EN123,24,0.273,277,1,critical,B,yes
+FCU-24EN123-2,Fan coil unit,24EN123,24,0.273,277,1,critical,B,yes
 FCU-24EN124,Fan coil unit,24EN124,24,0.018,277,1,critical,A,yes
 FCU-24EN125,Fan coil unit,24EN125,24,0.28,277,1,normal,A,yes
 FCU-24EN126,Fan coil unit,24EN126,24,0.28,277,1,normal,B,yes
@@ -1852,25 +1830,25 @@ FCU-24EN138-1,Fan coil unit,24EN138,24,0.193,277,1,critical,B,yes
 FCU-24EN138-2,Fan coil unit,24EN138,24,0.193,277,1,critical,B,yes
 FCU-24EN139-1,Fan coil unit,24EN139,24,0.248,277,1,critical,B,yes
 FCU-24EN139-2,Fan coil unit,24EN139,24,0.248,277,1,critical,B,yes
-FCU-24EN14,Fan coil unit,24EN14,24,0.018,277,1,normal,A,yes
+FCU-24EN14,Fan coil unit,24EN14,24,0.014,277,1,normal,A,yes
 FCU-24EN140,Fan coil unit,24EN140,24,0.119,277,1,normal,B,yes
 FCU-24EN141,Fan coil unit,24EN141,24,0.255,277,1,critical,B,yes
 FCU-24EN15,Fan coil unit,24EN15,24,0.014,277,1,normal,A,yes
 FCU-24EN16,Fan coil unit,24EN16,24,0.014,277,1,normal,B,yes
-FCU-24EN17,Fan coil unit,24EN17,24,0.018,277,1,normal,B,yes
+FCU-24EN17,Fan coil unit,24EN17,24,0.014,277,1,normal,B,yes
 FCU-24EN18,Fan coil unit,24EN18,24,0.018,277,1,normal,B,yes
 FCU-24EN19,Fan coil unit,24EN19,24,0.018,277,1,normal,B,yes
 FCU-24EN20,Fan coil unit,24EN20,24,0.018,277,1,normal,B,yes
 FCU-24EN21,Fan coil unit,24EN21,24,0.014,277,1,normal,A,yes
 FCU-24EN22,Fan coil unit,24EN22,24,0.014,277,1,normal,B,yes
-FCU-24EN23,Fan coil unit,24EN23,24,0.025,277,1,normal,A,yes
-FCU-24EN24,Fan coil unit,24EN24,24,0.025,277,1,normal,B,yes
+FCU-24EN23,Fan coil unit,24EN23,24,0.021,277,1,normal,A,yes
+FCU-24EN24,Fan coil unit,24EN24,24,0.021,277,1,normal,B,yes
 FCU-24EN25,Fan coil unit,24EN25,24,0.025,277,1,normal,A,yes
 FCU-24EN26,Fan coil unit,24EN26,24,0.025,277,1,normal,B,yes
-FCU-24EN27,Fan coil unit,24EN27,24,0.038,277,1,normal,A,yes
-FCU-24EN28,Fan coil unit,24EN28,24,0.038,277,1,normal,B,yes
-FCU-24EN29,Fan coil unit,24EN29,24,0.035,277,1,normal,A,yes
-FCU-24EN30,Fan coil unit,24EN30,24,0.035,277,1,normal,B,yes
+FCU-24EN27,Fan coil unit,24EN27,24,0.035,277,1,normal,A,yes
+FCU-24EN28,Fan coil unit,24EN28,24,0.035,277,1,normal,B,yes
+FCU-24EN29,Fan coil unit,24EN29,24,0.031,277,1,normal,A,yes
+FCU-24EN30,Fan coil unit,24EN30,24,0.031,277,1,normal,B,yes
 FCU-24EN31,Fan coil unit,24EN31,24,0.014,277,1,normal,A,yes
 FCU-24EN32,Fan coil unit,24EN32,24,0.031,277,1,normal,A,yes
 FCU-24EN33,Fan coil unit,24EN33,24,0.031,277,1,normal,B,yes
@@ -1979,44 +1957,42 @@ CAU-24EN94-1,Crop air unit,24EN94,24,0.445,277,1,normal,A,yes
 CAU-24EN94-2,Crop air unit,24EN94,24,0.445,277,1,normal,A,yes
 FCU-24EN95-1,Fan coil unit,24EN95,24,0.172,277,1,normal,A,yes
 FCU-24EN95-2,Fan coil unit,24EN95,24,0.172,277,1,normal,A,yes
-FCU-24EN96-1,Fan coil unit,24EN96,24,0.172,277,1,normal,A,yes
-FCU-24EN96-2,Fan coil unit,24EN96,24,0.172,277,1,normal,A,yes
+FCU-24EN96-1,Fan coil unit,24EN96,24,0.168,277,1,normal,A,yes
+FCU-24EN96-2,Fan coil unit,24EN96,24,0.168,277,1,normal,A,yes
 FCU-24EN97-1,Fan coil unit,24EN97,24,0.154,277,1,normal,A,yes
 FCU-24EN97-2,Fan coil unit,24EN97,24,0.154,277,1,normal,A,yes
 FCU-24EN98-1,Fan coil unit,24EN98,24,0.154,277,1,normal,B,yes
 FCU-24EN98-2,Fan coil unit,24EN98,24,0.154,277,1,normal,B,yes
-FCU-24EN99-1,Fan coil unit,24EN99,24,0.172,277,1,normal,B,yes
-FCU-24EN99-2,Fan coil unit,24EN99,24,0.172,277,1,normal,B,yes
-FCU-24EP01,Fan coil unit,24EP01,24,0.245,277,1,normal,B,yes
+FCU-24EN99-1,Fan coil unit,24EN99,24,0.168,277,1,normal,B,yes
+FCU-24EN99-2,Fan coil unit,24EN99,24,0.168,277,1,normal,B,yes
+FCU-24EP01,Fan coil unit,24EP01,24,0.241,277,1,normal,B,yes
 FCU-24EP02,Fan coil unit,24EP02,24,0.014,277,1,normal,B,yes
-FCU-24EP03,Fan coil unit,24EP03,24,0.245,277,1,normal,B,yes
+FCU-24EP03,Fan coil unit,24EP03,24,0.052,277,1,critical,B,yes
 FCU-24EP04,Fan coil unit,24EP04,24,0.014,277,1,normal,B,yes
-FCU-24EP05,Fan coil unit,24EP05,24,0.245,277,1,normal,B,yes
+FCU-24EP05,Fan coil unit,24EP05,24,0.052,277,1,critical,B,yes
 FCU-24EP06,Fan coil unit,24EP06,24,0.014,277,1,normal,B,yes
 FCU-24EP07-1,Fan coil unit,24EP07,24,0.263,277,1,normal,B,yes
 FCU-24EP07-2,Fan coil unit,24EP07,24,0.263,277,1,normal,B,yes
 FCU-24EP07-3,Fan coil unit,24EP07,24,0.263,277,1,normal,B,yes
 FCU-24EP07-4,Fan coil unit,24EP07,24,0.263,277,1,normal,B,yes
-FCU-24EP08,Fan coil unit,24EP08,24,0.245,277,1,normal,B,yes
+FCU-24EP08,Fan coil unit,24EP08,24,0.052,277,1,critical,B,yes
 FCU-24EP09,Fan coil unit,24EP09,24,0.038,277,1,normal,B,yes
-FCU-24EP10-1,Fan coil unit,24EP10,24,0.172,277,1,normal,B,yes
-FCU-24EP10-2,Fan coil unit,24EP10,24,0.172,277,1,normal,B,yes
-FCU-24EP11,Fan coil unit,24EP11,24,0.087,277,1,normal,B,yes
-FCU-24ES01,Fan coil unit,24ES01,24,0.245,277,1,normal,A,yes
+FCU-24EP10,Fan coil unit,24EP10,24,0.052,277,1,critical,B,yes
+FCU-24EP11,Fan coil unit,24EP11,24,0.084,277,1,normal,B,yes
+FCU-24ES01,Fan coil unit,24ES01,24,0.241,277,1,normal,A,yes
 FCU-24ES02,Fan coil unit,24ES02,24,0.014,277,1,normal,A,yes
-FCU-24ES03,Fan coil unit,24ES03,24,0.245,277,1,normal,A,yes
+FCU-24ES03,Fan coil unit,24ES03,24,0.052,277,1,critical,A,yes
 FCU-24ES04,Fan coil unit,24ES04,24,0.014,277,1,normal,A,yes
-FCU-24ES05,Fan coil unit,24ES05,24,0.245,277,1,normal,A,yes
+FCU-24ES05,Fan coil unit,24ES05,24,0.052,277,1,critical,A,yes
 FCU-24ES06,Fan coil unit,24ES06,24,0.014,277,1,normal,A,yes
 FCU-24ES07-1,Fan coil unit,24ES07,24,0.263,277,1,normal,A,yes
 FCU-24ES07-2,Fan coil unit,24ES07,24,0.263,277,1,normal,A,yes
 FCU-24ES07-3,Fan coil unit,24ES07,24,0.263,277,1,normal,A,yes
 FCU-24ES07-4,Fan coil unit,24ES07,24,0.263,277,1,normal,A,yes
-FCU-24ES08,Fan coil unit,24ES08,24,0.245,277,1,normal,A,yes
+FCU-24ES08,Fan coil unit,24ES08,24,0.052,277,1,critical,A,yes
 FCU-24ES09,Fan coil unit,24ES09,24,0.038,277,1,normal,A,yes
-FCU-24ES10-1,Fan coil unit,24ES10,24,0.172,277,1,normal,A,yes
-FCU-24ES10-2,Fan coil unit,24ES10,24,0.172,277,1,normal,A,yes
-FCU-24ES11,Fan coil unit,24ES11,24,0.087,277,1,normal,A,yes
+FCU-24ES10,Fan coil unit,24ES10,24,0.052,277,1,critical,A,yes
+FCU-24ES11,Fan coil unit,24ES11,24,0.084,277,1,normal,A,yes
 FCU-24EV01,Fan coil unit,24EV01,24,0.014,277,1,normal,B,yes
 FCU-24EV02,Fan coil unit,24EV02,24,0.014,277,1,critical,B,yes
 FCU-24EV03,Fan coil unit,24EV03,24,0.014,277,1,critical,B,yes
@@ -2064,7 +2040,7 @@ FCU-36HC01-1,Fan coil unit,36HC01,36,0.213,277,1,critical,A,yes
 FCU-36HC01-2,Fan coil unit,36HC01,36,0.213,277,1,critical,A,yes
 FCU-36HC01-3,Fan coil unit,36HC01,36,0.213,277,1,critical,A,yes
 FCU-36HC01-4,Fan coil unit,36HC01,36,0.213,277,1,critical,A,yes
-FCU-36HF01,Fan coil unit,36HF01,36,0.126,277,1,normal,A,yes
+FCU-36HF01,Fan coil unit,36HF01,36,0.056,277,1,critical,A,yes
 FCU-36HF02,Fan coil unit,36HF02,36,0.154,277,1,normal,B,yes
 FCU-36HF03,Fan coil unit,36HF03,36,0.084,277,1,normal,B,yes
 FCU-36HM01,Fan coil unit,36HM01,36,0.014,277,1,normal,B,yes
@@ -2084,14 +2060,14 @@ FCU-38HC01-3,Fan coil unit,38HC01,38,0.203,277,1,normal,A,yes
 FCU-38HC02,Fan coil unit,38HC02,38,0.025,277,1,normal,A,yes
 FCU-38HC03-1,Fan coil unit,38HC03,38,0.227,277,1,normal,A,yes
 FCU-38HC03-2,Fan coil unit,38HC03,38,0.227,277,1,normal,A,yes
-HRU-38HP01-1,Hangar unit,38HP01,38,4.545,480,3,normal,B,yes
-HRU-38HP01-2,Hangar unit,38HP01,38,4.545,480,3,normal,B,yes
-HRU-38HP01-3,Hangar unit,38HP01,38,4.545,480,3,normal,B,yes
-HRU-38HP01-4,Hangar unit,38HP01,38,4.545,480,3,normal,B,yes
-HRU-38HS01-1,Hangar unit,38HS01,38,4.545,480,3,normal,A,yes
-HRU-38HS01-2,Hangar unit,38HS01,38,4.545,480,3,normal,A,yes
-HRU-38HS01-3,Hangar unit,38HS01,38,4.545,480,3,normal,A,yes
-HRU-38HS01-4,Hangar unit,38HS01,38,4.545,480,3,normal,A,yes
+HRU-38HP01-1,Hangar unit,38HP01,38,4.14,480,3,normal,B,yes
+HRU-38HP01-2,Hangar unit,38HP01,38,4.14,480,3,normal,B,yes
+HRU-38HP01-3,Hangar unit,38HP01,38,4.14,480,3,normal,B,yes
+HRU-38HP01-4,Hangar unit,38HP01,38,4.14,480,3,normal,B,yes
+HRU-38HS01-1,Hangar unit,38HS01,38,4.14,480,3,normal,A,yes
+HRU-38HS01-2,Hangar unit,38HS01,38,4.14,480,3,normal,A,yes
+HRU-38HS01-3,Hangar unit,38HS01,38,4.14,480,3,normal,A,yes
+HRU-38HS01-4,Hangar unit,38HS01,38,4.14,480,3,normal,A,yes
 HXF-24-1A,"Hydrogen extract fan, spark-proof",24EN124,24,0.245,277,1,life safety,A,yes
 HXF-24-1B,"Hydrogen extract fan, spark-proof, standby",24EN124,24,0.245,277,1,life safety,B,yes
 HXF-24-2A,"Hydrogen extract fan, spark-proof",24EN127,24,0.245,277,1,life safety,A,yes
@@ -2155,13 +2131,7 @@ LAC-24EN97,Local air cleaner,24EN97,24,0.28,277,1,normal,A,yes
 LAC-24EN98,Local air cleaner,24EN98,24,0.28,277,1,normal,B,yes
 LAC-24EN99,Local air cleaner,24EN99,24,0.28,277,1,normal,B,yes
 LAC-24EP01,Local air cleaner,24EP01,24,0.21,277,1,normal,B,yes
-LAC-24EP03,Local air cleaner,24EP03,24,0.21,277,1,normal,B,yes
-LAC-24EP05,Local air cleaner,24EP05,24,0.21,277,1,normal,B,yes
-LAC-24EP08,Local air cleaner,24EP08,24,0.21,277,1,normal,B,yes
 LAC-24ES01,Local air cleaner,24ES01,24,0.21,277,1,normal,A,yes
-LAC-24ES03,Local air cleaner,24ES03,24,0.21,277,1,normal,A,yes
-LAC-24ES05,Local air cleaner,24ES05,24,0.21,277,1,normal,A,yes
-LAC-24ES08,Local air cleaner,24ES08,24,0.21,277,1,normal,A,yes
 KXU-12-1,Kitchen unit fan,12TC28,12,2.427,480,3,normal,A,yes
 CH-24-1,Chiller,24EN109,24,400.806,480,3,essential,A,yes
 CH-24-2,Chiller,24EN120,24,400.806,480,3,essential,B,yes
@@ -2183,17 +2153,17 @@ PCHP-24-5,Primary chilled water pump,24EN110,24,8.614,480,3,essential,A,yes
 CWP-24-5,Condenser water pump,24EN110,24,17.39,480,3,essential,A,yes
 PCHP-24-6,"Primary chilled water pump, standby",24EN138,24,8.614,480,3,essential,B,yes
 CWP-24-6,"Condenser water pump, standby",24EN138,24,17.39,480,3,essential,B,yes
-SCHP-24-1,Secondary chilled water pump,24EN109,24,25.841,480,3,essential,A,yes
-SCHP-24-2,Secondary chilled water pump,24EN120,24,25.841,480,3,essential,B,yes
-SCHP-24-3,Secondary chilled water pump,24EN131,24,25.841,480,3,essential,A,yes
-SCHP-24-4,Secondary chilled water pump,24EN121,24,25.841,480,3,essential,B,yes
-SCHP-24-5,Secondary chilled water pump,24EN110,24,25.841,480,3,essential,A,yes
-SCHP-24-6,"Secondary chilled water pump, standby",24EN138,24,25.841,480,3,essential,B,yes
-HHWP-13-1,Heating water pump,13TC06,13,24.156,480,3,essential,A,yes
-HHWP-13-2,"Heating water pump, standby",13TC06,13,24.156,480,3,essential,B,yes
-NH3P-F-1,"Ammonia loop pump, outside the pressure hull",,23,73.361,480,3,essential,A,yes
-NH3P-F-2,"Ammonia loop pump, outside the pressure hull",,23,73.361,480,3,essential,B,yes
-NH3P-F-3,"Ammonia loop pump, outside the pressure hull, standby",,23,73.361,480,3,essential,A,yes
+SCHP-24-1,Secondary chilled water pump,24EN109,24,24.027,480,3,essential,A,yes
+SCHP-24-2,Secondary chilled water pump,24EN120,24,24.027,480,3,essential,B,yes
+SCHP-24-3,Secondary chilled water pump,24EN131,24,24.027,480,3,essential,A,yes
+SCHP-24-4,Secondary chilled water pump,24EN121,24,24.027,480,3,essential,B,yes
+SCHP-24-5,Secondary chilled water pump,24EN110,24,24.027,480,3,essential,A,yes
+SCHP-24-6,"Secondary chilled water pump, standby",24EN138,24,24.027,480,3,essential,B,yes
+HHWP-13-1,Heating water pump,13TC06,13,22.439,480,3,essential,A,yes
+HHWP-13-2,"Heating water pump, standby",13TC06,13,22.439,480,3,essential,B,yes
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",,23,72.767,480,3,essential,A,yes
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",,23,72.767,480,3,essential,B,yes
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull, standby",,23,72.767,480,3,essential,A,yes
 FWP-24-1,"Condenser water pump, fabrication hall",24EN138,24,9.093,480,3,essential,A,yes
 FWP-24-2,"Condenser water pump, fabrication hall, standby",24EN138,24,9.093,480,3,essential,B,yes
 CH-03-1,Chiller,03RC08,3,258.584,480,3,essential,A,yes
@@ -2210,15 +2180,16 @@ PCHP-05-3,Primary chilled water pump,05RC08,5,5.557,480,3,essential,A,yes
 CWP-05-3,Condenser water pump,05RC08,5,12.92,480,3,essential,A,yes
 PCHP-06-4,"Primary chilled water pump, standby",06RC10,6,5.557,480,3,essential,B,yes
 CWP-06-4,"Condenser water pump, standby",06RC10,6,12.92,480,3,essential,B,yes
-SCHP-03-1,Secondary chilled water pump,03RC08,3,15.209,480,3,essential,A,yes
-SCHP-04-2,Secondary chilled water pump,04RC08,4,15.209,480,3,essential,B,yes
-SCHP-05-3,Secondary chilled water pump,05RC08,5,15.209,480,3,essential,A,yes
-SCHP-06-4,"Secondary chilled water pump, standby",06RC10,6,15.209,480,3,essential,B,yes
-HHWP-03-1,Heating water pump,03RC08,3,4.037,480,3,essential,A,yes
-HHWP-04-2,"Heating water pump, standby",04RC08,4,4.037,480,3,essential,B,yes
-NH3P-A-1,"Ammonia loop pump, outside the pressure hull",,23,24.845,480,3,essential,A,yes
-NH3P-A-2,"Ammonia loop pump, outside the pressure hull",,23,24.845,480,3,essential,B,yes
-NH3P-A-3,"Ammonia loop pump, outside the pressure hull, standby",,23,24.845,480,3,essential,A,yes
+SCHP-03-1,Secondary chilled water pump,03RC08,3,14.916,480,3,essential,A,yes
+SCHP-04-2,Secondary chilled water pump,04RC08,4,14.916,480,3,essential,B,yes
+SCHP-05-3,Secondary chilled water pump,05RC08,5,14.916,480,3,essential,A,yes
+SCHP-06-4,"Secondary chilled water pump, standby",06RC10,6,14.916,480,3,essential,B,yes
+HHWP-03-1,Heating water pump,03RC08,3,3.939,480,3,essential,A,yes
+HHWP-04-2,"Heating water pump, standby",04RC08,4,3.939,480,3,essential,B,yes
+NH3P-A-1,"Ammonia loop pump, outside the pressure hull",,23,39.926,480,3,essential,A,yes
+NH3P-A-2,"Ammonia loop pump, outside the pressure hull, standby",,23,39.926,480,3,essential,A,yes
+NH3P-A-3,"Ammonia loop pump, outside the pressure hull",,23,39.926,480,3,essential,B,yes
+NH3P-A-4,"Ammonia loop pump, outside the pressure hull, standby",,23,39.926,480,3,essential,B,yes
 FCP-24-1A,Fuel cell cooling pump,24EP07,24,17.154,480,3,critical,A,yes
 FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,24,17.154,480,3,critical,A,yes
 FCP-24-2A,Fuel cell cooling pump,24ES07,24,17.154,480,3,critical,B,yes
@@ -2253,10 +2224,12 @@ CXF-29-1A,Carbon dioxide extract fan of the cold store,24EM02,24,0.875,480,3,lif
 CXF-29-1B,"Carbon dioxide extract fan of the cold store, standby",24EM02,24,0.875,480,3,life safety,B,yes
 SXF-29-CSTA,"Cold store smoke fan, standby (runs only in a fire)",24EM02,24,18.268,480,3,life safety,A,yes
 SXF-29-CSTB,"Cold store smoke fan, standby (runs only in a fire)",24EM02,24,18.268,480,3,life safety,B,yes
-BCWP-23-1,"Condenser water pump to the heat exchanger hall, standby (runs when the aft radiators are off)",06RC07,6,12.644,480,3,essential,A,yes
-BCWP-23-2,"Condenser water pump to the heat exchanger hall, standby (runs when the aft radiators are off)",06RC07,6,12.644,480,3,essential,B,yes
-BSWP-23-1,"Shield water pump of the second way out, standby (runs when the aft radiators are off, instead of the ammonia pumps)",06RC07,6,5.679,480,3,normal,B,yes
-BSWP-23-2,"Shield water pump of the second way out, standby (runs when the aft radiators are off, instead of the ammonia pumps)",06RC07,6,5.679,480,3,normal,B,yes
+SXF-29-CSTC,"Cold store smoke fan, standby (runs only in a fire)",24EM02,24,18.268,480,3,life safety,A,yes
+SXF-29-CSTD,"Cold store smoke fan, standby (runs only in a fire)",24EM02,24,18.268,480,3,life safety,B,yes
+BCWP-23-1,"Condenser water pump to the heat exchanger hall, standby (runs when the aft radiators are off)",06RC07,6,22.72,480,3,essential,A,yes
+BCWP-23-2,"Condenser water pump to the heat exchanger hall, standby (runs when the aft radiators are off)",06RC07,6,22.72,480,3,essential,B,yes
+BSWP-23-1,"Shield water pump of the second way out, standby (runs when the aft radiators are off, instead of the ammonia pumps)",06RC07,6,5.589,480,3,normal,B,yes
+BSWP-23-2,"Shield water pump of the second way out, standby (runs when the aft radiators are off, instead of the ammonia pumps)",06RC07,6,5.589,480,3,normal,B,yes
 HLD-23-1,Cargo hold unit fan,23EM01,23,5.6,480,3,normal,A,yes
 HLD-23-2,Cargo hold unit fan,23EM01,23,5.6,480,3,normal,B,yes
 HLD-23-3,"Cargo hold unit fan, standby",23EM01,23,5.6,480,3,normal,A,yes
@@ -2354,18 +2327,53 @@ TNK-22-3,Tank galleries unit fan,23EN106,23,2.1,480,3,normal,A,yes
 TNK-22-4,"Tank galleries unit fan, standby",23EN106,23,2.1,480,3,normal,B,yes
 SXF-22-TNK2A,"Tank galleries smoke fan, standby (runs only in a fire)",23EN106,23,5.214,480,3,life safety,A,yes
 SXF-22-TNK2B,"Tank galleries smoke fan, standby (runs only in a fire)",23EN106,23,5.214,480,3,life safety,B,yes
-NCH-32-1,Chiller of the nacelle units,06RC07,6,36.295,480,3,normal,A,yes
-NCHP-32-1,Chilled water pump of the nacelle units,06RC07,6,2.5,480,3,normal,A,yes
-NCWP-32-1,Condenser water pump of the nacelle chillers,06RC07,6,1.145,480,3,normal,A,yes
-NCH-32-2,"Chiller of the nacelle units, standby",06RC07,6,36.295,480,3,normal,B,yes
-NCHP-32-2,"Chilled water pump of the nacelle units, standby",06RC07,6,2.5,480,3,normal,B,yes
-NCWP-32-2,"Condenser water pump of the nacelle chillers, standby",06RC07,6,1.145,480,3,normal,B,yes
-NCH-32-3,Chiller of the nacelle units,06RC07,6,36.295,480,3,normal,A,yes
-NCHP-32-3,Chilled water pump of the nacelle units,06RC07,6,2.5,480,3,normal,A,yes
-NCWP-32-3,Condenser water pump of the nacelle chillers,06RC07,6,1.145,480,3,normal,A,yes
-NCH-32-4,"Chiller of the nacelle units, standby",06RC07,6,36.295,480,3,normal,B,yes
-NCHP-32-4,"Chilled water pump of the nacelle units, standby",06RC07,6,2.5,480,3,normal,B,yes
-NCWP-32-4,"Condenser water pump of the nacelle chillers, standby",06RC07,6,1.145,480,3,normal,B,yes
+HCWP-29-1,"Condenser water pump of the cold bay, starboard",06RC07,6,16.976,480,3,normal,A,yes
+HCWP-29-2,"Condenser water pump of the cold bay, starboard, standby",06RC07,6,16.976,480,3,normal,A,yes
+HCWP-29-3,"Condenser water pump of the cold bay, port",06RC07,6,23.261,480,3,normal,B,yes
+HCWP-29-4,"Condenser water pump of the cold bay, port, standby",06RC07,6,23.261,480,3,normal,B,yes
+SHP-29-1,"Heat pump of the shield tank, port cold bay",06RC07,6,135.706,480,3,normal,B,yes
+SHPP-29-1,Shield water pump of the heat pump,06RC07,6,2.504,480,3,normal,B,yes
+JHWP-32-1,"Condenser water pump of the helium compressors, jump hall",06RC07,6,4.211,480,3,normal,A,yes
+JHWP-32-2,"Condenser water pump of the helium compressors, jump hall, standby",06RC07,6,4.211,480,3,normal,B,yes
+LDO-29-1,"Oil unit that shuts the valves of the dump, starboard, only when the lead is at rest",06RC07,6,1.5,480,3,normal,A,yes
+LDO-29-2,"Oil unit that shuts the valves of the dump, port, only when the lead is at rest",06RC07,6,1.5,480,3,normal,B,yes
+LXF-29-1,"Extract with filter for lead dust, hall starboard, fore",06RC07,6,4.0,480,3,essential,A,yes
+LXF-29-2,"Extract with filter for lead dust, hall port, fore",06RC07,6,4.0,480,3,essential,B,yes
+LXF-29-3,"Extract with filter for lead dust, hall starboard, aft",06RC07,6,4.0,480,3,essential,A,yes
+LXF-29-4,"Extract with filter for lead dust, hall port, aft",06RC07,6,4.0,480,3,essential,B,yes
+LXF-29-5,"Extract with filter for lead dust, reactor hall",06RC07,6,4.0,480,3,essential,A,yes
+LMP-26-S1,Water pump of the lead pump motors,06RC07,6,1.394,480,3,essential,A,yes
+LMP-26-S2,"Water pump of the lead pump motors, standby",06RC07,6,1.394,480,3,essential,B,yes
+LMP-26-P1,Water pump of the lead pump motors,06RC07,6,1.394,480,3,essential,A,yes
+LMP-26-P2,"Water pump of the lead pump motors, standby",06RC07,6,1.394,480,3,essential,B,yes
+LMP-26-S3,Shield water pump of the exchanger LMX,06RC07,6,0.929,480,3,essential,A,yes
+LMP-26-S4,"Shield water pump of the exchanger LMX, standby",06RC07,6,0.929,480,3,essential,B,yes
+LMP-26-P3,Shield water pump of the exchanger LMX,06RC07,6,0.929,480,3,essential,A,yes
+LMP-26-P4,"Shield water pump of the exchanger LMX, standby",06RC07,6,0.929,480,3,essential,B,yes
+LMF-32-S1,Supply fan of the motor room,06RC07,6,0.05,277,1,essential,A,yes
+LMF-32-S2,"Supply fan of the motor room, standby",06RC07,6,0.05,277,1,essential,B,yes
+LMF-32-P1,Supply fan of the motor room,06RC07,6,0.05,277,1,essential,A,yes
+LMF-32-P2,"Supply fan of the motor room, standby",06RC07,6,0.05,277,1,essential,B,yes
+LUF-32-S1,Supply fan of the space under the heat exchanger hall,06RC07,6,0.2,277,1,essential,A,yes
+LUF-32-S2,"Supply fan of the space under the heat exchanger hall, standby",06RC07,6,0.2,277,1,essential,B,yes
+LUF-32-P1,Supply fan of the space under the heat exchanger hall,06RC07,6,0.2,277,1,essential,A,yes
+LUF-32-P2,"Supply fan of the space under the heat exchanger hall, standby",06RC07,6,0.2,277,1,essential,B,yes
+LHF-29-S1,"Fan of the hydrogen space, no sparks, over the catalyst",06RC07,6,0.45,277,1,essential,A,yes
+LHF-29-S2,"Fan of the hydrogen space, no sparks, over the catalyst, standby",06RC07,6,0.45,277,1,essential,B,yes
+LHF-29-P1,"Fan of the hydrogen space, no sparks, over the catalyst",06RC07,6,0.45,277,1,essential,A,yes
+LHF-29-P2,"Fan of the hydrogen space, no sparks, over the catalyst, standby",06RC07,6,0.45,277,1,essential,B,yes
+NCH-32-1,Chiller of the nacelle units,06RC07,6,36.316,480,3,normal,A,yes
+NCHP-32-1,Chilled water pump of the nacelle units,06RC07,6,2.581,480,3,normal,A,yes
+NCWP-32-1,Condenser water pump of the nacelle chillers,06RC07,6,1.146,480,3,normal,A,yes
+NCH-32-2,"Chiller of the nacelle units, standby",06RC07,6,36.316,480,3,normal,B,yes
+NCHP-32-2,"Chilled water pump of the nacelle units, standby",06RC07,6,2.581,480,3,normal,B,yes
+NCWP-32-2,"Condenser water pump of the nacelle chillers, standby",06RC07,6,1.146,480,3,normal,B,yes
+NCH-32-3,Chiller of the nacelle units,06RC07,6,36.316,480,3,normal,A,yes
+NCHP-32-3,Chilled water pump of the nacelle units,06RC07,6,2.581,480,3,normal,A,yes
+NCWP-32-3,Condenser water pump of the nacelle chillers,06RC07,6,1.146,480,3,normal,A,yes
+NCH-32-4,"Chiller of the nacelle units, standby",06RC07,6,36.316,480,3,normal,B,yes
+NCHP-32-4,"Chilled water pump of the nacelle units, standby",06RC07,6,2.581,480,3,normal,B,yes
+NCWP-32-4,"Condenser water pump of the nacelle chillers, standby",06RC07,6,1.146,480,3,normal,B,yes
 FCU-14-1,"Fan coil unit, corridor of deck 14",13TC20,13,0.07,277,1,normal,A,yes
 FCU-22-1,"Fan coil unit, corridor of deck 22",23EN97,23,0.158,277,1,normal,A,yes
 FCU-25-1,"Fan coil unit, corridor of deck 25",24EN04,24,0.061,277,1,normal,A,yes
@@ -2381,13 +2389,13 @@ RT-11-1,"Rectifier, standby",11TC15,11,44.271,480,3,critical,B,no
 H2C-11-1,"Hydrogen compressor, gastight cabinet, standby",11TC15,11,1.5,480,3,critical,B,yes
 CVP-07-1,CO2 vacuum pump,07TC08,7,1.267,480,3,critical,A,yes
 CVP-07-2,"CO2 vacuum pump, standby",07TC08,7,1.267,480,3,critical,B,yes
-CMP-07-1,CO2 compressor to store,07TC08,7,0.672,277,1,critical,A,yes
+CMP-07-1,CO2 compressor to store,07TC08,7,0.673,277,1,critical,A,yes
 CVP-09-1,CO2 vacuum pump,09TC06,9,1.267,480,3,critical,A,yes
 CVP-09-2,"CO2 vacuum pump, standby",09TC06,9,1.267,480,3,critical,B,yes
-CMP-09-1,CO2 compressor to store,09TC06,9,0.672,277,1,critical,A,yes
+CMP-09-1,CO2 compressor to store,09TC06,9,0.673,277,1,critical,A,yes
 CVP-11-1,CO2 vacuum pump,11TC17,11,1.267,480,3,critical,A,yes
 CVP-11-2,"CO2 vacuum pump, standby",11TC17,11,1.267,480,3,critical,B,yes
-CMP-11-1,CO2 compressor to store,11TC17,11,0.672,277,1,critical,A,yes
+CMP-11-1,CO2 compressor to store,11TC17,11,0.673,277,1,critical,A,yes
 CTO-08-1,Catalytic oxidiser 400 degC,08TC06,8,6.0,480,3,critical,A,no
 CTO-08-2,"Catalytic oxidiser, standby",08TC06,8,6.0,480,3,critical,B,no
 FAN-08-1,Blower,08TC06,8,1.1,480,3,critical,A,yes
@@ -2408,10 +2416,10 @@ HWG-09-1,Hot water set 90 degC,09TC11,9,8.205,480,3,critical,A,yes
 HWG-09-2,"Hot water set, standby",09TC11,9,8.205,480,3,critical,B,yes
 CVP-09-3,CO2 vacuum pump,09TC11,9,0.95,480,3,critical,A,yes
 CVP-09-4,"CO2 vacuum pump, standby",09TC11,9,0.95,480,3,critical,B,yes
-SPF-A,Pressure fan of stair A,03TC08,3,3.145,480,3,life safety,A+B,yes
+SPF-A,Pressure fan of stair A,03TC08,3,3.248,480,3,life safety,A+B,yes
 SPF-B,Pressure fan of stair B,03TK02,3,2.525,480,3,life safety,A+B,yes
 SPF-C,Pressure fan of stair C,07TC14,7,2.112,480,3,life safety,A+B,yes
-SPF-D,Pressure fan of stair D,24EN71,24,1.492,480,3,life safety,A+B,yes
+SPF-D,Pressure fan of stair D,24EN71,24,1.596,480,3,life safety,A+B,yes
 SPF-EP,Pressure fan of stair EP,23EN73,23,1.492,480,3,life safety,A+B,yes
 SPF-ES,Pressure fan of stair ES,23EN72,23,1.492,480,3,life safety,A+B,yes
 SPF-F,Pressure fan of stair F,24EN134,24,1.596,480,3,life safety,A+B,yes
@@ -2426,9 +2434,10 @@ SPF-KS,Pressure fan of stair KS,24EN23,24,1.389,480,3,life safety,A+B,yes
 SPF-L,Pressure fan of stair L,03RK05,3,2.112,480,3,life safety,A+B,yes
 SPF-M,Pressure fan of stair M,03RC14,3,1.699,480,3,life safety,A+B,yes
 SPF-N,Pressure fan of stair N,03RC15,3,1.699,480,3,life safety,A+B,yes
-SPF-P,Pressure fan of stair P,06RC06,6,1.389,480,3,life safety,A+B,yes
-SPF-Q,Pressure fan of stair Q,10TC03,10,1.699,480,3,life safety,A+B,yes
+SPF-P,Pressure fan of stair P,06RC06,6,1.699,480,3,life safety,A+B,yes
+SPF-Q,Pressure fan of stair Q,10TC47,10,1.699,480,3,life safety,A+B,yes
 SPF-R,Pressure fan of stair R,03RC03,3,1.699,480,3,life safety,A+B,yes
+SPF-T,Pressure fan of stair T,06TC02,6,1.699,480,3,life safety,A+B,yes
 PGF-24-1,Refrigerant purge fan,24EN109,24,2.067,480,3,life safety,A,yes
 PGF-24-2,Refrigerant purge fan,24EN120,24,2.067,480,3,life safety,B,yes
 PGF-24-3,Refrigerant purge fan,24EN131,24,2.067,480,3,life safety,A,yes
@@ -2484,15 +2493,16 @@ EAU-32-P2,Air unit of an energy hall,,32,1.75,480,3,"jump drive, ready",JD,yes
 EAU-32-P3,"Air unit of an energy hall, standby",,32,1.75,480,3,"jump drive, ready",JD,yes
 EVP-32-P1,"Vacuum pump of the wheel bays, runs only after service",,32,11.0,480,3,"jump drive, service",JD,yes
 EVP-32-P2,"Vacuum pump of the wheel bays, runs only after service",,32,11.0,480,3,"jump drive, service",JD,yes
-JHC-32-1,Helium compressor of the 20 K machine,,32,95.179,480,3,"jump drive, ready",JD,yes
-JHC-32-2,Helium compressor of the 80 K machine,,32,170.153,480,3,"jump drive, ready",JD,yes
-JHC-32-3,"Helium compressor, standby for both",,32,170.153,480,3,"jump drive, ready",JD,yes
+JHC-32-1,Helium compressor of the 20 K machine,,32,109.013,480,3,"jump drive, ready",JD,yes
+JHC-32-2,Helium compressor of the 80 K machine,,32,209.342,480,3,"jump drive, ready",JD,yes
+JHC-32-3,"Helium compressor, standby for both; after a quench it runs with them",,32,209.342,480,3,"jump drive, ready",JD,yes
 JCP-29-S1,"Cooling water pump, charging",,29,65.117,480,3,"jump drive, charging",JD,yes
 JSP-29-S1,"Shield water pump, charging",,29,41.406,480,3,"jump drive, charging",JD,yes
-JCP-29-S2,"Small cooling and shield water pumps, ready",,29,7.177,480,3,"jump drive, ready",JD,yes
+JCP-29-S2,"Small cooling and shield water pumps, ready",,29,9.937,480,3,"jump drive, ready",JD,yes
 JCP-29-P1,"Cooling water pump, charging",,29,65.117,480,3,"jump drive, charging",JD,yes
 JSP-29-P1,"Shield water pump, charging",,29,41.406,480,3,"jump drive, charging",JD,yes
 JCP-29-P2,"Small cooling and shield water pumps, ready",,29,3.589,480,3,"jump drive, ready",JD,yes
+JCP-29-S3,"Water pump of the jump hall, cooling after a quench",,29,14.643,480,3,"jump drive, cooling after a quench",JD,yes
 JSF-32-1,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes
 JSF-32-2,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes
 JSF-32-3,Fan of a switch room of the jump leads,,32,0.05,277,1,"jump drive, ready",JD,yes

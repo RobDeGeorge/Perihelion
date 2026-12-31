@@ -3,33 +3,32 @@ hull line,37.2,-382.4,63.1,"starboard, port mirrored"
 hull line,29.75,-382.4,63.1,"starboard, port mirrored"
 hull line,22.9,-382.4,84.0,"starboard, port mirrored"
 hull line,3.5,-382.4,84.0,"starboard, port mirrored"
-outside of the cover,37.2,-384.2 to -380.6,63.1,flanks upright on the hull
-outside of the cover,36.8,-384.2 to -380.6,64.3,flanks upright on the hull
-outside of the cover,30.62,-384.2 to -380.6,64.3,flanks upright on the hull
-outside of the cover,23.77,-384.2 to -380.6,85.2,flanks upright on the hull
-outside of the cover,3.5,-384.2 to -380.6,85.2,flanks upright on the hull
-wider piece on the shoulder,30.62 to 37.2,-387.8 to -380.6,64.3,top
+outside of the cover,37.2,-384.1 to -380.7,63.1,flanks upright on the hull
+outside of the cover,36.8,-384.1 to -380.7,64.3,flanks upright on the hull
+outside of the cover,30.62,-384.1 to -380.7,64.3,flanks upright on the hull
+outside of the cover,23.77,-384.1 to -380.7,85.2,flanks upright on the hull
+outside of the cover,3.5,-384.1 to -380.7,85.2,flanks upright on the hull
+wider piece on the shoulder,30.62 to 37.2,-387.8 to -380.7,64.3,top
 outer hot,36.0,-385.2,63.6,"middle of the pipe, jacket 0.60"
-outer hot,36.0,-381.15,63.6,"middle of the pipe, jacket 0.60"
-outer hot,30.11,-381.15,63.65,"middle of the pipe, jacket 0.60"
-outer hot,23.26,-381.15,84.5,"middle of the pipe, jacket 0.60"
-outer hot,2.4,-381.15,84.7,"middle of the pipe, jacket 0.60"
+outer hot,36.0,-381.9,63.6,"middle of the pipe, jacket 0.60"
+outer hot,30.156,-381.9,63.66,"middle of the pipe, jacket 0.60"
+outer hot,23.306,-381.9,84.56,"middle of the pipe, jacket 0.60"
+outer hot,2.4,-381.9,84.66,"middle of the pipe, jacket 0.60"
 inner hot,35.0,-385.2,63.6,"middle of the pipe, jacket 0.60"
-inner hot,33.0,-385.2,63.6,"middle of the pipe, jacket 0.60"
-inner hot,33.0,-382.0,63.6,"middle of the pipe, jacket 0.60"
-inner hot,30.11,-382.0,63.65,"middle of the pipe, jacket 0.60"
-inner hot,23.26,-382.0,84.5,"middle of the pipe, jacket 0.60"
-inner hot,2.4,-382.0,84.7,"middle of the pipe, jacket 0.60"
+inner hot,33.5,-385.2,63.6,"middle of the pipe, jacket 0.60"
+inner hot,33.5,-382.9,63.6,"middle of the pipe, jacket 0.60"
+inner hot,30.156,-382.9,63.66,"middle of the pipe, jacket 0.60"
+inner hot,23.306,-382.9,84.56,"middle of the pipe, jacket 0.60"
+inner hot,2.4,-382.9,84.66,"middle of the pipe, jacket 0.60"
 inner cold,35.0,-386.0,63.6,"middle of the pipe, jacket 0.60"
-inner cold,32.15,-386.0,63.6,"middle of the pipe, jacket 0.60"
-inner cold,32.15,-382.8,63.6,"middle of the pipe, jacket 0.60"
-inner cold,30.11,-382.8,63.65,"middle of the pipe, jacket 0.60"
-inner cold,23.26,-382.8,84.5,"middle of the pipe, jacket 0.60"
-inner cold,2.4,-382.8,84.7,"middle of the pipe, jacket 0.60"
+inner cold,32.6,-386.0,63.6,"middle of the pipe, jacket 0.60"
+inner cold,32.6,-383.65,63.6,"middle of the pipe, jacket 0.60"
+inner cold,30.156,-383.65,63.66,"middle of the pipe, jacket 0.60"
+inner cold,23.306,-383.65,84.56,"middle of the pipe, jacket 0.60"
+inner cold,2.4,-383.65,84.66,"middle of the pipe, jacket 0.60"
 outer cold,36.0,-386.0,63.6,"middle of the pipe, jacket 0.60"
-outer cold,36.0,-386.85,63.6,"middle of the pipe, jacket 0.60"
-outer cold,31.3,-386.85,63.6,"middle of the pipe, jacket 0.60"
-outer cold,31.3,-383.65,63.6,"middle of the pipe, jacket 0.60"
-outer cold,30.11,-383.65,63.65,"middle of the pipe, jacket 0.60"
-outer cold,23.26,-383.65,84.5,"middle of the pipe, jacket 0.60"
-outer cold,2.4,-383.65,84.7,"middle of the pipe, jacket 0.60"
+outer cold,36.66,-386.0,63.6,"middle of the pipe, jacket 0.60"
+outer cold,36.66,-381.15,63.6,"middle of the pipe, jacket 0.60"
+outer cold,30.156,-381.15,63.66,"middle of the pipe, jacket 0.60"
+outer cold,23.306,-381.15,84.56,"middle of the pipe, jacket 0.60"
+outer cold,2.4,-381.15,84.66,"middle of the pipe, jacket 0.60"

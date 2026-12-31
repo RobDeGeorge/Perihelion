@@ -1,0 +1,73 @@
+circuit,pipe,through,x,y,z,mm
+CWF-24-1,cold,deck 24,63.00,182.06,-4.20,333
+CWF-24-1,cold,shoulder of the hull,63.00,149.60,-5.40,333
+CWF-24-1,warm,deck 24,63.45,181.62,-4.20,333
+CWF-24-1,warm,shoulder of the hull,63.45,149.60,-5.40,333
+CWF-24-2,cold,deck 24,-44.57,183.45,-4.20,333
+CWF-24-2,cold,shoulder of the hull,-44.57,149.60,-5.40,333
+CWF-24-2,warm,deck 24,-44.12,183.45,-4.20,333
+CWF-24-2,warm,shoulder of the hull,-44.12,149.60,-5.40,333
+CWF-24-3,cold,deck 24,39.50,162.77,-4.20,333
+CWF-24-3,cold,shoulder of the hull,39.50,149.60,-5.40,333
+CWF-24-3,warm,deck 24,39.95,162.33,-4.20,333
+CWF-24-3,warm,shoulder of the hull,39.95,149.60,-5.40,333
+CWF-24-4,cold,deck 24,-58.60,182.06,-4.20,333
+CWF-24-4,cold,shoulder of the hull,-58.60,149.60,-5.40,333
+CWF-24-4,warm,deck 24,-58.15,181.62,-4.20,333
+CWF-24-4,warm,shoulder of the hull,-58.15,149.60,-5.40,333
+CWF-24-5,cold,deck 24,53.53,183.45,-4.20,333
+CWF-24-5,cold,shoulder of the hull,53.53,149.60,-5.40,333
+CWF-24-5,warm,deck 24,53.98,183.45,-4.20,333
+CWF-24-5,warm,shoulder of the hull,53.98,149.60,-5.40,333
+CWF-24-6,cold,deck 24,-35.10,162.77,-4.20,333
+CWF-24-6,cold,shoulder of the hull,-35.10,149.60,-5.40,333
+CWF-24-6,warm,deck 24,-34.65,162.33,-4.20,333
+CWF-24-6,warm,shoulder of the hull,-34.65,149.60,-5.40,333
+CWA-03-1,cold,roof,-10.17,-305.25,83.95,329
+CWA-03-1,warm,roof,-9.83,-305.26,83.95,329
+CWA-04-2,cold,deck 3,10.03,-306.00,79.85,329
+CWA-04-2,cold,roof,10.03,-306.00,83.95,329
+CWA-04-2,warm,deck 3,10.48,-306.00,79.85,329
+CWA-04-2,warm,roof,10.48,-306.00,83.95,329
+CWA-05-3,cold,deck 4,8.65,-306.00,75.85,329
+CWA-05-3,cold,deck 3,8.65,-306.00,79.85,329
+CWA-05-3,cold,roof,8.65,-306.00,83.95,329
+CWA-05-3,warm,deck 4,9.10,-306.00,75.85,329
+CWA-05-3,warm,deck 3,9.10,-306.00,79.85,329
+CWA-05-3,warm,roof,9.10,-306.00,83.95,329
+CWA-06-4,cold,deck 5,-6.17,-306.00,71.85,329
+CWA-06-4,cold,deck 4,-6.17,-306.00,75.85,329
+CWA-06-4,cold,deck 3,-6.17,-306.00,79.85,329
+CWA-06-4,cold,roof,-6.17,-306.00,83.95,329
+CWA-06-4,warm,deck 5,-6.97,-306.00,71.85,329
+CWA-06-4,warm,deck 4,-6.97,-306.00,75.85,329
+CWA-06-4,warm,deck 3,-6.97,-306.00,79.85,329
+CWA-06-4,warm,roof,-6.97,-306.00,83.95,329
+CWF-FAB,cold,deck 24,-39.40,163.90,-4.20,279
+CWF-FAB,cold,shoulder of the hull,-39.40,149.60,-5.40,279
+CWF-FAB,warm,deck 24,-39.85,163.90,-4.20,279
+CWF-FAB,warm,shoulder of the hull,-39.85,149.60,-5.40,279
+CWH-S,cold,gallery z 0 to roof of the cold bay,76.40,-363.90,24.00,383
+CWH-S,cold,hull,76.40,-363.90,47.30,383
+CWH-S,cold,gallery z 0 to roof of the cold bay,29.85,-188.30,24.00,383
+CWH-S,cold,hull,29.85,-188.30,43.60,383
+CWH-S,warm,gallery z 0 to roof of the cold bay,76.40,-363.30,24.00,383
+CWH-S,warm,hull,76.40,-363.30,47.31,383
+CWH-S,warm,gallery z 0 to roof of the cold bay,30.40,-188.30,24.00,383
+CWH-S,warm,hull,30.40,-188.30,43.60,383
+CWH-P,cold,gallery z 0 to roof of the cold bay,-76.40,-363.90,24.00,383
+CWH-P,cold,hull,-76.40,-363.90,47.30,383
+CWH-P,cold,gallery z 0 to roof of the cold bay,-29.85,-188.30,24.00,383
+CWH-P,cold,hull,-29.85,-188.30,43.60,383
+CWH-P,warm,gallery z 0 to roof of the cold bay,-76.40,-363.30,24.00,383
+CWH-P,warm,hull,-76.40,-363.30,47.31,383
+CWH-P,warm,gallery z 0 to roof of the cold bay,-30.40,-188.30,24.00,383
+CWH-P,warm,hull,-30.40,-188.30,43.60,383
+CHW PRH,chilled water flow,"tie TB1, S-147B",76.33,-265.50,5.00,280
+CHW PRH,chilled water return,"tie TB1, S-147B",76.33,-265.50,5.35,280
+HE PRH,helium high pressure,"tie TB1, S-147B",76.33,-265.50,5.70,320
+HE PRH,helium return,"tie TB1, S-147B",76.33,-265.50,6.15,460
+CHW PRH,chilled water flow,"tie TB1, S-147B",-76.33,-265.50,5.00,280
+CHW PRH,chilled water return,"tie TB1, S-147B",-76.33,-265.50,5.35,280
+HE PRH,helium high pressure,"tie TB1, S-147B",-76.33,-265.50,5.70,320
+HE PRH,helium return,"tie TB1, S-147B",-76.33,-265.50,6.15,460

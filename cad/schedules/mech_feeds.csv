@@ -1,17 +1,17 @@
 pipe,from,to,state,design flow,size,m/s,way m,loss kPa
-"Hot water for the scrubbers, main",07TC12,56 air units,90/75 degC,0.64 L/s,42x1.5,0.54,635,161
-"Same, largest branch",main,DOAS-23-9,90/75 degC,0.09 L/s,22x1.2,0.30,10,2
-"CO2 vacuum, main",56 air units,07TC12,"5 kPa abs., 1.5 x mean",23.75 kg/h,DN100,9.1,635,0.83
-"Same, largest branch",DOAS-23-9,main,"10 kPa abs., 25 min an hour",3.34 kg/h,22x1.2,19.2,10,0.63
+"Hot water for the scrubbers, main",07TC12,55 air units,90/75 degC,0.64 L/s,42x1.5,0.54,635,161
+"Same, largest branch",main,DOAS-23-9,90/75 degC,0.09 L/s,22x1.2,0.31,10,2
+"CO2 vacuum, main",55 air units,07TC12,"5 kPa abs., 1.5 x mean",23.75 kg/h,DN100,9.1,635,0.83
+"Same, largest branch",DOAS-23-9,main,"10 kPa abs., 25 min an hour",3.42 kg/h,22x1.2,19.6,10,0.66
 CO2 to the reactor and store,07TC12,07TC08,900 kPa,15.83 kg/h,12x1,3.5,40,16.60
-"Oxygen, main",07TC06,56 air units,"400 to 700 kPa, 2 x mean",27.90 kg/h,28x1.2,2.3,625,17.95
-"Same, largest branch",main,DOAS-23-9,400 kPa,1.65 kg/h,10x1,1.4,10,0.34
+"Oxygen, main",07TC06,55 air units,"400 to 700 kPa, 2 x mean",27.88 kg/h,28x1.2,2.3,625,17.93
+"Same, largest branch",main,DOAS-23-9,400 kPa,1.69 kg/h,10x1,1.4,10,0.35
 Oxygen to the store,07TC06,07TC10,15 MPa,7.08 kg/h,10x1,0.2,40,0.83
 "Hydrogen, double pipe",07TC06,07TC08,150 kPa,1.76 kg/h,28x1.2,7.7,30,0.18
 "Nitrogen make-up, main",07TC10,decks 3 to 38,"800 kPa, 0.6 kg/s",2160.00 kg/h,DN100,7.3,645,61.86
 "Condenser water, fwd, each chiller",chiller,exchanger IFHX,"45/38 degC, glycol",71.7 L/s,DN250,1.35,117,165 *
 "Condenser water, fabrication hall",exchanger IFHX,fabrication hall,"38/45 degC, glycol",37.5 L/s,DN150,1.88,-,-
-"Ammonia, fwd, header",exchangers,radiator banks,42/35 degC,539 L/s,2 x DN450,1.79,-,185 *
+"Ammonia, fwd, header",exchangers,radiator banks,42/35 degC,535 L/s,2 x DN450,1.78,-,185 *
 "Condenser water, aft, each chiller",chiller,exchanger IFHX,"45/38 degC, glycol",46.2 L/s,DN200,1.37,186,190 *
 "Condenser water, generator oil coolers",exchanger IFHX,generator oil coolers,"38/45 degC, glycol",16.4 L/s,DN100,1.82,-,-
-"Ammonia, aft, header",exchangers,radiator banks,42/35 degC,205 L/s,DN450,1.36,-,165 *
+"Ammonia, aft, header",exchangers,radiator banks,42/35 degC,202 L/s,DN450,1.34,-,165 *
