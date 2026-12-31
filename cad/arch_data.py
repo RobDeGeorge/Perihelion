@@ -3,7 +3,7 @@ import json, math, os, pickle, hashlib, functools, numpy as np, networkx as nx, 
 from collections import Counter, defaultdict
 from shapely.prepared import prep
 from geom import *
-from sheet import DK, HERE, load
+from sheet import DK, HERE, load, deck_sheets
 # ---- stairs: geom reads CORES of source/corridors.py itself and turns the shaft and the door of Q. Here only their letters
 MODEL = G._cores(); TURN = G.TURN
 STAIRS = {n: c.get('label', 'STAIRS R').split()[1] for n, c in MODEL.items()}          # letters as on the walls of the model; it has none for the stairs at the aft lift lobby: R is ours
@@ -56,10 +56,14 @@ def walls(z):
     pb = unary_union([l.buffer(.2, cap_style=2, join_style=2) for _, l in bulkheads(z)]) if bulkheads(z) else unary_union([r.fp.buffer(.62, join_style=2) for r in bays(z)]) if z == -60 else Polygon()
     for k, g in (('PB1', pb), ('W3', fat(r2)), ('W4', fat([r.fp for r in d.rooms if r.type == 'Storm shelter'])), ('H1', unary_union([Polygon(p.exterior).exterior.buffer(.66) for p in polys(d.plate)]).difference(fat([d.hall])) if z != -60 else Polygon()), ('W2', fat([d.hall]+[r.fp for r in d.rooms if B.TYPES[r.type]['live'] == B.LIVE['plant']]))): out[k] = w.intersection(g); w = w.difference(g.buffer(1e-4))
     v = unary_union([p for p in polys(w.buffer(-.21, join_style=2).buffer(.21, join_style=2)) if p.area > .15]).intersection(w); out['V0'] = v; out['W1'] = w.difference(v); return out
+LOBBIES = (24, 8, -36)          # decks 17, 21 and 32: nothing but the lobby of stairs P at a lock of the oxygen rooms, 13.5 m². No plan sheets of their own, they are on A-297
+def plan_sheets(base):
+    """sheet.deck_sheets of this set without those lobbies"""
+    assert all(not DK[z].rooms and DK[z].hall.area < 20 for z in LOBBIES), 'a lobby deck has more now: draw it'; return [q for q in deck_sheets('A', base) if q[1] not in LOBBIES]
 # ---- doors
-DOOR_T = {'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'GD1': 'Gas tight, one hinged leaf, opens outward, sill 100 mm, proposed', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
-SODIUM = ('06RP04', '06RP07', '06RS04', '06RS07', '06RP06', '06RS06')          # rooms with liquid sodium and stores with their argon, A-508
-HW = {'HW1': 'Cabin: card lock, privacy bolt, push button both sides, hand release', 'HW2': 'Public and office: push button both sides, hold open released by the fire alarm, hand release', 'HW3': 'Plant and store: card lock outside, push button inside, closer, hand release', 'HW4': 'Electrical and data: card lock outside, panic bar inside, closer, warning sign', 'HW5': 'Stair: push button both sides, closer, vision panel, never locked', 'HW6': 'Lift landing: driven by the car, fire service control', 'HW7': 'Washroom: push button both sides, vacant and engaged sign, closer', 'HW8': 'Pressure hatch: hand wheel both sides, equalising valve, open and shut contacts', 'HW10': 'Pressure door: power drive with hand pump on both sides, equalising valve, open and shut contacts, cannot open against more than 1 kPa', 'HW12': 'Sodium and argon rooms: gas tight, push bar inside, no key to leave, closer, hold button for the argon inside, signs and red light on both sides', 'HW11': 'Hall door: opens by itself, shuts behind people, handle on both sides to open it without power, open and shut contacts, stays shut on an alarm but opens by hand. A-617', 'HW9': 'Control rooms and shelters: card lock, hand release, pressure tight seal'}
+DOOR_T = {'SD1': 'Single sliding, one leaf', 'SD2': 'Single sliding, narrow, riser access', 'SD3': 'Single sliding, wide', 'LD1': 'Lift landing, two leaves', 'SS1': 'Stair, single sliding, self closing', 'PH1': 'Pressure hatch, docking port', 'LK1': 'Lock at an oxygen room, two sliding leaves, tight, stops against pressure from both sides', 'CD1': 'Generator cell, one hinged leaf, gas tight, opens outward, sill 100 mm', 'OP1': 'Open portal, no leaf', 'PD1': 'Pressure door, sliding, seals both ways', 'PD2': 'Pressure gate for vehicles', 'HG1': 'Door of a big hall, two sliding leaves, pressure tight', 'HG2': 'The same, insulated, for goods and cold', 'OP2': 'Vehicle opening, no leaf, open to space on both sides'}
+RESERVE = ('06RP04', '06RP07', '06RS04', '06RS07', '06RP06', '06RS06')          # the rooms of deck 6 that the turbine generators have left: reserve stores with ordinary doors until the owner gives them a use
+HW = {'HW1': 'Cabin: card lock, privacy bolt, push button both sides, hand release', 'HW2': 'Public and office: push button both sides, hold open released by the fire alarm, hand release', 'HW3': 'Plant and store: card lock outside, push button inside, closer, hand release', 'HW4': 'Electrical and data: card lock outside, panic bar inside, closer, warning sign', 'HW5': 'Stair: push button both sides, closer, vision panel, never locked', 'HW6': 'Lift landing: driven by the car, fire service control', 'HW7': 'Washroom: push button both sides, vacant and engaged sign, closer', 'HW8': 'Pressure hatch: hand wheel both sides, equalising valve, open and shut contacts', 'HW10': 'Pressure door: power drive with hand pump on both sides, equalising valve, open and shut contacts, cannot open against more than 1 kPa', 'HW12': 'Generator cell: gas tight, push bar inside, no key to leave, closer, contacts to the set, hold button for the argon inside, signs and red light on both sides', 'HW13': 'Lock at an oxygen room: hand valve beside each leaf makes the pressure equal, then it slides, one door at a time, open and shut contacts, no oil', 'HW11': 'Hall door: opens by itself, shuts behind people, handle on both sides to open it without power, open and shut contacts, stays shut on an alarm but opens by hand. A-617', 'HW9': 'Control rooms and shelters: card lock, hand release, pressure tight seal'}
 def hardware(r):
     t = r.type
     return 'HW1' if 'cabin' in t else 'HW7' if t in ('Washroom', 'Locker room') else 'HW4' if t in TWO_H else 'HW9' if t in ('Bridge', 'Reactor control', 'Operations room', 'Flight control', 'Storm shelter', 'Escape pods', 'EVA prep', 'Vault', 'Quarantine room') else 'HW3' if B.TYPES[t]['live'] in (B.LIVE['plant'], B.LIVE['store']) else 'HW2'
@@ -74,22 +78,24 @@ def doors(z):
     d = DK[z]; by = {r.id: r for r in d.rooms}; D_ = d.doors+(bay_doors() if z == -60 else []); L = sorted((q for q in d.doors if q['kind'] == 'room'), key=lambda q: q['room'])+sorted((q for q in D_ if q['kind'] != 'room'), key=lambda q: (jump_way(z, q), ['stair', 'lift', 'sealed', 'open'].index(q['kind']), round(q['p'][1]), -q['p'][0])); out = []
     for i, q in enumerate(L):
         k = q['kind']; r = by.get(q.get('room')); w = q['w']
-        if k == 'room': wl = wall_type(r.type); ty = 'SD2' if w < 1 else 'SD3' if w > 1.2 else 'SD1'; hw = hardware(r); to = f'{r.id} {r.type}'; ty, hw = ('GD1', 'HW12') if r.id in SODIUM else (ty, hw)
+        if k == 'room': wl = wall_type(r.type); ty = 'SD2' if w < 1 else 'SD3' if w > 1.2 else 'SD1'; hw = hardware(r); to = f'{r.id} {r.type}'
         elif k in ('stair', 'lift'): wl, ty, hw, to = 'W3', 'SS1' if k == 'stair' else 'LD1', 'HW5' if k == 'stair' else 'HW6', {'stair': 'Stairs '+stair_name(q['p']), 'lift': q['label'].title()+' '+('fore' if q['p'][1] > 0 else 'aft')}[k]
         else: wl, ty, hw, to = 'H1' if k == 'sealed' else 'W2', 'PH1' if k == 'sealed' else 'OP1', 'HW8' if k == 'sealed' else '', say(q['label']) if not q['label'].startswith('BAY') else 'Corridor to b'+q['label'][1:3].lower()+' '+q['label'][-1]
         if z == -60 and k == 'open': wl, ty, hw = 'PB1', q.get('type', 'PD1'), 'HW10' if q.get('type') != 'OP2' else ''
+        if k == 'open' and q['label'] == 'OXYGEN ROOM': wl, ty, hw, w = 'W3', 'LK1', 'HW13', 2*__import__('halls').OXY_OUT['door']          # the lock at the end of the passage, A-297
         g = gate_at(z, q) if k == 'open' else None
         if g: ty, hw, wl = g['type'], 'HW11', g['wall']
-        out.append(dict(tag=f'D-{d.no:02d}-{i+1:02d}', n=f'{i+1:02d}', q=q, room=r, w=w, h=G.DOOR_H if k != 'open' else q.get('h', 2.4), type=ty, wall=wl, rate=door_rate(B.FIRE_WALL['corridor'] if wl == 'W4' else WALLS[wl]['rate']) if k not in ('sealed', 'open') else g['rate'] if g else 0, hw=hw, to=to, deck=d.no)); out[-1]['hang'] = hang(z, out[-1])
+        out.append(dict(tag=f'D-{d.no:02d}-{i+1:02d}', n=f'{i+1:02d}', q=q, room=r, w=w, h=G.DOOR_H if k != 'open' else 2.1 if ty == 'LK1' else q.get('h', 2.4), type=ty, wall=wl, rate=door_rate(B.FIRE_WALL['corridor'] if wl == 'W4' else WALLS[wl]['rate']) if k not in ('sealed', 'open') or ty == 'LK1' else g['rate'] if g else 0, hw=hw, to=to, deck=d.no)); out[-1]['hang'] = hang(z, out[-1])
     return out
 # ---- the sliding double doors of the big halls, interior_gates.glb: one in every way of halls.WAYS, four wide insulated ones at the stores
 def _gate_nodes():
     import struct; d = open(f'{G.SRC}/interior_gates.glb', 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; return {q['name']: q for q in json.loads(d[20:20+n])['nodes'] if q['name'].startswith('Gate_')}
+TWIN_ = lambda q: not {'lock', 'swing'} & set(q.get('extras', {}))          # a sliding double door of a hall; the others are the locks of the oxygen rooms and the doors of the generator cells
 TWO_ = ('PROPELLANT', 'OXYGEN')                  # ways at the propellant halls and oxygen rooms: 2 h wall, 90 min door
 @functools.lru_cache(None)
 def gates():
     """[dict(i, tag, own, p, n, deck, z, hall, to, w, h, leaf, type, wall, rate, open_)]: w, h clear when open; own: no door number of a deck plan yet"""
-    import halls; N = _gate_nodes(); out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('jump', (0., y, 0.), (0, 1 if y < halls.JUMP['y'] else -1), 'CORRIDOR GATE', 'HG1') for y in halls.JUMP['gates']]; assert len(N) == 2*len(L), (len(N), len(L)); num = {}
+    import halls; N = {k: q for k, q in _gate_nodes().items() if TWIN_(q)}; out = []; L = [(h, p, n, w, 'HG1') for h, p, n, w in halls.WAYS]+[('cold', (k*halls.COLD['way_x'], halls.COLD['y0']-1.4, halls.COLD['z0']), (0, 1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('fore', (k*halls.FORE['way_x'], halls.FORE['y1']+1.6, halls.FORE['z0']), (0, -1), 'VEHICLE HOLD', 'HG2') for k in (1, -1)]+[('jump', (0., y, 0.), (0, 1 if y < halls.JUMP['y'] else -1), 'CORRIDOR GATE', 'HG1') for y in halls.JUMP['gates']]; assert len(N) == 2*len(L), (len(N), len(L)); num = {}
     TO = {'PROPELLANT': 'Propellant hall', 'OXYGEN': 'Oxygen room', 'SHIELD TANK': 'Shield tank, tunnel', 'CISTERN': 'Coolant cistern', 'NACELLE DRIVE': 'Nacelle drive', 'VEHICLE HOLD': 'Vehicle hold', 'MAIN CORRIDOR': 'Main corridor', 'ENERGY STORE': 'Energy store', 'CORRIDOR GATE': 'Across the main corridor'}
     for i, (h, p, n, w, ty) in sorted(enumerate(L), key=lambda q: q[1][0] == 'jump' or q[1][3] == 'ENERGY STORE'):          # the halls of round 3 last, so that the older doors keep their numbers
         q = N[f'Gate_{i:02d}_A']; t = q.get('translation', [0, 0, 0]); e = q['extras']; assert math.dist((t[0], -t[2], t[1]), p) < .15, ('gate off its way', i, p, t); two = w in TWO_; k = round((92-p[2])/4)
@@ -99,6 +105,20 @@ def gates():
         z_ = next(v for v in DK if abs(v-z) < .1); T_ = {id(e['q']): e['tag'] for e in doors(z_)}
         for g in out:
             if g['q'] is not None and g['tag'] is None and abs(g['z']-z) < .1: g['tag'] = T_[id(g['q'])]
+    return out
+@functools.lru_cache(None)
+def more_gates():
+    """the other doors of interior_gates.glb, in the form of gates(): two in each lock of the oxygen rooms, two in each generator cell"""
+    import halls; N = _gate_nodes(); O_ = halls.OXY_OUT; num = {}; out = []
+    for e in gates():
+        if e['own']: num[e['deck']] = max(num.get(e['deck'], 0), int(e['tag'].split('-')[2]))
+    for k, q in sorted(N.items()):
+        if TWIN_(q) or k.endswith('_B'): continue
+        e = q['extras']; x, h, y = q['translation']; y = -y; lock = 'lock' in e; z = O_['levels'][e['lock']-1][0] if lock else -32.; dk = round((92-z)/4); tag = None
+        if lock and e['door'] == 1: tag = next(d['tag'] for d in doors(int(z)) if d['type'] == 'LK1')
+        else: num[dk] = num.get(dk, 0)+1; tag = f'HD-{dk:02d}-{num[dk]}'
+        i = int(k[5:7]); c = None if lock else ('A1', 'A2', 'B1', 'B2')[(i-min(int(n[5:7]) for n, v in N.items() if 'swing' in v['extras']))//2]
+        out.append(dict(i=i, tag=tag, p=(x, y, h), z=z, deck=dk, hall=('oxy_u' if z > 0 else 'oxy_l') if lock else 'reactor', cell=c, to=('Stairs P' if e['door'] else 'Lock to stairs P') if lock else f'Generator cell {c}', w=2*O_['door'] if lock else 1.10, h=2.10, leaf=(e['width'], e['height'], .10 if lock else .12), type='LK1' if lock else 'CD1', wall='W3' if lock else '-', rate=1.5 if lock else 0, slide=e.get('slide'), swing=e.get('swing')))
     return out
 def gate_at(z, q):
     """the sliding double door in an opening of a deck plan"""

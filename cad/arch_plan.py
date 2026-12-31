@@ -105,7 +105,7 @@ def plan(ax, d, clip, scale, labels=True, furn=True):
         line(ax, [t2(p) for p in l.coords], PBC, .8, 4.6, (0, (10, 2.5, 2, 2.5))); e = max(l.coords, key=lambda p: (p[1] if nm[3:] else -p[0])); T.put(*t2(np.add(e, (0, 5) if nm[3:] else (-6, 3.2))), [nm], 7, 0, PBC)
     stairs(ax, d, clip, scale, T=T)
     if labels:
-        R = sorted([r for r in d.rooms if clip.contains(r.fp.centroid)], key=lambda r: r.fp.area); racks = __import__('arch_sodium').racks if d.z == 68 else lambda i: []; [room_label(T, r, [*items.get(r.id, ()), *racks(r.id)], avoid=bool(racks(r.id))) for r in R]; lost = [r for r in T.lost]; T.lost = []; door_tags(T, d, clip, scale)
+        R = sorted([r for r in d.rooms if clip.contains(r.fp.centroid)], key=lambda r: r.fp.area); [room_label(T, r, items.get(r.id, ()), more=[f'{r.fp.area:.0f} m²', 'reserve'] if r.id in A.RESERVE else None) for r in R]; lost = [r for r in T.lost]; T.lost = []; door_tags(T, d, clip, scale)
         for n, k, b in d.shaft:
             if clip.contains(b.centroid): x0, y0, x1, y1 = b.bounds; shaft_label(T, d, b, 'Stairs '+A.STAIRS[n] if k == 'stair' else k.capitalize())
         for r in lost:

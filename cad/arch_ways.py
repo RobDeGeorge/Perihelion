@@ -1,4 +1,4 @@
-"""Option for the owner to decide, not part of the design: a stair for decks 6 to 9 at the aft end of the tower. Stairs Q (decks 10 to 14) cannot go up, because the aft corridors of decks 7 to 9 run over their shaft.
+"""Stairs T, decided, not in the 3D model yet: a stair for decks 6 to 9 at the aft end of the tower. Stairs Q (decks 10 to 14) cannot go up, because the aft corridors of decks 7 to 9 run over their shaft.
 So this one stands forward of those corridors, comes down to deck 10 and leaves there through a passage that ends beside stairs Q. The place is searched: least room lost, no door of a room taken if possible."""
 import math, functools, numpy as np, basis as B, arch_data as A
 from sheet import *
