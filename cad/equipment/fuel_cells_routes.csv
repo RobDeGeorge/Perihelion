@@ -1,4 +1,9 @@
 unit,pipe of mine,set,run,system,gap m
-EPU-B,"Hydrogen, 5 bar",M,HXF-24-5,exhaust air,0.000
-EPU-B,"Cooling water out, 70 degC",M,HXF-24-5,exhaust air,0.000
-EPU-B,"Cooling water in, 55 degC",M,HXF-24-5,exhaust air,0.000
+EPU-A,Product water,P,HG-24-S to the fuel cells,hydrogen gas,0.000
+EPU-A,"Cooling water out, 70 degC",P,HG-24-S to the fuel cells,hydrogen gas,0.000
+EPU-A,"Hydrogen, 5 bar",P,OG-24-S to the fuel cells,oxygen gas,0.000
+EPU-A,"Oxygen, 5 bar",P,OG-24-S to the fuel cells,oxygen gas,0.000
+EPU-B,Product water,P,HG-24-P to the fuel cells,hydrogen gas,0.000
+EPU-B,"Cooling water out, 70 degC",P,HG-24-P to the fuel cells,hydrogen gas,0.000
+EPU-B,"Hydrogen, 5 bar",P,OG-24-P to the fuel cells,oxygen gas,0.000
+EPU-B,"Oxygen, 5 bar",P,OG-24-P to the fuel cells,oxygen gas,0.000

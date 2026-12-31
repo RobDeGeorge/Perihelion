@@ -143,12 +143,11 @@ EPU-A/24,"Cooling water out, 70 degC",81.427,293.458,-1.800,0,0,1,50
 EPU-A/24,"Hydrogen, 5 bar",81.586,293.672,-1.800,0,0,1,25
 EPU-A/24,"Oxygen, 5 bar",81.697,293.806,-1.800,0,0,1,20
 EPU-A/24,Vent of hydrogen side,81.828,293.947,-1.800,0,0,1,20
-EPU-A room,"Hydrogen, 5 bar, at the corridor wall",76.025,301.946,-1.100,-0.944,-0.330,0,100
-EPU-A room,"Oxygen, 5 bar, at the corridor wall",75.932,302.210,-1.100,-0.944,-0.330,0,65
 EPU-A room,"Product water, at the corridor wall",76.164,301.549,-1.100,-0.944,-0.330,0,40
-EPU-A room,"Vent of hydrogen side, at the corridor wall",75.840,302.474,-1.100,-0.944,-0.330,0,65
-EPU-A room,"Cooling water to FCX, sleeve in the floor",76.251,304.931,-4.000,0,0,-1,200
-EPU-A room,"Cooling water from FCX, sleeve in the floor",74.563,309.754,-4.000,0,0,-1,200
+EPU-A room,"Hydrogen, 5 bar, sleeve in the floor",76.874,302.243,-4.000,0,0,-1,100
+EPU-A room,"Oxygen, 5 bar, sleeve in the floor",76.782,302.507,-4.000,0,0,-1,65
+EPU-A room,"Cooling water to FCX, sleeve in the floor",76.169,305.167,-4.000,0,0,-1,200
+EPU-A room,"Cooling water from FCX, sleeve in the floor",74.566,309.745,-4.000,0,0,-1,200
 EPU-B/1,Product water,-83.696,298.018,-1.800,0,0,1,20
 EPU-B/1,"Cooling water in, 55 degC",-83.629,297.846,-1.800,0,0,1,50
 EPU-B/1,"Cooling water out, 70 degC",-83.534,297.558,-1.800,0,0,1,50
@@ -293,9 +292,8 @@ EPU-B/24,"Cooling water out, 70 degC",-81.654,293.537,-1.800,0,0,1,50
 EPU-B/24,"Hydrogen, 5 bar",-81.397,293.606,-1.800,0,0,1,25
 EPU-B/24,"Oxygen, 5 bar",-81.225,293.641,-1.800,0,0,1,20
 EPU-B/24,Vent of hydrogen side,-81.035,293.670,-1.800,0,0,1,20
-EPU-B room,"Hydrogen, 5 bar, at the corridor wall",-76.091,301.757,-1.100,0.944,-0.330,0,100
-EPU-B room,"Oxygen, 5 bar, at the corridor wall",-75.998,302.021,-1.100,0.944,-0.330,0,65
 EPU-B room,"Product water, at the corridor wall",-76.190,301.474,-1.100,0.944,-0.330,0,40
-EPU-B room,"Vent of hydrogen side, at the corridor wall",-75.906,302.285,-1.100,0.944,-0.330,0,65
-EPU-B room,"Cooling water to FCX, sleeve in the floor",-76.251,304.931,-4.000,0,0,-1,200
-EPU-B room,"Cooling water from FCX, sleeve in the floor",-74.649,309.509,-4.000,0,0,-1,200
+EPU-B room,"Hydrogen, 5 bar, sleeve in the floor",-76.940,302.054,-4.000,0,0,-1,100
+EPU-B room,"Oxygen, 5 bar, sleeve in the floor",-76.848,302.318,-4.000,0,0,-1,65
+EPU-B room,"Cooling water to FCX, sleeve in the floor",-76.169,305.167,-4.000,0,0,-1,200
+EPU-B room,"Cooling water from FCX, sleeve in the floor",-74.566,309.745,-4.000,0,0,-1,200

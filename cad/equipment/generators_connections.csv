@@ -1,29 +1,29 @@
 tag,connection,x,y,z,dir x,dir y,dir z,DN,flow each,source
 SSTG-A1,"Live steam, 100 bar 540 degC",22.317,-312.433,70.600,-0.000,0.000,1.000,100,8.4 kg/s,assumed
 SSTG-A1,"Exhaust steam, 3 bar",21.488,-311.638,70.600,-0.000,0.000,1.000,400,8.4 kg/s,assumed
-SSTG-A1,"Generator cooler, water in 38 degC",20.336,-308.792,70.250,-0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-A1,"Generator cooler, water out 45 degC",20.318,-308.292,70.250,-0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-A1,"Oil cooler, water in and out",20.511,-310.887,68.250,-0.999,-0.036,0.000,50,3.4 L/s,assumed; not in set M
+SSTG-A1,"Generator cooler, oil in",20.336,-308.792,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A1,"Generator cooler, oil out",20.318,-308.292,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A1,Lubricating oil to and from a cooler outside the room,20.511,-310.887,68.250,-0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
 SSTG-A1,"13.8 kV cables, 3 x 1C 500 kcmil",21.332,-307.285,70.550,-0.000,0.000,1.000,100,288 A,set E
 SSTG-A1,"Neutral, NGR 10 A",22.440,-307.766,69.100,0.999,0.036,0.000,40,10 A,set E
 SSTG-B1,"Live steam, 100 bar 540 degC",-21.514,-290.043,70.600,0.000,-0.000,1.000,100,8.4 kg/s,assumed
 SSTG-B1,"Exhaust steam, 3 bar",-20.744,-290.896,70.600,0.000,-0.000,1.000,400,8.4 kg/s,assumed
-SSTG-B1,"Generator cooler, water in 38 degC",-19.798,-293.817,70.250,0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-B1,"Generator cooler, water out 45 degC",-19.816,-294.316,70.250,0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-B1,"Oil cooler, water in and out",-19.823,-291.714,68.250,0.999,-0.036,0.000,50,3.4 L/s,assumed; not in set M
+SSTG-B1,"Generator cooler, oil in",-19.798,-293.817,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B1,"Generator cooler, oil out",-19.816,-294.316,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B1,Lubricating oil to and from a cooler outside the room,-19.823,-291.714,68.250,0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
 SSTG-B1,"13.8 kV cables, 3 x 1C 500 kcmil",-20.900,-295.248,70.550,0.000,-0.000,1.000,100,288 A,set E
 SSTG-B1,"Neutral, NGR 10 A",-21.971,-294.689,69.100,-0.999,0.036,0.000,40,10 A,set E
 SSTG-A2,"Live steam, 100 bar 540 degC",24.617,-369.983,70.600,-0.000,0.000,1.000,100,8.4 kg/s,assumed
 SSTG-A2,"Exhaust steam, 3 bar",23.788,-369.188,70.600,-0.000,0.000,1.000,400,8.4 kg/s,assumed
-SSTG-A2,"Generator cooler, water in 38 degC",22.636,-366.342,70.250,-0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-A2,"Generator cooler, water out 45 degC",22.618,-365.842,70.250,-0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-A2,"Oil cooler, water in and out",22.811,-368.437,68.250,-0.999,-0.036,0.000,50,3.4 L/s,assumed; not in set M
+SSTG-A2,"Generator cooler, oil in",22.636,-366.342,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A2,"Generator cooler, oil out",22.618,-365.842,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A2,Lubricating oil to and from a cooler outside the room,22.811,-368.437,68.250,-0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
 SSTG-A2,"13.8 kV cables, 3 x 1C 500 kcmil",23.632,-364.835,70.550,-0.000,0.000,1.000,100,288 A,set E
 SSTG-A2,"Neutral, NGR 10 A",24.740,-365.316,69.100,0.999,0.036,0.000,40,10 A,set E
 SSTG-B2,"Live steam, 100 bar 540 degC",-23.814,-347.603,70.600,0.000,-0.000,1.000,100,8.4 kg/s,assumed
 SSTG-B2,"Exhaust steam, 3 bar",-23.044,-348.456,70.600,0.000,-0.000,1.000,400,8.4 kg/s,assumed
-SSTG-B2,"Generator cooler, water in 38 degC",-22.098,-351.377,70.250,0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-B2,"Generator cooler, water out 45 degC",-22.116,-351.876,70.250,0.999,-0.036,0.000,65,5.5 L/s,flow: set M
-SSTG-B2,"Oil cooler, water in and out",-22.123,-349.274,68.250,0.999,-0.036,0.000,50,3.4 L/s,assumed; not in set M
+SSTG-B2,"Generator cooler, oil in",-22.098,-351.377,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B2,"Generator cooler, oil out",-22.116,-351.876,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B2,Lubricating oil to and from a cooler outside the room,-22.123,-349.274,68.250,0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
 SSTG-B2,"13.8 kV cables, 3 x 1C 500 kcmil",-23.200,-352.808,70.550,0.000,-0.000,1.000,100,288 A,set E
 SSTG-B2,"Neutral, NGR 10 A",-24.271,-352.249,69.100,-0.999,0.036,0.000,40,10 A,set E

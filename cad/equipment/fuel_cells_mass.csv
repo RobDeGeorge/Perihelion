@@ -1,9 +1,9 @@
 tag,t,t water,cog x,cog y,cog z,note
 EPU-A/1 to 24,22.69,0,79.77,303.32,-3.09,945 kg each
-EPU-A pipes,2.54,1.66,,,,hang from the deck above
-"FCP-24-2A, B",1.03,0,75.15,306.70,-3.40,two pumps
-EPU-A buffer,0.73,3.55,74.89,308.81,-2.75,on a skirt
+EPU-A pipes,2.39,1.67,,,,hang from the deck above
+"FCP-24-2A, B",1.03,0,75.16,306.69,-3.40,two pumps
+EPU-A buffer,0.73,3.55,74.90,308.80,-2.75,on a skirt
 EPU-B/1 to 24,22.69,0,-79.77,303.32,-3.09,945 kg each
-EPU-B pipes,2.54,1.67,,,,hang from the deck above
-"FCP-24-1A, B",1.03,0,-75.24,306.46,-3.40,two pumps
-EPU-B buffer,0.73,3.55,-74.98,308.57,-2.75,on a skirt
+EPU-B pipes,2.40,1.68,,,,hang from the deck above
+"FCP-24-1A, B",1.03,0,-75.16,306.69,-3.40,two pumps
+EPU-B buffer,0.73,3.55,-74.90,308.80,-2.75,on a skirt

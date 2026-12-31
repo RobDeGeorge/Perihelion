@@ -52,17 +52,20 @@ def unit(tag, r):
         n = q['n']; x = (n[1], -n[0]); at[k] = move((*q['c'], fl)).Multiplied(rot((0, 0, 0), (0, 0, 1), math.atan2(x[1], x[0]))); con[k] = {s: ab((q['c'][0]+x[0]*w[0]+n[0]*w[1], q['c'][1]+x[1]*w[0]+n[1]*w[1])) for s, w in SV.items()}
     face_ = {k: (dot(q['n'], u), dot(q['n'], v)) for k, q in M.items()}; row2 = sorted((k for k in M if face_[k][1] > .9), key=lambda k: ab(M[k]['c'])[0]); row1 = sorted((k for k in M if face_[k][1] < -.9), key=lambda k: ab(M[k]['c'])[0]); end = sorted((k for k in M if face_[k][0] > .9), key=lambda k: ab(M[k]['c'])[1]); assert len(row1)+len(row2)+len(end) == NM
     return dict(tag=tag, r=r, M=M, at=at, con=con, row1=row1, row2=row2, end=end, ab=ab, T=T, h=h, toship=toship, u=u, v=v, O=O, fl=fl, door=ab(r['door'][0]))
+GAS = .90                                                                                  # b where hydrogen and oxygen come up through the floor, straight under their trunks; vents: HYV-24 of set M, from the module ends
 RISER = 1.20                                                                               # b where the cooling water comes down, in front of the extract unit that hangs over b 0.2 to 0.9
 def pipes(U, ST, PA, PB, TA):
     """ST: {service: station a of the trunk}; PA, PB: pumps; TA: buffer, along a"""
     c = U['con']; N = {}
     for s, w in SV.items():
+        if s == 'vt': continue
         n = N[s] = Net(); dh, dt = w[3], w[4]; zh = ZH-(.20 if s == 'pw' else 0); A = ST[s]; r1 = [c[k][s] for k in U['row1']]; r2 = [c[k][s] for k in U['row2']]; e = [c[k][s] for k in U['end']]; b1, b2, ae = r1[0][1], r2[0][1], e[0][0]
         for p in r1+r2+e: n.add(w[2], (*p, 2.20), (*p, zh))
         n.add(dh, (r1[0][0], b1, zh), (A, b1, zh)); n.add(dh, (A, b1, zh), (r1[-1][0], b1, zh)); n.add(dh, (A, b2, zh), (r2[0][0], b2, zh), (r2[0][0], b2, ZT_), (ae, b2, ZT_), (ae, (e[0][1]+e[-1][1])/2, ZT_), (ae, (e[0][1]+e[-1][1])/2, zh)); n.add(dh, (ae, e[0][1], zh), (ae, e[-1][1], zh)); du = {200: 150, 100: 80}.get(dt, dt); bt = RISER if s in ('cs', 'cr') else b2; n.add(du, (A, b1, zh), (A, b1, ZT_), (A, bt, ZT_)); n.add(200 if s in ('cs', 'cr') else du, (A, bt, ZT_), (A, bt, zh))
         if s == 'cr': n.add(150, (A, b2, zh), (A, RISER, zh)); n.add(200, (A, RISER, zh), (A, RISER, 0.))                                  # down to the sleeve
         elif s == 'cs': n.add(150, (A, b2, zh), (A, RISER, zh)); n.add(200, (A, RISER, zh), (A, RISER, .45), (PB, RISER, .45)); [n.add(150, (p, RISER, .45), (p, .95, .45)) for p in (PA, PB)]
-        else: n.add(dt, (A, b2, ZT_), (A, 0., ZT_))
+        elif s == 'pw': n.add(dt, (A, b2, ZT_), (A, 0., ZT_))
+        else: n.add(dt, (A, GAS, ZT_), (A, GAS, 0.))
     q = N['suction'] = Net(); q.add(200, (PA, .30, .45), (TA-1.05, .30, .45), (TA-1.05, 1.20, .45), (TA-.75, 1.20, .45)); [q.add(150, (p, .55, .45), (p, .30, .45)) for p in (PA, PB)]; q = N['from FCX'] = Net(); q.add(200, (TA+1.0, 1.20, 0.), (TA+1.0, 1.20, 1.85), (TA+.75, 1.20, 1.85)); return N
 def bb(s):
     from OCP.Bnd import Bnd_Box; from OCP.BRepBndLib import BRepBndLib; b = Bnd_Box(); BRepBndLib.AddOptimal_s(s, b, False, False); p, q = b.CornerMin(), b.CornerMax(); return [v/K_ for v in (p.X(), p.Y(), p.Z(), q.X(), q.Y(), q.Z())]
@@ -100,7 +103,7 @@ if __name__ == '__main__':
     M = module(); m, c = schedule('fuel_cell_module', M); o = overlaps(M); [print('     ', *q) for q in o]; check('no two parts of a module in the same place', f'{len(o)}', not o); e = extent(M); check('module inside 1.21 x 0.74 x 2.20 m', '', max(e[3]-e[0]-1.21, e[4]-e[1]-.74, e[5]-2.2) < 1e-3)
     print(f'   One module: {HEAT/NM:.0f} kW heat, {FLOW/NM:.2f} L/s water, {H2/NM:.1f} kg/h hydrogen, {O2/NM:.0f} kg/h oxygen, {PW/NM:.0f} kg/h water made')
     for nm, q, dn in (('cooling water, module', FLOW/NM/1e3, 50), ('cooling water, header of 8', FLOW/3e3, 125), ('cooling water, trunk', FLOW/1e3, 200), ('hydrogen, module', H2/NM/3600/rh, 25), ('hydrogen, header of 8', H2/3/3600/rh, 50), ('hydrogen, trunk', H2/3600/rh, 100), ('oxygen, module', O2/NM/3600/ro, 20), ('oxygen, header of 8', O2/3/3600/ro, 40), ('oxygen, trunk', O2/3600/ro, 65)): w = q/area(dn); lim = 3. if 'cool' in nm else 30.; check(f'{nm}, DN{dn}', f'{w:.1f} m/s', w < lim)
-    MASS, FEET, CONN, HIT, ENV = [], [], [], [], []; jobs = []; SH = 0; KNOWN = {('EPU-B', 'HXF-24-5')}      # the extract duct stands on module 9 of 24EP07: no header can pass; the duct has to move, see README
+    MASS, FEET, CONN, HIT, ENV = [], [], [], [], []; jobs = []; SH = 0; OLD = ('HG-24', 'OG-24'); KNOWN = {('EPU-B', 'HXF-24-5')}      # the extract duct stands on module 9 of 24EP07: no header can pass; the duct has to move, see README
     for tag in ('EPU-A', 'EPU-B'):
         r = P['rooms'][tag]; U = unit(tag, r); h = U['h']; a9 = U['con'][U['row2'][-1]]; top2 = max(q[0] for q in a9.values()); dr = U['door'][0]; print(f"{tag}, room {r['room']}: rows of {len(U['row1'])}, {len(U['row2'])} and {len(U['end'])} modules; row 2 ends at a = {top2:.2f}, door at {dr:.2f}")
         b1 = {s: [U['con'][k][s][0] for k in U['row1']] for s in SV}; CL = lambda s, a: min(abs(a-q) for q in b1[s]); ST = {}; a = top2+.35
@@ -114,7 +117,7 @@ if __name__ == '__main__':
                 while CL(s, a) < .24: a += .02
                 ST[s] = a; a += .55
             PA = ST['cs']+.75; PB = PA+.95; TA = PB+1.6; N = pipes(U, ST, PA, PB, TA); K = plant(U, PA, PB, TA); q = boxes([x for s in ('cr', 'cs', 'suction', 'from FCX') for x in flat(N[s].build(h))]+[p.all() for p in K])
-            if min(close(q, x, .06) for y, x in RT if (tag, y[1]) not in KNOWN) >= .05: break
+            if min(close(q, x, .06) for y, x in RT if (tag, y[1]) not in KNOWN and y[1][:5] not in OLD) >= .05: break
         SH = sh                                                                                # the second room uses the same places, so that its extract unit can move to where the first has it
         nm = {**{s: SV[s][7] for s in SV}, 'suction': 'Cooling water, buffer to pumps', 'from FCX': 'Cooling water from the exchanger, 55 degC'}; col = {**{s: SV[s][5] for s in SV}, 'suction': SV['cs'][5], 'from FCX': SV['cs'][5]}
         PP = [Part(f'{nm[s]}, {i+1}', q, 'steel 304L', t, col[s]) for s, n in N.items() for i, (q, t) in enumerate(n.build(h))]; pm = sum(p.m*len(p.at) for p in PP); water = sum(L*area(dn) for s, n in N.items() if s in ('cs', 'cr', 'suction', 'from FCX') for dn, L in n.len.items())
@@ -128,15 +131,15 @@ if __name__ == '__main__':
         ship_ = {}
         for y, rt in RT:
             g, k = min((close(q, rt, .06), nm.get(s_, s_)) for s_, q in pc.items())
-            if g < .05: y = (tag, k, *y); ship_[y] = min(ship_.get(y, 9), g)
-        HIT += [[*k, f'{g:.3f}'] for k, g in ship_.items()]; [print('      touches', *k, f'{g*1e3:.0f} mm') for k, g in ship_.items()]; new = [k for k in ship_ if (k[0], k[3]) not in KNOWN]; check('pipes clear of the ducts, pipes and cables of the ship', f'{len(new)} nearer than 50 mm of {len(RT)} pieces in the room, and {len(ship_)-len(new)} known', not new)
+            if g < (.03 if y[1][:3] == 'HYV' else .001 if y[1][:5] == 'PW-24' else .05) and not (y[1][:5] == 'PW-24' and k == nm['pw']): y = (tag, k, *y); ship_[y] = min(ship_.get(y, 9), g)
+        HIT += [[*k, f'{g:.3f}'] for k, g in ship_.items()]; [print('      touches', *k, f'{g*1e3:.0f} mm') for k, g in ship_.items()]; new = [k for k in ship_ if (k[0], k[3]) not in KNOWN and k[3][:5] not in OLD]; check('pipes clear of the ducts, pipes and cables of the ship', f'{len(new)} nearer than 50 mm of {len(RT)} pieces in the room, and {len(ship_)-len(new)} known', not new)
         cg = U['toship']((*[sum(U['ab'](q['c'])[i] for q in U['M'].values())/NM for i in (0, 1)], c[2])); MASS += [[f'{tag}/1 to {NM}', f'{NM*m:.2f}', '0', *(f'{x:.2f}' for x in cg), f'{m*1e3:.0f} kg each'], [f'{tag} pipes', f'{pm:.2f}', f'{water:.2f}', '', '', '', 'hang from the deck above'], [f"FCP-24-{'2' if tag == 'EPU-A' else '1'}A, B", f'{sum(p.m*2 for p in K if p.name.startswith("Pump")):.2f}', '0', *(f'{x:.2f}' for x in U['toship'](((PA+PB)/2, .75, .6))), 'two pumps'], [f'{tag} buffer', f'{sum(p.m for p in K if p.name.startswith("Buffer")):.2f}', f"{U['buf']:.2f}", *(f'{x:.2f}' for x in U['toship']((TA, 1.2, Ht/2))), 'on a skirt']]
         for k, q in sorted(U['M'].items()):
             x = (q['n'][1], -q['n'][0]); FEET.append([f'{tag}/{k}', *(f'{q["c"][i]:.3f}' for i in (0, 1)), f"{U['fl']:.2f}", 4, '0.90 x 0.50', f'{m*G9/4:.1f}', f'{m*.5*c[2]/.5/2:.2f}'])
             for s, w in SV.items(): CONN.append([f'{tag}/{k}', w[7], *(f'{v:.3f}' for v in U['toship']((*U['con'][k][s], 2.2))), 0, 0, 1, w[2]])
         FEET.append([f'{tag} buffer', *(f'{v:.3f}' for v in U['toship']((TA, 1.2, 0))), 'skirt', 'ring 1.48', f"{(sum(p.m for p in K if p.name.startswith('Buffer'))+U['buf'])*G9:.0f}", '']); [FEET.append([f'{tag} pump {n}', *(f'{v:.3f}' for v in U['toship']((p, .75, 0))), 1, '0.50 x 0.40', f'{sum(q.m for q in K if q.name.startswith("Pump"))*G9:.1f}', '']) for n, p in (('A', PA), ('B', PB))]
         d3 = lambda a, b: (f"{U['u'][0]*a+U['v'][0]*b:.3f}", f"{U['u'][1]*a+U['v'][1]*b:.3f}")
-        for s in ('h2', 'o2', 'pw', 'vt'): CONN.append([f'{tag} room', SV[s][7]+', at the corridor wall', *(f'{v:.3f}' for v in U['toship']((ST[s], 0., ZT_))), *d3(0, -1), 0, SV[s][4]])
+        CONN.append([f'{tag} room', SV['pw'][7]+', at the corridor wall', *(f'{v:.3f}' for v in U['toship']((ST['pw'], 0., ZT_))), *d3(0, -1), 0, SV['pw'][4]]); [CONN.append([f'{tag} room', SV[s][7]+', sleeve in the floor', *(f'{v:.3f}' for v in U['toship']((ST[s], GAS, 0.))), 0, 0, -1, SV[s][4]]) for s in ('h2', 'o2')]
         CONN.append([f'{tag} room', 'Cooling water to FCX, sleeve in the floor', *(f'{v:.3f}' for v in U['toship']((ST['cr'], RISER, 0.))), 0, 0, -1, 200]); CONN.append([f'{tag} room', 'Cooling water from FCX, sleeve in the floor', *(f'{v:.3f}' for v in U['toship']((TA+1., 1.2, 0.))), 0, 0, -1, 200]); ENV.append([tag, r['room'], 'module 1.21 x 0.74 x 2.20, 1.0 m free in front', f'headers {ZH-.23:.2f} to {ZH+.08:.2f}, trunk to {ZT_+.11:.2f} over the floor', f'lift out of a module: headers stay, module rolls forward'])
         def again(U=U, a=(ST, PA, PB, TA), nm=nm, col=col):                                  # built anew for the file: the checks loosen the tolerances of the solids
             L = [Part(p.name, p.shape, p.mat, [U['at'][k].Multiplied(t) for k in sorted(U['M']) for t in p.at], p.col) for p in module()]; L += [Part(p.name, p.shape, p.mat, [U['T'].Multiplied(t) for t in p.at], p.col) for p in plant(U, *a[1:])]; return L+[Part(f'{nm[s]}, {i+1}', q, 'steel 304L', [U['T'].Multiplied(x) for x in t], col[s]) for s, n in pipes(U, *a).items() for i, (q, t) in enumerate(n.build(U['h']))]

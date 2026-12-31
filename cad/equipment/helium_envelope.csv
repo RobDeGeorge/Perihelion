@@ -1,13 +1,13 @@
 tag,x,y,z floor,"x axis, deg",length,width,height,free in front m,free above m,motor kW
 HHC-29-S1,79.000,-364.600,-24.000,90,5.8,2.6,3.0,1.07 in front of the panel (own value),"1.0 above, for motor and filters",470.1
 HHC-29-S2,79.000,-373.600,-24.000,90,5.8,2.6,3.0,1.07 in front of the panel (own value),"1.0 above, for motor and filters",470.1
-HCB-23-S1,73.700,-263.900,0.000,180,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: no route",
-HCB-23-S2,73.700,-259.900,0.000,0,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: M HE TANK helium cold",
+HCB-23-S1,73.700,-263.900,0.000,180,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: M HE PRH helium high pressure, M HE PRH helium return, M HE TANK helium cold",
+HCB-23-S2,73.700,-259.900,0.000,0,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: M HE PRH helium high pressure, M HE PRH helium return, M HE TANK helium cold",
 HHC-29-P1,-79.000,-364.600,-24.000,-90,5.8,2.6,3.0,1.07 in front of the panel (own value),"1.0 above, for motor and filters",470.1
 HHC-29-P2,-79.000,-373.600,-24.000,-90,5.8,2.6,3.0,1.07 in front of the panel (own value),"1.0 above, for motor and filters",470.1
-HCB-23-P1,-73.700,-263.900,0.000,180,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: no route",
-HCB-23-P2,-73.700,-259.900,0.000,0,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: M HE TANK helium cold",
+HCB-23-P1,-73.700,-263.900,0.000,180,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: M HE PRH helium high pressure, M HE PRH helium return, M HE TANK helium cold",
+HCB-23-P2,-73.700,-259.900,0.000,0,2.4,2.6,3.2,1.07 in front of the panel (own value),"2.3 above 2.67, inside is lifted out; in the way: M HE PRH helium high pressure, M HE PRH helium return, M HE TANK helium cold",
 OHC-29-U,40.900,-375.600,-24.000,-90,2.4,2.2,2.2,1.07 in front of the panel (own value),"1.0 above, for motor and filters",54.57
-OCB-21-U,-14.500,-297.000,8.000,0,1.6,1.3,2.4,1.07 in front of the panel (own value),"1.9 above 9.95, inside is lifted out; in the way: M HE OXY helium high pressure, M HE OXY helium return",
+OCB-21-U,-14.500,-297.000,8.000,0,1.6,1.3,2.4,1.07 in front of the panel (own value),"1.9 above 9.95, inside is lifted out; in the way: M HE OXY helium cold, M HE OXY helium high pressure, M HE OXY helium return",
 OHC-29-L,40.900,-372.200,-24.000,-90,2.4,2.2,2.2,1.07 in front of the panel (own value),"1.0 above, for motor and filters",136.4
-OCB-32-L,29.500,-298.350,-36.000,0,1.6,1.3,2.4,1.07 in front of the panel (own value),"1.9 above -34.05, inside is lifted out; in the way: M HE OXY helium high pressure, M HE OXY helium return",
+OCB-32-L,29.500,-298.350,-36.000,0,1.6,1.3,2.4,1.07 in front of the panel (own value),"1.9 above -34.05, inside is lifted out; in the way: M HE OXY helium cold, M HE OXY helium high pressure, M HE OXY helium return",

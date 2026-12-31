@@ -1,7 +1,7 @@
 """Duties and places of the fire pumps and the feed pumps for hydrogen and oxygen, from the sets F and P -> places_pumps.json. Run again when they change."""
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..'))
-sys.path.insert(0, os.path.join(HERE, '..', '..', 'source')); import halls as HL; HL.WAYS = [w for w in HL.WAYS if w[0] != 'jump']                       # fire_halls.py does not know the way 'jump' of the ship model yet and stops
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'source')); import halls as HL
 import fire_calc as FC, plumb_cryo as PC, plumb_calc as PL, arch_fuel as FU
 X = FC.run(); C = PC.calc(); R = FC.by_id(); o = dict(fire={}, room={}, feed={}); ring = lambda g: [[round(float(x), 3) for x in p[:2]] for p in g.exterior.coords[:-1]]
 SHIFT = {'FP-03-1': (0, .55)}                                                             # as fire.py moves it after packing

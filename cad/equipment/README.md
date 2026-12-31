@@ -43,23 +43,23 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 - **Assumed:** skirts, pads and blocks of glass fibre, girder ring, cradles, plates under the feet, 65 kg/m³ for the glass spheres, DN of the vents, two manways of 0.70 m in each drum.
 - **Loads in `tanks_feet.csv`:** weight at 1 g without factors, shared equally by the feet; sideways push at 0.5 m/s².
 - **Drums:** dished heads replace the flat ends of the model, which cannot hold 300 kPa. Outside length and radius stay.
-- **Clash with pipes:** `tanks_routes.csv` lists every run of `cad/routes` that cuts the steel of a tank. Rectangular ducts are tested as a round bar of their smaller side.
+- **Pipes:** `tanks_routes.csv` lists every run of `cad/routes` that cuts the steel of a tank. Rectangular ducts are tested as a round bar of their smaller side. Outlets, vents and gas lines of the drums end in their jackets, as they should. The forward cradle of a lower drum has an opening of 0.54 m for the outlet, the pads inside one of 0.48 m. Still a clash: the outlets of the upper drums OT-32-6 to -9 cut the forward saddle at z -24.2; at -24.45 they pass.
 
 ## Turbine generators
-- **From the sets:** 5,500 kW, 6,875 kVA, 13.8 kV, 288 A, xd 0.15, places and the outline 6.8 x 2.2 x 2.6 m (electrical); cooler 5.5 L/s, 38/45 degC (mechanical); steam as working fluid (`source/mach.py`).
+- **From the sets:** 5,500 kW, 6,875 kVA, 13.8 kV, 288 A, xd 0.15, places and the outline 6.8 x 2.2 x 2.6 m (electrical); cooler 148.5 kW (mechanical); steam as working fluid (`source/mach.py`).
 - **Own first design:** 4 poles, 1,800 rpm, gear to 8,000 rpm, live steam 100 bar 540 degC, exhaust 3 bar, all inner parts. Fields, current, gear and steam speeds are checked by hand formulas. The guide vanes of the turbine are left out.
 - **Open, steam against sodium:** set E takes 30 % efficiency and carries the heat away with sodium that gets 150 K warmer. Steam with 3 bar at the exhaust gives 22 %, 18.8 MW of heat from each set at 133 degC, and sodium is solid below 98 degC. Either the sets run on a hot gas, or this heat needs a loop of water or ammonia. No steam, exhaust or cooler pipe is in `cad/routes` yet.
 - **Checked, gas instead of steam (`gas_cycle.py`):** a closed loop of helium and xenon with 1,100 K at the turbine and 480 K at the compressor gives about 14 %, not 30 %, and 33 MW of heat from each set. 30 % needs about 1,470 K at the turbine, or 1,230 K with the best machines one could hope for. The recuperator does not fit into the 6.8 x 2.2 x 2.6 m. First-order figures with assumed gas values. The solid stays a steam set until the lead decides.
 - **Feet:** four pairs at -1.97, -0.36, 1.24 and 2.84 m along the shaft, over the beams DB4 of the drawings session in all four rooms; 78 to 87 kN on each beam.
 - **Open, floor:** 26 kPa on the area of the frame; the plant load of the decks is 12 kPa. A short circuit pulls 66 kN up and down at the feet under gear and generator, more than the weight there: they need anchors.
 - **Open, way in:** the doors are 1.10 m wide, the generator is 1.9 m wide and 18 t. It goes in before the walls, or the walls need an opening. The rotor can be drawn inside the room.
-- **Oil cooler:** about 94 kW for each set, not in set M.
+- **Coolers:** the generator cooler runs on oil, 8.6 L/s from GCO of set M, because no water may enter the sodium rooms; both flanges DN100 meet its pipes. Lubricating oil, about 94 kW for each set, still needs a cooler outside the room.
 
 ## Fuel cells
 - **From the sets:** places and outline of the modules, 3,586 kW of heat (at 4,383 kW, the load with both sides lost; the panels of M-228 hold 4,400 of the 4,800 kW), 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
 - **Own first design:** the inside of the modules (945 kg each), all pipes in the room, places of pumps, buffer and the two floor sleeves DN200. Branches and corners are drawn as square blocks. No supports, valves or insulation.
-- **Clash:** in 24EP07 the extract duct HXF-24-5 comes down on module 9 and blocks every header to it (`fuel_cells_routes.csv`). In 24ES07 the same unit hangs beside the door and leaves room. With HXF-24-5 at the mirrored place both rooms work.
-- **Open:** each unit makes 2,360 kg/h of water at 4,800 kW, 2,160 at 4,400, and has a vent of the hydrogen side. Neither has a line in the ship. Hydrogen and oxygen lines to the rooms are missing as well (open list of set E).
+- **Final routes, round 3:** the vents come from set M (HYV-24) and end at the modules, so none are drawn here. Set M has moved the extract duct HXF-24-5; it clears module 9 now. Hydrogen and oxygen should come up through the floor straight under their trunks (sleeves in `fuel_cells_connections.csv`): as routed in set P, HG-24 and OG-24 rise inside module 9 and cross trunks of other services (`fuel_cells_routes.csv`).
+- Each unit makes 2,360 kg/h of water at 4,800 kW, 2,160 at 4,400; it leaves at the corridor wall into PW-24 of set P.
 
 ## Chillers
 - **From set M:** 1,550 and 1,000 kW, compressor power, flows, 38/45 degC, places, outline 5.0 x 2.1 x 2.2 and 4.4 x 1.8 x 2.2 m.

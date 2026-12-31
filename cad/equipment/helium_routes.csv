@@ -1,21 +1,31 @@
 machine,set,run,system,"gap m, under 0.6"
-HHC-29-S1,M,HE PRH,helium return,0.375
-HHC-29-S1,M,HE PRH,helium high pressure,0.472
-HHC-29-S2,M,HE PRH,helium return,0.461
-HHC-29-S2,M,HE PRH,helium high pressure,0.597
+HHC-29-S1,M,HE PRH,helium high pressure,0.000
+HHC-29-S1,M,HE PRH,helium return,0.000
+HHC-29-S2,M,HE PRH,helium high pressure,0.000
+HHC-29-S2,M,HE PRH,helium return,0.000
+HCB-23-S1,M,HE PRH,helium return,0.000
+HCB-23-S1,M,HE TANK,helium cold,0.000
+HCB-23-S1,M,HE PRH,helium high pressure,0.000
+HCB-23-S2,M,HE PRH,helium return,0.000
 HCB-23-S2,M,HE TANK,helium cold,0.000
-HCB-23-S2,M,HE PRH,helium return,0.190
-HHC-29-P1,M,HE PRH,helium return,0.375
-HHC-29-P1,M,HE PRH,helium high pressure,0.472
-HHC-29-P2,M,HE PRH,helium return,0.375
-HHC-29-P2,M,HE PRH,helium high pressure,0.472
-HCB-23-P2,M,HE TANK,helium cold,0.144
-HCB-23-P2,M,HE PRH,helium return,0.190
-OHC-29-U,M,HE OXY,helium high pressure,0.106
-OHC-29-U,M,HE OXY,helium return,0.217
-OCB-21-U,M,HE OXY,helium return,0.232
-OCB-21-U,M,HE OXY,helium high pressure,0.236
-OHC-29-L,M,HE OXY,helium high pressure,0.090
-OHC-29-L,M,HE OXY,helium return,0.198
-OCB-32-L,M,HE OXY,helium return,0.213
-OCB-32-L,M,HE OXY,helium high pressure,0.220
+HCB-23-S2,M,HE PRH,helium high pressure,0.000
+HHC-29-P1,M,HE PRH,helium high pressure,0.000
+HHC-29-P1,M,HE PRH,helium return,0.000
+HHC-29-P2,M,HE PRH,helium high pressure,0.000
+HHC-29-P2,M,HE PRH,helium return,0.000
+HCB-23-P1,M,HE PRH,helium return,0.000
+HCB-23-P1,M,HE TANK,helium cold,0.000
+HCB-23-P1,M,HE PRH,helium high pressure,0.000
+HCB-23-P2,M,HE PRH,helium return,0.000
+HCB-23-P2,M,HE TANK,helium cold,0.000
+HCB-23-P2,M,HE PRH,helium high pressure,0.000
+OHC-29-U,M,HE OXY,helium high pressure,0.000
+OHC-29-U,M,HE OXY,helium return,0.013
+OCB-21-U,M,HE OXY,helium cold,0.000
+OCB-21-U,M,HE OXY,helium high pressure,0.000
+OCB-21-U,M,HE OXY,helium return,0.016
+OHC-29-L,M,HE OXY,helium high pressure,0.000
+OHC-29-L,M,HE OXY,helium return,0.000
+OCB-32-L,M,HE OXY,helium high pressure,0.000
+OCB-32-L,M,HE OXY,helium return,0.000
+OCB-32-L,M,HE OXY,helium cold,0.000

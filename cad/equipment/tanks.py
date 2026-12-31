@@ -69,6 +69,7 @@ def bisect(f, a, b):
     for _ in range(60): m = (a+b)/2; a, b = (m, b) if (f(m) > 0) == s else (a, m)
     return a
 RY = 4.0                                                                                   # posts OP1 and outer floor cradles this far from the middle of the drum: RACKY of cad/struct_big.py, S-133
+HO_ = .27                                                                                  # opening for the outlet, jacket 0.45 m, in the forward cradle of a lower drum
 def drums():
     F = OX['low'][0]; YC = -287.7; R0 = 6.4; prof = lambda s: R0*(1-.10*(s/7.5)**2); low = [(14.5*i, F+7.6) for i in range(-2, 3)]; up = [(14.5*(i+.5), F+18.6) for i in range(-2, 2)]
     lay = rot((0, 0, 0), (1, 0, 0), -pi/2)                                                # the axis z of the drawing goes to y: up (z) becomes -y first, so bow is +
@@ -79,13 +80,14 @@ def drums():
     T_ = .3+.012; a, b, c, d = [barrel(g) for g in (T_-0.012, T_-.012-WALL, T_-.012-WALL-GO, T_-.012-WALL-GO-SKIN)]; liq = vol(a)*FILL*LO_/1e3
     yr = lambda s, r0, r1, w: revolve([(r0, s-w/2, 0), (r1, s-w/2, 0), (r1, s+w/2, 0), (r0, s+w/2, 0)], (0, 0, 0), (0, 1, 0)); rings = [cut(yr(s, 5.8, prof(s)+.132, .02), d) for s in (-3.45, -1.15, 1.15, 3.45)]
     sk = compound([box((-4.6, s-.4, -7), (4.6, s+.4, 0)) for s in (-3.0, 3.0)]); pads = cut(common(sk, c), b)
+    pads = cut(pads, cyl((0, 3.1, -8), (0, 3.1, -5), .24))                                   # the outlet passes here in a lower drum
     e_ = HS+HD; man = [cyl((0, k*(e_-1.), 0), (0, k*(e_+1.), 0), .35) for k in (-1, 1)]; disc = lambda y0, y1, r1=.35: [cyl((0, k*y0, 0), (0, k*y1, 0), r1) for k in (-1, 1)]      # a manway of 0.70 m in each head; it also keeps the tip of the head out of the STEP file, where readers fail on it
     L = [Part('Inner shell', cut(b, a, *man), 'aluminium 2219'), Part('Jacket', cut(d, c, *man), 'steel 304L'), Part('Manway covers, inner', compound(disc(e_-T_+.012, e_-T_+.012+WALL)), 'aluminium 2219'), Part('Manway covers, outer', compound(disc(e_-.03, e_+.03)), 'steel 304L'), Part('Jacket, rings', compound(rings), 'steel 304L'), Part('Pads that carry the inner tank', pads, 'glass fibre G10'), Part('Filling of the vacuum space', cut(c, b, pads, *man), 'glass spheres')]
     body = L; wide = lambda s: prof(max(0., min(abs(s)-.4, HS)))+.03; round_ = lambda s, g: cyl((0, s-1, 0), (0, s+1, 0), wide(s)+g)      # a saddle has a plain round seat, 30 mm off the widest place of the drum over it
-    def seat(s, half, w, zb, nx):                                                          # saddle of plate with a bearing plate that follows the drum
-        o = ((-half, s-w/2, zb), (half, s+w/2, -2.0 if half > 2 else zb+1.2)); top = box((-half, s-w/2, zb), (half, s+w/2, 0)); solid_ = box(*o); inn = box((-half+.04, s-w/2+.04, zb+.04), (half-.04, s+w/2-.04, 1)); ribs = [box((-half+2*half*k/nx-.02, s-w/2, zb), (-half+2*half*k/nx+.02, s+w/2, 1)) for k in range(1, nx)]
-        shell = cut(solid_, inn); shell = fuse(shell, *[common(r, solid_) for r in ribs]); wh = cut(shell, round_(s, .06)); cap = cut(common(solid_, round_(s, .06)), round_(s, 0)); return wh, cap
-    S1 = [seat(s, 5.0, .8, -7.6+.2, 8) for s in (-RY, 0., RY)]; wh = [q[0] for q in S1]; cp = [q[1] for q in S1]; blocks = [box((x-.15, s-.15, -7.6), (x+.15, s+.15, -7.4)) for s in (-RY, 0., RY) for x in (-4.4, -2.2, 0, 2.2, 4.4)]
+    def seat(s, half, w, zb, nx, hole=None):                                                          # saddle of plate with a bearing plate that follows the drum
+        o = ((-half, s-w/2, zb), (half, s+w/2, -2.0 if half > 2 else zb+1.2)); top = box((-half, s-w/2, zb), (half, s+w/2, 0)); solid_ = box(*o); inn = box((-half+.04, s-w/2+.04, zb+.04), (half-.04, s+w/2-.04, 1)); ribs = [box((-half+2*half*k/nx-.02, s-w/2, zb), (-half+2*half*k/nx+.02, s+w/2, 1)) for k in range(1, nx) if not (hole and k == nx//2)]+([box((e*(HO_+.055)-.02, s-w/2, zb), (e*(HO_+.055)+.02, s+w/2, 1)) for e in (-1, 1)] if hole else [])
+        shell = cut(solid_, inn); shell = fuse(shell, *[common(r, solid_) for r in ribs]); shell = fuse(cut(shell, cyl((0, s-1, hole), (0, s+1, hole), HO_)), common(tube((0, s-w/2, hole), (0, s+w/2, hole), HO_+.02, .02), solid_)) if hole else shell; wh = cut(shell, round_(s, .06)); cap = cut(common(solid_, round_(s, .06)), round_(s, 0)); return wh, cap
+    S1 = [seat(s, 5.0, .8, -7.6+.2, 8, -6.7 if s > 0 else None) for s in (-RY, 0., RY)]; wh = [q[0] for q in S1]; cp = [q[1] for q in S1]; blocks = [box((x-.15, s-.15, -7.6), (x+.15, s+.15, -7.4)) for s in (-RY, 0., RY) for x in (-4.4, -2.2, 0, 2.2, 4.4)]
     cradle = [Part('Cradle', compound(wh), 'steel S690QL'), Part('Cradle, bearing plates', compound(cp), 'steel S690QL'), Part('Blocks under the cradles', compound(blocks), 'glass fibre G10')]
     zs = -(wide(RY)+.45); S2 = [seat(s, 1.9, .8, zs, 4) for s in (-RY, RY)]; H0 = -18.6; zp = H0+.3; post = [cut(box((-.4, s-.4, zp), (.4, s+.4, zs)), box((-.35, s-.35, zp), (.35, s+.35, zs))) for s in (-RY, RY)]; ft = [box((-.62, s-.85, H0+.2), (.62, s+.85, zp)) for s in (-RY, RY)]; bl = [box((e*.4-.15, s+g*.6-.15, H0), (e*.4+.15, s+g*.6+.15, H0+.2)) for s in (-RY, RY) for e in (-1, 1) for g in (-1, 1)]
     br = [cut(tube((e*.13, (.4-RY)*e, H0+.5), (e*.13, (RY-.4)*e, H0+10.6), .10, .012), *[box((-.401, s-.401, H0), (.401, s+.401, 0)) for s in (-RY, RY)]) for e in (-1, 1)]
@@ -95,8 +97,10 @@ def drums():
         tag = f'OT-32-{i+1}'; m = move((x, YC, z)); Q = body+(cradle if i < 5 else rack); dry = book(tag, f'Drum {i+1}', [Part(p.name, p.shape, p.mat, [m], p.col) for p in Q], liq)
         if i < 5: feet(tag, [(x+u, YC+s, F, 1) for s in (-RY, 0., RY) for u in (-4.4, -2.2, 0, 2.2, 4.4)], dry, liq, 'block 0.3 x 0.3, G10', 'three cradles, equal share assumed')
         else: feet(tag, [(x+e*.4, YC+s+g*.6, F, 1) for s in (-RY, RY) for e in (-1, 1) for g in (-1, 1)], dry, liq, 'block 0.3 x 0.3, G10', 'post OP1; the foot also takes a moment, S-133')
-        o = (x, -280.4, z-(5. if i < 5 else 5.6)); conn(tag, 'liquid outlet and fill', o, (0, 1, 0), 250, .45, 'P: plumb_cryo; does not touch my tank, see README'); conn(tag, 'vent and relief', (x+2.2, -279.5, z-3.4), (0, 0, 1), 200, .56, 'P: plumb_cryo; under the liquid, needs a pipe inside up to the gas'); ENV.append([tag, f'{x:.3f}', f'{YC:.3f}', f'{R0+.132:.3f}', f'{F:.2f}', f'{z+R0+.132:.2f}', f'y {YC-HS-HD:.2f} to {YC+HS+HD:.2f}', 'envelope from the model, heads round'])
+        for what, w_, d_, dn, jk in (('liquid outlet and fill', 'outlet', -1, 250, .45), ('vent and relief', 'vent', 1, 200, .56)): conn(tag, what, next(q['pts'][0] for q in PIPES if q['tag'] == f'{tag} {w_}'), (0, 0, d_), dn, jk, 'P: first point of its route')
+        ENV.append([tag, f'{x:.3f}', f'{YC:.3f}', f'{R0+.132:.3f}', f'{F:.2f}', f'{z+R0+.132:.2f}', f'y {YC-HS-HD:.2f} to {YC+HS+HD:.2f}', 'envelope from the model, heads round'])
     return body, cradle, rack, low, up, YC, a, dict(liq=liq, R=R0, dry=dry)
+PIPES = json.load(open(f'{HERE}/../routes/P.json'))
 def table(name, head, rows):
     with open(f'{HERE}/{name}.csv', 'w', newline='') as f: w = csv.writer(f); w.writerow(head); w.writerows(rows)
 if __name__ == '__main__':
