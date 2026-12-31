@@ -11,15 +11,29 @@ holder 300 x 760 x 10,4,white coated steel S690QL,7850.0,6.231,48.92,195.7,0.000
 seats and end plates,4,steel S690QL,7850.0,1.477,11.59,46.4,0.000,-132.750,-0.000
 "feet of the strips: inner beam fixed, outer beam slides",4,steel S690QL,7850.0,0.069,0.54,2.2,0.000,-132.750,-0.000
 "hoses DN50 under the headers, stainless with braid",48,"ammonia pipe, stainless",7900.0,0.012,0.10,4.6,0.000,-132.487,-0.000
-"belly panel, outer skin 1.5, white",16,aluminium 6061,2700.0,0.358,0.97,15.5,0.000,-232.000,-48.310
-"belly panel, inner skin 1.5",16,aluminium 6061,2700.0,0.358,0.97,15.5,0.000,-232.023,-48.175
-"belly panel, honeycomb",16,"honeycomb, aluminium",30.0,31.764,0.95,15.2,0.000,-232.012,-48.242
-"belly panel, edge frame",16,aluminium 6061,2700.0,0.053,0.14,2.3,0.000,-232.011,-48.243
-"belly panel, loops of pipe",16,"pipe filled with ammonia, belly panel",1203.7119113573406,0.347,0.42,6.7,0.000,-232.002,-48.300
-"belly panel, manifold in",16,aluminium 6061,2700.0,0.034,0.09,1.5,0.000,-232.030,-48.130
-"belly panel, manifold out",16,aluminium 6061,2700.0,0.034,0.09,1.5,0.000,-232.030,-48.130
-rod 30 mm with ball ends,1,"rod, steel S690QL",7850.0,0.091,0.72,0.7,0.029,-224.809,-45.933
-"fixed post, middle of the panel",1,steel S690QL,7850.0,0.042,0.33,0.3,-0.000,-232.730,-48.124
-"guide post, lets the panel grow outwards",1,steel S690QL,7850.0,0.042,0.33,0.3,0.000,-232.730,-48.124
-pipes DN65 from the manifolds into the hull,1,"ammonia pipe, stainless",7900.0,0.061,0.48,0.5,0.000,-233.626,-48.204
-TOTAL,,,,,,439.9,0.000,-146.220,-6.578
+"belly panel 4.5 m, outer skin 1.5, white",2,aluminium 6061,2700.0,0.209,0.56,1.1,0.000,-261.600,-54.003
+"belly panel 4.5 m, inner skin 1.5",2,aluminium 6061,2700.0,0.209,0.56,1.1,0.000,-261.610,-53.865
+"belly panel 4.5 m, honeycomb",2,"honeycomb, aluminium",30.0,18.415,0.55,1.1,0.000,-261.605,-53.933
+"belly panel 4.5 m, edge frame",2,aluminium 6061,2700.0,0.049,0.13,0.3,0.000,-261.605,-53.934
+"belly panel 4.5 m, loops of pipe",2,"pipe filled with ammonia, belly panel 4.5 m",1203.7119113573406,0.208,0.25,0.5,0.000,-261.601,-53.992
+"belly panel 4.5 m, manifold in",2,aluminium 6061,2700.0,0.020,0.05,0.1,0.000,-261.614,-53.819
+"belly panel 4.5 m, manifold out",2,aluminium 6061,2700.0,0.020,0.05,0.1,0.000,-261.614,-53.819
+"belly panel 9.3 m, outer skin 1.5, white",4,aluminium 6061,2700.0,0.432,1.17,4.7,0.000,-249.600,-52.536
+"belly panel 9.3 m, inner skin 1.5",4,aluminium 6061,2700.0,0.432,1.17,4.7,0.000,-249.625,-52.401
+"belly panel 9.3 m, honeycomb",4,"honeycomb, aluminium",30.0,38.439,1.15,4.6,0.000,-249.613,-52.468
+"belly panel 9.3 m, edge frame",4,aluminium 6061,2700.0,0.056,0.15,0.6,0.000,-249.613,-52.469
+"belly panel 9.3 m, loops of pipe",4,"pipe filled with ammonia, belly panel 9.3 m",1203.7119113573406,0.417,0.50,2.0,0.000,-249.602,-52.526
+"belly panel 9.3 m, manifold in",4,aluminium 6061,2700.0,0.042,0.11,0.5,0.000,-249.634,-52.356
+"belly panel 9.3 m, manifold out",4,aluminium 6061,2700.0,0.042,0.11,0.5,0.000,-249.634,-52.356
+"belly panel 9.7 m, outer skin 1.5, white",8,aluminium 6061,2700.0,0.451,1.22,9.7,0.000,-220.000,-46.289
+"belly panel 9.7 m, inner skin 1.5",8,aluminium 6061,2700.0,0.451,1.22,9.7,0.000,-220.017,-46.152
+"belly panel 9.7 m, honeycomb",8,"honeycomb, aluminium",30.0,40.107,1.20,9.6,0.000,-220.009,-46.220
+"belly panel 9.7 m, edge frame",8,aluminium 6061,2700.0,0.056,0.15,1.2,0.000,-220.009,-46.220
+"belly panel 9.7 m, loops of pipe",8,"pipe filled with ammonia, belly panel 9.7 m",1203.7119113573406,0.434,0.52,4.2,0.000,-220.001,-46.278
+"belly panel 9.7 m, manifold in",8,aluminium 6061,2700.0,0.044,0.12,0.9,0.000,-220.023,-46.107
+"belly panel 9.7 m, manifold out",8,aluminium 6061,2700.0,0.044,0.12,0.9,0.000,-220.023,-46.107
+rod 30 mm with ball ends,1,"rod, steel S690QL",7850.0,0.099,0.78,0.8,0.038,-223.855,-46.211
+"fixed post, middle of the panel",1,steel S690QL,7850.0,0.092,0.72,0.7,-0.000,-222.065,-45.831
+"guide post, lets the panel grow outwards",1,steel S690QL,7850.0,0.098,0.77,0.8,-0.617,-222.946,-45.969
+pipes DN65 from the manifolds into the hull,1,"ammonia pipe, stainless",7900.0,0.136,1.08,1.1,-0.000,-221.640,-45.443
+TOTAL,,,,,,441.4,-0.001,-146.453,-6.765

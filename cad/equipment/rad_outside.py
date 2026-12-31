@@ -10,7 +10,8 @@ T_ = lambda *L: __import__('functools').reduce(lambda a, b: a.Multiplied(b), L)
 X0, X1, LY, PITCH, YA, ZF = 47.05, 63., 7.0, 7.275, -176., 35.72; YC = [YA+PITCH*i+LY/2 for i in range(12)]; HOLD = [-173.+11.5*i for i in range(8)]; PUR = (51.5, 59.); ZH, ZT = (34.60, 35.05), 35.36; PZ = (35.13, 35.38); RAIL, POST, LONG = 44.35, 80.75, (81.3, 84.7, 35.30)
 HB, HT = .30, .010; PB, PT = .15, .007
 # ---- belly
-BX0, BX1, BLY, BPITCH, BY = 14., 45., 7.7, 8., -264+.15; GAP = .50; RODS, RY, FIXX, GUIDEX = (17.5, 25.5, 33.5, 41.5), 2.4, 25.5, 33.5
+BX0, BX1, YG = 14., 45., .15; GAP = .50; RODS, FIXX, GUIDEX = (17.5, 25.5, 33.5, 41.5), 25.5, 33.5; JO = (-264., -259.2, -249.6, -240., -230., -220., -210., -200.)       # joints of the hull plates, so that the chequers run on (exterior session)
+OX = (-223.4, -44.8, .045, (30., -29.)); ZFLAT = OX[1]-OX[2]-.165-.14          # oxygen line of the fuel cells outside the hull (OF-24, P-228): leaves the hull at y, height, radius, x; the panels pass below it
 def panel(Lx, Ly, t, n, od, wt):
     """white panel from x 0 to Lx, y -Ly/2 to Ly/2, outer face at z 0, back at -t: skins, honeycomb, edge frame, n loops of pipe under the outer skin, two manifolds behind it near x 0"""
     pi_ = Ly/(2*n); r = od/2; z = -SKIN-r; xs, xr = .35, .60; xe = Lx-.12; zm = -t-.045; full, bore = [], []
@@ -68,34 +69,37 @@ def main():
         for sx in (1, -1):
             for sz in (1, -1): con += [(f'Holder at y {y}, on the rail', sx*44, y, sz*35., '8 x M30', 'steel', '', f'{(sum(f for _, f in bm)+own*L_-Rb)/1e3:.0f} kN down, with factor 1.35'), (f'Holder at y {y}, '+('on the ring frame' if y == HOLD[0] else 'on the longeron, slides'), sx*82.7, y, sz*35.3, '4 x M30', 'steel', '', f'{Rb/1e3:.0f} kN down')]
     # ---- belly
-    print('Belly'); tb = .14; Q = panel(BX1-BX0, BLY, tb, 20, .019, .0015); pl = []; rods = []; posts = []; rows = []; rodl = []
-    for i in range(8):
-        ya = BY+BPITCH*i; yb = ya+BLY; ys = [ya+(yb-ya)*j/14 for j in range(15)]; H = [min(heights(x, y)[0] for x in (15., 21., 27., 33., 36.)) for y in ys]; ym = (ya+yb)/2
-        best = None
-        for k in [j*.005 for j in range(0, 66)]:                                       # the slope that stands nearest to the hull everywhere, never nearer than GAP
-            c = min(h-k*(y-ym) for h, y in zip(H, ys)); e = max(h-k*(y-ym) for h, y in zip(H, ys))-c; best = min(best or (9, 0, 0), (e, k, c))
-        e, k, c = best; zc = c-GAP*math.sqrt(1+k*k); an = math.atan(k); pl.append((ym, zc, an)); rows.append((i+1, ya, yb, zc+k*(ya-ym), zc+k*(yb-ym), e)); zp = lambda y, d: zc+k*(y-ym)+d/math.cos(an)
+    print('Belly'); tb = .14; LYS = [b-a-2*YG for a, b in zip(JO, JO[1:])]; QQ = {}
+    for l in LYS: QQ.setdefault(round(l, 3), panel(BX1-BX0, l, tb, math.ceil(l/2/.2-1e-6), .019, .0015))
+    Q = QQ[round(LYS[-1], 3)]; pl = []; rods = []; posts = []; rows = []; rodl = []; hull = lambda y: min(heights(x, y)[0] for x in (15., 21., 27., 33., 36.)); fl = lambda y: min(hull(y+d) for d in (-.15, 0, .15))-GAP*math.sqrt(1.09)          # beside the joint: the model has a gap between its plates there
+    zj = [fl(y) for y in JO[:5]]+[ZFLAT]*3
+    for i in range(7):
+        ya, yb = JO[i]+YG, JO[i+1]-YG; ym = (ya+yb)/2; k = (zj[i+1]-zj[i])/(JO[i+1]-JO[i]); zc = (zj[i]+zj[i+1])/2; an = math.atan(k); pl.append((ym, zc, an)); zp = lambda y, d: zc+k*(y-ym)+d/math.cos(an); D_ = [hull(y)-zp(y, 0) for y in [ya+(yb-ya)*j/30 for j in range(31)]]; rows.append((i+1, ya, yb, zp(ya, 0), zp(yb, 0), min(D_), max(D_))); RY = .31*(yb-ya)
         for s in (1, -1):
             for x in RODS:
                 for sy in (-1, 1): y = ym+sy*RY; z1 = heights(s*x, y)[0]; z0 = zp(y, tb); rodl.append(z1-z0); rods.append(((s*x, y, z0), (s*x, y, z1)))
             for x, nm in ((FIXX, 0), (GUIDEX, 1)): z1 = heights(s*x, ym)[0]; posts.append(((s*x, ym, zp(ym, tb)), z1, nm))
-    bat = [q for y, z, a in pl for q in (T_(move((BX0, y, z)), R((1, 0, 0), a), R((1, 0, 0))), T_(move((-BX0, y, z)), R((1, 0, 0), a), R((0, 1, 0))))]
-    B = panel_parts(Q, bat, 'belly panel'); m2 = sum(p.m for p in B)*1e3; a2 = (BX1-BX0)*BLY; w = m2/a2; print(f'   {len(bat)} panels of {BX1-BX0:.0f} x {BLY} m, {m2:,.0f} kg each with ammonia, {w:.1f} kg/m2'); _, g = flow('belly panel', a2, Q, 2*(BX1-BX0)); sandwich('belly panel', w, 8., tb)
-    for r in rows: print(f'   panel {r[0]}: y {r[1]:.2f} to {r[2]:.2f}, outer face z {r[3]:.2f} to {r[4]:.2f}, at most {r[5]+GAP:.2f} m outside the hull')
+    B = []; m2, g, a2 = 0, 0, 0
+    for l, q_ in QQ.items():
+        bat = [t for (y, z, a), l2 in zip(pl, LYS) if abs(l2-l) < 1e-3 for t in (T_(move((BX0, y, z)), R((1, 0, 0), a), R((1, 0, 0))), T_(move((-BX0, y, z)), R((1, 0, 0), a), R((0, 1, 0))))]; C = panel_parts(q_, bat, f'belly panel {l:.1f} m'); mm = sum(p.m for p in C)*1e3; aa = (BX1-BX0)*l; print(f'   {len(bat)} panels of {BX1-BX0:.0f} x {l:.1f} m, {mm:,.0f} kg each with ammonia, {mm/aa:.1f} kg/m2'); q_['g'] = flow(f'belly panel {l:.1f} m', aa, q_, 2*(BX1-BX0))[1]; B += C; m2 = max(m2, mm); w = mm/aa; a2 += aa*len(bat)
+    sandwich('belly panel', w, 8., tb); BLY = max(LYS); print(f'   {a2:,.0f} m2 on both sides')
+    oz = min((OX[1]-OX[2])-(zc+math.tan(an)*(y-ym)+tb/math.cos(an)) for (ym, zc, an), r in zip(pl, rows) for y in (r[1], (r[1]+r[2])/2, r[2]) if y > OX[0]); check('oxygen line of the fuel cells passes behind the panels', f'{oz*1e3:.0f} mm free, {min(abs(x-abs(q)) for x in RODS+(FIXX, GUIDEX) for q in OX[3]):.1f} m to rods and posts', oz > .12)
+    check('nowhere nearer to the hull than 0.45 m', ' '.join(f'{r[5]:.2f}' for r in rows), min(r[5] for r in rows) > .45)
+    for r in rows: print(f'   panel {r[0]}: y {r[1]:.2f} to {r[2]:.2f}, outer face z {r[3]:.2f} to {r[4]:.2f}, {r[5]:.2f} to {r[6]:.2f} m outside the hull')
     check('steps between neighbours', ' '.join(f'{b[3]-a[4]:+.2f}' for a, b in zip(rows, rows[1:]))+' m', True); f1 = m2*ACC*SF/8/.7; Ar = math.pi/4*.03**2; check('rods 30 mm', f'{f1/1e3:.0f} kN, {f1/Ar/1e6:.0f} MPa, {min(rodl):.2f} to {max(rodl):.2f} m long', f1/Ar < 2e8 and min(rodl) > .3)
-    gr = AL_*DT*max(FIXX-BX0, BX1-FIXX)*1e3; mv = AL_*DT*(RODS[-1]-FIXX); short = min(rodl)-.10; check('growth of a belly panel, 130 K', f'{gr:.0f} mm outwards from the fixed post; the last rods swing {mv*1e3:.0f} mm, {math.degrees(mv/short):.0f} degrees; along the ship {AL_*DT*BLY*1e3:.0f} mm, gap {(BPITCH-BLY)*1e3:.0f}', gr < 80 and mv/short < .25)
+    gr = AL_*DT*max(FIXX-BX0, BX1-FIXX)*1e3; mv = AL_*DT*(RODS[-1]-FIXX); short = min(rodl)-.10; check('growth of a belly panel, 130 K', f'{gr:.0f} mm outwards from the fixed post; the last rods swing {mv*1e3:.0f} mm, {math.degrees(mv/short):.0f} degrees; along the ship {AL_*DT*BLY*1e3:.0f} mm, gap {2*YG*1e3:.0f}', gr < 80 and mv/short < .25)
     ln = max(z1-p[2] for p, z1, _ in posts); fh = m2*(math.sin(max(a for _, _, a in pl))*ACC+SIDE)*SF; I, W = box_w(.18, .18, .010); check('fixed post 180 x 180 x 10', f'{fh/1e3:.0f} kN across, {fh*ln/W/1e6:.0f} MPa, {ln:.2f} m long at most', fh*ln/W < 3e8)
     e_ = .05; B.append(Part('rod 30 mm with ball ends', compound([fuse(cyl((p[0], p[1], p[2]), (p[0], p[1], q[2]), .015), sph((p[0], p[1], p[2]+e_), .03), sph((p[0], p[1], q[2]-e_), .03)) for p, q in rods]), 'rod, steel S690QL'))
     for nm, i in (('fixed post, middle of the panel', 0), ('guide post, lets the panel grow outwards', 1)): B.append(Part(nm, compound([beam((p[0]-.09, p[1]-.09, p[2]+.01), (p[0]+.09, p[1]+.09, z1), .01, 2, .01) for p, z1, k in posts if k == i]), 'steel S690QL'))
     for i, (y, z, a) in enumerate(pl):
         for s, sd in ((1, 'starboard'), (-1, 'port')):
-            for n, xm in (('in', Q['xs']), ('out', Q['xr'])): x = s*(BX0+xm); y_ = y+(.9 if n == 'in' else -.9); con.append((f'Belly panel {i+1} {sd}, {n}', x, y_, heights(x, y_)[0], 'DN 65', 'ammonia', f'{g:.2f}', 'hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each'))
+            for n, xm in (('in', Q['xs']), ('out', Q['xr'])): x = s*(BX0+xm); y_ = y+(.9 if n == 'in' else -.9); con.append((f'Belly panel {i+1} {sd}, {n}', x, y_, heights(x, y_)[0], 'DN 65', 'ammonia', f'{QQ[round(LYS[i], 3)]["g"]:.2f}', 'hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each'))
             con.append((f'Belly panel {i+1} {sd}, fixed post', s*FIXX, y, heights(s*FIXX, y)[0], '4 x M24', 'steel', '', f'{fh/1e3:.0f} kN across, {f1/1e3:.0f} kN down'))
     B.append(Part('pipes DN65 from the manifolds into the hull', compound([cyl((x, y, rows_z), (x, y, h+.1), .038) for x, y, rows_z, h in [(s*(BX0+xm), y+sy, z+math.tan(a)*sy+(tb+.09)/math.cos(a), heights(s*(BX0+xm), y+sy)[0]) for y, z, a in pl for s in (1, -1) for xm, sy in ((Q['xs'], .9), (Q['xr'], -.9))]]), 'ammonia pipe, stainless'))
     for y, z, a in pl: assert heights(BX0+.5, y)[0]-z > .4
     print('Masses'); ma, _ = schedule('rad_outside', A+B)
     with open(f'{HERE}/rad_outside_connections.csv', 'w', newline='') as f: c = csv.writer(f); c.writerow(['connection', 'x', 'y', 'z', 'size', 'medium', 'kg/s', 'note']); [c.writerow([q[0], *(f'{v:.3f}' for v in q[1:4]), *q[4:]]) for q in con]
-    with open(f'{HERE}/rad_outside_belly.csv', 'w', newline='') as f: c = csv.writer(f); c.writerow(['panel', 'y aft', 'y fore', 'outer face z aft', 'outer face z fore', 'x from', 'x to', 'furthest outside the hull']); [c.writerow([r[0], *(f'{v:.3f}' for v in r[1:5]), BX0, BX1, f'{r[5]+GAP:.2f}']) for r in rows]
+    with open(f'{HERE}/rad_outside_belly.csv', 'w', newline='') as f: c = csv.writer(f); c.writerow(['panel', 'y aft', 'y fore', 'outer face z aft', 'outer face z fore', 'x from', 'x to', 'least outside the hull', 'most outside the hull']); [c.writerow([r[0], *(f'{v:.3f}' for v in r[1:5]), BX0, BX1, f'{r[5]:.2f}', f'{r[6]:.2f}']) for r in rows]
     print(f'   {len(con)} connections, {ma:,.0f} t'); print('failed:', BAD or 'none')
     if not os.environ.get('NOSTEP') and not BAD: print(write('rad_bank', A)); print(write('rad_belly', B))
     return A, B

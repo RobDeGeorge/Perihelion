@@ -112,12 +112,12 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 
 Sizes from `cad/schedules/outside_round6.csv`. Loads 1.10 g and 1.0 m/s2 with 1.35; that the field plates pull outside too is assumed. Hand formulas only. The hull is read from the model of the game (`hull_line.py`).
 
-**Radiators** (`rad_outside.py`, `step/rad_bank.step`, `step/rad_belly.step`, `rad_outside_{mass,connections,belly}.csv`, pictures `rad_bank`, `rad_belly`), 440 t:
+**Radiators** (`rad_outside.py`, `step/rad_bank.step`, `step/rad_belly.step`, `rad_outside_{mass,connections,belly}.csv`, pictures `rad_bank`, `rad_belly`), 441 t:
 - **Beside the rear banks:** 48 strips of 15.95 x 7.0 m, x 47.05 to 63.0. They cannot start at x 45: the ammonia headers stand at x 45.4 to 46.8. That costs about 213 kW; the white headers give a part back. An outer edge at x 65.05 would bring all of it.
 - **Panel:** two aluminium skins of 1.5 mm, honeycomb, loops of pipe under the outer skin, two manifolds, 19 kg/m2 with ammonia. No shield against stones is drawn; a valve that shuts by itself belongs in each connection.
 - **Holders:** eight a side of a bank, 38 m from the rail at x 44 to the longeron of the frame at x 82.7, the first on the ring frame at y -173. They bend 320 mm under 1.10 g, so they are built with a rise. 200 mm free over the containers. The rail and the longeron have to be checked for them (S).
 - **Growth, 130 K:** inner feet fixed, outer feet slide: 34 mm outwards, 13 mm to the headers. Hoses DN50 under the headers take 67 mm along the ship.
-- **Belly:** 16 panels of 31 x 7.7 m on rods with ball ends, one fixed post and one guide post each, 0.5 m outside the hull. Panels 7 and 8 lie flat at z -44.1, because the hull steps down at y -212.6: a step of 1.1 m to panel 6. Corners in `rad_outside_belly.csv`.
+- **Belly:** 14 panels of 31 x 4.5 to 9.7 m, cut at the joints of the hull plates (y -264, -259.2, -249.6, -240, -230, -220, -210, -200), so that the chequers run on. On rods with ball ends, one fixed post and one guide post each. About 0.5 m outside the hull, from y -220 to the bow flat at z -45.15 (1.55 m): the oxygen line of the fuel cells (OF-24, z -44.8) leaves the hull at y -223 and passes behind them with 0.16 m to spare. Corners in `rad_outside_belly.csv`.
 
 **Reliefs in the belly** (`reliefs.py`, `step/relief_cistern.step`, `step/relief_hall.step`, `reliefs_{mass,connections}.csv`, picture `reliefs`). An engineer has to check it: life safety.
 - **Cistern, four:** two bursting discs that bulge against the pressure, 1.1 m, 1.5 mm, 130 kPa; the space between them is empty and watched. Cover of six petals of 2 mm held by soft straps; a cover that flies off on a line would tear its line. Hood over the mouth.
