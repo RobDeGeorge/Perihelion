@@ -113,7 +113,11 @@ button { cursor: pointer }
 .strip select { border: 1px solid var(--ink); background: none; min-height: 32px; max-width: 190px; font-size: 13px }
 .strip label { font-size: 13px; color: var(--soft) }
 #sheets { display: none }
-.index details > summary { padding: 11px 14px; cursor: pointer; font-weight: 700; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--sand) }
+.seek { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; height: 47px; padding: 0 10px; background: var(--paper); border-bottom: 1.5px solid var(--ink) }
+.seek input { min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--ink); border-radius: 0; background: #fff; font: inherit; font-size: 14px }
+.seek output { color: var(--soft); font-size: 12px; white-space: nowrap } .seek output:empty { display: none }
+.index a.sheet[hidden] { display: none }
+.index details > summary { padding: 11px 14px; cursor: pointer; font-weight: 700; border-bottom: 1px solid var(--rule); position: sticky; top: 47px; z-index: 1; background: var(--sand) }
 .index summary span { float: right; font-weight: 400; color: var(--soft) }
 
 /* touch: a stick to fly, two buttons for up and down */
@@ -144,6 +148,14 @@ button { cursor: pointer }
   .dock button[aria-expanded=true] { background: var(--ink); color: #fff }
   .tools { display: none; left: 0; right: 0; top: auto; bottom: var(--dock); width: auto; border-width: 1.5px 0 0; max-height: 70%; overflow: auto }
   .tools-open .tools { display: block }
+  /* the ship must stay in sight while you change the view: one row for each choice */
+  .tools fieldset { display: grid; grid-template-columns: 3.4em 1fr; align-items: center; gap: 0 8px; padding: 4px 10px }
+  .tools legend { width: auto; padding: 0; font-size: 12px; line-height: 1.15 }      /* still floated: only so is a legend a cell of the grid */
+  #layerset { grid-template-columns: 1fr } #layerset legend, legend .long { display: none }
+  .seg { clear: none } .seg button { padding: 0 2px }
+  .cut { grid-column: 1 / -1; grid-template-columns: minmax(7.5em, auto) 1fr; align-items: center; gap: 0 10px; padding-top: 2px; font-size: 12px }
+  .chips { grid-template-columns: repeat(6, 1fr); gap: 0 }
+  .chips button { flex-direction: column; justify-content: center; gap: 4px; font-size: 11px; text-align: center }
   .tools-open :is(#pad, #lift) { display: none }
   .act kbd, #list, #helpb { display: none }
   .block { left: 0; right: 0; top: var(--bar); bottom: auto; width: auto; border-width: 0 0 1.5px; background: #fffffff0 }
@@ -160,6 +172,7 @@ button { cursor: pointer }
   .index { display: none; position: absolute; inset: 0 0 var(--stripe, 96px); z-index: 4; background: var(--paper); border: 0 }
   .index-open .index { display: block }
   .index a.sheet { padding: 13px 14px; font-size: 14px }
+  .seek input { height: 36px; font-size: 16px }
   .desk { position: absolute; inset: 0 }
   #sheets { display: block; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); background: none } #sheets[aria-expanded=true] { background: var(--ink); color: #fff }
   .strip { gap: 6px 10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) }
@@ -170,6 +183,6 @@ button { cursor: pointer }
 @media (max-height: 520px) and (pointer: coarse) {
   .space { --dock: calc(44px + env(safe-area-inset-bottom)) }
   .block { right: auto; width: min(330px, 50%); border-width: 0 1.5px 1.5px 0 }
-  .tools-open .tools { display: flex; align-items: center; flex-wrap: wrap } .tools fieldset { border: 0; flex: 1 1 260px } .acts { flex: 1 1 300px }
+  .tools { left: auto; right: 0; top: var(--bar); width: min(330px, 44%); max-height: none; border-width: 0 0 0 1.5px }      /* a wide, low screen: the tools stand at the side */
   #pad { width: 108px; height: 108px }
 }
