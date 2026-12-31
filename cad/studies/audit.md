@@ -2,6 +2,29 @@
 
 State: branch `audit5`, sets as of 3e0a230. The agents for M (`mech5`) and P, F (`pipe5`) have drawn on since then; what they have in hand is marked "in work". Run `python audit_ends.py` in `cad/` again after a merge (about 50 s). Every line of the lists: `audit_machines.csv` (one row for each connection), `audit_ends.csv` (one row for each open end).
 
+## Second count, 31 December, merged state of all sets (branch `claude/drawings-round4`)
+
+Same program, run after the round that drew the missing pipes, ducts and cables. **This count is not complete, and some numbers went up.** Read it with these points in mind:
+
+- **Not done:** 40 samples checked by eye, the second state of `schedules/devices.csv` with tests of the line ends of its safety rows, and the class "list only" taken apart. The tables below this section are still the first count.
+- **65 safety connections still lead nowhere**, and 4 stop short of the machine: 23 smoke fans, 12 refuges, 11 rooms, 6 roof exhaust fans of the propellant halls, 4 argon release panels, 4 evaporators of the fuel cells, 3 tank halves, 2 valves of the shield water, 2 of the reactor cooling after a stop, 2 single fans.
+- **Open ends of lines went up, from 2,740 to 3,778** (safety 35 to 277). The round drew many new pipes, and nearly all of the new rows are ends that stop 0.15 to 1.2 m short (fire main 574, condensate 241, heating water 208, chilled water 201). New pipes have not been told apart from a change in counting.
+- **Clashes between the sets went up, from 912 to 1,387**, most of them on decks 24, 23, 10 and 6. They have not been brought down.
+- **The program does not know** the emergency blowers of the lead vessels, their water pumps and the racks of refill gas. They are in no number.
+- **Some things on the sheets are not in the 3D model yet:** the eight airlocks, gate and panels of the hangar, the doors of A-843, the second oxygen lock, refuges R29 and R142, four moved refuges, the hatches, shaft and walks of the cistern.
+- Pipes without steel within 4 m: 24 km of 125 km (`schedules/P_no_steel.csv`; part of it is steel that the steel files do not hold). Cable trays: E 287 m, T 7 m (`schedules/E_no_steel.csv`). No holders are drawn for them.
+
+| Connections of machines | First count | Second count | Safety rows, first | Safety rows, second |
+|---|---|---|---|---|
+| at the machine | 1,442 | 1,838 | | |
+| in the room | 12,852 | 12,950 | | |
+| in the hall, machine has no place | 188 | 162 | 78 | 34 |
+| gap | 390 | 230 | 158 | 4 |
+| list only | 5,114 | 5,075 | 2,658 | 2,597 |
+| nowhere | 592 | 379 | 226 | 65 |
+
+Next round, in this order: the 65 safety rows, supports for safety lines, clashes on decks 24, 23, 10 and 6.
+
 ## Numbers
 
 | 20,553 connections of 4,619 machines, boards, doors and rooms | |
