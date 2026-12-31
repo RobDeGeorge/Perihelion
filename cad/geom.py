@@ -32,6 +32,8 @@ def load(src):
         q = Room(); q.id, q.type, q.area, q.h, q.side = r['id'], r['type'], r['area'], r['height'], r['side']; q.fp = Polygon([(p[0], -p[2]) for p in r['footprint']]); q.wins = [(p[0], -p[2]) for p in r['windows']] if q.area != 'Bridge' else []; q.at = at.get(q.id); q.deck = dk(r['floor_y'])
         q.shaped = bool(r.get('shaped')); q.c = q.fp.centroid if q.fp.buffer(-.8).contains(q.fp.centroid) else q.fp.buffer(-min(1., .4*math.sqrt(q.fp.area)/2)).representative_point() if not q.fp.buffer(-min(1., .4*math.sqrt(q.fp.area)/2)).is_empty else q.fp.representative_point()
         c = [np.array(p) for p in list(q.fp.exterior.coords)[:4]]; q.edges = [(np.array(a), np.array(b)) for a, b in zip(q.fp.exterior.coords, list(q.fp.exterior.coords)[1:])]
+        if r.get('cut'):                                     # stairs that stand inside the outline of the room: not its floor; edges stay those of the full outline
+            q.full = q.fp; q.fp = max(polys(q.fp.difference(unary_union([box(*k) for k in r['cut']]))), key=lambda g: g.area); q.c = q.c if q.fp.buffer(-.5).contains(q.c) else q.fp.buffer(-1.).representative_point()
         if q.shaped:                                         # its first wall is the one to the corridor; `out` points away from the corridor
             q.along = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); n = np.array((-q.along[1], q.along[0])); m = (c[0]+c[1])/2; q.out = n if q.fp.distance(Point(m+n*.05)) < 1e-6 else -n; q.deck.rooms.append(q); q.door = None; continue
         q.out = (c[0]-c[3])/np.linalg.norm(c[0]-c[3]); q.along = (c[1]-c[0])/np.linalg.norm(c[1]-c[0]); q.deck.rooms.append(q); q.door = None
