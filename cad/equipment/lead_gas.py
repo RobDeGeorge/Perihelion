@@ -5,7 +5,7 @@ usage: python lead_gas.py   (NOSTEP=1: checks only)   writes lead_gas_{connectio
 from kit import *
 import pipes as PI, numpy as np, lead_insulation as LI
 from OCP.gp import gp_Trsf
-MAT.setdefault('microporous board', (130., (.93, .90, .80))); MAT.setdefault('electric motor, mean', (6500., (.25, .45, .40))); G9 = 9.81; BAD = []
+MAT.setdefault('microporous board', (130., (.93, .90, .80))); BLB = 'board that bears the lead, 0.20 W/mK assumed'; CC = 'carbon fibre in carbon, sealed with silicon carbide'; FIB = 'ceramic fibre'; MAT.setdefault(BLB, (1000., (.86, .74, .58))); MAT.setdefault(CC, (1700., (.20, .20, .22))); MAT.setdefault(FIB, (128., (.95, .85, .60))); MAT.setdefault('electric motor, mean', (6500., (.25, .45, .40))); G9 = 9.81; BAD = []
 MG, RGAS, CP = .040, 8.314, 2.5*8.314/.040; PG = 4.0e6; RO = lambda T, p=PG: p*MG/RGAS/T
 FLOW = dict(fore=35., aft=30.); HEAT = dict(fore=1.5e6, aft=1.25e6)
 AT = [('fore', 54., -343., 0.), ('fore', 60., -343., pi), ('aft', 61.5, -360.5, pi/2), ('aft', 77.5, -359., pi/2)]      # middle of each set, turn about z; places of set M
@@ -61,24 +61,35 @@ def bottle_parts():
     """bottle at x 0, y 0 with the ship's z; T: middle of the tee on the neck of the air valve, from the bottle"""
     L = []; add = lambda n, s, m, c=None: L.append(Part(n, s, m, None, c)); SS = 'steel S355'; o = (0, 0, 0); h = RB_/2; e = TB_
     sh = lambda R, k: outline([(0, Z0+e-k), ('E', R, -(h+k), Z0+e+h, False), (R, Z1-e-h), ('E', R, h+k, Z1-e-h, True)], o); n = np.array(NZ); up = [(n[0], n[1], Z1-.35), (n[0], n[1], 21.2), (T_[0], T_[1], 21.6), (T_[0], T_[1], 22.62)]; r, w = .1619, .010
-    add('bottle, 2 MPa', cut(sh(RB_+e, e), sh(RB_, 0.), cyl((n[0], n[1], 19.8), (n[0], n[1], 21), r)), SS, (.55, .75, .55)); add('skirt under the bottle', cut(tube((0, 0, 15.0005), (0, 0, 15.4), .56, .015), sh(RB_+e+.0003, e)), SS)
+    hole = cyl((n[0], n[1], 19.6), (n[0], n[1], 21), r); wells = [cyl((k*.22, .12, Z0-.08), (k*.22, .12, Z0+e+TLB-.01), .0107) for k in (-1, 1)]      # not in the plane y 0: there the turned faces have their seam, and the file would not read back
+    tl = TLB+TLC
+    add('bottle, 2 MPa', cut(sh(RB_+e, e), sh(RB_, 0.), hole, *wells), SS, (.55, .75, .55)); add('skirt under the bottle', cut(tube((0, 0, 15.081), (0, 0, 15.45), .56, .015), sh(RB_+e+.0003, e)), SS)
+    # inside: a liner that the lead may touch, a board behind it that bears the lead and keeps the heat from the steel
+    add('bottle, board behind the liner, 88 mm', cut(sh(RB_-.0003, -.0003), sh(RB_-TLB, -TLB), hole, *wells), BLB); add('bottle, liner, 12 mm, stands on the board at the bottom', cut(sh(RB_-TLB-.0003, -TLB-.0003), sh(RB_-tl, -tl), hole), CC)
+    add('bottle, sleeve of the liner in the neck, slides in it', tube((n[0], n[1], 19.85), (n[0], n[1], 20.60), RTU+.022, .010), CC); add('bottle, two thermometers in wells under the liner', compound(wells), 'steel 304L', (.85, .30, .25))
+    add('ring of board under the skirt, 60 mm', tube((0, 0, 15.0005), (0, 0, 15.0605), .66, .20), BLB); add('ring plate under the skirt', tube((0, 0, 15.061), (0, 0, 15.0805), .66, .20), SS)
     # line DN300 from the tee down into the bottle, no low point: lead that comes over runs into the bottle
     B = [((n[0], n[1], 20.62), (n[0], n[1], 20.86)), None, ((T_[0], T_[1], 22.00), (T_[0], T_[1], 22.24))]; a, b = map(np.array, (up[1], up[2])); m, u = (a+b)/2, (b-a)/np.linalg.norm(b-a); B[1] = (tuple(m-u*.12), tuple(m+u*.12))
     tn = .4445/2; d = np.array(DN_); q = lambda k, z=22.62: (T_[0]+d[0]*k, T_[1]+d[1]*k, z); R5 = .37; tee_o, tee_i = cyl(q(-.4495), q(.45), R5), cyl(q(-.46), q(.46), R5-.012)
     pipe = cut(PI.hollow([np.array(p) for p in up], r, w, 2*r), *[cyl(*p, .3) for p in B], tee_o, sh(RB_+e-.0002, e-.0002)); add('gas line DN300 to the bottle', pipe, 'steel 304L')
     for i, (p, s) in enumerate(B): add(f'joint {i+1} of the gas line, bellows with a hinge ring', bellows(p, s, r), 'steel 304L', (.85, .70, .35))
+    upl = up; ends_ = [cyl((n[0], n[1], 19.), (n[0], n[1], 20.603), .4), cyl((T_[0], T_[1], 22.28), (T_[0], T_[1], 23.2), .4)]; gaps = ends_+ [cyl(tuple(np.array(p)+(np.array(s_)-p)*.42), tuple(np.array(p)+(np.array(s_)-p)*.58), .3) for p, s_ in B]
+    add('gas line, liner tube inside, in pieces that slide in each other at the joints', cut(PI.hollow([np.array(p) for p in upl], RTU+.008, .008, 2*r), *gaps), CC); add('gas line, fibre between liner tube and pipe', cut(PI.hollow([np.array(p) for p in upl], r-w-.001, r-w-.001-RTU-.009, 2*r), *gaps), FIB)
     add('tee on the neck of the air valve, DN500 with a branch DN300', cut(fuse(cut(tee_o, tee_i), cyl(q(.41), q(.45), .45), cyl(q(-.4495), q(-.41), .45)), tee_i, cyl(q(0), q(0, 22.0), r-w)), 'steel 304L')
     # hanger and stop: cross of two beams under the bottle on four bars from the roof
     H = .26; def_ = lambda s: prism([(x, -1.40, 14.74+z) for x, z in ((-.13, 0), (.13, 0), (.13, .0175), (.005, .0175), (.005, H-.0175), (.13, H-.0175), (.13, H), (-.13, H), (-.13, H-.0175), (-.005, H-.0175), (-.005, .0175), (-.13, .0175))], (0, 2.80, 0)); X = [moved(def_(0), rot(o, (0, 0, 1), s*math.atan2(AR[0], AR[1]))) for s in (1, -1)]; bar_ = [(sx*AR[0], sy*AR[1]) for sx in (1, -1) for sy in (1, -1)]
-    add('cross of two beams HEB 260 under the bottle, the stop', cut(fuse(*X, tube((0, 0, 14.985), (0, 0, 15.), .62, .12)), *[cyl((x, y, 14), (x, y, 16), .0325) for x, y in bar_]), SS, (.45, .55, .75))
+    add('cross of two beams HEB 260 under the bottle, the stop', cut(fuse(*X, tube((0, 0, 14.985), (0, 0, 15.), .66, .20)), *[cyl((x, y, 14), (x, y, 16), .0325) for x, y in bar_]), SS, (.45, .55, .75))
     add('four hanger bars of 60 mm to the roof', compound([fuse(cyl((x, y, 14.66), (x, y, 23.96), .03), cyl((x, y, 14.68), (x, y, 14.7395), .055)) for x, y in bar_]), 'steel S690QL'); add('four plates under the roof', compound([cut(box((x-.2, y-.2, 23.9605), (x+.2, y+.2, 23.9995))) for x, y in bar_]), SS)
     # sideways: ring round the bottle and two stays to wall SW2
     ZS, XW = 18.0, WALL-(COL['fore'][0]+BOT[0]); st = []
-    for k in (1, -1): p, q = np.array((-.70, k*.52, ZS)), np.array((XW+.02, k*3.2, ZS)); u = (q-p)/np.linalg.norm(q-p); f = lambda t: tuple(float(v) for v in p+u*t); l = np.linalg.norm(q-p); st.append(fuse(cut(cyl(f(.25), f(l-.25), .0699), cyl(f(.27), f(l-.27), .0636)), cyl(f(.01), f(.26), .03), cyl(f(l-.26), f(l), .03)))
-    pl_ = [box((XW+.0005, k*3.2-.2, ZS-.2), (XW+.025, k*3.2+.2, ZS+.2)) for k in (1, -1)]; lug = [cyl((-.60, k*.42, ZS), (-.70, k*.52, ZS), .06) for k in (1, -1)]
+    for k in (1, -1): p, q = np.array((-.80, k*.60, ZS)), np.array((XW+.02, k*3.2, ZS)); u = (q-p)/np.linalg.norm(q-p); f = lambda t: tuple(float(v) for v in p+u*t); l = np.linalg.norm(q-p); st.append(fuse(cut(cyl(f(.25), f(l-.25), .0699), cyl(f(.27), f(l-.27), .0636)), cyl(f(.01), f(.26), .03), cyl(f(l-.26), f(l), .03)))
+    pl_ = [box((XW+.0005, k*3.2-.2, ZS-.2), (XW+.025, k*3.2+.2, ZS+.2)) for k in (1, -1)]; lug = [cyl((-.69, k*.49, ZS), (-.80, k*.60, ZS), .06) for k in (1, -1)]
     add('ring round the bottle for the stays', cut(fuse(cyl((0, 0, ZS-.10), (0, 0, ZS+.10), RB_+TB_+.02), *lug), cyl((0, 0, ZS-.3), (0, 0, ZS+.3), RB_+TB_+.0005), *st), SS); add('two stays 140 x 6.3 to wall SW2', compound([cut(s_, *pl_) for s_ in st]), SS, (.45, .55, .75)); add('two plates on wall SW2', compound(pl_), SS)
+    # under the bottle: a tray that keeps splashes and drops off the blowers and cables below; 70 mm over the jacket of the hot lead pipe, more room there is not
+    tr = cut(fuse(cyl((0, 0, 14.52), (0, 0, 14.526), 1.50), tube((0, 0, 14.526), (0, 0, 14.68), 1.50, .006)), *[cyl((x, y, 14), (x, y, 15), .034) for x, y in bar_]); add('catch tray under the bottle, 3.0 m, rim 160 mm', tr, 'steel 304L', (.55, .60, .70)); add('four clamps of the tray on the hanger bars', compound([cut(cyl((x, y, 14.5265), (x, y, 14.58), .07), cyl((x, y, 14), (x, y, 15), .0305)) for x, y in bar_]), SS)
     return L, up, sh
-WALL = 37.3; RB_, TB_, Z0, Z1, AR = .784, .016, 15.1, 20.6, (.60, 1.10); DN_ = (-math.sqrt(.5), math.sqrt(.5)); COL = dict(fore=(47., -341.), aft=(47., -360.)); BOT = (-3.5, .6)      # bottle from the axis of its column: 0.6 m to the bow of M's place, clear of the damper bracket
+WALL = 37.3; RB_, TB_, Z0, Z1, AR = .900, .016, 15.1, 20.6, (.72, 1.10); TLB, TLC = .088, .012; RTU = .104      # steel shell inside; board and liner in it; bore of the liner tube in the gas line
+DN_ = (-math.sqrt(.5), math.sqrt(.5)); COL = dict(fore=(47., -341.), aft=(47., -360.)); BOT = (-3.5, .6)      # bottle from the axis of its column: 0.6 m to the bow of M's place, clear of the damper bracket
 T_ = (2.90*DN_[0]-BOT[0], 2.90*DN_[1]-BOT[1]); NZ = tuple(.50*v/math.hypot(*T_) for v in T_)
 def bellows(a, b, r):
     a, b = map(np.array, (a, b)); l = np.linalg.norm(b-a); n = 6; e = .06; w = (l-2*e)/n; P = [(r+.0005, -l/2), (r+.0125, -l/2), (r+.0125, -l/2+e)]
@@ -115,10 +126,10 @@ def main():
         check(f'{b}: cooler', f'{HEAT[b]/1e6:.2f} MW wanted, {q/1e6:.1f} MW with all gas through it; the rest goes round by the bypass; gas {640+dT:.0f} to 640 K, {v:.0f} m/s in the tubes, {dp/1e3:.1f} kPa', q > 1.5*HEAT[b]); check(f'{b}: wall of the tubes on the water side', f'{tw:.0f} K, water of 1.0 MPa boils at 453 K', tw < 440); vp = Q/ab; print(f'      gas {Q:.2f} m3/s, {vp:.0f} m/s in DN350; water {HEAT[b]/4186/20:.0f} kg/s with 20 K')
     u2 = pi*.36*50; dh = .5*u2**2; check('wheel', f'{u2:.0f} m/s at the rim, {dh*RO(640.)/1e3:.0f} kPa at most, {FLOW["fore"]*dh/.72/1e3:.0f} kW on the motor of 90', FLOW['fore']*dh/.72 < 90e3)
     check('pressure', f'4.4 MPa: pipe {4.4*(OD/2)/WT:.0f} MPa, cooler {4.4*(RS_+.01)/TS_:.0f}, motor shell {4.4*.286/.028:.0f}', 4.4*(RS_+.01)/TS_ < 95)
-    B, up, sh = bottle_parts(); clash(B, 'bottle'); V = vol(sh(RB_, 0.)); mb = sum(p.m for p in B if p.name.startswith(('bottle', 'skirt'))); ma = V*2e6*.03995/8.314/300; full = mb+V*9.95
-    check('bottle holds', f'{V:.1f} m3; {ma/1e3:.2f} t of argon at 2 MPa; {2.0*(RB_+TB_/2)/TB_:.0f} MPa in its steel', V > 10 and 2.0*(RB_+TB_/2)/TB_ < 120); W = (full+1.)*G9*1.1*1.35; bar_ = W/4/(pi*30**2)*1e3; AD = math.hypot(*AR); Mb = W/2*2*AD/4*(1-.56*.64/AD); check('hanger with the bottle full of lead', f'{full:.0f} t, {W:.0f} kN with factor; bars {bar_:.0f} MPa, beams {Mb/1.150:.0f} MPa', bar_ < 400 and Mb/1.150 < 355)
+    B, up, sh = bottle_parts(); clash(B, 'bottle'); tl = TLB+TLC; V = vol(sh(RB_-tl, -tl)); mb = sum(p.m for p in B if p.name.startswith(('bottle', 'skirt', 'ring'))); ma = V*2e6*.03995/8.314/300; full = mb+V*10.3
+    check('bottle holds', f'{V:.1f} m3 inside the liner; {ma/1e3:.2f} t of argon at 2 MPa; {2.0*(RB_+TB_/2)/TB_:.0f} MPa in its steel', V > 10 and 2.0*(RB_+TB_/2)/TB_ < 120); W_ = (full+1.)*G9*1.1*1.35*1e3; check('board under the skirt', f'{W_/(pi*(.66**2-.46**2))/1e6:.1f} MPa with the bottle full of lead, it bears 4', W_/(pi*(.66**2-.46**2)) < 4e6); W = (full+1.)*G9*1.1*1.35; bar_ = W/4/(pi*30**2)*1e3; AD = math.hypot(*AR); Mb = W/2*2*AD/4*(1-.56*.64/AD); check('hanger with the bottle full of lead', f'{full:.0f} t, {W:.0f} kN with factor; bars {bar_:.0f} MPa, beams {Mb/1.150:.0f} MPa', bar_ < 400 and Mb/1.150 < 355)
     sw = full*1.0*1.35; I = pi*.06**4/64; ls = math.hypot(5.5, 2.68); Fs = sw/2*ls/2.68+.0; Ie = pi*(.0699**4-.0636**4)/4; Nk = pi**2*210e9*Ie/ls**2/1e3; check('stays, 1 m/s2 sideways with the bottle full of lead', f'{sw:.0f} kN; {Fs:.0f} kN in a stay, buckles at {Nk:.0f}', Fs*1.2 < Nk)
-    g = solid(up, .1619-.012, .3238); b = [(p.name, round(vol(common(p.all(), g))*1e3, 2)) for p in B if vol(common(p.all(), g)) > 1e-6 and 'tee' not in p.name]; check('gas line to the bottle is open', b, not b); dz = [p[2]-q[2] for p, q in zip(up[1:], up)]; check('gas line falls to the bottle all the way', [round(v, 2) for v in dz], min(dz) > 0)
+    g = solid(up, RTU*.85, .3238); b = [(p.name, round(vol(common(p.all(), g))*1e3, 2)) for p in B if vol(common(p.all(), g)) > 1e-6 and 'tee' not in p.name]; check('gas line to the bottle is open', b, not b); dz = [p[2]-q[2] for p, q in zip(up[1:], up)]; check('gas line falls to the bottle all the way', [round(v, 2) for v in dz], min(dz) > 0)
     return A, B, m, mb, full
 def ship_parts():
     """all sets and bottles of the starboard side as bodies in ship axes: [(name, body)]"""

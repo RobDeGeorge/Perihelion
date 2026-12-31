@@ -31,17 +31,27 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "blower set, control valve in the bypass, drive",4,aluminium 2219,2840.0,0.012,0.03,0.1,62.460,-350.595,-22.240
 "blower set, insulation, 100 mm",4,microporous board,130.0,0.813,0.11,0.4,63.252,-351.124,-22.183
 "blower set, insulation of the bypass, 80 mm",4,microporous board,130.0,0.389,0.05,0.2,62.763,-350.857,-21.976
-"argon bottle, bottle, 2 MPa",2,steel S355,7850.0,0.456,3.58,7.2,43.499,-349.901,17.842
-"argon bottle, skirt under the bottle",2,steel S355,7850.0,0.011,0.09,0.2,43.500,-349.900,15.107
-"argon bottle, gas line DN300 to the bottle",2,steel 304L,7930.0,0.020,0.16,0.3,44.393,-349.006,21.376
+"argon bottle, bottle, 2 MPa",2,steel S355,7850.0,0.527,4.13,8.3,43.499,-349.901,17.843
+"argon bottle, skirt under the bottle",2,steel S355,7850.0,0.006,0.05,0.1,43.500,-349.900,15.138
+"argon bottle, bottle, board behind the liner, 88 mm",2,"board that bears the lead, 0.20 W/mK assumed",1000.0,2.672,2.67,5.3,43.499,-349.901,17.843
+"argon bottle, bottle, liner, 12 mm, stands on the board at the bottom",2,"carbon fibre in carbon, sealed with silicon carbide",1700.0,0.330,0.56,1.1,43.499,-349.901,17.842
+"argon bottle, bottle, sleeve of the liner in the neck, slides in it",2,"carbon fibre in carbon, sealed with silicon carbide",1700.0,0.006,0.01,0.0,43.853,-349.546,20.225
+"argon bottle, bottle, two thermometers in wells under the liner",2,steel 304L,7930.0,0.000,0.00,0.0,43.500,-349.780,15.107
+"argon bottle, ring of board under the skirt, 60 mm",2,"board that bears the lead, 0.20 W/mK assumed",1000.0,0.042,0.04,0.1,43.500,-349.900,15.030
+"argon bottle, ring plate under the skirt",2,steel S355,7850.0,0.014,0.11,0.2,43.500,-349.900,15.071
+"argon bottle, gas line DN300 to the bottle",2,steel 304L,7930.0,0.020,0.16,0.3,44.398,-349.001,21.384
 "argon bottle, joint 1 of the gas line, bellows with a hinge ring",2,steel 304L,7930.0,0.001,0.01,0.0,43.853,-349.546,20.779
 "argon bottle, joint 2 of the gas line, bellows with a hinge ring",2,steel 304L,7930.0,0.001,0.01,0.0,44.428,-348.971,21.410
 "argon bottle, joint 3 of the gas line, bellows with a hinge ring",2,steel 304L,7930.0,0.001,0.01,0.0,44.949,-348.449,22.159
+"argon bottle, gas line, liner tube inside, in pieces that slide in each other at the joints",2,"carbon fibre in carbon, sealed with silicon carbide",1700.0,0.014,0.02,0.0,44.419,-348.980,21.427
+"argon bottle, gas line, fibre between liner tube and pipe",2,ceramic fibre,130.0,0.080,0.01,0.0,44.419,-348.980,21.427
 "argon bottle, tee on the neck of the air valve, DN500 with a branch DN300",2,steel 304L,7930.0,0.040,0.32,0.6,44.948,-348.448,22.628
-"argon bottle, cross of two beams HEB 260 under the bottle, the stop",2,steel S355,7850.0,0.064,0.50,1.0,43.500,-349.900,14.878
+"argon bottle, cross of two beams HEB 260 under the bottle, the stop",2,steel S355,7850.0,0.067,0.53,1.1,43.500,-349.900,14.883
 "argon bottle, four hanger bars of 60 mm to the roof",2,steel S690QL,7850.0,0.107,0.84,1.7,43.500,-349.900,19.242
 "argon bottle, four plates under the roof",2,steel S355,7850.0,0.025,0.20,0.4,43.500,-349.900,23.980
-"argon bottle, ring round the bottle for the stays",2,steel S355,7850.0,0.021,0.17,0.3,43.461,-349.900,18.000
-"argon bottle, two stays 140 x 6.3 to wall SW2",2,steel S355,7850.0,0.033,0.26,0.5,40.058,-349.900,18.000
+"argon bottle, ring round the bottle for the stays",2,steel S355,7850.0,0.024,0.19,0.4,43.453,-349.900,18.000
+"argon bottle, two stays 140 x 6.3 to wall SW2",2,steel S355,7850.0,0.033,0.26,0.5,40.008,-349.900,18.000
 "argon bottle, two plates on wall SW2",2,steel S355,7850.0,0.008,0.06,0.1,37.313,-349.900,18.000
-TOTAL,,,,,,52.2,58.519,-351.000,-13.380
+"argon bottle, catch tray under the bottle, 3.0 m, rim 160 mm",2,steel 304L,7930.0,0.051,0.40,0.8,43.500,-349.900,14.537
+"argon bottle, four clamps of the tray on the hanger bars",2,steel S355,7850.0,0.003,0.02,0.0,43.500,-349.900,14.553
+TOTAL,,,,,,61.1,56.351,-350.840,-8.925
