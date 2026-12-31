@@ -3,7 +3,7 @@ import math, numpy as np, struct_jump as W, struct_big as B, struct_calc as Q
 from struct_big import head, say, check, CHECKS
 from struct_calc import E, FH, PD
 N0 = len(CHECKS); J = W.J; LA, LB = 2*J['hx'], J['y1']-J['y0']; NU = .3; YR = J['y']
-F_SAD, XS, FX, FY, RAIL = 119., 17.84, 14., 8.4, 5.3          # MN a saddle at 1.10 g with 1.35, its middle, foot across and along (3D CAD set, 8245f5c); MN on a rail
+F_SAD, XS, FX, FY, RAIL = 120.2, 17.84, 14., 8.4, 5.3          # MN a saddle at 1.10 g with 1.35, its middle, foot across and along (3D CAD set, 8245f5c); MN on a rail
 DEP, TF, TR, TW, TWF, DB_, TRB = 3.8, 40., 25., 16., 25., 2.9, 40.      # m between the plates, mm floor, roof, webs, webs under the feet, depth of the roof toward the bow, its plates there
 RX = (0, 9, -9, 18, -18, 27, -27, 33, -33); YB = -212.
 def plate(loads, X, Y, uni=0., n_=61):
