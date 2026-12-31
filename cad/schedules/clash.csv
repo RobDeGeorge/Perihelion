@@ -56,7 +56,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,M,return air,23EN26-R,F,sprinkler,SP-23EN26,81,-64.96,323.11,3.49
 23,M,return air,23EN23-R,F,sprinkler,SP-23EN23,81,61.8,331.97,3.49
 23,M,return air,23EN25-R,F,sprinkler,SP-23EN25,81,64.96,323.11,3.49
-24,M,chilled water return,CHW-24,E,conduit A,DV-26-A,80,4.6,159.03,-0.76
 24,M,chilled water return,CHW-24,T,data ladder,DT-24/11,80,-68.08,317.28,-1.06
 24,M,chilled water flow,CHW-24,T,data ladder,DT-24/11,80,-67.98,317.4,-1.06
 15,M,"Reactor cooling, gas cushion",RCV-N2,E,reactor cooling N,RCW-N,80,-15.97,-330.9,33.95
@@ -77,12 +76,12 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 8,S,Deck beam DB1,,E,13.8 kV A,MV-SSTG-A1/up,75,8.16,-304.14,63.72
 13,E,busway A,BW-L-A/1,E,cable ladder A,CL-13-Aa/10,75,0.88,222.19,43.24
 13,E,cable ladder A,CL-13-Aa/6,E,busway A,BW-L-A/joint,75,-3.1,222.19,43.24
+24,E,cable ladder B,CL-24-Ba/12,E,conduit B,DV-26-B,75,1.57,161.07,-0.69
 11,M,return air,DOAS-11-2,E,busway B,BD-11-B/joint,75,-2.85,261.5,51.12
-24,E,cable ladder A,CL-24-Aa/11,E,conduit B,DV-26-B,75,1.5,160.91,-0.39
 4,E,busway A,BD-04R-A/joint,E,busway B,BD-04R-B/joint,75,-4.4,-272.72,79.12
 5,E,busway A,BD-05R-A/joint,E,busway B,BD-05R-B/joint,75,-4.4,-272.72,75.12
-24,E,busway A,BW-M-A/1,E,cable ladder A,CL-24-Aa/11,75,68.97,202.35,-0.72
 24,E,busway A,BW-M-A/1,E,cable ladder A,CL-24-Aa/11,75,68.7,202.34,-0.43
+24,E,busway A,BW-M-A/1,E,cable ladder A,CL-24-Aa/11,75,68.97,202.35,-0.72
 3,M,supply air,DOAS-03-2,P,domestic hot water,IV-03RK01,74,9.97,-265.74,83.4
 3,M,return air,DOAS-03-2,P,domestic hot water,IV-03RK01,74,9.97,-265.74,83.11
 23,M,supply air,DOAS-23-8,F,sprinkler,SP-23EN03,74,24.95,363.0,3.51
@@ -107,7 +106,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 11,M,return air,11TC09-R,M,supply air,DOAS-11-1,70,1.73,229.39,51.43
 24,M,supply air,DOAS-24-7,T,data ladder,DT-24/33,70,68.46,260.89,-0.72
 24,M,supply air,DOAS-24-7,T,data ladder,DT-24/33,70,68.69,260.88,-0.72
-24,E,cable ladder A,CL-24-Aa/11,E,conduit A,DV-26-A,70,4.6,160.88,-0.76
 24,M,supply air,24EN140-S,M,return air,DOAS-24-4,70,-61.08,161.71,-0.57
 24,P,vacuum drain,VD-24,P,domestic cold water,CW-24,69,-0.96,181.96,-1.16
 8,M,return air,DOAS-08-2,P,domestic hot water,IV-08TF01,69,-0.91,266.55,63.07
@@ -124,23 +122,13 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 22,E,conduit A,DV-LXB-29-3,E,motor cable of the oxygen pumps,MV-OP-A,65,22.5,-304.25,4.49
 22,E,conduit A,DV-LXB-29-5,E,motor cable of the oxygen pumps,MV-OP-B,65,-25.5,-304.25,4.37
 22,E,conduit A,DV-LXB-29-7,E,motor cable of the oxygen pumps,MV-OP-B,65,-25.5,-304.25,4.49
-6,M,return air,DOAS-06-2,E,conduit A,DV-LXB-29-3,65,15.59,-304.17,71.14
-6,M,return air,DOAS-06-2,E,conduit A,DV-LXB-29-1,65,15.59,-304.17,71.14
-6,M,chilled water return,CHW-06,E,conduit B,DV-LXB-29-4,65,14.63,-304.16,71.24
-6,M,chilled water return,CHW-06,E,conduit B,DV-LXB-29-2,65,14.63,-304.16,71.24
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-LXB-29-7,65,-14.68,-304.24,71.24
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-LXB-29-5,65,-14.68,-304.23,71.24
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-LXB-29-4,65,16.51,-304.16,71.24
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-LXB-29-2,65,16.51,-304.16,71.24
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-LXB-29-7,65,-14.53,-304.24,71.24
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-LXB-29-5,65,-14.53,-304.23,71.24
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-LXB-29-4,65,16.65,-304.16,71.24
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-LXB-29-2,65,16.65,-304.16,71.24
 20,E,conduit B,DV-LXB-29-2,E,conduit A,DV-LXB-29-3,64,14.4,-304.25,13.97
 29,E,conduit A,DV-LXB-29-1,E,conduit B,DV-LXB-29-2,64,37.3,-329.0,-23.48
 29,E,conduit A,DV-LXB-29-3,E,conduit B,DV-LXB-29-4,64,37.3,-369.0,-23.48
 29,E,conduit A,DV-LXB-29-7,E,conduit B,DV-LXB-29-8,64,-37.3,-369.0,-23.48
 29,E,conduit A,DV-LXB-29-5,E,conduit B,DV-LXB-29-6,64,-37.3,-329.0,-23.48
+6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-LXB-29-8,64,-14.5,-304.25,71.24
+6,E,conduit A,DV-LXB-29-1,E,conduit B,DV-LXB-29-4,64,15.41,-304.16,71.6
 6,F,sprinkler,SP-06,E,conduit A,DV-LXB-29-3,63,14.4,-304.25,70.86
 23,M,supply air,23EN14-S,F,sprinkler,SP-23EN14,63,15.38,361.45,3.51
 24,M,supply air,24EN19-S,F,sprinkler,SP-24EN19,63,-36.4,361.45,-0.51
@@ -301,30 +289,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 8,P,domestic cold water,IV-08TC05,F,sprinkler,SP-08TC05,50,-12.24,199.85,63.6
 24,M,return air,DOAS-24-7,T,data ladder,DT-24/33,50,68.46,260.89,-0.93
 24,M,return air,DOAS-24-7,T,data ladder,DT-24/33,50,68.69,260.9,-0.93
-23,E,cable ladder A,CL-23-Aa/1,E,conduit A,DV-AL-23EP03,50,-98.32,199.94,3.25
-23,E,cable ladder A,CL-23-Aa/1,E,conduit B,DV-AL-23EP01,50,-80.26,168.44,3.25
-23,E,cable ladder A,CL-23-Aa/7,E,conduit B,DV-AL-23EP05,50,-82.38,276.24,3.25
-23,E,cable ladder A,CL-23-Aa/25,E,conduit A,DV-AL-23ES05,50,89.14,262.46,3.25
-23,E,cable ladder B,CL-23-Ba/1,E,conduit B,DV-AL-23EP01,50,-80.26,168.64,3.25
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-AL-23EP05,50,-82.38,275.77,3.25
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-AL-23ES09,50,68.16,322.9,3.25
-23,E,cable ladder B,CL-23-Ba/8,E,conduit A,DV-AL-23ES05,50,89.14,262.93,3.25
-23,E,cable ladder B,CL-23-Ba/12,E,conduit B,DV-AL-23ES03,50,98.66,185.04,3.25
-35,M,exhaust air,DOAS-35-1,E,conduit A,DV-HPG-38-5,50,-0.15,217.0,-44.86
-35,E,cable ladder A,CL-35-Ab/1,E,conduit A,DV-HPG-38-5,50,0.73,217.0,-44.86
-35,E,cable ladder B,CL-35-Bb/1,E,conduit B,DV-HPG-38-2,50,1.25,217.0,-44.86
-36,E,cable ladder A,CL-36-Aa/1,E,conduit A,DV-HPG-38-1,50,26.0,184.6,-48.75
-36,E,cable ladder B,CL-36-Ba/1,E,conduit B,DV-HPG-38-4,50,-26.0,185.04,-48.75
-36,E,cable ladder B,CL-36-Ba/1,E,conduit A,DV-HPG-38-1,50,26.0,185.01,-48.75
-36,E,cable ladder B,CL-36-Ba/2,E,conduit B,DV-HPG-38-6,50,-26.0,250.33,-48.75
-36,E,cable ladder B,CL-36-Bb/1,E,conduit A,DV-HPG-38-3,50,7.29,235.0,-48.86
-36,E,cable ladder A,CL-36-Ab/1,E,conduit A,DV-HPG-38-3,50,6.94,235.0,-48.86
-23,E,cable ladder A,CL-23-Aa/8,E,conduit A,DV-AL-23EP09,50,-61.32,336.17,3.25
-23,M,chilled water return,CHW-23,E,conduit A,DV-AL-23EP09,50,-62.45,338.75,3.25
-23,M,chilled water flow,CHW-23,E,conduit A,DV-AL-23EP09,50,-62.31,338.75,3.25
 4,P,hot water return,HWR-04,F,sprinkler,SP-04RC15,50,-16.37,-355.58,79.0
-6,M,heating water return,HHW-06,E,conduit B,DV-LXB-29-2,49,14.34,-304.16,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-LXB-29-2,49,14.43,-304.16,71.26
+35,E,cable ladder A,CL-35-Aa/5,E,conduit A,DV-HPG-38-5,50,0.77,217.0,-44.76
+35,E,cable ladder B,CL-35-Ba/2,E,conduit B,DV-HPG-38-2,50,1.21,217.0,-44.76
+23,E,cable ladder A,CL-23-Aa/12,E,conduit A,DV-AL-23ES01,50,74.36,160.9,3.31
+36,E,cable ladder A,CL-36-Aa/6,E,conduit A,DV-HPG-38-3,50,6.9,235.0,-48.76
 7,F,sprinkler,SP-07,T,data ladder,DT-07/1,49,-8.95,178.9,66.8
 23,M,return air,23EN114-R,F,sprinkler,SP-23EN114,49,-28.45,179.55,3.53
 23,M,return air,23EN115-R,F,sprinkler,SP-23EN115,49,-31.55,179.55,3.53
@@ -394,8 +363,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 12,P,domestic hot water,IV-12TC25,F,sprinkler,SP-12TC25,48,-22.32,232.27,47.65
 24,F,sprinkler,SP-24,F,fire main,WF-29-CSTB water,48,-1.17,323.3,-1.14
 24,F,sprinkler,SP-24,F,fire main,WF-29-CSTA water,48,-1.17,324.3,-1.14
-23,F,sprinkler,SP-23,F,fire main,RW-R65,48,-1.17,118.0,2.94
 23,F,sprinkler,SP-23,F,fire main,RW-R61,48,-1.17,118.0,2.86
+23,F,sprinkler,SP-23,F,fire main,RW-R65,48,-1.17,118.0,2.94
 23,F,sprinkler,SP-23,F,fire main,WF-23-HLD1A water,48,-40.74,265.93,2.86
 23,F,sprinkler,SP-23,F,fire main,RW-R63,48,-1.17,-32.0,2.94
 23,F,sprinkler,SP-23,F,fire main,RW-R59,48,-1.17,-32.0,2.86
@@ -435,32 +404,32 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 4,P,domestic hot water,IV-04RK01,F,sprinkler,SP-04RK01,47,10.93,-261.76,79.65
 11,P,hot water return,HWR-11,P,domestic cold water,CW-11,47,-6.48,170.18,50.93
 7,P,domestic cold water,CW-07,P,hot water return,HWR-07,47,15.24,220.18,66.88
+35,M,heating water return,HHW-35,E,conduit A,DV-HPG-38-5,46,-1.24,217.0,-44.4
 24,M,heating water flow,HHW-24,F,sprinkler,SP-24EN27,46,66.95,312.5,-0.74
 4,P,domestic cold water,CW-04,P,hot water return,HWR-04,46,-13.05,-267.46,78.85
 23,M,chilled water flow,CHW SPB,E,conduit A,DV-26-A,45,2.97,124.4,2.96
 23,M,chilled water return,CHW SPB,E,conduit A,DV-26-A,45,2.97,124.15,2.96
 23,M,chilled water flow,CHW SPB,E,conduit B,DV-26-B,45,-2.97,123.6,2.96
 23,M,chilled water return,CHW SPB,E,conduit B,DV-26-B,45,-2.97,123.35,2.96
+24,E,cable ladder A,CL-24-Aa/11,E,conduit B,DV-26-B,45,1.57,160.91,-0.4
 23,M,chilled water flow,CHW-23,F,sprinkler,SP-23,44,-29.72,200.2,2.92
 24,M,chilled water flow,CHW-24,F,sprinkler,SP-24EN106,44,-89.22,200.63,-0.4
 35,P,domestic cold water,IV-35HM05,F,sprinkler,SP-35HM05,44,-1.55,228.34,-44.4
 24,M,supply air,24EN101-S,F,sprinkler,SP-24EN100,44,-30.84,211.43,-0.57
 6,P,vacuum drain,VD-06,E,conduit B,DV-LXB-29-4,44,14.49,-304.25,70.95
-6,E,busway B,BD-06R-B/1,E,conduit B,DV-LXB-29-6,44,-14.33,-304.25,71.14
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-LXB-29-1,44,16.3,-304.16,71.14
 6,E,conduit A,CD-06TC02-A,T,data cables,DC-06TA01,44,-10.39,179.44,71.62
 24,M,supply air,TD-24-8,P,product water,PW-24-P from the fuel cells,44,-67.94,202.75,-0.72
 24,M,supply air,DOAS-24-2,P,product water,PW-24-P from the fuel cells,44,-0.0,201.78,-0.72
 24,P,product water,PW-24-P from the fuel cells,F,sprinkler,SP-24,44,-75.78,301.33,-1.12
 23,F,fire refill,"Refill, deck 23 and spine",F,sprinkler,SP-23,44,0.42,158.83,2.87
 24,P,hot water return,HWR-24,P,domestic cold water,CW-24,44,-30.99,159.02,-1.28
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-LXB-29-3,44,16.3,-304.17,71.14
 13,P,domestic hot water,HW-13,P,hot water return,HWR-13,44,19.31,260.58,42.88
-6,E,cable ladder B,CL-06-Ba/6,T,data cables,DC-06TC08,43,-5.34,222.08,71.24
 6,E,cable ladder B,CL-06-Ba/6,T,data cables,DC-06TV02,43,-2.85,222.08,71.24
+6,E,cable ladder B,CL-06-Ba/6,T,data cables,DC-06TC08,43,-5.34,222.08,71.24
 4,P,hot water return,HWR-04,P,domestic cold water,CW-04,43,-18.53,-421.02,78.8
 24,M,heating water flow,HHW-24,F,sprinkler,SP-24EN27,43,66.95,312.54,-0.73
 6,M,chilled water return,CHW-06,M,chilled water flow,CHW aft plants,43,-3.4,-421.12,71.26
+6,M,heating water flow,HHW-06,E,conduit A,DV-LXB-29-3,43,14.41,-304.25,71.26
 3,M,supply air,03RC06-S,F,sprinkler,SP-03RC06,43,10.39,-297.25,83.53
 9,M,supply air,09TC04-S,F,sprinkler,SP-09TC04,43,11.69,199.91,59.51
 23,M,supply air,23EN74-S,F,sprinkler,SP-23EN74,43,89.33,202.95,3.53
@@ -513,7 +482,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,M,chilled water flow,CHW-24,P,condensate,CD-24,40,-0.79,243.7,-1.04
 23,P,domestic cold water,CW-23,P,condensate,CD-23,40,5.84,200.43,2.84
 24,P,condensate,CD-24,F,sprinkler,SP-24,40,-31.19,200.41,-1.37
-24,E,cable ladder B,CL-24-Ba/12,E,conduit B,DV-26-B,40,1.52,161.03,-0.39
+24,E,cable ladder A,CL-24-Aa/11,E,conduit B,DV-26-B,40,1.55,160.91,-0.39
+24,E,cable ladder B,CL-24-Ba/12,E,conduit B,DV-26-B,40,1.55,161.03,-0.39
 24,P,domestic cold water,IV-24EN133,F,sprinkler,SP-24EN133,40,14.89,161.55,-0.38
 24,P,domestic cold water,IV-24ES01,F,sprinkler,SP-24ES01,40,78.34,163.5,-0.38
 24,M,chilled water flow,CHW-24,P,condensate,CD-24,40,-0.79,227.17,-1.02
@@ -549,15 +519,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 9,P,domestic cold water,CW-09,P,hot water return,HWR-09,38,17.95,220.17,58.88
 10,P,domestic cold water,CW-10,P,hot water return,HWR-10,38,14.56,260.62,54.9
 31,F,argon,AR-B1,E,13.8 kV B,MV-SSTG-B2/hall,38,-3.98,-379.6,-28.9
-23,M,chilled water return,CHW-23,E,conduit A,DV-AL-23EP03,38,-100.2,199.39,3.26
-23,M,chilled water flow,CHW-23,E,conduit A,DV-AL-23EP03,38,-100.07,199.39,3.26
-23,M,chilled water flow,CHW-23,E,conduit A,DV-AL-23EP03,38,-100.0,199.39,3.26
 6,P,domestic cold water,IV-06RS02,F,sprinkler,SP-06RS02,38,20.66,-392.41,71.62
 6,P,domestic cold water,IV-06RS05,F,sprinkler,SP-06RS05,38,18.36,-334.86,71.62
 23,P,domestic hot water,HW-23,P,condensate,CD-23,38,-69.02,222.13,2.89
 23,P,condensate,CD-23,F,sprinkler,SP-23,38,-0.03,200.15,2.87
 3,P,domestic cold water,CW-03,P,hot water return,HWR-03,38,-8.43,220.17,82.92
-6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-LXB-29-8,37,-14.5,-304.25,71.24
 4,P,hot water return,HWR-04,P,domestic cold water,CW-04,37,-13.05,-267.48,78.82
 4,P,hot water return,HWR-04,P,domestic cold water,IV-04RK01,37,10.86,-263.48,78.9
 24,M,return air,24EN24-R,F,sprinkler,SP-24EN24,37,-61.8,332.4,-0.51
@@ -583,7 +549,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,condensate,CD-23,P,hot water return,HWR-23,36,-68.87,219.31,2.78
 23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,233.55,2.86
 23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,259.53,2.86
-23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,265.21,2.86
+23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,263.39,2.86
 23,P,hot water return,HWR-23,P,condensate,CD-23,36,-0.77,268.65,2.7
 24,P,condensate,CD-24,P,hot water return,HWR-24,36,-0.77,203.29,-1.26
 24,P,condensate,CD-24,P,hot water return,HWR-24,36,-0.77,219.27,-1.24
@@ -594,8 +560,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 3,P,domestic cold water,CW-03,P,hot water return,HWR-03,36,-8.43,220.19,82.89
 4,M,return air,04TK05-R,F,sprinkler,SP-04TK05,36,-16.16,185.97,79.54
 4,M,return air,04TK04-R,F,sprinkler,SP-04TK04,36,16.16,185.97,79.54
-24,P,domestic hot water,IV-24EN137,F,sprinkler,SP-24EN137,36,-28.45,180.18,-0.4
 24,P,domestic hot water,IV-24EN137,F,sprinkler,SP-24EN137,36,-29.64,180.17,-0.4
+24,P,domestic hot water,IV-24EN137,F,sprinkler,SP-24EN137,36,-28.45,180.18,-0.4
 24,P,condensate,CD-24,P,hot water return,HWR-24,36,-0.79,223.17,-1.14
 24,P,condensate,CD-24,P,hot water return,HWR-24,36,-0.79,243.17,-1.2
 24,M,return air,24EM05-R,F,gas suppression,AG-24EM05,35,-1.85,251.8,-0.46
@@ -694,10 +660,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,M,return air,DOAS-06-1,P,condensate,IV-06TF01,33,-0.78,256.55,71.07
 7,M,supply air,DOAS-07-2,P,condensate,IV-07TF01,33,-0.95,261.55,67.4
 7,M,return air,DOAS-07-2,P,condensate,IV-07TF01,33,-0.95,261.55,67.16
-6,E,conduit A,DV-LXB-29-5,E,conduit B,DV-LXB-29-8,32,-14.5,-304.24,71.24
+6,E,conduit A,DV-LXB-29-5,E,conduit B,DV-LXB-29-8,32,-14.5,-304.24,71.6
 24,M,heating water flow,HHW-24,F,sprinkler,SP-24EN125,32,66.93,175.82,-0.72
-23,M,chilled water return,CHW-23,E,conduit B,DV-AL-23EP05,32,-83.72,278.37,3.27
-23,M,chilled water flow,CHW-23,E,conduit B,DV-AL-23EP05,32,-83.59,278.37,3.27
 3,P,hot water return,HWR-03,P,domestic cold water,CW-03,32,-8.42,220.19,82.87
 24,P,condensate,IV-24EP01,F,sprinkler,SP-24EP01,32,-78.59,163.73,-0.34
 10,M,chilled water return,CHW-10,F,sprinkler,SP-10TC03,32,-8.86,176.58,55.27
@@ -715,7 +679,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,"garden and crop drain, pumped",GD-24,P,hot water return,HWR-24,31,-68.89,199.59,-1.18
 3,E,cable ladder A,CL-03-Aa/7,T,data cables,DC-03RV04,31,-6.22,-267.07,83.24
 24,P,domestic cold water,CW-24,P,filtered water and brine between the plants,RW-24,31,5.25,182.05,-1.24
-24,M,supply air,TD-24-4,E,conduit A,DV-26-A,31,4.6,160.0,-0.72
 5,M,supply air,05RC17-S,F,sprinkler,SP-05RC17,31,15.37,-369.25,75.53
 6,M,supply air,06RC09-S,F,sprinkler,SP-06RC09,31,13.9,-297.08,71.53
 6,M,supply air,06RC13-S,F,sprinkler,SP-06RC13,31,14.91,-326.05,71.53
@@ -724,8 +687,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,M,supply air,06RC20-S,F,sprinkler,SP-06RC20,31,17.21,-383.65,71.53
 6,M,supply air,06RC22-S,F,sprinkler,SP-06RC22,31,17.78,-398.05,71.53
 24,M,supply air,24EN73-S,F,sprinkler,SP-24EN73,30,94.37,232.59,-0.47
-24,M,heating water return,HHW-24,E,conduit A,DV-26-A,30,4.6,158.76,-0.72
-24,M,heating water flow,HHW-24,E,conduit A,DV-26-A,30,4.6,158.84,-0.72
 23,P,domestic hot water,HW-23,P,condensate,CD-23,30,-69.04,201.03,2.92
 9,P,domestic cold water,IV-09TS02,F,sprinkler,SP-09TS02,30,18.71,216.95,59.64
 7,S,Deck beam DB5,06RC09,E,13.8 kV A,MV-SSTG-A2/up,30,8.46,-304.11,67.53
@@ -742,7 +703,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,M,return air,DOAS-06-2,E,conduit A,IL-PL-F-U,30,-15.6,-301.82,71.18
 6,M,return air,DOAS-06-2,E,conduit A,IL-PL-F-U,30,-15.6,-301.58,71.18
 6,M,return air,06RC10-R,E,conduit A,IL-PL-F-U,30,-15.6,-312.3,71.18
-6,M,exhaust air,DOAS-06-3,E,conduit A,DV-HD-13-1,30,19.31,-388.0,71.16
 6,M,chilled water return,main,E,conduit A,IL-PL-F-U,30,-15.6,-279.97,71.18
 6,M,chilled water return,main,E,conduit A,IL-PL-F-U,30,-15.6,-277.18,71.18
 10,M,supply air,10TC23-S,F,sprinkler,SP-10TC23,30,-28.14,189.46,55.55
@@ -750,243 +710,105 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 30,M,sodium hot,NAL-A2,E,conduit B,DV-HD-31-2,30,33.7,-309.6,-24.98
 30,M,sodium hot,NAL-A2,E,conduit B,DV-HD-31-1,30,33.7,-309.6,-25.06
 30,M,sodium relief,NRL-B1,E,conduit A,DV-HD-31-8,30,-33.7,-348.85,-25.22
-3,E,cable ladder A,CL-03-Aa/5,E,conduit A,DV-OLT-03-A/1,30,11.99,196.56,83.26
-3,E,cable ladder B,CL-03-Ba/3,E,conduit B,DV-OLT-03-B/1,30,-9.3,201.02,83.63
+6,P,vacuum drain,IV-06RC08,E,conduit B,DV-HD-17-5,30,-14.33,-296.81,71.6
+6,P,vacuum drain,IV-06RC08,E,conduit B,DV-HD-17-2,30,-14.33,-296.81,71.6
+6,P,vacuum drain,IV-06RC08,E,conduit A,DV-HD-32-7,30,-14.58,-296.79,71.6
+6,P,vacuum drain,IV-06RC08,E,conduit A,DV-HD-32-2,30,-14.58,-296.79,71.6
+6,P,domestic hot water,IV-06RS08,E,conduit B,DV-HD-21-1,30,15.65,-277.2,71.6
+6,P,domestic hot water,IV-06RS08,E,conduit B,DV-HD-32-5,30,15.65,-277.2,71.6
+6,P,domestic hot water,IV-06RS08,E,conduit A,DV-HD-17-3,30,15.27,-277.21,71.6
+6,P,domestic cold water,IV-06RS08,E,conduit B,DV-HD-21-1,30,15.65,-277.12,71.6
+6,P,domestic cold water,IV-06RS08,E,conduit B,DV-HD-32-5,30,15.65,-277.12,71.6
+6,P,domestic cold water,IV-06RS08,E,conduit A,DV-HD-17-3,30,15.27,-277.13,71.6
+6,P,hot water return,IV-06RS08,E,conduit B,DV-HD-32-5,30,15.65,-277.03,71.6
+6,P,hot water return,IV-06RS08,E,conduit A,DV-HD-17-3,30,15.27,-277.05,71.6
+6,P,hot water return,IV-06RS08,E,conduit B,DV-HD-21-1,30,15.65,-277.03,71.6
+6,P,condensate,IV-06RS08,E,conduit B,DV-HD-32-5,30,15.65,-276.98,71.6
+6,P,condensate,IV-06RS08,E,conduit A,DV-HD-17-3,30,15.27,-276.99,71.6
+6,P,condensate,IV-06RS08,E,conduit B,DV-HD-21-1,30,15.65,-276.98,71.6
+6,F,sprinkler,SP-06RC08,E,conduit B,DV-HD-17-2,30,-14.33,-297.56,71.6
+6,F,sprinkler,SP-06RC08,E,conduit B,DV-HD-17-5,30,-14.33,-297.56,71.6
+6,F,sprinkler,SP-06RC08,E,conduit A,DV-HD-32-7,30,-14.58,-297.55,71.6
+6,F,sprinkler,SP-06RC08,E,conduit A,DV-HD-32-2,30,-14.58,-297.55,71.6
+6,F,sprinkler,SP-06RC18,E,conduit B,DV-HD-23-2,30,-17.22,-369.57,71.6
+3,E,cable ladder B,CL-03-Ba/3,E,conduit B,DV-OLT-03-B/1,30,-9.37,200.62,83.6
 5,E,busway A,BD-05R-A/4,E,conduit B,IL-PL-F-L,30,15.6,-314.82,75.18
 5,E,busway B,BD-05R-B/4,E,conduit B,IL-PL-F-L,30,15.6,-301.42,75.18
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-13-1,30,19.67,-387.94,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-23-12,30,19.51,-384.05,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-17-3,30,15.27,-277.08,71.16
 6,E,busway A,BD-06R-A/1,E,conduit A,IL-PL-F-U,30,-15.6,-323.1,71.18
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-32-2,30,-14.58,-297.01,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-32-7,30,-14.58,-297.01,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-35-1,30,-18.18,-388.03,71.16
 6,E,busway B,BD-06R-B/1,E,conduit A,IL-PL-F-U,30,-15.6,-335.88,71.18
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-17-4,30,16.3,-296.65,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-17-1,30,16.3,-296.65,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-35-2,30,19.85,-387.99,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-23-1,30,19.2,-370.86,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-HD-23-2,30,-17.22,-370.93,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-HD-17-5,30,-14.33,-296.71,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-HD-17-2,30,-14.33,-296.71,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-32-1,30,16.44,-296.65,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-32-6,30,16.44,-296.65,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-21-1,30,15.65,-276.95,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-32-5,30,15.65,-276.95,71.26
-36,E,cable ladder A,CL-36-Aa/1,E,conduit A,DV-D-38-03,30,20.0,184.61,-48.74
-36,E,cable ladder A,CL-36-Aa/2,E,conduit A,DV-D-38-14,30,18.0,249.88,-48.74
-36,E,cable ladder A,CL-36-Aa/2,E,conduit B,DV-D-38-15,30,-18.0,249.92,-48.74
-36,E,cable ladder B,CL-36-Ba/1,E,conduit B,DV-D-38-04,30,-20.0,185.04,-48.74
-36,E,cable ladder B,CL-36-Ba/1,E,conduit A,DV-D-38-03,30,20.0,185.01,-48.74
-36,E,cable ladder B,CL-36-Ba/2,E,conduit B,DV-D-38-15,30,-18.0,250.33,-48.74
 29,E,conduit A,DV-LXB-29-1,E,conduit B,DV-SGP-SB,30,37.3,-329.02,-23.26
 29,E,conduit B,DV-LXB-29-2,E,conduit A,DV-SGP-SA,30,37.3,-329.02,-23.38
 29,E,conduit A,DV-LXB-29-5,E,conduit B,DV-SGP-PB,30,-37.3,-329.02,-23.26
 29,E,conduit B,DV-LXB-29-6,E,conduit A,DV-SGP-PA,30,-37.3,-329.02,-23.38
-23,M,heating water flow,HHW-23,E,conduit A,DV-D-22-05,30,-8.9,200.18,3.26
-36,M,exhaust air,DOAS-35-2,E,conduit A,DV-D-38-17,30,3.2,241.29,-48.86
-36,M,chilled water return,CHW-36,E,conduit A,DV-D-38-16,30,2.5,200.32,-48.74
-36,M,chilled water flow,CHW-36,E,conduit A,DV-D-38-16,30,2.5,200.44,-48.74
-23,M,return air,R corridor 22,E,conduit A,DV-D-22-05,30,-8.9,201.9,3.26
+23,M,return air,R corridor 22,E,conduit A,DV-D-22-05,30,-8.9,201.9,3.6
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-209,30,0.42,-98.0,2.98
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-211,30,0.42,-48.0,2.98
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-215,30,0.42,52.0,2.98
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-217,30,0.42,102.0,2.98
+23,F,sprinkler,SP-23,E,conduit B,DV-HD-23-7,30,-1.17,-73.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-D-23-209,30,-1.17,-98.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-D-23-211,30,-1.17,-48.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-D-23-215,30,-1.17,52.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-D-23-217,30,-1.17,102.0,2.98
-23,F,sprinkler,SP-23,E,conduit B,DV-HD-23-7,30,-1.17,-73.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-PD-23-3,30,-1.17,-44.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-PD-23-4,30,-1.17,56.0,2.98
-23,F,sprinkler,SP-23EN65,E,conduit B,DV-D-23-99,30,67.31,232.08,3.26
-23,F,sprinkler,SP-23EN66,E,conduit B,DV-D-23-99,30,67.31,232.08,3.26
-6,E,busway B,BD-06R-B/1,E,conduit A,DV-D-23-229,30,2.7,-266.76,71.16
-6,E,busway B,BD-06R-B/1,E,conduit B,DV-D-23-230,30,-2.7,-266.74,71.16
-6,E,busway A,BW-R-A/1,E,conduit A,DV-D-23-229,30,2.7,-267.12,71.16
-23,E,cable ladder A,CL-23-Aa/1,E,conduit A,DV-PD-23-5,30,-98.62,202.9,3.26
-23,E,cable ladder A,CL-23-Aa/1,E,conduit A,DV-PD-23-51,30,-45.5,160.86,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-D-23-125,30,-88.98,202.33,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-D-22-07,30,-50.0,202.15,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-PD-23-52,30,-45.5,202.26,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-D-22-05,30,-8.9,202.27,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit B,DV-D-22-06,30,50.0,202.32,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-D-23-111,30,88.98,202.33,3.26
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-PD-23-11,30,99.51,202.33,3.63
-23,E,cable ladder A,CL-23-Aa/8,E,conduit A,DV-D-23-228,30,-26.17,381.93,3.63
-23,E,cable ladder A,CL-23-Aa/8,E,conduit A,DV-PD-23-24,30,68.26,321.84,3.26
-23,E,cable ladder A,CL-23-Aa/9,E,conduit B,DV-PD-23-15,30,66.65,268.0,3.26
-23,E,cable ladder A,CL-23-Aa/14,E,conduit A,DV-PD-23-53,30,-11.8,363.86,3.26
-23,E,cable ladder A,CL-23-Aa/25,E,conduit A,DV-PD-23-20,30,82.56,281.04,3.26
-23,E,cable ladder A,CL-23-Aa/27,E,conduit B,DV-PD-23-13,30,66.65,222.1,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit A,DV-D-23-125,30,-88.98,202.49,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-22-06,30,50.0,202.49,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit A,DV-D-23-111,30,88.98,202.49,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit A,DV-PD-23-11,30,99.51,202.49,3.63
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-PD-23-16,30,-80.69,280.6,3.26
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-PD-23-25,30,-57.6,346.01,3.26
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-PD-23-23,30,-66.39,321.39,3.26
-23,E,cable ladder B,CL-23-Ba/8,E,conduit A,DV-D-23-228,30,-26.17,382.08,3.63
-23,E,cable ladder B,CL-23-Ba/9,E,conduit B,DV-PD-23-15,30,66.65,268.15,3.26
-23,E,cable ladder B,CL-23-Ba/26,E,conduit B,DV-PD-23-13,30,66.65,222.25,3.26
-36,E,cable ladder A,CL-36-Aa/3,E,conduit A,DV-D-38-16,30,2.5,202.13,-48.74
-36,E,cable ladder B,CL-36-Bb/1,E,conduit A,DV-HD-38-1,30,3.2,242.38,-48.86
-36,E,cable ladder A,CL-36-Ab/1,E,conduit A,DV-HD-38-1,30,3.2,242.04,-48.86
-36,E,cable ladder A,CL-36-Ab/1,E,conduit A,DV-D-38-17,30,3.2,241.95,-48.86
+23,F,sprinkler,SP-23EN83,E,conduit A,DV-D-23-125,30,-88.98,202.5,3.6
+23,F,sprinkler,SP-23EN65,E,conduit B,DV-D-23-99,30,67.31,232.08,3.6
+23,F,sprinkler,SP-23EN66,E,conduit B,DV-D-23-99,30,67.31,232.08,3.6
+23,F,sprinkler,SP-23EN79,E,conduit B,DV-D-23-119,30,-51.17,202.58,3.6
+23,E,13.8 kV B,MV-23-B/1,E,conduit B,DV-D-23-222,30,-30.8,202.62,3.6
+23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-PD-23-10,30,68.81,202.4,3.6
+23,E,cable ladder A,CL-23-Aa/8,E,conduit A,DV-D-23-228,30,-26.8,381.93,3.6
+23,E,cable ladder A,CL-23-Aa/28,E,conduit A,DV-PD-23-22,30,69.09,306.01,3.6
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-222,30,-30.8,202.52,3.6
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-221,30,29.2,202.65,3.6
+23,E,cable ladder B,CL-23-Ba/8,E,conduit A,DV-D-23-228,30,-26.8,382.08,3.6
 23,E,conduit A,DV-D-23-205,E,field plates of the lead halls A,FPC-A,30,12.03,-304.15,2.78
-24,M,return air,DOAS-24-2,E,conduit A,DV-D-29-11,30,-6.87,201.77,-0.84
-24,M,return air,DOAS-24-7,E,conduit A,DV-D-29-12,30,70.0,221.3,-0.84
-24,M,return air,TD-24-22,E,conduit A,DV-PD-24-9,30,66.65,221.47,-0.84
 24,P,product water,PW-24-S from the fuel cells,F,sprinkler,SP-24,30,72.24,304.4,-1.11
 24,P,product water,PW-24-P from the fuel cells,F,sprinkler,SP-24,30,-69.27,304.4,-1.11
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-213,30,0.42,2.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-D-23-213,30,-1.17,2.0,2.98
-24,E,busway B,BW-M-B/1,E,conduit B,DV-PD-24-6,30,68.1,202.66,-0.4
-24,E,busway B,BW-M-B/5,E,conduit B,DV-HD-29-1,30,44.5,262.75,-0.84
-24,E,busway A,BW-C-A/2,E,conduit A,DV-PD-24-9,30,66.65,221.93,-0.84
-24,E,busway A,BW-C-A/2,E,conduit A,DV-D-29-12,30,70.0,221.93,-0.84
-24,E,busway B,BW-C-B/1,E,conduit B,DV-PD-24-2,30,-68.1,202.66,-0.4
-24,E,busway B,BW-C-B/5,E,conduit B,DV-HD-29-2,30,-44.5,262.75,-0.84
-24,E,cable ladder A,CL-24-Aa/1,E,conduit A,DV-DCK-23-P,30,-94.78,233.6,-0.74
-24,E,cable ladder A,CL-24-Aa/1,E,conduit B,DV-PD-24-51,30,-45.5,160.91,-0.74
-24,E,cable ladder A,CL-24-Aa/2,E,conduit B,DV-PD-24-52,30,-45.5,202.29,-0.74
-24,E,cable ladder A,CL-24-Aa/2,E,conduit A,DV-D-24-185,30,49.05,202.34,-0.74
-24,E,cable ladder A,CL-24-Aa/2,E,conduit A,DV-D-24-188,30,42.3,202.34,-0.74
-24,E,cable ladder A,CL-24-Aa/8,E,conduit A,DV-PD-24-12,30,-80.87,280.67,-0.74
-24,E,cable ladder A,CL-24-Aa/9,E,conduit B,DV-D-24-146,30,-56.15,262.35,-0.74
-24,E,cable ladder A,CL-24-Aa/9,E,conduit B,DV-D-24-132,30,55.8,262.39,-0.74
-24,E,cable ladder A,CL-24-Aa/13,E,conduit B,DV-PD-24-53,30,-11.8,363.87,-0.74
-24,E,cable ladder A,CL-24-Aa/23,E,conduit A,DV-PD-24-16,30,82.58,281.05,-0.74
-24,E,cable ladder A,CL-24-Aa/23,E,conduit B,DV-PD-24-20,30,68.46,321.73,-0.74
-24,E,cable ladder B,CL-24-Ba/1,E,conduit B,DV-PD-24-1,30,-98.44,202.85,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit B,DV-PD-24-52,30,-45.5,202.44,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit A,DV-D-24-185,30,49.05,202.49,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit A,DV-D-24-188,30,42.3,202.49,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit B,DV-D-24-179,30,88.98,202.5,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit B,DV-PD-24-7,30,99.51,202.5,-0.37
-24,E,cable ladder B,CL-24-Ba/9,E,conduit B,DV-D-24-132,30,55.8,262.53,-0.74
-24,E,cable ladder B,CL-24-Ba/11,E,conduit B,DV-PD-24-51,30,-45.5,161.03,-0.74
-24,E,cable ladder B,CL-24-Ba/14,E,conduit B,DV-PD-24-53,30,-11.8,364.08,-0.74
-24,E,cable ladder B,CL-24-Ba/24,E,conduit B,DV-PD-24-20,30,68.46,321.92,-0.74
-24,E,cable ladder A,CL-24-Ab/1,E,conduit A,DV-PD-24-4,30,-0.0,203.0,-0.37
-3,E,cable ladder B,CL-03-Ba/6,E,conduit B,DV-OLT-03-B/2,30,-0.0,-266.94,83.21
-3,E,cable ladder B,CL-03-Ba/6,E,conduit B,DV-NAV-06-2,30,-0.0,-266.94,83.21
-24,E,busway A,BW-M-A/7,E,conduit A,DV-NAV-24-1,30,-0.0,381.77,-0.84
-24,E,busway A,BW-M-A/7,E,conduit A,DV-BSH-24-1,30,-0.0,381.77,-0.84
-6,E,busway B,BD-06R-B/1,E,conduit A,DV-HD-23-5,30,1.2,-266.76,71.16
-6,E,busway A,BW-R-A/1,E,conduit A,DV-HD-23-5,30,1.2,-267.12,71.16
-36,E,cable ladder A,CL-36-Aa/4,E,conduit A,DV-D-38-19,30,1.75,242.0,-48.74
-36,E,cable ladder B,CL-36-Ba/4,E,conduit A,DV-D-38-19,30,1.75,242.41,-48.74
+24,F,sprinkler,SP-24EN106,E,conduit B,DV-D-24-38,30,-88.98,202.67,-0.4
+24,F,sprinkler,SP-24EN93,E,conduit A,DV-D-24-185,30,49.05,202.5,-0.4
+24,F,sprinkler,SP-24EN102,E,conduit A,DV-D-24-32,30,-49.05,202.52,-0.4
+23,E,cable ladder A,CL-23-Aa/20,E,conduit A,DV-D-23-226,30,0.9,314.21,3.6
+23,E,cable ladder A,CL-23-Aa/20,E,conduit A,DV-D-23-225,30,0.9,314.21,3.6
+24,E,busway B,BW-M-B/1,E,conduit B,DV-PD-24-6,30,67.37,202.65,-0.4
+24,E,busway A,BW-C-A/6,E,conduit A,DV-PD-24-18,30,68.85,305.66,-0.4
+24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-PD-24-17,30,-67.21,306.01,-0.4
+24,E,cable ladder B,CL-24-Ba/2,E,conduit B,DV-PD-24-7,30,98.68,202.48,-0.4
+24,E,cable ladder A,CL-24-Ab/1,E,conduit A,DV-PD-24-4,30,0.86,203.02,-0.4
+24,E,cable ladder A,CL-24ES09-A,E,conduit B,DV-PD-24-22,30,59.42,346.56,-0.4
+24,E,cable ladder A,CL-24EP09-A,E,conduit A,DV-PD-24-21,30,-57.93,346.03,-0.4
+23,E,cable ladder B,CL-23-Ba/20,E,conduit B,DV-D-23-224,30,1.08,232.71,3.6
 5,M,return air,DOAS-05-2,E,conduit B,IL-PL-F-L,30,15.6,-340.8,75.18
-6,M,return air,DOAS-06-3,E,conduit A,DV-D-35-37,30,-6.0,-419.94,71.16
-6,M,return air,DOAS-06-3,E,conduit A,DV-D-30-03,30,-6.0,-419.94,71.16
-6,M,return air,DOAS-06-3,E,conduit A,DV-D-15-02,30,6.0,-419.96,71.16
-6,M,return air,DOAS-06-3,E,conduit A,DV-D-23-203,30,6.0,-419.96,71.16
 6,M,heating water return,HHW-06,E,conduit A,IL-PL-F-U,30,-15.6,-273.81,71.18
-24,M,exhaust air,DOAS-24-2,E,conduit A,DV-D-29-11,30,-6.87,201.51,-0.84
 5,F,sprinkler,SP-05RC16,E,conduit B,IL-PL-F-L,30,15.6,-356.43,75.18
-3,E,cable ladder A,CL-03-Aa/4,E,conduit A,DV-OLT-03-A/2,30,-5.0,186.81,83.26
-3,E,cable ladder B,CL-03-Ba/3,E,conduit A,DV-OLT-03-A/2,30,-5.0,187.02,83.26
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-D-35-37,30,-6.0,-419.28,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-D-30-03,30,-6.0,-419.28,71.16
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-D-35-36,30,6.0,-419.12,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-D-30-02,30,6.0,-419.12,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-D-23-204,30,-6.0,-419.12,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-D-15-03,30,-6.0,-419.12,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-D-35-36,30,6.0,-418.93,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-D-30-02,30,6.0,-418.93,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-D-23-204,30,-6.0,-418.93,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-D-15-03,30,-6.0,-418.93,71.26
-23,E,cable ladder A,CL-23-Aa/8,E,conduit A,DV-PD-23-54,30,-4.5,381.86,3.26
-23,E,cable ladder A,CL-23-Aa/8,E,conduit B,DV-PD-24-54,30,-4.5,381.9,3.26
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-PD-24-54,30,-4.5,382.05,3.26
-24,E,busway A,BW-M-A/1,E,conduit A,DV-D-29-11,30,-6.87,202.13,-0.84
-36,E,cable ladder A,CL-36-Aa/3,E,conduit A,DV-D-36-22,30,5.93,202.2,-48.74
-36,E,cable ladder B,CL-36-Ba/3,E,conduit A,DV-D-36-22,30,5.93,202.61,-48.74
-23,E,conduit A,DV-PD-23-54,E,conduit B,DV-PD-24-54,30,-4.5,381.15,3.26
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-D-15-02,30,6.0,-419.28,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-D-23-203,30,6.0,-419.28,71.16
-23,E,13.8 kV B,MV-23-B/1,E,conduit B,DV-D-23-222,30,-30.17,202.62,3.63
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-222,30,-30.17,202.52,3.63
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-221,30,29.83,202.65,3.63
+6,E,conduit A,DV-D-15-02,E,conduit B,DV-D-35-36,30,6.0,-419.63,71.6
+6,E,conduit A,DV-D-15-02,E,conduit B,DV-D-30-02,30,6.0,-419.63,71.6
+6,E,conduit A,DV-D-23-203,E,conduit B,DV-D-35-36,30,6.0,-419.63,71.6
+6,E,conduit A,DV-D-23-203,E,conduit B,DV-D-30-02,30,6.0,-419.63,71.6
+23,E,conduit A,DV-PD-23-54,E,conduit B,DV-PD-24-54,30,-4.5,381.49,3.6
+6,E,conduit B,DV-D-15-03,E,conduit A,DV-D-30-03,30,-6.0,-419.63,71.6
+6,E,conduit B,DV-D-15-03,E,conduit A,DV-D-35-37,30,-6.0,-419.63,71.6
+6,E,conduit B,DV-D-23-204,E,conduit A,DV-D-30-03,30,-6.0,-419.63,71.6
+6,E,conduit B,DV-D-23-204,E,conduit A,DV-D-35-37,30,-6.0,-419.63,71.6
 30,M,sodium hot,NAL-B1,E,conduit A,DV-HD-31-8,30,-33.7,-349.4,-25.22
 30,M,sodium hot,NAL-B1,E,conduit A,DV-HD-31-5,30,-33.7,-349.4,-24.74
 30,M,sodium hot,NAL-B2,E,conduit A,DV-HD-31-8,30,-33.7,-378.4,-25.22
-23,E,13.8 kV B,MV-23-B/1,E,conduit B,DV-PD-23-7,30,-30.0,202.62,3.63
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-119,30,-51.17,202.51,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-9,30,30.0,202.65,3.63
-23,E,cable ladder B,CL-23-Ba/8,E,conduit B,DV-PD-23-26,30,59.65,346.53,3.26
-24,E,cable ladder B,CL-24-Ba/9,E,conduit B,DV-D-24-146,30,-56.15,262.44,-0.74
-24,E,busway A,BW-M-A/2,E,conduit A,DV-PD-24-19,30,-66.71,321.47,-0.84
+23,F,sprinkler,SP-23EN78,E,conduit B,DV-D-23-117,30,51.17,202.6,3.6
+23,E,cable ladder A,CL-23-Aa/9,E,conduit A,DV-PD-23-14,30,-66.53,267.91,3.6
+24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-D-29-13,30,-67.21,221.91,-0.4
 5,M,return air,DOAS-05-3,E,conduit B,IL-PL-F-L,30,18.56,-412.63,75.18
 5,M,heating water return,HHW-05,E,conduit B,IL-PL-F-L,30,17.31,-412.63,75.18
-6,M,return air,DOAS-06-3,E,conduit A,DV-HD-35-1,30,-18.8,-388.0,71.16
-6,M,exhaust air,DOAS-06-3,E,conduit A,DV-HD-35-1,30,-19.39,-388.0,71.16
-6,M,return air,DOAS-06-2,E,conduit A,DV-HD-32-2,30,-15.25,-295.7,71.16
-6,M,return air,DOAS-06-2,E,conduit A,DV-HD-32-7,30,-15.25,-295.7,71.16
 6,M,return air,DOAS-06-2,E,conduit A,IL-PL-F-U,30,-13.95,-271.4,71.18
 6,M,exhaust air,DOAS-06-2,E,conduit A,IL-PL-F-U,30,-14.43,-271.4,71.18
-6,M,return air,DOAS-06-2,E,conduit A,DV-HD-17-3,30,14.47,-276.3,71.16
-6,M,return air,DOAS-06-3,E,conduit A,DV-HD-13-1,30,18.71,-388.0,71.16
-6,M,return air,DOAS-06-3,E,conduit A,DV-HD-23-12,30,18.55,-384.1,71.16
-6,M,return air,DOAS-06-2,E,conduit A,DV-SGP-SA,30,15.59,-304.18,71.16
-6,M,return air,DOAS-06-2,E,conduit A,DV-D-23-205,30,15.58,-304.12,71.16
-6,M,return air,DOAS-06-2,E,conduit A,DV-HD-23-8,30,15.58,-304.12,71.16
-6,M,return air,DOAS-06-2,E,conduit A,DV-HD-23-9,30,15.58,-304.12,71.16
-6,M,return air,06RC20-R,E,conduit A,DV-HD-23-12,30,18.19,-384.1,71.16
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-23-2,30,-19.42,-369.2,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-23-2,30,-19.17,-369.2,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-23-4,30,-16.89,-306.13,71.26
-6,M,chilled water return,main,E,conduit B,DV-HD-23-4,30,-16.65,-306.13,71.26
-6,M,heating water return,HHW-06,E,conduit A,DV-HD-32-2,30,-16.48,-295.7,71.16
-6,M,heating water return,HHW-06,E,conduit A,DV-HD-32-7,30,-16.48,-295.7,71.16
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-17-2,30,-16.48,-295.7,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-17-5,30,-16.48,-295.7,71.26
 6,M,heating water return,HHW-06,E,conduit A,IL-PL-F-U,30,-15.51,-271.4,71.18
 6,M,chilled water return,main,E,conduit A,IL-PL-F-U,30,-15.27,-271.4,71.18
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-31-7,30,14.34,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-31-4,30,14.34,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-32-3,30,14.34,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-26-1,30,14.34,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-26-3,30,14.34,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-31-1,30,14.34,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-31-2,30,14.34,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-31-7,30,14.42,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-31-4,30,14.42,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-32-3,30,14.42,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-26-1,30,14.42,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-26-3,30,14.42,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-31-1,30,14.42,-304.11,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-31-2,30,14.42,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-31-7,30,14.63,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-31-4,30,14.63,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-32-3,30,14.63,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-26-1,30,14.63,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-26-3,30,14.63,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-31-1,30,14.63,-304.11,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-31-2,30,14.63,-304.11,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-21-1,30,13.23,-276.3,71.26
-6,M,heating water return,HHW-06,E,conduit B,DV-HD-32-5,30,13.23,-276.3,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-21-1,30,13.31,-276.3,71.26
-6,M,heating water flow,HHW-06,E,conduit B,DV-HD-32-5,30,13.31,-276.3,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-21-1,30,13.52,-276.3,71.26
-6,M,chilled water return,CHW-06,E,conduit B,DV-HD-32-5,30,13.52,-276.3,71.26
 6,M,chilled water flow,CHW-06,E,conduit B,IL-PL-F-L,30,13.97,-271.4,70.89
-24,M,return air,DOAS-24-8,E,conduit A,DV-PD-24-13,30,-68.04,280.85,-0.84
-24,M,return air,TD-24-19,E,conduit A,DV-PD-24-14,30,0.28,280.85,-0.84
-24,M,return air,TD-24-19,E,conduit B,DV-PD-24-23,30,0.28,346.55,-0.84
-24,M,return air,TD-24-12,E,conduit A,DV-PD-24-5,30,30.27,202.85,-0.84
-24,M,supply air,TD-24-7,E,conduit B,DV-PD-24-22,30,58.86,346.27,-0.7
-24,M,return air,TD-24-23,E,conduit A,DV-PD-24-15,30,68.23,280.85,-0.84
-24,M,exhaust air,TD-24-23,E,conduit A,DV-PD-24-15,30,68.53,280.85,-0.84
-24,M,chilled water return,CHW-24,E,conduit A,DV-DCK-23-P,30,-95.05,240.0,-0.74
-24,M,chilled water return,CHW-24,E,conduit A,DV-HD-29-4,30,-30.99,173.6,-0.74
-24,M,heating water flow,HHW-24,E,conduit A,DV-D-23-220,30,-1.24,170.0,-0.74
-24,M,chilled water return,CHW-24,E,conduit A,DV-D-23-220,30,-0.99,170.0,-0.74
-35,M,exhaust air,DOAS-35-1,E,conduit A,DV-HGT-38-1,30,0.12,217.0,-44.86
-18,M,argon,LAR-S,E,conduit B,DV-HD-26-3,30,78.5,-369.0,23.68
-18,M,argon,LAR-S,E,conduit B,DV-HD-26-1,30,78.5,-369.0,23.68
 18,M,argon,LAR-S,E,conduit B,DV-HD-32-3,30,78.5,-369.0,23.68
+18,M,argon,LAR-S,E,conduit B,DV-HD-26-1,30,78.5,-369.0,23.68
+18,M,argon,LAR-S,E,conduit B,DV-HD-26-3,30,78.5,-369.0,23.68
 18,M,argon,LAR-P,E,conduit A,DV-HD-32-4,30,-78.5,-369.0,23.68
 18,M,argon,LAR-P,E,conduit A,DV-HD-26-4,30,-78.5,-369.0,23.68
 18,M,argon,LAR-P,E,conduit A,DV-HD-26-2,30,-78.5,-369.0,23.68
@@ -996,126 +818,28 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-207,30,0.42,-148.0,2.98
 23,F,fire refill,"Refill, deck 23 and spine",E,conduit B,DV-D-23-231,30,0.42,-186.0,2.98
 6,F,sprinkler,SP-06,E,conduit B,IL-PL-F-L,30,13.06,-271.4,70.89
-23,F,sprinkler,SP-23,E,conduit B,DV-D-23-207,30,-1.17,-148.0,2.98
-23,F,sprinkler,SP-23,E,conduit B,DV-D-23-231,30,-1.17,-186.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-HD-23-6,30,-1.17,-186.0,2.98
 23,F,sprinkler,SP-23,E,conduit B,DV-PD-23-2,30,-1.17,-154.0,2.98
+23,F,sprinkler,SP-23,E,conduit B,DV-D-23-207,30,-1.17,-148.0,2.98
+23,F,sprinkler,SP-23,E,conduit B,DV-D-23-231,30,-1.17,-186.0,2.98
 23,F,sprinkler,SP-23,F,fire main,RW-R107,30,24.83,394.39,2.86
 6,F,sprinkler,SP-06 joint to FP aft,E,conduit B,IL-PL-F-L,30,-6.19,-271.4,70.89
-24,F,sprinkler,SP-24EN74,E,conduit A,DV-D-24-157,30,67.31,232.23,-0.84
-24,F,sprinkler,SP-24EN75,E,conduit A,DV-D-24-157,30,67.31,232.23,-0.84
+6,F,sprinkler,SP-06RP07,E,conduit B,DV-HD-23-4,30,-18.79,-306.13,71.66
+24,F,sprinkler,SP-24EN74,E,conduit A,DV-D-24-157,30,67.31,232.23,-0.4
+24,F,sprinkler,SP-24EN75,E,conduit A,DV-D-24-157,30,67.31,232.23,-0.4
+24,F,sprinkler,SP-24EN84,E,conduit A,DV-D-24-171,30,-67.01,232.23,-0.4
 23,F,sprinkler,SP-25-S main of the sensor bay,F,fire main,RW-R107,30,24.83,394.41,2.9
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-SGP-SA,30,16.3,-304.18,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-D-23-205,30,16.3,-304.12,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-23-8,30,16.3,-304.12,71.16
-6,E,busway A,BD-06R-A/1,E,conduit A,DV-HD-23-9,30,16.3,-304.12,71.16
-6,E,busway B,BD-06R-B/1,E,conduit B,DV-HD-23-13,30,-17.51,-384.1,71.16
-6,E,busway B,BD-06R-B/1,E,conduit B,DV-D-23-206,30,-14.33,-304.2,71.16
-6,E,busway B,BD-06R-B/1,E,conduit B,DV-HD-23-10,30,-14.33,-304.2,71.16
-6,E,busway B,BD-06R-B/1,E,conduit B,DV-HD-23-11,30,-14.33,-304.2,71.16
 6,E,busway B,BW-R-B/1,E,conduit A,IL-PL-F-U,30,-13.15,-271.4,71.18
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-23-2,30,-17.3,-369.2,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-SGP-PB,30,-14.67,-304.26,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-26-2,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-31-6,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-26-4,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-31-3,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-31-5,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-32-4,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-31-8,30,-14.67,-304.18,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-SGP-PA,30,-14.68,-304.25,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-23-4,30,-14.78,-306.13,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-17-5,30,-14.39,-295.7,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-17-2,30,-14.39,-295.7,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-21-1,30,15.46,-276.3,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-32-5,30,15.46,-276.3,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit A,DV-HD-23-3,30,16.62,-306.05,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-SGP-SB,30,16.51,-304.17,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-31-7,30,16.51,-304.1,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-31-4,30,16.51,-304.1,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-32-3,30,16.51,-304.1,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-26-1,30,16.51,-304.1,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-26-3,30,16.51,-304.1,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-31-1,30,16.51,-304.1,71.26
-6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-HD-31-2,30,16.51,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-SGP-PB,30,-14.56,-304.26,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-26-2,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-31-6,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-26-4,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-31-3,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-31-5,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-32-4,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit A,DV-HD-31-8,30,-14.53,-304.18,71.26
-6,E,cable ladder B,CL-06-Ba/3,E,conduit B,DV-HD-23-4,30,-14.64,-306.13,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit A,DV-HD-23-1,30,19.28,-369.2,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit A,DV-HD-23-3,30,16.76,-306.05,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-SGP-SB,30,16.66,-304.17,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-31-7,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-31-4,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-32-3,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-26-1,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-26-3,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-31-1,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-31-2,30,16.65,-304.1,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit A,DV-HD-17-1,30,16.37,-295.7,71.26
-6,E,cable ladder B,CL-06-Ba/4,E,conduit A,DV-HD-17-4,30,16.37,-295.7,71.26
-23,E,13.8 kV A,MV-23-A/10,E,conduit A,DV-PD-23-22,30,68.87,305.3,3.63
-23,E,13.8 kV B,MV-23-B/6,E,conduit B,DV-PD-23-12,30,-66.89,221.2,3.63
-23,E,13.8 kV B,MV-23-B/6,E,conduit B,DV-PD-23-21,30,-66.89,305.3,3.63
-23,E,cable ladder A,CL-23-Aa/7,E,conduit B,DV-PD-23-16,30,-80.77,280.85,3.26
-23,E,cable ladder A,CL-23-Aa/8,E,conduit B,DV-PD-23-25,30,-57.67,346.27,3.26
-23,E,cable ladder A,CL-23-Aa/8,E,conduit B,DV-PD-23-23,30,-66.47,321.65,3.26
-23,E,cable ladder A,CL-23-Aa/8,E,conduit B,DV-PD-23-26,30,59.57,346.27,3.26
-23,E,cable ladder A,CL-23-Aa/13,E,conduit B,DV-PD-23-17,30,-67.23,280.85,3.26
-23,E,cable ladder A,CL-23-Aa/20,E,conduit B,DV-D-23-224,30,0.9,232.0,3.63
-23,E,cable ladder A,CL-23-Aa/20,E,conduit A,DV-PD-23-18,30,0.86,280.85,3.26
-23,E,cable ladder A,CL-23-Aa/20,E,conduit A,DV-D-23-226,30,0.86,313.5,3.63
-23,E,cable ladder A,CL-23-Aa/20,E,conduit A,DV-D-23-225,30,0.93,313.5,3.63
-23,E,cable ladder A,CL-23-Aa/20,E,conduit B,DV-PD-23-27,30,0.9,346.55,3.26
-23,E,cable ladder A,CL-23-Aa/23,E,conduit A,DV-OLT-23-A,30,26.86,394.0,3.26
-23,E,cable ladder A,CL-23-Aa/28,E,conduit B,DV-D-23-99,30,69.0,232.08,3.26
-23,E,cable ladder A,CL-23-Aa/28,E,conduit A,DV-PD-23-19,30,68.97,280.85,3.26
-23,E,cable ladder B,CL-23-Ba/13,E,conduit B,DV-D-23-103,30,-66.98,232.08,3.26
-23,E,cable ladder B,CL-23-Ba/13,E,conduit B,DV-PD-23-12,30,-67.08,221.2,3.63
-23,E,cable ladder B,CL-23-Ba/13,E,conduit B,DV-PD-23-17,30,-67.09,280.85,3.26
-23,E,cable ladder B,CL-23-Ba/17,E,conduit B,DV-OLT-23-B,30,-24.95,394.0,3.26
-23,E,cable ladder B,CL-23-Ba/20,E,conduit B,DV-D-23-224,30,1.05,232.0,3.63
-23,E,cable ladder B,CL-23-Ba/20,E,conduit A,DV-D-23-225,30,1.08,313.5,3.63
-23,E,cable ladder B,CL-23-Ba/20,E,conduit B,DV-PD-23-27,30,1.05,346.55,3.26
-23,E,cable ladder B,CL-23-Ba/22,E,conduit B,DV-D-22-04,30,7.32,191.0,3.26
-23,E,cable ladder B,CL-23-Ba/27,E,conduit B,DV-D-23-99,30,69.15,232.08,3.26
-24,E,busway A,BW-M-A/2,E,conduit A,DV-PD-24-13,30,-67.37,280.85,-0.84
-24,E,busway A,BW-M-A/7,E,conduit A,DV-PD-24-14,30,0.72,280.85,-0.84
-24,E,busway A,BW-M-A/7,E,conduit B,DV-PD-24-23,30,0.75,346.55,-0.84
-24,E,busway A,BW-M-A/12,E,conduit A,DV-PD-24-5,30,30.73,202.85,-0.84
-24,E,busway B,BW-M-B/3,E,conduit A,DV-PD-24-17,30,-66.87,305.3,-0.37
-24,E,busway B,BW-M-B/7,E,conduit B,DV-PD-24-23,30,1.21,346.55,-0.84
-24,E,busway A,BW-C-A/6,E,conduit A,DV-PD-24-18,30,68.82,305.3,-0.4
-24,E,busway A,BW-C-A/6,E,conduit A,DV-PD-24-15,30,68.82,280.85,-0.84
-24,E,busway A,BW-C-A/6,E,conduit A,DV-D-24-157,30,68.82,232.23,-0.84
-24,E,busway B,BW-C-B/4,E,conduit A,DV-PD-24-17,30,-66.97,305.3,-0.37
-24,E,busway B,BW-C-B/4,E,conduit B,DV-PD-24-10,30,-66.97,261.5,-0.4
-24,E,cable ladder A,CL-24-Aa/1,E,conduit B,DV-PD-24-1,30,-98.64,202.85,-0.74
-24,E,cable ladder A,CL-24-Aa/11,E,conduit A,DV-D-23-219,30,0.9,170.0,-0.74
-24,E,cable ladder A,CL-24-Aa/11,E,conduit A,DV-D-29-09,30,0.9,172.0,-0.74
-24,E,cable ladder A,CL-24-Aa/11,E,conduit A,DV-D-23-220,30,0.83,170.0,-0.74
-24,E,cable ladder A,CL-24-Aa/11,E,conduit A,DV-D-29-10,30,7.04,201.4,-0.37
-24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-D-24-171,30,-67.18,232.23,-0.74
-24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-D-29-13,30,-67.25,221.2,-0.37
-24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-PD-24-8,30,-67.18,221.2,-0.37
-24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-PD-24-17,30,-67.19,305.3,-0.37
-24,E,cable ladder A,CL-24-Aa/14,E,conduit A,DV-HD-29-4,30,-29.14,173.6,-0.74
-24,E,cable ladder A,CL-24-Aa/21,E,conduit A,DV-HD-29-3,30,30.96,173.6,-0.74
-24,E,cable ladder B,CL-24-Ba/11,E,conduit A,DV-PD-24-8,30,-67.04,221.2,-0.37
-24,E,cable ladder B,CL-24-Ba/11,E,conduit A,DV-D-24-171,30,-67.04,232.23,-0.74
-24,E,cable ladder B,CL-24-Ba/13,E,conduit A,DV-PD-24-17,30,-67.09,305.3,-0.37
-24,E,cable ladder B,CL-24-Ba/17,E,conduit A,DV-D-29-09,30,1.11,172.0,-0.74
-24,E,cable ladder B,CL-24-Ba/22,E,conduit A,DV-HD-29-3,30,31.11,173.6,-0.74
-35,E,cable ladder A,CL-35-Ab/1,E,conduit A,DV-HGT-38-1,30,0.73,217.0,-44.86
-6,E,conduit A,DV-HD-17-1,E,conduit B,DV-HD-32-1,30,29.22,-295.7,71.26
-6,E,conduit A,DV-HD-17-1,E,conduit B,DV-HD-32-6,30,29.22,-295.7,71.26
-6,E,conduit A,DV-HD-17-4,E,conduit B,DV-HD-32-1,30,29.22,-295.7,71.26
-6,E,conduit A,DV-HD-17-4,E,conduit B,DV-HD-32-6,30,29.22,-295.7,71.26
+6,E,conduit A,DV-HD-17-1,E,conduit B,DV-HD-32-6,30,29.22,-295.7,71.6
+6,E,conduit A,DV-HD-17-1,E,conduit B,DV-HD-32-1,30,29.22,-295.7,71.6
+6,E,conduit B,DV-HD-17-2,E,conduit A,DV-HD-32-7,30,-28.29,-295.7,71.6
+6,E,conduit B,DV-HD-17-2,E,conduit A,DV-HD-32-2,30,-28.29,-295.7,71.6
+6,E,conduit A,DV-HD-17-3,E,conduit B,DV-HD-32-5,30,11.78,-276.3,71.6
+6,E,conduit A,DV-HD-17-3,E,conduit B,DV-HD-21-1,30,11.78,-276.3,71.6
+6,E,conduit A,DV-HD-17-4,E,conduit B,DV-HD-32-6,30,29.22,-295.7,71.6
+6,E,conduit A,DV-HD-17-4,E,conduit B,DV-HD-32-1,30,29.22,-295.7,71.6
+6,E,conduit B,DV-HD-17-5,E,conduit A,DV-HD-32-7,30,-28.29,-295.7,71.6
+6,E,conduit B,DV-HD-17-5,E,conduit A,DV-HD-32-2,30,-28.29,-295.7,71.6
 23,E,conduit A,DV-HD-23-8,E,motor cable of the oxygen pumps,MV-OP-A,30,22.5,-304.25,2.86
 23,E,conduit A,DV-HD-23-9,E,motor cable of the oxygen pumps,MV-OP-A,30,22.5,-304.25,2.94
 23,E,conduit B,DV-HD-23-10,E,motor cable of the oxygen pumps,MV-OP-B,30,-25.5,-304.25,3.26
@@ -1138,68 +862,59 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,E,conduit B,DV-HD-32-3,E,conduit A,DV-LXB-29-3,30,37.28,-369.0,3.58
 23,E,conduit A,DV-HD-32-4,E,motor cable of the oxygen pumps,MV-OP-B,30,-25.5,-304.25,3.66
 23,E,conduit A,DV-HD-32-4,E,conduit B,DV-LXB-29-8,30,-37.28,-369.0,3.66
-6,E,conduit A,DV-D-17-02,E,conduit B,DV-D-21-02,30,8.83,-273.0,71.6
-6,E,conduit A,DV-D-17-02,E,conduit B,DV-D-32-02,30,8.83,-273.0,71.6
+6,E,conduit A,DV-D-17-02,E,conduit B,DV-D-21-02,30,11.72,-273.0,71.6
+6,E,conduit A,DV-D-17-02,E,conduit B,DV-D-32-02,30,11.72,-273.0,71.6
 22,E,conduit A,DV-SGP-SA,E,motor cable of the oxygen pumps,MV-OP-A,30,22.5,-304.25,4.62
 20,E,conduit B,DV-SGP-SB,E,motor cable of the oxygen pumps,MV-OP-A,30,22.5,-304.25,14.22
 22,E,conduit A,DV-SGP-PA,E,motor cable of the oxygen pumps,MV-OP-B,30,-25.5,-304.25,4.62
 20,E,conduit B,DV-SGP-PB,E,motor cable of the oxygen pumps,MV-OP-B,30,-25.5,-304.25,14.22
-6,E,cable ladder B,CL-06-Ba/4,E,conduit B,DV-HD-35-2,30,20.0,-387.98,71.26
+23,E,cable ladder A,CL-23-Aa/13,E,conduit A,DV-PD-23-6,30,-67.3,202.96,3.6
+6,E,conduit A,DV-HD-13-1,E,conduit B,DV-HD-35-2,30,19.63,-388.0,71.6
 23,E,conduit B,DV-D-23-206,E,field plates of the lead halls B,FPC-B,30,-12.04,-304.15,2.78
-6,M,exhaust air,DOAS-06-3,E,conduit A,DV-HD-35-1,30,-18.37,-388.0,71.16
-6,M,exhaust air,DOAS-06-3,E,conduit A,DV-HD-23-12,30,19.15,-384.1,71.16
-6,M,chilled water return,main,E,conduit B,DV-HD-17-2,30,-16.24,-295.7,71.26
-6,M,chilled water return,main,E,conduit A,DV-HD-32-2,30,-16.24,-295.7,71.16
-6,M,chilled water return,main,E,conduit B,DV-HD-17-5,30,-16.24,-295.7,71.26
-6,M,chilled water return,main,E,conduit A,DV-HD-32-7,30,-16.24,-295.7,71.16
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-7,30,-29.29,202.5,3.6
 5,P,condensate,CD-05,P,domestic hot water,HW-05,30,-14.03,-268.94,74.86
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-9,30,29.22,202.62,3.6
+24,E,cable ladder A,CL-24-Aa/14,E,conduit A,DV-PD-24-3,30,-29.2,202.96,-0.4
+24,E,busway B,BW-C-B/1,E,conduit B,DV-PD-24-2,30,-68.83,202.65,-0.4
+24,E,cable ladder A,CL-24-Aa/4,E,conduit A,DV-PD-24-8,30,-66.53,222.07,-0.4
 10,P,domestic hot water,IV-10TK03,F,sprinkler,SP-10TK03,30,33.49,169.98,55.64
+24,E,conduit A,DV-PD-24-17,T,data ladder,DT-24/15,30,-67.07,305.83,-1.06
 23,E,conduit A,DV-HD-23-8,E,conduit B,DV-HD-31-7,30,13.64,-304.25,2.86
 23,E,conduit A,DV-HD-23-9,E,conduit B,DV-HD-31-7,30,13.64,-304.25,2.94
-23,M,return air,DOAS-23-2,E,conduit A,DV-PD-23-19,30,68.1,280.85,3.06
-6,M,return air,DOAS-06-3,E,conduit B,DV-D-15-03,30,-6.0,-420.0,71.16
+6,M,supply air,DOAS-06-3,E,conduit A,DV-D-30-03,30,-6.0,-420.0,71.4
+6,M,supply air,DOAS-06-3,E,conduit A,DV-D-35-37,30,-6.0,-420.0,71.4
+6,M,supply air,DOAS-06-3,E,conduit B,DV-D-23-204,30,-6.0,-420.0,71.4
+6,M,supply air,DOAS-06-3,E,conduit B,DV-D-15-03,30,-6.0,-420.0,71.4
+6,M,return air,DOAS-06-3,E,conduit A,DV-D-30-03,30,-6.0,-420.0,71.16
+6,M,return air,DOAS-06-3,E,conduit A,DV-D-35-37,30,-6.0,-420.0,71.16
 6,M,return air,DOAS-06-3,E,conduit B,DV-D-23-204,30,-6.0,-420.0,71.16
-6,M,return air,DOAS-06-3,E,conduit B,DV-D-35-36,30,6.0,-420.0,71.11
+6,M,return air,DOAS-06-3,E,conduit B,DV-D-15-03,30,-6.0,-420.0,71.16
+6,M,supply air,DOAS-06-3,E,conduit B,DV-D-30-02,30,6.0,-420.0,71.4
+6,M,supply air,DOAS-06-3,E,conduit A,DV-D-15-02,30,6.0,-420.0,71.4
+6,M,supply air,DOAS-06-3,E,conduit A,DV-D-23-203,30,6.0,-420.0,71.4
+6,M,supply air,DOAS-06-3,E,conduit B,DV-D-35-36,30,6.0,-420.0,71.4
 6,M,return air,DOAS-06-3,E,conduit B,DV-D-30-02,30,6.0,-420.0,71.11
-15,E,conduit A,DV-D-15-02,E,conduit B,DV-D-35-36,30,6.0,-420.0,34.8
-15,E,conduit A,DV-D-15-02,E,conduit B,DV-D-30-02,30,6.0,-420.0,34.8
-15,E,conduit B,DV-D-15-03,E,conduit A,DV-D-35-37,30,-6.0,-420.0,34.8
-15,E,conduit B,DV-D-15-03,E,conduit A,DV-D-30-03,30,-6.0,-420.0,34.8
-23,E,conduit A,DV-D-23-203,E,conduit B,DV-D-35-36,30,6.0,-420.0,2.8
-23,E,conduit A,DV-D-23-203,E,conduit B,DV-D-30-02,30,6.0,-420.0,2.8
-23,E,conduit B,DV-D-23-204,E,conduit A,DV-D-35-37,30,-6.0,-420.0,2.8
-23,E,conduit B,DV-D-23-204,E,conduit A,DV-D-30-03,30,-6.0,-420.0,2.8
-17,E,conduit B,DV-HD-17-2,E,conduit A,DV-HD-32-2,30,-42.0,-295.7,26.8
-17,E,conduit B,DV-HD-17-2,E,conduit A,DV-HD-32-7,30,-42.0,-295.7,26.8
-17,E,conduit B,DV-HD-17-5,E,conduit A,DV-HD-32-2,30,-42.0,-295.7,26.8
-17,E,conduit B,DV-HD-17-5,E,conduit A,DV-HD-32-7,30,-42.0,-295.7,26.8
-6,E,conduit A,DV-HD-13-1,E,conduit B,DV-HD-35-2,30,19.6,-388.0,71.16
-23,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-32-4,30,-13.48,-304.25,3.68
+6,M,return air,DOAS-06-3,E,conduit A,DV-D-15-02,30,6.0,-420.0,71.11
+6,M,return air,DOAS-06-3,E,conduit A,DV-D-23-203,30,6.0,-420.0,71.11
+6,M,return air,DOAS-06-3,E,conduit B,DV-D-35-36,30,6.0,-420.0,71.11
+6,M,exhaust air,06RC04-E,E,conduit B,DV-D-23-230,30,-2.7,-266.76,71.43
 23,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-31-5,30,-13.48,-304.25,3.28
-23,M,return air,DOAS-23-2,E,conduit A,DV-PD-23-24,30,67.42,321.65,3.06
-23,M,return air,TD-23-7,E,conduit B,DV-PD-23-26,30,58.62,346.27,3.06
-24,M,return air,DOAS-24-9,E,conduit B,DV-PD-24-20,30,67.42,321.65,-0.89
-24,M,return air,TD-24-7,E,conduit B,DV-PD-24-22,30,58.62,346.27,-0.94
+23,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-32-4,30,-13.48,-304.25,3.68
+24,E,cable ladder A,CL-24-Aa/8,E,conduit A,DV-PD-24-21,30,-57.92,346.02,-0.76
+24,E,cable ladder A,CL-24-Aa/12,E,conduit A,DV-PD-24-13,30,-67.43,280.85,-0.76
 29,E,conduit A,DV-SGP-SA,E,conduit B,DV-SGP-SB,30,37.3,-329.0,-23.24
-23,M,chilled water return,CHW-23,E,conduit B,DV-PD-23-15,30,66.65,267.1,2.8
-24,M,supply air,DOAS-24-7,E,conduit B,DV-PD-24-11,30,66.65,261.5,-0.72
-24,M,return air,DOAS-24-7,E,conduit B,DV-PD-24-11,30,66.65,261.5,-0.94
-24,M,supply air,DOAS-24-6,E,conduit B,DV-PD-24-10,30,-66.65,261.5,-0.72
-24,M,return air,DOAS-24-6,E,conduit B,DV-PD-24-10,30,-66.65,261.5,-0.94
-24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-10,30,-66.65,261.5,-1.2
-24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-11,30,66.65,261.5,-1.2
-23,M,return air,TD-23-12,E,conduit A,DV-PD-23-18,30,-0.0,280.85,3.06
-24,M,chilled water flow,CHW-24,E,conduit A,DV-PD-24-14,30,-0.0,280.85,-1.12
+24,E,busway A,BW-M-A/2,E,conduit B,DV-PD-24-10,30,-66.85,262.15,-0.82
+6,M,chilled water return,CHW-06,E,conduit A,DV-SGP-SA,30,14.6,-304.25,71.2
 6,P,domestic cold water,CW-06,E,conduit A,DV-SGP-SA,30,14.6,-304.25,70.88
 20,E,conduit B,DV-LXB-29-4,E,conduit A,DV-SGP-SA,30,14.6,-304.25,14.09
-23,M,return air,DOAS-23-8,E,conduit A,DV-PD-23-53,30,-11.8,362.4,3.06
+23,M,supply air,DOAS-23-8,E,conduit A,DV-PD-23-53,30,-11.8,363.08,3.28
 6,P,domestic hot water,HW-06,E,conduit B,DV-SGP-SB,30,14.7,-304.25,70.88
 23,E,conduit A,DV-HD-23-8,E,conduit B,DV-HD-31-1,30,13.16,-304.25,2.86
 23,E,conduit A,DV-HD-23-9,E,conduit B,DV-HD-31-1,30,13.16,-304.25,2.96
 23,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-31-6,30,-13.56,-304.25,3.26
-23,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-26-2,30,-13.56,-304.25,3.76
-23,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-31-6,30,-13.56,-304.25,3.36
 23,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-32-4,30,-13.56,-304.25,3.66
+23,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-31-6,30,-13.56,-304.25,3.36
+23,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-26-2,30,-13.56,-304.25,3.76
 23,E,conduit B,DV-HD-26-1,E,conduit A,DV-D-23-205,30,13.48,-304.25,3.68
 23,E,conduit A,DV-HD-26-2,E,conduit B,DV-D-23-206,30,-13.56,-304.25,3.76
 23,E,conduit A,DV-HD-26-4,E,conduit B,DV-D-23-206,30,-13.56,-304.25,3.18
@@ -1207,51 +922,29 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,E,conduit B,DV-HD-32-3,E,conduit A,DV-D-23-205,30,13.48,-304.25,3.58
 23,E,conduit A,DV-HD-32-4,E,conduit B,DV-D-23-206,30,-13.56,-304.25,3.66
 20,E,conduit B,DV-LXB-29-8,E,conduit A,DV-SGP-PA,30,-14.6,-304.25,14.09
-23,M,return air,DOAS-23-3,E,conduit B,DV-PD-23-17,30,-68.1,280.85,3.06
-17,E,conduit A,DV-HD-17-3,E,conduit B,DV-HD-21-1,30,8.3,-276.3,26.8
-17,E,conduit A,DV-HD-17-3,E,conduit B,DV-HD-32-5,30,8.3,-276.3,26.8
-23,M,return air,TD-23-2,E,conduit B,DV-PD-23-16,30,-81.71,280.85,3.06
-24,M,return air,TD-24-2,E,conduit A,DV-PD-24-12,30,-81.71,280.85,-0.94
-23,M,supply air,DOAS-23-9,E,conduit A,DV-D-22-07,30,-50.0,201.4,3.28
+36,E,cable ladder A,CL-36-Aa/4,E,conduit A,DV-HD-38-1,30,3.2,242.0,-48.76
+36,E,cable ladder A,CL-36-Aa/4,E,conduit A,DV-D-38-17,30,3.2,242.0,-48.76
+24,M,supply air,DOAS-24-2,E,conduit A,DV-D-29-11,30,-6.87,201.4,-0.72
+24,M,exhaust air,DOAS-24-2,E,conduit A,DV-D-29-11,30,-6.87,201.4,-0.94
+6,E,cable ladder A,CL-06-Aa/7,E,conduit A,DV-HD-23-5,30,1.2,-267.15,71.24
+6,E,cable ladder A,CL-06-Aa/7,E,conduit A,DV-D-23-229,30,2.7,-267.15,71.24
 21,F,fire main,FF-26S02A,E,conduit A,DV-CHH-1,30,2.95,-147.9,10.52
+23,M,supply air,DOAS-23-9,E,conduit A,DV-PD-23-52,30,-45.5,201.48,3.28
+23,M,return air,DOAS-23-9,E,conduit A,DV-PD-23-52,30,-45.5,201.48,3.06
 24,M,return air,DOAS-24-4,E,conduit B,DV-PD-24-51,30,-45.5,159.4,-0.94
-23,M,supply air,DOAS-23-6,E,conduit B,DV-D-22-06,30,50.0,201.4,3.28
-24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-5,30,30.0,202.85,-1.07
-23,M,return air,TD-23-3,E,conduit A,DV-PD-23-5,30,-99.51,202.85,3.06
-23,M,supply air,DOAS-23-5,E,conduit B,DV-PD-23-12,30,-66.65,221.2,3.28
-23,M,exhaust air,DOAS-23-5,E,conduit B,DV-PD-23-12,30,-66.65,221.2,3.06
-23,M,supply air,TD-23-11,E,conduit A,DV-PD-23-10,30,68.1,202.85,3.28
-23,M,return air,TD-23-11,E,conduit A,DV-PD-23-10,30,68.1,202.85,3.06
-23,M,chilled water return,CHW-23,E,conduit B,DV-PD-23-12,30,-66.65,221.2,2.81
-23,M,chilled water return,CHW-23,E,conduit A,DV-PD-23-10,30,68.1,202.85,2.93
-24,M,supply air,TD-24-24,E,conduit A,DV-PD-24-8,30,-66.65,221.2,-0.72
-24,M,return air,TD-24-24,E,conduit A,DV-PD-24-8,30,-66.65,221.2,-0.94
-24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-1,30,-99.51,202.85,-1.07
-24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-8,30,-66.65,221.2,-1.2
-24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-6,30,68.1,202.85,-1.07
-24,M,supply air,TD-24-10,E,conduit A,DV-PD-24-3,30,-30.0,202.85,-0.72
-24,M,return air,TD-24-10,E,conduit A,DV-PD-24-3,30,-30.0,202.85,-0.94
-24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-3,30,-30.0,202.85,-1.07
-23,M,supply air,TD-23-9,E,conduit B,DV-PD-23-8,30,-0.0,202.85,3.28
-23,M,return air,TD-23-9,E,conduit B,DV-PD-23-8,30,-0.0,202.85,3.06
-24,M,supply air,DOAS-24-2,E,conduit A,DV-PD-24-4,30,-0.0,202.85,-0.72
-24,M,exhaust air,DOAS-24-2,E,conduit A,DV-PD-24-4,30,-0.0,202.85,-0.94
+23,M,supply air,DOAS-23-7,E,conduit A,DV-PD-23-51,30,-45.5,160.08,3.28
+23,M,return air,DOAS-23-7,E,conduit A,DV-PD-23-51,30,-45.5,160.08,3.06
+24,M,supply air,DOAS-24-7,E,conduit A,DV-D-29-12,30,70.0,221.2,-0.72
+24,M,return air,DOAS-24-7,E,conduit A,DV-D-29-12,30,70.0,221.2,-0.94
+23,E,conduit B,DV-PD-23-7,T,data ladder,DT-23/2,30,-29.4,202.55,2.8
 24,M,supply air,DOAS-24-2,E,conduit A,DV-D-29-10,30,6.87,201.4,-0.65
 24,M,exhaust air,DOAS-24-2,E,conduit A,DV-D-29-10,30,6.87,201.4,-0.94
-23,M,supply air,TD-23-5,E,conduit A,DV-PD-23-11,30,99.51,202.85,3.28
-23,M,return air,TD-23-5,E,conduit A,DV-PD-23-11,30,99.51,202.85,3.06
-23,M,exhaust air,DOAS-23-10,E,conduit B,DV-PD-23-13,30,66.65,221.2,3.06
-23,M,chilled water return,CHW-23,E,conduit A,DV-PD-23-11,30,99.51,202.85,2.93
-23,M,chilled water return,CHW-23,E,conduit B,DV-PD-23-13,30,66.65,221.2,2.81
-24,M,supply air,TD-24-5,E,conduit B,DV-PD-24-7,30,99.51,202.85,-0.72
-24,M,return air,TD-24-5,E,conduit B,DV-PD-24-7,30,99.51,202.85,-0.94
-24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-9,30,66.65,221.2,-1.2
-24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-7,30,99.51,202.85,-1.07
 21,F,fire main,FF-26S02A,E,conduit A,DV-CHH-2,30,2.95,-148.0,10.52
-23,M,return air,TD-23-1,E,conduit B,DV-PD-23-25,30,-58.62,346.27,3.06
-24,M,supply air,TD-24-1,E,conduit A,DV-PD-24-21,30,-58.61,346.27,-0.72
-24,M,return air,TD-24-1,E,conduit A,DV-PD-24-21,30,-58.61,346.27,-0.94
-24,E,cable ladder A,CL-24EP09-A,E,conduit A,DV-PD-24-21,30,-58.61,346.27,-0.39
+23,E,conduit A,DV-PD-23-10,T,data ladder,DT-23/2,30,68.67,202.49,2.8
+23,M,supply air,23EN79-S,E,conduit A,DV-D-22-07,30,-50.0,202.2,3.43
+35,E,cable ladder A,CL-35-Aa/5,E,conduit A,DV-HGT-38-1,30,0.77,217.0,-44.76
+24,E,cable ladder A,CL-24-Aa/17,E,conduit A,DV-PD-24-4,30,0.88,203.02,-0.76
+24,E,cable ladder B,CL-24-Ba/9,E,conduit B,DV-PD-24-11,30,66.6,262.56,-0.76
 23,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-26-4,30,-33.7,-329.0,3.18
 29,E,conduit A,DV-SGP-PA,E,conduit B,DV-SGP-PB,30,-37.3,-329.0,-23.24
 23,E,conduit A,DV-HD-23-8,E,conduit B,DV-HD-31-2,30,13.24,-304.25,2.86
@@ -1259,19 +952,18 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,E,conduit A,DV-HD-23-9,E,conduit B,DV-HD-31-2,30,13.24,-304.25,2.94
 23,E,conduit A,DV-HD-23-9,E,conduit B,DV-HD-31-4,30,13.4,-304.25,2.94
 23,E,conduit B,DV-D-23-230,T,fibre duct,BB-S-B,30,-2.7,-263.2,3.62
-24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-23,30,-0.0,346.55,-1.12
+3,M,heating water flow,HHW-03,E,conduit B,DV-NAV-06-2,30,-0.0,-266.89,83.28
+3,M,heating water flow,HHW-03,E,conduit B,DV-OLT-03-B/2,30,-0.0,-266.89,83.28
 24,E,busway A,BW-M-A/7,E,conduit A,DV-D-29-14,30,0.75,326.0,-0.88
-23,M,return air,DOAS-23-3,E,conduit B,DV-PD-23-23,30,-67.42,321.65,3.06
-23,M,return air,TD-23-17,E,conduit A,DV-PD-23-14,30,-66.65,267.1,3.06
-23,M,chilled water return,CHW-23,E,conduit A,DV-PD-23-14,30,-66.65,267.1,2.8
-24,M,return air,TD-24-6,E,conduit A,DV-PD-24-16,30,81.71,280.85,-0.94
+6,M,exhaust air,DOAS-06-3,E,conduit A,DV-HD-35-1,30,-18.18,-388.06,71.38
 30,M,sodium cold,NAL-B1,E,conduit A,DV-HD-31-5,30,-33.7,-350.52,-26.05
 12,P,shield water refill,RF-15 into the stern half,E,conduit A,DV-HD-23-3,30,60.0,-304.35,44.94
-23,M,return air,DOAS-23-7,E,conduit A,DV-PD-23-6,30,-68.1,202.85,3.06
-23,M,chilled water return,CHW-23,E,conduit A,DV-PD-23-6,30,-68.1,202.85,2.92
-24,M,supply air,TD-24-8,E,conduit B,DV-PD-24-2,30,-68.1,202.85,-0.72
-24,M,return air,TD-24-8,E,conduit B,DV-PD-24-2,30,-68.1,202.85,-0.94
-24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-2,30,-68.1,202.85,-1.07
+35,M,supply air,DOAS-35-1,E,conduit A,DV-HGT-38-1,30,-0.0,217.0,-44.72
+35,M,exhaust air,DOAS-35-1,E,conduit A,DV-HGT-38-1,30,-0.0,217.0,-44.93
+23,M,supply air,23EN91-S,E,conduit B,DV-D-22-04,30,7.28,191.0,3.43
+23,E,conduit B,DV-PD-23-12,T,data ladder,DT-23/18,30,-67.0,221.78,2.94
+24,E,conduit B,DV-PD-24-7,T,data ladder,DT-24/2,30,98.89,202.57,-1.2
+6,E,cable ladder A,CL-06-Aa/3,E,conduit B,DV-SGP-PB,30,-14.7,-304.26,71.24
 6,E,conduit A,IL-PL-F-U,E,conduit B,IL-PL-F-L,30,-12.7,-271.4,69.5
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RP08,30,-15.29,-277.52,70.87
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC05,29,-15.52,-283.04,70.87
@@ -1279,10 +971,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 10,P,condensate,CD-10,P,hot water return,HWR-10,29,14.55,260.6,54.86
 13,P,hot water return,HWR-13,P,domestic hot water,HW-13,29,19.3,260.59,42.86
 23,P,condensate,CD-23,P,hot water return,HWR-23,29,67.31,199.45,2.83
-3,M,exhaust air,03TC08-E,E,conduit A,DV-OLT-03-A/1,29,10.63,196.01,83.26
 35,M,chilled water return,CHW-35,P,hot water return,IV-35HM05,29,-1.35,228.15,-44.38
 11,P,fire reserve transfer,FR-11,F,sprinkler,SP-11,29,-13.79,170.44,50.92
-6,E,conduit A,DV-LXB-29-7,E,conduit B,DV-SGP-PB,29,-14.61,-304.26,71.26
+6,E,conduit A,DV-LXB-29-7,E,conduit B,DV-SGP-PB,29,-14.53,-304.26,71.6
 24,M,chilled water flow,CHW-24,P,domestic cold water,CW-24,29,70.09,159.66,-1.08
 11,M,heating water flow,HHW-11,F,fire reserve transfer,LV-12-3,28,-1.1,244.2,51.26
 24,P,hot water return,HWR-24,F,sprinkler,SP-24,28,69.49,158.87,-1.0
@@ -1293,7 +984,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,P,domestic hot water,IV-06RK01,F,sprinkler,SP-06RK01,28,15.17,-254.88,71.62
 6,P,domestic hot water,IV-06RK01,F,sprinkler,SP-06RK01,28,15.17,-254.88,71.62
 10,P,medical vacuum,MV-10,P,domestic hot water,HW-10,28,22.67,220.29,54.86
-23,M,chilled water return,CHW-23,E,conduit A,DV-D-22-05,28,-8.9,200.41,3.26
 23,P,condensate,CD-23,P,hot water return,HWR-23,28,-100.19,200.4,3.02
 24,P,irrigation water,IR-24,P,hot water return,HWR-24,28,-31.01,200.39,-0.98
 10,M,supply air,10TA02-S,F,sprinkler,SP-10TA02,28,2.47,170.5,55.43
@@ -1308,6 +998,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,domestic hot water,HW-23,P,compressed air,CA-23,28,-68.98,219.71,2.8
 10,P,domestic hot water,HW-10,P,medical vacuum,MV-10,28,22.69,220.29,54.88
 23,P,domestic hot water,HW-23,P,compressed air,CA-23,28,-68.98,202.95,2.8
+6,M,chilled water flow,CHW-06,E,conduit B,DV-HD-23-2,28,-17.22,-369.73,71.6
+6,M,chilled water return,CHW-06,E,conduit B,DV-HD-23-2,28,-17.22,-370.03,71.6
+6,M,chilled water flow,CHW-06,E,conduit A,DV-HD-23-12,28,17.64,-384.1,71.6
 11,M,exhaust air,DOAS-11-1,F,sprinkler,SP-11TC09,28,7.64,226.26,51.47
 23,P,domestic cold water,CW-23,P,hot water return,HWR-23,28,67.09,190.34,2.89
 23,P,domestic cold water,CW-23,P,hot water return,HWR-23,28,67.1,190.36,2.89
@@ -1315,6 +1008,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 38,P,compressed air,CA-38,P,hot water return,IV-38HC01,28,-7.02,199.99,-57.06
 38,P,compressed air,CA-38,P,hot water return,IV-38HC01,28,-7.02,200.01,-57.06
 9,P,domestic cold water,CW-09,P,hot water return,HWR-09,28,-1.02,270.51,58.95
+24,M,chilled water flow,CHW-24,E,conduit A,DV-D-23-220,27,-0.79,170.0,-0.4
+24,M,chilled water return,CHW-24,E,conduit A,DV-D-23-220,27,-0.99,170.0,-0.4
 23,P,condensate,IV-23EN14,F,sprinkler,SP-23EN14,27,15.49,361.45,3.6
 9,P,hot water return,HWR-09,P,domestic cold water,CW-09,27,-1.01,270.53,58.82
 12,M,heating water flow,HHW-12,F,sprinkler,SP-12TC19,27,30.76,188.38,47.28
@@ -1341,6 +1036,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,domestic cold water,CW-23-S to the docking collar,P,compressed air,CA-23-S to the docking collar,27,93.2,242.0,2.65
 23,P,domestic cold water,CW-23-P to the docking collar,P,compressed air,CA-23-P to the docking collar,27,-95.3,242.0,2.65
 6,P,condensate,CD-06,F,sprinkler,SP-06RC12,27,-17.65,-326.23,71.02
+6,M,chilled water flow,CHW-06,E,conduit B,DV-HD-23-13,27,-17.32,-384.11,71.6
 6,P,condensate,CD-06,F,sprinkler,SP-06RC16,27,-18.86,-356.36,71.02
 8,P,condensate,CD-08,P,domestic hot water,IV-08TC05,27,-12.12,200.46,63.0
 6,M,chilled water flow,main,E,conduit A,IL-PL-F-U,27,-15.6,-283.83,71.18
@@ -1349,7 +1045,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 12,P,domestic hot water,IV-12TC17,F,sprinkler,SP-12TC17,26,-1.51,270.6,47.6
 12,P,vacuum drain,IV-12TC17,F,sprinkler,SP-12TC17,26,-1.47,270.82,47.6
 23,P,compressed air,CA-23,P,domestic cold water,IV-23EN88,26,28.99,190.77,3.03
-11,P,condensate,CD-11,P,hot water return,HWR-11,26,1.39,220.42,50.76
+11,P,condensate,CD-11,P,hot water return,HWR-11,26,1.81,220.42,50.76
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,17.38,220.42,50.76
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,23.32,220.42,50.76
 11,P,hot water return,HWR-11,P,condensate,CD-11,26,24.18,220.42,50.8
@@ -1362,7 +1058,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,condensate,CD-24,F,sprinkler,SP-24EN106,26,-89.46,200.25,-0.99
 24,P,condensate,CD-24,F,sprinkler,SP-24EN89,26,89.88,200.25,-0.99
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,-0.77,287.95,50.88
-23,M,chilled water return,CHW-23,E,conduit A,DV-PD-23-5,26,-99.51,202.85,2.94
 23,P,condensate,IV-23ES12,F,sprinkler,SP-23ES12,26,51.43,371.03,3.6
 8,P,domestic cold water,IV-08TC05,F,sprinkler,SP-08TC05,26,-12.24,200.23,63.64
 24,M,heating water return,HHW-24,F,fire main,RW-R103,26,-31.21,236.95,-0.82
@@ -1375,37 +1070,29 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN96,25,15.08,200.3,-0.88
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN110,25,48.99,200.3,-0.88
 23,P,domestic hot water,IV-23EN108,F,sprinkler,SP-23EN108,25,29.16,179.87,3.08
+6,E,busway B,BD-06R-B/1,E,conduit B,DV-LXB-29-6,25,-14.32,-304.25,71.12
 12,P,domestic cold water,CW-12,P,hot water return,HWR-12,25,17.69,260.67,46.92
+6,M,heating water return,HHW-06,E,conduit B,DV-LXB-29-2,25,14.32,-304.25,71.26
 8,S,Deck beam DB1,,E,13.8 kV A,MV-RA-A,25,8.0,-304.16,63.72
 24,P,hot water return,HWR-24,P,irrigation water,IR-24,25,-68.09,200.65,-1.12
 24,P,domestic cold water,CW-24,P,hot water return,HWR-24,25,-68.87,200.38,-1.37
 8,M,chilled water return,CHW-08,F,sprinkler,SP-08TC04,25,12.24,200.42,63.25
 37,P,liquid oxygen,LO-31-S to the engines,P,oxygen dump,LD-31-S low point drain,25,13.0,-297.6,-52.32
 37,P,liquid oxygen,LO-31-P to the engines,P,oxygen dump,LD-31-P low point drain,25,-13.0,-297.6,-52.32
+23,E,cable ladder A,CL-23-Aa/12,E,conduit A,DV-AL-23ES01,25,74.35,160.86,3.61
 13,P,condensate,CD-13,P,vacuum drain,IV-13TC09,25,-0.8,230.33,43.01
 23,M,heating water return,HHW-23,F,sprinkler,SP-23,25,-30.28,200.2,2.94
 24,F,sprinkler,SP-24,T,speaker loop B,PB-24-8,25,98.17,201.68,-1.29
 24,F,sprinkler,SP-24,T,speaker loop B,PB-24-8,25,98.13,201.33,-1.29
-23,E,cable ladder A,CL-23-Aa/12,E,conduit A,DV-AL-23ES01,25,74.36,160.86,3.28
-35,E,cable ladder B,CL-35-Ba/1,E,conduit B,DV-CFE-38-P,25,-37.09,185.04,-44.75
-36,E,cable ladder A,CL-36-Aa/1,E,conduit A,DV-CFE-38-S,25,34.13,184.6,-48.75
-36,E,cable ladder B,CL-36-Ba/1,E,conduit A,DV-CFE-38-S,25,34.13,185.01,-48.75
-36,E,conduit B,CD-36HA04-B,E,conduit A,DV-CFE-38-S,25,34.15,185.01,-48.75
-35,M,return air,DOAS-35-1,E,conduit A,DV-HPG-38-5,25,0.42,217.0,-44.84
 24,P,domestic hot water,HW-24 joint to GH,T,speaker loop B,PB-24-13,25,-5.91,200.2,-1.29
 23,F,sprinkler,SP-23,T,speaker loop B,PB-23-30,25,4.97,183.3,2.71
 24,F,sprinkler,SP-24,T,speaker loop B,PB-24-35,25,4.96,183.3,-1.29
 24,F,sprinkler,SP-24,T,speaker loop B,PB-24-13,25,-1.18,200.2,-1.29
 24,F,fire main,WF-29-VEH1B water,T,speaker loop B,PB-24-18,25,52.3,260.3,-1.29
 24,F,fire main,WF-29-VEH2B water,T,speaker loop B,PB-24-17,25,-52.3,260.3,-1.29
-6,E,busway A,BW-R-A/1,E,conduit A,DV-HD-17-3,25,15.27,-276.51,71.16
 6,P,condensate,CD-06,P,hot water return,HWR-06,25,21.75,177.75,70.76
 23,E,conduit A,DV-HD-31-5,E,conduit B,DV-D-23-206,25,-13.48,-304.25,2.78
 12,M,heating water return,HHW-12,F,sprinkler,SP-12TK06,25,-37.17,166.52,47.66
-36,M,heating water return,HHW-36,E,conduit A,DV-D-38-16,25,2.5,200.16,-48.73
-36,M,heating water flow,HHW-36,E,conduit A,DV-D-38-16,25,2.5,200.23,-48.73
-24,M,return air,TD-24-4,E,conduit A,DV-26-A,25,4.6,159.85,-0.76
-24,M,exhaust air,TD-24-4,E,conduit A,DV-26-A,25,4.6,160.43,-0.76
 23,M,supply air,23EN86-S,F,sprinkler,SP-23EN85,24,67.36,190.93,3.43
 23,E,conduit B,DV-HD-31-4,E,conduit A,DV-D-23-205,24,13.4,-304.25,2.78
 6,E,busway B,BD-06R-B/1,E,conduit A,DV-LXB-29-7,24,-14.38,-304.24,71.12
@@ -1413,10 +1100,12 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-16.12,177.74,70.94
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-11.59,177.74,70.94
 8,M,exhaust air,DOAS-08-1,F,sprinkler,SP-08TS03,24,19.64,200.82,63.07
-6,P,condensate,CD-06,P,hot water return,HWR-06,24,1.4,220.43,70.76
+6,P,condensate,CD-06,P,hot water return,HWR-06,24,1.94,220.43,70.76
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC14,24,-17.84,-341.67,70.79
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC10,24,-16.67,-312.45,70.79
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC08,24,-16.1,-298.05,70.79
+6,M,chilled water flow,CHW-06,E,conduit B,DV-HD-21-1,24,15.65,-277.58,71.61
+6,M,chilled water flow,CHW-06,E,conduit B,DV-HD-32-5,24,15.65,-277.58,71.61
 23,M,heating water return,HHW-23,F,sprinkler,SP-23,24,97.58,221.05,2.82
 24,M,supply air,DOAS-24-4,F,fire main,WF-29-VEH2A water,24,-30.0,177.71,-0.58
 8,P,hot water return,HWR-08,P,domestic cold water,IV-08TF01,24,-1.02,266.54,63.0
@@ -1427,7 +1116,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN71,24,4.49,240.04,-0.75
 23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,232.09,2.92
 23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,259.49,2.86
-23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,265.18,2.86
+23,P,hot water return,HWR-23,P,compressed air,CA-23,24,-0.73,263.42,2.86
+24,M,chilled water flow,CHW-24,E,conduit A,DV-D-23-220,24,0.8,170.0,-0.39
+24,M,chilled water return,CHW-24,E,conduit A,DV-D-23-219,24,0.9,170.0,-0.39
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,207.87,70.95
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,219.33,70.86
 24,F,sprinkler,SP-24,F,fire main,WF-29-CSTC water,24,-15.03,260.33,-1.14
@@ -1438,8 +1129,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,21.26,180.39,70.8
 8,F,sprinkler,SP-08,T,speaker loop B,PB-08-4,24,-8.95,176.11,62.71
 24,F,fire main,WF-29-CSTD water,T,speaker loop B,PB-24-18,24,15.02,260.3,-1.29
-6,M,supply air,DOAS-06-2,E,conduit B,DV-LXB-29-4,23,15.59,-304.16,71.28
-6,M,supply air,DOAS-06-2,E,conduit B,DV-LXB-29-2,23,15.58,-304.16,71.28
 6,P,condensate,CD-06,F,sprinkler,SP-06RC18,23,-19.37,-369.55,71.02
 10,P,domestic cold water,CW-10,P,medical vacuum,MV-10,23,-24.74,220.11,54.95
 6,P,condensate,CD-06,F,sprinkler,SP-06RC07,23,-19.95,-383.95,71.02
@@ -1453,13 +1142,25 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,M,chilled water flow,CHW-23,P,condensate,IV-23EN93,23,0.0,182.07,2.93
 8,P,hot water return,HWR-08,P,domestic cold water,CW-08,23,16.73,220.18,62.86
 24,P,condensate,CD-24,F,sprinkler,SP-24EN107,23,88.87,200.24,-0.99
-6,M,chilled water return,CHW-06,E,conduit B,DV-SGP-SB,23,14.7,-304.21,71.26
+6,M,chilled water return,CHW-06,E,conduit B,DV-SGP-SB,23,14.7,-304.25,71.2
 8,P,condensate,CD-08,P,domestic hot water,IV-08TC21,23,20.57,196.75,62.99
 5,M,return air,05RS05-R,E,conduit B,IL-PL-F-L,23,15.59,-317.2,75.18
 5,M,supply air,05RC06-S,F,sprinkler,SP-05RC06,23,-12.84,-298.08,75.53
 6,M,supply air,06RC06-S,F,sprinkler,SP-06RC06,23,13.36,-283.78,71.53
 13,M,supply air,TUS,E,conduit A,DV-HD-23-12,23,17.0,-384.1,41.69
+23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-PD-23-10,23,68.77,202.43,3.61
+23,E,cable ladder A,CL-23-Aa/8,E,conduit B,DV-PD-23-23,23,-66.57,321.35,3.61
+23,E,cable ladder A,CL-23-Aa/20,E,conduit B,DV-D-23-224,23,0.9,232.0,3.61
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-7,23,-29.32,202.51,3.61
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-9,23,29.28,202.64,3.61
+23,E,cable ladder B,CL-23-Ba/20,E,conduit A,DV-D-23-225,23,1.08,313.5,3.61
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN135,22,-1.09,171.04,-0.88
+24,E,cable ladder A,CL-24-Aa/4,E,conduit A,DV-PD-24-8,22,-66.54,222.07,-0.39
+24,E,cable ladder B,CL-24-Ba/2,E,conduit B,DV-PD-24-7,22,98.74,202.5,-0.39
+24,E,cable ladder B,CL-24-Ba/13,E,conduit A,DV-PD-24-17,22,-67.12,305.88,-0.39
+24,E,cable ladder A,CL-24-Ab/1,E,conduit A,DV-PD-24-4,22,0.78,203.0,-0.39
+24,E,cable ladder A,CL-24ES09-A,E,conduit B,DV-PD-24-22,22,59.53,346.59,-0.39
+24,E,cable ladder A,CL-24EP09-A,E,conduit A,DV-PD-24-21,22,-57.95,346.03,-0.39
 24,P,domestic hot water,HW-24,P,condensate,CD-24,22,5.36,200.18,-1.22
 36,F,sprinkler,SP-38 hoses of bay A,T,speaker loop B,PB-36-5,22,0.85,200.2,-49.29
 36,F,sprinkler,SP-38 hoses of bay A,T,speaker loop B,PB-36-6,22,1.55,240.0,-49.29
@@ -1472,14 +1173,12 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 4,S,Hull frame WF1,04RP04,M,sodium hot,NAL-B1,22,-25.85,-382.18,76.25
 4,S,Hull frame WF1,04RS04,M,sodium hot,NAL-A2,22,25.38,-382.19,77.64
 11,E,cable ladder B,CL-11-Ba/10,T,data cables,DC-11TS08,22,21.43,244.47,51.24
-3,M,chilled water return,CHW-03,E,conduit A,DV-OLT-03-A/1,22,10.12,196.0,83.27
-3,M,chilled water flow,CHW-03,E,conduit A,DV-OLT-03-A/1,22,10.21,196.0,83.27
 7,P,hot water return,HWR-07,P,domestic cold water,CW-07,22,15.23,220.18,66.85
 23,P,cold feed to the reactor housing,CF-23 joint to AF,T,fibre riser,BB-R-A,22,-5.21,-270.68,3.11
-7,F,sprinkler,SP-07,E,conduit A,DV-D-15-02,22,6.0,-420.0,66.9
-7,F,sprinkler,SP-07,E,conduit B,DV-D-35-36,22,6.0,-420.0,66.9
-7,F,sprinkler,SP-07,E,conduit A,DV-D-23-203,22,6.0,-420.0,66.9
 7,F,sprinkler,SP-07,E,conduit B,DV-D-30-02,22,6.0,-420.0,66.9
+7,F,sprinkler,SP-07,E,conduit A,DV-D-15-02,22,6.0,-420.0,66.9
+7,F,sprinkler,SP-07,E,conduit A,DV-D-23-203,22,6.0,-420.0,66.9
+7,F,sprinkler,SP-07,E,conduit B,DV-D-35-36,22,6.0,-420.0,66.9
 24,P,vacuum drain,VD-24,P,domestic cold water,CW-24,22,98.17,200.4,-1.05
 23,P,cold feed to the reactor housing,CF-23,P,compressed air,CA-23,22,5.3,200.38,3.04
 24,P,product water,PF riser,F,sprinkler,SP-24EN116,22,-5.27,196.07,-0.56
@@ -1488,6 +1187,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,compressed air,CA-23,P,domestic hot water,HW-23,22,-99.89,220.28,2.92
 6,P,cold feed to the reactor housing,CF-06 joint to AF,T,fibre riser,BB-R-A,22,-5.21,-270.68,71.08
 10,P,medical vacuum,MV-10,P,vacuum drain,VD-10,22,-16.77,260.38,54.9
+6,M,heating water return,HHW-06,E,conduit A,DV-LXB-29-3,22,14.38,-304.25,71.26
 5,S,Hull frame F1,05RP02,M,sodium hot,NAL-B1,22,-26.4,-382.09,74.51
 5,S,Hull frame F1,05RS02,M,sodium hot,NAL-A2,22,26.45,-382.09,74.51
 4,S,Hull frame F1,04RP04,M,sodium cold,NAL-B2,22,-25.21,-383.89,78.34
@@ -1504,6 +1204,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,domestic hot water,HW-24,P,hot water return,HWR-24,22,40.53,220.27,-1.06
 24,P,domestic hot water,HW-24,P,hot water return,HWR-24,22,54.92,220.27,-1.06
 24,P,condensate,CD-24,F,sprinkler,SP-24,21,-47.75,379.97,-1.16
+23,E,cable ladder A,CL-23-Aa/9,E,conduit A,DV-PD-23-14,21,-66.54,267.91,3.61
 12,P,vacuum drain,VD-12,P,fire reserve transfer,FR-12,21,-30.55,200.26,46.82
 12,P,hot water return,HWR-12,P,domestic hot water,IV-12TS01,21,31.12,188.45,47.0
 10,P,vacuum drain,IV-10TC03,F,sprinkler,SP-10,21,-8.95,177.07,54.95
@@ -1579,7 +1280,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 7,P,vacuum drain,IV-07TS02,F,sprinkler,SP-07TS02,19,19.56,203.48,67.64
 23,P,compressed air,CA-23,P,domestic cold water,CW-23,19,40.23,159.04,2.96
 3,P,condensate,CD-03,P,domestic hot water,IV-03RK01,19,9.94,-265.76,82.99
-23,E,cable ladder A,CL-23-Aa/12,E,conduit A,DV-AL-23ES01,19,74.38,160.89,3.25
 4,M,exhaust air,DOAS-04-2,F,sprinkler,SP-04RC05,19,11.47,-283.28,79.38
 8,P,domestic hot water,IV-08TS02,F,sprinkler,SP-08TS02,19,23.65,193.26,63.6
 6,P,domestic hot water,HW-06,P,domestic cold water,IV-06TC14,19,-12.51,237.2,70.96
@@ -1596,18 +1296,10 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,condensate,CD-24,P,hot water return,HWR-24,18,28.13,220.42,-1.26
 23,P,domestic hot water,HW-23,F,sprinkler,SP-23,18,67.18,318.84,2.78
 23,P,domestic hot water,HW-23,F,sprinkler,SP-23,18,67.17,319.0,2.78
-24,M,heating water return,HHW-24,E,conduit A,DV-DCK-23-P,18,-95.32,240.0,-0.73
-24,M,heating water flow,HHW-24,E,conduit A,DV-DCK-23-P,18,-95.24,240.0,-0.73
 24,P,vacuum drain,VD-24,P,"soil, pumped",SD-24,18,-1.05,200.32,-1.0
-23,M,heating water return,HHW-23,E,conduit A,DV-AL-23EP03,18,-100.37,199.39,3.28
-23,M,heating water flow,HHW-23,E,conduit A,DV-AL-23EP03,18,-100.29,199.39,3.28
-23,M,heating water return,HHW-23,E,conduit A,DV-AL-23EP09,18,-62.63,338.75,3.28
-23,M,heating water flow,HHW-23,E,conduit A,DV-AL-23EP09,18,-62.54,338.75,3.28
 23,P,product water,PF riser,F,sprinkler,SP-23EN93,18,-5.27,196.07,3.42
 10,M,chilled water flow,CHW-10,P,condensate,IV-10TC03,18,-7.2,176.12,55.62
 10,M,chilled water return,CHW-10,P,condensate,IV-10TC03,18,-7.1,176.12,55.62
-6,M,return air,DOAS-06-2,E,conduit B,DV-LXB-29-4,18,15.59,-304.16,71.24
-6,M,return air,DOAS-06-2,E,conduit B,DV-LXB-29-2,18,15.58,-304.16,71.24
 24,P,irrigation water,IR-24,P,hot water return,HWR-24,18,-50.03,220.44,-1.06
 24,P,irrigation water,IR-24,P,hot water return,HWR-24,18,-30.88,220.44,-1.22
 10,P,condensate,CD-10,P,domestic hot water,IV-10TC01,18,22.03,170.8,54.99
@@ -1664,10 +1356,17 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 25,P,hydrogen gas,GH-49-M2-6 tap,P,hydrogen vent,GH-49-M2-6 burst disc,16,40.5,-488.67,-4.51
 25,P,hydrogen gas,GH-49-M1-5 tap,P,hydrogen vent,GH-49-M1-5 burst disc,16,-31.5,-488.67,-4.51
 25,P,hydrogen gas,GH-49-M1-6 tap,P,hydrogen vent,GH-49-M1-6 burst disc,16,-40.5,-488.67,-4.51
+36,M,chilled water flow,CHW-36,E,conduit A,DV-D-38-19,16,1.75,242.25,-48.38
 23,P,condensate,CD-23,F,sprinkler,SP-23,16,-68.09,200.26,2.75
 23,P,condensate,CD-23,F,sprinkler,SP-23,16,-68.11,200.26,2.74
 24,P,domestic cold water,CW-24,P,condensate,CD-24,16,68.09,200.43,-1.35
 24,P,domestic cold water,CW-24,P,condensate,CD-24,16,68.11,200.43,-1.35
+6,E,conduit A,CD-06RS08-A,E,conduit B,DV-HD-21-1,16,15.65,-276.85,71.62
+6,E,conduit A,CD-06RS08-A,E,conduit B,DV-HD-32-5,16,15.65,-276.85,71.62
+6,E,conduit A,DV-HD-17-1,T,data cables,DC-06RC09,16,16.3,-296.68,71.62
+6,E,conduit A,DV-HD-17-4,T,data cables,DC-06RC09,16,16.3,-296.68,71.62
+6,E,conduit B,DV-HD-32-1,T,data cables,DC-06RC09,16,16.44,-296.67,71.62
+6,E,conduit B,DV-HD-32-6,T,data cables,DC-06RC09,16,16.44,-296.67,71.62
 24,M,chilled water return,CHW-24,E,conduit A,DV-D-29-10,16,6.87,201.41,-1.2
 12,P,condensate,CD-12,P,domestic hot water,HW-12,16,-19.64,260.56,46.88
 7,P,domestic cold water,CW-07,P,hot water return,HWR-07,16,15.23,220.19,66.92
@@ -1678,25 +1377,29 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 13,P,domestic hot water,HW-13,P,condensate,CD-13,16,-31.39,201.57,42.88
 23,P,hot water return,HWR-23,P,domestic hot water,IV-23EN72,16,60.84,220.42,3.0
 23,P,hot water return,HWR-23,P,domestic hot water,IV-23EN73,16,-60.84,220.42,3.0
+3,M,chilled water flow,CHW-03,E,conduit A,DV-OLT-03-A/1,16,10.21,196.0,83.62
+3,M,chilled water return,CHW-03,E,conduit A,DV-OLT-03-A/1,16,10.12,196.0,83.62
 11,P,hot water return,HWR-11,P,vacuum drain,IV-11TC27,16,-0.74,253.8,50.86
 4,M,heating water return,HHW-04,P,vacuum drain,IV-04TK03,16,-6.57,224.38,79.28
-23,M,supply air,DOAS-23-7,E,conduit B,DV-AL-23EP01,16,-80.26,167.25,3.28
-23,M,supply air,DOAS-23-7,E,conduit A,DV-AL-23EP03,16,-99.13,199.39,3.28
-23,M,supply air,TD-23-2,E,conduit B,DV-AL-23EP05,16,-82.38,277.98,3.28
 38,P,condensate,CD-38,P,domestic cold water,IV-38HC03,16,-7.24,233.99,-57.05
 24,M,supply air,24EM01-S,F,sprinkler,SP-24EM01,16,-1.55,228.25,-0.46
 10,M,chilled water flow,CHW-10,F,sprinkler,SP-10TC47,16,-8.84,176.58,55.27
 13,M,supply air,13TK07-S,F,sprinkler,SP-13TK07,16,26.13,235.64,43.56
+6,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-31-8,16,-14.35,-304.19,71.6
+6,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-26-4,16,-14.35,-304.19,71.6
+6,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-26-2,16,-14.35,-304.19,71.6
+6,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-31-3,16,-14.35,-304.19,71.6
+6,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-31-5,16,-14.35,-304.19,71.6
+6,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-31-8,16,-14.35,-304.19,71.6
+6,E,conduit B,DV-HD-23-11,E,conduit A,DV-HD-31-3,16,-14.35,-304.19,71.6
+6,E,conduit A,DV-HD-31-3,E,conduit B,DV-D-23-206,16,-14.35,-304.19,71.6
+6,E,conduit A,DV-HD-31-8,E,conduit B,DV-D-23-206,16,-14.35,-304.19,71.6
 8,P,hot water return,HWR-08,P,domestic hot water,IV-08TS03,16,19.7,203.31,63.0
 10,P,domestic hot water,HW-10,P,condensate,CD-10,16,14.66,260.6,54.9
 6,F,sprinkler,SP-06,E,conduit B,DV-LXB-29-2,16,14.32,-304.25,70.86
 23,P,domestic hot water,HW-23,P,condensate,CD-23,16,29.08,159.08,2.92
 23,P,domestic cold water,CW-23,P,hot water return,HWR-23,16,-69.06,220.41,2.64
 3,M,chilled water return,joint fwd z 83,P,domestic hot water,HW-03 joint to HH,16,-6.1,199.9,83.1
-24,E,cable ladder A,CL-24-Aa/23,E,conduit B,DV-PD-24-22,15,59.53,346.27,-0.7
-24,E,cable ladder B,CL-24-Ba/24,E,conduit B,DV-PD-24-22,15,59.67,346.27,-0.7
-23,M,heating water return,HHW-23,E,conduit B,DV-AL-23EP05,15,-83.9,278.37,3.28
-23,M,heating water flow,HHW-23,E,conduit B,DV-AL-23EP05,15,-83.81,278.37,3.28
 9,P,condensate,CD-09,P,domestic hot water,HW-09,15,-0.9,270.63,58.88
 10,P,domestic hot water,HW-10,P,condensate,CD-10,15,22.48,221.0,54.92
 4,P,domestic cold water,CW-04,P,compressed air,CA-04,15,11.1,-268.9,78.92
@@ -1706,17 +1409,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,condensate,CD-23,P,vacuum drain,VD-23,15,97.94,220.14,2.86
 4,P,condensate,CD-04,P,domestic hot water,HW-04,15,16.58,-420.91,78.75
 13,P,hot water return,HWR-13,P,condensate,CD-13,15,-36.83,169.17,43.0
-24,E,busway B,BW-C-B/4,E,conduit A,DV-PD-24-8,15,-66.88,221.21,-0.37
-24,M,chilled water return,CHW-24,E,conduit B,DV-D-24-132,15,55.79,260.51,-0.74
-24,M,heating water flow,HHW-24,E,conduit B,DV-D-24-132,15,55.81,260.26,-0.74
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-117,15,51.16,202.53,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-117,15,51.18,202.53,3.26
-24,E,cable ladder A,CL-24-Aa/2,E,conduit A,DV-PD-24-3,15,-30.01,202.32,-0.37
-24,E,cable ladder B,CL-24-Ba/2,E,conduit A,DV-PD-24-3,15,-30.01,202.47,-0.37
-24,M,heating water flow,HHW-24,E,conduit B,DV-D-24-146,15,-56.14,260.26,-0.74
-24,M,chilled water return,CHW-24,E,conduit B,DV-D-24-146,15,-56.14,260.51,-0.74
-24,M,heating water flow,HHW-24,E,conduit B,DV-D-24-132,15,55.79,260.26,-0.74
-24,M,chilled water return,CHW-24,E,conduit B,DV-D-24-132,15,55.81,260.51,-0.74
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-222,15,-30.79,202.52,3.61
+23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-D-23-221,15,29.21,202.65,3.61
 13,M,heating water flow,joint fwd z 43,P,oxygen,O2-13 joint to O2,15,-5.68,199.76,43.39
 29,M,"shell cooling water, pump suction",SGW-S,E,conduit B,DV-SGP-SB,15,69.5,-343.95,-23.2
 29,M,"shell cooling water, pump suction",SGW-P,E,conduit B,DV-SGP-PB,15,-69.5,-343.95,-23.2
@@ -1764,34 +1458,15 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 10,P,medical air,MA-10TA01 bed 2,P,medical vacuum,MV-10TA01 header over the beds,15,-13.72,164.59,55.57
 10,P,medical air,MA-10TA01 bed 3,P,medical vacuum,MV-10TA01 header over the beds,15,-16.92,164.59,55.57
 10,P,medical air,MA-10TA01 pod,P,medical vacuum,MV-10TA01 header to pod and table,15,-23.32,164.59,55.57
-3,E,busway A,BD-03R-A/3,E,conduit B,DV-OLT-03-B/2,15,-0.0,-267.26,83.21
-3,E,busway A,BD-03R-A/3,E,conduit B,DV-NAV-06-2,15,-0.0,-267.26,83.21
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-PD-23-10,15,68.09,202.44,3.63
-23,E,cable ladder A,CL-23-Aa/2,E,conduit A,DV-PD-23-10,15,68.11,202.43,3.63
-23,E,cable ladder A,CL-23-Aa/9,E,conduit A,DV-PD-23-14,15,-66.52,267.91,3.26
-23,E,cable ladder A,CL-23-Aa/34,E,conduit A,DV-DCK-23-S,15,97.44,240.86,3.26
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-7,15,-29.99,202.51,3.63
-23,E,cable ladder B,CL-23-Ba/2,E,conduit A,DV-PD-23-10,15,68.09,202.61,3.63
-23,E,cable ladder B,CL-23-Ba/2,E,conduit A,DV-PD-23-10,15,68.11,202.61,3.63
-23,E,cable ladder B,CL-23-Ba/21,E,conduit B,DV-D-23-223,15,8.69,233.05,3.26
-24,E,busway B,BW-M-B/1,E,conduit A,DV-PD-24-3,15,-30.01,202.63,-0.37
-24,E,busway B,BW-C-B/1,E,conduit B,DV-D-24-38,15,-88.97,202.66,-0.84
-24,E,cable ladder A,CL-24-Aa/2,E,conduit A,DV-D-24-32,15,-49.06,202.38,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit A,DV-D-24-32,15,-49.06,202.5,-0.74
-24,E,cable ladder B,CL-24-Ba/2,E,conduit A,DV-D-24-32,15,-49.04,202.49,-0.74
-23,E,conduit B,DV-HD-23-10,E,conduit A,DV-HD-26-4,15,-33.71,-369.0,3.18
+23,E,cable ladder A,CL-23-Aa/8,E,conduit A,DV-D-23-228,15,-26.79,381.93,3.61
+23,E,cable ladder B,CL-23-Ba/8,E,conduit A,DV-D-23-228,15,-26.79,382.08,3.61
 10,P,medical air,MA-10TS06 header to pod and table,P,medical vacuum,MV-10TS06 header over the beds,15,24.01,255.74,55.57
 10,P,medical air,MA-10TP01 header to pod and table,P,medical vacuum,MV-10TP01 header over the beds,15,-37.58,187.64,55.57
 10,P,nitrogen,N2-10,F,sprinkler,SP-10TC09,15,-1.22,229.93,55.04
 10,P,nitrogen,N2-10,F,sprinkler,SP-10TC10,15,-1.22,243.61,55.04
-23,E,cable ladder A,CL-23-Aa/9,E,conduit A,DV-PD-23-14,15,-66.53,267.91,3.28
-23,E,cable ladder A,CL-23-Aa/13,E,conduit A,DV-PD-23-6,15,-67.27,202.95,3.28
 10,P,hot water return,HWR-10,P,vacuum drain,IV-10TC09,15,-0.77,230.11,55.0
 10,P,hot water return,HWR-10,P,vacuum drain,IV-10TC10,15,-0.77,244.51,55.0
 10,P,hot water return,HWR-10,P,vacuum drain,IV-10TC24,15,-0.77,253.96,55.0
-24,E,cable ladder B,CL-24ES09-B,E,conduit B,DV-PD-24-22,15,59.69,346.43,-0.69
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-8,15,-0.01,202.65,3.63
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-8,15,0.01,202.64,3.63
 35,M,heating water flow,HHW-35,P,vacuum drain,IV-35HM05,15,-1.12,228.46,-44.74
 10,P,nitrogen,N2-10,F,sprinkler,SP-10TC12,15,-1.22,229.97,55.04
 10,P,nitrogen,N2-10,F,sprinkler,SP-10TC13,15,-1.22,244.37,55.04
@@ -1802,24 +1477,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,oxygen,O2-23,P,domestic hot water,IV-23EN108,15,29.18,179.84,3.02
 10,P,oxygen,OX-10TA01 bed 2,P,medical vacuum,MV-10TA01 header over the beds,15,-13.6,164.59,55.57
 10,P,oxygen,OX-10TA01 pod,P,medical vacuum,MV-10TA01 header to pod and table,15,-23.2,164.59,55.57
-23,E,cable ladder B,CL-23-Ba/2,E,conduit B,DV-PD-23-7,15,-30.01,202.52,3.63
-24,E,busway B,BW-M-B/1,E,conduit A,DV-PD-24-3,15,-29.99,202.63,-0.37
-24,E,cable ladder A,CL-24-Aa/2,E,conduit A,DV-PD-24-3,15,-29.99,202.31,-0.37
-24,E,cable ladder B,CL-24-Ba/2,E,conduit A,DV-PD-24-3,15,-29.99,202.47,-0.37
 10,P,oxygen,OX-10TS01 pod,P,medical air,MA-10TS01 header to pod and table,15,38.49,182.43,55.57
 10,P,oxygen,OX-10TS06 header to pod and table,P,medical vacuum,MV-10TS06 header over the beds,15,23.92,255.73,55.57
-24,M,heating water flow,HHW-24,E,conduit B,DV-D-24-146,15,-56.16,260.26,-0.74
-24,M,chilled water return,CHW-24,E,conduit B,DV-D-24-146,15,-56.16,260.51,-0.74
-35,M,return air,DOAS-35-1,E,conduit A,DV-HGT-38-1,15,0.43,217.0,-44.84
-36,M,return air,DOAS-35-2,E,conduit A,DV-D-38-17,15,3.2,240.88,-48.84
 10,P,medical air,MA-10TP01 bed 3,P,medical vacuum,MV-10TP01 header over the beds,15,-38.28,184.14,55.57
 10,P,oxygen,OX-10TS01 bed 2,P,medical air,MA-10TS01 header over the beds,15,36.85,191.89,55.57
-23,M,chilled water return,CHW-23,E,conduit B,DV-D-23-99,15,67.14,232.07,3.26
-23,M,chilled water return,CHW-23,E,conduit B,DV-D-23-99,15,67.14,232.09,3.26
 23,M,chilled water flow,CHW-23,P,oxygen,O2-23,15,67.28,248.64,3.04
-24,M,chilled water return,CHW-24,E,conduit A,DV-D-24-157,15,67.11,232.22,-0.84
-24,M,chilled water return,CHW-24,E,conduit A,DV-D-24-157,15,67.11,232.24,-0.84
-36,M,return air,DOAS-35-2,E,conduit A,DV-D-36-23,15,6.12,231.31,-48.86
 4,M,heating water flow,joint aft z 79,P,hot water return,HWR-04 joint to AR,15,-4.98,-269.63,79.4
 4,P,compressed air,IV-04RC15,F,sprinkler,SP-04RC15,15,-13.64,-355.78,79.6
 7,P,compressed air,CA-07,F,sprinkler,SP-07TC08,15,-9.03,200.18,67.04
@@ -1859,22 +1521,15 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,oxygen,OX-23EN45 bed 2,P,medical air,MA-23EN45 from the bottles,15,-38.2,280.07,3.54
 23,P,oxygen,OX-23EN45 bed 3,P,medical air,MA-23EN45 from the bottles,15,-35.0,280.07,3.54
 23,P,oxygen,OX-23EN45 bed 4,P,medical air,"MA-23EN45 header, other side",15,-32.2,280.07,3.54
-23,E,cable ladder A,CL-23-Aa/23,E,conduit A,DV-D-23-227,15,26.86,394.39,3.26
-23,E,cable ladder A,CL-23-Aa/28,E,conduit A,DV-PD-23-22,15,69.04,305.29,3.63
-23,E,cable ladder A,CL-23-Aa/28,E,conduit A,DV-PD-23-22,15,69.06,305.31,3.63
-23,E,cable ladder B,CL-23-Ba/13,E,conduit B,DV-PD-23-21,15,-67.06,305.29,3.63
-23,E,cable ladder B,CL-23-Ba/13,E,conduit B,DV-PD-23-21,15,-67.08,305.31,3.63
-24,E,busway B,BW-C-B/7,E,conduit A,DV-PD-24-8,15,-66.88,221.19,-0.37
-24,E,cable ladder B,CL-24-Ba/25,E,conduit B,DV-PD-24-11,15,67.2,261.49,-0.37
-24,E,cable ladder B,CL-24-Ba/25,E,conduit B,DV-PD-24-11,15,67.19,261.51,-0.37
-36,E,cable ladder A,CL-36-Ab/1,E,conduit A,DV-D-36-23,15,6.85,231.31,-48.86
+23,E,cable ladder A,CL-23-Aa/28,E,conduit A,DV-PD-23-22,15,69.04,305.29,3.61
 10,P,oxygen,OX-10TP01 bed 3,P,medical air,MA-10TP01 header over the beds,15,-38.21,184.0,55.57
 10,P,medical air,MA-10TS01 bed 2,P,medical vacuum,MV-10TS01 header over the beds,15,36.96,191.78,55.57
 24,P,compressed air,IV-24EP01,F,sprinkler,SP-24EP01,15,-78.7,163.83,-0.36
 10,P,oxygen,OX-10TP01 pod,P,medical air,MA-10TP01 header to pod and table,15,-37.12,190.31,55.57
 10,P,oxygen,OX-10TP06 pod,P,medical vacuum,MV-10TP06 header to pod and table,15,-23.2,260.97,55.57
-24,M,return air,DOAS-24-7,E,conduit A,DV-D-24-157,15,68.1,232.22,-0.84
+36,M,return air,DOAS-35-2,E,conduit A,DV-D-36-23,15,5.93,231.31,-48.93
 13,P,compressed air,CA-13,P,domestic cold water,CW-13,15,26.19,220.17,42.9
+36,E,cable ladder A,CL-36-Aa/6,E,conduit A,DV-D-36-23,15,6.89,231.31,-48.76
 10,P,medical air,MA-10TP06 bed 2,P,medical vacuum,MV-10TP06 header over the beds,15,-24.82,251.63,55.57
 10,P,oxygen,OX-10TP01 bed 2,P,medical air,MA-10TP01 header over the beds,15,-38.76,180.85,55.57
 10,P,oxygen,OX-10TP06 bed 2,P,medical vacuum,MV-10TP06 header over the beds,15,-24.84,251.51,55.57
@@ -1886,7 +1541,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 10,P,oxygen,OX-10TP01 header to pod and table,P,medical air,MA-10TP01 header over the beds,15,-37.52,187.51,55.57
 10,P,oxygen,OX-10TP06 header to pod and table,P,medical vacuum,MV-10TP06 header over the beds,15,-23.48,258.27,55.57
 10,P,oxygen,OX-10TP06 bed 2,P,medical air,MA-10TP06 header over the beds,15,-24.75,251.5,55.57
-24,E,cable ladder B,CL-24-Ba/8,E,conduit B,DV-D-29-15,15,-64.73,326.3,-0.76
+24,E,busway B,BW-C-B/4,E,conduit B,DV-D-29-15,15,-62.69,331.23,-0.88
 10,P,domestic hot water,HW-10,P,oxygen,O2-10,15,22.69,220.32,54.91
 23,P,domestic hot water,HW-23,P,compressed air,CA-23,15,67.2,305.27,2.91
 38,P,vacuum drain,IV-38HC02,P,compressed air,IV-38HS01,15,-7.03,217.0,-56.36
@@ -1897,8 +1552,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 9,P,nitrogen,IV-09TP02,F,sprinkler,SP-09TP02,15,-20.41,216.58,59.6
 13,P,nitrogen,N2-13,F,sprinkler,SP-13,15,-31.95,200.13,42.87
 23,P,domestic hot water,HW-23,P,oxygen,O2-23,15,29.18,159.1,2.86
-24,M,return air,24EN66-R,P,irrigation water,IV-24EN66,15,-30.87,250.81,-0.57
 24,M,return air,24EN66-R,P,irrigation water,IV-24EN65,15,-30.87,250.81,-0.57
+24,M,return air,24EN66-R,P,irrigation water,IV-24EN66,15,-30.87,250.81,-0.57
 36,P,hot water return,HWR-36,P,compressed air,CA-36,15,5.25,200.55,-49.08
 35,M,supply air,DOAS-35-2,P,compressed air,IV-35HF04,15,-1.02,250.15,-44.6
 35,M,exhaust air,DOAS-35-2,P,compressed air,IV-35HF04,15,-1.02,250.15,-44.93
@@ -1927,15 +1582,33 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 10,P,medical vacuum,MV-10,P,medical air,MA-10TA01 into the room,15,-20.37,170.77,54.98
 10,P,compressed air,CA-10,F,sprinkler,SP-10,15,-8.95,170.58,55.04
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN132,15,28.91,179.96,-0.88
-24,E,conduit B,CD-CB-24F-C1-B,E,conduit A,DV-D-29-10,15,6.86,201.4,-0.38
 24,P,domestic hot water,HW-24,P,hot water return,HWR-24,15,29.15,200.55,-1.0
 24,P,"garden and crop drain, pumped",GD-24,F,sprinkler,SP-24EN93,15,48.99,200.47,-0.95
 24,P,vacuum drain,IV-24EN73,F,sprinkler,SP-24EN73,15,94.36,232.71,-0.4
 23,M,chilled water return,CHW-23,P,compressed air,CA-23,14,-66.38,200.67,2.8
+23,M,chilled water return,CHW-23,E,conduit A,DV-PD-23-14,14,-66.64,267.13,2.8
+23,M,chilled water flow,CHW-23,E,conduit A,DV-PD-23-14,14,-66.63,267.23,2.8
+23,M,chilled water return,CHW-23,E,conduit B,DV-PD-23-15,14,66.65,267.14,2.8
+23,M,chilled water flow,CHW-23,E,conduit B,DV-PD-23-15,14,66.65,267.24,2.8
 24,M,supply air,24EN89-S,F,sprinkler,SP-24EN89,14,89.33,202.95,-0.49
 24,M,supply air,24EN118-S,F,sprinkler,SP-24EN118,14,-28.45,190.7,-0.49
+24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-8,14,-66.64,221.24,-1.2
+24,M,chilled water flow,CHW-24,E,conduit A,DV-PD-24-8,14,-66.63,221.34,-1.2
+24,M,chilled water flow,CHW-24,E,conduit A,DV-PD-24-8,14,-66.62,221.46,-1.2
+24,M,chilled water flow,CHW-24,E,conduit A,DV-PD-24-8,14,-66.6,221.57,-1.2
+24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-10,14,-66.66,261.54,-1.2
+24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-10,14,-66.69,261.64,-1.2
+24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-10,14,-66.73,261.76,-1.2
+24,M,chilled water return,CHW-24,E,conduit B,DV-PD-24-11,14,66.65,261.55,-1.2
+24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-11,14,66.64,261.65,-1.2
+24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-11,14,66.64,261.77,-1.2
+24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-11,14,66.63,261.88,-1.2
+24,M,chilled water flow,CHW-24,E,conduit B,DV-PD-24-11,14,66.63,262.0,-1.2
+24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-9,14,66.65,221.24,-1.2
+24,M,chilled water flow,CHW-24,E,conduit A,DV-PD-24-9,14,66.65,221.33,-1.2
 24,P,vacuum drain,VD-24,P,condensate,CD-24,14,5.16,182.09,-0.98
 24,P,"garden and crop drain, pumped",GD-24,P,hot water return,HWR-24,14,-31.01,200.41,-0.96
+24,E,conduit B,CD-CB-24F-C1-B,E,conduit A,DV-D-29-10,14,6.86,201.78,-0.38
 4,M,supply air,04RC15-S,F,sprinkler,SP-04RC15,14,-13.64,-356.04,79.51
 24,M,chilled water flow,CHW-24,E,conduit A,DV-D-29-13,14,-69.99,221.2,-1.18
 24,M,chilled water flow,CHW-24,E,conduit A,DV-D-29-12,14,69.99,221.2,-1.2
@@ -1955,6 +1628,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 12,P,compressed air,IV-12TC19,P,domestic cold water,IV-12TS01,14,30.91,188.96,47.68
 13,P,nitrogen,N2-13,F,sprinkler,SP-13,14,-31.91,200.13,42.86
 38,P,vacuum drain,IV-38HC02,P,compressed air,IV-38HP01,14,-7.08,217.0,-56.32
+6,E,conduit B,DV-HD-23-10,E,conduit A,DV-LXB-29-5,14,-14.35,-304.2,71.6
+6,E,conduit B,DV-HD-23-11,E,conduit A,DV-LXB-29-5,14,-14.35,-304.2,71.6
+6,E,conduit B,DV-D-23-206,E,conduit A,DV-LXB-29-5,14,-14.35,-304.2,71.6
 4,P,condensate,CD-04,P,domestic hot water,HW-04,14,-18.42,-420.94,78.84
 13,P,compressed air,CA-13,P,condensate,CD-13,14,-31.4,201.55,42.8
 9,M,return air,DOAS-09-1,M,exhaust air,TD-09-6,14,-18.11,221.72,59.07
@@ -1969,7 +1645,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,domestic cold water,CW-24,P,condensate,CD-24,14,-30.99,200.43,-1.36
 10,M,chilled water return,CHW-10,P,condensate,IV-10TC03,14,-8.86,176.12,55.61
 35,P,hot water return,HWR-35,P,domestic hot water,IV-35HM01,14,-0.81,208.56,-45.0
-24,P,product water,PW-24-P from the fuel cells,E,conduit B,DV-PD-24-52,14,-45.5,201.78,-0.72
 24,P,vacuum drain,VD-24,P,filtered water and brine between the plants,RW-24,14,5.16,182.04,-0.98
 24,P,domestic cold water,CW-24,P,vacuum drain,VD-24,14,-0.99,181.96,-1.14
 23,P,compressed air,CA-23,F,sprinkler,SP-23,14,28.99,200.2,3.02
@@ -1983,10 +1658,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 12,P,domestic hot water,HW-12,P,condensate,CD-12,14,25.14,220.26,46.89
 9,P,compressed air,CA-09,P,domestic cold water,IV-09TC21,14,21.73,195.25,58.97
 4,P,hot water return,HWR-04,P,domestic hot water,IV-04RS04,14,15.49,-387.22,79.0
-23,E,conduit A,DV-HD-31-3,E,conduit B,DV-D-23-206,14,-13.32,-304.24,2.78
 5,M,chilled water return,CHW-05,E,conduit B,IL-PL-F-L,14,15.6,-360.48,75.2
 11,P,compressed air,CA-11,F,sprinkler,SP-11,14,-29.59,200.19,50.92
-35,P,domestic cold water,IV-35HM05,F,sprinkler,SP-35HM05,14,-0.74,228.32,-44.35
+35,P,domestic cold water,IV-35HM05,F,sprinkler,SP-35HM05,14,-1.14,228.34,-44.35
 10,P,domestic cold water,CW-10,P,hot water return,HWR-10,14,-25.09,218.1,55.0
 13,P,domestic cold water,CW-13,P,condensate,CD-13,14,-1.01,220.25,42.9
 23,P,irrigation water,IR-23,F,fire refill,"Refill, deck 23 and spine",14,-1.07,201.82,3.02
@@ -2005,6 +1679,10 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 4,P,domestic hot water,HW-04,F,sprinkler,SP-04RC13,13,-15.56,-340.77,78.87
 4,P,domestic hot water,HW-04,F,sprinkler,SP-04RC12,13,-15.04,-326.37,78.87
 4,P,domestic hot water,HW-04,F,sprinkler,SP-04RC09,13,-14.52,-311.84,78.87
+6,P,compressed air,IV-06RC08,E,conduit B,DV-HD-17-5,13,-14.33,-296.96,71.6
+6,P,compressed air,IV-06RC08,E,conduit B,DV-HD-17-2,13,-14.33,-296.96,71.6
+6,P,compressed air,IV-06RC08,E,conduit A,DV-HD-32-7,13,-14.58,-296.95,71.6
+6,P,compressed air,IV-06RC08,E,conduit A,DV-HD-32-2,13,-14.58,-296.95,71.6
 10,P,condensate,IV-10TC12,F,sprinkler,SP-10TC12,13,-1.03,230.02,55.06
 10,P,condensate,IV-10TC13,F,sprinkler,SP-10TC13,13,-1.03,244.42,55.06
 11,P,compressed air,CA-11,F,sprinkler,SP-11TC06,13,-14.59,200.33,51.04
@@ -2033,12 +1711,18 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 10,P,nitrogen,N2-10,P,domestic hot water,IV-10TC32,13,-21.28,200.53,55.0
 10,P,nitrogen,N2-10,P,domestic hot water,IV-10TC31,13,-12.88,200.53,55.0
 24,P,hot water return,HWR-24,P,condensate,IV-24EN110,13,48.99,200.67,-1.14
+3,M,heating water flow,HHW-03,E,conduit A,DV-OLT-03-A/1,13,10.04,196.0,83.62
+3,M,heating water return,HHW-03,E,conduit A,DV-OLT-03-A/1,13,9.97,196.0,83.62
+6,M,heating water flow,HHW-06,E,conduit B,DV-HD-23-2,13,-17.22,-370.6,71.62
+6,M,heating water return,HHW-06,E,conduit B,DV-HD-23-2,13,-17.22,-371.08,71.62
 11,P,oxygen,O2-11,P,vacuum drain,IV-11TC15,13,-1.04,270.76,50.97
 23,P,nitrogen,N2-23,F,sprinkler,SP-23,13,66.83,221.9,2.86
 11,M,supply air,11TC03-S,T,data cables,DC-11TA03,13,-6.3,172.57,51.43
 24,M,chilled water flow,CHW-24,F,sprinkler,SP-24EN72,13,-5.09,240.08,-0.35
-23,M,chilled water return,CHW-23,E,conduit B,DV-PD-23-8,12,0.01,202.85,2.93
-24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-4,12,0.01,202.85,-1.07
+24,M,heating water flow,HHW-24,E,conduit A,DV-D-23-220,13,-1.24,170.0,-0.38
+24,M,heating water return,HHW-24,E,conduit A,DV-D-23-220,13,-1.17,170.0,-0.38
+24,M,heating water flow,HHW-24,E,conduit A,DV-D-23-219,13,1.0,170.0,-0.38
+24,M,heating water return,HHW-24,E,conduit A,DV-D-23-219,13,1.1,170.0,-0.38
 23,M,chilled water return,CHW-23,M,heating water flow,HHW-23,12,61.51,158.87,3.3
 5,P,hot water return,HWR-05,P,domestic hot water,IV-05TC03,12,3.1,200.59,75.0
 10,P,medical air,MA-10,F,sprinkler,SP-10TC17,12,7.45,260.27,55.04
@@ -2059,14 +1743,12 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 7,P,domestic hot water,HW-07,F,sprinkler,SP-07,12,-8.95,177.0,66.94
 7,P,domestic hot water,IV-07TC04,F,sprinkler,SP-07TC04,12,12.27,200.57,67.64
 13,P,tested water,TW-13,P,compressed air,CA-13,12,-36.85,169.26,42.98
-23,P,condensate,CD-23,F,sprinkler,SP-23EN83,12,-88.86,200.25,3.02
 23,P,condensate,CD-23,F,sprinkler,SP-23EN100,12,-88.87,200.25,3.02
+23,P,condensate,CD-23,F,sprinkler,SP-23EN83,12,-88.86,200.25,3.02
 23,P,vacuum drain,VD-23,F,sprinkler,SP-23,12,28.93,158.91,2.88
 6,P,"soil, pumped",SD-06 joint to AS,T,fibre riser,BB-R-A,12,-4.96,-270.68,71.07
-23,M,heating water return,HHW-23,E,conduit B,DV-D-23-99,12,66.86,232.07,3.28
-23,M,heating water flow,HHW-23,E,conduit B,DV-D-23-99,12,66.93,232.07,3.28
-24,M,chilled water return,CHW-24,P,vacuum drain,IV-24EN93,12,49.04,200.43,-0.88
 24,M,chilled water return,CHW-24,P,vacuum drain,IV-24EN110,12,49.04,200.43,-0.88
+24,M,chilled water return,CHW-24,P,vacuum drain,IV-24EN93,12,49.04,200.43,-0.88
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN115,12,5.21,189.71,-0.88
 24,P,compressed air,CA-24,P,product water,PW-24,12,5.12,200.45,-0.96
 4,P,hot water return,HWR-04,P,domestic cold water,IV-04RK01,12,10.85,-263.48,78.95
@@ -2082,8 +1764,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 8,P,hot water return,IV-08TC20,F,sprinkler,SP-08TC20,12,14.94,228.06,63.6
 7,P,domestic cold water,CW-07,P,hot water return,HWR-07,12,-24.73,176.88,66.87
 10,P,nitrogen,N2-10,F,sprinkler,SP-10TC42,12,-1.22,253.28,55.04
-23,M,chilled water return,CHW-23,E,conduit B,DV-PD-23-8,11,-0.01,202.85,2.93
-24,M,chilled water return,CHW-24,E,conduit A,DV-PD-24-4,11,-0.01,202.85,-1.07
 6,P,vacuum drain,VD-06 joint to AV,T,fibre riser,BB-R-A,11,-5.24,-270.68,70.75
 6,M,heating water flow,HHW-06,P,condensate,IV-06TC02,11,-10.72,177.73,71.66
 10,M,heating water flow,HHW-10,P,condensate,IV-10TC03,11,-7.0,176.12,55.62
@@ -2143,6 +1823,5 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 11,P,domestic hot water,HW-11,P,domestic cold water,IV-11TC33,10,28.55,196.9,50.96
 3,F,sprinkler,SP-03,T,data ladder,DT-03/1,10,7.72,-266.92,82.94
 23,P,condensate,IV-23EN85,F,sprinkler,SP-23EN85,10,67.36,190.82,3.62
-23,M,return air,DOAS-23-3,E,conduit A,DV-AL-23EP09,10,-61.32,338.59,3.25
 10,P,hot water return,HWR-10,P,domestic cold water,IV-10TC24,10,-0.77,253.36,55.0
 24,P,condensate,IV-24EN110,F,sprinkler,SP-24EN93,10,49.05,200.68,-0.34
