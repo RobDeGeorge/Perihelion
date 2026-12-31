@@ -47,6 +47,33 @@ for k in (-1, 1):                                                               
     sign(sh, T(HX+1.5, .955, 1.7), (0, -1, 0), 2.4, .8, [('OXYGEN AHEAD', .2, .2), ('EVERYTHING BURNS IN IT', .13, -.04, YEL), ('EVEN YOUR SANDWICH', .13, -.25)], DRED, WHT, .02)
     print('door cut', [escape.cut(s, escape.frame((k*HX, WY, DZ), (-k, 0)), (-.955, -.38, .012), (.955, .8, 2.595)) for s in (sh, col)])
 
+# ------------------------------------------------------------------ ways out through the bow wall to stairs P, sheet A-297
+O_ = halls.OXY_OUT; OX, OH, OD, YL, YE = (O_[k] for k in ('x', 'half', 'door', 'lock', 'end')); xa, xb = OX-OH, OX+OH; GREEN_ = (.10, .42, .24)
+def out_way(z, sill, n):
+    f = z+sill; T = escape.frame((OX, YB, z), (0, -1)); top = f+2.4; print('way out', z, 'faces cut', [escape.cut(s, T, (-OD, -.5, sill+.012), (OD, .3, sill+2.1)) for s in (sh, col)])
+    for k in (-1, 1): solid(sh, (OX+k*OD, YB-.40, f), (OX+k*(OD+.19), YB+.03, f+2.1), PAINT, YEL)
+    solid(sh, (OX-OD-.19, YB-.40, f+2.1), (OX+OD+.19, YB+.03, f+2.28), PAINT, YEL); box(sh, (OX, YB-.42, f+2.19), (.9, .05, .07), GREEN); sign(sh, (OX, YB-.33, f+2.62), -YV, 1.9, .56, [('STAIRS P', .24, .10), ('WAY OUT.  NO HYDROGEN', .11, -.14, YEL)], GO)
+    for y0, y1 in ((YB+.17, YB+.30), (YL-.17, YL-.07), (YL+.07, YL+.17)):                     # walls the leaves slide into
+        for k in (-1, 1): solid(sh, (OX+k*OD, y0, f), (OX+k*OH, y1, f+2.1), HULL, CREAM)
+        solid(sh, (xa, y0, f+2.1), (xb, y1, top), HULL, CREAM); sill and solid(sh, (xa, y0, z), (xb, y1, f-.3), HULL, GREY)
+    for e, x in ((1, xa), (-1, xb)):
+        solid(sh, (x, YB+.17, z), (x-e*.1, YE, top), HULL, CREAM); a = YB+.31, YL-.18
+        box(sh, (x+e*.006, sum(a)/2, f+.62), (.012, a[1]-a[0], .5), PAINT, SKYB); box(sh, (x+e*.03, sum(a)/2, f+.10), (.06, a[1]-a[0], .2), PAINT, NAVY)
+    ye = YL+.4 if sill else YE; solid(sh, (xa, YB, f-.3), (xb, ye, f), HULL, GREY); quad(sh, xa, YB, xb, ye, f+.004, FLOOR, STEEL); solid(sh, (xa, YB+.17, top), (xb, YE, top+.1), HULL, GREY)
+    if sill:
+        solid(sh, (xa, YL+.17, z-.2), (xb, YE, z), HULL, GREY); quad(sh, xa, YL+.17, xb, YE, z+.004, FLOOR, STEEL); flight(wk, OX-.6, OX+.6, YL+.4, YL+.4+.28*n, f, z); solid(sh, (xa, YE-.1, z+2.6), (xb, YE, top), HULL, CREAM)
+        yp = YB-.92; solid(wk, (OX-.70, yp, f-.12), (OX+.70, YB-.1, f), HULL, GREY); quad(wk, OX-.7, yp, OX+.7, YB-.1, f+.005, FLOOR, STEEL); flight(wk, OX-.6, OX+.6, yp-.28*n, yp, z, f)
+        for k in (-1, 1): rail(wk, (OX+k*.65, yp, f), (OX+k*.65, YB-.42, f)); cyl(wk, (OX+k*.62, yp+.1, z), (OX+k*.62, yp+.1, f-.1), .05, None, 8, MECH, STEEL); cyl(col, (OX+k*.62, yp+.1, z), (OX+k*.62, yp+.1, f-.1), .05, None, 5)
+        sign(wk, (xb-.004, YE-1.1, z+2.35), (-1, 0, 0), 1.3, .6, [('NO LIFT', .19, .10), ('THE LIFT WAS ASKED.  IT SAID NO', .075, -.12, YEL)], NAVY, WHT, .02)
+    # the lock: first make the pressure equal, then the leaf slides
+    ym = (YB+YL)/2+.05; sign(wk, (xa+.004, ym, f+1.52), (1, 0, 0), 1.7, .84, [('LOCK', .26, .24, YEL), ('ONE DOOR AT A TIME', .13, 0), ('THEY ARE NOT ON SPEAKING TERMS', .075, -.17), ('VALVE FIRST.  THEN DOOR.  THEN PANIC', .07, -.30)], NAVY, WHT, .02)
+    sign(wk, (xb-.004, ym, f+1.52), (-1, 0, 0), 1.7, .84, [('YOUR CLOTHES ARE FULL OF OXYGEN', .10, .26, YEL), ('AIR THEM FOR 15 MINUTES', .10, .08), ('NO SPARKS.  NO SMOKING.', .10, -.09), ('NO TAP DANCING', .10, -.26)], DRED, WHT, .02)
+    for y in (YB+.62, YL-.50): cyl(wk, (xb-.10, y, f+.25), (xb-.10, y, f+1.2), .04, None, 10, PAINT, SKYB); handwheel(wk, (xb-.12, y, f+1.12), (-1, 0, 0), .11); cyl(wk, (xb-.012, y, f+1.5), (xb-.04, y, f+1.5), .09, None, 18, PAINT, WHT); box(wk, (xb-.045, y, f+1.53), (.004, .012, .07), PAINT, DRED)
+    for y in (ym, (YL+YE)/2+.1): box(sh, (OX, y, top-.03), (.3, 1.4, .06), WHITE)
+    UPR or SOCK.append((f'Light_Room_Way_Steps', V((OX+1.6, YB-1.0, f+2.3)))); UPR or box(sh, (OX+1.6, YB-.16, f+2.3), (.7, .12, .14), WHITE)
+    SOCK.extend([(f'Light_Room_Lock{z:.0f}', V((OX, ym, top-.35))), (f'Light_Room_Out{z:.0f}', V((OX, (YL+YE)/2+.1, top-.35)))])
+[out_way(*q) for q in O_['levels'] if F <= q[0] < C]
+
 if UPR:
     # ============================================================== THREE BALLS
     CY, CZ, RB = -288.6, F+12.5, 8.5; T1 = round(4/3*math.pi*(RB-.3)**3*1.141/10)*10; print('tonnes each', T1)
@@ -63,11 +90,12 @@ if UPR:
         for i in range(10):                                                                # it hangs in its legs at the middle, like all round tanks
             a = 2*math.pi*(i+.5)/10; q = V((x+(RB+.12)*math.cos(a), CY+(RB+.12)*math.sin(a), 0)); cyl(tk, q+UP*F, q+UP*(CZ+.6), .42, None, 14, HULL, CREAM); cyl(tk, q+UP*(CZ+.6), q+UP*(CZ+.85), .42, .1, 14, HULL, CREAM); cyl(tk, q+UP*F, q+UP*(F+.2), .75, None, 14, MECH, GUN); cyl(col, q+UP*F, q+UP*(CZ+.6), .44, None, 6); b = 2*math.pi*(i+1.5)/10; q2 = V((x+(RB+.12)*math.cos(b), CY+(RB+.12)*math.sin(b), 0)); cyl(tk, q+UP*(F+(.8 if i % 2 else 8.5)), q2+UP*(F+(8.5 if i % 2 else .8)), .09, None, 6, MECH, STEEL, False)
         lathe(col, (x, CY, CZ), [(RB*math.cos(a), RB*math.sin(a)) for a in [-math.pi/2+math.pi*i/8 for i in range(9)]], 16)
-        pipe(tk, [(x, CY, CZ-RB+.2), (x, CY, F+1.1), (x, YB+.1-.5, F+1.1), (x, YB-.5, F+3.0)], .4, ICE); pipe(tk, [(x, CY, CZ+RB-.1), (x, CY, C-1.9), (x, YA+.6, C-1.9)], .3, ICE)
-    pipe(wk, [(-HX, YA+.6, C-1.9), (HX, YA+.6, C-1.9)], .35, ICE); pipe(wk, [(-HX, YB-.5, F+3.0), (HX, YB-.5, F+3.0)], .45, ICE)
+        pipe(tk, [(x, CY, CZ-RB+.2), (x, CY, F+3.0), (x, YB-.5, F+3.0)], .4, ICE)      # high enough to walk under: the way out runs along this wall
+        pipe(tk, [(x, CY, CZ+RB-.1), (x, CY, C-1.9), (x, YA+.6, C-1.9)], .3, ICE)
+    pipe(wk, [(-HX, YA+.6, C-1.9), (HX, YA+.6, C-1.9)], .35, ICE); pipe(wk, [(-HX, YB-.5, F+3.0), (OX-1.7, YB-.5, F+3.0), (OX-1.7, YB-.5, F+5.9), (OX+1.7, YB-.5, F+5.9), (OX+1.7, YB-.5, F+3.0), (HX, YB-.5, F+3.0)], .45, ICE)      # over the door to stairs P
     # the room is the table: cushions and pockets
     for y, d in ((YA, 1), (YB, -1)):
-        for x0, x1 in ((-36.6, -1.9), (1.9, 36.6)): box(sh, ((x0+x1)/2, y+d*.75, F+.4), (x1-x0, .9, .8), CLOTH, shade(BAIZE, 1.2), .12); box(col, ((x0+x1)/2, y+d*.75, F+.4), (x1-x0, .9, .8)); [cabin.blob(sh, (lerp(x0, x1, u), y+d*.3, F+1.6), (.22, .22, .06), PAINT, IVORY, 1, 8) for u in (.25, .5, .75)]
+        for x0, x1 in ((-36.6, -1.9), (1.9, 36.6)) if d > 0 else ((-36.6, -1.9), (1.9, OX-.8), (OX+.8, 36.6)): box(sh, ((x0+x1)/2, y+d*.75, F+.4), (x1-x0, .9, .8), CLOTH, shade(BAIZE, 1.2), .12); box(col, ((x0+x1)/2, y+d*.75, F+.4), (x1-x0, .9, .8)); [cabin.blob(sh, (lerp(x0, x1, u), y+d*.3, F+1.6), (.22, .22, .06), PAINT, IVORY, 1, 8) for u in (.25, .5, .75)]
     for x, y in [(a, b) for a in (-37.4, 0, 37.4) for b in (YA+1.5, YB-1.5)]: cabin.disc(sh, (x, y, F+.012), (1, 0, 0), YV, 1.35, PAINT, COAL, 32); stores.torus(sh, (x, y, F+.03), (1, 0, 0), YV, 1.38, .07, BRASS, 32, 6)
     # gallery on deck 17, stairs to the floor
     L0, L1, M0, M1, SA, SB = 10.9, 12.3, 12.5, 13.9, -293.4, -287.
@@ -91,7 +119,7 @@ if UPR:
         for y, k in ((YA, 1), (YB, -1)): cyl(wk, (x, y+k*2.4, G-.3), (x, y+k*.1, G-3.2), .1, None, 6, PAINT, SKYB, False)
     # things to read and to play with
     sign(wk, (0, YA+.14, G+2.6), YV, 9., 2.6, [('PLEASE DO NOT BREAK', .8, .55), (f'EACH BALL HOLDS {T1:,} TONNES OF OXYGEN', .32, -.35, YEL), ('THE EIGHT GOES LAST', .26, -.9)], GO)
-    sign(wk, (-25, YA+.14, G+2.4), YV, 4.6, 1.8, [('RULES', .34, .56, YEL), ('ONE FOOT ON THE FLOOR', .22, .12), ('OR A MAGNET', .22, -.18), ('NO JUMP SHOTS.  AGAIN.', .22, -.56)], NAVY); sign(wk, (25, YA+.14, G+2.4), YV, 4.6, 1.8, [('IF ONE ROLLS', .34, .5, YEL), ('GO UP, NOT ACROSS', .24, 0), ('THEN CALL THE REFEREE', .22, -.45)], DRED)
+    sign(wk, (-25, YA+.14, G+2.4), YV, 4.6, 1.8, [('RULES', .34, .56, YEL), ('ONE FOOT ON THE FLOOR', .22, .12), ('OR A MAGNET', .22, -.18), ('NO JUMP SHOTS.  AGAIN.', .22, -.56)], NAVY); sign(wk, (25, YA+.14, G+2.4), YV, 4.6, 1.8, [('IF ONE ROLLS', .34, .5, YEL), ('OUT BY STAIRS P', .24, 0), ('THEN CALL THE REFEREE', .22, -.45)], DRED)
     a, b = V((-37.6, YB-3.4, F+.2)), V((-31.0, YB-.9, F+24.))
     for u0, u1, r0, r1, k in ((0, .02, .3, .32, COAL), (.02, .30, .32, .27, (.08, .03, .02)), (.30, .33, .27, .265, IVORY), (.33, .97, .265, .13, (.62, .42, .2)), (.97, .99, .13, .125, IVORY), (.99, 1., .125, .11, SKYB)): cyl(pr, a.lerp(b, u0), a.lerp(b, u1), r0, r1, 18, PAINT, k)
     cyl(col, a, a.lerp(b, .25), .35, None, 6)
@@ -153,6 +181,7 @@ else:
         [(box(s, (0, k*1.05, .45), (4.8, .36, .06), PAINT, WOOD, .01), [box(s, (e*2, k*1.05, .21), (.08, .3, .42), PAINT, OAK) for e in (-1, 1)], box(c, (0, k*1.05, .24), (4.8, .36, .48))) for k in (-1, 1)]
     put(5., YA+2.35, F, 0, long_); sign(wk, (5, YA+.14, F+3.2), YV, 5.6, 2.2, [("TODAY'S TASTING", .4, .72, YEL), ('NOTES OF: NOTHING', .27, .22), ('NOSE: RUNNING', .27, -.12), ('PAIRS WITH: HYDROGEN', .27, -.46), ('PLEASE NOT IN HERE', .2, -.82, YEL)], COAL)
     sign(wk, (-14, YA+.14, F+3.1), YV, 5.6, 2.2, [('NO CANDLES', .5, .62), ('NO MATCHES.  NO TOAST.', .27, .08), ('THIS IS OXYGEN.  THE BUCKET', .2, -.32, YEL), ('OF SAND WOULD BURN', .2, -.58, YEL)], DRED); [put(-17.6+.5*i, YA+.7, F, i, lambda s, c: pods.bucket(s, 0, 0, DRED)) for i in range(3)]
+    sign(wk, (10.2, YA+.14, F+3.2), YV, 3.6, 1.3, [('WAY OUT: BEHIND YOU', .24, .34), ('BETWEEN BARRELS 3 AND 4', .19, .02), ('THEN STAIRS P.  36 M UP.  NO LIFT', .13, -.28, YEL)], GO)
     sign(wk, (24, YA+.14, F+3.1), YV, 5.2, 1.8, [('NINE BARRELS', .42, .48), ('THEY ARE STEEL INSIDE', .24, -.02, YEL), ('THE WOOD KEEPS THE COLD IN', .2, -.36), ('AND THE MOOD UP', .2, -.64)], NAVY)
     def keg(s, c, r=.4, h=.95): lathe(s, (0, 0, 0), [(0, .04), (r*.82, .04), (r*.82, 0), (r*.95, h*.25), (r, h*.5), (r*.95, h*.75), (r*.82, h), (r*.82, h-.04), (0, h-.04)], 18, PAINT, OAK, False); [lathe(s, (0, 0, 0), [(r*q-.01, h*z-.03), (r*q+.012, h*z-.03), (r*q+.012, h*z+.03), (r*q-.01, h*z+.03)], 18, MECH, STEEL, False) for q, z in ((.90, .14), (.985, .36), (.985, .64), (.90, .86))]; cyl(c, (0, 0, 0), (0, 0, h), r, None, 8)
     for x, y in ((14.6, -299.2), (15.5, -299.2), (16.4, -299.2), (15.0, -298.3), (-30., -299.2), (-31., -299.2), (-23.6, -299.1)): put(x, y, F, x, keg)
@@ -173,12 +202,12 @@ QUICK = REN and len(sys.argv) > 6; lo = SIDE.lower(); vis = list(bpy.data.object
 if not QUICK: bake_ao(obs, made, 8, 32, .38)
 print('tris', {o.name: len(o.data.polygons) for o in vis if o.data and len(o.data.polygons) > 2000}, 'nodes', len(vis), 'lights', len(SOCK)); export(f'{OUT}/interior_oxy_{lo}.glb', vis, export_tangents=True)
 croot = add('OxyCollisionRoot'+SIDE, None); cs = [croot, add('OxyCollision'+SIDE, mesh(col, True), croot)]; export(f'{OUT}/interior_oxy_{lo}_collider.glb', cs, export_materials='NONE'); print('collider faces', len(cs[1].data.polygons))
-json.dump(dict(name='oxy_'+lo, label=('Upper' if UPR else 'Lower')+' oxygen room', file=f'interior_oxy_{lo}.glb', collider=f'interior_oxy_{lo}_collider.glb', min=[-WL+.05, F, -YB], max=[WL-.05, C, -YA], lights=[]), open(f'{OUT}/hall_oxy_{lo}.json', 'w'))
+json.dump(dict(name='oxy_'+lo, label=('Upper' if UPR else 'Lower')+' oxygen room', file=f'interior_oxy_{lo}.glb', collider=f'interior_oxy_{lo}_collider.glb', min=[-WL+.05, F, -YE], max=[WL-.05, C, -YA], lights=[]), open(f'{OUT}/hall_oxy_{lo}.json', 'w'))
 for o in cs: bpy.data.objects.remove(o)
 if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.055, .06, .065, 1)
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 2000 if 'Bay' in n else 160; l.color = (1, .92, .8); l.shadow_soft_size = .5; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
-    E = 1.7; VW = {'door': ((38, WY, G+E), (10, -288, G-3), 13), 'mid': ((13.4, -298.6, G+E), (0, -288, 19), 13), 'fore': ((-13, -280, G+E), (4, -290, 20), 13), 'floor': ((38, -297.5, F+E), (0, -287, F+6), 13), 'pool': ((-11.4, -292.4, F+E), (-14, -287, F+1.5), 15), 'cue': ((-28, -292, F+E), (-35, -281, F+6), 13), 'stair': ((6, -297.6, F+E), (14, -289, F+7), 13)} if UPR else {'out': ((33, -298.4, F+E), (39, WY, F+1.4), 18), 'door': ((38, WY, F+E), (10, -296, F+6), 13), 'heads': ((-3, -299.6, F+E), (4, -291, F+12), 12), 'table': ((1.4, -299.4, F+E), (7, -297, F+.9), 16), 'cat': ((-19.6, -297, F+E), (-24, -300, F+1.7), 18), 'under': ((7.2, -297.4, F+E), (7.2, -280, F+4), 14), 'end': ((-37.6, -299, F+E), (-15, -296, F+8), 13), 'back': ((-37.4, -279, F+E), (0, -279.4, F+8), 13)}
+    E = 1.7; VW = {'door': ((38, WY, G+E), (10, -288, G-3), 13), 'mid': ((13.4, -298.6, G+E), (0, -288, 19), 13), 'fore': ((-13, -280, G+E), (4, -290, 20), 13), 'floor': ((38, -297.5, F+E), (0, -287, F+6), 13), 'pool': ((-11.4, -292.4, F+E), (-14, -287, F+1.5), 15), 'cue': ((-28, -292, F+E), (-35, -281, F+6), 13), 'stair': ((6, -297.6, F+E), (14, -289, F+7), 13), 'outu': ((10.6, -284.6, F+E), (8.2, YB, F+2.6), 16), 'outg': ((5.6, YB-1.9, G+E), (8.6, YB, G+1.5), 16), 'lock': ((8.6, YB+.5, F+1.8+E), (8.1, YL, F+1.8+1.3), 14), 'down': ((8.3, YL+.5, F+1.8+E), (8.3, YE, F+1.0), 14)} if UPR else {'out': ((33, -298.4, F+E), (39, WY, F+1.4), 18), 'door': ((38, WY, F+E), (10, -296, F+6), 13), 'heads': ((-3, -299.6, F+E), (4, -291, F+12), 12), 'table': ((1.4, -299.4, F+E), (7, -297, F+.9), 16), 'cat': ((-19.6, -297, F+E), (-24, -300, F+1.7), 18), 'under': ((7.2, -297.4, F+E), (7.2, -280, F+4), 14), 'end': ((-37.6, -299, F+E), (-15, -296, F+8), 13), 'outl': ((10.9, YB-.6, F+E), (7.6, YB-.6, F+2.2), 14), 'back': ((-37.4, -279, F+E), (0, -279.4, F+8), 13)}
     VW.update(escape.VIEWS)
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; p, t = V(p), V(t); cam.matrix_local = M.Translation(p) @ (t-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/ox_{k}{lo}.png'; bpy.ops.render.render(write_still=True)

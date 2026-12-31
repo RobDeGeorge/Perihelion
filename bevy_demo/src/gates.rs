@@ -5,10 +5,13 @@ use bevy::{gltf::GltfExtras, prelude::*, world_serialization::WorldAssetRoot};
 use serde_json::Value;
 
 const OPENS_AT: f32 = 3.4;
+/// The doors of a lock stand 3.4 m apart, so they open for somebody closer.
+const LOCK_OPENS_AT: f32 = 2.2;
 
-/// A leaf stands with its lower inner corner at `shut` and slides along its own X.
-#[derive(Component)]
-struct Leaf { shut: Vec3, slide: f32, width: f32, height: f32, open: f32 }
+/// A leaf stands with its lower inner corner at `shut` and slides along its own X. `lock` is 0, or the number of an air lock: of its two doors
+/// (`door` 0 and 1) only the one nearer to you opens, and only while the other is shut.
+#[derive(Component, Default)]
+struct Leaf { shut: Vec3, slide: f32, width: f32, height: f32, open: f32, lock: usize, door: usize }
 
 #[derive(Component)]
 struct Gates;
@@ -33,15 +36,25 @@ fn find_leaves(mut commands: Commands, new: Query<(Entity, &Name, &Transform, &G
         if !name.starts_with("Gate_") { continue }
         let Ok(x) = serde_json::from_str::<Value>(&extras.value) else { continue };
         let number = |k: &str| x[k].as_f64().unwrap_or_default() as f32;
-        commands.entity(entity).insert(Leaf { shut: transform.translation, slide: number("slide"), width: number("width"), height: number("height"), open: 0.0 });
+        commands.entity(entity).insert(Leaf { shut: transform.translation, slide: number("slide"), width: number("width"), height: number("height"), open: 0.0, lock: number("lock") as usize, door: number("door") as usize });
     }
 }
 
 fn gates(time: Res<Time>, walker: Option<Single<&Walker>>, mut solids: ResMut<DynamicSolids>, mut leaves: Query<(&mut Transform, &mut Leaf)>) {
     let Some(walker) = walker else { return };
+    let mut locks = [[(f32::MAX, 0.0f32); 2]; 8];          // of each door: how far you are, how far it is open
+    for (_, leaf) in &leaves {
+        if leaf.lock > 0 { let door = &mut locks[leaf.lock % 8][leaf.door % 2]; *door = ((walker.feet - leaf.shut).length(), door.1.max(leaf.open)) }
+    }
     for (mut transform, mut leaf) in &mut leaves {
         let d = walker.feet - leaf.shut;
-        let near = d.xz().length() < OPENS_AT && d.y.abs() < 1.5;
+        let far = d.xz().length();
+        let free = leaf.lock == 0 || {
+            let doors = locks[leaf.lock % 8];
+            let (mine, other) = (doors[leaf.door % 2], doors[1 - leaf.door % 2]);
+            far < LOCK_OPENS_AT && mine.0 <= other.0 && other.1 == 0.0
+        };
+        let near = free && far < OPENS_AT && d.y.abs() < 1.5;
         let open = (leaf.open + if near { 1.6 } else { -1.1 } * time.delta_secs().min(0.05)).clamp(0.0, 1.0);
         if open != leaf.open {
             leaf.open = open;
@@ -66,7 +79,7 @@ mod tests {
         app.add_plugins(MinimalPlugins).insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(16))).init_resource::<DynamicSolids>()
             .add_systems(Update, ((|mut s: ResMut<DynamicSolids>| s.boxes.clear()), gates).chain());
         let turned = Transform::from_xyz(5.0, 8.0, 0.0).with_rotation(Quat::from_rotation_y(std::f32::consts::PI));
-        let [a, b] = [Transform::from_xyz(5.0, 8.0, 0.0), turned].map(|t| app.world_mut().spawn((t, Leaf { shut: t.translation, slide: 0.9, width: 0.95, height: 2.44, open: 0.0 })).id());
+        let [a, b] = [Transform::from_xyz(5.0, 8.0, 0.0), turned].map(|t| app.world_mut().spawn((t, Leaf { shut: t.translation, slide: 0.9, width: 0.95, height: 2.44, ..default() })).id());
         let me = app.world_mut().spawn(Walker { feet: Vec3::new(5.0, 8.0, 9.0), yaw: 0.0, pitch: 0.0 }).id();
         let x = |app: &App, e| app.world().get::<Transform>(e).unwrap().translation.x;
         for (z, y, open) in [(9.0, 8.0, false), (3.0, 8.0, true), (0.0, 8.0, true), (-3.0, 8.0, true), (-9.0, 8.0, false), (1.0, 4.0, false)] {
@@ -76,5 +89,23 @@ mod tests {
             assert!((x(&app, a) - 5.0 - out).abs() < 1e-4 && (x(&app, b) - 5.0 + out).abs() < 1e-4, "at z {z}");
             assert_eq!(app.world().resource::<DynamicSolids>().boxes.is_empty(), open);
         }
+    }
+
+    #[test]
+    fn a_lock_never_opens_both_doors() {
+        let mut app = App::new();
+        app.add_plugins(MinimalPlugins).insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(16))).init_resource::<DynamicSolids>()
+            .add_systems(Update, ((|mut s: ResMut<DynamicSolids>| s.boxes.clear()), gates).chain());
+        let doors = [0.0, 3.4].map(|z| Vec3::new(0.0, 0.0, z)).into_iter().enumerate().map(|(door, shut)| app.world_mut().spawn((Transform::from_translation(shut), Leaf { shut, slide: 0.5, width: 0.57, height: 2.1, lock: 1, door, ..default() })).id()).collect::<Vec<_>>();
+        let me = app.world_mut().spawn(Walker { feet: Vec3::new(0.0, 0.0, -4.0), yaw: 0.0, pitch: 0.0 }).id();
+        let open = |app: &App, i: usize| app.world().get::<Leaf>(doors[i]).unwrap().open;
+        let mut passed = [false; 2];
+        for step in 0..1200 {                              // walk through at 0.5 m/s
+            app.world_mut().get_mut::<Walker>(me).unwrap().feet.z = -4.0 + step as f32 * 0.01;
+            app.update();
+            assert!(open(&app, 0) == 0.0 || open(&app, 1) == 0.0, "both open at step {step}");
+            for i in 0..2 { passed[i] |= open(&app, i) == 1.0; }
+        }
+        assert!(passed[0] && passed[1] && open(&app, 1) == 0.0);
     }
 }

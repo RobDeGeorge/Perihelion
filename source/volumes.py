@@ -16,7 +16,7 @@ o = H.FORE; add('fore stores', -o['x'], o['x'], o['y0'], o['y1'], o['z0'], o['z1
 RL = {8: 3.1, 4: 1.7}
 for i, q in enumerate(H.REFUGES):        # refuges built into the walls: 2.3 m deep behind the wall
     (x, y, z), (nx, ny), l_ = q['p'], q['n'], RL[q['room']]; b = (x-2.3*max(nx, 0)-l_*abs(ny), y-2.3*max(ny, 0)-l_*abs(nx), x+2.3*max(-nx, 0)+l_*abs(ny), y+2.3*max(-ny, 0)+l_*abs(nx))
-    if q['wall']: V.append((f"refuge{i+1} {q['hall']}", box(*b), z, z+2.7))
+    if q['wall'] and not q.get('gone'): V.append((f"refuge{i+1} {q['hall']}", box(*b), z, z+2.7))
 p_ = H.PLANT; [V.append((f'{n} engine plant', Polygon([(-p_['hx'], p_['y0']), (p_['hx'], p_['y0']), (p_['hx'], p_['y1']), (-p_['hx'], p_['y1'])]).difference(Polygon([(-p_['block_x'], p_['y0']), (p_['block_x'], p_['y0']), (p_['block_x'], p_['block_y']), (-p_['block_x'], p_['block_y'])])), *p_[k])) for n, k in (('upper', 'up'), ('lower', 'low'))]
 s_ = H.SPINE; [V.append((f"spine cargo bays {'SP'[k < 0]}", Polygon([(k*s_['x0'], s_['y0']), (k*s_['x1'], s_['y0']), (k*s_['x1'], s_['y1']), (k*s_['x0'], s_['y1'])]), s_['z0'], s_['z1'])) for k in (1, -1)]
 n_ = H.NAC; yc = lambda u: n_['way_y']+n_['k']*(max(u, n_['u1'])-n_['u1'])
@@ -25,6 +25,7 @@ for k in (1, -1):
     for a, b, z0, z1 in ((83.05, 84.4, 0, 2.6), (84.4, 90, 0, 4.2), (90, 95, -4, 4.2), (95, 109, -4, .9), (109, 114, -8, .9), (114, 131, -8, -3.2), (131, 136, -12, -3.2), (136, 141.85, -12, -7.4)): V.append((f"way to the nacelle {'SP'[k < 0]} {a}", Polygon([(k*a, yc(a)+(n_['v'][0] if a > 84 else -.95)), (k*b, yc(b)+(n_['v'][0] if a > 84 else -.95)), (k*b, yc(b)+(n_['v'][1] if a > 84 else .95)), (k*a, yc(a)+(n_['v'][1] if a > 84 else .95))]).buffer(-.06), z0, z1))
 p_ = H.PROP; [V.extend([(f"propellant hall {'SP'[k < 0]}", Polygon([(k*x, y) for x, y in p_['outer']]), p_['floor'], p_['top']), (f"propellant hall, way in {'SP'[k < 0]}", Polygon([(k*(p_['way_x']-.95), -303.95), (k*(p_['way_x']+.95), -303.95), (k*(p_['way_x']+.95), -300.05), (k*(p_['way_x']-.95), -300.05)]), 0, 2.6)]) for k in (1, -1)]
 o_ = H.OXY; V.extend([(f'oxygen room, {n}', box(-o_['hx'], o_['y0'], o_['hx'], o_['y1']), *o_[k]) for n, k in (('upper', 'up'), ('lower', 'low'))]+[(f"oxygen room, way in {'SP'[k < 0]} {z:.0f}", box(*sorted((k*(o_['hx']+.05), k*(o_['wall']-.05)))[:1], o_['way_y']-.95, sorted((k*(o_['hx']+.05), k*(o_['wall']-.05)))[1], o_['way_y']+.95), z, z+2.6) for k in (1, -1) for z in (o_['walk'], o_['low'][0])])
+o_ = H.OXY_OUT; V.extend((f'oxygen room, way out {z:.0f}', box(o_['x']-.85, H.OXY['y1']+.05, o_['x']+.85, o_['end']-.02), z, z+u+2.45) for z, u, _ in o_['levels'])
 t_ = H.SHIELD; V.extend([('shield tank', box(-t_['hx'], t_['y0'], t_['hx'], t_['y1']), t_['z0'], t_['z1']), ('shield tank, way in', box(t_['x']-.95, t_['wall']+.05, t_['x']+.95, t_['y0']-.05), t_['deck'], t_['deck']+2.6)])
 t_ = H.CIST; V.append(('cistern', box(-t_['hx'], t_['y0'], t_['hx'], t_['y1']), t_['z0'], t_['z1'])); V.extend((f'cistern, way in {x:.0f}', box(x-.95, t_['wall']+.05, x+.95, t_['y0']-.05), t_['z0'], t_['z0']+2.6) for x in t_['ways'])
 w_ = H.TANK; [V.append((f"water tank {'SP'[k < 0]}", Polygon([(k*w_['x0'], w_['y0'])]+[(k*x, y) for y, x in w_['outer']]+[(k*w_['x0'], w_['y1'])]), w_['z0'], w_['z1'])) for k in (1, -1)]

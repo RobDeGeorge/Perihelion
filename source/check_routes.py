@@ -22,7 +22,8 @@ safe = []                                # (name, group, place): every door of o
 for d in json.load(open(f'{A}/layout.json')):
     for q in d['doors']:
         if q['kind'] == 'stair': safe.append((f"{q['label']} deck {round((92-d['floor'])/4)}", f"{q['label']} {round(q['p'][0])} {round(q['p'][1])}", (*q['p'], d['floor'])))
-for k, f in enumerate(H.REFUGES): safe.append((f"refuge {f['hall']} {k+1}", f'refuge {k+1}', (f['p'][0]+.7*f['n'][0], f['p'][1]+.7*f['n'][1], f['p'][2])))
+for k, f in enumerate(H.REFUGES): f.get('gone') or safe.append((f"refuge {f['hall']} {k+1}", f'refuge {k+1}', (f['p'][0]+.7*f['n'][0], f['p'][1]+.7*f['n'][1], f['p'][2])))
+o_ = H.OXY_OUT; safe += [(f'lock {z:.0f}', next(g for n, g, _ in safe if g.startswith('STAIRS P ')), (o_['x'], H.OXY['y1']+.7, z+u)) for z, u, _ in o_['levels']]      # the way to stairs P is protected from the lock on, as on sheet A-297; the door of the stairs is 12 m further
 near = []
 for n, g, p in safe:
     d, i = T.query(p)
