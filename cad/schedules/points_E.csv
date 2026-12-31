@@ -857,6 +857,7 @@ IL-J-1,"No emergency button pressed, channels 1 and 2",BI,,hard wire; the contro
 IL-J-1,"Refuges R132 to R141 empty, channels 1 and 2",BI,,hard wire; the controls set only shows it
 IL-J-1,"Cold: lead and ring under 25 K, vacuum good, channels 1 and 2",BI,,hard wire; the controls set only shows it
 IL-J-1,"No fire alarm, oxygen over 19.5 %, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Quench heaters ready, both sides, E-199F, channels 1 and 2",BI,,hard wire; the controls set only shows it
 IL-J-1,Permit to charge,BI,,hard wire
 IL-J-1,Channels differ,BI,,alarm after 0.5 s
 IL-E-1,Wheel 1: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"

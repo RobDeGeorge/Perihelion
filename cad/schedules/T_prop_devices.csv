@@ -1,33 +1,32 @@
 tag,kind,hall,made for,x,y,z,fibre m
 SP-PRS-1,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",63.84,-253.02,-31.5,
 SP-PRS-2,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",64.14,-294.74,-31.5,
-SP-PRS-3,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",44.7,-241.83,-31.5,
+SP-PRS-3,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",56.13,-228.96,-31.5,
 SP-PRS-4,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",64.47,-299.79,-31.5,
-SP-PRS-5,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-254.2,-31.5,
-SP-PRS-6,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-221.63,-31.5,
-SP-PRS-7,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",49.45,-288.66,-31.5,
-SP-PRS-8,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",70.4,-241.92,-31.5,
-SP-PRS-9,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",51.27,-299.79,-31.5,
-SP-PRS-10,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-253.0,-31.5,
-SP-PRS-11,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",75.88,-257.67,-31.5,
-ET-PRS-1,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.9,-274.33,-34.6,
-ET-PRS-2,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.64,-250.95,-34.6,
-ET-PRS-3,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-292.99,-34.6,
-CAM-PRS-1,camera,"Propellant hall, starboard","Class I, Division 1, Group B",64.99,-252.66,-31.0,102
-CAM-PRS-2,camera,"Propellant hall, starboard","Class I, Division 1, Group B",69.29,-292.61,-31.0,64
-CAM-PRS-3,camera,"Propellant hall, starboard","Class I, Division 1, Group B",46.47,-299.79,-31.0,73
-CAM-PRS-4,camera,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-238.93,-31.0,138
-RA-PRS-1,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",77.75,-267.71,-31.5,98
-RA-PRS-2,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",74.14,-246.63,-31.5,115
-GR-PRS-1,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-275.82,-33.4,104
-SP-PRS-12,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",45.98,-266.38,4.5,
-SP-PRS-13,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",61.03,-299.41,4.5,
-SP-PRS-14,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",64.42,-239.87,4.5,
-SP-PRS-15,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",77.09,-274.89,4.5,
-SP-PRS-16,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-226.45,4.5,
-SP-PRS-17,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-263.13,4.5,
-SP-PRS-18,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",78.41,-280.71,4.5,
-SP-PRS-19,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-254.23,4.5,
+SP-PRS-5,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",43.99,-272.78,-31.5,
+SP-PRS-6,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-227.63,-31.5,
+SP-PRS-7,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",58.33,-286.13,-31.5,
+SP-PRS-8,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",71.74,-244.7,-31.5,
+SP-PRS-9,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",76.26,-255.78,-31.5,
+SP-PRS-10,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",47.61,-215.65,-31.5,
+ET-PRS-1,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",43.99,-273.98,-34.6,
+ET-PRS-2,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-254.2,-34.6,
+ET-PRS-3,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.33,-294.07,-34.6,
+CAM-PRS-1,camera,"Propellant hall, starboard","Class I, Division 1, Group B",65.8,-260.86,-31.0,93
+CAM-PRS-2,camera,"Propellant hall, starboard","Class I, Division 1, Group B",64.99,-252.66,-31.0,102
+CAM-PRS-3,camera,"Propellant hall, starboard","Class I, Division 1, Group B",77.45,-265.32,-31.0,99
+CAM-PRS-4,camera,"Propellant hall, starboard","Class I, Division 1, Group B",45.32,-266.72,-31.0,107
+RA-PRS-1,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",63.97,-251.42,-31.5,104
+RA-PRS-2,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",58.02,-267.85,-31.5,94
+GR-PRS-1,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",42.9,-274.33,-33.4,105
+SP-PRS-11,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",45.98,-266.38,4.5,
+SP-PRS-12,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",61.03,-299.41,4.5,
+SP-PRS-13,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",64.42,-239.87,4.5,
+SP-PRS-14,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",77.09,-274.89,4.5,
+SP-PRS-15,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-226.45,4.5,
+SP-PRS-16,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-263.13,4.5,
+SP-PRS-17,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",78.41,-280.71,4.5,
+SP-PRS-18,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-254.23,4.5,
 ET-PRS-4,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",44.23,-276.54,1.4,
 ET-PRS-5,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",58.45,-299.79,1.4,
 ET-PRS-6,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-261.43,1.4,
@@ -41,13 +40,13 @@ RA-PRS-4,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group 
 RA-PRS-5,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group B",65.48,-240.43,4.5,87
 GR-PRS-2,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",43.03,-276.54,2.6,71
 GR-PRS-3,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",63.13,-299.79,2.6,28
-SP-PRS-20,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",45.84,-270.94,28.5,
-SP-PRS-21,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",77.79,-296.64,28.5,
-SP-PRS-22,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",67.85,-242.16,28.5,
-SP-PRS-23,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.94,-224.24,28.5,
-SP-PRS-24,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",47.63,-286.54,28.5,
-SP-PRS-25,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.64,-261.73,28.5,
-SP-PRS-26,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",70.18,-244.88,28.5,
+SP-PRS-19,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",45.84,-270.94,28.5,
+SP-PRS-20,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",77.79,-296.64,28.5,
+SP-PRS-21,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",67.85,-242.16,28.5,
+SP-PRS-22,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.94,-224.24,28.5,
+SP-PRS-23,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",47.63,-286.54,28.5,
+SP-PRS-24,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",42.64,-261.73,28.5,
+SP-PRS-25,horn speaker,"Propellant hall, starboard","Class I, Division 1, Group B",70.18,-244.88,28.5,
 ET-PRS-7,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",44.13,-276.54,25.4,
 ET-PRS-8,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.21,-259.68,25.4,
 ET-PRS-9,emergency telephone,"Propellant hall, starboard","Class I, Division 1, Group B",42.33,-294.07,25.4,
@@ -60,35 +59,34 @@ RA-PRS-7,radio antenna,"Propellant hall, starboard","Class I, Division 1, Group 
 GR-PRS-4,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",42.93,-276.54,26.6,95
 SP-PRP-1,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-63.84,-253.02,-31.5,
 SP-PRP-2,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-64.14,-294.74,-31.5,
-SP-PRP-3,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-44.7,-241.83,-31.5,
+SP-PRP-3,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-56.13,-228.96,-31.5,
 SP-PRP-4,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-64.47,-299.79,-31.5,
-SP-PRP-5,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-254.2,-31.5,
-SP-PRP-6,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-221.63,-31.5,
-SP-PRP-7,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-49.45,-288.66,-31.5,
-SP-PRP-8,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-70.4,-241.92,-31.5,
-SP-PRP-9,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-51.27,-299.79,-31.5,
-SP-PRP-10,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-253.0,-31.5,
-SP-PRP-11,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-75.88,-257.67,-31.5,
-ET-PRP-1,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.9,-274.33,-34.6,
-ET-PRP-2,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.64,-250.95,-34.6,
-ET-PRP-3,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-292.99,-34.6,
-CAM-PRP-1,camera,"Propellant hall, port","Class I, Division 1, Group B",-64.99,-252.66,-31.0,102
-CAM-PRP-2,camera,"Propellant hall, port","Class I, Division 1, Group B",-69.29,-292.61,-31.0,64
-CAM-PRP-3,camera,"Propellant hall, port","Class I, Division 1, Group B",-46.47,-299.79,-31.0,73
-CAM-PRP-4,camera,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-238.93,-31.0,138
-RA-PRP-1,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-77.75,-267.71,-31.5,98
-RA-PRP-2,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-74.14,-246.63,-31.5,115
-GR-PRP-1,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-275.82,-33.4,104
-SP-PRP-12,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-265.08,4.5,
-SP-PRP-13,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-60.79,-299.52,4.5,
-SP-PRP-14,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-51.84,-240.26,4.5,
-SP-PRP-15,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-72.27,-250.35,4.5,
-SP-PRP-16,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-56.96,-230.6,4.5,
-SP-PRP-17,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-46.26,-223.64,4.5,
-SP-PRP-18,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-78.21,-278.76,4.5,
-SP-PRP-19,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-257.38,4.5,
-SP-PRP-20,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-72.05,-249.17,4.5,
-SP-PRP-21,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-43.43,-244.9,4.5,
+SP-PRP-5,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-43.99,-272.78,-31.5,
+SP-PRP-6,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-227.63,-31.5,
+SP-PRP-7,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-58.33,-286.13,-31.5,
+SP-PRP-8,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-71.74,-244.7,-31.5,
+SP-PRP-9,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-76.26,-255.78,-31.5,
+SP-PRP-10,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-47.61,-215.65,-31.5,
+ET-PRP-1,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-43.99,-273.98,-34.6,
+ET-PRP-2,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-254.2,-34.6,
+ET-PRP-3,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.33,-294.07,-34.6,
+CAM-PRP-1,camera,"Propellant hall, port","Class I, Division 1, Group B",-65.8,-260.86,-31.0,93
+CAM-PRP-2,camera,"Propellant hall, port","Class I, Division 1, Group B",-64.99,-252.66,-31.0,102
+CAM-PRP-3,camera,"Propellant hall, port","Class I, Division 1, Group B",-77.45,-265.32,-31.0,99
+CAM-PRP-4,camera,"Propellant hall, port","Class I, Division 1, Group B",-45.32,-266.72,-31.0,107
+RA-PRP-1,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-63.97,-251.42,-31.5,104
+RA-PRP-2,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-58.02,-267.85,-31.5,94
+GR-PRP-1,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-42.9,-274.33,-33.4,105
+SP-PRP-11,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-265.08,4.5,
+SP-PRP-12,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-60.79,-299.52,4.5,
+SP-PRP-13,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-51.84,-240.26,4.5,
+SP-PRP-14,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-72.27,-250.35,4.5,
+SP-PRP-15,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-56.96,-230.6,4.5,
+SP-PRP-16,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-46.26,-223.64,4.5,
+SP-PRP-17,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-78.21,-278.76,4.5,
+SP-PRP-18,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-257.38,4.5,
+SP-PRP-19,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-72.05,-249.17,4.5,
+SP-PRP-20,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-43.43,-244.9,4.5,
 ET-PRP-4,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-43.48,-276.54,1.4,
 ET-PRP-5,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-59.07,-299.41,1.4,
 ET-PRP-6,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-71.72,-248.02,1.4,
@@ -104,13 +102,13 @@ RA-PRP-4,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-7
 RA-PRP-5,radio antenna,"Propellant hall, port","Class I, Division 1, Group B",-53.43,-241.88,4.5,98
 GR-PRP-2,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-44.68,-276.54,2.6,70
 GR-PRP-3,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-62.85,-299.79,2.6,28
-SP-PRP-22,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-45.84,-270.94,28.5,
-SP-PRP-23,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-77.79,-296.64,28.5,
-SP-PRP-24,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-67.85,-242.16,28.5,
-SP-PRP-25,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.94,-224.24,28.5,
-SP-PRP-26,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-47.63,-286.54,28.5,
-SP-PRP-27,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.64,-261.73,28.5,
-SP-PRP-28,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-70.18,-244.88,28.5,
+SP-PRP-21,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-45.84,-270.94,28.5,
+SP-PRP-22,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-77.79,-296.64,28.5,
+SP-PRP-23,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-67.85,-242.16,28.5,
+SP-PRP-24,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.94,-224.24,28.5,
+SP-PRP-25,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-47.63,-286.54,28.5,
+SP-PRP-26,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-42.64,-261.73,28.5,
+SP-PRP-27,horn speaker,"Propellant hall, port","Class I, Division 1, Group B",-70.18,-244.88,28.5,
 ET-PRP-7,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-44.13,-276.54,25.4,
 ET-PRP-8,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.21,-259.68,25.4,
 ET-PRP-9,emergency telephone,"Propellant hall, port","Class I, Division 1, Group B",-42.33,-294.07,25.4,
@@ -247,41 +245,41 @@ GR-CST-1,gas alarm repeater,Cistern,"IP67, power only with a permit",-25.0,-379.
 GR-CST-2,gas alarm repeater,Cistern,"IP67, power only with a permit",15.0,-378.25,-45.4,57
 SP-JMP-1,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-244.2,-31.5,
 SP-JMP-2,horn speaker,Jump drive hall,"no iron, power off before the jump",-2.93,-207.37,-31.5,
-SP-JMP-3,horn speaker,Jump drive hall,"no iron, power off before the jump",32.3,-223.96,-31.5,
+SP-JMP-3,horn speaker,Jump drive hall,"no iron, power off before the jump",32.3,-224.0,-31.5,
 SP-JMP-4,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.52,-237.51,-31.5,
-SP-JMP-5,horn speaker,Jump drive hall,"no iron, power off before the jump",-21.42,-201.31,-31.5,
+SP-JMP-5,horn speaker,Jump drive hall,"no iron, power off before the jump",-19.83,-204.3,-31.5,
 SP-JMP-6,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-256.19,-31.5,
-SP-JMP-7,horn speaker,Jump drive hall,"no iron, power off before the jump",26.78,-190.52,-31.5,
+SP-JMP-7,horn speaker,Jump drive hall,"no iron, power off before the jump",32.13,-190.64,-31.5,
 SP-JMP-8,horn speaker,Jump drive hall,"no iron, power off before the jump",37.48,-231.52,-31.5,
-SP-JMP-9,horn speaker,Jump drive hall,"no iron, power off before the jump",-31.67,-190.5,-31.5,
-SP-JMP-10,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-214.02,-31.5,
-SP-JMP-11,horn speaker,Jump drive hall,"no iron, power off before the jump",-11.68,-230.39,-31.5,
-SP-JMP-12,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.79,-231.78,-31.5,
+SP-JMP-9,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-214.02,-31.5,
+SP-JMP-10,horn speaker,Jump drive hall,"no iron, power off before the jump",-31.67,-190.5,-31.5,
+SP-JMP-11,horn speaker,Jump drive hall,"no iron, power off before the jump",-10.65,-227.75,-31.5,
 ET-JMP-1,emergency telephone,Jump drive hall,"no iron, power off before the jump",-29.71,-208.64,-34.6,
 ET-JMP-2,emergency telephone,Jump drive hall,"no iron, power off before the jump",31.44,-242.51,-34.6,
 ET-JMP-3,emergency telephone,Jump drive hall,"no iron, power off before the jump",-6.56,-225.44,-34.6,
 ET-JMP-4,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.85,-211.62,-34.6,
 ET-JMP-5,emergency telephone,Jump drive hall,"no iron, power off before the jump",-37.79,-261.39,-34.6,
-CAM-JMP-1,camera,Jump drive hall,"no iron, power off before the jump",10.65,-223.26,-31.0,166
-CAM-JMP-2,camera,Jump drive hall,"no iron, power off before the jump",-2.85,-246.17,-31.0,153
-CAM-JMP-3,camera,Jump drive hall,"no iron, power off before the jump",-19.83,-204.31,-31.0,211
-RA-JMP-1,radio antenna,Jump drive hall,"no iron, power off before the jump",-10.65,-224.14,-31.5,183
-RA-JMP-2,radio antenna,Jump drive hall,"no iron, power off before the jump",2.85,-258.59,-31.5,135
+CAM-JMP-1,camera,Jump drive hall,"no iron, power off before the jump",-10.65,-224.15,-31.0,182
+CAM-JMP-2,camera,Jump drive hall,"no iron, power off before the jump",2.85,-246.6,-31.0,146
+CAM-JMP-3,camera,Jump drive hall,"no iron, power off before the jump",3.1,-206.86,-31.0,186
+CAM-JMP-4,camera,Jump drive hall,"no iron, power off before the jump",31.9,-222.96,-31.0,188
+RA-JMP-1,radio antenna,Jump drive hall,"no iron, power off before the jump",10.65,-224.44,-31.5,166
+RA-JMP-2,radio antenna,Jump drive hall,"no iron, power off before the jump",-2.85,-258.16,-31.5,141
 GR-JMP-1,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-31.49,-208.54,-33.4,221
 GR-JMP-2,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",29.71,-243.12,-33.4,168
-SP-JMP-13,horn speaker,Jump drive hall,"no iron, power off before the jump",-23.02,-200.26,4.5,
-SP-JMP-14,horn speaker,Jump drive hall,"no iron, power off before the jump",22.65,-200.26,4.5,
-SP-JMP-15,horn speaker,Jump drive hall,"no iron, power off before the jump",-20.96,-251.74,4.5,
-SP-JMP-16,horn speaker,Jump drive hall,"no iron, power off before the jump",22.75,-251.74,4.5,
-SP-JMP-17,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.37,-219.64,4.5,
-SP-JMP-18,horn speaker,Jump drive hall,"no iron, power off before the jump",37.36,-231.67,4.5,
-SP-JMP-19,horn speaker,Jump drive hall,"no iron, power off before the jump",7.37,-251.74,4.5,
-SP-JMP-20,horn speaker,Jump drive hall,"no iron, power off before the jump",-33.44,-243.73,4.5,
-SP-JMP-21,horn speaker,Jump drive hall,"no iron, power off before the jump",28.65,-200.26,4.5,
-SP-JMP-22,horn speaker,Jump drive hall,"no iron, power off before the jump",-12.56,-251.74,4.5,
-SP-JMP-23,horn speaker,Jump drive hall,"no iron, power off before the jump",-31.67,-190.5,4.5,
-SP-JMP-24,horn speaker,Jump drive hall,"no iron, power off before the jump",37.79,-227.22,4.5,
-SP-JMP-25,horn speaker,Jump drive hall,"no iron, power off before the jump",2.89,-192.42,4.5,
+SP-JMP-12,horn speaker,Jump drive hall,"no iron, power off before the jump",-23.02,-200.26,4.5,
+SP-JMP-13,horn speaker,Jump drive hall,"no iron, power off before the jump",22.65,-200.26,4.5,
+SP-JMP-14,horn speaker,Jump drive hall,"no iron, power off before the jump",-20.96,-251.74,4.5,
+SP-JMP-15,horn speaker,Jump drive hall,"no iron, power off before the jump",22.75,-251.74,4.5,
+SP-JMP-16,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.37,-219.64,4.5,
+SP-JMP-17,horn speaker,Jump drive hall,"no iron, power off before the jump",37.36,-231.67,4.5,
+SP-JMP-18,horn speaker,Jump drive hall,"no iron, power off before the jump",7.37,-251.74,4.5,
+SP-JMP-19,horn speaker,Jump drive hall,"no iron, power off before the jump",-33.44,-243.73,4.5,
+SP-JMP-20,horn speaker,Jump drive hall,"no iron, power off before the jump",28.65,-200.26,4.5,
+SP-JMP-21,horn speaker,Jump drive hall,"no iron, power off before the jump",-12.56,-251.74,4.5,
+SP-JMP-22,horn speaker,Jump drive hall,"no iron, power off before the jump",-31.67,-190.5,4.5,
+SP-JMP-23,horn speaker,Jump drive hall,"no iron, power off before the jump",37.79,-227.22,4.5,
+SP-JMP-24,horn speaker,Jump drive hall,"no iron, power off before the jump",2.89,-192.42,4.5,
 ET-JMP-6,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-260.3,1.4,
 ET-JMP-7,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-198.42,1.4,
 ET-JMP-8,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.89,-259.91,1.4,
@@ -289,10 +287,10 @@ ET-JMP-9,emergency telephone,Jump drive hall,"no iron, power off before the jump
 ET-JMP-10,emergency telephone,Jump drive hall,"no iron, power off before the jump",-33.44,-210.32,1.4,
 ET-JMP-11,emergency telephone,Jump drive hall,"no iron, power off before the jump",7.16,-254.96,1.4,
 ET-JMP-12,emergency telephone,Jump drive hall,"no iron, power off before the jump",33.44,-241.94,1.4,
-CAM-JMP-4,camera,Jump drive hall,"no iron, power off before the jump",37.36,-219.86,5.0,161
-CAM-JMP-5,camera,Jump drive hall,"no iron, power off before the jump",-37.36,-214.33,5.0,183
-CAM-JMP-6,camera,Jump drive hall,"no iron, power off before the jump",-37.79,-260.19,5.0,138
-CAM-JMP-7,camera,Jump drive hall,"no iron, power off before the jump",37.79,-236.12,5.0,145
+CAM-JMP-5,camera,Jump drive hall,"no iron, power off before the jump",37.36,-219.86,5.0,161
+CAM-JMP-6,camera,Jump drive hall,"no iron, power off before the jump",-37.36,-214.33,5.0,183
+CAM-JMP-7,camera,Jump drive hall,"no iron, power off before the jump",-37.79,-260.19,5.0,138
+CAM-JMP-8,camera,Jump drive hall,"no iron, power off before the jump",37.79,-236.12,5.0,145
 RA-JMP-3,radio antenna,Jump drive hall,"no iron, power off before the jump",-11.24,-200.26,4.5,171
 RA-JMP-4,radio antenna,Jump drive hall,"no iron, power off before the jump",9.45,-200.26,4.5,153
 GR-JMP-3,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",2.89,-253.26,2.6,106
