@@ -11,17 +11,17 @@ PCHP-24-5,Primary chilled water pump,24EN110,61.7,95,8.6,11.0,A,duty
 CWP-24-5,Condenser water pump,24EN110,71.7,165,17.4,22.0,A,duty
 PCHP-24-6,Primary chilled water pump,24EN138,61.7,95,8.6,11.0,B,standby
 CWP-24-6,Condenser water pump,24EN138,71.7,165,17.4,22.0,B,standby
-SCHP-24-1,Secondary chilled water pump,24EN109,61.7,265,24.0,30.0,A,duty
-SCHP-24-2,Secondary chilled water pump,24EN120,61.7,265,24.0,30.0,B,duty
-SCHP-24-3,Secondary chilled water pump,24EN131,61.7,265,24.0,30.0,A,duty
-SCHP-24-4,Secondary chilled water pump,24EN121,61.7,265,24.0,30.0,B,duty
-SCHP-24-5,Secondary chilled water pump,24EN110,61.7,265,24.0,30.0,A,duty
-SCHP-24-6,Secondary chilled water pump,24EN138,61.7,265,24.0,30.0,B,standby
+SCHP-24-1,Secondary chilled water pump,24EN109,61.7,270,24.5,30.0,A,duty
+SCHP-24-2,Secondary chilled water pump,24EN120,61.7,270,24.5,30.0,B,duty
+SCHP-24-3,Secondary chilled water pump,24EN131,61.7,270,24.5,30.0,A,duty
+SCHP-24-4,Secondary chilled water pump,24EN121,61.7,270,24.5,30.0,B,duty
+SCHP-24-5,Secondary chilled water pump,24EN110,61.7,270,24.5,30.0,A,duty
+SCHP-24-6,Secondary chilled water pump,24EN138,61.7,270,24.5,30.0,B,standby
 HHWP-13-1,Heating water pump,13TC06,33.2,460,22.4,30.0,A,duty
 HHWP-13-2,Heating water pump,13TC06,33.2,460,22.4,30.0,B,standby
-NH3P-F-1,"Ammonia loop pump, outside the pressure hull",outside,267.5,185,72.8,90.0,A,duty
-NH3P-F-2,"Ammonia loop pump, outside the pressure hull",outside,267.5,185,72.8,90.0,B,duty
-NH3P-F-3,"Ammonia loop pump, outside the pressure hull",outside,267.5,185,72.8,90.0,A,standby
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",outside,268.8,185,73.1,90.0,A,duty
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",outside,268.8,185,73.1,90.0,B,duty
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull",outside,268.8,185,73.1,90.0,A,standby
 FWP-24-1,"Condenser water pump, fabrication hall",24EN138,37.5,165,9.1,11.0,A,duty
 FWP-24-2,"Condenser water pump, fabrication hall",24EN138,37.5,165,9.1,11.0,B,standby
 PCHP-03-1,Primary chilled water pump,03RC08,39.8,95,5.6,7.5,A,duty
@@ -32,20 +32,20 @@ PCHP-05-3,Primary chilled water pump,05RC08,39.8,95,5.6,7.5,A,duty
 CWP-05-3,Condenser water pump,05RC08,46.2,190,12.9,15.0,A,duty
 PCHP-06-4,Primary chilled water pump,06RC10,39.8,95,5.6,7.5,B,standby
 CWP-06-4,Condenser water pump,06RC10,46.2,190,12.9,15.0,B,standby
-SCHP-03-1,Secondary chilled water pump,03RC08,39.8,255,14.9,18.5,A,duty
-SCHP-04-2,Secondary chilled water pump,04RC08,39.8,255,14.9,18.5,B,duty
-SCHP-05-3,Secondary chilled water pump,05RC08,39.8,255,14.9,18.5,A,duty
-SCHP-06-4,Secondary chilled water pump,06RC10,39.8,255,14.9,18.5,B,standby
+SCHP-03-1,Secondary chilled water pump,03RC08,39.8,265,15.5,18.5,A,duty
+SCHP-04-2,Secondary chilled water pump,04RC08,39.8,265,15.5,18.5,B,duty
+SCHP-05-3,Secondary chilled water pump,05RC08,39.8,265,15.5,18.5,A,duty
+SCHP-06-4,Secondary chilled water pump,06RC10,39.8,265,15.5,18.5,B,standby
 HHWP-03-1,Heating water pump,03RC08,8.0,335,3.9,5.5,A,duty
 HHWP-04-2,Heating water pump,04RC08,8.0,335,3.9,5.5,B,standby
 NH3P-A-1,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,A,duty
 NH3P-A-2,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,A,standby
 NH3P-A-3,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,B,duty
 NH3P-A-4,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,B,standby
-BCWP-23-1,Condenser water pump to the heat exchanger hall,-,73.6,210,22.7,30.0,A,standby
-BCWP-23-2,Condenser water pump to the heat exchanger hall,-,73.6,210,22.7,30.0,B,standby
-BSWP-23-1,Shield water pump of the second way out,-,40.0,95,5.6,7.5,B,standby
-BSWP-23-2,Shield water pump of the second way out,-,40.0,95,5.6,7.5,B,standby
+BCWP-23-1,Condenser water pump to the heat exchanger hall,-,73.8,210,22.8,30.0,A,standby
+BCWP-23-2,Condenser water pump to the heat exchanger hall,-,73.8,210,22.8,30.0,B,standby
+BSWP-23-1,Shield water pump of the second way out,-,40.1,95,5.6,7.5,B,standby
+BSWP-23-2,Shield water pump of the second way out,-,40.1,95,5.6,7.5,B,standby
 NCHP-32-1,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,A,duty
 NCHP-32-2,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,B,standby
 NCHP-32-3,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,A,duty

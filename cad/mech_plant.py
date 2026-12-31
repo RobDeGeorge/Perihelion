@@ -264,7 +264,7 @@ def _design(M):
             if h.part == part: q.rows.append((h.name+', allowance', h.cool)); q.conn += h.cool
         if part == 'fwd' and D.lobby: q.rows.append(('Lift lobby of deck 29', D.lobby.cool)); q.conn += D.lobby.cool
         q.plates = (sum(r.plate for r in rr)/1000, CORR_M2[part]*MM.PLATE/1000, sum(h.plate for h in D.halls if h.part == part and h.k != 'NAC'), sum(h.plate for h in D.halls if h.part == part and h.k == 'NAC'))      # kW of the field plates: rooms, corridors, halls, nacelle halls
-        if part == 'fwd': q.rows.append((f'Field plates, {MM.PLATE:g} W/m2: rooms and corridors; halls are in their rows', sum(q.plates[:2]))); q.conn += q.plates[1]
+        if part == 'fwd': q.rows.append((f'Field plates, {MM.PLATE:g} W/m2: rooms and corridors; halls are in their rows', sum(q.plates[:2])))      # corridors have no coils of their own: not in q.conn
         cc = sum(c.cool for c in D.corr if c.part == part); q.rows.append(('Corridors without rooms', cc)); q.conn += cc
         q.sub = sum(v for _, v in q.rows); q.pumps = .035*q.sub; q.rows.append(('Chilled water pumps, 3.5 %', q.pumps)); q.block = q.sub+q.pumps; q.loss = sum(r.loss for r in rr)/1000
         q.heat = (Gd.reheat if part == 'fwd' else 0)+q.loss+sum(u.q for u in us)/1000*RC*(T_HEAT-T_OFF)*.35+sum(RC*r.s*(B.T_DB[0]-T_HEAT) for r in rr)/1000    # third term: DOAS reheat is needed only while the block runs at part load

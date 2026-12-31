@@ -1,5 +1,5 @@
 circuit,pipe,through,x,y,z,mm
-CWF-24-1,cold,deck 24,63.00,182.06,-4.20,333
+CWF-24-1,cold,deck 24,63.00,181.99,-4.20,333
 CWF-24-1,cold,shoulder of the hull,63.00,149.60,-5.40,333
 CWF-24-1,warm,deck 24,63.45,181.62,-4.20,333
 CWF-24-1,warm,shoulder of the hull,63.45,149.60,-5.40,333
@@ -11,7 +11,7 @@ CWF-24-3,cold,deck 24,39.50,162.77,-4.20,333
 CWF-24-3,cold,shoulder of the hull,39.50,149.60,-5.40,333
 CWF-24-3,warm,deck 24,39.95,162.33,-4.20,333
 CWF-24-3,warm,shoulder of the hull,39.95,149.60,-5.40,333
-CWF-24-4,cold,deck 24,-58.60,182.06,-4.20,333
+CWF-24-4,cold,deck 24,-58.60,181.99,-4.20,333
 CWF-24-4,cold,shoulder of the hull,-58.60,149.60,-5.40,333
 CWF-24-4,warm,deck 24,-58.15,181.62,-4.20,333
 CWF-24-4,warm,shoulder of the hull,-58.15,149.60,-5.40,333
@@ -47,20 +47,20 @@ CWF-FAB,cold,deck 24,-39.40,163.90,-4.20,279
 CWF-FAB,cold,shoulder of the hull,-39.40,149.60,-5.40,279
 CWF-FAB,warm,deck 24,-39.85,163.90,-4.20,279
 CWF-FAB,warm,shoulder of the hull,-39.85,149.60,-5.40,279
-CWH-S,cold,gallery z 0 to roof of the cold bay,76.40,-363.90,24.00,383
-CWH-S,cold,hull,76.40,-363.90,47.30,383
+CWH-S,cold,gallery z 0 to roof of the cold bay,76.40,-367.10,24.00,383
+CWH-S,cold,hull,76.40,-367.10,47.23,383
 CWH-S,cold,gallery z 0 to roof of the cold bay,29.85,-188.30,24.00,383
 CWH-S,cold,hull,29.85,-188.30,43.60,383
-CWH-S,warm,gallery z 0 to roof of the cold bay,76.40,-363.30,24.00,383
-CWH-S,warm,hull,76.40,-363.30,47.31,383
+CWH-S,warm,gallery z 0 to roof of the cold bay,76.40,-366.50,24.00,383
+CWH-S,warm,hull,76.40,-366.50,47.24,383
 CWH-S,warm,gallery z 0 to roof of the cold bay,30.40,-188.30,24.00,383
 CWH-S,warm,hull,30.40,-188.30,43.60,383
-CWH-P,cold,gallery z 0 to roof of the cold bay,-76.40,-363.90,24.00,383
-CWH-P,cold,hull,-76.40,-363.90,47.30,383
+CWH-P,cold,gallery z 0 to roof of the cold bay,-76.40,-367.10,24.00,383
+CWH-P,cold,hull,-76.40,-367.10,47.23,383
 CWH-P,cold,gallery z 0 to roof of the cold bay,-29.85,-188.30,24.00,383
 CWH-P,cold,hull,-29.85,-188.30,43.60,383
-CWH-P,warm,gallery z 0 to roof of the cold bay,-76.40,-363.30,24.00,383
-CWH-P,warm,hull,-76.40,-363.30,47.31,383
+CWH-P,warm,gallery z 0 to roof of the cold bay,-76.40,-366.50,24.00,383
+CWH-P,warm,hull,-76.40,-366.50,47.24,383
 CWH-P,warm,gallery z 0 to roof of the cold bay,-30.40,-188.30,24.00,383
 CWH-P,warm,hull,-30.40,-188.30,43.60,383
 CHW PRH,chilled water flow,"tie TB1, S-147B",76.33,-265.50,5.00,280

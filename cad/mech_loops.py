@@ -173,7 +173,7 @@ def sheet(no, pdf):
     for n, t, P, d in under(): draw(e, Point(P[0][0], P[0][2]).buffer(.45), 'w', OR, 1., 7)
     leader(e, (UH.x, UH.z[0]), (92, -22), 'air in a circle', 1.9, OR, 'left'); leader(e, (US.x[0], US.z), (28, -29), 'supply, return,\naft in the depth\nof the floor', 1.9, OR); s.bar(396, 26, 800)
     s.key([('line', RED, '-', 'Gas and lead drops to the cistern', 2), ('line', GRN, '-', 'Drain of a catch pan', 2), ('line', BL, '-', 'Air into the column', 2), ('line', '#5b3f8c', '--', 'Liquid hydrogen, set P', 1.4), ('line', OR, '-', 'Air of the motor room', 1.2), ('#efc793', INK, None, 'Vessels with lead'), ('#f3d9b8', GR, None, 'Lead pipes')], 566); s.notes(['#NOT FINAL', 'The 3D CAD set is making the exchangers longer and changes the lids of the columns. Disc, air and argon lines, coolers and insulation here belong to the old vessels.', '#Status', 'Concept. Condition: the reactor stays off until the gas along the shells is drawn.', '#From others', 'Bodies, flanges and gas flow: 3D CAD set, lead_exchangers.', '#Assumed', 'Hall 40 degC. Inside of the relief pipe: 100 mm fibre, lining of silicon carbide.', '#Checked', 'Pipes against the ship model as it is seen, the bodies and all runs, both sides.', '#Not checked', 'Heat from the hall through its roof into the motor room. Growth of the lead pipes, supports of our pipes, webs in the roof (places not known), hammer when a disc breaks.', '#See', 'M-251, M-260, M-263, S-155, S-162.'], 470, size=7.8, width=62); s.save(pdf)
-JOBS = [('M-267', sheet)]
+JOBS = [('M-267', sheet, ('M-267',))]
 if __name__ == '__main__':
     import sys, mech_plant
     if len(sys.argv) > 1:
