@@ -128,13 +128,24 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 
 ## Rear engines
 `engine_calc.py` (figures), `engine.py`, `bells.py`; `step/engine.step` (one chamber, swing at the origin, jet to -y), `step/engine_frame_{main,small}.step` and `step/bell_{main,lower,upper}.step` (y 0 is the aft face of the engineering block, y -468, axis of the bell on x 0, z 0), `engine_places.csv` (18 places in ship axes). Own first design; gas values from general knowledge.
-- **Chamber:** 499 kN, 113 kg/s, 10 MPa, throat 0.183, exit 1.83 m, nozzle 2.46 m. Swing at y -493.78, exits at y -497. 1.7 t dry. All hydrogen first cools chamber and nozzle (46 MW, 73 MW/m2 at the throat, leaves with 219 K), then burns with a little oxygen in one preburner at 820 K, drives both turbines and goes into the chamber.
+- **Chamber:** 499 kN, 113 kg/s, 10 MPa, throat 0.183, exit 1.83 m, nozzle 2.46 m. Main bells: swing at y -489.08, exits at y -492.3, six on a circle of 9 m, all of it before the iris of the ship model at y -492.8 (decision of the Captain). Small bells: swing at y -495.28, exits at y -498.5. 1.7 t dry. All hydrogen first cools chamber and nozzle (46 MW, 73 MW/m2 at the throat, leaves with 219 K), then burns with a little oxygen in one preburner at 820 K, drives both turbines and goes into the chamber.
 - **Pumps:** hydrogen 30,000 rpm, two wheels, 6.2 MW, to 19 MPa; oxygen 10,500 rpm, one wheel, 1.5 MW, to 12.5 MPa, beside the chamber on shafts of their own. **Asked of set P:** hydrogen DN200, 16.1 kg/s, 150 m above boiling pressure; oxygen DN150, 96.9 kg/s, 20 m; flanges 0.17 and 0.32 m aft of the swing, 0.64 to the +x and 0.60 to the -x side. Pipes have to allow the swing of 6 degrees.
-- **Frames:** a lattice drum of steel tubes and hollow balls, 25 m long, 24 m across for six engines, 8 m for two, feet on the aft face of the block. Checked as a beam frame with 1.35 on push and weight, 1.10 g and 0.5 m/s2 across: all, one out, all swung 6 degrees across and down, one out with swing, engines off. Highest 112 and 196 MPa, 44 and 49 % of the buckling load; the engines move 19 and 48 mm.
-- **Bells:** skin 8 mm, ribs, rings and hoops in the drawn outline, liner of nickel alloy 3 mm inside, plate against the heat at y -488. Carried by the block alone, not by the frames.
-- **Jets:** at 3 m behind the exits the thin edge of a jet reaches the lip of a small bell with at most 71 kW/m2 at full push, so the liner glows at about 1,120 K; under 1 kW/m2 in the main bells. No cooling needed; the liner of the small bells is close to the limit of its alloy. Heat from the light of the jets and gas thrown back between two neighbours are not calculated.
+- **Frames:** a lattice drum of steel tubes and hollow balls, feet on the aft face of the block: 18 m across and 21 m long for six engines, 8 m and 27 m for two. Checked as a beam frame with 1.35 on push and weight, 1.10 g and 0.5 m/s2 across: all, one out, all swung 6 degrees across and down, one out with swing, engines off. Highest 110 and 152 MPa, 25 and 48 % of the buckling load (50 allowed); the engines move 15 and 46 mm.
+- **Bells:** skin 8 mm, ribs, rings and hoops in the drawn outline, liner of nickel alloy 3 mm inside, plate against the heat at y -487.4 (main) and -488 (small). Carried by the block alone, not by the frames.
+- **Heat from the jets:** `engine_lip.py`, thin edge of the jets with the slow gas from the nozzle wall, light of the jets added by hand (1 to 3 kW/m2). The formula is from memory and good to a factor of about two, so every place has to hold with twice the heat. One engine out is never worse than all running. The older figure of 71 kW/m2 left out the swing and is void.
+
+| all running, swung 6 degrees | liner | with twice the heat | edge of the open iris | with twice the heat |
+|---|---|---|---|---|
+| main, as built | 775 K | 922 K | 1,091 K | 1,297 K |
+| main, six on 12 m, exits y -492.3 | 850 K | 1,011 K | 1,828 K | 2,174 K |
+| small, as built, exits y -498.5 | 952 K | 1,133 K | not in the way | |
+| small, exits y -492.3 | 2,426 K | 2,884 K | 3,018 K | 3,589 K |
+| small, exits y -492.3, 1.4 m from the axis | 2,062 K | 2,452 K | 1,235 K | 1,468 K |
+
+- **Iris:** open to 0.64 of the bell radius, leaves reach 0.10 of it further aft. Main: closes in front of the engines, 0.40 m clear of a swung nozzle; leaves of nickel alloy. No start unless it is proven open. Small: the engines stand aft of it and their frame (8.8 m across) goes through the open iris (14.1 m), so it can not shut there; open for the Captain.
+- **Gas thrown back between neighbours:** a particle calculation (six on 12 m, two on 8 m) showed nothing on plate and nozzles from the core of the jets. Its cells were too coarse for the edge of the jets and it is not kept.
 - **Pictures:** `engine_picture.py`, `pictures/engines_{behind,main,small}.png`, from the solids.
-- **Not drawn:** pipes between block and engines, control, igniters, seals and purge of the oxygen pump, drives' supply, slip joints of the liner (it grows about 12 mm a metre when hot), the variable iris of the ship model at y -492.8, which stands in the way of the engines.
+- **Not drawn:** pipes between block and engines, control, igniters, seals and purge of the oxygen pump, drives' supply, slip joints of the liner (it grows about 12 mm a metre when hot).
 
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.
@@ -178,3 +189,5 @@ Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks w
 ## Flanges and drawn pipes
 
 `flange_gaps.py` compares every pipe flange of chillers, helium machines, pumps and tanks with the routes in `cad/routes` and writes `flange_gaps.csv` (state, gap, nearest line of the matching system). Power and the fuel cells are not in it. No pipe is bent to reach a flange; gaps go to the drawings session.
+
+`pipes.py` draws the first 5 m of each pipe that meets its flange: `step/flange_pipes.step` in ship axes, `flange_pipes_mass.csv`, 198 solids at 100 flanges, 44 t. Cold lines: inner pipe and vacuum jacket. Corners bend with 1.5 diameters of the jacket, tighter where the route has no room. Helium at room temperature: the size of the route, with a reducer to the flange. Not drawn: turbine gas out of OP-32-1 and -2 (flange points up, the route leaves sideways), insulation, supports, bellows, valves. Not checked against machines and steel.
