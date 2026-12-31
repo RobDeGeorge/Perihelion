@@ -5,7 +5,7 @@ from struct_calc import E, FH, PD, Deep, _H
 N0 = len(CHECKS); J = _H.JUMP; EN = _H.ENERGY; G = 9.81; ACC = .5
 # ------------------------------------------------ 16 jump drive hall
 head('16  Jump drive hall (S-141)')
-MR, MH, MO_ = 9000., 600., 6400.; MT = 15950.; TJ = 2.32e12; R, RC, ZR, YR = J['R'], J['r'], J['z'], J['y']; R2, C2, K2 = 34., 1.49, 1.94; FSAD = 116.; ACR = 12.   # t: ring, hoops and cage, outer coil with links; t on the saddles; outer coil: middle, half its case, half over its clamps (3D CAD set, 8245f5c)
+MR, MH, MO_ = 9000., 600., 6400.; MT = 16300.; TJ = 2.32e12; R, RC, ZR, YR = J['R'], J['r'], J['z'], J['y']; R2, C2, K2 = 34., 1.49, 1.94; FSAD = 119.; ACR = 12.   # t: ring, hoops and cage, outer coil with links; t on the saddles; outer coil: middle, half its case, half over its clamps (3D CAD set, 8245f5c)
 NS_ = 1.35*MT*1.10*G/2*1.25; AS = 3*2*(12000+1600)*40-3*4*40*40; check('Saddle SD1', 'three boxes 12.0 x 1.6 m in the middle, plate 40', NS_*1e3/AS, FH, 'MPa'); PF = NS_/(14.*8.4)
 say(f'The drive has two coils, one inside the other: the ring at {R} m, {MR:,.0f} t, and the outer coil at {R2:.0f} m, {MO_:,.0f} t with its links. The turning hoops and their cage weigh {MH:,.0f} t. The saddles hold the outer coil; 24 links hold the ring in it. Together {MT:,.0f} t stand on two saddles: {MT*1.10*G/2/1e3:.0f} MN each at 1.10 g, {FSAD:.0f} MN with 1.35, {NS_/1e3:.0f} MN with 25 % for uneven bearing, {PF:,.0f} kPa under a foot of 14.0 x 8.4 m. The floor below them is on S-146.')
 HA = 1.35*MT*ACC; XA = math.sqrt((R2+K2)**2-ACR**2); LA = J['hx']-XA; ZA = (700*1000**3-620*920**3)/6000; MA = HA/4*LA; NA = HA/2; AA, TA, PA = box(700, 40, LA)

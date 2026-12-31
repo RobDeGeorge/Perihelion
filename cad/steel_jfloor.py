@@ -12,7 +12,7 @@ def jfloor(pdf):
     for x in WX: line(a, [T(x, y0), T(x, y1)], BLUE, .35, 3)
     for y in WY: line(a, [T(-hx, y), T(hx, y)], BLUE, .35, 3)
     for k in (1, -1):
-        f = foot(k); lo, hi = [min(WX, key=lambda x: abs(x-v)) for v in (f[0]-2., f[2]+2.)]; ya, yb = [min(WY, key=lambda y: abs(y-v)) for v in (f[1]-2.5, f[3]+2.5)]; draw(a, q(lo, ya, hi, yb), '#dfeaf3', BLUE, .9, 2); draw(a, q(*f), 'none', RED, .9, 7); label(a, *T(k*W.XS, W.YR), 'Foot of SD1, 116 MN', 2.4, RED, 9); label(a, *T(k*(W.XS+9.4), W.YR+9.4), 'webs 25', 2.1, BLUE, 9)
+        f = foot(k); lo, hi = [min(WX, key=lambda x: abs(x-v)) for v in (f[0]-2., f[2]+2.)]; ya, yb = [min(WY, key=lambda y: abs(y-v)) for v in (f[1]-2.5, f[3]+2.5)]; draw(a, q(lo, ya, hi, yb), '#dfeaf3', BLUE, .9, 2); draw(a, q(*f), 'none', RED, .9, 7); label(a, *T(k*W.XS, W.YR), 'Foot of SD1, 119 MN', 2.4, RED, 9); label(a, *T(k*(W.XS+9.4), W.YR+9.4), 'webs 25', 2.1, BLUE, 9)
     for x in W.RX: line(a, [T(x, -252), T(x, -199)], ORA, 1.1, 6); label(a, *T(x, -254.2), f'{x:+g}' if x else '0', 2., ORA, 9)
     label(a, *T(1.5, -205.), 'JR1, rails under the roof', 2.1, ORA, 9); line(a, [T(-hx, W.YB), T(hx, W.YB)], BR, .7, 5, ls='--'); label(a, *T(-36.6, W.YB+9.5), 'roof 2.9 m deep, plates 40', 2.1, BR, 9)
     dim(a, T(hx, y0), T(hx, y1), -4.4, 9); dim(a, T(-hx, y0+1.4), T(hx, y0+1.4), 0, 9); s.bar(40, 256, 300); s.bow(200, 256)

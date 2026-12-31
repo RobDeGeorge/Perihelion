@@ -201,6 +201,8 @@ In this order. 1 to 3 first, all else after.
 
 **Decided by the Captain for the owner, 31 December:** escape pods for everybody, 384 seats (we give number, size and directions; the owner sees a picture before the outside changes). Free rooms of deck 6: storm shelter, first aid, workshop, suit store, two battery rooms, these not beside the shelter, with own fire walls and exhaust; list of rooms to agree with the modeller. Stair T as in A-839. Point 5 goes before point 4 where they do not depend on each other; point 4 begins with the ship as one beam and what stands under the big columns. Outside views and count of windows new: the model has 1,926.
 
+**Main engines, basis proposed by the lead, waits for the Captain:** hydrogen and oxygen 1:6, about 1,900 kg/s in all (limit of the oxygen lines of P), 4,420 m/s, 8.4 MN: main 3.0 MN each, the three small ones 0.8 each; about 4 h with 23,700 t of oxygen; 0.01 m/s² at 860,000 t. The 0.5 m/s² of the mounts would come from the nacelle drives, about 200 MN each through the pylons. The big bells cannot swing: lower and main bells are about 0.5 m apart.
+
 **Open points, 476 rows.** 80 rows of set P are notes on drains that keep their fall, not open: they go into a schedule of their own. Of the other 396 must be closed before the ship counts as finished: those on life safety, on structure that is missing, and on places where two sets or the model do not agree. Points that only a maker or a test can answer (coil, reactor, thrusters, wheels, armour, sodium) stay open for good and are marked "maker". Each row gets one of four marks in round 10: must, agree, maker, accepted.
 
 # ROUND 7: gravity from twin ships. PARKED
