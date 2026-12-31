@@ -62,7 +62,8 @@ def size():
     # water
     w_ = D.W = N(); w_.side = Q_CHG/2*1000; w_.q = w_.side/(4.18*DT_W); w_.t1 = T_SH+APP; w_.t2 = w_.t1+DT_W; w_.qs = w_.side/(4.18*DT_S); w_.ts2 = T_SH+DT_S; w_.p, w_.ps = pipe_of(w_.q), pipe_of(w_.qs); w_.lm = ((w_.t2-w_.ts2)-APP)/math.log((w_.t2-w_.ts2)/APP); w_.A = w_.side*1000/3000/w_.lm
     w_.L = route_len('JCW'); w_.Ls = route_len('JSW'); w_.dp = 5*math.ceil((2*w_.L*1.25*w_.p.r/1000+60+100)/5); w_.dps = 5*math.ceil((2*w_.Ls*1.5*w_.ps.r/1000+60+20)/5); w_.kw = w_.q*w_.dp/1000/.78; w_.kws = w_.qs*w_.dps/1000/.78; w_.vol = 2*2*w_.L*math.pi/4*DN[w_.p.n][0]**2/1e6 if w_.p.n in DN else 0.
-    w_.rj, w_.re = P_JMP/(4.18*10), P_ENS/(4.18*5); w_.pj = pipe_of(w_.rj); w_.kwr = [(w_.re+(w_.rj if s else 0))*150/1000/.60 for s in (1, 0)]; w_.wheel = w_.q/WHEELS; w_.pw = pipe_of(w_.wheel); w_.pd = pipe_of(2*w_.wheel)
+    w_.rj, w_.re = P_JMP/(4.18*10), P_ENS/(4.18*5); w_.pj = pipe_of(w_.rj); w_.kwr = [(w_.re+(w_.rj if s else 0))*150/1000/.60 for s in (1, 0)]; PJ = [p for t, nm, p, _ in pipes() if t == 'JCW J' and nm.endswith('flow')]; w_.Lj = sum(math.dist(a, b) for p in PJ for a, b in zip(p, p[1:])); w_.rq = w_.rj+(P_OUT+X_COOL)/(4.18*10)
+    h_ = lambda q: 5*math.ceil((2*w_.Lj*1.25*w_.pj.r*(q/w_.rj)**1.85/1000+60+60)/5); w_.dpj, w_.dpq = h_(w_.rj+P_OUT/41.8), h_(w_.rq); w_.vq = w_.pj.v*w_.rq/w_.rj; w_.kwj = (w_.rj+P_OUT/41.8)*(w_.dpj-150)/1000/.60; w_.kwq = w_.rq*w_.dpq/1000/.60; w_.wheel = w_.q/WHEELS; w_.pw = pipe_of(w_.wheel); w_.pd = pipe_of(2*w_.wheel)
     # where the heat goes
     import mech_props; m = 167170e3; x = D.X = N(m=m, dT=D.heat*1e9/(m*4186), day=(P_JMP+2*P_ENS)*86400e3/(m*4186), room=SH_MAX-T_SH); x.jumps = x.room/x.dT; x.days = x.room/x.day; x.buffer = D.heat*1e6/2/(4.186*40)/1000; x.disch = 2*D.E1*DISCH; x.dT2 = x.disch*1e9/(m*4186); x.wheel = WHEEL_GJ*DISCH
     x.rad = lambda kw: D.heat*1e6/kw/3600
@@ -76,10 +77,12 @@ def size():
     x.re_J = x.re_MW*1e6*D.t_chg*60; x.re_q = x.re_MW*1e3/(4.186*DT_RE); x.re_pipe = math.sqrt(x.re_q/1000/4/V_RE*4/math.pi); x.re_top = T_SH+x.re_K+x.dT; x.slow_MW = (g.cap-g.q)/1000*g.eff/(1-g.eff); x.slow_h = D.Etot*1e12/(x.slow_MW*1e6*(1-Q_CHG/P_CHG))/3600; return D
 def smoke_kw(): D = size(); return max(D.J.fan_kw, D.E.fan_kw)
 # ---------------------------------------------------------------- places, starboard: x, y, z of the floor, size x, y, height
-UNIT = dict(JHX=[(51., -382.4, -24., 5.0, 1.6, 3.2), (60.5, -382.4, -24., 5.0, 1.6, 3.2)], JCP=[(66.6, -382.4, -24., 1.2, 2.0, 1.6), (69.2, -382.4, -24., 1.2, 2.0, 1.6), (71.6, -382.4, -24., .8, 1.4, 1.2)], EAU=[(154.0, y, -36., 1.6, 2.4, 2.4) for y in (-109.6, -106.4, -103.2)], EVP=[(154.2, y, -36., 1.4, 2.0, 1.6) for y in (-125.4, -122.4)])
-JU = dict(JAU=[(x, -259.6, -36., 3.0, 2.6, 3.0) for x in (34., 30.4, 26.8)], JCB=[(22.4, -258.8, -36., 3.0, 3.0, 4.2), (18.2, -258.8, -36., 3.0, 3.0, 4.2)], JHC=[(-x, -259.6, -36., 2.2, 3.4, 2.4) for x in (27.6, 30.8, 34.)])
+UNIT = dict(JHX=[(51., -382.4, -24., 5.0, 1.6, 3.2), (60.5, -382.4, -24., 5.0, 1.6, 3.2)], JCP=[(66.6, -382.4, -24., 1.2, 2.0, 1.6), (69.2, -382.4, -24., 1.2, 2.0, 1.6), (71.6, -382.4, -24., .8, 1.4, 1.2), (77.5, -382.4, -24., .8, 1.4, 1.2)], EAU=[(154.0, y, -36., 1.6, 2.4, 2.4) for y in (-109.6, -106.4, -103.2)], EVP=[(154.2, y, -36., 1.4, 2.0, 1.6) for y in (-125.4, -122.4)])
+JU = dict(JAU=[(x, -259.6, -36., 3.0, 2.6, 3.0) for x in (34., 30.4, 26.8)], JCB=[(22.4, -258.8, -36., 3.0, 3.0, 4.2), (18.2, -258.8, -36., 3.0, 3.0, 4.2), (14.0, -259.2, -36., 3.0, 3.0, 4.2)], JHC=[(-x, -259.6, -36., 2.2, 3.4, 2.4) for x in (27.6, 30.8, 34.)])
+KEEP = dict(JHC=[(x, -259.6, -36., 2.2, 3.4, 2.4) for x in (-7., -3.4, 6.4)], JCB=[(10., -259.2, -36., 3.0, 3.0, 4.2)])      # places kept free for a full second set of cooling machines; its other cold box is JCB-32-3
+X_JW = -30.6      # relief of the vacuum jackets: a pipe of its own to space
 ARM = 2.2; BAY_P = (E['y1']-E['y0']-ARM)/4; BAY_W, BAY_H, BAY_D = BAY_P-ARM, (E['z1']-E['z0']+E['slab']*0-4)/2-ARM, E['half']-E['front']-ARM; BAYS = [E['y0']+ARM+BAY_W/2+i*BAY_P for i in range(4)]; BAY_Z = (E['z0']+6, E['levels'][0]+6); WX = E['x']+9.55      # armour of fibre, 2.2 m for every wall and slab, sheet S-142: clear width, height and depth of a bay, middles along the ship and in height; x of the middle of a wheel. The ship model still has the older bays
-YN = -157.2; JRA_FREE = 2.3      # m from the aft wall that the crane must keep free: return duct, 1.1 wide at y -260.4, and the helium vent
+YN = -157.2; X_COOL = 210.; JRA_FREE = 2.3      # m from the aft wall that the crane must keep free: return duct, 1.1 wide at y -260.4, and the helium vent
 def hull_x(y, z): return 192.3-(y+146.3)*.0757-(4.6 if z > -24 else 0.)      # outer skin of the nacelle beside the wheel bays, from the hull model
 def way_z(x): return float(np.interp(x, (83., 95., 114., 136.), (5.8, 5.3, 2.2, -1.9)))
 def way_y(x, o): return NA['way_y']-1.2-o+NA['k']*(x-NA['u1'])
@@ -102,6 +105,9 @@ def pipes():
         f = .25*i; z = 7.2+f; y = -379.-.5*i; x = 29.+f; yj = -261.4+f; add('JCW J', nm, [(71.+.5*i, y, 5.8), (71.+.5*i, y, z), (79.05+f, y, z), (79.05+f, -305.6+f, z), (38.2+f, -305.6+f, z), (38.2+f, -305.6+f, 6.4+f), (38.2+f, -298.6+f, 6.4+f), (38.2+f, -298.6+f, 5.+f), (x, -298.6+f, 5.+f), (x, yj, 5.+f), (x, yj, -32.4), (35., yj, -32.4)], W.j); add('JCW J', nm, [(x, yj, -32.4), (-34.6, yj, -32.4)], W.j)
     add('JRA', 'return air', [(36.2, -260.4, 33.6), (36.2, -260.4, -32.2)], 1.1); add('JRA', 'return air', [(36.2, -260.4, -32.2), (26.8, -260.4, -32.2)], .8); add('JSA', 'supply air', [(35., -257.6, -34.8), (26., -257.6, -34.8)], .9)
     add('JHE', 'helium cold', [(18.2, -257.2, -33.6), (18.2, -255.4, -33.6), (9.9, -255.4, -33.6), (9.9, -231.73, -33.6)], .25); add('JHE', 'helium cold', [(9.9, -255.4, -33.6), (-9.9, -255.4, -33.6), (-9.9, -231.73, -33.6)], .25)      # to the feeds of the outer coil, 3D CAD set
+    add('JHE', 'helium cold', [(14., -257.7, -33.6), (14., -255.4, -33.6)], .25); add('JHP', 'helium high pressure', [(14., -257.4, -33.0), (14., -257.7, -33.0)], .114); add('JHP', 'helium high pressure', [(-34., -258.2, -33.0), (-27.6, -258.2, -33.0)], .114)
+    add('JHL', 'helium return', [(22.4, -257.1, -33.0), (-34., -257.1, -33.0)], .219); add('JHL', 'helium return', [(14., -257.1, -33.0), (14., -257.1, -32.6), (14., -257.7, -32.6)], .219)
+    add('JVR', 'helium vent', [(X_JW, -230.2, 21.5), (X_JW, J['y0']+.8, 21.5), (X_JW, J['y0']+.8, 58.9)], .457)
     for k in (1, -1): add('JHR', 'helium cold', [(k*9.9, -233., -33.6), (k*9.9, -233., -24.3), (k*9.9, -228.45, -24.3)], .25)      # to the foot of the inner ring
     add('JHV', 'helium vent', [(-21.5, -229., 21.5), (VENT_X, -229., 21.5), (VENT_X, J['y0']+.8, 21.5), (VENT_X, J['y0']+.8, 58.9)], .273); add('JHP', 'helium high pressure', [(-27.6, -258.2, -33.0), (-27.6, -257.4, -33.0), (22.4, -257.4, -33.0)], .114)
     return o
@@ -153,6 +159,7 @@ def route_hits(new=None):
         r = max(w, h)/2; k = ((lo < np.maximum(a, b)+r) & (hi > np.minimum(a, b)-r)).all(1)
         for i in np.nonzero(k)[0]:
             t, nm, p, q, d = new[i]; g = seg_dist(p, q, a, b)-d/2-min(w, h)/2
+            if (t[:3], name.split(' ')[-1][:3]) in (('JHV', 'JHB'), ('JHP', 'JHF')) or t[:3] == 'JSW' and 'SHP-W' in name: continue      # they join there
             if g < -.01: bad.append((round(g*1000), t, nm, L, name, [round(float(v), 1) for v in a], [round(float(v), 1) for v in p]))
     for a, b, w in leads(): test('lead', 'duct of the jump lead', a, b, w, w)
     mine = {t for t, *_ in pipes()}
@@ -197,13 +204,14 @@ def loads():
     D = size(); W = D.W; o = []; r = []; c = D.cold; e = outer(); K20, K80 = c.kw20+e.w20/1000/c.cop20*SPARE, c.kw80+e.w80/1000/c.cop80*SPARE      # with the outer coil
     for i in range(D.J.units): r.append((f'JAU-32-{i+1}', 'Air unit of the jump drive hall'+(', standby' if i == D.J.duty else ''), 32, D.J.fan_kw, 'ready'))
     for s in 'SP': r += [(f'EAU-32-{s}{i+1}', 'Air unit of an energy hall'+(', standby' if i == D.E.duty else ''), 32, D.E.fan_kw, 'ready') for i in range(D.E.units)]+[(f'EVP-32-{s}{i+1}', 'Vacuum pump of the wheel bays, runs only after service', 32, D.V.kw, 'after service') for i in range(2)]
-    r += [(f'JHC-32-{i+1}', ('Helium compressor of the 20 K machine', 'Helium compressor of the 80 K machine', 'Helium compressor, standby for both')[i], 32, (K20, K80, max(K20, K80))[i], 'ready') for i in range(3)]
-    for j, s in enumerate('SP'): r += [(f'JCP-29-{s}1', 'Cooling water pump, charging', 29, W.kw, 'charging'), (f'JSP-29-{s}1', 'Shield water pump, charging', 29, W.kws, 'charging'), (f'JCP-29-{s}2', 'Small cooling and shield water pumps, ready', 29, 2*W.kwr[j], 'ready')]
+    r += [(f'JHC-32-{i+1}', ('Helium compressor of the 20 K machine', 'Helium compressor of the 80 K machine', 'Helium compressor, standby for both; after a quench it runs with them')[i], 32, (K20, K80, max(K20, K80))[i], 'ready') for i in range(3)]
+    for j, s in enumerate('SP'): r += [(f'JCP-29-{s}1', 'Cooling water pump, charging', 29, W.kw, 'charging'), (f'JSP-29-{s}1', 'Shield water pump, charging', 29, W.kws, 'charging'), (f'JCP-29-{s}2', 'Small cooling and shield water pumps, ready', 29, 2*W.kwr[j]+(0 if j else W.kwj), 'ready')]
+    r += [('JCP-29-S3', 'Water pump of the jump hall, cooling after a quench', 29, W.kwq, 'cooling')]
     r += [(f'JSF-32-{i+1}', 'Fan of a switch room of the jump leads', 32, D.SW.fan, 'ready') for i in range(4)]
     return [q[:4] for q in r if q[0] in OWN], [q for q in r if q[0] not in OWN]
 def load_rows():
     """rows for loads_M: the ship's net on side A or B; side JD is the transformer of the jump drive on the reactor turbines"""
-    v = lambda kw: (277, 1) if kw < .75 else (480, 3); o, r = loads(); return [(t, n+', stays on the net of the ship', '', d, round(k, 3), *v(k), 'life safety', 'A' if t == 'EAU-32-S1' else 'B', 'yes') for t, n, d, k in o]+[(t, n, '', d, round(k, 3), *v(k), {'ready': 'jump drive, ready', 'charging': 'jump drive, charging'}.get(w, 'jump drive, service'), 'JD', 'yes') for t, n, d, k, w in r]
+    v = lambda kw: (277, 1) if kw < .75 else (480, 3); o, r = loads(); return [(t, n+', stays on the net of the ship', '', d, round(k, 3), *v(k), 'life safety', 'A' if t == 'EAU-32-S1' else 'B', 'yes') for t, n, d, k in o]+[(t, n, '', d, round(k, 3), *v(k), {'ready': 'jump drive, ready', 'charging': 'jump drive, charging', 'cooling': 'jump drive, cooling after a quench'}.get(w, 'jump drive, service'), 'JD', 'yes') for t, n, d, k, w in r]
 def ready_kw():
     D = size(); r = loads()[1]; s = lambda f: sum(k for t, n, _, k, w in r if w == 'ready' and 'standby' not in n and f(t)); return N(jump=s(lambda t: t[:3] in ('JAU', 'JHC') or t[:3] == 'JCP' and t[7] == 'S')+2*D.SW.fan, ens=s(lambda t: t[:6] == 'EAU-32' and t[7] == 'S')+D.SW.fan)
 def own_kw(): return sum(k for *_, k in loads()[0])
