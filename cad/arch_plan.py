@@ -106,6 +106,7 @@ def plan(ax, d, clip, scale, labels=True, furn=True):
         if clip.intersects(Q.ROOM): Q.draw_garden(ax, clip); [T.put(*t2(p), l, 7, bg=Q.LAWN) for p, l in (((33, 221), ['Garden, park']), ((Q.POND[0], Q.POND[1]), ['Pond']), ((-32, 245), ['Garden, crops']), ((-7.4, 246), ['Ridge', f'+{Q.RIDGE:.1f}'])) if clip.contains(Point(p))]
     if d.z in (0, -4): import arch_halls as HL; HL.draw_deck(ax, d.z, clip, T); import arch_fab as FB; FB.draw_deck(ax, d.z, clip, T, out=False)
     if d.z == -24: import arch_veh as VE; VE.draw_deck(ax, d.z, clip, T)
+    [line(ax, [t2(p) for p in l.coords], PBC, 1.1, 4.65) for _, l in A.bulk_steps(d.z) if clip.contains(l)]
     for nm, l in A.bulkheads(d.z):
         l = l.intersection(clip); l = max(getattr(l, 'geoms', [l]), key=lambda q: q.length)
         if l.length < 1: continue

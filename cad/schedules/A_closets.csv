@@ -34,9 +34,9 @@ EC-06-U1,06TS03,Computer room,1.90,"furniture, 3D"
 EC-06-U2,06TK04,Corner lounge,1.90,free
 EC-06R-1,06RC05,Air handling room,1.90,free
 EC-06R-2,06RC10,Plant room,1.90,free
-EC-06R-3,06RS08,Workshop,1.90,"furniture, 3D"
+EC-06R-3,06RS08,First aid,1.90,a partition
 EC-06R-4,06RS05,Workshop,1.90,"furniture, 3D"
-EC-06R-C1,06RP08,Workshop,2.30,"furniture, 3D"
+EC-06R-C1,06RP08,Suit store,2.30,"furniture, 3D"
 EC-06R-5,06RC08,Plant room,1.90,free
 EC-06R-6,06RP06,Stores,1.90,"furniture, 3D"
 EC-06R-U1,06RP09,Stores,1.90,"furniture, 3D"

@@ -1,53 +1,53 @@
 {
-"key": "af07500952d3",
+"key": "d3434acdef62",
 "levels": {
 "propellant hallS -36": {
 "safe": 39.1,
 "door": 85.0,
-"second": 176.4,
-"first": 176.4,
+"second": 180.0,
+"first": 180.0,
 "stair": 143.9,
-"places": 18551
+"places": 18552
 },
 "propellant hallS +0": {
-"safe": 45.4,
+"safe": 45.3,
 "door": 88.8,
-"second": 151.0,
+"second": 140.8,
 "first": 88.8,
-"stair": 193.1,
-"places": 6564
+"stair": 195.2,
+"places": 6563
 },
 "propellant hallS +24": {
 "safe": 39.5,
 "door": 81.3,
-"second": 154.2,
-"first": 154.2,
+"second": 144.9,
+"first": 144.9,
 "stair": 141.3,
-"places": 7666
+"places": 7664
 },
 "propellant hallP -36": {
 "safe": 39.1,
 "door": 85.0,
-"second": 176.4,
-"first": 176.4,
+"second": 180.0,
+"first": 180.0,
 "stair": 160.4,
-"places": 18580
+"places": 18581
 },
 "propellant hallP +0": {
-"safe": 45.4,
+"safe": 45.3,
 "door": 88.7,
-"second": 151.0,
+"second": 140.8,
 "first": 88.7,
-"stair": 209.7,
-"places": 7355
+"stair": 211.8,
+"places": 7354
 },
 "propellant hallP +24": {
 "safe": 39.5,
 "door": 81.1,
-"second": 154.2,
-"first": 154.2,
+"second": 144.9,
+"first": 144.9,
 "stair": 157.9,
-"places": 7673
+"places": 7671
 },
 "oxygen room, upper +8": {
 "safe": 56.8,
@@ -485,14 +485,14 @@
 ]
 },
 "propellant hallS": {
-"safe": 56.2,
+"safe": 56.0,
 "at": [
-42.5,
--265.0,
--17.8
+45.0,
+-267.1,
+-16.0
 ],
-"to": "refuge 110",
-"stair": 193.1,
+"to": "refuge 112",
+"stair": 195.2,
 "stair_at": [
 53.6,
 -222.5,
@@ -509,14 +509,14 @@
 ]
 },
 "propellant hallP": {
-"safe": 56.2,
+"safe": 56.0,
 "at": [
--42.5,
--265.0,
--17.8
+-45.0,
+-267.1,
+-16.0
 ],
-"to": "refuge 116",
-"stair": 209.7,
+"to": "refuge 118",
+"stair": 211.8,
 "stair_at": [
 -53.6,
 -222.5,
@@ -1365,10 +1365,10 @@
 "04RP05": 39.5,
 "03RC04": 39.5,
 "06RK10": 39.4,
+"06RP08": 39.3,
 "04RS10": 39.2,
 "04RP10": 39.2,
 "04RP13": 39.1,
-"06RP08": 38.8,
 "06RK02": 38.7,
 "05RP03": 38.5,
 "05RS03": 38.4,
@@ -1383,10 +1383,10 @@
 "03RS03": 34.6,
 "03RS04": 34.3,
 "03RC03": 34.3,
+"06RS08": 34.2,
 "05RF01": 34.2,
 "04RS13": 34.0,
 "03RP04": 34.0,
-"06RS08": 33.6,
 "06RS05": 33.5,
 "06RP05": 33.4,
 "05RK02": 33.3,
@@ -2604,7 +2604,7 @@
 },
 "no_safe": 0,
 "no_stair": 0,
-"places": 672518
+"places": 672692
 },
 "energy stores": {
 "safe": {

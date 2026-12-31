@@ -7,13 +7,13 @@ def room_kinds():
     seen = {}
     for z in sorted(DK, reverse=True):
         for r in DK[z].rooms: r.at and r.area != 'Hangar' and seen.setdefault(r.type, r)
-    return sorted(seen.items(), key=lambda q: q[0])
+    return sorted(seen.items(), key=lambda q: (q[0] in ('First aid', 'Suit store'), q[0]))          # new types at the end: the numbers of the sheets stay
 def nom(L):
     """the model rounds corners to 10 mm; a length within 15 mm of the 50 mm planning module is shown as that module"""
     m = round(L/.05)*.05; return f'{m if abs(m-L) < .015 else L:.2f}'
 def basis_lines(t):
     q = B.TYPES[t]; f = A.finish(t); return ['#Design basis', f"People {q['people']:.0f}. Light {q['lux']:.0f} lux. Noise at most NC {q['nc']:.0f}", 'Fixtures: '+(', '.join(f'{n} {B.FIXTURES[k]}' for k, n in q['fixtures'].items()) or 'none'), f'Floor {f[0]}, base {f[1]}, wall {f[2]}, ceiling {f[3]}, see A-606. Wall to the corridor {A.wall_type(t)}']
-SRC_PY = dict(zip(['Air plant', 'Bridge', 'Briefing room', 'Computer room', 'Crew cabin', 'Deep store', 'EVA prep', 'Escape pods', 'Galley', 'Gym', 'Hydroponics', 'Laboratory', 'Laundry', 'Lounge', 'Machinery room', 'Medbay', 'Mess hall', 'Observation room', 'Office', 'Officer cabin', 'Operations room', 'Pilot cabin', 'Power room', 'Reactor control', 'Senior cabin', 'Stores', 'Storm shelter', 'Tank room', 'Vault', 'Workshop'], 'air bridge brief comp cabin deep eva pods galley gym hydro lab laundry lounge mach medbay mess observe office officer ops pilot power reactor senior stores shelter tankroom vault shop'.split()))
+SRC_PY = dict(zip(['Air plant', 'Bridge', 'Briefing room', 'Computer room', 'Crew cabin', 'Deep store', 'EVA prep', 'Escape pods', 'Galley', 'Gym', 'Hydroponics', 'Laboratory', 'Laundry', 'Lounge', 'Machinery room', 'Medbay', 'Mess hall', 'Observation room', 'Office', 'Officer cabin', 'Operations room', 'Pilot cabin', 'Power room', 'Reactor control', 'Senior cabin', 'Stores', 'Storm shelter', 'Tank room', 'Vault', 'Workshop', 'First aid', 'Suit store'], 'air bridge brief comp cabin deep eva pods galley gym hydro lab laundry lounge mach medbay mess observe office officer ops pilot power reactor senior stores shelter tankroom vault shop firstaid suitstore'.split()))
 def contents(kind):
     """the first sentences of the model file of the room, which say what stands in it"""
     import ast

@@ -1,5 +1,6 @@
 """Architectural data every A sheet reads: doors, wall types, finishes, windows, stairs, ways out. One source, so plans and schedules agree."""
 import json, math, os, pickle, hashlib, functools, numpy as np, networkx as nx, basis as B, geom as G
+for _n, _like, _p, _fx in (('First aid', 'Medbay', 6., {'SK': 1, 'EW': 1}), ('Suit store', 'Workshop', 6., {'SK': 1})): B.TYPES.setdefault(_n, {**B.TYPES[_like], 'people': _p, 'fixtures': _fx})          # built on 31 December, not yet in basis.py
 from collections import Counter, defaultdict
 from shapely.prepared import prep
 from geom import *
@@ -262,7 +263,7 @@ def finish(t):
     q = B.TYPES[t]; c = [k for k, v in B.LIVE.items() if v == q['live']]
     if t in ('Washroom', 'Locker room', 'Galley', 'Laundry', 'Cleaners room', 'Harvest room', 'Cold room'): return 'F3', 'B2', 'P3', 'C2'
     if t == 'Crop hall': return 'F3', 'B2', 'P3', 'C3'
-    if t in ('Medbay', 'Laboratory', 'Quarantine room'): return 'F1', 'B2', 'P1', 'C2'
+    if t in ('Medbay', 'First aid', 'Laboratory', 'Quarantine room'): return 'F1', 'B2', 'P1', 'C2'
     if t in ('Computer room', 'Telecom room', 'Operations room', 'Flight control', 'Reactor control', 'Bridge'): return 'F5', 'B1', 'P4', 'C1'
     if t == 'Storm shelter': return 'F1', 'B1', 'P6', 'C1'
     if 'riser' in t: return 'F4', 'B3', 'P1', 'C3'
@@ -274,7 +275,7 @@ def finish(t):
     if t in ('Club room', 'Lounge', 'Corner lounge', 'Lookout', 'Observation room'): return 'F2', 'B1', 'P2', 'C4'
     return 'F1', 'B1', 'P1', 'C1'
 GOODS = next(t for t in ('Goods receiving', 'Freight lobby') if t in B.TYPES)          # the type gets a better name
-USE = {'Living': ['Crew cabin', 'Officer cabin', 'Senior cabin', 'Pilot cabin'], 'Food and leisure': ['Mess hall', 'Galley', 'Lounge', 'Gym', 'Observation room', 'Corner lounge', 'Winter garden', 'Reading room', 'Lookout', 'Quiet room', 'Market hall', 'Sports hall', 'Club room', 'Music room', 'Fitness room', 'Pilot mess'], 'Crops': ['Crop hall', 'Harvest room', 'Hydroponics'], 'Work': ['Office', 'Briefing room', 'Operations room', 'Computer room', 'Reactor control', 'Bridge', 'Laboratory', 'Study', 'Flight control', 'Workshop', 'Vault', 'Training room', 'Repair shop', 'Simulator room'], 'Health and hygiene': ['Medbay', 'Washroom', 'Locker room', 'Laundry', 'Cleaners room', 'Quarantine room'], 'Safety': ['Storm shelter', 'Escape pods', 'EVA prep', 'Ready room', 'Muster hall', 'Suit room'], 'Stores': ['Stores', 'Deep store', 'Small store', 'Long store', 'Warehouse', 'Parts store', 'Cold room', GOODS], 'Plant and risers': ['Machinery room', 'Water plant', 'Recycling plant', 'Chiller room', 'Switchgear room', 'Battery room', 'Power room', 'Air plant', 'Tank room', 'Air handling room', 'Electrical room', 'Telecom room', 'Pump room', 'Plant room', 'Wet riser', 'Power riser', 'Data riser', 'Aft riser'], 'Hangar': ['Hangar workshop', 'Drive-through', 'Hangar bay A', 'Hangar bay B']}
+USE = {'Living': ['Crew cabin', 'Officer cabin', 'Senior cabin', 'Pilot cabin'], 'Food and leisure': ['Mess hall', 'Galley', 'Lounge', 'Gym', 'Observation room', 'Corner lounge', 'Winter garden', 'Reading room', 'Lookout', 'Quiet room', 'Market hall', 'Sports hall', 'Club room', 'Music room', 'Fitness room', 'Pilot mess'], 'Crops': ['Crop hall', 'Harvest room', 'Hydroponics'], 'Work': ['Office', 'Briefing room', 'Operations room', 'Computer room', 'Reactor control', 'Bridge', 'Laboratory', 'Study', 'Flight control', 'Workshop', 'Vault', 'Training room', 'Repair shop', 'Simulator room'], 'Health and hygiene': ['Medbay', 'First aid', 'Washroom', 'Locker room', 'Laundry', 'Cleaners room', 'Quarantine room'], 'Safety': ['Storm shelter', 'Escape pods', 'EVA prep', 'Ready room', 'Muster hall', 'Suit room', 'Suit store'], 'Stores': ['Stores', 'Deep store', 'Small store', 'Long store', 'Warehouse', 'Parts store', 'Cold room', GOODS], 'Plant and risers': ['Machinery room', 'Water plant', 'Recycling plant', 'Chiller room', 'Switchgear room', 'Battery room', 'Power room', 'Air plant', 'Tank room', 'Air handling room', 'Electrical room', 'Telecom room', 'Pump room', 'Plant room', 'Wet riser', 'Power riser', 'Data riser', 'Aft riser'], 'Hangar': ['Hangar workshop', 'Drive-through', 'Hangar bay A', 'Hangar bay B']}
 USE_OF = {t: u for u, v in USE.items() for t in v}
 for _t in B.TYPES:                                        # a type this list does not know yet goes by its live load class
     if _t not in USE_OF: _k = next(k for k, v in B.LIVE.items() if v == B.TYPES[_t]['live']); _u = 'Living' if 'cabin' in _t else {'plant': 'Plant and risers', 'store': 'Stores', 'hangar': 'Hangar', 'office': 'Work', 'cabin': 'Living'}.get(_k, 'Food and leisure'); USE_OF[_t] = _u; USE[_u].append(_t)
@@ -289,6 +290,13 @@ def bulkheads(z):
 def along(l, p):
     """direction of the straight part of a line nearest to a point"""
     a, b = min(zip(l.coords, l.coords[1:]), key=lambda s: LineString(s).distance(Point(p))); return np.subtract(b, a)/math.dist(a, b)
+def bulk_steps(z):
+    """[(bulkhead, LineString)] where the built door stands off the straight line, x +-67.42 y 321.65 and x +-58.62 y 346.27: along the corridor wall, across the corridor with the door, back along the other wall"""
+    L, H, o = dict(bulkheads(z)), DK[z].hall, []
+    for m, n, w, nm in bulk_doors(z):
+        if L[nm].distance(Point(m)) < .25: continue
+        q = L[nm].intersection(H); g = min((g for g in getattr(q, 'geoms', [q]) if g.length > 1), key=lambda g: g.distance(Point(m))); e = [np.array(p) for p in (g.coords[0], g.coords[-1])]; a, b = (np.array(m)+np.array(n)*w*k for k in (-1, 1)); a, b = (a, b) if math.dist(a, e[0])+math.dist(b, e[1]) < math.dist(b, e[0])+math.dist(a, e[1]) else (b, a); o.append((nm, LineString([e[0], a, b, e[1]])))
+    return o
 @functools.lru_cache(None)
 def bulk_doors(z):
     """where a corridor crosses a bulkhead: [(point, direction across the corridor, half width, bulkhead)]"""

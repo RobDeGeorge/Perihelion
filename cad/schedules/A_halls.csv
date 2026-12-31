@@ -15,7 +15,7 @@ Lower engine plant,A-279,-48,16,"3,144","stairs L, deck 35",2,48,114,90,yes
 "Sensor bays, two",A-125,-8,20,"3,104","forward corridor, deck 23",6,54,144,96,yes
 "Spine cargo bays, two",A-270,-12,24,"11,204","main corridor, deck 23, 12 doors",16,56,266,91,yes
 "Nacelle drives, two",A-280,-36,38,"16,284",cold bays of the heat exchanger halls,24,57,470,97,yes
-"Propellant halls, two",A-291,-36,72,"5,386","hot bays of the heat exchanger halls, deck 23",12,56,210,76,yes
+"Propellant halls, two",A-291,-36,72,"5,386","hot bays of the heat exchanger halls, deck 23",12,56,212,76,yes
 Upper oxygen room,A-293,+8,28,"1,716","stairs P, decks 17 and 21, both propellant halls, deck 17",1,57,77,94,yes
 Lower oxygen room,A-294,-36,32,"1,716","stairs P and both propellant halls, deck 32",0,62,76,64,no
 "Shield tank, tunnel and dome",A-295,+39,17,493,"gallery of the upper engine plant, deck 13",1,54,181,112,yes

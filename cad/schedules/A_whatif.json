@@ -1,5 +1,5 @@
 {
-"key": "af07500952d3",
+"key": "d3434acdef62",
 "cases": {
 "Q": {
 "what": "Stairs Q down to deck 24 with a lane past them on decks 23 and 24",
@@ -595,6 +595,24 @@
 -32.0
 ],
 "over": 0.019
+},
+"S-144, any way": {
+"m": 44.0,
+"at": [
+-33.5,
+-322.9,
+-32.0
+],
+"over": 0.0
+},
+"S-144, not under a pipe": {
+"m": 84.8,
+"at": [
+-27.7,
+-376.9,
+-31.9
+],
+"over": 0.023
 }
 }
 }

@@ -34,12 +34,17 @@ def sodium():
         if 'sodium' in str(q.get('sys')): o += [(q['tag'], LineString([a[:2], b[:2]]), min(a[2], b[2])) for a, b in zip(q['pts'], q['pts'][1:]) if a[:2] != b[:2] and max(a[2], b[2]) < -20]
     return o
 def strips(): from shapely.ops import unary_union; import halls; h = halls.HALL; return unary_union([l.buffer(.65) for _, l, _ in sodium()]).intersection(box(-h['hx'], h['y0'], h['hx'], h['y1']))
+# S-144 as decided on 31 December: the pipes of a cell run along its outside and leave at one end; taken straight to the wall from there. A2 stays. B2 goes on as today from y -378
+CELLRUN = [((25.05, -337.), (25.05, -351.5)), ((25.05, -351.5), (34., -351.5)), ((-25.05, -351.), (-25.05, -336.5)), ((-25.05, -336.5), (-34., -336.5)), ((7.3, -369.05), (-8.5, -369.05)), ((-8.5, -369.05), (-8.5, -378.)), ((-8.5, -378.), (-34., -378.))]
+NEW_R2 = {**NEW_R, 'R30': (-32.85, -328.)}          # R30 stands in front of the new crossing of B1
+def strips2():
+    import halls; from shapely.geometry import LineString; from shapely.ops import unary_union; h = halls.HALL; a2 = [l for _, l, _ in sodium() if l.centroid.y > -322 and l.centroid.x > -6]; return unary_union([l.buffer(.65) for l in a2]+[LineString(l).buffer(.95) for l in CELLRUN]).intersection(box(-h['hx'], h['y0'], h['hx'], h['y1']))
 def sodium_walks(D, tmp):
     """floor of the reactor hall: farthest place to a refuge or stair, any way and without passing under a sodium pipe; today and as proposed"""
     import halls; h = halls.HALL; z = h['z0']; g = Graph(D, (-49, 5, -460, -250), tmp, True); P = g.P; m = np.where((abs(P[:, 0]) < h['hx']-.4) & (P[:, 1] > h['y0']+.4) & (P[:, 1] < h['y1']-.4) & (abs(P[:, 2]-z) < 1.05))[0]; o = {}; S_ = strips()
-    for n, new in (('today', None), ('proposed', NEW_R)):
+    for n, new, S_, lost in (('today', None, S_, ()), ('proposed', NEW_R, S_, ('refuge 29',)), ('S-144', NEW_R2, strips2(), ('refuge 29', 'refuge 30'))):
         for w in ('any way', 'not under a pipe'):
-            d = g.dist([], [((x-math.copysign(BOX[0]/2+.4, x), y, z), .6) for x, y in (new or {}).values()], [(S_, z)] if w[0] == 'n' else [], 'refuge 29' if new else None)[m]; ok = np.isfinite(d); k = m[ok][np.argmax(d[ok])]; o[f'{n}, {w}'] = dict(m=round(float(d[ok].max()), 1), at=[round(float(v), 1) for v in P[k]], over=round(float((d[ok] > 60).mean()), 3))
+            d = g.dist([], [((x-math.copysign(BOX[0]/2+.4, x), y, z), .6) for x, y in (new or {}).values()], [(S_, z)] if w[0] == 'n' else [], lost)[m]; ok = np.isfinite(d); k = m[ok][np.argmax(d[ok])]; o[f'{n}, {w}'] = dict(m=round(float(d[ok].max()), 1), at=[round(float(v), 1) for v in P[k]], over=round(float((d[ok] > 60).mean()), 3))
     return o
 class Graph:
     def __init__(s, D, part, tmp, refuge=False):
@@ -47,12 +52,12 @@ class Graph:
         src = open(f'{SRC}/check_routes.py').read().split('src = np.array([i for *_, i in near])')[0].replace('import json, sys, json', 'import json, json').replace("else: print('not reached", "else: 0 and print('not reached"); v = dict(sys=type('S', (), dict(argv=['', SHIP, tmp], exit=None))); exec(compile(src, 'check_routes.py', 'exec'), v); os.remove(tmp)
         s.P, s.G, s.T, s.dj = v['P'], v['G'], v['T'], v['dijkstra']; s.st = [(g, i) for n, g, i in v['near'] if refuge or 'STAIRS' in n]
     def at(s, p): d, i = s.T.query(p); assert d < 1.3, (p, d); return i
-    def dist(s, links=(), mouths=(), shut=(), drop=None):
+    def dist(s, links=(), mouths=(), shut=(), drop=()):
         from scipy.sparse import coo_matrix; n = len(s.P); C = s.G.tocoo(); keep = np.ones(C.nnz, bool)
         for b, z in shut: k = contains_xy(b if hasattr(b, 'area') else box(*b), s.P[:, 0], s.P[:, 1]) & (abs(s.P[:, 2]-z) < 1.2); keep &= ~(k[C.row] | k[C.col])
         r, c, w = [C.row[keep]], [C.col[keep]], [C.data[keep]]
         for p, q in links: i, j = s.at(p), s.at(q); d = float(np.linalg.norm(np.subtract(p, q))); r.append([i, j]); c.append([j, i]); w.append([d, d])
-        st = [i for g, i in s.st if g != drop]; r.append(np.full(len(st), n)); c.append(st); w.append(np.full(len(st), 1e-6))
+        st = [i for g, i in s.st if g not in drop]; r.append(np.full(len(st), n)); c.append(st); w.append(np.full(len(st), 1e-6))
         for p, m in mouths: r.append([n]); c.append([s.at(p)]); w.append([m])
         return s.dj(coo_matrix((np.concatenate(w), (np.concatenate(r), np.concatenate(c))), shape=(n+1, n+1)).tocsr(), indices=n)[:-1]
     def far(s, rooms, *a):

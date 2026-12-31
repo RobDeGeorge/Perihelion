@@ -120,7 +120,7 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 6,06RS05,Workshop,starboard,6,7.3,5
 6,06RS06,Stores,starboard,1,1.2,2
 6,06RS07,Escape pods,starboard,4,4.9,4
-6,06RS08,Workshop,starboard,6,7.3,5
+6,06RS08,First aid,starboard,6,7.3,5
 6,06RS09,Stores,starboard,1,1.2,2
 6,06RF01,Machinery room,forward,3,3.6,3
 6,06RP01,Machinery room,port,3,3.6,3
@@ -130,7 +130,7 @@ Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
 6,06RP05,Workshop,port,6,7.3,5
 6,06RP06,Stores,port,1,1.2,2
 6,06RP07,Escape pods,port,4,4.9,4
-6,06RP08,Workshop,port,6,7.3,5
+6,06RP08,Suit store,port,6,7.3,5
 6,06RP09,Stores,port,1,1.2,2
 6,06TK01,Corner lounge,corner,9,10.9,12
 6,06TK02,Corner lounge,corner,9,10.9,12
