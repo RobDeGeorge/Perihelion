@@ -1,6 +1,9 @@
 board,feeds,kW,A,breaker,copper a phase,m,drop %
-JDP-JMP,"Jump hall: helium, air, lights, cab",304,385,500 A,2 x 400 kcmil,275,2.9
-JDP-ENS,"Energy hall starb., JCP-29-S2",144,183,250 A,2 x 300 kcmil,460,2.9
-JDP-ENP,"Energy hall port, JCP-29-P2",141,178,225 A,2 x 300 kcmil,460,2.8
-JDP-HXS,"Pumps in the heat hall, starboard",107,135,175 A,2/0 AWG,130,2.3
-JDP-HXP,"Pumps in the heat hall, port",107,135,175 A,2/0 AWG,130,2.3
+JDP-JMP,"Jump hall: helium, air, lights, cab: JAU-32-2, JAU-32-3, JHC-32-1, JHC-32-2, JHC-32-3, JSF-32-1, JSF-32-2, JSF-32-3, JSF-32-4, SU-32-5, SU-32-6",571,723,1000 A,3 x 600 kcmil,275,2.9
+JDP-ENS,"Energy hall starb., JCP-29-S2: EAU-32-S2, EAU-32-S3, EVP-32-S1, EVP-32-S2, JCP-29-S2, SU-32-7",144,183,250 A,2 x 300 kcmil,460,2.9
+JDP-ENP,"Energy hall port, JCP-29-P2: EAU-32-P2, EAU-32-P3, EVP-32-P1, EVP-32-P2, JCP-29-P2, SU-32-8",141,178,225 A,2 x 300 kcmil,460,2.8
+JDP-HXS,"Pumps in the heat hall, starboard: JCP-29-S1, JCP-29-S3, JSP-29-S1, XV-15-25, XV-15-26, XV-15-27, XV-15-28",107,135,175 A,2/0 AWG,130,2.3
+JDP-HXP,"Pumps in the heat hall, port: JCP-29-P1, JSP-29-P1, XV-15-29, XV-15-30, XV-15-31, XV-15-32",107,135,175 A,2/0 AWG,130,2.3
+JHC-32-1,"Drive, from JDP-JMP; 40 m assumed: JHC-32-1",109,145,200 A,3/0 AWG,40,0.6
+JHC-32-2,"Drive, from JDP-JMP; 40 m assumed: JHC-32-2",209,279,350 A,500 kcmil,40,0.5
+JHC-32-3,"Drive, from JDP-JMP; 40 m assumed: JHC-32-3",209,279,350 A,500 kcmil,40,0.5

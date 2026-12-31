@@ -146,12 +146,9 @@ TR-10,Rack power,AI,kW,
 ZC-10-1,Inside temperature,AI,degC,alarm at 32
 ZC-10-1,Door open,BI,,alarm after 5 min
 ZC-10-1,Power supply fault,BI,,from the switches
-ZC-10-2,Inside temperature,AI,degC,alarm at 32
-ZC-10-2,Door open,BI,,alarm after 5 min
-ZC-10-2,Power supply fault,BI,,from the switches
-ZC-10-3,Inside temperature,AI,degC,alarm at 32
-ZC-10-3,Door open,BI,,alarm after 5 min
-ZC-10-3,Power supply fault,BI,,from the switches
+ZC-10-C1,Inside temperature,AI,degC,alarm at 32
+ZC-10-C1,Door open,BI,,alarm after 5 min
+ZC-10-C1,Power supply fault,BI,,from the switches
 TR-11,Inside temperature,AI,degC,alarm at 32
 TR-11,Door open,BI,,alarm after 5 min
 TR-11,Power supply fault,BI,,from the switches
@@ -311,24 +308,18 @@ ZC-24-3,Power supply fault,BI,,from the switches
 ZC-24-4,Inside temperature,AI,degC,alarm at 32
 ZC-24-4,Door open,BI,,alarm after 5 min
 ZC-24-4,Power supply fault,BI,,from the switches
-ZC-24-5,Inside temperature,AI,degC,alarm at 32
-ZC-24-5,Door open,BI,,alarm after 5 min
-ZC-24-5,Power supply fault,BI,,from the switches
-ZC-24-6,Inside temperature,AI,degC,alarm at 32
-ZC-24-6,Door open,BI,,alarm after 5 min
-ZC-24-6,Power supply fault,BI,,from the switches
-ZC-24-7,Inside temperature,AI,degC,alarm at 32
-ZC-24-7,Door open,BI,,alarm after 5 min
-ZC-24-7,Power supply fault,BI,,from the switches
-ZC-24-8,Inside temperature,AI,degC,alarm at 32
-ZC-24-8,Door open,BI,,alarm after 5 min
-ZC-24-8,Power supply fault,BI,,from the switches
 ZC-24-C1,Inside temperature,AI,degC,alarm at 32
 ZC-24-C1,Door open,BI,,alarm after 5 min
 ZC-24-C1,Power supply fault,BI,,from the switches
-ZC-24-9,Inside temperature,AI,degC,alarm at 32
-ZC-24-9,Door open,BI,,alarm after 5 min
-ZC-24-9,Power supply fault,BI,,from the switches
+ZC-24-C2,Inside temperature,AI,degC,alarm at 32
+ZC-24-C2,Door open,BI,,alarm after 5 min
+ZC-24-C2,Power supply fault,BI,,from the switches
+ZC-24-C3,Inside temperature,AI,degC,alarm at 32
+ZC-24-C3,Door open,BI,,alarm after 5 min
+ZC-24-C3,Power supply fault,BI,,from the switches
+ZC-24-5,Inside temperature,AI,degC,alarm at 32
+ZC-24-5,Door open,BI,,alarm after 5 min
+ZC-24-5,Power supply fault,BI,,from the switches
 ZC-25-C1,Inside temperature,AI,degC,alarm at 32
 ZC-25-C1,Door open,BI,,alarm after 5 min
 ZC-25-C1,Power supply fault,BI,,from the switches

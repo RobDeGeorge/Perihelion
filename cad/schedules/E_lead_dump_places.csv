@@ -1,0 +1,73 @@
+tag,connection,x,y,z,dir x,dir y,dir z,size
+LD-1,"Reactor, welded joint, bore 400 lined, steel 880 x 40",0.000,-339.000,-28.000,0.00,0.00,1.00,400
+LD-1,"Upper valve, magnet, power",-2.210,-338.208,-29.684,-1.00,0.00,0.00,
+LD-1,"Upper valve, argon to the ram, 2 MPa",-1.970,-338.037,-29.924,0.00,1.00,0.00,15
+LD-1,"Upper valve, argon of the melting plug, 0.5 MPa",-2.240,-338.080,-29.684,-1.00,0.00,0.00,10
+LD-1,"Upper valve, oil of the drive that shuts it",-2.360,-339.400,-28.355,-1.00,0.00,0.00,40
+LD-1,"Heaters of both valves, circuit A, 10 kW, on its own supply",-1.320,-338.550,-29.050,-1.00,0.00,0.00,
+LD-1,"Upper valve, thermometer 1",0.000,-337.430,-28.375,0.00,1.00,0.00,
+LD-1,"Upper valve, thermometer 2",-0.000,-340.570,-28.375,-0.00,-1.00,0.00,
+LD-1,"Lower valve, magnet, power",2.210,-339.792,-30.754,1.00,-0.00,0.00,
+LD-1,"Lower valve, argon to the ram, 2 MPa",1.970,-339.963,-30.994,-0.00,-1.00,0.00,15
+LD-1,"Lower valve, argon of the melting plug, 0.5 MPa",2.240,-339.920,-30.754,1.00,-0.00,0.00,10
+LD-1,"Lower valve, oil of the drive that shuts it",2.360,-338.600,-29.425,1.00,-0.00,0.00,40
+LD-1,"Heaters of both valves, circuit B, 10 kW, on its own supply",1.320,-339.450,-30.120,1.00,-0.00,0.00,
+LD-1,"Lower valve, thermometer 1",0.000,-337.430,-29.445,0.00,1.00,0.00,
+LD-1,"Lower valve, thermometer 2",-0.000,-340.570,-29.445,-0.00,-1.00,0.00,
+LD-1,Leak sensor at the bottom of the second wall,-0.900,-339.000,-30.940,0.00,0.00,-1.00,
+LD-1,Collar of the lower pipe on floor FL7,0.000,-339.000,-32.080,0.00,0.00,-1.00,"hole 2,700"
+LD-1,End of the pipe in the cistern,0.000,-339.000,-42.600,0.00,0.00,-1.00,640
+LD-2,"Reactor, welded joint, bore 400 lined, steel 880 x 40",5.000,-344.000,-28.000,0.00,0.00,1.00,400
+LD-2,"Upper valve, magnet, power",5.792,-341.790,-29.684,0.00,1.00,0.00,
+LD-2,"Upper valve, argon to the ram, 2 MPa",5.963,-342.030,-29.924,1.00,0.00,0.00,15
+LD-2,"Upper valve, argon of the melting plug, 0.5 MPa",5.920,-341.760,-29.684,0.00,1.00,0.00,10
+LD-2,"Upper valve, oil of the drive that shuts it",4.600,-341.640,-28.355,0.00,1.00,0.00,40
+LD-2,"Heaters of both valves, circuit A, 10 kW, on its own supply",5.450,-342.680,-29.050,0.00,1.00,0.00,
+LD-2,"Upper valve, thermometer 1",6.570,-344.000,-28.375,1.00,0.00,0.00,
+LD-2,"Upper valve, thermometer 2",3.430,-344.000,-28.375,-1.00,0.00,0.00,
+LD-2,"Lower valve, magnet, power",4.208,-346.210,-30.754,0.00,-1.00,0.00,
+LD-2,"Lower valve, argon to the ram, 2 MPa",4.037,-345.970,-30.994,-1.00,0.00,0.00,15
+LD-2,"Lower valve, argon of the melting plug, 0.5 MPa",4.080,-346.240,-30.754,0.00,-1.00,0.00,10
+LD-2,"Lower valve, oil of the drive that shuts it",5.400,-346.360,-29.425,0.00,-1.00,0.00,40
+LD-2,"Heaters of both valves, circuit B, 10 kW, on its own supply",4.550,-345.320,-30.120,0.00,-1.00,0.00,
+LD-2,"Lower valve, thermometer 1",6.570,-344.000,-29.445,1.00,0.00,0.00,
+LD-2,"Lower valve, thermometer 2",3.430,-344.000,-29.445,-1.00,0.00,0.00,
+LD-2,Leak sensor at the bottom of the second wall,5.000,-343.100,-30.940,0.00,0.00,-1.00,
+LD-2,Collar of the lower pipe on floor FL7,5.000,-344.000,-32.080,0.00,0.00,-1.00,"hole 2,700"
+LD-2,End of the pipe in the cistern,5.000,-344.000,-42.600,0.00,0.00,-1.00,640
+LD-3,"Reactor, welded joint, bore 400 lined, steel 880 x 40",0.000,-349.000,-28.000,0.00,0.00,1.00,400
+LD-3,"Upper valve, magnet, power",2.210,-349.792,-29.684,1.00,0.00,0.00,
+LD-3,"Upper valve, argon to the ram, 2 MPa",1.970,-349.963,-29.924,0.00,-1.00,0.00,15
+LD-3,"Upper valve, argon of the melting plug, 0.5 MPa",2.240,-349.920,-29.684,1.00,0.00,0.00,10
+LD-3,"Upper valve, oil of the drive that shuts it",2.360,-348.600,-28.355,1.00,0.00,0.00,40
+LD-3,"Heaters of both valves, circuit A, 10 kW, on its own supply",1.320,-349.450,-29.050,1.00,0.00,0.00,
+LD-3,"Upper valve, thermometer 1",0.000,-350.570,-28.375,0.00,-1.00,0.00,
+LD-3,"Upper valve, thermometer 2",-0.000,-347.430,-28.375,-0.00,1.00,0.00,
+LD-3,"Lower valve, magnet, power",-2.210,-348.208,-30.754,-1.00,-0.00,0.00,
+LD-3,"Lower valve, argon to the ram, 2 MPa",-1.970,-348.037,-30.994,-0.00,1.00,0.00,15
+LD-3,"Lower valve, argon of the melting plug, 0.5 MPa",-2.240,-348.080,-30.754,-1.00,-0.00,0.00,10
+LD-3,"Lower valve, oil of the drive that shuts it",-2.360,-349.400,-29.425,-1.00,-0.00,0.00,40
+LD-3,"Heaters of both valves, circuit B, 10 kW, on its own supply",-1.320,-348.550,-30.120,-1.00,-0.00,0.00,
+LD-3,"Lower valve, thermometer 1",0.000,-350.570,-29.445,0.00,-1.00,0.00,
+LD-3,"Lower valve, thermometer 2",-0.000,-347.430,-29.445,-0.00,1.00,0.00,
+LD-3,Leak sensor at the bottom of the second wall,0.900,-349.000,-30.940,0.00,0.00,-1.00,
+LD-3,Collar of the lower pipe on floor FL7,0.000,-349.000,-32.080,0.00,0.00,-1.00,"hole 2,700"
+LD-3,End of the pipe in the cistern,0.000,-349.000,-42.600,0.00,0.00,-1.00,640
+LD-4,"Reactor, welded joint, bore 400 lined, steel 880 x 40",-5.000,-344.000,-28.000,0.00,0.00,1.00,400
+LD-4,"Upper valve, magnet, power",-5.792,-346.210,-29.684,-0.00,-1.00,0.00,
+LD-4,"Upper valve, argon to the ram, 2 MPa",-5.963,-345.970,-29.924,-1.00,0.00,0.00,15
+LD-4,"Upper valve, argon of the melting plug, 0.5 MPa",-5.920,-346.240,-29.684,-0.00,-1.00,0.00,10
+LD-4,"Upper valve, oil of the drive that shuts it",-4.600,-346.360,-28.355,-0.00,-1.00,0.00,40
+LD-4,"Heaters of both valves, circuit A, 10 kW, on its own supply",-5.450,-345.320,-29.050,-0.00,-1.00,0.00,
+LD-4,"Upper valve, thermometer 1",-6.570,-344.000,-28.375,-1.00,0.00,0.00,
+LD-4,"Upper valve, thermometer 2",-3.430,-344.000,-28.375,1.00,-0.00,0.00,
+LD-4,"Lower valve, magnet, power",-4.208,-341.790,-30.754,0.00,1.00,0.00,
+LD-4,"Lower valve, argon to the ram, 2 MPa",-4.037,-342.030,-30.994,1.00,-0.00,0.00,15
+LD-4,"Lower valve, argon of the melting plug, 0.5 MPa",-4.080,-341.760,-30.754,0.00,1.00,0.00,10
+LD-4,"Lower valve, oil of the drive that shuts it",-5.400,-341.640,-29.425,0.00,1.00,0.00,40
+LD-4,"Heaters of both valves, circuit B, 10 kW, on its own supply",-4.550,-342.680,-30.120,0.00,1.00,0.00,
+LD-4,"Lower valve, thermometer 1",-6.570,-344.000,-29.445,-1.00,0.00,0.00,
+LD-4,"Lower valve, thermometer 2",-3.430,-344.000,-29.445,1.00,-0.00,0.00,
+LD-4,Leak sensor at the bottom of the second wall,-5.000,-344.900,-30.940,-0.00,0.00,-1.00,
+LD-4,Collar of the lower pipe on floor FL7,-5.000,-344.000,-32.080,-0.00,0.00,-1.00,"hole 2,700"
+LD-4,End of the pipe in the cistern,-5.000,-344.000,-42.600,-0.00,0.00,-1.00,640

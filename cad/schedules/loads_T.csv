@@ -3,8 +3,8 @@ RK-03/A,"Racks and devices of TR-03, circuit A",03TC06,3,1.6111,208,3,life safet
 RK-03/B,"Racks and devices of TR-03, circuit B",03TC06,3,1.6111,208,3,life safety,B,no,,,
 RK-03R/A,"Racks and devices of TR-03R, circuit A",03RC02,3,1.1668,208,3,life safety,A,no,,,
 RK-03R/B,"Racks and devices of TR-03R, circuit B",03RC02,3,1.1668,208,3,life safety,B,no,,,
-RK-ZC-03R-1/A,"Racks and devices of ZC-03R-1, circuit A",03RC21,3,0.4992,120,1,life safety,A,no,,,
-RK-ZC-03R-1/B,"Racks and devices of ZC-03R-1, circuit B",03RC21,3,0.4992,120,1,life safety,B,no,,,
+RK-ZC-03R-1/A,"Racks and devices of ZC-03R-1, circuit A",03RC21,3,0.4904,120,1,life safety,A,no,,,
+RK-ZC-03R-1/B,"Racks and devices of ZC-03R-1, circuit B",03RC21,3,0.4904,120,1,life safety,B,no,,,
 RK-ZC-03R-C1/A,"Racks and devices of ZC-03R-C1, circuit A",03RC02,3,0.6659,208,3,life safety,A,no,14.74,-349.94,80
 RK-ZC-03R-C1/B,"Racks and devices of ZC-03R-C1, circuit B",03RC02,3,0.6659,208,3,life safety,B,no,14.74,-349.94,80
 RK-04/A,"Racks and devices of TR-04, circuit A",04TC06,4,1.2959,208,3,life safety,A,no,,,
@@ -31,22 +31,22 @@ RK-ZC-05R-3/A,"Racks and devices of ZC-05R-3, circuit A",05RS02,5,0.7019,208,3,l
 RK-ZC-05R-3/B,"Racks and devices of ZC-05R-3, circuit B",05RS02,5,0.7019,208,3,life safety,B,no,,,
 RK-ZC-05R-4/A,"Racks and devices of ZC-05R-4, circuit A",05RP05,5,0.4959,120,1,life safety,A,no,,,
 RK-ZC-05R-4/B,"Racks and devices of ZC-05R-4, circuit B",05RP05,5,0.4959,120,1,life safety,B,no,,,
-RK-06/A,"Racks and devices of TR-06, circuit A",06TC12,6,1.4834,208,3,life safety,A,no,,,
-RK-06/B,"Racks and devices of TR-06, circuit B",06TC12,6,1.4834,208,3,life safety,B,no,,,
-RK-ZC-06-1/A,"Racks and devices of ZC-06-1, circuit A",06TC18,6,0.5167,208,3,life safety,A,no,,,
-RK-ZC-06-1/B,"Racks and devices of ZC-06-1, circuit B",06TC18,6,0.5167,208,3,life safety,B,no,,,
-RK-ZC-06-2/A,"Racks and devices of ZC-06-2, circuit A",06TS03,6,0.5188,208,3,life safety,A,no,,,
-RK-ZC-06-2/B,"Racks and devices of ZC-06-2, circuit B",06TS03,6,0.5188,208,3,life safety,B,no,,,
-RK-06R/A,"Racks and devices of TR-06R, circuit A",06RC02,6,2.829,208,3,life safety,A,no,,,
-RK-06R/B,"Racks and devices of TR-06R, circuit B",06RC02,6,2.829,208,3,life safety,B,no,,,
+RK-06/A,"Racks and devices of TR-06, circuit A",06TC12,6,1.514,208,3,life safety,A,no,,,
+RK-06/B,"Racks and devices of TR-06, circuit B",06TC12,6,1.514,208,3,life safety,B,no,,,
+RK-ZC-06-1/A,"Racks and devices of ZC-06-1, circuit A",06TC17,6,0.4217,120,1,life safety,A,no,,,
+RK-ZC-06-1/B,"Racks and devices of ZC-06-1, circuit B",06TC17,6,0.4217,120,1,life safety,B,no,,,
+RK-ZC-06-2/A,"Racks and devices of ZC-06-2, circuit A",06TS03,6,0.5243,208,3,life safety,A,no,,,
+RK-ZC-06-2/B,"Racks and devices of ZC-06-2, circuit B",06TS03,6,0.5243,208,3,life safety,B,no,,,
+RK-06R/A,"Racks and devices of TR-06R, circuit A",06RC02,6,2.8551,208,3,life safety,A,no,,,
+RK-06R/B,"Racks and devices of TR-06R, circuit B",06RC02,6,2.8551,208,3,life safety,B,no,,,
 RK-ZC-06R-1/A,"Racks and devices of ZC-06R-1, circuit A",06RC23,6,0.447,120,1,life safety,A,no,,,
 RK-ZC-06R-1/B,"Racks and devices of ZC-06R-1, circuit B",06RC23,6,0.447,120,1,life safety,B,no,,,
-RK-ZC-06R-2/A,"Racks and devices of ZC-06R-2, circuit A",06RS03,6,0.377,120,1,life safety,A,no,,,
-RK-ZC-06R-2/B,"Racks and devices of ZC-06R-2, circuit B",06RS03,6,0.377,120,1,life safety,B,no,,,
-RK-ZC-06R-3/A,"Racks and devices of ZC-06R-3, circuit A",06RP03,6,0.4259,120,1,life safety,A,no,,,
-RK-ZC-06R-3/B,"Racks and devices of ZC-06R-3, circuit B",06RP03,6,0.4259,120,1,life safety,B,no,,,
-RK-ZC-06R-4/A,"Racks and devices of ZC-06R-4, circuit A",06RS06,6,0.3198,120,1,life safety,A,no,,,
-RK-ZC-06R-4/B,"Racks and devices of ZC-06R-4, circuit B",06RS06,6,0.3198,120,1,life safety,B,no,,,
+RK-ZC-06R-2/A,"Racks and devices of ZC-06R-2, circuit A",06RS03,6,0.3682,120,1,life safety,A,no,,,
+RK-ZC-06R-2/B,"Racks and devices of ZC-06R-2, circuit B",06RS03,6,0.3682,120,1,life safety,B,no,,,
+RK-ZC-06R-3/A,"Racks and devices of ZC-06R-3, circuit A",06RP03,6,0.4171,120,1,life safety,A,no,,,
+RK-ZC-06R-3/B,"Racks and devices of ZC-06R-3, circuit B",06RP03,6,0.4171,120,1,life safety,B,no,,,
+RK-ZC-06R-4/A,"Racks and devices of ZC-06R-4, circuit A",06RS06,6,0.311,120,1,life safety,A,no,,,
+RK-ZC-06R-4/B,"Racks and devices of ZC-06R-4, circuit B",06RS06,6,0.311,120,1,life safety,B,no,,,
 RK-07/A,"Racks and devices of TR-07, circuit A",07TC17,7,1.2014,208,3,life safety,A,no,,,
 RK-07/B,"Racks and devices of TR-07, circuit B",07TC17,7,1.2014,208,3,life safety,B,no,,,
 RK-ZC-07-1/A,"Racks and devices of ZC-07-1, circuit A",07TC20,7,0.3837,120,1,life safety,A,no,,,
@@ -69,14 +69,12 @@ RK-ZC-09-2/A,"Racks and devices of ZC-09-2, circuit A",09TA02,9,0.3067,120,1,lif
 RK-ZC-09-2/B,"Racks and devices of ZC-09-2, circuit B",09TA02,9,0.3067,120,1,life safety,B,no,,,
 RK-ZC-09-3/A,"Racks and devices of ZC-09-3, circuit A",09TC30,9,0.4581,120,1,life safety,A,no,,,
 RK-ZC-09-3/B,"Racks and devices of ZC-09-3, circuit B",09TC30,9,0.4581,120,1,life safety,B,no,,,
-RK-10/A,"Racks and devices of TR-10, circuit A",10TC19,10,1.6927,208,3,life safety,A,no,,,
-RK-10/B,"Racks and devices of TR-10, circuit B",10TC19,10,1.6927,208,3,life safety,B,no,,,
+RK-10/A,"Racks and devices of TR-10, circuit A",10TC19,10,2.0102,208,3,life safety,A,no,,,
+RK-10/B,"Racks and devices of TR-10, circuit B",10TC19,10,2.0102,208,3,life safety,B,no,,,
 RK-ZC-10-1/A,"Racks and devices of ZC-10-1, circuit A",10TC21,10,0.6091,208,3,life safety,A,no,,,
 RK-ZC-10-1/B,"Racks and devices of ZC-10-1, circuit B",10TC21,10,0.6091,208,3,life safety,B,no,,,
-RK-ZC-10-2/A,"Racks and devices of ZC-10-2, circuit A",10TC25,10,0.5086,208,3,life safety,A,no,,,
-RK-ZC-10-2/B,"Racks and devices of ZC-10-2, circuit B",10TC25,10,0.5086,208,3,life safety,B,no,,,
-RK-ZC-10-3/A,"Racks and devices of ZC-10-3, circuit A",10TC34,10,0.4064,120,1,life safety,A,no,,,
-RK-ZC-10-3/B,"Racks and devices of ZC-10-3, circuit B",10TC34,10,0.4064,120,1,life safety,B,no,,,
+RK-ZC-10-C1/A,"Racks and devices of ZC-10-C1, circuit A",10TC19,10,0.6197,208,3,life safety,A,no,-8.73,178.59,52
+RK-ZC-10-C1/B,"Racks and devices of ZC-10-C1, circuit B",10TC19,10,0.6197,208,3,life safety,B,no,-8.73,178.59,52
 RK-11/A,"Racks and devices of TR-11, circuit A",11TC22,11,2.1491,208,3,life safety,A,no,,,
 RK-11/B,"Racks and devices of TR-11, circuit B",11TC22,11,2.1491,208,3,life safety,B,no,,,
 RK-ZC-11-1/A,"Racks and devices of ZC-11-1, circuit A",11TA05,11,0.46,120,1,life safety,A,no,,,
@@ -143,36 +141,32 @@ RK-ZC-23-S4/A,"Racks and devices of ZC-23-S4, circuit A",23EM03,23,0.1689,120,1,
 RK-ZC-23-S4/B,"Racks and devices of ZC-23-S4, circuit B",23EM03,23,0.1689,120,1,life safety,B,no,1.75,47.78,0
 RK-ZC-23S-C1/A,"Racks and devices of ZC-23S-C1, circuit A",06RC02,6,0.1072,120,1,life safety,A,no,3.1,-419.02,0
 RK-ZC-23S-C1/B,"Racks and devices of ZC-23S-C1, circuit B",06RC02,6,0.1072,120,1,life safety,B,no,3.1,-419.02,0
-RK-24/A,"Racks and devices of TR-24, circuit A",24EM06,24,1.7247,208,3,life safety,A,no,,,
-RK-24/B,"Racks and devices of TR-24, circuit B",24EM06,24,1.7247,208,3,life safety,B,no,,,
-RK-24D/A,"Racks and devices of TR-24D, circuit A",24EN49,24,1.3809,208,3,life safety,A,no,,,
-RK-24D/B,"Racks and devices of TR-24D, circuit B",24EN49,24,1.3809,208,3,life safety,B,no,,,
-RK-24E/A,"Racks and devices of TR-24E, circuit A",24EN39,24,1.4126,208,3,life safety,A,no,,,
-RK-24E/B,"Racks and devices of TR-24E, circuit B",24EN39,24,1.4126,208,3,life safety,B,no,,,
-RK-24F/A,"Racks and devices of TR-24F, circuit A",24EN92,24,1.4652,208,3,life safety,A,no,,,
-RK-24F/B,"Racks and devices of TR-24F, circuit B",24EN92,24,1.4652,208,3,life safety,B,no,,,
-RK-24G/A,"Racks and devices of TR-24G, circuit A",24EN103,24,1.2948,208,3,life safety,A,no,,,
-RK-24G/B,"Racks and devices of TR-24G, circuit B",24EN103,24,1.2948,208,3,life safety,B,no,,,
+RK-24/A,"Racks and devices of TR-24, circuit A",24EM06,24,1.7869,208,3,life safety,A,no,,,
+RK-24/B,"Racks and devices of TR-24, circuit B",24EM06,24,1.7869,208,3,life safety,B,no,,,
+RK-24D/A,"Racks and devices of TR-24D, circuit A",24EN49,24,1.2799,208,3,life safety,A,no,,,
+RK-24D/B,"Racks and devices of TR-24D, circuit B",24EN49,24,1.2799,208,3,life safety,B,no,,,
+RK-24E/A,"Racks and devices of TR-24E, circuit A",24EN39,24,1.3549,208,3,life safety,A,no,,,
+RK-24E/B,"Racks and devices of TR-24E, circuit B",24EN39,24,1.3549,208,3,life safety,B,no,,,
+RK-24F/A,"Racks and devices of TR-24F, circuit A",24EN92,24,1.5018,208,3,life safety,A,no,,,
+RK-24F/B,"Racks and devices of TR-24F, circuit B",24EN92,24,1.5018,208,3,life safety,B,no,,,
+RK-24G/A,"Racks and devices of TR-24G, circuit A",24EN103,24,1.3291,208,3,life safety,A,no,,,
+RK-24G/B,"Racks and devices of TR-24G, circuit B",24EN103,24,1.3291,208,3,life safety,B,no,,,
 RK-ZC-24-1/A,"Racks and devices of ZC-24-1, circuit A",24EN05,24,1.0749,208,3,life safety,A,no,,,
 RK-ZC-24-1/B,"Racks and devices of ZC-24-1, circuit B",24EN05,24,1.0749,208,3,life safety,B,no,,,
-RK-ZC-24-2/A,"Racks and devices of ZC-24-2, circuit A",24EN26,24,0.5658,208,3,life safety,A,no,,,
-RK-ZC-24-2/B,"Racks and devices of ZC-24-2, circuit B",24EN26,24,0.5658,208,3,life safety,B,no,,,
-RK-ZC-24-3/A,"Racks and devices of ZC-24-3, circuit A",24EN25,24,0.5569,208,3,life safety,A,no,,,
-RK-ZC-24-3/B,"Racks and devices of ZC-24-3, circuit B",24EN25,24,0.5569,208,3,life safety,B,no,,,
-RK-ZC-24-4/A,"Racks and devices of ZC-24-4, circuit A",24EP02,24,0.1999,120,1,life safety,A,no,,,
-RK-ZC-24-4/B,"Racks and devices of ZC-24-4, circuit B",24EP02,24,0.1999,120,1,life safety,B,no,,,
-RK-ZC-24-5/A,"Racks and devices of ZC-24-5, circuit A",24EN96,24,0.2804,120,1,life safety,A,no,,,
-RK-ZC-24-5/B,"Racks and devices of ZC-24-5, circuit B",24EN96,24,0.2804,120,1,life safety,B,no,,,
-RK-ZC-24-6/A,"Racks and devices of ZC-24-6, circuit A",24EN100,24,0.5509,208,3,life safety,A,no,,,
-RK-ZC-24-6/B,"Racks and devices of ZC-24-6, circuit B",24EN100,24,0.5509,208,3,life safety,B,no,,,
-RK-ZC-24-7/A,"Racks and devices of ZC-24-7, circuit A",24ES03,24,0.4734,120,1,life safety,A,no,,,
-RK-ZC-24-7/B,"Racks and devices of ZC-24-7, circuit B",24ES03,24,0.4734,120,1,life safety,B,no,,,
-RK-ZC-24-8/A,"Racks and devices of ZC-24-8, circuit A",24EP03,24,0.332,120,1,life safety,A,no,,,
-RK-ZC-24-8/B,"Racks and devices of ZC-24-8, circuit B",24EP03,24,0.332,120,1,life safety,B,no,,,
-RK-ZC-24-C1/A,"Racks and devices of ZC-24-C1, circuit A",24EM06,24,1.1129,208,3,life safety,A,no,7.18,183.77,-4
-RK-ZC-24-C1/B,"Racks and devices of ZC-24-C1, circuit B",24EM06,24,1.1129,208,3,life safety,B,no,7.18,183.77,-4
-RK-ZC-24-9/A,"Racks and devices of ZC-24-9, circuit A",24EP01,24,0.368,120,1,life safety,A,no,,,
-RK-ZC-24-9/B,"Racks and devices of ZC-24-9, circuit B",24EP01,24,0.368,120,1,life safety,B,no,,,
+RK-ZC-24-2/A,"Racks and devices of ZC-24-2, circuit A",24EN26,24,0.5538,208,3,life safety,A,no,,,
+RK-ZC-24-2/B,"Racks and devices of ZC-24-2, circuit B",24EN26,24,0.5538,208,3,life safety,B,no,,,
+RK-ZC-24-3/A,"Racks and devices of ZC-24-3, circuit A",24EN25,24,0.5477,208,3,life safety,A,no,,,
+RK-ZC-24-3/B,"Racks and devices of ZC-24-3, circuit B",24EN25,24,0.5477,208,3,life safety,B,no,,,
+RK-ZC-24-4/A,"Racks and devices of ZC-24-4, circuit A",24EP02,24,0.2893,120,1,life safety,A,no,,,
+RK-ZC-24-4/B,"Racks and devices of ZC-24-4, circuit B",24EP02,24,0.2893,120,1,life safety,B,no,,,
+RK-ZC-24-C1/A,"Racks and devices of ZC-24-C1, circuit A",24EM06,24,1.4426,208,3,life safety,A,no,7.18,183.77,-4
+RK-ZC-24-C1/B,"Racks and devices of ZC-24-C1, circuit B",24EM06,24,1.4426,208,3,life safety,B,no,7.18,183.77,-4
+RK-ZC-24-C2/A,"Racks and devices of ZC-24-C2, circuit A",24EN92,24,0.5431,208,3,life safety,A,no,82.35,220.22,-4
+RK-ZC-24-C2/B,"Racks and devices of ZC-24-C2, circuit B",24EN92,24,0.5431,208,3,life safety,B,no,82.35,220.22,-4
+RK-ZC-24-C3/A,"Racks and devices of ZC-24-C3, circuit A",24EN103,24,0.4811,120,1,life safety,A,no,-69.08,235.43,-4
+RK-ZC-24-C3/B,"Racks and devices of ZC-24-C3, circuit B",24EN103,24,0.4811,120,1,life safety,B,no,-69.08,235.43,-4
+RK-ZC-24-5/A,"Racks and devices of ZC-24-5, circuit A",24EP01,24,0.368,120,1,life safety,A,no,,,
+RK-ZC-24-5/B,"Racks and devices of ZC-24-5, circuit B",24EP01,24,0.368,120,1,life safety,B,no,,,
 RK-ZC-25-C1/A,"Racks and devices of ZC-25-C1, circuit A",23EM03,23,0.1517,120,1,life safety,A,no,32.5,335.48,-8
 RK-ZC-25-C1/B,"Racks and devices of ZC-25-C1, circuit B",23EM03,23,0.1517,120,1,life safety,B,no,32.5,335.48,-8
 RK-ZC-25-C2/A,"Racks and devices of ZC-25-C2, circuit A",23EM03,23,0.1517,120,1,life safety,A,no,-41.98,344.5,-8
@@ -189,14 +183,14 @@ RK-35T/A,"Racks and devices of TR-35T, circuit A",35HM11,35,1.0822,208,3,life sa
 RK-35T/B,"Racks and devices of TR-35T, circuit B",35HM11,35,1.0822,208,3,life safety,B,no,,,
 RK-ZC-35S-C1/A,"Racks and devices of ZC-35S-C1, circuit A",06RC02,6,0.1072,120,1,life safety,A,no,3.1,-419.02,-48
 RK-ZC-35S-C1/B,"Racks and devices of ZC-35S-C1, circuit B",06RC02,6,0.1072,120,1,life safety,B,no,3.1,-419.02,-48
-RK-36/A,"Racks and devices of TR-36, circuit A",36HM03,36,1.0351,208,3,life safety,A,no,,,
-RK-36/B,"Racks and devices of TR-36, circuit B",36HM03,36,1.0351,208,3,life safety,B,no,,,
-RK-36T/A,"Racks and devices of TR-36T, circuit A",36HM06,36,0.8148,208,3,life safety,A,no,,,
-RK-36T/B,"Racks and devices of TR-36T, circuit B",36HM06,36,0.8148,208,3,life safety,B,no,,,
-RK-ZC-38-1/A,"Racks and devices of ZC-38-1, circuit A",38HC03,38,0.2933,120,1,life safety,A,no,,,
-RK-ZC-38-1/B,"Racks and devices of ZC-38-1, circuit B",38HC03,38,0.2933,120,1,life safety,B,no,,,
-RK-ZC-38-C1/A,"Racks and devices of ZC-38-C1, circuit A",36HM06,36,0.38,120,1,life safety,A,no,-19.74,209.74,-60
-RK-ZC-38-C1/B,"Racks and devices of ZC-38-C1, circuit B",36HM06,36,0.38,120,1,life safety,B,no,-19.74,209.74,-60
+RK-36/A,"Racks and devices of TR-36, circuit A",36HM03,36,1.0091,208,3,life safety,A,no,,,
+RK-36/B,"Racks and devices of TR-36, circuit B",36HM03,36,1.0091,208,3,life safety,B,no,,,
+RK-36T/A,"Racks and devices of TR-36T, circuit A",36HM06,36,1.1507,208,3,life safety,A,no,,,
+RK-36T/B,"Racks and devices of TR-36T, circuit B",36HM06,36,1.1507,208,3,life safety,B,no,,,
+RK-ZC-38-1/A,"Racks and devices of ZC-38-1, circuit A",38HC03,38,0.3844,120,1,life safety,A,no,,,
+RK-ZC-38-1/B,"Racks and devices of ZC-38-1, circuit B",38HC03,38,0.3844,120,1,life safety,B,no,,,
+RK-ZC-38-C1/A,"Racks and devices of ZC-38-C1, circuit A",36HM06,36,0.2078,120,1,life safety,A,no,19.2,182.82,-60
+RK-ZC-38-C1/B,"Racks and devices of ZC-38-C1, circuit B",36HM06,36,0.2078,120,1,life safety,B,no,19.2,182.82,-60
 RK-ZC-GDN/A,"Racks and devices of ZC-GDN, circuit A",23EM03,23,0.165,120,1,life safety,A,no,47.0,220.0,0.0
 RK-ZC-GDN/B,"Racks and devices of ZC-GDN, circuit B",23EM03,23,0.165,120,1,life safety,B,no,47.0,220.0,0.0
 RK-ZC-HLD/A,"Racks and devices of ZC-HLD, circuit A",23EM03,23,0.165,120,1,life safety,A,no,46.0,300.0,4.0
@@ -235,8 +229,8 @@ RK-ZC-OXY/A,"Racks and devices of ZC-OXY, circuit A",06RC02,6,0.2878,120,1,life 
 RK-ZC-OXY/B,"Racks and devices of ZC-OXY, circuit B",06RC02,6,0.2878,120,1,life safety,B,no,15.0,-304.35,0
 RK-ZC-SHT/A,"Racks and devices of ZC-SHT, circuit A",06RC02,6,0.0672,120,1,life safety,A,no,20.5,-384.5,32
 RK-ZC-SHT/B,"Racks and devices of ZC-SHT, circuit B",06RC02,6,0.0672,120,1,life safety,B,no,20.5,-384.5,32
-RK-ZC-CIS/A,"Racks and devices of ZC-CIS, circuit A",06RC02,6,0.0978,120,1,life safety,A,no,-15.6,-384.5,-48
-RK-ZC-CIS/B,"Racks and devices of ZC-CIS, circuit B",06RC02,6,0.0978,120,1,life safety,B,no,-15.6,-384.5,-48
+RK-ZC-CIS/A,"Racks and devices of ZC-CIS, circuit A",06RC02,6,0.1222,120,1,life safety,A,no,-15.6,-384.5,-48
+RK-ZC-CIS/B,"Racks and devices of ZC-CIS, circuit B",06RC02,6,0.1222,120,1,life safety,B,no,-15.6,-384.5,-48
 RK-ZC-VEH1/A,"Racks and devices of ZC-VEH1, circuit A",24EM06,24,0.1356,120,1,life safety,A,no,38.5,176.3,-24
 RK-ZC-VEH1/B,"Racks and devices of ZC-VEH1, circuit B",24EM06,24,0.1356,120,1,life safety,B,no,38.5,176.3,-24
 RK-ZC-VEH2/A,"Racks and devices of ZC-VEH2, circuit A",24EM06,24,0.1356,120,1,life safety,A,no,38.5,261.7,-24
@@ -273,11 +267,19 @@ RK-DIST-R-A/A,"Racks of dist r a, circuit A",05RS05,5,0.45,120,1,life safety,A,n
 RK-DIST-R-A/B,"Racks of dist r a, circuit B",05RS05,5,0.45,120,1,life safety,B,no,,,
 RK-DIST-R-B/A,"Racks of dist r b, circuit A",05RP05,5,0.45,120,1,life safety,A,no,,,
 RK-DIST-R-B/B,"Racks of dist r b, circuit B",05RP05,5,0.45,120,1,life safety,B,no,,,
-RF-DISH2/A,"Amplifier of dish 2 at its foot, 1,000 W radiated, circuit A",07TC17,7,1.45,208,3,life safety,A,no,,,
-RF-DISH2/B,"Amplifier of dish 2 at its foot, 1,000 W radiated, circuit B",07TC17,7,1.45,208,3,life safety,B,no,,,
-RF-DISH1/A,"Amplifiers of dish 1 at its foot, 400 W and 20 W radiated, circuit A",03TC06,3,0.7,208,3,life safety,A,no,,,
-RF-DISH1/B,"Amplifiers of dish 1 at its foot, 400 W and 20 W radiated, circuit B",03TC06,3,0.7,208,3,life safety,B,no,,,
+RF-DISH2/A,"Amplifier of dish 2 at its foot, 1,000 W radiated, circuit A",10TS01,10,1.45,208,3,life safety,A,no,,,
+RF-DISH2/B,"Amplifier of dish 2 at its foot, 1,000 W radiated, circuit B",10TS01,10,1.45,208,3,life safety,B,no,,,
+RF-DISH1/A,"Amplifiers of dish 1 at its foot, 400 W and 20 W radiated, circuit A",06TK04,6,0.7,208,3,life safety,A,no,,,
+RF-DISH1/B,"Amplifiers of dish 1 at its foot, 400 W and 20 W radiated, circuit B",06TK04,6,0.7,208,3,life safety,B,no,,,
+RF-DISH3/A,"Amplifier of dish 3 at its foot, 1,000 W radiated, circuit A",,,1.45,208,3,life safety,A,no,0.0,-208.0,-36.0
+RF-DISH3/B,"Amplifier of dish 3 at its foot, 1,000 W radiated, circuit B",,,1.45,208,3,life safety,B,no,0.0,-208.0,-36.0
 RF-UHF1/A,"UHF radio of the third mast, circuit A",03TC06,3,0.1,120,1,life safety,A,no,,,
 RF-UHF1/B,"UHF radio of the third mast, circuit B",03TC06,3,0.1,120,1,life safety,B,no,,,
 RF-RADAR/A,"Traffic radar on the main mast, allowance, circuit A",03TC06,3,1.0,208,3,life safety,A,no,,,
 RF-RADAR/B,"Traffic radar on the main mast, allowance, circuit B",03TC06,3,1.0,208,3,life safety,B,no,,,
+DR-DISH1/A,"Drives of dish 1, one motor of each axis, circuit A",06TK04,6,5.2,480,3,critical,A,yes,,,
+DR-DISH1/B,"Drives of dish 1, one motor of each axis, circuit B",06TK04,6,5.2,480,3,critical,B,yes,,,
+DR-DISH2/A,"Drives of dish 2, one motor of each axis, circuit A",10TS01,10,8.5,480,3,critical,A,yes,,,
+DR-DISH2/B,"Drives of dish 2, one motor of each axis, circuit B",10TS01,10,8.5,480,3,critical,B,yes,,,
+DR-DISH3/A,"Drives of dish 3, one motor of each axis, circuit A",,32,8.5,480,3,critical,A,yes,0.0,-208.0,-43.0
+DR-DISH3/B,"Drives of dish 3, one motor of each axis, circuit B",,32,8.5,480,3,critical,B,yes,0.0,-208.0,-43.0

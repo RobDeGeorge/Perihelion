@@ -14,7 +14,7 @@ from matplotlib.ft2font import FT2Font, LoadFlags
 _F = FT2Font(_fm.findfont('DejaVu Sans')); _F.set_size(100, 72)
 @functools.lru_cache(None)
 def _adv(ch): return _F.load_char(ord(ch), flags=LoadFlags.NO_HINTING).linearHoriAdvance/65536/100
-def em(t): """width of a text / its font size"""; return sum(_adv(c) for c in t)
+def em(t): """width of a text / its font size"""; return max(sum(_adv(c) for c in l) for l in t.split('\n'))
 class Placer:
     """keeps what is already drawn, as polygons in view metres, and finds room for new text"""
     def __init__(s, ax):

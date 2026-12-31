@@ -2,13 +2,13 @@ sleeve,cable,crosses,x,y,z,seal
 SL-A1-1,SSTG-A1,Wall of the cell,24.3,-347.9,-28.8,"gas-tight, 48 kPa, 2 h"
 SL-A1-2,SSTG-A1,"Gallery floor, deck 23, forward",9.9,-304.2,0.0,"2 h, collar 0.10 high"
 SL-A1-3,SSTG-A1,Forward wall of the hall,8.22,-304.0,4.8,"2 h, gas-tight"
-SL-A1-4,SSTG-A1,"Floor of deck 7, shaft",8.22,-302.0,64.0,2 h
-SL-A1-5,SSTG-A1,"Floor of deck 6, room 06RC09",8.22,-302.0,68.0,2 h
+SL-A1-4,SSTG-A1,"Floor of deck 7, shaft",8.22,-304.2,64.0,2 h
+SL-A1-5,SSTG-A1,"Floor of deck 6, room 06RC09",8.22,-304.2,68.0,2 h
 SL-A2-1,SSTG-A2,Wall of the cell,3.9,-319.7,-28.8,"gas-tight, 48 kPa, 2 h"
 SL-A2-2,SSTG-A2,"Gallery floor, deck 23, forward",9.6,-304.2,0.0,"2 h, collar 0.10 high"
 SL-A2-3,SSTG-A2,Forward wall of the hall,8.46,-304.0,4.5,"2 h, gas-tight"
-SL-A2-4,SSTG-A2,"Floor of deck 7, shaft",8.46,-302.0,64.0,2 h
-SL-A2-5,SSTG-A2,"Floor of deck 6, room 06RC09",8.46,-302.0,68.0,2 h
+SL-A2-4,SSTG-A2,"Floor of deck 7, shaft",8.46,-304.2,64.0,2 h
+SL-A2-5,SSTG-A2,"Floor of deck 6, room 06RC09",8.46,-304.2,68.0,2 h
 SL-B1-1,SSTG-B1,Wall of the cell,-24.3,-340.1,-28.8,"gas-tight, 48 kPa, 2 h"
 SL-B1-2,SSTG-B1,"Gallery floor, deck 23, forward",-9.6,-304.2,0.0,"2 h, collar 0.10 high"
 SL-B1-3,SSTG-B1,Forward wall of the hall,-8.0,-304.0,4.5,"2 h, gas-tight"

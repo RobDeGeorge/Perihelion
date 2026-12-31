@@ -7,6 +7,9 @@ no,signal,what it does
 6,"IL-NA, at once","fan coils and oil pumps of the cell and hall air unit HAU stop, oil valves shut; GCP runs on 5 min"
 7,"GR, argon","horn and light 30 s in and at the cell, then release for 120 s"
 8,Hold button inside and at the doors,"holds back the argon only, not the trip"
-9,Pressure in the cell over 5 kPa,"set stops, sodium valves shut; the roof flaps open by themselves"
+9,Pressure in the cell over 5 kPa,"set stops, sodium valves shut; the gas blows out through flaps, open blades and hood into the hall"
 10,Wire broken or power lost,fault alarm; the sodium valves shut
 11,Alarm of another cell or of the hall,no trip of this cell
+12,Before a start and in service: all 125 and 108 blades report open,"only then the set may start; one blade not open blocks the start, or stops the set after 2 s"
+13,"After a burst: cell under 100 Pa for 3 s, two of three sensors","magnets of both rows let go, two separate ways, springs shut them; argon flows when one row is shut"
+14,No row shut 60 s after that,alarm; shut one by the crank outside

@@ -1,11 +1,13 @@
 item,why,decision needed from
+"Doors PD-23-7, 8, 9 with a hole aft, in 23-A: they wait 160 s then too",The rule of the Captain is for the garden. The gauges cannot tell on which side the hole is: 500 mm moves the air in the doors by 2 m/s and makes under 10 Pa. Until then the button aft shuts them,"Captain, set A"
+"Next row aft of PD-23-7, 8, 9: PD-23-4 is the only one, at y 56","It is still ""proposed"" in the list of set A, and rooms and stairs of the section need the same tightness. The section is clear by the counters at both ends",Architecture
 Cabin pressure sensors need three separate places on every deck,Two of them could sit behind the same pressure door; the zone would then react to a shut door,Architecture: position of the pressure doors
 Pressure doors must shut in 5 s with people near them,A door of 2.1 x 2.1 m moves with about 40 J in that time; more than a normal door may have,"Architecture, safety"
 Escape doors under pressure difference,Over 1.0 kPa a door leaf of 2 m2 carries more than 2 kN: nobody can open it,Architecture: small equalising valve in each door
 Loss of pressure in small rooms,"A zone is a whole deck, or a part between bulkheads. A room with a hull wall can lose its air before the sensors of the zone, which stand in the corridor, reach a limit",Architecture: airtight room doors with alarm at hull rooms
 Smoke exhaust air has nowhere to go but into the ship,It is cleaned and given to the next deck; the filters are not proved for hot smoke,Fire protection
 Low exhaust flow for smoke control,Some air units have no or little exhaust; pressure on the fire deck may not reach 12 Pa,Fire protection: door leak rates
-Pump-down of a hangar bay,"3.6 h at 2,000 kW, fixed with set E. Pumps and store have no room in the plan yet",Architecture
+Pump-down of a hangar bay,"3.3 h at 2,000 kW, fixed with set E. Pumps and store have no room in the plan yet",Architecture
 "Garden, hold and engine halls",Heat of the machines is an allowance; the sensors have no plan of their own,Owner of the halls
 Vent valves VNT have no place in the hull plating,"Two of DN600 for each pressure zone, near the hull","Structure, architecture"
 Safety integrity of the pressure chain,"SIL 2 is assumed, not calculated",Safety study
@@ -24,3 +26,12 @@ Places of the panels GA-06 and CP-32,"Proposal on C-723: 06RC01 and the heat exc
 Dump of oxygen pushes the ship,Flight control needs a signal before the valves open; force on C-720,"Flight control, plumbing"
 Fans and cooling machines of the jump drive hall during the jump,"The field on the floor reaches 24 mT. We stop them for about 3 min and hold the last values; whether motors, valves and sensors live through it is for their makers, C-724","Makers, electrical"
 Limit of the shield tank,"24 degC, no charge over 23.7. Nothing takes the heat out of the tank again today. With the heat of the reactor turbines in it 27 degC are reached after one charge, C-727","Owner, mechanical"
+Lead: causes of a dump,"Two of three detectors are a proposal. A false dump freezes 25,000 t in the cistern: how the ship gets rid of it is on no sheet","Reactor designer, Mechanical, owner"
+Reactor: what stops it,"C-729 blocks a start by twenty-two conditions. Which of them also stop a running reactor is only proposed there: level under 53.5 m, both cooling groups lost","Reactor designer, owner"
+Shield tank: small leaks,"The level shows a leak of 1 L/s only after 16 h in the forward half and 9 h in the aft half, so leak cables are drawn as well. Drains, fill lines and overflow once for each half: set P",Plumbing
+Tunnel doors at the tank wall,"Two pressure doors, one each side of the wall at y -355.30: no tag and no place in the ship model yet. Here ZS-3 of IL-R-1","Architecture, ship model"
+Blades of the generator cells,"233 switches a cell, 932 in all, in gas of a burst duct and beside a hot turbine: type not chosen. A blade that jams in both rows at once is not covered","3D CAD set, maker"
+Rear engines: pairs,"Half push is a new start with nine of 18, P-232; nothing is throttled. Pairs and times are values of this set. The iris of the small bells is pinned open","Engine designer, owner"
+Reactor hall: people,Entered only with the reactor stopped and all four sodium loops at rest: Captain. How long the sodium needs to fall under 200 °C is not calculated by any set,Mechanical
+Places beside the reactor hall,"Tunnel, oxygen rooms, heat exchanger and engine halls: how many minutes their walls and doors hold a sodium fire is on no sheet. Until then they are shut to work while a sodium loop runs, table 4 on C-732","Fire protection, steel"
+Safety level,"IL-R-1, IL-NA, IL-RH and IL-ME: SIL 3 proposed. No risk analysis has been made","Owner, maker"

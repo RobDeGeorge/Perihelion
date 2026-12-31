@@ -3,3 +3,5 @@ breaker,load,place
 52-HC-B,"Tank cooling, port","TX-HC-B, port heat hall"
 52-AF,Arc furnace FAB-23-AF1,"TSG-B, deck 24"
 52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay","TSG-B, deck 24"
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715","MSG-A, deck 6 aft"
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715","MSG-B, deck 6 aft"

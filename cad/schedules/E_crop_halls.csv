@@ -5,9 +5,9 @@ FL-29-1,"Freight lift, 20,000 kg, 0.25 m/s, allowance",,USS-C-A/3,40.0,55.9,100,
 FSF-29-1,"Fore stores: lights, crane, sockets A, allowance",,USS-C-A/5,35.4,44.8,60,6 AWG,70,1.9,4
 FSF-29-2,"Fore stores: lights, sockets B, allowance",,USS-C-B/4,17.4,22.0,30,10 AWG,70,2.1,4
 GL-24EN101,Lights of crop hall 24EN101,190,BW-M-B/1,57.0,72.2,100,3 AWG,11,0.7,4
-GL-24EN102,Lights of crop hall 24EN102,189,BW-M-B/2,56.8,71.9,90,3 AWG,11,0.7,4
+GL-24EN102,Lights of crop hall 24EN102,189,BW-M-B/2,56.8,71.9,90,3 AWG,11,0.6,4
 GL-24EN105,Lights of crop hall 24EN105,152,BW-C-B/1,45.7,57.8,80,4 AWG,11,1.2,4
-GL-24EN106,Lights of crop hall 24EN106,305,BW-C-B/2,91.5,115.8,150,1/0 AWG,11,1.1,4
+GL-24EN106,Lights of crop hall 24EN106,305,BW-C-B/2,91.5,115.8,150,1/0 AWG,11,1.2,4
 GL-24EN40,Lights of crop hall 24EN40,202,BW-C-A/1,60.7,76.9,100,3 AWG,11,2.0,4
 GL-24EN41,Lights of crop hall 24EN41,219,BW-C-A/2,65.7,83.2,110,2 AWG,11,2.0,4
 GL-24EN47,Lights of crop hall 24EN47,223,BW-C-B/3,67.0,84.8,110,2 AWG,11,1.9,4
@@ -16,9 +16,9 @@ GL-24EN57,Lights of crop hall 24EN57,173,BW-C-A/3,51.8,65.6,90,3 AWG,11,1.6,4
 GL-24EN58,Lights of crop hall 24EN58,180,BW-C-A/4,54.1,68.5,90,3 AWG,11,1.8,4
 GL-24EN59,Lights of crop hall 24EN59,206,BW-C-A/5,61.7,78.1,100,3 AWG,11,1.9,4
 GL-24EN60,Lights of crop hall 24EN60,205,BW-C-A/6,61.4,77.7,100,3 AWG,11,2.0,4
-GL-24EN61,Lights of crop hall 24EN61,206,BW-M-A/1,41.1,52.0,70,4 AWG,11,1.6,4
+GL-24EN61,Lights of crop hall 24EN61,206,BW-M-A/1,41.1,52.0,70,4 AWG,11,1.7,4
 GL-24EN62,Lights of crop hall 24EN62,157,BW-C-A/7,31.4,39.8,50,8 AWG,11,2.2,4
-GL-24EN63,Lights of crop hall 24EN63,139,BW-M-A/2,41.8,52.9,70,4 AWG,11,1.6,4
+GL-24EN63,Lights of crop hall 24EN63,139,BW-M-A/2,41.8,52.9,70,4 AWG,11,1.7,4
 GL-24EN64,Lights of crop hall 24EN64,139,BW-M-A/3,41.8,52.9,70,4 AWG,11,1.6,4
 GL-24EN65,Lights of crop hall 24EN65,157,BW-C-B/5,47.1,59.7,80,4 AWG,11,1.5,4
 GL-24EN66,Lights of crop hall 24EN66,206,BW-M-B/3,61.7,78.1,100,3 AWG,11,0.8,4
@@ -27,25 +27,25 @@ GL-24EN68,Lights of crop hall 24EN68,206,BW-C-B/7,61.7,78.1,100,3 AWG,11,1.7,4
 GL-24EN69,Lights of crop hall 24EN69,180,BW-C-B/8,54.1,68.5,90,3 AWG,11,1.7,4
 GL-24EN70,Lights of crop hall 24EN70,173,BW-C-B/9,51.8,65.6,90,3 AWG,11,1.5,4
 GL-24EN71,Lights of crop hall 24EN71,47,BW-M-A/4,14.0,17.8,25,12 AWG,11,1.6,4
-GL-24EN72,Lights of crop hall 24EN72,45,BW-M-B/4,13.6,17.2,25,12 AWG,11,1.7,4
+GL-24EN72,Lights of crop hall 24EN72,45,BW-M-B/4,13.6,17.2,25,12 AWG,11,1.5,4
 GL-24EN73,Lights of crop hall 24EN73,269,BW-C-A/8,80.8,102.4,150,1/0 AWG,11,1.6,4
-GL-24EN74,Lights of crop hall 24EN74,189,BW-C-A/9,56.8,72.0,90,3 AWG,11,1.6,4
+GL-24EN74,Lights of crop hall 24EN74,189,BW-C-A/9,56.8,72.0,90,3 AWG,11,1.7,4
 GL-24EN75,Lights of crop hall 24EN75,216,BW-C-A/10,64.7,82.0,110,2 AWG,11,1.6,4
 GL-24EN76,Lights of crop hall 24EN76,215,BW-C-A/11,64.5,81.6,110,2 AWG,11,1.5,4
-GL-24EN77,Lights of crop hall 24EN77,216,BW-M-A/5,43.2,54.7,70,4 AWG,11,0.8,4
+GL-24EN77,Lights of crop hall 24EN77,216,BW-M-A/5,43.2,54.7,70,4 AWG,11,0.9,4
 GL-24EN78,Lights of crop hall 24EN78,165,BW-M-A/6,33.0,41.8,60,6 AWG,11,0.9,4
 GL-24EN79,Lights of crop hall 24EN79,150,BW-M-A/7,45.1,57.1,80,4 AWG,11,1.0,4
-GL-24EN80,Lights of crop hall 24EN80,150,BW-M-B/5,45.1,57.1,80,4 AWG,11,0.8,4
+GL-24EN80,Lights of crop hall 24EN80,150,BW-M-B/5,45.1,57.1,80,4 AWG,11,0.7,4
 GL-24EN81,Lights of crop hall 24EN81,165,BW-M-B/6,49.5,62.6,80,4 AWG,11,0.8,4
-GL-24EN82,Lights of crop hall 24EN82,216,BW-M-B/7,64.7,82.0,110,2 AWG,11,0.8,4
+GL-24EN82,Lights of crop hall 24EN82,216,BW-M-B/7,64.7,82.0,110,2 AWG,11,0.7,4
 GL-24EN83,Lights of crop hall 24EN83,215,BW-C-B/10,64.5,81.6,110,2 AWG,11,1.4,4
 GL-24EN84,Lights of crop hall 24EN84,216,BW-C-B/11,64.7,82.0,110,2 AWG,11,1.5,4
 GL-24EN85,Lights of crop hall 24EN85,189,BW-C-B/12,56.8,72.0,90,3 AWG,11,1.5,4
 GL-24EN86,Lights of crop hall 24EN86,269,BW-C-B/13,80.8,102.4,150,1/0 AWG,11,1.5,4
-GL-24EN89,Lights of crop hall 24EN89,305,BW-C-A/12,91.5,115.8,150,1/0 AWG,11,1.2,4
-GL-24EN90,Lights of crop hall 24EN90,152,BW-C-A/13,45.7,57.8,80,4 AWG,11,1.3,4
-GL-24EN93,Lights of crop hall 24EN93,189,BW-M-A/8,56.8,71.9,90,3 AWG,11,0.6,4
-GL-24EN94,Lights of crop hall 24EN94,190,BW-M-A/9,57.0,72.2,100,3 AWG,11,0.7,4
+GL-24EN89,Lights of crop hall 24EN89,305,BW-C-A/12,91.5,115.8,150,1/0 AWG,11,1.3,4
+GL-24EN90,Lights of crop hall 24EN90,152,BW-C-A/13,45.7,57.8,80,4 AWG,11,1.4,4
+GL-24EN93,Lights of crop hall 24EN93,189,BW-M-A/8,56.8,71.9,90,3 AWG,11,0.7,4
+GL-24EN94,Lights of crop hall 24EN94,190,BW-M-A/9,57.0,72.2,100,3 AWG,11,0.8,4
 VEH-29-CH1,"Vehicle hold: vehicle charging A, allowance",,USS-C-A/2,128.0,162.1,225,4/0 AWG,60,1.0,4
 VEH-29-CH2,"Vehicle hold: vehicle charging B, allowance",,USS-C-B/2,128.0,162.1,225,4/0 AWG,150,2.4,4
 VHL-29-1,"Vehicle hold: lights and sockets A, allowance",,USS-C-A/1,55.0,69.6,90,3 AWG,75,1.7,4

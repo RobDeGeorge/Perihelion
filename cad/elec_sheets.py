@@ -13,7 +13,7 @@ class Sheet(K.Sheet):
             q = x
             for v, (n, cw, al) in zip(vals, cols): v and s.t(q+(1 if al == 'l' else cw/2 if al == 'c' else cw-1), y-h/2, v, size, w=w, va='center', ha={'l': 'left', 'c': 'center', 'r': 'right'}[al]); q += cw
         put([c[0] for c in cols], y, row*1.25, 'bold'); y -= row*1.25; s.p.plot([x, x+W_], [y, y], c=INK, lw=.8)
-        for r in rows: put(r, y, row); y -= row; s.p.plot([x, x+W_], [y, y], c='#b8c2ca', lw=.35)
+        for r in rows: h_ = max(row, max(str(v).count('\n')+1 for v in r)*size*.3528*1.25+1.2) if any('\n' in str(v) for v in r) else row; put(r, y, h_); y -= h_; s.p.plot([x, x+W_], [y, y], c='#b8c2ca', lw=.35)
         s.p.add_patch(plt.Rectangle((x, y), W_, y0-y, fc='none', ec=INK, lw=.9)); q = x
         for c in cols[:-1]: q += c[1]; s.p.plot([q, q], [y0, y], c='#8a959f', lw=.35)
         if y < 14: print('TABLE OFF THE SHEET', s.no, round(y))
@@ -85,7 +85,7 @@ def split(rid):
                     if best is None or left < best['left']: best = dict(wall=W, half=half, new=nd[0], new_side=next(s for s in half if half[s] is new), left=left, pl=pl)
                     if left == 0: _sp[rid] = best; return best
     if best is None and r.fp.area > 200:                                                           # a hall: the two sides stand at its two ends instead
-        k = [float(np.dot(np.subtract(p, c0), u)) for p in r.fp.exterior.coords]; lo, hi = min(k), max(k); st = lambda a, b: Polygon([c0+u*a-v*big, c0+u*b-v*big, c0+u*b+v*big, c0+u*a+v*big]).intersection(r.fp); half = {'A': st(lo, lo+3.), 'B': st(hi-3., hi)}; pl = {s: pack(r, S_[s], poly=half[s]) for s in 'AB'}; left = sum(not (q['kind'] == 'dry' and q['w'] <= .66) for s in 'AB' for q in pl[s][1]); best = dict(wall=Polygon(), half=half, new=Polygon(), new_side=None, left=left, pl=pl, apart=hi-lo-3.)
+        k = [float(np.dot(np.subtract(p, c0), u)) for p in r.fp.exterior.coords]; lo, hi = min(k), max(k); st = lambda a, b: max(polys(Polygon([c0+u*a-v*big, c0+u*b-v*big, c0+u*b+v*big, c0+u*a+v*big]).intersection(r.fp)) or [Polygon()], key=lambda g: g.area); half = {'A': st(lo, lo+3.), 'B': st(hi-3., hi)}; pl = {s: pack(r, S_[s], poly=half[s]) for s in 'AB'}; left = sum(not (q['kind'] == 'dry' and q['w'] <= .66) for s in 'AB' for q in pl[s][1]); best = dict(wall=Polygon(), half=half, new=Polygon(), new_side=None, left=left, pl=pl, apart=hi-lo-3.)
     _sp[rid] = best; return best
 def not_split():
     """[(room, why)]: rooms with both sides of a load centre where no wall fits"""
