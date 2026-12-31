@@ -423,7 +423,7 @@ XY-1|Tie dampers, open|DO|24 V relay|on = open||change|stay where they are witho
     p1 = {}
     for q in D.plant.values():
         for i, rm in enumerate(q.rooms): d = byid[rm].deck.no; p = panel(f'CP-{rm[:2]}-P{i+1}', rm, d, 'Plant module '+q.chs[i].tag); p1[(q.part, i)] = p; add(q.chs[i].tag, 'CH', rm, d, p, T(CH_T)+(T(CH2_T) if q.part == 'aft' else []))
-        rm = q.hp_rooms[0]; d = byid[rm].deck.no; ph = panel(f'CP-{rm[:2]}-P{len(q.rooms)+1}', rm, d, 'Heat pumps and heating pumps') if rm not in q.rooms else p1[(q.part, 0)]; add('HHW-'+q.k, 'HHW', rm, d, ph, T(HHW_T)); add('CHW-'+q.k, 'CHW', rm, d, ph, T(CHW_T)); add('RAD-'+q.k, 'RAD', q.rooms[-1], byid[q.rooms[-1]].deck.no, p1[(q.part, len(q.rooms)-1)], T(RAD_T))
+        rm = q.hp_rooms[0]; d = byid[rm].deck.no; ph = panel(f'CP-{rm[:2]}-P{len(q.rooms)+1}', rm, d, 'Heat pumps and heating pumps') if rm not in q.rooms else p1[(q.part, 0)]; add('HHW-'+q.k, 'HHW', rm, d, ph, T(HHW_T)); add('CHW-'+q.k, 'CHW', rm, d, ph, T(CHW_T)); add('RAD-'+q.k, 'RAD', q.rooms[-1], byid[q.rooms[-1]].deck.no, p1[(q.part, len(q.rooms)-1)], T(RAD_T) if q.part == 'fwd' else [p for p in T(RAD_T) if p[0] not in ('TT-A', 'TT-B', 'XV-A', 'XV-B', 'HS-1', 'FS-1')]+T(LAT.PUMP4_T))
     for (z, part), H in sorted(D.hyd.items(), reverse=True):
         us = [u for u in D.units if u.z == z and u.part == part]
         if us: add(f'DV-{DK[z].no:02d}{"" if part == "fwd" else "A"}', 'DECKV', us[0].room, DK[z].no, pan['CP-'+us[0].tag[5:]], T(DECKV_T))

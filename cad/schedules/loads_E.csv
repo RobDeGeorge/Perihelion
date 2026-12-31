@@ -3406,6 +3406,8 @@ LDO-L4,"Oil pump that shuts the lower dump valve of pipe 4, one of eight at a ti
 PSG-23-LE1,"Passages through the deep walls of the aft halls, starboard: emergency lamps, E-717, allowance",06RC01,6,0.14,277,1,life safety,A,no
 PSG-23-LE2,"Passages through the deep walls of the aft halls, port: emergency lamps, E-717, allowance",06RC01,6,0.12,277,1,life safety,B,no
 RBT-23-1,"Reactor hall: dock of the robot on the crane rail, allowance",06RC01,6,1.0,480,3,essential,A,no
+RSB-23-S,"Valve boxes of the aft radiators, starboard loop: 64 sections, 128 valves, chargers of their batteries, allowance",06RC01,6,0.7,480,3,essential,A,no
+RSB-23-P,"Valve boxes of the aft radiators, port loop: 64 sections, 128 valves, chargers of their batteries, allowance",06RC01,6,0.7,480,3,essential,B,no
 PRH-32-LN1,"Propellant hall, starboard: normal lights, off at 1.0 % hydrogen, allowance",06RC01,6,8.4,480,3,normal,A,no
 PRH-32-LN2,"Propellant hall, port: normal lights, off at 1.0 % hydrogen, allowance",06RC01,6,8.4,480,3,normal,B,no
 PRH-32-SO1,"Propellant hall, starboard: sockets and welding outlets, live only with a permit, allowance",06RC01,6,10.0,480,3,normal,A,no
@@ -3439,15 +3441,16 @@ ENP-26-SG2,"Energy hall, port: lock, count of people, cameras, radio, control of
 RFG-06R-A1,"Refuges R27, R55, R57, R31, R47, R49, R131, R129: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
 RFG-06R-A2,"Refuges R87, R95, R91, R127, R51, R53, R117, R119: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
 RFG-06R-A3,"Refuges R121, R133, R135, R89, R97, R93, R139, R141: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A4,"Refuges R71, R25, R33, R39, R41, R37, R29, R75: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A5,"Refuges R83, R79, R35, R43, R45, R111, R113, R115: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
-RFG-06R-A6,"Refuges R77, R85, R81, R137, R67: light, fan and scrubber",,6,0.5,277,1,life safety,A,no
-RFG-06R-B1,"Refuges R86, R90, R94, R28, R46, R48, R36, R30: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B2,"Refuges R50, R52, R124, R116, R118, R120, R88, R96: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B3,"Refuges R92, R70, R62, R140, R74, R54, R56, R78: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B4,"Refuges R82, R26, R32, R38, R40, R130, R126, R128: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B5,"Refuges R34, R42, R44, R110, R112, R114, R76, R84: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
-RFG-06R-B6,"Refuges R134, R80, R132, R66, R58, R136, R138: light, fan and scrubber",,6,0.7,277,1,life safety,B,no
+RFG-06R-A4,"Refuges R71, R25, R143, R33, R39, R41, R145, R37: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
+RFG-06R-A5,"Refuges R29, R75, R83, R79, R35, R43, R45, R111: light, fan and scrubber",,6,0.8,277,1,life safety,A,no
+RFG-06R-A6,"Refuges R113, R115, R77, R85, R81, R137, R67: light, fan and scrubber",,6,0.7,277,1,life safety,A,no
+RFG-06R-B1,"Refuges R86, R144, R90, R94, R28, R46, R48, R146: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B2,"Refuges R142, R36, R30, R50, R52, R124, R116, R118: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B3,"Refuges R120, R88, R96, R92, R70, R62, R140, R74: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B4,"Refuges R54, R56, R78, R82, R26, R32, R38, R40: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B5,"Refuges R130, R126, R128, R34, R42, R44, R110, R112: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B6,"Refuges R114, R76, R84, R134, R80, R132, R66, R58: light, fan and scrubber",,6,0.8,277,1,life safety,B,no
+RFG-06R-B7,"Refuges R136, R138: light, fan and scrubber",,6,0.2,277,1,life safety,B,no
 RFG-23-A1,"Refuges R9, R101, R3, R99, R1, R5: light, fan and scrubber",,23,0.6,277,1,life safety,A,no
 RFG-23-B1,"Refuges R100, R4, R8, R98, R102, R2: light, fan and scrubber",,23,0.6,277,1,life safety,B,no
 RFG-23F-A1,"Refuges R59, R69: light, fan and scrubber",,23,0.2,277,1,life safety,A,no
@@ -3502,12 +3505,18 @@ PDP-24J,"3 power pressure doors, allowance",,24,1.11,208,3,critical,A,no
 PDP-35,"2 power pressure doors, allowance",,35,0.74,208,3,critical,A,no
 RCC-N,"Charger of the reactor cooling group N, 60 kW",06RP06,6,60.0,480,3,essential,B,no
 RCC-S,"Charger of the reactor cooling group S, 60 kW",06RS03,6,60.0,480,3,essential,A,no
-HCWP-23-S1,"Condenser water pump of the cold bay, starboard",06RC01,6,17.0,480,3,essential,A,yes
-HCWP-23-S2,"Condenser water pump of the cold bay, starboard, standby",06RC01,6,17.0,480,3,essential,B,yes
-HCWP-23-P1,"Condenser water pump of the cold bay, port",06RC01,6,17.0,480,3,essential,B,yes
-HCWP-23-P2,"Condenser water pump of the cold bay, port, standby",06RC01,6,17.0,480,3,essential,A,yes
+HCWP-29-1,"Condenser water pump of the cold bay, starboard",06RC01,6,17.0,480,3,normal,A,yes
+HCWP-29-2,"Condenser water pump of the cold bay, starboard, standby",06RC01,6,17.0,480,3,normal,A,yes
+HCWP-29-3,"Condenser water pump of the cold bay, port",06RC01,6,22.7,480,3,normal,B,yes
+HCWP-29-4,"Condenser water pump of the cold bay, port, standby",06RC01,6,22.7,480,3,normal,B,yes
+SHP-29-1,"Heat pump of the shield tank, port cold bay, only while the arc furnace is off",06RC08,6,136.0,480,3,normal,B,yes
+SHPP-29-1,Shield water pump of the heat pump,06RC01,6,2.5,480,3,normal,B,yes
 RP-23-1,"Refill pump, list of set P",06RC01,6,4.0,480,3,essential,A,yes
 RP-23-2,"Refill pump, list of set P, standby",06RC01,6,4.0,480,3,essential,B,yes
+NH3P-A-1,"Ammonia pump of the aft radiators, M-261, outside",23EM02,23,37.0,480,3,essential,A,yes
+NH3P-A-2,"Ammonia pump of the aft radiators, M-261, outside, standby",23EM02,23,37.0,480,3,essential,A,yes
+NH3P-A-3,"Ammonia pump of the aft radiators, M-261, outside",23EM02,23,37.0,480,3,essential,B,yes
+NH3P-A-4,"Ammonia pump of the aft radiators, M-261, outside, standby",23EM02,23,37.0,480,3,essential,B,yes
 POD-23ES02,"Chargers, hatch drives and lamps of four escape pods",23ES02,23,2.0,208,3,life safety,A,no
 POD-23ES02/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",23ES02,23,2.0,208,3,life safety,B,no
 POD-23ES06,"Chargers, hatch drives and lamps of four escape pods",23ES06,23,2.0,208,3,life safety,A,no
@@ -3552,6 +3561,10 @@ POD-03RS01,"Chargers, hatch drives and lamps of four escape pods",03RS01,3,2.0,2
 POD-03RS01/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",03RS01,3,2.0,208,3,life safety,B,no
 POD-36HF01,"Chargers, hatch drives and lamps of four escape pods",36HF01,36,2.0,208,3,life safety,A,no
 POD-36HF01/2,"Chargers, hatch drives and lamps of four escape pods, second feed from the other side, standby",36HF01,36,2.0,208,3,life safety,B,no
+XV-24-1,"Hydrogen gas to the fuel cells, valve at the end of the outside line: 24 V magnet holds it open, spring shuts it; charger of the battery of its unit",24ES07,24,0.03,120,1,life safety,A,no
+XV-24-2,"Hydrogen gas to the fuel cells, valve at the end of the outside line: 24 V magnet holds it open, spring shuts it; charger of the battery of its unit",24EP07,24,0.03,120,1,life safety,B,no
+XV-24-3,"Oxygen gas to the fuel cells, valve at the end of the outside line: 24 V magnet holds it open, spring shuts it; charger of the battery of its unit",24ES07,24,0.03,120,1,life safety,A,no
+XV-24-4,"Oxygen gas to the fuel cells, valve at the end of the outside line: 24 V magnet holds it open, spring shuts it; charger of the battery of its unit",24EP07,24,0.03,120,1,life safety,B,no
 HD-29-1,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN52,24,1.5,208,3,life safety,A,yes
 HD-29-2,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN54,24,1.5,208,3,life safety,B,yes
 HD-29-3,Powered pressure door 3.18 x 3.60 of the halls on deck 29,24EN91,24,1.5,208,3,life safety,A,yes
