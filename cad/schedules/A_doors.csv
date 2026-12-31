@@ -307,19 +307,19 @@ D-06-35,06RK10 Long store,1.10,2.15,45 min,W2,SD1,P2,HW3
 D-06-36,06RP01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-37,06RP02 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-38,06RP03 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-39,06RP04 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
+D-06-39,06RP04 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-40,06RP05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-41,06RP06 Stores,1.10,2.15,45 min,W2,GD1,-,HW12
-D-06-42,06RP07 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
+D-06-41,06RP06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-42,06RP07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-43,06RP08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-44,06RP09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-45,06RS01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-46,06RS02 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-47,06RS03 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-48,06RS04 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
+D-06-48,06RS04 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-49,06RS05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-50,06RS06 Stores,1.10,2.15,45 min,W2,GD1,-,HW12
-D-06-51,06RS07 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
+D-06-50,06RS06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-51,06RS07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-52,06RS08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-53,06RS09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-54,06RV04 Aft riser,1.10,2.15,90 min,W3,SD1,C,HW4
@@ -920,6 +920,10 @@ D-14-04,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-15-01,Stairs L,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-15-02,Engine plant,1.60,2.40,45 min,W2,HG1,-,HW11
 D-15-03,Engine plant,1.60,2.40,45 min,W2,HG1,-,HW11
+D-17-01,Stairs P,1.10,2.15,90 min,W3,SS1,S2,HW5
+D-17-02,Oxygen room,1.10,2.10,90 min,W3,LK1,-,HW13
+D-21-01,Stairs P,1.10,2.15,90 min,W3,SS1,S2,HW5
+D-21-02,Oxygen room,1.10,2.10,90 min,W3,LK1,-,HW13
 D-22-01,Stairs A,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-22-02,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-22-03,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
@@ -1417,6 +1421,8 @@ D-29-15,Cold store,1.60,2.40,45 min,W2,HG1,-,HW11
 D-30-01,Stairs L,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-30-02,Engine one,1.60,2.40,45 min,W2,HG1,-,HW11
 D-30-03,Engine two,1.60,2.40,45 min,W2,HG1,-,HW11
+D-32-01,Stairs P,1.10,2.15,90 min,W3,SS1,S2,HW5
+D-32-02,Oxygen room,1.10,2.10,90 min,W3,LK1,-,HW13
 D-35-01,35HA01 Pilot cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-35-02,35HA02 Pilot cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-35-03,35HA03 Pilot cabin,1.10,2.15,45 min,W2,SD1,P,HW1
@@ -1513,3 +1519,14 @@ HD-32-3,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-32-4,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-35-1,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-35-2,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-17-3,Lock to stairs P,1.10,2.10,90 min,W3,LK1,-,HW13
+HD-21-1,Lock to stairs P,1.10,2.10,90 min,W3,LK1,-,HW13
+HD-32-5,Lock to stairs P,1.10,2.10,90 min,W3,LK1,-,HW13
+HD-31-1,Generator cell A1,1.10,2.10,none,-,CD1,-,HW12
+HD-31-2,Generator cell A1,1.10,2.10,none,-,CD1,-,HW12
+HD-31-3,Generator cell A2,1.10,2.10,none,-,CD1,-,HW12
+HD-31-4,Generator cell A2,1.10,2.10,none,-,CD1,-,HW12
+HD-31-5,Generator cell B1,1.10,2.10,none,-,CD1,-,HW12
+HD-31-6,Generator cell B1,1.10,2.10,none,-,CD1,-,HW12
+HD-31-7,Generator cell B2,1.10,2.10,none,-,CD1,-,HW12
+HD-31-8,Generator cell B2,1.10,2.10,none,-,CD1,-,HW12

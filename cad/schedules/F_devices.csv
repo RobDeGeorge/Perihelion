@@ -9589,6 +9589,53 @@ FA-NAC-2-009,MS,Nacelle drives,"at -12 m, beside the door to the energy hall",-1
 FA-ENP-1-030,MS,"Energy hall, port","at -12 m, beside the way out",-146.40,-149.85,FACP-06R
 FA-NAC-2-010,MS,Nacelle drives,"at -36 m, beside the door to the energy hall",-153.60,-153.20,FACP-06R
 FA-ENP-1-031,MS,"Energy hall, port","at -36 m, beside the way out",-153.40,-149.85,FACP-06R
+FA-RCT-1-053,AS,Reactor hall,"cell A1: sampling unit 1, over the sodium cooler",22.93,-341.80,FACP-06R
+FA-RCT-1-054,AS,Reactor hall,cell A1: sampling unit 2,21.23,-347.60,FACP-06R
+FA-RCT-1-055,AS,Reactor hall,"cell A2: sampling unit 1, over the sodium cooler",-2.20,-321.07,FACP-06R
+FA-RCT-1-056,AS,Reactor hall,cell A2: sampling unit 2,3.60,-322.77,FACP-06R
+FA-RCT-1-057,AS,Reactor hall,"cell B1: sampling unit 1, over the sodium cooler",-22.93,-346.20,FACP-06R
+FA-RCT-1-058,AS,Reactor hall,cell B1: sampling unit 2,-21.23,-340.40,FACP-06R
+FA-RCT-1-059,AS,Reactor hall,"cell B2: sampling unit 1, over the sodium cooler",2.20,-366.93,FACP-06R
+FA-RCT-1-060,AS,Reactor hall,cell B2: sampling unit 2,-3.60,-365.23,FACP-06R
+FA-RCT-1-061,AS,Reactor hall,over the sodium pipes of A1,30.10,-346.75,FACP-06R
+FA-RCT-1-062,AS,Reactor hall,over the sodium pipes of A2,15.53,-309.20,FACP-06R
+FA-RCT-1-063,AS,Reactor hall,over the sodium pipes of B1,-30.10,-341.25,FACP-06R
+FA-RCT-1-064,AS,Reactor hall,over the sodium pipes of B2,-15.53,-378.80,FACP-06R
+FA-RCT-1-065,H,Reactor hall,"cell A1: heat, sodium side",19.62,-339.20,FACP-06R
+FA-RCT-1-066,H,Reactor hall,"cell A1: heat, generator side",19.23,-347.20,FACP-06R
+FA-RCT-1-067,H,Reactor hall,"cell A2: heat, sodium side",-4.80,-324.38,FACP-06R
+FA-RCT-1-068,H,Reactor hall,"cell A2: heat, generator side",3.20,-324.77,FACP-06R
+FA-RCT-1-069,H,Reactor hall,"cell B1: heat, sodium side",-19.62,-348.80,FACP-06R
+FA-RCT-1-070,H,Reactor hall,"cell B1: heat, generator side",-19.23,-340.80,FACP-06R
+FA-RCT-1-071,H,Reactor hall,"cell B2: heat, sodium side",4.80,-363.62,FACP-06R
+FA-RCT-1-072,H,Reactor hall,"cell B2: heat, generator side",-3.20,-363.23,FACP-06R
+FA-RCT-1-073,GO,Reactor hall,"cell A1: oxygen, 0.3 m over the floor",23.73,-339.30,FACP-06R
+FA-RCT-1-074,GO,Reactor hall,"cell A1: oxygen, 1.5 m",23.73,-348.90,FACP-06R
+FA-RCT-1-075,GO,Reactor hall,"cell A2: oxygen, 0.3 m over the floor",-4.70,-320.27,FACP-06R
+FA-RCT-1-076,GO,Reactor hall,"cell A2: oxygen, 1.5 m",4.90,-320.27,FACP-06R
+FA-RCT-1-077,GO,Reactor hall,"cell B1: oxygen, 0.3 m over the floor",-23.73,-348.70,FACP-06R
+FA-RCT-1-078,GO,Reactor hall,"cell B1: oxygen, 1.5 m",-23.73,-339.10,FACP-06R
+FA-RCT-1-079,GO,Reactor hall,"cell B2: oxygen, 0.3 m over the floor",4.70,-367.73,FACP-06R
+FA-RCT-1-080,GO,Reactor hall,"cell B2: oxygen, 1.5 m",-4.90,-367.73,FACP-06R
+FA-RCT-1-081,GO,Reactor hall,at the floor hatch,-11.00,-319.40,FACP-06R
+FA-RCT-1-082,GO,Reactor hall,at the argon bottles of side A,30.60,-306.40,FACP-06R
+FA-RCT-1-083,GO,Reactor hall,at the argon bottles of side B,-6.00,-381.50,FACP-06R
+FA-RCT-1-084,AB,Reactor hall,"cell A1: hold button inside, beside door 1",24.08,-339.05,FACP-06R
+FA-RCT-1-085,AB,Reactor hall,"cell A1: hold button inside, beside door 2",24.08,-349.20,FACP-06R
+FA-RCT-1-086,AB,Reactor hall,"cell A2: hold button inside, beside door 1",-4.95,-319.93,FACP-06R
+FA-RCT-1-087,AB,Reactor hall,"cell A2: hold button inside, beside door 2",5.20,-319.93,FACP-06R
+FA-RCT-1-088,AB,Reactor hall,"cell B1: hold button inside, beside door 1",-24.08,-348.95,FACP-06R
+FA-RCT-1-089,AB,Reactor hall,"cell B1: hold button inside, beside door 2",-24.08,-338.80,FACP-06R
+FA-RCT-1-090,AB,Reactor hall,"cell B2: hold button inside, beside door 1",4.95,-368.07,FACP-06R
+FA-RCT-1-091,AB,Reactor hall,"cell B2: hold button inside, beside door 2",-5.20,-368.07,FACP-06R
+FA-RCT-1-092,ST,Reactor hall,"185 cd, cell A1: strobe inside",18.33,-345.00,FACP-06R
+FA-RCT-1-093,ST,Reactor hall,"185 cd, cell A2: strobe inside",1.00,-325.68,FACP-06R
+FA-RCT-1-094,ST,Reactor hall,"185 cd, cell B1: strobe inside",-18.33,-343.00,FACP-06R
+FA-RCT-1-095,ST,Reactor hall,"185 cd, cell B2: strobe inside",-1.00,-362.32,FACP-06R
+FA-RCT-1-096,IR,Reactor hall,"looks along gutter, oil and sodium of A2",33.60,-313.00,FACP-06R
+FA-RCT-1-097,IR,Reactor hall,"looks along gutter, oil and sodium of A1",33.60,-353.00,FACP-06R
+FA-RCT-1-098,IR,Reactor hall,"looks along gutter, oil and sodium of B2",-33.60,-375.00,FACP-06R
+FA-RCT-1-099,IR,Reactor hall,"looks along gutter, oil and sodium of B1",-33.60,-335.00,FACP-06R
 FA-38-1-091,WF,"corridor, deck 36",flow switch of ZV-38-6,-5.20,182.84,FACP-36
 FA-38-1-092,TS,"corridor, deck 36",position of ZV-38-6,-4.40,182.84,FACP-36
 FA-38-1-093,CM,"corridor, deck 36",motor of ZV-38-6,-4.80,182.84,FACP-36

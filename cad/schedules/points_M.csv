@@ -27060,14 +27060,6 @@ BHX-23-2,"HS-1 Condenser water pump, start",DO,,
 BHX-23-2,YS-1 Condenser water pump runs,DI,,alarm P2
 BHX-23-2,"HS-2 Shield water pump BSWP, start",DO,,"IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P"
 BHX-23-2,YS-2 Shield water pump BSWP runs,DI,,alarm P2
-GWP-06,TT-1 Condenser water to the exchangers,AI,degC,"alarm P2 over 40, 5 min"
-GWP-06,TT-2 Condenser water from the exchangers,AI,degC,alarm P2 over 48
-GWP-06,FT-1 Condenser water flow,AI,%,"alarm P2 under 85 %, 30 s"
-GWP-06,SC-1 Speed of the running pump,AO,%,holds 7 K
-GWP-06,"HS-1 Pump 1, start",DO,,
-GWP-06,"HS-2 Pump 2, start",DO,,starts when pump 1 fails
-GWP-06,YS-1 Pump 1 runs,DI,,alarm P2
-GWP-06,YS-2 Pump 2 runs,DI,,alarm P2
 FCL-24-1,TT-1 Water from the fuel cells,AI,degC,alarm P2 over 74; P1 over 80
 FCL-24-1,TT-2 Water to the fuel cells,AI,degC,alarm P2 over 60 or under 45
 FCL-24-1,FT-1 Flow of the cell loop,AI,%,"alarm P1 under 85 %, 10 s"
@@ -27834,110 +27826,226 @@ JSR-32-4,TT-1 Air of the switch room,AI,degC,"alarm P3 over 35, P2 over 45"
 JSR-32-4,TT-2 Resistor inside the room,AI,degC,"alarm P2 over 60, P1 over 100; a switching warms it by 14 K; over 60 no new charge"
 JSR-32-4,ZS-1 Door of the room is shut and locked,DI,,alarm P2 open 60 s
 JSR-32-4,ZD-1 Door may be opened,DO,,lock stays shut without power; from inside it always opens
-NAR-06RP04,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RP04,"XS-2 Release panel GR-06RP04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
-NAR-06RP04,"XS-3 Interlock IL-NA-4 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
-NAR-06RP04,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP04: a jacket leaks
-NAR-06RP04,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP04: a jacket leaks
-NAR-06RP04,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP04,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP04,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RP04,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RP04,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
-NAR-06RP04,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RP04,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RP04,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RP04,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RP04,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RP04,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RP04,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP04,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP04,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RP04,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RP04,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
-NAR-06RP04,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
-NAR-06RP04,TV-1 Water of the oil cooler,AO,%,holds TT-1
-NAR-06RP04,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
-NAR-06RP04,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RP04,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RP07,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RP07,"XS-2 Release panel GR-06RP07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
-NAR-06RP07,"XS-3 Interlock IL-NA-2 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
-NAR-06RP07,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP07: a jacket leaks
-NAR-06RP07,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RP07: a jacket leaks
-NAR-06RP07,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP07,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP07,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RP07,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RP07,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
-NAR-06RP07,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RP07,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RP07,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RP07,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RP07,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RP07,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RP07,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP07,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RP07,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RP07,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RP07,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
-NAR-06RP07,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
-NAR-06RP07,TV-1 Water of the oil cooler,AO,%,holds TT-1
-NAR-06RP07,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
-NAR-06RP07,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RP07,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RS04,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RS04,"XS-2 Release panel GR-06RS04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
-NAR-06RS04,"XS-3 Interlock IL-NA-3 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
-NAR-06RS04,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS04: a jacket leaks
-NAR-06RS04,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS04: a jacket leaks
-NAR-06RS04,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS04,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS04,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RS04,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RS04,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
-NAR-06RS04,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RS04,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RS04,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RS04,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RS04,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RS04,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RS04,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS04,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS04,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RS04,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RS04,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
-NAR-06RS04,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
-NAR-06RS04,TV-1 Water of the oil cooler,AO,%,holds TT-1
-NAR-06RS04,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
-NAR-06RS04,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RS04,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RS07,XS-1 Sodium alarm of the room,DI,,"alarm P1; the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RS07,"XS-2 Release panel GR-06RS07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
-NAR-06RS07,"XS-3 Interlock IL-NA-1 has tripped: sodium pumps, valves, turbine",network,,alarm P1; read only
-NAR-06RS07,PT-1.1 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS07: a jacket leaks
-NAR-06RS07,PT-1.2 Nitrogen in the jacket of both sodium pipes,AI,kPa,alarm P1 under 110; 2 inputs; also hardwired to GR-06RS07: a jacket leaks
-NAR-06RS07,"ZD-1.1 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS07,"ZD-1.2 Fire dampers of the fan coil ducts, hold open",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS07,ZS-1.1 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RS07,ZS-1.2 Fire dampers of the fan coil ducts are shut,DI,,alarm P1 not shut 15 s after the alarm; 2 inputs
-NAR-06RS07,PDT-1 Room against the corridor,AI,Pa,"alarm P2 over 100, P1 over 250; set F opens the outlet at 150 Pa"
-NAR-06RS07,ZS-2.1 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RS07,ZS-2.2 Both valves of the overpressure outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
-NAR-06RS07,"HS-1.1 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RS07,"HS-1.2 Oil pump of the generator cooler, start",DO,,"2 outputs, one on duty"
-NAR-06RS07,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RS07,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
-NAR-06RS07,"XV-1.1 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS07,"XV-1.2 Oil valves in the store, both pipes",DO,,"2 outputs; spring shut, shut without power"
-NAR-06RS07,ZS-3.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RS07,ZS-3.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 2 inputs
-NAR-06RS07,TT-1 Oil to the generator,AI,degC,"alarm P2 over 50, P1 over 60; normal 42"
-NAR-06RS07,TT-2 Oil from the generator,AI,degC,alarm P2 over 62; normal 52
-NAR-06RS07,TV-1 Water of the oil cooler,AO,%,holds TT-1
-NAR-06RS07,LT-1 Oil in the tank of the cooler,AI,%,"alarm P2 under 70, P1 under 50; a fall is oil on a floor: pump off"
-NAR-06RS07,LSH-1.1 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
-NAR-06RS07,LSH-1.2 Water under fan coils and cooler in the store,DI,,alarm P2; 2 inputs
+NAR-A1,XS-1 Sodium alarm of the cell,DI,,alarm P1; the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-A1,"XS-2 Alarm panel GR-A1: smoke 1 and 2, oxygen, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-A1,"XS-3 Interlock IL-NA-1 has tripped: set, breaker, sodium pump, valves",network,,alarm P1; read only
+NAR-A1,PT-1 Nitrogen in the jacket of the loop,network,,alarm P1 under 130; 3 values; two of three low trip the set by hard wire
+NAR-A1,ZS-1 Sodium valves NAV-1 to NAV-4 are shut,network,,"alarm P1 not 5 s after a trip; 4 values, read only"
+NAR-A1,"LSH-1.1 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-A1
+NAR-A1,"LSH-1.2 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-A1
+NAR-A1,LSH-2 Water between the plates of the riser shaft,DI,,alarm P1; nobody opens the shaft before it is dry
+NAR-A1,PDT-1 Cell against the hall,AI,Pa,alarm P2 over 60 with argon; for the eye only: set F holds 20 to 50 Pa
+NAR-A1,ZS-2.1 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-A1,ZS-2.2 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-A1,"ZS-3.1 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-A1,"ZS-3.2 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-A1,"ZS-3.3 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-A1,"HS-1.1 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-A1,"HS-1.2 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-A1,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-A1,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-A1,"HS-2.1 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-A1,"HS-2.2 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-A1,YS-2.1 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-A1,YS-2.2 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-A1,"HS-3.1 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-A1,"HS-3.2 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-A1,YS-3.1 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-A1,YS-3.2 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-A1,"HS-4.1 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-A1,"HS-4.2 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-A1,YS-4.1 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-A1,YS-4.2 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-A1,"HS-5 Unit for the air of the hall, HAU, start",DO,,
+NAR-A1,YS-5 Unit for the air of the hall runs,DI,,alarm P3
+NAR-A1,"HS-6 Heaters of the standing sodium loop, NAH, allow",DO,,their own controller holds 120 degC
+NAR-A1,TT-6.1 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A1,TT-6.2 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A1,TT-6.3 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A1,TT-6.4 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A1,"XV-1.1 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-A1,"XV-1.2 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-A1,ZS-4.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A1,ZS-4.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A1,ZS-4.3 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A1,ZS-4.4 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A1,TT-1 Oil to the set,AI,degC,"alarm P2 over 50, P1 over 60; normal 45"
+NAR-A1,TT-2 Oil from the set,AI,degC,alarm P2 over 62; normal 55
+NAR-A1,TV-1 Condenser water of the oil cooler,AO,%,holds TT-1
+NAR-A1,TT-3 Cold oil to the cell,AI,degC,"alarm P2 over 18, 5 min; normal 12, never under 10"
+NAR-A1,TV-2 Chilled water of the cold oil,AO,%,holds TT-3
+NAR-A1,"TT-4.1 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-A1,"TT-4.2 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-A1,TT-5 Air of the hall at the unit HAU,AI,degC,alarm P3 over 32; normal 28
+NAR-A1,LT-1.1 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-A1,LT-1.2 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-A1,"LSH-3.1 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-A1,"LSH-3.2 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-B1,XS-1 Sodium alarm of the cell,DI,,alarm P1; the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-B1,"XS-2 Alarm panel GR-B1: smoke 1 and 2, oxygen, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-B1,"XS-3 Interlock IL-NA-2 has tripped: set, breaker, sodium pump, valves",network,,alarm P1; read only
+NAR-B1,PT-1 Nitrogen in the jacket of the loop,network,,alarm P1 under 130; 3 values; two of three low trip the set by hard wire
+NAR-B1,ZS-1 Sodium valves NAV-1 to NAV-4 are shut,network,,"alarm P1 not 5 s after a trip; 4 values, read only"
+NAR-B1,"LSH-1.1 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-B1
+NAR-B1,"LSH-1.2 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-B1
+NAR-B1,LSH-2 Water between the plates of the riser shaft,DI,,alarm P1; nobody opens the shaft before it is dry
+NAR-B1,PDT-1 Cell against the hall,AI,Pa,alarm P2 over 60 with argon; for the eye only: set F holds 20 to 50 Pa
+NAR-B1,ZS-2.1 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-B1,ZS-2.2 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-B1,"ZS-3.1 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-B1,"ZS-3.2 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-B1,"ZS-3.3 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-B1,"HS-1.1 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-B1,"HS-1.2 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-B1,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-B1,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-B1,"HS-2.1 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-B1,"HS-2.2 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-B1,YS-2.1 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-B1,YS-2.2 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-B1,"HS-3.1 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-B1,"HS-3.2 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-B1,YS-3.1 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-B1,YS-3.2 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-B1,"HS-4.1 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-B1,"HS-4.2 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-B1,YS-4.1 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-B1,YS-4.2 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-B1,"HS-5 Unit for the air of the hall, HAU, start",DO,,
+NAR-B1,YS-5 Unit for the air of the hall runs,DI,,alarm P3
+NAR-B1,"HS-6 Heaters of the standing sodium loop, NAH, allow",DO,,their own controller holds 120 degC
+NAR-B1,TT-6.1 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B1,TT-6.2 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B1,TT-6.3 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B1,TT-6.4 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B1,"XV-1.1 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-B1,"XV-1.2 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-B1,ZS-4.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B1,ZS-4.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B1,ZS-4.3 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B1,ZS-4.4 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B1,TT-1 Oil to the set,AI,degC,"alarm P2 over 50, P1 over 60; normal 45"
+NAR-B1,TT-2 Oil from the set,AI,degC,alarm P2 over 62; normal 55
+NAR-B1,TV-1 Condenser water of the oil cooler,AO,%,holds TT-1
+NAR-B1,TT-3 Cold oil to the cell,AI,degC,"alarm P2 over 18, 5 min; normal 12, never under 10"
+NAR-B1,TV-2 Chilled water of the cold oil,AO,%,holds TT-3
+NAR-B1,"TT-4.1 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-B1,"TT-4.2 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-B1,TT-5 Air of the hall at the unit HAU,AI,degC,alarm P3 over 32; normal 28
+NAR-B1,LT-1.1 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-B1,LT-1.2 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-B1,"LSH-3.1 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-B1,"LSH-3.2 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-A2,XS-1 Sodium alarm of the cell,DI,,alarm P1; the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-A2,"XS-2 Alarm panel GR-A2: smoke 1 and 2, oxygen, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-A2,"XS-3 Interlock IL-NA-3 has tripped: set, breaker, sodium pump, valves",network,,alarm P1; read only
+NAR-A2,PT-1 Nitrogen in the jacket of the loop,network,,alarm P1 under 130; 3 values; two of three low trip the set by hard wire
+NAR-A2,ZS-1 Sodium valves NAV-1 to NAV-4 are shut,network,,"alarm P1 not 5 s after a trip; 4 values, read only"
+NAR-A2,"LSH-1.1 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-A2
+NAR-A2,"LSH-1.2 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-A2
+NAR-A2,LSH-2 Water between the plates of the riser shaft,DI,,alarm P1; nobody opens the shaft before it is dry
+NAR-A2,PDT-1 Cell against the hall,AI,Pa,alarm P2 over 60 with argon; for the eye only: set F holds 20 to 50 Pa
+NAR-A2,ZS-2.1 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-A2,ZS-2.2 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-A2,"ZS-3.1 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-A2,"ZS-3.2 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-A2,"ZS-3.3 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-A2,"HS-1.1 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-A2,"HS-1.2 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-A2,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-A2,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-A2,"HS-2.1 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-A2,"HS-2.2 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-A2,YS-2.1 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-A2,YS-2.2 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-A2,"HS-3.1 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-A2,"HS-3.2 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-A2,YS-3.1 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-A2,YS-3.2 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-A2,"HS-4.1 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-A2,"HS-4.2 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-A2,YS-4.1 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-A2,YS-4.2 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-A2,"HS-5 Unit for the air of the hall, HAU, start",DO,,
+NAR-A2,YS-5 Unit for the air of the hall runs,DI,,alarm P3
+NAR-A2,"HS-6 Heaters of the standing sodium loop, NAH, allow",DO,,their own controller holds 120 degC
+NAR-A2,TT-6.1 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A2,TT-6.2 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A2,TT-6.3 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A2,TT-6.4 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-A2,"XV-1.1 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-A2,"XV-1.2 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-A2,ZS-4.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A2,ZS-4.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A2,ZS-4.3 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A2,ZS-4.4 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-A2,TT-1 Oil to the set,AI,degC,"alarm P2 over 50, P1 over 60; normal 45"
+NAR-A2,TT-2 Oil from the set,AI,degC,alarm P2 over 62; normal 55
+NAR-A2,TV-1 Condenser water of the oil cooler,AO,%,holds TT-1
+NAR-A2,TT-3 Cold oil to the cell,AI,degC,"alarm P2 over 18, 5 min; normal 12, never under 10"
+NAR-A2,TV-2 Chilled water of the cold oil,AO,%,holds TT-3
+NAR-A2,"TT-4.1 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-A2,"TT-4.2 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-A2,TT-5 Air of the hall at the unit HAU,AI,degC,alarm P3 over 32; normal 28
+NAR-A2,LT-1.1 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-A2,LT-1.2 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-A2,"LSH-3.1 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-A2,"LSH-3.2 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-B2,XS-1 Sodium alarm of the cell,DI,,alarm P1; the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-B2,"XS-2 Alarm panel GR-B2: smoke 1 and 2, oxygen, argon released, held, fault",network,,"alarm P2 any fault; 6 values, read only"
+NAR-B2,"XS-3 Interlock IL-NA-4 has tripped: set, breaker, sodium pump, valves",network,,alarm P1; read only
+NAR-B2,PT-1 Nitrogen in the jacket of the loop,network,,alarm P1 under 130; 3 values; two of three low trip the set by hard wire
+NAR-B2,ZS-1 Sodium valves NAV-1 to NAV-4 are shut,network,,"alarm P1 not 5 s after a trip; 4 values, read only"
+NAR-B2,"LSH-1.1 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-B2
+NAR-B2,"LSH-1.2 Sodium in the gutter, in the catch tank",DI,,alarm P1; 2 inputs; also hardwired to GR-B2
+NAR-B2,LSH-2 Water between the plates of the riser shaft,DI,,alarm P1; nobody opens the shaft before it is dry
+NAR-B2,PDT-1 Cell against the hall,AI,Pa,alarm P2 over 60 with argon; for the eye only: set F holds 20 to 50 Pa
+NAR-B2,ZS-2.1 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-B2,ZS-2.2 Both valves of the argon outlet are shut,DI,,alarm P1 open without alarm; 2 inputs; the valves are of set F
+NAR-B2,"ZS-3.1 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-B2,"ZS-3.2 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-B2,"ZS-3.3 Flaps in the roof, three rows",DI,,alarm P1; 3 inputs; an open flap: no work in the hall
+NAR-B2,"HS-1.1 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-B2,"HS-1.2 Oil pump of the set, GOP, start",DO,,"2 outputs, one on duty"
+NAR-B2,YS-1.1 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-B2,YS-1.2 Oil pump runs,DI,,"alarm P1 none runs while the set turns, 10 s; 2 inputs"
+NAR-B2,"HS-2.1 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-B2,"HS-2.2 Cold oil pump, CCP, start",DO,,"2 outputs, one on duty"
+NAR-B2,YS-2.1 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-B2,YS-2.2 Cold oil pump runs,DI,,"alarm P2 none runs, 1 min; 2 inputs"
+NAR-B2,"HS-3.1 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-B2,"HS-3.2 Condenser water pump, GCP, start",DO,,"2 outputs, one on duty"
+NAR-B2,YS-3.1 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-B2,YS-3.2 Condenser water pump runs,DI,,"alarm P1 none runs while the set turns, 1 min; 2 inputs"
+NAR-B2,"HS-4.1 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-B2,"HS-4.2 Fan coil in the cell, start",DO,,"2 outputs, one on duty"
+NAR-B2,YS-4.1 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-B2,YS-4.2 Fan coil runs,DI,,"alarm P1 none runs, 1 min; 2 inputs"
+NAR-B2,"HS-5 Unit for the air of the hall, HAU, start",DO,,
+NAR-B2,YS-5 Unit for the air of the hall runs,DI,,alarm P3
+NAR-B2,"HS-6 Heaters of the standing sodium loop, NAH, allow",DO,,their own controller holds 120 degC
+NAR-B2,TT-6.1 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B2,TT-6.2 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B2,TT-6.3 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B2,TT-6.4 Coldest place of the sodium loop,AI,degC,"alarm P2 under 112, P1 under 105; 4 inputs; sodium melts at 98"
+NAR-B2,"XV-1.1 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-B2,"XV-1.2 Oil valves at the double wall, both loops",DO,,2 outputs for 4 valves; spring shut
+NAR-B2,ZS-4.1 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B2,ZS-4.2 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B2,ZS-4.3 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B2,ZS-4.4 Oil valves are shut,DI,,alarm P2 not as ordered 20 s; 4 inputs
+NAR-B2,TT-1 Oil to the set,AI,degC,"alarm P2 over 50, P1 over 60; normal 45"
+NAR-B2,TT-2 Oil from the set,AI,degC,alarm P2 over 62; normal 55
+NAR-B2,TV-1 Condenser water of the oil cooler,AO,%,holds TT-1
+NAR-B2,TT-3 Cold oil to the cell,AI,degC,"alarm P2 over 18, 5 min; normal 12, never under 10"
+NAR-B2,TV-2 Chilled water of the cold oil,AO,%,holds TT-3
+NAR-B2,"TT-4.1 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-B2,"TT-4.2 Air of the cell, at the two fan coils",AI,degC,"alarm P2 over 48, P1 over 55; 2 inputs; normal 40"
+NAR-B2,TT-5 Air of the hall at the unit HAU,AI,degC,alarm P3 over 32; normal 28
+NAR-B2,LT-1.1 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-B2,LT-1.2 Oil in the tanks of both cooling sets,AI,%,"alarm P2 under 70, P1 under 50; 2 inputs; a fall is oil on a floor: pump off"
+NAR-B2,"LSH-3.1 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
+NAR-B2,"LSH-3.2 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
 LOB-29,TT-1 Hall temperature (4 in average),AI,degC,"alarm P3 +-4 K, 30 min"
 LOB-29,MT-1 Hall humidity,AI,%,"alarm P3 over 75, 1 h"
 LOB-29,AT-1 CO2 in the hall,AI,ppm,"alarm P2 over 1000 or, garden, under 300"

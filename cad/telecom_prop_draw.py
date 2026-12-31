@@ -1,6 +1,6 @@
 """Sheets T-194 to T-196: telecom of the halls V08 to V13. Places and numbers come from telecom_prop.py."""
 import collections, sheet as K; from sheet import *; import elec_prop as Q, elec_prop_draw as ED, telecom_prop as TP, arch_fuel as FU; from elec_draw import *; from telecom import CDEV
-PR, OX, SH, CI = Q.PR, Q.OX, Q.SH, Q.CI; ANT, REP = '#0e7c86', '#8a6d1f'; F_ = '#a9b4bd'; SYM = dict(etel=('T', CDEV['etel'], 'sq'), cam=('C', CDEV['cam'], 'sq'), ant=('R', ANT, 'ci'), rep=('G', REP, 'sq'))
+PR, OX, SH, CI = Q.PR, Q.OX, Q.SH, Q.CI; ANT, REP = '#0e7c86', '#8a6d1f'; F_ = '#a9b4bd'; SYM = dict(etel=('T', CDEV['etel'], 'sq'), cam=('C', CDEV['cam'], 'sq'), ant=('R', ANT, 'ci'), rep=('G', REP, 'sq'), ap=('W', '#2f7d32', 'ci'), data=('D', '#c0392b', 'sq'))
 def marks(ax, P, h, a, area, z, names=True):
     """devices of one area with their tags; the strobes and call points of set F in grey"""
     mm = ax.mm; D = [d for d in TP.devices() if d[2] == h and (d[6] == a or d[6] is None and abs(d[5]-2.6-z) < 1)]; loop = {}; n = 0; lost = []
@@ -57,4 +57,4 @@ def wet(no, pdf):
     y = s.table(318, 440, RESC, results(('SHD', 'CST')), 7, head='Results'); y = s.table(318, y-14, ENCC, enc(('ZC-SHT', 'ZC-CIS')), 7, head='Enclosures'); y = s.table(318, y-14, KIN, [('Tunnel and dome', 'IP67, 24 V or fibre: no higher voltage inside the glass but the speaker line, in a sealed steel conduit'), ('Cistern', 'IP67. Horns, telephones and strobes are on all the time, cameras and radio only with the permit'), ('Permit', 'The key PTW-35 switches cameras and antennas on, sheet E-196. The guard at the door sees the pictures'), ('Coolant comes', 'Devices under the level are lost and are changed. Their lines have fuses outside the hall')], 7, head='Kinds of equipment')
     s.table(318, y-14, [('Voice', 40, 'l'), ('Words', 156, 'l')], [('Leak in the tunnel', '"Water in the tunnel. Go to the door. If it is shut, go to the refuge at the end."'), ('Dump valve moves', '"Leave the cistern now. Go to the nearest door or refuge."')], 7, head='Messages')
     yy = key(s, more=[('band', '#eadfc8', 'Planks, the way for people'), ('panel', '#59656f', 'Grey: strobe (triangle), call point (square), set F')]); s.notes([*METHOD, '#Repeaters', 'Tunnel: water alarm. Cistern: oxygen in the air, and the state of the dump valves.'], yy-4, size=7.6); s.bar(36, 18, 300); s.bow(200, 20); s.save(pdf)
-def jobs(): return [('T-194', prop, ('T-194',)), ('T-195', oxy, ('T-195',)), ('T-196', wet, ('T-196',))]
+def jobs(): return __import__('telecom_cells_draw').jobs()+[('T-194', prop, ('T-194',)), ('T-195', oxy, ('T-195',)), ('T-196', wet, ('T-196',))]

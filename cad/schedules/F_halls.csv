@@ -13,7 +13,7 @@ Lower engine plant,PLL,"hydrogen, oxygen","3,177",spray on the pumps,"5,462",90,
 "Spine cargo bays, two",SPB,Extra 1,"11,741","deluge, 4 zones","9,851",90,887,"hall fire pumps, F-213","F-212, concept"
 "Nacelle drives, two",NAC,Ordinary 2,"26,510","spray at one ring, hoses","1,762",60,106,pumps FP-03,"F-212, concept"
 "Water tank galleries, two",TNK,Ordinary 1,"1,184",closed sprinklers,"1,963",60,118,"wet riser, deck 22","F-213, concept"
-Reactor hall,RCT,"oil, cable","5,440",not designed,-,-,-,shield tank,open
+Reactor hall,RCT,"sodium, oil, cable","5,440","argon in the four cells, clear the hall",-,-,-,no water,"F-229, concept"
 "Sensor bays, two",SNS,electronics,"2,967","not designed: detectors, extinguishers",-,-,-,"wet mains, deck 23",open
 "Propellant halls, two",PRP,hydrogen,"5,132","spray on legs and pumps, hoses","6,332",90,570,shield tank,"F-221, concept"
 Upper oxygen room,OXU,oxygen,"1,716",none on the liquid; hoses for people,-,-,-,booster SBP-15,"F-223, concept"

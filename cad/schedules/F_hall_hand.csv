@@ -85,3 +85,21 @@ FE-ENS-3,"Energy hall, starboard",152.6,-119.4,-36.0
 FE-ENP-1,"Energy hall, port",-152.6,-119.4,-12.0
 FE-ENP-2,"Energy hall, port",-152.6,-119.4,-24.0
 FE-ENP-3,"Energy hall, port",-152.6,-119.4,-36.0
+PM-A1-1,"Reactor hall, powder for metal, 12 kg",24.65,-336.9,-32.0
+PM-A1-2,"Reactor hall, powder for metal, 12 kg",24.65,-351.25,-32.0
+PM-A1-3,"Reactor hall, powder for metal, 100 kg",28.8,-344.0,-32.0
+PM-A2-1,"Reactor hall, powder for metal, 12 kg",-7.1,-319.35,-32.0
+PM-A2-2,"Reactor hall, powder for metal, 12 kg",7.25,-319.35,-32.0
+PM-A2-3,"Reactor hall, powder for metal, 100 kg",-0.0,-317.7,-32.0
+PM-B1-1,"Reactor hall, powder for metal, 12 kg",-24.65,-351.1,-32.0
+PM-B1-2,"Reactor hall, powder for metal, 12 kg",-24.65,-336.75,-32.0
+PM-B1-3,"Reactor hall, powder for metal, 100 kg",-28.8,-344.0,-32.0
+PM-B2-1,"Reactor hall, powder for metal, 12 kg",7.1,-368.65,-32.0
+PM-B2-2,"Reactor hall, powder for metal, 12 kg",-7.25,-368.65,-32.0
+PM-B2-3,"Reactor hall, powder for metal, 100 kg",0.0,-370.3,-32.0
+PM-H-1,"Reactor hall, powder for metal, 12 kg",26.6,-311.4,-32.0
+PM-H-2,"Reactor hall, powder for metal, 12 kg",15.6,-311.4,-32.0
+PM-H-3,"Reactor hall, powder for metal, 12 kg",-26.6,-376.4,-32.0
+PM-H-4,"Reactor hall, powder for metal, 12 kg",-14.6,-374.6,-32.0
+PM-H-5,"Reactor hall, powder for metal, 12 kg",31.4,-329.6,-32.0
+PM-H-6,"Reactor hall, powder for metal, 12 kg",-31.4,-358.4,-32.0

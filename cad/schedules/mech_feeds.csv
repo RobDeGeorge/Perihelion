@@ -13,5 +13,5 @@ Oxygen to the store,07TC06,07TC10,15 MPa,7.08 kg/h,10x1,0.2,40,0.83
 "Condenser water, fabrication hall",exchanger IFHX,fabrication hall,"38/45 degC, glycol",37.5 L/s,DN150,1.88,-,-
 "Ammonia, fwd, header",exchangers,radiator banks,42/35 degC,539 L/s,2 x DN450,1.79,-,185 *
 "Condenser water, aft, each chiller",chiller,exchanger IFHX,"45/38 degC, glycol",46.2 L/s,DN200,1.37,186,190 *
-"Condenser water, generator coolers",exchanger IFHX,generator coolers,"38/45 degC, glycol",16.4 L/s,DN100,1.82,-,-
+"Condenser water, generator oil coolers",exchanger IFHX,generator oil coolers,"38/45 degC, glycol",16.4 L/s,DN100,1.82,-,-
 "Ammonia, aft, header",exchangers,radiator banks,42/35 degC,205 L/s,DN450,1.36,-,165 *

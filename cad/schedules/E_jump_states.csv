@@ -2,7 +2,7 @@ state,what,52-J,DS-C,DS-W,DS-1,DS-2,BP,ES,people inside
 Rest,wheels stand still,open,open,open,open,open,shut,shut,"yes, with the key"
 Charging,"43 min, 950 MW",shut,shut,shut,shut,open,open,open,no
 Holding,"wheels full, they feed bearings",open,open,shut,open,open,open,open,no
-Jump,"60 s, 19 GW a side",open,open,shut,shut,shut,open,open,no
+Jump,"64 s, 19 GW a side",open,open,shut,shut,shut,open,open,no
 Giving back,wheels run down into the ship,shut,shut,shut,shut,open,open,open,no
 Lead gets warm,"converters block, rooms one and two",open,open,shut,open,open,shut,open,no
 Work on a lead,"permit, both ends earthed and tested",open,open,open,open,open,shut,shut,with a permit

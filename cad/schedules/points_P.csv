@@ -1278,6 +1278,10 @@ XV-15-23,order,DO,,stays without power
 XV-15-23,open and shut,DI,,
 XV-15-24,order,DO,,shuts without power
 XV-15-24,open and shut,DI,,
+XV-35-2,order,DO,,shuts without power
+XV-35-2,open and shut,DI,,
+XV-35-3,order,DO,,shuts without power
+XV-35-3,open and shut,DI,,
 XV-35-1,order,DO,,shuts without power
 XV-35-1,open and shut,DI,,
 XV-15-25,order,DO,,shuts without power

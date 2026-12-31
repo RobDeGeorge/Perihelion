@@ -1,12 +1,12 @@
 {
-"key": "f3edb0f2d824",
+"key": "b683fcb3607c",
 "levels": {
 "propellant hallS -36": {
 "safe": 39.1,
 "door": 85.0,
 "second": 176.4,
 "first": 176.4,
-"stair": 304.8,
+"stair": 143.9,
 "places": 18551
 },
 "propellant hallS +0": {
@@ -14,7 +14,7 @@
 "door": 88.8,
 "second": 151.0,
 "first": 88.8,
-"stair": 217.1,
+"stair": 193.1,
 "places": 6564
 },
 "propellant hallS +24": {
@@ -22,7 +22,7 @@
 "door": 81.3,
 "second": 154.2,
 "first": 154.2,
-"stair": 282.6,
+"stair": 141.3,
 "places": 7666
 },
 "propellant hallP -36": {
@@ -30,7 +30,7 @@
 "door": 85.0,
 "second": 176.4,
 "first": 176.4,
-"stair": 312.7,
+"stair": 160.4,
 "places": 18580
 },
 "propellant hallP +0": {
@@ -38,7 +38,7 @@
 "door": 88.7,
 "second": 151.0,
 "first": 88.7,
-"stair": 225.0,
+"stair": 209.7,
 "places": 7355
 },
 "propellant hallP +24": {
@@ -46,32 +46,32 @@
 "door": 81.1,
 "second": 154.2,
 "first": 154.2,
-"stair": 290.5,
+"stair": 157.9,
 "places": 7673
 },
 "oxygen room, upper +8": {
-"safe": 40.6,
+"safe": 56.8,
 "door": 113.8,
 "second": 140.1,
 "first": 113.8,
-"stair": 377.1,
-"places": 11616
+"stair": 67.7,
+"places": 11656
 },
 "oxygen room, upper +24": {
-"safe": 45.4,
+"safe": 37.9,
 "door": 54.2,
 "second": 92.5,
 "first": 92.5,
-"stair": 321.3,
-"places": 4169
+"stair": 74.0,
+"places": 4172
 },
 "oxygen room, lower -36": {
-"safe": 40.0,
+"safe": 41.2,
 "door": 49.8,
 "second": 88.2,
 "first": 88.2,
-"stair": 334.6,
-"places": 9058
+"stair": 72.9,
+"places": 9044
 },
 "shield tank tunnel +39": {
 "safe": 54.4,
@@ -160,6 +160,15 @@
 "first": 61.0,
 "stair": 502.1,
 "places": 3569
+},
+"reactor hall floor": {
+"m": 44.0,
+"at": [
+-33.5,
+-322.9,
+-32.0
+],
+"places": 24878
 }
 },
 "halls": {
@@ -219,20 +228,20 @@
 -9.9
 ],
 "to": "refuge 37",
-"stair": 245.6,
+"stair": 260.5,
 "stair_at": [
 -33.5,
 -322.9,
 -32.0
 ],
 "stair_to": "STAIRS 2 -269",
-"over": 0.89,
-"lost": 75.0,
+"over": 0.883,
+"lost": 75.7,
 "lost_what": "refuge 32",
 "lost_at": [
-27.7,
--360.4,
--22.2
+29.2,
+-361.1,
+-22.7
 ]
 },
 "heat exchanger hall aftS": {
@@ -483,11 +492,11 @@
 -17.8
 ],
 "to": "refuge 110",
-"stair": 304.8,
+"stair": 193.1,
 "stair_at": [
-42.5,
--213.5,
--36.0
+53.6,
+-222.5,
+0.0
 ],
 "stair_to": "STAIRS P 11 -269",
 "over": 1.0,
@@ -507,13 +516,13 @@
 -17.8
 ],
 "to": "refuge 116",
-"stair": 312.7,
+"stair": 209.7,
 "stair_at": [
--42.5,
--213.5,
--36.0
+-53.6,
+-222.5,
+0.0
 ],
-"stair_to": "STAIRS 2 -269",
+"stair_to": "STAIRS P 11 -269",
 "over": 1.0,
 "lost": 73.8,
 "lost_what": "refuge 117",
@@ -524,47 +533,47 @@
 ]
 },
 "oxygen room, upper": {
-"safe": 45.4,
+"safe": 56.8,
 "at": [
-23.0,
--278.6,
-24.0
-],
-"to": "refuge 114",
-"stair": 377.1,
-"stair_at": [
--38.5,
--278.6,
+-33.8,
+-298.8,
 8.0
 ],
+"to": "STAIRS P 11 -269",
+"stair": 76.6,
+"stair_at": [
+-41.4,
+-298.1,
+24.0
+],
 "stair_to": "STAIRS P 11 -269",
-"over": 1.0,
-"lost": 76.6,
-"lost_what": "refuge 122",
+"over": 0.077,
+"lost": 93.7,
+"lost_what": "STAIRS P 11 -269",
 "lost_at": [
-38.5,
--299.5,
+-33.8,
+-298.8,
 8.0
 ]
 },
 "oxygen room, lower": {
-"safe": 40.0,
+"safe": 41.2,
 "at": [
-25.6,
--278.6,
+-26.3,
+-285.1,
 -36.0
 ],
-"to": "refuge 125",
-"stair": 334.6,
+"to": "STAIRS P 11 -269",
+"stair": 75.5,
 "stair_at": [
--4.0,
--278.6,
+-41.4,
+-298.1,
 -36.0
 ],
 "stair_to": "STAIRS P 11 -269",
-"over": 1.0,
+"over": 0.125,
 "lost": 64.0,
-"lost_what": "refuge 125",
+"lost_what": "STAIRS P 11 -269",
 "lost_at": [
 0.0,
 -278.6,
@@ -947,7 +956,7 @@
 ],
 "stair_to": "STAIRS A 2 200",
 "over": 0.0,
-"lost": 60.2,
+"lost": 60.3,
 "lost_what": "STAIRS A 2 200",
 "lost_at": [
 4.7,
@@ -956,9 +965,9 @@
 ]
 },
 "fabrication pitP": {
-"safe": 51.7,
+"safe": 52.0,
 "at": [
--13.3,
+-13.7,
 180.7,
 0.0
 ],
@@ -971,7 +980,7 @@
 ],
 "stair_to": "STAIRS A 2 200",
 "over": 0.0,
-"lost": 58.7,
+"lost": 59.1,
 "lost_what": "STAIRS A 2 200",
 "lost_at": [
 -4.7,
@@ -1269,9 +1278,8 @@
 }
 },
 "rooms": {
-"06RS07": 70.4,
-"06RP07": 66.3,
 "03RS05": 65.7,
+"06RP07": 62.6,
 "03RP05": 61.8,
 "06RP02": 61.7,
 "06RC21": 61.0,
@@ -1286,6 +1294,7 @@
 "05RC06": 58.2,
 "06RC22": 58.1,
 "05RC09": 57.7,
+"06RS07": 57.6,
 "05RC10": 57.6,
 "05RC19": 57.4,
 "05RC07": 56.8,
@@ -1367,7 +1376,6 @@
 "03RC16": 38.4,
 "03RC17": 38.3,
 "05RC05": 38.2,
-"06RS04": 38.0,
 "06RK09": 36.5,
 "04RC05": 36.2,
 "05RK10": 36.0,
@@ -1379,7 +1387,6 @@
 "05RF01": 34.2,
 "04RS13": 34.0,
 "03RP04": 34.0,
-"06RP04": 33.9,
 "06RS08": 33.6,
 "06RS05": 33.5,
 "06RP05": 33.4,
@@ -1410,6 +1417,8 @@
 "05RP04": 29.8,
 "04RP14": 29.6,
 "05RC15": 29.4,
+"06RS04": 29.3,
+"06RP04": 29.3,
 "05RC14": 29.3,
 "05RC16": 29.2,
 "05RC13": 29.2,
@@ -2577,24 +2586,24 @@
 ]
 },
 "stair": {
-"m": 377.1,
+"m": 363.9,
 "at": [
--38.5,
--278.6,
-8.0
+-189.7,
+-259.9,
+-12.0
 ]
 },
 "stair_shut": {
-"m": 377.1,
+"m": 363.9,
 "at": [
--38.5,
--278.6,
-8.0
+-189.7,
+-259.9,
+-12.0
 ]
 },
 "no_safe": 0,
 "no_stair": 0,
-"places": 674788
+"places": 674714
 },
 "energy stores": {
 "safe": {

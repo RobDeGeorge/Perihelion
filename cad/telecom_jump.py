@@ -23,7 +23,7 @@ def layout():
 # ==== end of the layout
 def field(p):
     """mT at a place (x, y, z) with the energy that steel holds, and with all of it"""
-    d = EJ.size(); return [1e3*EJ.loop_b(math.hypot(p[0], p[2]-J['z']), p[1]-J['y'], a) for a in (d.at_max, d.at_all)]
+    d = EJ.size(); return [1e3*EJ.ring_b(math.hypot(p[0], p[2]-J['z']), p[1]-J['y'], a) for a in (d.at_max, d.at_all)]
 def doors():
     """[(tag, zone it leads into, x, y, z)] of the ten doors with counters"""
     import elec_jump_draw as D; Z = {'HD-23-5': 'Corridor between the gates', 'HD-23-6': 'Corridor between the gates', 'HD-26-1': 'Energy hall, starboard', 'HD-32-3': 'Energy hall, starboard', 'HD-26-2': 'Energy hall, port', 'HD-32-4': 'Energy hall, port'}; o = []

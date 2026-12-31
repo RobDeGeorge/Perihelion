@@ -217,7 +217,7 @@ def _design(M):
     for t, x in (('PS-1', 49.), ('PS-2', -49.)): tap0[t] = nr(x)
     D.hyd = {}; D.riser = {'fwd': collections.OrderedDict(), 'aft': collections.OrderedDict()}
     coils = collections.defaultdict(lambda: np.zeros(3))
-    for r in M.rooms.values(): coils[FU.HOST.get(r.id, r.id)] += (r.chw, r.hhw, r.cond)
+    for r in M.rooms.values(): coils[r.id] += (r.chw, r.hhw, r.cond)
     for u in D.units: coils[u.room] += (u.chw, u.hhw, u.cond)
     coils[D.kxu.room] += (D.kxu.chw, 0, D.kxu.cond)
     gn = R._r(min(R.net(0).nodes, key=lambda n: math.dist(n, (0, 262)))); tap[0]['GARDEN'] = gn; coils['GARDEN'] = np.array((Gd.chw, Gd.hhw, Gd.cond))
@@ -263,7 +263,7 @@ def _design(M):
         cc = sum(c.cool for c in D.corr if c.part == part); q.rows.append(('Corridors without rooms', cc)); q.conn += cc
         q.sub = sum(v for _, v in q.rows); q.pumps = .035*q.sub; q.rows.append(('Chilled water pumps, 3.5 %', q.pumps)); q.block = q.sub+q.pumps; q.loss = sum(r.loss for r in rr)/1000
         q.heat = (Gd.reheat if part == 'fwd' else 0)+q.loss+sum(u.q for u in us)/1000*RC*(T_HEAT-T_OFF)*.35+sum(RC*r.s*(B.T_DB[0]-T_HEAT) for r in rr)/1000    # third term: DOAS reheat is needed only while the block runs at part load
-        n = 5 if part == 'fwd' else 3; size = 50*math.ceil(q.block*(1. if part == 'fwd' else 1.10)/n/50); q.n_ch = n; q.ch_kw = size; te, tc = 4+273.15, 47+273.15; q.cop = .60*te/(tc-te); q.comp = size/q.cop; q.ext = FAB_A if part == 'fwd' else D.fuel.gen_water; q.ext_nm = ('fabrication hall', 'FWP') if part == 'fwd' else ('generator coolers', 'GWP'); q.own = 2*D.nac.rej if part == 'aft' else 0.; q.rej = q.block*(1+1/q.cop)+q.ext+q.own; q.te, q.tc = te, tc; q.chw = q.block/KW_CHW; q.ch_chw = size/KW_CHW; q.rooms = CHILLERS_F if part == 'fwd' else CHILLERS_A
+        n = 5 if part == 'fwd' else 3; size = 50*math.ceil(q.block*(1. if part == 'fwd' else 1.10)/n/50); q.n_ch = n; q.ch_kw = size; te, tc = 4+273.15, 47+273.15; q.cop = .60*te/(tc-te); q.comp = size/q.cop; q.ext = FAB_A if part == 'fwd' else D.fuel.gen_water; q.ext_nm = ('fabrication hall', 'FWP') if part == 'fwd' else ('generator oil coolers', 'GCP'); q.own = 2*D.nac.rej if part == 'aft' else 0.; q.rej = q.block*(1+1/q.cop)+q.ext+q.own; q.te, q.tc = te, tc; q.chw = q.block/KW_CHW; q.ch_chw = size/KW_CHW; q.rooms = CHILLERS_F if part == 'fwd' else CHILLERS_A
         # heat recovery heat pumps for the heating water, evaporator in the chilled water return
         q.hp_n = 2; q.hp_kw = 25*math.ceil(q.heat/2/25); tch = 52+273.15; q.hp_cop = .60*tch/(tch-te); q.hp_ev = q.hp_kw*(1-1/q.hp_cop); q.hp_comp = q.hp_kw/q.hp_cop; q.hhw = q.heat/KW_HHW
         # condenser water and radiators
@@ -345,7 +345,8 @@ def _design(M):
         ha, hb = (HP_ROOM, HP_ROOM) if part == 'fwd' else (a, b); q.hp_rooms = (ha, hb)
         for i, rm in enumerate((ha, hb)): q.pumps_ += [pump(f'HHWP-{dk(rm):02d}-{i+1}', 'Heating water pump', q.hhw, q.hhead_kpa, 1, 0, rm, side='AB'[i])]
         for i in range(3): q.pumps_.append(pump(f'NH3P-{k}-{i+1}', 'Ammonia loop pump, outside the pressure hull', q.nh3/2, q.nh3_dp, 1, 0, 'OUTSIDE', side='ABA'[i]))
-        if q.ext: q.ext_q = q.ext/KW_CW; q.pumps_ += [pump(f'{q.ext_nm[1]}-{dk(d_):02d}-{i+1}', 'Condenser water pump, '+q.ext_nm[0], q.ext_q, q.cw_dp, 1, 0, d_, side='AB'[i]) for i in range(2)]
+        q.ext_q = q.ext/KW_CW
+        if part == 'fwd': q.pumps_ += [pump(f'{q.ext_nm[1]}-{dk(d_):02d}-{i+1}', 'Condenser water pump, '+q.ext_nm[0], q.ext_q, q.cw_dp, 1, 0, d_, side='AB'[i]) for i in range(2)]
         q.stand = {f'{q.ext_nm[1]}-{dk(d_):02d}-2', f'PCHP-{dk(d_):02d}-{n+1}', f'CWP-{dk(d_):02d}-{n+1}', f'SCHP-{dk(d_):02d}-{n+1}', f'HHWP-{dk(hb):02d}-2', f'NH3P-{k}-3'}
         q.chs = [N(tag=f'CH-{dk(rm):02d}-{i+1}', room=rm, kw=size, comp=q.comp, side='AB'[i % 2], stand=i == n) for i, rm in enumerate(q.rooms)]; q.hps = [N(tag=f'HP-{dk(rm):02d}-{i+1}', room=rm, kw=q.hp_kw, comp=q.hp_comp, side='AB'[i % 2], stand=False) for i, rm in enumerate((ha, hb))]; q.ifhx = [N(tag=f'IFHX-{k}-{i+1}', kw=size*(1+1/q.cop), room='OUTSIDE', n=i) for i in range(n+1)]+([N(tag=f'IFHX-{k}-{n+2+i}', kw=q.ext+q.own, room='OUTSIDE', n=(n+5, n)[i]) for i in range(2)] if q.ext else [])
         D.plant[part] = q
