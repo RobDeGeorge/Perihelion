@@ -22,5 +22,13 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | 12 | Cooling after a stop (RCL): both groups and two lead pumps proven, tank at 30 degC or less | M, E, C | drawn |
 | 13 | Fuel cells fed from the main tanks without weight: mesh channels, cross lines, heaters | P, E | drawn, a test on the ground and one without weight are needed |
 | 14 | Flat turn: thrusters with tanks, pumps, lines and power, 1,000 t of propellant locked away | P, E, C, S | in work |
+| 15 | Heat of the lead vessels: 536 kW a side come into the exchanger halls, the cooling there counts with 200. Better insulation, on the inside; shells counted again with gas of 640 K | CAD, M | open |
 
 Points the crew meets every day (blades open, doors locked, bottles full) are not here but in the start lock of set C.
+
+## Questions to makers that decide whether the ship works
+
+These are our own demands, not findings.
+
+1. **Field plates: at most 5 W/m² of heat in the rooms, as a mean of the 291,500 m² in the ship.** Over 5 the cooling fails, from 20 on four generator sets no longer carry it. The batteries of the plates in the reactor halls are counted with 40, to be on the safe side.
+2. **Generator sets: turning mass H of 3 s or more, full load from 88 % within about 1 s.** Else the second way to shed load (relay at 58.5 Hz) comes too late.
