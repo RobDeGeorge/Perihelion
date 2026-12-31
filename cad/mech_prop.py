@@ -78,6 +78,38 @@ def size():
 UNIT = dict(HXU=(73.7, -262., 24., 2.6, 8.4, 3.0), HCB=[(73.7, -263.4, 0., 2.4, 2.6, 3.2), (73.7, -259.9, 0., 2.4, 2.6, 3.2)], HHC=[(79., -364.6, -24., 2.6, 5.8, 3.0), (79., -373.6, -24., 2.6, 5.8, 3.0)],
             OHC=[(40.9, -375.6, -24., 2.2, 2.4, 2.2), (40.9, -372.2, -24., 2.2, 2.4, 2.2)], OXU=(-21., -297., 8., 5.0, 1.3, 2.4), OXL=(19.6, -298.6, -36., 5.0, 1.3, 2.4), OCB_U=(-14.5, -297., 8., 1.6, 1.3, 2.4), OCB_L=(29.5, -298.35, -36., 1.6, 1.3, 2.4), TUF=(20.4, -390., 39., 1.6, .9, 1.4))      # x, y, z of the floor, size x, y, height
 DUCT_D, STUB, HEZ = 1.2, .45, 33.0; Z_OXR = -27.7; DROPS = (-33., -27.4, -14.5, -7.25, 0., 8.0, 14.5, 27.4, 33.)      # header over the hoist space of the pumps OP-32, free up to -28.4; x of the pipes that take the air from the floor of the lower oxygen room
+FAN_HEAD = ['tag', 'what', 'stands in', 'x', 'y', 'z underside', 'size x', 'size y', 'size z', 'connection', 'who brings it']
+def fans():
+    """{tag: (x, y, z of the underside, size x, y, z, what, where it stands, connection)} fans of the halls that had a row in the loads but no place: the three fans of each air unit are cells side by side in the unit, under its exhaust duct; a lock fan hangs on the end of its pipe in the heat exchanger hall; the entry fans of the cistern stand in pairs in the lower engine plant"""
+    o = {}; x, y, z, dx, dy, dh = UNIT['HXU']; w = dx/3
+    for sd, sx in (('S', 1), ('P', -1)):
+        for i in range(3): o[f'HXF-17-{sd}{i+1}'] = (sx*(x-dx/2+w*(i+.5)), y, z+.2, w, 1.4, 2.6, 'Roof exhaust fan of a propellant hall', f'fan cell {i+1} of unit HXU-17-{sd}', 'exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS')
+    for k, u, no in (('OXU', 'U', 21), ('OXL', 'L', 32)):
+        x, y, z, dx, dy, dh = UNIT[k]
+        for i in range(3): o[f'OXF-{no}-{u}{i+1}'] = (x+.95+.62*i, y, z+.1, .62, dy-.1, 2.2, 'Floor exhaust fan of an oxygen room', f'fan cell {i+1} of unit {k}-{no}', 'exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS')
+    for dk, z in ((17, 22.8), (32, -19.5)):
+        for sd, sx in (('S', 1), ('P', -1)): o[f'LKF-{dk}-{sd}'] = (sx*40.5, -304.85, z-.2, .4, .5, .4, 'Fan of a lock', 'heat exchanger hall, on the wall to the halls', 'pipe LKS, 200 round, through the wall to the lock')
+    for i in range(4): sx = 1 if i < 2 else -1; o[f'CVF-35-{i+1}'] = (sx*23.4+(-.9 if i % 2 == 0 else .9), -392.6, -37.6, 1., 1.2, 1., 'Entry fan of the cistern, '+('supply' if i < 2 else 'exhaust'), 'lower engine plant, under the roof by the cistern wall', ('supply' if i < 2 else 'exhaust')+' duct CV'+('S' if i < 2 else 'E')+', 900 round, through the wall')
+    return o
+def fan_hits():
+    """fans that leave their unit or stand in the ship model: []"""
+    bad = []
+    for t, (x, y, z, dx, dy, dh, *_) in fans().items():
+        k = {'HXF': 'HXU', 'OXF': 'OXU' if '-U' in t else 'OXL'}.get(t[:3])
+        if k: ux, uy, uz, ex, ey, eh = UNIT[k]; ok = abs(abs(x)-abs(ux))+dx/2 <= ex/2+1e-6 and abs(y-uy)+dy/2 <= ey/2+1e-6 and uz <= z and z+dh <= uz+eh and (k == 'HXU' or x*ux > 0); ok or bad.append((t, 'outside', k))
+        else: m = ('heat_s' if x > 0 else 'heat_p') if t[:3] == 'LKF' else 'plant_l'; c = BG.hits(m, (x-dx/2, y, z+dh/2), (x+dx/2, y, z+dh/2), dy, dh); c and bad.append((t, m, c))
+    return bad
+def fan_rows():
+    """schedules/M_fan_places.csv: the fans of fans(), and for the smoke fans of the heat exchanger halls (schedules/M_smoke_fans.csv) the two flanges of the wet filter that set F has not reached yet"""
+    import csv, os; o = [(t, q[6], q[7], *(f'{v:.2f}' for v in q[:6]), q[8], 'M') for t, q in fans().items()]; f = f'{MM.HERE}/schedules/M_smoke_fans.csv'
+    for r in csv.DictReader(open(f)) if os.path.exists(f) else ():
+        if '-HEH' in r['fan']: x, y, z = (float(r[k]) for k in ('x', 'y', 'z middle of the fan')); o.append((r['fan'], 'Smoke fan with wet filter WF'+r['fan'][3:], r['hall'], f'{x:.2f}', f'{y:.2f}', f'{z-.8:.2f}', '1.60', '1.60', '1.60', f'water of the wet filter, flange at z {z-1.5:.2f}; drain of the wet filter, flange at z {z-2.7:.2f}', 'F'))
+    return o
+OPEN_FANS = [('Carbon dioxide extract fans CXF-29-1A and B of the cold store have no place and no duct', 'The extract blows into the exhaust main of the air unit of 24EM02, 40 m away on deck 24. The way through the corridor of deck 24 is not laid out', 'M'),
+             ('Smoke fans SXF-29-LA and LB of the lobby of deck 29 have no place', 'No list gives them a place and set F draws no wet filter for them. Whether a lobby fan of 1.5 kW needs a wet filter is open', 'M, F'),
+             ('Wet filters of the smoke fans SXF-23-HEH1A, 1B, 2A, 2B have no water and no drain', 'Set F draws filters at 34 fans, not at these four. Places and flanges: schedules/M_fan_places.csv', 'F'),
+             ('Wet filters of 15 pairs of smoke fans SXF: the rows stay open in the audit of ends', 'Set F has drawn water and drain to the filters WF of fan A and fan B of each pair. The audit looks for one pair of pipes named after the two fans together, without A or B, and finds none', 'Lead'),
+             ('Steam outlets of the tank halves, RCL-N and RCL-S', 'Drawn as routes STO and STR. The audit of ends has this row fixed as open and does not read the routes', 'Lead')]
 def wall(y):
     """x of the outer wall of a propellant hall at y"""
     P = [p for p in PR['outer'][1:]]; return next(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]) for a, b in zip(P, P[1:]) if a[1] <= y <= b[1])
@@ -176,6 +208,8 @@ def pipes():
     for sx in (1, -1):
         for z0, z1 in ((22.8, 26.3), (-19.5, -33.9)): add('LKS', 'supply air', [(sx*40.5, -304.6, z0), (sx*40.5, -301.2, z0), (sx*40.5, -301.2, z1), (sx*40.5, -298.4, z1)], .2)      # locks between the halls: air of the heat exchanger hall, inside the 3 m thick wall
     for sx, nm in ((1, 'supply air'), (-1, 'exhaust air')): add('CVS' if sx > 0 else 'CVE', nm, [(sx*23.4, -391.5, -37.1), (sx*23.4, -382.6, -37.1)], .9)
+    for t, q in fans().items():
+        if t[:3] == 'CVF': sx = 1 if q[0] > 0 else -1; add('CVS' if sx > 0 else 'CVE', 'supply air' if sx > 0 else 'exhaust air', [(q[0], q[1]+q[4]/2, q[2]+q[5]/2), (sx*23.4, -391.5, -37.1)], .7)      # each fan to the duct through the wall
     x, y, z, *_ = U['TUF']; add('TUS', 'supply air', [(x, y, z+1.4), (x, y, 41.85), (17.15, y, 41.85), (17.15, -314.6, 41.85)], D.tun.d); add('TUR', 'return air', [(15.85, -386.9-1.2, 41.85), (15.85, -383.2, 41.85)], D.tun.d)
     return o
 REG = [('prop_s', lambda p: p[0] > 42 and p[1] > -300), ('prop_p', lambda p: p[0] < -42 and p[1] > -300), ('heat_s', lambda p: p[0] > 37 and p[1] < -304 and not -354.7 < p[1] < -345.3), ('heat_p', lambda p: p[0] < -37 and p[1] < -304 and not -354.7 < p[1] < -345.3), ('oxy_u', lambda p: abs(p[0]) < 39 and -300 < p[1] < -278 and p[2] > 8), ('oxy_l', lambda p: abs(p[0]) < 39 and -300 < p[1] < -278 and p[2] < -4), ('shield', lambda p: -383.6 < p[1] < -306 and p[2] > 36 or -388 < p[1] < -384.4 and p[2] > 36), ('plant_u', lambda p: p[1] < -388 and p[2] > 31), ('plant_l', lambda p: p[1] < -388 and p[2] < -31), ('cistern', lambda p: -384 < p[1] < -304 and p[2] < -36)]
@@ -285,7 +319,7 @@ def loads():
 def check(D_, routes=None):
     """[(name, ok, text)]"""
     D = size(); b, n, ub, nu = model_hits(); h = D.H2; CY.check(); K = [dict(sys=s, tag=t, pts=p, d=d) for t, s, p, d in pipes()]; dh = door_hits(K); spare = D_.nac.kw-D_.nac.load; q = D_.plant['aft']; sp_ch = q.n_ch*q.ch_kw-q.block; m = lambda t: min(p[0] for tg, _, P, _ in pipes() if tg == t for p in P); ox = [abs(p[0]) for tg, _, P, _ in pipes() if tg[-3:] in ('OXU', 'OXL', 'OXY') or tg[:2] == 'OX' for p in P if p[1] > -304]; hy = [abs(p[0]) for tg, _, P, _ in pipes() if tg[-3:] in ('PRH', 'ANK') or tg[:2] == 'HX' for p in P if p[1] > -304]
-    T = [('New halls: air units, cold boxes, compressors stand clear of the ship model', not ub, f'{nu} units {ub[:4] or ""}'), ('New halls: ducts and pipes clear the ship model, starboard and port', not b, f'{n} pieces {b[:4] or ""}'), ('New halls: no duct or pipe in the opening or pocket of a hall door', not dh, f'{len(keepouts())} doors {dh[:3] or ""}'),
+    T = [('New halls: air units, cold boxes, compressors stand clear of the ship model', not ub, f'{nu} units {ub[:4] or ""}'), ('New halls: ducts and pipes clear the ship model, starboard and port', not b, f'{n} pieces {b[:4] or ""}'), ('Fans of the hall units, the locks and the cistern have a place clear of the ship model', not fan_hits(), f'{len(fans())} fans {fan_hits()[:3] or ""}'), ('New halls: no duct or pipe in the opening or pocket of a hall door', not dh, f'{len(keepouts())} doors {dh[:3] or ""}'),
          ('Propellant halls: roof exhaust keeps the named leak under 25 % of the lower limit', h.q >= h.need, f'{h.q:.1f} m3/s for {h.need:.1f}'), ('Oxygen rooms: floor exhaust keeps the named leak under 23.5 %', min(D.O2U.q-D.O2U.need, D.O2L.q-D.O2L.need) >= 0, f'{D.O2U.q:.1f} m3/s for {max(D.O2U.need, D.O2L.need):.1f}'), ('Chillers of the nacelle halls carry a propellant hall too', spare >= h.cool, f'{spare:.1f} kW spare for {h.cool:.1f}'), ('Aft chillers carry the oxygen rooms too', sp_ch >= D.O2U.cool+D.O2L.cool, f'{sp_ch:.0f} kW spare for {D.O2U.cool+D.O2L.cool:.1f}'),
          ('Pipes of the oxygen rooms stay inboard of 41.5 m, pipes of the propellant halls outboard of 43', max(ox) < 41.5 and min(hy) > 43, f'{max(ox):.1f} m and {min(hy):.1f} m'), ('Tunnel glass stays dry', D.tun.dew < T_TANK-2, f'dew point {D.tun.dew:.1f} degC, water {T_TANK:.0f}'), ('Fans on full flow in the halls: dew, 2 K under the glass', True, 'see M-239')][:-1]
     a = WAY_P; w = [(q[0], q[1]) for q in pipes() for p, e in zip(q[2], q[2][1:]) if min(p[0], e[0])-q[3]/2 < a[0]+1.0 and max(p[0], e[0])+q[3]/2 > a[0]-1.0 and max(p[1], e[1])+q[3]/2 > a[1]-1.2 and min(p[1], e[1])-q[3]/2 < a[1]+3.5 and min(p[2], e[2])-q[3]/2 < a[3] and max(p[2], e[2])+q[3]/2 > a[2]-1.5]; T.append(('Way out of the upper oxygen room to stairs P (A-297): no duct or pipe of this set in front of the door', not w, f'x {a[0]}, z {a[2]} to {a[3]:.0f} {w[:2] or ""}'))

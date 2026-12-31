@@ -19,30 +19,29 @@ CF-04-3,Scrubber blower,04RC07,1.2,480,2,CB-04RD/1,1.6,15,12 AWG,74,0.3,
 CF-05-1,Scrubber blower,05TC04,1.0,480,2,CB-05/1,1.4,15,12 AWG,55,0.2,
 CF-05-2,Scrubber blower,05RC05,0.8,480,2,CB-05R-C1/1,1.1,15,12 AWG,55,0.1,
 CRAH-05RS05-1,Precision cooler,05RS05,1.1,480,2,CB-05R-C1/2,1.5,15,12 AWG,28,0.1,
-CRAH-05RS05-3,"Precision cooler, standby",05RS05,1.1,480,2,CB-05R-C1/7,1.5,15,12 AWG,28,0.1,yes
+CRAH-05RS05-3,Precision cooler,05RS05,1.1,480,2,CB-05R-C1/7,1.5,15,12 AWG,28,0.1,
 CRAH-05RC02-1,Precision cooler,05RC02,0.7,277,2,CB-05R-C2/10,2.8,15,12 AWG,60,0.7,
 CRAH-05RP05-1,Precision cooler,05RP05,1.1,480,2,CB-05R-C2/1,1.5,15,12 AWG,20,0.1,
-CRAH-05RP05-3,"Precision cooler, standby",05RP05,1.1,480,2,CB-05R-C2/2,1.5,15,12 AWG,20,0.1,yes
+CRAH-05RP05-3,Precision cooler,05RP05,1.1,480,2,CB-05R-C2/2,1.5,15,12 AWG,20,0.1,
 CF-05-3,Scrubber blower,05RC07,0.7,277,2,CB-05RD-C1/17,3.0,15,12 AWG,35,0.4,
 CRAH-05RP02-1,Precision cooler,05RP02,1.1,480,2,CB-05RD-C1/1,1.5,15,12 AWG,20,0.1,
-CRAH-05RP02-3,"Precision cooler, standby",05RP02,1.1,480,2,CB-05RD-C1/2,1.5,15,12 AWG,20,0.1,yes
+CRAH-05RP02-3,Precision cooler,05RP02,1.1,480,2,CB-05RD-C1/2,1.5,15,12 AWG,20,0.1,
 CRAH-05RS02-1,Precision cooler,05RS02,1.1,480,2,CB-05RD-C2/1,1.5,15,12 AWG,20,0.1,
-CRAH-05RS02-3,"Precision cooler, standby",05RS02,1.1,480,2,CB-05RD-C2/2,1.5,15,12 AWG,20,0.1,yes
-CF-06-1,Scrubber blower,06TC10,1.0,480,2,CB-06/1,1.4,15,12 AWG,27,0.1,
-CF-06-2,Scrubber blower,06TC18,1.2,480,2,CB-06-C1/1,1.7,15,12 AWG,87,0.3,
-CRAH-06TP03-1,Precision cooler,06TP03,1.1,480,2,CB-06-C1/2,1.5,15,12 AWG,20,0.1,
-CRAH-06TP03-3,"Precision cooler, standby",06TP03,1.1,480,2,CB-06-C1/7,1.5,15,12 AWG,20,0.1,yes
-CRAH-06TS03-1,Precision cooler,06TS03,1.1,480,2,CB-06-C1/8,1.5,15,12 AWG,58,0.2,
-CRAH-06TS03-3,"Precision cooler, standby",06TS03,1.1,480,2,CB-06-C1/13,1.5,15,12 AWG,58,0.2,yes
+CRAH-05RS02-3,Precision cooler,05RS02,1.1,480,2,CB-05RD-C2/2,1.5,15,12 AWG,20,0.1,
+CF-06-1,Scrubber blower,06TC10,2.0,480,2,CB-06/1,2.8,15,12 AWG,27,0.2,
+CRAH-06TP03-1,Precision cooler,06TP03,1.1,480,2,CB-06-C1/1,1.5,15,12 AWG,58,0.2,
+CRAH-06TP03-3,Precision cooler,06TP03,1.1,480,2,CB-06-C1/2,1.5,15,12 AWG,58,0.2,
+CRAH-06TS03-1,Precision cooler,06TS03,1.1,480,2,CB-06-C1/7,1.5,15,12 AWG,20,0.1,
+CRAH-06TS03-3,Precision cooler,06TS03,1.1,480,2,CB-06-C1/8,1.5,15,12 AWG,20,0.1,
 BP-06-1A,"Domestic booster, reactor housing",06RC03,4.0,480,2,CB-06R/1,5.6,15,12 AWG,32,0.4,
 BP-06-1C,"Domestic booster, reactor housing (standby)",06RC03,4.0,480,2,CB-06R/2,5.6,15,12 AWG,32,0.4,yes
 DP-06-1A,Soil transfer from VS-06 to deck 24,06RC03,0.8,480,2,CB-06R/7,1.0,15,12 AWG,32,0.1,
 HCP-06-1A,"Hot water circulation, reactor housing",06RC03,0.8,480,2,CB-06R/8,1.0,15,12 AWG,32,0.1,
 VP-06-1A,"Vacuum pumps, VS-06",06RC03,3.0,480,2,CB-06R/13,4.2,15,12 AWG,32,0.3,
 VP-06-1C,"Vacuum pumps, VS-06 (standby)",06RC03,3.0,480,2,CB-06R/14,4.2,15,12 AWG,32,0.3,yes
-CF-06-3,Scrubber blower,06RC05,0.8,480,2,CB-06R-C1/2,1.1,15,12 AWG,86,0.2,
+CF-06-2,Scrubber blower,06RC05,0.7,277,2,CB-06R-C1/11,2.9,15,12 AWG,86,1.1,
 CRAH-06RC02-1,Precision cooler,06RC02,0.7,277,2,CB-06R-C1/12,2.8,15,12 AWG,65,0.8,
-CF-06-4,Scrubber blower,06RC07,1.0,480,2,CB-06RD-C1/1,1.5,15,12 AWG,46,0.1,
+CF-06-3,Scrubber blower,06RC07,1.0,480,2,CB-06RD-C1/1,1.4,15,12 AWG,46,0.1,
 CF-07-2,Scrubber blower,07TC15,0.8,480,2,CB-07/2,1.2,15,12 AWG,26,0.1,
 CF-07-1,Scrubber blower,07TC14,1.1,480,2,CB-07-C1/1,1.5,15,12 AWG,70,0.2,
 CMP-07-1,CO2 compressor to store,07TC08,0.7,277,2,CB-07-C1/23,2.8,15,12 AWG,61,0.7,
@@ -55,22 +54,23 @@ CF-08-1,Scrubber blower,08TC14,1.5,480,2,CB-08-C1/19,2.1,15,12 AWG,38,0.2,
 FAN-08-1,Blower,08TC06,1.1,480,2,CB-08-C1/20,1.5,15,12 AWG,41,0.1,
 FAN-08B-1,Blower,08TC08,1.1,480,2,CB-08-C1/25,1.5,15,12 AWG,21,0.1,
 CRAH-09TC17-1,Precision cooler,09TC17,0.7,277,2,CB-09/21,2.8,15,12 AWG,24,0.3,
-CF-09-3,Scrubber blower,09TK03,1.1,480,2,CB-09-C1/13,1.5,15,12 AWG,58,0.2,
-CMP-09-1,CO2 compressor to store,09TC06,0.7,277,2,CB-09-C1/30,2.8,15,12 AWG,21,0.2,
+CF-09-3,Scrubber blower,09TK03,1.0,480,2,CB-09-C1/13,1.5,15,12 AWG,58,0.2,
+CMP-09-1,CO2 compressor to store,09TC06,0.7,277,2,CB-09-C1/35,2.8,15,12 AWG,21,0.2,
 CVP-09-1,CO2 vacuum pump,09TC06,1.3,480,2,CB-09-C1/14,1.8,15,12 AWG,21,0.1,
 FAN-09-1,Blower,09TC08,1.1,480,2,CB-09-C1/19,1.5,15,12 AWG,41,0.1,
 H2C-09-1,"Hydrogen compressor, gastight cabinet",09TC04,1.5,480,2,CB-09-C1/20,2.1,15,12 AWG,26,0.1,
-CF-09-1,Scrubber blower,09TC14,0.6,277,2,CB-09-C2/17,2.5,15,12 AWG,52,0.5,
-CF-09-2,Scrubber blower,09TC15,0.6,277,2,CB-09-C2/12,2.7,15,12 AWG,52,0.6,
+CF-09-1,Scrubber blower,09TC14,0.6,277,2,CB-09-C2/17,2.6,15,12 AWG,52,0.6,
+CF-09-2,Scrubber blower,09TC15,0.6,277,2,CB-09-C2/12,2.6,15,12 AWG,52,0.6,
 CVP-09-3,CO2 vacuum pump,09TC11,0.9,480,2,CB-09-C2/1,1.3,15,12 AWG,21,0.1,
 HWG-09-1,Hot water set 90 degC,09TC11,8.2,480,2,CB-09-C2/2,11.5,25,12 AWG,21,0.5,
-CF-10-2,Scrubber blower,10TC17,1.0,480,2,CB-10/2,1.4,15,12 AWG,77,0.2,
+CF-10-2,Scrubber blower,10TC17,1.0,480,2,CB-10/2,1.5,15,12 AWG,77,0.2,
 CRAH-10TC19-1,Precision cooler,10TC19,0.7,277,2,CB-10/10,2.8,15,12 AWG,14,0.2,
 CF-10-3,Scrubber blower,10TK04,1.1,480,2,CB-10-C1/8,1.5,15,12 AWG,37,0.1,
 CF-10-1,Scrubber blower,10TC16,1.0,480,2,CB-10-C2/8,1.4,15,12 AWG,57,0.2,
+CRAH-11TC22-1,Precision cooler,11TC22,0.7,277,2,CB-11/7,2.8,15,12 AWG,14,0.2,
 CF-11-1,Scrubber blower,11TC19,0.9,480,2,CB-11-C1/1,1.3,15,12 AWG,87,0.2,
-CF-11-2,Scrubber blower,11TC20,0.9,480,2,CB-11-C1/2,1.2,15,12 AWG,62,0.2,
-CF-11-3,Scrubber blower,11TC30,1.3,480,2,CB-11-C1/7,1.8,15,12 AWG,139,0.5,
+CF-11-2,Scrubber blower,11TC20,0.8,480,2,CB-11-C1/2,1.0,15,12 AWG,62,0.1,
+CF-11-3,Scrubber blower,11TC30,1.4,480,2,CB-11-C1/7,1.9,15,12 AWG,139,0.6,
 CMP-11-1,CO2 compressor to store,11TC17,0.7,277,2,CB-11-C1/24,2.8,15,12 AWG,33,0.4,
 CVP-11-1,CO2 vacuum pump,11TC17,1.3,480,2,CB-11-C1/8,1.8,15,12 AWG,33,0.1,
 H2C-11-1,"Hydrogen compressor, gastight cabinet, standby",11TC15,1.5,480,2,CB-11-C1/13,2.1,15,12 AWG,21,0.1,yes
@@ -104,13 +104,13 @@ CRAH-23EN80-1,Precision cooler,23EN80,1.1,480,2,CB-23G-C1/2,1.5,15,12 AWG,58,0.2
 HCP-23-1A,"Hot water circulation, main decks",23EV01,4.0,480,2,CB-23G-C1/7,5.6,15,12 AWG,101,1.2,
 CF-23-8,Scrubber blower,23EN14,0.9,480,2,CB-23H/2,1.2,15,12 AWG,81,0.2,
 CRAH-24EM06-1,Precision cooler,24EM06,1.1,480,2,CB-24/1,1.5,15,12 AWG,20,0.1,
-CF-24-1,Scrubber blower,24EM01,0.8,480,2,CB-24-C2/1,1.0,15,12 AWG,23,0.0,
-CF-24-2,Scrubber blower,24EM02,0.5,277,2,CB-24-C2/11,2.2,15,12 AWG,20,0.2,
-CRAH-24EN49-1,Precision cooler,24EN49,1.1,480,2,CB-24D-C1/2,1.5,15,12 AWG,38,0.1,
-CF-24-6,Scrubber blower,24EP04,0.7,277,2,CB-24D-C2/4,2.8,15,12 AWG,29,0.3,
-CF-24-7,Scrubber blower,24ES04,0.5,277,2,CB-24E/17,2.2,15,12 AWG,55,0.5,
-CRAH-24EN39-1,Precision cooler,24EN39,1.1,480,2,CB-24E/2,1.5,15,12 AWG,39,0.1,
-CF-24-3,Scrubber blower,24EN129,0.9,480,2,CB-24F/1,1.2,15,12 AWG,78,0.2,
+CF-24-2,Scrubber blower,24EM02,1.1,480,2,CB-24-C2/1,1.5,15,12 AWG,20,0.1,
+CRAH-24EN49-1,Precision cooler,24EN49,0.7,277,2,CB-24D-C1/12,2.8,15,12 AWG,38,0.4,
+CRAH-24EN49-3,"Precision cooler, standby",24EN49,0.7,277,2,CB-24D-C1/10,2.8,15,12 AWG,38,0.4,yes
+CF-24-7,Scrubber blower,24ES04,0.6,277,2,CB-24E/17,2.4,15,12 AWG,55,0.5,
+CRAH-24EN39-1,Precision cooler,24EN39,0.7,277,2,CB-24E/12,2.8,15,12 AWG,39,0.5,
+CRAH-24EN39-3,"Precision cooler, standby",24EN39,0.7,277,2,CB-24E/10,2.8,15,12 AWG,39,0.5,yes
+CF-24-3,Scrubber blower,24EN129,0.8,480,2,CB-24F/1,1.2,15,12 AWG,78,0.2,
 CRAH-24EN92-1,Precision cooler,24EN92,1.1,480,2,CB-24F/2,1.5,15,12 AWG,39,0.1,
 BL-24-1,Air blower bioreactor 1,24EN116,5.5,480,2,CB-24F-C1/1,7.7,15,12 AWG,31,0.5,
 DP-24A-1A,Vacuum tank to screen,24EN116,1.1,480,2,CB-24F-C1/2,1.5,15,12 AWG,31,0.1,
@@ -123,13 +123,12 @@ VP-24B-1C,"Vacuum pumps, VS-24B (standby)",24EN116,5.5,480,2,CB-24F-C1/26,7.7,15
 KP-24-1A,Condensate through the filter and up to deck 9,24EN113,0.6,480,2,CB-24F-C2/2,0.8,15,12 AWG,28,0.0,
 PP-24-1A,Product up to the test tanks on deck 13,24EN113,1.1,480,2,CB-24F-C2/7,1.5,15,12 AWG,28,0.1,
 RP-24-1A,Reverse osmosis feed,24EN113,2.2,480,2,CB-24F-C2/8,3.1,15,12 AWG,28,0.2,
-CF-24-4,Scrubber blower,24EN140,0.7,277,2,CB-24G-C1/17,3.0,15,12 AWG,83,1.0,
-CRAH-24EN103-1,Precision cooler,24EN103,1.1,480,2,CB-24G-C1/1,1.5,15,12 AWG,81,0.3,
-CF-24-5,Scrubber blower,24EN04,0.6,277,2,CB-24H/2,2.4,15,12 AWG,81,0.8,
+CF-24-4,Scrubber blower,24EN140,0.8,480,2,CB-24G-C1/1,1.0,15,12 AWG,60,0.1,
+CRAH-24EN103-1,Precision cooler,24EN103,1.1,480,2,CB-24G-C1/2,1.5,15,12 AWG,43,0.1,
 CF-35-1,Scrubber blower,35HM09,0.6,277,2,CB-35/10,2.3,15,12 AWG,99,1.0,
-CF-35-2,Scrubber blower,35HF04,0.9,480,2,CB-35/1,1.2,15,12 AWG,22,0.1,
+CF-35-2,Scrubber blower,35HF04,0.8,480,2,CB-35/1,1.1,15,12 AWG,22,0.0,
 CRAH-35HM08-1,Precision cooler,35HM08,0.7,277,2,CB-35/8,2.8,15,12 AWG,16,0.2,
-CRAH-36HM03-1,Precision cooler,36HM03,0.7,277,2,CB-36/13,2.8,15,12 AWG,34,0.4,
+CRAH-36HM03-1,Precision cooler,36HM03,0.7,277,2,CB-36/17,2.8,15,12 AWG,34,0.4,
 DP-36-1A,Soil transfer from VS-36 to deck 24,36HV01,2.2,480,2,CB-36/1,3.1,15,12 AWG,69,0.4,
 VP-36-1A,"Vacuum pumps, VS-36",36HV01,0.8,480,2,CB-36/2,1.0,15,12 AWG,69,0.2,
 VP-36-1C,"Vacuum pumps, VS-36 (standby)",36HV01,0.8,480,2,CB-36/7,1.0,15,12 AWG,69,0.2,yes
@@ -160,36 +159,50 @@ SF-05-1C,Supply fan,05TC04,1.2,480,3,HB-05-A/2,1.7,15,12 AWG,55,0.2,
 RF-05-1B,"Return fan, standby",05TC04,0.6,277,3,HB-05-B/23,2.6,15,12 AWG,55,0.6,yes
 SF-05-1B,Supply fan,05TC04,1.2,480,3,HB-05-B/1,1.7,15,12 AWG,55,0.2,
 SF-05-1D,"Supply fan, standby",05TC04,1.2,480,3,HB-05-B/2,1.7,15,12 AWG,55,0.2,yes
-CRAH-05RC02-2,"Precision cooler, standby",05RC02,0.7,277,2,HB-05R-B/23,2.8,15,12 AWG,41,0.5,yes
+CRAH-05RC02-2,"Precision cooler, standby",05RC02,0.7,277,2,HB-05R-B/29,2.8,15,12 AWG,41,0.5,yes
 CRAH-05RP05-2,Precision cooler,05RP05,1.1,480,2,HB-05R-B/1,1.5,15,12 AWG,93,0.3,
-CRAH-05RS05-2,Precision cooler,05RS05,1.1,480,2,HB-05R-B/2,1.5,15,12 AWG,77,0.2,
+CRAH-05RP05-4,"Precision cooler, standby",05RP05,1.1,480,2,HB-05R-B/2,1.5,15,12 AWG,93,0.3,yes
+CRAH-05RS05-2,Precision cooler,05RS05,1.1,480,2,HB-05R-B/7,1.5,15,12 AWG,77,0.2,
+CRAH-05RS05-4,"Precision cooler, standby",05RS05,1.1,480,2,HB-05R-B/8,1.5,15,12 AWG,77,0.2,yes
 CRAH-05RP02-2,Precision cooler,05RP02,1.1,480,2,HB-05RD-B/1,1.5,15,12 AWG,64,0.2,
-CRAH-05RS02-2,Precision cooler,05RS02,1.1,480,2,HB-05RD-B/2,1.5,15,12 AWG,82,0.3,
-RF-06-1A,Return fan,06TC10,0.9,480,3,HB-06-A/1,1.2,15,12 AWG,27,0.1,
-SF-06-1A,Supply fan,06TC10,1.1,480,3,HB-06-A/2,1.5,15,12 AWG,27,0.1,
-SF-06-1C,Supply fan,06TC10,1.1,480,3,HB-06-A/7,1.5,15,12 AWG,27,0.1,
+CRAH-05RP02-4,"Precision cooler, standby",05RP02,1.1,480,2,HB-05RD-B/2,1.5,15,12 AWG,64,0.2,yes
+CRAH-05RS02-2,Precision cooler,05RS02,1.1,480,2,HB-05RD-B/7,1.5,15,12 AWG,82,0.3,
+CRAH-05RS02-4,"Precision cooler, standby",05RS02,1.1,480,2,HB-05RD-B/8,1.5,15,12 AWG,82,0.3,yes
+RF-06-1A,Return fan,06TC10,1.8,480,3,HB-06-A/1,2.5,15,12 AWG,27,0.1,
+SF-06-1A,Supply fan,06TC10,2.0,480,3,HB-06-A/2,2.8,15,12 AWG,27,0.2,
+SF-06-1C,Supply fan,06TC10,2.0,480,3,HB-06-A/7,2.8,15,12 AWG,27,0.2,
 CRAH-06TP03-2,Precision cooler,06TP03,1.1,480,2,HB-06-B/1,1.5,15,12 AWG,39,0.1,
-CRAH-06TS03-2,Precision cooler,06TS03,1.1,480,2,HB-06-B/2,1.5,15,12 AWG,69,0.2,
-DR-DISH1/B,"Drives of dish 1, one motor of each axis, circuit B",06TK04,5.2,480,2,HB-06-B/7,7.3,30,12 AWG,50,1.5,
-RF-06-1B,"Return fan, standby",06TC10,0.9,480,3,HB-06-B/8,1.2,15,12 AWG,27,0.1,yes
-SF-06-1B,Supply fan,06TC10,1.1,480,3,HB-06-B/13,1.5,15,12 AWG,27,0.1,
-SF-06-1D,"Supply fan, standby",06TC10,1.1,480,3,HB-06-B/14,1.5,15,12 AWG,27,0.1,yes
+CRAH-06TP03-4,"Precision cooler, standby",06TP03,1.1,480,2,HB-06-B/2,1.5,15,12 AWG,39,0.1,yes
+CRAH-06TS03-2,Precision cooler,06TS03,1.1,480,2,HB-06-B/7,1.5,15,12 AWG,69,0.2,
+CRAH-06TS03-4,"Precision cooler, standby",06TS03,1.1,480,2,HB-06-B/8,1.5,15,12 AWG,69,0.2,yes
+DR-DISH1/B,"Drives of dish 1, one motor of each axis, circuit B",06TK04,5.2,480,2,HB-06-B/13,7.3,30,12 AWG,50,1.5,
+RF-06-1B,"Return fan, standby",06TC10,1.8,480,3,HB-06-B/14,2.5,15,12 AWG,27,0.1,yes
+SF-06-1B,Supply fan,06TC10,2.0,480,3,HB-06-B/19,2.8,15,12 AWG,27,0.2,
+SF-06-1D,"Supply fan, standby",06TC10,2.0,480,3,HB-06-B/20,2.8,15,12 AWG,27,0.2,yes
+BCWP-23-1,Condenser water pump to the heat exchanger hal.,06RC07,22.8,480,3,HB-06R-A/301,31.9,60,8 AWG,16,0.4,yes
 CVF-35-1,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-A/61,2.8,15,8 AWG,346,0.8,
 CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-A/62,2.8,15,8 AWG,346,0.8,
 GLP-36-1,"Glycol pump of the nitrogen loop, M-269",aft halls,7.0,480,4,HB-06R-A/67,9.8,20,10 AWG,156,1.9,
 LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/68,5.6,15,8 AWG,309,1.4,
 LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/73,5.6,15,8 AWG,309,1.4,
 LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/74,5.6,15,8 AWG,309,1.4,
-OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater.",aft halls,1.1,480,3,HB-06R-A/79,1.5,15,10 AWG,201,0.4,
-RP-23-1,"Refill pump, list of set P",aft halls,4.0,480,3,HB-06R-A/80,5.6,15,12 AWG,156,1.8,
-SH-06-1A,Shield water pump,06RC19,18.5,480,3,HB-06R-A/301,25.9,50,10 AWG,16,0.5,
-SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/85,25.9,50,4 AWG,282,2.6,
-SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/86,21.0,40,4 AWG,373,2.8,
-XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/91,1.0,15,10 AWG,236,0.3,
-XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/92,1.0,15,10 AWG,236,0.3,
-XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/97,1.0,15,10 AWG,236,0.3,
+NB-35-1A,Nitrogen fan of the oxygen gas maker,aft halls,29.0,480,3,HB-06R-A/79,40.6,80,1/0 AWG,316,2.0,
+NB-35-1B,"Nitrogen fan of the oxygen gas maker, standby",aft halls,29.0,480,3,HB-06R-A/80,40.6,80,1/0 AWG,316,2.0,yes
+OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater.",aft halls,1.1,480,3,HB-06R-A/85,1.5,15,10 AWG,201,0.4,
+SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/86,25.9,50,4 AWG,282,2.6,
+SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/91,21.0,40,4 AWG,373,2.8,
+WP-35-1A,Water pump of the oxygen gas maker,aft halls,7.3,480,3,HB-06R-A/92,10.2,20,8 AWG,316,2.7,
+WP-35-1B,"Water pump of the oxygen gas maker, standby",aft halls,7.3,480,3,HB-06R-A/97,10.2,20,8 AWG,316,2.7,yes
+XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/98,1.0,15,10 AWG,236,0.3,
+XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/103,1.0,15,10 AWG,236,0.3,
+XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/104,1.0,15,10 AWG,236,0.3,
+XV-15-33,"Motor valve, fill and drain of the bow half, tank si.",aft halls,0.8,480,4,HB-06R-A/109,1.0,15,10 AWG,236,0.3,
+XV-15-34,"Motor valve, fill and drain of the bow half, at the h.",aft halls,0.8,480,4,HB-06R-A/110,1.0,15,10 AWG,236,0.3,
+XV-15-35,"Motor valve, riser to the top of the bow half",aft halls,0.8,480,4,HB-06R-A/115,1.0,15,10 AWG,236,0.3,
+XV-32-42,"Motor valve, cross line LO-36",aft halls,1.5,480,4,HB-06R-A/116,2.1,15,8 AWG,316,0.6,
+BCWP-23-2,Condenser water pump to the heat exchanger hal.,06RC07,22.8,480,3,HB-06R-B/301,31.9,60,8 AWG,16,0.4,yes
 BP-06-1B,"Domestic booster, reactor housing",06RC03,4.0,480,2,HB-06R-B/50,5.6,15,12 AWG,32,0.4,
-CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/111,2.8,15,12 AWG,44,0.5,yes
+CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/131,2.8,15,12 AWG,44,0.5,yes
 CVF-35-2,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-B/55,2.8,15,8 AWG,346,0.8,
 CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-B/56,2.8,15,8 AWG,346,0.8,
 DP-06-1B,Soil transfer from VS-06 to deck 24 (standby),06RC03,0.8,480,2,HB-06R-B/61,1.0,15,12 AWG,32,0.1,yes
@@ -198,13 +211,16 @@ HCP-06-1B,"Hot water circulation, reactor housing (standby)",06RC03,0.8,480,2,HB
 LP-32-4,Hydrogen feed pump of HT-32-4: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/68,5.6,15,8 AWG,309,1.4,
 LP-32-5,Hydrogen feed pump of HT-32-5: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/73,5.6,15,8 AWG,309,1.4,
 LP-32-6,Hydrogen feed pump of HT-32-6: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/74,5.6,15,8 AWG,309,1.4,
-OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater.",aft halls,1.1,480,3,HB-06R-B/79,1.5,15,10 AWG,201,0.4,
-RP-23-2,"Refill pump, list of set P, standby",aft halls,4.0,480,3,HB-06R-B/80,5.6,15,12 AWG,156,1.8,yes
-SH-06-1B,Shield water pump (standby),06RC19,18.5,480,3,HB-06R-B/301,25.9,50,10 AWG,16,0.5,yes
-SHPP-29-1,Shield water pump of the heat pump,aft halls,2.5,480,4,HB-06R-B/85,3.5,15,8 AWG,386,1.1,
-SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/86,25.9,50,4 AWG,282,2.6,
-SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/91,21.0,40,4 AWG,373,2.8,yes
-VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/92,4.2,15,12 AWG,32,0.3,
+NB-35-2A,Nitrogen fan of the oxygen gas maker,aft halls,29.0,480,3,HB-06R-B/79,40.6,80,1/0 AWG,316,2.0,
+NB-35-2B,"Nitrogen fan of the oxygen gas maker, standby",aft halls,29.0,480,3,HB-06R-B/80,40.6,80,1/0 AWG,316,2.0,yes
+OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater.",aft halls,1.1,480,3,HB-06R-B/85,1.5,15,10 AWG,201,0.4,
+SHPP-29-1,Shield water pump of the heat pump,aft halls,2.5,480,4,HB-06R-B/86,3.5,15,8 AWG,386,1.1,
+SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/91,25.9,50,4 AWG,282,2.6,
+SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/92,21.0,40,4 AWG,373,2.8,yes
+VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/97,4.2,15,12 AWG,32,0.3,
+WP-35-2A,Water pump of the oxygen gas maker,aft halls,7.3,480,3,HB-06R-B/98,10.2,20,8 AWG,316,2.7,
+WP-35-2B,"Water pump of the oxygen gas maker, standby",aft halls,7.3,480,3,HB-06R-B/103,10.2,20,8 AWG,316,2.7,yes
+XV-32-43,"Motor valve, cross line LO-36",aft halls,1.5,480,4,HB-06R-B/104,2.1,15,8 AWG,316,0.6,
 RF-07-2A,Return fan,07TC15,0.8,480,3,HB-07-A/2,1.1,15,12 AWG,26,0.1,
 SF-07-2A,Supply fan,07TC15,0.8,480,3,HB-07-A/7,1.2,15,12 AWG,26,0.1,
 SF-07-2C,Supply fan,07TC15,0.8,480,3,HB-07-A/8,1.2,15,12 AWG,26,0.1,
@@ -222,12 +238,13 @@ CVP-09-2,"CO2 vacuum pump, standby",09TC06,1.3,480,2,HB-09-A/1,1.8,15,12 AWG,69,
 CVP-09-4,"CO2 vacuum pump, standby",09TC11,0.9,480,2,HB-09-A/2,1.3,15,12 AWG,70,0.2,yes
 HWG-09-2,"Hot water set, standby",09TC11,8.2,480,2,HB-09-A/7,11.5,25,12 AWG,70,1.7,yes
 CRAH-10TC19-2,"Precision cooler, standby",10TC19,0.7,277,2,HB-10-A/19,2.8,15,12 AWG,14,0.2,yes
-RF-10-2A,Return fan,10TC17,0.6,277,3,HB-10-A/21,2.6,15,12 AWG,77,0.8,
+RF-10-2A,Return fan,10TC17,0.6,277,3,HB-10-A/21,2.7,15,12 AWG,77,0.9,
 SF-10-2A,Supply fan,10TC17,1.3,480,3,HB-10-A/1,1.8,15,12 AWG,77,0.3,
 SF-10-2C,Supply fan,10TC17,1.3,480,3,HB-10-A/2,1.8,15,12 AWG,77,0.3,
-RF-10-2B,"Return fan, standby",10TC17,0.6,277,3,HB-10-B/23,2.6,15,12 AWG,32,0.3,yes
+RF-10-2B,"Return fan, standby",10TC17,0.6,277,3,HB-10-B/23,2.7,15,12 AWG,32,0.4,yes
 SF-10-2B,Supply fan,10TC17,1.3,480,3,HB-10-B/1,1.8,15,12 AWG,32,0.1,
 SF-10-2D,"Supply fan, standby",10TC17,1.3,480,3,HB-10-B/2,1.8,15,12 AWG,32,0.1,yes
+CRAH-11TC22-2,"Precision cooler, standby",11TC22,0.7,277,2,HB-11-B/18,2.8,15,12 AWG,55,0.6,yes
 CVP-11-2,"CO2 vacuum pump, standby",11TC17,1.3,480,2,HB-11-B/1,1.8,15,12 AWG,51,0.2,yes
 AC-13-2,Air compressor,13TK14,45.0,480,2,HB-13-A/302,62.9,125,4 AWG,16,0.4,
 BP-13-1B,"Domestic booster, tower high",13TC03,7.5,480,2,HB-13-A/1,10.5,20,10 AWG,130,1.7,
@@ -235,10 +252,10 @@ BP-13-2B,"Domestic booster, tower low",13TC03,11.0,480,2,HB-13-A/2,15.4,30,10 AW
 CRAH-13TC23-2,"Precision cooler, standby",13TC23,0.7,277,2,HB-13-A/30,2.8,15,12 AWG,14,0.2,yes
 HCP-13-1B,"Hot water circulation, tower high (standby)",13TC03,0.8,480,2,HB-13-A/7,1.0,15,12 AWG,130,0.3,yes
 HCP-13-2B,"Hot water circulation, tower low (standby)",13TC03,3.0,480,2,HB-13-A/8,4.2,15,12 AWG,130,1.1,yes
-HHWP-13-1,Heating water pump,13TC06,24.2,480,3,HB-13-A/303,33.8,60,8 AWG,16,0.4,
+HHWP-13-1,Heating water pump,13TC06,22.4,480,3,HB-13-A/303,31.4,60,8 AWG,16,0.4,
 HP-13-1,Heat pump,13TC06,172.2,480,3,HB-13-A/304,240.9,450,350 kcmil,16,0.3,
 TT-13-1B,Tested water through PT-13-1 to the potable tank.,13TC10,0.8,480,2,HB-13-A/13,1.0,15,12 AWG,60,0.1,yes
-HHWP-13-2,"Heating water pump, standby",13TC06,24.2,480,3,HB-13-B/302,33.8,60,8 AWG,16,0.4,yes
+HHWP-13-2,"Heating water pump, standby",13TC06,22.4,480,3,HB-13-B/302,31.4,60,8 AWG,16,0.4,yes
 HP-13-2,Heat pump,13TC06,172.2,480,3,HB-13-B/303,240.9,450,350 kcmil,16,0.3,
 SF-13-3B,Supply fan,13TA01,0.9,480,3,HB-13-B/1,1.3,15,12 AWG,135,0.4,
 SF-13-3D,"Supply fan, standby",13TA01,0.9,480,3,HB-13-B/2,1.3,15,12 AWG,135,0.4,yes
@@ -248,10 +265,10 @@ GHU-23-5,Garden unit fan,23EM01,5.6,480,4,HB-23-A/25,7.8,15,12 AWG,23,0.4,
 HLD-23-1,Cargo hold unit fan,23EM01,5.6,480,4,HB-23-A/26,7.8,15,12 AWG,23,0.4,
 HLD-23-3,"Cargo hold unit fan, standby",23EM01,5.6,480,4,HB-23-A/31,7.8,15,12 AWG,23,0.4,yes
 HLD-23-CR1,"Cargo hold: travelling crane 1, allowance",23EM02,90.0,480,3,HB-23-A/32,125.9,225,2/0 AWG,88,1.5,
-NH3P-A-1,"Ammonia pump of the aft radiators, M-261, outsid.",23EM02,37.0,480,3,HB-23-A/37,51.7,100,6 AWG,16,0.5,
-NH3P-A-2,"Ammonia pump of the aft radiators, M-261, outsid.",23EM02,37.0,480,3,HB-23-A/38,51.7,100,6 AWG,16,0.5,yes
-NH3P-F-1,"Ammonia loop pump, outside the pressure hull",23EM02,73.4,480,3,HB-23-A/43,102.6,200,1 AWG,16,0.3,
-NH3P-F-3,"Ammonia loop pump, outside the pressure hull, st.",23EM02,73.4,480,3,HB-23-A/44,102.6,200,1 AWG,16,0.3,yes
+NH3P-A-1,"Ammonia loop pump, outside the pressure hull",23EM02,39.9,480,3,HB-23-A/37,55.8,100,4 AWG,16,0.3,
+NH3P-A-2,"Ammonia loop pump, outside the pressure hull, st.",23EM02,39.9,480,3,HB-23-A/38,55.8,100,4 AWG,16,0.3,yes
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",23EM02,73.1,480,3,HB-23-A/43,102.3,200,1 AWG,16,0.3,
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull, st.",23EM02,73.1,480,3,HB-23-A/44,102.3,200,1 AWG,16,0.3,yes
 RF-23-1A,Return fan,23EM01,0.6,277,3,HB-23-A/63,2.6,15,12 AWG,23,0.2,
 CRAH-23EM03-2,"Precision cooler, standby",23EM03,1.1,480,2,HB-23-B/13,1.5,15,12 AWG,40,0.1,yes
 GHU-23-2,Garden unit fan,23EM01,5.6,480,4,HB-23-B/14,7.8,15,12 AWG,23,0.4,
@@ -259,9 +276,9 @@ GHU-23-4,Garden unit fan,23EM01,5.6,480,4,HB-23-B/19,7.8,15,12 AWG,23,0.4,
 GHU-23-6,"Garden unit fan, standby",23EM01,5.6,480,4,HB-23-B/20,7.8,15,12 AWG,23,0.4,yes
 HLD-23-2,Cargo hold unit fan,23EM01,5.6,480,4,HB-23-B/25,7.8,15,12 AWG,23,0.4,
 HLD-23-CR2,"Cargo hold: travelling crane 2, allowance",23EM02,90.0,480,3,HB-23-B/26,125.9,225,2/0 AWG,88,1.5,
-NH3P-A-3,"Ammonia pump of the aft radiators, M-261, outsid.",23EM02,37.0,480,3,HB-23-B/31,51.7,100,6 AWG,16,0.5,
-NH3P-A-4,"Ammonia pump of the aft radiators, M-261, outsid.",23EM02,37.0,480,3,HB-23-B/32,51.7,100,6 AWG,16,0.5,yes
-NH3P-F-2,"Ammonia loop pump, outside the pressure hull",23EM02,73.4,480,3,HB-23-B/37,102.6,200,1 AWG,16,0.3,
+NH3P-A-3,"Ammonia loop pump, outside the pressure hull",23EM02,39.9,480,3,HB-23-B/31,55.8,100,4 AWG,16,0.3,
+NH3P-A-4,"Ammonia loop pump, outside the pressure hull, st.",23EM02,39.9,480,3,HB-23-B/32,55.8,100,4 AWG,16,0.3,yes
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",23EM02,73.1,480,3,HB-23-B/37,102.3,200,1 AWG,16,0.3,
 RF-23-1B,"Return fan, standby",23EM01,0.6,277,3,HB-23-B/54,2.6,15,12 AWG,23,0.2,yes
 CRAH-23EN77-2,"Precision cooler, standby",23EN77,1.1,480,2,HB-23F-B/1,1.5,15,12 AWG,39,0.1,yes
 FAB-23-1,Fabrication hall unit fan,23EN97,5.6,480,4,HB-23G-A/1,7.8,15,12 AWG,44,0.7,
@@ -297,20 +314,24 @@ SF-23-8B,Supply fan,23EN14,1.2,480,3,HB-23H-B/8,1.7,15,12 AWG,81,0.3,
 SF-23-8D,"Supply fan, standby",23EN14,1.2,480,3,HB-23H-B/13,1.7,15,12 AWG,81,0.3,yes
 ALP-23EP09,"Airlock 23EP09: vacuum pump, one lock at a time",23EP09,22.0,480,3,HB-23J-A/2,30.8,60,8 AWG,76,1.9,
 CRAH-24EM06-2,"Precision cooler, standby",24EM06,1.1,480,2,HB-24-B/1,1.5,15,12 AWG,20,0.1,yes
-CRAH-24EN49-2,"Precision cooler, standby",24EN49,1.1,480,2,HB-24D-B/1,1.5,15,12 AWG,39,0.1,yes
-CAU-24EN41-1,Crop air unit,24EN41,0.5,277,4,HB-24E-A/31,2.2,15,12 AWG,55,0.5,
-CAU-24EN41-2,Crop air unit,24EN41,0.5,277,4,HB-24E-A/32,2.2,15,12 AWG,55,0.5,
-CAU-24EN73-1,Crop air unit,24EN73,0.6,277,4,HB-24E-A/30,2.6,15,12 AWG,89,1.0,
-CAU-24EN73-2,Crop air unit,24EN73,0.6,277,4,HB-24E-A/35,2.6,15,12 AWG,89,1.0,
-CAU-24EN75-1,Crop air unit,24EN75,0.5,277,4,HB-24E-A/33,2.1,15,12 AWG,65,0.6,
-CAU-24EN75-2,Crop air unit,24EN75,0.5,277,4,HB-24E-A/36,2.1,15,12 AWG,65,0.6,
-RF-24-7A,Return fan,24ES04,1.4,480,3,HB-24E-A/1,1.9,15,12 AWG,55,0.2,
-SF-24-7A,Supply fan,24ES04,1.0,480,3,HB-24E-A/2,1.4,15,12 AWG,55,0.2,
-SF-24-7C,Supply fan,24ES04,1.0,480,3,HB-24E-A/7,1.4,15,12 AWG,55,0.2,
-CRAH-24EN39-2,"Precision cooler, standby",24EN39,1.1,480,2,HB-24E-B/1,1.5,15,12 AWG,39,0.1,yes
-RF-24-7B,"Return fan, standby",24ES04,1.4,480,3,HB-24E-B/2,1.9,15,12 AWG,55,0.2,yes
-SF-24-7B,Supply fan,24ES04,1.0,480,3,HB-24E-B/7,1.4,15,12 AWG,55,0.2,
-SF-24-7D,"Supply fan, standby",24ES04,1.0,480,3,HB-24E-B/8,1.4,15,12 AWG,55,0.2,yes
+CAU-24EN67-1,Crop air unit,24EN67,0.5,277,4,HB-24D-B/18,2.1,15,12 AWG,43,0.4,
+CAU-24EN67-2,Crop air unit,24EN67,0.5,277,4,HB-24D-B/23,2.1,15,12 AWG,43,0.4,
+CRAH-24EN49-2,Precision cooler,24EN49,0.7,277,2,HB-24D-B/16,2.8,15,12 AWG,39,0.5,
+CAU-24EN41-1,Crop air unit,24EN41,0.5,277,4,HB-24E-A/20,2.2,15,12 AWG,55,0.5,
+CAU-24EN41-2,Crop air unit,24EN41,0.5,277,4,HB-24E-A/25,2.2,15,12 AWG,55,0.5,
+CAU-24EN59-1,Crop air unit,24EN59,0.5,277,4,HB-24E-A/27,2.1,15,12 AWG,46,0.4,
+CAU-24EN59-2,Crop air unit,24EN59,0.5,277,4,HB-24E-A/28,2.1,15,12 AWG,46,0.4,
+CAU-24EN60-1,Crop air unit,24EN60,0.5,277,4,HB-24E-A/30,2.1,15,12 AWG,43,0.4,
+CAU-24EN60-2,Crop air unit,24EN60,0.5,277,4,HB-24E-A/33,2.1,15,12 AWG,43,0.4,
+CAU-24EN75-1,Crop air unit,24EN75,0.5,277,4,HB-24E-A/22,2.2,15,12 AWG,65,0.6,
+CAU-24EN75-2,Crop air unit,24EN75,0.5,277,4,HB-24E-A/29,2.2,15,12 AWG,65,0.6,
+RF-24-7A,Return fan,24ES04,1.6,480,3,HB-24E-A/1,2.2,15,12 AWG,55,0.3,
+SF-24-7A,Supply fan,24ES04,1.1,480,3,HB-24E-A/2,1.5,15,12 AWG,55,0.2,
+SF-24-7C,Supply fan,24ES04,1.1,480,3,HB-24E-A/7,1.5,15,12 AWG,55,0.2,
+CRAH-24EN39-2,Precision cooler,24EN39,0.7,277,2,HB-24E-B/16,2.8,15,12 AWG,39,0.5,
+RF-24-7B,"Return fan, standby",24ES04,1.6,480,3,HB-24E-B/1,2.2,15,12 AWG,55,0.3,yes
+SF-24-7B,Supply fan,24ES04,1.1,480,3,HB-24E-B/2,1.5,15,12 AWG,55,0.2,
+SF-24-7D,"Supply fan, standby",24ES04,1.1,480,3,HB-24E-B/7,1.5,15,12 AWG,55,0.2,yes
 BL-24-2,Air blower bioreactor 2,24EN116,5.5,480,2,HB-24F-B/1,7.7,15,12 AWG,113,1.8,
 CRAH-24EN92-2,"Precision cooler, standby",24EN92,1.1,480,2,HB-24F-B/2,1.5,15,12 AWG,39,0.1,yes
 DP-24A-1B,Vacuum tank to screen (standby),24EN116,1.1,480,2,HB-24F-B/7,1.5,15,12 AWG,113,0.4,yes
@@ -321,87 +342,81 @@ RP-24-1B,Reverse osmosis feed (standby),24EN113,2.2,480,2,HB-24F-B/25,3.1,15,12 
 VP-24A-1B,"Vacuum pumps, VS-24A",24EN116,7.5,480,2,HB-24F-B/26,10.5,20,12 AWG,113,2.5,
 VP-24B-1B,"Vacuum pumps, VS-24B",24EN116,5.5,480,2,HB-24F-B/31,7.7,15,12 AWG,113,1.8,
 CRAH-24EN103-2,"Precision cooler, standby",24EN103,1.1,480,2,HB-24G-B/1,1.5,15,12 AWG,39,0.1,yes
-RF-24-5A,Return fan,24EN04,2.2,480,3,HB-24H-A/1,3.1,15,12 AWG,81,0.5,
-RF-24-9A,Return fan,24EN25,0.7,277,3,HB-24H-A/28,3.0,15,12 AWG,61,0.8,
-SF-24-5A,Supply fan,24EN04,1.3,480,3,HB-24H-A/2,1.9,15,12 AWG,81,0.3,
-SF-24-5C,Supply fan,24EN04,1.3,480,3,HB-24H-A/7,1.9,15,12 AWG,81,0.3,
-SF-24-9A,Supply fan,24EN25,0.6,277,3,HB-24H-A/33,2.4,15,12 AWG,61,0.6,
-SF-24-9C,Supply fan,24EN25,0.6,277,3,HB-24H-A/35,2.4,15,12 AWG,61,0.6,
-RF-24-5B,"Return fan, standby",24EN04,2.2,480,3,HB-24H-B/1,3.1,15,12 AWG,81,0.5,yes
-RF-24-9B,"Return fan, standby",24EN25,0.7,277,3,HB-24H-B/22,3.0,15,12 AWG,61,0.8,yes
-SF-24-5B,Supply fan,24EN04,1.3,480,3,HB-24H-B/2,1.9,15,12 AWG,81,0.3,
-SF-24-5D,"Supply fan, standby",24EN04,1.3,480,3,HB-24H-B/7,1.9,15,12 AWG,81,0.3,yes
-SF-24-9B,Supply fan,24EN25,0.6,277,3,HB-24H-B/24,2.4,15,12 AWG,61,0.6,
-SF-24-9D,"Supply fan, standby",24EN25,0.6,277,3,HB-24H-B/28,2.4,15,12 AWG,61,0.6,yes
-RF-24-10A,Return fan,24EN09,0.8,480,3,HB-24J-A/1,1.1,15,12 AWG,60,0.1,
-RF-24-8A,Return fan,24EN26,0.7,277,3,HB-24J-A/16,2.9,15,12 AWG,61,0.7,
-SF-24-10A,Supply fan,24EN09,0.5,277,3,HB-24J-A/21,2.3,15,12 AWG,60,0.6,
-SF-24-10C,Supply fan,24EN09,0.5,277,3,HB-24J-A/24,2.3,15,12 AWG,60,0.6,
-SF-24-8A,Supply fan,24EN26,0.6,277,3,HB-24J-A/18,2.4,15,12 AWG,61,0.6,
-SF-24-8C,Supply fan,24EN26,0.6,277,3,HB-24J-A/23,2.4,15,12 AWG,61,0.6,
-RF-24-10B,"Return fan, standby",24EN09,0.8,480,3,HB-24J-B/1,1.1,15,12 AWG,60,0.1,yes
-RF-24-8B,"Return fan, standby",24EN26,0.7,277,3,HB-24J-B/22,2.9,15,12 AWG,61,0.7,yes
-SF-24-10B,Supply fan,24EN09,0.5,277,3,HB-24J-B/28,2.3,15,12 AWG,60,0.6,
-SF-24-10D,"Supply fan, standby",24EN09,0.5,277,3,HB-24J-B/33,2.3,15,12 AWG,60,0.6,yes
-SF-24-8B,Supply fan,24EN26,0.6,277,3,HB-24J-B/24,2.4,15,12 AWG,61,0.6,
-SF-24-8D,"Supply fan, standby",24EN26,0.6,277,3,HB-24J-B/27,2.4,15,12 AWG,61,0.6,yes
-RF-35-2A,Return fan,35HF04,0.6,277,3,HB-35-A/24,2.6,15,12 AWG,22,0.2,
-SF-35-1A,Supply fan,35HM09,0.6,277,3,HB-35-A/29,2.6,15,12 AWG,99,1.1,
-SF-35-1C,Supply fan,35HM09,0.6,277,3,HB-35-A/27,2.6,15,12 AWG,99,1.1,
-SF-35-2A,Supply fan,35HF04,0.8,480,3,HB-35-A/2,1.2,15,12 AWG,22,0.1,
-SF-35-2C,Supply fan,35HF04,0.8,480,3,HB-35-A/7,1.2,15,12 AWG,22,0.1,
+RF-24-5A,Return fan,24EN04,1.3,480,3,HB-24H-A/1,1.8,15,12 AWG,81,0.3,
+RF-24-9A,Return fan,24EN25,0.7,277,3,HB-24H-A/30,3.1,15,12 AWG,61,0.8,
+SF-24-5A,Supply fan,24EN04,0.8,480,3,HB-24H-A/2,1.2,15,12 AWG,81,0.2,
+SF-24-5C,Supply fan,24EN04,0.8,480,3,HB-24H-A/7,1.2,15,12 AWG,81,0.2,
+SF-24-9A,Supply fan,24EN25,0.5,277,3,HB-24H-A/28,2.3,15,12 AWG,61,0.6,
+SF-24-9C,Supply fan,24EN25,0.5,277,3,HB-24H-A/33,2.3,15,12 AWG,61,0.6,
+RF-24-5B,"Return fan, standby",24EN04,1.3,480,3,HB-24H-B/1,1.8,15,12 AWG,81,0.3,yes
+RF-24-9B,"Return fan, standby",24EN25,0.7,277,3,HB-24H-B/22,3.1,15,12 AWG,61,0.8,yes
+SF-24-5B,Supply fan,24EN04,0.8,480,3,HB-24H-B/2,1.2,15,12 AWG,81,0.2,
+SF-24-5D,"Supply fan, standby",24EN04,0.8,480,3,HB-24H-B/7,1.2,15,12 AWG,81,0.2,yes
+SF-24-9B,Supply fan,24EN25,0.5,277,3,HB-24H-B/24,2.3,15,12 AWG,61,0.6,
+SF-24-9D,"Supply fan, standby",24EN25,0.5,277,3,HB-24H-B/28,2.3,15,12 AWG,61,0.6,yes
+RF-24-8A,Return fan,24EN26,0.8,480,3,HB-24J-A/1,1.2,15,12 AWG,61,0.1,
+SF-24-8A,Supply fan,24EN26,0.6,277,3,HB-24J-A/18,2.6,15,12 AWG,61,0.7,
+SF-24-8C,Supply fan,24EN26,0.6,277,3,HB-24J-A/23,2.6,15,12 AWG,61,0.7,
+RF-24-8B,"Return fan, standby",24EN26,0.8,480,3,HB-24J-B/1,1.2,15,12 AWG,61,0.1,yes
+SF-24-8B,Supply fan,24EN26,0.6,277,3,HB-24J-B/23,2.6,15,12 AWG,61,0.7,
+SF-24-8D,"Supply fan, standby",24EN26,0.6,277,3,HB-24J-B/22,2.6,15,12 AWG,61,0.7,yes
+RF-35-2A,Return fan,35HF04,0.5,277,3,HB-35-A/27,2.3,15,12 AWG,22,0.2,
+SF-35-1A,Supply fan,35HM09,0.6,277,3,HB-35-A/24,2.6,15,12 AWG,99,1.1,
+SF-35-1C,Supply fan,35HM09,0.6,277,3,HB-35-A/29,2.6,15,12 AWG,99,1.1,
+SF-35-2A,Supply fan,35HF04,0.8,480,3,HB-35-A/2,1.1,15,12 AWG,22,0.1,
+SF-35-2C,Supply fan,35HF04,0.8,480,3,HB-35-A/7,1.1,15,12 AWG,22,0.1,
 CRAH-35HM08-2,"Precision cooler, standby",35HM08,0.7,277,2,HB-35-B/35,2.8,15,12 AWG,80,0.9,yes
-RF-35-2B,"Return fan, standby",35HF04,0.6,277,3,HB-35-B/36,2.6,15,12 AWG,86,1.0,yes
+RF-35-2B,"Return fan, standby",35HF04,0.5,277,3,HB-35-B/41,2.3,15,12 AWG,86,0.8,yes
 SF-35-1B,Supply fan,35HM09,0.6,277,3,HB-35-B/33,2.6,15,12 AWG,34,0.4,
-SF-35-1D,"Supply fan, standby",35HM09,0.6,277,3,HB-35-B/41,2.6,15,12 AWG,34,0.4,yes
-SF-35-2B,Supply fan,35HF04,0.8,480,3,HB-35-B/13,1.2,15,12 AWG,86,0.2,
-SF-35-2D,"Supply fan, standby",35HF04,0.8,480,3,HB-35-B/14,1.2,15,12 AWG,86,0.2,yes
+SF-35-1D,"Supply fan, standby",35HM09,0.6,277,3,HB-35-B/36,2.6,15,12 AWG,34,0.4,yes
+SF-35-2B,Supply fan,35HF04,0.8,480,3,HB-35-B/13,1.1,15,12 AWG,86,0.2,
+SF-35-2D,"Supply fan, standby",35HF04,0.8,480,3,HB-35-B/14,1.1,15,12 AWG,86,0.2,yes
 HSH-38-S,"Leaves of the starboard mouth, from the sides: all.",36HA04,30.0,480,3,HB-36-A/14,42.0,80,4 AWG,110,1.6,
 CRAH-36HM03-2,"Precision cooler, standby",36HM03,0.7,277,2,HB-36-B/36,2.8,15,12 AWG,66,0.8,yes
 DP-36-1B,Soil transfer from VS-36 to deck 24 (standby),36HV01,2.2,480,2,HB-36-B/13,3.1,15,12 AWG,39,0.3,yes
 HSH-38-P,"Leaves of the port mouth, from the sides: allowan.",36HA04,30.0,480,3,HB-36-B/14,42.0,80,6 AWG,52,1.2,
 VP-36-1B,"Vacuum pumps, VS-36",36HV01,0.8,480,2,HB-36-B/19,1.0,15,12 AWG,39,0.1,
-HRU-38HS01-1,Hangar unit,38HS01,4.5,480,4,HB-38-A/1,6.4,15,12 AWG,84,1.1,
-HRU-38HS01-2,Hangar unit,38HS01,4.5,480,4,HB-38-A/2,6.4,15,12 AWG,84,1.1,
-HRU-38HS01-3,Hangar unit,38HS01,4.5,480,4,HB-38-A/7,6.4,15,12 AWG,84,1.1,
-HRU-38HS01-4,Hangar unit,38HS01,4.5,480,4,HB-38-A/8,6.4,15,12 AWG,84,1.1,
-RF-38-1A,Return fan,38HC01,1.7,480,3,HB-38-A/13,2.4,15,12 AWG,60,0.3,
-SF-38-1A,Supply fan,38HC01,2.4,480,3,HB-38-A/14,3.4,15,12 AWG,60,0.4,
-SF-38-1C,Supply fan,38HC01,2.4,480,3,HB-38-A/19,3.4,15,12 AWG,60,0.4,
+HRU-38HS01-1,Hangar unit,38HS01,4.2,480,4,HB-38-A/1,5.9,15,12 AWG,84,1.0,
+HRU-38HS01-2,Hangar unit,38HS01,4.2,480,4,HB-38-A/2,5.9,15,12 AWG,84,1.0,
+HRU-38HS01-3,Hangar unit,38HS01,4.2,480,4,HB-38-A/7,5.9,15,12 AWG,84,1.0,
+HRU-38HS01-4,Hangar unit,38HS01,4.2,480,4,HB-38-A/8,5.9,15,12 AWG,84,1.0,
+RF-38-1A,Return fan,38HC01,1.5,480,3,HB-38-A/13,2.2,15,12 AWG,60,0.3,
+SF-38-1A,Supply fan,38HC01,2.3,480,3,HB-38-A/14,3.2,15,12 AWG,60,0.4,
+SF-38-1C,Supply fan,38HC01,2.3,480,3,HB-38-A/19,3.2,15,12 AWG,60,0.4,
 DP-38-1B,Soil lift to VS-36 (standby),38HC03,0.8,480,2,HB-38-B/1,1.0,15,12 AWG,46,0.1,yes
-HRU-38HP01-1,Hangar unit,38HP01,4.5,480,4,HB-38-B/2,6.4,15,12 AWG,97,1.3,
-HRU-38HP01-2,Hangar unit,38HP01,4.5,480,4,HB-38-B/7,6.4,15,12 AWG,97,1.3,
-HRU-38HP01-3,Hangar unit,38HP01,4.5,480,4,HB-38-B/8,6.4,15,12 AWG,97,1.3,
-HRU-38HP01-4,Hangar unit,38HP01,4.5,480,4,HB-38-B/13,6.4,15,12 AWG,97,1.3,
-RF-38-1B,"Return fan, standby",38HC01,1.7,480,3,HB-38-B/14,2.4,15,12 AWG,60,0.3,yes
-SF-38-1B,Supply fan,38HC01,2.4,480,3,HB-38-B/19,3.4,15,12 AWG,60,0.4,
-SF-38-1D,"Supply fan, standby",38HC01,2.4,480,3,HB-38-B/20,3.4,15,12 AWG,60,0.4,yes
+HRU-38HP01-1,Hangar unit,38HP01,4.2,480,4,HB-38-B/2,5.9,15,12 AWG,97,1.2,
+HRU-38HP01-2,Hangar unit,38HP01,4.2,480,4,HB-38-B/7,5.9,15,12 AWG,97,1.2,
+HRU-38HP01-3,Hangar unit,38HP01,4.2,480,4,HB-38-B/8,5.9,15,12 AWG,97,1.2,
+HRU-38HP01-4,Hangar unit,38HP01,4.2,480,4,HB-38-B/13,5.9,15,12 AWG,97,1.2,
+RF-38-1B,"Return fan, standby",38HC01,1.5,480,3,HB-38-B/14,2.2,15,12 AWG,60,0.3,yes
+SF-38-1B,Supply fan,38HC01,2.3,480,3,HB-38-B/19,3.2,15,12 AWG,60,0.4,
+SF-38-1D,"Supply fan, standby",38HC01,2.3,480,3,HB-38-B/20,3.2,15,12 AWG,60,0.4,yes
 RF-03-2B,"Return fan, standby",03RC05,1.2,480,3,HL-03R-1/1,1.7,15,12 AWG,22,0.1,yes
 SF-03-2B,Supply fan,03RC05,1.3,480,3,HL-03R-1/2,1.9,15,12 AWG,22,0.1,
 SF-03-2D,"Supply fan, standby",03RC05,1.3,480,3,HL-03R-1/7,1.9,15,12 AWG,22,0.1,yes
 CWP-03-1,Condenser water pump,03RC08,12.9,480,3,HL-03R-3/1,18.1,35,12 AWG,30,1.1,
-HHWP-03-1,Heating water pump,03RC08,4.0,480,3,HL-03R-3/2,5.6,15,12 AWG,30,0.4,
+HHWP-03-1,Heating water pump,03RC08,3.9,480,3,HL-03R-3/2,5.5,15,12 AWG,30,0.3,
 HP-03-1,Heat pump,03RC08,43.1,480,3,HL-03R-3/7,60.2,110,4 AWG,30,0.6,
 PCHP-03-1,Primary chilled water pump,03RC08,5.6,480,3,HL-03R-3/8,7.8,15,12 AWG,30,0.5,
 RF-03-2A,Return fan,03RC05,1.2,480,3,HL-03R-3/13,1.7,15,12 AWG,34,0.1,
-SCHP-03-1,Secondary chilled water pump,03RC08,15.2,480,3,HL-03R-3/14,21.3,40,10 AWG,30,0.8,
+SCHP-03-1,Secondary chilled water pump,03RC08,15.5,480,3,HL-03R-3/14,21.7,40,10 AWG,30,0.8,
 SF-03-2A,Supply fan,03RC05,1.3,480,3,HL-03R-3/19,1.9,15,12 AWG,34,0.1,
 SF-03-2C,Supply fan,03RC05,1.3,480,3,HL-03R-3/20,1.9,15,12 AWG,34,0.1,
-RF-03-3B,"Return fan, standby",03RC07,1.5,480,3,HL-03RD-1/1,2.2,15,12 AWG,25,0.1,yes
-SF-03-3B,Supply fan,03RC07,1.1,480,3,HL-03RD-1/2,1.6,15,12 AWG,25,0.1,
-SF-03-3D,"Supply fan, standby",03RC07,1.1,480,3,HL-03RD-1/7,1.6,15,12 AWG,25,0.1,yes
-RF-03-3A,Return fan,03RC07,1.5,480,3,HL-03RD-2/1,2.2,15,12 AWG,30,0.1,
-SF-03-3A,Supply fan,03RC07,1.1,480,3,HL-03RD-2/2,1.6,15,12 AWG,30,0.1,
-SF-03-3C,Supply fan,03RC07,1.1,480,3,HL-03RD-2/7,1.6,15,12 AWG,30,0.1,
+RF-03-3B,"Return fan, standby",03RC07,1.5,480,3,HL-03RD-1/1,2.1,15,12 AWG,25,0.1,yes
+SF-03-3B,Supply fan,03RC07,1.1,480,3,HL-03RD-1/2,1.5,15,12 AWG,25,0.1,
+SF-03-3D,"Supply fan, standby",03RC07,1.1,480,3,HL-03RD-1/7,1.5,15,12 AWG,25,0.1,yes
+RF-03-3A,Return fan,03RC07,1.5,480,3,HL-03RD-2/1,2.1,15,12 AWG,30,0.1,
+SF-03-3A,Supply fan,03RC07,1.1,480,3,HL-03RD-2/2,1.5,15,12 AWG,30,0.1,
+SF-03-3C,Supply fan,03RC07,1.1,480,3,HL-03RD-2/7,1.5,15,12 AWG,30,0.1,
 RF-04-2A,Return fan,04RC05,0.6,277,3,HL-04R-1/12,2.4,15,12 AWG,23,0.2,
 SF-04-2A,Supply fan,04RC05,1.1,480,3,HL-04R-1/1,1.5,15,12 AWG,23,0.1,
 SF-04-2C,Supply fan,04RC05,1.1,480,3,HL-04R-1/2,1.5,15,12 AWG,23,0.1,
 CWP-04-2,Condenser water pump,04RC08,12.9,480,3,HL-04R-4/1,18.1,35,12 AWG,23,0.9,
-HHWP-04-2,"Heating water pump, standby",04RC08,4.0,480,3,HL-04R-4/2,5.6,15,12 AWG,23,0.3,yes
+HHWP-04-2,"Heating water pump, standby",04RC08,3.9,480,3,HL-04R-4/2,5.5,15,12 AWG,23,0.3,yes
 HP-04-2,Heat pump,04RC08,43.1,480,3,HL-04R-4/7,60.2,110,4 AWG,23,0.5,
 PCHP-04-2,Primary chilled water pump,04RC08,5.6,480,3,HL-04R-4/8,7.8,15,12 AWG,23,0.4,
 RF-04-2B,"Return fan, standby",04RC05,0.6,277,3,HL-04R-4/20,2.4,15,12 AWG,40,0.4,yes
-SCHP-04-2,Secondary chilled water pump,04RC08,15.2,480,3,HL-04R-4/13,21.3,40,10 AWG,23,0.6,
+SCHP-04-2,Secondary chilled water pump,04RC08,15.5,480,3,HL-04R-4/13,21.7,40,10 AWG,23,0.6,
 SF-04-2B,Supply fan,04RC05,1.1,480,3,HL-04R-4/14,1.5,15,12 AWG,40,0.1,
 SF-04-2D,"Supply fan, standby",04RC05,1.1,480,3,HL-04R-4/19,1.5,15,12 AWG,40,0.1,yes
 RF-04-3B,"Return fan, standby",04RC07,1.5,480,3,HL-04RD-1/1,2.1,15,12 AWG,26,0.1,yes
@@ -416,7 +431,7 @@ SF-05-2D,"Supply fan, standby",05RC05,1.1,480,3,HL-05R-1/7,1.6,15,12 AWG,24,0.1,
 CWP-05-3,Condenser water pump,05RC08,12.9,480,3,HL-05R-3/1,18.1,35,12 AWG,29,1.1,
 PCHP-05-3,Primary chilled water pump,05RC08,5.6,480,3,HL-05R-3/2,7.8,15,12 AWG,29,0.5,
 RF-05-2A,Return fan,05RC05,1.3,480,3,HL-05R-3/7,1.8,15,12 AWG,39,0.1,
-SCHP-05-3,Secondary chilled water pump,05RC08,15.2,480,3,HL-05R-3/8,21.3,40,10 AWG,29,0.8,
+SCHP-05-3,Secondary chilled water pump,05RC08,15.5,480,3,HL-05R-3/8,21.7,40,10 AWG,29,0.8,
 SF-05-2A,Supply fan,05RC05,1.1,480,3,HL-05R-3/13,1.6,15,12 AWG,39,0.1,
 SF-05-2C,Supply fan,05RC05,1.1,480,3,HL-05R-3/14,1.6,15,12 AWG,39,0.1,
 RF-05-3B,"Return fan, standby",05RC07,1.8,480,3,HL-05RD-1/1,2.5,15,12 AWG,28,0.1,yes
@@ -425,70 +440,78 @@ SF-05-3D,"Supply fan, standby",05RC07,1.4,480,3,HL-05RD-1/7,2.0,15,12 AWG,28,0.1
 RF-05-3A,Return fan,05RC07,1.8,480,3,HL-05RD-2/1,2.5,15,12 AWG,45,0.2,
 SF-05-3A,Supply fan,05RC07,1.4,480,3,HL-05RD-2/2,2.0,15,12 AWG,45,0.2,
 SF-05-3C,Supply fan,05RC07,1.4,480,3,HL-05RD-2/7,2.0,15,12 AWG,45,0.2,
-RF-06-2B,"Return fan, standby",06TC18,1.0,480,3,HL-06-1/1,1.4,15,12 AWG,25,0.1,yes
-SF-06-2B,Supply fan,06TC18,1.0,480,3,HL-06-1/2,1.4,15,12 AWG,25,0.1,
-SF-06-2D,"Supply fan, standby",06TC18,1.0,480,3,HL-06-1/7,1.4,15,12 AWG,25,0.1,yes
-RF-06-2A,Return fan,06TC18,1.0,480,3,HL-06-3/1,1.4,15,12 AWG,30,0.1,
-SF-06-2A,Supply fan,06TC18,1.0,480,3,HL-06-3/2,1.4,15,12 AWG,30,0.1,
-SF-06-2C,Supply fan,06TC18,1.0,480,3,HL-06-3/7,1.4,15,12 AWG,30,0.1,
-RF-06-3B,"Return fan, standby",06RC05,0.9,480,3,HL-06R-1/2,1.2,15,12 AWG,25,0.1,yes
-SF-06-3B,Supply fan,06RC05,1.3,480,3,HL-06R-1/7,1.9,15,12 AWG,25,0.1,
-SF-06-3D,"Supply fan, standby",06RC05,1.3,480,3,HL-06R-1/8,1.9,15,12 AWG,25,0.1,yes
-RF-06-3A,Return fan,06RC05,0.9,480,3,HL-06R-4/1,1.2,15,12 AWG,33,0.1,
-SF-06-3A,Supply fan,06RC05,1.3,480,3,HL-06R-4/2,1.9,15,12 AWG,33,0.1,
-SF-06-3C,Supply fan,06RC05,1.3,480,3,HL-06R-4/7,1.9,15,12 AWG,33,0.1,
+RF-06-2B,"Return fan, standby",06RC05,0.9,480,3,HL-06R-1/2,1.3,15,12 AWG,25,0.1,yes
+SF-06-2B,Supply fan,06RC05,1.2,480,3,HL-06R-1/7,1.7,15,12 AWG,25,0.1,
+SF-06-2D,"Supply fan, standby",06RC05,1.2,480,3,HL-06R-1/8,1.7,15,12 AWG,25,0.1,yes
+RF-06-2A,Return fan,06RC05,0.9,480,3,HL-06R-4/1,1.3,15,12 AWG,33,0.1,
+SF-06-2A,Supply fan,06RC05,1.2,480,3,HL-06R-4/2,1.7,15,12 AWG,33,0.1,
+SF-06-2C,Supply fan,06RC05,1.2,480,3,HL-06R-4/7,1.7,15,12 AWG,33,0.1,
 CWP-06-4,"Condenser water pump, standby",06RC10,12.9,480,3,HL-06R-5/1,18.1,35,12 AWG,35,1.3,yes
 PCHP-06-4,"Primary chilled water pump, standby",06RC10,5.6,480,3,HL-06R-5/2,7.8,15,12 AWG,35,0.6,yes
-SCHP-06-4,"Secondary chilled water pump, standby",06RC10,15.2,480,3,HL-06R-5/7,21.3,40,10 AWG,35,0.9,yes
-BCWP-23-2,Condenser water pump to the heat exchanger hal.,06RC07,12.6,480,3,HL-06RD-1/2,17.7,35,12 AWG,29,1.1,yes
-BSWP-23-1,"Shield water pump of the second way out, standb.",06RC07,5.7,480,4,HL-06RD-1/7,7.9,15,12 AWG,29,0.5,yes
-BSWP-23-2,"Shield water pump of the second way out, standb.",06RC07,5.7,480,4,HL-06RD-1/8,7.9,15,12 AWG,29,0.5,yes
-ENH-23-2,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-1/13,7.8,15,12 AWG,29,0.5,
-ENH-23-4,"Engine halls unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/14,7.8,15,12 AWG,29,0.5,yes
-ENH-23-6,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-1/19,7.8,15,12 AWG,29,0.5,
-ENH-23-8,"Engine halls unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/20,7.8,15,12 AWG,29,0.5,yes
-HEH-23-2,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-1/25,7.8,15,12 AWG,29,0.5,
-HEH-23-4,"Heat exchangers unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/26,7.8,15,12 AWG,29,0.5,yes
-HEH-23-6,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-1/31,7.8,15,12 AWG,29,0.5,
-HEH-23-8,"Heat exchangers unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/32,7.8,15,12 AWG,29,0.5,yes
-NAC-32-2,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/37,3.9,15,12 AWG,29,0.2,
-NAC-32-4,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/38,3.9,15,12 AWG,29,0.2,
-NAC-32-7,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/43,3.9,15,12 AWG,29,0.2,
-NAC-32-9,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/44,3.9,15,12 AWG,29,0.2,
-PLT-15-2,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-1/49,7.8,15,12 AWG,29,0.5,
-PLT-15-5,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-1/50,7.8,15,12 AWG,29,0.5,
-RF-06-4B,"Return fan, standby",06RC07,1.8,480,3,HL-06RD-1/55,2.6,15,12 AWG,29,0.2,yes
-SF-06-4B,Supply fan,06RC07,1.9,480,3,HL-06RD-1/56,2.6,15,12 AWG,29,0.2,
-SF-06-4D,"Supply fan, standby",06RC07,1.9,480,3,HL-06RD-1/61,2.6,15,12 AWG,29,0.2,yes
-BCWP-23-1,Condenser water pump to the heat exchanger hal.,06RC07,12.6,480,3,HL-06RD-3/1,17.7,35,12 AWG,40,1.5,yes
-ENH-23-1,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/2,7.8,15,12 AWG,40,0.6,
-ENH-23-3,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/7,7.8,15,12 AWG,40,0.6,
-ENH-23-5,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/8,7.8,15,12 AWG,40,0.6,
-ENH-23-7,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/13,7.8,15,12 AWG,40,0.6,
-HEH-23-1,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-3/14,7.8,15,12 AWG,40,0.6,
-HEH-23-3,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-3/19,7.8,15,12 AWG,40,0.6,
-HEH-23-5,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-3/20,7.8,15,12 AWG,40,0.6,
-HEH-23-7,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-3/25,7.8,15,12 AWG,40,0.6,
-NAC-32-1,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-3/26,3.9,15,12 AWG,40,0.3,
-NAC-32-10,"Nacelle drives unit fan, standby",06RC07,2.8,480,4,HL-06RD-3/31,3.9,15,12 AWG,40,0.3,yes
-NAC-32-3,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-3/32,3.9,15,12 AWG,40,0.3,
-NAC-32-5,"Nacelle drives unit fan, standby",06RC07,2.8,480,4,HL-06RD-3/37,3.9,15,12 AWG,40,0.3,yes
-NAC-32-6,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-3/38,3.9,15,12 AWG,40,0.3,
-NAC-32-8,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-3/43,3.9,15,12 AWG,40,0.3,
-PLT-15-1,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-3/44,7.8,15,12 AWG,40,0.6,
-PLT-15-3,"Engine plants unit fan, standby",06RC07,5.6,480,4,HL-06RD-3/49,7.8,15,12 AWG,40,0.6,yes
-PLT-15-4,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-3/50,7.8,15,12 AWG,40,0.6,
-PLT-15-6,"Engine plants unit fan, standby",06RC07,5.6,480,4,HL-06RD-3/55,7.8,15,12 AWG,40,0.6,yes
-RF-06-4A,Return fan,06RC07,1.8,480,3,HL-06RD-3/56,2.6,15,12 AWG,40,0.2,
-SF-06-4A,Supply fan,06RC07,1.9,480,3,HL-06RD-3/61,2.6,15,12 AWG,40,0.2,
-SF-06-4C,Supply fan,06RC07,1.9,480,3,HL-06RD-3/62,2.6,15,12 AWG,40,0.2,
+SCHP-06-4,"Secondary chilled water pump, standby",06RC10,15.5,480,3,HL-06R-5/7,21.7,40,10 AWG,35,0.9,yes
+BSWP-23-1,"Shield water pump of the second way out, standb.",06RC07,5.6,480,4,HL-06RD-1/1,7.8,15,12 AWG,29,0.5,yes
+BSWP-23-2,"Shield water pump of the second way out, standb.",06RC07,5.6,480,4,HL-06RD-1/2,7.8,15,12 AWG,29,0.5,yes
+ENH-23-2,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-1/7,7.8,15,12 AWG,29,0.5,
+ENH-23-4,"Engine halls unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/8,7.8,15,12 AWG,29,0.5,yes
+ENH-23-6,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-1/13,7.8,15,12 AWG,29,0.5,
+ENH-23-8,"Engine halls unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/14,7.8,15,12 AWG,29,0.5,yes
+HEH-23-2,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-1/19,7.8,15,12 AWG,29,0.5,
+HEH-23-4,"Heat exchangers unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/20,7.8,15,12 AWG,29,0.5,yes
+HEH-23-6,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-1/25,7.8,15,12 AWG,29,0.5,
+HEH-23-8,"Heat exchangers unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/26,7.8,15,12 AWG,29,0.5,yes
+LDO-29-2,"Oil unit that shuts the valves of the dump, port, o.",06RC07,1.5,480,4,HL-06RD-1/31,2.1,15,12 AWG,29,0.1,
+LMP-26-P2,"Water pump of the lead pump motors, standby",06RC07,1.4,480,3,HL-06RD-1/32,1.9,15,12 AWG,29,0.1,yes
+LMP-26-P4,"Shield water pump of the exchanger LMX, standby",06RC07,0.9,480,3,HL-06RD-1/37,1.3,15,12 AWG,29,0.1,yes
+LMP-26-S2,"Water pump of the lead pump motors, standby",06RC07,1.4,480,3,HL-06RD-1/38,1.9,15,12 AWG,29,0.1,yes
+LMP-26-S4,"Shield water pump of the exchanger LMX, standby",06RC07,0.9,480,3,HL-06RD-1/43,1.3,15,12 AWG,29,0.1,yes
+NAC-32-2,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/44,3.9,15,12 AWG,29,0.2,
+NAC-32-4,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/49,3.9,15,12 AWG,29,0.2,
+NAC-32-7,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/50,3.9,15,12 AWG,29,0.2,
+NAC-32-9,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-1/55,3.9,15,12 AWG,29,0.2,
+NGP-34-P,"Pump, glycol of the nitrogen heater, lower engine.",06RC07,5.4,480,4,HL-06RD-1/56,7.5,15,12 AWG,29,0.5,
+PLT-15-2,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-1/61,7.8,15,12 AWG,29,0.5,
+PLT-15-5,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-1/62,7.8,15,12 AWG,29,0.5,
+RF-06-3B,"Return fan, standby",06RC07,1.8,480,3,HL-06RD-1/67,2.5,15,12 AWG,29,0.2,yes
+SF-06-3B,Supply fan,06RC07,1.8,480,3,HL-06RD-1/68,2.6,15,12 AWG,29,0.2,
+SF-06-3D,"Supply fan, standby",06RC07,1.8,480,3,HL-06RD-1/73,2.6,15,12 AWG,29,0.2,yes
+SH-06-1A,"Shield water pump, stern half",06RC19,11.0,480,3,HL-06RD-2/2,15.4,30,12 AWG,28,0.9,
+SH-06-2A,"Shield water pump, bow half",06RC19,11.0,480,3,HL-06RD-2/7,15.4,30,12 AWG,28,0.9,
+ENH-23-1,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-5/1,7.8,15,12 AWG,40,0.6,
+ENH-23-3,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-5/2,7.8,15,12 AWG,40,0.6,
+ENH-23-5,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-5/7,7.8,15,12 AWG,40,0.6,
+ENH-23-7,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-5/8,7.8,15,12 AWG,40,0.6,
+HEH-23-1,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-5/13,7.8,15,12 AWG,40,0.6,
+HEH-23-3,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-5/14,7.8,15,12 AWG,40,0.6,
+HEH-23-5,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-5/19,7.8,15,12 AWG,40,0.6,
+HEH-23-7,Heat exchangers unit fan,06RC07,5.6,480,4,HL-06RD-5/20,7.8,15,12 AWG,40,0.6,
+LDO-29-1,"Oil unit that shuts the valves of the dump, starbo.",06RC07,1.5,480,4,HL-06RD-5/25,2.1,15,12 AWG,40,0.2,
+LMP-26-P1,Water pump of the lead pump motors,06RC07,1.4,480,3,HL-06RD-5/26,1.9,15,12 AWG,40,0.2,
+LMP-26-P3,Shield water pump of the exchanger LMX,06RC07,0.9,480,3,HL-06RD-5/31,1.3,15,12 AWG,40,0.1,
+LMP-26-S1,Water pump of the lead pump motors,06RC07,1.4,480,3,HL-06RD-5/32,1.9,15,12 AWG,40,0.2,
+LMP-26-S3,Shield water pump of the exchanger LMX,06RC07,0.9,480,3,HL-06RD-5/37,1.3,15,12 AWG,40,0.1,
+NAC-32-1,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-5/38,3.9,15,12 AWG,40,0.3,
+NAC-32-10,"Nacelle drives unit fan, standby",06RC07,2.8,480,4,HL-06RD-5/43,3.9,15,12 AWG,40,0.3,yes
+NAC-32-3,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-5/44,3.9,15,12 AWG,40,0.3,
+NAC-32-5,"Nacelle drives unit fan, standby",06RC07,2.8,480,4,HL-06RD-5/49,3.9,15,12 AWG,40,0.3,yes
+NAC-32-6,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-5/50,3.9,15,12 AWG,40,0.3,
+NAC-32-8,Nacelle drives unit fan,06RC07,2.8,480,4,HL-06RD-5/55,3.9,15,12 AWG,40,0.3,
+NGP-34-S,"Pump, glycol of the nitrogen heater, lower engine.",06RC07,5.4,480,4,HL-06RD-5/56,7.5,15,12 AWG,40,0.6,
+PLT-15-1,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-5/61,7.8,15,12 AWG,40,0.6,
+PLT-15-3,"Engine plants unit fan, standby",06RC07,5.6,480,4,HL-06RD-5/62,7.8,15,12 AWG,40,0.6,yes
+PLT-15-4,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-5/67,7.8,15,12 AWG,40,0.6,
+PLT-15-6,"Engine plants unit fan, standby",06RC07,5.6,480,4,HL-06RD-5/68,7.8,15,12 AWG,40,0.6,yes
+RF-06-3A,Return fan,06RC07,1.8,480,3,HL-06RD-5/73,2.5,15,12 AWG,40,0.2,
+SF-06-3A,Supply fan,06RC07,1.8,480,3,HL-06RD-5/74,2.6,15,12 AWG,40,0.2,
+SF-06-3C,Supply fan,06RC07,1.8,480,3,HL-06RD-5/79,2.6,15,12 AWG,40,0.2,
+SH-06-1B,"Shield water pump, stern half (standby)",06RC19,11.0,480,3,HL-06RD-6/1,15.4,30,12 AWG,37,1.2,yes
+SH-06-2B,"Shield water pump, bow half (standby)",06RC19,11.0,480,3,HL-06RD-6/2,15.4,30,12 AWG,37,1.2,yes
 RF-07-1B,"Return fan, standby",07TC14,0.8,480,3,HL-07-1/8,1.1,15,12 AWG,17,0.0,yes
 SF-07-1B,Supply fan,07TC14,1.3,480,3,HL-07-1/13,1.8,15,12 AWG,17,0.1,
 SF-07-1D,"Supply fan, standby",07TC14,1.3,480,3,HL-07-1/14,1.8,15,12 AWG,17,0.1,yes
 RF-07-1A,Return fan,07TC14,0.8,480,3,HL-07-4/1,1.1,15,12 AWG,23,0.1,
 SF-07-1A,Supply fan,07TC14,1.3,480,3,HL-07-4/2,1.8,15,12 AWG,23,0.1,
 SF-07-1C,Supply fan,07TC14,1.3,480,3,HL-07-4/7,1.8,15,12 AWG,23,0.1,
-RF-08-1B,"Return fan, standby",08TC14,0.6,277,3,HL-08-1/18,2.6,15,12 AWG,27,0.3,yes
+RF-08-1B,"Return fan, standby",08TC14,0.6,277,3,HL-08-1/21,2.6,15,12 AWG,27,0.3,yes
 SF-08-1B,Supply fan,08TC14,1.5,480,3,HL-08-1/7,2.1,15,12 AWG,27,0.1,
 SF-08-1D,"Supply fan, standby",08TC14,1.5,480,3,HL-08-1/8,2.1,15,12 AWG,27,0.1,yes
 RF-08-2A,Return fan,08TC15,0.8,480,3,HL-08-2/1,1.1,15,12 AWG,16,0.0,
@@ -497,22 +520,22 @@ SF-08-2C,Supply fan,08TC15,1.0,480,3,HL-08-2/7,1.4,15,12 AWG,16,0.0,
 RF-08-2B,"Return fan, standby",08TC15,0.8,480,3,HL-08-4/1,1.1,15,12 AWG,23,0.1,yes
 SF-08-2B,Supply fan,08TC15,1.0,480,3,HL-08-4/2,1.4,15,12 AWG,23,0.1,
 SF-08-2D,"Supply fan, standby",08TC15,1.0,480,3,HL-08-4/7,1.4,15,12 AWG,23,0.1,yes
-RF-09-1A,Return fan,09TC14,0.6,277,3,HL-09-1/17,2.5,15,12 AWG,31,0.3,
+RF-09-1A,Return fan,09TC14,0.6,277,3,HL-09-1/17,2.6,15,12 AWG,31,0.3,
 RF-09-2A,Return fan,09TC15,0.7,277,3,HL-09-1/15,2.9,15,12 AWG,17,0.2,
-SF-09-1A,Supply fan,09TC14,0.7,277,3,HL-09-1/10,3.0,15,12 AWG,31,0.4,
-SF-09-1C,Supply fan,09TC14,0.7,277,3,HL-09-1/12,3.0,15,12 AWG,31,0.4,
+SF-09-1A,Supply fan,09TC14,0.7,277,3,HL-09-1/10,3.1,15,12 AWG,31,0.4,
+SF-09-1C,Supply fan,09TC14,0.7,277,3,HL-09-1/12,3.1,15,12 AWG,31,0.4,
 SF-09-2A,Supply fan,09TC15,0.9,480,3,HL-09-1/1,1.3,15,12 AWG,17,0.0,
 SF-09-2C,Supply fan,09TC15,0.9,480,3,HL-09-1/2,1.3,15,12 AWG,17,0.0,
-RF-09-3B,"Return fan, standby",09TK03,0.6,277,3,HL-09-2/14,2.6,15,12 AWG,17,0.2,yes
+RF-09-3B,"Return fan, standby",09TK03,0.6,277,3,HL-09-2/14,2.5,15,12 AWG,17,0.2,yes
 SF-09-3B,Supply fan,09TK03,1.0,480,3,HL-09-2/2,1.4,15,12 AWG,17,0.1,
 SF-09-3D,"Supply fan, standby",09TK03,1.0,480,3,HL-09-2/7,1.4,15,12 AWG,17,0.1,yes
-RF-09-3A,Return fan,09TK03,0.6,277,3,HL-09-4/8,2.6,15,12 AWG,30,0.3,
+RF-09-3A,Return fan,09TK03,0.6,277,3,HL-09-4/8,2.5,15,12 AWG,30,0.3,
 SF-09-3A,Supply fan,09TK03,1.0,480,3,HL-09-4/2,1.4,15,12 AWG,30,0.1,
 SF-09-3C,Supply fan,09TK03,1.0,480,3,HL-09-4/7,1.4,15,12 AWG,30,0.1,
-RF-09-1B,"Return fan, standby",09TC14,0.6,277,3,HL-09-5/10,2.5,15,12 AWG,25,0.3,yes
+RF-09-1B,"Return fan, standby",09TC14,0.6,277,3,HL-09-5/10,2.6,15,12 AWG,25,0.3,yes
 RF-09-2B,"Return fan, standby",09TC15,0.7,277,3,HL-09-5/11,2.9,15,12 AWG,25,0.3,yes
-SF-09-1B,Supply fan,09TC14,0.7,277,3,HL-09-5/7,3.0,15,12 AWG,25,0.3,
-SF-09-1D,"Supply fan, standby",09TC14,0.7,277,3,HL-09-5/9,3.0,15,12 AWG,25,0.3,yes
+SF-09-1B,Supply fan,09TC14,0.7,277,3,HL-09-5/7,3.1,15,12 AWG,25,0.3,
+SF-09-1D,"Supply fan, standby",09TC14,0.7,277,3,HL-09-5/9,3.1,15,12 AWG,25,0.3,yes
 SF-09-2B,Supply fan,09TC15,0.9,480,3,HL-09-5/1,1.3,15,12 AWG,25,0.1,
 SF-09-2D,"Supply fan, standby",09TC15,0.9,480,3,HL-09-5/2,1.3,15,12 AWG,25,0.1,yes
 RF-10-1B,"Return fan, standby",10TC16,0.8,480,3,HL-10-1/1,1.1,15,12 AWG,24,0.1,yes
@@ -521,26 +544,24 @@ SF-10-1D,"Supply fan, standby",10TC16,1.2,480,3,HL-10-1/7,1.7,15,12 AWG,24,0.1,y
 SF-10-3B,Supply fan,10TK04,1.2,480,3,HL-10-3/1,1.7,15,12 AWG,16,0.1,
 SF-10-3D,"Supply fan, standby",10TK04,1.2,480,3,HL-10-3/2,1.7,15,12 AWG,16,0.1,yes
 RF-10-1A,Return fan,10TC16,0.8,480,3,HL-10-4/1,1.1,15,12 AWG,43,0.1,
-SF-10-1A,Supply fan,10TC16,1.2,480,3,HL-10-4/2,1.7,15,12 AWG,43,0.2,
-SF-10-1C,Supply fan,10TC16,1.2,480,3,HL-10-4/7,1.7,15,12 AWG,43,0.2,
+SF-10-1A,Supply fan,10TC16,1.2,480,3,HL-10-4/2,1.7,15,12 AWG,43,0.1,
+SF-10-1C,Supply fan,10TC16,1.2,480,3,HL-10-4/7,1.7,15,12 AWG,43,0.1,
 SF-10-3A,Supply fan,10TK04,1.2,480,3,HL-10-4/8,1.7,15,12 AWG,62,0.2,
 SF-10-3C,Supply fan,10TK04,1.2,480,3,HL-10-4/13,1.7,15,12 AWG,62,0.2,
-RF-11-3A,Return fan,11TC30,0.8,480,3,HL-11-1/1,1.1,15,12 AWG,37,0.1,
+RF-11-3A,Return fan,11TC30,1.2,480,3,HL-11-1/1,1.7,15,12 AWG,37,0.1,
 SF-11-3A,Supply fan,11TC30,1.3,480,3,HL-11-1/2,1.8,15,12 AWG,37,0.1,
 SF-11-3C,Supply fan,11TC30,1.3,480,3,HL-11-1/7,1.8,15,12 AWG,37,0.1,
-RF-11-1B,"Return fan, standby",11TC19,0.8,480,3,HL-11-2/1,1.1,15,12 AWG,17,0.0,yes
-SF-11-1B,Supply fan,11TC19,1.1,480,3,HL-11-2/2,1.6,15,12 AWG,17,0.1,
-SF-11-1D,"Supply fan, standby",11TC19,1.1,480,3,HL-11-2/7,1.6,15,12 AWG,17,0.1,yes
-RF-11-2B,"Return fan, standby",11TC20,0.7,277,3,HL-11-3/15,3.1,15,12 AWG,15,0.2,yes
-SF-11-2B,Supply fan,11TC20,1.0,480,3,HL-11-3/2,1.4,15,12 AWG,15,0.0,
-SF-11-2D,"Supply fan, standby",11TC20,1.0,480,3,HL-11-3/7,1.4,15,12 AWG,15,0.0,yes
-RF-11-1A,Return fan,11TC19,0.8,480,3,HL-11-6/1,1.1,15,12 AWG,29,0.1,
-RF-11-2A,Return fan,11TC20,0.7,277,3,HL-11-6/14,3.1,15,12 AWG,38,0.5,
-SF-11-1A,Supply fan,11TC19,1.1,480,3,HL-11-6/2,1.6,15,12 AWG,29,0.1,
-SF-11-1C,Supply fan,11TC19,1.1,480,3,HL-11-6/7,1.6,15,12 AWG,29,0.1,
-SF-11-2A,Supply fan,11TC20,1.0,480,3,HL-11-6/8,1.4,15,12 AWG,38,0.1,
-SF-11-2C,Supply fan,11TC20,1.0,480,3,HL-11-6/13,1.4,15,12 AWG,38,0.1,
-RF-11-3B,"Return fan, standby",11TC30,0.8,480,3,HL-11-7/1,1.1,15,12 AWG,41,0.1,yes
+RF-11-2B,"Return fan, standby",11TC20,0.7,277,3,HL-11-2/15,3.1,15,12 AWG,15,0.2,yes
+SF-11-2B,Supply fan,11TC20,0.9,480,3,HL-11-2/2,1.3,15,12 AWG,15,0.0,
+SF-11-2D,"Supply fan, standby",11TC20,0.9,480,3,HL-11-2/7,1.3,15,12 AWG,15,0.0,yes
+SF-11-1B,Supply fan,11TC19,1.2,480,3,HL-11-3/1,1.7,15,12 AWG,17,0.1,
+SF-11-1D,"Supply fan, standby",11TC19,1.2,480,3,HL-11-3/2,1.7,15,12 AWG,17,0.1,yes
+RF-11-2A,Return fan,11TC20,0.7,277,3,HL-11-6/13,3.1,15,12 AWG,19,0.2,
+SF-11-1A,Supply fan,11TC19,1.2,480,3,HL-11-6/1,1.7,15,12 AWG,49,0.2,
+SF-11-1C,Supply fan,11TC19,1.2,480,3,HL-11-6/2,1.7,15,12 AWG,49,0.2,
+SF-11-2A,Supply fan,11TC20,0.9,480,3,HL-11-6/7,1.3,15,12 AWG,19,0.0,
+SF-11-2C,Supply fan,11TC20,0.9,480,3,HL-11-6/8,1.3,15,12 AWG,19,0.0,
+RF-11-3B,"Return fan, standby",11TC30,1.2,480,3,HL-11-7/1,1.7,15,12 AWG,41,0.1,yes
 SF-11-3B,Supply fan,11TC30,1.3,480,3,HL-11-7/2,1.8,15,12 AWG,41,0.2,
 SF-11-3D,"Supply fan, standby",11TC30,1.3,480,3,HL-11-7/7,1.8,15,12 AWG,41,0.2,yes
 KXU-12-1,Kitchen unit fan,12TC28,2.4,480,4,HL-12-1/2,3.4,15,12 AWG,52,0.4,
@@ -598,7 +619,7 @@ ALP-23EP05,"Airlock 23EP05: vacuum pump, one lock at a time",23EP05,22.0,480,3,H
 RF-23-3B,"Return fan, standby",23EN47,0.9,480,3,HL-23E-3/2,1.3,15,12 AWG,16,0.0,yes
 RF-23-5B,"Return fan, standby",23EN55,0.9,480,3,HL-23E-3/7,1.3,15,12 AWG,14,0.0,yes
 SF-23-3B,Supply fan,23EN47,0.7,277,3,HL-23E-3/21,2.9,15,12 AWG,16,0.2,
-SF-23-3D,"Supply fan, standby",23EN47,0.7,277,3,HL-23E-3/22,2.9,15,12 AWG,16,0.2,yes
+SF-23-3D,"Supply fan, standby",23EN47,0.7,277,3,HL-23E-3/23,2.9,15,12 AWG,16,0.2,yes
 SF-23-5B,Supply fan,23EN55,1.5,480,3,HL-23E-3/8,2.1,15,12 AWG,14,0.1,
 SF-23-5D,"Supply fan, standby",23EN55,1.5,480,3,HL-23E-3/13,2.1,15,12 AWG,14,0.1,yes
 RF-23-6B,"Return fan, standby",23EN106,1.1,480,3,HL-23F-1/2,1.5,15,12 AWG,20,0.1,yes
@@ -630,16 +651,16 @@ RF-23-7A,Return fan,23EN117,3.0,480,3,HL-23G-2/1,4.2,15,12 AWG,20,0.2,
 SF-23-7A,Supply fan,23EN117,1.9,480,3,HL-23G-2/2,2.6,15,12 AWG,20,0.1,
 SF-23-7C,Supply fan,23EN117,1.9,480,3,HL-23G-2/7,2.6,15,12 AWG,20,0.1,
 ALP-23EP03,"Airlock 23EP03: vacuum pump, one lock at a time",23EP03,22.0,480,3,HL-23G-3/2,30.8,60,8 AWG,37,1.0,
-GP-23-1A,"Pond to stream, through sand filter and UV",23EV01,2.2,480,4,HL-23G-6/1,3.1,15,12 AWG,48,0.3,
-GP-23-2A,"Garden drain pump, pond overflow and fire water",23EV01,1.1,480,3,HL-23G-6/2,1.5,15,12 AWG,48,0.2,
-KP-23-1A,"Machine cooling water, closed loop",23EV01,5.5,480,3,HL-23G-6/7,7.7,15,12 AWG,48,0.8,
-KP-23-1C,"Machine cooling water, closed loop (standby)",23EV01,5.5,480,3,HL-23G-6/8,7.7,15,12 AWG,48,0.8,yes
-SU-23-1A,"Oily drain pump, port pit, before the oil separator",23EV01,0.6,480,4,HL-23G-6/13,0.8,15,12 AWG,48,0.1,
-SU-23-2A,"Oily drain pump, starboard pit, before the oil sepa.",23EV01,0.6,480,4,HL-23G-6/14,0.8,15,12 AWG,48,0.1,
-ALP-23EP01,"Airlock 23EP01: vacuum pump, one lock at a time",23EP01,22.0,480,3,HL-23G-7/1,30.8,60,8 AWG,39,1.0,
-RF-23-7B,"Return fan, standby",23EN117,3.0,480,3,HL-23G-7/2,4.2,15,12 AWG,37,0.3,yes
-SF-23-7B,Supply fan,23EN117,1.9,480,3,HL-23G-7/7,2.6,15,12 AWG,37,0.2,
-SF-23-7D,"Supply fan, standby",23EN117,1.9,480,3,HL-23G-7/8,2.6,15,12 AWG,37,0.2,yes
+GP-23-1A,"Pond to stream, through sand filter and UV",23EV01,2.2,480,4,HL-23G-7/1,3.1,15,12 AWG,48,0.3,
+GP-23-2A,"Garden drain pump, pond overflow and fire water",23EV01,1.1,480,3,HL-23G-7/2,1.5,15,12 AWG,48,0.2,
+KP-23-1A,"Machine cooling water, closed loop",23EV01,5.5,480,3,HL-23G-7/7,7.7,15,12 AWG,48,0.8,
+KP-23-1C,"Machine cooling water, closed loop (standby)",23EV01,5.5,480,3,HL-23G-7/8,7.7,15,12 AWG,48,0.8,yes
+SU-23-1A,"Oily drain pump, port pit, before the oil separator",23EV01,0.6,480,4,HL-23G-7/13,0.8,15,12 AWG,48,0.1,
+SU-23-2A,"Oily drain pump, starboard pit, before the oil sepa.",23EV01,0.6,480,4,HL-23G-7/14,0.8,15,12 AWG,48,0.1,
+ALP-23EP01,"Airlock 23EP01: vacuum pump, one lock at a time",23EP01,22.0,480,3,HL-23G-8/1,30.8,60,8 AWG,20,0.5,
+RF-23-7B,"Return fan, standby",23EN117,3.0,480,3,HL-23G-8/2,4.2,15,12 AWG,38,0.3,yes
+SF-23-7B,Supply fan,23EN117,1.9,480,3,HL-23G-8/7,2.6,15,12 AWG,38,0.2,
+SF-23-7D,"Supply fan, standby",23EN117,1.9,480,3,HL-23G-8/8,2.6,15,12 AWG,38,0.2,yes
 EVD-29-1,"Air cooler fan, loading dock",24EM02,2.6,480,4,HL-24-1/2,3.6,15,12 AWG,23,0.2,
 EVD-29-3,"Air cooler fan, loading dock, standby",24EM02,2.6,480,4,HL-24-1/7,3.6,15,12 AWG,23,0.2,yes
 EVS-29-1,"Air cooler fan, store",24EM02,2.6,480,4,HL-24-1/8,3.6,15,12 AWG,23,0.2,
@@ -647,75 +668,77 @@ EVS-29-3,"Air cooler fan, store",24EM02,2.6,480,4,HL-24-1/13,3.6,15,12 AWG,23,0.
 EVV-29-1,"Air cooler fan, seed vault",24EM02,1.1,480,4,HL-24-1/14,1.5,15,12 AWG,23,0.1,
 REF-29-1,"Refrigeration rack, CO2",24EM02,40.4,480,4,HL-24-1/19,56.6,100,4 AWG,23,0.4,
 REF-29-3,"Refrigeration rack, CO2, standby",24EM02,40.4,480,4,HL-24-1/20,56.6,100,4 AWG,23,0.4,yes
-RF-24-1A,Return fan,24EM01,0.9,480,3,HL-24-1/25,1.3,15,12 AWG,20,0.1,
-RF-24-2A,Return fan,24EM02,0.6,277,3,HL-24-1/47,2.3,15,12 AWG,23,0.2,
-SF-24-1A,Supply fan,24EM01,1.3,480,3,HL-24-1/26,1.8,15,12 AWG,20,0.1,
-SF-24-1C,Supply fan,24EM01,1.3,480,3,HL-24-1/31,1.8,15,12 AWG,20,0.1,
-SF-24-2A,Supply fan,24EM02,0.9,480,3,HL-24-1/32,1.2,15,12 AWG,23,0.1,
-SF-24-2C,Supply fan,24EM02,0.9,480,3,HL-24-1/37,1.2,15,12 AWG,23,0.1,
-SXF-29-CSTC,"Smoke fan of the dock of the cold store, standby (.",24EM02,18.3,480,3,HL-24-1/38,25.5,45,10 AWG,23,0.7,yes
+RF-24-1A,Return fan,24EM01,0.6,277,3,HL-24-1/39,2.5,15,12 AWG,20,0.2,
+RF-24-2A,Return fan,24EM02,1.0,480,3,HL-24-1/25,1.4,15,12 AWG,23,0.1,
+SF-24-1A,Supply fan,24EM01,0.7,277,3,HL-24-1/34,2.9,15,12 AWG,20,0.2,
+SF-24-1C,Supply fan,24EM01,0.7,277,3,HL-24-1/41,2.9,15,12 AWG,20,0.2,
+SF-24-2A,Supply fan,24EM02,1.7,480,3,HL-24-1/26,2.4,15,12 AWG,23,0.1,
+SF-24-2C,Supply fan,24EM02,1.7,480,3,HL-24-1/31,2.4,15,12 AWG,23,0.1,
 EVD-29-2,"Air cooler fan, loading dock",24EM02,2.6,480,4,HL-24-3/1,3.6,15,12 AWG,42,0.3,
 EVS-29-2,"Air cooler fan, store",24EM02,2.6,480,4,HL-24-3/2,3.6,15,12 AWG,42,0.3,
 EVS-29-4,"Air cooler fan, store, standby",24EM02,2.6,480,4,HL-24-3/7,3.6,15,12 AWG,42,0.3,yes
 EVV-29-2,"Air cooler fan, seed vault, standby",24EM02,1.1,480,4,HL-24-3/8,1.5,15,12 AWG,42,0.1,yes
 REF-29-2,"Refrigeration rack, CO2",24EM02,40.4,480,4,HL-24-3/13,56.6,100,4 AWG,42,0.8,
-RF-24-1B,"Return fan, standby",24EM01,0.9,480,3,HL-24-3/14,1.3,15,12 AWG,42,0.1,yes
-RF-24-2B,"Return fan, standby",24EM02,0.6,277,3,HL-24-3/41,2.3,15,12 AWG,42,0.4,yes
-SF-24-1B,Supply fan,24EM01,1.3,480,3,HL-24-3/19,1.8,15,12 AWG,42,0.2,
-SF-24-1D,"Supply fan, standby",24EM01,1.3,480,3,HL-24-3/20,1.8,15,12 AWG,42,0.2,yes
-SF-24-2B,Supply fan,24EM02,0.9,480,3,HL-24-3/25,1.2,15,12 AWG,42,0.1,
-SF-24-2D,"Supply fan, standby",24EM02,0.9,480,3,HL-24-3/26,1.2,15,12 AWG,42,0.1,yes
-SXF-29-CSTD,"Smoke fan of the dock of the cold store, standby (.",24EM02,18.3,480,3,HL-24-3/31,25.5,45,10 AWG,42,1.3,yes
-RF-24-6A,Return fan,24EP04,1.8,480,3,HL-24D-1/1,2.6,15,12 AWG,15,0.1,
-SF-24-6A,Supply fan,24EP04,1.3,480,3,HL-24D-1/2,1.9,15,12 AWG,15,0.1,
-SF-24-6C,Supply fan,24EP04,1.3,480,3,HL-24D-1/7,1.9,15,12 AWG,15,0.1,
-CAU-24EN47-1,Crop air unit,24EN47,0.5,277,4,HL-24D-2/12,2.2,15,12 AWG,115,1.1,
-CAU-24EN47-2,Crop air unit,24EN47,0.5,277,4,HL-24D-2/17,2.2,15,12 AWG,115,1.1,
-CAU-24EN82-1,Crop air unit,24EN82,0.5,277,4,HL-24D-2/13,2.1,15,12 AWG,118,1.0,
-CAU-24EN82-2,Crop air unit,24EN82,0.5,277,4,HL-24D-2/15,2.1,15,12 AWG,118,1.0,
-CAU-24EN84-1,Crop air unit,24EN84,0.5,277,4,HL-24D-2/18,2.1,15,12 AWG,80,0.7,
-CAU-24EN84-2,Crop air unit,24EN84,0.5,277,4,HL-24D-2/14,2.1,15,12 AWG,80,0.7,
-CAU-24EN86-1,Crop air unit,24EN86,0.6,277,4,HL-24D-2/8,2.6,15,12 AWG,33,0.4,
-CAU-24EN86-2,Crop air unit,24EN86,0.6,277,4,HL-24D-2/10,2.6,15,12 AWG,33,0.4,
-RF-24-6B,"Return fan, standby",24EP04,1.8,480,3,HL-24D-2/1,2.6,15,12 AWG,41,0.2,yes
-SF-24-6B,Supply fan,24EP04,1.3,480,3,HL-24D-2/2,1.9,15,12 AWG,41,0.2,
-SF-24-6D,"Supply fan, standby",24EP04,1.3,480,3,HL-24D-2/7,1.9,15,12 AWG,41,0.2,yes
-RF-24-3B,"Return fan, standby",24EN129,0.8,480,3,HL-24F-1/1,1.1,15,12 AWG,20,0.0,yes
-SF-24-3B,Supply fan,24EN129,1.3,480,3,HL-24F-1/2,1.8,15,12 AWG,20,0.1,
-SF-24-3D,"Supply fan, standby",24EN129,1.3,480,3,HL-24F-1/7,1.8,15,12 AWG,20,0.1,yes
+RF-24-1B,"Return fan, standby",24EM01,0.6,277,3,HL-24-3/35,2.5,15,12 AWG,42,0.4,yes
+RF-24-2B,"Return fan, standby",24EM02,1.0,480,3,HL-24-3/14,1.4,15,12 AWG,42,0.1,yes
+SF-24-1B,Supply fan,24EM01,0.7,277,3,HL-24-3/28,2.9,15,12 AWG,42,0.5,
+SF-24-1D,"Supply fan, standby",24EM01,0.7,277,3,HL-24-3/30,2.9,15,12 AWG,42,0.5,yes
+SF-24-2B,Supply fan,24EM02,1.7,480,3,HL-24-3/19,2.4,15,12 AWG,42,0.2,
+SF-24-2D,"Supply fan, standby",24EM02,1.7,480,3,HL-24-3/20,2.4,15,12 AWG,42,0.2,yes
+RF-24-6A,Return fan,24EP04,1.4,480,3,HL-24D-1/1,1.9,15,12 AWG,15,0.1,
+SF-24-6A,Supply fan,24EP04,0.9,480,3,HL-24D-1/2,1.3,15,12 AWG,15,0.0,
+SF-24-6C,Supply fan,24EP04,0.9,480,3,HL-24D-1/7,1.3,15,12 AWG,15,0.0,
+CAU-24EN47-1,Crop air unit,24EN47,0.5,277,4,HL-24D-2/8,2.3,15,12 AWG,115,1.1,
+CAU-24EN47-2,Crop air unit,24EN47,0.5,277,4,HL-24D-2/10,2.3,15,12 AWG,115,1.1,
+CAU-24EN66-1,Crop air unit,24EN66,0.5,277,4,HL-24D-2/17,2.1,15,12 AWG,129,1.1,
+CAU-24EN66-2,Crop air unit,24EN66,0.5,277,4,HL-24D-2/14,2.1,15,12 AWG,129,1.1,
+CAU-24EN68-1,Crop air unit,24EN68,0.5,277,4,HL-24D-2/18,2.1,15,12 AWG,91,0.8,
+CAU-24EN68-2,Crop air unit,24EN68,0.5,277,4,HL-24D-2/23,2.1,15,12 AWG,91,0.8,
+CAU-24EN82-1,Crop air unit,24EN82,0.5,277,4,HL-24D-2/15,2.2,15,12 AWG,118,1.1,
+CAU-24EN82-2,Crop air unit,24EN82,0.5,277,4,HL-24D-2/12,2.2,15,12 AWG,118,1.1,
+CAU-24EN84-1,Crop air unit,24EN84,0.5,277,4,HL-24D-2/13,2.2,15,12 AWG,80,0.7,
+CAU-24EN84-2,Crop air unit,24EN84,0.5,277,4,HL-24D-2/16,2.2,15,12 AWG,80,0.7,
+RF-24-6B,"Return fan, standby",24EP04,1.4,480,3,HL-24D-2/1,1.9,15,12 AWG,41,0.2,yes
+SF-24-6B,Supply fan,24EP04,0.9,480,3,HL-24D-2/2,1.3,15,12 AWG,41,0.1,
+SF-24-6D,"Supply fan, standby",24EP04,0.9,480,3,HL-24D-2/7,1.3,15,12 AWG,41,0.1,yes
+RF-24-3B,"Return fan, standby",24EN129,1.2,480,3,HL-24F-1/1,1.7,15,12 AWG,20,0.1,yes
+SF-24-3B,Supply fan,24EN129,1.5,480,3,HL-24F-1/2,2.1,15,12 AWG,20,0.1,
+SF-24-3D,"Supply fan, standby",24EN129,1.5,480,3,HL-24F-1/7,2.1,15,12 AWG,20,0.1,yes
 VEH-29-2,Vehicle hold unit fan,24EN129,5.6,480,4,HL-24F-1/8,7.8,15,12 AWG,20,0.3,
 VEH-29-5,Vehicle hold unit fan,24EN129,5.6,480,4,HL-24F-1/13,7.8,15,12 AWG,20,0.3,
-LAC-24EN116,Local air cleaner,24EN116,0.6,277,4,HL-24F-2/22,2.4,15,12 AWG,67,0.7,
-LAC-24EN135,Local air cleaner,24EN135,0.6,277,4,HL-24F-2/20,2.4,15,12 AWG,71,0.7,
-CAU-24EN76-1,Crop air unit,24EN76,0.5,277,4,HL-24F-6/26,2.1,15,12 AWG,96,0.9,
-CAU-24EN76-2,Crop air unit,24EN76,0.5,277,4,HL-24F-6/28,2.1,15,12 AWG,96,0.9,
+LAC-24EN116,Local air cleaner,24EN116,0.6,277,4,HL-24F-2/20,2.4,15,12 AWG,67,0.7,
+LAC-24EN135,Local air cleaner,24EN135,0.6,277,4,HL-24F-2/25,2.4,15,12 AWG,71,0.7,
+CAU-24EN76-1,Crop air unit,24EN76,0.5,277,4,HL-24F-6/26,2.2,15,12 AWG,96,0.9,
+CAU-24EN76-2,Crop air unit,24EN76,0.5,277,4,HL-24F-6/28,2.2,15,12 AWG,96,0.9,
 NF-24-1,"Drain filter and UV, crops starboard",24EN108,2.2,480,3,HL-24F-6/1,3.1,15,12 AWG,41,0.3,
-RF-24-3A,Return fan,24EN129,0.8,480,3,HL-24F-6/7,1.1,15,12 AWG,45,0.1,
-SF-24-3A,Supply fan,24EN129,1.3,480,3,HL-24F-6/8,1.8,15,12 AWG,45,0.2,
-SF-24-3C,Supply fan,24EN129,1.3,480,3,HL-24F-6/13,1.8,15,12 AWG,45,0.2,
+RF-24-3A,Return fan,24EN129,1.2,480,3,HL-24F-6/7,1.7,15,12 AWG,45,0.2,
+SF-24-3A,Supply fan,24EN129,1.5,480,3,HL-24F-6/8,2.1,15,12 AWG,45,0.2,
+SF-24-3C,Supply fan,24EN129,1.5,480,3,HL-24F-6/13,2.1,15,12 AWG,45,0.2,
 VEH-29-1,Vehicle hold unit fan,24EN129,5.6,480,4,HL-24F-6/14,7.8,15,12 AWG,45,0.7,
 VEH-29-3,"Vehicle hold unit fan, standby",24EN129,5.6,480,4,HL-24F-6/19,7.8,15,12 AWG,45,0.7,yes
 VEH-29-4,Vehicle hold unit fan,24EN129,5.6,480,4,HL-24F-6/20,7.8,15,12 AWG,45,0.7,
 VEH-29-6,"Vehicle hold unit fan, standby",24EN129,5.6,480,4,HL-24F-6/25,7.8,15,12 AWG,45,0.7,yes
 FST-29-1,Fore stores unit fan,24EN140,5.6,480,4,HL-24G-1/2,7.8,15,12 AWG,20,0.3,
-SF-24-4A,Supply fan,24EN140,1.3,480,3,HL-24G-1/7,1.8,15,12 AWG,20,0.1,
-SF-24-4C,Supply fan,24EN140,1.3,480,3,HL-24G-1/8,1.8,15,12 AWG,20,0.1,
+RF-24-4A,Return fan,24EN140,0.9,480,3,HL-24G-1/7,1.3,15,12 AWG,20,0.1,
+SF-24-4A,Supply fan,24EN140,1.7,480,3,HL-24G-1/8,2.4,15,12 AWG,20,0.1,
+SF-24-4C,Supply fan,24EN140,1.7,480,3,HL-24G-1/13,2.4,15,12 AWG,20,0.1,
 SU-29-1A,"Drain pump, starboard half, behind the oil separa.",24EV01,2.2,480,3,HL-24G-2/7,3.1,15,12 AWG,22,0.1,
 SU-29-2A,"Drain pump, port half, behind the oil separator",24EV01,2.2,480,3,HL-24G-2/8,3.1,15,12 AWG,22,0.1,
 FST-29-2,"Fore stores unit fan, standby",24EN140,5.6,480,4,HL-24G-4/1,7.8,15,12 AWG,45,0.7,yes
-LAC-24EN136,Local air cleaner,24EN136,0.6,277,4,HL-24G-4/14,2.4,15,12 AWG,100,1.0,
+LAC-24EN136,Local air cleaner,24EN136,0.6,277,4,HL-24G-4/19,2.4,15,12 AWG,100,1.0,
 NF-24-2,"Drain filter and UV, crops port",24EN122,2.2,480,3,HL-24G-4/2,3.1,15,12 AWG,41,0.3,
-SF-24-4B,Supply fan,24EN140,1.3,480,3,HL-24G-4/8,1.8,15,12 AWG,45,0.2,
-SF-24-4D,"Supply fan, standby",24EN140,1.3,480,3,HL-24G-4/13,1.8,15,12 AWG,45,0.2,yes
-CAU-24EN83-1,Crop air unit,24EN83,0.5,277,4,HL-24G-5/7,2.1,15,12 AWG,86,0.8,
-CAU-24EN83-2,Crop air unit,24EN83,0.5,277,4,HL-24G-5/8,2.1,15,12 AWG,86,0.8,
+RF-24-4B,"Return fan, standby",24EN140,0.9,480,3,HL-24G-4/8,1.3,15,12 AWG,45,0.1,yes
+SF-24-4B,Supply fan,24EN140,1.7,480,3,HL-24G-4/13,2.4,15,12 AWG,45,0.2,
+SF-24-4D,"Supply fan, standby",24EN140,1.7,480,3,HL-24G-4/14,2.4,15,12 AWG,45,0.2,yes
+CAU-24EN83-1,Crop air unit,24EN83,0.5,277,4,HL-24G-5/7,2.2,15,12 AWG,86,0.8,
+CAU-24EN83-2,Crop air unit,24EN83,0.5,277,4,HL-24G-5/8,2.2,15,12 AWG,86,0.8,
 LAC-24EN117,Local air cleaner,24EN117,0.6,277,4,HL-24G-5/9,2.4,15,12 AWG,28,0.3,
 LAC-24EN118,Local air cleaner,24EN118,0.6,277,4,HL-24G-5/10,2.4,15,12 AWG,52,0.5,
 LAC-24EN137,Local air cleaner,24EN137,0.6,277,4,HL-24G-5/11,2.4,15,12 AWG,71,0.7,
 SU-29-1B,"Drain pump, starboard half, behind the oil separa.",24EV01,2.2,480,3,HL-24G-5/1,3.1,15,12 AWG,22,0.1,yes
 SU-29-2B,"Drain pump, port half, behind the oil separator (st.",24EV01,2.2,480,3,HL-24G-5/2,3.1,15,12 AWG,22,0.1,yes
 EF-03-1A,Exhaust and smoke fan,03TC04,0.7,277,1,LM-03-A/7,2.9,15,12 AWG,38,0.5,
-SPF-A,Pressure fan of stair A,03TC08,3.1,480,1,LM-03-A/1,4.4,15,12 AWG,47,0.4,
+SPF-A,Pressure fan of stair A,03TC08,3.2,480,1,LM-03-A/1,4.5,15,12 AWG,47,0.4,
 SPF-B,Pressure fan of stair B,03TK02,2.5,480,1,LM-03-A/2,3.5,15,12 AWG,34,0.2,
 EF-03-1B,"Exhaust and smoke fan, standby",03TC04,0.7,277,1,LM-03-B/1,2.9,15,12 AWG,38,0.5,yes
 EF-03-2A,Exhaust and smoke fan,03RC05,1.4,480,1,LM-03R-A/1,1.9,15,12 AWG,81,0.3,
@@ -740,69 +763,105 @@ PGF-05-3,Refrigerant purge fan,05RC08,1.7,480,1,LM-05R-A/1,2.3,15,12 AWG,62,0.3,
 EF-05-2B,"Exhaust and smoke fan, standby",05RC05,0.7,277,1,LM-05R-B/1,3.0,15,12 AWG,47,0.6,yes
 EF-05-3A,Exhaust and smoke fan,05RC07,0.7,277,1,LM-05RD-A/1,3.1,15,12 AWG,76,1.0,
 EF-05-3B,"Exhaust and smoke fan, standby",05RC07,0.7,277,1,LM-05RD-B/1,3.1,15,12 AWG,76,1.0,yes
-EF-06-1A,Exhaust and smoke fan,06TC10,1.5,480,1,LM-06-A/1,2.1,15,12 AWG,27,0.1,
-EF-06-2A,Exhaust and smoke fan,06TC18,0.7,277,1,LM-06-A/2,3.0,15,12 AWG,70,0.9,
-EF-06-1B,"Exhaust and smoke fan, standby",06TC10,1.5,480,1,LM-06-B/1,2.1,15,12 AWG,27,0.1,yes
-EF-06-2B,"Exhaust and smoke fan, standby",06TC18,0.7,277,1,LM-06-B/2,3.0,15,12 AWG,70,0.9,yes
-BK-32-S1,"Boiler of the life drum, oxygen, fuel cell unit A, on.",aft halls,2.0,480,1,LM-06R-A/14,2.8,15,12 AWG,156,0.9,yes
-BK-32-S2,"Boiler of the life drum, oxygen, spare, fuel cell uni.",aft halls,2.0,480,1,LM-06R-A/19,2.8,15,12 AWG,156,0.9,yes
-BK-32-S3,"Boiler of the life tank, hydrogen, fuel cell unit A, o.",aft halls,2.0,480,1,LM-06R-A/20,2.8,15,12 AWG,156,0.9,yes
-BK-32-S4,"Boiler of the life tank, hydrogen, spare, fuel cell u.",aft halls,2.0,480,1,LM-06R-A/25,2.8,15,12 AWG,156,0.9,yes
-EAU-32-S1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-A/26,2.4,15,6 AWG,615,0.8,
-EF-06-3A,Exhaust and smoke fan,06RC05,2.2,480,1,LM-06R-A/31,3.1,15,12 AWG,65,0.4,
-EHB-30-1,"Spray booster, engine hall starboard (concept), n.",deck 30,4.0,480,1,LM-06R-A/32,5.6,15,8 AWG,365,1.7,
-FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs onl.",aft halls,1.5,480,1,LM-06R-A/37,2.1,15,10 AWG,192,0.5,
-FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only.",aft halls,1.5,480,1,LM-06R-A/38,2.1,15,10 AWG,192,0.5,
-FSB-24-A,"Charger of the start battery for fuel cell unit A, E-.",aft halls,10.0,480,1,LM-06R-A/43,14.0,25,10 AWG,156,2.7,
-HXF-06-2A,"Hydrogen extract fan, spark-proof",06RC15,0.9,480,1,LM-06R-A/44,1.3,15,12 AWG,108,0.3,
-HXF-17-P1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/49,14.2,25,6 AWG,306,2.3,
-HXF-17-P3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/50,14.2,25,6 AWG,306,2.3,yes
-HXF-17-S1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/55,14.2,25,6 AWG,306,2.3,
-HXF-17-S3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/56,14.2,25,6 AWG,306,2.3,yes
-LPR-29-S,Lead pump at a tenth of its flow for the reactor co.,aft halls,15.0,480,1,LM-06R-A/61,21.0,40,4 AWG,309,2.3,yes
-NCF-36-1,"Nitrogen fan under the cistern, M-269, 20 kW eve.",aft halls,45.0,480,1,LM-06R-A/62,62.9,125,1 AWG,156,1.8,
-OXF-21-U1,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/67,5.2,15,10 AWG,169,1.1,
-OXF-21-U3,"Floor exhaust fan, upper oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/68,5.2,15,10 AWG,169,1.1,yes
-OXF-32-L1,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/73,5.2,15,10 AWG,200,1.3,
-OXF-32-L3,"Floor exhaust fan, lower oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/74,5.2,15,10 AWG,200,1.3,yes
-SGP-PA,"Water pump of the emergency blowers, closed lo.",aft halls,8.0,480,1,LM-06R-A/79,11.2,20,8 AWG,243,2.3,yes
-SGP-SA,"Water pump of the emergency blowers, closed lo.",aft halls,8.0,480,1,LM-06R-A/80,11.2,20,8 AWG,243,2.3,yes
-SPF-P,Pressure fan of stair P,06RC06,1.4,480,1,LM-06R-A/85,1.9,15,12 AWG,48,0.2,
-SRV-36-1,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/86,1.4,15,12 AWG,63,0.2,
-SRV-36-3,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/91,1.4,15,12 AWG,63,0.2,
-SRV-36-5,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/92,1.4,15,12 AWG,63,0.2,
-SRV-36-7,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/97,1.4,15,12 AWG,63,0.2,
-SU-15-3A,"Sump pump, tunnel of the shield tank",aft halls,11.0,480,1,LM-06R-A/98,15.4,30,6 AWG,266,2.2,
-THP-32-S,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,26.0,480,1,LM-06R-A/103,36.4,70,4 AWG,156,2.0,yes
-XV-15-24,"Motor valve, tunnel drain",aft halls,0.8,480,1,LM-06R-A/104,1.0,15,10 AWG,236,0.3,
-BK-32-P1,"Boiler of the life drum, oxygen, fuel cell unit B, on.",aft halls,2.0,480,1,LM-06R-B/14,2.8,15,12 AWG,156,0.9,yes
-BK-32-P2,"Boiler of the life drum, oxygen, spare, fuel cell uni.",aft halls,2.0,480,1,LM-06R-B/19,2.8,15,12 AWG,156,0.9,yes
-BK-32-P3,"Boiler of the life tank, hydrogen, fuel cell unit B, o.",aft halls,2.0,480,1,LM-06R-B/20,2.8,15,12 AWG,156,0.9,yes
-BK-32-P4,"Boiler of the life tank, hydrogen, spare, fuel cell u.",aft halls,2.0,480,1,LM-06R-B/25,2.8,15,12 AWG,156,0.9,yes
-EAU-32-P1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-B/26,2.4,15,6 AWG,615,0.8,
-EF-06-3B,"Exhaust and smoke fan, standby",06RC05,2.2,480,1,LM-06R-B/31,3.1,15,12 AWG,65,0.4,yes
-EHB-30-2,"Spray booster, engine hall port (concept), no spar.",deck 30,4.0,480,1,LM-06R-B/32,5.6,15,8 AWG,354,1.6,
-FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs onl.",aft halls,1.5,480,1,LM-06R-B/37,2.1,15,10 AWG,192,0.5,
-FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only.",aft halls,1.5,480,1,LM-06R-B/38,2.1,15,10 AWG,192,0.5,
-FSB-24-B,"Charger of the start battery for fuel cell unit B, E-.",aft halls,10.0,480,1,LM-06R-B/43,14.0,25,10 AWG,156,2.7,
-HXF-06-2B,"Hydrogen extract fan, spark-proof, standby",06RC15,0.9,480,1,LM-06R-B/44,1.3,15,12 AWG,108,0.3,yes
-HXF-17-P2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/49,14.2,25,6 AWG,306,2.3,
-HXF-17-S2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/50,14.2,25,6 AWG,306,2.3,
-JAU-32-1,"Air unit of the jump drive hall, stays on the net of.",aft halls,3.5,480,1,LM-06R-B/55,4.9,15,10 AWG,248,1.5,
-LPR-29-P,Lead pump at a tenth of its flow for the reactor co.,aft halls,15.0,480,1,LM-06R-B/56,21.0,40,4 AWG,309,2.3,yes
-NCF-36-2,"Nitrogen fan under the cistern, M-269, 20 kW eve.",aft halls,45.0,480,1,LM-06R-B/61,62.9,125,1 AWG,156,1.8,yes
-OXF-21-U2,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/62,5.2,15,10 AWG,169,1.1,
-OXF-32-L2,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/67,5.2,15,10 AWG,200,1.3,
-PGF-06-4,Refrigerant purge fan,06RC10,1.7,480,1,LM-06R-B/68,2.3,15,12 AWG,95,0.5,
-SGP-PB,"Water pump of the emergency blowers, closed lo.",aft halls,8.0,480,1,LM-06R-B/73,11.2,20,8 AWG,246,2.3,yes
-SGP-SB,"Water pump of the emergency blowers, closed lo.",aft halls,8.0,480,1,LM-06R-B/74,11.2,20,8 AWG,246,2.3,yes
-SRV-36-2,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/79,1.4,15,12 AWG,80,0.2,
-SRV-36-4,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/80,1.4,15,12 AWG,80,0.2,
-SRV-36-6,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/85,1.4,15,12 AWG,80,0.2,
-SRV-36-8,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/86,1.4,15,12 AWG,80,0.2,
-SU-15-3B,"Sump pump, tunnel of the shield tank (standby)",aft halls,11.0,480,1,LM-06R-B/91,15.4,30,6 AWG,266,2.2,yes
-THP-32-P,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,26.0,480,1,LM-06R-B/92,36.4,70,4 AWG,156,2.0,yes
-EF-06-4A,Exhaust and smoke fan,06RC07,1.7,480,1,LM-06RD-A/1,2.3,15,12 AWG,78,0.4,
+EF-06-1A,Exhaust and smoke fan,06TC10,2.3,480,1,LM-06-A/1,3.2,15,12 AWG,27,0.2,
+SPF-T,Pressure fan of stair T,06TC02,1.7,480,1,LM-06-A/2,2.4,15,12 AWG,68,0.3,
+EF-06-1B,"Exhaust and smoke fan, standby",06TC10,2.3,480,1,LM-06-B/1,3.2,15,12 AWG,27,0.2,yes
+EAU-32-S1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-A/19,2.4,15,6 AWG,615,0.8,
+EF-06-2A,Exhaust and smoke fan,06RC05,1.8,480,1,LM-06R-A/20,2.5,15,12 AWG,65,0.3,
+EHB-30-1,"Spray booster, engine hall starboard (concept), n.",deck 30,3.0,480,1,LM-06R-A/25,4.2,15,8 AWG,365,1.3,
+EV-15-HS,"Heater of the evaporator, reserve, on the bus of R.",aft halls,2.0,480,1,LM-06R-A/26,2.8,15,10 AWG,236,0.8,
+EV-15-OS,"Heater of the evaporator, reserve, on the bus of R.",aft halls,2.0,480,1,LM-06R-A/31,2.8,15,10 AWG,236,0.8,
+FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs onl.",aft halls,3.0,480,1,LM-06R-A/32,4.2,15,10 AWG,192,1.0,
+FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only.",aft halls,3.0,480,1,LM-06R-A/37,4.2,15,10 AWG,192,1.0,
+FSB-24-A,"Charger of the start battery for fuel cell unit A, E-.",aft halls,10.0,480,1,LM-06R-A/38,14.0,25,10 AWG,156,2.7,
+HXF-06-2A,"Hydrogen extract fan, spark-proof",06RC15,0.9,480,1,LM-06R-A/43,1.3,15,12 AWG,108,0.3,
+HXF-17-P1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/44,14.2,25,6 AWG,306,2.3,
+HXF-17-P3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/49,14.2,25,6 AWG,306,2.3,yes
+HXF-17-S1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/50,14.2,25,6 AWG,306,2.3,
+HXF-17-S3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/55,14.2,25,6 AWG,306,2.3,yes
+JPH-32-P2,"Pump of the thrusters, hydrogen, port, standby (o.",aft halls,18.5,480,1,LM-06R-A/56,25.9,50,6 AWG,192,2.7,yes
+JPH-32-S1,"Pump of the thrusters, hydrogen, starboard, stan.",aft halls,18.5,480,1,LM-06R-A/61,25.9,50,6 AWG,192,2.7,yes
+JPO-32-P2,"Pump of the thrusters, oxygen, port, standby (onl.",aft halls,7.5,480,1,LM-06R-A/62,10.5,20,10 AWG,192,2.5,yes
+JPO-32-S1,"Pump of the thrusters, oxygen, starboard, standb.",aft halls,7.5,480,1,LM-06R-A/67,10.5,20,10 AWG,192,2.5,yes
+LPR-29-S,Lead pump at a tenth of its flow for the reactor co.,aft halls,15.0,480,1,LM-06R-A/68,21.0,40,4 AWG,309,2.3,yes
+NCF-36-1,"Nitrogen fan under the cistern, M-269, 20 kW eve.",aft halls,45.0,480,1,LM-06R-A/73,62.9,125,1 AWG,156,1.8,
+OXF-21-U1,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/74,5.2,15,10 AWG,169,1.1,
+OXF-21-U3,"Floor exhaust fan, upper oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/79,5.2,15,10 AWG,169,1.1,yes
+OXF-32-L1,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/80,5.2,15,10 AWG,200,1.3,
+OXF-32-L3,"Floor exhaust fan, lower oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/85,5.2,15,10 AWG,200,1.3,yes
+RP-23-1,"Refill pump, shield tank",aft halls,4.0,480,1,LM-06R-A/86,5.6,15,12 AWG,156,1.8,
+SGP-PA,"Water pump of these coolers, port, one of two run.",aft halls,8.1,480,1,LM-06R-A/91,11.3,20,8 AWG,243,2.3,yes
+SGP-SA,"Water pump of these coolers, starboard, one of t.",aft halls,8.1,480,1,LM-06R-A/92,11.3,20,8 AWG,243,2.3,yes
+SPF-P,Pressure fan of stair P,06RC06,1.7,480,1,LM-06R-A/97,2.4,15,12 AWG,48,0.2,
+SRV-36-1,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/98,1.4,15,12 AWG,63,0.2,
+SRV-36-3,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/103,1.4,15,12 AWG,63,0.2,
+SRV-36-5,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/104,1.4,15,12 AWG,63,0.2,
+SRV-36-7,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/109,1.4,15,12 AWG,63,0.2,
+SU-15-3A,"Sump pump, tunnel of the shield tank",aft halls,11.0,480,1,LM-06R-A/110,15.4,30,6 AWG,266,2.2,
+WFP-CSTA,"Pump of the wet smoke filter at SXF-29-CSTA, run.",aft halls,7.5,480,1,LM-06R-A/115,10.5,20,10 AWG,180,2.4,yes
+WFP-CSTC,"Pump of the wet smoke filter at SXF-29-CSTC, run.",aft halls,7.5,480,1,LM-06R-A/116,10.5,20,10 AWG,180,2.4,yes
+WFP-CSTD,"Pump of the wet smoke filter at SXF-29-CSTD, run.",aft halls,7.5,480,1,LM-06R-A/121,10.5,20,10 AWG,180,2.4,yes
+WFP-ENH1A,"Pump of the wet smoke filter at SXF-23-ENH1A, ru.",aft halls,7.5,480,1,LM-06R-A/122,10.5,20,10 AWG,156,2.0,yes
+WFP-ENH2A,"Pump of the wet smoke filter at SXF-23-ENH2A, ru.",aft halls,7.5,480,1,LM-06R-A/127,10.5,20,10 AWG,156,2.0,yes
+WFP-FAB1A,"Pump of the wet smoke filter at SXF-23-FAB1A, ru.",aft halls,7.5,480,1,LM-06R-A/128,10.5,20,10 AWG,156,2.0,yes
+WFP-FST1A,"Pump of the wet smoke filter at SXF-29-FST1A, ru.",aft halls,7.5,480,1,LM-06R-A/133,10.5,20,10 AWG,180,2.4,yes
+WFP-HLD1A,"Pump of the wet smoke filter at SXF-23-HLD1A, ru.",aft halls,7.5,480,1,LM-06R-A/134,10.5,20,10 AWG,156,2.0,yes
+WFP-NAC1A,"Pump of the wet smoke filter at SXF-32-NAC1A, ru.",aft halls,7.5,480,1,LM-06R-A/139,10.5,20,10 AWG,192,2.5,yes
+WFP-NAC2A,"Pump of the wet smoke filter at SXF-32-NAC2A, ru.",aft halls,7.5,480,1,LM-06R-A/140,10.5,20,10 AWG,192,2.5,yes
+WFP-PLT1A,"Pump of the wet smoke filter at SXF-15-PLT1A, ru.",aft halls,7.5,480,1,LM-06R-A/145,10.5,20,8 AWG,236,2.1,yes
+WFP-PLT2A,"Pump of the wet smoke filter at SXF-15-PLT2A, ru.",aft halls,7.5,480,1,LM-06R-A/146,10.5,20,8 AWG,236,2.1,yes
+WFP-SPB1A,"Pump of the wet smoke filter at SXF-26-SPB1A, ru.",aft halls,7.5,480,1,LM-06R-A/151,10.5,20,10 AWG,168,2.2,yes
+WFP-SPB2A,"Pump of the wet smoke filter at SXF-26-SPB2A, ru.",aft halls,7.5,480,1,LM-06R-A/152,10.5,20,10 AWG,168,2.2,yes
+WFP-TNK1A,"Pump of the wet smoke filter at SXF-22-TNK1A, ru.",aft halls,2.2,480,1,LM-06R-A/157,3.1,15,12 AWG,160,1.0,yes
+WFP-TNK2A,"Pump of the wet smoke filter at SXF-22-TNK2A, ru.",aft halls,2.2,480,1,LM-06R-A/158,3.1,15,12 AWG,160,1.0,yes
+WFP-VEH1A,"Pump of the wet smoke filter at SXF-29-VEH1A, ru.",aft halls,7.5,480,1,LM-06R-A/163,10.5,20,10 AWG,180,2.4,yes
+WFP-VEH2A,"Pump of the wet smoke filter at SXF-29-VEH2A, ru.",aft halls,7.5,480,1,LM-06R-A/164,10.5,20,10 AWG,180,2.4,yes
+EAU-32-P1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-B/19,2.4,15,6 AWG,615,0.8,
+EF-06-2B,"Exhaust and smoke fan, standby",06RC05,1.8,480,1,LM-06R-B/20,2.5,15,12 AWG,65,0.3,yes
+EHB-30-2,"Spray booster, engine hall port (concept), no spar.",deck 30,3.0,480,1,LM-06R-B/25,4.2,15,8 AWG,354,1.2,
+EV-15-HN,"Heater of the evaporator, reserve, on the bus of R.",aft halls,2.0,480,1,LM-06R-B/26,2.8,15,10 AWG,236,0.8,
+EV-15-ON,"Heater of the evaporator, reserve, on the bus of R.",aft halls,2.0,480,1,LM-06R-B/31,2.8,15,10 AWG,236,0.8,
+FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs onl.",aft halls,3.0,480,1,LM-06R-B/32,4.2,15,10 AWG,192,1.0,
+FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only.",aft halls,3.0,480,1,LM-06R-B/37,4.2,15,10 AWG,192,1.0,
+FSB-24-B,"Charger of the start battery for fuel cell unit B, E-.",aft halls,10.0,480,1,LM-06R-B/38,14.0,25,10 AWG,156,2.7,
+HXF-06-2B,"Hydrogen extract fan, spark-proof, standby",06RC15,0.9,480,1,LM-06R-B/43,1.3,15,12 AWG,108,0.3,yes
+HXF-17-P2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/44,14.2,25,6 AWG,306,2.3,
+HXF-17-S2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/49,14.2,25,6 AWG,306,2.3,
+JAU-32-1,"Air unit of the jump drive hall, stays on the net of.",aft halls,3.5,480,1,LM-06R-B/50,4.9,15,10 AWG,248,1.5,
+JPH-32-P1,"Pump of the thrusters, hydrogen, port, standby (o.",aft halls,18.5,480,1,LM-06R-B/55,25.9,50,6 AWG,192,2.7,yes
+JPH-32-S2,"Pump of the thrusters, hydrogen, starboard, stan.",aft halls,18.5,480,1,LM-06R-B/56,25.9,50,6 AWG,192,2.7,yes
+JPO-32-P1,"Pump of the thrusters, oxygen, port, standby (onl.",aft halls,7.5,480,1,LM-06R-B/61,10.5,20,10 AWG,192,2.5,yes
+JPO-32-S2,"Pump of the thrusters, oxygen, starboard, standb.",aft halls,7.5,480,1,LM-06R-B/62,10.5,20,10 AWG,192,2.5,yes
+LPR-29-P,Lead pump at a tenth of its flow for the reactor co.,aft halls,15.0,480,1,LM-06R-B/67,21.0,40,4 AWG,309,2.3,yes
+NCF-36-2,"Nitrogen fan under the cistern, M-269, 20 kW eve.",aft halls,45.0,480,1,LM-06R-B/68,62.9,125,1 AWG,156,1.8,yes
+OXF-21-U2,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/73,5.2,15,10 AWG,169,1.1,
+OXF-32-L2,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/74,5.2,15,10 AWG,200,1.3,
+PGF-06-4,Refrigerant purge fan,06RC10,1.7,480,1,LM-06R-B/79,2.3,15,12 AWG,95,0.5,
+RP-23-2,"Refill pump, shield tank (standby)",aft halls,4.0,480,1,LM-06R-B/80,5.6,15,12 AWG,156,1.8,yes
+SGP-PB,"Water pump of these coolers, port, one of two run.",aft halls,8.1,480,1,LM-06R-B/85,11.3,20,8 AWG,246,2.3,yes
+SGP-SB,"Water pump of these coolers, starboard, one of t.",aft halls,8.1,480,1,LM-06R-B/86,11.3,20,8 AWG,246,2.3,yes
+SRV-36-2,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/91,1.4,15,12 AWG,80,0.2,
+SRV-36-4,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/92,1.4,15,12 AWG,80,0.2,
+SRV-36-6,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/97,1.4,15,12 AWG,80,0.2,
+SRV-36-8,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/98,1.4,15,12 AWG,80,0.2,
+SU-15-3B,"Sump pump, tunnel of the shield tank (standby)",aft halls,11.0,480,1,LM-06R-B/103,15.4,30,6 AWG,266,2.2,yes
+WFP-CSTB,"Pump of the wet smoke filter at SXF-29-CSTB, run.",aft halls,7.5,480,1,LM-06R-B/104,10.5,20,10 AWG,180,2.4,yes
+WFP-ENH1B,"Pump of the wet smoke filter at SXF-23-ENH1B, ru.",aft halls,7.5,480,1,LM-06R-B/109,10.5,20,10 AWG,156,2.0,yes
+WFP-ENH2B,"Pump of the wet smoke filter at SXF-23-ENH2B, ru.",aft halls,7.5,480,1,LM-06R-B/110,10.5,20,10 AWG,156,2.0,yes
+WFP-FAB1B,"Pump of the wet smoke filter at SXF-23-FAB1B, ru.",aft halls,7.5,480,1,LM-06R-B/115,10.5,20,10 AWG,156,2.0,yes
+WFP-FST1B,"Pump of the wet smoke filter at SXF-29-FST1B, ru.",aft halls,7.5,480,1,LM-06R-B/116,10.5,20,10 AWG,180,2.4,yes
+WFP-HLD1B,"Pump of the wet smoke filter at SXF-23-HLD1B, ru.",aft halls,7.5,480,1,LM-06R-B/121,10.5,20,10 AWG,156,2.0,yes
+WFP-NAC1B,"Pump of the wet smoke filter at SXF-32-NAC1B, ru.",aft halls,7.5,480,1,LM-06R-B/122,10.5,20,10 AWG,192,2.5,yes
+WFP-NAC2B,"Pump of the wet smoke filter at SXF-32-NAC2B, ru.",aft halls,7.5,480,1,LM-06R-B/127,10.5,20,10 AWG,192,2.5,yes
+WFP-PLT1B,"Pump of the wet smoke filter at SXF-15-PLT1B, ru.",aft halls,7.5,480,1,LM-06R-B/128,10.5,20,8 AWG,236,2.1,yes
+WFP-PLT2B,"Pump of the wet smoke filter at SXF-15-PLT2B, ru.",aft halls,7.5,480,1,LM-06R-B/133,10.5,20,8 AWG,236,2.1,yes
+WFP-SPB1B,"Pump of the wet smoke filter at SXF-26-SPB1B, ru.",aft halls,7.5,480,1,LM-06R-B/134,10.5,20,10 AWG,168,2.2,yes
+WFP-SPB2B,"Pump of the wet smoke filter at SXF-26-SPB2B, ru.",aft halls,7.5,480,1,LM-06R-B/139,10.5,20,10 AWG,168,2.2,yes
+WFP-TNK1B,"Pump of the wet smoke filter at SXF-22-TNK1B, ru.",aft halls,2.2,480,1,LM-06R-B/140,3.1,15,12 AWG,160,1.0,yes
+WFP-TNK2B,"Pump of the wet smoke filter at SXF-22-TNK2B, ru.",aft halls,2.2,480,1,LM-06R-B/145,3.1,15,12 AWG,160,1.0,yes
+WFP-VEH1B,"Pump of the wet smoke filter at SXF-29-VEH1B, ru.",aft halls,7.5,480,1,LM-06R-B/146,10.5,20,10 AWG,180,2.4,yes
+WFP-VEH2B,"Pump of the wet smoke filter at SXF-29-VEH2B, ru.",aft halls,7.5,480,1,LM-06R-B/151,10.5,20,10 AWG,180,2.4,yes
+EF-06-3A,Exhaust and smoke fan,06RC07,1.7,480,1,LM-06RD-A/1,2.3,15,12 AWG,78,0.4,
 HXF-06-1A,"Hydrogen extract fan, spark-proof",06RC14,0.9,480,1,LM-06RD-A/2,1.3,15,12 AWG,120,0.3,
 SXF-15-PLT1A,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-A/7,25.5,45,10 AWG,78,2.5,yes
 SXF-15-PLT2A,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-A/8,25.5,45,10 AWG,78,2.5,yes
@@ -814,7 +873,7 @@ SXF-32-NAC1A,"Nacelle drives smoke fan, standby (runs only in a.",06RC07,18.3,48
 SXF-32-NAC2A,"Nacelle drives smoke fan, standby (runs only in a.",06RC07,18.3,480,1,LM-06RD-A/26,25.5,45,10 AWG,78,2.5,yes
 THR-5,"Thruster pod for the flat turn, E-722: heaters ever.",06RC23,1.0,480,1,LM-06RD-A/31,1.4,15,12 AWG,27,0.1,
 THR-6,"Thruster pod for the flat turn, E-722: heaters ever.",06RC23,1.0,480,1,LM-06RD-A/32,1.4,15,12 AWG,27,0.1,
-EF-06-4B,"Exhaust and smoke fan, standby",06RC07,1.7,480,1,LM-06RD-B/1,2.3,15,12 AWG,78,0.4,yes
+EF-06-3B,"Exhaust and smoke fan, standby",06RC07,1.7,480,1,LM-06RD-B/1,2.3,15,12 AWG,78,0.4,yes
 HXF-06-1B,"Hydrogen extract fan, spark-proof, standby",06RC14,0.9,480,1,LM-06RD-B/2,1.3,15,12 AWG,120,0.3,yes
 SXF-15-PLT1B,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-B/7,25.5,45,10 AWG,78,2.5,yes
 SXF-15-PLT2B,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-B/8,25.5,45,10 AWG,78,2.5,yes
@@ -836,26 +895,26 @@ EF-08-2A,Exhaust and smoke fan,08TC15,1.5,480,1,LM-08-A/2,2.1,15,12 AWG,50,0.2,
 EF-08-1B,"Exhaust and smoke fan, standby",08TC14,3.3,480,1,LM-08-B/1,4.6,15,12 AWG,81,0.8,yes
 EF-08-2B,"Exhaust and smoke fan, standby",08TC15,1.5,480,1,LM-08-B/2,2.1,15,12 AWG,50,0.2,yes
 EF-09-1A,Exhaust and smoke fan,09TC14,1.0,480,1,LM-09-A/1,1.4,15,12 AWG,81,0.2,
-EF-09-2A,Exhaust and smoke fan,09TC15,1.4,480,1,LM-09-A/2,2.0,15,12 AWG,92,0.4,
+EF-09-2A,Exhaust and smoke fan,09TC15,1.5,480,1,LM-09-A/2,2.1,15,12 AWG,92,0.4,
 EF-09-3A,Exhaust and smoke fan,09TK03,1.8,480,1,LM-09-A/7,2.4,15,12 AWG,104,0.5,
 EF-09-1B,"Exhaust and smoke fan, standby",09TC14,1.0,480,1,LM-09-B/1,1.4,15,12 AWG,36,0.1,yes
-EF-09-2B,"Exhaust and smoke fan, standby",09TC15,1.4,480,1,LM-09-B/2,2.0,15,12 AWG,47,0.2,yes
+EF-09-2B,"Exhaust and smoke fan, standby",09TC15,1.5,480,1,LM-09-B/2,2.1,15,12 AWG,47,0.2,yes
 EF-09-3B,"Exhaust and smoke fan, standby",09TK03,1.8,480,1,LM-09-B/7,2.4,15,12 AWG,143,0.7,yes
-EF-10-1A,Exhaust and smoke fan,10TC16,1.9,480,1,LM-10-A/1,2.7,15,12 AWG,38,0.2,
-EF-10-2A,Exhaust and smoke fan,10TC17,2.8,480,1,LM-10-A/2,3.9,15,12 AWG,77,0.6,
+EF-10-1A,Exhaust and smoke fan,10TC16,2.0,480,1,LM-10-A/1,2.7,15,12 AWG,38,0.2,
+EF-10-2A,Exhaust and smoke fan,10TC17,2.7,480,1,LM-10-A/2,3.8,15,12 AWG,77,0.6,
 EF-10-3A,Exhaust and smoke fan,10TK04,3.1,480,1,LM-10-A/7,4.4,15,12 AWG,86,0.8,
 MA-10-1,Medical air plant,10TC09,5.5,480,1,LM-10-A/8,7.7,15,12 AWG,45,0.7,
 MV-10-1,Medical vacuum plant,10TC09,4.0,480,1,LM-10-A/13,5.6,15,12 AWG,45,0.5,
-SPF-Q,Pressure fan of stair Q,10TC03,1.7,480,1,LM-10-A/14,2.4,15,12 AWG,120,0.6,
-EF-10-1B,"Exhaust and smoke fan, standby",10TC16,1.9,480,1,LM-10-B/1,2.7,15,12 AWG,101,0.6,yes
-EF-10-2B,"Exhaust and smoke fan, standby",10TC17,2.8,480,1,LM-10-B/2,3.9,15,12 AWG,32,0.3,yes
+SPF-Q,Pressure fan of stair Q,10TC47,1.7,480,1,LM-10-A/14,2.4,15,12 AWG,118,0.6,
+EF-10-1B,"Exhaust and smoke fan, standby",10TC16,2.0,480,1,LM-10-B/1,2.7,15,12 AWG,101,0.6,yes
+EF-10-2B,"Exhaust and smoke fan, standby",10TC17,2.7,480,1,LM-10-B/2,3.8,15,12 AWG,32,0.3,yes
 EF-10-3B,"Exhaust and smoke fan, standby",10TK04,3.1,480,1,LM-10-B/7,4.4,15,12 AWG,147,1.3,yes
-EF-11-1A,Exhaust and smoke fan,11TC19,1.9,480,1,LM-11-A/1,2.6,15,12 AWG,48,0.3,
-EF-11-2A,Exhaust and smoke fan,11TC20,1.7,480,1,LM-11-A/2,2.3,15,12 AWG,76,0.4,
-EF-11-3A,Exhaust and smoke fan,11TC30,2.2,480,1,LM-11-A/7,3.1,15,12 AWG,90,0.6,
-EF-11-1B,"Exhaust and smoke fan, standby",11TC19,1.9,480,1,LM-11-B/1,2.6,15,12 AWG,69,0.4,yes
-EF-11-2B,"Exhaust and smoke fan, standby",11TC20,1.7,480,1,LM-11-B/2,2.3,15,12 AWG,62,0.3,yes
-EF-11-3B,"Exhaust and smoke fan, standby",11TC30,2.2,480,1,LM-11-B/7,3.1,15,12 AWG,128,0.8,yes
+EF-11-1A,Exhaust and smoke fan,11TC19,3.2,480,1,LM-11-A/1,4.5,15,12 AWG,48,0.4,
+EF-11-2A,Exhaust and smoke fan,11TC20,1.2,480,1,LM-11-A/2,1.7,15,12 AWG,76,0.3,
+EF-11-3A,Exhaust and smoke fan,11TC30,1.4,480,1,LM-11-A/7,1.9,15,12 AWG,90,0.4,
+EF-11-1B,"Exhaust and smoke fan, standby",11TC19,3.2,480,1,LM-11-B/1,4.5,15,12 AWG,69,0.6,yes
+EF-11-2B,"Exhaust and smoke fan, standby",11TC20,1.2,480,1,LM-11-B/2,1.7,15,12 AWG,62,0.2,yes
+EF-11-3B,"Exhaust and smoke fan, standby",11TC30,1.4,480,1,LM-11-B/7,1.9,15,12 AWG,128,0.5,yes
 EF-12-1A,Exhaust and smoke fan,12TC19,1.4,480,1,LM-12-A/1,2.0,15,12 AWG,71,0.3,
 EF-12-2A,Exhaust and smoke fan,12TC20,1.1,480,1,LM-12-A/2,1.5,15,12 AWG,80,0.3,
 EF-12-3A,Exhaust and smoke fan,12TK06,1.2,480,1,LM-12-A/7,1.7,15,12 AWG,88,0.3,
@@ -872,17 +931,21 @@ EF-13-3B,"Exhaust and smoke fan, standby",13TA01,1.9,480,1,LM-13-B/7,2.7,15,12 A
 SXF-23-HLD1A,"Cargo hold smoke fan, standby (runs only in a fire)",23EM01,18.3,480,1,LM-23-A/1,25.5,45,10 AWG,23,0.7,yes
 SXF-23-HLD1B,"Cargo hold smoke fan, standby (runs only in a fire)",23EM01,18.3,480,1,LM-23-B/1,25.5,45,10 AWG,23,0.7,yes
 EF-23-4A,Exhaust and smoke fan,23EN52,1.1,480,1,LM-23D-A/1,1.5,15,12 AWG,33,0.1,
-SPF-GS,Pressure fan of stair GS,23EN29,1.4,480,1,LM-23D-A/2,1.9,15,12 AWG,61,0.2,
+OB-23ES05,Filling pump for suits,23ES05,0.6,480,1,LM-23D-A/2,0.8,15,12 AWG,53,0.1,
+SPF-GS,Pressure fan of stair GS,23EN29,1.4,480,1,LM-23D-A/7,1.9,15,12 AWG,61,0.2,
 EF-23-4B,"Exhaust and smoke fan, standby",23EN52,1.1,480,1,LM-23D-B/1,1.5,15,12 AWG,33,0.1,yes
 EF-23-5A,Exhaust and smoke fan,23EN55,2.1,480,1,LM-23E-A/1,2.9,15,12 AWG,33,0.2,
 SPF-GP,Pressure fan of stair GP,23EN30,1.4,480,1,LM-23E-A/2,1.9,15,12 AWG,61,0.2,
 EF-23-5B,"Exhaust and smoke fan, standby",23EN55,2.1,480,1,LM-23E-B/1,2.9,15,12 AWG,33,0.2,yes
-EF-23-10A,Exhaust and smoke fan,23ES04,0.7,277,1,LM-23F-A/14,3.0,15,12 AWG,62,0.8,
+OB-23EP05,Filling pump for suits,23EP05,0.6,480,1,LM-23E-B/2,0.8,15,12 AWG,53,0.1,
+EF-23-10A,Exhaust and smoke fan,23ES04,0.7,277,1,LM-23F-A/20,3.0,15,12 AWG,62,0.8,
 EF-23-6A,Exhaust and smoke fan,23EN106,2.0,480,1,LM-23F-A/1,2.9,15,12 AWG,78,0.5,
-SPF-ES,Pressure fan of stair ES,23EN72,1.5,480,1,LM-23F-A/2,2.1,15,12 AWG,52,0.2,
-SPF-JS,Pressure fan of stair JS,23EN105,1.4,480,1,LM-23F-A/7,1.9,15,12 AWG,69,0.3,
-SXF-22-TNK1A,"Tank galleries smoke fan, standby (runs only in a.",23EN106,5.2,480,1,LM-23F-A/8,7.3,15,12 AWG,78,1.2,yes
-SXF-22-TNK2A,"Tank galleries smoke fan, standby (runs only in a.",23EN106,5.2,480,1,LM-23F-A/13,7.3,15,12 AWG,78,1.2,yes
+OB-23ES01,Filling pump for suits,23ES01,0.6,480,1,LM-23F-A/2,0.8,15,12 AWG,80,0.1,
+OB-23ES03,Filling pump for suits,23ES03,0.6,480,1,LM-23F-A/7,0.8,15,12 AWG,70,0.1,
+SPF-ES,Pressure fan of stair ES,23EN72,1.5,480,1,LM-23F-A/8,2.1,15,12 AWG,52,0.2,
+SPF-JS,Pressure fan of stair JS,23EN105,1.4,480,1,LM-23F-A/13,1.9,15,12 AWG,69,0.3,
+SXF-22-TNK1A,"Tank galleries smoke fan, standby (runs only in a.",23EN106,5.2,480,1,LM-23F-A/14,7.3,15,12 AWG,78,1.2,yes
+SXF-22-TNK2A,"Tank galleries smoke fan, standby (runs only in a.",23EN106,5.2,480,1,LM-23F-A/19,7.3,15,12 AWG,78,1.2,yes
 EF-23-10B,"Exhaust and smoke fan, standby",23ES04,0.7,277,1,LM-23F-B/8,3.0,15,12 AWG,62,0.8,yes
 EF-23-6B,"Exhaust and smoke fan, standby",23EN106,2.0,480,1,LM-23F-B/1,2.9,15,12 AWG,78,0.5,yes
 SXF-22-TNK1B,"Tank galleries smoke fan, standby (runs only in a.",23EN106,5.2,480,1,LM-23F-B/2,7.3,15,12 AWG,78,1.2,yes
@@ -893,30 +956,36 @@ SPF-JP,Pressure fan of stair JP,23EN118,1.4,480,1,LM-23G-A/2,1.9,15,12 AWG,69,0.
 SXF-23-FAB1A,"Fabrication hall smoke fan, standby (runs only in.",23EN97,18.3,480,1,LM-23G-A/7,25.5,45,10 AWG,44,1.4,yes
 SXF-26-SPB1A,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-A/8,25.5,45,10 AWG,44,1.4,yes
 SXF-26-SPB2A,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-A/13,25.5,45,10 AWG,44,1.4,yes
-EF-23-7B,"Exhaust and smoke fan, standby",23EN117,0.7,277,1,LM-23G-B/8,2.8,15,12 AWG,78,0.9,yes
-SXF-23-FAB1B,"Fabrication hall smoke fan, standby (runs only in.",23EN97,18.3,480,1,LM-23G-B/1,25.5,45,10 AWG,44,1.4,yes
-SXF-26-SPB1B,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-B/2,25.5,45,10 AWG,44,1.4,yes
-SXF-26-SPB2B,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-B/7,25.5,45,10 AWG,44,1.4,yes
+EF-23-7B,"Exhaust and smoke fan, standby",23EN117,0.7,277,1,LM-23G-B/14,2.8,15,12 AWG,78,0.9,yes
+OB-23EP01,Filling pump for suits,23EP01,0.6,480,1,LM-23G-B/1,0.8,15,12 AWG,80,0.1,
+OB-23EP03,Filling pump for suits,23EP03,0.6,480,1,LM-23G-B/2,0.8,15,12 AWG,70,0.1,
+SXF-23-FAB1B,"Fabrication hall smoke fan, standby (runs only in.",23EN97,18.3,480,1,LM-23G-B/7,25.5,45,10 AWG,44,1.4,yes
+SXF-26-SPB1B,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-B/8,25.5,45,10 AWG,44,1.4,yes
+SXF-26-SPB2B,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-B/13,25.5,45,10 AWG,44,1.4,yes
 EF-23-8A,Exhaust and smoke fan,23EN14,1.9,480,1,LM-23H-A/1,2.6,15,12 AWG,81,0.4,
-SPF-HS,Pressure fan of stair HS,23EN11,1.5,480,1,LM-23H-A/2,2.1,15,12 AWG,52,0.2,
-THR-1,"Thruster pod for the flat turn, E-722: heaters ever.",23ES13,1.0,480,1,LM-23H-A/7,1.4,15,12 AWG,15,0.0,
-THR-2,"Thruster pod for the flat turn, E-722: heaters ever.",23ES13,1.0,480,1,LM-23H-A/8,1.4,15,12 AWG,15,0.0,
+OB-23ES09,Filling pump for suits,23ES09,0.6,480,1,LM-23H-A/2,0.8,15,12 AWG,76,0.1,
+SPF-HS,Pressure fan of stair HS,23EN11,1.5,480,1,LM-23H-A/7,2.1,15,12 AWG,52,0.2,
+THR-1,"Thruster pod for the flat turn, E-722: heaters ever.",23ES13,1.0,480,1,LM-23H-A/8,1.4,15,12 AWG,15,0.0,
+THR-2,"Thruster pod for the flat turn, E-722: heaters ever.",23ES13,1.0,480,1,LM-23H-A/13,1.4,15,12 AWG,15,0.0,
 EF-23-8B,"Exhaust and smoke fan, standby",23EN14,1.9,480,1,LM-23H-B/1,2.6,15,12 AWG,81,0.4,yes
 SPF-HP,Pressure fan of stair HP,23EN20,1.5,480,1,LM-23J-A/1,2.1,15,12 AWG,52,0.2,
-THR-3,"Thruster pod for the flat turn, E-722: heaters ever.",23EP13,1.0,480,1,LM-23J-B/1,1.4,15,12 AWG,15,0.0,
-THR-4,"Thruster pod for the flat turn, E-722: heaters ever.",23EP13,1.0,480,1,LM-23J-B/2,1.4,15,12 AWG,15,0.0,
+OB-23EP09,Filling pump for suits,23EP09,0.6,480,1,LM-23J-B/1,0.8,15,12 AWG,76,0.1,
+THR-3,"Thruster pod for the flat turn, E-722: heaters ever.",23EP13,1.0,480,1,LM-23J-B/2,1.4,15,12 AWG,15,0.0,
+THR-4,"Thruster pod for the flat turn, E-722: heaters ever.",23EP13,1.0,480,1,LM-23J-B/7,1.4,15,12 AWG,15,0.0,
 CXF-29-1A,Carbon dioxide extract fan of the cold store,24EM02,0.9,480,1,LM-24-A/1,1.2,15,12 AWG,47,0.1,
-EF-24-1A,Exhaust and smoke fan,24EM01,2.1,480,1,LM-24-A/2,3.0,15,12 AWG,47,0.3,
-EF-24-2A,Exhaust and smoke fan,24EM02,1.6,480,1,LM-24-A/7,2.2,15,12 AWG,47,0.2,
-SPF-D,Pressure fan of stair D,24EN71,1.5,480,1,LM-24-A/8,2.1,15,12 AWG,35,0.2,
+EF-24-1A,Exhaust and smoke fan,24EM01,0.9,480,1,LM-24-A/2,1.2,15,12 AWG,47,0.1,
+EF-24-2A,Exhaust and smoke fan,24EM02,3.3,480,1,LM-24-A/7,4.7,15,12 AWG,47,0.5,
+SPF-D,Pressure fan of stair D,24EN71,1.6,480,1,LM-24-A/8,2.2,15,12 AWG,35,0.2,
 SXF-29-CSTA,"Cold store smoke fan, standby (runs only in a fire)",24EM02,18.3,480,1,LM-24-A/13,25.5,45,10 AWG,47,1.5,yes
-SXF-29-LA,Smoke fan of the lobby of deck 29,24EM01,1.4,480,1,LM-24-A/14,2.0,15,12 AWG,47,0.2,
+SXF-29-CSTC,"Cold store smoke fan, standby (runs only in a fire)",24EM02,18.3,480,1,LM-24-A/14,25.5,45,10 AWG,47,1.5,yes
+SXF-29-LA,Smoke fan of the lobby of deck 29,24EM01,1.4,480,1,LM-24-A/19,2.0,15,12 AWG,47,0.2,
 CXF-29-1B,"Carbon dioxide extract fan of the cold store, stan.",24EM02,0.9,480,1,LM-24-B/1,1.2,15,12 AWG,47,0.1,yes
-EF-24-1B,"Exhaust and smoke fan, standby",24EM01,2.1,480,1,LM-24-B/2,3.0,15,12 AWG,47,0.3,yes
-EF-24-2B,"Exhaust and smoke fan, standby",24EM02,1.6,480,1,LM-24-B/7,2.2,15,12 AWG,47,0.2,yes
+EF-24-1B,"Exhaust and smoke fan, standby",24EM01,0.9,480,1,LM-24-B/2,1.2,15,12 AWG,47,0.1,yes
+EF-24-2B,"Exhaust and smoke fan, standby",24EM02,3.3,480,1,LM-24-B/7,4.7,15,12 AWG,47,0.5,yes
 SXF-29-CSTB,"Cold store smoke fan, standby (runs only in a fire)",24EM02,18.3,480,1,LM-24-B/8,25.5,45,10 AWG,47,1.5,yes
-SXF-29-LB,"Smoke fan of the lobby of deck 29, standby",24EM01,1.4,480,1,LM-24-B/13,2.0,15,12 AWG,47,0.2,yes
-EF-24-3A,Exhaust and smoke fan,24EN129,2.4,480,1,LM-24F-A/1,3.3,15,12 AWG,78,0.5,
+SXF-29-CSTD,"Cold store smoke fan, standby (runs only in a fire)",24EM02,18.3,480,1,LM-24-B/13,25.5,45,10 AWG,47,1.5,yes
+SXF-29-LB,"Smoke fan of the lobby of deck 29, standby",24EM01,1.4,480,1,LM-24-B/14,2.0,15,12 AWG,47,0.2,yes
+EF-24-3A,Exhaust and smoke fan,24EN129,2.2,480,1,LM-24F-A/1,3.1,15,12 AWG,78,0.5,
 HXF-24-3A,"Hydrogen extract fan, spark-proof",24EN128,0.5,277,1,LM-24F-A/20,2.1,15,12 AWG,69,0.6,
 PGF-24-1,Refrigerant purge fan,24EN109,2.1,480,1,LM-24F-A/2,2.9,15,12 AWG,47,0.3,
 PGF-24-3,Refrigerant purge fan,24EN131,2.1,480,1,LM-24F-A/7,2.9,15,12 AWG,89,0.5,
@@ -924,14 +993,14 @@ PGF-24-5,Refrigerant purge fan,24EN110,2.1,480,1,LM-24F-A/8,2.9,15,12 AWG,44,0.3
 SPF-F,Pressure fan of stair F,24EN134,1.6,480,1,LM-24F-A/13,2.2,15,12 AWG,117,0.5,
 SXF-29-VEH1A,"Vehicle hold smoke fan, standby (runs only in a fir.",24EN129,18.3,480,1,LM-24F-A/14,25.5,45,10 AWG,78,2.5,yes
 SXF-29-VEH2A,"Vehicle hold smoke fan, standby (runs only in a fir.",24EN129,18.3,480,1,LM-24F-A/19,25.5,45,10 AWG,78,2.5,yes
-EF-24-3B,"Exhaust and smoke fan, standby",24EN129,2.4,480,1,LM-24F-B/1,3.3,15,12 AWG,78,0.5,yes
+EF-24-3B,"Exhaust and smoke fan, standby",24EN129,2.2,480,1,LM-24F-B/1,3.1,15,12 AWG,78,0.5,yes
 HXF-24-3B,"Hydrogen extract fan, spark-proof, standby",24EN128,0.5,277,1,LM-24F-B/10,2.1,15,12 AWG,69,0.6,yes
 SXF-29-VEH1B,"Vehicle hold smoke fan, standby (runs only in a fir.",24EN129,18.3,480,1,LM-24F-B/2,25.5,45,10 AWG,78,2.5,yes
 SXF-29-VEH2B,"Vehicle hold smoke fan, standby (runs only in a fir.",24EN129,18.3,480,1,LM-24F-B/7,25.5,45,10 AWG,78,2.5,yes
-EF-24-4A,Exhaust and smoke fan,24EN140,3.6,480,1,LM-24G-A/1,5.1,15,12 AWG,78,0.8,
+EF-24-4A,Exhaust and smoke fan,24EN140,3.4,480,1,LM-24G-A/1,4.8,15,12 AWG,78,0.8,
 HXF-24-4A,"Hydrogen extract fan, spark-proof",24EN141,0.5,277,1,LM-24G-A/7,2.1,15,12 AWG,69,0.6,
 SXF-29-FST1A,"Fore stores smoke fan, standby (runs only in a fir.",24EN140,18.3,480,1,LM-24G-A/2,25.5,45,10 AWG,78,2.5,yes
-EF-24-4B,"Exhaust and smoke fan, standby",24EN140,3.6,480,1,LM-24G-B/1,5.1,15,12 AWG,78,0.8,yes
+EF-24-4B,"Exhaust and smoke fan, standby",24EN140,3.4,480,1,LM-24G-B/1,4.8,15,12 AWG,78,0.8,yes
 HXF-24-4B,"Hydrogen extract fan, spark-proof, standby",24EN141,0.5,277,1,LM-24G-B/16,2.1,15,12 AWG,69,0.6,yes
 PGF-24-2,Refrigerant purge fan,24EN120,2.1,480,1,LM-24G-B/2,2.9,15,12 AWG,44,0.3,
 PGF-24-4,Refrigerant purge fan,24EN121,2.1,480,1,LM-24G-B/7,2.9,15,12 AWG,47,0.3,
@@ -947,6 +1016,99 @@ DPC-36-1,"Air compressor, dry pipes of the hangar",36HV01,0.8,480,1,LM-36-A/1,1.
 DPC-36-2,"Air compressor, dry pipes of the hangar (standby)",36HV01,0.8,480,1,LM-36-B/1,1.0,15,12 AWG,39,0.1,yes
 EF-38-1A,Exhaust and smoke fan,38HC01,3.9,480,1,LM-38-A/1,5.4,15,12 AWG,60,0.7,
 EF-38-1B,"Exhaust and smoke fan, standby",38HC01,3.9,480,1,LM-38-B/1,5.4,15,12 AWG,60,0.7,yes
+FV-22-M002,"Motor valve DN 300, hall fire main: tie, spine",aft halls,1.1,480,1,LMV-06R-A/1,1.5,15,12 AWG,160,0.5,
+FV-22-M004,"Motor valve DN 250, hall fire main: tie, fore stores",aft halls,0.8,480,1,LMV-06R-A/2,1.0,15,10 AWG,180,0.2,
+FV-22-M006,"Motor valve DN 250, hall fire main: tie, vehicle hol.",aft halls,0.8,480,1,LMV-06R-A/7,1.0,15,10 AWG,180,0.2,
+FV-22-P002,"Motor valve DN 300, hall fire main: spine cargo b.",aft halls,1.1,480,1,LMV-06R-A/8,1.5,15,12 AWG,160,0.5,
+FV-22-P004,"Motor valve DN 300, hall fire main: spine cargo b.",aft halls,1.1,480,1,LMV-06R-A/13,1.5,15,12 AWG,160,0.5,
+FV-22-P006,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-A/14,1.0,15,12 AWG,160,0.4,
+FV-22-P008,"Motor valve DN 300, hall fire main: to the spine",aft halls,1.1,480,1,LMV-06R-A/19,1.5,15,12 AWG,160,0.5,
+FV-22-P010,"Motor valve DN 200, hall fire main: fabrication hal.",aft halls,0.8,480,1,LMV-06R-A/20,1.0,15,12 AWG,160,0.4,
+FV-22-P012,"Motor valve DN 300, hall fire main: down",aft halls,1.1,480,1,LMV-06R-A/25,1.5,15,10 AWG,180,0.3,
+FV-22-P014,"Motor valve DN 250, hall fire main: tie, fore stores",aft halls,0.8,480,1,LMV-06R-A/26,1.0,15,10 AWG,180,0.2,
+FV-22-P016,"Motor valve DN 300, hall fire main: down",aft halls,1.1,480,1,LMV-06R-A/31,1.5,15,12 AWG,160,0.5,
+FV-22-P018,"Motor valve DN 200, hall fire main: fabrication hal.",aft halls,0.8,480,1,LMV-06R-A/32,1.0,15,12 AWG,160,0.4,
+FV-22-P020,"Motor valve DN 300, hall fire main: collector",aft halls,1.1,480,1,LMV-06R-A/37,1.5,15,12 AWG,160,0.5,
+FV-22-P022,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-A/38,1.5,15,12 AWG,160,0.5,
+FV-22-P024,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-A/43,1.5,15,12 AWG,160,0.5,
+FV-22-P026,"Motor valve DN 300, hall fire main: collector",aft halls,1.1,480,1,LMV-06R-A/44,1.5,15,12 AWG,160,0.5,
+FV-22-P028,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-A/49,1.5,15,12 AWG,160,0.5,
+FV-22-P030,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-A/50,1.5,15,12 AWG,160,0.5,
+FV-22-P032,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-A/55,1.0,15,10 AWG,180,0.2,
+FV-22-P034,"Motor valve DN 150, hall fire main: cold store",aft halls,0.8,480,1,LMV-06R-A/56,1.0,15,10 AWG,180,0.2,
+FV-22-P036,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-A/61,1.5,15,12 AWG,160,0.5,
+FV-22-P038,"Motor valve DN 250, hall fire main: cargo hold, aft",aft halls,0.8,480,1,LMV-06R-A/62,1.0,15,12 AWG,160,0.4,
+FV-22-P040,"Motor valve DN 250, hall fire main: cargo hold, for.",aft halls,0.8,480,1,LMV-06R-A/67,1.0,15,12 AWG,160,0.4,
+FV-22-S002,"Motor valve DN 300, hall fire main: spine cargo b.",aft halls,1.1,480,1,LMV-06R-A/68,1.5,15,12 AWG,160,0.5,
+FV-22-S004,"Motor valve DN 300, hall fire main: spine cargo b.",aft halls,1.1,480,1,LMV-06R-A/73,1.5,15,12 AWG,160,0.5,
+FV-22-S006,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-A/74,1.0,15,12 AWG,160,0.4,
+FV-22-S008,"Motor valve DN 300, hall fire main: to the spine",aft halls,1.1,480,1,LMV-06R-A/79,1.5,15,12 AWG,160,0.5,
+FV-22-S010,"Motor valve DN 200, hall fire main: fabrication hal.",aft halls,0.8,480,1,LMV-06R-A/80,1.0,15,12 AWG,160,0.4,
+FV-22-S012,"Motor valve DN 300, hall fire main: down",aft halls,1.1,480,1,LMV-06R-A/85,1.5,15,10 AWG,180,0.3,
+FV-22-S014,"Motor valve DN 250, hall fire main: tie, fore stores",aft halls,0.8,480,1,LMV-06R-A/86,1.0,15,10 AWG,180,0.2,
+FV-22-S016,"Motor valve DN 300, hall fire main: down",aft halls,1.1,480,1,LMV-06R-A/91,1.5,15,12 AWG,160,0.5,
+FV-22-S018,"Motor valve DN 200, hall fire main: fabrication hal.",aft halls,0.8,480,1,LMV-06R-A/92,1.0,15,12 AWG,160,0.4,
+FV-22-S020,"Motor valve DN 300, hall fire main: collector",aft halls,1.1,480,1,LMV-06R-A/97,1.5,15,12 AWG,160,0.5,
+FV-22-S022,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-A/98,1.5,15,12 AWG,160,0.5,
+FV-22-S024,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-A/103,1.5,15,12 AWG,160,0.5,
+FV-22-S026,"Motor valve DN 300, hall fire main: collector",aft halls,1.1,480,1,LMV-06R-A/104,1.5,15,12 AWG,160,0.5,
+FV-22-S028,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-A/109,1.5,15,12 AWG,160,0.5,
+FV-22-S030,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-A/110,1.5,15,12 AWG,160,0.5,
+FV-22-S032,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-A/115,1.0,15,10 AWG,180,0.2,
+FV-22-S034,"Motor valve DN 150, hall fire main: cold store",aft halls,0.8,480,1,LMV-06R-A/116,1.0,15,10 AWG,180,0.2,
+FV-22-S036,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-A/121,1.5,15,12 AWG,160,0.5,
+FV-22-S038,"Motor valve DN 250, hall fire main: cargo hold, aft",aft halls,0.8,480,1,LMV-06R-A/122,1.0,15,12 AWG,160,0.4,
+FV-22-S040,"Motor valve DN 250, hall fire main: cargo hold, for.",aft halls,0.8,480,1,LMV-06R-A/127,1.0,15,12 AWG,160,0.4,
+XV-15-24,"Motor valve, tunnel drain",aft halls,0.8,480,1,LMV-06R-A/128,1.0,15,10 AWG,236,0.3,
+XV-15-36,"Motor valve, refill into the bow half",aft halls,0.8,480,1,LMV-06R-A/133,1.0,15,10 AWG,236,0.3,
+FV-22-M001,"Motor valve DN 300, hall fire main: tie, aft end of.",aft halls,1.1,480,1,LMV-06R-B/1,1.5,15,12 AWG,160,0.5,
+FV-22-M003,"Motor valve DN 250, hall fire main: tie, fabrication.",aft halls,0.8,480,1,LMV-06R-B/2,1.0,15,12 AWG,160,0.4,
+FV-22-M005,"Motor valve DN 200, hall fire main: tie, fabrication.",aft halls,0.8,480,1,LMV-06R-B/7,1.0,15,12 AWG,160,0.4,
+FV-22-M007,"Motor valve DN 250, hall fire main: tie, cargo hold",aft halls,0.8,480,1,LMV-06R-B/8,1.0,15,12 AWG,160,0.4,
+FV-22-P001,"Motor valve DN 300, hall fire main: spine cargo b.",aft halls,1.1,480,1,LMV-06R-B/13,1.5,15,12 AWG,160,0.5,
+FV-22-P003,"Motor valve DN 300, hall fire main: to the spine",aft halls,1.1,480,1,LMV-06R-B/14,1.5,15,12 AWG,160,0.5,
+FV-22-P005,"Motor valve DN 300, hall fire main: tie, spine",aft halls,1.1,480,1,LMV-06R-B/19,1.5,15,12 AWG,160,0.5,
+FV-22-P007,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-B/20,1.0,15,12 AWG,160,0.4,
+FV-22-P009,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-B/25,1.0,15,12 AWG,160,0.4,
+FV-22-P011,"Motor valve DN 250, hall fire main: tie, fabrication.",aft halls,0.8,480,1,LMV-06R-B/26,1.0,15,12 AWG,160,0.4,
+FV-22-P013,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-B/31,1.0,15,10 AWG,180,0.2,
+FV-22-P015,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/32,1.5,15,12 AWG,160,0.5,
+FV-22-P017,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-B/37,1.0,15,12 AWG,160,0.4,
+FV-22-P019,"Motor valve DN 200, hall fire main: discharge FP-.",aft halls,0.8,480,1,LMV-06R-B/38,1.0,15,12 AWG,160,0.4,
+FV-22-P021,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-B/43,1.5,15,12 AWG,160,0.5,
+FV-22-P023,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/44,1.5,15,12 AWG,160,0.5,
+FV-22-P025,"Motor valve DN 200, hall fire main: discharge FP-.",aft halls,0.8,480,1,LMV-06R-B/49,1.0,15,12 AWG,160,0.4,
+FV-22-P027,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-B/50,1.5,15,12 AWG,160,0.5,
+FV-22-P029,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/55,1.5,15,12 AWG,160,0.5,
+FV-22-P031,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-B/56,1.0,15,10 AWG,180,0.2,
+FV-22-P033,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-B/61,1.0,15,10 AWG,180,0.2,
+FV-22-P035,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/62,1.5,15,12 AWG,160,0.5,
+FV-22-P037,"Motor valve DN 250, hall fire main: cargo hold, aft",aft halls,0.8,480,1,LMV-06R-B/67,1.0,15,12 AWG,160,0.4,
+FV-22-P039,"Motor valve DN 250, hall fire main: cargo hold, aft",aft halls,0.8,480,1,LMV-06R-B/68,1.0,15,12 AWG,160,0.4,
+FV-22-P041,"Motor valve DN 250, hall fire main: tie, cargo hold",aft halls,0.8,480,1,LMV-06R-B/73,1.0,15,12 AWG,160,0.4,
+FV-22-S001,"Motor valve DN 300, hall fire main: spine cargo b.",aft halls,1.1,480,1,LMV-06R-B/74,1.5,15,12 AWG,160,0.5,
+FV-22-S003,"Motor valve DN 300, hall fire main: to the spine",aft halls,1.1,480,1,LMV-06R-B/79,1.5,15,12 AWG,160,0.5,
+FV-22-S005,"Motor valve DN 300, hall fire main: tie, spine",aft halls,1.1,480,1,LMV-06R-B/80,1.5,15,12 AWG,160,0.5,
+FV-22-S007,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-B/85,1.0,15,12 AWG,160,0.4,
+FV-22-S009,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-B/86,1.0,15,12 AWG,160,0.4,
+FV-22-S011,"Motor valve DN 250, hall fire main: tie, fabrication.",aft halls,0.8,480,1,LMV-06R-B/91,1.0,15,12 AWG,160,0.4,
+FV-22-S013,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-B/92,1.0,15,10 AWG,180,0.2,
+FV-22-S015,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/97,1.5,15,12 AWG,160,0.5,
+FV-22-S017,"Motor valve DN 250, hall fire main: fabrication hall",aft halls,0.8,480,1,LMV-06R-B/98,1.0,15,12 AWG,160,0.4,
+FV-22-S019,"Motor valve DN 200, hall fire main: discharge FP-.",aft halls,0.8,480,1,LMV-06R-B/103,1.0,15,12 AWG,160,0.4,
+FV-22-S021,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-B/104,1.5,15,12 AWG,160,0.5,
+FV-22-S023,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/109,1.5,15,12 AWG,160,0.5,
+FV-22-S025,"Motor valve DN 200, hall fire main: discharge FP-.",aft halls,0.8,480,1,LMV-06R-B/110,1.0,15,12 AWG,160,0.4,
+FV-22-S027,"Motor valve DN 300, hall fire main: to the main",aft halls,1.1,480,1,LMV-06R-B/115,1.5,15,12 AWG,160,0.5,
+FV-22-S029,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/116,1.5,15,12 AWG,160,0.5,
+FV-22-S031,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-B/121,1.0,15,10 AWG,180,0.2,
+FV-22-S033,"Motor valve DN 250, hall fire main: vehicle hold",aft halls,0.8,480,1,LMV-06R-B/122,1.0,15,10 AWG,180,0.2,
+FV-22-S035,"Motor valve DN 300, hall fire main: main",aft halls,1.1,480,1,LMV-06R-B/127,1.5,15,12 AWG,160,0.5,
+FV-22-S037,"Motor valve DN 250, hall fire main: cargo hold, aft",aft halls,0.8,480,1,LMV-06R-B/128,1.0,15,12 AWG,160,0.4,
+FV-22-S039,"Motor valve DN 250, hall fire main: cargo hold, aft",aft halls,0.8,480,1,LMV-06R-B/133,1.0,15,12 AWG,160,0.4,
+FV-22-S041,"Motor valve DN 250, hall fire main: tie, cargo hold",aft halls,0.8,480,1,LMV-06R-B/134,1.0,15,12 AWG,160,0.4,
+XV-15-37,"Motor valve, refill into the stern half",aft halls,0.8,480,1,LMV-06R-B/139,1.0,15,10 AWG,236,0.3,
+XV-22-1,"Motor valve, refill, at the fire main of the spine",aft halls,0.8,480,1,LMV-06R-B/140,1.0,15,10 AWG,236,0.3,
 DR-DISH1/A,"Drives of dish 1, one motor of each axis, circuit A",06TK04,5.2,480,2,UB-03/26,7.3,30,10 AWG,101,1.8,
 DR-DISH2/A,"Drives of dish 2, one motor of each axis, circuit A",10TS01,8.5,480,2,UB-03/31,11.9,45,8 AWG,125,2.5,
 DR-DISH2/B,"Drives of dish 2, one motor of each axis, circuit B",10TS01,8.5,480,2,UB-03/32,11.9,45,8 AWG,125,2.5,
@@ -969,9 +1131,9 @@ FWP-24-1,"Condenser water pump, fabrication hall",24EN138,9.1,480,3,USS-M-A/15,1
 PCHP-24-1,Primary chilled water pump,24EN109,8.6,480,3,USS-M-A/6,12.0,25,12 AWG,47,1.2,
 PCHP-24-3,Primary chilled water pump,24EN131,8.6,480,3,USS-M-A/8,12.0,25,12 AWG,24,0.6,
 PCHP-24-5,Primary chilled water pump,24EN110,8.6,480,3,USS-M-A/10,12.0,25,12 AWG,24,0.6,
-SCHP-24-1,Secondary chilled water pump,24EN109,25.8,480,3,USS-M-A/12,36.1,70,8 AWG,47,1.4,
-SCHP-24-3,Secondary chilled water pump,24EN131,25.8,480,3,USS-M-A/13,36.1,70,8 AWG,24,0.7,
-SCHP-24-5,Secondary chilled water pump,24EN110,25.8,480,3,USS-M-A/14,36.1,70,8 AWG,24,0.7,
+SCHP-24-1,Secondary chilled water pump,24EN109,24.5,480,3,USS-M-A/12,34.2,60,8 AWG,47,1.4,
+SCHP-24-3,Secondary chilled water pump,24EN131,24.5,480,3,USS-M-A/13,34.2,60,8 AWG,24,0.7,
+SCHP-24-5,Secondary chilled water pump,24EN110,24.5,480,3,USS-M-A/14,34.2,60,8 AWG,24,0.7,
 CH-24-2,Chiller,24EN120,400.8,480,3,USS-M-B/5,560.6,1000,2 x 500 kcmil,24,0.4,
 CH-24-4,Chiller,24EN121,400.8,480,3,USS-M-B/6,560.6,1000,2 x 500 kcmil,47,0.7,
 CH-24-6,"Chiller, standby",24EN138,400.8,480,3,USS-M-B/7,560.6,1000,2 x 500 kcmil,24,0.4,yes
@@ -984,23 +1146,23 @@ FWP-24-2,"Condenser water pump, fabrication hall, standby",24EN138,9.1,480,3,USS
 PCHP-24-2,Primary chilled water pump,24EN120,8.6,480,3,USS-M-B/8,12.0,25,12 AWG,24,0.6,
 PCHP-24-4,Primary chilled water pump,24EN121,8.6,480,3,USS-M-B/10,12.0,25,12 AWG,47,1.2,
 PCHP-24-6,"Primary chilled water pump, standby",24EN138,8.6,480,3,USS-M-B/12,12.0,25,12 AWG,24,0.6,yes
-SCHP-24-2,Secondary chilled water pump,24EN120,25.8,480,3,USS-M-B/14,36.1,70,8 AWG,24,0.7,
-SCHP-24-4,Secondary chilled water pump,24EN121,25.8,480,3,USS-M-B/15,36.1,70,8 AWG,47,1.4,
-SCHP-24-6,"Secondary chilled water pump, standby",24EN138,25.8,480,3,USS-M-B/16,36.1,70,8 AWG,24,0.7,yes
+SCHP-24-2,Secondary chilled water pump,24EN120,24.5,480,3,USS-M-B/14,34.2,60,8 AWG,24,0.7,
+SCHP-24-4,Secondary chilled water pump,24EN121,24.5,480,3,USS-M-B/15,34.2,60,8 AWG,47,1.4,
+SCHP-24-6,"Secondary chilled water pump, standby",24EN138,24.5,480,3,USS-M-B/16,34.2,60,8 AWG,24,0.7,yes
 CH-03-1,Chiller,03RC08,258.6,480,3,USS-R-A/6,361.7,700,2 x 4/0 AWG,53,0.9,
 CH-05-3,Chiller,05RC08,258.6,480,3,USS-R-A/7,361.7,700,2 x 4/0 AWG,19,0.3,
 FP-03-1,"Fire pump, reactor housing",03RC03,110.0,480,1,USS-R-A/5,153.8,1200,4/0 AWG,42,0.7,
-LXB-29-1,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-A/8,125.9,225,4/0 AWG,226,2.7,yes
-LXB-29-3,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-A/9,125.9,225,250 kcmil,272,2.9,yes
-LXB-29-5,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-A/10,125.9,225,4/0 AWG,226,2.7,yes
-LXB-29-7,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-A/11,125.9,225,250 kcmil,272,2.9,yes
+LXB-29-1,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-A/9,125.9,225,4/0 AWG,226,2.7,yes
+LXB-29-3,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-A/10,125.9,225,250 kcmil,272,2.9,yes
+LXB-29-5,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-A/11,125.9,225,4/0 AWG,226,2.7,yes
+LXB-29-7,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-A/12,125.9,225,250 kcmil,272,2.9,yes
 SBP-15-2,"Spray and hose booster, upper engine plant and.",deck 15,55.0,480,1,USS-R-A/4,76.9,600,2/0 AWG,214,2.8,yes
 CH-04-2,Chiller,04RC08,258.6,480,3,USS-R-B/6,361.7,700,2 x 4/0 AWG,35,0.6,
 CH-06-4,"Chiller, standby",06RC10,258.6,480,3,USS-R-B/7,361.7,700,2 x 4/0 AWG,29,0.5,yes
 FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110.0,480,1,USS-R-B/5,153.8,1200,4/0 AWG,52,0.9,yes
-LXB-29-2,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-B/8,125.9,225,4/0 AWG,232,2.7,yes
-LXB-29-4,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-B/9,125.9,225,300 kcmil,288,2.7,yes
-LXB-29-6,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-B/10,125.9,225,4/0 AWG,232,2.7,yes
-LXB-29-8,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-B/11,125.9,225,300 kcmil,288,2.7,yes
+LXB-29-2,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-B/10,125.9,225,4/0 AWG,232,2.7,yes
+LXB-29-4,"Emergency blower of the lead exchanger shells, s.",aft halls,90.0,480,1,USS-R-B/11,125.9,225,300 kcmil,288,2.7,yes
+LXB-29-6,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-B/12,125.9,225,4/0 AWG,232,2.7,yes
+LXB-29-8,"Emergency blower of the lead exchanger shells, p.",aft halls,90.0,480,1,USS-R-B/13,125.9,225,300 kcmil,288,2.7,yes
 SBP-15-1,"Spray and hose booster, upper engine plant and.",deck 15,55.0,480,1,USS-R-B/4,76.9,600,2/0 AWG,206,2.7,
-SHP-29-1,"Heat pump of the shield tank, port cold bay, only.",aft halls,136.0,480,4,USS-R-B/12,190.2,350,600 kcmil,355,3.5,
+SHP-29-1,"Heat pump of the shield tank, port cold bay",aft halls,135.7,480,4,USS-R-B/8,189.8,350,600 kcmil,355,3.5,
