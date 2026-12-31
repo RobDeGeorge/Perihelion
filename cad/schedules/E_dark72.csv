@@ -1,4 +1,4 @@
 from h,to h,kW,state,what is off,t hydrogen
-0.0,1.0,9529,All that is essential,Class 4 is off. The crew starts a set again,0.52
-1.0,24.0,7691,Chillers down,"Steps 2 and 3: kitchens, laundries, three of four chillers",9.66
-24.0,72.0,4135,"Life safety, critical, fans",Step 4 but for fans and heating water. No fire pump runs,10.84
+0.0,1.0,8682,All that is essential,Class 4 is off. The crew starts a set again,0.47
+1.0,24.0,6840,Chillers down,"Steps 2 and 3: kitchens, laundries, three of four chillers",8.59
+24.0,72.0,3351,"Life safety, critical, fans",Step 4 but for fans and heating water. No fire pump runs,8.78

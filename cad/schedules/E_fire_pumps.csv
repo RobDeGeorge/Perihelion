@@ -1,8 +1,8 @@
 Tag,Name,Room,kW,hp,Table A,125 % A,Locked rotor A,From,Breaker A,Wire,m,Start drop %,Run drop %
-FP-03-1,"Fire pump, reactor housing",03RC03,110,150,180,225,"1,085",USS-R-A/5,1200,4/0 AWG,42,2.8,0.7
-FP-03-1,"Fire pump, reactor housing",03RC03,110,150,180,225,"1,085",USS-R-B,1200,4/0 AWG,107,5.7,1.8
-FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110,150,180,225,"1,085",USS-R-B/5,1200,4/0 AWG,52,3.2,0.9
-FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110,150,180,225,"1,085",USS-R-A,1200,4/0 AWG,118,6.1,2.0
+FP-03-1,"Fire pump, reactor housing",03RC03,110,150,180,225,"1,085",USS-R-A/5,1200,4/0 AWG,42,3.1,0.7
+FP-03-1,"Fire pump, reactor housing",03RC03,110,150,180,225,"1,085",USS-R-B,1200,4/0 AWG,107,6.0,1.8
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110,150,180,225,"1,085",USS-R-B/5,1200,4/0 AWG,52,3.6,0.9
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110,150,180,225,"1,085",USS-R-A,1200,4/0 AWG,118,6.5,2.0
 FP-12-1,"Fire pump, tower",12TC03,132,200,240,300,"1,450",USS-L-A/1,1600,350 kcmil,157,10.1,2.6
 FP-12-1,"Fire pump, tower",12TC03,132,200,240,300,"1,450",USS-L-B,1600,400 kcmil,184,11.1,2.8
 FP-12-2,"Fire pump, tower (standby)",12TC03,132,200,240,300,"1,450",USS-L-B/1,1600,400 kcmil,184,11.1,2.8
@@ -19,7 +19,7 @@ MP-12-1A,Water mist pump,12TC03,75,100,124,155,725,USS-L-A/2,800,2/0 AWG,157,7.0
 MP-12-1A,Water mist pump,12TC03,75,100,124,155,725,USS-L-B,800,3/0 AWG,184,7.2,2.5
 MP-12-1B,Water mist pump (standby),12TC03,75,100,124,155,725,USS-L-B/2,800,3/0 AWG,184,7.2,2.5
 MP-12-1B,Water mist pump (standby),12TC03,75,100,124,155,725,USS-L-A,800,2/0 AWG,157,7.0,2.6
-SBP-15-1,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark",deck 15,55,75,96,120,543,USS-R-B/4,600,2/0 AWG,206,6.5,2.7
-SBP-15-1,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark",deck 15,55,75,96,120,543,USS-R-A,600,2/0 AWG,206,6.5,2.7
-SBP-15-2,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark (standby)",deck 15,55,75,96,120,543,USS-R-A/4,600,2/0 AWG,214,6.8,2.8
-SBP-15-2,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark (standby)",deck 15,55,75,96,120,543,USS-R-B,600,2/0 AWG,214,6.8,2.8
+SBP-15-1,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark",deck 15,55,75,96,120,543,USS-R-B/4,600,2/0 AWG,206,6.7,2.7
+SBP-15-1,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark",deck 15,55,75,96,120,543,USS-R-A,600,2/0 AWG,206,6.7,2.7
+SBP-15-2,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark (standby)",deck 15,55,75,96,120,543,USS-R-A/4,600,2/0 AWG,214,6.9,2.8
+SBP-15-2,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark (standby)",deck 15,55,75,96,120,543,USS-R-B,600,2/0 AWG,214,6.9,2.8

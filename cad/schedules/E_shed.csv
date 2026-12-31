@@ -208,9 +208,8 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,SC-24F,Corridor sockets deck 24,DB-24F-A/7,4,0.92
 1,A,SC-24F,Corridor sockets deck 24,DB-24F-A/8,4,0.46
 1,A,SC-24F,Corridor sockets deck 24,DB-24F-A/9,4,0.92
-1,A,SC-24G,Corridor sockets deck 24,DB-24G-A/12,4,0.46
 1,A,SC-24G,Corridor sockets deck 24,DB-24G-A/7,4,0.92
-1,A,SO-24EK10,Sockets,DB-24G-A/8,4,1.39
+1,A,SC-24G,Corridor sockets deck 24,DB-24G-A/8,4,0.46
 1,A,SC-24G,Corridor sockets deck 24,DB-24G-A/9,4,0.92
 1,A,SO-24EN04,Sockets,DB-24H-A/10,4,0.92
 1,A,SO-24EN13,Sockets,DB-24H-A/11,4,0.92
@@ -246,9 +245,14 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,SO-04RK02,Sockets,DL-04R-2/3,4,1.08
 1,A,SO-04RK03,Sockets,DL-04RD-2/1,4,1.23
 1,A,SO-04RK04,Sockets,DL-04RD-2/3,4,0.77
+1,A,SO-06TC25,Sockets,DL-06-2/1,4,0.46
+1,A,SO-06TC16,Sockets,DL-06-2/5,4,0.31
+1,A,SO-06TC20,Sockets,DL-06-2/5,4,0.77
+1,A,SO-06TC26,Sockets,DL-06-2/6,4,0.46
+1,A,SO-06TF01,Sockets,DL-06-2/6,4,0.62
+1,A,SO-06TK02,Sockets,DL-06-2/8,4,1.39
+1,A,SO-06TK01,Sockets,DL-06-2/9,4,1.39
 1,A,SO-06RP06,Sockets,DL-06R-2/4,4,0.62
-1,A,SO-06RS03,Sockets,DL-06RD-2/1,4,0.62
-1,A,SO-06RP03,Sockets,DL-06RD-5/1,4,0.62
 1,A,SO-07TS03,Sockets,DL-07-2/14,4,1.54
 1,A,SO-07TC18,Sockets,DL-07-2/3,4,1.23
 1,A,SO-07TK03,Sockets,DL-07-2/4,4,1.08
@@ -341,40 +345,39 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,SO-23EN115,Sockets,DL-23G-5/2,4,1.08
 1,A,SO-23EN114,Sockets,DL-23G-5/4,4,1.08
 1,A,SO-23EN96,Sockets,DL-23G-5/5,4,1.08
-1,A,SO-23EK10,Sockets,DL-23G-7/1,4,0.62
-1,A,SO-23EN104,Sockets,DL-23G-7/4,4,0.62
+1,A,SO-23EK10,Sockets,DL-23G-6/1,4,0.62
+1,A,SO-23EN104,Sockets,DL-23G-6/1,4,0.62
 1,A,SO-24EK08,Sockets,DL-24D-1/1,4,0.62
 1,A,SO-24EK06,Sockets,DL-24D-1/11,4,0.62
 1,A,SO-24EK04,Sockets,DL-24D-1/4,4,0.31
 1,A,SO-24EP04,Sockets,DL-24D-1/6,4,0.62
 1,A,SO-24EP02,Sockets,DL-24G-1/4,4,0.62
-1,A,SO-24EK12,Sockets,DL-24G-3/1,4,0.92
+1,A,SO-24EK10,Sockets,DL-24G-3/2,4,1.39
+1,A,SO-24EK12,Sockets,DL-24G-3/6,4,0.92
 1,A,LT-03TK02,Lights,HB-03-A/20,4,0.24
 1,A,LT-03TK03,Lights,HB-03-A/20,4,0.15
 1,A,LT-03TK05,Lights,HB-03-A/20,4,0.15
 1,A,LT-03TP02,Lights,HB-03-A/20,4,0.13
 1,A,UV-03-1,UV-C lamps,HB-03-A/22,4,0.26
-1,A,FCU-03TC01,Fan coil unit,HB-03-A/24,4,0.02
+1,A,FCU-03TC01,Fan coil unit,HB-03-A/24,4,0.01
 1,A,FCU-03TC08,Fan coil unit,HB-03-A/24,4,0.01
-1,A,FCU-03TK01,Fan coil unit,HB-03-A/24,4,0.08
-1,A,FCU-03TK04,Fan coil unit,HB-03-A/24,4,0.09
+1,A,FCU-03TK01,Fan coil unit,HB-03-A/24,4,0.07
+1,A,FCU-03TK04,Fan coil unit,HB-03-A/24,4,0.08
 1,A,FCU-03TS02,Fan coil unit,HB-03-A/24,4,0.01
-1,A,FCU-03RC03,Fan coil unit,HB-03R-A/13,4,0.19
-1,A,FCU-03RC06-1,Fan coil unit,HB-03R-A/13,4,0.16
-1,A,FCU-03RC06-2,Fan coil unit,HB-03R-A/13,4,0.16
-1,A,FCU-03RC09-1,Fan coil unit,HB-03R-A/13,4,0.1
-1,A,FCU-03RC09-2,Fan coil unit,HB-03R-A/13,4,0.1
-1,A,FCU-03RK01,Fan coil unit,HB-03R-A/13,4,0.04
-1,A,FCU-03RS06,Fan coil unit,HB-03R-A/13,4,0.12
-1,A,FCU-03RC11-1,Fan coil unit,HB-03R-A/15,4,0.11
-1,A,FCU-03RC11-2,Fan coil unit,HB-03R-A/15,4,0.11
-1,A,FCU-03RC13-1,Fan coil unit,HB-03R-A/15,4,0.11
-1,A,FCU-03RC13-2,Fan coil unit,HB-03R-A/15,4,0.11
-1,A,FCU-03RS04,Fan coil unit,HB-03R-A/15,4,0.12
-1,A,FCU-03RS05-1,Fan coil unit,HB-03R-A/15,4,0.13
-1,A,FCU-03RS05-2,Fan coil unit,HB-03R-A/15,4,0.13
-1,A,FCU-03RC22-1,Fan coil unit,HB-03RD-A/10,4,0.12
-1,A,FCU-03RC22-2,Fan coil unit,HB-03RD-A/10,4,0.12
+1,A,FCU-03RC11,Fan coil unit,HB-03R-A/13,4,0.2
+1,A,FCU-03RC13-1,Fan coil unit,HB-03R-A/13,4,0.11
+1,A,FCU-03RC13-2,Fan coil unit,HB-03R-A/13,4,0.11
+1,A,FCU-03RS04,Fan coil unit,HB-03R-A/13,4,0.1
+1,A,FCU-03RS05-1,Fan coil unit,HB-03R-A/13,4,0.13
+1,A,FCU-03RS05-2,Fan coil unit,HB-03R-A/13,4,0.13
+1,A,FCU-03RS06,Fan coil unit,HB-03R-A/13,4,0.1
+1,A,FCU-03RC03,Fan coil unit,HB-03R-A/15,4,0.18
+1,A,FCU-03RC06-1,Fan coil unit,HB-03R-A/15,4,0.15
+1,A,FCU-03RC06-2,Fan coil unit,HB-03R-A/15,4,0.15
+1,A,FCU-03RC09,Fan coil unit,HB-03R-A/15,4,0.19
+1,A,FCU-03RK01,Fan coil unit,HB-03R-A/15,4,0.04
+1,A,FCU-03RC22-1,Fan coil unit,HB-03RD-A/10,4,0.11
+1,A,FCU-03RC22-2,Fan coil unit,HB-03RD-A/10,4,0.11
 1,A,FCU-03RK05,Fan coil unit,HB-03RD-A/10,4,0.01
 1,A,LT-03RK06,Lights,HB-03RD-A/8,4,0.13
 1,A,LT-03RK07,Lights,HB-03RD-A/8,4,0.19
@@ -386,15 +389,15 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-04TP01,Lights,HB-04-A/32,4,0.14
 1,A,LT-04TP02,Lights,HB-04-A/32,4,0.13
 1,A,FCU-04TA02,Fan coil unit,HB-04-A/34,4,0.01
-1,A,FCU-04TC01,Fan coil unit,HB-04-A/34,4,0.1
+1,A,FCU-04TC01,Fan coil unit,HB-04-A/34,4,0.09
 1,A,FCU-04TC04,Fan coil unit,HB-04-A/34,4,0.04
 1,A,FCU-04TC09,Fan coil unit,HB-04-A/34,4,0.01
 1,A,FCU-04TC10,Fan coil unit,HB-04-A/34,4,0.01
 1,A,FCU-04TC11,Fan coil unit,HB-04-A/34,4,0.03
-1,A,FCU-04TK04,Fan coil unit,HB-04-A/34,4,0.13
-1,A,FCU-04TS01,Fan coil unit,HB-04-A/34,4,0.12
+1,A,FCU-04TK04,Fan coil unit,HB-04-A/34,4,0.12
+1,A,FCU-04TS01,Fan coil unit,HB-04-A/34,4,0.1
 1,A,UV-04-1,UV-C lamps,HB-04-A/36,4,0.31
-1,A,FCU-04TK01,Fan coil unit,HB-04-A/39,4,0.19
+1,A,FCU-04TK01,Fan coil unit,HB-04-A/39,4,0.18
 1,A,FCU-04TS02,Fan coil unit,HB-04-A/39,4,0.01
 1,A,LT-04TK03,Lights,HB-04-A/41,4,0.23
 1,A,EQ-04TK03,Equipment,HB-04-A/7,4,3.57
@@ -411,31 +414,31 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-05TK03,Lights,HB-05-A/19,4,0.26
 1,A,LT-05TK06,Lights,HB-05-A/19,4,0.18
 1,A,LT-05TK04,Lights,HB-05-A/22,4,0.21
-1,A,FCU-05TC01,Fan coil unit,HB-05-A/23,4,0.02
-1,A,FCU-05TC04,Fan coil unit,HB-05-A/23,4,0.06
+1,A,FCU-05TC01,Fan coil unit,HB-05-A/23,4,0.01
+1,A,FCU-05TC04,Fan coil unit,HB-05-A/23,4,0.05
 1,A,FCU-05TC09,Fan coil unit,HB-05-A/23,4,0.01
-1,A,FCU-05TC12,Fan coil unit,HB-05-A/23,4,0.03
+1,A,FCU-05TC12,Fan coil unit,HB-05-A/23,4,0.02
 1,A,FCU-05TC13,Fan coil unit,HB-05-A/23,4,0.01
-1,A,FCU-05TK05,Fan coil unit,HB-05-A/23,4,0.07
-1,A,FCU-05TS01,Fan coil unit,HB-05-A/23,4,0.07
-1,A,FCU-05TS02,Fan coil unit,HB-05-A/23,4,0.05
+1,A,FCU-05TK05,Fan coil unit,HB-05-A/23,4,0.06
+1,A,FCU-05TS01,Fan coil unit,HB-05-A/23,4,0.06
+1,A,FCU-05TS02,Fan coil unit,HB-05-A/23,4,0.04
 1,A,UV-05-1,UV-C lamps,HB-05-A/24,4,0.28
-1,A,FCU-05TK01,Fan coil unit,HB-05-A/27,4,0.06
+1,A,FCU-05TK01,Fan coil unit,HB-05-A/27,4,0.05
 1,A,FCU-05TK02,Fan coil unit,HB-05-A/27,4,0.01
-1,A,FCU-05TS03,Fan coil unit,HB-05-A/27,4,0.07
-1,A,FCU-05RC03,Fan coil unit,HB-05R-A/13,4,0.18
-1,A,FCU-05RK01,Fan coil unit,HB-05R-A/13,4,0.04
-1,A,FCU-05RS07,Fan coil unit,HB-05R-A/13,4,0.07
+1,A,FCU-05TS03,Fan coil unit,HB-05-A/27,4,0.06
+1,A,FCU-05RC03,Fan coil unit,HB-05R-A/13,4,0.16
+1,A,FCU-05RK01,Fan coil unit,HB-05R-A/13,4,0.03
+1,A,FCU-05RS07,Fan coil unit,HB-05R-A/13,4,0.06
 1,A,FCU-05RS08,Fan coil unit,HB-05R-A/13,4,0.01
 1,A,LT-05RK06,Lights,HB-05RD-A/13,4,0.16
 1,A,LT-05RK10,Lights,HB-05RD-A/13,4,0.18
 1,A,LT-05RK07,Lights,HB-05RD-A/15,4,0.08
 1,A,LT-05RK08,Lights,HB-05RD-A/15,4,0.19
 1,A,FCU-05RK05,Fan coil unit,HB-05RD-A/18,4,0.01
-1,A,UV-06-1,UV-C lamps,HB-06-A/25,4,0.38
-1,A,LT-06TC19,Lights,HB-06-A/29,4,0.08
-1,A,FCU-06RC03,Fan coil unit,HB-06R-A/138,4,0.1
-1,A,FCU-06RS09,Fan coil unit,HB-06R-A/138,4,0.01
+1,A,UV-06-1,UV-C lamps,HB-06-A/33,4,0.26
+1,A,LT-06TC19,Lights,HB-06-A/35,4,0.08
+1,A,FCU-06RC03,Fan coil unit,HB-06R-A/119,4,0.09
+1,A,FCU-06RS09,Fan coil unit,HB-06R-A/119,4,0.01
 1,A,ENP-15-LT1,"Upper engine plant: lights and sockets A, allowance",HB-06R-A/2,4,3.24
 1,A,NAC-32-LT1,"Nacelle drive, starboard: lights and sockets A, allowance",HB-06R-A/26,4,9.5
 1,A,NAC-32-LT3,"Nacelle drive, port: lights and sockets A, allowance",HB-06R-A/31,4,9.5
@@ -447,22 +450,28 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,SHT-13-LN1,"Shield tank, tunnel and dome: normal lights, allowance",HB-06R-A/55,4,0.89
 1,A,GLP-36-1,"Glycol pump of the nitrogen loop, M-269",HB-06R-A/67,4,5.04
 1,A,ENP-35-LT1,"Lower engine plant: lights and sockets A, allowance",HB-06R-A/8,4,3.24
-1,A,SU-32-3,"Sump pump, propellant hall starboard, no spark",HB-06R-A/86,4,1.67
-1,A,SU-35-2A,"Sump pump, cistern",HB-06R-A/91,4,1.35
-1,A,LT-06RK06,Lights,HB-06RD-A/13,4,0.21
-1,A,LT-06RK07,Lights,HB-06RD-A/13,4,0.24
-1,A,LT-06RK08,Lights,HB-06RD-A/13,4,0.1
-1,A,LT-06RK10,Lights,HB-06RD-A/13,4,0.19
-1,A,FCU-06RC24-1,Fan coil unit,HB-06RD-A/15,4,0.16
-1,A,FCU-06RC24-2,Fan coil unit,HB-06RD-A/15,4,0.16
-1,A,FCU-06RK03,Fan coil unit,HB-06RD-A/15,4,0.01
-1,A,FCU-06RK04,Fan coil unit,HB-06RD-A/15,4,0.02
-1,A,FCU-06RK05,Fan coil unit,HB-06RD-A/15,4,0.02
-1,A,FCU-06RK09,Fan coil unit,HB-06RD-A/15,4,0.02
-1,A,FCU-06RS01-1,Fan coil unit,HB-06RD-A/15,4,0.13
-1,A,FCU-06RS01-2,Fan coil unit,HB-06RD-A/15,4,0.13
-1,A,FCU-06RC17-1,Fan coil unit,HB-06RD-A/17,4,0.13
-1,A,FCU-06RC17-2,Fan coil unit,HB-06RD-A/17,4,0.13
+1,A,SU-32-3,"Sump pump, propellant hall starboard, no spark",HB-06R-A/85,4,1.67
+1,A,SU-35-2A,"Sump pump, cistern",HB-06R-A/86,4,1.35
+1,A,UVS-06-1,"UV lamps, shield water",HB-06RD-A/1,4,3.24
+1,A,FCU-06RC17-1,Fan coil unit,HB-06RD-A/14,4,0.12
+1,A,FCU-06RC17-2,Fan coil unit,HB-06RD-A/14,4,0.12
+1,A,FCU-06RS01-1,Fan coil unit,HB-06RD-A/14,4,0.13
+1,A,FCU-06RS01-2,Fan coil unit,HB-06RD-A/14,4,0.13
+1,A,FCU-06RS03,Fan coil unit,HB-06RD-A/14,4,0.01
+1,A,FCU-06RS04-1,Fan coil unit,HB-06RD-A/14,4,0.13
+1,A,FCU-06RS04-2,Fan coil unit,HB-06RD-A/14,4,0.13
+1,A,LT-06RK06,Lights,HB-06RD-A/16,4,0.21
+1,A,LT-06RK07,Lights,HB-06RD-A/16,4,0.24
+1,A,LT-06RK08,Lights,HB-06RD-A/16,4,0.1
+1,A,LT-06RK10,Lights,HB-06RD-A/16,4,0.19
+1,A,FCU-06RC19-1,Fan coil unit,HB-06RD-A/18,4,0.15
+1,A,FCU-06RC19-2,Fan coil unit,HB-06RD-A/18,4,0.15
+1,A,FCU-06RC24-1,Fan coil unit,HB-06RD-A/18,4,0.15
+1,A,FCU-06RC24-2,Fan coil unit,HB-06RD-A/18,4,0.15
+1,A,FCU-06RK03,Fan coil unit,HB-06RD-A/18,4,0.01
+1,A,FCU-06RK04,Fan coil unit,HB-06RD-A/18,4,0.01
+1,A,FCU-06RK05,Fan coil unit,HB-06RD-A/18,4,0.01
+1,A,FCU-06RK09,Fan coil unit,HB-06RD-A/18,4,0.01
 1,A,EQ-07TK02,Equipment,HB-07-A/1,4,4.71
 1,A,LT-07TF01,Lights,HB-07-A/25,4,0.13
 1,A,LT-07TK02,Lights,HB-07-A/25,4,0.32
@@ -472,18 +481,18 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-08TP05,Lights,HB-08-A/23,4,0.24
 1,A,FCU-08TF01,Fan coil unit,HB-08-A/24,4,0.03
 1,A,LT-09TC25,Lights,HB-09-A/22,4,0.06
-1,A,FCU-10TC17,Fan coil unit,HB-10-A/23,4,0.05
-1,A,FCU-10TC30,Fan coil unit,HB-10-A/23,4,0.02
+1,A,FCU-10TC17,Fan coil unit,HB-10-A/23,4,0.04
+1,A,FCU-10TC30,Fan coil unit,HB-10-A/23,4,0.01
 1,A,FCU-10TC40,Fan coil unit,HB-10-A/23,4,0.04
 1,A,FCU-10TC43,Fan coil unit,HB-10-A/23,4,0.01
-1,A,FCU-10TS06,Fan coil unit,HB-10-A/23,4,0.19
+1,A,FCU-10TS06,Fan coil unit,HB-10-A/23,4,0.17
 1,A,UV-10-2,UV-C lamps,HB-10-A/24,4,0.29
-1,A,FCU-11TC10,Fan coil unit,HB-11-A/15,4,0.15
-1,A,FCU-11TC27,Fan coil unit,HB-11-A/15,4,0.02
-1,A,FCU-12TC13,Fan coil unit,HB-12-A/15,4,0.04
-1,A,FCU-12TC27,Fan coil unit,HB-12-A/15,4,0.02
-1,A,FCU-13TC10,Fan coil unit,HB-13-A/28,4,0.15
-1,A,FCU-13TC28,Fan coil unit,HB-13-A/28,4,0.02
+1,A,FCU-11TC10,Fan coil unit,HB-11-A/15,4,0.14
+1,A,FCU-11TC27,Fan coil unit,HB-11-A/15,4,0.01
+1,A,FCU-12TC13,Fan coil unit,HB-12-A/15,4,0.02
+1,A,FCU-12TC27,Fan coil unit,HB-12-A/15,4,0.01
+1,A,FCU-13TC10,Fan coil unit,HB-13-A/28,4,0.14
+1,A,FCU-13TC28,Fan coil unit,HB-13-A/28,4,0.01
 1,A,WH-13-3,Storage heater tower low,HB-13-A/301,4,24.3
 1,A,SPB-26-TR1,"Cargo tram, starboard, allowance",HB-23-A/13,4,8.1
 1,A,SPB-26-TR2,"Cargo tram, port, allowance",HB-23-A/14,4,8.1
@@ -498,15 +507,15 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,SPB-26-LT3,"Spine cargo bays, port: lights and sockets A, allowance",HB-23-A/8,4,7.52
 1,A,LT-23EN32,Lights,HB-23D-A/19,4,0.42
 1,A,LT-23EN38,Lights,HB-23D-A/19,4,0.24
-1,A,FCU-23EN32,Fan coil unit,HB-23D-A/23,4,0.05
-1,A,FCU-23EN38,Fan coil unit,HB-23D-A/23,4,0.03
+1,A,FCU-23EN32,Fan coil unit,HB-23D-A/23,4,0.03
+1,A,FCU-23EN38,Fan coil unit,HB-23D-A/23,4,0.01
 1,A,LT-23EN56,Lights,HB-23E-A/16,4,0.08
 1,A,LT-23EN57,Lights,HB-23E-A/16,4,0.05
-1,A,FCU-23EN78,Fan coil unit,HB-23F-A/31,4,0.15
-1,A,FCU-23EN87-1,Fan coil unit,HB-23F-A/31,4,0.2
-1,A,FCU-23EN87-2,Fan coil unit,HB-23F-A/31,4,0.2
+1,A,FCU-23EN78,Fan coil unit,HB-23F-A/31,4,0.13
+1,A,FCU-23EN87-1,Fan coil unit,HB-23F-A/31,4,0.19
+1,A,FCU-23EN87-2,Fan coil unit,HB-23F-A/31,4,0.19
 1,A,LAC-23EN87,Local air cleaner,HB-23F-A/31,4,0.3
-1,A,FCU-23EN75,Fan coil unit,HB-23F-A/36,4,0.17
+1,A,FCU-23EN75,Fan coil unit,HB-23F-A/36,4,0.15
 1,A,FAB-23-1,Fabrication hall unit fan,HB-23G-A/1,4,4.03
 1,A,SPB-26-1,Spine cargo bays unit fan,HB-23G-A/14,4,1.01
 1,A,SPB-26-11,Spine cargo bays unit fan,HB-23G-A/19,4,1.01
@@ -518,31 +527,31 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,UV-23-9,UV-C lamps,HB-23G-A/64,4,0.32
 1,A,LT-23EN82,Lights,HB-23G-A/66,4,0.24
 1,A,FCU-22-1,"Fan coil unit, corridor of deck 22",HB-23G-A/71,4,0.11
-1,A,LT-23EN13,Lights,HB-23H-A/32,4,0.26
-1,A,LT-23EN14,Lights,HB-23H-A/32,4,0.24
-1,A,LT-23EN15,Lights,HB-23H-A/32,4,0.24
-1,A,LT-23EN16,Lights,HB-23H-A/34,4,0.24
-1,A,FCU-23EN02,Fan coil unit,HB-23H-A/36,4,0.03
-1,A,FCU-23EN03-1,Fan coil unit,HB-23H-A/36,4,0.15
-1,A,FCU-23EN03-2,Fan coil unit,HB-23H-A/36,4,0.15
-1,A,FCU-23EN04-1,Fan coil unit,HB-23H-A/36,4,0.11
-1,A,FCU-23EN12,Fan coil unit,HB-23H-A/36,4,0.03
-1,A,FCU-23EN13,Fan coil unit,HB-23H-A/36,4,0.03
-1,A,FCU-23EN14,Fan coil unit,HB-23H-A/36,4,0.03
+1,A,LT-23EN16,Lights,HB-23H-A/32,4,0.24
+1,A,LT-23EN13,Lights,HB-23H-A/34,4,0.26
+1,A,LT-23EN14,Lights,HB-23H-A/34,4,0.24
+1,A,LT-23EN15,Lights,HB-23H-A/34,4,0.24
+1,A,FCU-23EN02,Fan coil unit,HB-23H-A/36,4,0.02
+1,A,FCU-23EN03-1,Fan coil unit,HB-23H-A/36,4,0.14
+1,A,FCU-23EN03-2,Fan coil unit,HB-23H-A/36,4,0.14
+1,A,FCU-23EN04-1,Fan coil unit,HB-23H-A/36,4,0.1
+1,A,FCU-23EN12,Fan coil unit,HB-23H-A/36,4,0.02
+1,A,FCU-23EN13,Fan coil unit,HB-23H-A/36,4,0.02
+1,A,FCU-23EN14,Fan coil unit,HB-23H-A/36,4,0.01
 1,A,LAC-23EN03,Local air cleaner,HB-23H-A/36,4,0.3
 1,A,LAC-23EN05,Local air cleaner,HB-23H-A/37,4,0.3
-1,A,FCU-23EN01,Fan coil unit,HB-23H-A/39,4,0.02
-1,A,FCU-23EN11,Fan coil unit,HB-23H-A/39,4,0.03
-1,A,FCU-23EN21,Fan coil unit,HB-23H-A/39,4,0.03
-1,A,FCU-23EN23,Fan coil unit,HB-23H-A/39,4,0.04
-1,A,FCU-23ES09,Fan coil unit,HB-23H-A/39,4,0.16
+1,A,FCU-23EN01,Fan coil unit,HB-23H-A/39,4,0.01
+1,A,FCU-23EN11,Fan coil unit,HB-23H-A/39,4,0.02
+1,A,FCU-23EN21,Fan coil unit,HB-23H-A/39,4,0.01
+1,A,FCU-23EN23,Fan coil unit,HB-23H-A/39,4,0.02
+1,A,FCU-23ES09,Fan coil unit,HB-23H-A/39,4,0.14
 1,A,FCU-23ES11,Fan coil unit,HB-23H-A/39,4,0.03
-1,A,FCU-23ES12,Fan coil unit,HB-23H-A/39,4,0.04
-1,A,FCU-23ES13,Fan coil unit,HB-23H-A/39,4,0.04
-1,A,FCU-23EN04-2,Fan coil unit,HB-23H-A/41,4,0.11
+1,A,FCU-23ES12,Fan coil unit,HB-23H-A/39,4,0.03
+1,A,FCU-23ES13,Fan coil unit,HB-23H-A/39,4,0.03
+1,A,FCU-23EN04-2,Fan coil unit,HB-23H-A/41,4,0.1
 1,A,FCU-23EN05-1,Fan coil unit,HB-23H-A/41,4,0.11
 1,A,FCU-23EN05-2,Fan coil unit,HB-23H-A/41,4,0.11
-1,A,FCU-23EN15,Fan coil unit,HB-23H-A/41,4,0.03
+1,A,FCU-23EN15,Fan coil unit,HB-23H-A/41,4,0.01
 1,A,LAC-23EN04,Local air cleaner,HB-23H-A/41,4,0.3
 1,A,UV-23-8,UV-C lamps,HB-23H-A/42,4,0.27
 1,A,LT-23EN09,Lights,HB-23J-A/19,4,0.26
@@ -553,57 +562,57 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-23EN24,Lights,HB-23J-A/21,4,0.29
 1,A,CAU-24EN63-1,Crop air unit,HB-24-A/19,4,0.24
 1,A,CAU-24EN63-2,Crop air unit,HB-24-A/19,4,0.24
-1,A,CAU-24EN71-1,Crop air unit,HB-24-A/19,4,0.09
-1,A,CAU-24EN71-2,Crop air unit,HB-24-A/19,4,0.09
-1,A,FCU-24EM04,Fan coil unit,HB-24-A/19,4,0.09
+1,A,CAU-24EN71-1,Crop air unit,HB-24-A/19,4,0.08
+1,A,CAU-24EN71-2,Crop air unit,HB-24-A/19,4,0.08
+1,A,FCU-24EM04,Fan coil unit,HB-24-A/19,4,0.08
+1,A,FCU-24EN42,Fan coil unit,HB-24-A/19,4,0.08
 1,A,FCU-24EN53,Fan coil unit,HB-24-A/19,4,0.05
-1,A,FCU-24EN42,Fan coil unit,HB-24-A/21,4,0.09
-1,A,FCU-24EN43,Fan coil unit,HB-24-A/21,4,0.14
-1,A,FCU-24EN55,Fan coil unit,HB-24-A/21,4,0.01
-1,A,LT-24EN56,Lights,HB-24-A/24,4,0.06
-1,A,LT-24EN30,Lights,HB-24D-A/14,4,0.42
-1,A,LT-24EN33,Lights,HB-24D-A/14,4,0.42
-1,A,LT-24EP06,Lights,HB-24D-A/14,4,0.13
-1,A,CAU-24EN58-2,Crop air unit,HB-24E-A/14,4,0.32
-1,A,CAU-24EN61-1,Crop air unit,HB-24E-A/14,4,0.25
-1,A,CAU-24EN61-2,Crop air unit,HB-24E-A/14,4,0.25
-1,A,FCU-24EK03,Fan coil unit,HB-24E-A/14,4,0.01
-1,A,FCU-24EN37,Fan coil unit,HB-24E-A/14,4,0.05
-1,A,CAU-24EN40-1,Crop air unit,HB-24E-A/16,4,0.35
-1,A,CAU-24EN40-2,Crop air unit,HB-24E-A/16,4,0.35
-1,A,FCU-24EN29,Fan coil unit,HB-24E-A/16,4,0.05
-1,A,FCU-24EN32,Fan coil unit,HB-24E-A/16,4,0.05
-1,A,CAU-24EN62-1,Crop air unit,HB-24E-A/18,4,0.19
-1,A,CAU-24EN62-2,Crop air unit,HB-24E-A/18,4,0.19
-1,A,FCU-24EN35,Fan coil unit,HB-24E-A/18,4,0.1
-1,A,FCU-24EN38,Fan coil unit,HB-24E-A/18,4,0.16
-1,A,FCU-24ES06,Fan coil unit,HB-24E-A/18,4,0.01
-1,A,CAU-24EN73-1,Crop air unit,HB-24E-A/19,4,0.31
-1,A,CAU-24EN73-2,Crop air unit,HB-24E-A/19,4,0.31
-1,A,FCU-24EK07,Fan coil unit,HB-24E-A/19,4,0.01
-1,A,CAU-24EN41-1,Crop air unit,HB-24E-A/20,4,0.38
-1,A,CAU-24EN57-2,Crop air unit,HB-24E-A/21,4,0.3
-1,A,CAU-24EN58-1,Crop air unit,HB-24E-A/21,4,0.32
-1,A,FCU-24ES04,Fan coil unit,HB-24E-A/21,4,0.01
-1,A,CAU-24EN75-1,Crop air unit,HB-24E-A/22,4,0.38
-1,A,CAU-24EN57-1,Crop air unit,HB-24E-A/23,4,0.3
-1,A,CAU-24EN74-2,Crop air unit,HB-24E-A/23,4,0.33
-1,A,FCU-24EK05,Fan coil unit,HB-24E-A/23,4,0.01
-1,A,CAU-24EN73-3,Crop air unit,HB-24E-A/24,4,0.31
-1,A,CAU-24EN74-1,Crop air unit,HB-24E-A/24,4,0.33
-1,A,CAU-24EN41-2,Crop air unit,HB-24E-A/25,4,0.38
-1,A,LT-24EN32,Lights,HB-24E-A/26,4,0.42
-1,A,CAU-24EN59-1,Crop air unit,HB-24E-A/27,4,0.36
-1,A,CAU-24EN59-2,Crop air unit,HB-24E-A/28,4,0.36
-1,A,CAU-24EN75-2,Crop air unit,HB-24E-A/29,4,0.38
-1,A,CAU-24EN60-1,Crop air unit,HB-24E-A/30,4,0.36
-1,A,UV-24-7,UV-C lamps,HB-24E-A/31,4,0.25
-1,A,CAU-24EN60-2,Crop air unit,HB-24E-A/33,4,0.36
-1,A,CAU-24EN93-1,Crop air unit,HB-24F-A/20,4,0.33
-1,A,CAU-24EN93-2,Crop air unit,HB-24F-A/20,4,0.33
-1,A,CAU-24EN90-1,Crop air unit,HB-24F-A/22,4,0.27
-1,A,CAU-24EN90-2,Crop air unit,HB-24F-A/22,4,0.27
-1,A,LT-24EK10,Lights,HB-24G-A/33,4,0.18
+1,A,FCU-24EN55,Fan coil unit,HB-24-A/19,4,0.01
+1,A,LT-24EN56,Lights,HB-24-A/23,4,0.06
+1,A,FCU-24EN43,Fan coil unit,HB-24-A/24,4,0.12
+1,A,LT-24EN30,Lights,HB-24D-A/20,4,0.42
+1,A,LT-24EN33,Lights,HB-24D-A/20,4,0.42
+1,A,LT-24EP06,Lights,HB-24D-A/20,4,0.13
+1,A,CAU-24EN61-1,Crop air unit,HB-24E-A/20,4,0.24
+1,A,CAU-24EN61-2,Crop air unit,HB-24E-A/20,4,0.24
+1,A,FCU-24ES05,Fan coil unit,HB-24E-A/20,4,0.18
+1,A,LAC-24ES05,Local air cleaner,HB-24E-A/20,4,0.15
+1,A,CAU-24EN59-1,Crop air unit,HB-24E-A/22,4,0.35
+1,A,CAU-24EN59-2,Crop air unit,HB-24E-A/22,4,0.35
+1,A,CAU-24EN40-1,Crop air unit,HB-24E-A/24,4,0.34
+1,A,CAU-24EN40-2,Crop air unit,HB-24E-A/24,4,0.34
+1,A,FCU-24EN29,Fan coil unit,HB-24E-A/24,4,0.03
+1,A,FCU-24EN32,Fan coil unit,HB-24E-A/24,4,0.02
+1,A,CAU-24EN60-1,Crop air unit,HB-24E-A/25,4,0.35
+1,A,CAU-24EN60-2,Crop air unit,HB-24E-A/25,4,0.35
+1,A,FCU-24EN37,Fan coil unit,HB-24E-A/25,4,0.05
+1,A,CAU-24EN57-1,Crop air unit,HB-24E-A/26,4,0.29
+1,A,CAU-24EN57-2,Crop air unit,HB-24E-A/26,4,0.29
+1,A,FCU-24ES04,Fan coil unit,HB-24E-A/26,4,0.01
+1,A,CAU-24EN58-1,Crop air unit,HB-24E-A/27,4,0.31
+1,A,CAU-24EN58-2,Crop air unit,HB-24E-A/27,4,0.31
+1,A,FCU-24EK03,Fan coil unit,HB-24E-A/27,4,0.01
+1,A,CAU-24EN62-1,Crop air unit,HB-24E-A/28,4,0.18
+1,A,CAU-24EN62-2,Crop air unit,HB-24E-A/28,4,0.18
+1,A,FCU-24EN35,Fan coil unit,HB-24E-A/28,4,0.09
+1,A,FCU-24EN38,Fan coil unit,HB-24E-A/28,4,0.14
+1,A,FCU-24ES06,Fan coil unit,HB-24E-A/28,4,0.01
+1,A,CAU-24EN74-1,Crop air unit,HB-24E-A/29,4,0.32
+1,A,CAU-24EN74-2,Crop air unit,HB-24E-A/29,4,0.32
+1,A,FCU-24EK05,Fan coil unit,HB-24E-A/29,4,0.01
+1,A,FCU-24EK07,Fan coil unit,HB-24E-A/29,4,0.01
+1,A,CAU-24EN73-1,Crop air unit,HB-24E-A/30,4,0.45
+1,A,CAU-24EN41-1,Crop air unit,HB-24E-A/31,4,0.37
+1,A,CAU-24EN41-2,Crop air unit,HB-24E-A/32,4,0.37
+1,A,CAU-24EN75-1,Crop air unit,HB-24E-A/33,4,0.36
+1,A,LT-24EN32,Lights,HB-24E-A/34,4,0.42
+1,A,CAU-24EN73-2,Crop air unit,HB-24E-A/35,4,0.45
+1,A,CAU-24EN75-2,Crop air unit,HB-24E-A/36,4,0.36
+1,A,UV-24-7,UV-C lamps,HB-24E-A/41,4,0.24
+1,A,CAU-24EN93-1,Crop air unit,HB-24F-A/20,4,0.32
+1,A,CAU-24EN93-2,Crop air unit,HB-24F-A/20,4,0.32
+1,A,CAU-24EN90-1,Crop air unit,HB-24F-A/22,4,0.26
+1,A,CAU-24EN90-2,Crop air unit,HB-24F-A/22,4,0.26
 1,A,LT-24EN01,Lights,HB-24H-A/25,4,0.16
 1,A,LT-24EN02,Lights,HB-24H-A/25,4,0.26
 1,A,LT-24EN03,Lights,HB-24H-A/25,4,0.26
@@ -611,253 +620,275 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-24EN12,Lights,HB-24H-A/25,4,0.26
 1,A,LT-24EN13,Lights,HB-24H-A/25,4,0.26
 1,A,LT-24EN14,Lights,HB-24H-A/25,4,0.24
-1,A,UV-24-5,UV-C lamps,HB-24H-A/26,4,0.22
+1,A,UV-24-5,UV-C lamps,HB-24H-A/26,4,0.27
 1,A,LT-24EN05,Lights,HB-24H-A/27,4,0.24
 1,A,LT-24EN06,Lights,HB-24H-A/27,4,0.24
 1,A,LT-24EN15,Lights,HB-24H-A/27,4,0.24
 1,A,LT-24EN16,Lights,HB-24H-A/27,4,0.24
-1,A,FCU-24EK01,Fan coil unit,HB-24H-A/29,4,0.02
-1,A,FCU-24EN27,Fan coil unit,HB-24H-A/29,4,0.06
-1,A,FCU-24EN31,Fan coil unit,HB-24H-A/29,4,0.03
+1,A,FCU-24EK01,Fan coil unit,HB-24H-A/29,4,0.01
+1,A,FCU-24EN27,Fan coil unit,HB-24H-A/29,4,0.03
+1,A,FCU-24EN31,Fan coil unit,HB-24H-A/29,4,0.01
 1,A,FCU-24ES07-1,Fan coil unit,HB-24H-A/29,4,0.19
 1,A,FCU-24ES07-2,Fan coil unit,HB-24H-A/29,4,0.19
 1,A,FCU-24ES07-3,Fan coil unit,HB-24H-A/29,4,0.19
 1,A,FCU-24ES07-4,Fan coil unit,HB-24H-A/29,4,0.19
-1,A,FCU-24EN01,Fan coil unit,HB-24H-A/35,4,0.01
-1,A,FCU-24EN11,Fan coil unit,HB-24H-A/35,4,0.03
-1,A,FCU-24EN12,Fan coil unit,HB-24H-A/35,4,0.03
-1,A,FCU-24EN21,Fan coil unit,HB-24H-A/35,4,0.03
-1,A,FCU-24EN23,Fan coil unit,HB-24H-A/35,4,0.03
-1,A,FCU-24EN25,Fan coil unit,HB-24H-A/35,4,0.04
-1,A,FCU-24ES09,Fan coil unit,HB-24H-A/35,4,0.04
-1,A,FCU-24ES11,Fan coil unit,HB-24H-A/35,4,0.07
-1,A,FCU-24EN02,Fan coil unit,HB-24H-A/36,4,0.03
-1,A,FCU-24EN03,Fan coil unit,HB-24H-A/36,4,0.03
-1,A,FCU-24EN04,Fan coil unit,HB-24H-A/36,4,0.02
-1,A,FCU-24EN05,Fan coil unit,HB-24H-A/36,4,0.02
-1,A,FCU-24EN13,Fan coil unit,HB-24H-A/36,4,0.03
-1,A,FCU-24EN14,Fan coil unit,HB-24H-A/36,4,0.02
-1,A,FCU-24EN15,Fan coil unit,HB-24H-A/36,4,0.02
-1,A,FCU-25-1,"Fan coil unit, corridor of deck 25",HB-24H-A/36,4,0.04
-1,A,UV-24-9,UV-C lamps,HB-24H-A/41,4,0.18
+1,A,FCU-24EN21,Fan coil unit,HB-24H-A/30,4,0.01
+1,A,FCU-24EN23,Fan coil unit,HB-24H-A/30,4,0.02
+1,A,FCU-24EN25,Fan coil unit,HB-24H-A/30,4,0.02
+1,A,FCU-24ES08,Fan coil unit,HB-24H-A/30,4,0.18
+1,A,FCU-24ES09,Fan coil unit,HB-24H-A/30,4,0.03
+1,A,FCU-24ES10-1,Fan coil unit,HB-24H-A/30,4,0.12
+1,A,FCU-24ES10-2,Fan coil unit,HB-24H-A/30,4,0.12
+1,A,LAC-24ES08,Local air cleaner,HB-24H-A/30,4,0.15
+1,A,UV-24-9,UV-C lamps,HB-24H-A/36,4,0.18
+1,A,FCU-24EN04,Fan coil unit,HB-24H-A/39,4,0.01
+1,A,FCU-24EN05,Fan coil unit,HB-24H-A/39,4,0.01
+1,A,FCU-24EN15,Fan coil unit,HB-24H-A/39,4,0.01
+1,A,FCU-25-1,"Fan coil unit, corridor of deck 25",HB-24H-A/39,4,0.04
+1,A,FCU-24EN01,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24EN02,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24EN03,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24EN11,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24EN12,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24EN13,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24EN14,Fan coil unit,HB-24H-A/41,4,0.01
+1,A,FCU-24ES11,Fan coil unit,HB-24H-A/41,4,0.06
 1,A,LT-24EK02,Lights,HB-24J-A/14,4,0.04
 1,A,LT-24EN22,Lights,HB-24J-A/14,4,0.26
 1,A,LT-24EN24,Lights,HB-24J-A/14,4,0.29
 1,A,LT-24EN26,Lights,HB-24J-A/14,4,0.32
 1,A,LT-24EN28,Lights,HB-24J-A/14,4,0.42
 1,A,LT-24EP09,Lights,HB-24J-A/14,4,0.13
-1,A,LT-24EN34,Lights,HB-24J-A/21,4,0.28
-1,A,UV-24-8,UV-C lamps,HB-24J-A/24,4,0.19
-1,A,UV-24-10,UV-C lamps,HB-24J-A/27,4,0.14
+1,A,LT-24EN34,Lights,HB-24J-A/22,4,0.28
+1,A,UV-24-10,UV-C lamps,HB-24J-A/28,4,0.17
+1,A,UV-24-8,UV-C lamps,HB-24J-A/29,4,0.18
 1,A,LT-35HF04,Lights,HB-35-A/20,4,0.13
 1,A,LT-35HM04,Lights,HB-35-A/20,4,0.15
-1,A,FCU-35HA05,Fan coil unit,HB-35-A/22,4,0.04
-1,A,FCU-35HA06,Fan coil unit,HB-35-A/22,4,0.04
-1,A,FCU-35HA07,Fan coil unit,HB-35-A/22,4,0.04
+1,A,FCU-35HA05,Fan coil unit,HB-35-A/22,4,0.03
+1,A,FCU-35HA06,Fan coil unit,HB-35-A/22,4,0.03
+1,A,FCU-35HA07,Fan coil unit,HB-35-A/22,4,0.03
 1,A,FCU-35HA08,Fan coil unit,HB-35-A/22,4,0.01
 1,A,FCU-35HM02-1,Fan coil unit,HB-35-A/22,4,0.14
 1,A,FCU-35HM02-2,Fan coil unit,HB-35-A/22,4,0.14
-1,A,FCU-35HM04,Fan coil unit,HB-35-A/22,4,0.12
+1,A,FCU-35HM04,Fan coil unit,HB-35-A/22,4,0.11
 1,A,UV-35-1,UV-C lamps,HB-35-A/25,4,0.19
-1,A,UV-35-2,UV-C lamps,HB-35-A/28,4,0.21
-1,A,FCU-35HF01,Fan coil unit,HB-35-A/35,4,0.04
-1,A,FCU-35HF02,Fan coil unit,HB-35-A/35,4,0.04
-1,A,FCU-35HF03,Fan coil unit,HB-35-A/35,4,0.04
+1,A,UV-35-2,UV-C lamps,HB-35-A/28,4,0.22
+1,A,FCU-35HF01,Fan coil unit,HB-35-A/35,4,0.03
+1,A,FCU-35HF02,Fan coil unit,HB-35-A/35,4,0.03
+1,A,FCU-35HF03,Fan coil unit,HB-35-A/35,4,0.03
 1,A,FCU-35HF04,Fan coil unit,HB-35-A/35,4,0.01
 1,A,FCU-35HM06,Fan coil unit,HB-35-A/35,4,0.04
 1,A,CFE-38-S,"Field at the starboard hangar mouth: our demand, not over 50 kW; battery of 3 min",HB-36-A/1,4,45.0
 1,A,HPG-38-5,Ground power of hangar pad 5,HB-36-A/13,4,8.91
-1,A,FCU-36HA03,Fan coil unit,HB-36-A/31,4,0.11
-1,A,FCU-36HA04,Fan coil unit,HB-36-A/31,4,0.07
+1,A,FCU-36HA03,Fan coil unit,HB-36-A/31,4,0.09
+1,A,FCU-36HA04,Fan coil unit,HB-36-A/31,4,0.06
 1,A,UV-36-1,UV-C lamps,HB-36-A/36,4,0.14
+1,A,FCU-36HF01,Fan coil unit,HB-36-A/41,4,0.09
 1,A,HPG-38-1,Ground power of hangar pad 1,HB-36-A/7,4,8.91
 1,A,HPG-38-3,Ground power of hangar pad 3,HB-36-A/8,4,8.91
-1,A,HRU-38HS01-1,Hangar unit,HB-38-A/1,4,3.05
-1,A,HRU-38HS01-2,Hangar unit,HB-38-A/2,4,3.05
+1,A,HRU-38HS01-1,Hangar unit,HB-38-A/1,4,3.27
+1,A,HRU-38HS01-2,Hangar unit,HB-38-A/2,4,3.27
 1,A,FCU-38HC01-1,Fan coil unit,HB-38-A/32,4,0.15
 1,A,FCU-38HC01-2,Fan coil unit,HB-38-A/32,4,0.15
 1,A,FCU-38HC01-3,Fan coil unit,HB-38-A/32,4,0.15
-1,A,FCU-38HC02,Fan coil unit,HB-38-A/32,4,0.03
-1,A,FCU-38HC03-1,Fan coil unit,HB-38-A/32,4,0.15
-1,A,FCU-38HC03-2,Fan coil unit,HB-38-A/32,4,0.15
-1,A,UV-38-1,UV-C lamps,HB-38-A/34,4,0.43
-1,A,HRU-38HS01-3,Hangar unit,HB-38-A/7,4,3.05
-1,A,HRU-38HS01-4,Hangar unit,HB-38-A/8,4,3.05
-1,A,FCU-03RF01,Fan coil unit,HL-03R-3/28,4,0.07
-1,A,FCU-03RC17-1,Fan coil unit,HL-03RD-2/10,4,0.12
-1,A,FCU-03RC18-1,Fan coil unit,HL-03RD-2/10,4,0.13
-1,A,FCU-03RC20-1,Fan coil unit,HL-03RD-2/10,4,0.13
-1,A,FCU-03RK03,Fan coil unit,HL-03RD-2/10,4,0.02
-1,A,FCU-03RC17-2,Fan coil unit,HL-03RD-2/12,4,0.12
-1,A,FCU-03RC18-2,Fan coil unit,HL-03RD-2/12,4,0.13
-1,A,FCU-03RC20-2,Fan coil unit,HL-03RD-2/12,4,0.13
+1,A,FCU-38HC02,Fan coil unit,HB-38-A/32,4,0.02
+1,A,FCU-38HC03-1,Fan coil unit,HB-38-A/32,4,0.16
+1,A,FCU-38HC03-2,Fan coil unit,HB-38-A/32,4,0.16
+1,A,UV-38-1,UV-C lamps,HB-38-A/34,4,0.45
+1,A,HRU-38HS01-3,Hangar unit,HB-38-A/7,4,3.27
+1,A,HRU-38HS01-4,Hangar unit,HB-38-A/8,4,3.27
+1,A,FCU-03RF01,Fan coil unit,HL-03R-3/28,4,0.06
+1,A,FCU-03RS01-1,Fan coil unit,HL-03RD-2/10,4,0.13
+1,A,FCU-03RS01-2,Fan coil unit,HL-03RD-2/10,4,0.13
+1,A,FCU-03RS03-2,Fan coil unit,HL-03RD-2/10,4,0.13
+1,A,FCU-03RC17-1,Fan coil unit,HL-03RD-2/12,4,0.11
+1,A,FCU-03RC18-1,Fan coil unit,HL-03RD-2/12,4,0.12
+1,A,FCU-03RC20-1,Fan coil unit,HL-03RD-2/12,4,0.12
 1,A,FCU-03RK04,Fan coil unit,HL-03RD-2/12,4,0.01
-1,A,FCU-03RC15-1,Fan coil unit,HL-03RD-2/8,4,0.1
-1,A,FCU-03RC15-2,Fan coil unit,HL-03RD-2/8,4,0.1
-1,A,FCU-03RS02,Fan coil unit,HL-03RD-2/8,4,0.12
+1,A,FCU-03RC20-2,Fan coil unit,HL-03RD-2/15,4,0.12
+1,A,FCU-03RK03,Fan coil unit,HL-03RD-2/15,4,0.01
+1,A,FCU-03RC17-2,Fan coil unit,HL-03RD-2/17,4,0.11
+1,A,FCU-03RC18-2,Fan coil unit,HL-03RD-2/17,4,0.12
+1,A,FCU-03RC15,Fan coil unit,HL-03RD-2/8,4,0.19
+1,A,FCU-03RS02,Fan coil unit,HL-03RD-2/8,4,0.1
 1,A,FCU-03RS03-1,Fan coil unit,HL-03RD-2/8,4,0.13
-1,A,FCU-03RS03-2,Fan coil unit,HL-03RD-2/8,4,0.13
-1,A,FCU-04RC05,Fan coil unit,HL-04R-1/10,4,0.14
-1,A,FCU-04RC08-1,Fan coil unit,HL-04R-1/10,4,0.11
-1,A,FCU-04RC08-2,Fan coil unit,HL-04R-1/10,4,0.11
+1,A,FCU-04RC05,Fan coil unit,HL-04R-1/10,4,0.13
+1,A,FCU-04RC08-1,Fan coil unit,HL-04R-1/10,4,0.1
+1,A,FCU-04RC08-2,Fan coil unit,HL-04R-1/10,4,0.1
 1,A,FCU-04RF01,Fan coil unit,HL-04R-1/10,4,0.03
 1,A,FCU-04RK01,Fan coil unit,HL-04R-1/10,4,0.1
-1,A,FCU-04RS12,Fan coil unit,HL-04R-1/10,4,0.07
+1,A,FCU-04RS12,Fan coil unit,HL-04R-1/10,4,0.06
 1,A,FCU-04RS13,Fan coil unit,HL-04R-1/10,4,0.03
 1,A,FCU-04RS14,Fan coil unit,HL-04R-1/10,4,0.03
 1,A,UV-04-2,UV-C lamps,HL-04R-1/17,4,0.26
 1,A,LT-04RK01,Lights,HL-04R-1/8,4,0.14
 1,A,EQ-04RK02,Equipment,HL-04R-2/1,4,3.06
-1,A,FCU-04RK02,Fan coil unit,HL-04R-2/11,4,0.16
-1,A,FCU-04RP12,Fan coil unit,HL-04R-2/11,4,0.07
-1,A,FCU-04RP13,Fan coil unit,HL-04R-2/11,4,0.03
-1,A,FCU-04RP14,Fan coil unit,HL-04R-2/11,4,0.03
-1,A,LT-04RK02,Lights,HL-04R-2/7,4,0.19
-1,A,FCU-04RC03,Fan coil unit,HL-04R-2/9,4,0.04
-1,A,FCU-04RC04-1,Fan coil unit,HL-04R-2/9,4,0.17
-1,A,FCU-04RC04-2,Fan coil unit,HL-04R-2/9,4,0.17
-1,A,FCU-04RC06-1,Fan coil unit,HL-04R-2/9,4,0.18
-1,A,FCU-04RC06-2,Fan coil unit,HL-04R-2/9,4,0.18
-1,A,FCU-04RF02,Fan coil unit,HL-04R-2/9,4,0.03
-1,A,FCU-04RC11-1,Fan coil unit,HL-04R-3/2,4,0.12
-1,A,FCU-04RC11-2,Fan coil unit,HL-04R-3/2,4,0.12
-1,A,FCU-04RC14-1,Fan coil unit,HL-04R-3/2,4,0.13
-1,A,FCU-04RC14-2,Fan coil unit,HL-04R-3/2,4,0.13
-1,A,FCU-04RS08,Fan coil unit,HL-04R-3/2,4,0.03
-1,A,FCU-04RS09,Fan coil unit,HL-04R-3/2,4,0.07
-1,A,FCU-04RS10,Fan coil unit,HL-04R-3/2,4,0.03
-1,A,FCU-04RS11,Fan coil unit,HL-04R-3/2,4,0.03
-1,A,FCU-04RC10-1,Fan coil unit,HL-04R-3/6,4,0.12
-1,A,FCU-04RC10-2,Fan coil unit,HL-04R-3/6,4,0.12
+1,A,FCU-04RP12,Fan coil unit,HL-04R-2/12,4,0.06
+1,A,FCU-04RP13,Fan coil unit,HL-04R-2/12,4,0.03
+1,A,FCU-04RP14,Fan coil unit,HL-04R-2/12,4,0.03
+1,A,FCU-04RC03,Fan coil unit,HL-04R-2/7,4,0.03
+1,A,FCU-04RC04-1,Fan coil unit,HL-04R-2/7,4,0.16
+1,A,FCU-04RC04-2,Fan coil unit,HL-04R-2/7,4,0.16
+1,A,FCU-04RC06-1,Fan coil unit,HL-04R-2/7,4,0.17
+1,A,FCU-04RC06-2,Fan coil unit,HL-04R-2/7,4,0.17
+1,A,FCU-04RF02,Fan coil unit,HL-04R-2/7,4,0.03
+1,A,FCU-04RK02,Fan coil unit,HL-04R-2/7,4,0.15
+1,A,LT-04RK02,Lights,HL-04R-2/9,4,0.19
+1,A,FCU-04RC11-1,Fan coil unit,HL-04R-3/4,4,0.11
+1,A,FCU-04RC11-2,Fan coil unit,HL-04R-3/4,4,0.11
+1,A,FCU-04RC14-1,Fan coil unit,HL-04R-3/4,4,0.12
+1,A,FCU-04RC14-2,Fan coil unit,HL-04R-3/4,4,0.12
+1,A,FCU-04RS08,Fan coil unit,HL-04R-3/4,4,0.03
+1,A,FCU-04RS09,Fan coil unit,HL-04R-3/4,4,0.06
+1,A,FCU-04RS10,Fan coil unit,HL-04R-3/4,4,0.03
+1,A,FCU-04RS11,Fan coil unit,HL-04R-3/4,4,0.03
+1,A,FCU-04RC10-1,Fan coil unit,HL-04R-3/6,4,0.11
+1,A,FCU-04RC10-2,Fan coil unit,HL-04R-3/6,4,0.11
 1,A,EQ-04RK03,Equipment,HL-04RD-2/1,4,3.16
 1,A,LT-04RK03,Lights,HL-04RD-2/11,4,0.21
 1,A,LT-04RK04,Lights,HL-04RD-2/11,4,0.16
-1,A,FCU-04RS03,Fan coil unit,HL-04RD-2/12,4,0.07
-1,A,FCU-04RC21-1,Fan coil unit,HL-04RD-2/7,4,0.15
-1,A,FCU-04RC21-2,Fan coil unit,HL-04RD-2/7,4,0.15
-1,A,FCU-04RC23-1,Fan coil unit,HL-04RD-2/7,4,0.14
-1,A,FCU-04RC23-2,Fan coil unit,HL-04RD-2/7,4,0.14
-1,A,FCU-04RK03,Fan coil unit,HL-04RD-2/7,4,0.13
-1,A,FCU-04RK04,Fan coil unit,HL-04RD-2/7,4,0.02
+1,A,FCU-04RS03,Fan coil unit,HL-04RD-2/12,4,0.06
+1,A,FCU-04RC21-1,Fan coil unit,HL-04RD-2/7,4,0.14
+1,A,FCU-04RC21-2,Fan coil unit,HL-04RD-2/7,4,0.14
+1,A,FCU-04RC23-1,Fan coil unit,HL-04RD-2/7,4,0.13
+1,A,FCU-04RC23-2,Fan coil unit,HL-04RD-2/7,4,0.13
+1,A,FCU-04RK03,Fan coil unit,HL-04RD-2/7,4,0.12
+1,A,FCU-04RK04,Fan coil unit,HL-04RD-2/7,4,0.01
 1,A,FCU-04RS01,Fan coil unit,HL-04RD-2/7,4,0.03
 1,A,FCU-04RS02,Fan coil unit,HL-04RD-2/7,4,0.03
-1,A,FCU-05RC16-1,Fan coil unit,HL-05RD-2/10,4,0.12
-1,A,FCU-05RC19-2,Fan coil unit,HL-05RD-2/10,4,0.15
-1,A,FCU-05RK09,Fan coil unit,HL-05RD-2/10,4,0.01
-1,A,FCU-05RS03-1,Fan coil unit,HL-05RD-2/10,4,0.13
-1,A,FCU-05RC16-2,Fan coil unit,HL-05RD-2/12,4,0.12
-1,A,FCU-05RC17-1,Fan coil unit,HL-05RD-2/12,4,0.15
-1,A,FCU-05RC17-2,Fan coil unit,HL-05RD-2/12,4,0.15
-1,A,FCU-05RS03-2,Fan coil unit,HL-05RD-2/17,4,0.13
-1,A,FCU-05RC19-1,Fan coil unit,HL-05RD-2/8,4,0.15
-1,A,FCU-05RC20-1,Fan coil unit,HL-05RD-2/8,4,0.16
-1,A,FCU-05RC20-2,Fan coil unit,HL-05RD-2/8,4,0.16
-1,A,FCU-05RC23-1,Fan coil unit,HL-05RD-2/8,4,0.15
-1,A,FCU-05RC23-2,Fan coil unit,HL-05RD-2/8,4,0.15
-1,A,FCU-05RK03,Fan coil unit,HL-05RD-2/8,4,0.02
-1,A,FCU-05RK04,Fan coil unit,HL-05RD-2/8,4,0.01
-1,A,LT-06RP06,Lights,HL-06R-2/11,4,0.13
-1,A,FCU-06RC10-1,Fan coil unit,HL-06R-2/7,4,0.14
-1,A,FCU-06RC10-2,Fan coil unit,HL-06R-2/7,4,0.14
-1,A,FCU-06RC12-1,Fan coil unit,HL-06R-2/7,4,0.14
-1,A,FCU-06RC12-2,Fan coil unit,HL-06R-2/7,4,0.14
-1,A,FCU-06RP05,Fan coil unit,HL-06R-2/7,4,0.15
+1,A,FCU-05RC19-2,Fan coil unit,HL-05RD-2/10,4,0.14
+1,A,FCU-05RC20-2,Fan coil unit,HL-05RD-2/10,4,0.15
+1,A,FCU-05RC23-2,Fan coil unit,HL-05RD-2/10,4,0.14
+1,A,FCU-05RK03,Fan coil unit,HL-05RD-2/10,4,0.01
+1,A,FCU-05RC19-1,Fan coil unit,HL-05RD-2/12,4,0.14
+1,A,FCU-05RC20-1,Fan coil unit,HL-05RD-2/12,4,0.15
+1,A,FCU-05RC23-1,Fan coil unit,HL-05RD-2/12,4,0.14
+1,A,FCU-05RK04,Fan coil unit,HL-05RD-2/12,4,0.01
+1,A,FCU-05RC16-1,Fan coil unit,HL-05RD-2/8,4,0.11
+1,A,FCU-05RC16-2,Fan coil unit,HL-05RD-2/8,4,0.11
+1,A,FCU-05RC17-1,Fan coil unit,HL-05RD-2/8,4,0.14
+1,A,FCU-05RC17-2,Fan coil unit,HL-05RD-2/8,4,0.14
+1,A,FCU-05RK09,Fan coil unit,HL-05RD-2/8,4,0.01
+1,A,FCU-05RS03-1,Fan coil unit,HL-05RD-2/8,4,0.13
+1,A,FCU-05RS03-2,Fan coil unit,HL-05RD-2/8,4,0.13
+1,A,FCU-06TC07,Fan coil unit,HL-06-2/11,4,0.01
+1,A,FCU-06TC16,Fan coil unit,HL-06-2/11,4,0.01
+1,A,FCU-06TC20,Fan coil unit,HL-06-2/11,4,0.02
+1,A,FCU-06TC21,Fan coil unit,HL-06-2/11,4,0.03
+1,A,FCU-06TC22,Fan coil unit,HL-06-2/11,4,0.01
+1,A,FCU-06TC23,Fan coil unit,HL-06-2/11,4,0.03
+1,A,FCU-06TK01,Fan coil unit,HL-06-2/11,4,0.06
+1,A,FCU-06TS04,Fan coil unit,HL-06-2/11,4,0.06
+1,A,FCU-06TC09,Fan coil unit,HL-06-2/12,4,0.01
+1,A,FCU-06TC14,Fan coil unit,HL-06-2/12,4,0.01
+1,A,FCU-06TC24,Fan coil unit,HL-06-2/12,4,0.03
+1,A,FCU-06TC25,Fan coil unit,HL-06-2/12,4,0.01
+1,A,FCU-06TC26,Fan coil unit,HL-06-2/12,4,0.01
+1,A,FCU-06TF01,Fan coil unit,HL-06-2/12,4,0.01
+1,A,FCU-06TK02,Fan coil unit,HL-06-2/12,4,0.06
+1,A,FCU-06TP04,Fan coil unit,HL-06-2/12,4,0.06
+1,A,LT-06TC16,Lights,HL-06-2/2,4,0.03
+1,A,LT-06TC20,Lights,HL-06-2/2,4,0.07
+1,A,LT-06TC25,Lights,HL-06-2/2,4,0.06
+1,A,LT-06TK01,Lights,HL-06-2/2,4,0.15
+1,A,LT-06TC26,Lights,HL-06-2/4,4,0.06
+1,A,LT-06TF01,Lights,HL-06-2/4,4,0.13
+1,A,LT-06TK02,Lights,HL-06-2/4,4,0.15
+1,A,FCU-06RP05,Fan coil unit,HL-06R-2/11,4,0.14
+1,A,FCU-06RC10-1,Fan coil unit,HL-06R-2/7,4,0.13
+1,A,FCU-06RC10-2,Fan coil unit,HL-06R-2/7,4,0.13
+1,A,FCU-06RC12-1,Fan coil unit,HL-06R-2/7,4,0.13
+1,A,FCU-06RC12-2,Fan coil unit,HL-06R-2/7,4,0.13
 1,A,FCU-06RP06,Fan coil unit,HL-06R-2/7,4,0.01
-1,A,FCU-06RC06-3,Fan coil unit,HL-06R-4/10,4,0.14
-1,A,FCU-06RF01-1,Fan coil unit,HL-06R-4/10,4,0.13
-1,A,FCU-06RF01-2,Fan coil unit,HL-06R-4/10,4,0.13
+1,A,FCU-06RP07-1,Fan coil unit,HL-06R-2/7,4,0.13
+1,A,FCU-06RP07-2,Fan coil unit,HL-06R-2/7,4,0.13
+1,A,LT-06RP06,Lights,HL-06R-2/9,4,0.13
+1,A,FCU-06RC09-1,Fan coil unit,HL-06R-4/10,4,0.14
+1,A,FCU-06RK01,Fan coil unit,HL-06R-4/10,4,0.02
+1,A,FCU-06RS07-1,Fan coil unit,HL-06R-4/10,4,0.13
+1,A,FCU-06RS08,Fan coil unit,HL-06R-4/10,4,0.14
 1,A,FCU-06RC06-1,Fan coil unit,HL-06R-4/12,4,0.14
-1,A,FCU-06RK01,Fan coil unit,HL-06R-4/12,4,0.03
-1,A,FCU-06RS08,Fan coil unit,HL-06R-4/12,4,0.15
+1,A,FCU-06RC09-2,Fan coil unit,HL-06R-4/12,4,0.14
+1,A,FCU-06RS07-2,Fan coil unit,HL-06R-4/12,4,0.13
 1,A,FCU-06RC06-2,Fan coil unit,HL-06R-4/8,4,0.14
-1,A,FCU-06RC09-1,Fan coil unit,HL-06R-4/8,4,0.15
-1,A,FCU-06RC09-2,Fan coil unit,HL-06R-4/8,4,0.15
-1,A,UVS-06-1,"UV lamps, shield water",HL-06RD-2/1,4,3.24
-1,A,FCU-06RC19-1,Fan coil unit,HL-06RD-2/13,4,0.16
-1,A,FCU-06RC19-2,Fan coil unit,HL-06RD-2/13,4,0.16
-1,A,FCU-06RS03,Fan coil unit,HL-06RD-2/13,4,0.01
-1,A,LT-06RS03,Lights,HL-06RD-2/15,4,0.13
-1,A,FCU-06RC20-2,Fan coil unit,HL-06RD-3/11,4,0.17
-1,A,FCU-06RC22-2,Fan coil unit,HL-06RD-3/11,4,0.17
-1,A,FCU-06RC20-1,Fan coil unit,HL-06RD-3/9,4,0.17
-1,A,FCU-06RC22-1,Fan coil unit,HL-06RD-3/9,4,0.17
-1,A,FCU-06RS02,Fan coil unit,HL-06RD-3/9,4,0.15
-1,A,FCU-06RC21-1,Fan coil unit,HL-06RD-4/9,4,0.17
-1,A,FCU-06RC21-2,Fan coil unit,HL-06RD-4/9,4,0.17
-1,A,FCU-06RP02,Fan coil unit,HL-06RD-4/9,4,0.15
-1,A,ENH-23-1,Engine halls unit fan,HL-06RD-5/1,4,4.03
-1,A,HEH-23-1,Heat exchangers unit fan,HL-06RD-5/13,4,4.03
-1,A,HEH-23-3,Heat exchangers unit fan,HL-06RD-5/14,4,4.03
-1,A,HEH-23-5,Heat exchangers unit fan,HL-06RD-5/19,4,4.03
-1,A,ENH-23-3,Engine halls unit fan,HL-06RD-5/2,4,4.03
-1,A,HEH-23-7,Heat exchangers unit fan,HL-06RD-5/20,4,4.03
-1,A,LDO-29-1,"Oil unit that shuts the valves of the dump, starboard, only when the lead is at rest",HL-06RD-5/25,4,1.08
-1,A,NAC-32-1,Nacelle drives unit fan,HL-06RD-5/38,4,2.02
-1,A,NAC-32-3,Nacelle drives unit fan,HL-06RD-5/44,4,2.02
-1,A,NAC-32-6,Nacelle drives unit fan,HL-06RD-5/50,4,2.02
-1,A,NAC-32-8,Nacelle drives unit fan,HL-06RD-5/55,4,2.02
-1,A,NGP-34-S,"Pump, glycol of the nitrogen heater, lower engine plant starboard",HL-06RD-5/56,4,3.86
-1,A,PLT-15-1,Engine plants unit fan,HL-06RD-5/61,4,4.03
-1,A,PLT-15-4,Engine plants unit fan,HL-06RD-5/67,4,4.03
-1,A,ENH-23-5,Engine halls unit fan,HL-06RD-5/7,4,4.03
-1,A,ENH-23-7,Engine halls unit fan,HL-06RD-5/8,4,4.03
-1,A,LT-06RP03,Lights,HL-06RD-5/85,4,0.13
+1,A,FCU-06RC06-3,Fan coil unit,HL-06R-4/8,4,0.14
+1,A,FCU-06RF01-1,Fan coil unit,HL-06R-4/8,4,0.13
+1,A,FCU-06RF01-2,Fan coil unit,HL-06R-4/8,4,0.13
+1,A,FCU-06RC20-2,Fan coil unit,HL-06RD-2/11,4,0.15
+1,A,FCU-06RC22-2,Fan coil unit,HL-06RD-2/11,4,0.16
+1,A,FCU-06RC20-1,Fan coil unit,HL-06RD-2/9,4,0.15
+1,A,FCU-06RC22-1,Fan coil unit,HL-06RD-2/9,4,0.16
+1,A,FCU-06RS02,Fan coil unit,HL-06RD-2/9,4,0.14
+1,A,ENH-23-7,Engine halls unit fan,HL-06RD-3/13,4,4.03
+1,A,HEH-23-1,Heat exchangers unit fan,HL-06RD-3/14,4,4.03
+1,A,HEH-23-3,Heat exchangers unit fan,HL-06RD-3/19,4,4.03
+1,A,ENH-23-1,Engine halls unit fan,HL-06RD-3/2,4,4.03
+1,A,HEH-23-5,Heat exchangers unit fan,HL-06RD-3/20,4,4.03
+1,A,HEH-23-7,Heat exchangers unit fan,HL-06RD-3/25,4,4.03
+1,A,NAC-32-1,Nacelle drives unit fan,HL-06RD-3/26,4,2.02
+1,A,NAC-32-3,Nacelle drives unit fan,HL-06RD-3/32,4,2.02
+1,A,NAC-32-6,Nacelle drives unit fan,HL-06RD-3/38,4,2.02
+1,A,NAC-32-8,Nacelle drives unit fan,HL-06RD-3/43,4,2.02
+1,A,PLT-15-1,Engine plants unit fan,HL-06RD-3/44,4,4.03
+1,A,PLT-15-4,Engine plants unit fan,HL-06RD-3/50,4,4.03
+1,A,ENH-23-3,Engine halls unit fan,HL-06RD-3/7,4,4.03
+1,A,ENH-23-5,Engine halls unit fan,HL-06RD-3/8,4,4.03
 1,A,LT-07TK03,Lights,HL-07-2/14,4,0.19
 1,A,LT-07TS03,Lights,HL-07-2/14,4,0.31
 1,A,LT-07TC18,Lights,HL-07-2/16,4,0.11
 1,A,LT-07TK04,Lights,HL-07-2/16,4,0.19
-1,A,FCU-07TC04,Fan coil unit,HL-07-2/18,4,0.1
-1,A,FCU-07TC07,Fan coil unit,HL-07-2/18,4,0.02
+1,A,FCU-07TC04,Fan coil unit,HL-07-2/18,4,0.09
+1,A,FCU-07TC07,Fan coil unit,HL-07-2/18,4,0.01
 1,A,FCU-07TK03,Fan coil unit,HL-07-2/18,4,0.12
-1,A,FCU-07TS01,Fan coil unit,HL-07-2/18,4,0.05
-1,A,FCU-07TS02,Fan coil unit,HL-07-2/18,4,0.05
-1,A,FCU-07TS03,Fan coil unit,HL-07-2/18,4,0.17
-1,A,FCU-07TA01,Fan coil unit,HL-07-2/23,4,0.05
-1,A,FCU-07TA02,Fan coil unit,HL-07-2/23,4,0.05
-1,A,FCU-07TA03,Fan coil unit,HL-07-2/23,4,0.07
-1,A,FCU-07TC05,Fan coil unit,HL-07-2/23,4,0.1
-1,A,FCU-07TC18,Fan coil unit,HL-07-2/23,4,0.04
+1,A,FCU-07TS01,Fan coil unit,HL-07-2/18,4,0.04
+1,A,FCU-07TS02,Fan coil unit,HL-07-2/18,4,0.04
+1,A,FCU-07TS03,Fan coil unit,HL-07-2/18,4,0.16
+1,A,FCU-07TA01,Fan coil unit,HL-07-2/23,4,0.04
+1,A,FCU-07TA02,Fan coil unit,HL-07-2/23,4,0.04
+1,A,FCU-07TA03,Fan coil unit,HL-07-2/23,4,0.06
+1,A,FCU-07TC05,Fan coil unit,HL-07-2/23,4,0.09
+1,A,FCU-07TC18,Fan coil unit,HL-07-2/23,4,0.03
 1,A,FCU-07TK04,Fan coil unit,HL-07-2/23,4,0.12
-1,A,FCU-07TP01,Fan coil unit,HL-07-2/23,4,0.05
+1,A,FCU-07TP01,Fan coil unit,HL-07-2/23,4,0.04
 1,A,FCU-07TV01,Fan coil unit,HL-07-2/23,4,0.01
 1,A,EQ-07TK03,Equipment,HL-07-2/7,4,2.71
 1,A,EQ-07TK04,Equipment,HL-07-2/8,4,2.71
 1,A,LT-08TC30,Lights,HL-08-2/13,4,0.06
 1,A,LT-08TK01,Lights,HL-08-2/13,4,0.23
 1,A,LT-08TK02,Lights,HL-08-2/13,4,0.23
-1,A,FCU-08TC15,Fan coil unit,HL-08-2/15,4,0.06
-1,A,FCU-08TC30,Fan coil unit,HL-08-2/15,4,0.02
-1,A,FCU-08TC31,Fan coil unit,HL-08-2/15,4,0.03
-1,A,FCU-08TK01,Fan coil unit,HL-08-2/15,4,0.07
-1,A,FCU-08TK02,Fan coil unit,HL-08-2/15,4,0.07
+1,A,FCU-08TC15,Fan coil unit,HL-08-2/15,4,0.05
+1,A,FCU-08TC30,Fan coil unit,HL-08-2/15,4,0.01
+1,A,FCU-08TC31,Fan coil unit,HL-08-2/15,4,0.02
+1,A,FCU-08TK01,Fan coil unit,HL-08-2/15,4,0.06
+1,A,FCU-08TK02,Fan coil unit,HL-08-2/15,4,0.06
 1,A,FCU-08TP07,Fan coil unit,HL-08-2/15,4,0.03
 1,A,FCU-08TS06,Fan coil unit,HL-08-2/15,4,0.03
 1,A,FCU-08TS07,Fan coil unit,HL-08-2/15,4,0.03
 1,A,UV-08-2,UV-C lamps,HL-08-2/17,4,0.25
 1,A,FCU-08TP06,Fan coil unit,HL-08-2/18,4,0.03
-1,A,FCU-08TS01,Fan coil unit,HL-08-3/11,4,0.03
-1,A,LT-08TK03,Lights,HL-08-3/2,4,0.24
+1,A,FCU-08TS01,Fan coil unit,HL-08-3/12,4,0.03
 1,A,LT-08TK04,Lights,HL-08-3/2,4,0.18
-1,A,FCU-08TA01,Fan coil unit,HL-08-3/4,4,0.03
-1,A,FCU-08TA02,Fan coil unit,HL-08-3/4,4,0.03
-1,A,FCU-08TA03,Fan coil unit,HL-08-3/4,4,0.03
-1,A,FCU-08TA04,Fan coil unit,HL-08-3/4,4,0.03
-1,A,FCU-08TC18,Fan coil unit,HL-08-3/4,4,0.04
-1,A,FCU-08TK03,Fan coil unit,HL-08-3/4,4,0.07
-1,A,FCU-08TK04,Fan coil unit,HL-08-3/4,4,0.06
-1,A,FCU-08TP01,Fan coil unit,HL-08-3/4,4,0.03
+1,A,LT-08TK03,Lights,HL-08-3/4,4,0.24
+1,A,FCU-08TA01,Fan coil unit,HL-08-3/6,4,0.03
+1,A,FCU-08TA02,Fan coil unit,HL-08-3/6,4,0.03
+1,A,FCU-08TA03,Fan coil unit,HL-08-3/6,4,0.03
+1,A,FCU-08TA04,Fan coil unit,HL-08-3/6,4,0.03
+1,A,FCU-08TC18,Fan coil unit,HL-08-3/6,4,0.04
+1,A,FCU-08TK03,Fan coil unit,HL-08-3/6,4,0.06
+1,A,FCU-08TK04,Fan coil unit,HL-08-3/6,4,0.05
+1,A,FCU-08TP01,Fan coil unit,HL-08-3/6,4,0.03
 1,A,UV-09-2,UV-C lamps,HL-09-1/16,4,0.23
-1,A,FCU-09TC15,Fan coil unit,HL-09-1/18,4,0.06
-1,A,FCU-09TC22,Fan coil unit,HL-09-1/18,4,0.02
+1,A,FCU-09TC15,Fan coil unit,HL-09-1/18,4,0.05
+1,A,FCU-09TC22,Fan coil unit,HL-09-1/18,4,0.01
 1,A,FCU-09TC28,Fan coil unit,HL-09-1/18,4,0.01
 1,A,FCU-09TC29,Fan coil unit,HL-09-1/18,4,0.02
-1,A,FCU-09TC31,Fan coil unit,HL-09-1/18,4,0.02
-1,A,FCU-09TF01,Fan coil unit,HL-09-1/18,4,0.07
-1,A,FCU-09TK01,Fan coil unit,HL-09-1/18,4,0.06
+1,A,FCU-09TC31,Fan coil unit,HL-09-1/18,4,0.01
+1,A,FCU-09TF01,Fan coil unit,HL-09-1/18,4,0.06
+1,A,FCU-09TK01,Fan coil unit,HL-09-1/18,4,0.05
 1,A,FCU-09TS05,Fan coil unit,HL-09-1/18,4,0.01
-1,A,FCU-09TC14,Fan coil unit,HL-09-1/21,4,0.06
+1,A,FCU-09TC14,Fan coil unit,HL-09-1/21,4,0.05
 1,A,FCU-09TC27,Fan coil unit,HL-09-1/21,4,0.01
-1,A,FCU-09TP03,Fan coil unit,HL-09-1/21,4,0.07
+1,A,FCU-09TP03,Fan coil unit,HL-09-1/21,4,0.06
 1,A,UV-09-1,UV-C lamps,HL-09-1/23,4,0.2
 1,A,LT-09TC22,Lights,HL-09-1/8,4,0.03
 1,A,LT-09TC27,Lights,HL-09-1/8,4,0.08
@@ -865,18 +896,18 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-09TK01,Lights,HL-09-1/8,4,0.15
 1,A,LT-09TS05,Lights,HL-09-1/8,4,0.13
 1,A,FCU-09TC26,Fan coil unit,HL-09-3/11,4,0.01
-1,A,FCU-09TS03,Fan coil unit,HL-09-3/11,4,0.07
-1,A,FCU-09TS04,Fan coil unit,HL-09-3/11,4,0.07
+1,A,FCU-09TS03,Fan coil unit,HL-09-3/11,4,0.06
+1,A,FCU-09TS04,Fan coil unit,HL-09-3/11,4,0.06
 1,A,LT-09TC24,Lights,HL-09-3/2,4,0.06
 1,A,LT-09TC26,Lights,HL-09-3/2,4,0.08
 1,A,LT-09TC12,Lights,HL-09-3/4,4,0.21
-1,A,FCU-09TC07,Fan coil unit,HL-09-3/6,4,0.02
-1,A,FCU-09TC10,Fan coil unit,HL-09-3/6,4,0.15
-1,A,FCU-09TC12,Fan coil unit,HL-09-3/6,4,0.03
+1,A,FCU-09TC07,Fan coil unit,HL-09-3/6,4,0.01
+1,A,FCU-09TC10,Fan coil unit,HL-09-3/6,4,0.14
+1,A,FCU-09TC12,Fan coil unit,HL-09-3/6,4,0.02
 1,A,FCU-09TC20,Fan coil unit,HL-09-3/6,4,0.01
 1,A,FCU-09TC23,Fan coil unit,HL-09-3/6,4,0.01
 1,A,FCU-09TC24,Fan coil unit,HL-09-3/6,4,0.01
-1,A,FCU-09TS02,Fan coil unit,HL-09-3/6,4,0.13
+1,A,FCU-09TS02,Fan coil unit,HL-09-3/6,4,0.11
 1,A,FCU-09TV01,Fan coil unit,HL-09-3/6,4,0.01
 1,A,LT-10TC13,Lights,HL-10-2/13,4,0.21
 1,A,LT-10TC42,Lights,HL-10-2/13,4,0.03
@@ -888,27 +919,27 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-10TK02,Lights,HL-10-2/15,4,0.21
 1,A,LT-10TP05,Lights,HL-10-2/15,4,0.13
 1,A,LT-10TP07,Lights,HL-10-2/15,4,0.13
-1,A,FCU-10TC10,Fan coil unit,HL-10-2/17,4,0.15
+1,A,FCU-10TC10,Fan coil unit,HL-10-2/17,4,0.14
 1,A,FCU-10TC11,Fan coil unit,HL-10-2/17,4,0.1
 1,A,FCU-10TC24,Fan coil unit,HL-10-2/17,4,0.01
 1,A,FCU-10TC44,Fan coil unit,HL-10-2/17,4,0.01
-1,A,FCU-10TC46,Fan coil unit,HL-10-2/17,4,0.03
-1,A,FCU-10TF01,Fan coil unit,HL-10-2/17,4,0.07
-1,A,FCU-10TK02,Fan coil unit,HL-10-2/17,4,0.15
+1,A,FCU-10TC46,Fan coil unit,HL-10-2/17,4,0.02
+1,A,FCU-10TF01,Fan coil unit,HL-10-2/17,4,0.06
+1,A,FCU-10TK02,Fan coil unit,HL-10-2/17,4,0.14
 1,A,FCU-10TP07,Fan coil unit,HL-10-2/17,4,0.01
-1,A,FCU-10TC13,Fan coil unit,HL-10-2/18,4,0.03
+1,A,FCU-10TC13,Fan coil unit,HL-10-2/18,4,0.02
 1,A,FCU-10TC38,Fan coil unit,HL-10-2/18,4,0.03
 1,A,FCU-10TC42,Fan coil unit,HL-10-2/18,4,0.01
-1,A,FCU-10TC45,Fan coil unit,HL-10-2/18,4,0.03
-1,A,FCU-10TK01,Fan coil unit,HL-10-2/18,4,0.15
+1,A,FCU-10TC45,Fan coil unit,HL-10-2/18,4,0.02
+1,A,FCU-10TK01,Fan coil unit,HL-10-2/18,4,0.14
 1,A,FCU-10TP03,Fan coil unit,HL-10-2/18,4,0.03
 1,A,FCU-10TP04,Fan coil unit,HL-10-2/18,4,0.03
 1,A,FCU-10TS07,Fan coil unit,HL-10-2/18,4,0.01
 1,A,EQ-10TK01,Equipment,HL-10-2/2,4,3.16
-1,A,FCU-10TC39,Fan coil unit,HL-10-2/23,4,0.03
+1,A,FCU-10TC39,Fan coil unit,HL-10-2/23,4,0.02
 1,A,FCU-10TC41,Fan coil unit,HL-10-2/23,4,0.01
 1,A,FCU-10TP05,Fan coil unit,HL-10-2/23,4,0.01
-1,A,FCU-10TP06,Fan coil unit,HL-10-2/23,4,0.19
+1,A,FCU-10TP06,Fan coil unit,HL-10-2/23,4,0.17
 1,A,EQ-10TK02,Equipment,HL-10-2/7,4,3.16
 1,A,LT-11TC34,Lights,HL-11-1/13,4,0.06
 1,A,LT-11TC43,Lights,HL-11-1/13,4,0.06
@@ -918,33 +949,33 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-11TC30,Lights,HL-11-1/15,4,0.13
 1,A,FCU-11TC34,Fan coil unit,HL-11-1/16,4,0.01
 1,A,FCU-11TC39,Fan coil unit,HL-11-1/16,4,0.02
-1,A,FCU-11TC41,Fan coil unit,HL-11-1/16,4,0.02
+1,A,FCU-11TC41,Fan coil unit,HL-11-1/16,4,0.01
 1,A,FCU-11TC43,Fan coil unit,HL-11-1/16,4,0.01
 1,A,FCU-11TP02,Fan coil unit,HL-11-1/16,4,0.03
 1,A,FCU-11TP03,Fan coil unit,HL-11-1/16,4,0.03
 1,A,FCU-11TP04,Fan coil unit,HL-11-1/16,4,0.03
 1,A,FCU-11TP05,Fan coil unit,HL-11-1/16,4,0.01
 1,A,FCU-11TA01,Fan coil unit,HL-11-1/17,4,0.03
-1,A,FCU-11TC04,Fan coil unit,HL-11-1/17,4,0.15
-1,A,FCU-11TC06,Fan coil unit,HL-11-1/17,4,0.03
-1,A,FCU-11TC30,Fan coil unit,HL-11-1/17,4,0.02
+1,A,FCU-11TC04,Fan coil unit,HL-11-1/17,4,0.14
+1,A,FCU-11TC06,Fan coil unit,HL-11-1/17,4,0.02
+1,A,FCU-11TC30,Fan coil unit,HL-11-1/17,4,0.01
 1,A,FCU-11TC32,Fan coil unit,HL-11-1/17,4,0.03
 1,A,FCU-11TC38,Fan coil unit,HL-11-1/17,4,0.02
-1,A,FCU-11TK05,Fan coil unit,HL-11-1/17,4,0.05
+1,A,FCU-11TK05,Fan coil unit,HL-11-1/17,4,0.04
 1,A,FCU-11TP01,Fan coil unit,HL-11-1/17,4,0.03
 1,A,UV-11-3,UV-C lamps,HL-11-1/18,4,0.28
-1,A,FCU-11TC23,Fan coil unit,HL-11-1/21,4,0.05
+1,A,FCU-11TC23,Fan coil unit,HL-11-1/21,4,0.04
 1,A,FCU-11TV01,Fan coil unit,HL-11-1/21,4,0.01
 1,A,FCU-11TC25,Fan coil unit,HL-11-4/11,4,0.01
 1,A,FCU-11TC51,Fan coil unit,HL-11-4/11,4,0.01
 1,A,FCU-11TC53,Fan coil unit,HL-11-4/11,4,0.01
 1,A,FCU-11TF01,Fan coil unit,HL-11-4/11,4,0.03
 1,A,FCU-11TK01,Fan coil unit,HL-11-4/11,4,0.05
-1,A,FCU-11TK03,Fan coil unit,HL-11-4/11,4,0.04
+1,A,FCU-11TK03,Fan coil unit,HL-11-4/11,4,0.03
 1,A,FCU-11TP06,Fan coil unit,HL-11-4/11,4,0.03
 1,A,FCU-11TP11,Fan coil unit,HL-11-4/11,4,0.03
 1,A,FCU-11TC46,Fan coil unit,HL-11-4/12,4,0.02
-1,A,FCU-11TC47,Fan coil unit,HL-11-4/12,4,0.02
+1,A,FCU-11TC47,Fan coil unit,HL-11-4/12,4,0.01
 1,A,FCU-11TC48,Fan coil unit,HL-11-4/12,4,0.01
 1,A,FCU-11TP07,Fan coil unit,HL-11-4/12,4,0.03
 1,A,FCU-11TP08,Fan coil unit,HL-11-4/12,4,0.03
@@ -955,7 +986,7 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-11TC53,Lights,HL-11-4/4,4,0.11
 1,A,LT-11TK03,Lights,HL-11-4/4,4,0.18
 1,A,LT-11TP10,Lights,HL-11-4/4,4,0.13
-1,A,FCU-11TK04,Fan coil unit,HL-11-5/11,4,0.07
+1,A,FCU-11TK04,Fan coil unit,HL-11-5/11,4,0.06
 1,A,FCU-11TS01,Fan coil unit,HL-11-5/11,4,0.03
 1,A,FCU-11TS02,Fan coil unit,HL-11-5/11,4,0.03
 1,A,LT-11TA05,Lights,HL-11-5/2,4,0.13
@@ -967,30 +998,30 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,FCU-11TA04,Fan coil unit,HL-11-5/6,4,0.03
 1,A,FCU-11TA05,Fan coil unit,HL-11-5/6,4,0.01
 1,A,FCU-11TA06,Fan coil unit,HL-11-5/6,4,0.03
-1,A,FCU-11TC03,Fan coil unit,HL-11-5/6,4,0.14
-1,A,FCU-11TC28,Fan coil unit,HL-11-5/6,4,0.03
+1,A,FCU-11TC03,Fan coil unit,HL-11-5/6,4,0.12
+1,A,FCU-11TC28,Fan coil unit,HL-11-5/6,4,0.02
 1,A,FCU-11TC29,Fan coil unit,HL-11-5/6,4,0.01
 1,A,LT-12TC06,Lights,HL-12-1/19,4,0.21
 1,A,LT-12TC29,Lights,HL-12-1/19,4,0.11
 1,A,LT-12TC32,Lights,HL-12-1/19,4,0.06
 1,A,LT-12TK06,Lights,HL-12-1/19,4,0.11
 1,A,KXU-12-1,Kitchen unit fan,HL-12-1/2,4,1.75
-1,A,FCU-12TC04,Fan coil unit,HL-12-1/21,4,0.16
-1,A,FCU-12TC26,Fan coil unit,HL-12-1/21,4,0.02
-1,A,FCU-12TC32,Fan coil unit,HL-12-1/21,4,0.01
-1,A,FCU-12TC36,Fan coil unit,HL-12-1/21,4,0.03
-1,A,FCU-12TC37,Fan coil unit,HL-12-1/21,4,0.02
-1,A,FCU-12TK06,Fan coil unit,HL-12-1/21,4,0.05
-1,A,FCU-12TP01-1,Fan coil unit,HL-12-1/21,4,0.12
-1,A,FCU-12TP01-2,Fan coil unit,HL-12-1/21,4,0.12
 1,A,UV-12-3,UV-C lamps,HL-12-1/22,4,0.28
-1,A,FCU-12TA01-1,Fan coil unit,HL-12-1/23,4,0.12
-1,A,FCU-12TA01-2,Fan coil unit,HL-12-1/23,4,0.12
-1,A,FCU-12TA02,Fan coil unit,HL-12-1/23,4,0.08
-1,A,FCU-12TC03,Fan coil unit,HL-12-1/23,4,0.14
-1,A,FCU-12TC06,Fan coil unit,HL-12-1/23,4,0.04
-1,A,FCU-12TC28,Fan coil unit,HL-12-1/23,4,0.02
-1,A,FCU-12TC29,Fan coil unit,HL-12-1/23,4,0.01
+1,A,FCU-12TC04,Fan coil unit,HL-12-1/23,4,0.14
+1,A,FCU-12TC26,Fan coil unit,HL-12-1/23,4,0.02
+1,A,FCU-12TC32,Fan coil unit,HL-12-1/23,4,0.01
+1,A,FCU-12TC36,Fan coil unit,HL-12-1/23,4,0.02
+1,A,FCU-12TC37,Fan coil unit,HL-12-1/23,4,0.02
+1,A,FCU-12TK06,Fan coil unit,HL-12-1/23,4,0.05
+1,A,FCU-12TP01-1,Fan coil unit,HL-12-1/23,4,0.11
+1,A,FCU-12TP01-2,Fan coil unit,HL-12-1/23,4,0.11
+1,A,FCU-12TA01-1,Fan coil unit,HL-12-1/24,4,0.11
+1,A,FCU-12TA01-2,Fan coil unit,HL-12-1/24,4,0.11
+1,A,FCU-12TA02,Fan coil unit,HL-12-1/24,4,0.07
+1,A,FCU-12TC03,Fan coil unit,HL-12-1/24,4,0.12
+1,A,FCU-12TC06,Fan coil unit,HL-12-1/24,4,0.02
+1,A,FCU-12TC28,Fan coil unit,HL-12-1/24,4,0.02
+1,A,FCU-12TC29,Fan coil unit,HL-12-1/24,4,0.01
 1,A,LT-12TC48,Lights,HL-12-4/11,4,0.06
 1,A,LT-12TC49,Lights,HL-12-4/11,4,0.06
 1,A,LT-12TC50,Lights,HL-12-4/11,4,0.04
@@ -1000,7 +1031,7 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,FCU-12TC48,Fan coil unit,HL-12-4/12,4,0.01
 1,A,FCU-12TC49,Fan coil unit,HL-12-4/12,4,0.01
 1,A,FCU-12TC50,Fan coil unit,HL-12-4/12,4,0.01
-1,A,FCU-12TS02,Fan coil unit,HL-12-4/12,4,0.12
+1,A,FCU-12TS02,Fan coil unit,HL-12-4/12,4,0.11
 1,A,FCU-12TS03,Fan coil unit,HL-12-4/12,4,0.01
 1,A,LT-12TC12,Lights,HL-12-4/2,4,0.21
 1,A,LT-12TC40,Lights,HL-12-4/2,4,0.06
@@ -1008,240 +1039,240 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,LT-12TC08,Lights,HL-12-4/4,4,0.21
 1,A,LT-12TC43,Lights,HL-12-4/4,4,0.07
 1,A,LT-12TK03,Lights,HL-12-4/4,4,0.19
-1,A,FCU-12TC08,Fan coil unit,HL-12-4/6,4,0.04
-1,A,FCU-12TC09,Fan coil unit,HL-12-4/6,4,0.16
-1,A,FCU-12TC12,Fan coil unit,HL-12-4/6,4,0.04
+1,A,FCU-12TC08,Fan coil unit,HL-12-4/6,4,0.02
+1,A,FCU-12TC09,Fan coil unit,HL-12-4/6,4,0.14
+1,A,FCU-12TC12,Fan coil unit,HL-12-4/6,4,0.02
 1,A,FCU-12TC38,Fan coil unit,HL-12-4/6,4,0.03
 1,A,FCU-12TC40,Fan coil unit,HL-12-4/6,4,0.01
-1,A,FCU-12TC43,Fan coil unit,HL-12-4/6,4,0.03
-1,A,FCU-12TC44,Fan coil unit,HL-12-4/6,4,0.03
-1,A,FCU-12TK03,Fan coil unit,HL-12-4/6,4,0.02
+1,A,FCU-12TC43,Fan coil unit,HL-12-4/6,4,0.02
+1,A,FCU-12TC44,Fan coil unit,HL-12-4/6,4,0.02
+1,A,FCU-12TK03,Fan coil unit,HL-12-4/6,4,0.01
 1,A,EQ-13TK16,Equipment,HL-13-1/2,4,4.67
 1,A,LT-13TA01,Lights,HL-13-1/25,4,0.13
 1,A,LT-13TC32,Lights,HL-13-1/25,4,0.1
 1,A,LT-13TK16,Lights,HL-13-1/25,4,0.31
 1,A,FCU-13TA01,Fan coil unit,HL-13-1/27,4,0.01
-1,A,FCU-13TC04,Fan coil unit,HL-13-1/27,4,0.15
+1,A,FCU-13TC03,Fan coil unit,HL-13-1/27,4,0.12
+1,A,FCU-13TC04,Fan coil unit,HL-13-1/27,4,0.14
 1,A,FCU-13TC32,Fan coil unit,HL-13-1/27,4,0.01
-1,A,FCU-13TK14,Fan coil unit,HL-13-1/27,4,0.11
-1,A,FCU-13TK16,Fan coil unit,HL-13-1/27,4,0.19
-1,A,FCU-13TA02,Fan coil unit,HL-13-1/29,4,0.15
-1,A,FCU-13TC03,Fan coil unit,HL-13-1/29,4,0.13
-1,A,UV-13-3,UV-C lamps,HL-13-1/30,4,0.23
+1,A,FCU-13TK14,Fan coil unit,HL-13-1/27,4,0.1
+1,A,FCU-13TK16,Fan coil unit,HL-13-1/27,4,0.18
+1,A,UV-13-3,UV-C lamps,HL-13-1/29,4,0.23
+1,A,FCU-13TA02,Fan coil unit,HL-13-1/30,4,0.14
 1,A,WH-13-1,Storage heater tower high,HL-13-1/7,4,7.29
 1,A,WH-13-2,Storage heater tower high,HL-13-1/8,4,7.29
 1,A,FCU-13TA03,Fan coil unit,HL-13-4/10,4,0.01
-1,A,FCU-13TA04,Fan coil unit,HL-13-4/10,4,0.15
+1,A,FCU-13TA04,Fan coil unit,HL-13-4/10,4,0.14
 1,A,FCU-13TC29,Fan coil unit,HL-13-4/10,4,0.03
-1,A,FCU-13TC30,Fan coil unit,HL-13-4/10,4,0.05
+1,A,FCU-13TC30,Fan coil unit,HL-13-4/10,4,0.04
 1,A,FCU-13TC33,Fan coil unit,HL-13-4/10,4,0.01
-1,A,FCU-13TC35,Fan coil unit,HL-13-4/10,4,0.04
-1,A,FCU-13TK13,Fan coil unit,HL-13-4/10,4,0.11
-1,A,FCU-13TK15,Fan coil unit,HL-13-4/10,4,0.19
+1,A,FCU-13TC35,Fan coil unit,HL-13-4/10,4,0.03
+1,A,FCU-13TK13,Fan coil unit,HL-13-4/10,4,0.1
+1,A,FCU-13TK15,Fan coil unit,HL-13-4/10,4,0.18
 1,A,EQ-13TK15,Equipment,HL-13-4/2,4,4.67
 1,A,LT-13TA03,Lights,HL-13-4/8,4,0.13
 1,A,LT-13TC33,Lights,HL-13-4/8,4,0.05
 1,A,LT-13TK15,Lights,HL-13-4/8,4,0.31
-1,A,FCU-23EK03,Fan coil unit,HL-23D-2/11,4,0.06
+1,A,FCU-23EK03,Fan coil unit,HL-23D-2/11,4,0.05
 1,A,LAC-23EN58,Local air cleaner,HL-23D-2/11,4,0.3
 1,A,LT-23EK03,Lights,HL-23D-2/7,4,0.21
 1,A,LT-23EK05,Lights,HL-23D-2/7,4,0.23
 1,A,LT-23EN64,Lights,HL-23D-2/7,4,0.41
-1,A,FCU-23EK05,Fan coil unit,HL-23D-2/9,4,0.02
-1,A,FCU-23EN58-1,Fan coil unit,HL-23D-2/9,4,0.17
-1,A,FCU-23EN58-2,Fan coil unit,HL-23D-2/9,4,0.17
-1,A,FCU-23EN64-1,Fan coil unit,HL-23D-2/9,4,0.15
-1,A,FCU-23EN64-2,Fan coil unit,HL-23D-2/9,4,0.15
+1,A,FCU-23EK05,Fan coil unit,HL-23D-2/9,4,0.01
+1,A,FCU-23EN58-1,Fan coil unit,HL-23D-2/9,4,0.16
+1,A,FCU-23EN58-2,Fan coil unit,HL-23D-2/9,4,0.16
+1,A,FCU-23EN64-1,Fan coil unit,HL-23D-2/9,4,0.14
+1,A,FCU-23EN64-2,Fan coil unit,HL-23D-2/9,4,0.14
 1,A,LT-23EK01,Lights,HL-23D-3/20,4,0.04
 1,A,LT-23EN27,Lights,HL-23D-3/20,4,0.42
 1,A,LT-23EN29,Lights,HL-23D-3/20,4,0.42
 1,A,LT-23EN31,Lights,HL-23D-3/20,4,0.28
 1,A,LT-23EN37,Lights,HL-23D-3/20,4,0.08
 1,A,LT-23EN50,Lights,HL-23D-3/20,4,0.05
-1,A,FCU-23EK01,Fan coil unit,HL-23D-3/22,4,0.02
-1,A,FCU-23EN31,Fan coil unit,HL-23D-3/22,4,0.03
-1,A,FCU-23EN37,Fan coil unit,HL-23D-3/22,4,0.01
-1,A,FCU-23EN50,Fan coil unit,HL-23D-3/22,4,0.01
-1,A,FCU-23EN51,Fan coil unit,HL-23D-3/22,4,0.01
-1,A,FCU-23ES05,Fan coil unit,HL-23D-3/22,4,0.16
-1,A,FCU-23ES07,Fan coil unit,HL-23D-3/22,4,0.03
-1,A,FCU-23ES08,Fan coil unit,HL-23D-3/22,4,0.04
-1,A,LT-23EN25,Lights,HL-23D-3/24,4,0.32
-1,A,FCU-23EN25,Fan coil unit,HL-23D-3/29,4,0.04
-1,A,FCU-23EN27,Fan coil unit,HL-23D-3/29,4,0.06
-1,A,FCU-23EN29,Fan coil unit,HL-23D-3/29,4,0.05
+1,A,LT-23EN25,Lights,HL-23D-3/22,4,0.32
+1,A,FCU-23EK01,Fan coil unit,HL-23D-3/24,4,0.02
+1,A,FCU-23EN31,Fan coil unit,HL-23D-3/24,4,0.01
+1,A,FCU-23EN37,Fan coil unit,HL-23D-3/24,4,0.01
+1,A,FCU-23EN50,Fan coil unit,HL-23D-3/24,4,0.01
+1,A,FCU-23EN51,Fan coil unit,HL-23D-3/24,4,0.01
+1,A,FCU-23ES05,Fan coil unit,HL-23D-3/24,4,0.14
+1,A,FCU-23ES07,Fan coil unit,HL-23D-3/24,4,0.03
+1,A,FCU-23ES08,Fan coil unit,HL-23D-3/24,4,0.03
+1,A,FCU-23EN25,Fan coil unit,HL-23D-3/29,4,0.02
+1,A,FCU-23EN27,Fan coil unit,HL-23D-3/29,4,0.03
+1,A,FCU-23EN29,Fan coil unit,HL-23D-3/29,4,0.03
 1,A,LT-23EN46,Lights,HL-23E-1/19,4,0.26
 1,A,LT-23EN54,Lights,HL-23E-1/19,4,0.06
 1,A,LT-23EN61,Lights,HL-23E-1/19,4,0.44
-1,A,FCU-23EN45-1,Fan coil unit,HL-23E-1/21,4,0.16
-1,A,FCU-23EN45-2,Fan coil unit,HL-23E-1/21,4,0.16
-1,A,FCU-23EN46,Fan coil unit,HL-23E-1/21,4,0.03
+1,A,FCU-23EN45-1,Fan coil unit,HL-23E-1/21,4,0.15
+1,A,FCU-23EN45-2,Fan coil unit,HL-23E-1/21,4,0.15
+1,A,FCU-23EN46,Fan coil unit,HL-23E-1/21,4,0.02
 1,A,FCU-23EN47,Fan coil unit,HL-23E-1/21,4,0.03
 1,A,FCU-23EN54,Fan coil unit,HL-23E-1/21,4,0.01
-1,A,FCU-23EN55,Fan coil unit,HL-23E-1/21,4,0.04
-1,A,FCU-23EN61-1,Fan coil unit,HL-23E-1/21,4,0.16
-1,A,FCU-23EN61-2,Fan coil unit,HL-23E-1/21,4,0.16
-1,A,FCU-23EN62-1,Fan coil unit,HL-23E-1/23,4,0.18
-1,A,FCU-23EN62-2,Fan coil unit,HL-23E-1/23,4,0.18
+1,A,FCU-23EN55,Fan coil unit,HL-23E-1/21,4,0.03
+1,A,FCU-23EN61-1,Fan coil unit,HL-23E-1/21,4,0.14
+1,A,FCU-23EN61-2,Fan coil unit,HL-23E-1/21,4,0.14
+1,A,FCU-23EN62-1,Fan coil unit,HL-23E-1/23,4,0.17
+1,A,FCU-23EN62-2,Fan coil unit,HL-23E-1/23,4,0.17
 1,A,LAC-23EN62,Local air cleaner,HL-23E-1/23,4,0.3
 1,A,UV-23-3,UV-C lamps,HL-23E-1/27,4,0.2
 1,A,UV-23-5,UV-C lamps,HL-23E-1/29,4,0.31
 1,A,LT-23EK07,Lights,HL-23F-2/17,4,0.26
-1,A,FCU-23EK07,Fan coil unit,HL-23F-2/18,4,0.07
 1,A,LT-23EK09,Lights,HL-23F-2/7,4,0.05
 1,A,LT-23EN74,Lights,HL-23F-2/7,4,0.42
 1,A,LT-23EN84,Lights,HL-23F-2/7,4,0.65
 1,A,LT-23ES04,Lights,HL-23F-2/7,4,0.13
 1,A,UV-23-10,UV-C lamps,HL-23F-2/8,4,0.2
+1,A,FCU-23EK07,Fan coil unit,HL-23F-2/9,4,0.06
 1,A,FCU-23EK09,Fan coil unit,HL-23F-2/9,4,0.02
-1,A,FCU-23EN74-1,Fan coil unit,HL-23F-2/9,4,0.17
-1,A,FCU-23EN74-2,Fan coil unit,HL-23F-2/9,4,0.17
-1,A,FCU-23EN84-1,Fan coil unit,HL-23F-2/9,4,0.17
-1,A,FCU-23EN84-2,Fan coil unit,HL-23F-2/9,4,0.17
-1,A,FCU-23ES03,Fan coil unit,HL-23F-2/9,4,0.16
-1,A,FCU-23ES04,Fan coil unit,HL-23F-2/9,4,0.02
+1,A,FCU-23EN74-1,Fan coil unit,HL-23F-2/9,4,0.16
+1,A,FCU-23EN74-2,Fan coil unit,HL-23F-2/9,4,0.16
+1,A,FCU-23EN84-1,Fan coil unit,HL-23F-2/9,4,0.16
+1,A,FCU-23EN84-2,Fan coil unit,HL-23F-2/9,4,0.16
+1,A,FCU-23ES03,Fan coil unit,HL-23F-2/9,4,0.14
+1,A,FCU-23ES04,Fan coil unit,HL-23F-2/9,4,0.01
 1,A,CHH-26-A,"Hatches to the containers, starboard: 12 drives of 1.5 kW, two at a time",HL-23F-4/1,4,1.62
-1,A,FCU-23EN90-1,Fan coil unit,HL-23F-4/9,4,0.11
-1,A,FCU-23EN90-2,Fan coil unit,HL-23F-4/9,4,0.11
-1,A,FCU-23EN91,Fan coil unit,HL-23F-4/9,4,0.06
-1,A,FCU-23EN92,Fan coil unit,HL-23F-4/9,4,0.06
-1,A,FCU-23EN93-1,Fan coil unit,HL-23F-4/9,4,0.11
-1,A,FCU-23EN93-2,Fan coil unit,HL-23F-4/9,4,0.11
-1,A,FCU-23EN85-1,Fan coil unit,HL-23F-5/11,4,0.11
-1,A,FCU-23EN85-2,Fan coil unit,HL-23F-5/11,4,0.11
-1,A,LAC-23EN86,Local air cleaner,HL-23F-5/11,4,0.3
+1,A,FCU-23EN90,Fan coil unit,HL-23F-4/9,4,0.19
+1,A,FCU-23EN91,Fan coil unit,HL-23F-4/9,4,0.05
+1,A,FCU-23EN92,Fan coil unit,HL-23F-4/9,4,0.05
+1,A,FCU-23EN93,Fan coil unit,HL-23F-4/9,4,0.19
+1,A,FCU-23EN85,Fan coil unit,HL-23F-5/11,4,0.19
 1,A,LT-23EN85,Lights,HL-23F-5/7,4,0.42
-1,A,FCU-23EN102-1,Fan coil unit,HL-23F-5/9,4,0.11
-1,A,FCU-23EN102-2,Fan coil unit,HL-23F-5/9,4,0.11
-1,A,FCU-23EN86-1,Fan coil unit,HL-23F-5/9,4,0.2
-1,A,FCU-23EN86-2,Fan coil unit,HL-23F-5/9,4,0.2
+1,A,FCU-23EN102,Fan coil unit,HL-23F-5/9,4,0.2
+1,A,FCU-23EN86-1,Fan coil unit,HL-23F-5/9,4,0.19
+1,A,FCU-23EN86-2,Fan coil unit,HL-23F-5/9,4,0.19
+1,A,LAC-23EN86,Local air cleaner,HL-23F-5/9,4,0.3
 1,A,TNK-22-1,Tank galleries unit fan,HL-23F-7/13,4,1.51
 1,A,TNK-22-3,Tank galleries unit fan,HL-23F-7/14,4,1.51
 1,A,LT-23EN116,Lights,HL-23G-2/13,4,0.31
 1,A,LT-23EN118,Lights,HL-23G-2/13,4,0.21
 1,A,UV-23-7,UV-C lamps,HL-23G-2/15,4,0.29
-1,A,FCU-23EN116,Fan coil unit,HL-23G-2/17,4,0.04
-1,A,FCU-23EN117,Fan coil unit,HL-23G-2/17,4,0.1
-1,A,FCU-23EN118,Fan coil unit,HL-23G-2/17,4,0.02
-1,A,FCU-23EK08,Fan coil unit,HL-23G-3/10,4,0.07
-1,A,FCU-23EN100-1,Fan coil unit,HL-23G-3/10,4,0.14
-1,A,FCU-23EN100-2,Fan coil unit,HL-23G-3/10,4,0.14
-1,A,FCU-23EN83-1,Fan coil unit,HL-23G-3/10,4,0.17
-1,A,FCU-23EN83-2,Fan coil unit,HL-23G-3/10,4,0.17
-1,A,FCU-23EP03,Fan coil unit,HL-23G-3/10,4,0.16
-1,A,FCU-23EP04,Fan coil unit,HL-23G-3/10,4,0.02
-1,A,LT-23EK08,Lights,HL-23G-3/12,4,0.26
-1,A,LT-23EN83,Lights,HL-23G-3/12,4,0.42
-1,A,LT-23EP04,Lights,HL-23G-3/12,4,0.13
-1,A,FCU-23EN100-3,Fan coil unit,HL-23G-3/17,4,0.14
-1,A,FCU-23EN68,Fan coil unit,HL-23G-4/2,4,0.14
-1,A,FCU-23EN69-1,Fan coil unit,HL-23G-4/2,4,0.12
-1,A,FCU-23EN69-2,Fan coil unit,HL-23G-4/2,4,0.12
-1,A,FCU-23EN70-1,Fan coil unit,HL-23G-4/2,4,0.1
-1,A,FCU-23EN70-2,Fan coil unit,HL-23G-4/2,4,0.1
-1,A,FCU-23EN73,Fan coil unit,HL-23G-4/2,4,0.05
+1,A,FCU-23EN116,Fan coil unit,HL-23G-2/17,4,0.02
+1,A,FCU-23EN117,Fan coil unit,HL-23G-2/17,4,0.09
+1,A,FCU-23EN118,Fan coil unit,HL-23G-2/17,4,0.01
+1,A,LT-23EK08,Lights,HL-23G-3/10,4,0.26
+1,A,LT-23EN83,Lights,HL-23G-3/10,4,0.42
+1,A,LT-23EP04,Lights,HL-23G-3/10,4,0.13
+1,A,FCU-23EK08,Fan coil unit,HL-23G-3/12,4,0.06
+1,A,FCU-23EN100-1,Fan coil unit,HL-23G-3/12,4,0.19
+1,A,FCU-23EN83-1,Fan coil unit,HL-23G-3/12,4,0.16
+1,A,FCU-23EN83-2,Fan coil unit,HL-23G-3/12,4,0.16
+1,A,FCU-23EP03,Fan coil unit,HL-23G-3/12,4,0.14
+1,A,FCU-23EP04,Fan coil unit,HL-23G-3/12,4,0.01
+1,A,FCU-23EN100-2,Fan coil unit,HL-23G-3/17,4,0.19
+1,A,FCU-23EN68,Fan coil unit,HL-23G-4/2,4,0.13
+1,A,FCU-23EN69-1,Fan coil unit,HL-23G-4/2,4,0.11
+1,A,FCU-23EN69-2,Fan coil unit,HL-23G-4/2,4,0.11
+1,A,FCU-23EN70,Fan coil unit,HL-23G-4/2,4,0.19
+1,A,FCU-23EN73,Fan coil unit,HL-23G-4/2,4,0.04
 1,A,LT-23EN68,Lights,HL-23G-4/4,4,0.21
 1,A,LT-23EN70,Lights,HL-23G-4/4,4,0.26
 1,A,LT-23EN69,Lights,HL-23G-4/6,4,0.32
 1,A,LT-23EN114,Lights,HL-23G-5/2,4,0.24
 1,A,LT-23EN115,Lights,HL-23G-5/4,4,0.31
 1,A,LT-23EN96,Lights,HL-23G-5/4,4,0.31
-1,A,FCU-23EN114,Fan coil unit,HL-23G-5/6,4,0.03
-1,A,FCU-23EN115,Fan coil unit,HL-23G-5/6,4,0.04
-1,A,FCU-23EN95-1,Fan coil unit,HL-23G-5/6,4,0.11
-1,A,FCU-23EN95-2,Fan coil unit,HL-23G-5/6,4,0.11
-1,A,FCU-23EN96,Fan coil unit,HL-23G-5/6,4,0.04
-1,A,GP-23-1A,"Pond to stream, through sand filter and UV",HL-23G-7/1,4,1.58
-1,A,SU-23-1A,"Oily drain pump, port pit, before the oil separator",HL-23G-7/13,4,0.4
-1,A,SU-23-2A,"Oily drain pump, starboard pit, before the oil separator",HL-23G-7/14,4,0.4
-1,A,LT-23EK10,Lights,HL-23G-7/20,4,0.05
-1,A,LT-23EN104,Lights,HL-23G-7/20,4,0.1
+1,A,FCU-23EN114,Fan coil unit,HL-23G-5/6,4,0.02
+1,A,FCU-23EN115,Fan coil unit,HL-23G-5/6,4,0.02
+1,A,FCU-23EN95,Fan coil unit,HL-23G-5/6,4,0.2
+1,A,FCU-23EN96,Fan coil unit,HL-23G-5/6,4,0.02
+1,A,GP-23-1A,"Pond to stream, through sand filter and UV",HL-23G-6/1,4,1.58
+1,A,SU-23-1A,"Oily drain pump, port pit, before the oil separator",HL-23G-6/13,4,0.4
+1,A,SU-23-2A,"Oily drain pump, starboard pit, before the oil separator",HL-23G-6/14,4,0.4
+1,A,LT-23EK10,Lights,HL-23G-6/20,4,0.05
+1,A,LT-23EN104,Lights,HL-23G-6/20,4,0.1
 1,A,DHT-29-1,Frame heaters of the cold doors,HL-24-1/1,4,3.37
 1,A,EVS-29-3,"Air cooler fan, store",HL-24-1/13,4,1.84
 1,A,EVV-29-1,"Air cooler fan, seed vault",HL-24-1/14,4,0.79
 1,A,REF-29-1,"Refrigeration rack, CO2",HL-24-1/19,4,29.11
 1,A,EVD-29-1,"Air cooler fan, loading dock",HL-24-1/2,4,1.87
-1,A,CAU-24EN79-1,Crop air unit,HL-24-1/32,4,0.26
-1,A,CAU-24EN79-2,Crop air unit,HL-24-1/32,4,0.26
-1,A,FCU-24EM01,Fan coil unit,HL-24-1/32,4,0.09
-1,A,FCU-24EM02,Fan coil unit,HL-24-1/32,4,0.09
-1,A,FCU-29-1,"Fan coil unit, lift lobby of deck 29",HL-24-1/32,4,0.05
-1,A,CAU-24EN80-1,Crop air unit,HL-24-1/36,4,0.26
-1,A,CAU-24EN80-2,Crop air unit,HL-24-1/36,4,0.26
-1,A,UV-24-2,UV-C lamps,HL-24-1/37,4,0.34
-1,A,UV-24-1,UV-C lamps,HL-24-1/40,4,0.2
+1,A,CAU-24EN79-1,Crop air unit,HL-24-1/43,4,0.26
+1,A,CAU-24EN79-2,Crop air unit,HL-24-1/43,4,0.26
+1,A,FCU-24EM01,Fan coil unit,HL-24-1/43,4,0.08
+1,A,FCU-24EM02,Fan coil unit,HL-24-1/43,4,0.08
+1,A,FCU-29-1,"Fan coil unit, lift lobby of deck 29",HL-24-1/43,4,0.05
+1,A,CAU-24EN80-1,Crop air unit,HL-24-1/45,4,0.26
+1,A,CAU-24EN80-2,Crop air unit,HL-24-1/45,4,0.26
+1,A,UV-24-2,UV-C lamps,HL-24-1/46,4,0.23
+1,A,UV-24-1,UV-C lamps,HL-24-1/48,4,0.29
 1,A,EVS-29-1,"Air cooler fan, store",HL-24-1/8,4,1.84
-1,A,FCU-24EN97-1,Fan coil unit,HL-24-2/8,4,0.12
-1,A,FCU-24EN97-2,Fan coil unit,HL-24-2/8,4,0.12
-1,A,FCU-24EN98-1,Fan coil unit,HL-24-2/8,4,0.12
-1,A,FCU-24EN98-2,Fan coil unit,HL-24-2/8,4,0.12
-1,A,LAC-24EN97,Local air cleaner,HL-24-2/8,4,0.2
-1,A,LAC-24EN98,Local air cleaner,HL-24-2/8,4,0.2
-1,A,CAU-24EN65-1,Crop air unit,HL-24D-1/13,4,0.28
-1,A,CAU-24EN65-2,Crop air unit,HL-24D-1/13,4,0.28
-1,A,CAU-24EN86-3,Crop air unit,HL-24D-1/13,4,0.31
-1,A,FCU-24EK08,Fan coil unit,HL-24D-1/13,4,0.01
-1,A,CAU-24EN85-1,Crop air unit,HL-24D-1/14,4,0.33
-1,A,CAU-24EN85-2,Crop air unit,HL-24D-1/14,4,0.33
-1,A,CAU-24EN69-1,Crop air unit,HL-24D-1/15,4,0.32
-1,A,CAU-24EN69-2,Crop air unit,HL-24D-1/15,4,0.32
-1,A,FCU-24EK04,Fan coil unit,HL-24D-1/15,4,0.01
-1,A,FCU-24EN51,Fan coil unit,HL-24D-1/15,4,0.05
-1,A,FCU-24EP04,Fan coil unit,HL-24D-1/15,4,0.01
-1,A,CAU-24EN86-1,Crop air unit,HL-24D-1/16,4,0.31
-1,A,CAU-24EN86-2,Crop air unit,HL-24D-1/16,4,0.31
-1,A,CAU-24EN70-1,Crop air unit,HL-24D-1/17,4,0.3
-1,A,CAU-24EN70-2,Crop air unit,HL-24D-1/17,4,0.3
-1,A,FCU-24EK06,Fan coil unit,HL-24D-1/17,4,0.01
-1,A,CAU-24EN81-1,Crop air unit,HL-24D-1/18,4,0.29
-1,A,CAU-24EN81-2,Crop air unit,HL-24D-1/18,4,0.29
-1,A,UV-24-6,UV-C lamps,HL-24D-1/21,4,0.23
-1,A,LT-24EK04,Lights,HL-24D-1/23,4,0.05
-1,A,LT-24EK06,Lights,HL-24D-1/23,4,0.16
-1,A,LT-24EK08,Lights,HL-24D-1/23,4,0.16
-1,A,LT-24EP04,Lights,HL-24D-1/23,4,0.13
+1,A,FCU-24EN97-1,Fan coil unit,HL-24-2/10,4,0.11
+1,A,FCU-24EN97-2,Fan coil unit,HL-24-2/10,4,0.11
+1,A,FCU-24EN98-1,Fan coil unit,HL-24-2/10,4,0.11
+1,A,FCU-24EN98-2,Fan coil unit,HL-24-2/10,4,0.11
+1,A,LAC-24EN97,Local air cleaner,HL-24-2/10,4,0.2
+1,A,LAC-24EN98,Local air cleaner,HL-24-2/10,4,0.2
+1,A,CAU-24EN70-2,Crop air unit,HL-24D-1/13,4,0.29
+1,A,CAU-24EN81-1,Crop air unit,HL-24D-1/13,4,0.28
+1,A,CAU-24EN81-2,Crop air unit,HL-24D-1/13,4,0.28
+1,A,FCU-24EK06,Fan coil unit,HL-24D-1/13,4,0.01
+1,A,CAU-24EN68-1,Crop air unit,HL-24D-1/14,4,0.35
+1,A,FCU-24EN51,Fan coil unit,HL-24D-1/14,4,0.05
+1,A,LAC-24EP05,Local air cleaner,HL-24D-1/14,4,0.15
+1,A,CAU-24EN66-1,Crop air unit,HL-24D-1/15,4,0.35
+1,A,CAU-24EN66-2,Crop air unit,HL-24D-1/15,4,0.35
+1,A,FCU-24EP05,Fan coil unit,HL-24D-1/15,4,0.18
+1,A,CAU-24EN69-2,Crop air unit,HL-24D-1/16,4,0.31
+1,A,CAU-24EN70-1,Crop air unit,HL-24D-1/16,4,0.29
+1,A,FCU-24EP04,Fan coil unit,HL-24D-1/16,4,0.01
+1,A,CAU-24EN68-2,Crop air unit,HL-24D-1/17,4,0.35
+1,A,CAU-24EN69-1,Crop air unit,HL-24D-1/17,4,0.31
+1,A,FCU-24EK04,Fan coil unit,HL-24D-1/17,4,0.01
+1,A,CAU-24EN85-1,Crop air unit,HL-24D-1/18,4,0.32
+1,A,CAU-24EN85-2,Crop air unit,HL-24D-1/18,4,0.32
+1,A,LT-24EK04,Lights,HL-24D-1/19,4,0.05
+1,A,LT-24EK06,Lights,HL-24D-1/19,4,0.16
+1,A,LT-24EK08,Lights,HL-24D-1/19,4,0.16
+1,A,LT-24EP04,Lights,HL-24D-1/19,4,0.13
+1,A,UV-24-6,UV-C lamps,HL-24D-1/21,4,0.28
+1,A,CAU-24EN65-1,Crop air unit,HL-24D-1/23,4,0.27
+1,A,CAU-24EN65-2,Crop air unit,HL-24D-1/23,4,0.27
+1,A,FCU-24EK08,Fan coil unit,HL-24D-1/23,4,0.01
 1,A,VEH-29-1,Vehicle hold unit fan,HL-24F-6/14,4,4.03
 1,A,VEH-29-4,Vehicle hold unit fan,HL-24F-6/20,4,4.03
-1,A,CAU-24EN76-1,Crop air unit,HL-24F-6/26,4,0.38
-1,A,CAU-24EN76-2,Crop air unit,HL-24F-6/28,4,0.38
-1,A,LT-24EP02,Lights,HL-24G-1/19,4,0.13
+1,A,CAU-24EN76-1,Crop air unit,HL-24F-6/26,4,0.36
+1,A,CAU-24EN76-2,Crop air unit,HL-24F-6/28,4,0.36
+1,A,LT-24EP02,Lights,HL-24G-1/14,4,0.13
+1,A,FCU-24EN140,Fan coil unit,HL-24G-1/16,4,0.09
+1,A,FCU-24EP01,Fan coil unit,HL-24G-1/16,4,0.18
+1,A,FCU-24EP02,Fan coil unit,HL-24G-1/16,4,0.01
+1,A,LAC-24EP01,Local air cleaner,HL-24G-1/16,4,0.15
+1,A,UV-24-4,UV-C lamps,HL-24G-1/18,4,0.28
 1,A,FST-29-1,Fore stores unit fan,HL-24G-1/2,4,4.03
-1,A,FCU-24EN140,Fan coil unit,HL-24G-1/21,4,0.1
-1,A,FCU-24EP01,Fan coil unit,HL-24G-1/21,4,0.19
-1,A,FCU-24EP02,Fan coil unit,HL-24G-1/21,4,0.01
-1,A,LAC-24EP01,Local air cleaner,HL-24G-1/21,4,0.15
-1,A,UV-24-4,UV-C lamps,HL-24G-1/23,4,0.34
-1,A,CAU-24EN101-1,Crop air unit,HL-24G-2/16,4,0.33
-1,A,CAU-24EN101-2,Crop air unit,HL-24G-2/16,4,0.33
-1,A,FCU-24EN100-1,Fan coil unit,HL-24G-2/16,4,0.13
-1,A,FCU-24EN100-2,Fan coil unit,HL-24G-2/18,4,0.13
-1,A,FCU-24EN99-1,Fan coil unit,HL-24G-2/18,4,0.13
-1,A,FCU-24EN99-2,Fan coil unit,HL-24G-2/18,4,0.13
+1,A,CAU-24EN101-1,Crop air unit,HL-24G-2/16,4,0.32
+1,A,CAU-24EN101-2,Crop air unit,HL-24G-2/16,4,0.32
+1,A,FCU-24EN100-1,Fan coil unit,HL-24G-2/16,4,0.12
+1,A,FCU-24EN100-2,Fan coil unit,HL-24G-2/16,4,0.12
+1,A,FCU-24EN117-1,Fan coil unit,HL-24G-2/18,4,0.17
+1,A,FCU-24EN99-1,Fan coil unit,HL-24G-2/18,4,0.12
+1,A,FCU-24EN99-2,Fan coil unit,HL-24G-2/18,4,0.12
 1,A,LAC-24EN100,Local air cleaner,HL-24G-2/18,4,0.2
 1,A,LAC-24EN99,Local air cleaner,HL-24G-2/18,4,0.2
-1,A,FCU-24EN117-1,Fan coil unit,HL-24G-2/23,4,0.18
-1,A,FCU-24EN117-2,Fan coil unit,HL-24G-2/23,4,0.18
+1,A,FCU-24EN117-2,Fan coil unit,HL-24G-2/23,4,0.17
 1,A,FCU-24EV01,Fan coil unit,HL-24G-2/23,4,0.01
-1,A,CAU-24EN106-3,Crop air unit,HL-24G-3/10,4,0.36
-1,A,CAU-24EN106-2,Crop air unit,HL-24G-3/11,4,0.36
-1,A,LT-24EK12,Lights,HL-24G-3/12,4,0.1
-1,A,FCU-24EN126-1,Fan coil unit,HL-24G-3/7,4,0.11
-1,A,FCU-24EN126-2,Fan coil unit,HL-24G-3/7,4,0.11
-1,A,LAC-24EN122,Local air cleaner,HL-24G-3/7,4,0.1
+1,A,LT-24EK10,Lights,HL-24G-3/11,4,0.18
+1,A,LT-24EK12,Lights,HL-24G-3/11,4,0.1
+1,A,FCU-24EN126,Fan coil unit,HL-24G-3/12,4,0.2
+1,A,LAC-24EN122,Local air cleaner,HL-24G-3/12,4,0.1
+1,A,CAU-24EN106-3,Crop air unit,HL-24G-3/7,4,0.34
+1,A,FCU-24EK12,Fan coil unit,HL-24G-3/7,4,0.04
+1,A,FCU-24EN88,Fan coil unit,HL-24G-3/7,4,0.04
+1,A,FCU-24EP03,Fan coil unit,HL-24G-3/7,4,0.18
 1,A,LAC-24EN123,Local air cleaner,HL-24G-3/7,4,0.1
-1,A,FCU-24EK12,Fan coil unit,HL-24G-3/8,4,0.04
-1,A,CAU-24EN106-1,Crop air unit,HL-24G-3/9,4,0.36
+1,A,LAC-24EP03,Local air cleaner,HL-24G-3/7,4,0.15
+1,A,CAU-24EN106-1,Crop air unit,HL-24G-3/9,4,0.34
+1,A,CAU-24EN106-2,Crop air unit,HL-24G-3/9,4,0.34
+1,A,FCU-24EK10,Fan coil unit,HL-24G-3/9,4,0.08
 1,A,OP-32-1,"Oxygen pump, 1,844 kW: only during a push of the rear engines. Step P, after step 1, slows it down: E-713",MSG-A,4,0.0
-1,A,HCWP-29-1,"Condenser water pump of the cold bay, starboard",TX-HX-A,4,13.92
+1,A,HCWP-29-1,"Condenser water pump of the cold bay, starboard",TX-HX-A,4,13.6
 1,A,HXL-23-1,"Lights A, starboard",TX-HX-A,4,6.05
 1,A,HXL-23-3,"Lights A, port",TX-HX-A,4,6.05
 1,A,LXF-29-1,"Extract with filter for lead dust, hall starboard, fore",TX-HX-A,4,3.2
 1,A,LXF-29-3,"Extract with filter for lead dust, hall starboard, aft",TX-HX-A,4,3.2
 1,A,LXF-29-5,"Extract with filter for lead dust, reactor hall",TX-HX-A,4,3.2
-1,A,NCH-32-1,Chiller of the nacelle units,TX-HX-A,4,29.05
-1,A,NCH-32-3,Chiller of the nacelle units,TX-HX-A,4,29.05
-1,A,NCHP-32-1,Chilled water pump of the nacelle units,TX-HX-A,4,2.06
-1,A,NCHP-32-3,Chilled water pump of the nacelle units,TX-HX-A,4,2.06
+1,A,NCH-32-1,Chiller of the nacelle units,TX-HX-A,4,29.04
+1,A,NCH-32-3,Chiller of the nacelle units,TX-HX-A,4,29.04
+1,A,NCHP-32-1,Chilled water pump of the nacelle units,TX-HX-A,4,2.0
+1,A,NCHP-32-3,Chilled water pump of the nacelle units,TX-HX-A,4,2.0
 1,A,NCWP-32-1,Condenser water pump of the nacelle chillers,TX-HX-A,4,0.92
 1,A,NCWP-32-3,Condenser water pump of the nacelle chillers,TX-HX-A,4,0.92
 1,A,SU-29-3A,"Sump pump, starboard hall, hot bay",TX-HX-A,4,0.11
@@ -1251,7 +1282,6 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,VHL-29-1,"Vehicle hold: lights and sockets A, allowance",USS-C-A/1,4,44.55
 1,A,CLD-29-1,"Cold store: lights, cranes, charging A, allowance",USS-C-A/4,4,34.64
 1,A,FSF-29-1,"Fore stores: lights, crane, sockets A, allowance",USS-C-A/5,4,15.17
-1,A,EV-35-1,"Oxygen gas maker starboard, electric heater, beside the heat of the cooling water",USS-R-A/10,4,453.6
 1,B,SC-03,Corridor sockets deck 3,DB-03-B/1,4,0.92
 1,B,SO-03TS02,Sockets,DB-03-B/2,4,0.62
 1,B,SO-03TK04,Sockets,DB-03-B/3,4,1.39
@@ -1306,8 +1336,12 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,SO-06RS09,Sockets,DB-06R-B/6,4,0.62
 1,B,SC-06R,Corridor sockets deck 6,DB-06R-B/7,4,0.15
 1,B,SC-06RD,Corridor sockets deck 6,DB-06RD-B/1,4,0.92
-1,B,SO-06RK05,Sockets,DB-06RD-B/3,4,0.77
-1,B,SC-06RD,Corridor sockets deck 6,DB-06RD-B/4,4,0.15
+1,B,SO-06RK03,Sockets,DB-06RD-B/2,4,0.62
+1,B,SO-06RK09,Sockets,DB-06RD-B/3,4,0.92
+1,B,SO-06RS03,Sockets,DB-06RD-B/4,4,0.62
+1,B,SO-06RK05,Sockets,DB-06RD-B/5,4,0.77
+1,B,SO-06RK04,Sockets,DB-06RD-B/6,4,0.77
+1,B,SC-06RD,Corridor sockets deck 6,DB-06RD-B/7,4,0.15
 1,B,SC-07,Corridor sockets deck 7,DB-07-B/1,4,0.92
 1,B,SC-07,Corridor sockets deck 7,DB-07-B/13,4,0.31
 1,B,SC-07,Corridor sockets deck 7,DB-07-B/7,4,0.92
@@ -1434,24 +1468,15 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,SO-05RF02,Sockets,DL-05R-2/1,4,0.62
 1,B,SO-05RP08,Sockets,DL-05R-2/1,4,0.62
 1,B,SO-05RK02,Sockets,DL-05R-2/7,4,1.39
-1,B,SO-06TC16,Sockets,DL-06-1/12,4,0.31
-1,B,SO-06TK02,Sockets,DL-06-1/20,4,1.39
-1,B,SO-06TK03,Sockets,DL-06-1/21,4,1.39
-1,B,SO-06TC20,Sockets,DL-06-1/23,4,0.77
-1,B,SO-06TK01,Sockets,DL-06-1/24,4,1.39
-1,B,SO-06TC25,Sockets,DL-06-1/3,4,0.46
-1,B,SO-06TC17,Sockets,DL-06-1/4,4,0.46
-1,B,SO-06TC18,Sockets,DL-06-1/4,4,0.62
-1,B,SO-06TC26,Sockets,DL-06-1/5,4,0.46
-1,B,SO-06TF01,Sockets,DL-06-1/5,4,0.62
-1,B,SO-06TK04,Sockets,DL-06-1/9,4,1.08
+1,B,SO-06TK04,Sockets,DL-06-1/1,4,1.08
+1,B,SO-06TC17,Sockets,DL-06-1/5,4,0.46
+1,B,SO-06TC18,Sockets,DL-06-1/5,4,0.62
+1,B,SO-06TK03,Sockets,DL-06-1/7,4,1.39
 1,B,SO-06RK02,Sockets,DL-06R-1/1,4,1.08
 1,B,SO-06RP09,Sockets,DL-06R-1/4,4,0.62
 1,B,SO-06RS06,Sockets,DL-06R-3/4,4,0.62
 1,B,SO-06RK01,Sockets,DL-06R-5/5,4,0.77
-1,B,SO-06RK04,Sockets,DL-06RD-6/1,4,0.77
-1,B,SO-06RK03,Sockets,DL-06RD-6/3,4,0.62
-1,B,SO-06RK09,Sockets,DL-06RD-6/4,4,0.92
+1,B,SO-06RP03,Sockets,DL-06RD-1/4,4,0.62
 1,B,SO-07TK01,Sockets,DL-07-1/1,4,1.69
 1,B,SO-07TC19,Sockets,DL-07-1/5,4,1.08
 1,B,SO-07TP03,Sockets,DL-07-3/2,4,1.54
@@ -1482,22 +1507,22 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,SO-10TC34,Sockets,DL-10-3/4,4,0.46
 1,B,SO-10TC36,Sockets,DL-10-3/4,4,0.46
 1,B,SO-10TC27,Sockets,DL-10-3/7,4,0.62
-1,B,SO-11TC45,Sockets,DL-11-2/1,4,0.77
-1,B,SO-11TC49,Sockets,DL-11-2/1,4,0.31
-1,B,SO-11TK02,Sockets,DL-11-2/4,4,2.62
-1,B,SO-11TC50,Sockets,DL-11-2/5,4,0.31
-1,B,SO-11TS10,Sockets,DL-11-2/5,4,0.62
-1,B,SO-11TC52,Sockets,DL-11-2/8,4,0.77
-1,B,SO-11TC44,Sockets,DL-11-3/1,4,0.77
-1,B,SO-11TC37,Sockets,DL-11-3/10,4,0.77
-1,B,SO-11TC05,Sockets,DL-11-3/11,4,0.92
-1,B,SO-11TC07,Sockets,DL-11-3/12,4,0.92
-1,B,SO-11TS05,Sockets,DL-11-3/18,4,0.62
-1,B,SO-11TC35,Sockets,DL-11-3/3,4,0.46
-1,B,SO-11TC42,Sockets,DL-11-3/4,4,0.46
-1,B,SO-11TC08,Sockets,DL-11-3/6,4,0.92
-1,B,SO-11TC36,Sockets,DL-11-3/7,4,0.77
-1,B,SO-11TC12,Sockets,DL-11-3/9,4,0.92
+1,B,SO-11TC44,Sockets,DL-11-2/1,4,0.77
+1,B,SO-11TC37,Sockets,DL-11-2/10,4,0.77
+1,B,SO-11TC05,Sockets,DL-11-2/11,4,0.92
+1,B,SO-11TC07,Sockets,DL-11-2/12,4,0.92
+1,B,SO-11TS05,Sockets,DL-11-2/18,4,0.62
+1,B,SO-11TC35,Sockets,DL-11-2/3,4,0.46
+1,B,SO-11TC42,Sockets,DL-11-2/4,4,0.46
+1,B,SO-11TC08,Sockets,DL-11-2/6,4,0.92
+1,B,SO-11TC36,Sockets,DL-11-2/7,4,0.77
+1,B,SO-11TC12,Sockets,DL-11-2/9,4,0.92
+1,B,SO-11TC45,Sockets,DL-11-3/1,4,0.77
+1,B,SO-11TC49,Sockets,DL-11-3/1,4,0.31
+1,B,SO-11TK02,Sockets,DL-11-3/4,4,2.62
+1,B,SO-11TC50,Sockets,DL-11-3/5,4,0.31
+1,B,SO-11TS10,Sockets,DL-11-3/5,4,0.62
+1,B,SO-11TC52,Sockets,DL-11-3/8,4,0.77
 1,B,SO-12TC41,Sockets,DL-12-2/1,4,0.46
 1,B,SO-12TK04,Sockets,DL-12-2/1,4,0.77
 1,B,SO-12TC42,Sockets,DL-12-2/10,4,0.77
@@ -1567,7 +1592,7 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,SO-23EN67,Sockets,DL-23F-6/1,4,1.39
 1,B,SO-23EN65,Sockets,DL-23F-6/3,4,1.54
 1,B,SO-23EN66,Sockets,DL-23F-6/4,4,1.54
-1,B,SO-23EN98,Sockets,DL-23G-6/2,4,1.08
+1,B,SO-23EN98,Sockets,DL-23G-7/1,4,1.08
 1,B,SO-24EN55,Sockets,DL-24-3/1,4,0.46
 1,B,SO-24ES02,Sockets,DL-24F-4/2,4,0.62
 1,B,SO-24EK11,Sockets,DL-24F-4/4,4,0.92
@@ -1575,23 +1600,23 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-03TK01,Lights,HB-03-B/25,4,0.17
 1,B,LT-03TK04,Lights,HB-03-B/25,4,0.19
 1,B,LT-03TS02,Lights,HB-03-B/25,4,0.13
-1,B,FCU-03TC02,Fan coil unit,HB-03-B/27,4,0.02
+1,B,FCU-03TC02,Fan coil unit,HB-03-B/27,4,0.01
 1,B,FCU-03TC04,Fan coil unit,HB-03-B/27,4,0.05
 1,B,FCU-03TC07,Fan coil unit,HB-03-B/27,4,0.02
-1,B,FCU-03TK02,Fan coil unit,HB-03-B/27,4,0.02
-1,B,FCU-03TK03,Fan coil unit,HB-03-B/27,4,0.07
-1,B,FCU-03TK05,Fan coil unit,HB-03-B/27,4,0.07
+1,B,FCU-03TK02,Fan coil unit,HB-03-B/27,4,0.01
+1,B,FCU-03TK03,Fan coil unit,HB-03-B/27,4,0.06
+1,B,FCU-03TK05,Fan coil unit,HB-03-B/27,4,0.06
 1,B,FCU-03TP02,Fan coil unit,HB-03-B/27,4,0.01
 1,B,FCU-03TV01,Fan coil unit,HB-03-B/27,4,0.01
-1,B,FCU-03TA01,Fan coil unit,HB-03-B/35,4,0.07
+1,B,FCU-03TA01,Fan coil unit,HB-03-B/35,4,0.06
 1,B,LT-03RK01,Lights,HB-03R-B/14,4,0.1
 1,B,LT-03RS04,Lights,HB-03R-B/14,4,0.14
 1,B,LT-03RS06,Lights,HB-03R-B/14,4,0.14
-1,B,FCU-03RC21-1,Fan coil unit,HB-03RD-B/10,4,0.12
-1,B,FCU-03RC21-2,Fan coil unit,HB-03RD-B/10,4,0.12
+1,B,FCU-03RC21-1,Fan coil unit,HB-03RD-B/10,4,0.11
+1,B,FCU-03RC21-2,Fan coil unit,HB-03RD-B/10,4,0.11
 1,B,FCU-03RK06,Fan coil unit,HB-03RD-B/10,4,0.01
-1,B,FCU-03RK07,Fan coil unit,HB-03RD-B/10,4,0.02
-1,B,FCU-03RK08,Fan coil unit,HB-03RD-B/10,4,0.02
+1,B,FCU-03RK07,Fan coil unit,HB-03RD-B/10,4,0.01
+1,B,FCU-03RK08,Fan coil unit,HB-03RD-B/10,4,0.01
 1,B,LT-03RK03,Lights,HB-03RD-B/8,4,0.15
 1,B,LT-03RK04,Lights,HB-03RD-B/8,4,0.16
 1,B,LT-03RK05,Lights,HB-03RD-B/8,4,0.13
@@ -1602,71 +1627,72 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-04TK04,Lights,HB-04-B/26,4,0.19
 1,B,LT-04TS01,Lights,HB-04-B/26,4,0.14
 1,B,LT-04TS02,Lights,HB-04-B/26,4,0.13
-1,B,FCU-04TA01,Fan coil unit,HB-04-B/28,4,0.07
-1,B,FCU-04TC02,Fan coil unit,HB-04-B/28,4,0.1
+1,B,FCU-04TA01,Fan coil unit,HB-04-B/28,4,0.06
+1,B,FCU-04TC02,Fan coil unit,HB-04-B/28,4,0.09
 1,B,FCU-04TC07,Fan coil unit,HB-04-B/28,4,0.03
 1,B,FCU-04TC08,Fan coil unit,HB-04-B/28,4,0.01
-1,B,FCU-04TK05,Fan coil unit,HB-04-B/28,4,0.13
-1,B,FCU-04TP01,Fan coil unit,HB-04-B/28,4,0.12
+1,B,FCU-04TK05,Fan coil unit,HB-04-B/28,4,0.12
+1,B,FCU-04TP01,Fan coil unit,HB-04-B/28,4,0.1
 1,B,FCU-04TP02,Fan coil unit,HB-04-B/28,4,0.01
 1,B,FCU-04TV01,Fan coil unit,HB-04-B/28,4,0.01
-1,B,FCU-04TK02,Fan coil unit,HB-04-B/30,4,0.02
-1,B,FCU-04TK03,Fan coil unit,HB-04-B/30,4,0.16
-1,B,FCU-04RC09-1,Fan coil unit,HB-04R-B/13,4,0.12
-1,B,FCU-04RC09-2,Fan coil unit,HB-04R-B/13,4,0.12
-1,B,FCU-04RC12-1,Fan coil unit,HB-04R-B/13,4,0.12
-1,B,FCU-04RC12-2,Fan coil unit,HB-04R-B/13,4,0.12
-1,B,FCU-04RC13-1,Fan coil unit,HB-04R-B/13,4,0.13
-1,B,FCU-04RC13-2,Fan coil unit,HB-04R-B/13,4,0.13
+1,B,FCU-04TK02,Fan coil unit,HB-04-B/30,4,0.01
+1,B,FCU-04TK03,Fan coil unit,HB-04-B/30,4,0.15
+1,B,FCU-04RC09-1,Fan coil unit,HB-04R-B/13,4,0.11
+1,B,FCU-04RC09-2,Fan coil unit,HB-04R-B/13,4,0.11
+1,B,FCU-04RC12-1,Fan coil unit,HB-04R-B/13,4,0.11
+1,B,FCU-04RC12-2,Fan coil unit,HB-04R-B/13,4,0.11
+1,B,FCU-04RC13-1,Fan coil unit,HB-04R-B/13,4,0.12
+1,B,FCU-04RC13-2,Fan coil unit,HB-04R-B/13,4,0.12
 1,B,FCU-04RP11,Fan coil unit,HB-04R-B/13,4,0.03
 1,B,FCU-04RP15,Fan coil unit,HB-04R-B/13,4,0.01
 1,B,LT-04RS15,Lights,HB-04R-B/17,4,0.13
-1,B,FCU-04RP09,Fan coil unit,HB-04R-B/18,4,0.07
+1,B,FCU-04RP09,Fan coil unit,HB-04R-B/18,4,0.06
 1,B,FCU-04RP10,Fan coil unit,HB-04R-B/18,4,0.03
-1,B,FCU-04RC22-1,Fan coil unit,HB-04RD-B/13,4,0.14
-1,B,FCU-04RC22-2,Fan coil unit,HB-04RD-B/13,4,0.14
-1,B,FCU-04RK06,Fan coil unit,HB-04RD-B/13,4,0.02
-1,B,FCU-04RK07,Fan coil unit,HB-04RD-B/13,4,0.02
-1,B,FCU-04RK08,Fan coil unit,HB-04RD-B/13,4,0.13
+1,B,FCU-04RC22-1,Fan coil unit,HB-04RD-B/13,4,0.13
+1,B,FCU-04RC22-2,Fan coil unit,HB-04RD-B/13,4,0.13
+1,B,FCU-04RK06,Fan coil unit,HB-04RD-B/13,4,0.01
+1,B,FCU-04RK07,Fan coil unit,HB-04RD-B/13,4,0.01
+1,B,FCU-04RK08,Fan coil unit,HB-04RD-B/13,4,0.12
 1,B,FCU-04RP01,Fan coil unit,HB-04RD-B/13,4,0.03
 1,B,LT-04RK05,Lights,HB-04RD-B/17,4,0.16
 1,B,LT-05TC13,Lights,HB-05-B/19,4,0.05
 1,B,LT-05TK05,Lights,HB-05-B/19,4,0.25
-1,B,FCU-05TC07,Fan coil unit,HB-05-B/21,4,0.05
-1,B,FCU-05TC10,Fan coil unit,HB-05-B/21,4,0.01
-1,B,FCU-05TC11,Fan coil unit,HB-05-B/21,4,0.06
-1,B,FCU-05TC14,Fan coil unit,HB-05-B/21,4,0.01
-1,B,FCU-05TK06,Fan coil unit,HB-05-B/21,4,0.05
-1,B,FCU-05TP01,Fan coil unit,HB-05-B/21,4,0.07
-1,B,FCU-05TP02,Fan coil unit,HB-05-B/21,4,0.05
-1,B,FCU-05TP03,Fan coil unit,HB-05-B/21,4,0.07
-1,B,LT-05TK01,Lights,HB-05-B/24,4,0.25
-1,B,LT-05TK02,Lights,HB-05-B/24,4,0.1
-1,B,FCU-05TA01,Fan coil unit,HB-05-B/30,4,0.07
-1,B,FCU-05TC02,Fan coil unit,HB-05-B/30,4,0.02
-1,B,FCU-05TC08,Fan coil unit,HB-05-B/30,4,0.01
-1,B,FCU-05TK03,Fan coil unit,HB-05-B/30,4,0.07
-1,B,FCU-05TK04,Fan coil unit,HB-05-B/30,4,0.05
-1,B,FCU-05TV01,Fan coil unit,HB-05-B/30,4,0.01
-1,B,LT-05RK01,Lights,HB-05R-B/25,4,0.15
-1,B,LT-05RS08,Lights,HB-05R-B/25,4,0.13
-1,B,LT-05RK03,Lights,HB-05RD-B/25,4,0.19
-1,B,LT-05RK04,Lights,HB-05RD-B/25,4,0.08
-1,B,LT-05RK05,Lights,HB-05RD-B/25,4,0.16
-1,B,LT-05RK09,Lights,HB-05RD-B/25,4,0.18
-1,B,FCU-05RC22-1,Fan coil unit,HB-05RD-B/27,4,0.15
-1,B,FCU-05RC22-2,Fan coil unit,HB-05RD-B/27,4,0.15
-1,B,FCU-05RK06,Fan coil unit,HB-05RD-B/27,4,0.02
-1,B,FCU-05RK07,Fan coil unit,HB-05RD-B/27,4,0.01
-1,B,FCU-05RK08,Fan coil unit,HB-05RD-B/27,4,0.02
-1,B,FCU-05RK10,Fan coil unit,HB-05RD-B/27,4,0.01
-1,B,FCU-06TC10,Fan coil unit,HB-06-B/45,4,0.05
-1,B,FCU-06TC13,Fan coil unit,HB-06-B/45,4,0.04
-1,B,FCU-06TC19,Fan coil unit,HB-06-B/45,4,0.03
+1,B,LT-05TK01,Lights,HB-05-B/21,4,0.25
+1,B,LT-05TK02,Lights,HB-05-B/21,4,0.1
+1,B,FCU-05TA01,Fan coil unit,HB-05-B/22,4,0.05
+1,B,FCU-05TC02,Fan coil unit,HB-05-B/22,4,0.01
+1,B,FCU-05TC08,Fan coil unit,HB-05-B/22,4,0.01
+1,B,FCU-05TK03,Fan coil unit,HB-05-B/22,4,0.05
+1,B,FCU-05TK04,Fan coil unit,HB-05-B/22,4,0.04
+1,B,FCU-05TV01,Fan coil unit,HB-05-B/22,4,0.01
+1,B,FCU-05TC07,Fan coil unit,HB-05-B/24,4,0.04
+1,B,FCU-05TC10,Fan coil unit,HB-05-B/24,4,0.01
+1,B,FCU-05TC11,Fan coil unit,HB-05-B/24,4,0.05
+1,B,FCU-05TC14,Fan coil unit,HB-05-B/24,4,0.01
+1,B,FCU-05TK06,Fan coil unit,HB-05-B/24,4,0.04
+1,B,FCU-05TP01,Fan coil unit,HB-05-B/24,4,0.06
+1,B,FCU-05TP02,Fan coil unit,HB-05-B/24,4,0.04
+1,B,FCU-05TP03,Fan coil unit,HB-05-B/24,4,0.06
+1,B,LT-05RK01,Lights,HB-05R-B/19,4,0.15
+1,B,LT-05RS08,Lights,HB-05R-B/19,4,0.13
+1,B,LT-05RK03,Lights,HB-05RD-B/19,4,0.19
+1,B,LT-05RK04,Lights,HB-05RD-B/19,4,0.08
+1,B,LT-05RK05,Lights,HB-05RD-B/19,4,0.16
+1,B,LT-05RK09,Lights,HB-05RD-B/19,4,0.18
+1,B,FCU-05RC22-1,Fan coil unit,HB-05RD-B/21,4,0.14
+1,B,FCU-05RC22-2,Fan coil unit,HB-05RD-B/21,4,0.14
+1,B,FCU-05RK06,Fan coil unit,HB-05RD-B/21,4,0.01
+1,B,FCU-05RK07,Fan coil unit,HB-05RD-B/21,4,0.01
+1,B,FCU-05RK08,Fan coil unit,HB-05RD-B/21,4,0.01
+1,B,FCU-05RK10,Fan coil unit,HB-05RD-B/21,4,0.01
+1,B,FCU-06TC10,Fan coil unit,HB-06-B/39,4,0.05
+1,B,FCU-06TC13,Fan coil unit,HB-06-B/39,4,0.03
+1,B,FCU-06TC19,Fan coil unit,HB-06-B/39,4,0.02
+1,B,FCU-06TP02,Fan coil unit,HB-06-B/39,4,0.11
 1,B,ENP-15-LT2,"Upper engine plant: lights and sockets B, allowance",HB-06R-B/1,4,3.24
-1,B,FCU-06RC04-1,Fan coil unit,HB-06R-B/123,4,0.16
-1,B,FCU-06RC04-2,Fan coil unit,HB-06R-B/123,4,0.16
-1,B,LT-06RS09,Lights,HB-06R-B/124,4,0.13
+1,B,FCU-06RC04-1,Fan coil unit,HB-06R-B/112,4,0.15
+1,B,FCU-06RC04-2,Fan coil unit,HB-06R-B/112,4,0.15
+1,B,LT-06RS09,Lights,HB-06R-B/118,4,0.13
 1,B,NAC-32-LT2,"Nacelle drive, starboard: lights and sockets B, allowance",HB-06R-B/25,4,9.5
 1,B,NAC-32-LT4,"Nacelle drive, port: lights and sockets B, allowance",HB-06R-B/26,4,9.5
 1,B,OXR-32-LN2,"Oxygen room, lower: normal lights, allowance",HB-06R-B/31,4,3.89
@@ -1675,67 +1701,78 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,RCH-32-LN2,"Reactor hall, floor and cells: normal lights B, allowance",HB-06R-B/38,4,4.46
 1,B,RCH-32-SO2,"Reactor hall, floor and cells: sockets B, in the cells dead while a set runs, allowance",HB-06R-B/43,4,0.9
 1,B,ENP-35-LT2,"Lower engine plant: lights and sockets B, allowance",HB-06R-B/7,4,3.24
-1,B,SU-32-4,"Sump pump, propellant hall port, no spark",HB-06R-B/91,4,1.67
-1,B,FCU-06RC23-1,Fan coil unit,HB-06RD-B/19,4,0.16
-1,B,FCU-06RC23-2,Fan coil unit,HB-06RD-B/19,4,0.16
-1,B,FCU-06RK06,Fan coil unit,HB-06RD-B/19,4,0.02
-1,B,FCU-06RK07,Fan coil unit,HB-06RD-B/19,4,0.02
-1,B,FCU-06RK08,Fan coil unit,HB-06RD-B/19,4,0.01
-1,B,FCU-06RK10,Fan coil unit,HB-06RD-B/19,4,0.02
-1,B,FCU-06RP01-1,Fan coil unit,HB-06RD-B/19,4,0.13
-1,B,FCU-06RP01-2,Fan coil unit,HB-06RD-B/19,4,0.13
-1,B,LT-06RK05,Lights,HB-06RD-B/23,4,0.18
-1,B,FCU-07TC15,Fan coil unit,HB-07-B/33,4,0.06
-1,B,FCU-07TK02-1,Fan coil unit,HB-07-B/33,4,0.1
-1,B,FCU-07TK02-2,Fan coil unit,HB-07-B/33,4,0.1
-1,B,FCU-08TC09,Fan coil unit,HB-08-B/15,4,0.02
+1,B,SU-32-4,"Sump pump, propellant hall port, no spark",HB-06R-B/86,4,1.67
+1,B,FCU-06RC14-1,Fan coil unit,HB-06RD-B/13,4,0.14
+1,B,FCU-06RC14-2,Fan coil unit,HB-06RD-B/13,4,0.14
+1,B,FCU-06RC16-1,Fan coil unit,HB-06RD-B/13,4,0.12
+1,B,FCU-06RC16-2,Fan coil unit,HB-06RD-B/13,4,0.12
+1,B,FCU-06RP04-1,Fan coil unit,HB-06RD-B/13,4,0.13
+1,B,FCU-06RP04-2,Fan coil unit,HB-06RD-B/13,4,0.13
+1,B,LT-06RK03,Lights,HB-06RD-B/15,4,0.1
+1,B,LT-06RK04,Lights,HB-06RD-B/15,4,0.24
+1,B,LT-06RK05,Lights,HB-06RD-B/15,4,0.18
+1,B,LT-06RK09,Lights,HB-06RD-B/15,4,0.19
+1,B,LT-06RS03,Lights,HB-06RD-B/15,4,0.13
+1,B,FCU-06RC23-2,Fan coil unit,HB-06RD-B/16,4,0.15
+1,B,FCU-06RK06,Fan coil unit,HB-06RD-B/16,4,0.01
+1,B,FCU-06RC18-1,Fan coil unit,HB-06RD-B/17,4,0.15
+1,B,FCU-06RC18-2,Fan coil unit,HB-06RD-B/17,4,0.15
+1,B,FCU-06RC23-1,Fan coil unit,HB-06RD-B/17,4,0.15
+1,B,FCU-06RK07,Fan coil unit,HB-06RD-B/17,4,0.01
+1,B,FCU-06RK08,Fan coil unit,HB-06RD-B/17,4,0.01
+1,B,FCU-06RK10,Fan coil unit,HB-06RD-B/17,4,0.01
+1,B,FCU-06RP01-1,Fan coil unit,HB-06RD-B/17,4,0.13
+1,B,FCU-06RP01-2,Fan coil unit,HB-06RD-B/17,4,0.13
+1,B,FCU-07TC15,Fan coil unit,HB-07-B/33,4,0.05
+1,B,FCU-07TK02,Fan coil unit,HB-07-B/33,4,0.19
+1,B,FCU-08TC09,Fan coil unit,HB-08-B/15,4,0.01
 1,B,FCU-08TC29,Fan coil unit,HB-08-B/15,4,0.01
-1,B,FCU-08TP05,Fan coil unit,HB-08-B/15,4,0.11
+1,B,FCU-08TP05,Fan coil unit,HB-08-B/15,4,0.09
 1,B,LT-09TK02,Lights,HB-09-B/13,4,0.15
 1,B,LT-09TP05,Lights,HB-09-B/13,4,0.13
-1,B,FCU-09TC09,Fan coil unit,HB-09-B/17,4,0.02
+1,B,FCU-09TC09,Fan coil unit,HB-09-B/17,4,0.01
 1,B,FCU-09TC25,Fan coil unit,HB-09-B/17,4,0.01
 1,B,FCU-09TC30,Fan coil unit,HB-09-B/17,4,0.02
-1,B,FCU-09TK02,Fan coil unit,HB-09-B/17,4,0.06
-1,B,FCU-09TP02,Fan coil unit,HB-09-B/17,4,0.13
-1,B,FCU-09TP04,Fan coil unit,HB-09-B/17,4,0.07
+1,B,FCU-09TK02,Fan coil unit,HB-09-B/17,4,0.05
+1,B,FCU-09TP02,Fan coil unit,HB-09-B/17,4,0.11
+1,B,FCU-09TP04,Fan coil unit,HB-09-B/17,4,0.06
 1,B,FCU-09TP05,Fan coil unit,HB-09-B/17,4,0.01
 1,B,LT-10TC43,Lights,HB-10-B/21,4,0.05
 1,B,FCU-10TC20,Fan coil unit,HB-10-B/24,4,0.04
 1,B,LT-11TC13,Lights,HB-11-B/16,4,0.21
 1,B,LT-11TC27,Lights,HB-11-B/16,4,0.03
-1,B,FCU-11TC13,Fan coil unit,HB-11-B/23,4,0.03
+1,B,FCU-11TC13,Fan coil unit,HB-11-B/23,4,0.02
 1,B,LT-12TC13,Lights,HB-12-B/16,4,0.21
 1,B,LT-12TC27,Lights,HB-12-B/16,4,0.03
-1,B,FCU-12TC10,Fan coil unit,HB-12-B/23,4,0.16
+1,B,FCU-12TC10,Fan coil unit,HB-12-B/23,4,0.14
 1,B,LT-13TC14,Lights,HB-13-B/21,4,0.21
 1,B,LT-13TC28,Lights,HB-13-B/21,4,0.03
-1,B,FCU-13TC14,Fan coil unit,HB-13-B/29,4,0.03
+1,B,FCU-13TC14,Fan coil unit,HB-13-B/29,4,0.02
 1,B,WH-13-4,Storage heater tower low,HB-13-B/301,4,24.3
 1,B,GHU-23-2,Garden unit fan,HB-23-B/14,4,4.03
 1,B,GHU-23-4,Garden unit fan,HB-23-B/19,4,4.03
 1,B,HLL-23-2,"Cargo hold: lights and sockets B, allowance",HB-23-B/2,4,60.75
 1,B,HLD-23-2,Cargo hold unit fan,HB-23-B/25,4,4.03
-1,B,FCU-23EM01,Fan coil unit,HB-23-B/50,4,0.11
-1,B,FCU-23EN43,Fan coil unit,HB-23-B/50,4,0.08
-1,B,FCU-23EN44,Fan coil unit,HB-23-B/50,4,0.11
+1,B,FCU-23EM01,Fan coil unit,HB-23-B/50,4,0.1
+1,B,FCU-23EN43,Fan coil unit,HB-23-B/50,4,0.07
+1,B,FCU-23EN44,Fan coil unit,HB-23-B/50,4,0.1
 1,B,LT-23EN42,Lights,HB-23-B/65,4,0.06
 1,B,SPB-26-LT2,"Spine cargo bays, starboard: lights and sockets B, allowance",HB-23-B/7,4,7.52
 1,B,SPB-26-LT4,"Spine cargo bays, port: lights and sockets B, allowance",HB-23-B/8,4,7.52
 1,B,LT-23EN51,Lights,HB-23D-B/16,4,0.08
 1,B,LT-23EN33,Lights,HB-23E-B/19,4,0.42
 1,B,LT-23EN48,Lights,HB-23E-B/19,4,0.24
-1,B,FCU-23EN33,Fan coil unit,HB-23E-B/23,4,0.05
-1,B,FCU-23EN48,Fan coil unit,HB-23E-B/23,4,0.03
+1,B,FCU-23EN33,Fan coil unit,HB-23E-B/23,4,0.03
+1,B,FCU-23EN48,Fan coil unit,HB-23E-B/23,4,0.01
 1,B,LT-23EN75,Lights,HB-23F-B/33,4,0.24
 1,B,FAB-23-2,Fabrication hall unit fan,HB-23G-B/2,4,4.03
 1,B,SPB-26-10,Spine cargo bays unit fan,HB-23G-B/20,4,1.01
 1,B,SPB-26-2,Spine cargo bays unit fan,HB-23G-B/26,4,1.01
 1,B,SPB-26-4,Spine cargo bays unit fan,HB-23G-B/31,4,1.01
 1,B,SPB-26-8,Spine cargo bays unit fan,HB-23G-B/37,4,1.01
-1,B,LT-23EN97,Lights,HB-23G-B/69,4,0.31
-1,B,FCU-23EN82,Fan coil unit,HB-23G-B/71,4,0.17
-1,B,FCU-23EN97,Fan coil unit,HB-23G-B/71,4,0.04
+1,B,LT-23EN97,Lights,HB-23G-B/64,4,0.31
+1,B,FCU-23EN82,Fan coil unit,HB-23G-B/66,4,0.15
+1,B,FCU-23EN97,Fan coil unit,HB-23G-B/66,4,0.02
 1,B,LT-23EN01,Lights,HB-23H-B/26,4,0.16
 1,B,LT-23EN11,Lights,HB-23H-B/26,4,0.29
 1,B,LT-23EN12,Lights,HB-23H-B/26,4,0.26
@@ -1745,44 +1782,44 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-23EN02,Lights,HB-23H-B/28,4,0.26
 1,B,FCU-23EN06-1,Fan coil unit,HB-23H-B/30,4,0.11
 1,B,FCU-23EN06-2,Fan coil unit,HB-23H-B/30,4,0.11
-1,B,FCU-23EN16,Fan coil unit,HB-23H-B/30,4,0.03
+1,B,FCU-23EN16,Fan coil unit,HB-23H-B/30,4,0.01
 1,B,LAC-23EN06,Local air cleaner,HB-23H-B/30,4,0.3
 1,B,LT-23EN17,Lights,HB-23J-B/19,4,0.24
 1,B,LT-23EN18,Lights,HB-23J-B/19,4,0.26
 1,B,LT-23EN19,Lights,HB-23J-B/19,4,0.26
-1,B,FCU-23EN07-1,Fan coil unit,HB-23J-B/21,4,0.11
-1,B,FCU-23EN07-2,Fan coil unit,HB-23J-B/21,4,0.11
-1,B,FCU-23EN08-1,Fan coil unit,HB-23J-B/21,4,0.15
-1,B,FCU-23EN08-2,Fan coil unit,HB-23J-B/21,4,0.15
-1,B,FCU-23EN17,Fan coil unit,HB-23J-B/21,4,0.03
+1,B,FCU-23EN07-1,Fan coil unit,HB-23J-B/21,4,0.1
+1,B,FCU-23EN07-2,Fan coil unit,HB-23J-B/21,4,0.1
+1,B,FCU-23EN08-1,Fan coil unit,HB-23J-B/21,4,0.14
+1,B,FCU-23EN08-2,Fan coil unit,HB-23J-B/21,4,0.14
+1,B,FCU-23EN17,Fan coil unit,HB-23J-B/21,4,0.01
 1,B,LAC-23EN07,Local air cleaner,HB-23J-B/21,4,0.3
-1,B,FCU-23EN09,Fan coil unit,HB-23J-B/23,4,0.03
-1,B,FCU-23EN10,Fan coil unit,HB-23J-B/23,4,0.02
-1,B,FCU-23EN18,Fan coil unit,HB-23J-B/23,4,0.03
-1,B,FCU-23EN19,Fan coil unit,HB-23J-B/23,4,0.03
-1,B,FCU-23EN20,Fan coil unit,HB-23J-B/23,4,0.03
-1,B,FCU-23EP12,Fan coil unit,HB-23J-B/23,4,0.04
+1,B,FCU-23EN09,Fan coil unit,HB-23J-B/23,4,0.02
+1,B,FCU-23EN10,Fan coil unit,HB-23J-B/23,4,0.01
+1,B,FCU-23EN18,Fan coil unit,HB-23J-B/23,4,0.02
+1,B,FCU-23EN19,Fan coil unit,HB-23J-B/23,4,0.02
+1,B,FCU-23EN20,Fan coil unit,HB-23J-B/23,4,0.02
+1,B,FCU-23EP12,Fan coil unit,HB-23J-B/23,4,0.03
 1,B,FCU-23EP13,Fan coil unit,HB-23J-B/23,4,0.03
 1,B,LAC-23EN08,Local air cleaner,HB-23J-B/23,4,0.3
-1,B,FCU-23EN22,Fan coil unit,HB-23J-B/24,4,0.03
-1,B,FCU-23EN24,Fan coil unit,HB-23J-B/24,4,0.04
-1,B,FCU-23EP09,Fan coil unit,HB-23J-B/24,4,0.16
+1,B,FCU-23EN22,Fan coil unit,HB-23J-B/24,4,0.01
+1,B,FCU-23EN24,Fan coil unit,HB-23J-B/24,4,0.02
+1,B,FCU-23EP09,Fan coil unit,HB-23J-B/24,4,0.14
 1,B,FCU-23EP11,Fan coil unit,HB-23J-B/24,4,0.03
-1,B,FCU-24EM03,Fan coil unit,HB-24-B/22,4,0.07
-1,B,CAU-24EN48-1,Crop air unit,HB-24D-B/14,4,0.35
-1,B,CAU-24EN48-2,Crop air unit,HB-24D-B/14,4,0.35
-1,B,CAU-24EN67-1,Crop air unit,HB-24D-B/18,4,0.36
-1,B,CAU-24EN67-2,Crop air unit,HB-24D-B/23,4,0.36
-1,B,LT-24EK03,Lights,HB-24E-B/14,4,0.05
-1,B,LT-24EK05,Lights,HB-24E-B/14,4,0.16
-1,B,LT-24EK07,Lights,HB-24E-B/14,4,0.16
-1,B,LT-24EN29,Lights,HB-24E-B/14,4,0.42
-1,B,LT-24ES04,Lights,HB-24E-B/14,4,0.13
-1,B,LT-24ES06,Lights,HB-24E-B/14,4,0.13
-1,B,CAU-24EN102-1,Crop air unit,HB-24G-B/26,4,0.33
-1,B,CAU-24EN105-1,Crop air unit,HB-24G-B/26,4,0.27
-1,B,CAU-24EN105-2,Crop air unit,HB-24G-B/26,4,0.27
-1,B,CAU-24EN102-2,Crop air unit,HB-24G-B/30,4,0.33
+1,B,FCU-24EM03,Fan coil unit,HB-24-B/22,4,0.06
+1,B,CAU-24EN67-1,Crop air unit,HB-24D-B/25,4,0.35
+1,B,CAU-24EN67-2,Crop air unit,HB-24D-B/25,4,0.35
+1,B,CAU-24EN48-1,Crop air unit,HB-24D-B/27,4,0.34
+1,B,CAU-24EN48-2,Crop air unit,HB-24D-B/27,4,0.34
+1,B,LT-24EK03,Lights,HB-24E-B/25,4,0.05
+1,B,LT-24EK05,Lights,HB-24E-B/25,4,0.16
+1,B,LT-24EK07,Lights,HB-24E-B/25,4,0.16
+1,B,LT-24EN29,Lights,HB-24E-B/25,4,0.42
+1,B,LT-24ES04,Lights,HB-24E-B/25,4,0.13
+1,B,LT-24ES06,Lights,HB-24E-B/25,4,0.13
+1,B,CAU-24EN102-1,Crop air unit,HB-24G-B/26,4,0.32
+1,B,CAU-24EN105-1,Crop air unit,HB-24G-B/26,4,0.26
+1,B,CAU-24EN105-2,Crop air unit,HB-24G-B/26,4,0.26
+1,B,CAU-24EN102-2,Crop air unit,HB-24G-B/30,4,0.32
 1,B,LT-24EK01,Lights,HB-24H-B/20,4,0.04
 1,B,LT-24EN23,Lights,HB-24H-B/20,4,0.29
 1,B,LT-24EN25,Lights,HB-24H-B/20,4,0.32
@@ -1791,8 +1828,8 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-24ES09,Lights,HB-24H-B/20,4,0.13
 1,B,LT-24EN11,Lights,HB-24H-B/27,4,0.29
 1,B,LT-24EN21,Lights,HB-24H-B/27,4,0.26
-1,B,FCU-24EN06,Fan coil unit,HB-24H-B/33,4,0.02
-1,B,FCU-24EN16,Fan coil unit,HB-24H-B/33,4,0.02
+1,B,FCU-24EN06,Fan coil unit,HB-24H-B/33,4,0.01
+1,B,FCU-24EN16,Fan coil unit,HB-24H-B/33,4,0.01
 1,B,FCU-25-2,"Fan coil unit, corridor of deck 25",HB-24H-B/33,4,0.04
 1,B,LT-24EN07,Lights,HB-24J-B/19,4,0.24
 1,B,LT-24EN08,Lights,HB-24J-B/19,4,0.26
@@ -1801,308 +1838,277 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-24EN17,Lights,HB-24J-B/19,4,0.24
 1,B,LT-24EN18,Lights,HB-24J-B/19,4,0.26
 1,B,LT-24EN19,Lights,HB-24J-B/19,4,0.26
-1,B,FCU-24EN34,Fan coil unit,HB-24J-B/21,4,0.03
+1,B,FCU-24EK02,Fan coil unit,HB-24J-B/21,4,0.01
+1,B,FCU-24EN28,Fan coil unit,HB-24J-B/21,4,0.03
 1,B,FCU-24EP07-1,Fan coil unit,HB-24J-B/21,4,0.19
 1,B,FCU-24EP07-2,Fan coil unit,HB-24J-B/21,4,0.19
 1,B,FCU-24EP07-3,Fan coil unit,HB-24J-B/21,4,0.19
-1,B,FCU-24EP07-4,Fan coil unit,HB-24J-B/21,4,0.19
-1,B,FCU-24EN07,Fan coil unit,HB-24J-B/24,4,0.02
-1,B,FCU-24EN08,Fan coil unit,HB-24J-B/24,4,0.03
-1,B,FCU-24EN09,Fan coil unit,HB-24J-B/24,4,0.03
-1,B,FCU-24EN10,Fan coil unit,HB-24J-B/24,4,0.01
-1,B,FCU-24EN17,Fan coil unit,HB-24J-B/24,4,0.02
-1,B,FCU-24EN18,Fan coil unit,HB-24J-B/24,4,0.03
-1,B,FCU-24EN19,Fan coil unit,HB-24J-B/24,4,0.03
-1,B,FCU-24EK02,Fan coil unit,HB-24J-B/27,4,0.02
-1,B,FCU-24EN20,Fan coil unit,HB-24J-B/27,4,0.03
-1,B,FCU-24EN22,Fan coil unit,HB-24J-B/27,4,0.03
-1,B,FCU-24EN24,Fan coil unit,HB-24J-B/27,4,0.03
-1,B,FCU-24EN26,Fan coil unit,HB-24J-B/27,4,0.04
-1,B,FCU-24EN28,Fan coil unit,HB-24J-B/27,4,0.06
-1,B,FCU-24EP09,Fan coil unit,HB-24J-B/27,4,0.04
-1,B,FCU-24EP11,Fan coil unit,HB-24J-B/27,4,0.07
+1,B,LAC-24EP08,Local air cleaner,HB-24J-B/21,4,0.15
+1,B,FCU-24EN20,Fan coil unit,HB-24J-B/23,4,0.01
+1,B,FCU-24EN22,Fan coil unit,HB-24J-B/23,4,0.01
+1,B,FCU-24EN24,Fan coil unit,HB-24J-B/23,4,0.02
+1,B,FCU-24EN26,Fan coil unit,HB-24J-B/23,4,0.02
+1,B,FCU-24EP08,Fan coil unit,HB-24J-B/23,4,0.18
+1,B,FCU-24EP09,Fan coil unit,HB-24J-B/23,4,0.03
+1,B,FCU-24EP10-1,Fan coil unit,HB-24J-B/23,4,0.12
+1,B,FCU-24EP10-2,Fan coil unit,HB-24J-B/23,4,0.12
 1,B,LT-24EN20,Lights,HB-24J-B/29,4,0.29
+1,B,FCU-24EN07,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EN08,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EN09,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EN10,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EN17,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EN18,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EN19,Fan coil unit,HB-24J-B/30,4,0.01
+1,B,FCU-24EP11,Fan coil unit,HB-24J-B/30,4,0.06
+1,B,FCU-24EN34,Fan coil unit,HB-24J-B/34,4,0.01
+1,B,FCU-24EP07-4,Fan coil unit,HB-24J-B/34,4,0.19
 1,B,LT-35HA04,Lights,HB-35-B/31,4,0.13
 1,B,LT-35HA08,Lights,HB-35-B/31,4,0.13
-1,B,FCU-35HF05,Fan coil unit,HB-35-B/34,4,0.04
-1,B,FCU-35HF06,Fan coil unit,HB-35-B/34,4,0.04
-1,B,FCU-35HF07,Fan coil unit,HB-35-B/34,4,0.04
-1,B,FCU-35HM09,Fan coil unit,HB-35-B/34,4,0.07
-1,B,FCU-35HA01,Fan coil unit,HB-35-B/42,4,0.04
-1,B,FCU-35HA02,Fan coil unit,HB-35-B/42,4,0.04
-1,B,FCU-35HA03,Fan coil unit,HB-35-B/42,4,0.04
+1,B,FCU-35HF05,Fan coil unit,HB-35-B/34,4,0.03
+1,B,FCU-35HF06,Fan coil unit,HB-35-B/34,4,0.03
+1,B,FCU-35HF07,Fan coil unit,HB-35-B/34,4,0.03
+1,B,FCU-35HM09,Fan coil unit,HB-35-B/34,4,0.06
+1,B,FCU-35HA01,Fan coil unit,HB-35-B/42,4,0.03
+1,B,FCU-35HA02,Fan coil unit,HB-35-B/42,4,0.03
+1,B,FCU-35HA03,Fan coil unit,HB-35-B/42,4,0.03
 1,B,FCU-35HA04,Fan coil unit,HB-35-B/42,4,0.01
 1,B,FCU-35HM01,Fan coil unit,HB-35-B/42,4,0.1
-1,B,FCU-35HM03,Fan coil unit,HB-35-B/42,4,0.07
+1,B,FCU-35HM03,Fan coil unit,HB-35-B/42,4,0.06
 1,B,FCU-35HM05,Fan coil unit,HB-35-B/42,4,0.05
 1,B,FCU-35HV01,Fan coil unit,HB-35-B/42,4,0.01
 1,B,CFE-38-P,"Field at the port hangar mouth: our demand, not over 50 kW; battery of 3 min",HB-36-B/1,4,45.0
 1,B,HPG-38-2,Ground power of hangar pad 2,HB-36-B/2,4,8.91
 1,B,LT-36HA01,Lights,HB-36-B/32,4,0.24
 1,B,LT-36HA03,Lights,HB-36-B/32,4,0.24
-1,B,FCU-36HA01,Fan coil unit,HB-36-B/34,4,0.11
-1,B,FCU-36HA02,Fan coil unit,HB-36-B/34,4,0.07
-1,B,FCU-36HF02,Fan coil unit,HB-36-B/34,4,0.12
-1,B,FCU-36HF03,Fan coil unit,HB-36-B/34,4,0.07
+1,B,FCU-36HA01,Fan coil unit,HB-36-B/34,4,0.09
+1,B,FCU-36HA02,Fan coil unit,HB-36-B/34,4,0.06
+1,B,FCU-36HF02,Fan coil unit,HB-36-B/34,4,0.11
+1,B,FCU-36HF03,Fan coil unit,HB-36-B/34,4,0.06
 1,B,FCU-36HM01,Fan coil unit,HB-36-B/34,4,0.01
-1,B,FCU-36HM04,Fan coil unit,HB-36-B/34,4,0.07
+1,B,FCU-36HM04,Fan coil unit,HB-36-B/34,4,0.06
 1,B,FCU-36HV01,Fan coil unit,HB-36-B/34,4,0.01
 1,B,HPG-38-4,Ground power of hangar pad 4,HB-36-B/7,4,8.91
 1,B,HPG-38-6,Ground power of hangar pad 6,HB-36-B/8,4,8.91
-1,B,HRU-38HP01-4,Hangar unit,HB-38-B/13,4,3.05
-1,B,HRU-38HP01-1,Hangar unit,HB-38-B/2,4,3.05
-1,B,HRU-38HP01-2,Hangar unit,HB-38-B/7,4,3.05
-1,B,HRU-38HP01-3,Hangar unit,HB-38-B/8,4,3.05
-1,B,FCU-03RC04-1,Fan coil unit,HL-03R-1/13,4,0.15
-1,B,FCU-03RC04-2,Fan coil unit,HL-03R-1/13,4,0.15
-1,B,FCU-03RC05,Fan coil unit,HL-03R-1/13,4,0.13
-1,B,FCU-03RK02,Fan coil unit,HL-03R-1/13,4,0.07
-1,B,FCU-03RP06,Fan coil unit,HL-03R-1/13,4,0.12
+1,B,HRU-38HP01-4,Hangar unit,HB-38-B/13,4,3.27
+1,B,HRU-38HP01-1,Hangar unit,HB-38-B/2,4,3.27
+1,B,HRU-38HP01-2,Hangar unit,HB-38-B/7,4,3.27
+1,B,HRU-38HP01-3,Hangar unit,HB-38-B/8,4,3.27
+1,B,FCU-03RC04-1,Fan coil unit,HL-03R-1/13,4,0.14
+1,B,FCU-03RC04-2,Fan coil unit,HL-03R-1/13,4,0.14
+1,B,FCU-03RC05,Fan coil unit,HL-03R-1/13,4,0.12
+1,B,FCU-03RK02,Fan coil unit,HL-03R-1/13,4,0.06
+1,B,FCU-03RP06,Fan coil unit,HL-03R-1/13,4,0.1
 1,B,LT-03RK02,Lights,HL-03R-1/15,4,0.16
 1,B,LT-03RP06,Lights,HL-03R-1/15,4,0.14
 1,B,UV-03-2,UV-C lamps,HL-03R-1/17,4,0.3
 1,B,LT-03RP04,Lights,HL-03R-2/11,4,0.14
-1,B,FCU-03RC08-1,Fan coil unit,HL-03R-2/2,4,0.1
-1,B,FCU-03RP04,Fan coil unit,HL-03R-2/2,4,0.12
-1,B,FCU-03RP05-1,Fan coil unit,HL-03R-2/2,4,0.13
-1,B,FCU-03RC08-2,Fan coil unit,HL-03R-2/4,4,0.1
-1,B,FCU-03RP05-2,Fan coil unit,HL-03R-2/4,4,0.13
-1,B,FCU-03RC10-1,Fan coil unit,HL-03R-2/6,4,0.11
-1,B,FCU-03RC10-2,Fan coil unit,HL-03R-2/6,4,0.11
-1,B,FCU-03RC12-1,Fan coil unit,HL-03RD-1/13,4,0.11
-1,B,FCU-03RC12-2,Fan coil unit,HL-03RD-1/13,4,0.11
-1,B,FCU-03RC14,Fan coil unit,HL-03RD-1/13,4,0.2
-1,B,FCU-03RP02,Fan coil unit,HL-03RD-1/13,4,0.12
-1,B,FCU-03RP03-1,Fan coil unit,HL-03RD-1/13,4,0.13
-1,B,FCU-03RP03-2,Fan coil unit,HL-03RD-1/13,4,0.13
-1,B,FCU-03RC07,Fan coil unit,HL-03RD-1/15,4,0.17
-1,B,FCU-03RC16-2,Fan coil unit,HL-03RD-1/15,4,0.12
-1,B,FCU-03RC19-1,Fan coil unit,HL-03RD-1/15,4,0.13
-1,B,FCU-03RC19-2,Fan coil unit,HL-03RD-1/16,4,0.13
-1,B,FCU-03RC16-1,Fan coil unit,HL-03RD-1/17,4,0.12
+1,B,FCU-03RC10,Fan coil unit,HL-03R-2/2,4,0.2
+1,B,FCU-03RP05-2,Fan coil unit,HL-03R-2/2,4,0.13
+1,B,FCU-03RP04,Fan coil unit,HL-03R-2/4,4,0.1
+1,B,FCU-03RP05-1,Fan coil unit,HL-03R-2/4,4,0.13
+1,B,FCU-03RC08,Fan coil unit,HL-03R-2/6,4,0.19
+1,B,FCU-03RC07,Fan coil unit,HL-03RD-1/13,4,0.15
+1,B,FCU-03RC16-1,Fan coil unit,HL-03RD-1/13,4,0.11
+1,B,FCU-03RC16-2,Fan coil unit,HL-03RD-1/13,4,0.11
+1,B,FCU-03RC19-1,Fan coil unit,HL-03RD-1/13,4,0.12
+1,B,FCU-03RC19-2,Fan coil unit,HL-03RD-1/13,4,0.12
+1,B,FCU-03RP01-2,Fan coil unit,HL-03RD-1/13,4,0.13
+1,B,FCU-03RC12-1,Fan coil unit,HL-03RD-1/15,4,0.11
+1,B,FCU-03RP02,Fan coil unit,HL-03RD-1/15,4,0.1
+1,B,FCU-03RP03-1,Fan coil unit,HL-03RD-1/15,4,0.13
+1,B,FCU-03RP03-2,Fan coil unit,HL-03RD-1/15,4,0.13
+1,B,LT-03RP02,Lights,HL-03RD-1/16,4,0.14
+1,B,FCU-03RC12-2,Fan coil unit,HL-03RD-1/17,4,0.11
+1,B,FCU-03RC14,Fan coil unit,HL-03RD-1/17,4,0.19
 1,B,FCU-03RP01-1,Fan coil unit,HL-03RD-1/17,4,0.13
-1,B,FCU-03RP01-2,Fan coil unit,HL-03RD-1/17,4,0.13
 1,B,UV-03-3,UV-C lamps,HL-03RD-1/18,4,0.26
-1,B,LT-03RP02,Lights,HL-03RD-1/21,4,0.14
-1,B,FCU-04RC07,Fan coil unit,HL-04RD-1/15,4,0.19
-1,B,FCU-04RC17-1,Fan coil unit,HL-04RD-1/15,4,0.14
-1,B,FCU-04RC17-2,Fan coil unit,HL-04RD-1/15,4,0.14
-1,B,FCU-04RC20-1,Fan coil unit,HL-04RD-1/15,4,0.15
-1,B,FCU-04RC20-2,Fan coil unit,HL-04RD-1/15,4,0.15
+1,B,FCU-04RC07,Fan coil unit,HL-04RD-1/15,4,0.17
+1,B,FCU-04RC17-1,Fan coil unit,HL-04RD-1/15,4,0.13
+1,B,FCU-04RC17-2,Fan coil unit,HL-04RD-1/15,4,0.13
+1,B,FCU-04RC20-1,Fan coil unit,HL-04RD-1/15,4,0.14
+1,B,FCU-04RC20-2,Fan coil unit,HL-04RD-1/15,4,0.14
 1,B,FCU-04RP02,Fan coil unit,HL-04RD-1/15,4,0.03
-1,B,FCU-04RC15-1,Fan coil unit,HL-04RD-1/17,4,0.11
-1,B,FCU-04RC15-2,Fan coil unit,HL-04RD-1/17,4,0.11
-1,B,FCU-04RP03,Fan coil unit,HL-04RD-1/17,4,0.07
+1,B,FCU-04RC15-1,Fan coil unit,HL-04RD-1/17,4,0.1
+1,B,FCU-04RC15-2,Fan coil unit,HL-04RD-1/17,4,0.1
+1,B,FCU-04RP03,Fan coil unit,HL-04RD-1/17,4,0.06
 1,B,FCU-04RP04,Fan coil unit,HL-04RD-1/17,4,0.03
 1,B,FCU-04RP05,Fan coil unit,HL-04RD-1/17,4,0.03
-1,B,FCU-04RP06,Fan coil unit,HL-04RD-1/17,4,0.07
+1,B,FCU-04RP06,Fan coil unit,HL-04RD-1/17,4,0.06
 1,B,FCU-04RP07,Fan coil unit,HL-04RD-1/17,4,0.03
 1,B,FCU-04RP08,Fan coil unit,HL-04RD-1/17,4,0.03
 1,B,UV-04-3,UV-C lamps,HL-04RD-1/18,4,0.3
-1,B,FCU-04RC16-1,Fan coil unit,HL-04RD-3/4,4,0.11
-1,B,FCU-04RC18-1,Fan coil unit,HL-04RD-3/4,4,0.14
-1,B,FCU-04RC19-1,Fan coil unit,HL-04RD-3/4,4,0.14
-1,B,FCU-04RS04,Fan coil unit,HL-04RD-3/4,4,0.03
-1,B,FCU-04RC16-2,Fan coil unit,HL-04RD-3/6,4,0.11
-1,B,FCU-04RC18-2,Fan coil unit,HL-04RD-3/6,4,0.14
-1,B,FCU-04RC19-2,Fan coil unit,HL-04RD-3/6,4,0.14
-1,B,FCU-04RS05,Fan coil unit,HL-04RD-3/6,4,0.03
-1,B,FCU-04RS06,Fan coil unit,HL-04RD-3/9,4,0.07
+1,B,FCU-04RC16,Fan coil unit,HL-04RD-3/4,4,0.2
+1,B,FCU-04RC18-1,Fan coil unit,HL-04RD-3/4,4,0.13
+1,B,FCU-04RS05,Fan coil unit,HL-04RD-3/4,4,0.03
+1,B,FCU-04RS06,Fan coil unit,HL-04RD-3/4,4,0.06
+1,B,FCU-04RC18-2,Fan coil unit,HL-04RD-3/6,4,0.13
+1,B,FCU-04RC19-1,Fan coil unit,HL-04RD-3/6,4,0.13
+1,B,FCU-04RC19-2,Fan coil unit,HL-04RD-3/6,4,0.13
+1,B,FCU-04RS04,Fan coil unit,HL-04RD-3/6,4,0.03
 1,B,FCU-04RS07,Fan coil unit,HL-04RD-3/9,4,0.03
-1,B,FCU-05RC12-1,Fan coil unit,HL-05R-1/13,4,0.13
-1,B,FCU-05RC12-2,Fan coil unit,HL-05R-1/13,4,0.13
-1,B,FCU-05RC14-1,Fan coil unit,HL-05R-1/13,4,0.14
-1,B,FCU-05RC14-2,Fan coil unit,HL-05R-1/13,4,0.14
-1,B,FCU-05RS06-1,Fan coil unit,HL-05R-1/13,4,0.13
-1,B,FCU-05RS06-2,Fan coil unit,HL-05R-1/13,4,0.13
-1,B,FCU-05RC05,Fan coil unit,HL-05R-1/15,4,0.15
-1,B,FCU-05RC08-1,Fan coil unit,HL-05R-1/15,4,0.12
-1,B,FCU-05RC08-2,Fan coil unit,HL-05R-1/15,4,0.12
-1,B,FCU-05RC10-1,Fan coil unit,HL-05R-1/15,4,0.13
-1,B,FCU-05RC10-2,Fan coil unit,HL-05R-1/15,4,0.13
-1,B,FCU-05RF01,Fan coil unit,HL-05R-1/15,4,0.07
-1,B,UV-05-2,UV-C lamps,HL-05R-1/18,4,0.26
+1,B,FCU-05RC05,Fan coil unit,HL-05R-1/13,4,0.14
+1,B,FCU-05RC08-1,Fan coil unit,HL-05R-1/13,4,0.11
+1,B,FCU-05RC08-2,Fan coil unit,HL-05R-1/13,4,0.11
+1,B,FCU-05RC10-2,Fan coil unit,HL-05R-1/13,4,0.12
+1,B,FCU-05RF01,Fan coil unit,HL-05R-1/13,4,0.06
+1,B,FCU-05RC10-1,Fan coil unit,HL-05R-1/15,4,0.12
+1,B,FCU-05RC12-1,Fan coil unit,HL-05R-1/15,4,0.12
+1,B,FCU-05RC14-1,Fan coil unit,HL-05R-1/15,4,0.13
+1,B,FCU-05RS06-1,Fan coil unit,HL-05R-1/15,4,0.13
+1,B,UV-05-2,UV-C lamps,HL-05R-1/16,4,0.26
+1,B,FCU-05RC12-2,Fan coil unit,HL-05R-1/17,4,0.12
+1,B,FCU-05RC14-2,Fan coil unit,HL-05R-1/17,4,0.13
+1,B,FCU-05RS06-2,Fan coil unit,HL-05R-1/17,4,0.13
 1,B,LT-05RF02,Lights,HL-05R-2/2,4,0.13
 1,B,LT-05RK02,Lights,HL-05R-2/2,4,0.15
 1,B,LT-05RP08,Lights,HL-05R-2/2,4,0.13
-1,B,FCU-05RC04-1,Fan coil unit,HL-05R-2/4,4,0.19
-1,B,FCU-05RC04-2,Fan coil unit,HL-05R-2/4,4,0.19
-1,B,FCU-05RC06-1,Fan coil unit,HL-05R-2/4,4,0.14
-1,B,FCU-05RC06-2,Fan coil unit,HL-05R-2/4,4,0.14
-1,B,FCU-05RC06-3,Fan coil unit,HL-05R-2/4,4,0.14
+1,B,FCU-05RC04-1,Fan coil unit,HL-05R-2/4,4,0.18
+1,B,FCU-05RC04-2,Fan coil unit,HL-05R-2/4,4,0.18
+1,B,FCU-05RC06-1,Fan coil unit,HL-05R-2/4,4,0.2
+1,B,FCU-05RC06-2,Fan coil unit,HL-05R-2/4,4,0.2
 1,B,FCU-05RF02,Fan coil unit,HL-05R-2/4,4,0.01
-1,B,FCU-05RK02,Fan coil unit,HL-05R-2/4,4,0.04
+1,B,FCU-05RK02,Fan coil unit,HL-05R-2/4,4,0.03
 1,B,FCU-05RP08,Fan coil unit,HL-05R-2/4,4,0.01
-1,B,FCU-05RC09-1,Fan coil unit,HL-05R-2/6,4,0.13
-1,B,FCU-05RC09-2,Fan coil unit,HL-05R-2/6,4,0.13
-1,B,FCU-05RC11-1,Fan coil unit,HL-05R-2/6,4,0.13
-1,B,FCU-05RC11-2,Fan coil unit,HL-05R-2/6,4,0.13
+1,B,FCU-05RC09-1,Fan coil unit,HL-05R-2/6,4,0.12
+1,B,FCU-05RC09-2,Fan coil unit,HL-05R-2/6,4,0.12
+1,B,FCU-05RC11-1,Fan coil unit,HL-05R-2/6,4,0.12
+1,B,FCU-05RC11-2,Fan coil unit,HL-05R-2/6,4,0.12
 1,B,FCU-05RP06-1,Fan coil unit,HL-05R-2/6,4,0.13
 1,B,FCU-05RP06-2,Fan coil unit,HL-05R-2/6,4,0.13
-1,B,FCU-05RP07,Fan coil unit,HL-05R-2/6,4,0.07
-1,B,FCU-05RC13-1,Fan coil unit,HL-05RD-1/10,4,0.14
-1,B,FCU-05RC15-1,Fan coil unit,HL-05RD-1/10,4,0.12
+1,B,FCU-05RP07,Fan coil unit,HL-05R-2/6,4,0.06
+1,B,FCU-05RC15-1,Fan coil unit,HL-05RD-1/10,4,0.11
+1,B,FCU-05RC15-2,Fan coil unit,HL-05RD-1/10,4,0.11
+1,B,FCU-05RC18-1,Fan coil unit,HL-05RD-1/10,4,0.14
 1,B,FCU-05RP03-1,Fan coil unit,HL-05RD-1/10,4,0.13
-1,B,FCU-05RC13-2,Fan coil unit,HL-05RD-1/12,4,0.14
-1,B,FCU-05RC15-2,Fan coil unit,HL-05RD-1/12,4,0.12
+1,B,FCU-05RC13-1,Fan coil unit,HL-05RD-1/12,4,0.13
+1,B,FCU-05RC13-2,Fan coil unit,HL-05RD-1/12,4,0.13
 1,B,FCU-05RP03-2,Fan coil unit,HL-05RD-1/12,4,0.13
-1,B,FCU-05RC21-1,Fan coil unit,HL-05RD-1/13,4,0.16
-1,B,UV-05-3,UV-C lamps,HL-05RD-1/15,4,0.3
-1,B,FCU-05RC07-1,Fan coil unit,HL-05RD-1/17,4,0.1
-1,B,FCU-05RC18-1,Fan coil unit,HL-05RD-1/17,4,0.15
-1,B,FCU-05RC07-2,Fan coil unit,HL-05RD-1/8,4,0.1
-1,B,FCU-05RC18-2,Fan coil unit,HL-05RD-1/8,4,0.15
-1,B,FCU-05RC21-2,Fan coil unit,HL-05RD-1/8,4,0.16
-1,B,FCU-06TC03,Fan coil unit,HL-06-1/11,4,0.02
-1,B,FCU-06TC15,Fan coil unit,HL-06-1/11,4,0.01
-1,B,FCU-06TC20,Fan coil unit,HL-06-1/11,4,0.02
-1,B,FCU-06TC21,Fan coil unit,HL-06-1/11,4,0.04
-1,B,FCU-06TC22,Fan coil unit,HL-06-1/11,4,0.01
-1,B,FCU-06TK03,Fan coil unit,HL-06-1/11,4,0.09
-1,B,FCU-06TS01,Fan coil unit,HL-06-1/11,4,0.07
-1,B,FCU-06TS04,Fan coil unit,HL-06-1/11,4,0.07
-1,B,FCU-06TC07,Fan coil unit,HL-06-1/12,4,0.02
-1,B,FCU-06TC23,Fan coil unit,HL-06-1/12,4,0.03
-1,B,FCU-06TC24,Fan coil unit,HL-06-1/12,4,0.03
-1,B,FCU-06TC25,Fan coil unit,HL-06-1/12,4,0.01
-1,B,FCU-06TC26,Fan coil unit,HL-06-1/12,4,0.01
-1,B,FCU-06TF01,Fan coil unit,HL-06-1/12,4,0.01
-1,B,FCU-06TK01,Fan coil unit,HL-06-1/12,4,0.07
-1,B,FCU-06TK02,Fan coil unit,HL-06-1/12,4,0.07
-1,B,FCU-06TC09,Fan coil unit,HL-06-1/17,4,0.02
-1,B,FCU-06TC14,Fan coil unit,HL-06-1/17,4,0.01
-1,B,FCU-06TP04,Fan coil unit,HL-06-1/17,4,0.07
-1,B,LT-06TC16,Lights,HL-06-1/2,4,0.03
-1,B,LT-06TC17,Lights,HL-06-1/2,4,0.05
-1,B,LT-06TC18,Lights,HL-06-1/2,4,0.1
-1,B,LT-06TC20,Lights,HL-06-1/2,4,0.07
-1,B,LT-06TK03,Lights,HL-06-1/2,4,0.18
-1,B,LT-06TK04,Lights,HL-06-1/2,4,0.13
-1,B,LT-06TC25,Lights,HL-06-1/4,4,0.06
-1,B,LT-06TC26,Lights,HL-06-1/4,4,0.06
-1,B,LT-06TF01,Lights,HL-06-1/4,4,0.13
-1,B,LT-06TK01,Lights,HL-06-1/4,4,0.15
-1,B,LT-06TK02,Lights,HL-06-1/4,4,0.15
-1,B,FCU-06TA01,Fan coil unit,HL-06-1/6,4,0.07
-1,B,FCU-06TA02,Fan coil unit,HL-06-1/6,4,0.12
-1,B,FCU-06TC16,Fan coil unit,HL-06-1/6,4,0.01
-1,B,FCU-06TC17,Fan coil unit,HL-06-1/6,4,0.01
-1,B,FCU-06TC18,Fan coil unit,HL-06-1/6,4,0.01
-1,B,FCU-06TK04,Fan coil unit,HL-06-1/6,4,0.06
-1,B,FCU-06TP01,Fan coil unit,HL-06-1/6,4,0.07
-1,B,FCU-06TV01,Fan coil unit,HL-06-1/6,4,0.01
+1,B,UV-05-3,UV-C lamps,HL-05RD-1/17,4,0.3
+1,B,FCU-05RC07,Fan coil unit,HL-05RD-1/8,4,0.18
+1,B,FCU-05RC18-2,Fan coil unit,HL-05RD-1/8,4,0.14
+1,B,FCU-05RC21-1,Fan coil unit,HL-05RD-1/8,4,0.15
+1,B,FCU-05RC21-2,Fan coil unit,HL-05RD-1/8,4,0.15
+1,B,LT-06TC18,Lights,HL-06-1/13,4,0.1
+1,B,LT-06TK03,Lights,HL-06-1/13,4,0.18
+1,B,LT-06TC17,Lights,HL-06-1/15,4,0.05
+1,B,LT-06TK04,Lights,HL-06-1/15,4,0.13
+1,B,FCU-06TA01,Fan coil unit,HL-06-1/17,4,0.06
+1,B,FCU-06TA02,Fan coil unit,HL-06-1/17,4,0.11
+1,B,FCU-06TC03,Fan coil unit,HL-06-1/17,4,0.01
+1,B,FCU-06TC17,Fan coil unit,HL-06-1/17,4,0.01
+1,B,FCU-06TC18,Fan coil unit,HL-06-1/17,4,0.01
+1,B,FCU-06TK04,Fan coil unit,HL-06-1/17,4,0.05
+1,B,FCU-06TP01,Fan coil unit,HL-06-1/17,4,0.06
+1,B,FCU-06TV01,Fan coil unit,HL-06-1/17,4,0.01
+1,B,FCU-06TC15,Fan coil unit,HL-06-1/18,4,0.01
+1,B,FCU-06TK03,Fan coil unit,HL-06-1/18,4,0.07
+1,B,FCU-06TS01,Fan coil unit,HL-06-1/18,4,0.06
+1,B,FCU-06TS02,Fan coil unit,HL-06-1/18,4,0.11
+1,B,UV-06-2,UV-C lamps,HL-06-1/23,4,0.24
 1,B,LT-06RK02,Lights,HL-06R-1/14,4,0.13
 1,B,LT-06RP09,Lights,HL-06R-1/14,4,0.13
-1,B,FCU-06RC05,Fan coil unit,HL-06R-1/16,4,0.17
-1,B,FCU-06RC08-1,Fan coil unit,HL-06R-1/16,4,0.13
-1,B,FCU-06RC08-2,Fan coil unit,HL-06R-1/16,4,0.13
-1,B,FCU-06RK02,Fan coil unit,HL-06R-1/16,4,0.06
-1,B,FCU-06RP08,Fan coil unit,HL-06R-1/16,4,0.04
+1,B,FCU-06RC05,Fan coil unit,HL-06R-1/16,4,0.15
+1,B,FCU-06RC08-1,Fan coil unit,HL-06R-1/16,4,0.12
+1,B,FCU-06RC08-2,Fan coil unit,HL-06R-1/16,4,0.12
+1,B,FCU-06RK02,Fan coil unit,HL-06R-1/16,4,0.05
+1,B,FCU-06RP08,Fan coil unit,HL-06R-1/16,4,0.14
 1,B,FCU-06RP09,Fan coil unit,HL-06R-1/16,4,0.01
-1,B,UV-06-2,UV-C lamps,HL-06R-1/18,4,0.28
-1,B,FCU-06RC13-1,Fan coil unit,HL-06R-3/11,4,0.14
-1,B,FCU-06RC13-2,Fan coil unit,HL-06R-3/11,4,0.14
-1,B,FCU-06RS05,Fan coil unit,HL-06R-3/11,4,0.15
-1,B,FCU-06RC11-2,Fan coil unit,HL-06R-3/12,4,0.14
+1,B,UV-06-3,UV-C lamps,HL-06R-1/18,4,0.3
+1,B,FCU-06RC13-1,Fan coil unit,HL-06R-3/11,4,0.13
+1,B,FCU-06RC13-2,Fan coil unit,HL-06R-3/11,4,0.13
+1,B,FCU-06RC15-2,Fan coil unit,HL-06R-3/11,4,0.14
+1,B,FCU-06RC11-2,Fan coil unit,HL-06R-3/12,4,0.13
 1,B,LT-06RS06,Lights,HL-06R-3/7,4,0.13
-1,B,FCU-06RC11-1,Fan coil unit,HL-06R-3/9,4,0.14
-1,B,FCU-06RC15-1,Fan coil unit,HL-06R-3/9,4,0.15
-1,B,FCU-06RC15-2,Fan coil unit,HL-06R-3/9,4,0.15
+1,B,FCU-06RC11-1,Fan coil unit,HL-06R-3/9,4,0.13
+1,B,FCU-06RC15-1,Fan coil unit,HL-06R-3/9,4,0.14
+1,B,FCU-06RS05,Fan coil unit,HL-06R-3/9,4,0.14
 1,B,FCU-06RS06,Fan coil unit,HL-06R-3/9,4,0.01
 1,B,LT-06RK01,Lights,HL-06R-5/17,4,0.08
-1,B,ENH-23-6,Engine halls unit fan,HL-06RD-1/13,4,4.03
-1,B,HEH-23-2,Heat exchangers unit fan,HL-06RD-1/19,4,4.03
-1,B,HEH-23-6,Heat exchangers unit fan,HL-06RD-1/25,4,4.03
-1,B,LDO-29-2,"Oil unit that shuts the valves of the dump, port, only when the lead is at rest",HL-06RD-1/31,4,1.08
-1,B,NAC-32-2,Nacelle drives unit fan,HL-06RD-1/44,4,2.02
-1,B,NAC-32-4,Nacelle drives unit fan,HL-06RD-1/49,4,2.02
-1,B,NAC-32-7,Nacelle drives unit fan,HL-06RD-1/50,4,2.02
-1,B,NAC-32-9,Nacelle drives unit fan,HL-06RD-1/55,4,2.02
-1,B,NGP-34-P,"Pump, glycol of the nitrogen heater, lower engine plant port",HL-06RD-1/56,4,3.86
-1,B,PLT-15-2,Engine plants unit fan,HL-06RD-1/61,4,4.03
-1,B,PLT-15-5,Engine plants unit fan,HL-06RD-1/62,4,4.03
-1,B,ENH-23-2,Engine halls unit fan,HL-06RD-1/7,4,4.03
-1,B,FCU-07-1,"Fan coil unit, corridor of deck 7",HL-06RD-1/74,4,0.15
-1,B,FCU-15-1,"Fan coil unit, corridor of deck 15",HL-06RD-1/74,4,0.03
-1,B,FCU-30-1,"Fan coil unit, corridor of deck 30",HL-06RD-1/74,4,0.03
-1,B,FCU-06RC07-1,Fan coil unit,HL-06RD-1/76,4,0.11
-1,B,FCU-06RC07-2,Fan coil unit,HL-06RD-1/76,4,0.11
-1,B,UV-06-3,UV-C lamps,HL-06RD-1/84,4,0.37
-1,B,FCU-06RC16-1,Fan coil unit,HL-06RD-6/10,4,0.13
-1,B,FCU-06RC16-2,Fan coil unit,HL-06RD-6/10,4,0.13
-1,B,FCU-06RC18-1,Fan coil unit,HL-06RD-6/10,4,0.16
-1,B,FCU-06RC14-1,Fan coil unit,HL-06RD-6/12,4,0.15
-1,B,FCU-06RC14-2,Fan coil unit,HL-06RD-6/12,4,0.15
-1,B,FCU-06RP03,Fan coil unit,HL-06RD-6/12,4,0.01
-1,B,FCU-06RC18-2,Fan coil unit,HL-06RD-6/17,4,0.16
-1,B,LT-06RK03,Lights,HL-06RD-6/8,4,0.1
-1,B,LT-06RK04,Lights,HL-06RD-6/8,4,0.24
-1,B,LT-06RK09,Lights,HL-06RD-6/8,4,0.19
+1,B,ENH-23-2,Engine halls unit fan,HL-06RD-1/13,4,4.03
+1,B,ENH-23-6,Engine halls unit fan,HL-06RD-1/19,4,4.03
+1,B,HEH-23-2,Heat exchangers unit fan,HL-06RD-1/25,4,4.03
+1,B,HEH-23-6,Heat exchangers unit fan,HL-06RD-1/31,4,4.03
+1,B,NAC-32-2,Nacelle drives unit fan,HL-06RD-1/37,4,2.02
+1,B,NAC-32-4,Nacelle drives unit fan,HL-06RD-1/38,4,2.02
+1,B,NAC-32-7,Nacelle drives unit fan,HL-06RD-1/43,4,2.02
+1,B,NAC-32-9,Nacelle drives unit fan,HL-06RD-1/44,4,2.02
+1,B,PLT-15-2,Engine plants unit fan,HL-06RD-1/49,4,4.03
+1,B,PLT-15-5,Engine plants unit fan,HL-06RD-1/50,4,4.03
+1,B,FCU-06RC07,Fan coil unit,HL-06RD-1/67,4,0.2
+1,B,FCU-06RC21-1,Fan coil unit,HL-06RD-1/67,4,0.16
+1,B,FCU-06RC21-2,Fan coil unit,HL-06RD-1/67,4,0.16
+1,B,FCU-06RP02,Fan coil unit,HL-06RD-1/67,4,0.14
+1,B,FCU-06RP03,Fan coil unit,HL-06RD-1/67,4,0.01
+1,B,FCU-07-1,"Fan coil unit, corridor of deck 7",HL-06RD-1/67,4,0.15
+1,B,FCU-15-1,"Fan coil unit, corridor of deck 15",HL-06RD-1/67,4,0.03
+1,B,FCU-30-1,"Fan coil unit, corridor of deck 30",HL-06RD-1/67,4,0.03
+1,B,LT-06RP03,Lights,HL-06RD-1/69,4,0.13
+1,B,UV-06-4,UV-C lamps,HL-06RD-1/71,4,0.37
 1,B,LT-07TC19,Lights,HL-07-1/20,4,0.11
 1,B,LT-07TK01,Lights,HL-07-1/20,4,0.32
-1,B,FCU-07TC11,Fan coil unit,HL-07-1/22,4,0.1
-1,B,FCU-07TC13,Fan coil unit,HL-07-1/22,4,0.1
-1,B,FCU-07TC14,Fan coil unit,HL-07-1/22,4,0.06
+1,B,FCU-07TC11,Fan coil unit,HL-07-1/22,4,0.09
+1,B,FCU-07TC13,Fan coil unit,HL-07-1/22,4,0.09
+1,B,FCU-07TC14,Fan coil unit,HL-07-1/22,4,0.05
 1,B,FCU-07TC19,Fan coil unit,HL-07-1/22,4,0.01
-1,B,FCU-07TK01-1,Fan coil unit,HL-07-1/22,4,0.1
-1,B,FCU-07TK01-2,Fan coil unit,HL-07-1/22,4,0.1
-1,B,FCU-07TS04,Fan coil unit,HL-07-1/22,4,0.05
+1,B,FCU-07TK01,Fan coil unit,HL-07-1/22,4,0.19
+1,B,FCU-07TS04,Fan coil unit,HL-07-1/22,4,0.04
 1,B,UV-07-1,UV-C lamps,HL-07-1/24,4,0.28
 1,B,EQ-07TK01,Equipment,HL-07-1/7,4,4.71
 1,B,LT-07TC20,Lights,HL-07-3/2,4,0.11
 1,B,LT-07TP03,Lights,HL-07-3/2,4,0.31
-1,B,FCU-07TC09,Fan coil unit,HL-07-3/4,4,0.02
-1,B,FCU-07TC20,Fan coil unit,HL-07-3/4,4,0.01
-1,B,FCU-07TP02,Fan coil unit,HL-07-3/4,4,0.05
-1,B,FCU-07TP03,Fan coil unit,HL-07-3/4,4,0.17
-1,B,FCU-07TP04,Fan coil unit,HL-07-3/4,4,0.05
+1,B,FCU-07TC09,Fan coil unit,HL-07-3/6,4,0.01
+1,B,FCU-07TC20,Fan coil unit,HL-07-3/6,4,0.01
+1,B,FCU-07TP02,Fan coil unit,HL-07-3/6,4,0.04
+1,B,FCU-07TP03,Fan coil unit,HL-07-3/6,4,0.16
+1,B,FCU-07TP04,Fan coil unit,HL-07-3/6,4,0.04
 1,B,LT-08TC22,Lights,HL-08-1/14,4,0.03
 1,B,LT-08TC23,Lights,HL-08-1/14,4,0.06
 1,B,LT-08TC24,Lights,HL-08-1/14,4,0.11
 1,B,LT-08TC27,Lights,HL-08-1/16,4,0.05
 1,B,LT-08TC28,Lights,HL-08-1/16,4,0.08
 1,B,LT-08TS05,Lights,HL-08-1/16,4,0.24
-1,B,UV-08-1,UV-C lamps,HL-08-1/18,4,0.33
-1,B,FCU-08TC20,Fan coil unit,HL-08-1/22,4,0.01
-1,B,FCU-08TC27,Fan coil unit,HL-08-1/22,4,0.01
-1,B,FCU-08TC28,Fan coil unit,HL-08-1/22,4,0.01
-1,B,FCU-08TS04,Fan coil unit,HL-08-1/22,4,0.03
-1,B,FCU-08TS05,Fan coil unit,HL-08-1/22,4,0.11
-1,B,FCU-08TC04,Fan coil unit,HL-08-1/23,4,0.1
-1,B,FCU-08TC07,Fan coil unit,HL-08-1/23,4,0.02
-1,B,FCU-08TC14,Fan coil unit,HL-08-1/23,4,0.05
-1,B,FCU-08TC21,Fan coil unit,HL-08-1/23,4,0.01
-1,B,FCU-08TC23,Fan coil unit,HL-08-1/23,4,0.01
-1,B,FCU-08TC25,Fan coil unit,HL-08-1/23,4,0.01
-1,B,FCU-08TS02,Fan coil unit,HL-08-1/23,4,0.03
-1,B,FCU-08TS03,Fan coil unit,HL-08-1/23,4,0.03
-1,B,FCU-08TC05,Fan coil unit,HL-08-1/24,4,0.1
-1,B,FCU-08TC22,Fan coil unit,HL-08-1/24,4,0.01
-1,B,FCU-08TC24,Fan coil unit,HL-08-1/24,4,0.01
-1,B,FCU-08TC26,Fan coil unit,HL-08-1/24,4,0.01
-1,B,FCU-08TP02,Fan coil unit,HL-08-1/24,4,0.03
-1,B,FCU-08TP03,Fan coil unit,HL-08-1/24,4,0.03
-1,B,FCU-08TP04,Fan coil unit,HL-08-1/24,4,0.03
-1,B,FCU-08TV01,Fan coil unit,HL-08-1/24,4,0.01
-1,B,FCU-09TA01-1,Fan coil unit,HL-09-2/13,4,0.18
-1,B,FCU-09TA01-2,Fan coil unit,HL-09-2/13,4,0.18
-1,B,FCU-09TA01-3,Fan coil unit,HL-09-2/13,4,0.18
-1,B,FCU-09TA01-4,Fan coil unit,HL-09-2/13,4,0.18
+1,B,FCU-08TC20,Fan coil unit,HL-08-1/21,4,0.01
+1,B,FCU-08TC27,Fan coil unit,HL-08-1/21,4,0.01
+1,B,FCU-08TC28,Fan coil unit,HL-08-1/21,4,0.01
+1,B,FCU-08TS04,Fan coil unit,HL-08-1/21,4,0.03
+1,B,FCU-08TS05,Fan coil unit,HL-08-1/21,4,0.09
+1,B,UV-08-1,UV-C lamps,HL-08-1/23,4,0.33
+1,B,FCU-08TC04,Fan coil unit,HL-08-1/24,4,0.09
+1,B,FCU-08TC07,Fan coil unit,HL-08-1/24,4,0.01
+1,B,FCU-08TC14,Fan coil unit,HL-08-1/24,4,0.04
+1,B,FCU-08TC21,Fan coil unit,HL-08-1/24,4,0.01
+1,B,FCU-08TC23,Fan coil unit,HL-08-1/24,4,0.01
+1,B,FCU-08TC25,Fan coil unit,HL-08-1/24,4,0.01
+1,B,FCU-08TS02,Fan coil unit,HL-08-1/24,4,0.03
+1,B,FCU-08TS03,Fan coil unit,HL-08-1/24,4,0.03
+1,B,FCU-08TC05,Fan coil unit,HL-08-1/29,4,0.09
+1,B,FCU-08TC22,Fan coil unit,HL-08-1/29,4,0.01
+1,B,FCU-08TC24,Fan coil unit,HL-08-1/29,4,0.01
+1,B,FCU-08TC26,Fan coil unit,HL-08-1/29,4,0.01
+1,B,FCU-08TP02,Fan coil unit,HL-08-1/29,4,0.03
+1,B,FCU-08TP03,Fan coil unit,HL-08-1/29,4,0.03
+1,B,FCU-08TP04,Fan coil unit,HL-08-1/29,4,0.03
+1,B,FCU-08TV01,Fan coil unit,HL-08-1/29,4,0.01
+1,B,FCU-09TA01-1,Fan coil unit,HL-09-2/13,4,0.17
+1,B,FCU-09TA01-2,Fan coil unit,HL-09-2/13,4,0.17
+1,B,FCU-09TA01-3,Fan coil unit,HL-09-2/13,4,0.17
+1,B,FCU-09TA01-4,Fan coil unit,HL-09-2/13,4,0.17
+1,B,FCU-09TA02,Fan coil unit,HL-09-2/13,4,0.06
 1,B,FCU-09TC03,Fan coil unit,HL-09-2/13,4,0.14
-1,B,FCU-09TA02,Fan coil unit,HL-09-2/15,4,0.07
-1,B,FCU-09TC21,Fan coil unit,HL-09-2/15,4,0.01
-1,B,FCU-09TK03,Fan coil unit,HL-09-2/15,4,0.06
-1,B,FCU-09TS01-1,Fan coil unit,HL-09-2/15,4,0.18
-1,B,FCU-09TS01-2,Fan coil unit,HL-09-2/15,4,0.18
-1,B,FCU-09TS01-3,Fan coil unit,HL-09-2/15,4,0.18
-1,B,FCU-09TS01-4,Fan coil unit,HL-09-2/15,4,0.18
+1,B,FCU-09TC18,Fan coil unit,HL-09-2/15,4,0.05
+1,B,FCU-09TK04,Fan coil unit,HL-09-2/15,4,0.05
+1,B,FCU-09TP01-1,Fan coil unit,HL-09-2/15,4,0.17
+1,B,FCU-09TP01-2,Fan coil unit,HL-09-2/15,4,0.17
+1,B,FCU-09TP01-3,Fan coil unit,HL-09-2/15,4,0.17
+1,B,FCU-09TP01-4,Fan coil unit,HL-09-2/15,4,0.17
 1,B,UV-09-3,UV-C lamps,HL-09-2/16,4,0.25
-1,B,FCU-09TC18,Fan coil unit,HL-09-2/17,4,0.05
-1,B,FCU-09TK04,Fan coil unit,HL-09-2/17,4,0.06
-1,B,FCU-09TP01-1,Fan coil unit,HL-09-2/17,4,0.18
-1,B,FCU-09TP01-2,Fan coil unit,HL-09-2/17,4,0.18
-1,B,FCU-09TP01-3,Fan coil unit,HL-09-2/17,4,0.18
-1,B,FCU-09TP01-4,Fan coil unit,HL-09-2/17,4,0.18
+1,B,FCU-09TC21,Fan coil unit,HL-09-2/17,4,0.01
+1,B,FCU-09TK03,Fan coil unit,HL-09-2/17,4,0.05
+1,B,FCU-09TS01-1,Fan coil unit,HL-09-2/17,4,0.17
+1,B,FCU-09TS01-2,Fan coil unit,HL-09-2/17,4,0.17
+1,B,FCU-09TS01-3,Fan coil unit,HL-09-2/17,4,0.17
+1,B,FCU-09TS01-4,Fan coil unit,HL-09-2/17,4,0.17
 1,B,LT-09TK03,Lights,HL-09-2/18,4,0.13
 1,B,LT-09TK04,Lights,HL-09-2/18,4,0.13
 1,B,LT-10TC05,Lights,HL-10-1/13,4,0.21
@@ -2117,99 +2123,98 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-10TC33,Lights,HL-10-1/15,4,0.06
 1,B,LT-10TC35,Lights,HL-10-1/15,4,0.03
 1,B,LT-10TS05,Lights,HL-10-1/15,4,0.13
-1,B,FCU-10TS05,Fan coil unit,HL-10-1/16,4,0.01
 1,B,FCU-10TA04,Fan coil unit,HL-10-1/17,4,0.03
-1,B,FCU-10TC08,Fan coil unit,HL-10-1/17,4,0.03
+1,B,FCU-10TC08,Fan coil unit,HL-10-1/17,4,0.02
 1,B,FCU-10TC25,Fan coil unit,HL-10-1/17,4,0.01
 1,B,FCU-10TC26,Fan coil unit,HL-10-1/17,4,0.01
-1,B,FCU-10TC28,Fan coil unit,HL-10-1/17,4,0.02
+1,B,FCU-10TC28,Fan coil unit,HL-10-1/17,4,0.01
 1,B,FCU-10TC29,Fan coil unit,HL-10-1/17,4,0.02
-1,B,FCU-10TK03,Fan coil unit,HL-10-1/17,4,0.12
-1,B,FCU-10TS01,Fan coil unit,HL-10-1/17,4,0.19
-1,B,FCU-10TC05,Fan coil unit,HL-10-1/18,4,0.03
-1,B,FCU-10TC06,Fan coil unit,HL-10-1/18,4,0.03
-1,B,FCU-10TC07,Fan coil unit,HL-10-1/18,4,0.03
-1,B,FCU-10TC09,Fan coil unit,HL-10-1/18,4,0.15
+1,B,FCU-10TK03,Fan coil unit,HL-10-1/17,4,0.11
+1,B,FCU-10TS01,Fan coil unit,HL-10-1/17,4,0.17
+1,B,FCU-10TC05,Fan coil unit,HL-10-1/18,4,0.02
+1,B,FCU-10TC06,Fan coil unit,HL-10-1/18,4,0.02
+1,B,FCU-10TC07,Fan coil unit,HL-10-1/18,4,0.02
+1,B,FCU-10TC09,Fan coil unit,HL-10-1/18,4,0.14
 1,B,FCU-10TC16,Fan coil unit,HL-10-1/18,4,0.05
 1,B,FCU-10TC31,Fan coil unit,HL-10-1/18,4,0.02
 1,B,FCU-10TC32,Fan coil unit,HL-10-1/18,4,0.01
 1,B,FCU-10TV01,Fan coil unit,HL-10-1/18,4,0.01
-1,B,FCU-10TC12,Fan coil unit,HL-10-1/23,4,0.03
+1,B,FCU-10TC12,Fan coil unit,HL-10-1/23,4,0.02
 1,B,FCU-10TC22,Fan coil unit,HL-10-1/23,4,0.01
 1,B,FCU-10TC33,Fan coil unit,HL-10-1/23,4,0.01
 1,B,FCU-10TC35,Fan coil unit,HL-10-1/23,4,0.01
-1,B,FCU-10TC37,Fan coil unit,HL-10-1/23,4,0.03
-1,B,FCU-10TS02,Fan coil unit,HL-10-1/23,4,0.14
+1,B,FCU-10TC37,Fan coil unit,HL-10-1/23,4,0.02
+1,B,FCU-10TS02,Fan coil unit,HL-10-1/23,4,0.12
 1,B,FCU-10TS03,Fan coil unit,HL-10-1/23,4,0.03
 1,B,FCU-10TS04,Fan coil unit,HL-10-1/23,4,0.03
 1,B,UV-10-1,UV-C lamps,HL-10-1/24,4,0.27
-1,B,FCU-10TA01,Fan coil unit,HL-10-3/10,4,0.19
-1,B,FCU-10TA02,Fan coil unit,HL-10-3/10,4,0.14
+1,B,FCU-10TS05,Fan coil unit,HL-10-1/29,4,0.01
+1,B,FCU-10TA01,Fan coil unit,HL-10-3/10,4,0.17
+1,B,FCU-10TA02,Fan coil unit,HL-10-3/10,4,0.12
 1,B,FCU-10TA03,Fan coil unit,HL-10-3/10,4,0.03
-1,B,FCU-10TC03,Fan coil unit,HL-10-3/10,4,0.07
-1,B,FCU-10TC04,Fan coil unit,HL-10-3/10,4,0.15
-1,B,FCU-10TC47,Fan coil unit,HL-10-3/10,4,0.06
+1,B,FCU-10TC03,Fan coil unit,HL-10-3/10,4,0.12
+1,B,FCU-10TC04,Fan coil unit,HL-10-3/10,4,0.14
 1,B,LT-10TC27,Lights,HL-10-3/12,4,0.06
 1,B,LT-10TC34,Lights,HL-10-3/12,4,0.06
 1,B,LT-10TC36,Lights,HL-10-3/12,4,0.03
 1,B,LT-10TK04,Lights,HL-10-3/12,4,0.17
 1,B,UV-10-3,UV-C lamps,HL-10-3/17,4,0.28
 1,B,FCU-10TC23,Fan coil unit,HL-10-3/8,4,0.02
-1,B,FCU-10TC27,Fan coil unit,HL-10-3/8,4,0.02
+1,B,FCU-10TC27,Fan coil unit,HL-10-3/8,4,0.01
 1,B,FCU-10TC34,Fan coil unit,HL-10-3/8,4,0.01
 1,B,FCU-10TC36,Fan coil unit,HL-10-3/8,4,0.01
-1,B,FCU-10TK04,Fan coil unit,HL-10-3/8,4,0.12
-1,B,FCU-10TP01,Fan coil unit,HL-10-3/8,4,0.19
-1,B,FCU-10TP02,Fan coil unit,HL-10-3/8,4,0.14
-1,B,LT-11TC45,Lights,HL-11-2/13,4,0.09
-1,B,LT-11TC49,Lights,HL-11-2/13,4,0.03
-1,B,LT-11TC50,Lights,HL-11-2/13,4,0.03
-1,B,LT-11TC52,Lights,HL-11-2/13,4,0.11
-1,B,LT-11TK02,Lights,HL-11-2/13,4,0.31
-1,B,LT-11TS10,Lights,HL-11-2/13,4,0.13
-1,B,UV-11-2,UV-C lamps,HL-11-2/16,4,0.23
-1,B,FCU-11TC20,Fan coil unit,HL-11-2/17,4,0.05
-1,B,FCU-11TC45,Fan coil unit,HL-11-2/17,4,0.03
-1,B,FCU-11TC49,Fan coil unit,HL-11-2/17,4,0.01
-1,B,FCU-11TC50,Fan coil unit,HL-11-2/17,4,0.01
-1,B,FCU-11TS07,Fan coil unit,HL-11-2/17,4,0.03
-1,B,FCU-11TS08,Fan coil unit,HL-11-2/17,4,0.03
-1,B,FCU-11TS09,Fan coil unit,HL-11-2/17,4,0.03
-1,B,FCU-11TS10,Fan coil unit,HL-11-2/17,4,0.01
-1,B,FCU-11TC11,Fan coil unit,HL-11-2/18,4,0.1
-1,B,FCU-11TC52,Fan coil unit,HL-11-2/18,4,0.01
-1,B,FCU-11TK02,Fan coil unit,HL-11-2/18,4,0.07
-1,B,FCU-11TS11,Fan coil unit,HL-11-2/18,4,0.03
-1,B,FCU-11TC09,Fan coil unit,HL-11-3/10,4,0.15
-1,B,FCU-11TC19,Fan coil unit,HL-11-3/10,4,0.06
-1,B,FCU-11TS06,Fan coil unit,HL-11-3/10,4,0.03
-1,B,LT-11TC42,Lights,HL-11-3/12,4,0.06
-1,B,LT-11TS05,Lights,HL-11-3/12,4,0.13
-1,B,FCU-11TC05,Fan coil unit,HL-11-3/16,4,0.03
-1,B,FCU-11TC08,Fan coil unit,HL-11-3/16,4,0.03
-1,B,FCU-11TC12,Fan coil unit,HL-11-3/16,4,0.03
-1,B,FCU-11TC26,Fan coil unit,HL-11-3/16,4,0.02
-1,B,FCU-11TC31,Fan coil unit,HL-11-3/16,4,0.04
-1,B,FCU-11TC36,Fan coil unit,HL-11-3/16,4,0.02
-1,B,FCU-11TC37,Fan coil unit,HL-11-3/16,4,0.02
-1,B,FCU-11TC44,Fan coil unit,HL-11-3/16,4,0.02
-1,B,UV-11-1,UV-C lamps,HL-11-3/17,4,0.28
-1,B,FCU-11TC07,Fan coil unit,HL-11-3/18,4,0.03
-1,B,FCU-11TC33,Fan coil unit,HL-11-3/18,4,0.02
-1,B,FCU-11TC35,Fan coil unit,HL-11-3/18,4,0.01
-1,B,FCU-11TC40,Fan coil unit,HL-11-3/18,4,0.02
-1,B,FCU-11TC42,Fan coil unit,HL-11-3/18,4,0.01
-1,B,FCU-11TS03,Fan coil unit,HL-11-3/18,4,0.03
-1,B,FCU-11TS04,Fan coil unit,HL-11-3/18,4,0.03
-1,B,FCU-11TS05,Fan coil unit,HL-11-3/18,4,0.01
-1,B,LT-11TC05,Lights,HL-11-3/8,4,0.21
-1,B,LT-11TC07,Lights,HL-11-3/8,4,0.21
-1,B,LT-11TC08,Lights,HL-11-3/8,4,0.21
-1,B,LT-11TC12,Lights,HL-11-3/8,4,0.21
-1,B,LT-11TC35,Lights,HL-11-3/8,4,0.1
-1,B,LT-11TC36,Lights,HL-11-3/8,4,0.06
-1,B,LT-11TC37,Lights,HL-11-3/8,4,0.06
-1,B,LT-11TC44,Lights,HL-11-3/8,4,0.06
+1,B,FCU-10TK04,Fan coil unit,HL-10-3/8,4,0.11
+1,B,FCU-10TP01,Fan coil unit,HL-10-3/8,4,0.17
+1,B,FCU-10TP02,Fan coil unit,HL-10-3/8,4,0.12
+1,B,LT-11TC07,Lights,HL-11-2/13,4,0.21
+1,B,LT-11TC08,Lights,HL-11-2/13,4,0.21
+1,B,LT-11TC12,Lights,HL-11-2/13,4,0.21
+1,B,LT-11TC36,Lights,HL-11-2/13,4,0.06
+1,B,LT-11TC44,Lights,HL-11-2/13,4,0.06
+1,B,FCU-11TC07,Fan coil unit,HL-11-2/14,4,0.02
+1,B,FCU-11TC33,Fan coil unit,HL-11-2/14,4,0.01
+1,B,FCU-11TC35,Fan coil unit,HL-11-2/14,4,0.01
+1,B,FCU-11TC40,Fan coil unit,HL-11-2/14,4,0.01
+1,B,FCU-11TC42,Fan coil unit,HL-11-2/14,4,0.01
+1,B,FCU-11TS03,Fan coil unit,HL-11-2/14,4,0.03
+1,B,FCU-11TS04,Fan coil unit,HL-11-2/14,4,0.03
+1,B,FCU-11TS05,Fan coil unit,HL-11-2/14,4,0.01
+1,B,LT-11TC05,Lights,HL-11-2/15,4,0.21
+1,B,LT-11TC35,Lights,HL-11-2/15,4,0.1
+1,B,LT-11TC37,Lights,HL-11-2/15,4,0.06
+1,B,FCU-11TC05,Fan coil unit,HL-11-2/16,4,0.02
+1,B,FCU-11TC08,Fan coil unit,HL-11-2/16,4,0.02
+1,B,FCU-11TC12,Fan coil unit,HL-11-2/16,4,0.02
+1,B,FCU-11TC26,Fan coil unit,HL-11-2/16,4,0.01
+1,B,FCU-11TC31,Fan coil unit,HL-11-2/16,4,0.03
+1,B,FCU-11TC36,Fan coil unit,HL-11-2/16,4,0.01
+1,B,FCU-11TC37,Fan coil unit,HL-11-2/16,4,0.01
+1,B,FCU-11TC44,Fan coil unit,HL-11-2/16,4,0.02
+1,B,LT-11TC42,Lights,HL-11-2/17,4,0.06
+1,B,LT-11TS05,Lights,HL-11-2/17,4,0.13
+1,B,UV-11-1,UV-C lamps,HL-11-2/18,4,0.26
+1,B,FCU-11TC09,Fan coil unit,HL-11-2/23,4,0.14
+1,B,FCU-11TC19,Fan coil unit,HL-11-2/23,4,0.05
+1,B,FCU-11TS06,Fan coil unit,HL-11-2/23,4,0.03
+1,B,LT-11TC45,Lights,HL-11-3/13,4,0.09
+1,B,LT-11TC49,Lights,HL-11-3/13,4,0.03
+1,B,LT-11TC50,Lights,HL-11-3/13,4,0.03
+1,B,LT-11TC52,Lights,HL-11-3/13,4,0.11
+1,B,LT-11TK02,Lights,HL-11-3/13,4,0.31
+1,B,LT-11TS10,Lights,HL-11-3/13,4,0.13
+1,B,UV-11-2,UV-C lamps,HL-11-3/16,4,0.25
+1,B,FCU-11TC11,Fan coil unit,HL-11-3/17,4,0.09
+1,B,FCU-11TC52,Fan coil unit,HL-11-3/17,4,0.01
+1,B,FCU-11TK02,Fan coil unit,HL-11-3/17,4,0.06
+1,B,FCU-11TS11,Fan coil unit,HL-11-3/17,4,0.03
+1,B,FCU-11TC20,Fan coil unit,HL-11-3/18,4,0.05
+1,B,FCU-11TC45,Fan coil unit,HL-11-3/18,4,0.02
+1,B,FCU-11TC49,Fan coil unit,HL-11-3/18,4,0.01
+1,B,FCU-11TC50,Fan coil unit,HL-11-3/18,4,0.01
+1,B,FCU-11TS07,Fan coil unit,HL-11-3/18,4,0.03
+1,B,FCU-11TS08,Fan coil unit,HL-11-3/18,4,0.03
+1,B,FCU-11TS09,Fan coil unit,HL-11-3/18,4,0.03
+1,B,FCU-11TS10,Fan coil unit,HL-11-3/18,4,0.01
 1,B,LT-12TC07,Lights,HL-12-2/13,4,0.21
 1,B,LT-12TC41,Lights,HL-12-2/13,4,0.06
 1,B,LT-12TC42,Lights,HL-12-2/13,4,0.08
@@ -2220,18 +2225,18 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,FCU-12TC20,Fan coil unit,HL-12-2/15,4,0.05
 1,B,FCU-12TC46,Fan coil unit,HL-12-2/15,4,0.02
 1,B,FCU-12TC51,Fan coil unit,HL-12-2/15,4,0.02
-1,B,FCU-12TP02,Fan coil unit,HL-12-2/15,4,0.12
+1,B,FCU-12TP02,Fan coil unit,HL-12-2/15,4,0.11
 1,B,FCU-12TP03,Fan coil unit,HL-12-2/15,4,0.01
-1,B,FCU-12TP04-1,Fan coil unit,HL-12-2/15,4,0.12
-1,B,FCU-12TP04-2,Fan coil unit,HL-12-2/15,4,0.12
-1,B,FCU-12TC07,Fan coil unit,HL-12-2/16,4,0.04
-1,B,FCU-12TC14,Fan coil unit,HL-12-2/16,4,0.02
+1,B,FCU-12TP04-1,Fan coil unit,HL-12-2/15,4,0.11
+1,B,FCU-12TP04-2,Fan coil unit,HL-12-2/15,4,0.11
+1,B,FCU-12TC07,Fan coil unit,HL-12-2/16,4,0.02
+1,B,FCU-12TC14,Fan coil unit,HL-12-2/16,4,0.01
 1,B,FCU-12TC25,Fan coil unit,HL-12-2/16,4,0.01
 1,B,FCU-12TC39,Fan coil unit,HL-12-2/16,4,0.03
 1,B,FCU-12TC41,Fan coil unit,HL-12-2/16,4,0.01
-1,B,FCU-12TC42,Fan coil unit,HL-12-2/16,4,0.03
+1,B,FCU-12TC42,Fan coil unit,HL-12-2/16,4,0.02
 1,B,FCU-12TC53,Fan coil unit,HL-12-2/16,4,0.01
-1,B,FCU-12TK04,Fan coil unit,HL-12-2/16,4,0.02
+1,B,FCU-12TK04,Fan coil unit,HL-12-2/16,4,0.01
 1,B,UV-12-2,UV-C lamps,HL-12-2/17,4,0.35
 1,B,LT-12TP02,Lights,HL-12-2/18,4,0.24
 1,B,LT-12TC05,Lights,HL-12-3/13,4,0.21
@@ -2239,20 +2244,20 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-12TC35,Lights,HL-12-3/13,4,0.06
 1,B,LT-12TC33,Lights,HL-12-3/15,4,0.1
 1,B,LT-12TK05,Lights,HL-12-3/15,4,0.17
-1,B,UV-12-1,UV-C lamps,HL-12-3/16,4,0.34
-1,B,FCU-12TA03,Fan coil unit,HL-12-3/17,4,0.08
-1,B,FCU-12TC05,Fan coil unit,HL-12-3/17,4,0.04
-1,B,FCU-12TC23,Fan coil unit,HL-12-3/17,4,0.05
-1,B,FCU-12TC30,Fan coil unit,HL-12-3/17,4,0.07
-1,B,FCU-12TC34,Fan coil unit,HL-12-3/17,4,0.03
-1,B,FCU-12TC35,Fan coil unit,HL-12-3/17,4,0.02
-1,B,FCU-12TK05,Fan coil unit,HL-12-3/17,4,0.07
-1,B,FCU-12TV01,Fan coil unit,HL-12-3/17,4,0.01
-1,B,FCU-12TC19,Fan coil unit,HL-12-3/18,4,0.06
-1,B,FCU-12TC31,Fan coil unit,HL-12-3/18,4,0.04
-1,B,FCU-12TC33,Fan coil unit,HL-12-3/18,4,0.01
-1,B,FCU-12TS01-1,Fan coil unit,HL-12-3/18,4,0.12
-1,B,FCU-12TS01-2,Fan coil unit,HL-12-3/18,4,0.12
+1,B,FCU-12TC19,Fan coil unit,HL-12-3/17,4,0.05
+1,B,FCU-12TC31,Fan coil unit,HL-12-3/17,4,0.04
+1,B,FCU-12TC33,Fan coil unit,HL-12-3/17,4,0.01
+1,B,FCU-12TS01-1,Fan coil unit,HL-12-3/17,4,0.11
+1,B,FCU-12TS01-2,Fan coil unit,HL-12-3/17,4,0.11
+1,B,FCU-12TA03,Fan coil unit,HL-12-3/18,4,0.07
+1,B,FCU-12TC05,Fan coil unit,HL-12-3/18,4,0.02
+1,B,FCU-12TC23,Fan coil unit,HL-12-3/18,4,0.05
+1,B,FCU-12TC30,Fan coil unit,HL-12-3/18,4,0.06
+1,B,FCU-12TC34,Fan coil unit,HL-12-3/18,4,0.02
+1,B,FCU-12TC35,Fan coil unit,HL-12-3/18,4,0.02
+1,B,FCU-12TK05,Fan coil unit,HL-12-3/18,4,0.06
+1,B,FCU-12TV01,Fan coil unit,HL-12-3/18,4,0.01
+1,B,UV-12-1,UV-C lamps,HL-12-3/23,4,0.34
 1,B,LT-12TK02,Lights,HL-12-5/11,4,0.19
 1,B,LT-12TC52,Lights,HL-12-5/2,4,0.05
 1,B,LT-12TC56,Lights,HL-12-5/2,4,0.1
@@ -2264,12 +2269,12 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,FCU-12TC54,Fan coil unit,HL-12-5/6,4,0.01
 1,B,FCU-12TC56,Fan coil unit,HL-12-5/6,4,0.01
 1,B,FCU-12TC57,Fan coil unit,HL-12-5/6,4,0.01
-1,B,FCU-12TF01,Fan coil unit,HL-12-5/6,4,0.08
+1,B,FCU-12TF01,Fan coil unit,HL-12-5/6,4,0.07
 1,B,FCU-12TK01,Fan coil unit,HL-12-5/6,4,0.06
-1,B,FCU-12TS04-1,Fan coil unit,HL-12-5/6,4,0.12
-1,B,FCU-12TS04-2,Fan coil unit,HL-12-5/6,4,0.12
+1,B,FCU-12TS04-1,Fan coil unit,HL-12-5/6,4,0.11
+1,B,FCU-12TS04-2,Fan coil unit,HL-12-5/6,4,0.11
 1,B,FCU-12TC55,Fan coil unit,HL-12-5/9,4,0.01
-1,B,FCU-12TK02,Fan coil unit,HL-12-5/9,4,0.09
+1,B,FCU-12TK02,Fan coil unit,HL-12-5/9,4,0.08
 1,B,LT-13TC06,Lights,HL-13-2/13,4,0.21
 1,B,LT-13TC07,Lights,HL-13-2/13,4,0.21
 1,B,LT-13TC13,Lights,HL-13-2/13,4,0.21
@@ -2282,31 +2287,31 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-13TC50,Lights,HL-13-2/15,4,0.06
 1,B,LT-13TK06,Lights,HL-13-2/15,4,0.19
 1,B,UV-13-1,UV-C lamps,HL-13-2/16,4,0.33
-1,B,FCU-13TC13,Fan coil unit,HL-13-2/17,4,0.03
-1,B,FCU-13TC20,Fan coil unit,HL-13-2/17,4,0.06
+1,B,FCU-13TC13,Fan coil unit,HL-13-2/17,4,0.02
+1,B,FCU-13TC20,Fan coil unit,HL-13-2/17,4,0.05
 1,B,FCU-13TC26,Fan coil unit,HL-13-2/17,4,0.01
-1,B,FCU-13TC42,Fan coil unit,HL-13-2/17,4,0.02
-1,B,FCU-13TC44,Fan coil unit,HL-13-2/17,4,0.02
-1,B,FCU-13TK10,Fan coil unit,HL-13-2/17,4,0.12
-1,B,FCU-13TK12,Fan coil unit,HL-13-2/17,4,0.17
+1,B,FCU-13TC42,Fan coil unit,HL-13-2/17,4,0.01
+1,B,FCU-13TC44,Fan coil unit,HL-13-2/17,4,0.01
+1,B,FCU-13TK10,Fan coil unit,HL-13-2/17,4,0.11
+1,B,FCU-13TK12,Fan coil unit,HL-13-2/17,4,0.15
 1,B,FCU-14-1,"Fan coil unit, corridor of deck 14",HL-13-2/17,4,0.05
-1,B,FCU-13TC09,Fan coil unit,HL-13-2/18,4,0.15
-1,B,FCU-13TC34,Fan coil unit,HL-13-2/18,4,0.04
-1,B,FCU-13TC37,Fan coil unit,HL-13-2/18,4,0.02
+1,B,FCU-13TC09,Fan coil unit,HL-13-2/18,4,0.14
+1,B,FCU-13TC34,Fan coil unit,HL-13-2/18,4,0.03
+1,B,FCU-13TC37,Fan coil unit,HL-13-2/18,4,0.01
 1,B,FCU-13TC47,Fan coil unit,HL-13-2/18,4,0.01
 1,B,FCU-13TC48,Fan coil unit,HL-13-2/18,4,0.01
-1,B,FCU-13TC50,Fan coil unit,HL-13-2/18,4,0.02
-1,B,FCU-13TK06,Fan coil unit,HL-13-2/18,4,0.02
-1,B,FCU-13TK08,Fan coil unit,HL-13-2/18,4,0.12
-1,B,FCU-13TC45,Fan coil unit,HL-13-2/21,4,0.01
-1,B,FCU-13TC06,Fan coil unit,HL-13-2/23,4,0.03
-1,B,FCU-13TC07,Fan coil unit,HL-13-2/23,4,0.03
+1,B,FCU-13TC50,Fan coil unit,HL-13-2/18,4,0.01
+1,B,FCU-13TK06,Fan coil unit,HL-13-2/18,4,0.01
+1,B,FCU-13TK08,Fan coil unit,HL-13-2/18,4,0.11
+1,B,FCU-13TC06,Fan coil unit,HL-13-2/23,4,0.02
+1,B,FCU-13TC07,Fan coil unit,HL-13-2/23,4,0.02
 1,B,FCU-13TC24,Fan coil unit,HL-13-2/23,4,0.05
 1,B,FCU-13TC27,Fan coil unit,HL-13-2/23,4,0.01
-1,B,FCU-13TC31,Fan coil unit,HL-13-2/23,4,0.02
+1,B,FCU-13TC31,Fan coil unit,HL-13-2/23,4,0.01
 1,B,FCU-13TC38,Fan coil unit,HL-13-2/23,4,0.02
 1,B,FCU-13TC41,Fan coil unit,HL-13-2/23,4,0.02
 1,B,FCU-13TV01,Fan coil unit,HL-13-2/23,4,0.01
+1,B,FCU-13TC45,Fan coil unit,HL-13-2/24,4,0.01
 1,B,LT-13TC40,Lights,HL-13-3/13,4,0.1
 1,B,LT-13TC49,Lights,HL-13-3/13,4,0.08
 1,B,LT-13TK03,Lights,HL-13-3/13,4,0.19
@@ -2314,34 +2319,34 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-13TC08,Lights,HL-13-3/15,4,0.21
 1,B,LT-13TC39,Lights,HL-13-3/15,4,0.08
 1,B,LT-13TK05,Lights,HL-13-3/15,4,0.19
-1,B,FCU-13TC12,Fan coil unit,HL-13-3/16,4,0.02
-1,B,FCU-13TC21,Fan coil unit,HL-13-3/16,4,0.05
-1,B,FCU-13TC46,Fan coil unit,HL-13-3/16,4,0.04
-1,B,FCU-13TC49,Fan coil unit,HL-13-3/16,4,0.02
-1,B,FCU-13TC51,Fan coil unit,HL-13-3/16,4,0.02
-1,B,FCU-13TK03,Fan coil unit,HL-13-3/16,4,0.02
-1,B,FCU-13TK05,Fan coil unit,HL-13-3/16,4,0.02
-1,B,FCU-13TK07,Fan coil unit,HL-13-3/16,4,0.12
-1,B,FCU-13TC05,Fan coil unit,HL-13-3/17,4,0.03
-1,B,FCU-13TC08,Fan coil unit,HL-13-3/17,4,0.03
+1,B,FCU-13TC05,Fan coil unit,HL-13-3/17,4,0.02
+1,B,FCU-13TC08,Fan coil unit,HL-13-3/17,4,0.02
 1,B,FCU-13TC36,Fan coil unit,HL-13-3/17,4,0.02
 1,B,FCU-13TC39,Fan coil unit,HL-13-3/17,4,0.01
 1,B,FCU-13TC40,Fan coil unit,HL-13-3/17,4,0.01
-1,B,FCU-13TC43,Fan coil unit,HL-13-3/17,4,0.04
-1,B,FCU-13TK09,Fan coil unit,HL-13-3/17,4,0.12
-1,B,FCU-13TK11,Fan coil unit,HL-13-3/17,4,0.17
+1,B,FCU-13TC43,Fan coil unit,HL-13-3/17,4,0.03
+1,B,FCU-13TK09,Fan coil unit,HL-13-3/17,4,0.11
+1,B,FCU-13TK11,Fan coil unit,HL-13-3/17,4,0.15
 1,B,UV-13-2,UV-C lamps,HL-13-3/18,4,0.34
+1,B,FCU-13TC12,Fan coil unit,HL-13-3/23,4,0.01
+1,B,FCU-13TC21,Fan coil unit,HL-13-3/23,4,0.05
+1,B,FCU-13TC46,Fan coil unit,HL-13-3/23,4,0.03
+1,B,FCU-13TC49,Fan coil unit,HL-13-3/23,4,0.02
+1,B,FCU-13TC51,Fan coil unit,HL-13-3/23,4,0.01
+1,B,FCU-13TK03,Fan coil unit,HL-13-3/23,4,0.01
+1,B,FCU-13TK05,Fan coil unit,HL-13-3/23,4,0.01
+1,B,FCU-13TK07,Fan coil unit,HL-13-3/23,4,0.11
 1,B,EQ-13TK02,Equipment,HL-13-5/1,4,3.06
 1,B,FCU-13TC54,Fan coil unit,HL-13-5/11,4,0.01
 1,B,FCU-13TC56,Fan coil unit,HL-13-5/11,4,0.01
 1,B,FCU-13TC58,Fan coil unit,HL-13-5/11,4,0.01
-1,B,FCU-13TC59,Fan coil unit,HL-13-5/11,4,0.02
+1,B,FCU-13TC59,Fan coil unit,HL-13-5/11,4,0.01
 1,B,FCU-13TC61,Fan coil unit,HL-13-5/11,4,0.01
 1,B,FCU-13TF02,Fan coil unit,HL-13-5/11,4,0.01
-1,B,FCU-13TK02,Fan coil unit,HL-13-5/11,4,0.15
+1,B,FCU-13TK02,Fan coil unit,HL-13-5/11,4,0.14
 1,B,FCU-13TP02,Fan coil unit,HL-13-5/11,4,0.01
 1,B,FCU-13TC52,Fan coil unit,HL-13-5/12,4,0.03
-1,B,FCU-13TK04,Fan coil unit,HL-13-5/12,4,0.02
+1,B,FCU-13TK04,Fan coil unit,HL-13-5/12,4,0.01
 1,B,FCU-13TP01,Fan coil unit,HL-13-5/12,4,0.01
 1,B,LT-13TC56,Lights,HL-13-5/7,4,0.03
 1,B,LT-13TP02,Lights,HL-13-5/7,4,0.13
@@ -2356,7 +2361,7 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,FCU-13TC57,Fan coil unit,HL-13-6/11,4,0.01
 1,B,FCU-13TC60,Fan coil unit,HL-13-6/11,4,0.01
 1,B,FCU-13TC62,Fan coil unit,HL-13-6/11,4,0.01
-1,B,FCU-13TK01,Fan coil unit,HL-13-6/11,4,0.15
+1,B,FCU-13TK01,Fan coil unit,HL-13-6/11,4,0.14
 1,B,FCU-13TS01,Fan coil unit,HL-13-6/11,4,0.01
 1,B,FCU-13TS02,Fan coil unit,HL-13-6/11,4,0.01
 1,B,FCU-13TC63,Fan coil unit,HL-13-6/12,4,0.01
@@ -2371,174 +2376,167 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,LT-23EN40,Lights,HL-23D-1/20,4,0.26
 1,B,LT-23EN53,Lights,HL-23D-1/20,4,0.06
 1,B,FCU-23EN39,Fan coil unit,HL-23D-1/22,4,0.03
-1,B,FCU-23EN40,Fan coil unit,HL-23D-1/22,4,0.03
-1,B,FCU-23EN41-1,Fan coil unit,HL-23D-1/22,4,0.15
-1,B,FCU-23EN41-2,Fan coil unit,HL-23D-1/22,4,0.15
-1,B,FCU-23EN52,Fan coil unit,HL-23D-1/22,4,0.04
+1,B,FCU-23EN40,Fan coil unit,HL-23D-1/22,4,0.02
+1,B,FCU-23EN41-1,Fan coil unit,HL-23D-1/22,4,0.14
+1,B,FCU-23EN41-2,Fan coil unit,HL-23D-1/22,4,0.14
+1,B,FCU-23EN52,Fan coil unit,HL-23D-1/22,4,0.03
 1,B,FCU-23EN53,Fan coil unit,HL-23D-1/22,4,0.01
-1,B,FCU-23EN59-1,Fan coil unit,HL-23D-1/24,4,0.18
-1,B,FCU-23EN59-2,Fan coil unit,HL-23D-1/24,4,0.18
+1,B,FCU-23EN59-1,Fan coil unit,HL-23D-1/24,4,0.17
+1,B,FCU-23EN59-2,Fan coil unit,HL-23D-1/24,4,0.17
 1,B,LAC-23EN59,Local air cleaner,HL-23D-1/24,4,0.3
 1,B,UV-23-4,UV-C lamps,HL-23D-1/27,4,0.24
 1,B,UV-23-2,UV-C lamps,HL-23D-1/30,4,0.25
-1,B,FCU-23EK06,Fan coil unit,HL-23E-2/11,4,0.02
+1,B,FCU-23EK06,Fan coil unit,HL-23E-2/11,4,0.01
 1,B,LAC-23EN63,Local air cleaner,HL-23E-2/11,4,0.3
 1,B,LT-23EK04,Lights,HL-23E-2/7,4,0.21
 1,B,LT-23EK06,Lights,HL-23E-2/7,4,0.23
 1,B,LT-23EN71,Lights,HL-23E-2/7,4,0.41
-1,B,FCU-23EK04,Fan coil unit,HL-23E-2/9,4,0.06
-1,B,FCU-23EN63-1,Fan coil unit,HL-23E-2/9,4,0.17
-1,B,FCU-23EN63-2,Fan coil unit,HL-23E-2/9,4,0.17
-1,B,FCU-23EN71-1,Fan coil unit,HL-23E-2/9,4,0.15
-1,B,FCU-23EN71-2,Fan coil unit,HL-23E-2/9,4,0.15
+1,B,FCU-23EK04,Fan coil unit,HL-23E-2/9,4,0.05
+1,B,FCU-23EN63-1,Fan coil unit,HL-23E-2/9,4,0.16
+1,B,FCU-23EN63-2,Fan coil unit,HL-23E-2/9,4,0.16
+1,B,FCU-23EN71-1,Fan coil unit,HL-23E-2/9,4,0.14
+1,B,FCU-23EN71-2,Fan coil unit,HL-23E-2/9,4,0.14
 1,B,LT-23EK02,Lights,HL-23E-3/19,4,0.04
 1,B,LT-23EN26,Lights,HL-23E-3/19,4,0.32
 1,B,LT-23EN28,Lights,HL-23E-3/19,4,0.42
 1,B,LT-23EN30,Lights,HL-23E-3/19,4,0.42
-1,B,FCU-23EN56,Fan coil unit,HL-23E-3/22,4,0.01
-1,B,FCU-23EN57,Fan coil unit,HL-23E-3/22,4,0.01
-1,B,FCU-23EP05,Fan coil unit,HL-23E-3/22,4,0.16
-1,B,LT-23EN34,Lights,HL-23E-3/24,4,0.28
-1,B,LT-23EN49,Lights,HL-23E-3/24,4,0.08
+1,B,LT-23EN34,Lights,HL-23E-3/23,4,0.28
+1,B,LT-23EN49,Lights,HL-23E-3/23,4,0.08
+1,B,FCU-23EN56,Fan coil unit,HL-23E-3/24,4,0.01
+1,B,FCU-23EN57,Fan coil unit,HL-23E-3/24,4,0.01
+1,B,FCU-23EP05,Fan coil unit,HL-23E-3/24,4,0.14
 1,B,FCU-23EK02,Fan coil unit,HL-23E-3/29,4,0.02
-1,B,FCU-23EN26,Fan coil unit,HL-23E-3/29,4,0.04
-1,B,FCU-23EN28,Fan coil unit,HL-23E-3/29,4,0.06
-1,B,FCU-23EN30,Fan coil unit,HL-23E-3/29,4,0.05
-1,B,FCU-23EN34,Fan coil unit,HL-23E-3/29,4,0.03
+1,B,FCU-23EN26,Fan coil unit,HL-23E-3/29,4,0.02
+1,B,FCU-23EN28,Fan coil unit,HL-23E-3/29,4,0.03
+1,B,FCU-23EN30,Fan coil unit,HL-23E-3/29,4,0.03
+1,B,FCU-23EN34,Fan coil unit,HL-23E-3/29,4,0.01
 1,B,FCU-23EN49,Fan coil unit,HL-23E-3/29,4,0.01
 1,B,FCU-23EP07,Fan coil unit,HL-23E-3/29,4,0.03
-1,B,FCU-23EP08,Fan coil unit,HL-23E-3/29,4,0.04
+1,B,FCU-23EP08,Fan coil unit,HL-23E-3/29,4,0.03
 1,B,LT-23EN101,Lights,HL-23F-1/20,4,0.1
 1,B,LT-23EN105,Lights,HL-23F-1/20,4,0.21
-1,B,FCU-23EN106,Fan coil unit,HL-23F-1/22,4,0.1
-1,B,FCU-23EN107-1,Fan coil unit,HL-23F-1/22,4,0.2
-1,B,FCU-23EN107-2,Fan coil unit,HL-23F-1/22,4,0.2
+1,B,FCU-23EN106,Fan coil unit,HL-23F-1/22,4,0.09
+1,B,FCU-23EN107-1,Fan coil unit,HL-23F-1/22,4,0.19
+1,B,FCU-23EN107-2,Fan coil unit,HL-23F-1/22,4,0.19
 1,B,LAC-23EN107,Local air cleaner,HL-23F-1/22,4,0.3
 1,B,UV-23-6,UV-C lamps,HL-23F-1/24,4,0.32
 1,B,FCU-23EN101,Fan coil unit,HL-23F-1/29,4,0.01
-1,B,FCU-23EN105,Fan coil unit,HL-23F-1/29,4,0.02
-1,B,FCU-23ES01,Fan coil unit,HL-23F-1/29,4,0.16
-1,B,FCU-23EN88-1,Fan coil unit,HL-23F-3/10,4,0.2
-1,B,FCU-23EN88-2,Fan coil unit,HL-23F-3/10,4,0.2
+1,B,FCU-23EN105,Fan coil unit,HL-23F-1/29,4,0.01
+1,B,FCU-23ES01,Fan coil unit,HL-23F-1/29,4,0.14
+1,B,FCU-23EN88-1,Fan coil unit,HL-23F-3/10,4,0.19
+1,B,FCU-23EN88-2,Fan coil unit,HL-23F-3/10,4,0.19
 1,B,LAC-23EN108,Local air cleaner,HL-23F-3/10,4,0.3
-1,B,FCU-23EN108-1,Fan coil unit,HL-23F-3/12,4,0.2
-1,B,FCU-23EN108-2,Fan coil unit,HL-23F-3/12,4,0.2
-1,B,FCU-23EN109,Fan coil unit,HL-23F-3/12,4,0.03
-1,B,FCU-23EN89-1,Fan coil unit,HL-23F-3/12,4,0.11
-1,B,FCU-23EN89-2,Fan coil unit,HL-23F-3/12,4,0.11
+1,B,FCU-23EN108-1,Fan coil unit,HL-23F-3/12,4,0.19
+1,B,FCU-23EN108-2,Fan coil unit,HL-23F-3/12,4,0.19
+1,B,FCU-23EN109,Fan coil unit,HL-23F-3/12,4,0.02
+1,B,FCU-23EN89,Fan coil unit,HL-23F-3/12,4,0.2
 1,B,LAC-23EN88,Local air cleaner,HL-23F-3/17,4,0.3
 1,B,LT-23EN109,Lights,HL-23F-3/8,4,0.24
-1,B,FCU-23EN65-1,Fan coil unit,HL-23F-6/2,4,0.1
-1,B,FCU-23EN65-2,Fan coil unit,HL-23F-6/2,4,0.1
-1,B,FCU-23EN66-1,Fan coil unit,HL-23F-6/2,4,0.14
-1,B,FCU-23EN66-2,Fan coil unit,HL-23F-6/2,4,0.14
-1,B,FCU-23EN67,Fan coil unit,HL-23F-6/2,4,0.17
-1,B,FCU-23EN72,Fan coil unit,HL-23F-6/2,4,0.05
+1,B,FCU-23EN65,Fan coil unit,HL-23F-6/2,4,0.19
+1,B,FCU-23EN66-1,Fan coil unit,HL-23F-6/2,4,0.13
+1,B,FCU-23EN66-2,Fan coil unit,HL-23F-6/2,4,0.13
+1,B,FCU-23EN67,Fan coil unit,HL-23F-6/2,4,0.16
+1,B,FCU-23EN72,Fan coil unit,HL-23F-6/2,4,0.04
 1,B,LT-23EN66,Lights,HL-23F-6/4,4,0.44
 1,B,LT-23EN65,Lights,HL-23F-6/6,4,0.26
 1,B,LT-23EN67,Lights,HL-23F-6/6,4,0.26
 1,B,CHH-26-B,"Hatches to the containers, port: 12 drives of 1.5 kW, two at a time",HL-23F-8/2,4,1.62
-1,B,FCU-23EN94-1,Fan coil unit,HL-23G-1/27,4,0.11
-1,B,FCU-23EN94-2,Fan coil unit,HL-23G-1/27,4,0.11
+1,B,FCU-23EN94,Fan coil unit,HL-23G-1/27,4,0.19
 1,B,FCU-23EV01,Fan coil unit,HL-23G-1/27,4,0.01
-1,B,FCU-23EN103-1,Fan coil unit,HL-23G-6/4,4,0.11
-1,B,FCU-23EN103-2,Fan coil unit,HL-23G-6/4,4,0.11
-1,B,FCU-23EN98,Fan coil unit,HL-23G-6/4,4,0.04
-1,B,FCU-23EN99-1,Fan coil unit,HL-23G-6/4,4,0.13
-1,B,FCU-23EN99-2,Fan coil unit,HL-23G-6/4,4,0.13
-1,B,LT-23EN98,Lights,HL-23G-6/6,4,0.31
-1,B,FCU-23EK10,Fan coil unit,HL-23G-8/13,4,0.02
-1,B,FCU-23EN104,Fan coil unit,HL-23G-8/13,4,0.01
-1,B,FCU-23EP01,Fan coil unit,HL-23G-8/13,4,0.16
+1,B,FCU-23EK10,Fan coil unit,HL-23G-7/14,4,0.02
+1,B,FCU-23EN103,Fan coil unit,HL-23G-7/14,4,0.2
+1,B,FCU-23EN104,Fan coil unit,HL-23G-7/14,4,0.01
+1,B,FCU-23EN98,Fan coil unit,HL-23G-7/14,4,0.02
+1,B,FCU-23EN99-1,Fan coil unit,HL-23G-7/14,4,0.12
+1,B,FCU-23EN99-2,Fan coil unit,HL-23G-7/14,4,0.12
+1,B,FCU-23EP01,Fan coil unit,HL-23G-7/14,4,0.14
+1,B,LT-23EN98,Lights,HL-23G-7/16,4,0.31
 1,B,EVD-29-2,"Air cooler fan, loading dock",HL-24-3/1,4,1.87
 1,B,REF-29-2,"Refrigeration rack, CO2",HL-24-3/13,4,29.11
 1,B,EVS-29-2,"Air cooler fan, store",HL-24-3/2,4,1.84
-1,B,CAU-24EN64-1,Crop air unit,HL-24-3/26,4,0.24
-1,B,FCU-24EN44,Fan coil unit,HL-24-3/26,4,0.14
-1,B,FCU-24EN45,Fan coil unit,HL-24-3/26,4,0.13
-1,B,FCU-24EN46,Fan coil unit,HL-24-3/26,4,0.16
-1,B,FCU-24EN56,Fan coil unit,HL-24-3/26,4,0.01
-1,B,CAU-24EN64-2,Crop air unit,HL-24-3/36,4,0.24
-1,B,CAU-24EN72-1,Crop air unit,HL-24-3/36,4,0.08
-1,B,CAU-24EN72-2,Crop air unit,HL-24-3/36,4,0.08
-1,B,LT-24EN55,Lights,HL-24-3/41,4,0.06
-1,B,CAU-24EN47-2,Crop air unit,HL-24D-2/10,4,0.39
-1,B,CAU-24EN82-2,Crop air unit,HL-24D-2/12,4,0.38
-1,B,CAU-24EN84-1,Crop air unit,HL-24D-2/13,4,0.38
-1,B,CAU-24EN66-2,Crop air unit,HL-24D-2/14,4,0.36
-1,B,CAU-24EN82-1,Crop air unit,HL-24D-2/15,4,0.38
-1,B,CAU-24EN84-2,Crop air unit,HL-24D-2/16,4,0.38
-1,B,CAU-24EN66-1,Crop air unit,HL-24D-2/17,4,0.36
-1,B,CAU-24EN68-1,Crop air unit,HL-24D-2/18,4,0.36
-1,B,FCU-24EN30,Fan coil unit,HL-24D-2/19,4,0.05
-1,B,FCU-24EN33,Fan coil unit,HL-24D-2/19,4,0.05
-1,B,FCU-24EN36,Fan coil unit,HL-24D-2/19,4,0.1
-1,B,FCU-24EN50,Fan coil unit,HL-24D-2/21,4,0.16
-1,B,FCU-24EP06,Fan coil unit,HL-24D-2/21,4,0.01
-1,B,CAU-24EN68-2,Crop air unit,HL-24D-2/23,4,0.36
-1,B,CAU-24EN47-1,Crop air unit,HL-24D-2/8,4,0.39
+1,B,CAU-24EN64-1,Crop air unit,HL-24-3/37,4,0.24
+1,B,CAU-24EN64-2,Crop air unit,HL-24-3/37,4,0.24
+1,B,FCU-24EN44,Fan coil unit,HL-24-3/37,4,0.12
+1,B,FCU-24EN45,Fan coil unit,HL-24-3/37,4,0.12
+1,B,FCU-24EN46,Fan coil unit,HL-24-3/37,4,0.14
+1,B,FCU-24EN56,Fan coil unit,HL-24-3/37,4,0.01
+1,B,CAU-24EN72-1,Crop air unit,HL-24-3/39,4,0.08
+1,B,CAU-24EN72-2,Crop air unit,HL-24-3/39,4,0.08
+1,B,LT-24EN55,Lights,HL-24-3/42,4,0.06
+1,B,CAU-24EN86-2,Crop air unit,HL-24D-2/10,4,0.45
+1,B,CAU-24EN47-1,Crop air unit,HL-24D-2/12,4,0.38
+1,B,CAU-24EN82-1,Crop air unit,HL-24D-2/13,4,0.36
+1,B,CAU-24EN84-2,Crop air unit,HL-24D-2/14,4,0.36
+1,B,CAU-24EN82-2,Crop air unit,HL-24D-2/15,4,0.36
+1,B,FCU-24EN30,Fan coil unit,HL-24D-2/16,4,0.03
+1,B,FCU-24EN33,Fan coil unit,HL-24D-2/16,4,0.02
+1,B,FCU-24EN36,Fan coil unit,HL-24D-2/16,4,0.09
+1,B,FCU-24EN50,Fan coil unit,HL-24D-2/16,4,0.14
+1,B,FCU-24EP06,Fan coil unit,HL-24D-2/16,4,0.01
+1,B,CAU-24EN47-2,Crop air unit,HL-24D-2/17,4,0.38
+1,B,CAU-24EN84-1,Crop air unit,HL-24D-2/18,4,0.36
+1,B,CAU-24EN86-1,Crop air unit,HL-24D-2/8,4,0.45
 1,B,VEH-29-5,Vehicle hold unit fan,HL-24F-1/13,4,4.03
-1,B,UV-24-3,UV-C lamps,HL-24F-1/14,4,0.31
-1,B,FCU-24EN129,Fan coil unit,HL-24F-1/16,4,0.1
+1,B,UV-24-3,UV-C lamps,HL-24F-1/14,4,0.28
+1,B,FCU-24EN129,Fan coil unit,HL-24F-1/16,4,0.09
 1,B,LAC-24EN133,Local air cleaner,HL-24F-1/16,4,0.1
 1,B,VEH-29-2,Vehicle hold unit fan,HL-24F-1/8,4,4.03
 1,B,SD-24-1,Sludge dryer,HL-24F-2/13,4,7.29
-1,B,FCU-24EN96-1,Fan coil unit,HL-24F-2/19,4,0.13
-1,B,FCU-24EN96-2,Fan coil unit,HL-24F-2/19,4,0.13
-1,B,LAC-24EN112,Local air cleaner,HL-24F-2/19,4,0.1
-1,B,LAC-24EN113,Local air cleaner,HL-24F-2/19,4,0.1
-1,B,LAC-24EN114,Local air cleaner,HL-24F-2/19,4,0.1
-1,B,LAC-24EN132,Local air cleaner,HL-24F-2/19,4,0.1
-1,B,LAC-24EN134,Local air cleaner,HL-24F-2/19,4,0.1
-1,B,LAC-24EN116,Local air cleaner,HL-24F-2/20,4,0.4
-1,B,FCU-24EN116-1,Fan coil unit,HL-24F-2/21,4,0.18
-1,B,FCU-24EN116-2,Fan coil unit,HL-24F-2/21,4,0.18
-1,B,FCU-24EN135-1,Fan coil unit,HL-24F-2/21,4,0.18
-1,B,FCU-24EN135-2,Fan coil unit,HL-24F-2/21,4,0.18
+1,B,LAC-24EN135,Local air cleaner,HL-24F-2/20,4,0.4
+1,B,FCU-24EN116-1,Fan coil unit,HL-24F-2/21,4,0.17
+1,B,FCU-24EN116-2,Fan coil unit,HL-24F-2/21,4,0.17
+1,B,FCU-24EN135-1,Fan coil unit,HL-24F-2/21,4,0.17
+1,B,FCU-24EN135-2,Fan coil unit,HL-24F-2/21,4,0.17
 1,B,LAC-24EN115,Local air cleaner,HL-24F-2/21,4,0.1
-1,B,CAU-24EN94-1,Crop air unit,HL-24F-2/22,4,0.33
-1,B,CAU-24EN94-2,Crop air unit,HL-24F-2/22,4,0.33
-1,B,FCU-24EN95-1,Fan coil unit,HL-24F-2/24,4,0.13
-1,B,FCU-24EN95-2,Fan coil unit,HL-24F-2/24,4,0.13
+1,B,LAC-24EN134,Local air cleaner,HL-24F-2/21,4,0.1
+1,B,LAC-24EN116,Local air cleaner,HL-24F-2/22,4,0.4
+1,B,FCU-24EN96-1,Fan coil unit,HL-24F-2/23,4,0.12
+1,B,FCU-24EN96-2,Fan coil unit,HL-24F-2/23,4,0.12
+1,B,LAC-24EN112,Local air cleaner,HL-24F-2/23,4,0.1
+1,B,LAC-24EN113,Local air cleaner,HL-24F-2/23,4,0.1
+1,B,LAC-24EN114,Local air cleaner,HL-24F-2/23,4,0.1
+1,B,LAC-24EN132,Local air cleaner,HL-24F-2/23,4,0.1
+1,B,LAC-24EN96,Local air cleaner,HL-24F-2/23,4,0.2
+1,B,CAU-24EN94-1,Crop air unit,HL-24F-2/24,4,0.32
+1,B,FCU-24EN95-1,Fan coil unit,HL-24F-2/24,4,0.12
+1,B,FCU-24EN95-2,Fan coil unit,HL-24F-2/24,4,0.12
 1,B,LAC-24EN95,Local air cleaner,HL-24F-2/24,4,0.2
-1,B,LAC-24EN96,Local air cleaner,HL-24F-2/24,4,0.2
-1,B,LAC-24EN135,Local air cleaner,HL-24F-2/25,4,0.4
-1,B,CAU-24EN89-3,Crop air unit,HL-24F-3/10,4,0.36
-1,B,CAU-24EN89-2,Crop air unit,HL-24F-3/11,4,0.36
-1,B,FCU-24EN125-1,Fan coil unit,HL-24F-3/7,4,0.11
-1,B,FCU-24EN125-2,Fan coil unit,HL-24F-3/7,4,0.11
+1,B,CAU-24EN94-2,Crop air unit,HL-24F-2/27,4,0.32
+1,B,CAU-24EN89-3,Crop air unit,HL-24F-3/10,4,0.34
+1,B,CAU-24EN89-2,Crop air unit,HL-24F-3/11,4,0.34
+1,B,FCU-24EN125,Fan coil unit,HL-24F-3/7,4,0.2
 1,B,LAC-24EN107,Local air cleaner,HL-24F-3/7,4,0.1
 1,B,LAC-24EN108,Local air cleaner,HL-24F-3/7,4,0.1
-1,B,CAU-24EN89-1,Crop air unit,HL-24F-3/9,4,0.36
-1,B,LT-24EK11,Lights,HL-24F-4/7,4,0.1
-1,B,LT-24ES02,Lights,HL-24F-4/7,4,0.13
-1,B,FCU-24EK11,Fan coil unit,HL-24F-4/9,4,0.04
-1,B,FCU-24ES01,Fan coil unit,HL-24F-4/9,4,0.19
-1,B,FCU-24ES02,Fan coil unit,HL-24F-4/9,4,0.01
-1,B,LAC-24ES01,Local air cleaner,HL-24F-4/9,4,0.15
-1,B,CAU-24EN78-2,Crop air unit,HL-24F-5/11,4,0.2
-1,B,CAU-24EN77-1,Crop air unit,HL-24F-5/2,4,0.26
-1,B,CAU-24EN78-1,Crop air unit,HL-24F-5/2,4,0.2
-1,B,CAU-24EN77-2,Crop air unit,HL-24F-5/4,4,0.26
-1,B,FCU-24EK09,Fan coil unit,HL-24F-5/4,4,0.09
-1,B,FCU-24EN87,Fan coil unit,HL-24F-5/4,4,0.05
+1,B,CAU-24EN89-1,Crop air unit,HL-24F-3/9,4,0.34
+1,B,LT-24EK11,Lights,HL-24F-4/11,4,0.1
+1,B,LT-24ES02,Lights,HL-24F-4/11,4,0.13
+1,B,FCU-24EK11,Fan coil unit,HL-24F-4/7,4,0.04
+1,B,FCU-24ES01,Fan coil unit,HL-24F-4/7,4,0.18
+1,B,FCU-24ES02,Fan coil unit,HL-24F-4/7,4,0.01
+1,B,FCU-24ES03,Fan coil unit,HL-24F-4/7,4,0.18
+1,B,LAC-24ES01,Local air cleaner,HL-24F-4/7,4,0.15
+1,B,LAC-24ES03,Local air cleaner,HL-24F-4/7,4,0.15
+1,B,CAU-24EN78-2,Crop air unit,HL-24F-5/11,4,0.19
+1,B,CAU-24EN77-1,Crop air unit,HL-24F-5/2,4,0.25
+1,B,CAU-24EN78-1,Crop air unit,HL-24F-5/2,4,0.19
+1,B,CAU-24EN77-2,Crop air unit,HL-24F-5/4,4,0.25
+1,B,FCU-24EK09,Fan coil unit,HL-24F-5/4,4,0.08
+1,B,FCU-24EN87,Fan coil unit,HL-24F-5/4,4,0.04
 1,B,LT-24EK09,Lights,HL-24F-5/6,4,0.18
-1,B,LAC-24EN136,Local air cleaner,HL-24G-4/19,4,0.4
-1,B,FCU-24EK10,Fan coil unit,HL-24G-4/21,4,0.09
-1,B,FCU-24EN136-1,Fan coil unit,HL-24G-4/21,4,0.18
-1,B,FCU-24EN136-2,Fan coil unit,HL-24G-4/23,4,0.18
-1,B,FCU-24EN88,Fan coil unit,HL-24G-4/23,4,0.05
+1,B,LAC-24EN136,Local air cleaner,HL-24G-4/14,4,0.4
+1,B,FCU-24EN136-2,Fan coil unit,HL-24G-4/18,4,0.17
+1,B,FCU-24EN136-1,Fan coil unit,HL-24G-4/21,4,0.17
 1,B,LAC-24EN118,Local air cleaner,HL-24G-5/10,4,0.4
 1,B,LAC-24EN137,Local air cleaner,HL-24G-5/11,4,0.4
-1,B,FCU-24EN118-2,Fan coil unit,HL-24G-5/12,4,0.18
-1,B,FCU-24EN137-2,Fan coil unit,HL-24G-5/12,4,0.18
-1,B,FCU-24EN118-1,Fan coil unit,HL-24G-5/13,4,0.18
-1,B,FCU-24EN137-1,Fan coil unit,HL-24G-5/17,4,0.18
-1,B,CAU-24EN83-1,Crop air unit,HL-24G-5/7,4,0.38
-1,B,CAU-24EN83-2,Crop air unit,HL-24G-5/8,4,0.38
+1,B,FCU-24EN118-2,Fan coil unit,HL-24G-5/12,4,0.17
+1,B,FCU-24EN137-2,Fan coil unit,HL-24G-5/12,4,0.17
+1,B,FCU-24EN137-1,Fan coil unit,HL-24G-5/13,4,0.17
+1,B,FCU-24EN118-1,Fan coil unit,HL-24G-5/17,4,0.17
+1,B,CAU-24EN83-1,Crop air unit,HL-24G-5/7,4,0.36
+1,B,CAU-24EN83-2,Crop air unit,HL-24G-5/8,4,0.36
 1,B,LAC-24EN117,Local air cleaner,HL-24G-5/9,4,0.4
 1,B,OP-32-2,"Oxygen pump, 1,844 kW: only during a push of the rear engines. Step P, after step 1, slows it down: E-713",MSG-B,4,0.0
-1,B,HCWP-29-3,"Condenser water pump of the cold bay, port",TX-HX-B,4,18.66
+1,B,HCWP-29-3,"Condenser water pump of the cold bay, port",TX-HX-B,4,18.16
 1,B,HXL-23-2,"Lights B, starboard",TX-HX-B,4,5.83
 1,B,HXL-23-4,"Lights B, port",TX-HX-B,4,5.83
 1,B,LXF-29-2,"Extract with filter for lead dust, hall port, fore",TX-HX-B,4,3.2
@@ -2547,7 +2545,6 @@ step,side,tag,name,circuit,class,kW at the generators
 1,B,CLD-29-2,"Cold store: lights, cranes, charging B, allowance",USS-C-B/3,4,26.35
 1,B,FSF-29-2,"Fore stores: lights, sockets B, allowance",USS-C-B/4,4,8.69
 1,B,GDN-23-1,"Garden hall: plant lights and sockets, allowance",USS-M-B/1,4,145.8
-1,B,EV-35-2,"Oxygen gas maker port, electric heater, beside the heat of the cooling water",USS-R-B/9,4,453.6
 2,A,SO-04TC02,Sockets,DB-04-A/6,3,0.92
 2,A,SO-07TC05,Sockets,DL-07-2/11,3,0.92
 2,A,SO-07TC04,Sockets,DL-07-2/15,3,0.92
@@ -2562,13 +2559,13 @@ step,side,tag,name,circuit,class,kW at the generators
 2,A,EQ-10TC11,Equipment,HL-10-2/1,3,3.62
 2,A,LT-10TC11,Lights,HL-10-2/15,3,0.18
 2,A,EQ-12TA02,Equipment,HL-12-1/1,3,5.94
-2,A,LT-12TA02,Lights,HL-12-1/24,3,0.39
+2,A,LT-12TA02,Lights,HL-12-1/21,3,0.39
 2,B,SO-04TC01,Sockets,DB-04-B/5,3,0.92
 2,B,SO-07TC13,Sockets,DL-07-1/4,3,0.92
 2,B,SO-07TC11,Sockets,DL-07-1/7,3,0.92
 2,B,SO-08TC04,Sockets,DL-08-1/11,3,0.92
 2,B,SO-08TC05,Sockets,DL-08-1/6,3,0.92
-2,B,SO-11TC11,Sockets,DL-11-2/3,3,0.92
+2,B,SO-11TC11,Sockets,DL-11-3/3,3,0.92
 2,B,EQ-04TC01,Equipment,HB-04-B/1,3,3.62
 2,B,LT-04TC01,Lights,HB-04-B/26,3,0.18
 2,B,EQ-07TC11,Equipment,HL-07-1/1,3,3.62
@@ -2579,19 +2576,19 @@ step,side,tag,name,circuit,class,kW at the generators
 2,B,LT-08TC04,Lights,HL-08-1/14,3,0.18
 2,B,LT-08TC05,Lights,HL-08-1/14,3,0.18
 2,B,EQ-08TC05,Equipment,HL-08-1/2,3,3.62
-2,B,EQ-11TC11,Equipment,HL-11-2/1,3,3.62
-2,B,LT-11TC11,Lights,HL-11-2/13,3,0.18
+2,B,EQ-11TC11,Equipment,HL-11-3/1,3,3.62
+2,B,LT-11TC11,Lights,HL-11-3/13,3,0.18
 3,A,CWP-03-1,Condenser water pump,HL-03R-3/1,3,9.3
-3,A,SCHP-03-1,Secondary chilled water pump,HL-03R-3/14,3,11.16
+3,A,SCHP-03-1,Secondary chilled water pump,HL-03R-3/14,3,10.95
 3,A,PCHP-03-1,Primary chilled water pump,HL-03R-3/8,3,4.0
 3,A,CWP-05-3,Condenser water pump,HL-05R-3/1,3,9.3
 3,A,PCHP-05-3,Primary chilled water pump,HL-05R-3/2,3,4.0
-3,A,SCHP-05-3,Secondary chilled water pump,HL-05R-3/8,3,11.16
+3,A,SCHP-05-3,Secondary chilled water pump,HL-05R-3/8,3,10.95
 3,A,PCHP-24-5,Primary chilled water pump,USS-M-A/10,3,6.2
 3,A,CWP-24-5,Condenser water pump,USS-M-A/11,3,12.52
-3,A,SCHP-24-1,Secondary chilled water pump,USS-M-A/12,3,17.63
-3,A,SCHP-24-3,Secondary chilled water pump,USS-M-A/13,3,17.63
-3,A,SCHP-24-5,Secondary chilled water pump,USS-M-A/14,3,17.63
+3,A,SCHP-24-1,Secondary chilled water pump,USS-M-A/12,3,18.61
+3,A,SCHP-24-3,Secondary chilled water pump,USS-M-A/13,3,18.61
+3,A,SCHP-24-5,Secondary chilled water pump,USS-M-A/14,3,18.61
 3,A,CH-24-1,Chiller,USS-M-A/3,3,288.58
 3,A,CH-24-3,Chiller,USS-M-A/4,3,288.58
 3,A,CH-24-5,Chiller,USS-M-A/5,3,288.58
@@ -2601,12 +2598,12 @@ step,side,tag,name,circuit,class,kW at the generators
 3,A,CWP-24-3,Condenser water pump,USS-M-A/9,3,12.52
 3,A,CH-05-3,Chiller,USS-R-A/7,3,186.18
 3,B,CWP-04-2,Condenser water pump,HL-04R-4/1,3,9.3
-3,B,SCHP-04-2,Secondary chilled water pump,HL-04R-4/13,3,11.16
+3,B,SCHP-04-2,Secondary chilled water pump,HL-04R-4/13,3,10.95
 3,B,PCHP-04-2,Primary chilled water pump,HL-04R-4/8,3,4.0
 3,B,PCHP-24-4,Primary chilled water pump,USS-M-B/10,3,6.2
 3,B,CWP-24-4,Condenser water pump,USS-M-B/11,3,12.52
-3,B,SCHP-24-2,Secondary chilled water pump,USS-M-B/14,3,17.63
-3,B,SCHP-24-4,Secondary chilled water pump,USS-M-B/15,3,17.63
+3,B,SCHP-24-2,Secondary chilled water pump,USS-M-B/14,3,18.61
+3,B,SCHP-24-4,Secondary chilled water pump,USS-M-B/15,3,18.61
 3,B,CH-24-4,Chiller,USS-M-B/6,3,288.58
 3,B,PCHP-24-2,Primary chilled water pump,USS-M-B/8,3,6.2
 3,B,CWP-24-2,Condenser water pump,USS-M-B/9,3,12.52
@@ -2674,7 +2671,6 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,PDP-24F-1,10 power pressure doors: motors that open them,DB-24F-A/1,3,0.62
 4,A,PDP-24F-2,2 power pressure doors: motors that open them,DB-24F-A/2,3,0.09
 4,A,PDP-24G-1,10 power pressure doors: motors that open them,DB-24G-A/1,3,0.58
-4,A,SO-24EN88,Sockets,DB-24G-A/11,3,0.92
 4,A,PDP-24G-2,1 power pressure doors: motors that open them,DB-24G-A/2,3,0.05
 4,A,PDP-24H,4 power pressure doors: motors that open them,DB-24H-A/1,3,0.27
 4,A,SO-24ES11,Sockets,DB-24H-A/2,3,1.85
@@ -2713,9 +2709,15 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,SO-04RS03,Sockets,DL-04RD-2/2,3,1.85
 4,A,SO-04RS02,Sockets,DL-04RD-2/4,3,1.39
 4,A,SO-04RS01,Sockets,DL-04RD-2/6,3,1.39
+4,A,SO-06TC23,Sockets,DL-06-2/1,3,0.77
+4,A,SO-06TC24,Sockets,DL-06-2/10,3,0.77
+4,A,SO-06TC14,Sockets,DL-06-2/16,3,0.62
+4,A,SO-06TS04,Sockets,DL-06-2/2,3,1.85
+4,A,SO-06TC22,Sockets,DL-06-2/3,3,1.08
+4,A,SO-06TC21,Sockets,DL-06-2/4,3,1.39
+4,A,SO-06TP04,Sockets,DL-06-2/7,3,1.85
 4,A,SO-06RP05,Sockets,DL-06R-2/1,3,3.85
-4,A,SO-06RS02,Sockets,DL-06RD-3/1,3,3.85
-4,A,SO-06RP02,Sockets,DL-06RD-4/1,3,3.85
+4,A,SO-06RS02,Sockets,DL-06RD-2/1,3,3.85
 4,A,SO-07TP01,Sockets,DL-07-2/1,3,1.85
 4,A,SO-07TS01,Sockets,DL-07-2/13,3,1.85
 4,A,SO-07TS02,Sockets,DL-07-2/16,3,1.85
@@ -2801,12 +2803,14 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,SO-23EN100,Sockets,DL-23G-3/2,3,3.08
 4,A,SO-23EN73,Sockets,DL-23G-4/5,3,0.92
 4,A,SO-23EN95,Sockets,DL-23G-5/1,3,2.31
+4,A,SO-23EN99,Sockets,DL-23G-6/3,3,2.62
 4,A,SO-24EN97,Sockets,DL-24-2/1,3,3.39
 4,A,SO-24EN98,Sockets,DL-24-2/2,3,3.39
 4,A,SO-24EP01,Sockets,DL-24G-1/1,3,3.85
 4,A,SO-24EN100,Sockets,DL-24G-2/1,3,3.39
 4,A,SO-24EN99,Sockets,DL-24G-2/2,3,3.39
-4,A,SO-24EN126,Sockets,DL-24G-3/7,3,1.23
+4,A,SO-24EN88,Sockets,DL-24G-3/1,3,0.92
+4,A,SO-24EN126,Sockets,DL-24G-3/4,3,1.23
 4,A,RF-03-1A,Return fan,HB-03-A/1,3,0.86
 4,A,SF-03-1A,Supply fan,HB-03-A/2,3,0.8
 4,A,LT-03TA01,Lights,HB-03-A/20,3,0.37
@@ -2838,22 +2842,23 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LC-05,Corridor lights deck 5,HB-05-A/29,3,0.2
 4,A,LC-05R,Corridor lights deck 5,HB-05R-A/15,3,0.23
 4,A,LC-05RD,Corridor lights deck 5,HB-05RD-A/17,3,0.2
-4,A,RF-06-1A,Return fan,HB-06-A/1,3,1.29
-4,A,SF-06-1A,Supply fan,HB-06-A/2,3,1.42
-4,A,LC-06,Corridor lights deck 6,HB-06-A/27,3,0.36
-4,A,SF-06-1C,Supply fan,HB-06-A/7,3,1.42
+4,A,RF-06-1A,Return fan,HB-06-A/1,3,0.61
+4,A,SF-06-1A,Supply fan,HB-06-A/2,3,0.8
+4,A,LC-06,Corridor lights deck 6,HB-06-A/31,3,0.36
+4,A,SF-06-1C,Supply fan,HB-06-A/7,3,0.8
+4,A,LC-06R,Corridor lights deck 23,HB-06R-A/115,3,0.49
+4,A,LC-06R,Corridor lights deck 6,HB-06R-A/117,3,0.26
+4,A,LC-06R,Corridor lights deck 7,HB-06R-A/118,3,0.18
+4,A,TUF-13-A,Supply fan of the shield tank tunnel,HB-06R-A/119,3,0.11
+4,A,LT-06RC04,Lights,HB-06R-A/120,3,0.25
+4,A,LC-06R,Corridor lights deck 30,HB-06R-A/123,3,0.01
+4,A,LC-06R,Corridor lights deck 35,HB-06R-A/124,3,0.01
+4,A,LC-06R,Corridor lights deck 32,HB-06R-A/125,3,0.01
+4,A,LC-06R,Corridor lights deck 17,HB-06R-A/129,3,0.01
 4,A,FPB-36-A,"Batteries of the field plates, half A: charger, allowance",HB-06R-A/13,3,0.95
-4,A,LC-06R,Corridor lights deck 23,HB-06R-A/134,3,0.49
-4,A,LC-06R,Corridor lights deck 6,HB-06R-A/136,3,0.26
-4,A,TUF-13-A,Supply fan of the shield tank tunnel,HB-06R-A/138,3,0.11
-4,A,LC-06R,Corridor lights deck 7,HB-06R-A/141,3,0.18
-4,A,LC-06R,Corridor lights deck 30,HB-06R-A/142,3,0.01
-4,A,LT-06RC04,Lights,HB-06R-A/143,3,0.25
-4,A,LC-06R,Corridor lights deck 35,HB-06R-A/144,3,0.01
-4,A,LC-06R,Corridor lights deck 32,HB-06R-A/147,3,0.01
-4,A,LC-06R,Corridor lights deck 17,HB-06R-A/148,3,0.01
-4,A,LC-06R,Corridor lights deck 15,HB-06R-A/153,3,0.01
-4,A,LC-06R,Corridor lights deck 21,HB-06R-A/154,3,0.01
+4,A,LC-06R,Corridor lights deck 15,HB-06R-A/130,3,0.01
+4,A,LC-06R,Corridor lights deck 21,HB-06R-A/135,3,0.01
+4,A,SH-06-1A,Shield water pump,HB-06R-A/301,3,13.32
 4,A,RBT-23-1,"Reactor hall: dock of the robot on the crane rail, allowance",HB-06R-A/43,3,0.27
 4,A,RSB-23-S,"Valve boxes of the aft radiators, starboard loop: 64 sections, 128 valves, chargers of their batteries, allowance",HB-06R-A/50,3,0.63
 4,A,WH-06-1,Storage heater reactor housing,HB-06R-A/56,3,7.29
@@ -2861,34 +2866,33 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,ENP-35-AX1,"Lower engine plant: oil pumps, valves, flywheel and turbine auxiliaries A, allowance",HB-06R-A/7,3,24.3
 4,A,LP-32-2,"Hydrogen feed pump of HT-32-2: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/73,3,0.36
 4,A,LP-32-3,"Hydrogen feed pump of HT-32-3: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-A/74,3,0.36
-4,A,NB-35-1A,Nitrogen fan of the oxygen gas maker,HB-06R-A/79,3,20.88
-4,A,OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-A/85,3,0.5
-4,A,WP-35-1A,Water pump of the oxygen gas maker,HB-06R-A/92,3,5.26
-4,A,LC-06RD,Corridor lights deck 6,HB-06RD-A/18,3,0.21
-4,A,RF-07-2A,Return fan,HB-07-A/2,3,0.54
+4,A,OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-A/79,3,0.5
+4,A,RP-23-1,"Refill pump, list of set P",HB-06R-A/80,3,2.88
+4,A,LC-06RD,Corridor lights deck 6,HB-06RD-A/23,3,0.21
+4,A,RF-07-2A,Return fan,HB-07-A/2,3,0.55
 4,A,LC-07,Corridor lights deck 7,HB-07-A/27,3,0.4
 4,A,SF-07-2A,Supply fan,HB-07-A/7,3,0.61
 4,A,SF-07-2C,Supply fan,HB-07-A/8,3,0.61
 4,A,SF-08-1A,Supply fan,HB-08-A/1,3,1.1
-4,A,RF-08-1A,Return fan,HB-08-A/19,3,0.44
+4,A,RF-08-1A,Return fan,HB-08-A/19,3,0.45
 4,A,SF-08-1C,Supply fan,HB-08-A/2,3,1.1
 4,A,LC-08,Corridor lights deck 8,HB-08-A/21,3,0.42
 4,A,LC-09,Corridor lights deck 9,HB-09-A/20,3,0.47
-4,A,SF-10-2A,Supply fan,HB-10-A/1,3,0.94
-4,A,SF-10-2C,Supply fan,HB-10-A/2,3,0.94
+4,A,SF-10-2A,Supply fan,HB-10-A/1,3,0.93
+4,A,SF-10-2C,Supply fan,HB-10-A/2,3,0.93
 4,A,LC-10,Corridor lights deck 10,HB-10-A/20,3,0.56
-4,A,RF-10-2A,Return fan,HB-10-A/21,3,0.46
+4,A,RF-10-2A,Return fan,HB-10-A/21,3,0.45
 4,A,LT-10TC30,Lights,HB-10-A/22,3,0.17
 4,A,LC-11,Corridor lights deck 11,HB-11-A/13,3,0.57
 4,A,LC-12,Corridor lights deck 12,HB-12-A/13,3,0.62
 4,A,LC-13,Corridor lights deck 13,HB-13-A/26,3,0.62
-4,A,HHWP-13-1,Heating water pump,HB-13-A/303,3,16.15
+4,A,HHWP-13-1,Heating water pump,HB-13-A/303,3,17.39
 4,A,HP-13-1,Heat pump,HB-13-A/304,3,124.0
 4,A,LC-13,Corridor lights deck 14,HB-13-A/35,3,0.06
 4,A,DWT-22-1,"Drinking-water tank, starboard: three pumps, ultraviolet, lights, allowance",HB-23-A/1,3,16.2
 4,A,HLD-23-CR1,"Cargo hold: travelling crane 1, allowance",HB-23-A/32,3,40.5
 4,A,NH3P-A-1,"Ammonia pump of the aft radiators, M-261, outside",HB-23-A/37,3,26.64
-4,A,NH3P-F-1,"Ammonia loop pump, outside the pressure hull",HB-23-A/43,3,52.66
+4,A,NH3P-F-1,"Ammonia loop pump, outside the pressure hull",HB-23-A/43,3,52.82
 4,A,SF-23-1A,Supply fan,HB-23-A/61,3,0.33
 4,A,SF-23-1C,Supply fan,HB-23-A/61,3,0.33
 4,A,RF-23-1A,Return fan,HB-23-A/63,3,0.44
@@ -2911,10 +2915,10 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,SF-23-8A,Supply fan,HB-23H-A/14,3,0.88
 4,A,SF-23-8C,Supply fan,HB-23H-A/19,3,0.88
 4,A,EQ-23EN05,Equipment,HB-23H-A/2,3,1.88
-4,A,LT-23EN04,Lights,HB-23H-A/32,3,0.57
-4,A,LT-23EN05,Lights,HB-23H-A/34,3,0.57
-4,A,LT-23EN06,Lights,HB-23H-A/34,3,0.57
-4,A,LC-23H,Corridor lights deck 23,HB-23H-A/38,3,0.25
+4,A,LT-23EN05,Lights,HB-23H-A/32,3,0.57
+4,A,LT-23EN06,Lights,HB-23H-A/32,3,0.57
+4,A,LT-23EN04,Lights,HB-23H-A/34,3,0.57
+4,A,LC-23H,Corridor lights deck 23,HB-23H-A/40,3,0.25
 4,A,EQ-23EN06,Equipment,HB-23H-A/7,3,1.88
 4,A,SNB-34-S,"Sensor bay starboard: lights 4, sockets 3, radar, horns and racks 8 kW",HB-23H-A/8,3,8.1
 4,A,EQ-23EN08,Equipment,HB-23J-A/1,3,2.39
@@ -2923,35 +2927,34 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-23EP12,Lights,HB-23J-A/19,3,0.1
 4,A,ALP-23EP09,"Airlock 23EP09: vacuum pump, one lock at a time",HB-23J-A/2,3,2.48
 4,A,LC-23J,Corridor lights deck 23,HB-23J-A/23,3,0.16
-4,A,LC-24,Corridor lights deck 24,HB-24-A/23,3,0.21
-4,A,LT-24EM03,Lights,HB-24-A/24,3,0.1
-4,A,LC-24D,Corridor lights deck 24,HB-24D-A/16,3,0.23
-4,A,RF-24-7A,Return fan,HB-24E-A/1,3,1.15
-4,A,SF-24-7A,Supply fan,HB-24E-A/2,3,0.77
-4,A,LC-24E,Corridor lights deck 24,HB-24E-A/35,3,0.23
-4,A,SF-24-7C,Supply fan,HB-24E-A/7,3,0.77
+4,A,LC-24,Corridor lights deck 24,HB-24-A/21,3,0.21
+4,A,LT-24EM03,Lights,HB-24-A/23,3,0.1
+4,A,LC-24D,Corridor lights deck 24,HB-24D-A/22,3,0.23
+4,A,RF-24-7A,Return fan,HB-24E-A/1,3,0.99
+4,A,SF-24-7A,Supply fan,HB-24E-A/2,3,0.73
+4,A,LC-24E,Corridor lights deck 24,HB-24E-A/39,3,0.23
+4,A,SF-24-7C,Supply fan,HB-24E-A/7,3,0.73
 4,A,LC-24F,Corridor lights deck 24,HB-24F-A/24,3,0.55
 4,A,LC-24F,Corridor lights deck 29,HB-24F-A/27,3,0.11
 4,A,LC-24F,Corridor lights deck 25,HB-24F-A/29,3,0.11
 4,A,LC-24G,Corridor lights deck 24,HB-24G-A/31,3,0.48
-4,A,LT-24EN88,Lights,HB-24G-A/33,3,0.1
-4,A,RF-24-5A,Return fan,HB-24H-A/1,3,0.91
-4,A,SF-24-5A,Supply fan,HB-24H-A/2,3,0.61
+4,A,RF-24-5A,Return fan,HB-24H-A/1,3,1.6
+4,A,SF-24-5A,Supply fan,HB-24H-A/2,3,0.95
 4,A,LT-24ES11,Lights,HB-24H-A/25,3,0.37
-4,A,SF-24-9A,Supply fan,HB-24H-A/28,3,0.39
-4,A,RF-24-9A,Return fan,HB-24H-A/30,3,0.53
-4,A,SF-24-9C,Supply fan,HB-24H-A/33,3,0.39
+4,A,RF-24-9A,Return fan,HB-24H-A/28,3,0.51
+4,A,SF-24-9A,Supply fan,HB-24H-A/33,3,0.41
 4,A,LC-24H,Corridor lights deck 24,HB-24H-A/34,3,0.33
-4,A,SF-24-5C,Supply fan,HB-24H-A/7,3,0.61
-4,A,RF-24-8A,Return fan,HB-24J-A/1,3,0.6
-4,A,RF-24-10A,Return fan,HB-24J-A/16,3,0.24
-4,A,SF-24-10A,Supply fan,HB-24J-A/16,3,0.19
-4,A,SF-24-10C,Supply fan,HB-24J-A/16,3,0.19
-4,A,SF-24-8A,Supply fan,HB-24J-A/18,3,0.45
-4,A,LC-24J,Corridor lights deck 24,HB-24J-A/22,3,0.2
-4,A,SF-24-8C,Supply fan,HB-24J-A/23,3,0.45
+4,A,SF-24-9C,Supply fan,HB-24H-A/35,3,0.41
+4,A,SF-24-5C,Supply fan,HB-24H-A/7,3,0.95
+4,A,RF-24-10A,Return fan,HB-24J-A/1,3,0.56
+4,A,RF-24-8A,Return fan,HB-24J-A/16,3,0.5
+4,A,SF-24-8A,Supply fan,HB-24J-A/18,3,0.41
+4,A,SF-24-10A,Supply fan,HB-24J-A/21,3,0.39
+4,A,SF-24-8C,Supply fan,HB-24J-A/23,3,0.41
+4,A,SF-24-10C,Supply fan,HB-24J-A/24,3,0.39
+4,A,LC-24J,Corridor lights deck 24,HB-24J-A/27,3,0.2
 4,A,WH-35-1,Storage heater hangar,HB-35-A/1,3,4.86
-4,A,SF-35-2A,Supply fan,HB-35-A/2,3,0.56
+4,A,SF-35-2A,Supply fan,HB-35-A/2,3,0.6
 4,A,LT-35HF01,Lights,HB-35-A/20,3,0.1
 4,A,LT-35HF02,Lights,HB-35-A/20,3,0.1
 4,A,LT-35HF03,Lights,HB-35-A/20,3,0.1
@@ -2961,11 +2964,11 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-35HM05,Lights,HB-35-A/20,3,0.1
 4,A,LT-35HM06,Lights,HB-35-A/20,3,0.22
 4,A,RF-35-1A,Return fan,HB-35-A/22,3,0.15
-4,A,SF-35-1A,Supply fan,HB-35-A/24,3,0.44
-4,A,RF-35-2A,Return fan,HB-35-A/27,3,0.39
-4,A,SF-35-1C,Supply fan,HB-35-A/29,3,0.44
+4,A,RF-35-2A,Return fan,HB-35-A/24,3,0.45
+4,A,SF-35-1C,Supply fan,HB-35-A/27,3,0.44
+4,A,SF-35-1A,Supply fan,HB-35-A/29,3,0.44
 4,A,LC-35,Corridor lights deck 35,HB-35-A/30,3,0.25
-4,A,SF-35-2C,Supply fan,HB-35-A/7,3,0.56
+4,A,SF-35-2C,Supply fan,HB-35-A/7,3,0.6
 4,A,HSH-38-S,"Leaves of the starboard mouth, from the sides: allowance to open them; size waits for set A",HB-36-A/14,3,0.54
 4,A,HGT-38-1,"Gate of the passage between the hangar bays, 10 x 6 m: motor opens it, shuts without power; kW assumed",HB-36-A/2,3,0.14
 4,A,RF-36-1A,Return fan,HB-36-A/31,3,0.29
@@ -2975,20 +2978,20 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-36HF03,Lights,HB-36-A/33,3,0.37
 4,A,LT-36HM01,Lights,HB-36-A/33,3,0.07
 4,A,LC-36,Corridor lights deck 36,HB-36-A/35,3,0.19
-4,A,RF-38-1A,Return fan,HB-38-A/13,3,1.11
-4,A,SF-38-1A,Supply fan,HB-38-A/14,3,1.67
-4,A,SF-38-1C,Supply fan,HB-38-A/19,3,1.67
+4,A,RF-38-1A,Return fan,HB-38-A/13,3,1.22
+4,A,SF-38-1A,Supply fan,HB-38-A/14,3,1.75
+4,A,SF-38-1C,Supply fan,HB-38-A/19,3,1.75
 4,A,LT-38HC02,Lights,HB-38-A/36,3,0.43
 4,A,LC-38,Corridor lights deck 38,HB-38-A/41,3,0.11
 4,A,RF-03-2A,Return fan,HL-03R-3/13,3,0.87
 4,A,SF-03-2A,Supply fan,HL-03R-3/19,3,0.97
-4,A,HHWP-03-1,Heating water pump,HL-03R-3/2,3,2.84
+4,A,HHWP-03-1,Heating water pump,HL-03R-3/2,3,2.91
 4,A,SF-03-2C,Supply fan,HL-03R-3/20,3,0.97
 4,A,LT-03RF01,Lights,HL-03R-3/26,3,0.37
 4,A,HP-03-1,Heat pump,HL-03R-3/7,3,31.0
-4,A,RF-03-3A,Return fan,HL-03RD-2/1,3,1.08
-4,A,SF-03-3A,Supply fan,HL-03RD-2/2,3,0.79
-4,A,SF-03-3C,Supply fan,HL-03RD-2/7,3,0.79
+4,A,RF-03-3A,Return fan,HL-03RD-2/1,3,1.11
+4,A,SF-03-3A,Supply fan,HL-03RD-2/2,3,0.8
+4,A,SF-03-3C,Supply fan,HL-03RD-2/7,3,0.8
 4,A,SF-04-2A,Supply fan,HL-04R-1/1,3,0.78
 4,A,RF-04-2A,Return fan,HL-04R-1/12,3,0.41
 4,A,SF-04-2C,Supply fan,HL-04R-1/2,3,0.78
@@ -2996,16 +2999,16 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-04RS12,Lights,HL-04R-1/8,3,0.37
 4,A,LT-04RS13,Lights,HL-04R-1/8,3,0.1
 4,A,LT-04RS14,Lights,HL-04R-1/8,3,0.1
-4,A,LT-04RC04,Lights,HL-04R-2/7,3,0.22
-4,A,LT-04RC06,Lights,HL-04R-2/7,3,0.22
-4,A,LT-04RF02,Lights,HL-04R-2/7,3,0.1
-4,A,LT-04RP12,Lights,HL-04R-2/7,3,0.37
-4,A,LT-04RP13,Lights,HL-04R-2/7,3,0.1
-4,A,LT-04RP14,Lights,HL-04R-2/7,3,0.1
-4,A,LT-04RS08,Lights,HL-04R-3/4,3,0.1
-4,A,LT-04RS09,Lights,HL-04R-3/4,3,0.37
-4,A,LT-04RS10,Lights,HL-04R-3/4,3,0.1
-4,A,LT-04RS11,Lights,HL-04R-3/4,3,0.1
+4,A,LT-04RC04,Lights,HL-04R-2/11,3,0.22
+4,A,LT-04RC06,Lights,HL-04R-2/11,3,0.22
+4,A,LT-04RF02,Lights,HL-04R-2/11,3,0.1
+4,A,LT-04RP14,Lights,HL-04R-2/11,3,0.1
+4,A,LT-04RP12,Lights,HL-04R-2/9,3,0.37
+4,A,LT-04RP13,Lights,HL-04R-2/9,3,0.1
+4,A,LT-04RS08,Lights,HL-04R-3/2,3,0.1
+4,A,LT-04RS09,Lights,HL-04R-3/2,3,0.37
+4,A,LT-04RS10,Lights,HL-04R-3/2,3,0.1
+4,A,LT-04RS11,Lights,HL-04R-3/2,3,0.1
 4,A,LT-04RS01,Lights,HL-04RD-2/11,3,0.1
 4,A,LT-04RS02,Lights,HL-04RD-2/9,3,0.1
 4,A,LT-04RS03,Lights,HL-04RD-2/9,3,0.37
@@ -3018,24 +3021,26 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,RF-05-3A,Return fan,HL-05RD-2/1,3,1.29
 4,A,SF-05-3A,Supply fan,HL-05RD-2/2,3,1.02
 4,A,SF-05-3C,Supply fan,HL-05RD-2/7,3,1.02
+4,A,LT-06TC21,Lights,HL-06-2/2,3,0.26
+4,A,LT-06TC22,Lights,HL-06-2/2,3,0.13
+4,A,LT-06TC23,Lights,HL-06-2/2,3,0.07
+4,A,LT-06TC24,Lights,HL-06-2/4,3,0.07
+4,A,LT-06TS04,Lights,HL-06-2/4,3,0.37
+4,A,LT-06TC14,Lights,HL-06-2/6,3,0.04
+4,A,LT-06TP04,Lights,HL-06-2/6,3,0.37
+4,A,RF-06-2A,Return fan,HL-06-3/1,3,0.73
+4,A,SF-06-2A,Supply fan,HL-06-3/2,3,0.71
+4,A,SF-06-2C,Supply fan,HL-06-3/7,3,0.71
 4,A,EQ-06RP05,Equipment,HL-06R-2/1,3,2.05
 4,A,LT-06RP05,Lights,HL-06R-2/9,3,0.69
-4,A,RF-06-2A,Return fan,HL-06R-4/1,3,0.65
-4,A,SF-06-2A,Supply fan,HL-06R-4/2,3,0.88
-4,A,SF-06-2C,Supply fan,HL-06R-4/7,3,0.88
-4,A,SH-06-1A,"Shield water pump, stern half",HL-06RD-2/2,3,7.92
-4,A,SH-06-2A,"Shield water pump, bow half",HL-06RD-2/7,3,7.92
-4,A,EQ-06RS02,Equipment,HL-06RD-3/1,3,2.05
-4,A,LT-06RS02,Lights,HL-06RD-3/7,3,0.69
-4,A,EQ-06RP02,Equipment,HL-06RD-4/1,3,2.05
-4,A,LT-06RP02,Lights,HL-06RD-4/7,3,0.69
-4,A,LMP-26-P1,Water pump of the lead pump motors,HL-06RD-5/26,3,1.0
-4,A,LMP-26-P3,Shield water pump of the exchanger LMX,HL-06RD-5/31,3,0.67
-4,A,LMP-26-S1,Water pump of the lead pump motors,HL-06RD-5/32,3,1.0
-4,A,LMP-26-S3,Shield water pump of the exchanger LMX,HL-06RD-5/37,3,0.67
-4,A,RF-06-3A,Return fan,HL-06RD-5/73,3,1.3
-4,A,SF-06-3A,Supply fan,HL-06RD-5/74,3,1.32
-4,A,SF-06-3C,Supply fan,HL-06RD-5/79,3,1.32
+4,A,RF-06-3A,Return fan,HL-06R-4/1,3,0.62
+4,A,SF-06-3A,Supply fan,HL-06R-4/2,3,0.96
+4,A,SF-06-3C,Supply fan,HL-06R-4/7,3,0.96
+4,A,EQ-06RS02,Equipment,HL-06RD-2/1,3,2.05
+4,A,LT-06RS02,Lights,HL-06RD-2/7,3,0.69
+4,A,RF-06-4A,Return fan,HL-06RD-3/56,3,1.33
+4,A,SF-06-4A,Supply fan,HL-06RD-3/61,3,1.34
+4,A,SF-06-4C,Supply fan,HL-06RD-3/62,3,1.34
 4,A,LT-07TA03,Lights,HL-07-2/14,3,0.37
 4,A,LT-07TS01,Lights,HL-07-2/14,3,0.16
 4,A,LT-07TS02,Lights,HL-07-2/14,3,0.16
@@ -3053,18 +3058,18 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-08TS07,Lights,HL-08-2/13,3,0.1
 4,A,SF-08-2A,Supply fan,HL-08-2/2,3,0.75
 4,A,SF-08-2C,Supply fan,HL-08-2/7,3,0.75
-4,A,LT-08TA01,Lights,HL-08-3/2,3,0.1
+4,A,LT-08TS01,Lights,HL-08-3/11,3,0.1
 4,A,LT-08TA02,Lights,HL-08-3/2,3,0.1
-4,A,LT-08TA03,Lights,HL-08-3/2,3,0.1
 4,A,LT-08TA04,Lights,HL-08-3/2,3,0.1
 4,A,LT-08TP01,Lights,HL-08-3/2,3,0.1
-4,A,LT-08TS01,Lights,HL-08-3/6,3,0.1
-4,A,SF-09-2A,Supply fan,HL-09-1/1,3,0.66
-4,A,SF-09-1A,Supply fan,HL-09-1/10,3,0.52
-4,A,SF-09-1C,Supply fan,HL-09-1/12,3,0.52
+4,A,LT-08TA01,Lights,HL-08-3/4,3,0.1
+4,A,LT-08TA03,Lights,HL-08-3/4,3,0.1
+4,A,SF-09-2A,Supply fan,HL-09-1/1,3,0.68
+4,A,SF-09-1A,Supply fan,HL-09-1/10,3,0.51
+4,A,SF-09-1C,Supply fan,HL-09-1/12,3,0.51
 4,A,RF-09-2A,Return fan,HL-09-1/15,3,0.5
-4,A,RF-09-1A,Return fan,HL-09-1/17,3,0.44
-4,A,SF-09-2C,Supply fan,HL-09-1/2,3,0.66
+4,A,RF-09-1A,Return fan,HL-09-1/17,3,0.42
+4,A,SF-09-2C,Supply fan,HL-09-1/2,3,0.68
 4,A,LT-09TC29,Lights,HL-09-1/8,3,0.2
 4,A,LT-09TC31,Lights,HL-09-1/8,3,0.07
 4,A,LT-09TF01,Lights,HL-09-1/8,3,0.37
@@ -3085,11 +3090,11 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-10TC39,Lights,HL-10-2/15,3,0.07
 4,A,LT-10TC46,Lights,HL-10-2/15,3,0.22
 4,A,RF-10-1A,Return fan,HL-10-4/1,3,0.59
-4,A,SF-10-3C,Supply fan,HL-10-4/13,3,0.86
-4,A,SF-10-1A,Supply fan,HL-10-4/2,3,0.85
-4,A,SF-10-1C,Supply fan,HL-10-4/7,3,0.85
-4,A,SF-10-3A,Supply fan,HL-10-4/8,3,0.86
-4,A,RF-11-3A,Return fan,HL-11-1/1,3,0.89
+4,A,SF-10-3C,Supply fan,HL-10-4/13,3,0.87
+4,A,SF-10-1A,Supply fan,HL-10-4/2,3,0.86
+4,A,SF-10-1C,Supply fan,HL-10-4/7,3,0.86
+4,A,SF-10-3A,Supply fan,HL-10-4/8,3,0.87
+4,A,RF-11-3A,Return fan,HL-11-1/1,3,0.55
 4,A,LT-11TC32,Lights,HL-11-1/13,3,0.07
 4,A,LT-11TC38,Lights,HL-11-1/13,3,0.17
 4,A,LT-11TC39,Lights,HL-11-1/13,3,0.17
@@ -3099,8 +3104,8 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-11TP03,Lights,HL-11-1/13,3,0.1
 4,A,LT-11TP04,Lights,HL-11-1/13,3,0.1
 4,A,LT-11TA01,Lights,HL-11-1/15,3,0.1
-4,A,SF-11-3A,Supply fan,HL-11-1/2,3,0.93
-4,A,SF-11-3C,Supply fan,HL-11-1/7,3,0.93
+4,A,SF-11-3A,Supply fan,HL-11-1/2,3,0.9
+4,A,SF-11-3C,Supply fan,HL-11-1/7,3,0.9
 4,A,LT-11TC25,Lights,HL-11-4/2,3,0.07
 4,A,LT-11TC47,Lights,HL-11-4/2,3,0.17
 4,A,LT-11TP06,Lights,HL-11-4/2,3,0.1
@@ -3117,18 +3122,19 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-11TA03,Lights,HL-11-5/4,3,0.1
 4,A,LT-11TA04,Lights,HL-11-5/4,3,0.1
 4,A,LT-11TS01,Lights,HL-11-5/4,3,0.1
-4,A,SF-11-1A,Supply fan,HL-11-6/1,3,0.9
-4,A,RF-11-2A,Return fan,HL-11-6/13,3,0.53
-4,A,SF-11-1C,Supply fan,HL-11-6/2,3,0.9
-4,A,SF-11-2A,Supply fan,HL-11-6/7,3,0.65
-4,A,SF-11-2C,Supply fan,HL-11-6/8,3,0.65
+4,A,RF-11-1A,Return fan,HL-11-6/1,3,0.56
+4,A,SF-11-2C,Supply fan,HL-11-6/13,3,0.74
+4,A,RF-11-2A,Return fan,HL-11-6/14,3,0.53
+4,A,SF-11-1A,Supply fan,HL-11-6/2,3,0.81
+4,A,SF-11-1C,Supply fan,HL-11-6/7,3,0.81
+4,A,SF-11-2A,Supply fan,HL-11-6/8,3,0.74
 4,A,SF-12-3C,Supply fan,HL-12-1/13,3,0.89
 4,A,LT-12TA01,Lights,HL-12-1/19,3,0.32
 4,A,LT-12TC26,Lights,HL-12-1/19,3,0.07
 4,A,LT-12TC36,Lights,HL-12-1/19,3,0.18
 4,A,LT-12TC37,Lights,HL-12-1/19,3,0.17
 4,A,LT-12TP01,Lights,HL-12-1/19,3,0.32
-4,A,LT-12TC28,Lights,HL-12-1/24,3,0.17
+4,A,LT-12TC28,Lights,HL-12-1/21,3,0.17
 4,A,RF-12-3A,Return fan,HL-12-1/7,3,0.66
 4,A,SF-12-3A,Supply fan,HL-12-1/8,3,0.89
 4,A,LT-12TC45,Lights,HL-12-4/2,3,0.17
@@ -3199,31 +3205,32 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,LT-23EN100,Lights,HL-23G-3/8,3,1.01
 4,A,LT-23EN73,Lights,HL-23G-4/6,3,0.1
 4,A,LT-23EN95,Lights,HL-23G-5/2,3,0.52
-4,A,GP-23-2A,"Garden drain pump, pond overflow and fire water",HL-23G-7/2,3,0.79
-4,A,KP-23-1A,"Machine cooling water, closed loop",HL-23G-7/7,3,3.96
-4,A,RF-24-2A,Return fan,HL-24-1/25,3,0.7
-4,A,SF-24-2A,Supply fan,HL-24-1/26,3,1.22
-4,A,SF-24-2C,Supply fan,HL-24-1/31,3,1.22
-4,A,SF-24-1A,Supply fan,HL-24-1/34,3,0.5
-4,A,RF-24-1A,Return fan,HL-24-1/39,3,0.43
-4,A,SF-24-1C,Supply fan,HL-24-1/41,3,0.5
+4,A,GP-23-2A,"Garden drain pump, pond overflow and fire water",HL-23G-6/2,3,0.79
+4,A,LT-23EN99,Lights,HL-23G-6/20,3,0.62
+4,A,KP-23-1A,"Machine cooling water, closed loop",HL-23G-6/7,3,3.96
+4,A,RF-24-1A,Return fan,HL-24-1/25,3,0.66
+4,A,SF-24-1A,Supply fan,HL-24-1/26,3,0.94
+4,A,SF-24-1C,Supply fan,HL-24-1/31,3,0.94
+4,A,SF-24-2A,Supply fan,HL-24-1/32,3,0.64
+4,A,SF-24-2C,Supply fan,HL-24-1/37,3,0.64
+4,A,RF-24-2A,Return fan,HL-24-1/47,3,0.4
 4,A,EQ-24EN97,Equipment,HL-24-2/1,3,4.94
-4,A,LT-24EN97,Lights,HL-24-2/10,3,0.47
-4,A,LT-24EN98,Lights,HL-24-2/10,3,0.47
 4,A,EQ-24EN98,Equipment,HL-24-2/2,3,4.94
-4,A,RF-24-6A,Return fan,HL-24D-1/1,3,1.0
-4,A,SF-24-6A,Supply fan,HL-24D-1/2,3,0.68
-4,A,SF-24-6C,Supply fan,HL-24D-1/7,3,0.68
+4,A,LT-24EN97,Lights,HL-24-2/8,3,0.47
+4,A,LT-24EN98,Lights,HL-24-2/8,3,0.47
+4,A,RF-24-6A,Return fan,HL-24D-1/1,3,1.32
+4,A,SF-24-6A,Supply fan,HL-24D-1/2,3,0.96
+4,A,SF-24-6C,Supply fan,HL-24D-1/7,3,0.96
 4,A,NF-24-1,"Drain filter and UV, crops starboard",HL-24F-6/1,3,1.58
-4,A,SF-24-3C,Supply fan,HL-24F-6/13,3,1.08
+4,A,SF-24-3C,Supply fan,HL-24F-6/13,3,0.95
 4,A,NP-24-1A,"Crop irrigation, starboard",HL-24F-6/2,3,0.27
-4,A,RF-24-3A,Return fan,HL-24F-6/7,3,0.85
-4,A,SF-24-3A,Supply fan,HL-24F-6/8,3,1.08
+4,A,RF-24-3A,Return fan,HL-24F-6/7,3,0.58
+4,A,SF-24-3A,Supply fan,HL-24F-6/8,3,0.95
 4,A,EQ-24EP01,Equipment,HL-24G-1/1,3,2.05
-4,A,SF-24-4C,Supply fan,HL-24G-1/13,3,1.23
-4,A,LT-24EP01,Lights,HL-24G-1/19,3,0.69
-4,A,RF-24-4A,Return fan,HL-24G-1/7,3,0.67
-4,A,SF-24-4A,Supply fan,HL-24G-1/8,3,1.23
+4,A,LT-24EP01,Lights,HL-24G-1/14,3,0.69
+4,A,RF-24-4A,Return fan,HL-24G-1/16,3,0.2
+4,A,SF-24-4A,Supply fan,HL-24G-1/7,3,0.94
+4,A,SF-24-4C,Supply fan,HL-24G-1/8,3,0.94
 4,A,EQ-24EN100,Equipment,HL-24G-2/1,3,5.49
 4,A,LT-24EN100,Lights,HL-24G-2/14,3,0.52
 4,A,LT-24EN99,Lights,HL-24G-2/14,3,0.52
@@ -3231,7 +3238,8 @@ step,side,tag,name,circuit,class,kW at the generators
 4,A,SU-29-1A,"Drain pump, starboard half, behind the oil separator",HL-24G-2/7,3,1.58
 4,A,SU-29-2A,"Drain pump, port half, behind the oil separator",HL-24G-2/8,3,1.58
 4,A,NP-24-2A,"Crop irrigation, port",HL-24G-3/1,3,0.27
-4,A,LT-24EN126,Lights,HL-24G-3/12,3,0.17
+4,A,LT-24EN126,Lights,HL-24G-3/11,3,0.17
+4,A,LT-24EN88,Lights,HL-24G-3/11,3,0.1
 4,A,FAB-23-CR1,"Crane 1, 40 t",TX-FAB-A,3,37.5
 4,A,FAB-23-CW1,Coolant pumps,TX-FAB-A,3,24.0
 4,A,CCP-23-A1-A,"Cold oil pump, air of cell A1",TX-HX-A,3,1.91
@@ -3303,21 +3311,15 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,SO-05RC04,Sockets,DL-05R-2/2,3,1.39
 4,B,SO-05RP07,Sockets,DL-05R-2/3,3,1.85
 4,B,SO-05RC06,Sockets,DL-05R-2/6,3,1.39
-4,B,SO-06TC22,Sockets,DL-06-1/1,3,1.08
-4,B,SO-06TC15,Sockets,DL-06-1/12,3,0.62
-4,B,SO-06TS04,Sockets,DL-06-1/13,3,1.85
-4,B,SO-06TP04,Sockets,DL-06-1/14,3,1.85
-4,B,SO-06TS01,Sockets,DL-06-1/15,3,1.85
-4,B,SO-06TC21,Sockets,DL-06-1/19,3,1.39
-4,B,SO-06TP01,Sockets,DL-06-1/2,3,1.85
-4,B,SO-06TC24,Sockets,DL-06-1/22,3,0.77
-4,B,SO-06TC23,Sockets,DL-06-1/3,3,0.77
-4,B,SO-06TC14,Sockets,DL-06-1/30,3,0.62
-4,B,SO-06TA02,Sockets,DL-06-1/6,3,2.15
-4,B,SO-06TA01,Sockets,DL-06-1/8,3,1.85
+4,B,SO-06TC15,Sockets,DL-06-1/13,3,0.62
+4,B,SO-06TS01,Sockets,DL-06-1/2,3,1.85
+4,B,SO-06TA02,Sockets,DL-06-1/3,3,2.15
+4,B,SO-06TP01,Sockets,DL-06-1/4,3,1.85
+4,B,SO-06TA01,Sockets,DL-06-1/9,3,1.85
 4,B,SO-06RP08,Sockets,DL-06R-1/2,3,3.85
 4,B,SO-06RS05,Sockets,DL-06R-3/1,3,3.85
 4,B,SO-06RC06,Sockets,DL-06R-5/1,3,1.54
+4,B,SO-06RP02,Sockets,DL-06RD-1/1,3,3.85
 4,B,SO-07TS04,Sockets,DL-07-1/3,3,1.85
 4,B,SO-07TP02,Sockets,DL-07-3/1,3,1.85
 4,B,SO-07TP04,Sockets,DL-07-3/4,3,1.85
@@ -3343,17 +3345,17 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,SO-10TC29,Sockets,DL-10-1/6,3,1.08
 4,B,SO-10TC23,Sockets,DL-10-3/6,3,0.77
 4,B,SO-10TA03,Sockets,DL-10-3/9,3,1.39
-4,B,SO-11TS11,Sockets,DL-11-2/10,3,1.39
-4,B,SO-11TS08,Sockets,DL-11-2/11,3,1.39
-4,B,SO-11TS09,Sockets,DL-11-2/2,3,1.39
-4,B,SO-11TS07,Sockets,DL-11-2/9,3,1.39
-4,B,SO-11TS03,Sockets,DL-11-3/13,3,1.39
-4,B,SO-11TS04,Sockets,DL-11-3/15,3,1.39
-4,B,SO-11TS06,Sockets,DL-11-3/17,3,1.39
-4,B,SO-11TC31,Sockets,DL-11-3/2,3,1.69
-4,B,SO-11TC33,Sockets,DL-11-3/3,3,0.62
-4,B,SO-11TC40,Sockets,DL-11-3/4,3,0.62
-4,B,SO-11TC26,Sockets,DL-11-3/8,3,0.77
+4,B,SO-11TS03,Sockets,DL-11-2/13,3,1.39
+4,B,SO-11TS04,Sockets,DL-11-2/15,3,1.39
+4,B,SO-11TS06,Sockets,DL-11-2/17,3,1.39
+4,B,SO-11TC31,Sockets,DL-11-2/2,3,1.69
+4,B,SO-11TC33,Sockets,DL-11-2/3,3,0.62
+4,B,SO-11TC40,Sockets,DL-11-2/4,3,0.62
+4,B,SO-11TC26,Sockets,DL-11-2/8,3,0.77
+4,B,SO-11TS11,Sockets,DL-11-3/10,3,1.39
+4,B,SO-11TS08,Sockets,DL-11-3/11,3,1.39
+4,B,SO-11TS09,Sockets,DL-11-3/2,3,1.39
+4,B,SO-11TS07,Sockets,DL-11-3/9,3,1.39
 4,B,SO-12TC39,Sockets,DL-12-2/11,3,0.77
 4,B,SO-12TP04,Sockets,DL-12-2/5,3,2.15
 4,B,SO-12TC25,Sockets,DL-12-2/7,3,0.77
@@ -3391,8 +3393,7 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,SO-23EN88,Sockets,DL-23F-3/6,3,4.0
 4,B,SO-23EN72,Sockets,DL-23F-6/5,3,0.92
 4,B,SO-23EN94,Sockets,DL-23G-1/1,3,2.31
-4,B,SO-23EN103,Sockets,DL-23G-6/1,3,1.23
-4,B,SO-23EN99,Sockets,DL-23G-6/3,3,2.62
+4,B,SO-23EN103,Sockets,DL-23G-7/3,3,1.23
 4,B,SO-24EN95,Sockets,DL-24F-2/1,3,3.39
 4,B,SO-24EN96,Sockets,DL-24F-2/2,3,3.39
 4,B,SO-24EN125,Sockets,DL-24F-3/1,3,1.23
@@ -3418,29 +3419,27 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-05TS01,Lights,HB-05-B/19,3,0.23
 4,B,LT-05TS02,Lights,HB-05-B/19,3,0.16
 4,B,LT-05TS03,Lights,HB-05-B/19,3,0.37
-4,B,LC-05,Corridor lights deck 5,HB-05-B/22,3,0.2
-4,B,LT-05RS07,Lights,HB-05R-B/25,3,0.37
-4,B,LC-05R,Corridor lights deck 5,HB-05R-B/27,3,0.25
-4,B,LC-05RD,Corridor lights deck 5,HB-05RD-B/29,3,0.2
-4,B,SF-06-1B,Supply fan,HB-06-B/19,3,1.42
-4,B,LC-06,Corridor lights deck 6,HB-06-B/43,3,0.36
-4,B,LC-06R,Corridor lights deck 23,HB-06R-B/121,3,0.48
-4,B,LC-06R,Corridor lights deck 32,HB-06R-B/122,3,0.01
-4,B,LC-06R,Corridor lights deck 6,HB-06R-B/126,3,0.26
-4,B,LC-06R,Corridor lights deck 7,HB-06R-B/131,3,0.2
-4,B,LC-06R,Corridor lights deck 17,HB-06R-B/137,3,0.01
-4,B,LC-06R,Corridor lights deck 21,HB-06R-B/138,3,0.01
+4,B,LC-05,Corridor lights deck 5,HB-05-B/30,3,0.2
+4,B,LT-05RS07,Lights,HB-05R-B/19,3,0.37
+4,B,LC-05R,Corridor lights deck 5,HB-05R-B/21,3,0.25
+4,B,LC-05RD,Corridor lights deck 5,HB-05RD-B/23,3,0.2
+4,B,SF-06-1B,Supply fan,HB-06-B/13,3,0.8
+4,B,LC-06,Corridor lights deck 6,HB-06-B/37,3,0.36
+4,B,LC-06R,Corridor lights deck 23,HB-06R-B/109,3,0.48
+4,B,LC-06R,Corridor lights deck 6,HB-06R-B/113,3,0.26
+4,B,LC-06R,Corridor lights deck 7,HB-06R-B/114,3,0.2
+4,B,LC-06R,Corridor lights deck 32,HB-06R-B/119,3,0.01
+4,B,LC-06R,Corridor lights deck 17,HB-06R-B/120,3,0.01
+4,B,LC-06R,Corridor lights deck 21,HB-06R-B/123,3,0.01
 4,B,ENP-35-AX2,"Lower engine plant: oil pumps, valves, flywheel and turbine auxiliaries B, allowance",HB-06R-B/2,3,24.3
 4,B,RSB-23-P,"Valve boxes of the aft radiators, port loop: 64 sections, 128 valves, chargers of their batteries, allowance",HB-06R-B/44,3,0.63
 4,B,WH-06-2,Storage heater reactor housing,HB-06R-B/49,3,7.29
 4,B,LP-32-4,"Hydrogen feed pump of HT-32-4: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/68,3,0.36
 4,B,LP-32-5,"Hydrogen feed pump of HT-32-5: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/73,3,0.36
 4,B,LP-32-6,"Hydrogen feed pump of HT-32-6: chill-down and bearing pump, no spark. The pump itself runs by turbine",HB-06R-B/74,3,0.36
-4,B,NB-35-2A,Nitrogen fan of the oxygen gas maker,HB-06R-B/79,3,20.88
+4,B,OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-B/79,3,0.5
 4,B,FPB-36-B,"Batteries of the field plates, half B: charger, allowance",HB-06R-B/8,3,0.95
-4,B,OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater of the motor at rest, cooling of its drive. The motor of 1,700 kW is on 13.8 kV, E-715",HB-06R-B/85,3,0.5
-4,B,WP-35-2A,Water pump of the oxygen gas maker,HB-06R-B/98,3,5.26
-4,B,LC-06RD,Corridor lights deck 6,HB-06RD-B/21,3,0.2
+4,B,LC-06RD,Corridor lights deck 6,HB-06RD-B/18,3,0.2
 4,B,SF-07-2B,Supply fan,HB-07-B/13,3,0.61
 4,B,LC-07,Corridor lights deck 7,HB-07-B/31,3,0.39
 4,B,LC-08,Corridor lights deck 8,HB-08-B/13,3,0.4
@@ -3448,7 +3447,7 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-09TC30,Lights,HB-09-B/13,3,0.17
 4,B,LT-09TP04,Lights,HB-09-B/13,3,0.37
 4,B,LC-09,Corridor lights deck 9,HB-09-B/15,3,0.46
-4,B,SF-10-2B,Supply fan,HB-10-B/1,3,0.94
+4,B,SF-10-2B,Supply fan,HB-10-B/1,3,0.93
 4,B,LC-10,Corridor lights deck 10,HB-10-B/19,3,0.56
 4,B,LT-10TC40,Lights,HB-10-B/21,3,0.09
 4,B,LC-11,Corridor lights deck 11,HB-11-B/14,3,0.57
@@ -3460,7 +3459,7 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,DWT-22-2,"Drinking-water tank, port: three pumps, ultraviolet, lights, allowance",HB-23-B/1,3,16.2
 4,B,HLD-23-CR2,"Cargo hold: travelling crane 2, allowance",HB-23-B/26,3,40.5
 4,B,NH3P-A-3,"Ammonia pump of the aft radiators, M-261, outside",HB-23-B/31,3,26.64
-4,B,NH3P-F-2,"Ammonia loop pump, outside the pressure hull",HB-23-B/37,3,52.66
+4,B,NH3P-F-2,"Ammonia loop pump, outside the pressure hull",HB-23-B/37,3,52.82
 4,B,SF-23-1B,Supply fan,HB-23-B/50,3,0.33
 4,B,LC-23,Corridor lights deck 23,HB-23-B/52,3,0.22
 4,B,LC-23,Corridor lights deck 22,HB-23-B/60,3,0.09
@@ -3470,7 +3469,7 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-23EN78,Lights,HB-23F-B/33,3,0.25
 4,B,LC-23F,Corridor lights deck 23,HB-23F-B/35,3,0.08
 4,B,SF-23-9B,Supply fan,HB-23G-B/14,3,1.11
-4,B,LC-23G,Corridor lights deck 23,HB-23G-B/67,3,0.47
+4,B,LC-23G,Corridor lights deck 23,HB-23G-B/62,3,0.47
 4,B,EQ-23EN03,Equipment,HB-23H-B/1,3,2.39
 4,B,ALP-23ES09,"Airlock 23ES09: vacuum pump, one lock at a time",HB-23H-B/2,3,2.48
 4,B,LT-23ES11,Lights,HB-23H-B/26,3,0.1
@@ -3483,22 +3482,22 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,SNB-34-P,"Sensor bay port: lights 4, sockets 3, telescopes, mirror machine, racks 8 kW",HB-23J-B/2,3,8.1
 4,B,LC-23J,Corridor lights deck 23,HB-23J-B/29,3,0.15
 4,B,LC-24,Corridor lights deck 24,HB-24-B/20,3,0.25
-4,B,LC-24D,Corridor lights deck 24,HB-24D-B/21,3,0.25
-4,B,LC-24E,Corridor lights deck 24,HB-24E-B/18,3,0.23
-4,B,SF-24-7B,Supply fan,HB-24E-B/2,3,0.77
+4,B,LC-24D,Corridor lights deck 24,HB-24D-B/29,3,0.25
+4,B,LC-24E,Corridor lights deck 24,HB-24E-B/27,3,0.23
+4,B,SF-24-7B,Supply fan,HB-24E-B/7,3,0.73
 4,B,LC-24F,Corridor lights deck 24,HB-24F-B/67,3,0.55
 4,B,LC-24F,Corridor lights deck 25,HB-24F-B/69,3,0.09
 4,B,LC-24F,Corridor lights deck 29,HB-24F-B/71,3,0.09
 4,B,LC-24G,Corridor lights deck 24,HB-24G-B/28,3,0.48
-4,B,SF-24-5B,Supply fan,HB-24H-B/2,3,0.61
-4,B,SF-24-9B,Supply fan,HB-24H-B/24,3,0.39
+4,B,SF-24-5B,Supply fan,HB-24H-B/2,3,0.95
+4,B,SF-24-9B,Supply fan,HB-24H-B/24,3,0.41
 4,B,LC-24H,Corridor lights deck 24,HB-24H-B/29,3,0.33
 4,B,LT-24EP11,Lights,HB-24J-B/19,3,0.37
-4,B,SF-24-8B,Supply fan,HB-24J-B/23,3,0.45
-4,B,SF-24-10B,Supply fan,HB-24J-B/24,3,0.19
-4,B,LC-24J,Corridor lights deck 24,HB-24J-B/30,3,0.19
+4,B,SF-24-8B,Supply fan,HB-24J-B/24,3,0.41
+4,B,SF-24-10B,Supply fan,HB-24J-B/28,3,0.39
+4,B,LC-24J,Corridor lights deck 24,HB-24J-B/35,3,0.19
 4,B,EQ-35HM02-1,Data equipment 1/2,HB-35-B/1,3,2.97
-4,B,SF-35-2B,Supply fan,HB-35-B/13,3,0.56
+4,B,SF-35-2B,Supply fan,HB-35-B/13,3,0.6
 4,B,EQ-35HM02-2,Data equipment 2/2,HB-35-B/2,3,2.97
 4,B,LT-35HA01,Lights,HB-35-B/31,3,0.1
 4,B,LT-35HA02,Lights,HB-35-B/31,3,0.1
@@ -3516,11 +3515,11 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-36HA04,Lights,HB-36-B/32,3,0.37
 4,B,SF-36-1B,Supply fan,HB-36-B/34,3,0.21
 4,B,LC-36,Corridor lights deck 36,HB-36-B/48,3,0.21
-4,B,SF-38-1B,Supply fan,HB-38-B/19,3,1.67
+4,B,SF-38-1B,Supply fan,HB-38-B/19,3,1.75
 4,B,LC-38,Corridor lights deck 38,HB-38-B/38,3,0.08
 4,B,LT-03RC04,Lights,HL-03R-1/15,3,0.2
 4,B,SF-03-2B,Supply fan,HL-03R-1/2,3,0.97
-4,B,SF-03-3B,Supply fan,HL-03RD-1/2,3,0.79
+4,B,SF-03-3B,Supply fan,HL-03RD-1/2,3,0.8
 4,B,SF-04-2B,Supply fan,HL-04R-4/14,3,0.78
 4,B,HP-04-2,Heat pump,HL-04R-4/7,3,31.0
 4,B,LT-04RP02,Lights,HL-04RD-1/13,3,0.1
@@ -3535,41 +3534,31 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-04RS05,Lights,HL-04RD-3/2,3,0.1
 4,B,LT-04RS06,Lights,HL-04RD-3/2,3,0.37
 4,B,LT-04RS07,Lights,HL-04RD-3/2,3,0.1
-4,B,LT-05RF01,Lights,HL-05R-1/17,3,0.37
+4,B,LT-05RF01,Lights,HL-05R-1/18,3,0.37
 4,B,SF-05-2B,Supply fan,HL-05R-1/2,3,0.81
 4,B,LT-05RC04,Lights,HL-05R-2/2,3,0.23
 4,B,LT-05RC06,Lights,HL-05R-2/2,3,0.23
 4,B,LT-05RP07,Lights,HL-05R-2/2,3,0.37
 4,B,SF-05-3B,Supply fan,HL-05RD-1/2,3,1.02
-4,B,LT-06TA01,Lights,HL-06-1/2,3,0.37
-4,B,LT-06TA02,Lights,HL-06-1/2,3,0.24
-4,B,LT-06TC15,Lights,HL-06-1/2,3,0.04
-4,B,LT-06TC21,Lights,HL-06-1/2,3,0.26
-4,B,LT-06TP01,Lights,HL-06-1/2,3,0.37
-4,B,LT-06TS01,Lights,HL-06-1/2,3,0.37
-4,B,LT-06TC14,Lights,HL-06-1/4,3,0.04
-4,B,LT-06TC22,Lights,HL-06-1/4,3,0.13
-4,B,LT-06TC23,Lights,HL-06-1/4,3,0.07
-4,B,LT-06TC24,Lights,HL-06-1/4,3,0.07
-4,B,LT-06TP04,Lights,HL-06-1/4,3,0.37
-4,B,LT-06TS04,Lights,HL-06-1/4,3,0.37
+4,B,LT-06TA01,Lights,HL-06-1/13,3,0.37
+4,B,LT-06TA02,Lights,HL-06-1/13,3,0.24
+4,B,LT-06TC15,Lights,HL-06-1/13,3,0.04
+4,B,LT-06TP01,Lights,HL-06-1/15,3,0.37
+4,B,LT-06TS01,Lights,HL-06-1/15,3,0.37
+4,B,SF-06-2B,Supply fan,HL-06-1/2,3,0.71
 4,B,EQ-06RP08,Equipment,HL-06R-1/1,3,2.05
 4,B,LT-06RP08,Lights,HL-06R-1/14,3,0.69
-4,B,SF-06-2B,Supply fan,HL-06R-1/7,3,0.88
+4,B,SF-06-3B,Supply fan,HL-06R-1/7,3,0.96
 4,B,EQ-06RS05,Equipment,HL-06R-3/1,3,2.05
 4,B,LT-06RS05,Lights,HL-06R-3/7,3,0.69
 4,B,LT-06RC06,Lights,HL-06R-5/13,3,0.23
-4,B,SF-06-3B,Supply fan,HL-06RD-1/68,3,1.32
-4,B,LHF-29-P1,"Fan of the hydrogen space, no sparks, over the catalyst",HL-06RD-1/74,3,0.32
-4,B,LHF-29-S1,"Fan of the hydrogen space, no sparks, over the catalyst",HL-06RD-1/74,3,0.32
-4,B,LMF-32-P1,Supply fan of the motor room,HL-06RD-1/76,3,0.04
-4,B,LMF-32-S1,Supply fan of the motor room,HL-06RD-1/76,3,0.04
-4,B,LUF-32-P1,Supply fan of the space under the heat exchanger hall,HL-06RD-1/76,3,0.14
-4,B,LUF-32-S1,Supply fan of the space under the heat exchanger hall,HL-06RD-1/76,3,0.14
+4,B,EQ-06RP02,Equipment,HL-06RD-1/1,3,2.05
+4,B,SF-06-4B,Supply fan,HL-06RD-1/56,3,1.34
+4,B,LT-06RP02,Lights,HL-06RD-1/69,3,0.69
 4,B,SF-07-1B,Supply fan,HL-07-1/13,3,0.93
 4,B,LT-07TS04,Lights,HL-07-1/20,3,0.16
-4,B,LT-07TP02,Lights,HL-07-3/6,3,0.16
-4,B,LT-07TP04,Lights,HL-07-3/6,3,0.16
+4,B,LT-07TP02,Lights,HL-07-3/4,3,0.16
+4,B,LT-07TP04,Lights,HL-07-3/4,3,0.16
 4,B,LT-08TC21,Lights,HL-08-1/14,3,0.02
 4,B,LT-08TC25,Lights,HL-08-1/14,3,0.04
 4,B,LT-08TC26,Lights,HL-08-1/14,3,0.04
@@ -3585,8 +3574,8 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-09TA02,Lights,HL-09-2/18,3,0.37
 4,B,LT-09TC21,Lights,HL-09-2/18,3,0.04
 4,B,SF-09-3B,Supply fan,HL-09-2/2,3,0.73
-4,B,SF-09-2B,Supply fan,HL-09-5/1,3,0.66
-4,B,SF-09-1B,Supply fan,HL-09-5/7,3,0.52
+4,B,SF-09-2B,Supply fan,HL-09-5/1,3,0.68
+4,B,SF-09-1B,Supply fan,HL-09-5/7,3,0.51
 4,B,LT-10TA04,Lights,HL-10-1/13,3,0.1
 4,B,LT-10TC29,Lights,HL-10-1/13,3,0.18
 4,B,LT-10TC31,Lights,HL-10-1/13,3,0.07
@@ -3595,26 +3584,25 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-10TC37,Lights,HL-10-1/15,3,0.24
 4,B,LT-10TS03,Lights,HL-10-1/15,3,0.1
 4,B,LT-10TS04,Lights,HL-10-1/15,3,0.1
-4,B,SF-10-1B,Supply fan,HL-10-1/2,3,0.85
-4,B,SF-10-3B,Supply fan,HL-10-3/1,3,0.86
+4,B,SF-10-1B,Supply fan,HL-10-1/2,3,0.86
+4,B,SF-10-3B,Supply fan,HL-10-3/1,3,0.87
 4,B,LT-10TA03,Lights,HL-10-3/12,3,0.1
 4,B,LT-10TC23,Lights,HL-10-3/12,3,0.07
-4,B,RF-10-3A,Return fan,HL-10-3/8,3,0.21
-4,B,LT-11TS07,Lights,HL-11-2/13,3,0.1
-4,B,LT-11TS08,Lights,HL-11-2/13,3,0.1
-4,B,LT-11TS09,Lights,HL-11-2/13,3,0.1
-4,B,LT-11TS11,Lights,HL-11-2/13,3,0.1
-4,B,SF-11-2B,Supply fan,HL-11-2/2,3,0.65
-4,B,SF-11-1B,Supply fan,HL-11-3/1,3,0.9
-4,B,RF-11-1A,Return fan,HL-11-3/10,3,0.27
-4,B,LT-11TC40,Lights,HL-11-3/12,3,0.07
-4,B,LT-11TS04,Lights,HL-11-3/12,3,0.1
-4,B,LT-11TS06,Lights,HL-11-3/12,3,0.1
-4,B,LT-11TC26,Lights,HL-11-3/8,3,0.07
-4,B,LT-11TC31,Lights,HL-11-3/8,3,0.28
-4,B,LT-11TC33,Lights,HL-11-3/8,3,0.07
-4,B,LT-11TS03,Lights,HL-11-3/8,3,0.1
-4,B,SF-11-3B,Supply fan,HL-11-7/2,3,0.93
+4,B,RF-10-3A,Return fan,HL-10-3/8,3,0.23
+4,B,LT-11TC26,Lights,HL-11-2/13,3,0.07
+4,B,LT-11TC31,Lights,HL-11-2/15,3,0.28
+4,B,LT-11TC33,Lights,HL-11-2/15,3,0.07
+4,B,LT-11TS03,Lights,HL-11-2/15,3,0.1
+4,B,LT-11TC40,Lights,HL-11-2/17,3,0.07
+4,B,LT-11TS04,Lights,HL-11-2/17,3,0.1
+4,B,LT-11TS06,Lights,HL-11-2/17,3,0.1
+4,B,SF-11-1B,Supply fan,HL-11-2/2,3,0.81
+4,B,LT-11TS07,Lights,HL-11-3/13,3,0.1
+4,B,LT-11TS08,Lights,HL-11-3/13,3,0.1
+4,B,LT-11TS09,Lights,HL-11-3/13,3,0.1
+4,B,LT-11TS11,Lights,HL-11-3/13,3,0.1
+4,B,SF-11-2B,Supply fan,HL-11-3/2,3,0.74
+4,B,SF-11-3B,Supply fan,HL-11-7/2,3,0.9
 4,B,LT-12TC25,Lights,HL-12-2/13,3,0.07
 4,B,LT-12TC39,Lights,HL-12-2/13,3,0.07
 4,B,LT-12TC46,Lights,HL-12-2/13,3,0.07
@@ -3638,8 +3626,8 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,LT-13TC36,Lights,HL-13-3/13,3,0.2
 4,B,LT-13TC43,Lights,HL-13-3/13,3,0.26
 4,B,LT-13TC46,Lights,HL-13-3/15,3,0.1
+4,B,LT-13TC51,Lights,HL-13-3/16,3,0.16
 4,B,SF-13-2B,Supply fan,HL-13-3/2,3,1.21
-4,B,LT-13TC51,Lights,HL-13-3/23,3,0.16
 4,B,LT-13TC52,Lights,HL-13-5/7,3,0.26
 4,B,LT-13TC54,Lights,HL-13-5/7,3,0.06
 4,B,LT-13TC59,Lights,HL-13-5/7,3,0.17
@@ -3674,26 +3662,25 @@ step,side,tag,name,circuit,class,kW at the generators
 4,B,KP-23-1B,"Machine cooling water, closed loop",HL-23G-1/13,3,3.96
 4,B,WH-23-2,Storage heater main decks,HL-23G-1/2,3,14.58
 4,B,LT-23EN94,Lights,HL-23G-1/25,3,0.52
-4,B,LT-23EN99,Lights,HL-23G-6/2,3,0.62
-4,B,LT-23EN103,Lights,HL-23G-6/6,3,0.17
-4,B,ALP-23EP01,"Airlock 23EP01: vacuum pump, one lock at a time",HL-23G-8/1,3,2.48
-4,B,SF-23-7B,Supply fan,HL-23G-8/7,3,1.35
-4,B,SF-24-2B,Supply fan,HL-24-3/19,3,1.22
-4,B,SF-24-1B,Supply fan,HL-24-3/28,3,0.5
-4,B,SF-24-6B,Supply fan,HL-24D-2/2,3,0.68
-4,B,SF-24-3B,Supply fan,HL-24F-1/2,3,1.08
+4,B,ALP-23EP01,"Airlock 23EP01: vacuum pump, one lock at a time",HL-23G-7/1,3,2.48
+4,B,LT-23EN103,Lights,HL-23G-7/16,3,0.17
+4,B,SF-23-7B,Supply fan,HL-23G-7/7,3,1.35
+4,B,SF-24-1B,Supply fan,HL-24-3/19,3,0.94
+4,B,SF-24-2B,Supply fan,HL-24-3/25,3,0.64
+4,B,SF-24-6B,Supply fan,HL-24D-2/2,3,0.96
+4,B,SF-24-3B,Supply fan,HL-24F-1/2,3,0.95
 4,B,EQ-24EN95,Equipment,HL-24F-2/1,3,5.49
+4,B,LT-24EN95,Lights,HL-24F-2/19,3,0.52
+4,B,LT-24EN96,Lights,HL-24F-2/19,3,0.52
 4,B,EQ-24EN96,Equipment,HL-24F-2/2,3,5.43
-4,B,LT-24EN95,Lights,HL-24F-2/23,3,0.52
-4,B,LT-24EN96,Lights,HL-24F-2/23,3,0.52
 4,B,EV-24-1,Brine evaporator,HL-24F-2/7,3,17.82
 4,B,KF-24-1,Catalytic filter,HL-24F-2/8,3,6.08
 4,B,LT-24EN125,Lights,HL-24F-3/12,3,0.17
 4,B,EQ-24ES01,Equipment,HL-24F-4/1,3,2.05
-4,B,LT-24ES01,Lights,HL-24F-4/7,3,0.69
+4,B,LT-24ES01,Lights,HL-24F-4/9,3,0.69
 4,B,LT-24EN87,Lights,HL-24F-5/6,3,0.1
-4,B,SF-24-4B,Supply fan,HL-24G-4/13,3,1.23
 4,B,NF-24-2,"Drain filter and UV, crops port",HL-24G-4/2,3,1.58
+4,B,SF-24-4B,Supply fan,HL-24G-4/8,3,0.94
 4,B,FAB-23-CR2,"Crane 2, 40 t",TX-FAB-B,3,37.5
 4,B,FAB-23-CW2,Furnace cooling pumps,TX-FAB-B,3,36.0
 4,B,CCP-23-B1-A,"Cold oil pump, air of cell B1",TX-HX-B,3,1.91

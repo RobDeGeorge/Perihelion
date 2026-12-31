@@ -3,7 +3,7 @@ ALP-23ES01,"Airlock 23ES01: vacuum pump, one lock at a time",22.0,3,A,HL-23F-7,0
 ALP-23ES03,"Airlock 23ES03: vacuum pump, one lock at a time",22.0,3,B,HL-23F-8,0.125
 ALP-23ES05,"Airlock 23ES05: vacuum pump, one lock at a time",22.0,3,A,HL-23D-3,0.125
 ALP-23ES09,"Airlock 23ES09: vacuum pump, one lock at a time",22.0,3,B,HB-23H-B,0.125
-ALP-23EP01,"Airlock 23EP01: vacuum pump, one lock at a time",22.0,3,B,HL-23G-8,0.125
+ALP-23EP01,"Airlock 23EP01: vacuum pump, one lock at a time",22.0,3,B,HL-23G-7,0.125
 ALP-23EP03,"Airlock 23EP03: vacuum pump, one lock at a time",22.0,3,A,HL-23G-3,0.125
 ALP-23EP05,"Airlock 23EP05: vacuum pump, one lock at a time",22.0,3,B,HL-23E-3,0.125
 ALP-23EP09,"Airlock 23EP09: vacuum pump, one lock at a time",22.0,3,A,HB-23J-A,0.125
@@ -43,18 +43,18 @@ OLT-23-A,"Position lights, starboard and bow: 25 of 60 W",1.5,1,A,UB-23H,1.0
 OLT-23-B,"Position lights, port, spine and nacelles: 24 of 60 W",1.5,1,B,UB-23J,1.0
 PCL-10-1,"Patient call and alarm of the monitors, medbay",0.2,1,A,UB-10-U1,1.0
 PCL-06-1,"Patient call, quarantine and first aid",0.2,1,B,UB-06RD-U2,1.0
-WSM-03,Magnets of the window shutters of deck 3: 197 of 3 W,0.591,1,A,UB-03,1.0
+WSM-03,Magnets of the window shutters of deck 3: 200 of 3 W,0.6,1,A,UB-03,1.0
 WSM-04,Magnets of the window shutters of deck 4: 231 of 3 W,0.6930000000000001,1,B,UB-04,1.0
 WSM-05,Magnets of the window shutters of deck 5: 188 of 3 W,0.5640000000000001,1,A,UB-05,1.0
-WSM-06,Magnets of the window shutters of deck 6: 157 of 3 W,0.47100000000000003,1,B,UB-06-U1,1.0
+WSM-06,Magnets of the window shutters of deck 6: 161 of 3 W,0.483,1,B,UB-06-U1,1.0
 WSM-07,Magnets of the window shutters of deck 7: 104 of 3 W,0.312,1,A,UB-07-U1,1.0
-WSM-08,Magnets of the window shutters of deck 8: 137 of 3 W,0.41100000000000003,1,B,UB-08-U1,1.0
-WSM-09,Magnets of the window shutters of deck 9: 128 of 3 W,0.384,1,A,UB-09-U1,1.0
+WSM-08,Magnets of the window shutters of deck 8: 135 of 3 W,0.405,1,B,UB-08-U1,1.0
+WSM-09,Magnets of the window shutters of deck 9: 127 of 3 W,0.381,1,A,UB-09-U1,1.0
 WSM-10,Magnets of the window shutters of deck 10: 126 of 3 W,0.378,1,B,UB-10-U1,1.0
 WSM-11,Magnets of the window shutters of deck 11: 138 of 3 W,0.41400000000000003,1,A,UB-11-U1,1.0
 WSM-12,Magnets of the window shutters of deck 12: 170 of 3 W,0.51,1,B,UB-12-U1,1.0
 WSM-13,Magnets of the window shutters of deck 13: 52 of 3 W,0.156,1,A,UB-13-U1,1.0
 WSM-23,Magnets of the window shutters of deck 23: 106 of 3 W,0.318,1,B,UB-23F-U1,1.0
-WSM-24,Magnets of the window shutters of deck 24: 68 of 3 W,0.20400000000000001,1,A,UB-24F-U1,1.0
+WSM-24,Magnets of the window shutters of deck 24: 74 of 3 W,0.222,1,A,UB-24F-U1,1.0
 WSM-35,Magnets of the window shutters of deck 35: 51 of 3 W,0.153,1,B,UB-35,1.0
-WSM-36,Magnets of the window shutters of deck 36: 53 of 3 W,0.159,1,A,UB-36,1.0
+WSM-36,Magnets of the window shutters of deck 36: 62 of 3 W,0.186,1,A,UB-36,1.0
