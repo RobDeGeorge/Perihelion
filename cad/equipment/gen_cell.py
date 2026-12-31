@@ -11,7 +11,7 @@ RELIEF, LEAF, HOOD, SPREAD, MESH = (0, 2, 4, 6, 8), 8, 1.90, 1.15, .085         
 ARGON = (3.60, 3.57, .075)                                                                # argon in, round: x, z, radius; from the drawings session
 BN, BC, BD, BW = 25, .245, .020, .011                                                      # blades in each open bay of the roof: number, chord, shaft, half thickness in the middle
 DN_, DC, DH_ = 12, .494, .51                                                                # second row, on the hood over the mesh: blades in each of the nine sections, chord, height of its frame
-WALLO = [*[(x, GL.NAE[1], .24, .24, f'sodium, {k}') for k, (x, _) in GL.NAF.items()], (1.95, 2.95, .26, .26, 'argon out, DN400'), (5.60, 3.20, .25, .15, 'oil in and out, DN125'), (7.30, 3.20, .15, .15, '13.8 kV cables and neutral'), (8.40, 3.20, .25, .15, 'oil of the fan coils, DN65')]      # x, z, half width, half height
+WALLO = [*[(x, GL.NAE[1], .24, .24, f'sodium, {k}') for k, (x, _) in GL.NAF.items()], (GL.NAR, GL.NAE[1], .13, .13, 'relief of the sodium, DN80'), (1.95, 2.95, .26, .26, 'argon out, DN400'), (5.60, 3.20, .25, .15, 'oil in and out, DN125'), (7.30, 3.20, .15, .15, '13.8 kV cables and neutral'), (8.40, 3.20, .25, .15, 'oil of the fan coils, DN65')]      # x, z, half width, half height
 OPEN = [(x-DW/2-.02, x+DW/2+.02) for x, _ in DOORS]+[(x-w, x+w) for x, _, w, _, _ in WALLO]; HOLE = [(GL.XT-.40, GL.XT+.40), (GL.XR-.37, GL.XR+.37)]
 def line(a, b, holes):
     """posts from a to b, one on each side of every opening, the others at most PITCH apart"""

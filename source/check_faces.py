@@ -4,6 +4,8 @@ import bpy, sys, json, glob, math, random
 from collections import Counter
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
+from shapely.geometry import Polygon, Point
+from shapely.ops import nearest_points
 OUT = sys.argv[1]; L = json.load(open(f'{OUT}/layout.json')); R = random.Random(4); worst = 0
 spots = [(V((*V(a).lerp(V(b), t), d['floor']))) for d in L for p, w, loop in d['paths'] for a, b in zip(p, p[1:]+(p[:1] if loop else [])) for t in [(i+.5)/max(1, int((V(b)-V(a)).length/6)) for i in range(max(1, int((V(b)-V(a)).length/6)))]]
 import corridors as K
@@ -28,23 +30,39 @@ spots += [V((sx*x, y, z)) for sx in (1, -1) for x, y, z in ((60, -302, 0), (68.6
 spots += [V((sx*(166+x), y, z)) for sx in (1, -1) for x, y, z in {'way in': (-79.6, -371., 0), 'first landing': (-63.5, -376.6, -4), 'second landing': (-45, -380.8, -8), 'walkway inboard': (-20, -300, -12), 'walkway outboard': (20, -225, -12), 'bridge': (0, -314, -12), 'fore end': (-20, -156, -12), 'aft end': (20, -425, -12), 'floor aft': (-14, -400, -36), 'floor under a ring': (0, -276.5, -36), 'floor outboard': (15, -240, -36), 'floor fore': (-15, -158, -36)}.values() for _ in range(5)]
 base = len(spots); ONE = {}; [ONE.setdefault((t['file'], r['variant'], tuple(r['shut'])), r['id']) for r, t, m in placing.placements(OUT)]; ONE = set(ONE.values())      # what is seen: one of each room, setting and set of shutters; the rest are copies
 spots += [(r['id'], m @ V(q)) for i, (r, t, m) in enumerate(placing.placements(OUT)) for q in placing.spots(r).values()]
+inside = []                                                                                # shaped rooms: a step in from the door
+for r in json.load(open(f'{OUT}/deck_plan.json'))['rooms']:
+    if r.get('shaped'):
+        P = Polygon([(p[0], -p[2]) for p in r['footprint']]).buffer(0); o = Point(r['door'][0], -r['door'][2]); q = P.buffer(-.7); q = q if not q.is_empty else P.buffer(-.35)
+        if not q.is_empty: q = nearest_points(q, o)[0]; inside.append(V((q.x, q.y, r['floor_y'])))
 for kind, sel in (('collision', '_collider.glb'), ('visible', '')):
     if len(sys.argv) > 2 and sys.argv[2] != kind: continue      # 'collision' or 'visible' alone, to run the two side by side
-    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-    for f in glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_*.glb')+glob.glob(f'{OUT}/shells_*.glb'):
-        if f.endswith('_collider.glb') == bool(sel): bpy.ops.import_scene.gltf(filepath=f)
-    bpy.context.view_layer.update(); v, f, own = [], [], []
     from placing import room_meshes, placements
+    trees = []; v, f, own = [], [], []                                                     # one tree for every 1.5 million faces, so the lists stay short; a ray takes the nearest hit of all trees
+    def full(least=1500000):
+        global v, f, own
+        if len(f) >= least: trees.append((BVHTree.FromPolygons(v, f), own)); v, f, own = [], [], []
     for r, n, q, g in room_meshes(OUT, not sel):
-        if n != 'WashDoor' and (sel or r['id'] in ONE): k = len(v); v += q; f += [[k+i for i in p] for p in g]; own += ['room '+n]*len(g)
-    for o in bpy.data.objects:
-        if o.type != 'MESH' or 'Containment' in o.name: continue
-        k = len(v); v += [o.matrix_world @ q.co for q in o.data.vertices]; f += [[k+i for i in p.vertices] for p in o.data.polygons]; own += [o.name]*len(o.data.polygons)
-    T = BVHTree.FromPolygons(v, f); bad = Counter(); miss = Counter(); where = {}; n = 0
-    for s in spots[:base]+[q for i, q in spots[base:] if sel or i in ONE]:
+        if n != 'WashDoor' and (sel or r['id'] in ONE): k = len(v); v += [tuple(p) for p in q]; f += [tuple(k+i for i in p) for p in g]; own += ['room '+n]*len(g); full()
+    for name in sorted(glob.glob(f'{OUT}/corridors_*.glb')+glob.glob(f'{OUT}/interior_*.glb')+glob.glob(f'{OUT}/shells_*.glb')):
+        if name.endswith('_collider.glb') != bool(sel): continue
+        bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=name); bpy.context.view_layer.update(); seen = Counter()
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or 'Containment' in o.name: continue
+            seen[o.data.name] += 1
+            if 'shells_crops' in name and seen[o.data.name] > 3: continue                  # plants: three copies of each will do
+            k = len(v); v += [tuple(o.matrix_world @ q.co) for q in o.data.vertices]; f += [tuple(k+i for i in p.vertices) for p in o.data.polygons]; own += [o.name]*len(o.data.polygons); full()
+    full(1); bad = Counter(); miss = Counter(); where = {}; n = 0
+    def cast(o, d):
+        best = (None, None, None, 1e9)
+        for T, names in trees:
+            h = T.ray_cast(o, d, best[3])
+            if h[2] is not None and h[3] < best[3]: best = (h[0], h[1], names[h[2]], h[3])
+        return best
+    for s in spots[:base]+[q for i, q in spots[base:] if sel or i in ONE]+([] if sel else inside):
         for _ in range(90):
-            a, b = R.uniform(0, 2*math.pi), R.uniform(-.95, .95) if not sel else R.uniform(-.9, -.1); d = V((math.cos(a)*math.sqrt(1-b*b), math.sin(a)*math.sqrt(1-b*b), b)); q, m, i, _ = T.ray_cast(s+V((0, 0, 1.55)), d); n += 1
+            a, b = R.uniform(0, 2*math.pi), R.uniform(-.95, .95) if not sel else R.uniform(-.9, -.1); d = V((math.cos(a)*math.sqrt(1-b*b), math.sin(a)*math.sqrt(1-b*b), b)); q, m, i, _ = cast(s+V((0, 0, 1.55)), d); n += 1
             if i is None: miss['space'] += 1
-            elif m.dot(d) > 1e-4 and not any(e[1].dot(d) < 0 for e in T.find_nearest_range(q, 2e-3)): bad[own[i]] += 1; where[own[i]] = ([round(x, 2) for x in q], [round(x, 2) for x in m], [round(x, 1) for x in s])
+            elif m.dot(d) > 1e-4 and not any(e[1].dot(d) < 0 for T, _ in trees for e in T.find_nearest_range(q, 2e-3)): bad[i] += 1; where[i] = ([round(x, 2) for x in q], [round(x, 2) for x in m], [round(x, 1) for x in s])
     print(kind, 'rays', n, 'show a back face', sum(bad.values()), [(k, c, where[k]) for k, c in bad.most_common(8)], 'see out', sum(miss.values())); worst += sum(bad.values()) > n/2000      # glass, cloth and rails are modelled as two faces back to back and are not counted
 sys.exit(bool(worst))

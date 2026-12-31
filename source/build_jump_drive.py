@@ -278,8 +278,7 @@ put(3.2, CA+.45, CZ, pi, tea); put(-6.2, CA+.6, CZ, 2.6, lambda s, c: (s.mat(s.M
 GX, GY = H['switch']
 for e in (-1, 1):
     leads.lead(wk, [(e*77, -304.2, -2), (e*77, -302, -2), (e*GX, -302, -2), (e*GX, -296, -2), (e*GX, -272, 3.6), (e*GX, YA, 3.6)], words=('JUMP LEAD', 'NOBODY WILL EVER READ THIS')); leads.lead(wk, [(e*GX, YA, 3.6), (e*GX, GY-1, 3.6), (e*GX, GY-1, F+2.95)]); put(e*GX, GY, F, -e*pi/2, lambda s, c: leads.switch(s, c, 'SWITCH ROOM TWO', -e*.8, 1, e), wk)
-    leads.duct(wk, [(e*GX, GY+1.95, F+1.8), (e*GX, GY+2.6, F+1.8), (e*GX, GY+2.6, F+11.5), (e*7.9, GY+2.6, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5, True, 8., ('RING, THIS WAY', 'NOT A HANDRAIL'))      
-    leads.duct(wk, [(e*7.9, DY-4.6, F+11.), (e*7.9, DY-4.6, F+4.3), (e*7.9, DY-1.5, F+4.3)], .35, True, 5., ('SECOND HELPING', 'NOT A HANDRAIL'))      # lead from the energy store in through the roof of the switch room, bars out through its side and to the foot of the ring
+    leads.duct(wk, [(e*GX, GY+1.95, F+1.8), (e*GX, GY+2.6, F+1.8), (e*GX, GY+2.6, F+11.5), (e*7.9, GY+2.6, F+11.5), (e*7.9, DY-2.2, F+11.5)], .5, True, 8., ('RING, THIS WAY', 'NOT A HANDRAIL'))      # lead from the energy store in through the roof of the switch room, bars out through its side and to the foot of the ring; the second coil gets its current from the ring      
 def golf(s, c, n, L, words, trick):
     """one hole of the golf course that stands where the energy store used to be; along y"""
     box(s, (0, 0, .03), (2.2, L, .06), CLOTH, GO); [box(s, (e*1.16, 0, .1), (.12, L+.24, .2), PAINT, WHT, .02) for e in (-1, 1)]; [box(s, (0, e*(L/2+.06), .1), (2.2, .12, .2), PAINT, WHT, .02) for e in (-1, 1)]
@@ -296,7 +295,21 @@ for e in (-1, 1):
     for i, x in enumerate((8., 14., 20., 26.)):                                            # coolant
         if e > 0 or x < 25:
             put(e*x, -193.6, F, 0, lambda s, c: (lathe(s, (0, 0, 0), [(1.3, 0), (1.3, .3), (1.6, .9), (1.6, 5.2), (1.2, 6.1), (0, 6.5)], 28, HULL, (.60, .66, .72)), lathe(s, (0, 0, 3.), [(1.6, -.4), (1.64, -.4), (1.64, .4), (1.6, .4)], 28, PAINT, SKYB), cyl(c, (0, 0, 0), (0, 0, 6.5), 1.6, None, 10), text(s, ('COLD', 'COLDER', 'COLDEST', 'JUMPER?')[i], .34, (0, -1.67, 3.), XV, UP, PAINT, WHT, 2)), wk); pipe(wk, [(e*x, -193.6, F+6.4), (e*x, -193.6, F+7.6), (e*x, YB-.1, F+7.6)], .2, SKYB)
-    pipe(wk, [(e*8., -195.3, F+1.1), (e*8., -200, F+1.1), (e*8., -200, F+.45), (e*6.2, -200, F+.45), (e*6.2, DY+4.4, F+.45), (e*6.2, DY+4.4, F+10.4), (e*6.2, DY+1.7, F+10.4)], .22, SKYB); pipe(wk, [(e*6.2, DY+4.4, F+4.1), (e*6.2, DY+1.5, F+4.1)], .16, SKYB)      # to the ring, with a branch to the outer coil
+    pipe(wk, [(e*8., -195.3, F+1.1), (e*8., -200, F+1.1), (e*8., -200, F+.45), (e*6.2, -200, F+.45), (e*6.2, DY+4.4, F+.45), (e*6.2, DY+4.4, F+10.4), (e*6.2, DY+1.7, F+10.4)], .22, SKYB)      # to the ring
+# cold helium for the outer coil and the leads between the two coils: places from cad/equipment/jump_ring.py (lines, route)
+LO, LY = 1.53, DY-1.53; ra, rv, n = R2-LO, R2+LO, 96; on = lambda r, a: V((r*math.cos(a), LY, DZ+r*math.sin(a)))
+for i in range(n): cyl(wk, on(ra, 2*pi*i/n), on(ra, 2*pi*(i+1)/n), .125, None, 12, HULL, SKYB if i % 12 else STEEL, False)
+for i in range(NS*2):                                                                      # collars on the clamps and flanges of the bellows
+    a = 2*pi*(i+.5)/(NS*2); d = (on(ra, a+.01)-on(ra, a-.01)).normalized(); cyl(wk, on(ra, a)-d*.15, on(ra, a)+d*.15, .165, None, 12, MECH, STEEL); q = V((math.cos(a), 0, math.sin(a))); cyl(wk, on(ra, a), on(ra+.62, a)+YV*.62, .05, None, 8, MECH, STEEL, False)
+for e in (-1, 1):
+    x, zf = e*9.9, DZ-math.sqrt(ra*ra-9.9**2); pipe(wk, [(x, DY-5.4, F), (x, DY-5.4, zf), (x, LY, zf)], .125, SKYB); cyl(wk, (x, DY-5.4, F), (x, DY-5.4, F+.5), .24, None, 14, MECH, STEEL); cyl(col, (x, DY-5.4, F), (x, DY-5.4, F+2.4), .2, None, 8)
+    text(wk, '20 K. NOT A TYPO', .12, (x, DY-5.53, F+1.5), XV, UP, PAINT, NAVY, 2)
+av = pi-math.asin((21.5-DZ)/rv); a0 = pi/2-.35/rv; m = 24
+for i in range(m): cyl(wk, on(rv, lerp(a0, av, i/m)), on(rv, lerp(a0, av, (i+1)/m)), .137, None, 12, HULL, YEL, i == 0)
+pipe(wk, [on(rv, av), (-31.5, LY, 21.5), (-31.5, -229., 21.5)], .137, YEL); cyl(wk, (-31.5, -229.08, 21.5), (-31.5, -229., 21.5), .24, None, 16, MECH, DRED)      # ends in a lid: the way out from here is not drawn yet
+for d in (-1, 1):
+    zz = lambda r: DZ-math.sqrt(r*r-2.2**2); mz = DZ-(RR+R2)/2-.05; pipe(wk, [(-2.2*d, DY+1.9*d, zz(RR)), (-2.2*d, DY+3*d, zz(RR)), (-2.2*d, DY+3*d, mz), (2.2*d, DY+3*d, mz), (2.2*d, DY+3*d, zz(R2)), (2.2*d, DY+1.5*d, zz(R2))], .30, LILAC, n=18, flange=99)
+    [cyl(wk, (k*.55-.06, DY+3*d, mz), (k*.55+.06, DY+3*d, mz), .345, None, 18, MECH, STEEL) for k in (-2, -1, 0, 1, 2)]
 def rows(s, c):                                                                            # waiting lounge
     for i in range(6): x = -1.75+.7*i; box(s, (x, 0, .45), (.62, .55, .08), CLOTH, (LILAC, PLUM)[i % 2], .03); box(s, (x, .3, .85), (.62, .08, .75), CLOTH, (LILAC, PLUM)[i % 2], .03)
     box(s, (0, .05, .38), (4.3, .08, .08), MECH, STEEL); [box(s, (x, .05, .18), (.08, .5, .36), MECH, STEEL) for x in (-1.9, 0, 1.9)]; box(c, (0, .1, .6), (4.3, .7, 1.2))
