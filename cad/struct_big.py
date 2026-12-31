@@ -49,8 +49,11 @@ K = _H.CIST; CH = K['z1']-K['z0']; TR = 10.; VC = 2*K['hx']*(K['y1']-K['y0'])*CH
 head('14  Coolant cistern, floor at -48 (S-133)')
 cw = 1.35*(9.81*CH+6); say(f'Empty in service. If the reactor is drained into it and it fills up, {VC:,.0f} m³ stand {CH:.0f} m deep: {9.81*CH:.0f} kPa on the floor. Its 96 columns stand 10 x 10 m.')
 QH = 1.35*(6+25)+1.5*5; NC = QH*TR*TR; A, Tc, Pc = box(500, 25, CH); check('CC4 column in the cistern', f'10 x 10 m of reactor hall floor, {CH:.0f} m', NC, Pc, 'kN'); say(f'The columns carry the floor of the reactor hall, taken as 25 kPa for machines: {QH:.0f} kPa, {NC:,.0f} kN each. A box 500 x 25 holds {Pc:,.0f}. The weight of the reactor itself is not known.')
-NS = nw*TR; A5, T5, P5 = box(1500, 75, CH); check('CC5 column in line with the double wall', 'every 10 m', NS, P5, 'kN')
-say(f'The double wall ends on the roof of the cistern at x {XS}. The model has columns at x 35 there, so these two rows (16 columns) take {NS/1e3:.0f} MN each and become boxes 1,500 x 75 in S690QL: {P5/1e3:.0f} MN. The other way is to run the wall on through the cistern with arches in it.')
+NS = nw*TR; A5, T5, P5 = box(1500, 85, CH); check('CC5 column in line with the double wall', 'every 10 m', NS, P5, 'kN')
+_DT, _HC = 90., CH*1e3; _d5, _d4 = XS*1e3*1.2e-5*_DT, HX*1e3*1.2e-5*_DT; _s5, _s4 = 1.5*E*_d5*1500/_HC**2, 3*E*_d4*500/_HC**2
+check('CC5 after a dump of lead', f'floor {_DT:.0f} K warmer, grows {_d5:.0f} mm there, foot on a rocker', (NS/P5+_s5/(650/1.1))*100, 100., '%'); check('CC4 after a dump of lead', f'floor grows {_d4:.0f} mm at the outer row', (NC/Pc+_s4/(690/1.1))*100, 100., '%')
+say(f'After a dump up to 25,000 t of lead lie on the floor. Between lead and steel lie 100 mm of magnesia brick and under it 300 mm of insulating brick (0.3 W/mK, 50 kPa); the hull under the cistern has no insulation inside, so that the heat gets out (set M). The steel then gets about 110 °C. The floor grows by up to {_d4:.0f} mm at the sides. The big columns CC5 stand on rockers, because a fixed foot would bend them by twice as much. All feet get the same brick round them, 0.6 m high.')
+say(f'The double wall ends on the roof of the cistern at x {XS}. The model has columns at x 35 there, so these two rows (16 columns) take {NS/1e3:.0f} MN each and become boxes 1,500 x 85 in S690QL: {P5/1e3:.0f} MN. The other way is to run the wall on through the cistern with arches in it.')
 # ------------------------------------------------ 15 propellant
 H = _H.PROP; head('15  Liquid hydrogen and oxygen (S-133)'); PT = []; PG = .30                          # MPa: filling pressure of the tanks over cabin pressure
 for x, y, r, t in H['tanks']:
