@@ -8,6 +8,9 @@ from shapely.ops import unary_union
 from mathutils.geometry import tessellate_polygon
 PLAN = json.load(open(f'{OUT}/deck_plan.json')); GL = json.load(open(f'{OUT}/windows.json')); DOORS = {}; [DOORS.setdefault(q['room'], []).append(q) for d in json.load(open(f'{OUT}/layout.json')) for q in d['doors'] if q['kind'] == 'room']
 H, SILL, HEAD, HALF, DOOR_TOP = 3.4, 1.25, 2.6, .45, 2.6
+import links; LINK = links.places({r['id']: [V((p[0], -p[2])) for p in r['footprint']] for r in PLAN['rooms'] if r.get('shaped')})
+KIND = {r['id']: r['type'] for r in PLAN['rooms']}
+for a, b, m, n, g, no in LINK: DOORS.setdefault(a, []).insert(0, dict(p=tuple(m), n=tuple(-n), depth=g/2, w=1.1)); DOORS.setdefault(b, []).insert(0, dict(p=tuple(m), n=tuple(n), depth=g/2, w=1.1))
 for m in (HULL, FLOOR): SCALE[m] = 4.
 WOOD = (.33, .20, .11); GREENS = ((.10, .28, .08), (.16, .36, .10), (.08, .22, .10)); CUSHION = {'Corner lounge': (.50, .20, .10), 'Reading room': (.12, .26, .22), 'Winter garden': (.62, .52, .36), 'Lookout': (.10, .22, .36), 'Quiet room': (.25, .28, .40)}
 TINT = {'Reading room': (.72, .66, .56), 'Corner lounge': (.78, .70, .60), 'Winter garden': (.76, .80, .72), 'Washroom': (.80, .84, .86), 'Locker room': (.70, .76, .80)}; TECH = ('riser', 'Switchgear', 'Battery', 'Chiller', 'plant', 'Warehouse', 'Crop', 'Freight', 'Parts', 'Repair', 'Cold', 'Electrical', 'Telecom', 'Air handling', 'Pump', 'Plant', 'store', 'Cleaners')
@@ -66,6 +69,17 @@ class Room:
         if not spots: p = s.poly.representative_point(); spots = [V((p.x, p.y))]
         for p in spots: obox(S, T3(p, z+H-.05), T3(t, 0), T3(n, 0), UP, .62 if not small else .3, .10, .05, PAINT, GUN); q = z+H-.052; S.face([T3(p+t*i*(.58 if not small else .26)+n*j*.07, q) for i, j in ((-1, 1), (1, 1), (1, -1), (-1, -1))], BAY)
         k = max(1, len(spots)//5); s.lamps = [[p.x, z+2.9, -p.y] for p in spots[::k]][:6]
+    def link(s, m, n, g, no, other):
+        """the frame of a door into the next room, through both walls"""
+        t = V((-n.y, n.x)); d = g/2+.05; z = s.z; X, Y = T3(t, 0), T3(n, 0); c = YEL if no else GUN; o = T3(m, z)
+        for e in (-1, 1): obox(s.s, o+X*e*.70, X, Y, UP, .15, d, 2.72, HULL if no else PAINT, c); obox(s.c, o+X*e*.70, X, Y, UP, .15, d, 2.72, HULL, OFF)
+        obox(s.s, o+UP*2.15, X, Y, UP, .56, d-.002, .57, PAINT, c, 0, True); obox(s.c, o+UP*2.15, X, Y, UP, .56, d, .57, HULL, OFF, 0, True); obox(s.s, o, X, Y, UP, .55, d, .008, MECH, STEEL); s.c.face([o+X*i*.55+Y*j*d for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))][::1 if X.cross(Y).z > 0 else -1])
+        if no:                                                                              # the slot of the leaf, its edge, stripes and a handle on both sides
+            obox(s.s, o+X*.548, X, Y, UP, .004, .06, 2.15, PAINT, BLK); obox(s.s, o+X*.543, X, Y, UP, .006, .036, 2.13, MECH, STEEL); obox(s.s, o-X*.548, X, Y, UP, .004, .06, 2.15, PAINT, BLK)
+            for e in (-1, 1):
+                for i in range(5): obox(s.s, o+X*(-.47+.235*i)+Y*e*(d+.10), X, Y, UP, .058, .06, .006, PAINT, BLK if i % 2 else YEL)
+                obox(s.s, o-X*.70+Y*e*(d+.012)+UP*1.12, X, Y, UP, .08, .012, .30, PAINT, OFF); obox(s.s, o-X*.70+Y*e*(d+.04)+UP*1.16, X, Y, UP, .016, .025, .15, PAINT, (.6, .05, .03))
+        for e, w in ((-1, other), (1, s.type)): text(s.s, w.upper(), .085, o+Y*e*(d+.004)+UP*2.50, UP.cross(Y*e), UP, PAINT, BLK if no else WHT); text(s.s, (no+'   KEEP CLEAR, IT WINS') if no else 'THROUGH HERE TO THE STAIRS' if e < 0 else 'DO NOT BLOCK WITH BOXES', .05, o+Y*e*(d+.004)+UP*2.36, UP.cross(Y*e), UP, PAINT, BLK if no else YEL)
     def free(s, o, t, n, w, d, gap=.0):
         g = Polygon([tuple(o+t*i*w/2+n*j*d/2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
         if not s.poly.buffer(.012).contains(g) or any(g.buffer(gap).intersects(u) for u in s.used): return False
@@ -229,7 +243,7 @@ class Room:
         elif y == 'Lookout': s.along(1.6, .6, .45, bench(col), windows=True, most=5)
 PART = lambda r: {'Command tower': 'tower_high' if r['floor_y'] >= 60 else 'tower_low', 'Reactor housing': 'reactor'}.get(r['area']) or (('deck23' if r['floor_y'] == 0 else 'deck24')+('_aft' if -r['footprint'][0][2] < 241 else '_bow') if r['side'] == 'middle' else 'rest'); parts = {}
 for r in PLAN['rooms']:
-    if r.get('shaped'): q = Room(r); q.shell(); q.furnish(); parts.setdefault(PART(r), []).append(q)
+    if r.get('shaped'): q = Room(r); q.shell(); [q.link(m, n, g, no, KIND[b]) for a, b, m, n, g, no in LINK if a == q.id]; q.furnish(); parts.setdefault(PART(r), []).append(q)
 info = {}
 for n, rs in parts.items():
     root = add('Shells_'+n, None); obs = [root]+[add(q.s.name, mesh(q.s), root) for q in rs]; export(f'{OUT}/shells_{n}.glb', obs)
