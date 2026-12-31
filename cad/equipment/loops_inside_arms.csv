@@ -1,0 +1,400 @@
+holder,kind,x,y,z,m from the middle of the pipe to the nearest steel,steel,m to the nearest plate of the hull model
+CWH-S return 1,guide,41.44,-367.10,-16.20,4.14,SW2-S Double wall SW2,13.10
+CWH-S return 2,guide,48.94,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-S return 3,guide,56.96,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-S return 4,guide,64.19,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-S return 5,stop,72.09,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-S return 6,guide,76.40,-365.70,-16.20,6.60,"XW3 Heat exchangers, aft, outer side",11.70
+CWH-S return 7,stop,76.40,-363.90,-12.81,6.60,"XW3 Heat exchangers, aft, outer side",9.90
+CWH-S return 8,guide,76.40,-363.90,-5.37,6.60,"XW3 Heat exchangers, aft, outer side",8.37
+CWH-S return 9,guide,76.40,-363.90,2.07,6.60,"XW3 Heat exchangers, aft, outer side",7.83
+CWH-S return 10,guide,76.40,-363.90,9.51,6.60,"XW3 Heat exchangers, aft, outer side",7.92
+CWH-S return 11,guide,76.40,-363.90,16.95,6.60,"XW3 Heat exchangers, aft, outer side",8.40
+CWH-S return 12,guide,76.40,-363.90,25.14,0.00,"XR2 Heat exchanger halls, aft, roof",9.90
+CWH-S return 13,guide,76.40,-363.90,32.58,6.58,"XR2 Heat exchanger halls, aft, roof",9.90
+CWH-S return 14,guide,76.40,-363.90,40.02,14.02,"XR2 Heat exchanger halls, aft, roof",5.37
+CWH-S return 52,guide,77.60,-369.26,-16.20,5.40,"XW3 Heat exchangers, aft, outer side",14.11
+CWH-S return 53,guide,77.60,-372.87,-16.20,5.40,"XW3 Heat exchangers, aft, outer side",14.11
+CWH-S return 54,guide,78.30,-366.20,-17.06,4.70,"XW3 Heat exchangers, aft, outer side",12.20
+CWH-S return 55,guide,78.30,-366.20,-19.96,4.04,"XF2 Heat exchanger halls, aft, floor",12.20
+CWH-S return 57,guide,78.30,-375.20,-17.06,4.70,"XW3 Heat exchangers, aft, outer side",14.60
+CWH-S return 58,guide,78.30,-375.20,-19.96,4.04,"XF2 Heat exchanger halls, aft, floor",15.32
+CWH-S return 60,slide,40.00,-368.39,-16.20,2.70,SW2-S Double wall SW2,14.39
+CWH-S return 61,guide,40.00,-370.32,-16.20,2.70,SW2-S Double wall SW2,16.32
+CWH-S return 62,guide,40.00,-373.59,-16.20,2.70,SW2-S Double wall SW2,19.59
+CWH-S return 63,guide,40.90,-375.01,-17.69,3.60,SW2-S Double wall SW2,21.01
+CWH-S return 64,guide,40.90,-375.01,-20.43,3.57,"XF2 Heat exchanger halls, aft, floor",21.01
+CWH-S return 66,guide,40.90,-371.62,-17.69,3.60,SW2-S Double wall SW2,17.62
+CWH-S return 67,guide,40.90,-371.62,-20.43,3.57,"XF2 Heat exchanger halls, aft, floor",17.62
+CWH-S return 69,slide,39.30,-365.79,-16.20,2.00,SW2-S Double wall SW2,11.79
+CWH-S return 70,guide,39.30,-364.30,-17.70,2.00,SW2-S Double wall SW2,10.30
+CWH-S return 71,guide,39.30,-364.30,-20.37,2.00,SW2-S Double wall SW2,10.30
+CWH-S return 73,slide,43.60,-365.79,-16.20,6.30,SW2-S Double wall SW2,11.79
+CWH-S return 74,guide,43.60,-364.30,-17.70,6.30,"XF2 Heat exchanger halls, aft, floor",10.30
+CWH-S return 75,guide,43.60,-364.30,-20.37,3.63,"XF2 Heat exchanger halls, aft, floor",10.30
+CWH-S return 77,slide,45.30,-368.59,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",14.59
+CWH-S return 78,guide,45.30,-372.30,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",18.30
+CWH-S return 79,guide,45.30,-375.27,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",21.27
+CWH-S return 80,guide,45.30,-378.98,-16.20,5.12,EW1 Engine halls to reactor and heat exchangers,24.98
+CWH-S return 81,guide,43.83,-380.60,-16.20,3.50,EW1 Engine halls to reactor and heat exchangers,26.60
+CWH-S return 82,guide,41.83,-380.60,-16.20,3.50,EW1 Engine halls to reactor and heat exchangers,26.60
+CWH-S return 83,guide,38.40,-380.60,-17.73,1.10,SW2-S Double wall SW2,26.60
+CWH-S return 84,guide,38.40,-380.60,-20.51,1.10,SW2-S Double wall SW2,26.60
+CWH-S return 86,guide,40.50,-380.60,-17.62,3.20,SW2-S Double wall SW2,26.60
+CWH-S return 87,guide,40.50,-380.60,-20.47,3.20,SW2-S Double wall SW2,26.60
+CWH-S return 89,guide,60.60,-369.20,-18.62,5.38,"XF2 Heat exchanger halls, aft, floor",15.20
+CWH-S flow 1,guide,41.83,-366.50,-15.50,4.53,SW2-S Double wall SW2,12.50
+CWH-S flow 2,guide,44.48,-366.50,-15.50,7.18,SW2-S Double wall SW2,12.50
+CWH-S flow 3,guide,48.63,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-S flow 4,guide,53.67,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-S flow 5,guide,58.72,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-S flow 6,guide,65.31,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-S flow 7,stop,71.99,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-S flow 8,guide,75.70,-365.10,-15.50,7.30,"XW3 Heat exchangers, aft, outer side",11.10
+CWH-S flow 9,stop,76.40,-363.30,-12.11,6.60,"XW3 Heat exchangers, aft, outer side",9.30
+CWH-S flow 10,guide,76.40,-363.30,-4.67,6.60,"XW3 Heat exchangers, aft, outer side",8.30
+CWH-S flow 11,guide,76.40,-363.30,2.78,6.60,"XW3 Heat exchangers, aft, outer side",7.87
+CWH-S flow 12,guide,76.40,-363.30,10.23,6.60,"XW3 Heat exchangers, aft, outer side",7.71
+CWH-S flow 13,guide,76.40,-363.30,16.93,6.60,"XW3 Heat exchangers, aft, outer side",8.56
+CWH-S flow 14,guide,76.40,-363.30,24.37,0.00,"XR2 Heat exchanger halls, aft, roof",9.30
+CWH-S flow 15,guide,76.40,-363.30,31.82,5.82,"XR2 Heat exchanger halls, aft, roof",9.30
+CWH-S flow 16,guide,76.40,-363.30,39.27,13.27,"XR2 Heat exchanger halls, aft, roof",6.01
+CWH-S flow 17,slide,76.40,-363.30,46.71,18.95,"TT1 Truss TT1, post",0.25
+CWH-S flow 53,guide,77.10,-368.67,-15.50,5.90,"XW3 Heat exchangers, aft, outer side",13.73
+CWH-S flow 54,guide,77.10,-372.28,-15.50,5.90,"XW3 Heat exchangers, aft, outer side",13.73
+CWH-S flow 55,guide,78.30,-364.90,-17.08,4.70,"XW3 Heat exchangers, aft, outer side",10.90
+CWH-S flow 56,guide,78.30,-364.90,-19.24,4.70,"XW3 Heat exchangers, aft, outer side",10.90
+CWH-S flow 58,guide,78.30,-373.90,-17.08,4.70,"XW3 Heat exchangers, aft, outer side",14.62
+CWH-S flow 59,guide,78.30,-373.90,-19.24,4.70,"XW3 Heat exchangers, aft, outer side",15.68
+CWH-S flow 61,slide,40.45,-367.96,-15.50,3.15,SW2-S Double wall SW2,13.96
+CWH-S flow 62,guide,40.45,-370.89,-15.50,3.15,SW2-S Double wall SW2,16.89
+CWH-S flow 63,guide,40.45,-374.32,-15.50,3.15,SW2-S Double wall SW2,20.32
+CWH-S flow 64,guide,40.90,-375.75,-16.99,3.60,SW2-S Double wall SW2,21.75
+CWH-S flow 65,guide,40.90,-375.75,-20.43,3.57,"XF2 Heat exchanger halls, aft, floor",21.75
+CWH-S flow 67,guide,40.90,-372.35,-16.99,3.60,SW2-S Double wall SW2,18.35
+CWH-S flow 68,guide,40.90,-372.35,-20.43,3.57,"XF2 Heat exchanger halls, aft, floor",18.35
+CWH-S flow 70,guide,38.90,-364.30,-17.01,1.60,SW2-S Double wall SW2,10.30
+CWH-S flow 71,guide,38.90,-364.30,-20.36,1.60,SW2-S Double wall SW2,10.30
+CWH-S flow 73,guide,43.20,-364.30,-17.01,5.90,SW2-S Double wall SW2,10.30
+CWH-S flow 74,guide,43.20,-364.30,-20.36,3.64,"XF2 Heat exchanger halls, aft, floor",10.30
+CWH-S flow 76,slide,45.75,-367.94,-15.50,8.45,SW2-S Double wall SW2,13.94
+CWH-S flow 77,guide,45.75,-371.54,-15.50,8.45,SW2-S Double wall SW2,17.54
+CWH-S flow 78,guide,45.75,-375.13,-15.50,8.45,SW2-S Double wall SW2,21.13
+CWH-S flow 79,guide,45.75,-378.73,-15.50,5.37,EW1 Engine halls to reactor and heat exchangers,24.73
+CWH-S flow 80,guide,44.27,-380.30,-15.50,3.80,EW1 Engine halls to reactor and heat exchangers,26.30
+CWH-S flow 81,guide,42.25,-380.30,-15.50,3.80,EW1 Engine halls to reactor and heat exchangers,26.30
+CWH-S flow 82,guide,38.80,-380.30,-17.03,1.50,SW2-S Double wall SW2,26.30
+CWH-S flow 83,guide,38.80,-380.30,-20.51,1.50,SW2-S Double wall SW2,26.30
+CWH-S flow 85,guide,40.90,-380.30,-16.92,3.60,SW2-S Double wall SW2,26.30
+CWH-S flow 86,guide,40.90,-380.30,-20.48,3.52,"XF2 Heat exchanger halls, aft, floor",26.30
+CWH-S flow 88,slide,61.60,-367.65,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",13.65
+CWH-S flow 89,guide,61.60,-369.20,-18.60,5.40,"XF2 Heat exchanger halls, aft, floor",15.20
+CWH-P return 1,guide,-41.45,-367.10,-16.20,4.15,SW2-P Double wall SW2,13.10
+CWH-P return 2,guide,-48.94,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-P return 3,guide,-56.96,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-P return 4,guide,-64.34,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-P return 5,stop,-71.06,-367.10,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",13.10
+CWH-P return 6,"slide, spring hanger",-76.40,-365.70,-16.20,6.60,"XW3 Heat exchangers, aft, outer side",11.70
+CWH-P return 7,stop,-76.40,-363.90,-12.81,6.60,"XW3 Heat exchangers, aft, outer side",9.90
+CWH-P return 8,guide,-76.40,-363.90,-5.37,6.60,"XW3 Heat exchangers, aft, outer side",8.37
+CWH-P return 9,guide,-76.40,-363.90,2.07,6.60,"XW3 Heat exchangers, aft, outer side",7.83
+CWH-P return 10,guide,-76.40,-363.90,9.51,6.60,"XW3 Heat exchangers, aft, outer side",7.92
+CWH-P return 11,guide,-76.40,-363.90,16.95,6.60,"XW3 Heat exchangers, aft, outer side",8.40
+CWH-P return 12,guide,-76.40,-363.90,25.14,0.00,"XR2 Heat exchanger halls, aft, roof",9.90
+CWH-P return 13,guide,-76.40,-363.90,32.58,6.58,"XR2 Heat exchanger halls, aft, roof",9.90
+CWH-P return 14,guide,-76.40,-363.90,40.02,14.02,"XR2 Heat exchanger halls, aft, roof",5.37
+CWH-P return 52,guide,-77.60,-365.14,-16.20,5.40,"XW3 Heat exchangers, aft, outer side",11.14
+CWH-P return 53,slide,-77.60,-368.45,-16.20,5.40,"XW3 Heat exchangers, aft, outer side",14.11
+CWH-P return 54,guide,-77.60,-370.48,-16.20,5.40,"XW3 Heat exchangers, aft, outer side",14.11
+CWH-P return 55,guide,-78.30,-363.00,-17.06,4.70,"XW3 Heat exchangers, aft, outer side",9.00
+CWH-P return 56,guide,-78.30,-363.00,-19.96,4.04,"XF2 Heat exchanger halls, aft, floor",9.00
+CWH-P return 58,guide,-78.30,-372.00,-17.06,4.70,"XW3 Heat exchangers, aft, outer side",14.60
+CWH-P return 59,guide,-78.30,-372.00,-19.96,4.04,"XF2 Heat exchanger halls, aft, floor",15.38
+CWH-P return 61,slide,-39.30,-365.79,-16.20,2.00,SW2-P Double wall SW2,11.79
+CWH-P return 62,guide,-39.30,-364.30,-17.70,2.00,SW2-P Double wall SW2,10.30
+CWH-P return 63,guide,-39.30,-364.30,-20.37,2.00,SW2-P Double wall SW2,10.30
+CWH-P return 65,slide,-43.60,-365.79,-16.20,6.30,SW2-P Double wall SW2,11.79
+CWH-P return 66,guide,-43.60,-364.30,-17.70,6.30,"XF2 Heat exchanger halls, aft, floor",10.30
+CWH-P return 67,guide,-43.60,-364.30,-20.37,3.63,"XF2 Heat exchanger halls, aft, floor",10.30
+CWH-P return 69,slide,-45.30,-368.59,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",14.59
+CWH-P return 70,guide,-45.30,-372.30,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",18.30
+CWH-P return 71,guide,-45.30,-375.27,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",21.27
+CWH-P return 72,guide,-45.30,-378.98,-16.20,5.12,EW1 Engine halls to reactor and heat exchangers,24.98
+CWH-P return 73,guide,-43.83,-380.60,-16.20,3.50,EW1 Engine halls to reactor and heat exchangers,26.60
+CWH-P return 74,guide,-41.83,-380.60,-16.20,3.50,EW1 Engine halls to reactor and heat exchangers,26.60
+CWH-P return 75,guide,-38.40,-380.60,-17.73,1.10,SW2-P Double wall SW2,26.60
+CWH-P return 76,guide,-38.40,-380.60,-20.51,1.10,SW2-P Double wall SW2,26.60
+CWH-P return 78,guide,-40.50,-380.60,-17.62,3.20,SW2-P Double wall SW2,26.60
+CWH-P return 79,guide,-40.50,-380.60,-20.47,3.20,SW2-P Double wall SW2,26.60
+CWH-P return 81,guide,-60.60,-369.20,-18.62,5.38,"XF2 Heat exchanger halls, aft, floor",15.20
+CWH-P return 83,guide,-74.80,-369.35,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",15.35
+CWH-P return 84,guide,-74.80,-374.60,-16.20,7.80,"XF2 Heat exchanger halls, aft, floor",15.58
+CWH-P return 85,guide,-74.80,-379.10,-16.20,5.00,EW1 Engine halls to reactor and heat exchangers,15.58
+CWH-P return 86,guide,-74.80,-381.60,-18.70,2.50,EW1 Engine halls to reactor and heat exchangers,17.66
+CWH-P flow 1,guide,-41.25,-366.50,-15.50,3.95,SW2-P Double wall SW2,12.50
+CWH-P flow 2,guide,-44.48,-366.50,-15.50,7.18,SW2-P Double wall SW2,12.50
+CWH-P flow 3,guide,-48.63,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-P flow 4,guide,-53.67,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-P flow 5,guide,-58.72,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-P flow 6,guide,-65.23,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-P flow 7,stop,-71.77,-366.50,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",12.50
+CWH-P flow 8,slide,-75.70,-365.10,-15.50,7.30,"XW3 Heat exchangers, aft, outer side",11.10
+CWH-P flow 9,stop,-76.40,-363.30,-12.11,6.60,"XW3 Heat exchangers, aft, outer side",9.30
+CWH-P flow 10,guide,-76.40,-363.30,-4.67,6.60,"XW3 Heat exchangers, aft, outer side",8.30
+CWH-P flow 11,guide,-76.40,-363.30,2.78,6.60,"XW3 Heat exchangers, aft, outer side",7.87
+CWH-P flow 12,guide,-76.40,-363.30,10.23,6.60,"XW3 Heat exchangers, aft, outer side",7.71
+CWH-P flow 13,guide,-76.40,-363.30,16.93,6.60,"XW3 Heat exchangers, aft, outer side",8.56
+CWH-P flow 14,guide,-76.40,-363.30,24.37,0.00,"XR2 Heat exchanger halls, aft, roof",9.30
+CWH-P flow 15,guide,-76.40,-363.30,31.82,5.82,"XR2 Heat exchanger halls, aft, roof",9.30
+CWH-P flow 16,guide,-76.40,-363.30,39.27,13.27,"XR2 Heat exchanger halls, aft, roof",6.01
+CWH-P flow 17,slide,-76.40,-363.30,46.71,18.95,"TT1 Truss TT1, post",0.25
+CWH-P flow 53,guide,-77.10,-367.97,-15.50,5.90,"XW3 Heat exchangers, aft, outer side",13.73
+CWH-P flow 54,guide,-77.10,-371.66,-15.50,5.90,"XW3 Heat exchangers, aft, outer side",13.73
+CWH-P flow 55,guide,-78.30,-364.30,-17.08,4.70,"XW3 Heat exchangers, aft, outer side",10.30
+CWH-P flow 56,guide,-78.30,-364.30,-19.24,4.70,"XW3 Heat exchangers, aft, outer side",10.30
+CWH-P flow 58,guide,-78.30,-373.30,-17.08,4.70,"XW3 Heat exchangers, aft, outer side",14.62
+CWH-P flow 59,guide,-78.30,-373.30,-19.24,4.70,"XW3 Heat exchangers, aft, outer side",15.71
+CWH-P flow 61,guide,-38.90,-364.30,-17.01,1.60,SW2-P Double wall SW2,10.30
+CWH-P flow 62,guide,-38.90,-364.30,-20.36,1.60,SW2-P Double wall SW2,10.30
+CWH-P flow 64,guide,-43.20,-364.30,-17.01,5.90,SW2-P Double wall SW2,10.30
+CWH-P flow 65,guide,-43.20,-364.30,-20.36,3.64,"XF2 Heat exchanger halls, aft, floor",10.30
+CWH-P flow 67,slide,-45.75,-367.94,-15.50,8.45,SW2-P Double wall SW2,13.94
+CWH-P flow 68,guide,-45.75,-371.54,-15.50,8.45,SW2-P Double wall SW2,17.54
+CWH-P flow 69,guide,-45.75,-375.13,-15.50,8.45,SW2-P Double wall SW2,21.13
+CWH-P flow 70,guide,-45.75,-378.73,-15.50,5.37,EW1 Engine halls to reactor and heat exchangers,24.73
+CWH-P flow 71,guide,-44.27,-380.30,-15.50,3.80,EW1 Engine halls to reactor and heat exchangers,26.30
+CWH-P flow 72,guide,-42.25,-380.30,-15.50,3.80,EW1 Engine halls to reactor and heat exchangers,26.30
+CWH-P flow 73,guide,-38.80,-380.30,-17.03,1.50,SW2-P Double wall SW2,26.30
+CWH-P flow 74,guide,-38.80,-380.30,-20.51,1.50,SW2-P Double wall SW2,26.30
+CWH-P flow 76,guide,-40.90,-380.30,-16.92,3.60,SW2-P Double wall SW2,26.30
+CWH-P flow 77,guide,-40.90,-380.30,-20.48,3.52,"XF2 Heat exchanger halls, aft, floor",26.30
+CWH-P flow 79,slide,-61.60,-367.65,-15.50,8.50,"XF2 Heat exchanger halls, aft, floor",13.65
+CWH-P flow 80,guide,-61.60,-369.20,-18.60,5.40,"XF2 Heat exchanger halls, aft, floor",15.20
+CWH-P flow 82,guide,-75.40,-368.73,-15.50,7.60,"XW3 Heat exchangers, aft, outer side",14.66
+CWH-P flow 83,guide,-75.40,-373.92,-15.50,7.60,"XW3 Heat exchangers, aft, outer side",14.66
+CWH-P flow 84,guide,-75.40,-379.12,-15.50,4.98,EW1 Engine halls to reactor and heat exchangers,14.66
+CWH-P flow 85,guide,-75.40,-381.60,-17.24,2.50,EW1 Engine halls to reactor and heat exchangers,16.10
+CWH-P flow 86,guide,-75.40,-381.60,-20.21,2.50,EW1 Engine halls to reactor and heat exchangers,17.57
+ammonia flow 40,guide,30.00,-204.42,-43.79,3.99,FL3 Floor FL3 of the jump hall,0.19
+ammonia flow 42,"slide, spring hanger",30.00,-214.25,-42.87,3.07,FL3 Floor FL3 of the jump hall,0.93
+ammonia flow 43,guide,30.00,-217.39,-43.03,3.23,FL3 Floor FL3 of the jump hall,0.18
+ammonia flow 44,guide,30.00,-222.23,-44.48,4.68,FL3 Floor FL3 of the jump hall,0.18
+ammonia flow 45,guide,30.00,-227.14,-45.95,6.15,FL3 Floor FL3 of the jump hall,0.17
+ammonia flow 46,guide,30.00,-232.14,-47.45,7.65,FL3 Floor FL3 of the jump hall,0.10
+ammonia flow 47,guide,30.00,-237.10,-48.94,9.14,FL3 Floor FL3 of the jump hall,0.13
+ammonia flow 48,guide,30.00,-242.00,-50.41,10.61,FL3 Floor FL3 of the jump hall,0.09
+ammonia flow 49,guide,30.00,-247.36,-52.05,12.25,FL3 Floor FL3 of the jump hall,0.09
+ammonia flow 50,guide,30.00,-252.16,-52.94,13.14,FL3 Floor FL3 of the jump hall,0.07
+ammonia flow 51,guide,30.00,-255.84,-53.23,13.43,FL3 Floor FL3 of the jump hall,0.08
+ammonia flow 52,guide,30.00,-260.16,-53.55,13.75,FL3 Floor FL3 of the jump hall,0.09
+ammonia flow 92,guide,-30.00,-204.42,-43.79,3.99,FL3 Floor FL3 of the jump hall,0.19
+ammonia flow 94,"slide, spring hanger",-30.00,-214.25,-42.87,3.07,FL3 Floor FL3 of the jump hall,0.93
+ammonia flow 95,guide,-30.00,-217.39,-43.03,3.23,FL3 Floor FL3 of the jump hall,0.18
+ammonia flow 96,guide,-30.00,-222.23,-44.48,4.68,FL3 Floor FL3 of the jump hall,0.18
+ammonia flow 97,guide,-30.00,-227.14,-45.95,6.15,FL3 Floor FL3 of the jump hall,0.17
+ammonia flow 98,guide,-30.00,-232.14,-47.45,7.65,FL3 Floor FL3 of the jump hall,0.10
+ammonia flow 99,guide,-30.00,-237.10,-48.94,9.14,FL3 Floor FL3 of the jump hall,0.13
+ammonia flow 100,guide,-30.00,-242.00,-50.41,10.61,FL3 Floor FL3 of the jump hall,0.09
+ammonia flow 101,guide,-30.00,-247.36,-52.05,12.25,FL3 Floor FL3 of the jump hall,0.09
+ammonia flow 102,guide,-30.00,-252.16,-52.94,13.14,FL3 Floor FL3 of the jump hall,0.07
+ammonia flow 103,guide,-30.00,-255.84,-53.23,13.43,FL3 Floor FL3 of the jump hall,0.08
+ammonia flow 104,guide,-30.00,-260.16,-53.55,13.75,FL3 Floor FL3 of the jump hall,0.09
+ammonia return 40,guide,29.00,-203.77,-43.79,3.99,FL3 Floor FL3 of the jump hall,0.20
+ammonia return 41,guide,29.00,-209.70,-43.79,3.99,FL3 Floor FL3 of the jump hall,0.20
+ammonia return 42,guide,29.00,-214.25,-42.87,3.07,FL3 Floor FL3 of the jump hall,0.93
+ammonia return 43,guide,29.00,-217.39,-43.03,3.23,FL3 Floor FL3 of the jump hall,0.18
+ammonia return 44,guide,29.00,-222.23,-44.48,4.68,FL3 Floor FL3 of the jump hall,0.18
+ammonia return 45,guide,29.00,-227.14,-45.95,6.15,FL3 Floor FL3 of the jump hall,0.17
+ammonia return 46,guide,29.00,-232.14,-47.45,7.65,FL3 Floor FL3 of the jump hall,0.10
+ammonia return 47,guide,29.00,-237.10,-48.94,9.14,FL3 Floor FL3 of the jump hall,0.13
+ammonia return 48,guide,29.00,-242.00,-50.41,10.61,FL3 Floor FL3 of the jump hall,0.09
+ammonia return 49,guide,29.00,-247.36,-52.05,12.25,FL3 Floor FL3 of the jump hall,0.09
+ammonia return 50,guide,29.00,-252.16,-52.94,13.14,FL3 Floor FL3 of the jump hall,0.07
+ammonia return 51,guide,29.00,-255.84,-53.23,13.43,FL3 Floor FL3 of the jump hall,0.08
+ammonia return 52,guide,29.00,-260.16,-53.55,13.75,FL3 Floor FL3 of the jump hall,0.09
+ammonia return 92,guide,-29.00,-203.77,-43.79,3.99,FL3 Floor FL3 of the jump hall,0.20
+ammonia return 93,guide,-29.00,-209.70,-43.79,3.99,FL3 Floor FL3 of the jump hall,0.20
+ammonia return 94,guide,-29.00,-214.25,-42.87,3.07,FL3 Floor FL3 of the jump hall,0.93
+ammonia return 95,guide,-29.00,-217.39,-43.03,3.23,FL3 Floor FL3 of the jump hall,0.18
+ammonia return 96,guide,-29.00,-222.23,-44.48,4.68,FL3 Floor FL3 of the jump hall,0.18
+ammonia return 97,guide,-29.00,-227.14,-45.95,6.15,FL3 Floor FL3 of the jump hall,0.17
+ammonia return 98,guide,-29.00,-232.14,-47.45,7.65,FL3 Floor FL3 of the jump hall,0.10
+ammonia return 99,guide,-29.00,-237.10,-48.94,9.14,FL3 Floor FL3 of the jump hall,0.13
+ammonia return 100,guide,-29.00,-242.00,-50.41,10.61,FL3 Floor FL3 of the jump hall,0.09
+ammonia return 101,guide,-29.00,-247.36,-52.05,12.25,FL3 Floor FL3 of the jump hall,0.09
+ammonia return 102,guide,-29.00,-252.16,-52.94,13.14,FL3 Floor FL3 of the jump hall,0.07
+ammonia return 103,guide,-29.00,-255.84,-53.23,13.43,FL3 Floor FL3 of the jump hall,0.08
+ammonia return 104,guide,-29.00,-260.16,-53.55,13.75,FL3 Floor FL3 of the jump hall,0.09
+JHW-P return 1,"slide, spring hanger",-29.00,-260.75,-33.20,2.80,FL3 Floor FL3 of the jump hall,10.25
+JHW-P return 2,"slide, spring hanger",-31.78,-260.75,-33.20,2.80,FL3 Floor FL3 of the jump hall,10.25
+JHW-P return 3,slide,-34.70,-260.75,-30.75,5.25,FL3 Floor FL3 of the jump hall,10.25
+JHW-P return 4,guide,-34.70,-260.75,-25.52,10.48,FL3 Floor FL3 of the jump hall,10.25
+JHW-P return 5,guide,-34.70,-260.75,-20.29,14.36,OXY Wall frame OW1,10.25
+JHW-P return 6,guide,-34.70,-260.75,-15.06,12.35,TB1-P Tie TB1,10.25
+JHW-P return 7,guide,-34.70,-260.75,-10.58,9.56,TB1-P Tie TB1,10.25
+JHW-P return 8,guide,-34.70,-260.75,-5.35,8.40,TB1-P Tie TB1,10.25
+JHW-P return 9,"stop, spring hanger",-34.70,-260.75,-0.12,8.44,TB1-P Tie TB1,10.25
+JHW-P return 10,guide,-34.70,-260.75,5.12,8.40,TB1-P Tie TB1,10.25
+JHW-P return 11,guide,-34.70,-260.75,10.35,8.40,TB1-P Tie TB1,10.25
+JHW-P return 12,guide,-34.70,-260.75,15.58,8.40,TB1-P Tie TB1,10.25
+JHW-P return 13,guide,-34.70,-260.75,20.06,8.65,TB1-P Tie TB1,10.25
+JHW-P return 14,guide,-34.70,-260.75,25.29,11.12,TB1-P Tie TB1,10.25
+JHW-P return 15,guide,-34.70,-260.75,30.52,9.13,"PR1 Hydrogen halls, roof",10.25
+JHW-P return 16,guide,-34.70,-260.75,35.75,7.30,"PR1 Hydrogen halls, roof",10.25
+JHW-P return 17,"slide, spring hanger",-34.70,-258.30,38.20,7.30,"PR1 Hydrogen halls, roof",12.70
+JHW-P return 18,guide,-34.70,-253.08,38.20,7.30,"PR1 Hydrogen halls, roof",16.43
+JHW-P return 19,guide,-34.70,-247.86,38.20,7.30,"PR1 Hydrogen halls, roof",16.39
+JHW-P return 20,guide,-34.70,-242.63,38.20,7.30,"PR1 Hydrogen halls, roof",15.70
+JHW-P return 21,guide,-34.70,-237.41,38.20,7.75,"PR1 Hydrogen halls, roof",14.12
+JHW-P return 22,guide,-34.70,-232.19,38.20,10.69,"PR1 Hydrogen halls, roof",12.55
+JHW-P return 23,stop,-34.70,-226.96,38.20,14.94,"PR1 Hydrogen halls, roof",10.97
+JHW-P return 24,guide,-34.70,-222.49,38.20,18.97,"PR1 Hydrogen halls, roof",9.61
+JHW-P return 25,guide,-34.70,-217.26,38.20,23.88,"PR1 Hydrogen halls, roof",6.42
+JHW-P return 26,guide,-34.70,-212.04,38.20,28.90,"PR1 Hydrogen halls, roof",4.80
+JHW-P return 27,guide,-34.70,-206.82,38.20,33.97,"PR1 Hydrogen halls, roof",3.57
+JHW-P return 28,guide,-34.70,-201.59,38.20,39.10,"PR1 Hydrogen halls, roof",1.81
+JHW-P return 29,guide,-34.70,-196.37,38.20,38.36,"SR1 Spine cargo bays, roof and floor",2.77
+JHW-P return 30,guide,-34.70,-191.15,38.20,34.98,"SR1 Spine cargo bays, roof and floor",2.88
+JHW-P flow 1,guide,-29.18,-260.35,-32.85,3.15,FL3 Floor FL3 of the jump hall,10.65
+JHW-P flow 2,slide,-32.38,-260.35,-32.85,3.15,FL3 Floor FL3 of the jump hall,10.65
+JHW-P flow 3,guide,-34.25,-260.75,-30.41,5.59,FL3 Floor FL3 of the jump hall,10.25
+JHW-P flow 4,guide,-34.25,-260.75,-25.21,10.79,FL3 Floor FL3 of the jump hall,10.25
+JHW-P flow 5,guide,-34.25,-260.75,-20.00,14.36,OXY Wall frame OW1,10.25
+JHW-P flow 6,guide,-34.25,-260.75,-14.80,12.44,TB1-P Tie TB1,10.25
+JHW-P flow 7,guide,-34.25,-260.75,-10.34,9.80,TB1-P Tie TB1,10.25
+JHW-P flow 8,guide,-34.25,-260.75,-5.13,8.79,TB1-P Tie TB1,10.25
+JHW-P flow 9,"stop, spring hanger",-34.25,-260.75,0.07,8.86,TB1-P Tie TB1,10.25
+JHW-P flow 10,guide,-34.25,-260.75,5.28,8.79,TB1-P Tie TB1,10.25
+JHW-P flow 11,guide,-34.25,-260.75,10.48,8.79,TB1-P Tie TB1,10.25
+JHW-P flow 12,guide,-34.25,-260.75,15.69,8.79,TB1-P Tie TB1,10.25
+JHW-P flow 13,guide,-34.25,-260.75,20.15,9.05,TB1-P Tie TB1,10.25
+JHW-P flow 14,guide,-34.25,-260.75,25.35,11.46,TB1-P Tie TB1,10.25
+JHW-P flow 15,guide,-34.25,-260.75,30.56,9.47,"PR1 Hydrogen halls, roof",10.25
+JHW-P flow 16,guide,-34.25,-260.75,35.76,7.75,"PR1 Hydrogen halls, roof",10.25
+JHW-P flow 17,"slide, spring hanger",-34.25,-258.29,38.20,7.75,"PR1 Hydrogen halls, roof",12.71
+JHW-P flow 18,guide,-34.25,-253.04,38.20,7.75,"PR1 Hydrogen halls, roof",16.21
+JHW-P flow 19,guide,-34.25,-247.79,38.20,7.75,"PR1 Hydrogen halls, roof",16.17
+JHW-P flow 20,guide,-34.25,-242.55,38.20,7.75,"PR1 Hydrogen halls, roof",15.67
+JHW-P flow 21,guide,-34.25,-238.05,38.20,7.99,"PR1 Hydrogen halls, roof",14.32
+JHW-P flow 22,guide,-34.25,-232.80,38.20,10.58,"PR1 Hydrogen halls, roof",12.73
+JHW-P flow 23,stop,-34.25,-227.55,38.20,14.67,"PR1 Hydrogen halls, roof",11.15
+JHW-P flow 24,guide,-34.25,-222.30,38.20,19.32,"PR1 Hydrogen halls, roof",9.56
+JHW-P flow 25,guide,-34.25,-217.05,38.20,24.22,"PR1 Hydrogen halls, roof",6.28
+JHW-P flow 26,guide,-34.25,-211.80,38.20,29.25,"PR1 Hydrogen halls, roof",4.80
+JHW-P flow 27,guide,-34.25,-207.30,38.20,33.61,"PR1 Hydrogen halls, roof",3.97
+JHW-P flow 28,guide,-34.25,-202.06,38.20,38.72,"PR1 Hydrogen halls, roof",1.96
+JHW-P flow 29,guide,-34.25,-196.81,38.20,38.53,"SR1 Spine cargo bays, roof and floor",2.33
+JHW-P flow 30,guide,-34.25,-191.56,38.20,35.08,"SR1 Spine cargo bays, roof and floor",2.86
+JHW-P flow 31,guide,-32.64,-189.10,38.20,33.09,"SR1 Spine cargo bays, roof and floor",1.74
+JHW-P flow 32,guide,-28.43,-189.10,38.20,32.03,"SR1 Spine cargo bays, roof and floor",0.89
+CWF-24-1 return 2,guide,64.55,182.06,-1.50,1.04,24EN109 Deck beam DB5,24.25
+CWF-24-1 return 3,guide,63.00,182.06,-3.14,0.89,24EN109 Deck beam DB5,23.40
+CWF-24-1 return 4,guide,63.00,178.71,-5.40,1.22,24EN125 Deck beam DB4,20.09
+CWF-24-1 return 5,guide,63.00,171.37,-5.40,1.16,24EN129 Deck beam DB5,17.02
+CWF-24-1 return 6,guide,63.00,164.03,-5.40,1.05,24EN129 Deck beam DB5,13.65
+CWF-24-1 return 7,guide,63.00,157.42,-5.40,1.69,Deck beam DB1,7.42
+CWF-24-1 return 8,guide,63.00,150.07,-5.40,8.57,Deck beam DB1,0.07
+CWF-24-1 flow 2,guide,63.45,181.62,-3.14,1.07,24EN109 Deck beam DB5,23.06
+CWF-24-1 flow 3,guide,63.45,178.25,-5.40,1.18,24EN125 Deck beam DB4,19.74
+CWF-24-1 flow 4,guide,63.45,170.84,-5.40,1.01,24EN129 Deck beam DB5,16.64
+CWF-24-1 flow 5,guide,63.45,164.18,-5.40,1.01,24EN129 Deck beam DB5,13.53
+CWF-24-1 flow 6,guide,63.45,156.77,-5.40,2.16,Deck beam DB1,6.77
+CWF-24-1 flow 7,guide,63.45,150.10,-5.40,8.54,Deck beam DB1,0.10
+CWF-24-2 return 2,guide,-44.57,183.45,-3.14,0.95,24EN120 Deck beam DB5,26.68
+CWF-24-2 return 3,guide,-44.57,180.05,-5.40,1.24,24EN139 Deck beam DB5,25.07
+CWF-24-2 return 4,guide,-44.57,172.57,-5.40,0.93,24EN139 Deck beam DB5,21.07
+CWF-24-2 return 5,guide,-44.57,165.09,-5.40,0.97,24EN139 Deck beam DB5,13.86
+CWF-24-2 return 6,guide,-44.57,157.62,-5.40,1.47,Deck beam DB1,7.24
+CWF-24-2 return 7,guide,-44.57,150.14,-5.40,8.49,Deck beam DB1,0.14
+CWF-24-2 flow 2,guide,-44.12,183.45,-3.14,0.95,24EN120 Deck beam DB5,26.78
+CWF-24-2 flow 3,guide,-44.12,180.05,-5.40,1.24,24EN139 Deck beam DB5,25.19
+CWF-24-2 flow 4,guide,-44.12,172.57,-5.40,0.93,24EN139 Deck beam DB5,20.98
+CWF-24-2 flow 5,guide,-44.12,165.09,-5.40,0.97,24EN139 Deck beam DB5,13.72
+CWF-24-2 flow 6,guide,-44.12,157.62,-5.40,1.59,Deck beam DB1,6.97
+CWF-24-2 flow 7,guide,-44.12,150.14,-5.40,8.51,Deck beam DB1,0.14
+CWF-24-3 return 2,guide,41.08,162.77,-1.50,1.05,24EN131 Deck beam DB5,10.82
+CWF-24-3 return 3,guide,39.50,162.77,-3.14,0.90,24EN131 Deck beam DB5,10.77
+CWF-24-3 return 4,guide,39.50,160.18,-5.40,1.21,Deck beam DB1,8.18
+CWF-24-3 return 5,guide,39.50,154.38,-5.40,4.34,Deck beam DB1,2.38
+CWF-24-3 return 6,guide,39.50,149.30,-5.40,9.33,Deck beam DB1,0.45
+CWF-24-3 flow 2,guide,39.95,162.33,-3.14,1.09,24EN131 Deck beam DB5,10.33
+CWF-24-3 flow 3,guide,39.95,159.70,-5.40,1.12,Deck beam DB1,7.70
+CWF-24-3 flow 4,guide,39.95,154.53,-5.40,4.17,Deck beam DB1,2.53
+CWF-24-3 flow 5,guide,39.95,149.36,-5.40,9.26,Deck beam DB1,0.64
+CWF-24-4 return 2,guide,-57.03,182.06,-1.50,1.04,24EN121 Deck beam DB5,26.80
+CWF-24-4 return 3,guide,-58.60,182.06,-3.14,0.89,24EN121 Deck beam DB5,24.89
+CWF-24-4 return 4,guide,-58.60,178.71,-5.40,1.20,24EN126 Deck beam DB4,21.58
+CWF-24-4 return 5,guide,-58.60,171.37,-5.40,1.14,24EN140 Deck beam DB5,18.50
+CWF-24-4 return 6,guide,-58.60,164.03,-5.40,1.03,24EN140 Deck beam DB5,14.03
+CWF-24-4 return 7,guide,-58.60,157.42,-5.40,1.69,Deck beam DB1,7.42
+CWF-24-4 return 8,guide,-58.60,150.07,-5.40,8.57,Deck beam DB1,0.07
+CWF-24-4 flow 2,guide,-58.15,181.62,-3.14,1.07,24EN121 Deck beam DB5,24.85
+CWF-24-4 flow 3,guide,-58.15,178.25,-5.40,1.20,24EN126 Deck beam DB4,21.54
+CWF-24-4 flow 4,guide,-58.15,170.84,-5.40,1.03,24EN140 Deck beam DB5,18.44
+CWF-24-4 flow 5,guide,-58.15,164.18,-5.40,1.03,24EN140 Deck beam DB5,14.18
+CWF-24-4 flow 6,guide,-58.15,156.77,-5.40,2.16,Deck beam DB1,6.77
+CWF-24-4 flow 7,guide,-58.15,150.10,-5.40,8.54,Deck beam DB1,0.10
+CWF-24-5 return 2,guide,53.53,183.45,-3.14,0.95,24EN110 Deck beam DB5,26.15
+CWF-24-5 return 3,guide,53.53,180.05,-5.40,1.24,24EN130 Deck beam DB5,23.86
+CWF-24-5 return 4,guide,53.53,172.57,-5.40,0.93,24EN130 Deck beam DB5,20.72
+CWF-24-5 return 5,guide,53.53,165.09,-5.40,0.97,24EN130 Deck beam DB5,15.09
+CWF-24-5 return 6,guide,53.53,157.62,-5.40,1.61,Deck beam DB1,7.62
+CWF-24-5 return 7,guide,53.53,150.14,-5.40,8.51,Deck beam DB1,0.14
+CWF-24-5 flow 2,guide,53.98,183.45,-3.14,0.95,24EN110 Deck beam DB5,26.20
+CWF-24-5 flow 3,guide,53.98,180.05,-5.40,1.24,24EN130 Deck beam DB5,23.70
+CWF-24-5 flow 4,guide,53.98,172.57,-5.40,0.93,24EN130 Deck beam DB5,20.57
+CWF-24-5 flow 5,guide,53.98,165.09,-5.40,0.97,24EN130 Deck beam DB5,15.09
+CWF-24-5 flow 6,guide,53.98,157.62,-5.40,1.50,Deck beam DB1,7.62
+CWF-24-5 flow 7,guide,53.98,150.14,-5.40,8.49,Deck beam DB1,0.14
+CWF-24-6 return 2,guide,-33.55,162.77,-1.50,1.05,24EN138 Deck beam DB5,10.77
+CWF-24-6 return 3,guide,-35.10,162.77,-3.14,0.90,24EN138 Deck beam DB5,10.77
+CWF-24-6 return 4,guide,-35.10,160.18,-5.40,1.12,Deck beam DB1,8.18
+CWF-24-6 return 5,guide,-35.10,154.38,-5.40,4.32,Deck beam DB1,2.38
+CWF-24-6 return 6,guide,-35.10,149.30,-5.40,9.32,Deck beam DB1,0.70
+CWF-24-6 flow 2,guide,-34.65,162.33,-3.14,1.09,24EN138 Deck beam DB5,10.33
+CWF-24-6 flow 3,guide,-34.65,159.70,-5.40,1.23,Deck beam DB1,7.70
+CWF-24-6 flow 4,guide,-34.65,154.53,-5.40,4.20,Deck beam DB1,2.53
+CWF-24-6 flow 5,guide,-34.65,149.36,-5.40,9.27,Deck beam DB1,0.64
+CWA-03-1 return 2,guide,-10.17,-305.25,83.22,3.25,04RC09 Deck beam DB5,0.78
+CWA-03-1 return 6,guide,-10.17,-283.25,85.15,5.17,04RC04 Deck beam DB5,0.55
+CWA-03-1 flow 2,guide,-9.83,-305.26,83.22,3.25,04RC09 Deck beam DB5,0.78
+CWA-03-1 flow 6,guide,-9.83,-283.26,85.15,5.17,04RC04 Deck beam DB5,0.55
+CWA-04-2 return 2,guide,10.03,-293.46,78.30,1.34,04RC08 Deck beam DB5,5.70
+CWA-04-2 return 3,guide,10.03,-298.49,78.30,1.36,04RC08 Deck beam DB5,5.70
+CWA-04-2 return 4,guide,10.03,-303.52,78.30,1.28,04RC08 Deck beam DB5,5.70
+CWA-04-2 return 5,"stop, spring hanger",10.03,-306.00,81.62,1.66,04RC10 Deck beam DB5,2.38
+CWA-04-2 return 9,guide,10.03,-284.00,85.15,5.21,04RC05 Deck beam DB5,0.55
+CWA-04-2 flow 2,guide,10.48,-293.86,78.30,1.30,04RC08 Deck beam DB5,5.70
+CWA-04-2 flow 3,guide,10.48,-298.29,78.30,1.35,04RC08 Deck beam DB5,5.70
+CWA-04-2 flow 4,guide,10.48,-303.46,78.30,1.30,04RC08 Deck beam DB5,5.70
+CWA-04-2 flow 5,"stop, spring hanger",10.48,-306.00,81.62,1.66,04RC10 Deck beam DB5,2.38
+CWA-04-2 flow 9,guide,10.48,-284.00,85.15,5.21,04RC05 Deck beam DB5,0.55
+CWA-05-3 return 2,guide,11.99,-293.67,74.30,1.23,05RC08 Deck beam DB5,9.70
+CWA-05-3 return 3,guide,11.99,-298.17,74.30,1.23,05RC08 Deck beam DB5,9.70
+CWA-05-3 return 4,guide,11.99,-303.42,74.30,1.23,05RC08 Deck beam DB5,9.70
+CWA-05-3 return 5,guide,10.32,-306.00,74.30,1.26,05RC10 Deck beam DB5,9.70
+CWA-05-3 return 6,"stop, spring hanger",8.65,-306.00,76.77,0.83,05RC10 Deck beam DB5,7.23
+CWA-05-3 return 7,guide,8.65,-306.00,82.48,2.51,04RC10 Deck beam DB5,1.52
+CWA-05-3 flow 2,guide,11.65,-293.69,74.65,0.88,05RC08 Deck beam DB5,9.35
+CWA-05-3 flow 3,guide,11.65,-298.18,74.65,0.88,05RC08 Deck beam DB5,9.35
+CWA-05-3 flow 4,guide,11.65,-303.42,74.65,0.88,05RC08 Deck beam DB5,9.35
+CWA-05-3 flow 5,guide,10.06,-306.00,74.65,0.92,05RC10 Deck beam DB5,9.35
+CWA-05-3 flow 6,"stop, spring hanger",9.10,-306.00,77.20,1.25,05RC10 Deck beam DB5,6.80
+CWA-05-3 flow 7,guide,9.10,-306.00,82.40,2.44,04RC10 Deck beam DB5,1.60
+CWA-06-4 return 2,guide,-11.97,-306.00,70.30,1.23,06RC10 Deck beam DB5,8.37
+CWA-06-4 return 3,guide,-7.87,-306.00,70.30,1.24,06RC10 Deck beam DB5,8.37
+CWA-06-4 return 4,guide,-6.17,-306.00,72.84,0.90,06RC10 Deck beam DB5,10.90
+CWA-06-4 return 5,"stop, spring hanger",-6.17,-306.00,77.26,1.31,05RC09 Deck beam DB5,6.74
+CWA-06-4 return 6,guide,-6.17,-306.00,82.41,2.44,04RC09 Deck beam DB5,1.59
+CWA-06-4 return 10,guide,-6.17,-284.00,85.15,5.21,04RC04 Deck beam DB5,0.55
+CWA-06-4 flow 2,guide,-10.15,-306.00,70.65,0.92,06RC10 Deck beam DB5,8.72
+CWA-06-4 flow 3,guide,-6.97,-306.00,73.13,1.18,06RC10 Deck beam DB5,10.87
+CWA-06-4 flow 4,"stop, spring hanger",-6.97,-306.00,78.16,1.40,04RC09 Deck beam DB5,5.84
+CWA-06-4 flow 5,guide,-6.97,-306.00,82.47,2.50,04RC09 Deck beam DB5,1.53
+CWA-06-4 flow 9,guide,-6.97,-284.00,85.15,5.21,04RC04 Deck beam DB5,0.55
+CWF-FAB return 2,guide,-39.40,161.33,-5.40,1.25,Deck beam DB1,9.33
+CWF-FAB return 3,guide,-39.40,155.36,-5.40,3.43,Deck beam DB1,3.36
+CWF-FAB return 4,guide,-39.40,149.39,-5.40,9.25,Deck beam DB1,0.32
+CWF-FAB flow 2,guide,-39.85,161.33,-5.40,1.13,Deck beam DB1,9.33
+CWF-FAB flow 3,guide,-39.85,155.36,-5.40,3.38,Deck beam DB1,3.36
+CWF-FAB flow 4,guide,-39.85,149.39,-5.40,9.23,Deck beam DB1,0.61

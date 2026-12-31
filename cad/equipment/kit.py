@@ -66,6 +66,11 @@ def invalid(s):
     while e.More():
         q = e.Current(); e.Next()
         if not BRepCheck_Analyzer(q).IsValid(): yield vol(q)
+def vols(s):
+    """volume, added up solid by solid: thousands of thin pipes far from zero in one integral are off by more than the check allows"""
+    from OCP.TopExp import TopExp_Explorer; from OCP.TopAbs import TopAbs_SOLID; e = TopExp_Explorer(s, TopAbs_SOLID); o = []
+    while e.More(): o.append(vol(e.Current())); e.Next()
+    return sum(o) if o else vol(s)
 def write(name, parts, places=None):
     """STEP file; places: several copies of the whole machine"""
     d = TDocStd_Document(XS('XCAF')); st = XCAFDoc_DocumentTool.ShapeTool_s(d.Main()); ct = XCAFDoc_DocumentTool.ColorTool_s(d.Main()); st.SetAutoNaming_s(False); top = st.NewShape(); TDataStd_Name.Set_s(top, XS(name))
@@ -74,9 +79,9 @@ def write(name, parts, places=None):
         for i, t in enumerate(p.at): q = st.AddComponent(top, l, TopLoc_Location(t)); TDataStd_Name.Set_s(q, XS(f'{p.name} {i+1}' if len(p.at) > 1 else p.name))
     if places:
         a = st.NewShape(); TDataStd_Name.Set_s(a, XS(name+', all')); [TDataStd_Name.Set_s(st.AddComponent(a, top, TopLoc_Location(t)), XS(n)) for n, t in places]
-    st.UpdateAssemblies(); path = f'{HERE}/step/{name}.step'; w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(d, STEPControl_AsIs); w.Write(path); want = sum(p.v*len(p.at) for p in parts)*(len(places) if places else 1)
-    r = STEPControl_Reader(); r.ReadFile(path); r.TransferRoots(); s = r.OneShape(); got = vol(s); bad = [] if BRepCheck_Analyzer(s).IsValid() else [f'{v:.6f}' for v in invalid(s)]; bad and print('   not valid after reading, m3 each:', sorted(set(bad)), {p.name for p in parts for v in bad if abs(p.v-float(v)) < 2e-6}, flush=True)
-    if bad: from OCP.ShapeFix import ShapeFix_Shape; f = ShapeFix_Shape(s); f.Perform(); s = f.Shape(); got = vol(s)      # the usual repair of a CAD reader; curves where two cylinders meet can need it when a part stands far from zero
+    st.UpdateAssemblies(); path = f'{HERE}/step/{name}.step'; w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(d, STEPControl_AsIs); w.Write(path); want = sum(vols(p.shape)*len(p.at) for p in parts)*(len(places) if places else 1)
+    r = STEPControl_Reader(); r.ReadFile(path); r.TransferRoots(); s = r.OneShape(); got = vols(s); bad = [] if BRepCheck_Analyzer(s).IsValid() else [f'{v:.6f}' for v in invalid(s)]; bad and print('   not valid after reading, m3 each:', sorted(set(bad)), {p.name for p in parts for v in bad if abs(p.v-float(v)) < 2e-6}, flush=True)
+    if bad: from OCP.ShapeFix import ShapeFix_Shape; f = ShapeFix_Shape(s); f.Perform(); s = f.Shape(); got = vols(s)      # the usual repair of a CAD reader; curves where two cylinders meet can need it when a part stands far from zero
     assert BRepCheck_Analyzer(s).IsValid() and abs(got/want-1) < 1e-4, f'{path} does not read back: {got:.2f} m3 for {want:.2f}'      # the file is read again and compared
     return f'{path} read back, {got:,.1f} m3, valid'+(' after the usual repair on reading' if bad else '')
 def schedule(name, parts):

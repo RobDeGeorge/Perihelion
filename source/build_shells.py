@@ -204,7 +204,9 @@ class Room:
         elif y in ('Pump room', 'Tank room'): s.along(1.5, .85, 1.0, pump, gap=.5, most=6); s.along(1.5, 1.5, 2.1, tank(.6, 2.2, OFF), most=2)
         elif y in ('Warehouse', 'Cold room'): s.rows(2.7, 1.1, 1.9, pallets)
         elif y == 'Parts store': s.rows(1.62, .55, 1.3, shelf)
-        elif y == 'Freight lobby': s.rows(2.7, 1.1, 3.2, pallets, wall=1.6)
+        elif y == 'Freight lobby':
+            s.rows(2.7, 1.1, 3.2, pallets, wall=1.6)
+            if s.id == '23EN43': e = next(e for e in s.edges if e['door']); u = e['cut'][0][1]+.75; import notices; notices.balance(S, T3(e['a']+e['t']*u+e['n']*.02, s.z+1.6), T3(-e['t'], 0))
         elif y == 'Switchgear room': s.rows(1.0, 1.4, 1.9, gear, wall=1.3); s.along(.8, .5, 2.0, cabinet(.8, .5, 2.0, GREY, True), most=4)
         elif y == 'Battery room': s.rows(1.18, .7, 1.25, battery)
         elif y == 'Chiller room': s.rows(5.4, 1.7, 1.7, chiller, 6, 1.5); s.along(1.5, .85, 1.0, pump, gap=.7, most=6); s.along(.8, .5, 2.0, cabinet(.8, .5, 2.0, GREY, True), most=3)
