@@ -107,7 +107,7 @@ Spawn each section with no offset, like the hangar. Copy `src/interior.rs` and `
 - **Ways out of the big halls**: stairs E go down to the vehicle hold, F and A serve the fore stores, A the fabrication hall and, along the corridor on deck 22, both water tanks. Stairs K climb from the cold store to an escape gallery on deck 25, which leads to stairs H. Stairs L join both engine halls and both engine plants with decks 3 to 7.
 - **Extra stairs**: M and N serve the engine house on decks 3 to 7, P goes from deck 7 down to the aft lobby on deck 23, and Q stands at the aft end of the command tower on decks 10 to 14. Seven rooms at that end have their door nearer to the stairs; `source/door_move.py` lists them and slides the wall, and five of them have a model of their own (`DOOR=09TA01 python build_room.py tex out 0 hydro`).
 - **Columns**: 20 in the vehicle hold and 12 in the cold store, 0.90 m square, carry the decks above. `COLS` in `halls.py` lists them. The cranes run between the two rows.
-- **Pressure doors**: every doorway from a big hall to the stairs, the main corridor or the next hall has two sliding leaves. The ways to the cold store and the fore stores have insulated ones, 3.2 m wide and 28 cm thick. They open as you walk up and shut behind you. All are in one file, `interior_gates.glb`, with a node `Gate_<number>_<A|B>` per leaf that slides along its own X (`build_gates.py`, `gates.rs`).
+- **Pressure doors**: every doorway from a big hall to the stairs, the main corridor or the next hall has two sliding leaves. The ways to the cold store and the fore stores have insulated ones, 3.2 m wide and 28 cm thick. They open as you walk up and shut behind you. All are in one file, `interior_gates.glb`, with a node `Gate_<number>_<A|B>` per leaf that slides along its own X, or, with the extra `swing`, turns about its origin by that angle: the doors of the generator cells (`build_gates.py`, `gates.rs`).
 - **Refuges**: 138 small safe rooms with air for 24 hours, 78 of them built into the walls of the halls. Nobody in a hall has to walk more than 60 m to a stair or a refuge. `halls.py` lists them (`WAYS`, `REFUGES`) and `escape.py` builds them.
 - **Lifts**: `Lift_<core>_<n>` with its `stops` heights, and `LiftDoor_*` leaves. Waiting at a door calls the car.
 - **Room doors**: `RoomDoor_<room id>`, one per room (two leaves on wide ones), shut and solid while the room is not built. Doors to built rooms have a green light, no collision of their own, and a `slide` distance along their local X; `src/rooms.rs` moves them.
@@ -169,20 +169,22 @@ Seven: two each on decks 8 and 12, three on deck 36 by the hangar. Each is 23.7 
 - **Change it**: `source/lounge.py` is the model. `python build_room.py tex out 0 lounge renders bar,films` also draws pictures of it.
 
 ## Machinery rooms
-Twenty-one, four of them generator rooms with a model of their own (next section): 17 in the reactor housing and four in the equator gallery. Each is 23.7 m long with three windows; the equator ones have only one that sees out, so the other two are shuttered (`Shutter_1` to `Shutter_3`, listed per room as `shut`).
+Twenty-one, four of them empty since the generators moved out (next section): 17 in the reactor housing and four in the equator gallery. Each is 23.7 m long with three windows; the equator ones have only one that sees out, so the other two are shuttered (`Shutter_1` to `Shutter_3`, listed per room as `shut`).
 
 - **Layout**: a turbine and generator behind a rail, with a pipe wall, control panel and switch cabinets facing it; four pumps, two coolers and parts shelves at the other end, and a 2.3 m air fan in the end wall. A workbench sits under the windows.
 - **Moving parts**: `Spin_<axis>_<speed>_<name>` nodes turn about their own axis (X, Y or Z in Bevy's axes), speed in tenths of a radian per second: `Spin_X_22_Fan` is 2.2 rad/s about X. The fan, the turbine shaft and the four pump couplings use it. `rooms.rs` turns any node named this way, so other rooms can use it too.
 - **Settings**: `Setting_A` all well, `Setting_B` a rotor stripped down for repair, `Setting_C` a leaking cooler and a hidden hammock.
 - **Change it**: `source/mach.py` is the model. `python build_room.py tex out 0 mach renders turbine,fan` also draws pictures of it.
 
-## Generator rooms
-Four of the machinery rooms on deck 6 (06RS04, 06RS07, 06RP04, 06RP07) have a model of their own, `source/genroom.py`, because their coolant is liquid sodium: nothing in them holds water. They keep the type "Machinery room" in the plans.
+## Generators
+Four turbine generators of 5,500 kW stand round the foot of the reactor, on floor -32 of the reactor hall: A1 starboard, A2 bow, B1 port, B2 stern. `source/gencell.py` models one cell with its machine; `PLACES` turns it round the core in steps of 90 degrees. The numbers come from `cad/COORDINATION.md`, round 4, and the CAD solids of the machine.
 
-- **Machine**: turbine, gear, 5,500 kW generator and exciter on one frame, 6.8 x 2.2 x 2.6 m, placed as in the CAD model (`cad/equipment/generators.py`). The turbine's pipe ends are capped, because its working fluid is not decided. The floor in front of the exciter stays free so that the rotor can be drawn out.
-- **Safety**: two jacketed sodium pipes with a drip tray, four argon nozzles, an overpressure outlet through the hull (`GEN_OUT` in `source/halls.py`), horn, red light, hold button, and powder and sand for burning metal.
-- **Doors**: gas tight, hinged, over a sill of 0.10 m, also at the two argon stores 06RS06 and 06RP06. In the game a `RoomDoor_` node with the extra `swing` turns about its origin by that angle instead of sliding.
-- **Settings**: `Setting_A` has the coolers behind the wall at +x (06RS07, 06RP07), `Setting_B` at -x.
+- **Cell**: closed steel room, 14.6 x 6.15 m outside and 3.8 m high inside, with two hinged doors over a sill of 0.10 m on the side away from the reactor. Roof panels lift off; every second bay has eight light flaps that a burst duct pushes open. The hood over the roof is closed at the sides and has a top of wire mesh that cools the gas.
+- **Machine**: vessel with cooler and recuperator, turbine, compressor, gear, generator and exciter in one line, 12.7 x 4.0 x 2.9 m. Two hot ducts with a bend each lead to the foot of the reactor and close the strip between its step and the cell.
+- **Pipes**: sodium in white jackets over a steel gutter, argon outlet, oil and cables. A1 and A2 go to the starboard side wall, B1 and B2 to port; those of A2 and B2 cross over the big turbines. The sodium of A1 bends aft, so that it does not pass over the door of refuge 29.
+- **In the hall**: two banks of 75 argon bottles, four red release panels, closed sides 2 m high on the bridges and the ring walkway of deck 23. The crane is parked at the bow end, because its middle travels only from y -329 to -308.
+- **Old rooms**: 06RS04, 06RS07, 06RP04 and 06RP07 on deck 6 are empty (`source/genroom.py`: marks on the floor, crane beam, a cactus) and keep the type "Machinery room" until they get a new use. The argon stores 06RS06 and 06RP06 have ordinary doors, and the four outlets through the hull are gone.
+- In the game a `RoomDoor_` node with the extra `swing` turns about its origin by that angle instead of sliding. No room door uses it now.
 
 ## Gyms
 Two, port and starboard on deck 7. Each is 23.7 m long with ten windows.
