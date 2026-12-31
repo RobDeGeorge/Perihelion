@@ -1,16 +1,17 @@
 """Places of the reactor cooling after a stop: shafts, eight loops, exchangers in the shield tank, checked against beams, crane, walkway, tunnel and trusses (sheet M-251). mech_decay.py has the heat.   run: python mech_rcl.py out.pdf"""
 import math, functools, numpy as np; from sheet import *; from types import SimpleNamespace as N; from shapely.geometry import box, Point, LineString; from shapely import affinity
 RC = (0., -344.); SH_ = 1.70; PITCH = .55; DO, WALL, LAG = .1937, .016, .09           # middle of the core; clear side of the square shaft; pipes in it; m of the pipe, its wall, its heat insulation
-Z_LO, Z_HI, Z_BOT, Z_ROOF, Z_TANK = -18.5, 21., -37., 32., 36.                         # cold and hot leg in the hall, foot of the shaft under the roof of the cistern, roof of the hall, floor of the tank
+Z_LO, Z_HI, Z_BOT, Z_ROOF, Z_TANK = -18.5, 21., -37., 32., 36.; Z_FOOT, Z_TOP, Z_BEL = -32., 31.66, (30.80, 31.58)                         # cold and hot leg in the hall, foot of the shaft under the roof of the cistern, roof of the hall, floor of the tank
 P_DES, FRAME, WALL_Y = .60, .135, -355.30                                 # MPa abs that shaft, arms and head box stand when a pipe bursts; plate and frames of the shaft; bow face of the wall across the tank, S-151
 CIST = {'dump pipe': [(-10., -329.2), (-10., -348.8), (10., -329.2), (10., -348.8)], 'refuge': [(-30., -307.25), (30., -307.25), (-57.2, -354.), (57.2, -354.), (0., -381.66)], 'way out': [(-19.6, -384.), (19.6, -384.)]}      # source/build_cistern.py, source/halls.py
-SHAFT = {'N': (-14.25, -332.35), 'S': (12.5, -361.)}; HX_ = {'N': (-14.25, -330.), 'S': (22.9, -360.)}; HXB = 2.6; HXZ = (37., 40.)      # middle of shaft and exchanger; side and height of the four bundles
+SHAFT = {'N': (-14.25, -332.35), 'S': (12.5, -361.)}; HX_ = {'N': (-14.25, -330.), 'S': (22.9, -360.)}; HXB = 2.6; HXZ = (36.9, 39.56); ZE = 39.83      # middle of shaft and exchanger; side and height of the four bundles
 BEAMS = [-374.+10*i for i in range(7)]; TRUSS = [(y, .45) for y in (-381., -375., -369., -363., -357., -333., -327., -321.)]+[(y, .6) for y in (-354., -336., -315.)]
 RING = (13.2, 17.); CRANE = (-327.25, -307.75, 2.05); TUN = N(x=16.5, r=2.25, dome=(16.5, -345., 8.))
 CELLS = {'A1': (18.15, -351.3, 24.3, -336.7), 'B1': (-24.3, -351.3, -18.15, -336.7), 'A2': (-7.3, -325.85, 7.3, -319.7), 'B2': (-7.3, -368.3, 7.3, -362.15)}
 GRID = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]           # places of the eight pipes; the middle stays empty
 PLAN = {'N': dict(slot=(7, 6, 2, 4, 0, 5, 3, 1), bun=(3, 2, 1, 0, 0, 3, 2, 1), z=(0, 1, 2, 3, 1, 3, 0, 2), top=(0, 5, 6, 4, 3, 1, 2, 7), fan=(.5, .5, .5, -1, -.5, 0, -1, -1)),
         'S': dict(slot=(3, 5, 6, 7, 0, 1, 2, 4), bun=(0, 2, 1, 3, 2, 1, 0, 3), z=(2, 3, 1, 0, 1, 0, 2, 3), top=(5, 4, 2, 0, 6, 3, 7, 1), fan=(-1.5, -1, -.5, -1, .5, -.5, 1, 1))}      # four hot and four cold pipes: place in the shaft, bundle, level of the leg in the hall, level between hall and tank, place on the reactor. Found by a search for the most room between any two pipes: 0.40 m between their middles
+HEAD = {'N1-C': [(-14.8, -332.9, 34.4), (-14.9, -330.65, 34.4)], 'N1-H': [(-13.7, -332.35, 33.45), (-13.7, -331.187, 33.45), (-15.437, -331.187, 33.45)], 'N2-C': [(-14.25, -332.9, 34.35), (-14.25, -330.65, 34.35), (-13.6, -330.65, 34.35)], 'N2-H': [(-13.7, -332.9, 34.35), (-13.063, -332.9, 34.35), (-13.063, -331.187, 34.35)], 'N3-C': [(-14.8, -332.35, 33.9), (-14.9, -329.35, 33.9)], 'N3-H': [(-14.25, -331.8, 32.6), (-14.25, -328.813, 32.6), (-15.437, -328.813, 32.6)], 'N4-C': [(-14.8, -331.8, 33.0), (-13.6, -331.8, 33.0), (-13.6, -329.35, 33.0)], 'N4-H': [(-13.7, -331.8, 32.6), (-13.7, -328.813, 32.6), (-13.063, -328.813, 32.6)], 'S1-C': [(13.05, -361.55, 34.35), (13.05, -360.65, 34.35), (22.25, -360.65, 34.35)], 'S1-H': [(11.95, -361.0, 33.45), (21.713, -361.187, 33.45)], 'S2-C': [(12.5, -361.55, 33.95), (12.5, -360.65, 33.95), (23.55, -360.65, 33.95)], 'S2-H': [(12.5, -360.45, 33.0), (24.087, -360.45, 33.0), (24.087, -361.187, 33.0)], 'S3-C': [(11.95, -361.55, 34.0), (11.95, -359.35, 34.0), (22.25, -359.35, 34.0)], 'S3-H': [(11.95, -360.45, 33.15), (11.95, -358.813, 33.15), (21.713, -358.813, 33.15)], 'S4-C': [(13.05, -361.0, 32.6), (23.55, -361.0, 32.6), (23.55, -359.35, 32.6)], 'S4-H': [(13.05, -360.45, 32.6), (13.05, -358.813, 32.6), (24.087, -358.813, 32.6)]}      # way of every pipe through the head box, z 32 to 36: 3D CAD set, cad/equipment/rcl_pipes.py, 175928f
 @functools.lru_cache(None)
 def pipes():
     """[(tag, pts, hot)] from the shell of the reactor (r 13.2) to the bundle in the tank, ship metres"""
@@ -18,11 +19,11 @@ def pipes():
     for g in 'NS':
         x, y = SHAFT[g]; u = np.subtract((x, y), RC); u = u/np.linalg.norm(u); n = np.array((-u[1], u[0])); hx, hy = HX_[g]; q = PLAN[g]
         for j in range(8):
-            ht = j < 4; gx, gy = GRID[q['slot'][j]]; P = (x+gx*PITCH, y+gy*PITCH); a = np.add(RC, u*13.2)+n*q['fan'][j]*.6; z = (Z_HI-.8 if ht else Z_LO-.8)+.6*q['z'][j]; b = q['bun'][j]; bx, by = hx+(.65 if b & 1 else -.65)+(.25 if ht else -.25), hy+(.65 if b & 2 else -.65); zt = 32.4+.45*q['top'][j]; p = []
-            for v in ((*a, z), (*P, z), (*P, zt), (P[0], by, zt), (bx, by, zt), (bx, by, HXZ[1] if ht else HXZ[0])):
+            ht = j < 4; gx, gy = GRID[q['slot'][j]]; P = (x+gx*PITCH, y+gy*PITCH); a = np.add(RC, u*13.2)+n*q['fan'][j]*.6; z = (Z_HI-.8 if ht else Z_LO-.8)+.6*q['z'][j]; b = q['bun'][j]; sx, sy = (1 if b & 1 else -1), (1 if b & 2 else -1); t = f'{g}{b+1}-{"H" if ht else "C"}'; top = HEAD[t]; e = top[-1]; p = []
+            for v in ((*a, z), (*P, z), *top, *(((*e[:2], ZE), (hx+sx*.65, hy+sy*.65, ZE)) if ht else ((*e[:2], HXZ[0]-.4),))):
                 v = tuple(round(float(w), 3) for w in v)
                 if not p or math.dist(v, p[-1]) > .02: p.append(v)
-            o.append((f'RCL-{g}{b+1}-{"H" if ht else "C"}', p, ht))
+            o.append((f'RCL-{t}', p, ht))
     return o
 def slots(g): o = [(q[1][0], q[1][1]) for t, q, h in pipes() if t[4] == g]; return o[:4], o[4:]
 def gap(a, b): return max(a[0]-b[2], b[0]-a[2], a[1]-b[3], b[1]-a[3])
