@@ -13,7 +13,7 @@ class Sheet(K.Sheet):
             q = x
             for v, (n, cw, al) in zip(vals, cols): v and s.t(q+(1 if al == 'l' else cw/2 if al == 'c' else cw-1), y-h/2, v, size, w=w, va='center', ha={'l': 'left', 'c': 'center', 'r': 'right'}[al]); q += cw
         put([c[0] for c in cols], y, row*1.25, 'bold'); y -= row*1.25; s.p.plot([x, x+W_], [y, y], c=INK, lw=.8)
-        for r in rows: put(r, y, row); y -= row; s.p.plot([x, x+W_], [y, y], c='#b8c2ca', lw=.35)
+        for r in rows: h_ = max(row, max(str(v).count('\n')+1 for v in r)*size*.3528*1.25+1.2) if any('\n' in str(v) for v in r) else row; put(r, y, h_); y -= h_; s.p.plot([x, x+W_], [y, y], c='#b8c2ca', lw=.35)
         s.p.add_patch(plt.Rectangle((x, y), W_, y0-y, fc='none', ec=INK, lw=.9)); q = x
         for c in cols[:-1]: q += c[1]; s.p.plot([q, q], [y0, y], c='#8a959f', lw=.35)
         if y < 14: print('TABLE OFF THE SHEET', s.no, round(y))

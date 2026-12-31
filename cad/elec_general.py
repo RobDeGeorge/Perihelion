@@ -3,14 +3,14 @@ from elec_diag import *
 from elec_sheets import _rs
 import elec_draw as ED, elec_lanes as EN, functools
 def gen_reserve():
-    """share of the load that three generators have to spare when the fourth is lost, with the losses in the cables"""
-    return (3*EM.model()['MV'].gen_kw-feeder_loss())/sum(flow('normal')[f'MSG-{q}'].kw for q in 'AB')-1
+    """share of the load that three generators have to spare when the fourth is lost and step 0 has gone off by wire, with the losses in the cables, the field plates of the ship and two of three groups of crop lamps: E-723"""
+    b = __import__('elec_balance').base(); return (3*EM.model()['MV'].gen_kw-feeder_loss())/(b.normal-b.shed['0'])-1
 def feeder_loss():
     """kW lost in the cables between three full generators and the main switchgear, the three longest ones"""
     MV = EM.model()['MV']; return sum(sorted(3*(MV.gen_kw*MV.kva/MV.total*1000/(B.V_GEN*SQ3))**2*c.r*c.L/1e6 for k, c in MV.cable.items() if k.startswith('SSTG'))[-3:])
 def gen_open(): return gen_reserve() < .10
 def gen_words(MV):
-    import math; r_ = gen_reserve(); t = (3*MV.gen_kw-feeder_loss())/(1+r_); n = sum(q[0]*q[1] for q in EM.CHARGE.values())*.9; p = EM.CHARGE_DF; o = 'Rule: with one generator lost the other three carry everything with 10 % reserve. With the losses in the cables counted, E-711, '
+    import math; r_ = gen_reserve(); t = (3*MV.gen_kw-feeder_loss())/(1+r_); n = sum(q[0]*q[1] for q in EM.CHARGE.values())*.9; p = EM.CHARGE_DF; o = 'Rule: with one generator lost and step 0 off the other three carry the ship with 10 % reserve. With the losses in the cables counted, E-711, '
     if not gen_open(): return o+f'it is {100*r_:.1f} %.'
     return o+f"it is {100*r_:.2f} %: {(t*1.1+feeder_loss())/3-MV.gen_kw:,.0f} kW a unit short, not passed. It is no overload. Recommended: sets of about 6,500 kW. The quick way: vehicle charging at {math.floor((p-(t-(3*MV.gen_kw-feeder_loss())/1.1)/n)*20)*5} % at once instead of {100*p:.0f} %."
 def src_of(l): return l.get('src') or 'E'
@@ -114,7 +114,7 @@ def e002(no, pdf):
     for i, (a, b_, c) in enumerate(op):
         L_ = [textwrap.wrap(q, n) for q, n in ((a, 182), (b_, 194), (c, 100))]; h = max(map(len, L_))*3.0+1.4; s.t(19, y-1, str(i+1), 6.0, va='top'); [s.t(x, y-1-3.0*k, l, 5.9, va='top') for x, q in zip((27, 285, 545), L_) for k, l in enumerate(q)]; y -= h; s.p.plot([18, 682], [y, y], c='#b8c2ca', lw=.35)
     if y < 16: print('OPEN POINTS OFF THE SHEET', no, round(y))
-    s.notes(['#Reading the table', 'Connected: the sum of the name plates. Standby machines are included in connected load and not in demand.', 'Demand: after the factors of each kind of load. Classes 1 to 4 are shares of the demand.', '#Checks run by the script', *CHECKS_DONE, *(['#Open, not passed', f'Generators: with one lost the other three have {100*gen_reserve():.2f} % reserve instead of 10 %, losses in the cables counted. See open points.'] if gen_open() else ['Generators: with one lost the other three have 10 % reserve, losses in the cables counted.']), '#Lighting', 'LED luminaires and the lumen method reach the lux of the basis in every room with less power than the basis allows. The cooling loads in basis.py use the higher value, so they are on the safe side.']); s.save(pdf)
+    s.notes(['#Reading the table', 'Connected: the sum of the name plates. Standby machines are included in connected load and not in demand.', 'Demand: after the factors of each kind of load. Classes 1 to 4 are shares of the demand.', '#Checks run by the script', *CHECKS_DONE, *(['#Open, not passed', f'Generators: with one lost the other three have {100*gen_reserve():.2f} % reserve instead of 10 %, losses in the cables counted. See open points.'] if gen_open() else ['Generators: with one lost and step 0 off the other three have 10 % reserve, losses in the cables counted. Field plates and crop lamps in turns: E-723.']), '#Lighting', 'LED luminaires and the lumen method reach the lux of the basis in every room with less power than the basis allows. The cooling loads in basis.py use the higher value, so they are on the safe side.']); s.save(pdf)
 SETTLED = ('No fuel line from the tanks', 'Cistern: lamps for the coolant', 'The old generator rooms')      # settled on 31 December: lines P-228 and P-237, coolant is lead M-260, rooms E-715 and E-716
 CHECKS_DONE = ['Every room has a load centre, lights and, where it needs them, sockets.', 'No tag of this set occurs twice. Every circuit has a breaker, wire and pole of its own.', 'The sum of all panel schedules equals the load list.', 'No board of 6 kVA or more is over 15 % out of balance.', 'No board closet stands in a door.', 'Every breaker rating is above the fault current at its place.', 'Every essential load is served with either side lost.', 'Boards LS and LM carry only class 1. A deck main is at least 125 % of its largest load. A riser busway has 25 % spare at its feed point, or it stands in the open points.', 'Each battery string lasts 90 min.', 'No half of an electrical room takes both a duty and its standby machine with it, except in the rooms without a wall.', 'Every room light reaches the lux of the basis. Corridors keep 10 lux on average and 1 lux at least in an emergency.']
 # ================================================================ schedules

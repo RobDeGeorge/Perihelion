@@ -765,7 +765,7 @@ SRV-36-3,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,L
 SRV-36-5,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/104,1.4,15,12 AWG,63,0.2,
 SRV-36-7,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/109,1.4,15,12 AWG,63,0.2,
 SU-15-3A,"Sump pump, tunnel of the shield tank",aft halls,11.0,480,1,LM-06R-A/110,15.4,30,6 AWG,266,2.2,
-THP-32-S,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,64.0,480,1,LM-06R-A/115,89.5,175,3/0 AWG,156,1.5,yes
+THP-32-S,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,26.0,480,1,LM-06R-A/115,36.4,70,4 AWG,156,2.0,yes
 XV-15-24,"Motor valve, tunnel drain",aft halls,0.8,480,1,LM-06R-A/116,1.0,15,10 AWG,236,0.3,
 BK-32-P1,"Boiler of the life drum, oxygen, fuel cell unit B, on.",aft halls,2.0,480,1,LM-06R-B/14,2.8,15,12 AWG,156,0.9,yes
 BK-32-P2,"Boiler of the life drum, oxygen, spare, fuel cell uni.",aft halls,2.0,480,1,LM-06R-B/19,2.8,15,12 AWG,156,0.9,yes
@@ -797,7 +797,7 @@ SRV-36-4,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,L
 SRV-36-6,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/97,1.4,15,12 AWG,80,0.2,
 SRV-36-8,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/98,1.4,15,12 AWG,80,0.2,
 SU-15-3B,"Sump pump, tunnel of the shield tank (standby)",aft halls,11.0,480,1,LM-06R-B/103,15.4,30,6 AWG,266,2.2,yes
-THP-32-P,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,64.0,480,1,LM-06R-B/104,89.5,175,3/0 AWG,156,1.5,yes
+THP-32-P,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,26.0,480,1,LM-06R-B/104,36.4,70,4 AWG,156,2.0,yes
 EF-06-4A,Exhaust and smoke fan,06RC07,1.7,480,1,LM-06RD-A/1,2.3,15,12 AWG,78,0.4,
 HXF-06-1A,"Hydrogen extract fan, spark-proof",06RC14,0.9,480,1,LM-06RD-A/2,1.3,15,12 AWG,120,0.3,
 SXF-15-PLT1A,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-A/7,25.5,45,10 AWG,78,2.5,yes
