@@ -53,9 +53,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,vacuum drain,VD-24,P,hot water return,HWR-24,60,-1.06,200.64,-1.06
 24,P,domestic hot water,HW-24,F,sprinkler,SP-24,60,28.81,200.55,-1.11
 8,P,domestic hot water,IV-08TS03,F,sprinkler,SP-08TS03,60,19.79,202.96,63.6
+6,P,domestic hot water,IV-06RS02,F,sprinkler,SP-06RS02,59,20.65,-392.29,71.62
+6,P,domestic hot water,IV-06RS05,F,sprinkler,SP-06RS05,59,18.36,-334.74,71.62
+6,P,domestic hot water,IV-06RS08,F,sprinkler,SP-06RS08,59,16.06,-277.18,71.62
 24,M,supply air,DOAS-24-1,F,sprinkler,SP-24EN99,59,-15.22,201.4,-0.48
 24,M,supply air,DOAS-24-1,F,sprinkler,SP-24EN97,59,-0.0,208.68,-0.48
-6,M,supply air,DOAS-06-3,F,sprinkler,SP-06RS08,58,14.53,-277.8,71.52
 24,P,hot water return,HWR-24,F,sprinkler,SP-24,58,91.22,178.41,-1.04
 24,P,hot water return,HWR-24,F,sprinkler,SP-24,58,98.05,200.4,-1.01
 10,M,supply air,DOAS-10-1,F,sprinkler,SP-10TS01,58,30.63,184.88,55.52
@@ -131,6 +133,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,hot water return,HWR-24,P,condensate,CD-24,51,7.5,200.62,-1.23
 23,M,supply air,23EN109-S,F,sprinkler,SP-23EN109,51,28.45,180.25,3.53
 5,M,supply air,05RC13-S,F,sprinkler,SP-05RC13,50,-14.28,-340.45,75.51
+6,M,supply air,06RC11-S,F,sprinkler,SP-06RC11,50,14.33,-311.65,71.51
 8,P,domestic cold water,IV-08TC05,F,sprinkler,SP-08TC05,50,-12.24,199.85,63.6
 24,P,domestic cold water,CW-24,P,condensate,CD-24,50,5.06,200.39,-1.1
 24,M,supply air,24EN113-S,P,vacuum drain,IV-24EN96,50,15.56,200.67,-0.57
@@ -180,6 +183,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,product water,PW-24-P from the fuel cells,F,sprinkler,SP-24,44,-75.78,301.33,-1.12
 23,F,fire refill,"Refill, deck 23 and spine",F,sprinkler,SP-23,44,0.42,158.83,2.87
 13,P,domestic hot water,HW-13,P,hot water return,HWR-13,44,19.31,260.58,42.88
+6,P,hot water return,HWR-06,F,sprinkler,SP-06RS08,44,13.71,-276.02,70.87
 10,P,domestic cold water,CW-10,P,hot water return,HWR-10,43,-25.13,218.05,54.87
 4,P,hot water return,HWR-04,P,domestic cold water,CW-04,43,-18.53,-421.02,78.8
 6,M,chilled water return,CHW-06,M,chilled water flow,CHW aft plants,43,-3.4,-421.12,71.26
@@ -249,8 +253,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 13,P,condensate,CD-13,F,sprinkler,SP-13,40,-31.86,200.5,42.86
 24,P,domestic cold water,CW-24,P,filtered water and brine between the plants,RW-24,40,5.24,182.04,-1.2
 24,P,filtered water and brine between the plants,RW-24,P,domestic cold water,CW-24,40,-0.93,182.05,-1.29
+6,P,domestic hot water,HW-06,P,condensate,CD-06,40,13.36,-269.98,70.87
 6,P,condensate,CD-06,F,sprinkler,SP-06,40,12.8,-269.19,70.9
-6,M,chilled water return,CHW-06,P,condensate,CD-06,40,13.17,-268.07,70.8
 24,P,domestic cold water,CW-24,P,condensate,CD-24,40,29.02,200.63,-1.08
 13,P,domestic cold water,CW-13,P,hot water return,HWR-13,40,29.11,200.37,42.89
 4,P,domestic cold water,CW-04,P,hot water return,HWR-04,39,10.85,-263.48,78.87
@@ -263,6 +267,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 9,P,domestic cold water,CW-09,P,hot water return,HWR-09,38,17.95,220.17,58.88
 10,P,domestic cold water,CW-10,P,hot water return,HWR-10,38,14.56,260.62,54.9
 24,P,hot water return,HWR-24,P,condensate,CD-24,38,-0.76,202.84,-1.18
+6,P,domestic cold water,IV-06RS02,F,sprinkler,SP-06RS02,38,20.66,-392.41,71.62
+6,P,domestic cold water,IV-06RS05,F,sprinkler,SP-06RS05,38,18.36,-334.86,71.62
+6,P,domestic cold water,IV-06RS08,F,sprinkler,SP-06RS08,38,16.06,-277.1,71.62
 23,P,domestic hot water,HW-23,P,condensate,CD-23,38,-69.02,222.13,2.89
 23,P,condensate,CD-23,F,sprinkler,SP-23,38,-0.03,200.15,2.87
 3,P,domestic cold water,CW-03,P,hot water return,HWR-03,38,-8.43,220.17,82.92
@@ -280,7 +287,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 7,M,supply air,07TC13-S,F,sprinkler,SP-07TC13,36,-1.55,242.4,67.54
 7,M,supply air,07TS02-S,F,sprinkler,SP-07TS02,36,20.76,203.25,67.54
 7,M,supply air,07TK03-S,F,sprinkler,SP-07TK03,36,24.84,179.31,67.54
-8,M,supply air,08TF01-S,F,sprinkler,SP-08TF01,36,0.35,268.1,63.54
 11,M,supply air,11TA01-S,F,sprinkler,SP-11TA01,36,-26.05,169.66,51.54
 35,M,supply air,35HM01-S,F,sprinkler,SP-35HM01,36,-1.55,208.85,-44.46
 23,P,condensate,CD-23,P,hot water return,HWR-23,36,-68.87,203.29,2.78
@@ -338,14 +344,18 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,condensate,CD-24,P,vacuum drain,VD-24,33,51.92,361.97,-1.08
 24,P,condensate,CD-24,F,sprinkler,SP-24,33,-69.28,200.47,-0.99
 6,M,heating water return,HHW-06,P,condensate,CD-06,33,12.97,220.42,70.88
+6,P,condensate,CD-06,P,domestic hot water,IV-06RK01,33,12.84,-256.83,71.02
+6,P,condensate,IV-06RS02,F,sprinkler,SP-06RS02,33,20.64,-392.07,71.66
+6,P,condensate,IV-06RS05,F,sprinkler,SP-06RS05,33,18.35,-334.52,71.66
+6,P,condensate,IV-06RS08,F,sprinkler,SP-06RS08,33,16.05,-276.96,71.66
 24,P,condensate,IV-24EN134,F,sprinkler,SP-24EN134,33,1.55,171.12,-0.4
 4,P,condensate,IV-04RK01,F,sprinkler,SP-04RK01,33,10.89,-261.76,79.66
 12,P,condensate,IV-12TC25,F,sprinkler,SP-12TC25,33,-22.28,232.49,47.66
 24,P,condensate,IV-24ES01,F,sprinkler,SP-24ES01,33,78.59,163.73,-0.34
 13,P,domestic cold water,CW-13,P,condensate,CD-13,33,-31.75,200.09,42.86
 12,M,supply air,DOAS-12-1,P,condensate,IV-12TS01,33,30.91,189.42,47.38
-6,M,supply air,DOAS-06-3,P,condensate,IV-06RK01,33,12.69,-256.0,71.4
-6,M,return air,DOAS-06-3,P,condensate,IV-06RK01,33,12.69,-256.0,71.11
+6,M,supply air,DOAS-06-3,P,condensate,IV-06RK01,33,12.81,-255.99,71.4
+6,M,return air,DOAS-06-3,P,condensate,IV-06RK01,33,12.81,-255.99,71.11
 7,P,condensate,IV-07TC10,F,sprinkler,SP-07TC10,33,-0.86,230.02,67.08
 24,P,condensate,IV-24EN110,F,sprinkler,SP-24EN93,33,48.99,200.63,-0.4
 23,M,supply air,TD-23-13,P,condensate,IV-23EN93,33,-0.0,182.07,3.28
@@ -356,11 +366,11 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 8,M,exhaust air,DOAS-08-1,P,condensate,IV-08TS03,33,19.99,200.86,63.07
 38,P,vacuum drain,IV-38HC02,P,condensate,IV-38HS01,33,-7.26,217.0,-56.36
 24,P,hot water return,HWR-24,P,condensate,CD-24,33,-89.8,260.57,-1.04
+6,P,domestic hot water,HW-06,P,condensate,CD-06,33,13.04,-261.8,70.89
 5,M,supply air,DOAS-05-2,P,condensate,IV-05RK01,33,11.8,-259.25,75.4
 5,M,return air,DOAS-05-2,P,condensate,IV-05RK01,33,11.8,-259.25,75.11
 3,M,supply air,DOAS-03-2,P,condensate,IV-03RK01,33,9.93,-265.74,83.4
 3,M,return air,DOAS-03-2,P,condensate,IV-03RK01,33,9.93,-265.74,83.11
-6,P,condensate,CD-06,F,sprinkler,SP-06,33,12.85,-266.62,70.86
 6,M,supply air,DOAS-06-1,P,condensate,IV-06TF01,33,-0.78,256.55,71.4
 6,M,return air,DOAS-06-1,P,condensate,IV-06TF01,33,-0.78,256.55,71.11
 7,M,supply air,DOAS-07-2,P,condensate,IV-07TF01,33,-0.95,261.55,67.4
@@ -389,7 +399,10 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,domestic cold water,CW-24,P,filtered water and brine between the plants,RW-24,31,5.25,182.05,-1.24
 23,M,heating water return,HHW-23,M,chilled water return,CHW-23,31,95.99,182.43,3.31
 5,M,supply air,05RC17-S,F,sprinkler,SP-05RC17,31,15.37,-369.25,75.53
+6,M,supply air,06RC09-S,F,sprinkler,SP-06RC09,31,13.9,-297.08,71.53
+6,M,supply air,06RC13-S,F,sprinkler,SP-06RC13,31,14.91,-326.05,71.53
 6,M,supply air,06RC15-S,F,sprinkler,SP-06RC15,31,15.48,-340.45,71.53
+6,M,supply air,06RC17-S,F,sprinkler,SP-06RC17,31,16.1,-356.05,71.53
 6,M,supply air,06RC20-S,F,sprinkler,SP-06RC20,31,17.21,-383.65,71.53
 6,M,supply air,06RC22-S,F,sprinkler,SP-06RC22,31,17.78,-398.05,71.53
 24,M,supply air,24EN123-S,F,sprinkler,SP-24EN123,30,-88.46,199.85,-0.47
@@ -407,6 +420,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RP08,30,-15.3,-277.64,70.87
 24,P,condensate,CD-24,F,sprinkler,SP-24,30,97.98,200.47,-1.11
 24,P,domestic hot water,HW-24,P,condensate,CD-24,30,-30.93,159.07,-1.2
+6,P,hot water return,HWR-06,F,sprinkler,SP-06RP07,29,-16.25,-301.39,70.87
 6,P,hot water return,HWR-06,F,sprinkler,SP-06RC05,29,-15.52,-283.04,70.87
 10,P,condensate,CD-10,P,hot water return,HWR-10,29,14.55,260.6,54.86
 13,P,hot water return,HWR-13,P,domestic hot water,HW-13,29,19.3,260.59,42.86
@@ -432,6 +446,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,hot water return,HWR-24,F,sprinkler,SP-24,28,-31.13,255.62,-1.0
 10,M,supply air,10TA02-S,F,sprinkler,SP-10TA02,28,2.47,170.5,55.43
 23,P,hot water return,HWR-23,F,sprinkler,SP-23,28,67.35,220.01,2.66
+6,P,compressed air,CA-06,P,domestic cold water,IV-06RC06,28,13.73,-283.06,71.03
+6,P,compressed air,CA-06,P,domestic cold water,IV-06RS08,28,13.51,-277.59,71.03
 13,P,hot water return,HWR-13,F,sprinkler,SP-13,28,-2.93,200.23,42.98
 6,M,supply air,06RC06-S,F,sprinkler,SP-06RC06,28,14.0,-284.21,71.43
 23,P,domestic hot water,HW-23,P,compressed air,CA-23,28,-68.98,219.71,2.8
@@ -446,8 +462,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 9,P,domestic cold water,CW-09,P,hot water return,HWR-09,28,-1.02,270.51,58.95
 9,P,hot water return,HWR-09,P,domestic cold water,CW-09,27,-1.01,270.53,58.86
 12,M,heating water flow,HHW-12,F,sprinkler,SP-12TC19,27,30.76,188.38,47.28
-6,P,condensate,CD-06,P,domestic cold water,IV-06RC06,27,13.76,-282.94,71.02
-6,P,condensate,CD-06,P,domestic cold water,IV-06RS08,27,13.54,-277.71,71.02
 7,P,vacuum drain,IV-07TS02,F,sprinkler,SP-07TS02,27,20.68,203.68,67.6
 24,M,chilled water flow,CHW-24,P,vacuum drain,IV-24EN72,27,-5.19,240.17,-0.75
 24,M,chilled water flow,CHW-24,P,vacuum drain,IV-24EN71,27,4.49,240.17,-0.75
@@ -470,7 +484,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,compressed air,CA-23,P,domestic cold water,IV-23EN88,26,28.99,190.77,3.03
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,1.81,220.42,50.76
 11,P,condensate,CD-11,P,hot water return,HWR-11,26,17.38,220.42,50.76
-11,P,condensate,CD-11,P,hot water return,HWR-11,26,22.9,220.42,50.76
+11,P,condensate,CD-11,P,hot water return,HWR-11,26,23.32,220.42,50.76
 11,P,hot water return,HWR-11,P,condensate,CD-11,26,24.18,220.42,50.8
 24,P,domestic cold water,IV-24EP05,F,sprinkler,SP-24EP05,26,-86.33,272.36,-0.4
 23,P,domestic hot water,HW-23,P,compressed air,CA-23,26,-0.91,231.89,2.92
@@ -515,7 +529,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,207.87,70.95
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,-0.77,219.33,70.86
 24,P,vacuum drain,VD-24,P,domestic cold water,CW-24,24,28.95,158.99,-1.17
-6,P,hot water return,HWR-06,P,domestic cold water,IV-06RS05,24,16.04,-334.96,70.87
 6,P,condensate,CD-06,P,hot water return,HWR-06,24,21.26,180.39,70.8
 10,P,medical vacuum,MV-10,F,sprinkler,SP-10TP02,24,-27.44,207.15,55.02
 6,P,condensate,CD-06,F,sprinkler,SP-06RC18,23,-19.37,-369.55,71.02
@@ -542,6 +555,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,"garden and crop drain, pumped",GD-24,P,vacuum drain,IV-24EM02,22,-1.04,228.44,-0.96
 24,P,product water,PF riser,F,sprinkler,SP-24EN116,22,-5.27,196.07,-0.58
 4,P,compressed air,CA-04,P,domestic hot water,HW-04,22,-12.99,-268.9,78.82
+6,P,compressed air,CA-06,P,domestic cold water,IV-06RS05,22,15.81,-335.15,71.03
 23,P,compressed air,CA-23,P,domestic hot water,HW-23,22,-99.89,220.28,2.92
 24,P,condensate,CD-24,P,compressed air,CA-24,22,-69.11,200.54,-0.97
 10,P,medical vacuum,MV-10,P,vacuum drain,VD-10,22,-16.77,260.38,54.9
@@ -597,6 +611,9 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,compressed air,CA-24,P,condensate,CD-24,19,-30.93,200.42,-0.97
 9,M,supply air,09TC10-S,F,sprinkler,SP-09TC10,19,1.42,229.99,59.46
 4,P,domestic cold water,CW-04,F,sprinkler,SP-04RC09,19,-14.63,-311.84,78.86
+6,P,vacuum drain,IV-06RS02,F,sprinkler,SP-06RS02,19,20.64,-392.07,71.62
+6,P,vacuum drain,IV-06RS05,F,sprinkler,SP-06RS05,19,18.35,-334.52,71.62
+6,P,vacuum drain,IV-06RS08,F,sprinkler,SP-06RS08,19,16.05,-276.96,71.62
 8,P,condensate,CD-08,P,domestic hot water,IV-08TC25,19,18.82,207.76,62.99
 23,P,domestic hot water,IV-23ES11,F,sprinkler,SP-23ES11,19,53.62,361.43,3.6
 23,P,domestic hot water,IV-23ES11,F,sprinkler,SP-23ES11,19,54.72,361.82,3.6
@@ -618,6 +635,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,M,chilled water return,CHW-24,F,sprinkler,SP-24EN121,18,-69.09,190.37,-0.88
 5,P,condensate,CD-05,P,domestic hot water,HW-05,18,2.32,231.26,74.91
 9,P,domestic cold water,CW-09,P,hot water return,HWR-09,18,-1.02,270.53,58.88
+6,P,condensate,CD-06,F,sprinkler,SP-06RP04,18,-18.96,-358.92,71.02
 12,M,heating water flow,HHW-12,P,vacuum drain,IV-12TC25,18,-24.98,232.57,47.26
 4,P,domestic hot water,HW-04,P,condensate,CD-04,18,-13.03,-268.94,78.88
 6,P,hot water return,HWR-06,P,condensate,CD-06,18,21.75,177.74,70.78
@@ -640,10 +658,10 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,M,heating water return,HHW-23,P,domestic cold water,CW-23,17,-69.08,317.42,2.86
 24,M,return air,24EN26-R,F,sprinkler,SP-24EN26,17,-66.02,323.9,-0.52
 4,M,chilled water flow,CHW-04,M,heating water flow,HHW-04,17,-18.64,-420.99,79.61
-6,M,heating water return,HHW-06,M,chilled water flow,CHW aft plants,17,-3.4,-421.25,71.29
 6,M,heating water return,HHW-06,M,chilled water return,CHW aft plants,17,-3.08,-421.25,71.29
-6,M,heating water flow,HHW-06,M,chilled water flow,CHW aft plants,17,-3.4,-421.19,71.29
+6,M,heating water return,HHW-06,M,chilled water flow,CHW aft plants,17,-3.4,-421.25,71.29
 6,M,heating water flow,HHW-06,M,chilled water return,CHW aft plants,17,-3.08,-421.19,71.29
+6,M,heating water flow,HHW-06,M,chilled water flow,CHW aft plants,17,-3.4,-421.19,71.29
 4,P,domestic cold water,CW-04,F,sprinkler,SP-04,17,7.21,224.25,78.9
 11,P,condensate,CD-11,F,sprinkler,SP-11TC04,17,-23.03,169.97,51.02
 23,M,chilled water flow,CHW-23,P,domestic hot water,HW-23,17,14.3,200.58,2.93
@@ -661,8 +679,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,hot water return,HWR-24,P,condensate,CD-24,17,29.99,220.42,-1.18
 8,P,domestic hot water,HW-08,P,condensate,CD-08,17,-0.94,265.6,62.94
 9,P,domestic hot water,HW-09,P,condensate,CD-09,16,-0.93,270.62,58.94
-23,P,condensate,CD-23,F,sprinkler,SP-23,16,-68.11,200.26,2.74
 23,P,condensate,CD-23,F,sprinkler,SP-23,16,-68.09,200.26,2.75
+23,P,condensate,CD-23,F,sprinkler,SP-23,16,-68.11,200.26,2.74
 8,P,hot water return,HWR-08,P,domestic hot water,IV-08TC08,16,-8.46,200.64,63.0
 12,P,condensate,CD-12,P,domestic hot water,HW-12,16,-19.64,260.56,46.88
 7,P,domestic cold water,CW-07,P,hot water return,HWR-07,16,15.23,220.19,66.92
@@ -769,7 +787,10 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,product water,PW-24-S from the fuel cells,P,compressed air,CA-24,14,72.51,304.38,-1.12
 5,P,vacuum drain,IV-05RC17,F,sprinkler,SP-05RC17,14,15.37,-369.13,75.6
 5,P,vacuum drain,IV-05RC20,F,sprinkler,SP-05RC20,14,16.55,-397.93,75.6
+6,P,vacuum drain,IV-06RC09,F,sprinkler,SP-06RC09,14,13.86,-297.12,71.6
+6,P,vacuum drain,IV-06RC13,F,sprinkler,SP-06RC13,14,14.9,-325.93,71.6
 6,P,vacuum drain,IV-06RC15,F,sprinkler,SP-06RC15,14,15.48,-340.33,71.6
+6,P,vacuum drain,IV-06RC17,F,sprinkler,SP-06RC17,14,16.1,-355.93,71.6
 6,P,vacuum drain,IV-06RC19,F,sprinkler,SP-06RC19,14,16.66,-369.13,71.6
 6,P,vacuum drain,IV-06RC20,F,sprinkler,SP-06RC20,14,17.2,-383.53,71.6
 6,P,vacuum drain,IV-06RC22,F,sprinkler,SP-06RC22,14,17.78,-397.93,71.6
@@ -797,7 +818,6 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 13,P,domestic hot water,HW-13,P,condensate,CD-13,14,-31.4,201.55,42.88
 12,P,domestic hot water,HW-12,P,condensate,CD-12,14,25.14,220.26,46.89
 4,P,hot water return,HWR-04,P,domestic hot water,IV-04RS04,14,15.49,-387.22,79.0
-6,P,condensate,CD-06,P,domestic cold water,IV-06RK01,14,12.71,-256.96,71.02
 35,P,domestic cold water,IV-35HM05,F,sprinkler,SP-35HM05,14,-1.17,228.34,-44.35
 13,P,domestic cold water,CW-13,P,condensate,CD-13,14,-1.01,220.25,42.9
 23,P,irrigation water,IR-23,F,fire refill,"Refill, deck 23 and spine",14,-1.07,201.82,3.02
@@ -858,7 +878,7 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 23,P,condensate,CD-23,F,sprinkler,SP-23EN100,12,-88.87,200.25,3.02
 23,P,vacuum drain,VD-23,F,sprinkler,SP-23,12,28.93,158.91,2.88
 4,P,hot water return,HWR-04,P,domestic cold water,IV-04RK01,12,10.85,-263.48,78.95
-24,P,vacuum drain,VD-24,F,sprinkler,SP-24,12,0.55,220.11,-1.17
+24,P,vacuum drain,VD-24,F,sprinkler,SP-24,12,0.28,220.11,-1.17
 23,P,domestic hot water,HW-23,P,hot water return,HWR-23,12,97.98,220.4,2.98
 24,M,chilled water flow,CHW-24,P,vacuum drain,IV-24EN70,12,-92.03,251.16,-0.4
 23,P,domestic hot water,HW-23,P,condensate,CD-23,12,-99.93,220.32,2.92
@@ -880,8 +900,8 @@ deck,set 1,system 1,tag 1,set 2,system 2,tag 2,overlap mm,x,y,z
 24,P,compressed air,CA-24,F,sprinkler,SP-24,11,97.98,200.51,-1.11
 3,M,heating water flow,HHW-03,M,chilled water return,CHW-03,11,-2.87,220.04,83.29
 4,P,hot water return,HWR-04,P,domestic hot water,IV-04RK02,11,-9.83,-263.27,79.0
-6,P,domestic hot water,HW-06,P,"soil, pumped",SD-06,11,13.31,-269.13,70.93
 6,P,domestic cold water,CW-06,P,"soil, pumped",SD-06,11,13.19,-269.13,70.93
+6,P,domestic hot water,HW-06,P,"soil, pumped",SD-06,11,13.31,-269.13,70.93
 13,P,hot water return,HWR-13,F,sprinkler,SP-13TK03,11,18.71,263.98,43.03
 24,P,domestic cold water,CW-24,P,"garden and crop drain, pumped",GD-24,11,-60.78,220.25,-1.13
 24,P,condensate,CD-24,P,"garden and crop drain, pumped",GD-24,11,49.05,260.74,-0.98
