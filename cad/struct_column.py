@@ -3,8 +3,8 @@ import numpy as np
 from scipy.linalg import solve_banded
 E20, AL = 210e3, 1.2e-5
 kE = lambda T: float(np.interp(T, (100, 200, 300, 400, 500), (1., .9, .8, .7, .6))); kY = lambda T: float(np.interp(T, (20, 100, 200, 300, 400, 500), (1., .95, .9, .85, .8, .6)))          # stiffness as EN 1993-1-2; strength of S690QL lower than there, from memory: maker
-def heat(lay, steel, side, thick=.27, T0=1560., days=60, dt=900., loss=0., cool=0., lim=1e9):
-    """cool: W/m2K from the steel to nitrogen of 293 K that a fan drives through the hollow; lim: K, the third answer is the hour when the steel gets there
+def heat(lay, steel, side, thick=.27, T0=1560., days=60, dt=900., loss=0., cool=0., lim=1e9, Tg=368.):
+    """cool: W/m2K from the steel to nitrogen of Tg (95 degC after a dump, M-269) that a fan drives through the hollow; lim: K, the third answer is the hour when the steel gets there
     lay: [(m, W/mK, kg/m3, J/kgK)] from the lead inwards; flat, with the outer area of a square column of `side` for each layer; lead: thick m in front of each m2, loses nothing but to the column and `loss` W/m2K to the cistern at 400 K"""
     dz, k, rc, A = [], [], [], []; w = side/2+sum(l[0] for l in lay)
     for d, k_, r, c in lay:
@@ -12,7 +12,7 @@ def heat(lay, steel, side, thick=.27, T0=1560., days=60, dt=900., loss=0., cool=
         for i in range(n): dz.append(q); k.append(k_); rc.append(r*c); A.append(8*(w-q/2)); w -= q
     dz, k, rc, A = map(np.array, (dz, k, rc, A)); N = len(dz); g = np.r_[A[0]/(dz[0]/2/k[0]), (A[:-1]+A[1:])/2/(dz[:-1]/2/k[:-1]+dz[1:]/2/k[1:]), 4*side/(dz[-1]/2/k[-1])]; C = np.r_[9560*147*thick*A[0], rc*dz*A, 4*side*steel*7850*520]; T = np.r_[T0, np.full(N+1, 293.)]; L = 9560*23e3*thick*A[0]; pk = (0, 0); t = 0.; hr = None; cw = cool*4*(side-2*steel)
     while t < days*86400:
-        a = np.zeros((3, N+2)); b = C/dt*T; b[-1] += cw*293.; a[1] = C/dt; a[1, :-1] += g; a[1, 1:] += g; a[0, 1:] = -g; a[2, :-1] = -g; a[1, -1] += cw; G0 = loss*A[0]; a[1, 0] += G0; b[0] += G0*400.
+        a = np.zeros((3, N+2)); b = C/dt*T; b[-1] += cw*Tg; a[1] = C/dt; a[1, :-1] += g; a[1, 1:] += g; a[0, 1:] = -g; a[2, :-1] = -g; a[1, -1] += cw; G0 = loss*A[0]; a[1, 0] += G0; b[0] += G0*400.
         if T[0] <= 600.6 and L > 0: a[1, 0] = 1.; a[0, 1] = 0.; b[0] = 600.6; Tn = solve_banded((1, 1), a, b); L -= (g[0]*(600.6-Tn[1])+G0*200.6)*dt
         else:
             Tn = solve_banded((1, 1), a, b)

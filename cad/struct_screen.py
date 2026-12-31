@@ -14,4 +14,4 @@ def slot(q_of, eps=.8, Tc=230., d=.15, k=.04, To=250., n=24):
 if __name__ == '__main__':
     for TL, To in ((600., 250.), (700., 250.), (800., 250.), (614., 290.), (800., 290.)):          # lead against the whole wall, held at this heat for ever: safe side; M and S have 614 K after 3 days
         W, S_, q = slot(lambda T: (TL-T)/(.05/4+.35/.3), To=To); print(f'lead {TL:.0f} K, oxygen side {To:.0f} K: wall {W.min():.0f} to {W.max():.0f} degC, screen {S_.min():.0f} to {S_.max():.0f}, {q:.0f} W/m2 through 150 mm of its insulation, surface to the oxygen {To-273+q/3.5:.0f} degC (radiation alone)')
-    p, s = .020, .5; Z = 1150e3; print('upright HEB 260 every 0.5 m, 304L, 20 kPa over 12 m:', round(p*s*12**2/8*1e9/Z), 'MPa'); print('t', round(120*HUL*(.010*7900+93/.5)/1e3+120*HUL*.15*.12))
+    p, s = .027, .5; Z = 1680e3; print('upright HEB 300 every 0.5 m, 304L, 27 kPa over 12 m:', round(p*s*12**2/8*1e9/Z), 'MPa'); print('t', round(120*HUL*(.010*7900+117/.5)/1e3+120*HUL*.15*.12))
