@@ -15,20 +15,22 @@ def octagon(ap, a, R=R): c = ap/math.cos(pi/8); return [P(a, R+c*math.cos(pi*(k+
 def octring(ap, a0, a1, R=R): return BRepPrimAPI_MakeRevol(face(octagon(ap, a0, R)), gp_Ax1(pt(O), gp_Dir(0, -1, 0)), a1-a0).Shape()
 def ring(): 
     j = .012/R; a0, a1 = -ST/2+j, ST/2-j; g = .55/R; A0, A1 = -ST/2+g, ST/2-g; L = []
-    L.append(Part('Winding pack', cut(torus(R_W, a0, a1), torus(BORE, a0, a1)), 'winding pack', spin(N, N)))
+    L += JC.winding(sys.modules[__name__], 'ring', R, BORE, R_W, a0, a1, spin(N, N))
     L.append(Part('Bands of carbon fibre', cut(torus(R_F, a0, a1), torus(R_W, a0, a1)), 'carbon fibre', spin(N, N)))
     L.append(Part('Case', cut(torus(CASE, a0, a1), torus(R_F, a0, a1)), 'steel S690QL', spin(N, N)))
     bands = []
     for q in range(9): u = A0+(A1-A0)*(q+.5)/9; w = .011; bands.append(cut(torus(BAND, u-w, u+w), torus(CASE, u-w, u+w)))
+    u = (A1-A0)/9; bands[5] = cut(bands[5], cyl(P(u, R, -CASE+.1), P(u, R, -BAND-.1), .145))                     # hole for a relief plate of the case; a cover where there is none
     L.append(Part('Cooling bands of one segment', compound(bands), 'copper', spin(N, N)))
     w = .62/R; e = ST/2; L.append(Part('Clamp', cut(octring(RC+.56, e-w, e+w), torus(CASE+.001, e-w, e+w)), 'steel S690QL', spin(N, N))); return L
 # ---- second coil round the first, against its field. Owner, 31 December: "Add second winding". Built for 0.28 TJ, runs at 0.17 TJ: the second calculation of the drawings set gives 9 % more pull, and the rest is reserve. Currents 1 to QC, so that the far field nearly cancels; forces from ring_options.py; fibre at 500 MPa; same current density, case and cooling as the ring
-import ring_options as RO
+import ring_options as RO, jump_cold as JC
 E2, R2, QC = .28, 34., .654; FO = RO.case(E2, QC, R2); W2 = math.sqrt((R_W**2-BORE**2)*QC+.2**2); F2 = math.sqrt(W2**2+FO['F2']/500/pi/(1-24*.030/(2*pi*R2))); C2 = F2+CASE_T; B2 = C2+.062; AP2 = math.ceil((B2+.38)*50)/50; LW, LL, LR = 1.6, 1.0, (R+RC+.56+R2-AP2)/2      # radii of winding, fibre, case, bands, clamp; link: width along the ship, half length, radius of its middle
 def outer():
     j = .015/R2; a0, a1 = -ST/2+j, ST/2-j; g = .55/R2; A0, A1 = -ST/2+g, ST/2-g; t = lambda q, a=a0, b=a1: torus(q, a, b, R2); s = spin(N, N); w = .62/R2; e = ST/2; bands = []
     for q in range(11): u = A0+(A1-A0)*(q+.5)/11; bands.append(cut(t(B2, u-.011, u+.011), t(C2, u-.011, u+.011)))
-    L = [Part('Outer coil, winding pack', cut(t(W2), t(.2)), 'winding pack', s), Part('Outer coil, bands of carbon fibre', cut(t(F2), t(W2)), 'carbon fibre', s), Part('Outer coil, case', cut(t(C2), t(F2)), 'steel S690QL', s, (.35, .55, .80)),
+    u = (A1-A0)/11; bands[6] = cut(bands[6], cyl(P(u, R2, -C2+.1), P(u, R2, -B2-.1), .145))
+    L = JC.winding(sys.modules[__name__], 'outer', R2, .2, W2, a0, a1, s)+[Part('Outer coil, bands of carbon fibre', cut(t(F2), t(W2)), 'carbon fibre', s), Part('Outer coil, case', cut(t(C2), t(F2)), 'steel S690QL', s, (.35, .55, .80)),
          Part('Outer coil, cooling bands of one segment', compound(bands), 'copper', s), Part('Outer coil, clamp', cut(octring(AP2, e-w, e+w, R2), t(C2+.001, e-w, e+w)), 'steel S690QL', s)]
     q = lambda r, x: (x, Y-LW/2, Z-r); n = 9; b = LW/n; slot = lambda i, pts: move((0, i*b+.004, 0)); half = spin(N, N); half = [rot(O, AX, ST/2).Multiplied(m) for m in half]      # drawn at the lowest point, x along the ring
     lug = [(LR-1.3, -.60), (LR-1.3, -.08), (LR-1.0, -.10), (LR-.17, -.77), (LR+.19, -.80), (LR+.19, -1.21), (LR-.17, -1.23), (LR-1., -.62)]; hole = lambda x: cyl((x, Y-LW/2-.02, Z-LR), (x, Y+LW/2+.02, Z-LR), .102)
@@ -115,7 +117,7 @@ def cranes():
     return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
 RX, RY, RB = (0, 9, -9, 18, -18, 27, -27, 33, -33), (-254., -198.), .45                     # rails under the ceiling for changing a segment of a coil: 900 deep, half of it inside the ceiling; webs of the ceiling every 4.0 m under them (set S)
 def rails():
-    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = b-5; yy = (y0-.8, y0+.8); wh, hp = [], []
+    c = H['z1']; a, b = RY; G = 'steel S690QL'; at = [move((x, 0, 0)) for x in RX]; y0 = -212.; yy = (y0-.8, y0+.8); wh, hp = [], []
     rail = compound([box((-.30, a, c-RB), (.30, b, c-RB+.05)), box((-.20, a, c+.90-RB-.05), (.20, b, c+.90-RB))]+[box((e*.17-.01, a, c-RB+.05), (e*.17+.01, b, c+.90-RB-.05)) for e in (-1, 1)])
     for x in (0, 9):
         for e in (-1, 1):
@@ -125,7 +127,7 @@ def rails():
     beam = [cut(box((.355, q-.2, c-1.55), (8.645, q+.2, c-.55)), box((.395, q-.16, c-1.49), (8.605, q+.16, c-.61))) for q in yy]
     return [Part('Rail under the ceiling', rail, G, at, (.45, .60, .45)), Part('Carriage for a segment, two beams', compound(beam), G, None, (.95, .60, .20)), Part('Carriage for a segment, trucks', compound(hp), G), Part('Carriage for a segment, wheels', compound(wh), G)]
 # ---- cold helium for the outer coil: sizes from set M. A ring line in the free corner beside the clamps, fed at both feet; vent from the top of the coil
-LO, LJ, LV = 1.53, .125, .1365                                                              # line beside the middle of the coil, inwards or outwards and aft; jacket of the cold line, of the vent
+LO, LJ = 1.53, .125                                                              # line beside the middle of the coil, inwards or outwards and aft; jacket of the cold line. The rest is in jump_cold.py
 INNER = [(.05, 0., .04445, .0032), (-.05, 0., .04445, .0032), (0., .07, .01685, .0026), (0., -.07, .01685, .0026)]      # two DN80 at 80 K, two DN25 at 20 K
 def arc(q, a0, a1, R, d): return torus(q, a0, a1, R).Moved(TopLoc_Location(move((0, d, 0))))
 def hollow(q, t, a0, a1, R, d): return cut(arc(q, a0, a1, R, d), arc(q-t, a0-.001, a1+.001, R, d))
@@ -136,7 +138,7 @@ def straight(a, b, q):
 def bracket(e, side, q):
     """collar round a line with a block on the slanted face of a clamp; side -1 inside the coil, 1 outside"""
     R_ = R2+side*LO; w = .15/R_; k = math.sqrt(.5); u = lambda c, v: P(e, R2+side*(c+v)*k, -(c-v)*k); m = [u(AP2+.001, -.10), u(AP2+.001, .10), u(LO/k-q, .10), u(LO/k-q, -.10)]; T = (-math.sin(e), 0, math.cos(e))
-    b = prism([tuple(p-.15*t for p, t in zip(v, T)) for v in m], tuple(.30*t for t in T)); return fuse(hollow(q+.035, .032, e-w, e+w, R_, -LO), cut(b, arc(q+.003, e-2*w, e+2*w, R_, -LO)))
+    b = prism([tuple(p-.15*t for p, t in zip(v, T)) for v in m], tuple(.30*t for t in T)); c = P(e, R_, -LO); return compound([hollow(q+.035, .032, e-w, e+w, R_, -LO), cut(b, cyl(tuple(p-t for p, t in zip(c, T)), tuple(p+t for p, t in zip(c, T)), q+.0355))])      # block and collar as two bodies, welded: a small file
 def lines():
     G, a, h = 'steel 304L', R2-LO, ST/2; s = spin(N, N); c = .35/a; k = math.sqrt(.5); at = lambda d, v=0.: P(0, R2-d*k, -d*k); here = lambda q: compound([moved(q, t) for t in s])      # turned solids, not turned places: these do not come back valid from STEP otherwise
     L = [Part('Cold ring line, jacket', hollow(LJ, .005, -h+.95/a, h+c, a, -LO), G, s, (.75, .85, .95)), Part('Cold ring line, bellows', folds(LJ, -h+c, -h+.95/a, a, -LO), G, s, (.55, .65, .75)), Part('Cold ring line, inner pipes', compound([cut(arc(q, -h, h, a+x, y-LO), arc(q-t, -h-.001, h+.001, a+x, y-LO)) for x, y, q, t in INNER]), G, s),
@@ -146,11 +148,7 @@ def lines():
     J_ = cut(run(LJ, 0, 0), run(LJ-.005, 0, 0, .05), *[box((x-.3, min(p[1], q[1])-(.3 if p[1] == q[1] else 0), min(p[2], q[2])-(.3 if p[2] == q[2] else 0)), (x+.3, max(p[1], q[1])+(.3 if p[1] == q[1] else 0), max(p[2], q[2])+(.3 if p[2] == q[2] else 0))) for p, q in (b1, b2)])
     J_ = cut(J_, arc(LJ+.0005, -pi, 0, a, -LO)); two = [gp_Trsf(), rot((0, Y, 0), (0, 0, 1), 0)]; mir = lambda q: compound([q, mirrored(q)])
     L += [Part('Cold feed from a foot, jackets', mir(J_), G, None, (.75, .85, .95)), Part('Cold feed, bellows', mir(compound([straight(*b1, LJ), straight(*b2, LJ)])), G, None, (.55, .65, .75)), Part('Cold feed, inner pipes', mir(compound([cut(run(q, ox, oy), run(q-t, ox, oy, .05)) for ox, oy, q, t in INNER])), G)]
-    v = R2+LO; zv = 21.5; av = pi-math.asin((zv-Z)/v); xe, xv, yv = v*math.cos(av), -31.5, -229.; e1, e2 = pi/2+.6/v, pi/2+1.2/v; pv = lambda q, m: fuse(cyl((xe, Y-LO, zv), (xv-q*.9, Y-LO, zv), q), cyl((xv, Y-LO+q*.9, zv), (xv, yv-m, zv), q)); b3 = ((xv, Y-LO-.35, zv), (xv, Y-LO-.95, zv))
-    J2 = fuse(arc(LV, e2, av, v, -LO), pv(LV, 0)); J2 = cut(J2, fuse(arc(LV-.005, e2-.001, av, v, -LO), pv(LV-.005, .05)), box((xv-.3, b3[1][1], zv-.3), (xv+.3, b3[0][1], zv+.3))); cap = cut(arc(LV, pi/2-.35/v, e1, v, -LO), arc(LV-.005, pi/2-.345/v, e1+.001, v, -LO))
-    top = lambda d: P(pi/2, R2+d*k, -d*k); L += [Part('Vent, jackets', compound([J2, cap]), G, None, (.95, .80, .55)), Part('Vent, bellows', compound([folds(LV, e1, e2, v, -LO), straight(*b3, LV)]), G, None, (.75, .62, .45)), Part('Vent, branch from the coil', cut(tube(top(B2+.01), top(LO/k-.05), .09, .005), arc(LV+.0005, pi/2-.02, pi/2+.02, v, -LO)), G, None, (.95, .80, .55)),
-          Part('Vent, bracket on a clamp', compound([bracket(pi/2+h*(2*i+1), 1, LV) for i in range(4)]), G), Part('Vent, inner pipe DN150', cut(fuse(arc(.0842, pi/2-.2/v, av, v, -LO), pv(.0842, 0)), fuse(arc(.0802, pi/2-.196/v, av, v, -LO), pv(.0802, .05))), G)]
-    return L
+    return L+JC.lines(sys.modules[__name__])
 def points(shape, h=.08):
     """points on the faces of a shape, about h apart"""
     import numpy as np; from OCP.BRepMesh import BRepMesh_IncrementalMesh; from OCP.TopExp import TopExp_Explorer; from OCP.TopAbs import TopAbs_FACE; from OCP.TopoDS import TopoDS; from OCP.BRep import BRep_Tool
@@ -162,12 +160,6 @@ def points(shape, h=.08):
         for i in range(t.NbTriangles()):
             a, b, c = q[[k-1 for k in t.Triangle(i+1).Get()]]; n = min(int(max(np.linalg.norm(b-a), np.linalg.norm(c-a), np.linalg.norm(c-b))/h)+1, 150); u, v = np.meshgrid(range(n+1), range(n+1)); m = u+v <= n; o.append(a+u[m][:, None]/n*(b-a)+v[m][:, None]/n*(c-a))
     return np.concatenate(o)
-def apart(q):
-    """least distance of points from the outside of the lines, folds of the bellows included"""
-    import numpy as np; a, v, r, w = R2-LO, R2+LO, LJ+.022, LV+.022; zv = 21.5; av = pi-math.asin((zv-Z)/v); z1 = Z-math.sqrt(a*a-9.9**2); rho, t = np.hypot(q[:, 0], q[:, 2]-Z), np.arctan2(q[:, 2]-Z, q[:, 0]); d = [np.hypot(rho-a, q[:, 1]-Y+LO)-r, np.where((t > pi/2-.36/v) & (t < av), np.hypot(rho-v, q[:, 1]-Y+LO)-w, 99.)]
-    for A, B, k in [((v*math.cos(av), Y-LO, zv), (-31.5, Y-LO, zv), w), ((-31.5, Y-LO, zv), (-31.5, -229., zv), w)]+[j for x in (-9.9, 9.9) for j in (((x, Y-5.4, F+2.4), (x, Y-5.4, z1), r), ((x, Y-5.4, z1), (x, Y-LO, z1), r))]:
-        A, B = np.array(A), np.array(B); s = np.clip((q-A)@(B-A)/((B-A)@(B-A)), 0, 1); d.append(np.linalg.norm(q-A-s[:, None]*(B-A), axis=1)-k)
-    return float(np.min(d))
 # ---- leads between ring and outer coil, sizes from set E: 193 kA each, 100 kV, 20 K, conductors on radii 100 and 160 mm, jacket 600
 LQ, LB, LX, LD = .30, .60, 2.2, 3.0                                                         # jacket, bend, half of the sideways piece, distance of the lead from the middle of the coils along the ship
 def route(d): zz = lambda r, x: Z-math.sqrt(r*r-x*x); m = Z-(R+R2)/2-.05; return [(-LX*d, Y+d*2.0, zz(R, LX)), (-LX*d, Y+d*LD, zz(R, LX)), (-LX*d, Y+d*LD, m), (LX*d, Y+d*LD, m), (LX*d, Y+d*LD, zz(R2, LX)), (LX*d, Y+d*(B2+.02), zz(R2, LX))]
@@ -213,8 +205,8 @@ if __name__ == '__main__':
     Wb = 2*(.4*1.-.32*.88*.88*.88/1.)/6; check('carriage, segment between two rails', f'{PR*9/4/Wb:.0f} MPa', PR*9/4/Wb < 500); g = min(gap(p.all(), q.all()) for p in V for q in by('Outer coil, clamp')+E); check('rails and carriage pass coil and cranes', f'{g:.2f} m; {40-1.55-(Z+R2+AP2):.2f} m left between beam and clamps for the jacks', g > .3)
     o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in V]); [print('     ', *q) for q in o_]; check('carriage runs free on the rails', len(o_), not o_)
     o_ = overlaps([Part(p.name, p.shape, p.mat, p.at if len(p.at) == 1 else [p.at[i] for i in (4, 5, 6)]) for p in W]); [print('     ', *q) for q in o_]; check('helium lines do not cut one another', len(o_), not o_)
-    near = sorted((min(apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in W+V+U); print('      nearest to the lines:', ', '.join(f'{n} {g:.2f}' for g, n in near[:7])); check('lines clear everything', f'{near[0][0]:.2f} m', near[0][0] > .04)
-    near = sorted((min(lead_apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in V+U and p.name not in ('Winding pack', 'Bands of carbon fibre', 'Outer coil, winding pack', 'Outer coil, bands of carbon fibre')); print('      nearest to the leads:', ', '.join(f'{n} {g:.2f}' for g, n in near[:8])); far = [q for q in near if 'ooling bands' not in q[1] and 'ase' not in q[1]]; check('leads of 600 mm fit', f'{far[0][0]:.2f} m to the nearest part besides the two cases they end on', far[0][0] > .05)
+    TR_ = JC.tree(sys.modules[__name__]); near = sorted((min(JC.apart(TR_, points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in W+V and not p.name.startswith(('Winding', 'Bands of carbon', 'Outer coil, bands of carbon'))); JC.numbers(sys.modules[__name__], check); print('      nearest to the lines:', ', '.join(f'{n} {g:.2f}' for g, n in near[:7])); check('lines clear everything', f'{near[0][0]:.2f} m', near[0][0] > .04)
+    near = sorted((min(lead_apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in V+U and not p.name.startswith(('Winding', 'Bands of carbon', 'Outer coil, bands of carbon'))); print('      nearest to the leads:', ', '.join(f'{n} {g:.2f}' for g, n in near[:8])); far = [q for q in near if 'ooling bands' not in q[1] and 'ase' not in q[1]]; check('leads of 600 mm fit', f'{far[0][0]:.2f} m to the nearest part besides the two cases they end on', far[0][0] > .05)
     o_ = overlaps(U); [print('     ', *q) for q in o_]; check('parts of the leads do not cut one another', len(o_), not o_); check('growth in the leads', f'20 mm between the coils when both are cold, 103 when only the outer one is: {math.degrees(.103/(2*(LX-LB-.3))):.1f} deg in each of two bellows; the conductors have to be corrugated or braided, stiff tubes would break', True)
     check('growth of the coil, 103 mm', f'{2*pi*103/24:.0f} mm in each of 24 bellows of the ring line; feeds of {Z-math.sqrt((R2-LO)**2-9.9**2)-F-2.4:.1f} and {5.4-LO:.1f} m turn {math.degrees(.103/3.9):.1f} deg in two bellows', True)
     clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
@@ -233,4 +225,9 @@ if __name__ == '__main__':
     check('links carry the ring', f'{NL:.1f} MN in the most loaded: strut {NL/(LW*.06):.0f} MPa, necks {NL/(5*b*.20):.0f}, pin {NL/8/(pi*.1**2):.0f} in shear, lugs {NL*.83/(4*b*.52**2/6):.0f} in bending, limit 627', NL*.83/(4*b*.52**2/6) < 627 and NL/(LW*.06) < 627); rel = GROW-FO['F1']/RO.FIB1/165e3*R; print(f'   the coils move {rel*1e3:.0f} mm apart in radius; the struts turn by {math.degrees(rel/2/LL):.1f} degrees')
     from OCP.gp import gp_Trsf as _T; one = lambda p: Part(p.name, p.shape, p.rho if isinstance(p.rho, str) else 'steel S690QL', p.at[:max(1, len(p.at)//2)]); o_ = overlaps([one(p) for p in C]); [print('     ', *q) for q in o_]; check('no two parts of the saddles and arms in the same place', len(o_), not o_)
     K_ = [Part(p.name, p.shape, 'steel S690QL', p.at[:1]) for p in by('Link')]+[Part(p.name, p.shape, 'steel S690QL', p.at) for p in by('Clamp')+by('Outer coil, clamp')]; o_ = overlaps(K_); [print('     ', *q) for q in o_]; check('links clear of each other and the clamps', len(o_), not o_)
-    print('failed:', bad or 'none'); None if os.environ.get('NOSTEP') or bad else print(write('jump_ring', ALL)); sys.exit(bool(bad))
+    pl = by('Relief plates')[0]; import ship; near = []
+    around = [(s, ship.bb(s), p.name) for p in ALL if p not in V+E and p is not pl and not p.name.startswith(('Winding', 'Bands of carbon', 'Outer coil, bands of carbon')) for m in p.at for s in solids(moved(p.shape, m))]
+    for v in solids(pl.shape): b = ship.bb(v); near += [(gap(v, s), n) for s, q, n in around if not any(q[k] > b[k+3]+.4 or b[k] > q[k+3]+.4 for k in range(3))]
+    near.sort(); print('      nearest to the relief plates:', ', '.join(f'{n} {min(g for g, m in near if m == n):.3f}' for n in dict.fromkeys(n for _, n in near))); own = ('Case', 'Outer coil, case', 'Cold ring line', 'Vent of'); g = next(q for q in near if not q[1].startswith(own)); check('relief plates clear of everything they do not sit on', f'{g[0]:.2f} m', g[0] > .03)
+    JC.table(sys.modules[__name__])
+    print('failed:', bad or 'none'); None if os.environ.get('NOSTEP') or bad else JC.files(sys.modules[__name__], ALL); sys.exit(bool(bad))

@@ -83,7 +83,15 @@ def drums():
     pads = cut(pads, cyl((0, 3.1, -8), (0, 3.1, -5), .24))                                   # the outlet passes here in a lower drum
     e_ = HS+HD; man = [cyl((0, k*(e_-1.), 0), (0, k*(e_+1.), 0), .35) for k in (-1, 1)]; disc = lambda y0, y1, r1=.35: [cyl((0, k*y0, 0), (0, k*y1, 0), r1) for k in (-1, 1)]      # a manway of 0.70 m in each head; it also keeps the tip of the head out of the STEP file, where readers fail on it
     L = [Part('Inner shell', cut(b, a, *man), 'aluminium 2219'), Part('Jacket', cut(d, c, *man), 'steel 304L'), Part('Manway covers, inner', compound(disc(e_-T_+.012, e_-T_+.012+WALL)), 'aluminium 2219'), Part('Manway covers, outer', compound(disc(e_-.03, e_+.03)), 'steel 304L'), Part('Jacket, rings', compound(rings), 'steel 304L'), Part('Pads that carry the inner tank', pads, 'glass fibre G10'), Part('Filling of the vacuum space', cut(c, b, pads, *man), 'glass spheres')]
-    body = L; wide = lambda s: prof(max(0., min(abs(s)-.4, HS)))+.03; round_ = lambda s, g: cyl((0, s-1, 0), (0, s+1, 0), wide(s)+g)      # a saddle has a plain round seat, 30 mm off the widest place of the drum over it
+    def ports(yo):                                                                            # outlet at the bottom, vent at the top: hole and stub in the inner shell, hole with a rim in the jacket for the vacuum pipe round the line
+        N = ((yo, -1, .1365, .45), (3.1, 1, .1095, .56)); z = lambda y, e, h: (0, y, e*h); o = []
+        for p in L:
+            q = p.shape
+            for y, e, ro, jk in N:
+                if p.name in ('Inner shell', 'Jacket', 'Filling of the vacuum space'): q = cut(q, cyl(z(y, e, 5.), z(y, e, 7.), ro if p.name == 'Inner shell' else jk/2+(.016 if p.name == 'Jacket' else 0.)))
+            o.append(Part(p.name, q, p.mat, None, p.col))
+        return o+[Part('Stubs of outlet and vent', compound([tube(z(y, e, 5.90), z(y, e, 6.10), ro, .006) for y, e, ro, _ in N]), 'aluminium 2219'), Part('Jacket, rims of the two holes', compound([tube(z(y, e, 6.20), z(y, e, 6.42), jk/2+.016, .014) for y, e, _, jk in N]), 'steel 304L')]
+    body, body_up = ports(3.1), ports(2.1); wide = lambda s: prof(max(0., min(abs(s)-.4, HS)))+.03; round_ = lambda s, g: cyl((0, s-1, 0), (0, s+1, 0), wide(s)+g)      # a saddle has a plain round seat, 30 mm off the widest place of the drum over it
     def seat(s, half, w, zb, nx, hole=None):                                                          # saddle of plate with a bearing plate that follows the drum
         o = ((-half, s-w/2, zb), (half, s+w/2, -2.0 if half > 2 else zb+1.2)); top = box((-half, s-w/2, zb), (half, s+w/2, 0)); solid_ = box(*o); inn = box((-half+.04, s-w/2+.04, zb+.04), (half-.04, s+w/2-.04, 1)); ribs = [box((-half+2*half*k/nx-.02, s-w/2, zb), (-half+2*half*k/nx+.02, s+w/2, 1)) for k in range(1, nx) if not (hole and k == nx//2)]+([box((e*(HO_+.055)-.02, s-w/2, zb), (e*(HO_+.055)+.02, s+w/2, 1)) for e in (-1, 1)] if hole else [])
         shell = cut(solid_, inn); shell = fuse(shell, *[common(r, solid_) for r in ribs]); shell = fuse(cut(shell, cyl((0, s-1, hole), (0, s+1, hole), HO_)), common(tube((0, s-w/2, hole), (0, s+w/2, hole), HO_+.02, .02), solid_)) if hole else shell; wh = cut(shell, round_(s, .06)); cap = cut(common(solid_, round_(s, .06)), round_(s, 0)); return wh, cap
@@ -94,12 +102,12 @@ def drums():
     rack = [Part('Saddle of the rack', compound([q[0] for q in S2]), 'steel S690QL'), Part('Saddle of the rack, bearing plates', compound([q[1] for q in S2]), 'steel S690QL'), Part('Post OP1', compound(post), 'steel S690QL'), Part('Foot of OP1', compound(ft), 'steel S690QL'), Part('Blocks under OP1', compound(bl), 'glass fibre G10'), Part('Braces of the rack', compound(br), 'steel S690QL')]
     P = []
     for i, (x, z) in enumerate(low+up):
-        tag = f'OT-32-{i+1}'; m = move((x, YC, z)); Q = body+(cradle if i < 5 else rack); dry = book(tag, f'Drum {i+1}', [Part(p.name, p.shape, p.mat, [m], p.col) for p in Q], liq)
+        tag = f'OT-32-{i+1}'; m = move((x, YC, z)); Q = body+cradle if i < 5 else body_up+rack; dry = book(tag, f'Drum {i+1}', [Part(p.name, p.shape, p.mat, [m], p.col) for p in Q], liq)
         if i < 5: feet(tag, [(x+u, YC+s, F, 1) for s in (-RY, 0., RY) for u in (-4.4, -2.2, 0, 2.2, 4.4)], dry, liq, 'block 0.3 x 0.3, G10', 'three cradles, equal share assumed')
         else: feet(tag, [(x+e*.4, YC+s+g*.6, F, 1) for s in (-RY, RY) for e in (-1, 1) for g in (-1, 1)], dry, liq, 'block 0.3 x 0.3, G10', 'post OP1; the foot also takes a moment, S-133')
         for what, w_, d_, dn, jk in (('liquid outlet and fill', 'outlet', -1, 250, .45), ('vent and relief', 'vent', 1, 200, .56)): conn(tag, what, next(q['pts'][0] for q in PIPES if q['tag'] == f'{tag} {w_}'), (0, 0, d_), dn, jk, 'P: first point of its route')
         ENV.append([tag, f'{x:.3f}', f'{YC:.3f}', f'{R0+.132:.3f}', f'{F:.2f}', f'{z+R0+.132:.2f}', f'y {YC-HS-HD:.2f} to {YC+HS+HD:.2f}', 'envelope from the model, heads round'])
-    return body, cradle, rack, low, up, YC, a, dict(liq=liq, R=R0, dry=dry)
+    return body, cradle, rack, low, up, YC, a, dict(liq=liq, R=R0, dry=dry, up=body_up)
 PIPES = json.load(open(f'{HERE}/../routes/P.json'))
 def table(name, head, rows):
     with open(f'{HERE}/{name}.csv', 'w', newline='') as f: w = csv.writer(f); w.writerow(head); w.writerows(rows)
@@ -112,7 +120,7 @@ if __name__ == '__main__':
     print('Liquid at 95 %, t'); P_ = {r['tag']: r for r in csv.DictReader(open(f'{HERE}/../schedules/P_cryo_tanks.csv'))}
     for tag, liq in [(t, i['liq']) for t, _, i in HT]+[('OT-21-1', bi['liq']), ('OT-32-1', di['liq'])]: print(f"   {tag}: {liq:,.0f}, schedule P {float(P_[tag]['t at 95 %']):,.0f} ({100*(liq/float(P_[tag]['t at 95 %'])-1):+.1f} %)")
     for nm, dz in (('lower drums, outlet 5.0 m under the middle', -5.), ('upper drums, 5.6 m', -5.6)): v = vol(common(inner, box((-9, -9, -9), (9, 9, dz)))); print(f'   {nm}: {v*LO_/1e3:.0f} t stay in each below it')
-    skin = [p for p in body if p.name.startswith(('Jacket', 'Manway covers, outer'))]; assert len(skin) == 3
+    outer_ = lambda b: [p for p in b if p.name.startswith(('Jacket', 'Manway covers, outer'))]; skin = outer_(body); skin_up = outer_(di['up']); assert len(skin) == 4
     print('Clearances'); d1 = compound([moved(p.all(), move((*[low[2][0]], YC, low[2][1]))) for p in skin]); d2 = compound([moved(p.all(), move((up[2][0], YC, up[2][1]))) for p in skin]); check('upper drum over the lower ones', f'{gap(d1, d2):.2f} m', gap(d1, d2) > .1)
     lowc = compound([moved(p.all(), move((x, YC, z))) for x, z in low[2:4] for p in skin+cradle]); rk = compound([moved(p.all(), move((up[2][0], YC, up[2][1]))) for p in rack]); check('rack between the lower drums and cradles', f'{gap(lowc, rk):.2f} m', gap(lowc, rk) > .1)
     for t, L, i in HT[:3]: s = compound([p.all() for p in L if p.name in ('Leg LG1', 'Base plate', 'Girder ring', 'Jacket, ring')]); i['solid'] = s
@@ -121,7 +129,7 @@ if __name__ == '__main__':
     l0, l1, m0, m1, sa, sb = PR['stair']; st_ = box((PR['x0'], sa-1.6, -36), (m1+.2, sb+1.6, 36)); g = min(gap(q, st_) for q in ev); check('and of the stair tower', f'{g:.2f} m', g > .3)
     # ---- routes of all sets against the steel of the tanks
     steel = [(t, i['solid'], (i['x']-i['R']-1, i['y']-i['R']-1, -36, i['x']+i['R']+1, i['y']+i['R']+1, 36)) for t, _, i in HT[:3]]; bs = [p for p in B if p.name.startswith(('Jacket', 'Leg', 'Forward', 'Cross', 'Short', 'Braces', 'Foot'))]
-    steel += [(n, compound([moved(p.all(), t) for p in bs]), (t.TranslationPart().X()/K-9.7, -298.3, 8, t.TranslationPart().X()/K+9.7, -279, 30)) for n, t in BP]+[(f'OT-32-{i+1}', compound([moved(p.all(), move((x, YC, z))) for p in skin+(cradle if i < 5 else rack)]), (x-6.6, YC-7.6, -36, x+6.6, YC+7.6, z+6.6)) for i, (x, z) in enumerate(low+up)]
+    steel += [(n, compound([moved(p.all(), t) for p in bs]), (t.TranslationPart().X()/K-9.7, -298.3, 8, t.TranslationPart().X()/K+9.7, -279, 30)) for n, t in BP]+[(f'OT-32-{i+1}', compound([moved(p.all(), move((x, YC, z))) for p in (skin+cradle if i < 5 else skin_up+rack)]), (x-6.6, YC-7.6, -36, x+6.6, YC+7.6, z+6.6)) for i, (x, z) in enumerate(low+up)]
     hits = {}; near = 0
     for s in 'PMEFT':
         for r in json.load(open(f'{HERE}/../routes/{s}.json')):
@@ -139,7 +147,7 @@ if __name__ == '__main__':
     table('tanks_routes', ['tank', 'set', 'run', 'system', 'm3 shared'], [[*k, f'{v:.4f}'] for k, v in sorted(hits.items())])
     table('tanks_mass', ['tag', 'name', 't empty', 't liquid', 't full', 'cog x', 'cog y', 'cog z (empty)', 'by material, t', 'note'], MASS); table('tanks_feet', ['tag', 'foot', 'x', 'y', 'z', 'foot size m', 'kN empty, 1 g', 'kN full, 1 g', 'kN sideways at 0.5 m/s2, full', 'note'], FEET); table('tanks_connections', ['tag', 'connection', 'x', 'y', 'z', 'dir x', 'dir y', 'dir z', 'DN', 'jacket m', 'source'], CONN); table('tanks_envelope', ['tag', 'x', 'y', 'radius', 'bottom', 'top', 'body', 'source'], ENV)
     [print('  ', *r[:5]) for r in MASS]
-    jobs = [(f'tank_{t}', L, None) for t, L, _ in HT]+[('tank_OT-21', B, BP), ('tank_OT-32_lower', body+cradle, [(f'OT-32-{i+1}', move((x, YC, z))) for i, (x, z) in enumerate(low)]), ('tank_OT-32_upper', body+rack, [(f'OT-32-{i+6}', move((x, YC, z))) for i, (x, z) in enumerate(up)])]
+    jobs = [(f'tank_{t}', L, None) for t, L, _ in HT]+[('tank_OT-21', B, BP), ('tank_OT-32_lower', body+cradle, [(f'OT-32-{i+1}', move((x, YC, z))) for i, (x, z) in enumerate(low)]), ('tank_OT-32_upper', di['up']+rack, [(f'OT-32-{i+6}', move((x, YC, z))) for i, (x, z) in enumerate(up)])]
     import multiprocessing as mp; ctx = mp.get_context('fork'); run = []; ONLY = os.environ.get('NOSTEP')
     for k in range(0 if ONLY else 4): p = ctx.Process(target=lambda k=k: [print(write(*q), flush=True) for q in jobs[k::4]]); p.start(); run.append(p)
     for p in run: p.join(); p.exitcode and BAD.append('a STEP file')
