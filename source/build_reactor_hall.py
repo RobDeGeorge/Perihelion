@@ -255,7 +255,7 @@ for sx_ in (-1, 1):
 
 # ------------------------------------------------------------------ WALL PIPES, SCREENS, SIGNS
 for sx in (-1, 1):
-    for z, r, c in ((-26.6, .75, TEAL), (-24.4, .55, COPPER), (-22.9, .35, LAG), (-13., .9, LAG), (-10.6, .5, ORANGE)):
+    for z, r, c in ((-18.6, .75, TEAL), (-23.9, .55, COPPER), (-22.7, .35, LAG), (-13., .9, LAG), (-10.6, .5, ORANGE)):
         cyl(sh, (sx*(X-2.4), YA, z), (sx*(X-2.4), YB, z), r, None, 14, HULL, c, False); [cyl(sh, (sx*(X-2.4), y-.1, z), (sx*(X-2.4), y+.1, z), r*1.2, None, 14, MECH, STEEL) for y in range(-379, -304, 8)]
     for y in range(-374, -308, 10): box(sh, (sx*(X-1.3), y+.0, -25.6), (2.6, .3, .3), HULL, GREY); box(sh, (sx*(X-1.3), y, -14.1), (2.8, .3, .3), HULL, GREY)
     for i, y in enumerate((-368 if sx > 0 else -366.6, -330)): pipe(sh, [(sx*(X-2.4), y, -26), (sx*(X-2.4), y, -20), (sx*(X-2.4), y, -13)], .5, TEAL if i else COPPER, HULL, 12, 3, YEL); handwheel(sh, (sx*(X-2.95), y, -21), (-sx, 0, 0), .6)
@@ -275,7 +275,7 @@ for a in ((-7.4, -319.4, 7.4, -319.4), (-7.4, -319.4, -7.4, YB-.7), (7.4, -319.4
 for i in range(20): a, b = math.pi*i/20, math.pi*(i+1)/20; line(6.6*math.cos(a), YB-2.75-6.6*math.sin(a), 6.6*math.cos(b), YB-2.75-6.6*math.sin(b)); line(1.8*math.cos(a), -310.3-1.8*math.sin(a), 1.8*math.cos(b), -310.3-1.8*math.sin(b))
 box(pr, hoop+V((0, .48, .4)), (1.8, .05, 1.1), PAINT, WHT); box(pr, hoop+V((0, .45, .25)), (.62, .02, .46), PAINT, ORANGE); box(pr, hoop+V((0, .445, .25)), (.52, .02, .36), PAINT, WHT); box(pr, hoop+V((0, .75, .3)), (.2, .8, .2), HULL, DARK)
 for i in range(14): a, b = 2*math.pi*i/14, 2*math.pi*(i+1)/14; p, q = hoop+V((.23*math.cos(a), .23*math.sin(a), 0)), hoop+V((.23*math.cos(b), .23*math.sin(b), 0)); cyl(pr, p, q, .012, None, 4, PAINT, ORANGE, False); cyl(pr, p, hoop+V((.13*math.cos(b), .13*math.sin(b), -.4)), .005, None, 3, PAINT, WHT, False)
-lathe(pr, (3.1, -312.2, F+.121), [(.12*math.sin(math.pi*i/8), -.12*math.cos(math.pi*i/8)) for i in range(9)], 14, PAINT, ORANGE); label(pr, 'ENGINEERS 41  CABLES 38', .1, (0, YB-1.8, F+4.4), (1, 0, 0), WHT)
+lathe(pr, (3.1, -312.2, F+.121), [(.12*math.sin(math.pi*i/8), -.12*math.cos(math.pi*i/8)) for i in range(9)], 14, PAINT, ORANGE); label(pr, 'ENGINEERS 41  CABLES 38', .1, (0, YB-1.8, F+4.4), (1, 0, 0), WHT); label(pr, 'HITTING THE SODIUM IS A FOUL', .1, (0, YB-1.8, F+4.22), (1, 0, 0), YEL)
 place(pr, M.Translation((12.4, -374, F)), lambda s, c: deep.truck(s, c, 0, 0, .5))
 def crate(x, y, w, d, h, c, t='', z=F): solid(pr, (x-w/2, y-d/2, z), (x+w/2, y+d/2, z+h), HULL, c, .06); [box(pr, (x+k*w*.38, y, z+h/2), (.12, d+.06, h+.04), PAINT, shade(c, .6)) for k in (-1, 1)]; t and label(pr, t, .24, (x, y-d/2-.012, z+h*.55), (1, 0, 0), WHT)
 crate(14, -381.5, 3, 2.4, 2.4, ORANGE, 'SPARE BLADES'); crate(17.4, -381.5, 3, 2.4, 2.4, TEAL, 'BOLTS, HUGE'); crate(15.8, -381.5, 2.6, 2.2, 2.0, NAVY, 'MORE BOLTS', F+2.4); crate(20.4, -381.6, 2.2, 2.2, 1.6, CREAM, 'GASKETS')

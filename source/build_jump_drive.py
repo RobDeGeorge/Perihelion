@@ -50,13 +50,20 @@ for i in range(NX):
     for j in range(NY):
         x0, x1 = lerp(-HX, HX, i/NX), lerp(-HX, HX, (i+1)/NX); y0, y1 = lerp(YA, YB, j/NY), lerp(YA, YB, (j+1)/NY); quad(sh, x0, y0, x1, y1, F, FLOOR, shade((.60, .60, .66), R.uniform(.88, 1.05))); fc(sh, [(x0, y0, C), (x1, y0, C), (x1, y1, C), (x0, y1, C)], -UP, HULL, shade(STEEL, R.uniform(.42, .6)))
 for z, n in ((F, UP), (C, -UP)): fc(col, [(-HX, YA, z), (HX, YA, z), (HX, YB, z), (-HX, YB, z)], n, HULL, OFF)
-for i in range(9):                                                                         # roof beams and lamps
-    y = YA+8*i+4
-    for yb in ((y,) if abs(y-DY) > 1 else (DY-2.75, DY+2.75)):                              # two beside the outer coil, which stands higher than their undersides
-        for z in (C-.4, C-2.8): box(sh, (0, yb, z), (2*HX-.2, .55, .32), HULL, GREY)
-        for q in range(28): u, v = lerp(-HX, HX, q/28), lerp(-HX, HX, (q+1)/28); cyl(sh, (u, yb, C-2.7 if q % 2 else C-.5), (v, yb, C-.5 if q % 2 else C-2.7), .1, None, 5, HULL, GREY, False)
-    if i < 8:
-        for x in (-28, -14, 0, 14, 28): box(sh, (x, y+4, C-.5), (4.6, .9, .4), HULL, (.12, .12, .13), .06); box(sh, (x, y+4, C-.72), (4.3, .66, .06), WHITE)
+for x in H['rails'][0]:                                                                   # rails under the ceiling: a segment of a coil hangs from a carriage between two of them and rides past the hoops. The beams that carry the roof lie above the ceiling
+    y0, y1 = H['rails'][1:]; box(sh, (x, (y0+y1)/2, C-.425), (.6, y1-y0, .05), HULL, (.45, .60, .45)); box(sh, (x, (y0+y1)/2, C-.2), (.36, y1-y0, .4), HULL, (.40, .54, .40)); [box(sh, (x, y, C-.24), (.62, .12, .48), PAINT, RED if False else (.6, .05, .03)) for y in (y0, y1)]
+for i in range(18):                                                                        # ribs of the ceiling, and the lamps between the rails
+    y = YA+4*i+2; box(sh, (0, y, C-.06), (2*HX-.2, .4, .12), HULL, GREY, 0)
+    if i % 2:
+        for x in (-31.5, -22.5, -13.5, -4.5, 4.5, 13.5, 22.5, 31.5):
+            if not (abs(x+31.5) < 1 and y < YA+4): box(sh, (x, y+2, C-.2), (3.6, .9, .3), HULL, (.12, .12, .13), .05); box(sh, (x, y+2, C-.37), (3.3, .66, .05), WHITE)
+YK = H['rails'][2]-5                                                                       # carriage, parked at the bow
+for x in (0, 9):
+    for k in (-1, 1): solid(sh, (x+k*.315, YK-1.5, C-.95), (x+k*.375, YK+1.5, C-.15), PAINT, YEL, 0, False); [cyl(sh, (x+k*.21, YK-1.33+.38*q, C-.25), (x+k*.305, YK-1.33+.38*q, C-.25), .149, None, 14, MECH, STEEL) for q in range(8)]
+    solid(sh, (x-.315, YK-1.5, C-.95), (x+.315, YK+1.5, C-.52), PAINT, YEL, .02, False)
+for k in (-.8, .8): solid(sh, (.355, YK+k-.2, C-1.55), (8.645, YK+k+.2, C-.55), PAINT, YEL, .02, False)
+for x in (3.2, 5.8): solid(sh, (x-.35, YK-1.05, C-2.15), (x+.35, YK+1.05, C-1.55), HULL, GUN, .05, False); [cyl(sh, (x, YK+k*.6, C-2.15), (x, YK+k*.6, C-2.4), .05, None, 8, MECH, STEEL) for k in (-1, 1)]; box(sh, (x, YK, C-2.5), (.5, 1.6, .24), PAINT, DRED, .04)      # drawn up, so that the crane passes under it
+for k in (-1, 1): text(sh, 'SEGMENT TAXI.  361 T, NO LUGGAGE', .34, (4.5, YK+k*1.012, C-1.05), (-k, 0, 0), UP, PAINT, BLK, 3)
 
 # the corridor's box, seen from outside: windows and doors where the corridor has them
 for e in (-1, 1):
@@ -178,9 +185,11 @@ for e in (-1, 1):
 # the cage that holds the hoops in magnets, fore and aft
 HO = H['hoops']
 for d in (-1, 1):
-    way = [(2.45, RR-RC+.25)]+[(y+g, r+1.75) for y, r in HO for g in ((-1.5, 0) if y == HO[-1][0] else (-1.5, 1.5))]      # level for 1.5 m on both sides of a hoop, to clear it as it turns
+    way = [(3.10, RR-1.5)]+[(y+g, r+1.75) for y, r in HO for g in ((-1.5, 0) if y == HO[-1][0] else (-1.5, 1.5))]      # level for 1.5 m on both sides of a hoop, to clear it as it turns
     for k in range(8):
         a = pi*(k+.5)/4
+        u = V((math.cos(a), 0, math.sin(a))); w = V((-u.z, 0, u.x)); obox(mc, P(a, RR-1.9, d*3.05), YV, w, u, .25, .25, 2.5, MECH, STEEL)      # a post along the radius in a sleeve on the clamp: ring and cage grow apart
+        obox(mc, P(a, RR-.9, d*3.05), YV, w, u, .316, .316, 1.3, HULL, ORANGE); obox(mc, P(a, RR-.9, d*2.56), YV, w, u, .24, .316, 1.3, HULL, ORANGE); obox(mc, P(a, RR-.96, d*3.05), YV, w, u, .34, .34, .06, PAINT, YEL)
         for (d0, r0), (d1, r1) in zip(way, way[1:]): beam(mc, P(a, r0, d*d0), P(a, r1, d*d1), .32, .32, (.40, .40, .48))
         for y, r in HO: u = V((math.cos(a), 0, math.sin(a))); obox(mc, P(a, r+1.1, d*y), YV, V((-u.z, 0, u.x)), u, 1.25, 1.1, .5, HULL, PLUM); obox(mc, P(a, r+1.09, d*y), YV, V((-u.z, 0, u.x)), -u, 1.0, .8, .06, ARC, OFF)
     for y, r in HO:                                                                        # thin fixed rings that tie the eight arms together
@@ -329,7 +338,7 @@ def x_mark(s, c): [box(s, (0, 0, .012), (2.4, .3, .012), PAINT, YEL) if e else 0
 put(-31., -232., F, pi/4, x_mark); put(-31., -234.6, F, 0, lambda s, c: post2(s, c, 4., [('STAND HERE', .36, .4, YEL), ('LAST PERSON TO STAND HERE', .2, 0, WHT), ('IS NOW A POSTCARD', .24, -.4, WHT)], PLUM, 2.4))
 for i in range(5): put(-30.+.9*i, -224.-.5*(i % 2), F, .5*i, lambda s, c: (cabin.blob(s, (0, 0, .34), (.34, .34, .34), PAINT, (ORANGE, LILAC, YEL, PINK, SKYB)[i], 1, 18), [cyl(s, (e*.1, 0, .64), (e*.16, 0, .86), .03, None, 8, PAINT, (ORANGE, LILAC, YEL, PINK, SKYB)[i]) for e in (-1, 1)], cyl(c, (0, 0, 0), (0, 0, .6), .3, None, 6)))
 for x0, x1, y in ((-20, 20, -217.8), (-20, 20, -234.6)): [box(pr, (lerp(x0, x1, (i+.5)/20), y, F+.012), (1.2, .22, .012), PAINT, (YEL, BLK)[i % 2]) for i in range(20)]
-crane_z = C-4.4; [solid(wk, (e*(HX-1.4), YA+.2, crane_z-.9), (e*(HX-.5), YB-.2, crane_z), HULL, YEL, 0, False) for e in (-1, 1)]; g = proto('Gantry'); [box(g, (0, e*2.4, -1.85), (2*HX-3.4, .9, 4.), HULL, YEL) for e in (-1, 1)]; [box(g, (e*(HX-1.15), 0, -.3), (1.5, 6.4, .85), HULL, GUN) for e in (-1, 1)]; box(g, (9, 0, .36), (4, 5.8, .4), HULL, PLUM); box(g, (9, 0, -.9), (2.8, 3.2, 2.1), HULL, PLUM, .1)      # two girders 4.0 m deep for a ring segment of 375 t
+crane_z = C-4.4; [solid(wk, (e*(HX-1.4), YA+.2, crane_z-.9), (e*(HX-.5), YB-.2, crane_z), HULL, YEL, 0, False) for e in (-1, 1)]; g = proto('Gantry'); [box(g, (0, e*2.4, -1.85), (2*HX-3.4, .9, 4.), HULL, YEL) for e in (-1, 1)]; [box(g, (e*(HX-1.15), 0, -.3), (1.5, 6.4, .85), HULL, GUN) for e in (-1, 1)]; box(g, (9, 0, .40), (4, 5.7, .39), HULL, PLUM); [solid(g, (e*36.50, q-.4, -1.80), (e*36.56, q+.4, -.73), PAINT, ORANGE, 0, False) or solid(g, (e*36.50, q-.4, -1.80), (e*36.85, q+.4, -1.71), PAINT, ORANGE, 0, False) for e in (-1, 1) for q in (-2.4, 2.4)]; box(g, (9, 0, -.9), (2.8, 3.2, 2.1), HULL, PLUM, .1)      # two girders 4.0 m deep for a ring segment of 375 t
 [cyl(g, (9+a*.6, b*.3, -1.9), (9+a*.5, b*.2, -4.2), .05, None, 6, MECH, GUN) for a in (-1, 0, 1) for b in (-1, 1)]; box(g, (9, 0, -4.4), (1.7, .9, .7), PAINT, YEL, .08)
 [box(g, (x, 0, -3.7), (.35, 3.9, .3), HULL, GUN) for x in (-34, -23, -12, 22, 34)]; [text(g, t, z, (-9, e*2.87, dz), -XV*e, UP, PAINT, BLK, 2) for e in (-1, 1) for t, z, dz in (('LIFTS ANYTHING ONCE', 1.5, -1.3), ('375 TONNES, OR ONE DOUGHNUT', .8, -2.9))]
 ITEMS += [('Slide_Z_1_1210_GantryA', g, M.Translation((0, DY-17.7, crane_z+.75))), ('Slide_Z_1_1330_GantryF', g, M.Translation((0, DY+19., crane_z+.75)))]      # one on each side of the outer coil, never nearer than 5.49 m to its middle

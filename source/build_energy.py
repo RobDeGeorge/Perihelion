@@ -54,8 +54,31 @@ NAMES = ('NIGEL', 'DIZZY', 'KEITH', 'TWIRL', 'WHIZZ', 'GIDDY', 'SPIN DOCTOR', 'A
 SUBS = ('HAS NEVER STOPPED', 'DO NOT WATCH FOR LONG', 'WOBBLES ON MONDAYS', 'TURNS LEFT', 'TURNS RIGHT, PROUDLY', 'WAVE BACK', 'EVERY STORY HAS A SPIN', 'KNITS WHILE TURNING') if STAR else ('40 DEGREES.  30,000 REVS', 'SHRINKS SHIPS', 'IT IS NOT', 'NO WATER.  NO SOAP', 'SAME AS SPIN', 'SEE SPIN', 'ASK SPIN', 'STOP ASKING')
 GOLD = (.80, .55, .10); AW, RM, RC_ = H['wall_'], H['mid'], 2.                       # armour of the bays: steel skin 10 mm, PBO fibre 2,050, ceramic felt 80, steel 60 towards the wheel; middle of a wheel; corners of a bay
 LAY = [(.01, HULL, STEEL)]+[(2.05/8, CLOTH, shade(GOLD, (1., .82)[i % 2])) for i in range(8)]+[(.08, CLOTH, WHT), (.06, HULL, STEEL)]
-PR = 3.3; YB_ = H['bays']; EDGE = [YA]+[(a+b)/2 for a, b in zip(YB_, YB_[1:])]+[YB]; UP_X = AXIS @ UP
+SK, ZS_ = .78, 6.85; PR = 3.3*SK; YB_ = H['bays']; EDGE = [YA]+[(a+b)/2 for a, b in zip(YB_, YB_[1:])]+[YB]; UP_X = AXIS @ UP
 def ring3(s, yc, zc, r, prof, n, mat, c, smooth=False): old = s.M; s.mat(M.Translation(P3(r, yc, zc)) @ AXIS); lathe(s, (0, 0, 0), prof, n, mat, c, smooth); s.mat(old)
+def plug(k, y, z0):
+    """door for people into a bay: a stepped plug of 9.5 t through the armour, sheet A-299B. It stays shut here; six bolts hold it against a blast"""
+    _, sill, w1, h1, w0, h0 = halls.ENERGY['plug']; a, b, z1, z2 = y-w1/2, y+w1/2, z0+sill, z0+sill+h1; q = NAMES[k]
+    for ya, yb, za, zb in ((a-.14, a, z1-.14, z2+.14), (b, b+.14, z1-.14, z2+.14), (a, b, z2, z2+.14), (a, b, z1-.14, z1)): bx(mc, FR-.10, ya, za, FR, yb, zb, HULL, YEL, 0, False)
+    bx(mc, FR-.012, a, z1, FR, b, z2, MECH, BLK, 0, False); bx(mc, FR-.07, a+.025, z1+.025, FR-.01, b-.025, z2-.025, HULL, shade(CREAM, .95), .02)      # joint all round, face of the plug
+    for za in (z1+.35, z1+1.2, z1+2.05):
+        for e in (-1, 1): bx(mc, FR-.20, y+e*(w1/2+.07)-.14, za-.11, FR-.07, y+e*(w1/2+.07)+.14, za+.11, MECH, GUN, .02, False); cyl(mc, P3(FR-.14, y+e*.30, za), P3(FR-.14, y+e*(w1/2+.10), za), .05, None, 12, MECH, STEEL)
+        bx(mc, FR-.11, y-.34, za-.05, FR-.07, y+.34, za+.05, HULL, STEEL, .01, False)
+    o = P3(FR-.07, y, z1+1.62); ring3(mc, y, z1+1.62, FR-.07, [(.24, .10), (.24, .15), (.19, .15), (.19, .10), (.24, .10)], 24, PAINT, DRED); cyl(mc, o, o+IN*.13, .05, None, 12, MECH, GUN); [obox(mc, o+IN*.125, V((0, math.cos(t), math.sin(t))), V((0, -math.sin(t), math.cos(t))), IN, .20, .015, .015, MECH, STEEL) for t in (0, pi/3, 2*pi/3)]
+    rt = UP.cross(IN); f = lambda dz: P3(FR-.074, y, z1+dz)
+    for t, s_, dz, c in ((f'PLUG {k+1}   9.5 T', .10, 2.20, NAVY), ('ONLY WHEN '+q+' IS ASLEEP', .062, .92, DRED), ('AND HIS BEARINGS ARE LOCKED', .05, .80, NAVY), ('IT IS NOT STUCK.  IT IS HEAVY', .045, .16, NAVY)): text(mc, t, min(s_, 1.0/len(t)*1.5), f(dz), rt, UP, PAINT, c, 2)
+    for i, m in enumerate((RED, GREEN)): cyl(mc, P3(FR, b+.34, z1+1.35-.22*i), P3(FR-.07, b+.34, z1+1.35-.22*i), .06, None, 12, m if i == 0 else MECH, GUN)
+    n = 6; x = lambda i: FR-1.65+.275*i                                                     # six steps up to the sill, and rails
+    for i in range(n): bx(wk, x(i), a+.05, z0+sill*(i+1)/n-.04, x(i+1)+.02, b-.05, z0+sill*(i+1)/n, FLOOR, STEEL); bx(wk, x(i)-.004, a+.05, z0+sill*(i+1)/n-.04, x(i), b-.05, z0+sill*(i+1)/n, PAINT, YEL, 0, False)
+    for e in (a+.03, b-.03): fc(wk, [P3(x(0), e, z0), P3(FR-.1, e, z0), P3(FR-.1, e, z0+sill-.04), P3(x(0), e, z0+.14)], YV*(1 if e > y else -1), HULL, GREY, True); fc(wk, [P3(x(0), e, z0), P3(FR-.1, e, z0), P3(FR-.1, e, z0+sill-.04), P3(x(0), e, z0+.14)], YV*(-1 if e > y else 1), HULL, GREY, True); cyl(wk, P3(x(0), e, z0), P3(x(0), e, z0+1.12), .025, None, 8, PAINT, YEL); cyl(wk, P3(x(0), e, z0+1.12), P3(FR-.25, e, z0+sill+.95), .025, None, 8, PAINT, YEL)
+    c = y-1.7; bx(mc, FR-1.35, c-.6, z0+.16, FR-.12, c+.6, z0+.62, HULL, ORANGE, .03)       # carriage that carries the plug out and aside, on rails in the floor
+    for r in (FR-1.2, FR-.27):
+        for e in (-.45, .45): cyl(mc, P3(r, c+e, z0+.09)-XV*.05, P3(r, c+e, z0+.09)+XV*.05, .09, None, 14, MECH, STEEL)
+        bx(mc, r-.035, c-.75, z0+.002, r+.035, y+.55, z0+.014, MECH, STEEL, 0, False)
+    for e in (-.4, .4): cyl(mc, P3(FR-.7, c+e, z0+.62), P3(FR-.7, c+e, z0+.98), .09, None, 12, MECH, STEEL); bx(mc, FR-1.1, c+e-.10, z0+.98, FR-.3, c+e+.10, z0+1.04, MECH, GUN, .01, False)
+    text(mc, 'PLUG TAXI', .15, P3(FR-1.353, c, z0+.40), rt, UP, PAINT, NAVY, 2); r = FR+AW   # inside of the bay
+    for ya, yb, za, zb in ((y-w0/2-.1, y-w0/2, z1, z1+h0+.1), (y+w0/2, y+w0/2+.1, z1, z1+h0+.1), (y-w0/2, y+w0/2, z1+h0, z1+h0+.1)): bx(mc, r, ya, za, r+.05, yb, zb, HULL, YEL, 0, False)
+    bx(mc, r, y-w0/2, z1, r+.02, y+w0/2, z1+h0, HULL, STEEL, 0, False); bx(mc, r, y+.72, z1+1.1, r+.10, y+.88, z1+1.4, PAINT, DRED, .01, False); cyl(mc, P3(r+.1, y+.8, z1+1.75), P3(r, y+.8, z1+1.75), .07, None, 12, RED); text(mc, 'PULL: IT STAYS OPEN', .07, P3(r+.055, y+.95, z1+1.52), UP.cross(OUT_), UP, PAINT, WHT, 2)
 def rotor(k):
     s = proto(f'Wheel{k}'); s.mat(AXIS); cs = ((TINT, YEL), (DRED, WHT), (SKYB, ORANGE), (GO, CREAM))[k % 4]
     lathe(s, (0, 0, 0), [(2.6, -2.25), (RW, -2.25), (RW, 2.25), (2.6, 2.25)], 48, MECH, CARBON, False); lathe(s, (0, 0, 0), [(2.6, 2.25), (2.6, -2.25)], 48, MECH, COPPER, True); lathe(s, (0, 0, 0), [(.8, -2.6), (.8, 2.7), (.55, 2.9), (.55, 3.65), (0, 3.7)], 24, MECH, STEEL); lathe(s, (0, 0, 0), [(0, -4.2), (.55, -4.2), (.55, -2.6)], 24, MECH, STEEL)
@@ -79,14 +102,14 @@ def picture(k):
     elif k == 2: [fc(s, [V((x, y, .02)) for x, y in q], UP, m_, OFF) for q, m_ in ((((-.32, -.4), (.32, -.4), (.24, .1), (-.24, .1)), S1_), (((-.2, .1), (.2, .1), (.2, .34), (-.2, .34)), S4_), (((-.26, .34), (.26, .34), (0, .95)), S3_))]
     s.mat(M()); return s
 for l, z0 in enumerate((F, ZG)):
-    zc = z0+6.
+    zc = z0+6.; zs = z0+ZS_                                                               # middle of the wheels, and of the pictures of them: these sit higher, over the plug doors
     for b, yc in enumerate(YB_):
-        k = 4*l+b; y0, y1 = EDGE[b], EDGE[b+1]; cor = [math.atan2(z-zc, y-yc) for y in (y0, y1) for z in (z0, z0+12)]; an = sorted([2*pi*i/36-pi for i in range(36)]+cor)
+        k = 4*l+b; y0, y1 = EDGE[b], EDGE[b+1]; cor = [math.atan2(z-zs, y-yc) for y in (y0, y1) for z in (z0, z0+12)]; an = sorted([2*pi*i/36-pi for i in range(36)]+cor)
         def rim(a):
-            c, s_ = math.cos(a), math.sin(a); t = min([(y1-yc)/c if c > 1e-9 else (y0-yc)/c if c < -1e-9 else 1e9, 6./abs(s_) if abs(s_) > 1e-9 else 1e9]); return yc+c*t, zc+s_*t
+            c, s_ = math.cos(a), math.sin(a); t = min([(y1-yc)/c if c > 1e-9 else (y0-yc)/c if c < -1e-9 else 1e9, (z0+12-zs)/s_ if s_ > 1e-9 else (z0-zs)/s_ if s_ < -1e-9 else 1e9]); return yc+c*t, zs+s_*t
         for a0, a1 in zip(an, an[1:]+[an[0]+2*pi]):                                        # face of the armour, with the round port in it
             if a1-a0 < 1e-6: continue
-            q = lambda a, r: (yc+r*math.cos(a), zc+r*math.sin(a)); (ya, za), (yb, zb), (yp, zp), (yq, zq) = q(a0, PR), q(a1, PR), rim(a1), rim(a0); fc(sh, [P3(FR, ya, za), P3(FR, yb, zb), P3(FR, yp, zp), P3(FR, yq, zq)], IN, HULL, shade(CREAM if l else (.50, .50, .53), .9))
+            q = lambda a, r: (yc+r*math.cos(a), zs+r*math.sin(a)); (ya, za), (yb, zb), (yp, zp), (yq, zq) = q(a0, PR), q(a1, PR), rim(a1), rim(a0); fc(sh, [P3(FR, ya, za), P3(FR, yb, zb), P3(FR, yp, zp), P3(FR, yq, zq)], IN, HULL, shade(CREAM if l else (.50, .50, .53), .9))
         fc(col, [P3(FR, y0, z0), P3(FR, y1, z0), P3(FR, y1, z0+12), P3(FR, y0, z0+12)], IN, HULL, OFF)
         a, d, e, h = yc-BAY_, yc+BAY_, z0+SL, z0+12-SL; r0, r1 = FR+AW, HF-.1               # inside of the bay, round in the corners so that the fibre runs round without a kink
         ro_ = [(y_+RC_*math.cos(t), z_+RC_*math.sin(t)) for y_, z_, t0 in ((d-RC_, h-RC_, 0), (a+RC_, h-RC_, pi/2), (a+RC_, e+RC_, pi), (d-RC_, e+RC_, 1.5*pi)) for t in [t0+pi/2*i/6 for i in range(7)]]
@@ -94,15 +117,15 @@ for l, z0 in enumerate((F, ZG)):
         for i in range(6): bx(sh, r1-.06, a+2.05+.98*i, e+.05, r1-.02, a+2.5+.98*i, e+.6, PAINT, YEL, 0, False)
         sign(sh, P3(r1-.02, yc, h-1.1), IN, 7, 1.2, [('THIS SIDE GOES FIRST', .7, 0, WHT)], DRED)
         for t in (-1, 1): bx(sh, r0+.1, yc+t*(BAY_-.08)-.05, zc-2.3, r0+.4, yc+t*(BAY_-.08)+.05, zc+2.3, WHITE, OFF, 0, False)
-        ring3(mc, yc, zc, FR, [(4.05, 0), (4.05, .3), (3.8, .5), (3.45, .5), (PR, .3), (PR, 0)], 48, HULL, TINT); ring3(mc, yc, zc, FR, [(3.72, .505), (3.62, .505)], 48, ARC, OFF); ring3(mc, yc, zc, FR, [(PR, .12), (0, .12)], 48, S0_, OFF)
-        n_ = IN; rt = UP.cross(n_); o_ = P3(FR-.19, yc, zc); live = ('REPLAY', 'REPLAY', 'REPLAY', 'ALSO REPLAY')[k % 4]      # words of the camera, over the picture
-        for t, z, x_, dz, m_ in ((f'CAMERA {k+1}', .24, 0, 2.62, S4_), (live, .3, 0, -2.42, S3_), ('THE REAL ONE IS ASLEEP', .15, 0, -2.78, S4_)): w_ = len(t)*z*.36+.12; obox(mc, o_+rt*x_+UP*(dz+z*.36-.02), rt, UP, n_, w_, z*.62, .015, PAINT, BLK); text(mc, t, z, o_+rt*x_+UP*dz+n_*.02, rt, UP, m_, OFF, 2)
-        ITEMS.append((f'Spin_X_{(1 if b % 2 else -1)*(1 if l else -1)*(9+k)}_Picture{k}', picture(k), M.Translation(P3(FR-.15, yc, zc))))
+        ring3(mc, yc, zs, FR, [(4.05*SK, 0), (4.05*SK, .3), (3.8*SK, .5), (3.45*SK, .5), (PR, .3), (PR, 0)], 48, HULL, TINT); ring3(mc, yc, zs, FR, [(3.72*SK, .505), (3.62*SK, .505)], 48, ARC, OFF); ring3(mc, yc, zs, FR, [(PR, .12), (0, .12)], 48, S0_, OFF)
+        n_ = IN; rt = UP.cross(n_); o_ = P3(FR-.19, yc, zs); live = ('REPLAY', 'REPLAY', 'REPLAY', 'ALSO REPLAY')[k % 4]      # words of the camera, over the picture
+        for t, z, x_, dz, m_ in ((f'CAMERA {k+1}', .24, 0, 2.62, S4_), (live, .3, 0, -2.42, S3_), ('THE REAL ONE IS ASLEEP', .15, 0, -2.78, S4_)): z, dz = z*SK, dz*SK; w_ = len(t)*z*.36+.12; obox(mc, o_+rt*x_+UP*(dz+z*.36-.02), rt, UP, n_, w_, z*.62, .015, PAINT, BLK); text(mc, t, z, o_+rt*x_+UP*dz+n_*.02, rt, UP, m_, OFF, 2)
+        ITEMS.append((f'Spin_X_{(1 if b % 2 else -1)*(1 if l else -1)*(9+k)}_Picture{k}', picture(k), M.Translation(P3(FR-.15, yc, zs)) @ M.Scale(SK, 4)))
         cy_ = yc+4.75; cz_ = zc+3.6; cyl(mc, P3(FR, cy_, cz_), P3(FR-.12, cy_, cz_), .36, None, 20, HULL, ORANGE); cyl(mc, P3(FR-.12, cy_, cz_), P3(FR-.62, cy_, cz_), .17, None, 16, MECH, GUN); bx(mc, FR-1., cy_-.24, cz_-.2, FR-.6, cy_+.24, cz_+.2, PAINT, WHT, .03, False); cyl(mc, P3(FR-.8, cy_, cz_-.2), P3(FR-.8, cy_-.5, cz_-.9), .03, None, 6, PAINT, BLK)      # camera on a bent hole of 0.30 m through the armour; its inner end
         cyl(mc, P3(FR+AW, yc+3.9, zc+2.2), P3(FR+AW+.06, yc+3.9, zc+2.2), .22, None, 16, HULL, ORANGE)
-        for i in range(24): t = 2*pi*(i+.5)/24; o = P3(FR, yc+3.92*math.cos(t), zc+3.92*math.sin(t)); cyl(mc, o+IN*.3, o+IN*.46, .1, None, 6, MECH, STEEL, False)
-        for i in (-1, 1): bx(mc, FR-.7, yc-3.9, zc+i*1.5-.35, FR, yc-4.45, zc+i*1.5+.35, MECH, GUN, .05, False)                    # hinges and the bolt
-        bx(mc, FR-.75, yc+3.6, zc-.5, FR-.1, yc+4.5, zc+.5, PAINT, YEL, .06, False); bx(mc, FR-.95, yc+3.9, zc-.12, FR-.7, yc+4.2, zc+1.2, PAINT, DRED, .04, False)
+        for i in range(24): t = 2*pi*(i+.5)/24; o = P3(FR, yc+3.92*SK*math.cos(t), zs+3.92*SK*math.sin(t)); cyl(mc, o+IN*.3, o+IN*.46, .1, None, 6, MECH, STEEL, False)
+        for i in (-1, 1): bx(mc, FR-.7, yc-3.9*SK, zs+i*1.2-.3, FR, yc-4.45*SK, zs+i*1.2+.3, MECH, GUN, .05, False)                    # hinges and the bolt
+        bx(mc, FR-.75, yc+3.6*SK, zs-.4, FR-.1, yc+4.5*SK, zs+.4, PAINT, YEL, .06, False); bx(mc, FR-.95, yc+3.9*SK, zs-.1, FR-.7, yc+4.2*SK, zs+.95, PAINT, DRED, .04, False)
         w = rotor(k); ITEMS.append((f'Wheel{k}', w, M.Translation(P3(RM, yc, zc))))
         out_ = lambda q: [(y_+(RC_-q)*math.cos(t), z_+(RC_-q)*math.sin(t)) for y_, z_, t0 in ((d-RC_, h-RC_, 0), (a+RC_, h-RC_, pi/2), (a+RC_, e+RC_, pi), (d-RC_, e+RC_, 1.5*pi)) for t in [t0+pi/2*i/4 for i in range(5)]]; o0, o1 = out_(.02), out_(.42)      # cage FW1 of each wheel, sheet S-142, solids in cad/equipment/flywheel.py
         for r in (5.75, 13.05):
@@ -115,6 +138,7 @@ for l, z0 in enumerate((F, ZG)):
             for j in (-1, 1): u = V((0, i*cy, j*cz)); obox(mc, P3(9.7, yc, zc)+u*cd, XV, u.cross(XV).normalized(), u, 3.35, .225, .225, HULL, ORANGE)      # corner beams between the two rings
         for r in (RM-2.28, RM+2.48): ring3(mc, yc, zc, r, [(RW, 0), (RW, .2), (2.65, .2), (2.65, 0), (RW, 0)], 36, MECH, COPPER)      # discs of the motor
         b % 2 or sign(mc, P3(FR, yc+5.975, z0+10.6), IN, 3.4, .62, [('THEY TURN AGAINST EACH OTHER', .15, .12), ('IT IS NOT PERSONAL', .13, -.13, YEL)], TINT, WHT, .03)
+        plug(k, yc+halls.ENERGY['plug'][0], z0)
         yd = yc-5.; sign(wk, P3(FR, yd, z0+3.0), IN, 1.75, 1.15, [(NAMES[k], .30, .3), (f'WHEEL {k+1}   300 TONNES', .12, .02, YEL), (SUBS[k], .12, -.2), ('WALL BEHIND THE SCREEN: 2.2 M', .1, -.42, YEL)], TINT)
         bx(wk, FR-.32, yd-.7, z0+.9, FR, yd+.7, z0+2.2, PAINT, CREAM, .04); bx(wk, FR-.345, yd-.55, z0+1.45, FR-.315, yd+.15, z0+2.05, (SCREEN, SCREEN2)[k % 2], OFF, 0, False)
         for i in range(4): o = P3(FR-.32, yd+.42, z0+2.02-.15*i); cyl(wk, o, o+IN*.04, .05, None, 12, (GREEN, WHITE, ARC, GREEN)[i], OFF)
