@@ -48,7 +48,7 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 ## Turbine generators
 Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead of on deck 6: decisions of the owner of the ship. The steam set and the places on deck 6 are in the history of `generators.py`.
 - **Cycle (`gas_cycle.py`):** closed loop of helium and xenon, 40 g/mol, 109 kg/s. 480 K and 2 MPa into the compressor, 663 K out, 1,157 K behind the recuperator, 1,500 K into the turbine, 1,205 K out, 700 K into the cooler. 2 % of the gas cools the turbine. Efficiency 29 %: 19.0 MW of heat in, 12.4 MW into the sodium for each set.
-- **Fits:** three sets give off 37.3 MW, the radiator of set M is sized for 38.5. The sodium stays at 79 L/s from 442 K and leaves at 587 K; set M has 442 to 592.
+- **Fits:** gear and pipes as below; three sets give off 37.3 MW, which the radiator as modelled does not carry (see Sodium).
 - **From the sets:** 5,500 kW, 6,875 kVA, 13.8 kV, 288 A, xd 0.15, rooms (electrical); cooler 148.5 kW, sodium loop, radiator (mechanical).
 - **Own first design (`gas_loop.py`):** one radial compressor wheel, four turbine stages with blades of SiC fibre composite, 10,000 rpm, gear to 1,800 rpm, 4 poles, recuperator and sodium cooler in one vessel of 2.45 m, ducts insulated inside. Efficiencies, pressure losses, gas values and strengths are assumed; stresses, flow and heat transfer are hand formulas. Magnetic bearings are drawn as rings; no valves, filling system or controls.
 - **Place:** floor of the reactor hall, z -32, one set in its own cell on each side of the reactor: SSTG-A1 starboard, A2 bow, B1 port, B2 stern. The shaft runs 21.0 m from the middle of the core. Checked against every surface of the hall in the model of the game: 1.09 m or more round the cells, 2.15 m between cell and step of the reactor (crossed by the two hot ducts), nothing of the hall moves but the floor hatch at x 0, y -324.
@@ -61,7 +61,7 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 - **Heat:** 46 kW from each set into its cell through the insulation, besides gear and generator, and 52 kW from the ducts outside into the hall.
 - **Sodium:** 52 L/s a set, 442 to 662 K, up to 15 bar, on the side away from the reactor; set M takes it up to the flat radiator. The hotter sodium needs less radiator; the cooler has a core of 1.9 m3 for it, in which the sodium must cross the gas in eight passes. The radiator as modelled is still too small, set M proposes a taller and white one.
 - **Openings in the cell wall:** sodium, argon DN400, oil DN125, 13.8 kV cables with the neutral. Oil pipes and cables from the set to these openings are not drawn.
-- **Way in and out:** the crane of the hall lifts 200 t. The bridges of the gallery on deck 23 cross over the middle of each set, 3.2 m wide; vessel and generator stand on either side of them. The rotor is drawn after the generator has been lifted away.
+- **Coolers:** no water may enter the cells. One oil loop DN125 for each set, 303 kW by set M, cools generator, lubricating oil and the air of the cell.
 - **Coolers:** the generator cooler runs on oil, 8.6 L/s from GCO of set M, because no water may enter the sodium rooms. Lubricating oil, about 94 kW for each set, still needs a cooler outside the room.
 
 ## Fuel cells
