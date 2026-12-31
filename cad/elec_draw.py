@@ -141,11 +141,12 @@ def pack(r, items, gap=.0, poly=None, bodies=(), zones=(), wall=None, k0=0., doo
 # ---------------------------------------------------------------- the sheets of a deck, for the electrical and telecom sets
 import halls as HL
 QUARTERS = [('forward: aft part, port', box(-200, 142, -1.45, 262.95)), ('forward: aft part, starboard', box(-1.45, 142, 200, 262.95)), ('forward: fore part, port', box(-200, 262.95, -1.45, 600)), ('forward: fore part, starboard', box(-1.45, 262.95, 200, 600))]
-def deck_sheets(prefix, base=100):
+def deck_sheets(prefix, base=100, lobbies=False):
     """as sheet.deck_sheets, but the forward parts of decks 23 and 24 (160 rooms and more) on four sheets at 1:250 each, or no tag could be read"""
     out = []
-    for no, z, nm, c in K.deck_sheets(prefix, base):
-        if z in (0, -4) and c.bounds[3] > 300: out += [(no[:5]+'ABCD'[i], z, n, q) for i, (n, q) in enumerate(QUARTERS)]
+    for no, z, nm, c in K.deck_sheets(prefix, base, lobbies):
+        if z in K.LOBBIES: x0, y0, x1, y1 = DK[z].hall.bounds; out.append((no, z, 'corridor lobby of stairs P', box(x0-14, y0-10, x1+14, y1+10)))      # only the lobby: light, exit sign, socket and fire alarm panel
+        elif z in (0, -4) and c.bounds[3] > 300: out += [(no[:5]+'ABCD'[i], z, n, q) for i, (n, q) in enumerate(QUARTERS)]
         else:
             aft = box(-300, -700, 300, 0); hall = getattr(DK[z], 'hall', None)
             if nm == 'forward' and z and hall is not None and hall.intersection(aft).area > 3: out += [(no+'A', z, nm, c), (no+'B', z, 'way to the engine plant', aft)]      # a short corridor at the other end of the ship has its own sheet

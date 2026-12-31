@@ -28,6 +28,8 @@ The one place for this list. A point goes only when it is drawn, counted and see
 | 18 | Both emergency blowers of each bay ready; hours over 823 K under 14 days | M, E | on the drawings M-271, C-740 |
 | 19 | Less than 1 m³ of lead in each argon bottle (two thermometers show it), else empty it in a port first | M, C | in work |
 | 20 | Gas for the shells of the lead vessels in service: from the generator sets between compressor and recuperator, one pair of mains a side; valves, throttle and holes in SW2 to be drawn | M, CAD, S | decided, in work |
+| 21 | Emergency blowers push their flow through pipes, cooler and shells: the 3D CAD set finds 35 kPa in the pipes alone of 48 kPa that the wheel gives; larger mains and connections or more head | M, CAD | open, fails today |
+| 22 | Power sum of the fuel cells closes on the newest loads with 5 % reserve (E-713, E-720) | E, M, P, F | counted on the merged loads and on the sheets: two units 8,124 of 8,800 kW, 6.7 % left on the fuller unit, because chillers CH-24-2 and CH-24-3 wait for a generator set; one unit with plates and blowers 5.8 %, in the hour of a fire 6.5 %, because 116 kW more wait for that hour. No third unit, no load made smaller. Open: M agrees to the waiting chillers, P confirms that the gas makers EV-35 run only in a push, final kW of the blowers with mains DN450 (66 kW over the 5 % are left for them) |
 
 Points the crew meets every day (blades open, doors locked, bottles full) are not here but in the start lock of set C.
 

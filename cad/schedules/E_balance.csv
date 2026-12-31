@@ -1,13 +1,13 @@
 case,generator sets on,kW asked,steps shed,kW after,% of the live sets,push %
-Normal,4,16054,none,16054,73.0,
-Normal,3,16054,0,12099,73.3,
-Normal,2,16054,0 1,10130,92.1,
-Full push of the rear engines,4,17804,none,17804,80.9,100
-Full push of the rear engines,3,17804,0,13879,84.1,100
-Full push of the rear engines,2,17804,0 P,10192,92.7,0
-Jump preparation,4,14054,none,14054,63.9,
-Jump preparation,3,14054,none,14054,85.2,
-Jump preparation,2,14054,0 1,10130,92.1,
-Fire in a big hall,4,16097,none,16097,73.2,
-Fire in a big hall,3,16097,0,12141,73.6,
-Fire in a big hall,2,16097,0 1,10172,92.5,
+Normal,4,16088,none,16088,73.1,
+Normal,3,16088,0,12132,73.5,
+Normal,2,16088,0 1,10291,93.6,
+Full push of the rear engines,4,18968,none,18968,86.2,100
+Full push of the rear engines,3,18968,0,14739,89.3,100
+Full push of the rear engines,2,18968,0 P 2 3,9645,87.7,0
+Jump preparation,4,14088,none,14088,64.0,
+Jump preparation,3,14088,none,14088,85.4,
+Jump preparation,2,14088,0 1,10291,93.6,
+Fire in a big hall,4,16148,none,16148,73.4,
+Fire in a big hall,3,16148,0,12192,73.9,
+Fire in a big hall,2,16148,0 1,10351,94.1,
