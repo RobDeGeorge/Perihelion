@@ -1,0 +1,37 @@
+machine,what,x,y,z,plate,kN,kN sideways at 1 m/s2
+fore blower at x 54.0,foot on the floor,52.100,-343.950,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 54.0,foot on the floor,52.100,-342.050,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 54.0,foot on the floor,54.000,-343.950,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 54.0,foot on the floor,54.000,-342.050,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 54.0,foot on the floor,55.900,-343.950,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 54.0,foot on the floor,55.900,-342.050,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 60.0,foot on the floor,61.900,-342.050,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 60.0,foot on the floor,61.900,-343.950,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 60.0,foot on the floor,60.000,-342.050,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 60.0,foot on the floor,60.000,-343.950,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 60.0,foot on the floor,58.100,-342.050,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore blower at x 60.0,foot on the floor,58.100,-343.950,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 61.5,foot on the floor,62.450,-362.400,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 61.5,foot on the floor,60.550,-362.400,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 61.5,foot on the floor,62.450,-360.500,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 61.5,foot on the floor,60.550,-360.500,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 61.5,foot on the floor,62.450,-358.600,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 61.5,foot on the floor,60.550,-358.600,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 77.5,foot on the floor,78.450,-360.900,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 77.5,foot on the floor,76.550,-360.900,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 77.5,foot on the floor,78.450,-359.000,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 77.5,foot on the floor,76.550,-359.000,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 77.5,foot on the floor,78.450,-357.100,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+aft blower at x 77.5,foot on the floor,76.550,-357.100,-24.000,"300 x 300, 4 bolts M24",18 down,1.6 sideways
+fore bottle,hanger under the roof,44.100,-339.300,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+fore bottle,hanger under the roof,44.100,-341.500,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+fore bottle,hanger under the roof,42.900,-339.300,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+fore bottle,hanger under the roof,42.900,-341.500,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+fore bottle,stay at wall SW2,37.300,-337.200,18.000,400 x 400 x 25,,"2 along the stay; 118 once, bottle full of lead"
+fore bottle,stay at wall SW2,37.300,-343.600,18.000,400 x 400 x 25,,"2 along the stay; 118 once, bottle full of lead"
+aft bottle,hanger under the roof,44.100,-358.300,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+aft bottle,hanger under the roof,44.100,-360.500,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+aft bottle,hanger under the roof,42.900,-358.300,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+aft bottle,hanger under the roof,42.900,-360.500,24.000,400 x 400 x 39,"17 pull; 282 once, bottle full of lead",
+aft bottle,stay at wall SW2,37.300,-356.200,18.000,400 x 400 x 25,,"2 along the stay; 118 once, bottle full of lead"
+aft bottle,stay at wall SW2,37.300,-362.600,18.000,400 x 400 x 25,,"2 along the stay; 118 once, bottle full of lead"

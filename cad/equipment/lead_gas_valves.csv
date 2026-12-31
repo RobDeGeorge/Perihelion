@@ -1,0 +1,53 @@
+bay,line,net,size,x,y,z,drive looks to x,y,z,what it does
+fore,"hot pipe, supply",supply,DN200,51.2,-334.8,13.371,0,1,0,shuts this part off
+fore,"exchanger 1, upper part, supply",supply,DN200,53.355,-332.384,-2.0,1,0,0,shuts this part off
+fore,"exchanger 1, upper part, ret",ret,DN200,54.5,-333.029,0.6,1,0,0,shuts this part off
+fore,"exchanger 2, upper part, supply",supply,DN200,54.716,-334.0,-4.8,0,1,0,shuts this part off
+fore,"exchanger 2, upper part, ret",ret,DN200,56.271,-334.8,0.6,0,1,0,shuts this part off
+fore,"column, supply",supply,DN150,50.3,-341.0,-21.052,-1,0,0,shuts this part off
+fore,"exchanger 1, lower part, supply",supply,DN125,53.496,-332.506,-10.6,0,0,-1,shuts this part off
+fore,"exchanger 1, lower part, ret",ret,DN125,53.01,-333.0,-8.0,0,1,0,shuts this part off
+fore,"exchanger 2, lower part, supply",supply,DN125,54.594,-334.0,-13.4,0,1,0,shuts this part off
+fore,"exchanger 2, lower part, ret",ret,DN125,56.79,-334.8,-9.2,0,-1,0,shuts this part off
+fore,"exchanger 1, hot gas out, supply",supply,DN125,53.1,-333.09,8.2,0,0,-1,shuts this part off
+fore,"exchanger 1, hot gas out, ret",ret,DN125,54.5,-333.09,5.4,-1,0,0,shuts this part off
+fore,"exchanger 2, hot gas out, ret",ret,DN125,56.29,-334.8,5.4,0,1,0,shuts this part off
+fore,"exchanger 2, hot gas out, supply",supply,DN125,55.39,-333.8,8.2,0,1,0,shuts this part off
+fore,"cold pipe to the column, supply",supply,DN125,53.5,-336.8,-4.25,1,0,0,shuts this part off
+fore,"cold pipe to the column, ret",ret,DN125,53.5,-336.8,-9.85,1,0,0,shuts this part off
+fore,"cold pipe to the reactor, supply",supply,DN125,49.31,-338.8,-22.59,0,0,1,shuts this part off
+fore,"cold pipe to the reactor, ret",ret,DN125,54.41,-343.0,-20.4,0,-1,0,shuts this part off
+fore,"exchanger 1, gas back, supply",supply,DN125,51.0,-333.39,-9.8,0,0,1,shuts this part off
+fore,"exchanger 1, gas back, ret",ret,DN125,54.5,-333.01,-16.4,-1,0,0,shuts this part off
+fore,"exchanger 2, gas back, ret",ret,DN125,56.29,-334.8,-16.4,0,1,0,shuts this part off
+fore,"exchanger 2, gas back, supply",supply,DN125,55.39,-333.4,-9.8,0,1,0,shuts this part off
+fore,"hot pipe, ret",ret,DN150,53.7,-336.248,9.0,0,0,-1,shuts this part off
+fore,"column, ret",ret,DN150,52.752,-342.0,-19.4,0,0,1,shuts this part off
+fore,"opening in wall SW2, supply",supply,DN350,51.333,-334.8,-14.0,0,0,-1,shuts the lead hall off from the generator sets
+fore,"opening in wall SW2, ret",ret,DN350,52.683,-336.0,-15.2,0,-1,0,shuts the lead hall off from the generator sets
+aft,"hot pipe, supply",supply,DN200,56.1,-359.2,13.371,-1,0,0,shuts this part off
+aft,"hot pipe, ret",ret,DN200,58.3,-360.971,9.0,1,0,0,shuts this part off
+aft,"exchanger 1, upper part, supply",supply,DN200,55.855,-358.0,-0.671,0,1,0,shuts this part off
+aft,"exchanger 1, upper part, ret",ret,DN200,58.3,-360.971,0.6,1,0,0,shuts this part off
+aft,"exchanger 2, upper part, supply",supply,DN200,58.516,-358.0,-2.0,0,1,0,shuts this part off
+aft,"exchanger 2, upper part, ret",ret,DN200,59.1,-360.771,-4.8,0,0,1,shuts this part off
+aft,"column, supply",supply,DN150,55.352,-360.0,-17.6,0,0,-1,shuts this part off
+aft,"column, ret",ret,DN150,56.752,-362.2,-17.8,0,1,0,shuts this part off
+aft,"exchanger 1, lower part, supply",supply,DN125,56.067,-359.2,-9.29,0,1,0,shuts this part off
+aft,"exchanger 1, lower part, ret",ret,DN125,58.3,-360.99,-13.4,1,0,0,shuts this part off
+aft,"exchanger 2, lower part, supply",supply,DN125,59.123,-358.633,-10.6,0,0,1,shuts this part off
+aft,"cold pipe to the column, supply",supply,DN125,54.25,-357.1,-4.25,-1,0,0,shuts this part off
+aft,"cold pipe to the column, ret",ret,DN125,56.86,-357.1,-9.8,0,0,1,shuts this part off
+aft,"cold pipe to the reactor, supply",supply,DN125,55.41,-357.2,-15.6,0,1,0,shuts this part off
+aft,"cold pipe to the reactor, ret",ret,DN125,58.3,-357.2,-17.69,0,-1,0,shuts this part off
+aft,"exchanger 1, hot gas out, supply",supply,DN125,56.9,-358.02,9.69,-1,0,0,shuts this part off
+aft,"exchanger 1, hot gas out, ret",ret,DN125,56.81,-358.02,7.8,0,0,-1,shuts this part off
+aft,"exchanger 2, hot gas out, ret",ret,DN125,60.59,-358.02,7.8,0,1,0,shuts this part off
+aft,"exchanger 2, hot gas out, supply",supply,DN125,57.7,-358.02,9.69,1,0,0,shuts this part off
+aft,"exchanger 1, gas back, supply",supply,DN125,55.41,-357.4,-10.4,0,0,-1,shuts this part off
+aft,"exchanger 1, gas back, ret",ret,DN125,56.01,-357.4,-14.8,0,1,0,shuts this part off
+aft,"exchanger 2, gas back, supply",supply,DN125,60.79,-357.4,-10.4,0,1,0,shuts this part off
+aft,"exchanger 2, lower part, ret",ret,DN125,72.7,-357.957,-20.5,1,0,0,shuts this part off
+aft,"exchanger 2, gas back, ret",ret,DN125,69.5,-357.0,-19.01,0,-1,0,shuts this part off
+aft,"opening in wall SW2, supply",supply,DN350,55.7,-360.967,-16.8,-1,0,0,shuts the lead hall off from the generator sets
+aft,"opening in wall SW2, ret",ret,DN350,56.483,-357.0,-14.0,0,1,0,shuts the lead hall off from the generator sets
