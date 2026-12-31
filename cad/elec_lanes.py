@@ -353,7 +353,7 @@ def spine_b():
     o += [R.run(s, 'MV-RR-B', [(rx, ry, 68+T_MV), (rx, ry, T_MV)], w=.1, h=.1), R.run(s, t, [(rx, ry, T_MV), (rx, b, T_MV), (x, b, T_MV), (x, b, 2.0)], w=.14, h=.06), R.run(s, t, [(x, b, 2.0), *ET.way_b(x, ET.MV_X, EM.BAY_Z, EM.BAY_Y[0])[::-1], (x, EM.BAY_Y[1], EM.BAY_Z), (x, EM.BAY_Y[1], 2.0), (x, y1, 2.0)], w=.2, h=.2), R.run(s, t, [(x, y1, 2.0), (x, y1, T_MV), (x, 160.-.99, T_MV)], w=.14, h=.06)]
     ax, ay = EM.SHAFT_A; o += [R.run('13.8 kV A', 'MV-RA-A', [(ax, ay, 68.), (ax, ay, T_MV), (ax, ay+.6, T_MV), (ax+.99, ay+.6, T_MV)], w=.1, h=.1)]
     a, b_ = (EM.room(EM.MSG[q]).fp.centroid for q in 'AB'); o += [R.run('13.8 kV A', 'MV-06-TIE', [(.9, a.y, 68+3.3), (-.9, b_.y, 68+3.3)], w=.14, h=.06)]
-    import elec_cells as CE; return o+CE.runs()      # the four feeders of the generator cells
+    import elec_cells as CE, elec_balance; return o+elec_balance.runs()+CE.runs()      # the four feeders of the generator cells
 def clashes(rs, only=None):
     """[(depth, run i, piece i, run j, piece j, overlap)] of the runs of one deck"""
     G = [(i, n, *q) for i, r in enumerate(rs) for n, q in enumerate(shapes(r))]

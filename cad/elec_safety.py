@@ -21,6 +21,7 @@ def shed():
         o.append((st, side(l), tag_of(l), l.desc, '{}/{}'.format(*at(l)), l.cls, l.kw*l.df*EM.DIV))
     F = EM.FURNACE; o.append(('0', F['side'], F['tag'], 'Arc furnace', f"TSG-{F['side']}", 4, MV.furn))
     o.append(('0', 'B', EM.HPD['tag'], f"Pumps that empty a hangar bay, {EM.HPD['kw']:,.0f} kW: only while the arc furnace is off, on its share", 'TSG-B', 4, 0.))
+    o += [('1', s, f"OP-32-{'AB'.index(s)+1}", f"Oxygen pump, {EM.OP_KW:,.0f} kW: only during a push of the rear engines. Step P, after step 1, slows it down: E-713", f'MSG-{s}', 4, 0.) for s in 'AB']
     o += [('0', s, q['tag'], q['name']+': only while the arc furnace is off, on its share', f'TX-HC-{s}', 4, 0.) for s in 'AB' for q in MV.cool[s].rows]
     for q, st4, nm in ((EM.FAB, '0', 'FAB'), (EM.HEX, '1', 'HX')): o += [(st4 if c == 4 else '4', s, t, n, f'TX-{nm}-{s}', c, kw*df) for t, n, s, kw, df, c, at in q if c >= 3 and kw*df]
     return sorted(o, key=lambda q: (q[0], q[1], q[4], q[2]))
