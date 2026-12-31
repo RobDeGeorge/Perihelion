@@ -31,6 +31,7 @@ def build():
     b = cut(box((-BF, Y0, H), (BF, Y1, H+HB)), box((-.005, -9, H+.0175), (-BF-1, 9, H+HB-.0175)), box((.005, -9, H+.0175), (BF+1, 9, H+HB-.0175))); add('Cell, roof beam HEB 260', b, 'steel S690QL', [move((x, 0, 0)) for x in BX_])
     add('Cell, roof panel, to lift off', box((.10, A[1]+.01, H+HB), (BP-.10, B[1]-.01, H+HB+.10)), 'cell panel', [move((BX_[i], 0, 0)) for i in range(NB) if i not in RELIEF])
     e = (B[1]-A[1])/LEAF; add('Cell, relief flap, hinged on one long side', box((.02, .005, H+HB), (BP-.02, e-.005, H+HB+.02)), 'relief flap', [move((BX_[i], A[1]+j*e, 0)) for i in RELIEF for j in range(LEAF)])
+    add('Relief flap, two straps that stretch, folded', compound([box((x, e-.30, H+HB+.0205), (x+.05, e-.05, H+HB+.0285)) for x in (.10, BP-.15)]), 'steel 304L', [move((BX_[i], A[1]+j*e, 0)) for i in RELIEF for j in range(LEAF)])      # 50 x 2, 0.90 m long unfolded, from the free edge to the roof beam: soft steel, 30 % longer before it tears
     # blades in the depth of the beams: edge on to the gas while the set runs, turned shut by a spring when the blow is over
     add('Cell, closing plate between the beams', fuse(box((.006, 0, H+.0185), (BP-.006, .008, H+HB-.0185)), box((BF+.001, 0, H+.001), (BP-BF-.001, .008, H+HB-.001))), 'steel S355', [move((x, y, 0)) for x in BX_[:-1] for y in (Y0, Y1-.008)])
     x0, x1, zb, pb = BF, BP-BF, H+HB/2, (B[1]-A[1])/BN; ys = [A[1]+(j+.5)*pb for j in range(BN)]; at = [move((BX_[i], 0, 0)) for i in RELIEF]
@@ -103,6 +104,8 @@ def slam(ends=2):
         op = op or p > 5e3; a = F['area']*(1-math.cos(x)); v += op*1.5*p*F['hood']**2/(F['hood']**2+a*a)*math.cos(x)/(7*b)*2e-5; x += v*2e-5
         if x > 1.40: break
     return v*b, 7*b*w*b*b/6*v*v
+def strap(): return 2*.05*.002*400e6*.90*.30                                                # J that the two straps of a flap take before they tear, 400 MPa on average
+def one_open(dp): return .62*(BP-2*BF)*(B[1]-A[1])/BN*math.sqrt(2*dp/1.62)*3600               # argon in m3/h through one blade that stays quite open
 def blades(gap_, dp, stuck=0., n=0):
     """argon in m3/h through the closed blades: gap in m along every edge, n blades that stand open by stuck m along both edges"""
     w = BP-2*BF; L_ = len(RELIEF)*(BN+1)*w+len(RELIEF)*2*(B[1]-A[1]); return .62*(L_*gap_+n*2*w*stuck)*math.sqrt(2*dp/1.62)*3600
