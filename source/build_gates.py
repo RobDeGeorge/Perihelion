@@ -1,10 +1,10 @@
 """The pressure doors of the big halls: two leaves in every doorway of halls.WAYS, and thick wide ones in the ways to the cold store and the fore stores. They stand shut, slide into the wall when somebody comes near and shut again behind them (gates.rs).
 One leaf is modelled; every doorway has two copies of it, back to back. Writes interior_gates.glb: nodes Gate_<number>_<A|B>, each sliding along its own X, with slide, width and height in its extras.   usage: python build_gates.py <texdir> <outdir> 0 [render_dir]"""
 from hall_kit import *
-import halls
+import halls, gencell
 from carve import frame
 W, H_, D, BACK = .945, 2.44, .055, .10                          # width and height of a leaf, half its thickness, how far behind the face of the hall wall it runs
-s = Sec('GateLeaf'); CREAM = (.58, .52, .41); DRED = (.6, .05, .03); NAVY = (.05, .09, .16)
+s = Sec('GateLeaf'); CREAM = (.58, .52, .41); DRED = (.6, .05, .03); NAVY = (.05, .09, .16); GREEN_ = (.10, .42, .24)
 box(s, (W/2+.006, 0, H_/2+.012), (W-.012, 2*D, H_-.012), HULL, CREAM, .012); box(s, (.006, 0, H_/2+.012), (.012, 2*D-.03, H_-.03), MECH, BLK)      # rubber where the leaves meet
 for e in (-1, 1):
     n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z))
@@ -41,9 +41,25 @@ def gate(i, T, m, w, h):
     for k, a in (('A', 0.), ('B', math.pi)): o = add(f'Gate_{i:02d}_{k}', m, root, T @ M.Rotation(a, 4, 'Z')); o['slide'] = w-.03; o['width'] = w; o['height'] = h
 for i, (hall, p, n, words) in enumerate(halls.WAYS): gate(i, frame(p, n) @ M.Translation((0, BACK, 0)), me, W, H_)
 NG = len(halls.WAYS)
+q_ = halls.OXY_OUT; LW, LH = q_['door']+.02, 2.09; ls = Sec('LockLeaf'); box(ls, (LW/2+.004, 0, LH/2+.012), (LW-.008, 2*D, LH-.012), HULL, CREAM, .010); box(ls, (.005, 0, LH/2+.012), (.010, 2*D-.03, LH-.03), MECH, BLK)      # doors of the locks at the oxygen rooms: two a lock, never open together (gates.rs)
+for e in (-1, 1):
+    n = V((0, e, 0)); r = UP.cross(n); f = lambda x, z, d=0.: V((x, e*(D+d), z)); m = LW/2+.02
+    for z in (.44, 1.90): box(ls, f(m, z, .010), (LW-.10, .025, .06), HULL, STEEL, .006)
+    box(ls, f(m, .22, .006), (LW-.08, .012, .22), PAINT, GREEN_); box(ls, f(m, 1.56, .008), (.26, .03, .42), MECH, GUN, .01); box(ls, f(m, 1.56, .016), (.17, .03, .32), GLASS, OFF)
+    cyl(ls, f(.12, 1.12, 0), f(.12, 1.12, .05), .045, None, 10, MECH, GUN); box(ls, f(.12, 1.12, .055), (.03, .03, .22), PAINT, DRED, .006); text(ls, 'OXYGEN', .075, f(m, .84, .003), r, UP, PAINT, NAVY, 2); text(ls, 'NO OIL.  NO HYDROGEN', .030, f(m, .75, .003), r, UP, PAINT, DRED, 2)
+ls.fine = (0, 0); ml = mesh(ls)
+for i, (z, up, _) in enumerate(q_['levels']):
+    for k, y in enumerate((halls.OXY['y1']+.10, q_['lock'])):
+        gate(NG+6+2*i+k, M.Translation((q_['x'], y, z+up)), ml, LW, LH)
+        for a in 'AB': o = bpy.data.objects[f'Gate_{NG+6+2*i+k:02d}_{a}']; o['lock'] = i+1; o['door'] = k; o['slide'] = LW-.02
+lf = {h: gencell.door(h) for h in (-1, 1)}                                                # doors of the generator cells beside the reactor: one leaf each, hinged, outwards
+for q in lf.values(): q.fine = (0, 0)
+lf = {h: mesh(q) for h, q in lf.items()}
+for i, (T, x, h) in enumerate((T, x, h) for T in gencell.PLACES.values() for x, h in gencell.DOORS):
+    o = add(f'Gate_{NG+12+i:02d}_A', lf[h], root, T @ M.Translation((x+h*(gencell.DW/2+.025), gencell.Y1+.08, gencell.SILL-.03)) @ M.Rotation(math.pi if h > 0 else 0, 4, 'Z')); o['swing'] = -1.75*h; o['width'] = gencell.DW+.05; o['height'] = gencell.DH+.06
 for i, y in enumerate(halls.JUMP['gates']): gate(NG+4+i, M.Translation((0, y, 0)), me, W, H_)      # across the main corridor, before and behind the jump drive
 for i, (x, y, m) in enumerate([(k*halls.COLD['way_x'], halls.COLD['y0']-1.4, mc) for k in (1, -1)]+[(k*halls.FORE['way_x'], halls.FORE['y1']+1.6, mf) for k in (1, -1)]): T = M.Translation((x, y, Z0)); gate(len(halls.WAYS)+i, T, m, GW, GH); add(f'Frame_{i}', mr, root, T)
-print('gates', len(halls.WAYS), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
+print('gates', len([o for o in bpy.data.objects if o.name.startswith('Gate_') and o.name.endswith('_A')]), 'triangles in a leaf', sum(len(p.vertices)-2 for p in me.polygons)); export(f'{OUT}/interior_gates.glb', list(bpy.data.objects), export_tangents=True)
 if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(q for q in w.node_tree.nodes if q.type == 'BACKGROUND').inputs[0].default_value = (.5, .5, .52, 1)
     T = frame((halls.COLD['way_x'], halls.COLD['y0']-1.4, Z0), (0, -1)); cam = add('c', bpy.data.cameras.new('c')); sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = 1000, 900; sc.cycles.samples = 16; None

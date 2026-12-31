@@ -1,10 +1,10 @@
 """The reactor hall: 68 x 80 x 64 m under the reactor housing. Same origin, axes and deck grid as the shell, so spawn it at the ship's transform.
 Writes interior_reactor.glb, interior_reactor_collider.glb and hall_reactor.json (its entry for interiors.json).   usage: python build_reactor_hall.py <texdir> <outdir> 0 [render_dir [views]]"""
 from hall_kit import *
-import json, halls, deep, mach, cabin
+import json, halls, deep, mach, cabin, gencell
 H = halls.HALL; X, YA, YB, F, C, G = H['hx'], H['y0'], H['y1'], H['z0'], H['z1'], H['gallery']; YC = (YA+YB)/2; WX = H['way']
 CREAM = (.58, .52, .41); COPPER = (.72, .30, .12); NAVY = (.05, .09, .16); LAG = (.66, .67, .64); ORANGE = (.82, .30, .05)
-sh, re, tu, pr, gal = [Sec('Reactor_'+n) for n in ('Shell', 'Core', 'Turbines', 'Props', 'Gallery')]; ITEMS = []; SOCK = []
+sh, re, tu, pr, gal, ce = [Sec('Reactor_'+n) for n in ('Shell', 'Core', 'Turbines', 'Props', 'Gallery', 'Cells')]; ITEMS = []; SOCK = []
 R.seed(5)
 PLASMA, THREAD = 40, 41; MATS[PLASMA] = mk('CorePlasma', None, (0, 0, 0), 1, 0, (.03, .22, 1), 5); MATS[THREAD] = mk('CoreThread', None, (0, 0, 0), 1, 0, (.30, .75, 1), 9)
 
@@ -95,7 +95,7 @@ for k in range(8):                                                              
     obox(re, b+d*.58+UP*(-10), t, UP, d, .1, 6, .06, STRIP, OFF); obox(re, b+d*.58+UP*(12), t, UP, d, .1, 6, .06, STRIP, OFF)
 for k in range(4):                                                                       # power out to the engines, up under the roof
     x = (-7.5, -2.5, 2.5, 7.5)[k]; pipe(re, [(x*1.1, YC-9, 27.2), (x*1.1, YA+12, 27.2-abs(x)*.4), (x*2.4, YA+6, 20), (x*2.4, YA, 20)], .95, COPPER if k % 3 else ORANGE, HULL, 14, 6, STEEL)
-label(re, 'REACTOR ONE', 1.0, (0, YC-13.63, F+1.55), (1, 0, 0), WHT)
+for a in (-54, 126): a = math.radians(a); d = V((math.cos(a), math.sin(a), 0)); label(re, 'REACTOR ONE', .42, V(O)+d*13.66+UP*(F+1.75), UP.cross(d), WHT)      # clear of the hot ducts
 for k in range(24):                                                                      # name round the base, one plate per side
     a = 2*math.pi*(k+.5)/24; d, t = V((math.cos(a), math.sin(a), 0)), V((-math.sin(a), math.cos(a), 0)); k % 3 == 0 and display(re, ('core', 'loop', 'rods', 'reactor', 'alarms', 'power', 'core', 'loop')[k//3], V(O)+d*13.75+UP*(F+1.75), t, UP, 1.7 if k//3 in (0, 1, 4, 6, 7) else .85, .85, 6, .05)
     k % 3 == 1 and handwheel(re, V(O)+d*13.55+UP*(F+1.5), d, .42)
@@ -106,16 +106,23 @@ def slab(x0, y0, x1, y1, z=G, c=STEEL): solid(gal, (x0, y0, z-.3), (x1, y1, z), 
 A2, B2, XG = YA+8, YB-4, X-4
 slab(-X, B2, X, YB); slab(-X, YA, X, A2); [slab(min(sx*XG, sx*X), A2, max(sx*XG, sx*X), B2) for sx in (-1, 1)]
 RI, RO, N = 13.2, 17., 32; pt = lambda r, i, z: V((r*math.cos(2*math.pi*(i+.5)/N), YC+r*math.sin(2*math.pi*(i+.5)/N), z))
+WIND = []
 for i in range(N):                                                                       # walkway round the core
     a, b, c_, d = pt(RI, i, G), pt(RO, i, G), pt(RO, i+1, G), pt(RI, i+1, G); dn = -UP*.3
     for t, m, c in ((gal, FLOOR, STEEL), (col, HULL, OFF)): t.face([a, b, c_, d], m, c); t.face([d+dn, c_+dn, b+dn, a+dn], HULL, GREY)
     gal.face([b+dn, c_+dn, c_, b], PAINT, YEL if i % 2 else BLK); gal.face([d+dn, a+dn, a, d], PAINT, YEL)
-    rail(gal, d, a); mid = (i+1) % 8
-    if mid not in (0,): rail(gal, b, c_)
+    WIND.append((d, a)); mid = (i+1) % 8
+    if mid not in (0,): WIND.append((b, c_))
+def wind(a, b):
+    """closed side 2 m high: the bridges cross over the generator cells, and hot gas must not reach the people on them"""
+    a, b = V(a), V(b); L = (b-a).length; d = (b-a)/L; n = V((-d.y, d.x, 0)); obox(gal, (a+b)/2, d, n, UP, L/2, .03, .98, HULL, CREAM); obox(gal, (a+b)/2+UP*.96, d, n, UP, L/2, .07, .07, PAINT, YEL, .02, True); obox(gal, (a+b)/2+UP*1.95, d, n, UP, L/2, .05, .06, PAINT, YEL, .015, True); k = max(1, round(L/2))
+    for i in range(k+1): obox(gal, a.lerp(b, i/k), d, n, UP, .04, .05, 1.95, PAINT, YEL)
+    for q in (.012, -.012): p, u = [a+n*q+UP*z for z in (1.03, 1.95)], [b+n*q+UP*z for z in (1.03, 1.95)]; f = [p[0], u[0], u[1], p[1]]; gal.face(f if q < 0 else f[::-1], GLASS)
+    u = UP*2.0; col.face([a, b, b+u, a+u]); col.face([a+u, b+u, b, a])
 BW = 1.6
-half = RO*math.cos(math.pi/N)
-for sx in (-1, 1): slab(min(sx*(half-.1), sx*XG), YC-BW, max(sx*(half-.1), sx*XG), YC+BW); [rail(gal, (sx*half, YC+sy*BW, G), (sx*XG, YC+sy*BW, G)) for sy in (-1, 1)]
-for y0, y1 in ((YC+half-.1, B2), (A2, YC-half+.1)): slab(-BW, y0, BW, y1); [rail(gal, (sx*BW, y0, G), (sx*BW, y1, G)) for sx in (-1, 1)]
+half = RO*math.cos(math.pi/N); [wind(a, b) for a, b in WIND]
+for sx in (-1, 1): slab(min(sx*(half-.1), sx*XG), YC-BW, max(sx*(half-.1), sx*XG), YC+BW); [wind((sx*half, YC+sy*BW, G), (sx*XG, YC+sy*BW, G)) for sy in (-1, 1)]
+for y0, y1 in ((YC+half-.1, B2), (A2, YC-half+.1)): slab(-BW, y0, BW, y1); [wind((sx*BW, y0, G), (sx*BW, y1, G)) for sx in (-1, 1)]
 SY, SX0, SX1 = -321., 27.5, 29.7                                                          # stairs down: top landing starts here
 for y, a, b in ((B2, -XG, -BW), (B2, BW, XG), (A2, -XG, -BW), (A2, BW, XG)): rail(gal, (a, y, G), (b, y, G))
 for sx in (-1, 1):
@@ -206,8 +213,33 @@ turbine(TX, YC+TY, 1); turbine(-TX, YC+TY, 2); turbine(TX, YC-TY, 3); turbine(-T
 rotor = proto('Rotor'); cyl(rotor, (0, -.35, 0), (0, .35, 0), 1.0, None, 20, PAINT, ORANGE); [obox(rotor, V((math.cos(a)*.98, -.3, math.sin(a)*.98)), V((-math.sin(a), 0, math.cos(a))), V((math.cos(a), 0, math.sin(a))), V((0, 1, 0)), .12, .08, .6, PAINT, WHT if k % 2 else BLK, 0, True) for k in range(8) for a in [math.pi*k/4]]
 for i, (x, y) in enumerate(((TX, YC+TY), (-TX, YC+TY), (TX, YC-TY))): ITEMS.append((f'Spin_Z_{95+i*4}_Coupling{i+1}', rotor, M.Translation((x, y+2.95, F+4.6))))
 
-# ------------------------------------------------------------------ CRANE, holding half a casing over the open machine
-CYL, CY = 23.5, YC-TY-3.0
+# ------------------------------------------------------------------ GENERATOR CELLS (gencell.py)
+cell, cset, cc = proto('GeneratorCell'), proto('GeneratorSet'), proto('c'); gencell.cell(cell, cc); gencell.turning(cset, cc)
+spin_ = proto('GeneratorCoupling'); mach.rev(spin_, [(-.10, 0), (-.10, .17), (.10, .17), (.10, 0)], 0, 0, ORANGE, 20); [box(spin_, (0, .172*math.cos(a), .172*math.sin(a)), (.18, .03, .03), PAINT, BLK) for a in [math.pi*k/3 for k in range(6)]]
+for k, (tag, m) in enumerate(gencell.PLACES.items()):
+    ITEMS += [(f'Cell_{tag}', cell, m), (f'Set_{tag}', cset, m), (f'Spin_X_{88+3*k}_Coupling_{tag}', spin_, m @ M.Translation((gencell.SHIFT-.18, 0, gencell.ZG)))]; b = len(col.v); col.v += [m @ v for v in cc.v]; col.f += [[b+i for i in f] for f in cc.f]; col.m += cc.m; col.c += cc.c; col.s += cc.s
+    place(ce, m, lambda s, c: (gencell.services(s, c, tag in ('A2', 'B2')), gencell.names(s, tag))); SOCK += [(f'Light_Room_Cell{tag}{i}', m @ V((x, 1.9, 3.1))) for i, x in enumerate((-1.2, 6.6))]
+def bottles(x0, y0, dx, dy, n, rows, k):
+    """argon, 80 litres at 300 bar"""
+    for j in range(rows):
+        for i in range(min(n, k-n*j)):
+            x, y = x0+dx*i, y0+dy*j; cyl(ce, (x, y, F+.10), (x, y, F+1.60), .115, None, 10, PAINT, (.36, .44, .30)); cyl(ce, (x, y, F+1.60), (x, y, F+1.72), .115, .04, 10, PAINT, (.12, .30, .16)); cyl(ce, (x, y, F+1.72), (x, y, F+1.82), .03, None, 6, MECH, STEEL)
+for t, x0, y0, dx, dy, n, rows, pts in (                                             # 25 for each cell and 25 to spare on each side
+    ('A', 21.15, -306.05, .255, -.30, 19, 4, ([(20.9, -306.6, F+1.95), (20.9, -306.6, F+3.6), (15.4, -306.6, F+3.6), (15.4, -321.5, F+3.6), (7.33, -321.5, F+3.6)], [(26.05, -306.6, F+1.95), (26.05, -306.6, F+3.6), (26.05, -336.2, F+3.6), (22, -336.2, F+3.6), (22, -336.7, F+3.6)])),
+    ('B', -4.35, -380.45, .38, -.30, 25, 3, ([(6.9, -380.7, F+1.95), (6.9, -380.7, F+3.6), (6.9, -368.3, F+3.6)], [(-4.6, -380.7, F+1.95), (-4.6, -380.7, F+3.6), (-13.3, -380.7, F+3.6), (-13.3, -351.85, F+3.6), (-22, -351.85, F+3.6), (-22, -351.3, F+3.6)]))):
+    bottles(x0, y0, dx, dy, n, rows, 75); x1 = 26.0 if t == 'A' else 5.1; xa = x0-.17; ya, yb = y0+.17, y0+dy*(rows-1)-.17; f = yb if t == 'A' else ya; e = -1 if t == 'A' else 1; col.mat(M()); box(col, ((xa+x1)/2, (ya+yb)/2, F+.9), (x1-xa, ya-yb, 1.8))
+    for z in (.55, 1.35): box(ce, ((xa+x1)/2, f, F+z), (x1-xa, .04, .07), PAINT, YEL)
+    [box(ce, (x, f, F+.95), (.06, .06, 1.9), PAINT, YEL) for x in [xa+(x1-xa)*i/4 for i in range(5)]]; cyl(ce, (xa-.1, (ya+yb)/2, F+1.95), (x1+.1, (ya+yb)/2, F+1.95), .035, None, 8, PAINT, OCH); q = V(((xa+x1)/2, f+e*.03, F+.95)); r = (1, 0, 0) if e < 0 else (-1, 0, 0); box(ce, q, (2.6, .03, .62), PAINT, YEL)
+    label(ce, f'ARGON  BANK {t}', .20, q+V((0, e*.017, .13)), r, BLK); label(ce, 'YOU CANNOT BREATHE THIS.  WE CHECKED.', .075, q+V((0, e*.017, -.08)), r, (.6, .05, .03)); label(ce, 'SO DID DAVE.  DAVE IS FINE.', .062, q+V((0, e*.017, -.21)), r, BLK)
+    for p in pts: pipe(ce, p, .035, OCH, PAINT, 8, 99)
+for t, y, e, xs in (('A', YB-.72, -1, (16.2, 17.7)), ('B', YA+.72, 1, (6.5, 7.8))):                      # release panels, two a side, well away from the cells
+    for i, x in enumerate(xs):
+        solid(ce, (x-.55, y-.28, F), (x+.55, y+.28, F+2.1), HULL, (.62, .05, .03), .03); r = (1, 0, 0) if e < 0 else (-1, 0, 0); q = V((x, y+e*.285, F)); display(ce, ('alarms', 'life')[i], q+UP*1.60, r, UP, .72, .42, 5, .03); label(ce, f'GR-{t}{i+1}', .13, q+UP*1.96, r, WHT); label(ce, f'ARGON FOR CELL {t}{i+1}', .055, q+UP*1.28, r, YEL)
+        for k in (-1, 1): cyl(ce, q+V((k*.22, 0, 1.02)), q+V((k*.22, e*.04, 1.02)), .055, None, 14, PAINT, (YEL, BLK)[k > 0])
+        label(ce, 'GO', .06, q+V((-.22 if e < 0 else .22, e*.002, .90)), r, WHT); label(ce, 'NO', .06, q+V((.22 if e < 0 else -.22, e*.002, .90)), r, WHT); label(ce, 'NOT THE LIGHT SWITCH', .055, q+UP*.62, r, WHT)
+
+# ------------------------------------------------------------------ CRANE, parked at the bow end with half a casing: it does not reach the open machine
+CYL, CY = 23.5, YC+32.0
 for sx in (-1, 1):
     box(sh, (sx*31.6, YC, CYL), (.7, 80, 1.3), HULL, ORANGE); box(sh, (sx*31.6, YC, CYL+.72), (.16, 80, .14), MECH, STEEL)
     for i in range(1, 8): box(sh, (sx*32.6, YA+10*i, CYL-.6), (2.6, .8, 1.6), HULL, GREY, .1)
@@ -226,7 +258,7 @@ for sx in (-1, 1):
     for z, r, c in ((-26.6, .75, TEAL), (-24.4, .55, COPPER), (-22.9, .35, LAG), (-13., .9, LAG), (-10.6, .5, ORANGE)):
         cyl(sh, (sx*(X-2.4), YA, z), (sx*(X-2.4), YB, z), r, None, 14, HULL, c, False); [cyl(sh, (sx*(X-2.4), y-.1, z), (sx*(X-2.4), y+.1, z), r*1.2, None, 14, MECH, STEEL) for y in range(-379, -304, 8)]
     for y in range(-374, -308, 10): box(sh, (sx*(X-1.3), y+.0, -25.6), (2.6, .3, .3), HULL, GREY); box(sh, (sx*(X-1.3), y, -14.1), (2.8, .3, .3), HULL, GREY)
-    for i, y in enumerate((-368, -330)): pipe(sh, [(sx*(X-2.4), y, -26), (sx*(X-2.4), y, -20), (sx*(X-2.4), y, -13)], .5, TEAL if i else COPPER, HULL, 12, 3, YEL); handwheel(sh, (sx*(X-2.95), y, -21), (-sx, 0, 0), .6)
+    for i, y in enumerate((-368 if sx > 0 else -366.6, -330)): pipe(sh, [(sx*(X-2.4), y, -26), (sx*(X-2.4), y, -20), (sx*(X-2.4), y, -13)], .5, TEAL if i else COPPER, HULL, 12, 3, YEL); handwheel(sh, (sx*(X-2.95), y, -21), (-sx, 0, 0), .6)
 screen(sh, 'core', (0, YA+1.52, 9.6), (-1, 0, 0), UP, 17, 8.5); box(sh, (0, YA+.8, 9.6), (17.8, 1.4, 9.3), HULL, BLK, .08)
 for sx, a, b in ((1, 'loop', 'allship'), (-1, 'ship', 'alarms')):
     screen(sh, a, (sx*(X-.45), YC+15, 7.4), (0, -sx, 0), UP, 8, 4); box(sh, (sx*(X-.25), YC+15, 7.4), (.3, 8.5, 4.5), HULL, BLK, .06)
@@ -246,9 +278,9 @@ for i in range(14): a, b = 2*math.pi*i/14, 2*math.pi*(i+1)/14; p, q = hoop+V((.2
 lathe(pr, (3.1, -312.2, F+.121), [(.12*math.sin(math.pi*i/8), -.12*math.cos(math.pi*i/8)) for i in range(9)], 14, PAINT, ORANGE); label(pr, 'ENGINEERS 41  CABLES 38', .1, (0, YB-1.8, F+4.4), (1, 0, 0), WHT)
 place(pr, M.Translation((12.4, -374, F)), lambda s, c: deep.truck(s, c, 0, 0, .5))
 def crate(x, y, w, d, h, c, t='', z=F): solid(pr, (x-w/2, y-d/2, z), (x+w/2, y+d/2, z+h), HULL, c, .06); [box(pr, (x+k*w*.38, y, z+h/2), (.12, d+.06, h+.04), PAINT, shade(c, .6)) for k in (-1, 1)]; t and label(pr, t, .24, (x, y-d/2-.012, z+h*.55), (1, 0, 0), WHT)
-crate(-3, -381.5, 3, 2.4, 2.4, ORANGE, 'SPARE BLADES'); crate(.6, -381.5, 3, 2.4, 2.4, TEAL, 'BOLTS, HUGE'); crate(-1.4, -381.5, 2.6, 2.2, 2.0, NAVY, 'MORE BOLTS', F+2.4); crate(4, -381.6, 2.2, 2.2, 1.6, CREAM, 'GASKETS')
-for i in range(5): x = 15+.95*i; cyl(pr, (x, YB-1.1, F), (x, YB-1.1, F+1.15), .4, None, 14, PAINT, (ORANGE, TEAL, YEL, TEAL, ORANGE)[i]); [cyl(pr, (x, YB-1.1, F+z), (x, YB-1.1, F+z+.05), .42, None, 14, PAINT, DARK) for z in (.05, .4, .75, 1.09)]
-box(col, (16.9, YB-1.1, F+.6), (4.7, .9, 1.2))
+crate(14, -381.5, 3, 2.4, 2.4, ORANGE, 'SPARE BLADES'); crate(17.4, -381.5, 3, 2.4, 2.4, TEAL, 'BOLTS, HUGE'); crate(15.8, -381.5, 2.6, 2.2, 2.0, NAVY, 'MORE BOLTS', F+2.4); crate(20.4, -381.6, 2.2, 2.2, 1.6, CREAM, 'GASKETS')
+for i in range(5): x = -19.4+.95*i; cyl(pr, (x, YA+1.1, F), (x, YA+1.1, F+1.15), .4, None, 14, PAINT, (ORANGE, TEAL, YEL, TEAL, ORANGE)[i]); [cyl(pr, (x, YA+1.1, F+z), (x, YA+1.1, F+z+.05), .42, None, 14, PAINT, DARK) for z in (.05, .4, .75, 1.09)]
+box(col, (-17.5, YA+1.1, F+.6), (4.7, .9, 1.2))
 for i in range(8): x = -20.2+.62*i; solid(pr, (x-.3, YB-1.3, F), (x+.3, YB-.7, F+2.0), HULL, (TEAL, CREAM)[i % 2], .03); box(pr, (x+.2, YB-1.32, F+1.1), (.03, .03, .2), PAINT, STEEL); [box(pr, (x, YB-1.31, F+1.7+.06*k), (.34, .02, .02), PAINT, DARK) for k in range(3)]; lathe(pr, (x, YB-1.0, F+2.0), [(.17, 0), (.165, .06), (.12, .13), (.0, .16)], 12, PAINT, (YEL, WHT, ORANGE)[i % 3])
 solid(pr, (-20, YB-2.9, F+.38), (-16, YB-2.4, F+.45), PAINT, (.45, .24, .10), .01); [box(pr, (x, YB-2.65, F+.19), (.08, .4, .38), PAINT, STEEL) for x in (-19.6, -16.4)]
 def bench(x, y):
@@ -257,8 +289,9 @@ def bench(x, y):
 bench(-11.5, -372); bench(-11.5, -315.5)
 for x, y in ((-26, -376.5), (-16.0, -376.8), (-15.8, -352), (-26, -352.2)): pr.mat(M.Translation((x, y, F)) @ M.Scale(1.7, 4)); mach.cone(pr, 0, 0); pr.mat(M())
 for a, b in (((-26, -376.5), (-16, -376.8)), ((-16, -376.8), (-15.8, -352))): cyl(pr, (*a, F+.8), (*b, F+.8), .02, None, 4, PAINT, ORANGE, False)
-box(pr, (-TX, -378.3, F+.55), (2.4, .06, 1.0), PAINT, WHT); label(pr, 'DO NOT STAND UNDER THIS', .15, (-TX, -378.34, F+.72), (1, 0, 0), (.6, .05, .03)); label(pr, 'THAT MEANS DAVE', .13, (-TX, -378.34, F+.4), (1, 0, 0), BLK); box(pr, (-TX, -378.2, F+.3), (.1, .1, .6), PAINT, STEEL)
-box(pr, (-TX+2.2, -377.2, F+.42), (.5, .5, .06), CLOTH, ORANGE); [box(pr, (-TX+2.2+a*.22, -377.2+b*.22, F+.2), (.04, .04, .4), PAINT, STEEL) for a in (-1, 1) for b in (-1, 1)]; box(pr, (-TX+2.2, -377.44, F+.72), (.5, .05, .5), CLOTH, ORANGE); cabin.mug(pr, -TX+2.65, -377.0, F+.01, WHT)
+def notice(x, y, e, *lines): box(pr, (x, y, F+.55), (2.4, .06, 1.0), PAINT, WHT); box(pr, (x, y-e*.08, F+.3), (.1, .1, .6), PAINT, STEEL); [label(pr, w, z, (x, y+e*.04, F+h), (-e, 0, 0), c) for w, z, h, c in lines]
+notice(-TX, -310.7, 1, ('DO NOT STAND UNDER THIS', .15, .72, (.6, .05, .03)), ('THAT MEANS DAVE', .13, .4, BLK)); notice(-TX, -378.3, -1, ('YOUR LID IS 52 M THAT WAY', .14, .74, BLK), ('THE CRANE DOES NOT REACH', .12, .48, (.6, .05, .03)), ('WE ALSO FOUND OUT TODAY', .10, .24, BLK))
+box(pr, (-TX+2.2, -309.6, F+.42), (.5, .5, .06), CLOTH, ORANGE); [box(pr, (-TX+2.2+a*.22, -309.6+b*.22, F+.2), (.04, .04, .4), PAINT, STEEL) for a in (-1, 1) for b in (-1, 1)]; box(pr, (-TX+2.2, -309.84, F+.72), (.5, .05, .5), CLOTH, ORANGE); cabin.mug(pr, -TX+2.65, -309.4, F+.01, WHT)
 for sx in (-1, 1):                                                                       # electrical cabinets and fire gear along the side walls
     for i in range(8):
         for k in range(4 if i % 2 else 2):
@@ -266,7 +299,7 @@ for sx in (-1, 1):                                                              
             display(pr, ('power', 'log', 'life', 'reactor', 'rods')[(i*3+k) % 5], o+UP*1.75, (0, -sx, 0), UP, .5, .5, 4, .02) if (i+k) % 3 else [box(pr, o+V((-sx*.02, -.45+.3*q, 1.9)), (.05, .12, .12), (RED, GREEN, GREEN, BAY)[(q+i) % 4], OFF) for q in range(4)]
             box(pr, o+V((-sx*.02, .55, 1.1)), (.05, .05, .35), PAINT, STEEL); [box(pr, o+V((-sx*.015, 0, .3+.12*q)), (.03, 1.1, .05), PAINT, DARK) for q in range(4)]; box(pr, o+V((-sx*.02, -.35, 1.25)), (.03, .34, .2), PAINT, YEL)
         if i: y = YA+10*i; cyl(pr, (sx*(X-1.95), y+.3, F+.95), (sx*(X-1.95), y+.3, F+1.5), .1, None, 10, PAINT, (.6, .05, .03)); cyl(pr, (sx*(X-1.95), y+.3, F+1.5), (sx*(X-1.95), y+.3, F+1.6), .04, None, 6, PAINT, BLK); cyl(pr, (sx*(X-1.74), y-.3, F+1.3), (sx*(X-2.0), y-.3, F+1.3), .3, None, 14, PAINT, (.6, .05, .03)); cyl(pr, (sx*(X-1.8), y-.3, F+1.3), (sx*(X-1.95), y-.3, F+1.3), .34, None, 14, PAINT, BLK)
-for x, y in ((-12, -331), (12, -331), (12, -357), (0, -372), (0, -324), (13, -312), (-12.5, -340)):                  # floor hatches with warning borders
+for x, y in ((-12, -331), (12, -331), (12, -357), (0, -372), (-11, -321), (13, -312), (-12.5, -340)):                  # floor hatches with warning borders
     if math.hypot(x, y-YC) < 17.5: continue
     quad(pr, x-1.1, y-1.1, x+1.1, y+1.1, F+.007, PAINT, YEL); quad(pr, x-1, y-1, x+1, y+1, F+.013, MECH, GUN); [box(pr, (x+a*.7, y, F+.03), (.06, .4, .04), PAINT, STEEL) for a in (-1, 1)]
 sx0, sx1, sy0, sy1 = -TX+4.5, -TX+6.3, YC-TY-9, YC-TY-2                                                # scaffold beside the open machine
@@ -281,15 +314,16 @@ for x in (sx0+.3, sx0+.8): cyl(pr, (x, sy1+.1, F), (x, sy1+.1, F+5.2), .028, Non
 box(col, ((sx0+sx1)/2, (sy0+sy1)/2, F+1.2), (sx1-sx0+.1, sy1-sy0+.4, 2.4)); box(pr, (sx0+1, sy0+1.2, F+4.66), (.6, .35, .26), PAINT, (.6, .05, .03)); cabin.mug(pr, sx0+1.3, sy0+2.4, F+4.525, TEAL); label(pr, 'MIND THE CASING', .22, (sx1+.06, (sy0+sy1)/2, F+5.0) if False else (sx1+.05, sy0+1.8, F+5.25), (0, 1, 0), YEL)
 for sx in (-1, 1): SOCK += [(f'Light_Hall_{"R" if sx > 0 else "L"}{k}', (sx*23, YC+y, z)) for k, (y, z) in enumerate(((-26, 15), (26, 15), (-26, -14), (26, -14)))]
 
-import escape; escape.fit('reactor', [sh, re, tu, pr, gal], SOCK)      # doors to the stairs, and the refuges
+import escape; escape.fit('reactor', [sh, re, tu, pr, gal, ce], SOCK)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-for s in (sh, re, tu, pr, gal): s.fine = (22, 5.5) if s in (sh, gal) else (0, 0)
-root = add('ReactorHall', None); obs = [add(s.name, mesh(s), root) for s in (sh, re, tu, pr, gal)]; cache = {}
+for s in (sh, re, tu, pr, gal, ce, cell, cset, spin_): s.fine = (22, 5.5) if s in (sh, gal) else (3, 3) if s is cell else (0, 0)
+root = add('ReactorHall', None); obs = [add(s.name, mesh(s), root) for s in (sh, re, tu, pr, gal, ce)]; cache = {}
 for n, s, m in ITEMS: cache.setdefault(s.name, None) or cache.__setitem__(s.name, mesh(s)); add(n, cache[s.name], root, m)
 for n, p in SOCK: add('Socket_'+n, None, root, M.Translation(p))
 QUICK = REN and len(sys.argv) > 6
+obs += [bpy.data.objects[n] for n in ('Cell_A1', 'Set_A1')]                              # the four are copies: the shading is worked out at A1
 hide = [o for o in bpy.data.objects if o.name.startswith('Spin_Y_6')]
 if not QUICK: bake_ao(obs, hide, 9, 40, .34)
 vis = list(bpy.data.objects); T = sum(len(o.data.polygons) for o in vis if o.data); print('tris', T, {o.name: len(o.data.polygons) for o in vis if o.data})
@@ -301,6 +335,6 @@ if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.02, .023, .03, 1)
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 8500 if 'Hall' in n else 26000 if 'Core' in n else 250; l.color = (1, .9, .76) if 'Core' not in n else (.12, .42, 1); l.shadow_soft_size = 1.5 if 'Core' not in n else 4.; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
-    VW = {'enter': ((8, YB-1.2, 1.7), (-2, YC, 1), 15), 'down': ((29, -310, 1.7), (-8, -356, -26), 15), 'floor': ((26, -307, F+1.7), (-2, -346, F+15), 14), 'turbine': ((13.5, -308, F+1.7), (22, -330, F+4), 18), 'open': ((-12, -379, F+1.7), (-22, -362, F+7), 15), 'cabin': ((6.8, YA+1, 1.7), (-5, YC-10, 1.2), 16), 'court': ((-6, -319, F+1.7), (2, YB, F+4.5), 15), 'side': ((25.5, -352, F+1.7), (33, -337, F+4), 15), 'exit': ((0, -329, 1.7), (0, YB, 5), 15), 'up': ((16.6, -322, F+1.7), (0, YC, 12), 13), 'aft': ((-1, -327.8 if False else -308.5, 1.7), (0, YA, 5), 18)}
+    VW = {'enter': ((8, YB-1.2, 1.7), (-2, YC, 1), 15), 'down': ((29, -310, 1.7), (-8, -356, -26), 15), 'floor': ((26, -307, F+1.7), (-2, -346, F+15), 14), 'turbine': ((13.5, -308, F+1.7), (22, -330, F+4), 18), 'open': ((-12, -379, F+1.7), (-22, -362, F+7), 15), 'cabin': ((6.8, YA+1, 1.7), (-5, YC-10, 1.2), 16), 'court': ((-6, -319, F+1.7), (2, YB, F+4.5), 15), 'side': ((25.5, -353, F+1.7), (30, -337, F+3), 14), 'exit': ((0, -329, 1.7), (0, YB, 5), 15), 'up': ((16.6, -322, F+1.7), (0, YC, 12), 13), 'cells': ((7, -318, 1.7), (-16, -330, -26), 14), 'cellA2': ((9.5, -309, F+1.7), (-2, -322, F+3.5), 16), 'cellA1': ((26.6, -353, F+1.7), (22, -340, F+2.2), 14), 'in1': tuple(tuple(gencell.PLACES['A1'] @ V(p)) for p in ((-3.3, 2.7, 1.7), (3, -.4, 1.3)))+(13,), 'in2': tuple(tuple(gencell.PLACES['A2'] @ V(p)) for p in ((10.1, 2.7, 1.7), (3, .2, 1.4)))+(13,), 'gap': ((17.2, -352.0, F+1.7), (16.0, -338, F+1.6), 14), 'rack': ((9, -312, F+1.7), (24, -322, F+9), 14), 'bank': ((19, -311, F+1.7), (23.5, -306, F+1), 20), 'bankb': ((8, -374, F+1.7), (1, -381, F+1), 18), 'roof': ((5.5, -314, -14), (0, -323, -26), 16), 'bridge': ((27.5, YC, 1.7), (0, YC, 1.2), 16), 'aft': ((-1, -327.8 if False else -308.5, 1.7), (0, YA, 5), 18)}
     VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/rh_{k}.png'; bpy.ops.render.render(write_still=True)
