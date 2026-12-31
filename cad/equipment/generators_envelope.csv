@@ -1,5 +1,5 @@
 tag,room,x,y,z floor,"shaft to the exciter, deg from +x",length,width,height,service space m
-SSTG-A1,06RS07,21.419,-309.704,68.000,92.05,12.73,3.96,2.90,"from -2.98 to 9.75 along the shaft; 1.9 to the corridor wall, 4.2 at the exciter end for the rotor"
-SSTG-B1,06RP07,-20.814,-292.829,68.000,-92.05,12.73,3.96,2.90,"from -2.98 to 9.75 along the shaft; 1.9 to the corridor wall, 4.2 at the exciter end for the rotor"
-SSTG-A2,06RS04,23.719,-367.254,68.000,92.06,12.73,3.96,2.90,"from -2.98 to 9.75 along the shaft; 1.9 to the corridor wall, 4.2 at the exciter end for the rotor"
-SSTG-B2,06RP04,-23.114,-350.389,68.000,-92.06,12.73,3.96,2.90,"from -2.98 to 9.75 along the shaft; 1.9 to the corridor wall, 4.2 at the exciter end for the rotor"
+SSTG-A1,reactor hall,19.000,-340.615,-32.000,-90.00,12.73,3.96,2.90,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-A2,reactor hall,-3.385,-325.000,-32.000,0.00,12.73,3.96,2.90,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-B1,reactor hall,-19.000,-347.385,-32.000,90.00,12.73,3.96,2.90,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-B2,reactor hall,3.385,-363.000,-32.000,180.00,12.73,3.96,2.90,from -2.98 to 9.75 along the shaft; without the hot ducts

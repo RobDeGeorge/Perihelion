@@ -60,7 +60,7 @@ Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
 "Hot chamber, back wall",1,ceramic fibre,200.0,0.027,0.01,0.0,-1.020,0.000,1.550
 "Hot chamber, front wall",1,ceramic fibre,200.0,0.086,0.02,0.0,1.130,-0.000,1.550
 "Inlet cone from the turbine, insulation",1,ceramic fibre,200.0,0.231,0.05,0.0,1.575,-0.000,1.550
-"Recuperator, hot headers and outlet",1,nickel alloy 617,8360.0,0.072,0.60,0.6,-0.690,-0.252,1.550
+"Recuperator, hot headers and outlet",1,nickel alloy 617,8360.0,0.068,0.57,0.6,-0.655,-0.165,1.550
 "Recuperator, cold inlet ring",1,steel P91,7770.0,0.094,0.73,0.7,1.333,-0.020,1.550
 "Recuperator, cold header",4,steel P91,7770.0,0.015,0.11,0.5,0.066,0.000,1.550
 "Cooler, core",1,cooler core with sodium,2600.0,1.140,2.97,3.0,-1.770,0.000,1.550
@@ -71,9 +71,12 @@ Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
 "Duct, compressor to recuperator, insulation",1,ceramic fibre,200.0,0.413,0.08,0.1,2.799,1.619,1.550
 "Duct, cooler to compressor DN400",1,steel P91,7770.0,0.127,0.99,1.0,1.232,-1.581,0.687
 "Duct, cooler to compressor, insulation",1,ceramic fibre,200.0,0.715,0.14,0.1,1.246,-1.589,0.675
-"Hot duct to the turbine, pipe",1,steel P91,7770.0,0.052,0.40,0.4,3.410,-1.408,1.550
-"Hot duct to the turbine, insulation",1,ceramic fibre,200.0,0.247,0.05,0.0,3.410,-1.210,1.550
-"Hot duct to the turbine, liner",1,SiC fibre composite,2800.0,0.009,0.02,0.0,3.410,-1.210,1.550
-"Hot duct to the heat source, pipe",1,steel P91,7770.0,0.028,0.22,0.2,-1.270,-1.731,1.550
-"Hot duct to the heat source, insulation",1,ceramic fibre,200.0,0.098,0.02,0.0,-1.270,-1.535,1.550
-TOTAL,,,,,,64.0,3.564,-0.035,1.239
+"Hot duct to the turbine, pipe",1,steel P91,7770.0,0.140,1.09,1.1,3.410,-2.884,1.550
+"Hot duct to the turbine, insulation",1,ceramic fibre,200.0,0.732,0.15,0.1,3.410,-2.660,1.550
+"Hot duct to the turbine, liner",1,SiC fibre composite,2800.0,0.026,0.07,0.1,3.410,-2.660,1.550
+"Hot duct to the heat source, pipe",1,steel P91,7770.0,0.126,0.98,1.0,-1.270,-3.561,1.550
+"Hot duct to the heat source, insulation",1,ceramic fibre,200.0,0.519,0.10,0.1,-1.270,-3.310,1.550
+"Hot duct to the heat source, liner",1,SiC fibre composite,2800.0,0.044,0.12,0.1,-1.270,-3.502,1.550
+"Post of the hot duct, turbine",1,steel S355,7850.0,0.025,0.20,0.2,3.410,-2.600,0.673
+"Post of the hot duct, heat source",1,steel S355,7850.0,0.026,0.20,0.2,-1.270,-2.600,0.692
+TOTAL,,,,,,66.2,3.479,-0.153,1.244

@@ -1,37 +1,37 @@
 tag,connection,x,y,z,dir x,dir y,dir z,DN,flow each,source
-SSTG-A1,"Gas from the heat source, 1,500 K",23.245,-306.226,69.550,0.999,0.036,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
-SSTG-A1,Gas to the heat source,23.413,-310.903,69.550,0.999,0.036,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
-SSTG-A1,Sodium hot,21.753,-309.242,70.900,-0.000,0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-A1,Sodium cold,21.110,-310.866,70.900,-0.000,0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-A1,"Generator cooler, oil in",20.106,-302.396,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-A1,"Generator cooler, oil out",20.088,-301.897,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-A1,Lubricating oil to and from a cooler outside the room,20.281,-304.491,68.250,-0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
-SSTG-A1,"13.8 kV cables, 3 x 1C 500 kcmil",21.103,-300.890,70.550,-0.000,0.000,1.000,100,288 A,set E
-SSTG-A1,"Neutral, NGR 10 A",22.211,-301.370,69.100,0.999,0.036,0.000,40,10 A,set E
-SSTG-B1,"Gas from the heat source, 1,500 K",-22.885,-296.167,69.550,-0.999,0.036,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
-SSTG-B1,Gas to the heat source,-22.717,-291.490,69.550,-0.999,0.036,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
-SSTG-B1,Sodium hot,-21.180,-293.267,70.900,0.000,-0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-B1,Sodium cold,-20.423,-291.693,70.900,0.000,-0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-B1,"Generator cooler, oil in",-20.028,-300.212,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-B1,"Generator cooler, oil out",-20.046,-300.712,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-B1,Lubricating oil to and from a cooler outside the room,-20.052,-298.110,68.250,0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
-SSTG-B1,"13.8 kV cables, 3 x 1C 500 kcmil",-21.130,-301.644,70.550,0.000,-0.000,1.000,100,288 A,set E
-SSTG-B1,"Neutral, NGR 10 A",-22.201,-301.085,69.100,-0.999,0.036,0.000,40,10 A,set E
-SSTG-A2,"Gas from the heat source, 1,500 K",25.545,-363.776,69.550,0.999,0.036,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
-SSTG-A2,Gas to the heat source,25.713,-368.453,69.550,0.999,0.036,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
-SSTG-A2,Sodium hot,24.053,-366.792,70.900,-0.000,0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-A2,Sodium cold,23.410,-368.416,70.900,-0.000,0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-A2,"Generator cooler, oil in",22.406,-359.946,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-A2,"Generator cooler, oil out",22.388,-359.447,70.250,-0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-A2,Lubricating oil to and from a cooler outside the room,22.581,-362.041,68.250,-0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
-SSTG-A2,"13.8 kV cables, 3 x 1C 500 kcmil",23.403,-358.440,70.550,-0.000,0.000,1.000,100,288 A,set E
-SSTG-A2,"Neutral, NGR 10 A",24.511,-358.920,69.100,0.999,0.036,0.000,40,10 A,set E
-SSTG-B2,"Gas from the heat source, 1,500 K",-25.185,-353.727,69.550,-0.999,0.036,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
-SSTG-B2,Gas to the heat source,-25.017,-349.050,69.550,-0.999,0.036,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
-SSTG-B2,Sodium hot,-23.480,-350.827,70.900,0.000,-0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-B2,Sodium cold,-22.723,-349.253,70.900,0.000,-0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, end to move by up to 0.4 m"
-SSTG-B2,"Generator cooler, oil in",-22.328,-357.772,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-B2,"Generator cooler, oil out",-22.346,-358.272,70.250,0.999,-0.036,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
-SSTG-B2,Lubricating oil to and from a cooler outside the room,-22.353,-355.670,68.250,0.999,-0.036,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
-SSTG-B2,"13.8 kV cables, 3 x 1C 500 kcmil",-23.430,-359.204,70.550,0.000,-0.000,1.000,100,288 A,set E
-SSTG-B2,"Neutral, NGR 10 A",-24.501,-358.645,69.100,-0.999,0.036,0.000,40,10 A,set E
+SSTG-A1,"Gas from the heat source, 1,500 K",14.150,-344.025,-30.450,-1.000,0.000,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
+SSTG-A1,Gas to the heat source,13.500,-339.345,-30.450,-1.000,0.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
+SSTG-A1,Sodium hot,18.650,-341.065,-29.100,0.000,0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, new route needed"
+SSTG-A1,Sodium cold,19.350,-339.465,-29.100,0.000,0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, new route needed"
+SSTG-A1,"Generator cooler, oil in",20.050,-347.965,-29.750,1.000,0.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A1,"Generator cooler, oil out",20.050,-348.465,-29.750,1.000,0.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A1,Lubricating oil to and from a cooler outside the room,19.950,-345.865,-31.750,1.000,0.000,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
+SSTG-A1,"13.8 kV cables, 3 x 1C 500 kcmil",19.000,-349.435,-29.450,0.000,0.000,1.000,100,288 A,set E
+SSTG-A1,"Neutral, NGR 10 A",17.910,-348.915,-30.900,-1.000,0.000,0.000,40,10 A,set E
+SSTG-A2,"Gas from the heat source, 1,500 K",0.025,-329.850,-30.450,0.000,-1.000,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
+SSTG-A2,Gas to the heat source,-4.655,-330.500,-30.450,0.000,-1.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
+SSTG-A2,Sodium hot,-2.935,-325.350,-29.100,0.000,0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, new route needed"
+SSTG-A2,Sodium cold,-4.535,-324.650,-29.100,0.000,0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, new route needed"
+SSTG-A2,"Generator cooler, oil in",3.965,-323.950,-29.750,0.000,1.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A2,"Generator cooler, oil out",4.465,-323.950,-29.750,0.000,1.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-A2,Lubricating oil to and from a cooler outside the room,1.865,-324.050,-31.750,0.000,1.000,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
+SSTG-A2,"13.8 kV cables, 3 x 1C 500 kcmil",5.435,-325.000,-29.450,0.000,0.000,1.000,100,288 A,set E
+SSTG-A2,"Neutral, NGR 10 A",4.915,-326.090,-30.900,0.000,-1.000,0.000,40,10 A,set E
+SSTG-B1,"Gas from the heat source, 1,500 K",-14.150,-343.975,-30.450,1.000,0.000,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
+SSTG-B1,Gas to the heat source,-13.500,-348.655,-30.450,1.000,0.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
+SSTG-B1,Sodium hot,-18.650,-346.935,-29.100,0.000,0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, new route needed"
+SSTG-B1,Sodium cold,-19.350,-348.535,-29.100,0.000,0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, new route needed"
+SSTG-B1,"Generator cooler, oil in",-20.050,-340.035,-29.750,-1.000,0.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B1,"Generator cooler, oil out",-20.050,-339.535,-29.750,-1.000,0.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B1,Lubricating oil to and from a cooler outside the room,-19.950,-342.135,-31.750,-1.000,0.000,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
+SSTG-B1,"13.8 kV cables, 3 x 1C 500 kcmil",-19.000,-338.565,-29.450,0.000,0.000,1.000,100,288 A,set E
+SSTG-B1,"Neutral, NGR 10 A",-17.910,-339.085,-30.900,1.000,0.000,0.000,40,10 A,set E
+SSTG-B2,"Gas from the heat source, 1,500 K",-0.025,-358.150,-30.450,0.000,1.000,0.000,650,"109 kg/s, 3.88 MPa, 1500 K",new; no line in any set yet
+SSTG-B2,Gas to the heat source,4.655,-357.500,-30.450,0.000,1.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
+SSTG-B2,Sodium hot,2.935,-362.650,-29.100,0.000,0.000,1.000,200,"79 L/s, 587 K","loop NAL of set M, new route needed"
+SSTG-B2,Sodium cold,4.535,-363.350,-29.100,0.000,0.000,1.000,200,"79 L/s, 442 K","loop NAL of set M, new route needed"
+SSTG-B2,"Generator cooler, oil in",-3.965,-364.050,-29.750,0.000,-1.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B2,"Generator cooler, oil out",-4.465,-364.050,-29.750,0.000,-1.000,0.000,100,8.6 L/s,cooler GCO of set M; no water in the sodium rooms
+SSTG-B2,Lubricating oil to and from a cooler outside the room,-1.865,-363.950,-31.750,0.000,-1.000,0.000,80,5.4 L/s,"open; no water in the sodium rooms, second exchanger in GCO proposed by set M"
+SSTG-B2,"13.8 kV cables, 3 x 1C 500 kcmil",-5.435,-363.000,-29.450,0.000,0.000,1.000,100,288 A,set E
+SSTG-B2,"Neutral, NGR 10 A",-4.915,-361.910,-30.900,0.000,1.000,0.000,40,10 A,set E

@@ -1,5 +1,5 @@
 """Gas turbine, compressor, recuperator and cooler of the turbine generators: a closed loop of helium and xenon, 40 g/mol, 1,500 K at the turbine (choice of the owner of the ship). generators.py puts these parts together with gear and generator.
-Figures: gas_cycle.py. Own first design; stresses, flow and heat transfer by hand formulas. Axes: x along the shaft of the set, measured from the old middle of the machine (the end wall of the room is at -3.41), y to the corridor, z = 0 on the floor."""
+Figures: gas_cycle.py. Own first design; stresses, flow and heat transfer by hand formulas. Axes: x along the shaft of the set, measured from the old middle of the machine (of the electrical set), y away from the reactor, z = 0 on the floor."""
 from kit import *
 import gas_cycle as GC
 from OCP.gp import gp_Circ
@@ -36,7 +36,7 @@ def ring(a, b, ri, ro, z=ZT): return turn([(a, ri), (b, ri), (b, ro), (a, ro)], 
 def rod(p, z=ZT): return turn([(p[0][0], 0), *p, (p[-1][0], 0)], z)
 spin = lambda n, a0=0.: [rot((0, 0, ZT), X, a0+2*pi*i/n) for i in range(n)]
 XC, XS, XR, XO, XT = 4.425, 3.965, -1.27, 1.33, 3.41; XB = -2.26                             # middle of: compressor intake and scroll, hot outlet, cold inlet ring of the recuperator, turbine inlet, outlet of the cooler
-D1 = [(XS, .80, ZT), (XS, 1.75, ZT), (XO, 1.75, ZT), (XO, 1.158, ZT)]; D6 = [(XB, -1.23, ZT), (XB, -1.62, ZT), (XB, -1.62, .45), (XC, -1.62, .45), (XC, -1.62, ZT), (XC, -.80, ZT)]; YW = -1.95
+D1 = [(XS, .80, ZT), (XS, 1.75, ZT), (XO, 1.75, ZT), (XO, 1.158, ZT)]; D6 = [(XB, -1.23, ZT), (XB, -1.62, ZT), (XB, -1.62, .45), (XC, -1.62, .45), (XC, -1.62, ZT), (XC, -.80, ZT)]; YT, YR = -4.85, -5.50          # ends of the hot ducts, just in front of the ring and the hand wheels on the base of the reactor
 NAF = dict(hot=(.45, -.35), cold=(-1.15, .35))                                             # sodium flanges on top of the vessel
 SAD = (-1.96, -.36, 1.24)                                                                  # saddles over the floor beams DB4
 def slab(x, a, b, h, z=ZT): return box((x-h, min(a, b), z-h), (x+h, max(a, b), z+h))                # square bar along y: ports and bosses are square, because round pipes that run into round shells do not survive STEP in every position
@@ -74,7 +74,7 @@ def vessel(add):
     (a, b), (y0, y1), z = CORE['x'], CORE['y'], CORE['z']; add('Recuperator, core', box((a, y0, ZT-z), (b, y1, ZT+z)), 'recuperator core', [gp_Trsf(), rot((0, 0, ZT), X, pi)])
     add('Hot chamber, top and bottom', box((a, -y0, ZT+z), (b, y0, ZT+z+.04)), 'ceramic fibre', [gp_Trsf(), rot((0, 0, ZT), X, pi)]); 
     add('Hot chamber, back wall', box((a-.04, -y0, ZT-z), (a, y0, ZT+z)), 'ceramic fibre'); add('Hot chamber, front wall', ring(1.11, 1.15, .36, .90), 'ceramic fibre'); add('Inlet cone from the turbine, insulation', ring(1.15, 2.0, .36, .465), 'ceramic fibre')
-    hs = lambda x, r: [cyl((XR, 0, ZT+q*.80), (x, 0, ZT+q*.80), r) for q in (-1, 1)]; o = fuse(box((XR-.215, -.155, ZT-.96), (XR+.215, .155, ZT+.96)), *hs(1.05, .150), cyl((XR, -1.90, ZT), (XR, 0, ZT), .208)); i = fuse(box((XR-.207, -.147, ZT-.952), (XR+.207, .147, ZT+.952)), *hs(1.04, .142), cyl((XR, -1.96, ZT), (XR, 0, ZT), .200)); add('Recuperator, hot headers and outlet', cut(o, i), 'nickel alloy 617')
+    hs = lambda x, r: [cyl((XR, 0, ZT+q*.80), (x, 0, ZT+q*.80), r) for q in (-1, 1)]; o = fuse(box((XR-.215, -.155, ZT-.96), (XR+.215, .155, ZT+.96)), *hs(1.05, .150), cyl((XR, -1.50, ZT), (XR, 0, ZT), .208)); i = fuse(box((XR-.207, -.147, ZT-.952), (XR+.207, .147, ZT+.952)), *hs(1.04, .142), cyl((XR, -1.56, ZT), (XR, 0, ZT), .200)); add('Recuperator, hot headers and outlet', cut(o, i), 'nickel alloy 617')
     r_ = ring(XO-.20, XO+.20, .93, 1.17); r_ = cut(r_, ring(XO-.188, XO+.188, .942, 1.158)); yk, zk = .72, .77; r_ = cut(r_, slab(XO, 1.1, 1.3, .1825), *[cyl((XO-.23, e*yk, ZT+f*zk), (XO-.1, e*yk, ZT+f*zk), .105) for e in (-1, 1) for f in (-1, 1)]); add('Recuperator, cold inlet ring', r_, 'steel P91')
     hc = cut(cyl((-.95, yk, ZT+zk), (XO-.20, yk, ZT+zk), .115), cyl((-.94, yk, ZT+zk), (2, yk, ZT+zk), .105)); add('Recuperator, cold header', hc, 'steel P91', [gp_Trsf(), rot((0, 0, ZT), X, pi), move((0, -2*yk, 0)), rot((0, 0, ZT), X, pi).Multiplied(move((0, -2*yk, 0)))])
     add('Cooler, core', cyl((COOL['x'][0], 0, ZT), (COOL['x'][1], 0, ZT), COOL['r']), 'cooler core with sodium'); add('Cooler, seal ring', ring(COOL['x'][0], COOL['x'][0]+.02, COOL['r']+.001, RV-.001), 'steel 304L')
@@ -83,6 +83,7 @@ def ring_z(x, y, a, b, ri, ro): return cut(cyl((x, y, a), (x, y, b), ro), cyl((x
 def ducts(add):
     add('Duct, compressor to recuperator DN350', pipe(D1, .170, .182, .36), 'steel P91'); q = [(XS, .85, ZT), *D1[1:-1], (XO, 1.275, ZT)]; add('Duct, compressor to recuperator, insulation', cut(sweep(q, .262, .36), sweep([(XS, .7, ZT), *D1[1:-1], (XO, .9, ZT)], .182, .36)), 'ceramic fibre')
     add('Duct, cooler to compressor DN400', pipe(D6, .205, .215, .28), 'steel P91'); q = [(XB, -1.20, ZT), *D6[1:-1], (XC, -.85, ZT)]; add('Duct, cooler to compressor, insulation', cut(sweep(q, .265, .28), sweep([(XB, -1.0, ZT), *D6[1:-1], (XC, -.7, ZT)], .215, .28), cyl((-3, 0, ZT), (3, 0, ZT), RV+TV+INS+.001)), 'ceramic fibre')
-    hot = lambda x, ye, yi, r, rl, ri, ro, fl, nm, m: (add(f'{nm}, pipe', cut(fuse(cyl((x, YW, ZT), (x, yi, ZT), ro), cyl((x, YW, ZT), (x, YW+.05, ZT), fl)), cyl((x, YW-.1, ZT), (x, yi+.1, ZT), ri)), 'steel P91'), add(f'{nm}, insulation', cut(cyl((x, YW, ZT), (x, ye, ZT), ri), cyl((x, YW-.1, ZT), (x, ye+.1, ZT), rl)), 'ceramic fibre'), r and add(f'{nm}, liner', cut(cyl((x, YW, ZT), (x, ye, ZT), rl), cyl((x, YW-.1, ZT), (x, ye+.1, ZT), r)), 'SiC fibre composite'))
-    hot(XT, -.47, -.60, .210, .2145, .315, .33, .42, 'Hot duct to the turbine', 1); hot(XR, -1.12, -1.30, 0, .2085, .285, .30, .39, 'Hot duct to the heat source', 1)
-CONN = [('Gas from the heat source, 1,500 K', (XT, YW, ZT), (0, -1, 0), 650, 'from_source'), ('Gas to the heat source', (XR, YW, ZT), (0, -1, 0), 600, 'to_source')]
+    hot = lambda YW, x, ye, yi, r, rl, ri, ro, fl, nm, m: (add(f'{nm}, pipe', cut(fuse(cyl((x, YW, ZT), (x, yi, ZT), ro), cyl((x, YW, ZT), (x, YW+.05, ZT), fl)), cyl((x, YW-.1, ZT), (x, yi+.1, ZT), ri)), 'steel P91'), add(f'{nm}, insulation', cut(cyl((x, YW, ZT), (x, ye, ZT), ri), cyl((x, YW-.1, ZT), (x, ye+.1, ZT), rl)), 'ceramic fibre'), r and add(f'{nm}, liner', cut(cyl((x, YW, ZT), (x, ye if x == XT else -1.505, ZT), rl), cyl((x, YW-.1, ZT), (x, ye+.1, ZT), r)), 'SiC fibre composite'))
+    hot(YT, XT, -.47, -.60, .210, .2145, .315, .33, .42, 'Hot duct to the turbine', 1); hot(YR, XR, -1.12, -1.30, .200, .2085, .285, .30, .39, 'Hot duct to the heat source', 1)
+    for x, ro, nm in ((XT, .33, 'turbine'), (XR, .30, 'heat source')): add(f'Post of the hot duct, {nm}', cut(box((x-.20, -2.70, 0), (x+.20, -2.50, ZT-.12)), cyl((x, -3, ZT), (x, -2, ZT), ro+.001), box((x-.185, -2.685, .015), (x+.185, -2.515, ZT-ro-.03))), 'steel S355')
+CONN = [('Gas from the heat source, 1,500 K', (XT, YT, ZT), (0, -1, 0), 650, 'from_source'), ('Gas to the heat source', (XR, YR, ZT), (0, -1, 0), 600, 'to_source')]
