@@ -95,6 +95,15 @@ def again(X, no, i):
     finally: R.door_point = old
     del CHECKS[k:]; f = X['sup'][b]; Qt = w['Q']+w['hose']; w['pump'] = w['P']+(o['riser']-.35)*(Qt/o['Qt'])**1.85+.35+o['elev']; w['have'] = f['p']*(FC.CURVE[0]-FC.CURVE[1]*(Qt/f['rated'])**2); w['vol'] = Qt*w['mins']/1000; X.setdefault('again', {})[i] = w
     FC.check(w['pump'] <= w['have'] and Qt <= 1.5*f['rated'], f'Room {i}, whose pipes were moved, calculated again: bar at the pump, at most {w["have"]:.1f}', f"{w['pump']:.1f}, {Qt:,.0f} L/min")
+BEAMS = {'10TS01': 55.425, '06TK04': 71.425}          # rooms under the dishes, S-152: lower edge of the beams 550 deep under the 25 mm roof
+def under_beams(runs):
+    """sprinkler pipes of the rooms under the dishes go under the new roof beams: 20 mm of air"""
+    n = 0
+    for r in runs:
+        i = r['tag'][3:]; e = BEAMS.get(i) if r['tag'].startswith('SP-') else None
+        if not e: continue
+        top = round(e-.02-r['d']/2, 3); r['pts'] = [tuple([*p[:2], min(p[2], top)]) for p in r['pts']]; r['pts'] = [p for k, p in enumerate(r['pts']) if k == 0 or math.dist(p, r['pts'][k-1]) > .001]; n += 1
+    FC.check(all(max(p[2] for p in r['pts'])+r['d']/2 <= BEAMS[r['tag'][3:]]-.015 for r in runs if r['tag'][3:] in BEAMS and r['tag'].startswith('SP-')), 'Rooms under the dishes: sprinkler pipes hang under the new roof beams of S-152', n)
 def in_stairs(runs):
     """[(tag, stairs or lift, least height over a landing or flight)] pipes of plumbing and fire protection inside a shaft of a stair or lift; a pipe that stands in the corner of its stair is no fault (STAIR in fire_lobby.py)"""
     import fire_lobby as FL_, geom; ok = [Point(sg*x, y).buffer(.15) for x, y in FL_.STAIR.values() for sg in (1, -1)]; SH = [(n, k, b, sorted(st)) for n, k, b, lo, hi, st in geom.shafts()]; bad = {}; own = {}

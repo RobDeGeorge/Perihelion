@@ -67,15 +67,16 @@ YA = -305.          # between the shield tank and the double wall
 def main():
     """[(tag, points, DN or None)] of the starboard spray main: from a nozzle in the front wall of the shield tank, through the roof corner of the hall, down the aft wall and along the pumps"""
     F = PR['floor']; return [('FW-15-S main', [(53.6, SH['y1']-1., 36.8), (53.6, YA, 36.8), (53.6, YA, 32.6), (53.6, -299.4, 32.6), (53.6, -299.4, -26.5), (46., -299.4, -26.5), (46., -223., -26.5)], None), ('FW-32-S hose', [(53.6, -299.4, 1.2), (56.6, -299.4, 1.2)], 65)]
+XH, YH = 39., {1: -390., -1: -390.6}          # hose risers of the oxygen rooms: outside the reactor hall (wall x 34, sodium shaft x 34.3 to 36.7), through the upper engine plant
 ZB, YV, YG, XR = 34.8, SH['y0']-2., -305., 37.4          # YA = YG: nothing runs along inside the double wall y -304 to -300 (S-143); hose main of the booster: height between the reactor hall and the shield tank, the space aft of the tank, the space forward of the reactor hall, its risers
 LOW, SPARE = .02, .3          # m the shield tank may fall before LT-15-1 gives the alarm (the hydrogen valves may not open below it), bar that have to be left where only gravity gives the pressure
 PUMP15 = ((2.6, -390.), (-2.6, -390.))                          # SBP-15-1 and 2 in the upper engine plant
 def wet():
     """hoses and showers of the oxygen rooms and of deck 17: [(tag, points, DN)]. FW-15 hangs on the booster SBP-15, FW-32 on the main of the propellant hall"""
-    G, L = OX['walk'], OX['low'][0]; o = [('FW-15 booster suction', [(0., SH['y0']+1., 36.8), (0., PUMP15[0][1], 36.8), (0., PUMP15[0][1], 33.)], 250), ('FW-15 pump header', [(PUMP15[0][0], PUMP15[0][1], 33.), (PUMP15[1][0], PUMP15[0][1], 33.)], 200), ('FW-15 hose main', [(PUMP15[0][0], PUMP15[0][1], 33.), (PUMP15[0][0], PUMP15[0][1], ZB), (PUMP15[0][0], YG, ZB)], 100)]
+    G, L = OX['walk'], OX['low'][0]; o = [('FW-15 booster suction', [(0., SH['y0']+1., 36.8), (0., PUMP15[0][1], 36.8), (0., PUMP15[0][1], 33.)], 250), ('FW-15 pump header', [(PUMP15[0][0], PUMP15[0][1], 33.), (PUMP15[1][0], PUMP15[0][1], 33.)], 200), ('FW-15 hose main', [(PUMP15[0][0], PUMP15[0][1], 33.), (PUMP15[0][0], PUMP15[0][1], ZB)], 100)]          # nothing over the generator cells: the two hose risers go round the reactor hall
     for k, S in ((1, 'S'), (-1, 'P')):
         q = lambda *P: [(k*x, y, z) for x, y, z in P]; x0 = k*PUMP15[0][0]
-        o += [(f'FW-15-{S} hose riser', [(PUMP15[0][0], YG, ZB), *q((XR, YG, ZB))], 100), (f'FW-17-{S} hose', q((XR, YG, ZB), (45.9, YG, ZB), (45.9, YG, 33.7), (45.9, -298.2, 33.7), (45.9, -298.2, 28.), (45.9, -270.2, 28.), (45.9, -270.2, 25.2)), 80),
+        o += [(f'FW-15-{S} hose riser', [(PUMP15[0][0], PUMP15[0][1], ZB), *([] if k > 0 else [(PUMP15[0][0], YH[-1], ZB)]), *q((XH, YH[k], ZB), (XH, YG, ZB), (XR, YG, ZB))], 100), (f'FW-17-{S} hose', q((XR, YG, ZB), (45.9, YG, ZB), (45.9, YG, 33.7), (45.9, -298.2, 33.7), (45.9, -298.2, 28.), (45.9, -270.2, 28.), (45.9, -270.2, 25.2)), 80),
               (f'FW-17-{S} oxygen room', q((XR, YG, ZB), (36.2, YG, ZB), (36.2, -298.8, ZB), (36.2, -298.8, 28.), (36.2, -299.45, 28.), (36.2, -299.45, G+1.2)), 65), (f'EW-17-{S} shower', q((36.2, -299.45, 28.), (33.6, -299.45, 28.), (33.6, -299.45, G+2.3)), 32),
               (f'FW-32-{S} oxygen room', q((46., -299.4, -26.5), (46., -298.7, -26.5), (36.2, -298.7, -26.5), (36.2, -299.45, -26.5), (36.2, -299.45, L+1.2)), 65), (f'EW-32-{S} shower', q((36.2, -299.45, -26.5), (33.6, -299.45, -26.5), (33.6, -299.45, L+2.3)), 32)]
     return o

@@ -85,7 +85,7 @@ OPX, SMALL = (24.6, -295.2), 95.          # place of the oxygen feed pumps, lyin
 def gas_runs():
     """warm oxygen from the outlet of the pump turbines to the top of every oxygen tank: keeps the pressure up while they empty"""
     z, y, d = OX['low'][1]-3.4, -296.25, .219; o = [('oxygen gas', 'GO-32 header', d, [(-24.6, y, z), (29., y, z)])]
-    for k, s in ((1, 'S'), (-1, 'P')): o.append(('oxygen gas', f'GO-32-{s} from the turbine', d, [(k*24.6, OPX[1], OX['low'][0]+2.9), (k*24.6, -295.6, OX['low'][0]+2.9), (k*24.6, -295.6, z), (k*24.6, y, z)]))
+    for k, s in ((1, 'S'), (-1, 'P')): o.append(('oxygen gas', f'GO-32-{s} from the turbine', d, [(k*24.6, OPX[1], OX['low'][0]+2.9), (k*24.6, OPX[1], OX['low'][0]+3.3), (k*24.6, -295.6, OX['low'][0]+3.3), (k*24.6, -295.6, z), (k*24.6, y, z)]))
     for i in range(9):
         x, zt = (14.5*(i-2) if i < 5 else 14.5*(i-6.5)), OX['low'][0]+(7.6 if i < 5 else 18.6)+DRUM.r; o.append(('oxygen gas', f'GO-32 to OT-32-{i+1}', .089, [(x, y, z), (x, -286.4, z), (x, -286.4, zt)]))
     zu = OX['up'][0]+21.9; o.append(('oxygen gas', 'GO-21 header', d, [(13., y, z), (13., y, zu), (13., -289.9, zu), (-26., -289.9, zu)])); o.append(('oxygen gas', 'GO-21 header', d, [(13., -289.9, zu), (26., -289.9, zu)])); return o+[('oxygen gas', f'GO-21 to OT-21-{i+1}', .168, [(x, -289.9, zu), (x, -289.9, OX['up'][0]+21.)]) for i, x in enumerate((-26., 0., 26.))]
@@ -95,7 +95,7 @@ def runs():
     for sg, S in ((1, 'S'), (-1, 'P')):
         for i, (x, y, r, t) in enumerate(PR['tanks']):
             zb, zt = -t-r*.5-.7, t+r*.5+.5; T = f"HT-32-{i+1+3*(sg < 0)}"
-            o += [('liquid hydrogen', f'{T} outlet', j('H2suc'), [(sg*x, y, zb), (sg*x, y, PR['floor']+(1.5 if i < 2 else 1.05))]), ('liquid hydrogen', f'{T} to pump', 1. if i < 2 else .95, [(sg*(x-.6), y, PR['floor']+(1.5 if i < 2 else 1.05)), (sg*(50.74 if i < 2 else 48.57), y, PR['floor']+(1.5 if i < 2 else 1.05))]), ('liquid hydrogen', f'{T} pump to manifold', .9 if i < 2 else .6, [(sg*(46.2 if i < 2 else 45.4), y, PR['floor']+(.45 if i < 2 else .315)), (sg*(46.2 if i < 2 else 45.4), y, ZH), (sg*XH, y, ZH)]), ('hydrogen vent', f'{T} vent', .8, [(sg*x, y, zt), (sg*x, y, ZV), (sg*XV_, y, ZV)])]
+            o += [('liquid hydrogen', f'{T} outlet', j('H2suc'), [(sg*x, y, zb), (sg*x, y, PR['floor']+(1.5 if i < 2 else 1.05))]), ('liquid hydrogen', f'{T} to pump', 1. if i < 2 else .95, [(sg*(x-.6), y, PR['floor']+(1.5 if i < 2 else 1.05)), (sg*(50.74 if i < 2 else 48.57), y, PR['floor']+(1.5 if i < 2 else 1.05))]), ('liquid hydrogen', f'{T} pump to manifold', .9 if i < 2 else .6, [(sg*(46.62 if i < 2 else 45.684), y, PR['floor']+(.45 if i < 2 else .315)), (sg*(45.7 if i < 2 else 44.9), y, PR['floor']+(.45 if i < 2 else .315)), (sg*(45.7 if i < 2 else 44.9), y, ZH), (sg*XH, y, ZH)]), ('hydrogen vent', f'{T} vent', .8, [(sg*x, y, zt), (sg*x, y, ZV), (sg*XV_, y, ZV)])]
         o += [('liquid hydrogen', f'LH-32-{S} manifold', j('H2man'), [(sg*XH, PR['y1'], ZH), (sg*XH, YAFT, ZH)]), ('hydrogen vent', f'HV-15-{S} header', .8, [(sg*XV_, PR['y1'], ZV), (sg*XV_, YAFT+.8, ZV)]),
               ('liquid hydrogen', f'LH-31-{S} to the engines', j('H2'), [(sg*XH, YAFT, ZH), (sg*XH, -389., ZH)]), ('liquid hydrogen', f'LH-31-{S} engine hall', j('H2'), [(sg*XH, -389., ZH), (sg*XH, -389., -26.)]),
               ('hydrogen vent', f'HV-15-{S} overboard', j('H2vent'), [(sg*XV_, YAFT+.8, ZV), (sg*83.6, YAFT+.8, ZV)]), ('liquid hydrogen', f'LF-32-{S} fill', j('H2fill'), [(sg*XH, YAFT+.7, ZH), (sg*XH, YAFT+.7, -32.4), (sg*87.4, YAFT+.7, -32.4)]),
