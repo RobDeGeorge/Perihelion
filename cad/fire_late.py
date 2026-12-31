@@ -132,7 +132,8 @@ def under_beams(runs):
     FC.check(all(max(p[2] for p in r['pts'])+r['d']/2 <= BEAMS[r['tag'][3:]]-.015 for r in runs if r['tag'][3:] in BEAMS and r['tag'].startswith('SP-')), 'Rooms under the dishes: sprinkler pipes hang under the new roof beams of S-152', n)
 def in_stairs(runs):
     """[(tag, stairs or lift, least height over a landing or flight)] pipes of plumbing and fire protection inside a shaft of a stair or lift; a pipe that stands in the corner of its stair is no fault (STAIR in fire_lobby.py)"""
-    import fire_lobby as FL_, geom; ok = [Point(sg*x, y).buffer(.15) for x, y in FL_.STAIR.values() for sg in (1, -1)]; SH = [(n, k, b, sorted(st)) for n, k, b, lo, hi, st in geom.shafts()]; bad = {}; own = {}
+    import fire_lobby as FL_, geom; ok = [Point(sg*x, y).buffer(.15) for x, y in FL_.STAIR.values() for sg in (1, -1)]; SH = [(n, k, b, sorted(z for z in st if k == 'stair' or z > -60)) for n, k, b, lo, hi, st in geom.shafts()]          # the lifts end at deck 36
+    bad = {}; own = {}
     for r in runs:
         d = r.get('d') or max(r['w'], r['h'])
         for a, b in zip(r['pts'], r['pts'][1:]):

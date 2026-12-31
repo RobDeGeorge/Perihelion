@@ -9,24 +9,16 @@ F,SP-38HS01,sprinkler,1.2,4.01,39.8,238.88,-42.6
 F,SP-38HS01,sprinkler,1.2,3.99,39.8,242.53,-42.6
 F,SP-38HP01,sprinkler,1.2,3.26,-39.8,235.24,-42.15
 F,SP-38HP01,sprinkler,1.2,3.56,-39.8,238.88,-42.15
-M,NAL-B1,sodium hot,48.1,5.14,-29.06,-385.2,72.16
-M,NAL-A2,sodium hot,48.1,4.88,29.06,-385.2,72.16
-M,NAL-B1,sodium cold,48.0,5.14,-29.06,-386.0,72.16
-M,NAL-A2,sodium cold,48.0,4.88,29.06,-386.0,72.16
-M,NAL-B2,sodium hot,34.9,1.7,-30.08,-385.2,65.87
-M,NAL-B2,sodium cold,34.9,1.7,-30.08,-386.0,65.87
-M,NAL-A1,sodium hot,30.8,1.69,31.17,-385.2,64.75
-M,NAL-A1,sodium cold,30.8,1.69,31.17,-386.0,64.75
-M,ARO-A1,argon outlet,2.0,0.61,35.0,-386.85,63.66
-M,ARO-B1,argon outlet,2.0,0.61,-36.0,-386.85,63.66
-M,ARO-A2,argon outlet,2.0,0.61,36.0,-386.85,63.66
-M,ARO-B2,argon outlet,2.0,0.61,-35.0,-386.85,63.66
-P,OF-24-S to the fuel cells,liquid oxygen,274.4,no hull there,66.0,131.95,-31.0
-P,OF-24-P to the fuel cells,liquid oxygen,273.4,no hull there,-66.0,131.95,-31.0
-P,LF-24-S to the fuel cells,liquid hydrogen,193.0,no hull there,44.6,-185.0,-30.2
-P,LF-24-P to the fuel cells,liquid hydrogen,193.0,no hull there,-44.6,-187.0,-30.2
-P,OG-24-P to the fuel cells,oxygen gas,15.7,10.87,-76.12,302.32,-24.1
-P,HG-24-P to the fuel cells,hydrogen gas,14.0,10.67,-76.86,301.54,-24.1
-P,OG-24-S to the fuel cells,oxygen gas,13.9,10.78,76.09,302.51,-24.1
-P,HG-24-S to the fuel cells,hydrogen gas,12.2,10.58,76.6,300.0,-24.3
-P,OF-32 fill,liquid oxygen,1.9,1.31,30.0,-279.0,-69.32
+P,OF-24-P to the fuel cells,liquid oxygen,46.0,1.07,-74.0,299.0,-16.6
+P,OF-24-S to the fuel cells,liquid oxygen,45.9,1.58,74.0,299.0,-16.6
+P,LF-24-P to the fuel cells,liquid hydrogen,16.9,no hull there,-44.6,-187.63,-30.2
+P,LF-24-S to the fuel cells,liquid hydrogen,14.9,2.98,44.6,-189.58,-30.2
+P,OG-24-S to the fuel cells,oxygen gas,6.1,1.28,76.09,302.51,-14.6
+P,OG-24-P to the fuel cells,oxygen gas,5.9,1.37,-76.12,302.32,-14.6
+P,HG-24-S to the fuel cells,hydrogen gas,4.4,1.08,76.6,300.0,-14.8
+P,HG-24-P to the fuel cells,hydrogen gas,4.2,1.17,-76.86,301.54,-14.6
+P,OV-32 overboard,oxygen vent,2.0,2.03,-42.0,-299.4,-57.81
+P,OV-32-1D drain of the seal of OP-32-1,oxygen vent,1.8,0.61,52.5,-296.35,-54.72
+P,OV-32-2D drain of the seal of OP-32-2,oxygen vent,1.8,0.84,-52.5,-294.05,-54.72
+P,LD-31-S low point drain,oxygen dump,1.2,0.41,13.0,-268.0,-53.8
+P,LD-31-P low point drain,oxygen dump,1.2,0.41,-13.0,-268.0,-53.8

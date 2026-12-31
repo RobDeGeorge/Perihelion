@@ -26,12 +26,16 @@ def place(r, m, z):
     """middles of the cylinders in a row on a wall, near the door, clear of boards, racks, risers and the way in -> (points, side of the wall)"""
     D, H = CYL[m['bottle']]; n = m['n']; W = n*D+(n-1)*.06; g = r.fp; far = g.buffer(-.02); B = [b for b, h in bodies().get(r.id, [])]+[q for q, a, b in uprights() if a < z+H and b > z+.3 and q.intersects(g)]; U = unary_union(B) if B else Polygon(); door = Point(r.door[0]) if r.door else g.centroid; dw = r.door[1] if r.door else 1.; best = None
     C = list(g.exterior.coords); C = [(np.array(a), np.array(b)) for a, b in zip(C, C[1:]) if math.dist(a, b) > W+.05]
+    way = Polygon()                 # in front of the door, 0.1 m wider on each side, 1 m deep: no upright pipe
+    if r.door:
+        d_ = np.array(r.door[0], float)[:2]; e = min(C, key=lambda q: LineString(q).distance(Point(d_))); t = (e[1]-e[0])/math.dist(*e); nn = np.array((-t[1], t[0])); nn = nn if g.buffer(.01).contains(Point((e[0]+e[1])/2+nn*.1)) else -nn
+        way = LineString([d_-nn*.4, d_+nn*1.4]).buffer(r.door[1]/2+.12, cap_style=2)
     for soft in (.75, 0.):          # m kept free in front of the boards, if there is room for it
         for a, b in C:
             L = math.dist(a, b); t = (b-a)/L; nn = np.array((-t[1], t[0])); nn = nn if g.buffer(.01).contains(Point((a+b)/2+nn*.1)) else -nn
             for s in np.arange(W/2+.03, L-W/2-.02, .10):
                 p = a+t*s+nn*(D/2+.05); q = Polygon([p+t*W/2-nn*D/2, p-t*W/2-nn*D/2, p-t*W/2+nn*D/2, p+t*W/2+nn*D/2])
-                if not far.contains(q) or q.distance(door) < dw/2+.35 or B and U.distance(q) < .05: continue
+                if not far.contains(q) or any(way.distance(Point(p+t*(k-(n-1)/2)*(D+.06))) < .05 for k in range(n)) or q.distance(door) < dw/2+.35 or B and U.distance(q) < .05: continue
                 c = q.distance(door)+(8*sum(b_.buffer(soft).intersects(q) for b_ in B) if soft else 0)
                 if best is None or c < best[0]: best = (c, [tuple(p+t*(k-(n-1)/2)*(D+.06)) for k in range(n)], tuple(nn))
         if best: return best[1], best[2]

@@ -19,7 +19,7 @@ def clear(i):
 def zones():
     o = []
     for k, S in ((1, 'S'), (-1, 'P')):
-        for i in range(3):
+        for i in range(1):          # the legs of the smaller tanks and all pumps stand within 6.6 m of liquid hydrogen: no water there, fire_water.py
             a, b, v = zone(i); n = i+1+3*(k < 0); q = lambda P: [(k*x, y, z) for x, y, z in P]; o += [(f'FW-32-{S} zone DV-32-{n}', q(a), 100), (f'FW-32-{S} ring DV-32-{n}', q(b), 80)]
     return o
 # ------------------------------------------------ nozzles
@@ -39,15 +39,21 @@ def spray():
     J = {}; [J.setdefault(t, []).append(p) for t, p, d in FJ.pipes()]; u = FE.calc(); e, up = u.eng, u.up; c = FP.calc(); o = []; dn = (0, 0, -1)
     def add(tag, what, q, L): o.append(N(tag=tag, what=what, q=q, at=L, one=q/len(L), k=next((k for k in KN if k*math.sqrt(FE.NEED) >= q/len(L)), None)))
     for k, S, n in ((1, 'S', 1), (-1, 'P', 2)):
-        ax, az = k*FJ.EN['axis'][0], FJ.EN['axis'][1]; R = [(*p, ((ax-p[0])/11., 0, (az-p[2])/11.)) for p in along(J[f'FW-30-{S} ring'][0])]; v = J[f'FW-30-{S} valve spray'][0]; V = [(*p, dn) for p in along(v[1:], 1.5)]
-        add(f'DV-30-{n}', 'thruster', e.q1, R); add(f'DV-30-{n}', 'hydrogen valve', e.q2, V)
+        ax, az = k*FJ.EN['axis'][0], FJ.EN['axis'][1]; R = [(*p, ((ax-p[0])/11., 0, (az-p[2])/11.)) for p in along(J[f'FW-30-{S} ring'][0])];
+        add(f'DV-30-{n}', 'thruster', e.q1, R)
     T = [(*p, ((k*23.-p[0])/6.6, (-405.-p[1])/6.6, 0)) for k, S in ((1, 'S'), (-1, 'P')) for p in along(J[f'FW-15-{S} tank ring'][-1])]; add('DV-15-1', 'legs of both ball tanks', up.q1, T)
     add('DV-15-2', 'pump, upper plant', up.q2, [(*p, dn) for p in along([(0., -399., 43.), (0., -415., 43.)], 1.)])
     for n, P in ((1, J['FW-35 main'][0]), (2, J['FW-35 main'][1])): add(f'DV-35-{n}', 'pump, lower plant', u.low.q2/2 if hasattr(u, 'low') else up.q2/2, [(*p, dn) for p in along([(P[-1][0], -399., P[-1][2]), P[-1]], 2.)])
     for t, P, d in zones():
         n = t[-1]; _, _, r_, t_ = FP.PR['tanks'][(int(n)-1) % 3]; ql = 2*round(r_*.55)*4*.5*(abs(FP.PR['floor'])-t_-.9)*FP.Q_LEG          # legs as in F-221, for this tank
         if 'ring' in t: x0, y0 = sum(p[0] for p in P[:-1])/24, sum(p[1] for p in P[:-1])/24; r = math.dist(P[0][:2], (x0, y0)); add(f'DV-32-{n}', 'legs of the tank', ql, [(*p, (0, 0, -1)) for p in along(P, 1.5)])
-        else: add(f'DV-32-{n}', 'pump and valves', c.q2, [(*p, dn) for p in along([P[4], P[5], P[6]], 1.5)[:-1]])
+    import fire_water as FWA          # the rule: nozzles too near to sodium or liquid hydrogen go, the others keep their water
+    def leg(s, p):
+        """does the leg this nozzle wets stand 6.6 m from liquid hydrogen as well"""
+        if s.tag[:5] != 'DV-32': return True
+        n = int(s.tag[-1]); x, y, r, t = FP.PR['tanks'][(n-1) % 3]; x = x if n < 4 else -x; a = math.atan2(p[1]-y, p[0]-x); q = (x+(r-.2)*math.cos(a), y+(r-.2)*math.sin(a)); return min(FWA.near((*q, z))[0] for z in (FP.PR['floor']+.5, FP.PR['floor']+4.5, -t-1.5))-.62 >= FWA.DRY
+    for s in o: n = len(s.at); s.at = [p for p in s.at if FWA.near(p[:3])[0] >= FWA.DRY and leg(s, p)]; s.n0 = n; s.q = s.one*len(s.at)
+    check(all(s.at for s in o), 'Water sprays: every valve still has nozzles after the rule of 6.6 m to sodium and liquid hydrogen', ', '.join(f'{s.tag} {len(s.at)} of {s.n0}' for s in o)); check(all(abs(len(s.at)/s.n0-FP.WET_LEGS) < .03 for s in o if s.tag[:5] == 'DV-32'), 'Water sprays: part of the leg spray that stays, as on F-221', f'{FP.WET_LEGS:.2f}')
     check(all(s.k for s in o), 'Water sprays: a nozzle on the market gives the water at 3.5 bar', f"K up to {max((s.k or 999) for s in o):.0f}, {sum(len(s.at) for s in o)} nozzles"); return o
 # ------------------------------------------------ wet filters
 FLOOR = dict(HLD=4., ENH=-28., VEH=-24., FAB=4., FST=-24., CST=-24., SPB=-12., NAC=-36., TNK=4., PLU=32., PLL=-48.); NAMES = dict(HLD='Main cargo hold', ENH='Engine halls', VEH='Vehicle hold', FAB='Fabrication hall', FST='Fore stores', CST='Cold store', SPB='Spine cargo bays', NAC='Nacelle drives', TNK='Tank galleries', PLU='Upper engine plant', PLL='Lower engine plant'); FAN = dict(SPB='SXF-26-SPB', NAC='SXF-32-NAC', TNK='SXF-22-TNK', PLU='SXF-15-PLT', PLL='SXF-15-PLT')
@@ -85,7 +91,7 @@ def places():
     for t, x, z, y in (('DV-15-1', -2.6, 33.9, -390.), ('DV-15-2', -1.3, 33.9, -390.)): a(t, 'deluge valve', 'Upper engine plant', x, y, z, .6, .6, .8)
     for t, y in (('DV-35-1', -390.4), ('DV-35-2', -389.2)): a(t, 'deluge valve DN 150, over the plant it serves', 'Engine hall P', -10.5, y, -27.7, .6, .6, .8)
     for k, S in ((1, 'S'), (-1, 'P')):
-        for i in range(3): v = zone(i)[2]; a(f'DV-32-{i+1+3*(k < 0)}', 'deluge valve DN 100', f'Propellant hall {S}', k*v[0], v[1], v[2]-.4, .6, .6, .8)
+        for i in range(1): v = zone(i)[2]; a(f'DV-32-{i+1+3*(k < 0)}', 'deluge valve DN 100', f'Propellant hall {S}', k*v[0], v[1], v[2]-.4, .6, .6, .8)
     a('PA-23-J', 'pre-action valve of the cab', 'Jump drive', 9., -259.6, FJ.ZJ-.4, .6, .6, .8); a('DPC-36-1', 'air compressor, dry pipes', '36HV01', -6.3, 197., -52., .6, .8, .7); a('DPC-36-2', 'air compressor, dry pipes, standby', '36HV01', -6.3, 198.3, -52., .6, .8, .7)
     import fire_sodium as FNA
     for c, (x, y) in FNA.GR.items(): a(f'GR-{c}', 'release panel of the argon and valve on the pipe', 'Reactor hall', x, y, -32., .6, .3, 2.)
@@ -106,4 +112,17 @@ def runs():
 def rows(): return [('tag', 'what', 'hall', 'x', 'y', 'z', 'size x', 'size y', 'size z')]+places()
 def loads(): return [(f'WFP{pair[6:]}{f}', f'Pump of the wet smoke filter at {pair}{f}, runs with the fan', '', {**NEW, 'SPB': 26, 'NAC': 32, 'TNK': 22, 'PLU': 15, 'PLL': 15}[k], next(p for p in (.75, 1.5, 2.2, 4., 5.5, 7.5, 11., 15.) if p >= next(w.kw for w in wet() if w.k == k)), 480, 3, 'life safety', f, 'yes') for k, pair, f, P, D in filters()]
 def points_c(): return [(f'WF{pair[3:]}{f}', a, k, '', w) for k, pair, f, P, D in filters() for a, k, w in (('water valve open', 'DO', 'with the fan'), ('level in the filter low', 'DI', 'fan runs on, alarm'))]
-def open_points(): return [('Smoke fans of the heat exchanger halls', 'SXF-23-HEH1 and HEH2 have no water: sodium of a leak runs into these halls. Recommended: a dry filter, steel wool and ceramic cloth, or no filter and the smoke out of the ship.', 'Mechanical, Captain'), ('Wet smoke filters', 'The wet filter is a line of the 3D model and of set M. Kind, soot it holds back and pressure loss are not known. Assumed: spray tower with 1 L of water on a m³ of smoke in a loop.', 'Mechanical, filter maker')]
+@functools.lru_cache(None)
+def coat():
+    """steel within 6.6 m of liquid hydrogen or out of reach of a spray: [(tag, what, hall, x, y, z from, z to, m2, why)]; coat for 90 min, S-133. Legs as in the 3D model: pipes of 1.24 m, 2 x round(0.55 r) round a tank"""
+    import fire_water as FWA; Z = {q.tag: q.at for q in spray()}; F = FP.PR['floor']; o = []; hall = 'Propellant hall, starboard', 'Propellant hall, port'
+    for n in range(1, 7):
+        x, y, r, t = FP.PR['tanks'][(n-1) % 3]; k = 1 if n < 4 else -1; K = 2*round(r*.55); N_ = Z.get(f'DV-32-{n}', [])
+        for j in range(K):
+            a = 2*math.pi*(j+.5)/K; p = (k*(x+(r-.2)*math.cos(a)), y+(r-.2)*math.sin(a)); d = min(FWA.near((*p, z))[0] for z in (F+.5, F+2.5, F+4.5, -t-1.5))-.62; c = (k*(x+.62*r*math.cos(a)), y+.62*r*math.sin(a)); wet = d >= FWA.DRY and sum(math.dist(c, q[:2]) < 1.6 for q in N_) >= 1
+            if not wet: o.append((f'HT-32-{n} leg {j+1}', 'leg of the tank, steel pipe 1.24 m', hall[k < 0], *(round(v, 2) for v in p), F, round(-t-.9, 2), round(math.pi*1.24*(-t-.9-F), 1), f'{d:.1f} m from liquid hydrogen' if d < FWA.DRY else 'no nozzle left over it'))
+    for n in range(1, 7): x, y, r, t = FP.PR['tanks'][(n-1) % 3]; k = 1 if n < 4 else -1; px = (48.8, 48.8, 47.2)[(n-1) % 3]; o.append((f'LP-32-{n}', 'frame of the hydrogen pump and hangers of its two outlet valves', hall[k < 0], k*px, y, F, -30., '', 'hydrogen in it'))
+    for k, h in ((1, 'starboard'), (-1, 'port')): o.append((f'XV-31-{1 if k > 0 else 2}', 'hanger and floor frame of the hydrogen valve', f'Engine hall, {h}', k*FE.CR.XHE, FE.CR.YEH, -28., -24., '', 'hydrogen in it'))
+    return o
+def coat_rows(): return ['tag', 'what', 'hall', 'x', 'y', 'z from', 'z to', 'm2', 'why no water'], coat()
+def open_points(): return [('Smoke fans of the heat exchanger halls', 'SXF-23-HEH1 and HEH2 have no water: sodium of a leak runs into these halls. Set M gives them a dry filter, M-266. How much soot it holds: maker.', 'Mechanical'), ('Wet smoke filters', 'The wet filter is a line of the 3D model and of set M. Kind, soot it holds back and pressure loss are not known. Assumed: spray tower with 1 L of water on a m³ of smoke in a loop.', 'Mechanical, filter maker')]

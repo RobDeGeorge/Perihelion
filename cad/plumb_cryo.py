@@ -65,8 +65,10 @@ def loss(gas, m, d, L, K):
     rho = SAT[gas][101][2]; a = math.pi/4*d*d; v = m/rho/a; Re = rho*v*d/MU[gas]; f = (-1.8*math.log10((5e-5/d/3.7)**1.11+6.9/Re))**-2; return (f*L/d+K)*rho*v*v/2000, v
 # ---------------------------------------------------------------- pipes in 3D, starboard first; the ways are free in the routes of all sets
 ZH, ZV = -29.5, 34.6; XH, XV_ = 43.2, 42.9; YAFT, XO, ZO = -300., 21., -34.            # manifold and vent header of the 3D model; riser of the oxygen at the engine plants
-XA_, ZA_, XE, XHE, YEH = 42., -34.5, 19.5, 40.5, -390.5          # ways that keep clear of the webs of S-155 and S-157, every 3.0 m: hydrogen from the reactor side aft through the lower plant; risers of both liquids into the engine halls: x, y
-XOB, ZOB, YOF, YOA = 80., -30., -302., -386.          # way of the hydrogen outboard under the heat exchanger halls, 10 m from the nearest drain of hot lead (M-267): x, height, y where it crosses forward and aft
+XA_, ZA_, XE, XHE, YEH = 39., -34.5, 19.5, 40.5, -390.5          # ways that keep clear of the webs of S-155 and S-157, every 3.0 m: hydrogen from the reactor side aft through the lower plant; risers of both liquids into the engine halls: x, y
+T35 = 189., 398.          # K in the space under the cistern: -84 degC on normal days, about 125 degC at worst after a dump (set M)
+FLOOR35 = .2          # m the floor of the cistern lies higher than in the 3D model: 100 mm magnesia on 300 mm insulating brick, decided
+XOB, ZOB, YOF, YOA = 79., -30., -298.4, -385.          # way of the hydrogen outboard under the heat exchanger halls, away from the drains of hot lead (M-267), through SW4 and LW6 between two webs: x, height, y where it goes out in the propellant hall, y where it drops
 XL, ZL, YL, YLD = 13., -52., -391., -302.                                          # oxygen way under the cistern: x, height, y where it climbs, y of the drain at its low point
 CELLS = dict(A1=(18.15, -351.30, 24.30, -336.70), A2=(-7.30, -325.85, 7.30, -319.70), B1=(-24.30, -351.30, -18.15, -336.70), B2=(-7.30, -368.30, 7.30, -362.15)); CELL_Z = (-32., -25.75)          # generator cells in the reactor hall, cad/equipment/generator_cell_place.csv of the 3D CAD set, commit edf864f
 NA_WAY = (35.5, -386., -26., 61.); XDM, XSO = 6.6, 26.                              # sodium pipes behind the shield tank: x, y, heights (set M); x of the common drain and of the overflow, clear of them
@@ -116,7 +118,7 @@ def runs():
             zb, zt = -t-r*.5-.7, t+r*.5+.5; T = f"HT-32-{i+1+3*(sg < 0)}"
             o += [('liquid hydrogen', f'{T} outlet', j('H2suc'), [(sg*x, y, zb), (sg*x, y, PR['floor']+(1.5 if i < 2 else 1.05))]), ('liquid hydrogen', f'{T} to pump', 1. if i < 2 else .95, [(sg*(x-.6), y, PR['floor']+(1.5 if i < 2 else 1.05)), (sg*(50.74 if i < 2 else 48.57), y, PR['floor']+(1.5 if i < 2 else 1.05))]), ('liquid hydrogen', f'{T} pump to manifold', .9 if i < 2 else .6, [(sg*(46.62 if i < 2 else 45.684), y, PR['floor']+(.45 if i < 2 else .315)), (sg*(45.7 if i < 2 else 44.9), y, PR['floor']+(.45 if i < 2 else .315)), (sg*(45.7 if i < 2 else 44.9), y, ZH), (sg*XH, y, ZH)]), ('hydrogen vent', f'{T} vent', .8, [(sg*x, y, zt), (sg*x, y, ZV), (sg*XV_, y, ZV)])]
         o += [('liquid hydrogen', f'LH-32-{S} manifold', j('H2man'), [(sg*XH, PR['y1'], ZH), (sg*XH, YAFT, ZH)]), ('hydrogen vent', f'HV-15-{S} header', .8, [(sg*XV_, PR['y1'], ZV), (sg*XV_, YAFT+.8, ZV)]),
-              ('liquid hydrogen', f'LH-31-{S} to the engines', j('H2'), [(sg*XH, YAFT, ZH), (sg*XH, YOF, ZH), (sg*XOB, YOF, ZH), (sg*XOB, YOF, ZOB), (sg*XOB, YOA, ZOB), (sg*XOB, YOA, ZA_), (sg*XA_, YOA, ZA_), (sg*XA_, YEH, ZA_)]), ('liquid hydrogen', f'LH-31-{S} engine hall', j('H2'), [(sg*XA_, YEH, ZA_), (sg*XHE, YEH, ZA_), (sg*XHE, YEH, -26.)]),
+              ('liquid hydrogen', f'LH-31-{S} to the engines', j('H2'), [(sg*XH, YOF, ZH), (sg*XOB, YOF, ZH), (sg*XOB, YOF, ZOB), (sg*XOB, YOA, ZOB), (sg*XOB, YOA, ZA_), (sg*XOB, YEH, ZA_), (sg*XA_, YEH, ZA_)]), ('liquid hydrogen', f'LH-31-{S} engine hall', j('H2'), [(sg*XHE, YEH, ZA_), (sg*XHE, YEH, -26.)]),
               ('hydrogen vent', f'HV-15-{S} overboard', j('H2vent'), [(sg*XV_, YAFT+.8, ZV), (sg*83.6, YAFT+.8, ZV)]), ('liquid hydrogen', f'LF-32-{S} fill', j('H2fill'), [(sg*XH, YAFT+.7, ZH), (sg*XH, YAFT+.7, -32.4), (sg*87.4, YAFT+.7, -32.4)]),
               ('liquid oxygen', f'LO-31-{S} to the pump', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*OPF[0], OPX[1], -35.2)]), ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*OPF[1], OPX[1], OPF[2]), (sg*XL, OPX[1], OPF[2]), (sg*XL, OPX[1], ZL), (sg*XL, YL, ZL), (sg*XL, YL, ZO), (sg*XO, YL, ZO)]), ('oxygen dump', f'LD-31-{S} low point drain', .168, [(sg*XL, YLD, ZL-.30), (sg*XL, YLD, ZL-.45), (sg*XL, FILL[1], ZL-1.2), (sg*XL, FILL[1], -54.4)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, YL, ZO), (sg*XE, YL, ZO), (sg*XE, YL, -26.)])]
     o += [('liquid hydrogen', 'LH-15-P upper plant', j('H2'), [(-XHE, YEH, -26.), (-XHE, YEH, 33.)]), ('liquid oxygen', 'LO-15-S upper plant', j('O2'), [(XE, YL, -26.), (XE, YL, 33.)])]
@@ -136,6 +138,10 @@ def runs():
     # common drain of tunnel and cistern: up in the space between the walls y -384 and -388, over the shield tank, to the filters in 06RC19. Its top is 15.8 m over the water of the tank: no siphon
     YV, ZD, XD = SH['y0']-2., 34.2, 4.915; o += [('cistern drain', 'SU-35-2 to common drain', .089, [(38., CI['wall']-1.6, -46.4), (XDM, CI['wall']-1.6, -46.4), (XDM, YV, -46.4), (XDM, YV, ZD)]), ('cistern drain', 'SU-15-3 to common drain', .114, [(19.2, SH['wall']-1.4, 33.), (19.2, SH['wall']-1.4, ZD), (5.5, SH['wall']-1.4, ZD), (5.5, YV, ZD)]), ('cistern drain', 'DM-15 common drain', .114, [(XDM, YV, ZD), (XD, YV, ZD), (XD, YV, 57.6), (XD, -372., 57.6), (XD, -372., 70.6)])]
     return o
+def empty_o2():
+    """emptying of a line LO-31 to space over its low point: m3, t, minutes with the vapour pressure of the liquid (101 kPa) over it; relief: kg/s of gas if the vacuum of the jacket is lost, kg/s of a valve DN 40"""
+    L = sum(plen(p) for s, t, d, p in runs() if t in ('LO-31-S to the engines', 'LO-31-S engine hall')); Ld = sum(plen(p) for s, t, d, p in runs() if t == 'LD-31-S low point drain'); d = .0779; f = .018*Ld/d+3.; v = math.sqrt(2*101325/1141./f); V = L*math.pi/4*(LINE['O2'][1]/1000)**2; t = V/(math.pi/4*d*d*v)/60
+    A = math.pi*.65*96.; heat = 10.*(T35[1]-90.)*A; good = 5.*(T35[1]/293.)**4*A; P = 1.1*1600e3; g = P*math.sqrt(1.4/(259.8*130.))*(2/2.4)**3; return types.SimpleNamespace(L=L, V=V, m=V*1.141, t=t, t2=2*t, w=heat/213e3, good=good/213e3*3600, cap=.7*math.pi/4*.0409**2*g, move=16e-6*96*(T35[1]-T35[0])*1000)
 @functools.lru_cache(None)
 def calc():
     T = tanks(); o = N(T=T, R={t.tag: relief(t) for t in T}); U = runs(); L = lambda *w: sum(plen(p) for s, t, d, p in U if t.startswith(w))
@@ -152,8 +158,8 @@ def calc():
     while m > 1 and loss('H2', m, d, h+10., 2.5)[0] > o.suc.p: m *= .98
     o.suc.m = m; o.drive = drive(o)
     o.fill = {g: N(m=SAT[g][101][2]*math.pi/4*(LINE[g+'fill'][1]/1000)**2*V_FILL[g]) for g in ('H2', 'O2')}; o.fill['H2'].h = max(sum(t.V*70.83*.95 for t in T if t.gas == 'H2' and t.hall == h and t.full) for h in ('V10', 'V11'))/o.fill['H2'].m/3600; o.fill['O2'].h = o.m['O2']*1000/o.fill['O2'].m/3600
-    # low point of the oxygen line under the cistern: its own weight drives it out through DN 50
-    dl = N(L=L('LO-31-S'), V=math.pi/4*(LINE['O2'][1]/1000)**2*L('LO-31-S'), h=ZO-ZL, d=.0525); dl.p = SAT['O2'][101][2]*G9*dl.h/1000; dl.v = .5*math.sqrt(2*G9*dl.h/2); dl.mins = dl.V/(math.pi/4*dl.d**2*dl.v)/60; o.low = dl
+    # low point of the oxygen line under the cistern: its own weight drives it out through DN 80
+    dl = N(L=L('LO-31-S'), V=math.pi/4*(LINE['O2'][1]/1000)**2*L('LO-31-S'), h=ZO-ZL, d=.0779); dl.p = SAT['O2'][101][2]*G9*dl.h/1000; dl.v = .5*math.sqrt(2*G9*dl.h/2); dl.mins = dl.V/(math.pi/4*dl.d**2*dl.v)/60; o.low = dl
     # purge
     v = lambda k, l: math.pi/4*(LINE[k][1]/1000)**2*l; o.vol = dict(H2=v('H2man', L('LH-32-S'))+v('H2', L('LH-31-S', 'LH-15', 'LH-35'))+v('H2fill', L('LF-32-S')), O2=v('O2', L('LO-31-S', 'LO-15', 'LO-35', 'LO-32 h', 'LO-21 to'))+v('O2fill', L('OF')))
     o.inv = {g: o.vol[g]*SAT[g][101][2] for g in o.vol}; o.cyc = math.ceil(math.log(1e-3)/math.log(5/110.)); o.purge = {g: N(gas=k, m3=o.vol[g]*o.cyc*110/101.3, kg=o.vol[g]*o.cyc*110e3/R_GAS[k]/293) for g, k in (('H2', 'He'), ('O2', 'N2'))}
@@ -203,7 +209,7 @@ def shield():
     pane = (math.pi+2*math.asin(1/r))*r/14*3.; s.pane = pane; s.head = wl-G_; s.q_pane = .6*pane*math.sqrt(2*G9*(wl-h1)); s.t1 = s.floor*1./s.q_pane; s.t_full = s.vol/s.q_pane; s.t_walk = s.walk/1.2; s.p = s.head*G9; s.door = 1.92*2.6*(s.head-1.3)*G9
     s.pump = 10.; s.hole = s.pump/1000/(.6*math.sqrt(2*G9*s.head)); s.hole_d = math.sqrt(4*s.hole/math.pi)*1000; return s
 def cistern(o):
-    a = 2*CI['hx']*(CI['y1']-CI['y0']); h = CI['z1']-CI['z0']; mark = h-1.7; col = 96*math.pi/4*1.2**2; c = N(a=a, h=h, mark=mark, V=a*h, V_mark=(a-col)*mark, V_net=(a-col)*h, kpa=9.81*h, tm=h); c.lines = 4; c.d = 2.5; ML = __import__('mech_lead'); c.v = ML.vf; c.t = ML.STOCK/1000; c.rho = ML.rho(ML.TM_); c.q = ML.md(4)/c.rho; c.tmin = ML.md(4)*.06; c.deep = ML.STOCK/c.rho/(a-col); c.min = ML.STOCK/ML.md(3)/60; c.burst = 3.8
+    a = 2*CI['hx']*(CI['y1']-CI['y0']); h0 = CI['z1']-CI['z0']; h = h0-FLOOR35; mark = h-1.7; col = 96*math.pi/4*1.2**2; c = N(a=a, h=h, mark=mark, V=a*h, V_mark=(a-col)*mark, V_net=(a-col)*h, kpa=9.81*h0, tm=h0); c.lines = 4; c.d = 2.5; ML = __import__('mech_lead'); c.v = ML.vf; c.t = ML.STOCK/1000; c.rho = ML.rho(ML.TM_); c.q = ML.md(4)/c.rho; c.tmin = ML.md(4)*.06; c.deep = ML.STOCK/c.rho/(a-col); c.min = ML.STOCK/ML.md(3)/60; c.burst = 3.8
     c.table = [(r, min(mark, c.tm*1000/r), min(mark, c.tm*1000/r)*(a-col)) for r in (1000, 5000, 9675, 10000)]; c.puddle = .01*(a-col); c.pump = 5.; c.hours = c.puddle/c.pump*1000/3600; c.rise = 20/1000*a; return c
 def rules(o):
     for t in o.T:

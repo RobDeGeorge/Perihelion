@@ -1,6 +1,6 @@
 """Fire protection calculations: sprinkler heads in the real room shapes, pipes, hydraulics head by head, clean agent, mist, detection, stations. After NFPA 13, 14, 72, 101, 2001.
 run() does everything once and returns the results; fire.py only draws them. Units: L/min, bar, mm, m."""
-import os, csv
+import copy, os, csv
 from plumb_kit import *
 import plumb_types
 import plumb_calc as PC
@@ -50,7 +50,12 @@ def heads(r):
         P = grid_points(g, u, SPACE[h], q.cover); out += [(x, y, a) for (x, y), a in zip(P, head_area(g, P, q.cover))]
     return out
 @functools.lru_cache(None)
-def _parts(i): return parts(by_id()[i])
+def _parts(i):
+    """parts of a room without the stair that stands in it (room.full less room.fp, geom.py): no head, detector or pipe of the room belongs there"""
+    r = by_id()[i]; S = wells(r, .02)
+    if S.is_empty: return parts(r)
+    f = copy.copy(r); f.fp = r.full; o = [q for a in parts(f) for q in polys(a.difference(S)) if q.area > 1.5 and q.area > .3*a.area]; return sorted(o, key=lambda q: -q.area) or [r.fp]
+def wells(r, e=.15): return r.full.difference(r.fp).buffer(e, join_style=2) if getattr(r, 'full', None) is not None else Polygon()
 PC_parts = lambda r: _parts(r.id)
 def along_halls(d, S, reach, off=0.):
     """points on the corridor centre lines, at most S apart, every corridor point within reach; none closer than 1.8 m to another"""
@@ -76,8 +81,32 @@ SCHED = {'LH': [(2, 25), (3, 32), (5, 40), (10, 50), (30, 65), (60, 80), (9999, 
 V_MAX = 8.          # m/s in any sprinkler pipe of a design area. NFPA 13 sets no limit; the friction is in the calculation
 def pipe_dn(h, n): return next(d for k, d in SCHED[h] if n <= k)
 def comb(r, P, start):
+    """comb_() for a free room. Where a stair stands in the room (wells) the cross main takes the lane with the fewest crossings, and a branch cut by the shaft hangs on the nearest pipe beside it"""
+    S = wells(r)
+    if S.is_empty: return comb_(r, P, start)
+    v = axes(r)[2]; S = S.buffer(-.05); hit = lambda *q: LineString(q).intersects(S); pv = np.array([p[:2] for p in P])@v; C = sorted({*pv.round(2), *np.arange(pv.min(), pv.max(), .1).round(2)}, key=lambda q: abs(q-np.median(pv)))
+    E = min((comb_(r, P, start, c) for c in C), key=lambda E: sum(max(n, 4) for a, b, n in E if hit(a, b))); H = [(round(float(p[0]), 3), round(float(p[1]), 3)) for p in P]; K_ = list(H)
+    def f(p):
+        q = next((h for h in K_ if math.dist(h, p[:2]) < .02), None)
+        if q is None: q = (round(float(p[0]), 3), round(float(p[1]), 3)); K_.append(q)
+        return q
+    G = nx.Graph([(f(a), f(b)) for a, b, n in E if not hit(a, b) and f(a) != f(b)])
+    for a, b in list(G.edges):                            # a head on the line of a pipe hangs on that pipe
+        on = sorted((h for h in H if h not in (a, b) and LineString([a, b]).distance(Point(h)) < .02), key=lambda h: math.dist(a, h))
+        if on: G.remove_edge(a, b); nx.add_path(G, [a, *on, b])
+    G.add_nodes_from(H); s0 = f(start); G.add_node(s0)
+    while True:
+        A = nx.node_connected_component(G, s0); B = [n for n in G if n not in A and nx.node_connected_component(G, n) & set(H)]
+        if not B: break
+        w = [(abs(a[0]-b[0])+abs(a[1]-b[1]), a, k, b) for b in B for a in A for k in ((a[0], b[1]), (b[0], a[1])) if not hit(a, k, b)]
+        if not w: raise ValueError(f'{r.id}: no way for the sprinkler pipe round the stair')
+        _, a, k, b = min(w); [G.add_edge(*e) for e in ((a, k), (k, b)) if e[0] != e[1]]
+    T = nx.bfs_tree(G, s0); n_ = {}
+    for q in reversed(list(nx.topological_sort(T))): n_[q] = (q in H)+sum(n_[c] for c in T[q])
+    assert n_[s0] == len(P), (r.id, n_[s0], len(P)); return [(a, b, n_[b]) for a, b in T.edges if n_[b] and math.dist(a, b) > .005]
+def comb_(r, P, start, vs=None):
     """[(a, b, heads downstream)] from the entry point through the cross main and the branch lines to the heads"""
-    _, u, v, lu, lv = axes(r); X_ = np.array([p[:2] for p in P]); pu, pv = X_@u, X_@v; s = np.array(start); su, sv = float(s@u), float(s@v); vs = min(np.unique(pv.round(2)), key=lambda q: abs(q-np.median(pv))); cols = collections.defaultdict(list)
+    _, u, v, lu, lv = axes(r); X_ = np.array([p[:2] for p in P]); pu, pv = X_@u, X_@v; s = np.array(start); su, sv = float(s@u), float(s@v); vs = min(np.unique(pv.round(2)), key=lambda q: abs(q-np.median(pv))) if vs is None else vs; cols = collections.defaultdict(list)
     for i in range(len(P)): cols[min(cols, key=lambda c: abs(c-pu[i])) if cols and min(abs(c-pu[i]) for c in cols) < .35 else pu[i]].append(i)
     W = lambda a, b: tuple(map(float, u*a+v*b)); out = []; c0 = min(max(su, min(cols)), max(cols)); nall = len(P)
     if abs(su-c0) > .01: out.append((W(su, sv), W(c0, sv), nall))

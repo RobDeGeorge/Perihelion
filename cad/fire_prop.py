@@ -46,13 +46,14 @@ def leak(d_mm, p=700.):
     """liquid hydrogen through a round hole: kg/s, MW if it burns"""
     m = .6*math.pi/4*(d_mm/1000)**2*math.sqrt(2*70.83*p*1000); return m, m*HEAT_H2
 IDN = {**{d: FC.pid(d) for d in ST}, 250: 254.5}; OD = {**{d: v[0]/1000 for d, v in ST.items()}, 250: .273}
+WET_LEGS = 1/2          # part of the leg spray of a big tank that may stay after the rule of fire_water.py; counted and tested in fire_place.spray()
 @functools.lru_cache(None)
 def calc():
     import plumb_cryo as CR; P = CR.calc(); o = N(P=P); a = OUTER.area; o.area = a; o.V = a*(PR['top']-PR['floor'])-sum(math.pi*r*r*(2*t+r*2/3) for x, y, r, t in TK); o.alarm = .004*o.V*RHO_H2; o.trip = .01*o.V*RHO_H2; o.lfl = LFL/100*o.V*RHO_H2
     o.leaks = [(d, *leak(d), o.alarm/leak(d)[0], o.trip/leak(d)[0]) for d in (1, 3, 10, 25)]
-    r, t = TK[0][2:]; n = 2*round(r*.55); h = abs(PR['floor'])-t-.9; o.legs = (n, h, n*4*.5*h); o.zone = (8., 5.); o.q1, o.q2 = o.legs[2]*Q_LEG, o.zone[0]*o.zone[1]*Q_PUMP; o.hose = FC.HOSE['EH1'][0]; o.Q = o.q1+o.q2+o.hose; o.min = 90; o.vol = o.Q*o.min/1000
+    r, t = TK[0][2:]; n = 2*round(r*.55); h = abs(PR['floor'])-t-.9; o.legs = (n, h, n*4*.5*h); o.zone = (8., 5.); o.q1, o.q2 = o.legs[2]*Q_LEG*WET_LEGS, 0.; o.hose = FC.HOSE['EH1'][0]; o.Q = o.q1+o.q2+o.hose; o.min = 90; o.vol = o.Q*o.min/1000
     o.whole = 2*math.pi*r*2*t*Q_LEG; o.whole_vol = o.whole*o.min/1000; o.t_jacket = 7850*600*.010*T_STEEL/(FLAME*1000)/60; o.t_leg = 7850*600*.025*T_STEEL/(FLAME*1000)/60; o.drop = o.vol/P.shield.a*1000
-    o.dn = next(d for d in (150, 200, 250) if o.Q/60000/(math.pi*(IDN[d]/2000)**2) <= 4.5); o.v = o.Q/60000/(math.pi*(IDN[o.dn]/2000)**2); L = CR.plen(main()[0][1]); o.L = L; fr = FC.hazen(o.Q, IDN[o.dn])*(L*1.2+15); lv = P.shield.wl-LOW-o.vol/P.shield.a; g_ = FC.hazen(o.Q, IDN[o.dn]); up_ = lambda z: 2.+2.2+3.6+32.6-z; o.p = {z: (lv-(z+1.2))*BAR-(fr if z < -20 else g_*(up_(z)*1.2+12)) for z in (PR['floor'], *PR['walk'])}; o.p_leg = (lv+25.)*BAR-fr; o.fr = fr
+    o.dn = next(d for d in (200, 250) if o.Q/60000/(math.pi*(IDN[d]/2000)**2) <= 4.5); o.v = o.Q/60000/(math.pi*(IDN[o.dn]/2000)**2); L = CR.plen(main()[0][1]); o.L = L; fr = FC.hazen(o.Q, IDN[o.dn])*(L*1.2+15); lv = P.shield.wl-LOW-o.vol/P.shield.a; g_ = FC.hazen(o.Q, IDN[o.dn]); up_ = lambda z: 2.+2.2+3.6+32.6-z; o.p = {z: (lv-(z+1.2))*BAR-(fr if z < -20 else g_*(up_(z)*1.2+12)) for z in (PR['floor'], *PR['walk'])}; o.p_leg = (lv+25.)*BAR-fr; o.fr = fr
     o.sills = dict(up=P.spill.up*1.1, lo=P.spill.lo*1.1)
     check(o.p_leg >= 3.5+SPARE, 'Propellant hall: leg spray by gravity, tank at its low alarm, bar at least 3.5 and 0.3 spare', round(o.p_leg, 2)); check(min(o.p[PR['floor']], o.p[0.]) >= 4.5+SPARE, 'Propellant hall: hoses on floor and deck 23 by gravity, low alarm, bar at least 4.5 and 0.3 spare', ', '.join(f'{o.p[z]:.2f}' for z in (PR['floor'], 0.)))
     o.third = {k: third(k) for k in VOTE}; check(max(o.third.values()) <= 11.5, 'Oxygen rooms: three detectors at the floor within 11.5 m of every place, m', f"{o.third['up']:.1f}, {o.third['lo']:.1f}")
@@ -106,6 +107,6 @@ NAME = dict(PRP='Propellant halls', OXU='Upper oxygen room', OXL='Lower oxygen r
 def rows():
     """rows for the list of halls, F-214"""
     o = calc(); e = lambda *a: a; ox = 2*OX['hx']*(OX['y1']-OX['y0']); s = o.P.shield
-    return [('Propellant halls, two', 'PRP', 'hydrogen', 2*o.area, 'spray on legs and pumps, hoses', o.Q, o.min, o.vol, 'shield tank', 'F-221, concept'), ('Upper oxygen room', 'OXU', 'oxygen', ox, 'none on the liquid; hoses for people', None, None, None, 'booster SBP-15', 'F-223, concept'), ('Lower oxygen room', 'OXL', 'oxygen', ox, 'none on the liquid; hoses for people', None, None, None, 'main of the prop. hall', 'F-223, concept'), ('Shield tank tunnel', 'SHD', 'no fire load', s.floor, 'detectors, extinguishers', None, None, None, 'none', 'F-224, concept'), ('Coolant cistern', 'CST', 'empty, planks', 2*CI['hx']*(CI['y1']-CI['y0']), 'detectors, extinguishers', None, None, None, 'none', 'F-224, concept')]
+    return [('Propellant halls, two', 'PRP', 'hydrogen', 2*o.area, 'spray on the legs of tanks 1 and 4, hoses', o.Q, o.min, o.vol, 'shield tank', 'F-221, concept'), ('Upper oxygen room', 'OXU', 'oxygen', ox, 'none on the liquid; hoses for people', None, None, None, 'booster SBP-15', 'F-223, concept'), ('Lower oxygen room', 'OXL', 'oxygen', ox, 'none on the liquid; hoses for people', None, None, None, 'main of the prop. hall', 'F-223, concept'), ('Shield tank tunnel', 'SHD', 'no fire load', s.floor, 'detectors, extinguishers', None, None, None, 'none', 'F-224, concept'), ('Coolant cistern', 'CST', 'empty, planks', 2*CI['hx']*(CI['y1']-CI['y0']), 'detectors, extinguishers', None, None, None, 'none', 'F-224, concept')]
 if __name__ == '__main__':
     o = calc(); print({k: v for k, v in vars(o).items() if k != 'P'}); print({c: {k: len(v) for k, v in d.items()} for c, d in places().items()})

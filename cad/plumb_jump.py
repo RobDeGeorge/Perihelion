@@ -30,7 +30,8 @@ STORE_BAR = dict(H2=(350., 24.0), O2=(200., 270.))          # bar and kg/m3 of a
 DNS = {15: .0158, 20: .0209, 25: .0266, 32: .0351, 40: .0409, 50: .0525}; JACK = {20: .076, 25: .089, 32: .102, 40: .114, 50: .141}          # inside, outside of the jacket, m
 LIQ = dict(H2=(70.83, 1.35e-5, 446.1, 3750.), O2=(1141.2, 1.95e-4, 213.1, 184.))          # kg/m3, Pa s, kJ/kg to evaporate, kJ/kg from the cold gas to 15 degC
 SUMP_H = 12.                                    # h to pump the fire water out
-XS, YS = 33.5, -192.2                           # pits of the jump hall, starboard and port
+FW1 = True          # front wall FW1 of the hall, y -193.5 to -190 (S-150), accepted: True moves the pits and risers here and the main, hoses and extinguishers in fire_jump.py behind it
+XS, YS = 33.5, -194.6 if FW1 else -192.2                           # pits of the jump hall, starboard and port
 XE_, YE_ = 152.65, -144.5                         # pit of an energy hall
 JSW = ((47., -378.), (55., -378.)); ZLOW, ZHIGH = 38.5, 51.          # shield water of set M: connections in the floor of the tank; mouths of the pipes inside the tank
 NB = (30., -260.7); NE = (152.7, -127.)          # racks of nitrogen bottles: gallery of the jump hall; floor of an energy hall

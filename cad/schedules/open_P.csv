@@ -19,16 +19,16 @@ Garden: moisture,16.6 t of water a day goes into the air and has to be condensed
 Garden: open water,Pond and stream would float away if gravity is lost. Draining the pond takes 15 h,Lead
 Big water tanks in the hull,"P-219: circulation, filters and drains are a concept. They should feed the potable tanks of deck 13 over an air gap; the pipe between them is not routed. The make-up reserve rooms could then be used otherwise","Lead, Structure"
 Windows of the tank galleries,A broken window lets 122 m³ of water in each second; the gallery is flooded in about 42 s,"Architect, Structure"
-Pipes through the tank wall PB1,"166 round sleeves, P-220. The offset of each pipe to its sleeve is not in the 3D routes","Structure, Mechanical"
+Pipes through the tank wall PB1,"169 round sleeves, P-220. The offset of each pipe to its sleeve is not in the 3D routes","Structure, Mechanical"
 Halls without routed drains,"Engine plants, spine cargo bays, nacelle drives, tank galleries: sumps and flows only, P-219",Lead
 Reactor housing,"One cold feed, one soil pipe and one air pipe, 470 m along the spine. A break there leaves half a day of water",Lead
 Heaters in the wet riser rooms,Aisles of 0.45 m (deck 23) and 0.55 m (deck 35) are below the usual 0.9 m,Mechanical
 Water quality,Drinking water made from waste needs an approved test plan before anybody drinks it; two tank rooms hold the water until the test is done,Owner
-Feed rate of the engines,"Not known. One hydrogen line takes 194 kg/s, one oxygen line 1041 kg/s. Feed pumps at that flow need 734 kW a hall and 1,508 kW a side",Engine maker
-Hydrogen feed pumps: turbines,"Gas from the cooling jackets, 219 K and over 14 MPa, let down to 4,000 kPa: P-230. The engine has no outlet for it yet",3D CAD set
+Feed rate of the engines,"Not known. One hydrogen line takes 194 kg/s, one oxygen line 1041 kg/s. Feed pumps at that flow need 758 kW a hall and 1,509 kW a side",Engine maker
+Hydrogen feed pumps: turbines,"Gas from the cooling jackets, 219 K, 7 MPa behind the tap of the 3D CAD set, let down to 4,000 kPa: P-230",3D CAD set
 Hydrogen tank without its jacket in a fire,"The relief valves cover a fire with the filling in place. If the jacket is lost, 56 MW boil off 142 kg/s from BIG JOAN: that needs a burst disc of 473 mm. We recommend one extra burst disc DN 500 on each big tank with its own pipe DN 650 straight to space, besides the monitors of F-221","Fire engineer, tank maker"
 Oxygen rooms: hull and floors,"New for the spill of one tank: basins of stainless steel on 0.2 m of foam glass, 1.5 and 1.2 m high, with steps at the two lower doors; six holes in the belly (P-222); two pits 1.0 m deep","Architect, Structure"
-Oxygen rooms: one relief valve stuck,"Both valves of a room are needed. With one alone the first minutes bring 79 kPa over the ship, not 5. Walls and doors have to stand that, or each room gets a third pipe, which we recommend","Structure, Mechanical"
+Oxygen rooms: one relief valve stuck,"Both valves of a room are needed. With one alone the first minutes bring 94 kPa over the ship, not 5. Walls and doors have to stand that, or each room gets a third pipe, which we recommend","Structure, Mechanical"
 Oxygen dump: only in space,In a dock or in air the dump lines stay locked and a spill has to boil away: 14 to 22 days in the basin (set M),Owner
 New halls: pits and holes,"Sumps SU-35-2 and SU-15-3, sleeves of the feed lines (1.0 and 0.7 m) through the walls at y -300 and -388 and through the floors of the engine plants",Structure
 Shield tank: hole in the tunnel,"A broken pane lets 20 m³/s in; the tunnel is 1 m deep in 25 s, the walk out takes 58 s. The glass must hold with one layer broken","Architect, Structure"
@@ -36,19 +36,32 @@ Shield tank: gas over the water,"Radiation splits water into hydrogen and oxygen
 Shield water plant,Room 06RC19 is a proposal: three filters of about 15 t each,"Architect, Structure"
 Oxygen pipes under the cistern,"LO-31-S and -P now hang at z -52 under the floor of the cistern, x 13 and -13. The steel there is not drawn in any set. Hangers, holes in the floor at -36, in the rib and in the belly: table on P-222","Structure, Architect"
 Shield tank over the sodium,"167,170 m³ of water stand above the hall with the four generator cells. The floor of the tank must stay tight when the hall warms up or sees pressure from burning sodium (F-229)","Structure, 3D CAD set"
-Cistern: coolant,"Nature, amount and temperature are not known. The floor takes 12 t/m². The hall stays dry: water may not meet a coolant that reacts with it",Reactor maker
+Cistern: lead,"Lead of the reactor, M-260. How it is melted and lifted back after a dump is not designed. The hall stays dry: water under hot lead makes steam","Mechanical, reactor maker"
 Aft halls: fire water,"The drain main DM-15 takes only the shield tunnel and the cistern. Fire water of the engine plants, engine halls and propellant halls, up to 570 m³, has no tank to go to. We recommend a holding tank of 600 m³ aft","Lead, Architect"
-Lines to the fuel cells,"Routed outside the hull, P-228: four vacuum-jacketed lines of 620 to 720 m. Sleeves in the ribs of the spine, in the aft cone and in the hull under both rooms are needed, and a shield against stones from space.","Structure, Architect"
+Lines to the fuel cells,"Routed outside the hull, P-228: four vacuum-jacketed lines of 680 to 750 m. Sleeves in the frames of the spine and in the hull under both rooms are needed; how large a stone the shield of P-237 stops is not calculated.","Structure, Architect"
 Product water of the fuel cells,104 t a day go to the water plant. 247 kW of cold are needed for it while both units run.,Mechanical
 Pits and sills of the new halls,"Two pits in the jump hall, one in each energy hall, sills of 0.15 m at HD-32-3 and HD-32-4, P-226.","Structure, Architect"
 Four nozzles DN 500 in the shield tank,"At x ±47 and ±55, y -378, z +36, each with two valves in series, P-227. The flow of warm water in the tank is not calculated.","Structure, Mechanical"
 Two smaller hydrogen pumps,"LP-32-3 and LP-32-6 give 95 kg/s, half of the others: no room for the big ones.",Maker of the engines
-Oxygen feed pumps: seal or magnetic coupling,7.7 kNm. Drawn: seals with nitrogen between them and a wall. A magnetic coupling of this size is not known to us.,"Owner, pump maker"
-One oxygen pump stops,The cross line LO-36 can feed both sides at half push if the engines allow half push or shut in pairs.,"3D CAD set, Controls"
-Heat for the oxygen gas makers,"1.12 MW a side from cooling water at full push, reserve electric 470 kW a side.","Mechanical, Electrical"
+Oxygen feed pumps: seal,"Double shaft seal with helium, vented drain and a wall, agreed. The leak of the seals, 20 m³ an hour, is assumed.",Pump maker
+Half push,"Agreed: main engines 1, 3 and 5 of each group, one engine of each lower pair and one upper engine run. How long the change takes is not worked out.",Controls
 Start of the rear engines,Times and the flow of an engine while it starts are assumed; helium bottles for three starts a side.,"Engine maker, Controls"
 Space y -425 to -468 behind the engine halls,"No room number, no word on air in it. We recommend no air, open to space.","Architect, lead"
 Rings of the rear engines,Not compared with the tubes of the engine frames.,3D CAD set
+Fill of the shield tank by hose,"Hose connections HV-15-23 and 38 at x 82, y -380 and -330, z 36.8: the space over the starboard heat exchanger hall needs a floor, a ladder and light there, and a way in that does not pass the reactor hall.",Architect
+Shield tank: water for the refill,"It is the drinking and fire water of the ship. At 5 kg/s all of it lasts 167 days, one side less 30 % for people and fire 59 days.",Owner
+Shield tank: gas space of each half,"Air pipes open at 10 kPa. Roof and wall have to stand that, S-151.",Structure
+Refill pipe in the hall of the jump drive,"A water pipe DN 100, normally empty, passes at x 19.5, z +13.5, midway between the webs of the front wall FW1 that S-150 proposes (y -193.5 to -190): then it needs a sleeve of 3.5 m, bore 0.20 m.",Architect
+Gas for the reactor cooling cells: pressure,The cells get 130 kPa absolute. A hydrogen tank can be at 110 kPa: a small blower helps then. Set E to confirm.,Electrical
+Water of the reactor cooling cells,"328 kg a day from each cell falls through a pipe DN 25 into the shield tank below, with an air gap. Without gravity it needs a small pump.",Electrical
+Gas from tanks without gravity,The pipe may bring liquid: the evaporator is sized for it. How the liquid sits in the tanks is not checked.,Lead
+Gas space of the oxygen tanks,"If one gas maker stops at full push, 9 minutes are left to go to half push. This rests on a gas space of 5 % in every tank, assumed. We ask for the real volumes.",3D CAD set
+Heat of the oxygen gas makers,"1.25 MW a side come from the shield water, stern half. If this half is drained, the rear engines get no push permit. The reactor may not start then either.",Controls
+Exchangers of the gas makers,"About 880 and 150 m² of finned surface a side, with assumed heat transfer. No maker asked.",Plumbing
+Big drinking water tanks: vents,"Each cell needs a way for air over the water, 0.10 m2 in every bulkhead between z 14.1 and 14.7. While two fire pumps draw, 178 L/s of air come in over the vent; a blocked filter would pull a vacuum on the roof.",Structure
+Big drinking water tanks: washing water,41 m³ in 10 minutes from one sand filter. The vacuum main takes about 1.5 L/s: a buffer tank is needed and has no place.,Architect
+Big drinking water tanks: way back to deck 13,"The outlet pump can lift the water to deck 13. The branch from riser GC into the potable tanks, over an air gap, and a way round the reducing valves are not drawn.",Plumbing
+Pump room FP-22 and the air units of the gallery,"Set M has units TNK-22 at x ±51.0, y 205.2 and 209.4: that is inside the pump room of F-213. One of the two has to move.","Mechanical, Fire"
 Halls without rooms,"Cargo hold, engine halls, reactor hall and other big spaces have no toilets, taps or drains in the basis. Only the garden and the vehicle hold are served",Lead
 "Drain keeps its fall, deck 10, x -16.77, y 260.38","MV-10, medical vacuum, gives way to VD-10 by 22 mm",Plumbing
 "Drain keeps its fall, deck 10, x -33.12, y 170.62","IV-10TK04, domestic cold water, gives way to VD-10 by 34 mm",Plumbing

@@ -1,11 +1,13 @@
 tag,name,room,size
-AC-13-1,Air compressor 37 kW,13TK14,1.90 x 1.10 x 1.70
-AC-13-2,Air compressor 37 kW,13TK14,1.90 x 1.10 x 1.70
-AC-13-3,Air compressor 37 kW,13TK14,1.90 x 1.10 x 1.70
+AC-13-1,Air compressor 45 kW,13TK14,1.90 x 1.10 x 1.70
+AC-13-2,Air compressor 45 kW,13TK14,1.90 x 1.10 x 1.70
+AC-13-3,Air compressor 45 kW,13TK14,1.90 x 1.10 x 1.70
 AD-13-1,Desiccant dryer,13TK14,1.20 x 0.90 x 1.90
 AD-13-2,Desiccant dryer,13TK14,1.20 x 0.90 x 1.90
 AF-13-1,Filters,13TK14,1.00 x 0.50 x 1.60
 AR-13-1,Air receiver 2000 L,13TK14,1.30 x 1.30 x 2.60
+BL-15-HN,"Hydrogen blower for FCR-N, 110 to 130 kPa, no spark","Propellant hall, under the roof",0.4 x 0.4 x 0.5
+BL-15-HS,"Hydrogen blower for FCR-S, 110 to 130 kPa, no spark","Propellant hall, under the roof",0.4 x 0.4 x 0.5
 BL-24-1,"Air blowers, 2",24EN116,1.20 x 0.80 x 1.30
 BP-06-1,"Domestic booster, reactor housing",06RC03,1.60 x 0.80 x 1.60
 BP-13-1,"Domestic booster, tower high",13TC03,1.60 x 0.80 x 1.60
@@ -24,6 +26,8 @@ DP-24A-1,"Discharge pumps, 2",24EN116,1.40 x 0.60 x 1.00
 DP-24B-1,"Discharge pumps, 2",24EN116,1.40 x 0.60 x 1.00
 DT-24-1,Drain tank 6 m3,24EN108,2.60 x 2.00 x 2.40
 DT-24-2,Drain tank 6 m3,24EN122,2.60 x 2.00 x 2.40
+DWT-22-1,"Pump set of the drinking water tank: two pumps round the filters, 1 + 1, one outlet pump, UV lamps",Tank gallery,"x +54.3, y 198.1, 1.8 x 3.0 x 2.0"
+DWT-22-2,"Pump set of the drinking water tank: two pumps round the filters, 1 + 1, one outlet pump, UV lamps",Tank gallery,"x -54.3, y 198.1, 1.8 x 3.0 x 2.0"
 EP-24-1,"Lift pumps to the bioreactor, 2",24EN135,1.20 x 0.60 x 1.00
 EQ-24-1,Equalising tank 19.7 m3,24EN135,3.10 x 3.10 x 3.00
 EQ-24-2,Equalising tank 19.7 m3,24EN135,3.10 x 3.10 x 3.00
@@ -33,6 +37,10 @@ ET-06-1,Expansion vessel 80 L,06RC03,0.50 x 0.50 x 1.40
 ET-13-1,"Expansion vessels, 2 x 80 L",13TC03,0.50 x 0.50 x 1.40
 ET-29-P,"Expansion tank of the cooling water, port",Heat exch. hall,dia. 1.0 x 1.8
 ET-29-S,"Expansion tank of the cooling water, starboard",Heat exch. hall,dia. 1.0 x 1.8
+EV-15-HN,"Evaporator, hydrogen, for FCR-N: coil in a closed case","Propellant hall, under the roof",case 1.5 x 1.5 x 0.8
+EV-15-HS,"Evaporator, hydrogen, for FCR-S: coil in a closed case","Propellant hall, under the roof",case 1.5 x 1.5 x 0.8
+EV-15-ON,"Evaporator, oxygen, for FCR-N: coil in a closed case","Upper oxygen room, under the roof",case 1.5 x 1.5 x 0.8
+EV-15-OS,"Evaporator, oxygen, for FCR-S: coil in a closed case","Upper oxygen room, under the roof",case 1.5 x 1.5 x 0.8
 EV-24-1,Brine evaporator,24EN116,2.20 x 1.60 x 2.60
 EV-35-1,"Oxygen gas maker, starboard, with middle loop",Lower engine plant,"2.0 x 1.4 x 2.2, assumed"
 EV-35-2,"Oxygen gas maker, port, with middle loop",Lower engine plant,"2.0 x 1.4 x 2.2, assumed"
@@ -45,6 +53,8 @@ FPO-32-P,"Oxygen pump for the fuel cell, port","Oxygen, lower",0.8 x 0.6 x 0.9
 FPO-32-S,"Oxygen pump for the fuel cell, starboard","Oxygen, lower",0.8 x 0.6 x 0.9
 HB-32-1,"Helium bottles for the start of LP-32, 21 x 50 L",Propellant hall,"racks, place open"
 HB-32-2,"Helium bottles for the start of LP-32, 21 x 50 L",Propellant hall,"racks, place open"
+HB-32-3,"Helium bottles for the seal of OP-32-1, 13 x 50 L, reducer to 500 kPa",Lower oxygen room,"x +27.8, y -299.3, aft wall"
+HB-32-4,"Helium bottles for the seal of OP-32-2, 13 x 50 L, reducer to 500 kPa",Lower oxygen room,"x -27.8, y -299.3, aft wall"
 HCP-06-1,"Hot water circulation, reactor housing",06RC03,0.70 x 0.40 x 1.20
 HCP-13-1,"Hot water circulation, tower high",13TC03,0.70 x 0.40 x 1.20
 HCP-13-2,"Hot water circulation, tower low",13TC03,0.70 x 0.40 x 1.20
@@ -77,6 +87,10 @@ MV-10-1,"Medical vacuum, 2 pumps, receiver, filters",10TC09,1.80 x 1.00 x 1.90
 NB-23-J,Rack of 32 nitrogen bottles for the leads and bars,Jump drive hall,3.2 x 0.6 x 1.9
 NB-32-P,"Rack of 20 nitrogen bottles for the bars, port",Energy hall,2.0 x 0.6 x 1.9
 NB-32-S,"Rack of 20 nitrogen bottles for the bars, starboard",Energy hall,2.0 x 0.6 x 1.9
+NB-35-1A,Nitrogen fan of the gas maker EV-35-1,Lower engine plant,1.2 x 1.0 x 1.2
+NB-35-1B,"Nitrogen fan of the gas maker EV-35-1, standby",Lower engine plant,1.2 x 1.0 x 1.2
+NB-35-2A,Nitrogen fan of the gas maker EV-35-2,Lower engine plant,1.2 x 1.0 x 1.2
+NB-35-2B,"Nitrogen fan of the gas maker EV-35-2, standby",Lower engine plant,1.2 x 1.0 x 1.2
 ND-24-1,"Nutrient dosing, 4 stock tanks",24EN108,2.00 x 0.90 x 1.60
 ND-24-2,"Nutrient dosing, 4 stock tanks",24EN122,2.00 x 0.90 x 1.60
 NF-24-1,Sand filter and UV for the drain,24EN108,2.20 x 0.90 x 2.00
@@ -115,8 +129,8 @@ OX-13-4,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
 OX-13-5,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
 OX-13-6,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
 OX-13-7,"Oxygen bundle 600 L, 200 bar",13TK08,1.00 x 0.80 x 1.90
-PCV-49-1,"Hydrogen reducers 14.8 MPa to 4,000 kPa, two in parallel",Block aft,"y -453, x 41.6"
-PCV-49-2,"Hydrogen reducers 14.8 MPa to 4,000 kPa, two in parallel",Block aft,"y -453, x 41.6"
+PCV-49-1,"Hydrogen reducers 7 MPa to 4,000 kPa, two in parallel",Block aft,"y -453, x 41.6"
+PCV-49-2,"Hydrogen reducers 7 MPa to 4,000 kPa, two in parallel",Block aft,"y -453, x 41.6"
 PP-24-1,Product pumps,24EN113,1.20 x 0.60 x 1.00
 PT-13-1,Final carbon and 0.2 micron filters,13TC04,2.00 x 0.80 x 1.90
 PW-24-1,"Product water pump with tank of 200 L, starboard",24ES07,0.8 x 0.6 x 1.2
@@ -125,10 +139,12 @@ PWX-24-1,Cooler for product water,24EN113,1.0 x 0.6 x 1.4
 RC-13-1,Tank recirculation and UV,13TC04,1.80 x 0.80 x 1.60
 RO-24-1,"Reverse osmosis, two pass",24EN113,3.00 x 0.90 x 1.90
 RO-24-2,"Reverse osmosis, two pass",24EN113,3.00 x 0.90 x 1.90
+RP-23-1 and 2,"Refill pumps for the shield tank, 1 + 1",Beside the upper oxygen room,0.6 x 0.4 x 0.8
 RP-24-1,RO pumps,24EN113,1.40 x 0.70 x 1.20
 SC-24-1,Fine screen 2 mm and grease,24EN116,1.40 x 0.80 x 1.80
 SD-24-1,Sludge dryer,24EN116,1.60 x 1.20 x 1.80
-"SH-06-1A, B","Shield water pumps, hang in the tank",Shield tank,0.4 x 0.4 x 2.0
+"SH-06-1A, B","Shield water pumps, hang in the stern half",Shield tank,0.4 x 0.4 x 2.0
+"SH-06-2A, B","Shield water pumps, hang in the bow half",Shield tank,0.4 x 0.4 x 2.0
 SI-24-1,Silver ion dosing,24EN113,1.00 x 0.70 x 1.60
 SU-15-1,"Sump, hydrogen side",Engine plant,"concept, P-219"
 SU-15-2,"Sump, oxygen side",Engine plant,"concept, P-219"
@@ -153,6 +169,8 @@ UVS-06-1,Shield water UV lamps,06RC19,1.6 x 0.6 x 1.4
 UX-24-1,UV and peroxide reactor,24EN113,1.80 x 0.70 x 1.80
 VC-06-1,Carbon filter on the vent,06RC03,0.80 x 0.80 x 1.80
 VC-24-1,Carbon filter on the vent,24EN116,1.00 x 1.00 x 2.00
+VF-22-1,"Air filter of the tank vent, 0.2 micron, DN 200",Tank gallery,"x +57.0, y 204.0, z 14.4"
+VF-22-2,"Air filter of the tank vent, 0.2 micron, DN 200",Tank gallery,"x -57.0, y 204.0, z 14.4"
 VP-06-1,"Vacuum pumps, 3",06RC03,1.60 x 0.80 x 1.50
 VP-24A-1,"Vacuum pumps, 3",24EN116,1.60 x 0.80 x 1.50
 VP-24B-1,"Vacuum pumps, 3",24EN116,1.60 x 0.80 x 1.50
@@ -171,3 +189,9 @@ WH-23-1,Storage heater 200 L,23EV01,0.62 x 0.62 x 1.55
 WH-23-2,Storage heater 200 L,23EV01,0.62 x 0.62 x 1.55
 WH-35-1,Storage heater 200 L,35HV01,0.62 x 0.62 x 1.55
 WH-35-2,Storage heater 200 L,35HV01,0.62 x 0.62 x 1.55
+WP-35-1A,Water pump of the gas maker EV-35-1,Lower engine plant,1.0 x 0.5 x 0.7
+WP-35-1B,"Water pump of the gas maker EV-35-1, standby",Lower engine plant,1.0 x 0.5 x 0.7
+WP-35-2A,Water pump of the gas maker EV-35-2,Lower engine plant,1.0 x 0.5 x 0.7
+WP-35-2B,"Water pump of the gas maker EV-35-2, standby",Lower engine plant,1.0 x 0.5 x 0.7
+WX-35-1,"Water to nitrogen, double wall",Lower engine plant,"2.4 x 1.2 x 1.6, assumed"
+WX-35-2,"Water to nitrogen, double wall",Lower engine plant,"2.4 x 1.2 x 1.6, assumed"
