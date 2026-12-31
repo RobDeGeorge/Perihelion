@@ -10,6 +10,7 @@ HB, BF, NB = .26, .13, 9; BP = (B[0]-A[0]+2*T-2*BF)/NB; BX_ = [A[0]-T+BF+i*BP fo
 RELIEF, LEAF, HOOD, SPREAD, MESH = (0, 2, 4, 6, 8), 8, 1.90, 1.15, .085                                                    # bays of the roof with flaps, flaps in each, clear height of the hood, height of the plate that spreads the gas, thickness of the mesh (wire 0.5 mm, 5 % steel)
 ARGON = (3.60, 3.57, .075)                                                                # argon in, round: x, z, radius; from the drawings session
 BN, BC, BD, BW = 25, .245, .020, .011                                                      # blades in each open bay of the roof: number, chord, shaft, half thickness in the middle
+DN_, DC, DH_ = 12, .494, .51                                                                # second row, on the hood over the mesh: blades in each of the nine sections, chord, height of its frame
 WALLO = [*[(x, GL.NAE[1], .24, .24, f'sodium, {k}') for k, (x, _) in GL.NAF.items()], (1.95, 2.95, .26, .26, 'argon out, DN400'), (5.60, 3.20, .25, .15, 'oil in and out, DN125'), (7.30, 3.20, .15, .15, '13.8 kV cables and neutral'), (8.40, 3.20, .25, .15, 'oil of the fan coils, DN65')]      # x, z, half width, half height
 OPEN = [(x-DW/2-.02, x+DW/2+.02) for x, _ in DOORS]+[(x-w, x+w) for x, _, w, _, _ in WALLO]; HOLE = [(GL.XT-.40, GL.XT+.40), (GL.XR-.37, GL.XR+.37)]
 def line(a, b, holes):
@@ -31,6 +32,7 @@ def build():
     b = cut(box((-BF, Y0, H), (BF, Y1, H+HB)), box((-.005, -9, H+.0175), (-BF-1, 9, H+HB-.0175)), box((.005, -9, H+.0175), (BF+1, 9, H+HB-.0175))); add('Cell, roof beam HEB 260', b, 'steel S690QL', [move((x, 0, 0)) for x in BX_])
     add('Cell, roof panel, to lift off', box((.10, A[1]+.01, H+HB), (BP-.10, B[1]-.01, H+HB+.10)), 'cell panel', [move((BX_[i], 0, 0)) for i in range(NB) if i not in RELIEF])
     e = (B[1]-A[1])/LEAF; add('Cell, relief flap, hinged on one long side', box((.02, .005, H+HB), (BP-.02, e-.005, H+HB+.02)), 'relief flap', [move((BX_[i], A[1]+j*e, 0)) for i in RELIEF for j in range(LEAF)])
+    add('Relief flap, two straps that stretch, folded', compound([box((x, e-.30, H+HB+.0205), (x+.05, e-.05, H+HB+.0285)) for x in (.10, BP-.15)]), 'steel 304L', [move((BX_[i], A[1]+j*e, 0)) for i in RELIEF for j in range(LEAF)])      # 50 x 2, 0.90 m long unfolded, from the free edge to the roof beam: soft steel, 30 % longer before it tears
     # blades in the depth of the beams: edge on to the gas while the set runs, turned shut by a spring when the blow is over
     add('Cell, closing plate between the beams', fuse(box((.006, 0, H+.0185), (BP-.006, .008, H+HB-.0185)), box((BF+.001, 0, H+.001), (BP-BF-.001, .008, H+HB-.001))), 'steel S355', [move((x, y, 0)) for x in BX_[:-1] for y in (Y0, Y1-.008)])
     x0, x1, zb, pb = BF, BP-BF, H+HB/2, (B[1]-A[1])/BN; ys = [A[1]+(j+.5)*pb for j in range(BN)]; at = [move((BX_[i], 0, 0)) for i in RELIEF]
@@ -47,6 +49,15 @@ def build():
     fr = [fuse(C(x, d, Y0, Y1, zt+HOOD, zt+HOOD+.28), leg(x, d, Y0), leg(x, d, Y1-.145)) for x, d in ((.005, 1), (.005+w, -1))]; wl = [box((.005, y, zt+.02), (.005+w, y+.012, zt+HOOD+.28)) for y in (Y0-.012, Y1)]; at = [move((x, 0, 0)) for x in BX_[:-1]]
     add('Hood, one section, frame and side plates', fuse(*fr, *wl), 'steel S690QL', at); add('Hood, bars over and under the mesh', compound([g_(zt+HOOD+.02), g_(zt+HOOD+.062+MESH)]), 'steel S355', at); add('Hood, wire mesh', box((.098, A[1]+.01, zt+HOOD+.061), (w-.088, B[1]-.01, zt+HOOD+.061+MESH)), 'wire mesh', at)
     add('Hood, plate that spreads the gas', box((.098, A[1]+.01, zt+SPREAD), (w-.088, B[1]-.01, zt+SPREAD+.006)), 'plate, 40 % open', at); add('Hood, end plate 12 mm', box((0, Y0, zt+.02), (.012, Y1, zt+HOOD+.28)), 'steel S355', [move((BX_[0]-.012, 0, 0)), move((BX_[-1], 0, 0))])
+    # second row, on its own springs and switches, over the mesh where the gas is cool: soft seals. Joints of the hood closed by strips
+    z0, xa, xb = zt+HOOD+.2805, .055, .005+w-.061; pd = (B[1]-A[1])/DN_; yd = [A[1]+(j+.5)*pd for j in range(DN_)]; zd = z0+DH_/2
+    fr2 = fuse(*[box((x, A[1]-.006, z0), (x+.006, B[1]+.006, z0+DH_)) for x in (xa, xb)], *[box((xa, y, z0), (xb+.006, y+.006, z0+DH_)) for y in (A[1]-.006, B[1])]); add('Second row, frame', cut(fr2, *[cyl((0, y, zd), (2, y, zd), BD/2+.0005) for y in yd]), 'steel 304L', at)
+    l2 = lambda c, h: prism([(xa+.011, y, zd+z) for z, y in ((-c, -.001), (0, -h), (c, -.001), (c, .001), (0, h), (-c, .001))], (xb-xa-.016, 0, 0)); at2 = [move((x, y, 0)) for x in BX_[:-1] for y in yd]
+    add('Second row, blade, two sheets of 1 mm', cut(l2(DC/2, .0112), l2(DC/2-.02, .01015), cyl((0, 0, zd), (2, 0, zd), BD/2)), 'steel 304L', at2); add('Second row, shaft 20 mm', cyl((xa-.026, 0, zd), (xb+.012, 0, zd), BD/2), 'steel S690QL', at2)
+    add('Second row, lever', cut(fuse(cyl((xa-.024, 0, zd), (xa-.012, 0, zd), .019), cyl((xa-.024, -.06, zd+.06), (xa-.012, -.06, zd+.06), .012), prism([(xa-.024, y, zd+z) for y, z in ((-.008, -.008), (-.068, .052), (-.052, .068), (.008, .008))], (.012, 0, 0))), cyl((0, 0, zd), (xa, 0, zd), BD/2)), 'steel S355', at2)
+    add('Second row, rod', box((xa-.036, yd[0]-.08, zd+.05), (xa-.025, yd[-1]-.04, zd+.07)), 'steel S690QL', at); add('Second row, spring with catch and damper', fuse(cyl((xa-.0245, A[1]+.02, z0+.045), (xa-.0245, A[1]+.42, z0+.045), .022), box((xa-.036, A[1]+.42, z0+.03), (xa-.025, A[1]+.45, zd+.0495))), 'steel S355', at)
+    add('Hood, strips over the joints', compound([box((-.045, Y0-.012, zt+HOOD+.2803), (.045, Y1+.012, zt+HOOD+.2833)), *[box((-.045, y, zt+.02), (.045, y+.003, zt+HOOD+.28)) for y in (Y0-.0155, Y1+.0125)]]), 'steel 304L', [move((x, 0, 0)) for x in BX_[1:-1]])
+    add('Hood, bars that close its foot', compound([*[box((BX_[0]-.012, y, zt-.05), (BX_[-1]+.012, y+.0114, zt+.0195)) for y in (Y0-.0119, Y1+.0005)], *[box((x, Y0, zt+.0005), (x+.012, Y1, zt+.0195)) for x in (BX_[0]-.012, BX_[-1])]]), 'steel S355')
     two = [move((x, 0, 0)) for x in COILS]; add('Fan coil', box((0, -2.65, 2.25), (1.45, -1.70, 3.30)), 'fan coil', two); add('Fan coil, bracket', compound([box((q, -2.70, 2.17), (q+.08, -1.72, 2.249)) for q in (.1, 1.27)]), 'steel S355', two)
     add('Fan coils, outlet box', cut(box((COILS[0], -2.65, 3.301), (COILS[1]+1.45, -1.70, 3.75)), box((COILS[0]+.003, -2.647, 3.29), (COILS[1]+1.447, -1.703, 3.747)), *[box((COILS[0]+.2+k*.55, -1.8, 3.42), (COILS[0]+.6+k*.55, -1.6, 3.64)) for k in range(5)]), 'steel 304L')
     for n, o in lines().items(): add(n, o, 'cable' if 'able' in n else 'steel 304L')
@@ -64,7 +75,7 @@ def lines():
             'Oil from the fan coils DN65': net(([(8.52, y, z), (8.52, 2.70, z), (8.52, 2.70, 3.62), (8.52, -1.40, 3.62), (8.52, -1.40, 2.60), (9.60, -1.40, 2.60), (9.60, -1.70, 2.60)], D65, .07), ([(8.80, -1.40, 2.60), (8.80, -1.70, 2.60)], D65, .07)),
             'Cable ladder 200 x 80 with 3 x 1C 750 kcmil': fuse(box((8.72, -.04, 2.56), (8.92, .04, 3.23)), box((8.72, -.04, 3.15), (8.92, 2.0, 3.23)), box((7.20, 1.80, 3.15), (8.92, 2.0, 3.23)), box((7.20, 1.80, 3.15), (7.40, y, 3.23))),
             'Neutral cable': GL.sweep([(8.30, -1.10, 1.10), (8.30, -1.30, 1.10), (7.30, -1.30, 1.10), (7.30, -1.30, 3.33), (7.30, y, 3.33)], .014, .08)}
-TOP = H+HB+HOOD+.292
+TOP = H+HB+HOOD+.28+DH_+.012
 def burst(ends=2, out=None):
     """a hot duct breaks right through and the gas comes out of both ends: pressure in the cell against time, kPa at the peak. The whole loop is taken as hot as the hot duct and all mixes at once, both on the safe side. Flaps start at 5 kPa, turn by their own weight of 7 kg/m2 up to 80 degrees; they are spent then (slam()); behind them the plate and the mesh, as if the gas was not cooled in them."""
     Rg, g = 8.314/.040, 5/3; F = figures(); V, ml, m0 = F['vol'], F['mass'], F['mass']; T_, p = 330., 101325.; M = p*V/Rg/T_; x = v = t = pk = 0.; dt, b = 2e-5, (B[1]-A[1])/LEAF; op = False
@@ -103,9 +114,17 @@ def slam(ends=2):
         op = op or p > 5e3; a = F['area']*(1-math.cos(x)); v += op*1.5*p*F['hood']**2/(F['hood']**2+a*a)*math.cos(x)/(7*b)*2e-5; x += v*2e-5
         if x > 1.40: break
     return v*b, 7*b*w*b*b/6*v*v
+def strap(): return 2*.05*.002*400e6*.90*.30                                                # J that the two straps of a flap take before they tear, 400 MPa on average
+def one_open(dp): return .62*(BP-2*BF)*(B[1]-A[1])/BN*math.sqrt(2*dp/1.62)*3600               # argon in m3/h through one blade that stays quite open
 def blades(gap_, dp, stuck=0., n=0):
     """argon in m3/h through the closed blades: gap in m along every edge, n blades that stand open by stuck m along both edges"""
     w = BP-2*BF; L_ = len(RELIEF)*(BN+1)*w+len(RELIEF)*2*(B[1]-A[1]); return .62*(L_*gap_+n*2*w*stuck)*math.sqrt(2*dp/1.62)*3600
+def second(gap_, dp):
+    """argon in m3/h through the shut second row alone"""
+    w = BP-.13; return .62*NB*((DN_+1)*w+2*(B[1]-A[1]))*gap_*math.sqrt(2*dp/1.62)*3600
+def last(m3=1199., hours=3.25, dp=20.):
+    """first row stands open: argon also fills the hood once (as much over as in the cell, 526 for its volume), then the second row leaks. m3/h that are left and the widest gap in m"""
+    V = NB*BP*(B[1]-A[1])*HOOD; left = (m3-V*526/figures()['vol'])/hours; return V, left, left/second(1., dp)
 def blade_load(ends=2, turn=5):
     """gas on an open blade that stands askew by so many degrees: Nm on its shaft, MPa in bending and torsion"""
     F = figures(); q = burst(ends)*1e3*F['hood']**2/(F['area']**2+F['hood']**2); c = 2*math.pi*math.radians(turn); w = BP-2*BF; M = q*c*BC*w*w/8; I = 2*BC*1e3*1*(BW*1e3-.5)**2/3+math.pi*(BD*1e3)**4/64; return q*c/4*BC*BC*w, M*1e3/I*BW*1e3, q*c/4*BC*BC*w*1e3/(math.pi*(BD*1e3)**3/16)

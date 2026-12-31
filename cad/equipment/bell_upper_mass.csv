@@ -1,0 +1,11 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+Skin 8 mm,1,steel S355,7850.0,16.866,132.39,132.4,-0.000,-16.535,0.000
+Rib 120 x 6,48,steel S355,7850.0,0.022,0.17,8.2,-0.000,-15.201,0.000
+"Foot, ring 20 mm on the block",1,steel S355,7850.0,0.286,2.25,2.2,-0.000,-0.010,0.000
+"Ring 150 deep, 6 of them",1,steel S355,7850.0,1.447,11.36,11.4,-0.000,-16.308,0.000
+"Hoops of the outline, 4 mm sheet",1,steel S355,7850.0,4.765,37.40,37.4,0.000,-22.619,-0.000
+"Liner, 3 mm",1,nickel alloy,8200.0,3.193,26.18,26.2,-0.000,-23.238,0.000
+Struts of the liner at y -486.3,24,steel 304L,7930.0,0.002,0.02,0.4,-0.000,-18.320,0.000
+Struts of the liner at y -492.8,24,steel 304L,7930.0,0.001,0.01,0.2,-0.000,-24.800,0.000
+"Plate against the heat, y -488",1,heat plate,900.0,3.898,3.51,3.5,0.000,-20.000,0.000
+TOTAL,,,,,,222.0,0.000,-18.189,0.000
