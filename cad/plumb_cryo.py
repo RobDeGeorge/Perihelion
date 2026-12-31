@@ -51,7 +51,10 @@ def loss(gas, m, d, L, K):
     """kPa lost by the liquid: friction and fittings"""
     rho = SAT[gas][101][2]; a = math.pi/4*d*d; v = m/rho/a; Re = rho*v*d/MU[gas]; f = (-1.8*math.log10((5e-5/d/3.7)**1.11+6.9/Re))**-2; return (f*L/d+K)*rho*v*v/2000, v
 # ---------------------------------------------------------------- pipes in 3D, starboard first; the ways are free in the routes of all sets
-ZH, ZV = -29.5, 34.6; XH, XV_ = 43.2, 42.9; YAFT, XO, ZO = -300., 21.75, -34.            # manifold and vent header of the 3D model; oxygen way under the reactor hall
+ZH, ZV = -29.5, 34.6; XH, XV_ = 43.2, 42.9; YAFT, XO, ZO = -300., 21.75, -34.            # manifold and vent header of the 3D model; riser of the oxygen at the engine plants
+XL, ZL, YL, YLD = 13., -52., -386., -302.                                          # oxygen way under the cistern: x, height, y where it climbs, y of the drain at its low point
+CELLS = dict(A1=(18.15, -351.30, 24.30, -336.70), A2=(-7.30, -325.85, 7.30, -319.70), B1=(-24.30, -351.30, -18.15, -336.70), B2=(-7.30, -368.30, 7.30, -362.15)); CELL_Z = (-32., -25.75)          # generator cells in the reactor hall, cad/equipment/generator_cell_place.csv of the 3D CAD set, commit edf864f
+NA_WAY = (35.5, -386., -26., 61.); XDM, XSO = 6.6, 26.                              # sodium pipes behind the shield tank: x, y, heights (set M); x of the common drain and of the overflow, clear of them
 # spill of one tank in an oxygen room. From set M (M-233, mech_prop.spills): gas kg/s in the first minutes, m2 of relief for it at the wall of the room, kPa over the ship at which it opens, K of the gas
 ZO21, YO21 = 9.0, -279.11          # axis of the header of the balls: 2 m under its place in the 3D model, so that it passes under the landing of the door to stairs P (A-297); between the basin edge round the wall posts (-278.65) and the legs of the balls (-279.57), so it has the jacket of the feed line, not 0.90 m
 SPILL = N(gas=233., area=.75, over=5., T=120., foam=.20, basin=dict(up=1.5, lo=1.2)); XO_ = 38.3; YR = dict(up=-282.5, lo=-288.5); YD = dict(up=-285.2, lo=-292.); BELLY = -55.6; DUMP_V = 4.; ID = {700: .695, 800: .797, 900: .898}
@@ -96,7 +99,7 @@ def runs():
         o += [('liquid hydrogen', f'LH-32-{S} manifold', j('H2man'), [(sg*XH, PR['y1'], ZH), (sg*XH, YAFT, ZH)]), ('hydrogen vent', f'HV-15-{S} header', .8, [(sg*XV_, PR['y1'], ZV), (sg*XV_, YAFT+.8, ZV)]),
               ('liquid hydrogen', f'LH-31-{S} to the engines', j('H2'), [(sg*XH, YAFT, ZH), (sg*XH, -389., ZH)]), ('liquid hydrogen', f'LH-31-{S} engine hall', j('H2'), [(sg*XH, -389., ZH), (sg*XH, -389., -26.)]),
               ('hydrogen vent', f'HV-15-{S} overboard', j('H2vent'), [(sg*XV_, YAFT+.8, ZV), (sg*83.6, YAFT+.8, ZV)]), ('liquid hydrogen', f'LF-32-{S} fill', j('H2fill'), [(sg*XH, YAFT+.7, ZH), (sg*XH, YAFT+.7, -32.4), (sg*87.4, YAFT+.7, -32.4)]),
-              ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*XO, OPX[1], -35.2), (sg*XO, OPX[1], ZO), (sg*XO, -389., ZO)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, -389., ZO), (sg*XO, -389., -26.)])]
+              ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*XL, OPX[1], -35.2), (sg*XL, OPX[1], ZL), (sg*XL, YL, ZL), (sg*XL, YL, ZO), (sg*XO, YL, ZO), (sg*XO, -389., ZO)]), ('oxygen dump', f'LD-31-{S} low point drain', .168, [(sg*XL, YLD, ZL-.30), (sg*XL, YLD, BELLY)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, -389., ZO), (sg*XO, -389., -26.)])]
     o += [('liquid hydrogen', 'LH-35-P lower plant', j('H2'), [(-XH, -389., ZH), (-XH, -389., -34.)]), ('liquid hydrogen', 'LH-15-P upper plant', j('H2'), [(-XH, -389., -26.), (-XH, -389., 33.)]), ('liquid oxygen', 'LO-35-S lower plant', j('O2'), [(XO, -389., ZO), (XO, -391., ZO)]), ('liquid oxygen', 'LO-15-S upper plant', j('O2'), [(XO, -389., -26.), (XO, -389., 33.)])]
     for i, x in enumerate((-26., 0., 26.)): o += [('liquid oxygen', f'OT-21-{i+1} outlet', .8, [(x, -288.6, C+4.2), (x, -288.6, C+1.1), (x, YO21, C+1.1), (x, YO21, ZO21)]), ('oxygen vent', f'OT-21-{i+1} vent', .6, [(x, -288.6, C+20.9), (x, -288.6, 34.1), (x, OX['y0']+.6, 34.1)])]
     for i in range(9):
@@ -110,10 +113,10 @@ def runs():
         r = relief_room()[k]; o += [('oxygen vent', f'OR-{n}-{S} room relief', r.od, [(sg*XO_, YR[k], r.top), (sg*XO_, YR[k], BELLY)]) for sg, S in ((1, 'S'), (-1, 'P'))]
         o += [('oxygen dump', f'OD-{n} dump line', j('O2'), [(-XO_+.9, YD[k], fl-.8), (-XO_+.9, YD[k], fl-1.6), (-XO_, YD[k], fl-1.6), (-XO_, YD[k], BELLY)])]
     o += gas_runs(); Y6, X6 = -372., 1.715; o += [('shield water', 'SW-06 suction', .168, [(3.315, Y6, 38.), (3.315, Y6, 70.6)]), ('shield water', 'SW-06 return', .168, [(X6, Y6, 70.6), (X6, Y6, 54.1), (X6, -311., 54.1)]), ('shield water', 'SW-15 fill and drain', .406, [(SH['hx']-1., -380., 36.8), (84.7, -380., 36.8)]), ('shield water', 'SW-15 fill riser', .406, [(SH['hx']+1.5, -380., 36.8), (SH['hx']+1.5, -380., 55.4), (SH['hx']-3., -380., 55.4)]),
-          ('shield water', 'SW-15 overflow', .324, [(40., SH['y0']+.4, 54.95), (40., SH['y0']-2., 54.95), (40., SH['y0']-2., 40.), (40., SH['wall']-.8, 40.), (40., SH['wall']-.8, 32.6)]), ('shield water', 'SU-15-3 tunnel drain', .114, [(SH['x']+1.6, SH['y0']+1., 38.7), (SH['x']+1.6, SH['wall']-.6, 38.6), (SH['x']+1.6, SH['wall']-.6, 32.6)])]
+          ('shield water', 'SW-15 overflow', .324, [(XSO, SH['y0']+.4, 54.95), (XSO, SH['y0']-2., 54.95), (XSO, SH['y0']-2., 40.), (XSO, SH['wall']-.8, 40.), (XSO, SH['wall']-.8, 32.6)]), ('shield water', 'SU-15-3 tunnel drain', .114, [(SH['x']+1.6, SH['y0']+1., 38.7), (SH['x']+1.6, SH['wall']-.6, 38.6), (SH['x']+1.6, SH['wall']-.6, 32.6)])]
     o += [('cistern drain', 'SU-35-2 suction', .114, [(40., CI['y0']+1.2, -49.2), (40., CI['y0']+1.2, -47.2), (40., CI['wall']-1.6, -47.2)])]
     # common drain of tunnel and cistern: up in the space between the walls y -384 and -388, over the shield tank, to the filters in 06RC19. Its top is 15.8 m over the water of the tank: no siphon
-    YV, ZD, XD = SH['y0']-2., 34.2, 4.915; o += [('cistern drain', 'SU-35-2 to common drain', .089, [(38., CI['wall']-1.6, -46.4), (38., YV, -46.4), (38., YV, ZD)]), ('cistern drain', 'SU-15-3 to common drain', .114, [(19.2, SH['wall']-1.4, 33.), (19.2, SH['wall']-1.4, ZD), (19.2, YV, ZD)]), ('cistern drain', 'DM-15 common drain', .114, [(38., YV, ZD), (XD, YV, ZD), (XD, YV, 57.6), (XD, -372., 57.6), (XD, -372., 70.6)])]
+    YV, ZD, XD = SH['y0']-2., 34.2, 4.915; o += [('cistern drain', 'SU-35-2 to common drain', .089, [(38., CI['wall']-1.6, -46.4), (XDM, CI['wall']-1.6, -46.4), (XDM, YV, -46.4), (XDM, YV, ZD)]), ('cistern drain', 'SU-15-3 to common drain', .114, [(19.2, SH['wall']-1.4, 33.), (19.2, SH['wall']-1.4, ZD), (19.2, YV, ZD), (XDM, YV, ZD)]), ('cistern drain', 'DM-15 common drain', .114, [(XDM, YV, ZD), (XD, YV, ZD), (XD, YV, 57.6), (XD, -372., 57.6), (XD, -372., 70.6)])]
     return o
 @functools.lru_cache(None)
 def calc():
@@ -131,6 +134,8 @@ def calc():
     while m > 1 and loss('H2', m, d, h+10., 2.5)[0] > o.suc.p: m *= .98
     o.suc.m = m; o.drive = drive(o)
     o.fill = {g: N(m=SAT[g][101][2]*math.pi/4*(LINE[g+'fill'][1]/1000)**2*V_FILL[g]) for g in ('H2', 'O2')}; o.fill['H2'].h = max(sum(t.V*70.83*.95 for t in T if t.gas == 'H2' and t.hall == h and t.full) for h in ('V10', 'V11'))/o.fill['H2'].m/3600; o.fill['O2'].h = o.m['O2']*1000/o.fill['O2'].m/3600
+    # low point of the oxygen line under the cistern: its own weight drives it out through DN 50
+    dl = N(L=L('LO-31-S'), V=math.pi/4*(LINE['O2'][1]/1000)**2*L('LO-31-S'), h=ZO-ZL, d=.0525); dl.p = SAT['O2'][101][2]*G9*dl.h/1000; dl.v = .5*math.sqrt(2*G9*dl.h/2); dl.mins = dl.V/(math.pi/4*dl.d**2*dl.v)/60; o.low = dl
     # purge
     v = lambda k, l: math.pi/4*(LINE[k][1]/1000)**2*l; o.vol = dict(H2=v('H2man', L('LH-32-S'))+v('H2', L('LH-31-S', 'LH-15', 'LH-35'))+v('H2fill', L('LF-32-S')), O2=v('O2', L('LO-31-S', 'LO-15', 'LO-35', 'LO-32 h', 'LO-21 to'))+v('O2fill', L('OF')))
     o.inv = {g: o.vol[g]*SAT[g][101][2] for g in o.vol}; o.cyc = math.ceil(math.log(1e-3)/math.log(5/110.)); o.purge = {g: N(gas=k, m3=o.vol[g]*o.cyc*110/101.3, kg=o.vol[g]*o.cyc*110e3/R_GAS[k]/293) for g, k in (('H2', 'He'), ('O2', 'N2'))}
@@ -166,7 +171,7 @@ def water_loss(q, d, L):
 def drains(o):
     """lift of the two sump pumps through the common drain to the filters in 06RC19"""
     U = {t: p for s, t, d, p in runs()}; top = 71.4; Lm = plen(U['DM-15 common drain']); a = U['SU-35-2 to common drain']; b = U['SU-15-3 to common drain']; qc, qs = o.cist.pump, o.shield.pump; i80, i100 = .0779, .1023
-    hc = top+49.2+water_loss(qc, i80, plen(a)*1.15)+water_loss(qc, i100, Lm*1.15)+3.; hs = top-32.+water_loss(qs, i100, (plen(b)+Lm-18.8)*1.15)+3.; P = lambda q, h: q*G9*h/1000/.5
+    hc = top+49.2+water_loss(qc, i80, plen(a)*1.15)+water_loss(qc, i100, Lm*1.15)+3.; hs = top-32.+water_loss(qs, i100, (plen(b)+Lm)*1.15)+3.; P = lambda q, h: q*G9*h/1000/.5
     o.cist.head, o.shield.lift = hc, hs; o.cist.kw, o.shield.kwp = P(qc, hc), P(qs, hs); o.drain = N(L=Lm+plen(a)+plen(b), top=70.6, siphon=70.6-o.shield.wl, vc=qc/1000/(math.pi/4*i100**2), vs=qs/1000/(math.pi/4*i100**2))
     check(o.drain.siphon > 10.4, 'Common drain: height that stops a siphon, m, over 10.4', round(o.drain.siphon, 1)); check(.6 <= o.drain.vc and o.drain.vs <= 2.5, 'Common drain: speed of the water 0.6 to 2.5 m/s', f'{o.drain.vc:.1f} and {o.drain.vs:.1f}')
 def shield():
@@ -179,7 +184,7 @@ def shield():
     s.pump = 10.; s.hole = s.pump/1000/(.6*math.sqrt(2*G9*s.head)); s.hole_d = math.sqrt(4*s.hole/math.pi)*1000; return s
 def cistern(o):
     a = 2*CI['hx']*(CI['y1']-CI['y0']); h = CI['z1']-CI['z0']; mark = h-1.7; col = 96*math.pi/4*1.2**2; c = N(a=a, h=h, mark=mark, V=a*h, V_mark=(a-col)*mark, V_net=(a-col)*h, kpa=9.81*h, tm=h); c.lines = 4; c.d = 2.5; c.v = .8*math.sqrt(2*G9*(HL.HALL['z0']-(CI['z0']+5.))); c.q = 4*math.pi/4*c.d**2*c.v; c.min = c.V_mark/c.q/60
-    c.table = [(r, min(mark, c.tm*1000/r), min(mark, c.tm*1000/r)*(a-col)) for r in (800, 1000, 2000, 5000, 10000)]; c.puddle = .14*(a-col); c.pump = 5.; c.hours = c.puddle/c.pump*1000/3600; c.rise = 20/1000*a; return c
+    c.table = [(r, min(mark, c.tm*1000/r), min(mark, c.tm*1000/r)*(a-col)) for r in (800, 1000, 2000, 5000, 10000)]; c.puddle = .01*(a-col); c.pump = 5.; c.hours = c.puddle/c.pump*1000/3600; c.rise = 20/1000*a; return c
 def rules(o):
     for t in o.T:
         r = o.R[t.tag]; assert r.orf, t.tag
@@ -189,6 +194,10 @@ def rules(o):
     def gap(p, q): (a, b), (c, e) = p[3:], q[3:]; return min(math.dist([a[k]+(b[k]-a[k])*i/12 for k in range(3)], [c[k]+(e[k]-c[k])*j/12 for k in range(3)]) for i in range(13) for j in range(13))-(p[2]+q[2])/2
     o.apart = min(gap(p, q) for p in hy for q in ox); check(o.apart > 3., 'Pipes of hydrogen and oxygen at the tanks and engines never come closer than 3 m (fuel cells: P-228), m', round(o.apart, 1))
     hall = lambda q: any(42 < abs(p[0]) < 88 and -300 < p[1] < -213 and -36 < p[2] < 36 for p in q[3:]); check(not any(hall(q) for q in ox), 'No pipe of oxygen in a hydrogen hall', 'none'); inside = lambda p: abs(p[0]) < 39 and -300 < p[1] < -278; check(not any(inside(p) for q in hy for p in q[3:]), 'No pipe of hydrogen in an oxygen room', 'none')
+    # the generator cells and the sodium: oxygen and water keep away
+    box_gap = lambda q, b, z: min(math.sqrt(sum(max(lo-v, 0, v-hi)**2 for v, lo, hi in zip([q[3][k]+(q[4][k]-q[3][k])*i/60 for k in range(3)], (b[0], b[1], z[0]), (b[2], b[3], z[1])))) for i in range(61))-q[2]/2
+    xn, yn, z0, z1 = NA_WAY; o.cell_gap = min(box_gap(q, b, CELL_Z) for q in ox for b in CELLS.values()); na = [(e*xn-1.2, yn-1.45, e*xn+1.2, yn+1.25) for e in (1, -1)]; o.na_ox = min(box_gap(q, b, (z0, z1)) for q in ox for b in na); wt = [q for q in P if q[0] in ('shield water', 'cistern drain')]; o.na_wt = min(box_gap(q, b, (z0, z1)) for q in wt for b in na)
+    check(o.cell_gap >= 15, 'Oxygen pipes: m to the nearest generator cell, at least 15', round(o.cell_gap, 1)); check(o.na_ox >= 10, 'Oxygen pipes: m to the shaft of the sodium pipes behind the shield tank, at least 10', round(o.na_ox, 1)); check(o.na_wt >= 5, 'Water pipes behind the shield tank: m to the shaft of the sodium pipes, at least 5', round(o.na_wt, 1))
     # pockets of the sliding doors: 0.915 m on each side of an opening, over the height of the door
     bad = []
     for h, (x, y, z), (a, b), w in HL.WAYS:

@@ -1,8 +1,8 @@
 tag,name,room,deck,kw,volts,phases,essential,side,motor
-GR-06RP04,"Release panel argon and sodium alarm, room 06RP04",06RP04,6,0.3,120,1,life safety,B,no
-GR-06RP07,"Release panel argon and sodium alarm, room 06RP07",06RP07,6,0.3,120,1,life safety,B,no
-GR-06RS04,"Release panel argon and sodium alarm, room 06RS04",06RS04,6,0.3,120,1,life safety,A,no
-GR-06RS07,"Release panel argon and sodium alarm, room 06RS07",06RS07,6,0.3,120,1,life safety,A,no
+GR-A1,"Release panel argon and sodium alarm, generator cell A1",,32,0.3,120,1,life safety,A,no
+GR-A2,"Release panel argon and sodium alarm, generator cell A2",,32,0.3,120,1,life safety,A,no
+GR-B1,"Release panel argon and sodium alarm, generator cell B1",,32,0.3,120,1,life safety,B,no
+GR-B2,"Release panel argon and sodium alarm, generator cell B2",,32,0.3,120,1,life safety,B,no
 DPS-32-J,Supply 24 V with battery: detectors of the jump drive hall and nitrogen of the ducts,,32,0.65,120,1,life safety,A,no
 DPS-32-ES,"Supply 24 V with battery: detectors of the energy hall, starboard",,32,0.15000000000000002,120,1,life safety,A,no
 DPS-32-EP,"Supply 24 V with battery: detectors of the energy hall, port",,32,0.15000000000000002,120,1,life safety,B,no

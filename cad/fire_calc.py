@@ -10,7 +10,7 @@ SPACE = {'LH': 4.6, 'OH1': 4.6, 'OH2': 4.6, 'EH1': 3.7}; KF = {'LH': 80., 'OH1':
 SYS_MAX = {'LH': 4831, 'OH1': 4831, 'OH2': 4831, 'EH1': 3716}   # m2 one control assembly may serve on a deck
 P_MIN, WALL_MIN, HEAD_MIN = .5, .10, 1.8
 SMOKE, HEAT = (9.1, 6.4), (6.1, 4.3)      # spacing and the furthest any ceiling point may be from a detector (0.7 x spacing)
-haz = lambda r: 'ARGON' if r.id in PC.SODIUM_ROOMS else B.TYPES[r.type]['hazard']
+haz = lambda r: B.TYPES[r.type]['hazard']
 # ---- points in a room
 def grid_points(g, u, S, A, wall=None):
     """points in polygon g on rows square to u: spacing at most S, half of that to the walls, floor area per point at most A. Rows follow the shape of the room, so oblique walls are served too"""
@@ -246,7 +246,6 @@ def run_():
             if h in HZ:
                 rm['heads'] = P = heads(r); p, n, t = entry(r); rm['start'] = tuple(map(float, p+n*.25)) if r.door else tuple(map(float, min(((x, y) for x, y, _ in P), key=lambda c: math.dist(c, p)))); rm['pipes'] = comb(r, P, rm['start']); rm['max'] = max(a for _, _, a in P)
             elif h == 'AGENT': rm.update(agent(r))
-            elif h == 'ARGON': rm.update(__import__('fire_sodium').room(r))
             else:
                 g_ = r.fp; rm['mist'] = grid_points(g_, axes(r)[1], 4.0, 16.)
             rm['det'] = detect(r); cd, n, lf = strobe(r); rm['strobe'] = None if r.type in QUIET else (cd, n, lf)
