@@ -7,21 +7,21 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "CWH-S flow, insulation",1,"insulation, foam in a steel sheet",90.0,7.630,0.69,0.7,64.194,-310.738,25.780
 "CWH-S flow, holders",1,"holder, steel 304L",7900.0,0.310,2.45,2.5,63.884,-289.652,39.385
 "CWH-S flow, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,48.470,-337.212,-10.567
-"CWH-P return, pipe",1,steel 304L,7900.0,1.760,13.90,13.9,-64.902,-309.732,26.765
-"CWH-P return, insulation",1,"insulation, foam in a steel sheet",90.0,8.048,0.72,0.7,-65.075,-314.009,23.846
-"CWH-P return, holders",1,"holder, steel 304L",7900.0,0.319,2.52,2.5,-63.733,-289.536,40.165
+"CWH-P return, pipe",1,steel 304L,7900.0,1.755,13.86,13.9,-64.957,-309.952,26.885
+"CWH-P return, insulation",1,"insulation, foam in a steel sheet",90.0,7.979,0.72,0.7,-65.051,-313.908,24.195
+"CWH-P return, holders",1,"holder, steel 304L",7900.0,0.319,2.52,2.5,-63.737,-289.705,40.098
 "CWH-P return, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,-52.540,-337.258,-10.358
-"CWH-P flow, pipe",1,steel 304L,7900.0,1.766,13.95,14.0,-65.114,-309.695,26.319
-"CWH-P flow, insulation",1,"insulation, foam in a steel sheet",90.0,8.117,0.73,0.7,-65.309,-314.264,23.266
-"CWH-P flow, holders",1,"holder, steel 304L",7900.0,0.312,2.47,2.5,-64.255,-290.068,39.090
+"CWH-P flow, pipe",1,steel 304L,7900.0,1.760,13.90,13.9,-65.201,-309.875,26.463
+"CWH-P flow, insulation",1,"insulation, foam in a steel sheet",90.0,8.034,0.72,0.7,-65.326,-314.081,23.669
+"CWH-P flow, holders",1,"holder, steel 304L",7900.0,0.312,2.46,2.5,-64.296,-290.097,39.128
 "CWH-P flow, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,-52.895,-337.414,-10.358
 "JHW-P return, pipe",1,steel 304L,7900.0,0.273,2.16,2.2,-34.261,-240.613,18.688
 "JHW-P return, insulation",1,"insulation, foam in a steel sheet",90.0,4.715,0.42,0.4,-34.264,-240.637,18.666
-"JHW-P return, holders",1,"holder, steel 304L",7900.0,0.050,0.40,0.4,-32.763,-218.576,26.611
+"JHW-P return, holders",1,"holder, steel 304L",7900.0,0.050,0.39,0.4,-32.727,-218.768,26.415
 "JHW-P return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-29.206,-238.117,-11.222
 "JHW-P flow, pipe",1,steel 304L,7900.0,0.271,2.14,2.1,-33.875,-241.030,18.553
 "JHW-P flow, insulation",1,"insulation, foam in a steel sheet",90.0,4.685,0.42,0.4,-33.873,-241.090,18.434
-"JHW-P flow, holders",1,"holder, steel 304L",7900.0,0.029,0.23,0.2,-33.801,-240.573,18.217
+"JHW-P flow, holders",1,"holder, steel 304L",7900.0,0.028,0.22,0.2,-33.786,-241.529,17.523
 "JHW-P flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-29.756,-237.968,-11.222
 "CWA-03-1 return, pipe",1,steel 304L,7900.0,0.568,4.49,4.5,-11.278,-245.106,66.719
 "CWA-03-1 return, insulation",1,"insulation, foam in a steel sheet",90.0,2.648,0.24,0.2,-11.278,-245.106,66.720
@@ -103,4 +103,4 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "CWF-FAB flow, pipe",1,steel 304L,7900.0,0.079,0.62,0.6,-39.850,156.228,-5.231
 "CWF-FAB flow, holders",1,"holder, steel 304L",7900.0,0.003,0.02,0.0,-39.850,155.359,-5.400
 "CWF-FAB flow, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-39.850,155.156,-4.106
-TOTAL,,,,,,270.5,-0.773,-194.550,19.471
+TOTAL,,,,,,270.4,-0.756,-194.529,19.482

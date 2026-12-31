@@ -116,14 +116,17 @@ BANKS = (('F', 134., -1, 18., 45.), ('A', -176., 1, 7., 63.))      # loop, first
 def spine_radiators(s, frames):
     """hotel heat, 42 degC ammonia: two banks that face opposite ways, so the sun can only ever be on one. White: gives off heat, takes in little sun"""
     for sz in (1, -1):
-        for _, y, d, L, W in BANKS:
+        for k, y, d, L, W in BANKS:
+            aft = k == 'A' and LOD < 2; e = [-W, -31.5, 0., 31.5, W] if aft else [-45+10*j for j in range(10)] if LOD < 2 else [-W, W]; gx, gy = (.04, 0.) if aft else (.5, .5) if LOD < 2 else (0, 0)      # aft: strips right across, four panels long (cad/equipment/rad_outside.py)
             for i in range(12):
-                a = y+d*i*(L+.3); y0, y1 = sorted((a, a+d*L)); e = [-45+10*j for j in range(10)] if LOD < 2 else [-W, W]; wide = LOD < 2 and W > 45; gap = .5 if LOD < 2 else 0
-                for x0, x1 in list(zip(e, e[1:]))+([(sg*a, sg*b) if sg > 0 else (-b, -a) for sg in (1, -1) for a, b in ((46.8, 55.), (55., W+.25))] if wide else []): x, w = (x0+x1)/2, x1-x0; box(s, (x, (y0+y1)/2, sz*(BANK_Z-.12)), (w-gap, L-gap, .24), RAD, WHITE_PAINT)
+                a = y+d*i*(L+(.275 if k == 'A' else .3)); y0, y1 = sorted((a, a+d*L))
+                for x0, x1 in zip(e, e[1:]): box(s, ((x0+x1)/2, (y0+y1)/2, sz*(BANK_Z-.12)), (x1-x0-gx, L-gy, .24), RAD, WHITE_PAINT)
+                if aft and not LOD:
+                    for x in e[1:-1]: box(s, (x, (y0+y1)/2, sz*(BANK_Z+.01)), (.3, L-.1, .05), HULL, GREY)      # cover plates over the joints
         if LOD == 2: continue
         for x in (-44, -15, 15, 44): box(s, (x, -21, sz*(BANK_Z-.72)), (.7, 310, .9), HULL, GREY)                      # rails the panels slide on
         for sx in (1, -1):
-            for k in (0, 1): cyl(s, (sx*(45.7+k*.8), -176, sz*(BANK_Z-.3)), (sx*(45.7+k*.8), 134, sz*(BANK_Z-.3)), .31, None, 8, METAL, (WHITE_PAINT, NICKEL)[k], True)      # flow and return headers; in the aft bank the wide strips begin outside them
+            for k in (0, 1): cyl(s, (sx*(45.7+k*.8), -86, sz*(BANK_Z-.3)), (sx*(45.7+k*.8), 134, sz*(BANK_Z-.3)), .31, None, 8, METAL, (WHITE_PAINT, NICKEL)[k], True)      # flow and return headers of the forward bank
             box(s, (sx*59, -124.5, sz*35), (.7, 103, .9), HULL, GREY)      # rail under the wide strips (RR1, sheet S-163)
         for yf in frames:                    # carried by the ring frames, in the gaps between the containers
             box(s, (0, yf, sz*34.1), (120 if yf < -70 else 90, 1.2, 1.1), HULL, GREY)      # RB2 where the bank is wide
@@ -133,6 +136,15 @@ def slab(s, q, up, h, mat, col, back=True):
     q = [V(p) for p in q]; q = q if (q[1]-q[0]).cross(q[2]-q[0]).dot(up) > 0 else q[::-1]; b = [p-up*h for p in q]; s.face(q, mat, col); n = len(q)
     if back: s.face(b[::-1], mat, col)
     for i in range(n): j = (i+1) % n; s.face([b[i], b[j], q[j], q[i]], mat, shade(col, .85))
+AMMONIA = ((WHITE_PAINT, 34., -184.6, 35., 31., 30.), (NICKEL, 35., -183.4, 37., 32., 29.))      # flow and return of the aft bank and the belly panels (M-261, cad/equipment/loops_holders.csv): colour, x of the riser, y of the branches, z of the way over the spine, x of the bank header, x of the belly header
+def ammonia_pipes(s):
+    """from side to side over the spine, down in front of the engine block, a header under each half of the two banks and one behind the belly panels. Below y -203 the panels hide them"""
+    if LOD: return
+    for c, x, yb, zt, xh, xb in AMMONIA:
+        P = lambda *p: V((sx*p[0], *p[1:])); y = -184.6; r = .1865; zb = -43.79; run = lambda *q: [cyl(s, a, b, r, None, 8, METAL, c, True) for a, b in zip(q, q[1:]) if (b-a).length > .01]
+        for sx in (1, -1):
+            run(P(0, y, zt), P(x, y, zt), P(x, y, zb), P(x, yb, zb), P(xb, yb, zb), P(xb, -203., zb))
+            for z in (35., -35.): run(P(x, y, z), P(x, yb, z), P(xh, yb, z), P(xh, -89.2, z)) if yb != y else run(P(x, y, z), P(xh, y, z), P(xh, -89.2, z))
 FIELD = dict(x0=14., x1=45., y=(-264., -259.2, -249.6, -240., -230., -220., -210., -200.), z=(-54.17, -53.82, -53.05, -50.18, -47.19, -45.15, -45.15, -45.15))      # sheet M-256: hotel heat again, flat under the belly in front of the oxygen tanks. z = outer face, from cad/equipment/rad_outside_belly.csv: .5 m clear of the hull panels, more ahead of y -220, where the oxygen line of the fuel cells runs behind them (z -44.8)
 def low(rows, y):
     """rows: (y, height) along a line of the hull, straight between them"""
@@ -149,10 +161,11 @@ def belly_radiators(s, es):
                 a0, a1, b0, b1 = (X(k, ya), X(k+1, ya), X(k, yb), X(k+1, yb)) if LOD < 2 else (X0, X1, X0, X1)
                 slab(s, [(sx*(a0+g), ya+g, za), (sx*(a1-g), ya+g, za), (sx*(b1-g), yb-g, zb), (sx*(b0+g), yb-g, zb)], up, .24, RAD, BLACK if marks(-259.2)(V((0, (ya+yb)/2, 0)), 0) is CHECK and LOD < 2 and (k+int((ya+yb)/2//9.6)) % 2 else WHITE_PAINT)
             if LOD: continue
+            d = V((0, yb-ya, zb-za)); obox(s, V((sx*29.5, (ya+yb)/2, (za+zb)/2)), V((1, 0, 0)), d.normalized(), up, .03, d.length/2-g-.02, .012, HULL, GREY)      # the joint in the middle of each strip
             for x in (16, 29.5, 43): obox(s, V((sx*x, (ya+yb)/2, (za+zb)/2))-up*.24, V((1, 0, 0)), V((0, yb-ya, zb-za)).normalized(), -up, .25, (yb-ya)/2, .35, HULL, GREY)      # rails
         for y in Y[1:-1] if not LOD else ():
             for x in (16, 29.5, 43): cyl(s, (sx*x, y, field_z(y)+.3), (sx*x, y, field_z(y)+4.), .084, None, 6, HULL, GREY, False)      # posts RP1
-CHANNEL = dict(y0=-384.2, y1=-380.6, foot=-387.8, h=1.2, x=37.2)      # sheet M-259: four sodium pipes a side from the shoulder of the hull over the reactor housing to the pumps of the radiator
+CHANNEL = dict(y0=-384.1, y1=-380.7, foot=-387.8, h=1.2, x=37.2)      # sheet M-259: four sodium pipes a side from the shoulder of the hull over the reactor housing to the pumps of the radiator
 def sodium_channel(s, wall, es):
     """a lid of hull plates over the pipes, bolted down along both edges; wider on the shoulder, where the pipes come up. wall(y, z): x of the side of the housing"""
     c = CHANNEL; h, r = c['h'], .15 if not LOD else 0.; zs = low([(a, p[0][1]) for a, p in es], c['y0']); zr = 84.
@@ -170,7 +183,7 @@ def sodium_channel(s, wall, es):
         if LOD: continue
         for i in (1, 2):                     # joints of the lids, about every 3 m, the seam along the middle where the two halves meet, and the bolted edges
             p0, p1 = (lines[2][i]+lines[3][i])/2, (lines[2][i+1]+lines[3][i+1])/2; d = p1-p0; n = max(1, round(d.length/3)); u = d.normalized(); up = V((0, 1, 0)).cross(u); up = up if up.dot(V((sx, 0, 1))) > 0 else -up
-            for k in range(1, n): obox(s, p0+d*k/n, u, V((0, 1, 0)), up, .08, 1.66, .04, HULL, GREY)
+            for k in range(1, n): obox(s, p0+d*k/n, u, V((0, 1, 0)), up, .08, 1.56, .04, HULL, GREY)
             obox(s, (p0+p1)/2, u, V((0, 1, 0)), up, d.length/2-.1, .06, .05, HULL, GREY)
             for l, k in ((lines[0], -1), (lines[5], 1)): q0, q1 = [l[j]+up*(.62 if i == 2 else 0.) for j in (i, i+1)]; obox(s, (q0+q1)/2+V((0, k*.17, 0)), u, V((0, 1, 0)), up, d.length/2-.7, .17, .07, HULL, GREY)
         for y0_, y1_, x0, x1 in ((yf-.34, yf, xw+1.4, X+.34), (y1, y1+.34, xw+1.4, X+.34), (yf, y1, X, X+.34)): obox(s, T((x0+x1)/2, (y0_+y1_)/2, zs+.6), V((1, 0, 0)), V((0, 1, 0)), V((0, 0, 1)), (x1-x0)/2, (y1_-y0_)/2, .07, HULL, GREY)
@@ -206,6 +219,44 @@ def fuel_shield(s, under, breaks):
             for q, r in zip(Q, Q[1:]):
                 for i in range(3): f = [q[i], q[i+1], r[i+1], r[i]]; s.face(f if sx < 0 else f[::-1], HULL, WHITE_PAINT)
             for q, d in ((Q[0], V((-sx, 0, 0))), (Q[-1], V((0, 1, 0)))): s.face(q if (q[1]-q[0]).cross(q[2]-q[0]).dot(d) > 0 else q[::-1], HULL, GREY)
+COVERS = (      # sheets P-244, P-245 (cad/schedules/P_thruster_shows.csv): the pieces of the thruster lines that lie outside, starboard; the rest runs behind the panels. width, height, middle of the line
+    (0.35, 0.25, (
+        ((12.5, -214.13, -41.89), (12.5, -213.19, -42.25)),
+        ((7.0, -176.41, -31.8), (7.0, -176.41, -33.35), (7.0, -175.9, -33.35)),
+        ((7.0, 151.98, -40.43), (7.0, 152.4, -40.7), (7.0, 152.4, -31.6)),
+        ((7.0, 161.24, -34.08), (7.0, 161.5, -34.55), (7.0, 165.0, -34.9)),
+        ((62.65, -354.34, -53.13), (62.72, -354.82, -52.25)),
+        ((72.79, -425.54, -46.79), (72.84, -425.88, -47.81)),
+        ((43.03, 446.5, -3.6), (43.03, 446.5, 3.6)),
+    )),
+    (0.4, 0.28, (
+        ((41.0, -215.0, -40.0), (41.0, -214.0, -40.0)),
+        ((26.3, -176.41, -21.1), (26.3, -176.41, -23.64), (26.3, -175.9, -23.64)),
+        ((19.0, 130.4, -29.9), (19.0, 130.4, -18.5)),
+        ((19.0, 152.0, -37.1), (19.0, 152.0, -31.6), (19.0, 153.4, -31.58)),
+        ((41.7, 387.21, -15.9), (41.58, 387.93, -20.9)),
+        ((70.8, -345.54, -48.17), (70.86, -346.13, -48.95)),
+        ((71.72, -354.07, -48.54), (71.77, -354.57, -47.68)),
+        ((79.4, -425.5, -43.3), (79.44, -425.83, -44.29)),
+        ((85.9, -434.7, -36.52), (85.9, -436.9, -36.58)),
+        ((43.94, 443.0, -3.6), (43.94, 443.0, 3.6)),
+        ((30.6, 451.19, 14.66), (30.6, 455.0, 14.1)),
+        ((85.7, -434.7, 35.68), (85.7, -436.9, 35.62)),
+    )),
+)
+def thruster_covers(s):
+    """half pipes against stones, open at the ends so that gas gets out. In the colour of the hull; across the trench at the bow like the brackets beside them"""
+    if LOD: return
+    for sx in (1, -1):
+        for w, h, lines in COVERS:
+            for pts in lines:
+                P = [V((sx*x, y, z)) for x, y, z in pts]; col = GREY if len(P) == 2 and abs(P[0].z+P[1].z) < .1 and P[0].y > 440 else WHITE_PAINT
+                for i, (a, b) in enumerate(zip(P, P[1:])):
+                    u = (b-a).normalized(); a, b = a-u*(w/2 if i else 0), b+u*(w/2 if i < len(P)-2 else 0); up = V((0, 0, 1)) if abs(u.z) < .8 else V((1, 0, 0)); x = u.cross(up).normalized(); z = x.cross(u); n = max(1, round((b-a).length/4))
+                    for k in range(n):       # lengths of 4 m with an open joint
+                        p, q = a.lerp(b, k/n)+u*(.02 if k else 0), a.lerp(b, (k+1)/n)-u*(.02 if k < n-1 else 0); c = [[e+x*(i_*w/2)+z*(j*h/2) for i_, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for e in (p, q)]
+                        for m in range(4): f = [c[0][m], c[0][(m+1) % 4], c[1][(m+1) % 4], c[1][m]]; out = (f[0]+f[1])/2-p; s.face(f if (f[1]-f[0]).cross(f[2]-f[0]).dot(out) > 0 else f[::-1], HULL, col)
+                        for e, d in ((c[0], -u), (c[1], u)): s.face(e if (e[1]-e[0]).cross(e[2]-e[0]).dot(d) > 0 else e[::-1], HULL, DARK)
 FIN = dict(y0=-428., y1=-284., z0=94., z1=148., n=15)
 def reactor_radiators(s):
     """generator heat: 37.3 MW, sodium from 662 down to 442 K (cad/COORDINATION.md, round 4). One flat wall on the centre line, both faces see only space; the old louvres faced, and heated, each other. White, because black would lose about 40 % in full sun"""

@@ -1,0 +1,45 @@
+through,pipe,x,y,z,x other side,y other side,z other side,pipe with insulation mm,"hole at least mm (pipe + 50 all round, without its movement)",degrees to the plate,note
+"front wall of the jump hall, 3.5 m thick",JHW-P flow,-34.25,-191.75,38.20,,,,240,340,90,sleeve with a sliding seal
+"front wall of the jump hall, 3.5 m thick",JHW-P return,-34.70,-191.75,38.20,,,,240,340,90,sleeve with a sliding seal
+hull,CWA-03-1 flow,-9.83,-305.26,84.00,-9.83,-305.26,84.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-03-1 flow,-11.68,-188.30,43.60,-11.68,-188.30,43.00,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-03-1 return,-10.17,-305.25,84.00,,,,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-03-1 return,-12.12,-188.30,43.60,-12.12,-188.30,43.00,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-04-2 flow,10.48,-306.00,84.60,10.48,-306.00,84.00,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-04-2 flow,12.12,-188.30,43.00,12.12,-188.30,43.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-04-2 return,10.03,-306.00,84.00,10.03,-306.00,84.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-04-2 return,11.68,-188.30,43.00,11.68,-188.30,43.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-05-3 flow,9.10,-306.00,84.00,9.10,-306.00,84.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-05-3 flow,8.82,-188.30,43.60,8.82,-188.30,43.00,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-05-3 return,8.65,-306.00,84.00,8.65,-306.00,84.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-05-3 return,8.38,-188.30,43.60,8.38,-188.30,43.00,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-06-4 flow,-6.97,-306.00,84.00,-6.97,-306.00,84.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-06-4 flow,-8.82,-188.30,43.00,-8.82,-188.30,43.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-06-4 return,-6.17,-306.00,84.00,-6.17,-306.00,84.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWA-06-4 return,-8.38,-188.30,43.00,-8.38,-188.30,43.60,269,369,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-1 flow,63.45,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-1 return,63.00,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-2 flow,-44.12,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-2 return,-44.57,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-3 flow,39.95,151.92,-5.40,39.95,150.00,-5.40,273,373,57,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-3 return,39.50,151.23,-5.40,39.50,150.00,-5.40,273,373,33,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-4 flow,-58.15,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-4 return,-58.60,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-5 flow,53.98,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-5 return,53.53,150.00,-5.40,,,,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-6 flow,-34.65,152.00,-5.40,-34.65,150.00,-5.40,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-24-6 return,-35.10,152.00,-5.40,-35.10,150.00,-5.40,273,373,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-FAB flow,-39.85,151.77,-5.40,-39.85,150.00,-5.40,219,319,33,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWF-FAB return,-39.40,151.07,-5.40,-39.40,150.00,-5.40,219,319,33,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-P flow,-76.40,-363.30,47.11,-76.40,-363.30,46.41,323,423,57,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-P flow,-30.40,-188.30,43.60,-30.40,-188.30,43.00,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-P return,-76.40,-363.90,47.10,-76.40,-363.90,46.40,323,423,57,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-P return,-29.85,-188.30,43.60,-29.85,-188.30,43.00,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-S flow,76.40,-363.30,47.11,76.40,-363.30,46.41,323,423,57,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-S flow,30.40,-188.30,43.00,30.40,-188.30,43.60,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-S return,76.40,-363.90,47.10,76.40,-363.90,46.40,323,423,57,collar round the hole; bellows or a fixed point of the pipe here
+hull,CWH-S return,29.85,-188.30,43.00,29.85,-188.30,43.60,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+"roof XR2, z 24 to 26",CWH-P flow,-76.40,-363.30,25.00,,,,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+"roof XR2, z 24 to 26",CWH-P return,-76.40,-363.90,25.00,,,,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+"roof XR2, z 24 to 26",CWH-S flow,76.40,-363.30,25.00,,,,323,423,90,collar round the hole; bellows or a fixed point of the pipe here
+"roof XR2, z 24 to 26",CWH-S return,76.40,-363.90,25.00,,,,323,423,90,collar round the hole; bellows or a fixed point of the pipe here

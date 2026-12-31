@@ -37,7 +37,7 @@ def hull_low(x, y):      # height of the underside of the bow
 def hull_bends(y):
     for (y0, a), (y1, b) in zip(st, st[1:]):
         if y0 <= y <= y1: return [lerp(p[0], q[0], (y-y0)/(y1-y0)) for p, q in zip(a[6:], b[6:])]
-ln = Sec('FuelLines'); flight.fuel_shield(ln, hull_low, hull_bends)      # a part of its own: so thin a thing would throw smudges over whole panels in the shading, which is worked out at their corners only
+ln = Sec('FuelLines'); flight.fuel_shield(ln, hull_low, hull_bends); flight.thruster_covers(ln)      # a part of its own: so thin a thing would throw smudges over whole panels in the shading, which is worked out at their corners only
 # twin prongs round the sensor well
 for sx in (1, -1):
     cmd.mat(M.Diagonal((sx, 1, 1, 1)))
@@ -262,7 +262,7 @@ plate(en, hi, OFF, 14, 1, .3)
 flight.reactor_radiators(en)
 def housing_x(y, z):      # side of the reactor housing
     a, b = (V(p).lerp(V(q), (z-p[2])/(q[2]-p[2])) for p, q in zip(lo[1:3], hi[1:3])); return lerp(a.x, b.x, (y-a.y)/(b.y-a.y))
-flight.sodium_channel(en, housing_x, es); flight.belly_radiators(en, es); flight.relief(en, es)
+flight.sodium_channel(en, housing_x, es); flight.belly_radiators(en, es); flight.ammonia_pipes(ln); flight.relief(en, es)
 feet.stand(en, [[lo[i], lo[(i+1) % 4], hi[(i+1) % 4], hi[i]] for i in range(4)], [en])
 mast(en, 0, -268, 84, 30, 1.2)
 # ventral fuel tanks
@@ -479,7 +479,7 @@ for s in Sec.all+([blade] if blade else [])+list(tparts):
             for q_, vi in enumerate(p.vertices): co = me.vertices[vi].co; uvs += own[q_] if own else [co.dot(u)/k, (co.z if deck else co.dot(w))/k]; cols += [*c, 1.]
         uv.data.foreach_set('uv', uvs); ca.data.foreach_set('color', cols)
     if not HULLONLY:                        # tangents need triangles
-        import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); drop_slivers(bm); bm.to_mesh(me); bm.free()
+        import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces); drop_slivers(bm, .006 if LOD else .002); bm.to_mesh(me); bm.free()
     me.update(); me.calc_loop_triangles(); tris += len(me.loop_triangles)
     if s is blade: blade_mesh = me; continue
     ob = bpy.data.objects.new(s.name, me); bpy.context.collection.objects.link(ob); ob.parent = root; obs.append(ob)

@@ -1,4 +1,4 @@
-"""Study, nothing is built from it yet: shells of the lead loops with gas of 640 K, with the lead that stays after a dump, and with better insulation inside or outside of the steel.
+"""Study behind the insulation of the lead loops (built: outside 0.034, inside 0.20) and size of the emergency blowers: shells of the lead loops with gas of 640 K, with the lead that stays after a dump, and with better insulation inside or outside of the steel.
 Same slice of wall as lead_shell_cooling.py, first order; an engineer has to check it.   usage: python lead_insulation.py   writes lead_insulation.csv"""
 import csv, math, numpy as np, lead_exchangers as X, lead_shell_cooling as SC
 from kit import HERE
@@ -13,7 +13,7 @@ def hot(w, T, Tin, dT, kb):
     x, qg, qh, s = SC.steady(w, T, Tin+dT, kb); rs = w['R'][3]; pitch = .5; rho = X.P_GAS*X.MOL/8.314/(Tin+dT/2); v = qg*pitch/2/SC.CP/dT/rho/(.06*.012); Re = rho*v*.02/6e-5; Nu = max(3.66, .023*Re**.8*.25**.4) if Re > 2300 else 3.66; h = Nu*.10/.02; film = qg*pitch/(2*pi*rs)/(.06*h); fin = qg/(2*pi*rs)*pitch**2/(8*28*(rs-w['R'][2])); return s+film+fin, qg, qh
 def bay(i, kb, kw, Tin, m=None, dT=None):
     """one bay with all lead inside; gas flow m kg/s, or its warming dT"""
-    old = SC.KW; SC.KW = kw; d = dT or 60.; W = [(SC.W(r, c, old if n[:3] == 'gas' else None), T, L[i]) for n, r, c, T, *L in LEN]
+    old = SC.KW; SC.KW = kw; d = dT or 60.; W = [(SC.W(r, c, SC.KF if n[:3] == 'gas' else None), T, L[i]) for n, r, c, T, *L in LEN]
     for _ in range(40):
         q = [hot(w, T, Tin, d, kb) for w, T, _ in W]; Q = sum(a[1]*l for a, (_, _, l) in zip(q, W))
         if dT: break
@@ -31,7 +31,14 @@ def stop(kb, kw, Tin):
         w = SC.W(r, c); s = SC.steady(w, T, warm(w, T, Tin, kb), kb)[0]; t = SC.when(SC.run(w, T, s, 80, kb=kb)); o.append((n, t, max(v for _, v in SC.run(w, T, s, 300, .15, kb=kb)), SC.steady(w, T, None, kb)[3]))
     h, t_ = stays(); c = cb+t_*1e3/h*(SC_CP+23e3/600.); w = SC.W(X.RV, c); s = SC.steady(w, 1250., warm(w, 1250., Tin, kb), kb)[0]; o.append((f'vessel over the {t_:.0f} t that stay', SC.when(SC.run(w, 1250., s, 80, kb=kb)), max(v for _, v in SC.run(w, 1250., s, 400, .15, kb=kb)), SC.steady(w, 1250., None, kb)[3])); SC.KW = old; return o
 SC_CP = 145.      # J/kgK, molten lead; the heat of freezing spread over the way down to 600 K
-CASES = [('as it is: brick 0.35, fibre 0.10', .35, .10), ('better outside: microporous board 0.034 in place of the fibre, same sizes', .35, .034), ('better inside: board that bears the lead behind the brick, 0.20 on the whole', .20, .10), ('better inside, best case: panels between ribs, 0.12 on the whole', .12, .10), ('outside 0.034 and inside 0.20', .20, .034), ('outside 0.034 and inside 0.12', .12, .034)]
+CASES = [('as it was: brick 0.35, fibre 0.10', .35, .10), ('better outside: microporous board 0.034 in place of the fibre, same sizes', .35, .034), ('better inside: board that bears the lead behind the brick, 0.20 on the whole', .20, .10), ('better inside, best case: panels between ribs, 0.12 on the whole', .12, .10), ('outside 0.034 and inside 0.20', .20, .034), ('outside 0.034 and inside 0.12', .12, .034)]
+MB = (35., 30.)                                                                                    # kg/s of ONE emergency blower, fore and aft bay; two a bay
+def blowers(check):
+    """steel under 823 K in every case, also when the board inside has got worse (Captain): 0.20 new, 0.275 half way, 0.35 as bad as light brick"""
+    for i, b in enumerate(('fore', 'aft')):
+        for kb in (.20, .275, .35):
+            s, o, t = bay(i, kb, .034, 640., dT=50.), bay(i, kb, .034, 640., MB[i]), bay(i, kb, .034, 640., 2*MB[i]); two = kb == .35; check(f'{b} bay, board inside {kb}: steel in service, on one blower of {MB[i]:.0f} kg/s, on both', f'{s[0]:.0f}, {o[0]:.0f}, {t[0]:.0f} K; heat to the gas {o[1]/1e3:,.0f} kW, gas leaves at {640+o[3]:.0f} K, {s[2]/1e3:.0f} kW to the hall', max(s[0], (t if two else o)[0]) < 823)
+    for kb in (.20, .275, .35): q = stop(kb, .034, 640.); a = min((h, n) for n, h, *_ in q if h); d = max((p, n) for n, _, p, _ in q); check(f'nothing runs, board inside {kb}: hours until 823 K', f'{a[0]:.1f} ({a[1]}); lead dumped at once and no gas ever: {d[0]:.0f} K ({d[1]})', a[0] > 4)
 if __name__ == '__main__':
     h, t = stays(); print(f'lead that stays in an exchanger: {h:.2f} m high, {free:.2f} m2 free between the tubes, {t:.0f} t; without tubes it would be {h*pi*X.RV[0]**2*X.rho(1200.)/1e3:.0f} t; cold pipe 0.70 m lower: {stays(.7)[1]:.0f} t'); R = []
     for n, kb, kw in CASES:

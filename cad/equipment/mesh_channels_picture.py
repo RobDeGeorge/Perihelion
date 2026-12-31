@@ -1,0 +1,5 @@
+"""usage: python mesh_channels_picture.py   writes pictures/drum_cold_vent.png (inner shell of an oxygen drum with the tubes, jacket left out) and pictures/drum_mesh_channels.png (starboard half of the inner shell taken away)"""
+import tanks as T, mesh_channels as M, engine_picture as EP; from kit import *
+B = T.drums()[0]; inner = [p for p in B if p.name in ('Inner shell', 'Manway covers, inner', 'Stubs of outlet and vent')]; vent = [p for p in B if p.name.startswith('Cold vent') and 'sleeve' not in p.name]; [setattr(p, 'col', (.75, .25, .15)) for p in vent if 'tubes' in p.name]; [setattr(p, 'col', (.15, .35, .75)) for p in vent if 'headers' in p.name]
+A = EP.cached(inner+vent, .004, .1); EP.shot('drum_cold_vent', lambda r: EP.put(r, A, EP.at(0, 0, 0)), (9, 17, 19), (0, .3, 0), 34)
+half = [Part(p.name, cut(p.shape, box((.001, -9, -9), (9, 9, 9))), p.mat, None, p.col) for p in inner]; (ox, _), _ = M.oxygen(1); C = EP.cached(half+ox, .003, .1); EP.shot('drum_mesh_channels', lambda r: EP.put(r, C, EP.at(0, 0, 0)), (19, 9, 8), (0, -.2, -.6), 40)
