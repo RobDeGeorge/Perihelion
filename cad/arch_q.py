@@ -97,6 +97,9 @@ def changes():
     import arch_shield as SH
     for (y, _), n in zip(SH.DW_, ('bow', 'stern')): add('Shield tank, tunnel', 13, f'bulkhead with pressure door, {n} side of wall S-151, 210 kPa from either side, normally open. The tunnel is a steel tube from y {SH.TD0:.2f} to {SH.TD1:.2f}, {SH.TUB:.2f} wide, no glass', f'{SH.X:.2f}', f'{y:.2f}', f'{SH.TPW:.2f} x {SH.TPH:.2f}', 'decided', 'one tear must not flood both halves. A-295')
     add('Shield tank, end room', 13, 'pressure door between tunnel and end room, hinged on the side of the tunnel', f'{SH.X:.2f}', f'{SH.YE:.2f}', f'{SH.TDW:.2f} x {SH.TDH:.2f}', 'proposed', 'the refuge floods with the tunnel. A-295')
+    import arch_gates as GA
+    for e in GA.deep():
+        if e['kind'] == 'door': add(e['hall'], '', f"door {e['tag']}: passage {e['d']:.1f} m long through the deep wall {e['wall']}, one door at the hall end, lamp"+('. Lock: a door at each end' if any(e['tag'] in p for p in GA.PAIR) else ''), f"{e['x']+(e['move'] if e['axis'] == 'x' and abs(e['move']) < GA.NEAR_ else 0):.2f}", f"{e['y']+(e['move'] if e['axis'] == 'y' and abs(e['move']) < GA.NEAR_ else 0):.2f}", f"{e['w']:.2f} clear", 'decided', f"S-157. {GA.what(e)}. A-617")
     add('10TS01', 10, 'ceiling 100 mm lower than usual: 3.30 over the floor', '35.40', '186.00', 'whole room', 'proposed', 'beams DF1 of dish 2 come down to 3.42 over the floor. A-504'); return o
 def write():
     import csv

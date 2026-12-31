@@ -706,7 +706,7 @@
 }
 },
 "14": {
-"what": "Doors 23EN114 to 23EN95, x -24.6, and 23EN95 to 23EN94, y 189.7. Aft wall 4.0 m forward",
+"what": "Two doors 23EN114 to 23EN95, x -22.0 and -26.4, and one 23EN95 to 23EN94, y 193.5. Aft wall 4.0 m forward",
 "now": {
 "23EN114": [
 71.6,
@@ -719,11 +719,11 @@
 },
 "then": {
 "23EN114": [
-58.8,
+57.6,
 [
--20.9,
+-28.1,
 166.0,
-0.0
+-0.0
 ]
 ]
 }
