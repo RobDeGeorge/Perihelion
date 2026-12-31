@@ -8,6 +8,9 @@ N0 = len(CHECKS); G9 = 9.81; ACC = .5; F0 = 200e6; DAF = 2.; GF = 1.35; NU = .3
 XN = 166.; MN = (51.8e6, 60.8e6)
 import json
 _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedules/ship_mass.json'); MASS = json.load(open(_f)); Y = np.array(MASS['y']); W = [np.array(MASS['light'])*1e3, np.array(MASS['heavy'])*1e3]      # kg in each slice of 2 m, without nacelles
+# steel added since the masses were counted, t from y to y (S-144 to S-154); its places stay
+ADD = [(14800, -418, -246, 'pylons'), (9100, -185, 130, 'spine, 50 mm'), (1300, -185, 130, 'hatches'), (11400, -302, -170, 'hull aft of the spine, joints'), (3300, -412, -302, 'stiffeners aft'), (1212, -267, -264, 'tie TB1'), (10100, -262, -190, 'jump hall, floor and roof'), (970, -357, -354, 'wall of the shield tank'), (2800, -468, -462, 'behind the rear engines'), (4860, -300, -213, 'floors, hydrogen'), (2740, -300, -278, 'floors, oxygen'), (751, -384, -304, 'floor of the reactor hall')]
+for _t, _a, _b, _n in ADD: _k = (Y >= _a) & (Y <= _b); [_w.__setitem__(_k, _w[_k]+_t*1e3/_k.sum()) for _w in W]
 # ---- frame program: straight beams in space with bending, shear, torsion
 def frame(nodes, beams, loads, fixed):
     """nodes {n: (x, y, z)}; beams [(a, b, A, Iy, Iz, J, Ay, Az, ref)], local x from a to b, local y in the plane of ref; returns displacements and end forces (local) at a and b"""
