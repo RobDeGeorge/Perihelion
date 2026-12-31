@@ -43,7 +43,17 @@ def at_line():
         R = {r.id: r.fp.buffer(.45, join_style=2) for r in DK[z].rooms if len(part.get(r.id, ())) == 1}; tight = {i for i, *_ in Q.TIGHT[z]}; near = lambda a, b: a.intersection(b).area > .3
         o[z] = sorted(i for i, g in R.items() if i not in tight and (any(k not in part[i] and near(g, q[0]) for k, q in enumerate(cm)) or any(j != i and part[j] != part[i] and near(g, h.buffer(-.25)) for j, h in R.items())))
     return o
+@functools.lru_cache(None)
+def beside():
+    """[(door, deck, part to one side, its other doors, part to the other side, its other doors)] of all corridor bulkheads, built and proposed. If the door is blocked the two parts are one: to hold the air of the rest all the other doors of the part on the sound side have to shut, not only the nearest"""
+    import arch_q as Q; o = []
+    for z in sorted(DK, reverse=True):
+        D_ = [(A.bulk_tag(z, i), (float(p[0]), float(p[1]))) for i, (p, nn, w) in enumerate(LF.pressure(z)[0])]; new = [(r[0].split(', ')[1], (float(r[3]), float(r[4]))) for r in Q.parting() if r[1] == DK[z].no]; cut = unary_union([box(x-.25, y-2.5, x+.25, y+2.5) for _, (x, y) in new]) if new else None; g = [q for part in LF.pressure(z)[1] for q in polys(part[0].difference(cut) if new else part[0]) if q.area > 2]; D_ += new
+        of = {t: [k for _, k in sorted((q.distance(Point(p)), k) for k, q in enumerate(g))[:2] if g[k].distance(Point(p)) < 1.2] for t, p in D_}; by = {k: sorted(t for t in of if k in of[t]) for k in range(len(g))}
+        for t, p in D_: k = (of[t]+[None, None])[:2]; o.append([t, DK[z].no, *[v for i in k for v in ('' if i is None else f'{DK[z].no}-{i+1}', '' if i is None else ' '.join(q for q in by[i] if q != t))]])
+    return o
 def write():
+    with open(f'{HERE}/schedules/A_door_beside.csv', 'w', newline='') as f: w = csv.writer(f); w.writerow(['Door', 'Deck', 'Part on one side', 'Its other doors', 'Part on the other side', 'Its other doors ']); w.writerows(beside())
     with open(f'{HERE}/schedules/A_door_drive.csv', 'w', newline='') as f: w = csv.writer(f); w.writerow(COLS); w.writerows(rows())
 def check():
     r = rows(); c = collections.Counter(q[1] for q in r); return ([] if len({q[0] for q in r}) == len(r) else ['a door twice in A_door_drive.csv'])+([] if c['corridor, port from starboard'] == 8 and c['room at a bulkhead'] == 15 else ['doors missing in A_door_drive.csv'])

@@ -122,11 +122,11 @@ R120,Propellant halls,17,+24.0,-44.5,-286.4,4,cabin on the floor
 R121,Propellant halls,17,+24.0,-44.5,-243.0,4,cabin on the floor
 R124,Upper oxygen room,17,+24.0,-8.4,-300.0,8,in the wall
 R126,"Shield tank, tunnel",14,+39.0,16.5,-308.5,4,cabin on the floor
-R127,Coolant cistern,35,-47.8,-30.0,-307.2,4,cabin on the floor
-R128,Coolant cistern,35,-47.8,30.0,-307.2,4,cabin on the floor
-R129,Coolant cistern,35,-47.8,-57.2,-354.0,4,cabin on the floor
-R130,Coolant cistern,35,-47.8,57.2,-354.0,4,cabin on the floor
-R131,Coolant cistern,35,-47.8,0.0,-381.7,4,cabin on the floor
+R127,Coolant cistern,35,-47.6,-30.0,-307.2,4,cabin on the floor
+R128,Coolant cistern,35,-47.6,30.0,-307.2,4,cabin on the floor
+R129,Coolant cistern,35,-47.6,-57.2,-354.0,4,cabin on the floor
+R130,Coolant cistern,35,-47.6,57.2,-354.0,4,cabin on the floor
+R131,Coolant cistern,35,-47.6,0.0,-381.3,4,cabin on the floor
 R132,Jump drive hall,23,+0.0,38.0,-211.0,8,in the wall
 R133,Jump drive hall,23,+0.0,-38.0,-232.0,8,in the wall
 R134,Jump drive hall,32,-36.0,38.0,-243.0,8,in the wall

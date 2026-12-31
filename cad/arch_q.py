@@ -137,11 +137,11 @@ def changes():
     for r in o:          # the ways out of the 27 rooms, accepted by the Captain on 31 December
         if r[7] == 'proposed' and ('A-843' in r[8] or r[1] == '24EN100'): r[7] = 'accepted'
     for r in o:          # built since, seen in the ship model abe0095
-        w = r[1]; c = next((c for k, c in DONE if w.startswith(k)), None) or ('c43c2d9' if w == 'Outside' and r[3].startswith(OUT_) or 'sodium channel covers' in r[3] else None); r[7] = f'done, {c}' if c else 'decided, not looked for in the new hull' if w == 'Outside' else r[7]
+        w = r[1]; c = next((c for k, c in DONE if w.startswith(k) and not r[7].startswith('proposed') and r[7] != 'accepted'), None) or ('c43c2d9' if w == 'Outside' and r[3].startswith(OUT_) or 'sodium channel covers' in r[3] else None); r[7] = f'done, {c}' if c else 'decided, not looked for in the new hull' if w == 'Outside' else r[7]
     add('Garden, PD-23-18', 23, 'sign on both faces of the bow door: THIS DOOR SHUTS FIRST. IN AN ALARM USE THE THREE DOORS TO THE STERN', '0.00', '280.85', 'text 50 mm high', 'decided, wording proposed', 'PD-23-7, 8 and 9 wait 160 s, this one does not. A-608')
     for r in parting()+tight_rooms(): add(*r)
     return o
-DONE = [('R143', '3d9ab67'), ('R144', '3d9ab67'), ('R145', '3d9ab67'), ('R146', '3d9ab67'), ('R147', 'ca9c99d'), ('Reactor hall, base of the reactor', '3d9ab67'), ('Jump drive hall, front wall FW1', 'ac10f36'), ('Jump drive hall, D-23-231', 'ac10f36')]; OUT_ = ('Rear radiator bank', 'Belly panels', 'Sodium channel', 'Relief covers', 'Shutters of the reactor hall', 'Shield of the fuel cell lines')          # commits of the ship model
+DONE = [('Coolant cistern', '9e07446'), ('23ES02 Escape', '9e07446'), ('23EP02 Escape', '9e07446'), ('23EN43 Freight', '9e07446'), ('01BF01 Bridge', '9e07446, second line missing'), ('05RS', '9e07446, second line missing'), ('05RP', '9e07446, second line missing'), ('R143', '3d9ab67'), ('R144', '3d9ab67'), ('R145', '3d9ab67'), ('R146', '3d9ab67'), ('R147', 'ca9c99d'), ('Reactor hall, base of the reactor', '3d9ab67'), ('Jump drive hall, front wall FW1', 'ac10f36'), ('Jump drive hall, D-23-231', 'ac10f36')]; OUT_ = ('Rear radiator bank', 'Belly panels', 'Sodium channel', 'Relief covers', 'Shutters of the reactor hall', 'Shield of the fuel cell lines')          # commits of the ship model
 PART = [(z, x, y) for z in (0, -4) for x, y in ((-45.5, 160.), (-45.5, 201.4), (-11.8, 363.), (-4.5, 381.))]          # eight doors that part the four corridor compartments between port and starboard: deck level, x, middle of the corridor
 def parting():
     """rows for the ship model: the doors that part the corridors of decks 23 and 24, decided by the Captain on 31 December"""

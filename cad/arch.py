@@ -34,8 +34,8 @@ def deck_sheet(no, z, nm, c, pdf):
     if sc > 250: L_ += ['Furniture, wall widths and door sizes: see the enlarged plans and schedules A-6xx.']
     s.notes(L_, y-3, size=7.4, width=64); s.save(pdf)
 if __name__ == '__main__':
-    import arch_rooms, arch_sections, arch_details, arch_sched, arch_rcp, arch_life, arch_garden, arch_halls, arch_veh, arch_fab, arch_stores, arch_tanks, arch_bays, arch_fuel, arch_out, arch_shield, arch_gates, arch_jump, arch_cells, arch_safe, arch_q, arch_webs, arch_outside, arch_seats
+    import arch_rooms, arch_sections, arch_details, arch_sched, arch_rcp, arch_life, arch_garden, arch_halls, arch_veh, arch_fab, arch_stores, arch_tanks, arch_bays, arch_fuel, arch_out, arch_shield, arch_gates, arch_jump, arch_cells, arch_safe, arch_q, arch_webs, arch_outside, arch_seats, arch_locks
     K.load(); A.trim(); areas.stats(); A.life(); Y.everything(); J = [(no, deck_sheet, (no, z, nm, c)) for no, z, nm, c in A.plan_sheets(100)]
-    for m in (arch_sched, arch_rooms, arch_sections, arch_details, arch_rcp, arch_life, arch_garden, arch_halls, arch_veh, arch_fab, arch_stores, arch_tanks, arch_bays, arch_fuel, arch_out, arch_shield, arch_gates, arch_jump, arch_cells, arch_safe, arch_q, arch_webs, arch_outside, arch_seats): J += m.jobs()
+    for m in (arch_sched, arch_rooms, arch_sections, arch_details, arch_rcp, arch_life, arch_garden, arch_halls, arch_veh, arch_fab, arch_stores, arch_tanks, arch_bays, arch_fuel, arch_out, arch_shield, arch_gates, arch_jump, arch_cells, arch_safe, arch_q, arch_webs, arch_outside, arch_seats, arch_locks): J += m.jobs()
     K.run('A', 'Architectural', J, procs=2)
     if len(sys.argv) == 1: import arch_check; arch_check.main()
