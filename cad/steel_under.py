@@ -22,7 +22,7 @@ def under(pdf):
     d = s.view(440, 296, 110, 118, -1.1, -.35, 20); s.t(442, 420, 'C  Head of a column CC1, 1:20', 10, w='bold')
     draw(d, box(-1, 1.62, 1, 1.66), INK, INK, .6, 5); label(d, .75, 1.8, 'lower plate of box S-158', 2., INK, 9)
     for k in (1, -1): draw(d, box(min(k*.35, k*.38), .55, max(k*.35, k*.38), 1.62), RED, RED, .5, 6); draw(d, box(min(k*.3, k*.35), .75, max(k*.3, k*.35), .85), ORA, ORA, .5, 6)
-    draw(d, box(-.3, -.2, .3, 1.32).difference(box(-.27, -.3, .27, 1.29)), '#9aa4ab', INK, .6, 5); dim(d, (.62, 1.32), (.62, 1.62), 0, 9, '0.30'); label(d, 0, .4, 'column\n600 x 600 x 30', 2., INK, 9); label(d, -.78, 1.1, 'sleeve\n760 x 760 x 30', 2., RED, 9); label(d, .75, .8, 'guide, PTFE\non 4 sides', 2., ORA, 9)
+    draw(d, box(-.3, -.2, .3, 1.32).difference(box(-.27, -.3, .27, 1.29)), '#9aa4ab', INK, .6, 5); dim(d, (.62, 1.32), (.62, 1.62), 0, 9, '0.30'); label(d, 0, .4, 'column\n600 x 600 x 40', 2., INK, 9); label(d, -.78, 1.1, 'sleeve\n760 x 760 x 30', 2., RED, 9); label(d, .75, .8, 'guide, PTFE\non 4 sides', 2., ORA, 9)
     e = s.view(566, 330, 116, 84, -1.45, -.3, 40); s.t(568, 420, 'D  Hanger of fire mains, 1:40', 10, w='bold')
     draw(e, box(-1.4, 2.2, 1.6, 2.24), INK, INK, .6, 5); draw(e, box(-1.1, .7, 1.1, .82), BLUE, BLUE, .5, 5); [draw(e, box(x-.012, .7, x+.012, 2.2), RED, RED, .5, 5) for x in (-1, 1)]; [draw(e, Point(x, .82+r).buffer(r), 'w', INK, .7, 6) for x, r in ((-.65, .162), (-.1, .084), (.2, .084), (.5, .084), (.8, .084))]
     label(e, 0, .45, 'UPN 120, every 3.0 m', 2., BLUE, 9); label(e, 0, 1.5, 'rods M16 8.8', 2., RED, 9); label(e, 0, 2.45, 'web of roof or box', 2., INK, 9)

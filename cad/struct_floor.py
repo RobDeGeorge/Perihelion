@@ -28,12 +28,12 @@ FO2 = run('Floor FL6 under the oxygen balls', 78., 22., bl, 1.8, 25., 16., 2.)
 for n, F, t in (('Leg of a hydrogen tank on two webs', 5.23, TWF), ('Post of the drum rack on two webs', B.NR/1e3, 20.), ('Leg of an oxygen ball on two webs', B.Nb/1e3, 16.)): Lw = 2*(.6 if n[0] == 'L' else .8)+4*.05*2; check(n, 'pressed under the foot, both ways, with 25 % for uneven', F/(Lw*t)*1e3, FH, 'MPa')
 def trim():
     """hole of 1.9 x 1.9 m in the reactor hall floor: one beam FB1 is cut, trimmers hand it to its neighbours"""
-    w = (1.35*31+7.5)*G.SPB; L = 10.; P_ = w*L/2*1.0; M = w*L*L/8+P_/2*3.; return M*1e6/G.FB.Z, P_
-s_, P_ = trim(); check('Beam FB1 beside a shaft hole', 'takes half of the beam that is cut', s_, Q.FD, 'MPa')
+    w = (1.35*31+7.5)*G.SPB; L = 10.; P_ = w*L/2*1.0; M = w*L*L/8+P_/2*3.; return M*1e6/G.I(800, 0, 14, 300, 42).Z, P_
+s_, P_ = trim(); check('Beam FB1 beside a shaft hole', 'takes half of the beam that is cut, flanges with a strip 300 x 12', s_, Q.FD, 'MPa')
 JET = 1.35*.6*1.9**2; check('Anchor of a cooling shaft', f'{JET:.1f} MN from 6 bar, 16 bolts M30 8.8', JET*1e3/16, 323., 'kN')
 say(f'FL4 under the hydrogen: two plates {TF:.0f} mm, {DF} m apart, webs {TWF:.0f} mm every {SPF:.0f} m both ways. The 36 legs of three tanks press with {sum(F for F, *_ in LEGS):.0f} MN, that is {FP_["up"]:.0f} kPa over the hall. The hull under it is at -47.9 below tank 1 and at -41.4 below tank 3. Ahead of y -222 it rises to -37.3; there no tank stands and the floor is 1.0 m deep.')
 say(f'FL5 under the oxygen drums carries most: {sum(F for F, *_ in ox):.0f} MN, {FO1["up"]:.0f} kPa. FL6 at +8 under the three balls: {sum(F for F, *_ in bl):.0f} MN, {FO2["up"]:.0f} kPa, {FO2["d"]:.1f} m deep. The room below ends at -4, so there is height. Over both lies the cold floor of S-133: the steel stays warm even if a tank runs out.')
-say(f'Reactor hall: beams FB1 every {G.SPB} m along the ship and girders FG1 across it, from column to column, as under the generator cells (S-144), now over the whole hall. Two holes of 1.9 x 1.9 m let the shafts of the reactor cooling through to the cistern. If a pipe of 15 MPa bursts in a shaft, 6 bar push on its ends: {JET:.1f} MN, held by bolts into the trimmers.')
+say(f'Reactor hall: beams FB1 every {G.SPB} m along the ship and girders FG1 across it, from column to column, as under the generator cells (S-144), now over the whole hall. Two holes of 1.9 x 1.9 m let the shafts of the reactor cooling through to the cistern; the beam on each side of a hole gets a strip 300 x 12 on both flanges. If a pipe of 15 MPa bursts in a shaft, 6 bar push on its ends: {JET:.1f} MN, held by bolts into the trimmers.')
 # small items: jet of a cooling shaft on the cistern floor, posts of the oil pipes, steps of the bulkhead PB1
 JD = 1.9+2*11*.1; QJ = 1.35*1800/JD**2*2; SJ, TJ, DJ = 1., 25., .8; MJ = QJ*SJ*5.**2/8; ZJ = (DJ*1e3*50*TJ+20*(DJ*1e3)**2/6)
 check('Floor of the cistern under a shaft', f'jet of 1.8 MN taken twice, {QJ:.0f} kPa, webs 800', MJ*1e6/ZJ, FH, 'MPa'); check('Plate there, 25', 'between webs', QJ/1e3*(SJ*1e3)**2/12/(TJ**2/6), FH, 'MPa')

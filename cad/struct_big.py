@@ -18,7 +18,7 @@ HT = C-F-1.; TY = [-381., -375., -369., -363., -357., -333., -327., -321.]; GAP 
 # the gap round the dome is carried by a double truss at each end: 9 m of it each, plus 1.5 m to its neighbour
 TRUSS = {'TT1': 6., 'TT2': 10.5}; D = {}
 say(f'Trusses across the ship stand in the water, as deep as the tank ({HT:.0f} m between the middles of their chords), so the water passes and the view from the tunnel stays open. They rest on the double wall at x {XS} on both sides (x 34 to 37, between the reactor hall and the heat exchanger halls) and reach {HX-XS:.1f} m past it to the side of the tank.')
-SIZES = {'TT1': dict(ch=(900, 35), dg=(900, 40), po=(900, 50)), 'TT2': dict(ch=(1200, 50), dg=(1200, 50), po=(1200, 60))}
+SIZES = {'TT1': dict(ch=(900, 35), dg=(900, 48), po=(900, 62)), 'TT2': dict(ch=(1200, 50), dg=(1200, 56), po=(1200, 65))}
 for n, b in TRUSS.items():
     w = (QF+QR)*b; a, c = XS, HX-XS; Mn = w*c*c/2; Mm = w*a*a/2-Mn; z = SIZES[n]; ld = lambda i: math.hypot(XN[i+1]-XN[i], HT)
     N = max(Mn, Mm)/HT; A, T, _ = box(*z['ch'], XN[1]-XN[0]); K = box(*z['ch'], XN[1]-XN[0])[2]; check(f'{n} chord', f'{z["ch"][0]} box, {N/1e3:.0f} MN', N, K, 'kN')
@@ -35,7 +35,7 @@ say(f'The end room of the tunnel (y -314 to -306, 9.2 m wide) has no space for a
 g = Deep('TG3', 3000, 25, 700, 40); lg = GAP[1]-GAP[0]; wg = QF*4; mg = wg*lg*lg/8; check('TG3 girder under the dome', f'{lg:.0f} m, every 4.0 m', mg*1e6/g.Z, g.fy, 'MPa'); check('TG3 girder under the dome', 'shear', wg*lg/2*1e3/g.Av, g.fy/math.sqrt(3), 'MPa'); TG3 = g
 TS2 = Sec('TS2', 600, 25, 380, 18, 280, 32, STEEL_HULL); ws = QF*.6; ms = ws*36/10; check('TS2 floor stiffener', '6.0 m, every 0.60 m', ms*1e6/TS2.Zf, TS2.fy, 'MPa'); me_ = ws*(Y1-YR)**2/8; check('TS2 under the end room', f'{Y1-YR:.0f} m, every 0.60 m', me_*1e6/TS2.Zf, TS2.fy, 'MPa'); check('TP25 tank floor', 'bending between stiffeners', QF/1e3*600**2/(2*25**2), FH, 'MPa')
 say(f'Floor: 25 mm S690QL, stiffeners T 380 x 18 + 280 x 32 every 0.60 m from truss to truss, {ms*1e6/TS2.Zf:.0f} MPa. In the gap girders TG3, {g.h:.0f} deep, hang under the floor every 4.0 m in the {F-32:.0f} m between the tank and the reactor hall: {mg:,.0f} kNm.')
-qs = 1.35*WA; f3 = Deep('TF3', 2200, 25, 600, 40); mf = qs*6*HW**2/(9*math.sqrt(3)); check('TF3 frame on the sides', f'{HW:.0f} m of water, every 6.0 m', mf*1e6/f3.Z, f3.fy, 'MPa'); m2 = qs*.6*36/10; check('TS2 on the sides', '6.0 m between frames', m2*1e6/TS2.Zf, TS2.fy, 'MPa'); TF3 = f3
+qs = 1.35*WA; f3 = Deep('TF3', 2200, 25, 600, 45); mf = qs*6*HW**2/(9*math.sqrt(3)); check('TF3 frame on the sides', f'{HW:.0f} m of water, every 6.0 m', mf*1e6/f3.Z, f3.fy, 'MPa'); m2 = qs*.6*36/10; check('TS2 on the sides', '6.0 m between frames', m2*1e6/TS2.Zf, TS2.fy, 'MPa'); TF3 = f3
 say(f'Sides and ends: 25 mm plate with TS2 lying every 0.60 m, frames TF3, {f3.h:.0f} deep, every 6.0 m from floor to roof: {mf:,.0f} kNm, {mf*1e6/f3.Z:.0f} MPa.')
 nw = (QF+QR)*HX; tw = 25.; SW = Sec('SW2', 800, tw, 290, 14, 220, 30, STEEL_HULL); i_ = math.sqrt(SW.I/SW.A); l_ = 4000/i_/93.9*math.sqrt(690/235); p_ = .5*(1+.49*(l_-.2)+l_*l_); cap = 2*SW.A/.8*FH/1e3/(p_+math.sqrt(p_*p_-l_*l_)); gap_l = (GAP[1]-GAP[0])/2+3
 check('SW2 double wall', 'load per metre, 4.0 m between levels', nw, cap, 'kN/m'); R2 = D['TT2']['R']; check('SW2 under a TT2', 'spread over 10.5 m by the wall', R2/10.5, cap, 'kN/m')
@@ -49,8 +49,8 @@ K = _H.CIST; CH = K['z1']-K['z0']; TR = 10.; VC = 2*K['hx']*(K['y1']-K['y0'])*CH
 head('14  Coolant cistern, floor at -48 (S-133)')
 cw = 1.35*(9.81*CH+6); say(f'Empty in service. If the reactor is drained into it and it fills up, {VC:,.0f} m³ stand {CH:.0f} m deep: {9.81*CH:.0f} kPa on the floor. Its 96 columns stand 10 x 10 m.')
 QH = 1.35*(6+25)+1.5*5; NC = QH*TR*TR; A, Tc, Pc = box(500, 25, CH); check('CC4 column in the cistern', f'10 x 10 m of reactor hall floor, {CH:.0f} m', NC, Pc, 'kN'); say(f'The columns carry the floor of the reactor hall, taken as 25 kPa for machines: {QH:.0f} kPa, {NC:,.0f} kN each. A box 500 x 25 holds {Pc:,.0f}. The weight of the reactor itself is not known.')
-NS = nw*TR; A5, T5, P5 = box(1500, 70, CH); check('CC5 column in line with the double wall', 'every 10 m', NS, P5, 'kN')
-say(f'The double wall ends on the roof of the cistern at x {XS}. The model has columns at x 35 there, so these two rows (16 columns) take {NS/1e3:.0f} MN each and become boxes 1,500 x 70 in S690QL: {P5/1e3:.0f} MN. The other way is to run the wall on through the cistern with arches in it.')
+NS = nw*TR; A5, T5, P5 = box(1500, 75, CH); check('CC5 column in line with the double wall', 'every 10 m', NS, P5, 'kN')
+say(f'The double wall ends on the roof of the cistern at x {XS}. The model has columns at x 35 there, so these two rows (16 columns) take {NS/1e3:.0f} MN each and become boxes 1,500 x 75 in S690QL: {P5/1e3:.0f} MN. The other way is to run the wall on through the cistern with arches in it.')
 # ------------------------------------------------ 15 propellant
 H = _H.PROP; head('15  Liquid hydrogen and oxygen (S-133)'); PT = []; PG = .30                          # MPa: filling pressure of the tanks over cabin pressure
 for x, y, r, t in H['tanks']:
@@ -81,5 +81,7 @@ say(f'Through the foam glass come {qi:.0f} W/m², so the steel floor stays at {t
 KT = {n: (2*2*HX*box(*z['ch'], 1.)[0]+2*(sum(math.hypot(XN[i+1]-XN[i], HT) for i in range(5))*box(*z['dg'], 1.)[0]+5.5*HT*box(*z['po'], 1.)[0]))*Q.RHO/1e9 for n, z in SIZES.items()}; KTOT = len(TY)*KT['TT1']+len(TT2Y)*KT['TT2']+(2*(HX*2+Y1-Y0)*(C-F)+2*HX*(Y1-Y0))*(25*7.85+TS2.kg/.6)/1e3+2*(Y1-Y0)*68*2*(25*7.85+Q.F1.kg/.8)/1e3
 LINES.insert(next(i for i, l in enumerate(LINES) if l.startswith('#14')), f'Steel: {KT["TT1"]:,.0f} t for a TT1, {KT["TT2"]:,.0f} t for a TT2; with floor, sides and the double wall about {round(KTOT, -2):,.0f} t.')
 bad = [c for c in CHECKS if c[2] > c[3]]
+OWN = list(CHECKS)      # only the checks of this module; others add theirs to CHECKS later
+
 if __name__ == '__main__':
     print('\n'.join(LINES)); [print(f'{a:36s} {b:42s} {d:10.0f} {c:10.0f} {u:5s} {d/c:5.2f}', '<<<' if d > c else '') for a, b, d, c, u in CHECKS]

@@ -47,17 +47,19 @@ head('5  Deck plate and stiffeners'); sp = 533.; qp = (1.35*(.77+.60)+1.5*LIVE['
 ST = Sec('ST1', 40*TD, TD, 100, 10, 30, 10, STEEL_DECK); qs = qp*sp; Mst = qs*S**2/10; say(f'ST1, T 100 x 10 + 30 x 10, every 533 mm, spanning 1.60 m between beams: {qs:.1f} kN/m under plant, M = {Mst/1e6:.1f} kNm, {Mst/ST.Zf:.0f} MPa. Plate between them {sbp:.0f} MPa plus tie {tie:.0f} MPa.'); check('ST1 deck stiffener', 'bending, plant load', Mst/ST.Zf, ST.fy, 'MPa')
 # ------------------------------------------------ 6 deck beams
 head('6  Deck beams DB1 to DB6, every 1.60 m or 0.80 m'); DMAX = (SLAB-FINISH)*1000
-DB = [Sec('DB1', 400, TD, 235, 8, 100, 12, STEEL_DECK), Sec('DB2', 400, TD, 230, 10, 150, 16, STEEL_DECK), Sec('DB3', 400, TD, 225, 12, 200, 25, STEEL_DECK), Sec('DB4', 400, TD, 220, 15, 280, 32, STEEL_DECK)]
+DB = [Sec('DB1', 400, TD, 235, 8, 100, 12, STEEL_DECK), Sec('DB2', 400, TD, 230, 10, 150, 16, STEEL_DECK), Sec('DB3', 400, TD, 225, 14, 200, 25, STEEL_DECK), Sec('DB4', 400, TD, 220, 15, 280, 32, STEEL_DECK)]
 assert all(b.h <= DMAX for b in DB); say(f'Depth allowed: {SLAB*1000:.0f} less {FINISH*1000:.0f} finish = {DMAX:.0f} mm. Load per beam 1.60 x (1.35 x {G_K} + 1.5 x live), simply supported. Limits: yield with the tie force in the beam and its plate, live load deflection span/300, total span/200.')
 DB5 = Sec('DB5', 400, TD, 410, 14, 260, 30, STEEL_DECK); DB6 = Sec('DB6', 400, TD, 390, 22, 460, 50, STEEL_DECK); DB += [DB5, DB6]       # long rooms only: they hang 170 mm into the 300 mm ceiling void
 CHOICE = [(b, FRAME) for b in DB[:5]]+[(DB5, FRAME/2), (DB6, FRAME/2)]
 def beam_util(b, span, live, tied=True, every=FRAME):
     """(strength, live deflection, total deflection) of beam b as parts of 1; span in m, live in kPa, every = spacing in m"""
     l = span*1000; qu = (1.35*G_K+1.5*live)*every; ql, qg = live*every, G_K*every; at = Nt*every*1000/(every*1000*TD+b.kg*1e6/RHO) if tied else 0.; k = 5*l**4/(384*E*b.I); return (qu*l*l/8/b.Zf+at)/b.fy, ql*k/(l/300), (ql+qg)*k/(l/200)
+EVERY = .8         # Captain, 31 December: loads of every day take at most 80 % of the strength; limits of sag stay whole
+def fits(b, span, live, tied=True, every=FRAME): u = beam_util(b, span, live, tied, every); return max(u[0]/EVERY, u[1], u[2]) <= 1
 def pick_beam(span, live, tied=True):
     """(lightest beam, spacing) that carries it, or None: then a pillar line is needed"""
-    return next(((b, e) for b, e in CHOICE if max(beam_util(b, span, live, tied, e)) <= 1), None)
-def max_span(b, live, tied=True, every=FRAME): s = 1.; [s := s+.05 for _ in range(400) if max(beam_util(b, s+.05, live, tied, every)) <= 1]; return s
+    return next(((b, e) for b, e in CHOICE if fits(b, span, live, tied, e)), None)
+def max_span(b, live, tied=True, every=FRAME): s = 1.; [s := s+.05 for _ in range(400) if fits(b, s+.05, live, tied, every)]; return s
 def freq(b, span, every=FRAME, live=1.): return math.pi/2*math.sqrt(E*1e6*b.I*1e-12/((G_K+live)*1000/9.81*every*span**4))      # Hz, simply supported, with 1 kPa of live load
 SPANS = [(b.name+(' every 0.80' if e < FRAME else ''), [max_span(b, q, every=e) for q in (2.5, 5, 10, 12, 30)]) for b, e in CHOICE]
 say('Longest span in m under 2.5 / 5 / 10 / 12 / 30 kPa:  '+';  '.join(f'{n} '+' / '.join(f'{x:.1f}' for x in v) for n, v in SPANS)+'.')
@@ -69,10 +71,10 @@ for t_, sp_, w_, h_ in (('Water plant', 10.05, 3.4, 2.6), ('Recycling plant', 8.
 SLV2 = list(__import__('csv').DictReader(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'schedules/mech_hull_sleeves.csv')))); w_ = max(float(q['mm']) for q in SLV2)
 say(f'{len(SLV2)} pipe sleeves of set M go through the hull plate, the largest {w_:.0f} mm, all between two frames (places in schedules/mech_hull_sleeves.csv). Each cuts {w_*TP:,.0f} mm² of plate. An insert plate {2*TP:.0f} mm thick and {2*w_:.0f} mm round puts the same area back.')
 b_, e_ = pick_beam(12.3, 30); u_ = beam_util(b_, 12.3, 30, every=e_); check(f'{b_.name} every {e_:.2f} m, tank room', 'worst of stress and deflection, 12.3 m, 30 kPa', max(u_)*100, 100, '%'); qt = (1.35*(.77+.60)+1.5*30)/1000; check('DP10 under a tank', 'bending, 30 kPa, with tie', qt*sp**2/(2*TD**2)+tie, FD, 'MPa'); check('ST1 under a tank', 'bending, 30 kPa', qt*sp*S**2/10/ST.Zf, ST.fy, 'MPa')
-Ap = math.pi*(168.3**2-(168.3-20)**2)/4; ip = math.sqrt(168.3**2+148.3**2)/4; lam = 3700/ip/93.9*math.sqrt(355/235); ph = .5*(1+.21*(lam-.2)+lam**2); NPL = Ap*FD/1e3/(ph+math.sqrt(ph**2-lam**2));
+Ap = math.pi*(168.3**2-(168.3-25)**2)/4; ip = math.sqrt(168.3**2+143.3**2)/4; lam = 3700/ip/93.9*math.sqrt(355/235); ph = .5*(1+.21*(lam-.2)+lam**2); NPL = Ap*FD/1e3/(ph+math.sqrt(ph**2-lam**2));
 say(f'DB5 and DB6 are {DB5.h:.0f} mm deep and hang {DB5.h-DMAX:.0f} mm into the ceiling void of long rooms; ducts there run beside them. Beams every 0.80 m carry the long spans, so no room on a designed deck has a pillar.'); say(f'The longest beam, DB5 over 17 m, swings at {freq(DB5, 17., .8):.1f} Hz with 1 kPa on it; the aim is 3 Hz or more, so that walking is not felt.')
 # holes for pipes in the web: shear on what is left of it, and the bending of the two halves beside a round hole (0.45 of the diameter counts), at the end of the beam and at its longest span. Under tanks (30 kPa) the end would be at 138 %, so holes there only in the middle half, where the shear is half
-HOLE = 110; HWEB = dict(DB1=(235, 8, 100, 12), DB2=(230, 10, 150, 16), DB3=(225, 12, 200, 25), DB4=(220, 15, 280, 32), DB5=(410, 14, 260, 30), DB6=(390, 22, 460, 50)); hole_ = []
+HOLE = 110; HWEB = dict(DB1=(235, 8, 100, 12), DB2=(230, 10, 150, 16), DB3=(225, 14, 200, 25), DB4=(220, 15, 280, 32), DB5=(410, 14, 260, 30), DB6=(390, 22, 460, 50)); hole_ = []
 for b, e in CHOICE:
     hw, tw, bf, tf = HWEB[b.name]; r_ = (hw-HOLE)/2
     for q in (2.5, 5, 10, 12, 30):
@@ -80,7 +82,7 @@ for b, e in CHOICE:
 h_ = max(hole_); check('Hole 110 in a beam web', f'{h_[1]} every {h_[2]:.2f} m, {h_[3]:g} kPa, {h_[4]:.1f} m', h_[0], 100, '%')
 def pillar(q, span, n):
     """PL1 and PG1 for the few pillars that are left: q live load kPa, span of the room and number of parts it is cut into"""
-    N = (1.35*G_K+1.5*q)*span/n*1.25*3.2; check('PL1 pillar, tube 168.3 x 10', f'buckling, {span:.1f} m in {n} parts, {q:g} kPa', N, NPL, 'kN'); check('PG1 girder (DB4)', 'bending over 3.2 m, same place', N*3.2/8*1e6/DB[3].Zf, DB[3].fy, 'MPa')      # 1.25: middle support of a beam that runs through
+    N = (1.35*G_K+1.5*q)*span/n*1.25*3.2; check('PL1 pillar, tube 168.3 x 12.5', f'buckling, {span:.1f} m in {n} parts, {q:g} kPa', N, NPL, 'kN'); check('PG1 girder (DB4)', 'bending over 3.2 m, same place', N*3.2/8*1e6/DB[3].Zf, DB[3].fy, 'MPa')      # 1.25: middle support of a beam that runs through
 # ------------------------------------------------ 7 corridor bulkheads
 head('7  Corridor and party bulkheads LB1, LB2, PW1'); TW, TW2 = 8., 10.
 LB = Sec('LB1', 2*15*math.sqrt(235/355)*TW, TW, 100, 8, 80, 10, STEEL_DECK); LB2 = Sec('LB2', 2*15*math.sqrt(235/355)*TW2, TW2, 120, 10, 100, 12, STEEL_DECK); TRIB, W_OWN = 7.6, .85*3.7*1.35       # m of floor on a wall beside the deepest rooms; own weight of a wall, kN/m a storey
@@ -93,8 +95,8 @@ def wall_tanks(q): return wall_load(ND-NTK)+NTK*(TRIB*1.35*G_K+W_OWN+1.5*q)     
 say(f'LB1: 8 mm plate, T 100 x 8 + 80 x 10 every 533 mm. Strip of one stiffener: A = {LB.A:.0f} mm², i = {a_[0]:.0f} mm, slenderness {a_[1]:.2f}, factor {a_[2]:.2f} (curve c): {NB:.0f} kN/m. LB2, decks 9 to 13: 10 mm plate, T 120 x 10 + 100 x 12: {NB2:.0f} kN/m.')
 say(f'A wall carries at most {TRIB} m of floor. Under {nl} decks {wall_load(nl):.0f} kN/m, under all {ND} {wall_load(ND):.0f}, if pressure is lost on both sides. Beside the tank rooms, with a 3 m tank tight against the wall on {NTK} decks, {NTs:.0f}.'); check('LB1 bulkhead, decks 3 to 8', f'buckling under {nl} decks', wall_load(nl), NB, 'kN/m'); check('LB2 bulkhead, decks 9 to 13', f'buckling, {NTK} tanks against the wall', NTs, NB2, 'kN/m')
 # a corridor wall stands up to 1.1 m outside the one above: the party walls carry the load across, down by weight and up by the pressure on the roof
-LEAN = 1.10; hw_ = 3700.; hold = PD*5.6*1000; Np = wall_tanks(WT_AVG*TRIB)*WEB; Nu = hold*WEB; Nm = max(Np, Nu); taup = Nm*1e3/(hw_*TW2); sgp = Nm*LEAN*1e6/(TW2*hw_**2/6); vmp = math.sqrt(sgp**2+3*taup**2); lim = .58*FD*.6
-say(f'The tower grows {LEAN:.2f} m a side at every deck, so a corridor wall never stands on the one below. The party walls PW1, 3.7 m deep plates of 10 mm every 4.80 m, carry the load across the step: {Np:.0f} kN down beside tanks without pressure, {Nu:.0f} kN up with pressure on the roof. Shear {taup:.0f} MPa, limit {lim:.0f} with buckling; bending {sgp:.0f} MPa; together {vmp:.0f}.')
+LEAN = 1.10; TWP = 14.; hw_ = 3700.; hold = PD*5.6*1000; Np = wall_tanks(WT_AVG*TRIB)*WEB; Nu = hold*WEB; Nm = max(Np, Nu); taup = Nm*1e3/(hw_*TWP); sgp = Nm*LEAN*1e6/(TWP*hw_**2/6); vmp = math.sqrt(sgp**2+3*taup**2); lim = .58*FD*.6
+say(f'The tower grows {LEAN:.2f} m a side at every deck, so a corridor wall never stands on the one below. The party walls PW1, 3.7 m deep plates of 14 mm every 4.80 m, carry the load across the step: {Np:.0f} kN down beside tanks without pressure, {Nu:.0f} kN up with pressure on the roof. Shear {taup:.0f} MPa, limit {lim:.0f} with buckling; bending {sgp:.0f} MPa; together {vmp:.0f}.')
 check('PW1 party wall, tower', 'shear at the step, larger of up and down', taup, lim, 'MPa'); check('PW1 party wall, tower', 'bending and shear together', vmp, FD, 'MPa'); Ax = 2*250*30+200*TW2; say(f'Where the walls cross, two flats 250 x 30 (CS1) bring {Nm:.0f} kN from one into the other: {Nm*1e3/Ax:.0f} MPa.'); check('CS1 at the crossing', 'crushing', Nm*1e3/Ax, 345., 'MPa')
 # ------------------------------------------------ 8 roofs
 head('8  Pressure roofs RB1, every 1.60 m'); RB = Sec('RB1', 640, TP, 400, 16, 200, 25, STEEL_HULL); Mrf = PD*S*6000**2/10/1e6; say(f'Flat roofs lift with {PD*1000:.0f} kPa. Beams above the ceiling span 6.0 m from hull to corridor wall: M = {Mrf:.0f} kNm, {Mrf*1e6/RB.Zf:.0f} MPa.'); check('RB1 roof beam', 'bending, 6.0 m', Mrf*1e6/RB.Zf, RB.fy, 'MPa')
@@ -113,14 +115,14 @@ say(f'Decks 23 and 24 stand on these roofs: 2 x (1.35 x {G_K:.2f} + 1.5 x 12) an
 def box_col(a, t, L, fy):
     """capacity in kN of a square tube a x t mm, L mm long, buckling curve b"""
     A = a*a-(a-2*t)**2; i = math.sqrt((a*a+(a-2*t)**2)/12); l = L/i/93.9*math.sqrt(fy/235); p = .5*(1+.34*(l-.2)+l*l); return A*fy/1e3/(p+math.sqrt(p*p-l*l)), A, l
-CC1, CA1, cl1 = box_col(600, 30, 16000., 345.)
+CC1, CA1, cl1 = box_col(600, 40, 16000., 345.)
 def _wide(v): return max((v[i+1]-v[i-1])/2 for i in range(1, len(v)-1)), max(b-a for a, b in zip(v, v[1:]))
 HALLT = {}
 for nm_, xs, ys in (('Vehicle hold', (7., *_B.HALL_COLS['Vehicle hold']['x'], 70.), (176., *_B.HALL_COLS['Vehicle hold']['y'], 262.)), ('Cold store', (-42., -8.5, 8.5, 42.), (266., *_B.HALL_COLS['Cold store']['y'], 326.)), ('Cold store, dock', (-50., -8.5, 8.5, 50.), (266., 275., 284.))):
-    (tx, sx_), (ty, sy_) = _wide(xs), _wide(ys); N_ = QH*tx*ty; w_ = QH*ty; Mh = w_*sx_**2/8; ch = {'Cold store, dock': ('HT2', 700*70)}.get(nm_, ('HT1', 550*60)); HALLT[nm_] = dict(N=N_, span=sx_, w=w_, chord=ch, M=Mh)
-    say(f'{nm_}: a column carries {tx:.1f} x {ty:.1f} m, {N_:,.0f} kN. The truss across spans {sx_:.1f} m with {w_:.0f} kN/m: {Mh:,.0f} kNm, {Mh/HT:,.0f} kN in a chord.'); check('CC1 column 600 x 600 x 30', f'buckling over 16 m, {nm_.lower()}', N_, CC1, 'kN'); check(f'{ch[0]} truss chord', f'{sx_:.1f} m, {nm_.lower()}', Mh/HT*1e3/ch[1], 650/1.1, 'MPa')
+    (tx, sx_), (ty, sy_) = _wide(xs), _wide(ys); N_ = QH*tx*ty; w_ = QH*ty; Mh = w_*sx_**2/8; ch = {'Cold store, dock': ('HT2', 700*85)}.get(nm_, ('HT1', 550*75)); HALLT[nm_] = dict(N=N_, span=sx_, w=w_, chord=ch, M=Mh)
+    say(f'{nm_}: a column carries {tx:.1f} x {ty:.1f} m, {N_:,.0f} kN. The truss across spans {sx_:.1f} m with {w_:.0f} kN/m: {Mh:,.0f} kNm, {Mh/HT:,.0f} kN in a chord.'); check('CC1 column 600 x 600 x 40', f'buckling over 16 m, {nm_.lower()}', N_, CC1, 'kN'); check(f'{ch[0]} truss chord', f'{sx_:.1f} m, {nm_.lower()}', Mh/HT*1e3/ch[1], 650/1.1, 'MPa')
 sy_ = 16.2; w_ = QH*9.; check('HT3 truss along the ship', 'chord 250 x 40, 16.2 m, every 9 m', w_*sy_**2/8/HT*1e3/(250*40), 690/1.1, 'MPa')
-say(f'CC1: square tube 600 x 600 x 30, S355, 16 m tall, slenderness {cl1:.2f}, holds {CC1:,.0f} kN. With 90 mm of fire board, guard and cladding it is 0.90 m square. In the cold store, at -24 °C, it is S355NL, tough to -50 °C.')
+say(f'CC1: square tube 600 x 600 x 40, S355, 16 m tall, slenderness {cl1:.2f}, holds {CC1:,.0f} kN. With 90 mm of fire board, guard and cladding it is 0.90 m square. In the cold store, at -24 °C, it is S355NL, tough to -50 °C.')
 FT = max(v['N'] for v in HALLT.values()); check('CC1 base plate', '1200 x 1200 on the deck, pressure', FT*1e3/1200**2, 345., 'MPa'); say(f'The foot brings up to {FT:,.0f} kN into the floor at -24 m. What carries it further down is not designed: open point.')
 # ------------------------------------------------ 12 floor and sides of the water tanks
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source')); import halls as _H; TKW = _H.TANK
@@ -156,9 +158,9 @@ say(f'The wall at {XB} m takes up to {RB_:,.0f} kN per metre: 25 mm plate with F
 RA = max(q['Rb'] for q in TANKG if q['y'] < TKW['yg']); SLV, LIG = 350, 150; na, nb = (q*1e3/(t_*1e3*LIG/(SLV+LIG)) for q, t_ in ((RA, 25), (RB_, 40)))
 check('PB1 between sleeves', 'aft of y 246, 25 plate, net section', na, FH, 'MPa'); check('PB1 between sleeves', 'y 246 to 276, 40 insert plate', nb, FH, 'MPa')
 say(f'Ducts pass this wall in round sleeves up to {SLV} mm with {LIG} mm of plate between them (M-504), so 30 % of the plate is left: {na:.0f} MPa in 25 mm aft of y 246. From y 246 to 276 a 40 mm insert plate 0.90 m high stands round the sleeves: {nb:.0f} MPa. No sleeve cuts a frame F1. The frames stand at y 172.00 + n x 1.60, three sleeves at most between two of them.')
-R54 = max(q['Ri'] for q in TANKG); check('LB2 at 54.9 m', 'load per metre', R54, 2034., 'kN/m'); KGT = sum((tank_hull(TKW['y0']+ST_*(i+.5))-tank_in(TKW['y0']+ST_*(i+.5)))*(TG2 if TKW['yg'] <= TKW['y0']+ST_*(i+.5) < TKW['cells'][2] else TG1).kg for i in range(int((TKW['y1']-TKW['y0'])/ST_)))/1e3
-DOORC = (179.2, 220.8, 252.8); CC2, CA2, cl2 = box_col(600, 40, 16000., 650/1.1); _r = lambda y: min(TANKG, key=lambda q: abs(q['y']-y))['Rb']; Nd = max(_r(y) for y in DOORC)*3.2*1.5; check('CC2 beside a door', '4.80 m of wall, 16 m tall, S690', Nd, CC2, 'kN')
-say(f'At y 179.2, 220.8 and 252.8 a door of the hold stands where a column would be. The column is left out below the head of the door; the 25 mm wall plate above carries its load to the two next to it. These are CC2, 600 x 600 x 40 in S690QL: {Nd:,.0f} of {CC2:,.0f} kN.')
+R54 = max(q['Ri'] for q in TANKG); LBT = Sec('LB2', 2*15*math.sqrt(235/355)*12, 12, 120, 10, 100, 12, STEEL_DECK); check('LB2 at 54.9 m, plate 12', 'load per metre', R54, wall_cap(LBT)[0], 'kN/m'); KGT = sum((tank_hull(TKW['y0']+ST_*(i+.5))-tank_in(TKW['y0']+ST_*(i+.5)))*(TG2 if TKW['yg'] <= TKW['y0']+ST_*(i+.5) < TKW['cells'][2] else TG1).kg for i in range(int((TKW['y1']-TKW['y0'])/ST_)))/1e3
+DOORC = (179.2, 220.8, 252.8); CC2, CA2, cl2 = box_col(600, 50, 16000., 650/1.1); _r = lambda y: min(TANKG, key=lambda q: abs(q['y']-y))['Rb']; Nd = max(_r(y) for y in DOORC)*3.2*1.5; check('CC2 beside a door', '4.80 m of wall, 16 m tall, S690', Nd, CC2, 'kN')
+say(f'At y 179.2, 220.8 and 252.8 a door of the hold stands where a column would be. The column is left out below the head of the door; the 25 mm wall plate above carries its load to the two next to it. These are CC2, 600 x 600 x 50 in S690QL: {Nd:,.0f} of {CC2:,.0f} kN.')
 say(f'Girders alone: {KGT:,.0f} t in each tank. Not covered: waves in the tank when the ship pushes sideways, and the levels under the walls.')
 def finish(worst_membrane):
     """the lines that need the real geometry"""

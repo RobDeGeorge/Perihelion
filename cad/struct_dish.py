@@ -8,7 +8,7 @@ N0 = len(CHECKS); MPT = 1.35
 #       foot x, y, roof, r of the mast, MNm, MN at the foot (3D CAD set), t, m to the pivot, swings of the mast alone, room under it, corners of the room, corners that are hull
 DISH = {1: dict(x=-27.5, y=176., z=72., r=1.4, M=.45, N=.406, m=38., L=11.7, f=9.5, room='06TK04', use='corner lounge', P=[(-24.31, 176.91), (-19.35, 176.91), (-19.35, 170.91), (-23.9, 170.91), (-30.5, 177.51), (-29.55, 182.68), (-23.43, 181.69)], ang=45.),
         2: dict(x=38.5, y=176., z=56., r=1.8, M=.75, N=.568, m=53., L=12.8, f=10.5, room='10TS01', use='medbay', P=[(40.38, 174.79), (36.33, 198.14), (30.42, 197.12), (34.47, 173.76)], ang=9.84)}
-HW = 6.; FT = dict(d=520., t=25., b=300., tf=30.)          # foot beam: web, flange; the roof plate is the upper flange
+HW = 6.; FT = dict(d=520., t=30., b=300., tf=30.)          # foot beam: web, flange; the roof plate is the upper flange
 def sec(d, t, b, tf, bp=640., tp=25.):
     a = [(bp*tp, tp/2), (d*t, tp+d/2), (b*tf, tp+d+tf/2)]; A = sum(q for q, _ in a); c = sum(q*y for q, y in a)/A; I = bp*tp**3/12+t*d**3/12+b*tf**3/12+sum(q*(y-c)**2 for q, y in a); return I/1e12, I/max(c, tp+d+tf-c)/1e9
 IF, ZF = sec(**FT); IR = Q.RB.I/1e12

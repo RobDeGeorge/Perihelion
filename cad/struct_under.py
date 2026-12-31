@@ -12,7 +12,7 @@ for q in BX:
     p = q['s'][20.]; cap = min(FH, 4*math.pi**2*E/12/.91*(20./400.)**2/1.1); check(f'{q["n"]}, floor 20 and hull 25', f'{p[3]:.1f} m deep there, x {p[4]+q["m"]:.0f}, y {p[5]:.0f}', p[0], cap, 'MPa')
     g = q['grid']; lim = min(FH/math.sqrt(3), 1e9); q['tw'] = {}
     for nm, sel in (('deep', [p for p in g if p[3] >= 6]), ('shallow', [p for p in g if p[3] < 6])):
-        v = max(sel, key=lambda p: p[1]); vc = lambda t: min(FH/math.sqrt(3), 5.34*math.pi**2*E/12/.91*(t/1000)**2/1.1); tw = next(t for t in (16., 20., 25., 30., 40., 50.) if v[1]*WS/t*1e3 <= .85*vc(t)); q['tw'][nm] = tw
+        v = max(sel, key=lambda p: p[1]); vc = lambda t: min(FH/math.sqrt(3), 5.34*math.pi**2*E/12/.91*(t/1000)**2/1.1); tw = next(t for t in (16., 20., 25., 30., 40., 50.) if v[1]*WS/t*1e3 <= .8*vc(t)); q['tw'][nm] = tw
         check(f'{q["n"]}, webs {tw:.0f}', f'{"6 m deep and more" if nm == "deep" else "less than 6 m deep"}, every {WS:.0f} m, x {v[4]+q["m"]:.0f}, y {v[5]:.0f}', v[1]*WS/tw*1e3, vc(tw), 'MPa')
     ed = [p[1]*p[3] for p in g if (p[6] == 1 and abs(abs(p[4])-q['hx']) < 1.6) or (p[6] == 2 and min(abs(p[5]-q['y0']), abs(p[5]-q['y1'])) < 1.6)]; q['R'] = max(ed); check(f'{q["n"]}, wall PB2 at its edges', f'plate 20, pulled with {q["R"]:.1f} MN/m', q['R']/20*1e3, FH, 'MPa')
     A = 2*q['hx']*(q['y1']-q['y0']); dm = float(np.mean([p[3] for p in g])); q['dm'] = dm; web = float(np.mean([p[3]*q['tw']['deep' if p[3] >= 6 else 'shallow'] for p in g])); q['W'] = q['k']*A*(20*1.35+2*web/WS*1.15)*7.85e-3

@@ -97,18 +97,20 @@ class Sheet:
         row = row or size*.62; W_ = sum(c[1] for c in cols); y0 = y
         if head: s.t(x, y+1.5, head, size+3, w='bold')
         s.p.add_patch(plt.Rectangle((x, y-row*1.25), W_, row*1.25, fc='#e6eaee', ec='none', zorder=0))
-        def put(vals, y, h, w='normal'):
+        use = s.no[:2] == 'S-' and cols[-1][0] == 'Use'; full = lambda r: use and str(r[-1]).endswith('%') and float(r[-1][:-1]) >= 80; RD = '#c0392b'
+        def put(vals, y, h, w='normal', col=None):
             q = x
             for v, (n, cw, al) in zip(vals, cols):
                 v = '' if v is None else str(v); f = size; est = len(v)*size*.3528*(.64 if w == 'bold' else .59)
                 if est > cw-1.6: f = size*max(.72, (cw-1.6)/est)
                 if est*f/size > (cw-1.6)*1.12: print('TABLE TEXT TOO WIDE', s.no, n, repr(v))
-                s.t(q+(1 if al == 'l' else cw/2 if al == 'c' else cw-1), y-h/2, v, f, w=w, va='center', ha={'l': 'left', 'c': 'center', 'r': 'right'}[al]); q += cw
+                s.t(q+(1 if al == 'l' else cw/2 if al == 'c' else cw-1), y-h/2, v, f, w=w, va='center', ha={'l': 'left', 'c': 'center', 'r': 'right'}[al], **({'c': col} if col else {})); q += cw
         put([c[0] for c in cols], y, row*1.25, 'bold'); y -= row*1.25; s.p.plot([x, x+W_], [y, y], c=INK, lw=.8)
-        for r in rows: put(r, y, row); y -= row; s.p.plot([x, x+W_], [y, y], c='#b8c2ca', lw=.35)
+        for r in rows: put(r, y, row, col=RD if full(r) else None); y -= row; s.p.plot([x, x+W_], [y, y], c='#b8c2ca', lw=.35)
         s.p.add_patch(plt.Rectangle((x, y), W_, y0-y, fc='none', ec=INK, lw=.9)); q = x
         for c in cols[:-1]: q += c[1]; s.p.plot([q, q], [y0, y], c='#8a959f', lw=.35)
         if y < 14: print('TABLE OFF THE SHEET', s.no, round(y))
+        if any(map(full, rows)): s.t(x, y-1, 'Red, 80 % or more: only in an accident, or by a limit of sag or swing. No further load on these parts.', 6, RD, va='top')
         return y
     def save(s, pdf): pdf.savefig(s.f); plt.close(s.f); s.f = s.p = s.r = None
 def dim(ax, a, b, off, size=7, txt=None):

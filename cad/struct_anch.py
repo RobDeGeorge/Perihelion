@@ -9,7 +9,7 @@ for r in AN:
 def boxw(b, t): return (b**4-(b-2*t)**4)/6/b
 SH = [(s*33., s*38.) for s in (1, -1)]; LS = 5.0; EW = next(q for q in W.OUT if q['m'] == 'EW1')
 check('Beam SA4 across the shaft, box 250 x 250 x 12', 'two pipes, one side cold or cut, both ways at once', math.hypot(P*1.9, P*1.9)*1e6/boxw(250, 12), FD, 'MPa')
-check('Bracket SA2, box 200 x 200 x 12', 'arm of 1.0 m from the side wall, two pipes', 2*P*1.*1e6/boxw(200, 12), FD, 'MPa')
+check('Bracket SA2, box 200 x 200 x 16', 'arm of 1.0 m from the side wall, two pipes', 2*P*1.*1e6/boxw(200, 16), FD, 'MPa')
 check('Beam SA5, box 200 x 200 x 12', 'hull shoulder and pump housing, 2.0 m between frames, two pipes', 2*P*2./4*1e6/boxw(200, 12), FD, 'MPa')
 check('Frame SA1 in the cell wall', 'channel 200 all round the hole, plate 20', P*.6/4*1e6/(.5*191e3), FD, 'MPa')
 check('Weld of a shoe', '6 mm all round, 4 x 200', P*1e3/(4*200*6*.707), 220., 'MPa'); check('Bolts M20 8.8, four a shoe', 'pulled', P/4, 141., 'kN')
