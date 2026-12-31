@@ -17,6 +17,7 @@ def floor(pdf):
     for p in P: draw(a, box(p.x-1.2, p.y-1.2, p.x+1.2, p.y+1.2), INK, 'w', .4, 8)
     for x, y, n in SH: draw(a, box(x-.95, y-.95, x+.95, y+.95), 'w', ORA, 1.2, 8); label(a, x+(-4.6 if x < 0 else 4.8), y, n, 2.2, ORA, 9)
     for k in (1, -1):
+        for y in (-375., -312.): draw(a, Point(k*31, y).buffer(.85), 'w', ORA, 1., 8); label(a, k*27.6, y+2.4, 'RHV', 1.9, ORA, 9)
         for y in (-354., -334.): label(a, k*28, y, 'generator\ncell', 1.9, SOFT, 9)
     label(a, 0, C.YC, 'reactor, 7,700 to 27,200 t\n(estimate)', 2.6, INK, 9); dim(a, (C.X0, C.Y1+1.3), (C.X1, C.Y1+1.3), 0, 9); dim(a, (C.X0-1.2, C.Y0), (C.X0-1.2, C.Y1), 0, 9); dim(a, (-22, -367.2), (22, -367.2), 0, 9)
     b = s.view(325, 385, 355, 165, -35.5, -49.5, 200); s.t(327, 566, 'B  Across the ship at y -344, looking to the bow, 1:200', 10, w='bold'); draw(b, box(-34, -32, 34, -18), '#fafbfc', SOFT, .4, 1); draw(b, box(-34, -48, 34, -36), '#eef0f2', SOFT, .4, 1); draw(b, box(-34, -36, 34, -32), 'w', INK, .5, 2)
@@ -36,7 +37,7 @@ def floor(pdf):
     s.table(510, 352, [('Mark', 13, 'l'), ('Part of FL7', 60, 'l'), ('Size, S690QL', 84, 'l')], [('', 'Middle, 44 x 44 m', 'plates 40, webs 30 every 2.5 m both ways'), ('', 'Outside', 'plates 25, webs 20 every 5.0 m both ways'), ('', 'Eight feet, circle of 22.6 m', 'cross and ring webs 50, 2.4 x 2.4 m'), ('', 'Keys against the push of the drives', '8 blocks 300 x 1,000'), ('FB1', 'Stiffeners of the upper plate', 'as on S-144, every 2.5 m'), ('', 'Weight', f'{C.W7:,.0f} t')], 6.8, head='Parts')
     s.table(510, 288, [('Foot', 20, 'r'), ('x', 24, 'r'), ('y', 28, 'r'), ('MN, still', 26, 'r'), ('MN, drives push', 34, 'r')], [(i+1, f'{x:.2f}', f'{y:.2f}', f'{C.Nv:.0f}', f'{q/C.G_:.0f}') for i, ((x, y), q) in enumerate(zip(C.FT, C.lean))], 6.4, head='Feet, heaviest reactor, without factor')
     SB.CH_(24, 200, s, C.MYF); SB.working(s, 225, 200, ['31'], 250)
-    s.key([('line', RED, '-', 'Webs 30, middle', .9), ('line', BLUE, '-', 'Webs 20, outside', .7), (INK, INK, None, 'Feet of the reactor'), ('w', ORA, None, 'Shaft of the reactor cooling')], 566)
+    s.key([('line', RED, '-', 'Webs 30, middle', .9), ('line', BLUE, '-', 'Webs 20, outside', .7), (INK, INK, None, 'Feet of the reactor'), ('w', ORA, None, 'Holes for shafts, outlets RHV')], 566)
     s.notes(['#What this is', 'The floor that carries the reactor. S-154 had only 25 kPa for it.', '#Weight', 'First estimate of the 3D CAD set. If the reactor gets lighter, the middle can be thinner.', '#Shafts and sleeves', 'A web that meets a hole ends at a frame round it, plate 30.', '#How far to trust it', 'Plate formula, first check. Heat from below is open.', '#See', 'S-133 cistern, S-144 generator cells, S-154 floors, M-251 cooling.'], 520, size=7.8, width=62); s.save(pdf)
 if __name__ == '__main__':
     import sys; from matplotlib.backends.backend_pdf import PdfPages
