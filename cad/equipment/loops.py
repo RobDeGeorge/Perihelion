@@ -50,6 +50,13 @@ def nets():
     return N
 # ---------------------------------------------------------------- frame
 key = lambda p: tuple(round(float(v), 2) for v in p)
+GRID = (([-262+.8*k for k in (5, 12, 18, 25, 32, 38, 45, 52, 58, 65, 72, 78, 85)], 1, -226.), ([-31.2, -26., -20.8, -15.6, -10.4, -5.2, 0., 5.2, 10.4, 15.6, 20.8, 26., 31.2, 35.9], 2, 0.))      # jump hall pair: both pipes held at the same places, one bracket on wall SW3 for both, along y on its ribs (every 0.80 m from y -262); axis, place of the stop
+def grid(name, a, b):
+    """places of the holders along the long pieces of the jump hall pair, m from a; and of the stop"""
+    l = math.dist(a, b)
+    for G, k, m in GRID:
+        if name[:3] == 'JHW' and l > 60 and abs(b[k]-a[k]) > .99*l: e = 1 if b[k] > a[k] else -1; return sorted((g-a[k])*e for g in G if .3 < (g-a[k])*e < l-.3), (m-a[k])*e
+    return [], None
 class Net:
     def __init__(s, name, L):
         s.name, s.L = name, L; s.f = FLUID[kind(name)]; s.X, s.id, s.el = [], {}, []; s.straight = []; deg = {}; dirs = {}
@@ -61,7 +68,7 @@ class Net:
             od, w = size(name, d); piece = [P[0]]
             for a, b in zip(P, P[1:]):
                 l = math.dist(a, b); Re = 1.5*od; u = (np.array(b)-np.array(a))/l; ca = min(Re, .4*l) if key(a) in s.bend else 0; cb = min(Re, .4*l) if key(b) in s.bend else 0
-                n = max(1, math.ceil((l-ca-cb)/.75)); S = [0.]+([ca] if ca else [])+[ca+(l-ca-cb)*k/n for k in range(1, n+1)]+([l] if cb else []); I = [s.node(np.array(a)+u*v) for v in S]
+                n = max(1, math.ceil((l-ca-cb)/.75)); S = [0.]+([ca] if ca else [])+[ca+(l-ca-cb)*k/n for k in range(1, n+1)]+([l] if cb else []); g_ = grid(name, a, b)[0]; S = sorted([v for v in S if v in (0., l) or (ca and v == ca) or all(abs(v-q) > .25 for q in g_)]+g_); I = [s.node(np.array(a)+u*v) for v in S]
                 for k in range(len(I)-1): el = 1 if (ca and k == 0) or (cb and k == len(I)-2) else 0; s.el.append((I[k], I[k+1], od, w, d, el, Re))
                 s.straight.append((a, b, od, w, d, [(I[k], S[k]) for k in range(len(I))]))
         s.X = np.array(s.X); s.sup = {}; s.hose = {(a, b) for a, b, od, w, d, el, Re in s.el if name[:3] == 'JHW' and d < .2}      # hoses at the compressors of the jump drive hall
@@ -128,12 +135,14 @@ class Net:
         for a, b, od, w, d, I in s.straight:
             l = math.dist(a, b); u = (np.array(b)-np.array(a))/l; sp_ = 26*od**.62*.68; n = max(1, math.ceil(l/sp_)); h = np.cross(u, (0, 0, 1.)) if abs(u[2]) < .9 else np.array((1., 0, 0)); h /= np.linalg.norm(h); v = np.cross(h, u); v = v if v[2] >= 0 else -v
             if l < (3. if s.name[:3] == 'CWF' else 2.4): continue
-            for j in range(n):
-                i, x_ = min(I, key=lambda t: abs(t[1]-l*(j+.5)/n))
+            g_, gm = grid(s.name, a, b)
+            for x0 in g_ or [l*(j+.5)/n for j in range(n)]:
+                i, x_ = min(I, key=lambda t: abs(t[1]-x0))
                 if i not in s.sup: s.sup[i] = [(v, 'rigid'), (h, 'rigid')]
             at_ = 3. if s.name[:3] == 'CWA' and abs(u[2]) < .1 and a[2] > 84 else 4. if s.name[:3] == 'CWH' and u[2] > .9 and l > 30 else l/2           # over the roof the stop stands near the chillers: the pipe grows towards the slope
             hd = s.name[:3] == 'CWH' and abs(u[0]) > .99 and l > 13                                # header under the hall: stop near the compressors, their branches are short
             if hd: at_ = l-1.5 if abs(b[0]) > abs(a[0]) else 1.5
+            at_ = gm if g_ else at_
             nz = any(m == 'fixed' for i, _ in I for _, m in s.sup.get(i, []))                      # this piece already ends at a fixed flange: a stop as well would lock the growth between the two
             if nz: continue
             if hd or l > (25 if s.name[:3] == 'CWH' else 30) or (abs(u[2]) > .3 and l > 6): i, x_ = min((t for t in I if t[0] in s.sup), key=lambda t: abs(t[1]-at_)); s.sup[i] = s.sup[i]+[(u, 'rigid' if hd or l > (25 if s.name[:3] == 'CWH' else 30) else 'spring')] if len(s.sup[i]) < 3 else s.sup[i]
