@@ -90,7 +90,7 @@ HXS = (2., 2.2, 3.)                                    # m of an exchanger with 
 UP = {'CH-03-1': None, 'CH-06-4': ((-6.17, -306.), (-6.97, -306.)), 'CH-04-2': ((10.03, -306.), (10.48, -306.)), 'CH-05-3': ((8.65, -306.), (9.1, -306.))}      # through the plant rooms above, between the deck beams
 Z_ROOF, Z_AHX, Y_AHX = 84.95, 36., -186.4
 AHX = {'CH-03-1': -11.9, 'CH-06-4': -8.6, 'CH-04-2': 11.9, 'CH-05-3': 8.6}      # x of the exchangers on the front of the jump hall, over the spine
-HMX = N(z=(-16.2, -15.5), y=(-363.9, -363.3), up=76.4, hx=30.4, over=((76.4, -355.), (76.4, -300.), (71., -262.), (57., -232.), (40., -206.), (30.4, -192.)))      # pair of the cold bays: height and y of the headers, cold and warm; x of the riser; way over the hull
+HMX = N(z=(-16.2, -15.5), y=(-366.2, -365.6), up=76.4, hx=30.4, over=((76.4, -355.), (76.4, -300.), (71., -262.), (57., -232.), (40., -206.), (30.4, -192.)))      # pair of the cold bays: height and y of the headers, cold and warm; x of the riser; way over the hull
 def chillers():
     o = []
     for t, F in FL.items():
@@ -245,7 +245,7 @@ def sheet(no, pdf):
     s.notes(['#Flanges', '3D CAD set: chillers_connections.csv, helium_connections.csv.', '#Tested', 'Against the runs of all sets, the model of the halls and the hull.', '#Assumed', f'Exchangers {HXS[0]:g} x {HXS[1]:g} x {HXS[2]:g} m. Water ends of oil coolers, BHX and nacelle chillers.', '#Not tested', 'Equipment on the floors of the plant rooms. Growth and supports. Insulation outside.', '#Set S', 'Sleeves in deck 24, decks 3 to 6, roof, shoulder and roof of the cold bays; feet on the hull.', '#Set P', 'Glycol fill, 28 m3 for each cold bay.', '#Sheets', 'M-227, M-238, M-703, M-704.'], 430); s.save(pdf)
 def open_points():
     o = size(); return [('Condenser water: places of the exchangers outside', f'Forward they move to the shoulder of the hull at y {Y_FHX:g}, aft to the front of the jump hall at y {Y_AHX:g}, M-254. Ammonia headers forward get 12 m longer. IFHX-A-5 and A-6 grow from 799 to {o.hx:,.0f} kW, one for each cold bay', 'Exterior, structure'),
-        ('Sleeves for the condenser water', f'14 in the floor of deck 24, 14 in the shoulder at y 150, 2 in the floors and roof of decks 3 to 6 for each aft chiller, 4 DN250 in the roof of the cold bays at x 76.4, y -363.3 and -363.9: schedules/mech_cond.csv', 'Structure'),
+        ('Sleeves for the condenser water', f'14 in the floor of deck 24, 14 in the shoulder at y 150, 2 in the floors and roof of decks 3 to 6 for each aft chiller, 4 DN250 in the roof of the cold bays at x 76.4, y -365.6 and -366.2: schedules/mech_cond.csv', 'Structure'),
         ('Pumps BCWP of the second way out', f'The way that is drawn is {o.Lh:.0f} m: {o.dpb} kPa, {o.pb:.1f} kW, twice as much as set E had before. New pumps HCWP for the cold bays, two a side: {max(o.lps.values()):.0f} L/s, {o.dph} kPa, {o.pk:.0f} kW', 'Electrical'),
         ('Fabrication hall: cooling water to the machines', 'M-254 ends at the pumps FWP in 24EN138. The way from there to the furnaces waits for the list of machines', 'Owner: list of machines')]
 def write_sleeves():

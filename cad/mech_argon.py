@@ -4,7 +4,7 @@ ARG, OILC_, RED_, GR = '#2f7d4f', '#a25a00', '#b3261e', '#6b7680'; R_AR = 208.13
 BANK = N(x=80.7, y=-377.5, z=-24., w=1.5, d=2.3, h=6., n=6, bore=.56, l=5.4, p=200e5, end=15e5, t_end=210.)       # upright steel bottles, a bank in each cold bay: middle, floor, outline, bottles, m, Pa full and empty, K at the end
 TAP = (6.8, -344.); ZT_ = 23.75; X_END = 9.6            # flange DN300 on the reactor, equipment/reactor_interfaces.csv, both sides; its height; x where our DN150 ends, at the valve that opens by itself
 RIS = (78.5, -377.5); DN = {'DN150': (.1683, .1594), 'DN100': (.1143, .1083)}; WALL_Z = -20.1                       # riser; outside, inside m; height through the double wall and over the hall, 1.3 m under the jackets of the cold lead pipes
-TAPS = ((-341.847, 46.904), (-360.847, 46.904)); Z_T = 23.87        # DN100 to the lids of the four pump columns, equipment/lead_exchangers_connections.csv: y, x of the flanges, which look up at z 23.75; height of our pipe over them, 70 mm under the ceiling
+TAPS = ((-343.2, 44.8), (-362.2, 44.8)); Z_T = 23.3; NECK = (45.268, .468, 22.62)        # DN100 to the necks at 225 degrees of the four pump columns, equipment/lead_exchangers_connections.csv: y, x of the end of our pipe; its height; x of the neck, how far its y is to the bow, z
 RING, DR, Z_FL = 9.6, .15, -31.72; ARC_ = {'P': (65., 205., 135.), 'S': (245., 385., 315.)}; SLV = (.45, .20, 11.7)      # m: half rings inside the feet of the reactor, circuits A inside and B outside of it, they part at the sleeve; height of the pipes; degrees from starboard toward the bow: ends 20 degrees before the openings, sleeve in the base; sleeve: width, height, radius
 CIRC = {'LD-1': ('P', 'A'), 'LD-4': ('P', 'B'), 'LD-2': ('S', 'A'), 'LD-3': ('S', 'B')}      # which half ring and circuit serves a dump pipe
 pol = lambda rr, w: (rr*math.cos(math.radians(w)), -344.+rr*math.sin(math.radians(w)))
@@ -33,7 +33,7 @@ def pipes():
     o = []; b = BANK
     for k, s in ((1, 'S'), (-1, 'P')):
         X = lambda P: [(k*x, y, z) for x, y, z in P]; o.append(('argon relief', f'LARV-{s}', X([(b.x, REL[1], b.z+b.h), (b.x, REL[1], b.z+b.h+.25), (*REL, b.z+b.h+.25), (*REL, Z_REL)]), None, None, .0603)); o.append(('argon', f'LAR-{s}', X([(b.x, b.y, b.z+b.h), (*RIS, b.z+b.h), (*RIS, ZT_), (RIS[0], TAP[1], ZT_), (X_END, TAP[1], ZT_)]), None, None, DN['DN150'][0]))
-        o += [('argon', f'LAR-{s}{i+1}', X([(RIS[0], y, ZT_), (RIS[0], y, Z_T), (x, y, Z_T), (x, y, 23.75)]), None, None, DN['DN100'][0]) for i, (y, x) in enumerate(TAPS)]
+        o += [('argon', f'LAR-{s}{i+1}', X([(RIS[0], y, ZT_), (RIS[0], y, Z_T), (x, y, Z_T), (x, y, NECK[2]), (NECK[0], y+NECK[1], NECK[2])]), None, None, DN['DN100'][0]) for i, (y, x) in enumerate(TAPS)]
         way = X([(b.x-1.5, -379.6, -21.5), (b.x-1.5, -379.6, WALL_Z), (46.3, -379.6, WALL_Z), (46.3, -370., WALL_Z), (31.2, -370., WALL_Z)]); w = ARC_[s][2]; q = pol(15.8, w)
         o.append(('argon and oil to the dump valves', f'LDV-{s}', way+([(q[0], -370., WALL_Z)] if k > 0 else [(-31.2, -334.7, WALL_Z), (q[0], -334.7, WALL_Z)])+[(*q, WALL_Z), (*q, Z_FL), (*pol(RING, w), Z_FL)], .36, .12, None))
     rad = lambda t, n: RING+(-1 if CIRC[t][1] == 'A' else 1)*(DR-.13+RR[n])
