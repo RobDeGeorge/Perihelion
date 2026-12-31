@@ -148,7 +148,7 @@ def near_doors():
         z, g = q['z'], q['box']; L = []
         for d in DK[z].doors:
             p = np.array(d['p'], float); t = np.array(d['t'], float) if d.get('t') is not None else np.array((0., 1.) if DK[z].hall.contains(Point(p+(.3, 0))) != DK[z].hall.contains(Point(p-(.3, 0))) else (1., 0.)); L.append((door_no(z, d), p, t, d['w']/2))
-        for i, (p, t, w, *_) in enumerate([*A.bulk_doors(z), *LF.pressure(z)[0]] if DK[z].paths else []): L.append((A.bulk_tag(z, i), np.array(p, float), np.array(t, float), w))
+        for i, (p, t, w, *_) in enumerate(LF.pressure(z)[0] if DK[z].paths else []): L.append((A.bulk_tag(z, i), np.array(p, float), np.array(t, float), w))
         r = []
         for n, p, t, w in L:
             e = [np.array(v)-p for v in g.exterior.coords[:-1]]; u = [float(v @ t) for v in e]; v_ = [abs(float(v[0]*t[1]-v[1]*t[0])) for v in e]; gap = max(0., min(u)-w, -max(u)-w)

@@ -307,19 +307,19 @@ D-06-35,06RK10 Long store,1.10,2.15,45 min,W2,SD1,P2,HW3
 D-06-36,06RP01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-37,06RP02 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-38,06RP03 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-39,06RP04 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-39,06RP04 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
 D-06-40,06RP05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-41,06RP06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-42,06RP07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-41,06RP06 Stores,1.10,2.15,45 min,W2,GD1,-,HW12
+D-06-42,06RP07 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
 D-06-43,06RP08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-44,06RP09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-45,06RS01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-46,06RS02 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-47,06RS03 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-48,06RS04 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-48,06RS04 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
 D-06-49,06RS05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-50,06RS06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-51,06RS07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-50,06RS06 Stores,1.10,2.15,45 min,W2,GD1,-,HW12
+D-06-51,06RS07 Machinery room,1.10,2.15,45 min,W2,GD1,-,HW12
 D-06-52,06RS08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-53,06RS09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-54,06RV04 Aft riser,1.10,2.15,90 min,W3,SD1,C,HW4
@@ -1155,6 +1155,10 @@ D-23-225,Cargo hold,1.60,2.40,none,W2,OP1,-,
 D-23-226,Cargo hold,1.60,2.40,none,W2,OP1,-,
 D-23-227,Listening bay,1.60,2.40,none,W2,OP1,-,
 D-23-228,Observatory,1.60,2.40,none,W2,OP1,-,
+D-23-229,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-230,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-231,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-232,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
 D-24-01,24EK01 Lookout,1.10,2.15,45 min,W2,SD1,P,HW2
 D-24-02,24EK02 Lookout,1.10,2.15,45 min,W2,SD1,P,HW2
 D-24-03,24EK03 Small store,1.10,2.15,45 min,W2,SD1,P2,HW3
@@ -1495,11 +1499,17 @@ HD-23-1,Nacelle drive,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-23-2,Nacelle drive,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-23-3,Propellant hall,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-23-4,Propellant hall,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-23-5,Across the main corridor,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-6,Across the main corridor,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-26-1,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-26-2,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-29-1,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
 HD-29-2,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
 HD-29-3,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
 HD-29-4,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
 HD-32-1,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-32-2,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-32-3,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-32-4,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-35-1,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-35-2,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11

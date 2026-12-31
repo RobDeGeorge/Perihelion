@@ -5,20 +5,40 @@ import json, os, sys, glob, hashlib, math
 HERE = os.path.dirname(os.path.abspath(__file__)); FILE = f'{HERE}/schedules/A_routes.json'; SRC_ = os.path.join(HERE, '../source'); SHIP = os.path.join(HERE, '../bevy_demo/assets/ships')
 sys.path.insert(0, SRC_)
 def key(): return hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(f'{SHIP}/interior_*_collider.glb')+glob.glob(f'{SHIP}/corridors_*_collider.glb'))+[f'{SHIP}/layout.json', f'{SHIP}/deck_plan.json', f'{SRC_}/halls.py'])).hexdigest()[:12]
-def measure(pkl):
-    import numpy as np; src = open(f'{SRC_}/check_routes.py').read().split("print('halls too far from safety'")[0].replace('import json, sys, json', 'import json, json'); v = dict(sys=type('S', (), dict(argv=['', SHIP, pkl], exit=None))); exec(compile(src, 'check_routes.py', 'exec'), v); P, D, Sr, near, of, LIM = (v[k] for k in ('P', 'D', 'S', 'near', 'of', 'LIMIT')); st = [i for n, _, i in near if n.startswith('STAIRS')]; D1, _, S1 = v['dijkstra'](v['G'], indices=np.array(st), min_only=True, return_predecessors=True); out = {}
+PARTS = {'aft': (-9e9, -60., lambda y: y < -180), 'fore': (-300., 9e9, lambda y: y >= -180)}          # the walk is cut in two, or it needs 13 GB: the places of each part, and which rooms are measured in it
+def measure(pkl, part):
+    """The loop of check_routes.py over the halls is done here again, one by one. One half of the ship. No walk to safety is longer than the overlap, 240 m, except those of the halls aft, which lie in one part"""
+    import numpy as np, pickle; lo, hi, own = PARTS[part]; pts, keys, ed = pickle.load(open(pkl, 'rb')); ok = [i for i, p in enumerate(pts) if lo < p[1] < hi]; K = {keys[i] for i in ok}; tmp = f'{pkl}.{part}'; pickle.dump(([pts[i] for i in ok], [keys[i] for i in ok], [e for e in ed if e[0] in K and e[1] in K]), open(tmp, 'wb')); del pts, keys, ed, K, ok; pkl = tmp
+    src = open(f'{SRC_}/check_routes.py').read().split("print('halls too far from safety'")[0].replace('import json, sys, json', 'import json, json'); a_, b_ = src.index('import multiprocessing'), src.index('from shapely import contains_xy'); src = src[:a_]+src[b_:]; v = dict(sys=type('S', (), dict(argv=['', SHIP, pkl], exit=None))); exec(compile(src, 'check_routes.py', 'exec'), v); P, D, Sr, near, of, LIM = (v[k] for k in ('P', 'D', 'S', 'near', 'of', 'LIMIT')); st = [i for n, _, i in near if n.startswith('STAIRS')]; D1, _, S1 = v['dijkstra'](v['G'], indices=np.array(st), min_only=True, return_predecessors=True); out = {}
     for n, (x0, x1, y0, y1, z0, z1) in v['halls_'].items():
+        if (part == 'aft') != (y1 <= -89): continue          # the spine bays and all halls forward of them: fore
         m = np.where((P[:, 0] > x0+.4) & (P[:, 0] < x1-.4) & (P[:, 1] > y0+.4) & (P[:, 1] < y1-.4) & (P[:, 2] > z0) & (P[:, 2] < z1))[0]; m = m[~((P[m, 0] > 15.8) & (P[m, 0] < 30.2) & (P[m, 1] > 268.7) & (P[m, 1] < 279.1))]; m = m[np.isfinite(D[m])]; w, w1 = m[np.argmax(D[m])], m[np.argmax(D1[m])]; lost = (0., '', None)
         for g in {of[i] for i in np.unique(Sr[m]) if i in of}:
             D2 = v['dijkstra'](v['G'], indices=[i for _, k, i in near if k != g], min_only=True); u = m[[of.get(s) == g for s in Sr[m]]]; k = u[np.argmax(D2[u])]; lost = max(lost, (float(D2[k]), g, [round(float(q), 1) for q in P[k]]), key=lambda q: q[0])
         pt = lambda i: [round(float(q), 1) for q in P[i]]; out[n] = dict(safe=round(float(D[w]), 1), at=pt(w), to=of[Sr[w]], stair=round(float(D1[w1]), 1), stair_at=pt(w1), stair_to=of[S1[w1]], over=round(float((D1[m] > LIM).mean()), 3), lost=round(lost[0], 1), lost_what=lost[1], lost_at=lost[2])
-    import halls as H_; T_ = v['T']; lv = {}; Q_, O_, S_, K_ = H_.PROP, H_.OXY, H_.SHIELD, H_.CIST                    # the new halls, floor by floor: to a door of the hall, to the next one, to the main way out
-    for n, (x0, x1, y0, y1), zs, ds in [*[(f"propellant hall{'SP'[k < 0]}", (min(k*Q_['x0'], k*80.5), max(k*Q_['x0'], k*80.5), Q_['y0'], Q_['y1']), (Q_['floor'], *Q_['walk']), [(k*Q_['way_x'], Q_['y0'], 0.), (k*Q_['x0'], O_['way_y'], O_['walk']), (k*Q_['x0'], O_['way_y'], O_['low'][0])]) for k in (1, -1)], *[(f'oxygen room, {m}', (-O_['hx'], O_['hx'], O_['y0'], O_['y1']), z, [(k*O_['hx'], O_['way_y'], z[-1]) for k in (1, -1)]) for m, z in (('upper', (O_['up'][0], O_['walk'])), ('lower', (O_['low'][0],)))], ('shield tank tunnel', (S_['x']-9, S_['x']+9, S_['y0'], S_['y1']), (S_['deck'],), [(S_['x'], S_['y0'], S_['deck'])]), ('cistern', (-K_['hx'], K_['hx'], K_['y0'], K_['y1']), (K_['z0'],), [(x, K_['y0'], K_['z0']) for x in K_['ways']])]:
+    import halls as H_; T_ = v['T']; lv = {}; Q_, O_, S_, K_, J_, N_ = H_.PROP, H_.OXY, H_.SHIELD, H_.CIST, H_.JUMP, H_.ENERGY                    # the new halls, floor by floor: to a door of the hall, to the next one, to the main way out
+    for n, (x0, x1, y0, y1), zs, ds in [*[(f"propellant hall{'SP'[k < 0]}", (min(k*Q_['x0'], k*80.5), max(k*Q_['x0'], k*80.5), Q_['y0'], Q_['y1']), (Q_['floor'], *Q_['walk']), [(k*Q_['way_x'], Q_['y0'], 0.), (k*Q_['x0'], O_['way_y'], O_['walk']), (k*Q_['x0'], O_['way_y'], O_['low'][0])]) for k in (1, -1)], *[(f'oxygen room, {m}', (-O_['hx'], O_['hx'], O_['y0'], O_['y1']), z, [(k*O_['hx'], O_['way_y'], z[-1]) for k in (1, -1)]) for m, z in (('upper', (O_['up'][0], O_['walk'])), ('lower', (O_['low'][0],)))], ('shield tank tunnel', (S_['x']-9, S_['x']+9, S_['y0'], S_['y1']), (S_['deck'],), [(S_['x'], S_['y0'], S_['deck'])]), ('cistern', (-K_['hx'], K_['hx'], K_['y0'], K_['y1']), (K_['z0'],), [(x, K_['y0'], K_['z0']) for x in K_['ways']]), ('jump hall', (-J_['hx'], J_['hx'], J_['y0'], J_['y1']), (J_['z0'], 0., 4.95), [(k*(J_['tube'][0]+.7), y, 0.) for k in (1, -1) for y in J_['ways']]), *[(f"energy store{'SP'[k < 0]}", (min(k*(N_['x']-19.5), k*(N_['x']+3)), max(k*(N_['x']-19.5), k*(N_['x']+3)), N_['y0'], N_['y1']), (N_['z0'], *N_['levels']), [(k*(N_['x']+r), N_['y0']+.6, z) for r, z in N_['ways']]) for k in (1, -1)]] if part == 'aft' else []:
         E_ = [];
         for p in ds: d_, i = T_.query(p); assert d_ < 1.6, (n, p, d_); E_.append(v['dijkstra'](v['G'], indices=i))
         E_ = np.array(E_)
         for z in zs: m = np.where((P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1) & (abs(P[:, 2]-z) < 1.05) & np.isfinite(D))[0]; e = np.sort(E_[:, m], axis=0); lv[f'{n} {z:+.0f}'] = dict(safe=round(float(D[m].max()), 1), door=round(float(e[0].max()), 1), second=round(float(e[1].max()), 1) if len(ds) > 1 else None, first=round(float(E_[0][m].max()), 1), stair=round(float(D1[m].max()), 1), places=len(m))
-    json.dump(dict(key=key(), levels=lv, halls=out, rooms={i: d for d, i, t, p in v['far']}, not_reached=[n for n, g, p in v['safe'] if n not in {q[0] for q in near}]), open(FILE, 'w'), indent=0)
+    # charging: the two gates across the main corridor are shut
+    from scipy.sparse import coo_matrix; g0, g1 = J_['gates']; C_ = v['G'].tocoo(); cor = (abs(P[:, 0]) < 2.6) & (abs(P[:, 2]) < 1.); y_ = P[:, 1]; shut = np.zeros(C_.nnz, bool)
+    for g in (g0, g1): shut |= cor[C_.row] & cor[C_.col] & ((y_[C_.row] < g) != (y_[C_.col] < g))
+    G2 = coo_matrix((C_.data[~shut], (C_.row[~shut], C_.col[~shut])), shape=C_.shape).tocsr(); al = [i for _, _, i in near]; D2, D3 = (v['dijkstra'](G2, indices=np.array(w), min_only=True) for w in (al, st)); ch = {}; free = np.ones(len(P), bool)
+    def far_(n, m): m = np.where(m & np.isfinite(D))[0]; f = lambda d, a: dict(m=round(float(d[a].max()), 1), at=[round(float(q), 1) for q in P[a][np.argmax(d[a])]]) if len(a) else None; ch[n] = dict(safe=f(D, m), safe_shut=f(D2, m[np.isfinite(D2[m])]), stair=f(D1, m[np.isfinite(D1[m])]), stair_shut=f(D3, m[np.isfinite(D3[m])]), no_safe=int((~np.isfinite(D2[m])).sum()), no_stair=int((~np.isfinite(D3[m])).sum()), places=len(m))
+    if part == 'aft':
+        i0, i1 = T_.query((0, g0-.8, 0.))[1], T_.query((0, g1+.8, 0.))[1]; E0, E1 = (v['dijkstra'](v['G'], indices=i) for i in (i0, i1)); E2 = np.minimum(E0, E1); jm = (abs(P[:, 0]) < J_['hx']) & (y_ > J_['y0']) & (y_ < J_['y1']) & (P[:, 2] > J_['z0']-1) & (P[:, 2] < J_['z1']) & np.isfinite(E2); jh = jm & ~cor; tb = cor & (y_ > g0) & (y_ < g1); q = lambda d, m: dict(m=round(float(d[m].max()), 1), at=[round(float(c), 1) for c in P[m][np.argmax(d[m])]]); ch['clear hall'] = q(E2, jh); ch['clear hall, forward'] = q(E1, jh); ch['clear tube'] = q(E2, tb)
+        far_('corridor aft of the gates', cor & (y_ < g0)); far_('all aft of the gates', (y_ < g0) & ~jm & np.isfinite(D1)); far_('energy stores', (abs(P[:, 0]) > 146) & (y_ > N_['y0']) & (y_ < N_['y1']))
+    else: far_('corridor forward of the gates', cor & (y_ > g1) & (y_ < 146)); far_('spine cargo bays', (abs(P[:, 0]) > 2.8) & (abs(P[:, 0]) < 22.6) & (y_ > H_.SPINE['y0']) & (y_ < H_.SPINE['y1']) & (P[:, 2] > -13) & (P[:, 2] < 1.5))
+    sw = {}          # from the doors of the switch rooms to the next refuge or stair
+    if part == 'aft':
+        import arch_jump as AJ_
+        for t_, _, _, _, z_, _, (a_, b_), (c_, d_) in AJ_.switch_rooms(): e_, i = T_.query((a_+c_*.7, b_+d_*.7, z_)); assert e_ < .8, (t_, e_); sw[t_] = [round(float(D[i]), 1), of[Sr[i]]]
+    mid = {r['id']: -sum(p[2] for p in r['footprint'])/len(r['footprint']) for r in json.load(open(f'{SHIP}/deck_plan.json'))['rooms']}; seen_ = [n for n, g, p in v['safe'] if own(p[1])]
+    os.remove(tmp); json.dump(dict(key=key(), levels=lv, halls=out, rooms={i: d for d, i, t, p in v['far'] if own(mid[i])}, not_reached=[n for n in seen_ if n not in {q[0] for q in near}], charging=ch, switch=sw), open(f'{FILE}.{part}', 'w'), indent=0)
+def join():
+    A_, B_ = (json.load(open(f'{FILE}.{p}')) for p in ('aft', 'fore')); assert A_['key'] == B_['key'] == key(); json.dump({k: v if k == 'key' else v+B_[k] if isinstance(v, list) else {**v, **B_[k]} for k, v in A_.items()}, open(FILE, 'w'), indent=0); [os.remove(f'{FILE}.{p}') for p in ('aft', 'fore')]
 OUT = f'{HERE}/schedules/A_oxygen_ways.json'; PX = 8.3          # x of the ways we propose from the oxygen rooms to stairs P
 def oxygen_ways(pkl):
     """walks out of the two oxygen rooms if their refuges on the floor are taken away: only the aft halls of the walk, or it needs 13 GB. Run: python arch_routes.py oxygen walk.pkl"""
@@ -49,7 +69,7 @@ def on(z, clip):
 def refuges(halls_=None, z=None): 
     import halls; return [(k+1, r) for k, r in enumerate(halls.REFUGES) if (halls_ is None or r['hall'] in halls_) and (z is None or z[0] <= r['p'][2] < z[1])]
 def ways(halls_=None, z=None): import halls; return [w for w in halls.WAYS if (halls_ is None or w[0] in halls_) and (z is None or z[0] <= w[1][2] < z[1])]
-FARTHER = ('NACELLE', 'PROPELLANT', 'OXYGEN', 'SHIELD', 'CISTERN'); ROOMS_ = dict(PROPELLANT='propellant hall', OXYGEN='oxygen room')
+FARTHER = ('NACELLE', 'PROPELLANT', 'OXYGEN', 'SHIELD', 'CISTERN', 'ENERGY'); ROOMS_ = dict(PROPELLANT='propellant hall', OXYGEN='oxygen room')
 def sign(w): return ('To the '+ROOMS_.get(w, w.lower()).replace('  ', ' ') if w.startswith(('MAIN', *FARTHER)) else w.title().replace('  ', ' ').replace(' Up', '').replace('And', 'and').replace('Stairs', 'To stairs'))
 def shape(r):
     """outside of a refuge: 6.20 or 3.40 x 2.30 m, behind the wall or as a cabin on the floor"""
@@ -88,4 +108,5 @@ def dot(ax, T, h, off=(8, 4)):
     """the worst place of a hall on its plan"""
     from sheet import t2; ax.plot(*t2(h['at'][:2]), marker='o', ms=4.5, c='#d0202e', zorder=9, clip_on=False); import arch_plan as P; P.side_label(T, t2(h['at'][:2]), [f"{h['safe']:.0f} m"], 7, '#d0202e', reach=(6, 9, 12, 16, 22))
 if __name__ == '__main__' and sys.argv[1] == 'oxygen': print(oxygen_ways(sys.argv[2])); sys.exit()
-if __name__ == '__main__': measure(sys.argv[1]); print(json.dumps(data()['halls'], indent=0)[:6000]); print(data()['not_reached'], sum(v > 60 for v in data()['rooms'].values()), 'rooms over 60 m')
+if __name__ == '__main__' and len(sys.argv) > 2: measure(sys.argv[1], sys.argv[2]); sys.exit()          # each half in a process of its own, to give the memory back
+if __name__ == '__main__': import subprocess; [subprocess.run([sys.executable, __file__, sys.argv[1], p], check=True) for p in PARTS]; join(); print(json.dumps(data()['halls'], indent=0)[:6000]); print(data()['not_reached'], sum(v > 60 for v in data()['rooms'].values()), 'rooms over 60 m')

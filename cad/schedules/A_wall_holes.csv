@@ -17,16 +17,27 @@ Hangar bay B,starboard wall,-8.00,216.46,-56.38,2 x 33,P,IV-38HP01
 Hangar bay B,starboard wall,-8.00,217.47,-56.37,54,P,IV-38HP01
 Hangar bay B,starboard wall,-8.00,247.95,-49.08,114,F,SP-36
 Hangar bay B,forward wall,-19.20,248.00,-49.08,60,F,SP-36HF03
+"Heat exchanger hall, port",roof,-55.00,-378.00,24.00,520,M,JSW P
+"Heat exchanger hall, port",roof,-47.00,-378.00,24.00,520,M,JSW P
+"Heat exchanger hall, port",roof,-59.00,-372.00,24.00,168,F,FW-32-EP main
+"Heat exchanger hall, port",port wall,-83.00,-370.88,5.74,3 x 420,"F, M","FW-32-EP main, JCW P"
 "Heat exchanger hall, port",port wall,-83.00,-367.72,3.60,2 x 139,M,CHW NAC
 "Heat exchanger hall, port",starboard wall,-37.00,-326.47,3.39,4 x 100,"E, T","CH-PRP-A, CH-PRP-B, CF-PRP-A, CF-PRP-B"
 "Heat exchanger hall, port",forward wall,-63.95,-304.00,5.20,2 x 60,T,"CF-PRP-A, CF-PRP-B"
 "Heat exchanger hall, port",forward wall,-56.35,-304.00,5.20,2 x 100,E,"CH-PRP-A, CH-PRP-B"
 "Heat exchanger hall, port",forward wall,-40.50,-304.00,-19.50,200,M,LKS
 "Heat exchanger hall, port",forward wall,-40.50,-304.00,22.80,200,M,LKS
+"Heat exchanger hall, starboard",roof,47.00,-378.00,24.00,520,M,JSW S
+"Heat exchanger hall, starboard",roof,55.00,-378.00,24.00,520,M,JSW S
+"Heat exchanger hall, starboard",roof,59.00,-372.00,24.00,168,F,FW-32-ES main
+"Heat exchanger hall, starboard",starboard wall,83.00,-370.88,5.74,3 x 420,"F, M","FW-32-ES main, JCW S"
 "Heat exchanger hall, starboard",starboard wall,83.00,-367.72,3.60,2 x 139,M,CHW NAC
 "Heat exchanger hall, starboard",port wall,37.00,-326.47,3.39,4 x 100,"E, T","CH-PRS-A, CH-PRS-B, CF-PRS-A, CF-PRS-B"
+"Heat exchanger hall, starboard",roof,37.50,-305.00,24.00,219,F,FW-32-J main
+"Heat exchanger hall, starboard",forward wall,37.50,-304.00,6.30,219,F,FW-32-J main
 "Heat exchanger hall, starboard",forward wall,38.26,-304.00,12.59,2 x 76,M,HE OXY
 "Heat exchanger hall, starboard",forward wall,38.26,-304.00,-6.41,2 x 114,M,HE OXY
+"Heat exchanger hall, starboard",forward wall,38.33,-304.00,6.53,2 x 139,M,JCW J
 "Heat exchanger hall, starboard",forward wall,40.50,-304.00,-19.50,200,M,LKS
 "Heat exchanger hall, starboard",forward wall,40.50,-304.00,22.80,200,M,LKS
 "Heat exchanger hall, starboard",forward wall,56.35,-304.00,5.20,2 x 100,E,"CH-PRS-A, CH-PRS-B"
@@ -38,18 +49,20 @@ Lower engine plant,roof,-21.75,-389.00,-32.00,600,P,LO-31-P engine hall
 Lower engine plant,roof,21.75,-389.00,-32.00,600,P,LO-31-S engine hall
 Lower engine plant,forward wall,-23.40,-388.00,-37.10,900,M,CVE
 Lower engine plant,forward wall,-21.75,-388.00,-34.00,600,P,LO-31-P to the engines
+Lower engine plant,forward wall,-9.20,-388.00,-33.00,168,F,FW-35 main
 Lower engine plant,forward wall,21.75,-388.00,-34.00,600,P,LO-31-S to the engines
 Lower engine plant,forward wall,23.40,-388.00,-37.10,900,M,CVS
 Lower engine plant,forward wall,38.00,-388.00,-46.40,89,P,SU-35-2 to common drain
 Lower engine plant,forward wall,40.00,-388.00,-47.20,114,P,SU-35-2 suction
-Lower oxygen room,aft wall,-21.75,-300.00,-32.80,600,P,LO-31-P to the engines
+Lower oxygen room,aft wall,-21.75,-300.00,-34.00,600,P,LO-31-P to the engines
 Lower oxygen room,aft wall,-12.44,-300.00,-6.50,4 x 100,"E, T","CH-OXL-A, CH-OXL-B, CF-OXL-A, CF-OXL-B"
-Lower oxygen room,aft wall,21.75,-300.00,-32.80,600,P,LO-31-S to the engines
+Lower oxygen room,aft wall,21.75,-300.00,-34.00,600,P,LO-31-S to the engines
 Lower oxygen room,aft wall,38.26,-300.00,-6.41,2 x 114,M,HE OXY
 Lower oxygen room,roof,-36.90,-299.40,-4.00,450,P,OV-32 overboard
 Lower oxygen room,floor,-36.90,-299.40,-36.00,450,P,OV-32 overboard
 Lower oxygen room,port wall,-39.00,-298.70,-26.50,73,F,FW-32-P oxygen room
 Lower oxygen room,starboard wall,39.00,-298.70,-26.50,73,F,FW-32-S oxygen room
+Lower oxygen room,roof,13.00,-296.25,-4.00,219,P,GO-21 header
 Lower oxygen room,floor,-38.30,-288.50,-36.00,1010,P,OR-32-P room relief
 Lower oxygen room,floor,38.30,-288.50,-36.00,1010,P,OR-32-S room relief
 Lower oxygen room,roof,-38.30,-285.20,-4.00,600,P,OD-21 dump line
@@ -60,25 +73,41 @@ Lower oxygen room,roof,38.30,-282.50,-4.00,1010,P,OR-21-S room relief
 Lower oxygen room,floor,38.30,-282.50,-36.00,1010,P,OR-21-S room relief
 Lower oxygen room,roof,-6.10,-282.00,-4.00,200,M,XFR OXL
 Lower oxygen room,roof,-6.10,-280.80,-4.00,200,M,XFR OXL
-Lower oxygen room,floor,30.00,-279.00,-36.00,450,P,OF-32 fill
+Lower oxygen room,roof,-6.08,-279.20,-4.00,2 x 62,M,CHW OXL
+Lower oxygen room,floor,-29.00,-279.00,-36.00,89,P,OF-24-P to the fuel cells
+Lower oxygen room,floor,30.00,-279.00,-36.00,2 x 450,P,"OF-24-S to the fuel cells, OF-32 fill"
 Lower oxygen room,roof,38.00,-278.50,-4.00,600,P,LO-21 to the lower room
 "Nacelle drive, port",starboard wall,-141.90,-386.44,-7.95,2 x 139,M,CHW NAC
+"Nacelle drive, port",starboard wall,-141.90,-385.60,-3.60,168,F,FW-32-EP main
+"Nacelle drive, port",starboard wall,-141.90,-383.46,-9.00,2 x 420,M,JCW P
+"Nacelle drive, port",forward wall,-153.75,-153.00,-9.00,2 x 420,M,JCW P
+"Nacelle drive, port",forward wall,-152.65,-153.00,-35.00,60,P,SU-32-8 to the nacelle
+"Nacelle drive, port",forward wall,-152.60,-153.00,-9.35,168,F,FW-32-EP main
 "Nacelle drive, starboard",port wall,141.90,-386.44,-7.95,2 x 139,M,CHW NAC
+"Nacelle drive, starboard",port wall,141.90,-385.60,-3.60,168,F,FW-32-ES main
+"Nacelle drive, starboard",port wall,141.90,-383.46,-9.00,2 x 420,M,JCW S
+"Nacelle drive, starboard",forward wall,152.60,-153.00,-9.35,168,F,FW-32-ES main
+"Nacelle drive, starboard",forward wall,152.65,-153.00,-35.00,60,P,SU-32-7 to the nacelle
+"Nacelle drive, starboard",forward wall,153.75,-153.00,-9.00,2 x 420,M,JCW S
 "Propellant hall, port",aft wall,-63.95,-300.00,5.20,2 x 60,T,"CF-PRP-A, CF-PRP-B"
 "Propellant hall, port",aft wall,-56.35,-300.00,5.20,2 x 100,E,"CH-PRP-A, CH-PRP-B"
 "Propellant hall, port",aft wall,-53.60,-300.00,32.60,219,F,FW-15-P main
-"Propellant hall, port",aft wall,-45.90,-300.00,28.00,89,F,FW-17-P hose
+"Propellant hall, port",aft wall,-45.90,-300.00,33.70,89,F,FW-17-P hose
 "Propellant hall, port",port wall,-80.50,-299.30,-32.40,500,P,LF-32-P fill
 "Propellant hall, port",port wall,-80.50,-299.20,34.60,600,P,HV-15-P overboard
 "Propellant hall, port",starboard wall,-42.00,-298.70,-26.50,73,F,FW-32-P oxygen room
-"Propellant hall, starboard",aft wall,45.90,-300.00,28.00,89,F,FW-17-S hose
+"Propellant hall, port",forward wall,-44.60,-213.00,-30.20,89,P,LF-24-P to the fuel cells
+"Propellant hall, starboard",aft wall,45.90,-300.00,33.70,89,F,FW-17-S hose
 "Propellant hall, starboard",aft wall,53.60,-300.00,32.60,219,F,FW-15-S main
 "Propellant hall, starboard",aft wall,56.35,-300.00,5.20,2 x 100,E,"CH-PRS-A, CH-PRS-B"
 "Propellant hall, starboard",aft wall,63.95,-300.00,5.20,2 x 60,T,"CF-PRS-A, CF-PRS-B"
 "Propellant hall, starboard",starboard wall,80.50,-299.30,-32.40,500,P,LF-32-S fill
 "Propellant hall, starboard",starboard wall,80.50,-299.20,34.60,600,P,HV-15-S overboard
 "Propellant hall, starboard",port wall,42.00,-298.70,-26.50,73,F,FW-32-S oxygen room
+"Propellant hall, starboard",forward wall,44.60,-213.00,-30.20,89,P,LF-24-S to the fuel cells
+Shield tank,aft wall,-9.20,-384.00,37.00,273,F,FW-30-P main
 Shield tank,aft wall,-0.00,-384.00,36.80,273,F,FW-15 booster suction
+Shield tank,aft wall,9.20,-384.00,37.00,273,F,FW-30-S main
 Shield tank,aft wall,15.85,-384.00,41.85,315,M,TUR
 Shield tank,aft wall,17.15,-384.00,41.85,315,M,TUS
 Shield tank,aft wall,18.10,-384.00,38.68,114,P,SU-15-3 tunnel drain
@@ -87,6 +116,8 @@ Shield tank,starboard wall,57.00,-380.00,36.80,406,P,SW-15 fill and drain
 Shield tank,starboard wall,57.00,-380.00,55.40,406,P,SW-15 fill riser
 Shield tank,roof,1.72,-372.00,56.00,168,P,SW-06 return
 Shield tank,roof,3.31,-372.00,56.00,168,P,SW-06 suction
+Shield tank,port wall,-57.00,-372.00,38.00,168,F,FW-32-EP main
+Shield tank,starboard wall,57.00,-372.00,38.00,168,F,FW-32-ES main
 Shield tank,forward wall,-53.60,-306.00,36.80,219,F,FW-15-P main
 Shield tank,forward wall,53.60,-306.00,36.80,219,F,FW-15-S main
 "Spine cargo bay, port",aft wall,-5.20,-170.00,-1.20,50,T,BB-S-B
@@ -108,11 +139,12 @@ Upper engine plant,forward wall,17.15,-388.00,41.85,315,M,TUS
 Upper engine plant,forward wall,18.10,-388.00,38.61,114,P,SU-15-3 tunnel drain
 Upper engine plant,forward wall,19.20,-388.00,34.20,114,P,SU-15-3 to common drain
 Upper engine plant,forward wall,40.00,-388.00,40.00,324,P,SW-15 overflow
-Upper oxygen room,aft wall,-36.20,-300.00,28.00,73,F,FW-17-P oxygen room
+Upper oxygen room,aft wall,-36.20,-300.00,34.80,73,F,FW-17-P oxygen room
 Upper oxygen room,aft wall,12.44,-300.00,20.00,4 x 100,"E, T","CH-OXU-A, CH-OXU-B, CF-OXU-A, CF-OXU-B"
-Upper oxygen room,aft wall,36.20,-300.00,28.00,73,F,FW-17-S oxygen room
+Upper oxygen room,aft wall,36.20,-300.00,34.80,73,F,FW-17-S oxygen room
 Upper oxygen room,aft wall,38.26,-300.00,12.59,2 x 76,M,HE OXY
 Upper oxygen room,floor,-36.90,-299.40,8.00,450,P,OV-32 overboard
+Upper oxygen room,floor,13.00,-296.25,8.00,219,P,GO-21 header
 Upper oxygen room,floor,-6.10,-285.00,8.00,200,M,XFR OXU
 Upper oxygen room,floor,-6.10,-283.80,8.00,200,M,XFR OXU
 Upper oxygen room,floor,-38.30,-282.50,8.00,1010,P,OR-21-P room relief
