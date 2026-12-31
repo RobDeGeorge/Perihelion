@@ -3,6 +3,7 @@ SSTG-A1,"Gas from the heat source, 1,500 K",14.350,-345.210,-30.450,-1.000,0.000
 SSTG-A1,Gas to the heat source,13.850,-340.530,-30.450,-1.000,0.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
 SSTG-A1,Sodium hot,22.900,-341.050,-28.850,1.000,0.000,0.000,200,"52 L/s, 672 K, up to 28 bar",loop NAL of set M
 SSTG-A1,Sodium cold,22.900,-339.450,-28.850,1.000,0.000,0.000,200,"52 L/s, 452 K, up to 28 bar",loop NAL of set M
+SSTG-A1,Sodium relief,22.900,-340.250,-28.850,1.000,0.000,0.000,80,"after the burst disc, 26 bar","to the catch tank, set M"
 SSTG-A1,"Generator cooler, oil in",22.050,-347.950,-29.750,1.000,0.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-A1,"Generator cooler, oil out",22.050,-348.450,-29.750,1.000,0.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-A1,Lubricating oil to and from a cooler outside the room,21.950,-345.850,-31.750,1.000,0.000,0.000,80,5.4 L/s,oil loop DN125 of set M; pipe to the wall of the cell in generator_cell.step
@@ -12,6 +13,7 @@ SSTG-A2,"Gas from the heat source, 1,500 K",1.210,-329.650,-30.450,0.000,-1.000,
 SSTG-A2,Gas to the heat source,-3.470,-330.150,-30.450,0.000,-1.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
 SSTG-A2,Sodium hot,-2.950,-321.100,-28.850,0.000,1.000,0.000,200,"52 L/s, 672 K, up to 28 bar",loop NAL of set M
 SSTG-A2,Sodium cold,-4.550,-321.100,-28.850,0.000,1.000,0.000,200,"52 L/s, 452 K, up to 28 bar",loop NAL of set M
+SSTG-A2,Sodium relief,-3.750,-321.100,-28.850,0.000,1.000,0.000,80,"after the burst disc, 26 bar","to the catch tank, set M"
 SSTG-A2,"Generator cooler, oil in",3.950,-321.950,-29.750,0.000,1.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-A2,"Generator cooler, oil out",4.450,-321.950,-29.750,0.000,1.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-A2,Lubricating oil to and from a cooler outside the room,1.850,-322.050,-31.750,0.000,1.000,0.000,80,5.4 L/s,oil loop DN125 of set M; pipe to the wall of the cell in generator_cell.step
@@ -21,6 +23,7 @@ SSTG-B1,"Gas from the heat source, 1,500 K",-14.350,-342.790,-30.450,1.000,0.000
 SSTG-B1,Gas to the heat source,-13.850,-347.470,-30.450,1.000,0.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
 SSTG-B1,Sodium hot,-22.900,-346.950,-28.850,-1.000,0.000,0.000,200,"52 L/s, 672 K, up to 28 bar",loop NAL of set M
 SSTG-B1,Sodium cold,-22.900,-348.550,-28.850,-1.000,0.000,0.000,200,"52 L/s, 452 K, up to 28 bar",loop NAL of set M
+SSTG-B1,Sodium relief,-22.900,-347.750,-28.850,-1.000,0.000,0.000,80,"after the burst disc, 26 bar","to the catch tank, set M"
 SSTG-B1,"Generator cooler, oil in",-22.050,-340.050,-29.750,-1.000,0.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-B1,"Generator cooler, oil out",-22.050,-339.550,-29.750,-1.000,0.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-B1,Lubricating oil to and from a cooler outside the room,-21.950,-342.150,-31.750,-1.000,0.000,0.000,80,5.4 L/s,oil loop DN125 of set M; pipe to the wall of the cell in generator_cell.step
@@ -30,6 +33,7 @@ SSTG-B2,"Gas from the heat source, 1,500 K",-1.210,-358.350,-30.450,0.000,1.000,
 SSTG-B2,Gas to the heat source,3.470,-357.850,-30.450,0.000,1.000,0.000,600,"109 kg/s, 3.94 MPa, 1157 K",new; no line in any set yet
 SSTG-B2,Sodium hot,2.950,-366.900,-28.850,0.000,-1.000,0.000,200,"52 L/s, 672 K, up to 28 bar",loop NAL of set M
 SSTG-B2,Sodium cold,4.550,-366.900,-28.850,0.000,-1.000,0.000,200,"52 L/s, 452 K, up to 28 bar",loop NAL of set M
+SSTG-B2,Sodium relief,3.750,-366.900,-28.850,0.000,-1.000,0.000,80,"after the burst disc, 26 bar","to the catch tank, set M"
 SSTG-B2,"Generator cooler, oil in",-3.950,-366.050,-29.750,0.000,-1.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-B2,"Generator cooler, oil out",-4.450,-366.050,-29.750,0.000,-1.000,0.000,100,8.6 L/s,"oil loop DN125 of set M, 243 kW for one set; pipe to the wall of the cell in generator_cell.step"
 SSTG-B2,Lubricating oil to and from a cooler outside the room,-1.850,-365.950,-31.750,0.000,-1.000,0.000,80,5.4 L/s,oil loop DN125 of set M; pipe to the wall of the cell in generator_cell.step

@@ -65,10 +65,13 @@ Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
 "Recuperator, cold header",4,steel P91,7770.0,0.015,0.11,0.5,0.066,0.000,1.550
 "Cooler, core",1,cooler core with sodium,2600.0,1.901,4.94,4.9,-1.770,0.000,1.550
 "Cooler, seal ring",1,steel 304L,7930.0,0.014,0.11,0.1,-2.010,-0.000,1.550
-"Sodium pipe DN200, hot",1,steel 304L,7930.0,0.020,0.16,0.2,0.042,0.183,2.844
+"Sodium pipe DN200, hot",1,steel 304L,7930.0,0.020,0.16,0.2,0.041,0.181,2.844
 "Cutting mark, sodium hot",1,steel 304L,7930.0,0.000,0.00,0.0,0.450,1.650,3.150
 "Sodium pipe DN200, cold",1,steel 304L,7930.0,0.010,0.08,0.1,-1.176,0.840,2.982
 "Cutting mark, sodium cold",1,steel 304L,7930.0,0.000,0.00,0.0,-1.150,1.650,3.150
+Relief DN80 from the hot sodium pipe,1,steel 304L,7930.0,0.001,0.01,0.0,-0.066,1.174,3.150
+"Relief, holder of the burst disc, 26 bar",1,steel 304L,7930.0,0.002,0.02,0.0,-0.350,1.400,3.150
+Relief DN80 to the wall of the cell,1,steel 304L,7930.0,0.000,0.00,0.0,-0.350,1.675,3.150
 "Duct, compressor to recuperator DN350",1,steel P91,7770.0,0.051,0.40,0.4,2.769,1.591,1.550
 "Duct, compressor to recuperator, insulation",1,ceramic fibre,200.0,0.413,0.08,0.1,2.799,1.619,1.550
 "Duct, cooler to compressor DN400",1,steel P91,7770.0,0.127,0.99,1.0,1.232,-1.581,0.687
@@ -81,4 +84,4 @@ Oil,1,oil,870.0,0.252,0.22,0.2,3.990,0.000,0.173
 "Hot duct to the heat source, insulation",1,ceramic fibre,200.0,0.802,0.16,0.2,-0.575,-4.077,1.550
 "Hot duct to the heat source, liner",1,SiC fibre composite,2800.0,0.070,0.19,0.2,-0.533,-4.244,1.550
 "Post of the hot duct, source",1,steel S355,7850.0,0.025,0.20,0.2,-0.670,-3.600,0.666
-TOTAL,,,,,,69.6,3.321,-0.257,1.262
+TOTAL,,,,,,69.6,3.320,-0.256,1.263
