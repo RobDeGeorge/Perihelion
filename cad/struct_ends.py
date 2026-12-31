@@ -1,8 +1,8 @@
 """Ends of the spine, twist, docking (step 25, sheet S-150). The tube of the spine sits in a collar at each end, joined by webs and two ring plates.   run: python struct_ends.py"""
 import math, numpy as np, struct_ship as W
 from struct_big import head, say, check, CHECKS, LINES
-N0 = len(CHECKS); FV = W.FH/math.sqrt(3); R = W.SR; TSR = 1+W.ls1(50.)[0]/(800*50.)
-END = dict(aft=dict(y0=-190., y1=-170., rc=(43., 33.), n=16, tw=50., td=60., tc=35., tt=50.), fore=dict(y0=152., y1=128., rc=(40., 33.), n=8, tw=30., td=30., tc=25., tt=35.))       # housing side and spine side of the joint, radius (half width) of the collar there, webs, plates mm: web, ring, collar, tube
+N0 = len(CHECKS); FV = W.FH/math.sqrt(3); R = W.SR; TSR = 1+W.ls1(55.)[0]/(800*55.)
+END = dict(aft=dict(y0=-190., y1=-170., rc=(43., 33.), n=16, tw=50., td=60., tc=35., tt=55.), fore=dict(y0=152., y1=128., rc=(40., 33.), n=8, tw=30., td=30., tc=25., tt=38.))       # housing side and spine side of the joint, radius (half width) of the collar there, webs, plates mm: web, ring, collar, tube
 def bend(y): return max(abs(W.cut(i, 'one', y)[1])*W.DAF for i in (0, 1))
 RES = {}
 head('25  Ends of the spine, twist, docking (S-150)')
