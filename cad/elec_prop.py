@@ -9,7 +9,7 @@ LAMP = {'P1': ('Floodlight, Class I Division 1 Group B, 24 V control', 5000, 45,
 # area: hall, floor height, name, deck, collision model, target lux, height of the lamps over the floor, normal lamp, emergency lamp
 AREA = {'PRF': ('PRP', F0, 'Propellant hall, floor', 32, 'prop_s', 100., 4.5, 'P2', 'P1'), 'PRL': ('PRP', W0, 'Propellant hall, lower walkway', 23, 'prop_s', 100., 3.6, 'P2', 'P1'), 'PRV': ('PRP', W0, 'Port hall, lower walkway and empty tank', 23, 'prop_p', 100., 3.6, 'P2', 'P1'), 'PRU': ('PRP', W1, 'Propellant hall, upper walkway', 17, 'prop_s', 100., 3.6, 'P2', 'P1'),
         'OUF': ('OXU', OX['up'][0], 'Oxygen room, upper, floor', 21, 'oxy_u', 100., 4.5, 'O1', 'O2'), 'OUG': ('OXU', OX['walk'], 'Oxygen room, upper, gallery', 17, 'oxy_u', 100., 3.6, 'O1', 'O2'), 'OLF': ('OXL', OX['low'][0], 'Oxygen room, lower', 32, 'oxy_l', 100., 4.5, 'O1', 'O2'),
-        'SHT': ('SHD', SH['deck'], 'Shield tank, tunnel and end room', 13, 'shield', 100., .95, 'T1', 'T1'), 'SHM': ('SHD', SH['deck'], 'Shield tank, dome', 13, 'shield', 100., 2.2, 'T2', 'T2'), 'CIS': ('CST', CI['z0'], 'Cistern, planks', 35, 'cistern', 50., 5., 'C1', 'C2')}
+        'SHT': ('SHD', SH['deck'], 'Shield tank, tunnel and end room', 13, 'shield', 100., .95, 'T1', 'T1'), 'SHM': ('SHD', SH['deck'], 'Shield tank, dome', 13, 'shield', 100., 2.2, 'T2', 'T2'), 'CIS': ('CST', CI['z0'], 'Cistern, floor', 35, 'cistern', 50., 5., 'C1', 'C2')}
 BOTH = ('PRF', 'PRU')                         # the same on both sides of the ship; the lower walkway differs, one tank to port is empty and open
 DOORS = [(x, y, z, n) for h, (x, y, z), n, t in HL.WAYS if h in ('prop', 'heat', 'plant_u', 'plant_l') and t in ('OXYGEN', 'PROPELLANT', 'SHIELD TANK', 'CISTERN')]+[(8.3, OX['y1'], OX['up'][0], (0, -1))]      # the last: way out of the upper oxygen room to stairs P, sheet A-297
 def doors_at(z): return [d for d in DOORS if abs(d[2]-z) < 1]
@@ -28,11 +28,14 @@ def clear(R, a, b):
     """True where nothing stands between the points a and b"""
     if R is None: return np.ones(len(a), bool)
     return ~shapely.intersects(R, shapely.linestrings(np.stack([a, b], 1)))
+def cist_cols():
+    """[(x, y, half side)] of the brick round the columns of the cistern, source/build_cistern.py"""
+    return [(x, y, 1.15 if abs(x) == CI['heavy'] else .65) for x in (-55.+10*i for i in range(12)) for y in (CI['y0']+5+10*j for j in range(8))]
 def ground(a):
     """free floor of the area"""
     h, z, _, _, n = AREA[a][:5]
     if h == 'SHD': import arch_shield as AS; g = AS.TUNNEL.union(AS.ENDR); d = Point(SH['x'], SH['dome'][0]).buffer(SH['dome'][1]-.3); return g.intersection(d) if a == 'SHM' else g.difference(d)
-    if h == 'CST': import arch_shield as AS; return unary_union(AS.planks())
+    if h == 'CST': l = CI['lining']; return box(-CI['hx']+l, CI['y0']+l, CI['hx']-l, CI['y1']-l).difference(unary_union([box(x-q, y-q, x+q, y+q) for x, y, q in cist_cols()]))
     return FU.floor(n, z)[1]
 def key():
     s = hashlib.sha1(open(__file__, 'rb').read().split(b'# ==== end of the lamps')[0]); s.update(open(f'{HERE}/../source/halls.py', 'rb').read()); s.update(repr([refs(z) for z in (F0, W0, W1, OX['up'][0], SH['deck'], CI['z0'])]).encode()); [s.update(open(f'{TK.SHIP}/interior_{n}_collider.glb', 'rb').read()) for n in sorted({q[4] for q in AREA.values()})]; return s.hexdigest()[:12]
@@ -48,7 +51,7 @@ def solve(a):
     h, z, nm, dk, n, lux, up, ln, le = AREA[a]; R = block(a); g = ground(a); g = g if R is None else g.difference(unary_union([q.buffer(.05) for q in polygonize(unary_union(R)) if q.area < 30.])); g = unary_union([q for q in getattr(g, 'geoms', [g]) if q.area > 3.]).difference(unary_union([RT.shape(q).buffer(.05) for _, q in refs(z)])); st = 1. if g.area > 250 else .5; x0, y0, x1, y1 = g.bounds; P = np.array([(x, y) for x in np.arange(x0+st/2, x1, st) for y in np.arange(y0+st/2, y1, st) if g.contains(Point(x, y))]); R is None or shapely.prepare(R); keep = unary_union([Point(d[0], d[1]).buffer(.95+.94) for d in doors_at(z)]+[Point(q['p'][0]+q['n'][0]*.5, q['p'][1]+q['n'][1]*.5).buffer(1.) for _, q in refs(z)]+[Point(x, y).buffer(.8) for x, y, k in exits(a) if k == 'stair'])
     if h == 'PRP' and z == F0: keep = keep.union(FU.d1(F0).buffer(.3))
     C = []
-    if h == 'CST': C = [(x+q*1.0, y) for x in (-55.+10*i for i in range(12)) for y in (CI['y0']+5+10*j for j in range(8)) for q in (1, -1) if g.distance(Point(x, y)) < 6]
+    if h == 'CST': C = [(x+q*(w+.12), y) for x, y, w in cist_cols() for q in (1, -1)]
     else:
         for q in getattr(g, 'geoms', [g]):
             e = q.buffer(-.12); [C.extend(tuple(r.interpolate(t).coords[0]) for t in np.arange(0, r.length, 1.5)) for p in getattr(e, 'geoms', [e]) if not p.is_empty for r in (p.exterior, *p.interiors) if r.length > 2]

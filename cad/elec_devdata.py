@@ -16,27 +16,28 @@ def doors():
         kw = float(q['Power from set E'].split('motor ')[-1].split(' kW')[0]) if 'no motor' not in q['Power from set E'] else 0.
         o.append(N(tag=q['Door'], x=float(q['x']), y=float(q['y']), z=float(q['z of the floor']), deck=int(q['Deck']), n=int(q['Leaves']), kw=kw, s=float(q['Seconds']), state=q['Normal state'], grp=q['Group'], frm=q['From'], to=q['To'], size=q['Clear w x h, m'], built=q['State in the 3D model'], zone=zone(q), wait='160 s' in q['Lets go when'], flood='floats' in q['Lets go when']))
     return o
+@functools.lru_cache(None)
+def beside():
+    """{corridor door: ((part, its other doors), (part, its other doors))} from A_door_beside.csv of set A"""
+    r = list(csv.reader(open(f'{HERE}/schedules/A_door_beside.csv', encoding='utf-8-sig')))[1:]; return {q[0]: ((q[2], q[3]), (q[4], q[5])) for q in r}
 def follow(d):
-    """the next pressure door toward the bow and toward the stern on the same deck: nearest one, a metre to the side counts three"""
-    o = []
-    if not d.grp.startswith('corridor'): return ['zone', 'zone']
-    for sg in (1, -1):
-        c = [(abs(e.y-d.y)+3*abs(e.x-d.x), e.tag) for e in doors() if e.z == d.z and e.grp.startswith('corridor') and e.tag != d.tag and sg*(e.y-d.y) > 8. and abs(e.x-d.x) < 25]; o.append(min(c)[1] if c else 'zone')
-    return o
+    """parts of the corridor on both sides of a door, and all their other doors"""
+    q = beside().get(d.tag); return ((q[0][0], q[1][0]), (q[0][1], q[1][1])) if q else (('zone', 'zone'), ('all of the zone', 'all of the zone'))
 BOX_W = 40.      # W for relays, lamps and the 24 V supply of a door box, assumed
 def box_kw(d): return (20.*d.n+BOX_W)/1000
 # ---------------------------------------------------------------- airlocks: 8 rooms EVA prep, source/eva.py
-LOCK = N(x0=5.42, x1=9.40, d=5.90, h=3.40, hx=7.40, hatch=(1.12, 2.00), S=1000., kw=22., p0=101.3, p1=.5, fill=5.)      # lock in the room, m; middle of the outer hatch; pump m3/h and kW, assumed; pressures kPa; minutes to fill
+LOCK = N(x0=5.55, x1=9.15, d=5.36, h=3.15, hx=7.40, hatch=(1.12, 2.00), S=1000., kw=22., p0=101.3, p1=.5, fill=5.)      # lock in the room, m; middle of the outer hatch; pump m3/h and kW, assumed; pressures kPa; minutes to fill
 LOCK.v = (LOCK.x1-LOCK.x0)*LOCK.d*LOCK.h; LOCK.min = 60*LOCK.v/LOCK.S*math.log(LOCK.p0/LOCK.p1); LOCK.kg = LOCK.v*1.2; LOCK.lost = LOCK.kg*LOCK.p1/LOCK.p0
 ROOMS = ('23ES01', '23ES03', '23ES05', '23ES09', '23EP01', '23EP03', '23EP05', '23EP09'); LSIDE = dict(zip(ROOMS, 'ABABBABA'))
 HATCH24 = [(s*25., y, z) for s in (1, -1) for y in (-148., -98., -48., 2., 52., 102.) for z in (5.6, -7.2)]      # hatches to the outside containers, S-149
 # ---------------------------------------------------------------- everything else: tag, name, kW each, class, side, room whose board feeds it, demand factor, places
-G = [('SNB-34-S', 'Sensor bay starboard: lights 4, sockets 3, radar, horns and racks 8 kW', 15., 3, 'A', '23ES13', .6, [(27., 400., 3.)]), ('SNB-34-P', 'Sensor bay port: lights 4, sockets 3, telescopes, mirror machine, racks 8 kW', 15., 3, 'B', '23EP13', .6, [(-27., 400., 3.)]),
-     ('SNE-34-S', 'Sensor bay starboard: emergency lights, alarms, telephone', .3, 1, 'A', '23ES13', 1., [(27., 400., 3.)]), ('SNE-34-P', 'Sensor bay port: emergency lights, alarms, telephone', .3, 1, 'B', '23EP13', 1., [(-27., 400., 3.)]),
+G = [('SNB-34-S', 'Sensor bay starboard: lights 4, sockets 3, radar, horns and racks 8 kW', 15., 3, 'A', '23ES13', .6, [(27., 395.2, 3.)]), ('SNB-34-P', 'Sensor bay port: lights 4, sockets 3, telescopes, mirror machine, racks 8 kW', 15., 3, 'B', '23EP13', .6, [(-27., 395.2, 3.)]),
+     ('SNE-34-S', 'Sensor bay starboard: emergency lights, alarms, telephone', .3, 1, 'A', '23ES13', 1., [(27., 395.2, 3.)]), ('SNE-34-P', 'Sensor bay port: emergency lights, alarms, telephone', .3, 1, 'B', '23EP13', 1., [(-27., 395.2, 3.)]),
      ('BSH-24-1', 'Bow sensor head: heating, aerial, rods; the emitter waits for its maker', 6., 2, 'A', '23ES13', .5, [(0., 405., 0.)]),
      ('NAV-24-1', 'Star camera, sun sensor and gyros at the bow, battery of 2 h', .3, 1, 'A', '23ES13', 1., [(0., 398., 0.)]), ('NAV-06-2', 'Star camera and gyros at the reactor block, battery of 2 h', .3, 1, 'B', '05RS02', 1., [(0., -268., 90.)]),
      ('CFE-38-S', 'Field at the starboard hangar mouth: our demand, not over 50 kW; battery of 3 min', 50., 4, 'A', '36HA04', 1., [(40., 217., -52.)]), ('CFE-38-P', 'Field at the port hangar mouth: our demand, not over 50 kW; battery of 3 min', 50., 4, 'B', '36HA04', 1., [(-40., 217., -52.)]),
-     ('HSH-38-S', 'Rolled shutter of the starboard mouth: motor to lift it', 30., 3, 'A', '36HA04', .02, [(40., 217., -52.)]), ('HSH-38-P', 'Rolled shutter of the port mouth: motor to lift it', 30., 3, 'B', '36HA04', .02, [(-40., 217., -52.)]),
+     ('HSH-38-S', 'Leaves of the starboard mouth, from the sides: allowance to open them; size waits for set A', 30., 3, 'A', '36HA04', .02, [(40., 217., -52.)]), ('HSH-38-P', 'Leaves of the port mouth, from the sides: allowance to open them; size waits for set A', 30., 3, 'B', '36HA04', .02, [(-40., 217., -52.)]),
+     ('HGT-38-1', 'Gate of the passage between the hangar bays, 10 x 6 m: motor opens it, shuts without power; kW assumed', 7.5, 3, 'A', '36HA04', .02, [(0., 217., -52.)]),
      ('DCK-23-S', 'Docking collar starboard: hatch, petals, latches, target lamps, heaters', 8., 3, 'A', '23ES03', .1, [(121., 240., 0.)]), ('DCK-23-P', 'Docking collar port: hatch, petals, latches, target lamps, heaters', 8., 3, 'B', '23EP03', .1, [(-121., 240., 0.)]),
      *[(f'HPG-38-{i+1}', f'Ground power of hangar pad {i+1}', 30., 4, 'AB'[i % 2], '36HA04', .33, [((26., 26., 26., -26., -26., -26.)[i], (199., 217., 235.)[i % 3], -60.)]) for i in range(6)],
      ('CHH-26-A', 'Hatches to the containers, starboard: 12 drives of 1.5 kW, two at a time', 18., 4, 'A', '23EN90', .1, HATCH24[:12]), ('CHH-26-B', 'Hatches to the containers, port: 12 drives of 1.5 kW, two at a time', 18., 4, 'B', '23EN90', .1, HATCH24[12:]),

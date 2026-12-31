@@ -142,7 +142,7 @@ def kind_(q):
     t = q[2]; return next((n for p, n in (('FAB-23-AF', 'arc furnace'), ('FAB', 'fabrication hall'), ('GDN', 'garden'), ('VEH', 'vehicle hold'), ('VHL', 'vehicle hold'), ('FL-', 'freight lift'), ('CH-', 'chillers'), ('REF', 'cold store'), ('CLD', 'cold store'), ('HLL', 'cargo hold'), ('HLD', 'cargo hold'), ('GL-', 'crop halls'), ('HX', 'heat halls'), ('SO-', 'sockets'), ('SC-', 'sockets'), ('LT-', 'lights'), ('LC-', 'lights'), ('EQ-', 'equipment'), ('CHWP', 'pumps'), ('CWP', 'pumps'), ('DOAS', 'air units'), ('SF-', 'fans'), ('RF-', 'fans'), ('FCU', 'fan coils')) if t.startswith(p)), 'crop halls' if q[3] == 'Grow lights' else 'other')
 def tall_table(s, x, y, cols, rows, head=None, lh=3.3, size=MIN):
     """a table whose cells may hold several lines"""
-    k = size*.3528; w = [max([EM_(c[0])*k*1.1]+[EM_(l)*k for r in rows for l in str(r[i]).split('\n')])+2.6 for i, c in enumerate(cols)]; W = sum(w); head and s.t(x, y+1.5, head, size+2.5, w='bold'); y0 = y; s.p.add_patch(plt.Rectangle((x, y-5.4), W, 5.4, fc='#e6eaee', ec='none', zorder=0))
+    k = size*.3528; w = [max([EM_(c[0])*k*1.1]+[EM_(l)*k*1.05 for r in rows for l in str(r[i]).split('\n')])+2.6 for i, c in enumerate(cols)]; W = sum(w); head and s.t(x, y+1.5, head, size+2.5, w='bold'); y0 = y; s.p.add_patch(plt.Rectangle((x, y-5.4), W, 5.4, fc='#e6eaee', ec='none', zorder=0))
     def put(r, y, h, **a):
         q = x
         for v, (n, _, al), cw in zip(r, cols, w): s.t(q+(1 if al == 'l' else cw/2 if al == 'c' else cw-1), y-h/2, str(v), size, va='center', ha={'l': 'left', 'c': 'center', 'r': 'right'}[al], linespacing=1.2, **a); q += cw
@@ -269,7 +269,7 @@ def spine_gap():
     d, l = [], 0.
     for q in EM.mv_near():
         if q[1] == 'spine': d.append(q[2]); l += q[0]
-    return (min(d), l) if d else (4.6, 439.)
+    return (min(d)-1.65, l) if d else (2.95, 439.)      # in the bays the duct of B sits on the wall, x -2.95
 def lane_detail(no, pdf):
     s = Sheet(no, 'Busways and ladders in the corridor void', 10, 'Sections looking towards the bow or to starboard'); M = model()
     x, y = 24, 380; ax = s.view(x, y, 400, 175, -2.0, 2.35, 10); section_back(ax); z = 48; e = busy_edge(z, (('bus', 'A'), ('bus', 'B'), ('lad', 'A'), ('lad', 'B'))); q = strand_draw(ax, z, e); g = {k[0]+EN.strands(z)[k].side: v for k, v in q.items()}

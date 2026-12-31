@@ -462,7 +462,7 @@ LP-OUG-34,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, seal
 LP-OUG-35,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.52,-278.62,27.6,60,normal
 LP-OUG-36,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",28.27,-278.58,27.6,60,normal
 LP-OUG-37,"Oxygen room, upper, gallery",17,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.88,-278.5,27.6,60,normal
-LP-OLF-1,"Oxygen room, lower",32,O2,"The same, small, emergency",6.44,-296.26,-31.5,24,emergency
+LP-OLF-1,"Oxygen room, lower",32,O2,"The same, small, emergency",6.46,-296.26,-31.5,24,emergency
 LP-OLF-2,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.0,-298.71,-31.5,24,emergency
 LP-OLF-3,"Oxygen room, lower",32,O2,"The same, small, emergency",22.6,-299.38,-31.5,24,emergency
 LP-OLF-4,"Oxygen room, lower",32,O2,"The same, small, emergency",-6.19,-292.25,-31.5,24,emergency
@@ -471,7 +471,7 @@ LP-OLF-6,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-291.66,-
 LP-OLF-7,"Oxygen room, lower",32,O2,"The same, small, emergency",-22.26,-278.62,-31.5,24,emergency
 LP-OLF-8,"Oxygen room, lower",32,O2,"The same, small, emergency",22.63,-278.61,-31.5,24,emergency
 LP-OLF-9,"Oxygen room, lower",32,O2,"The same, small, emergency",8.09,-280.55,-31.5,24,emergency
-LP-OLF-10,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.63,-283.13,-31.5,24,emergency
+LP-OLF-10,"Oxygen room, lower",32,O2,"The same, small, emergency",-6.27,-278.74,-31.5,24,emergency
 LP-OLF-11,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-282.28,-31.5,24,emergency
 LP-OLF-12,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-282.66,-31.5,24,emergency
 LP-OLF-13,"Oxygen room, lower",32,O2,"The same, small, emergency",22.81,-288.25,-31.5,24,emergency
@@ -480,10 +480,10 @@ LP-OLF-15,"Oxygen room, lower",32,O2,"The same, small, emergency",-17.18,-299.53
 LP-OLF-16,"Oxygen room, lower",32,O2,"The same, small, emergency",8.31,-288.25,-31.5,24,emergency
 LP-OLF-17,"Oxygen room, lower",32,O2,"The same, small, emergency",-8.23,-287.36,-31.5,24,emergency
 LP-OLF-18,"Oxygen room, lower",32,O2,"The same, small, emergency",34.15,-299.03,-31.5,24,emergency
-LP-OLF-19,"Oxygen room, lower",32,O2,"The same, small, emergency",12.54,-287.11,-31.5,24,emergency
-LP-OLF-20,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.46,-287.11,-31.5,24,emergency
-LP-OLF-21,"Oxygen room, lower",32,O2,"The same, small, emergency",27.04,-287.13,-31.5,24,emergency
-LP-OLF-22,"Oxygen room, lower",32,O2,"The same, small, emergency",-30.96,-287.13,-31.5,24,emergency
+LP-OLF-19,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.46,-287.11,-31.5,24,emergency
+LP-OLF-20,"Oxygen room, lower",32,O2,"The same, small, emergency",12.54,-287.13,-31.5,24,emergency
+LP-OLF-21,"Oxygen room, lower",32,O2,"The same, small, emergency",27.04,-287.11,-31.5,24,emergency
+LP-OLF-22,"Oxygen room, lower",32,O2,"The same, small, emergency",-30.96,-287.11,-31.5,24,emergency
 LP-OLF-23,"Oxygen room, lower",32,O2,"The same, small, emergency",-1.96,-287.13,-31.5,24,emergency
 LP-OLF-24,"Oxygen room, lower",32,O2,"The same, small, emergency",16.38,-298.65,-31.5,24,emergency
 LP-OLF-25,"Oxygen room, lower",32,O2,"The same, small, emergency",-5.23,-299.39,-31.5,24,emergency
@@ -492,90 +492,94 @@ LP-OLF-27,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-288.28
 LP-OLF-28,"Oxygen room, lower",32,O2,"The same, small, emergency",-22.24,-284.25,-31.5,24,emergency
 LP-OLF-29,"Oxygen room, lower",32,O2,"The same, small, emergency",8.31,-284.25,-31.5,24,emergency
 LP-OLF-30,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.63,-291.13,-31.5,24,emergency
-LP-OLF-31,"Oxygen room, lower",32,O2,"The same, small, emergency",-1.48,-280.04,-31.5,24,emergency
-LP-OLF-32,"Oxygen room, lower",32,O2,"The same, small, emergency",33.17,-278.62,-31.5,24,emergency
-LP-OLF-33,"Oxygen room, lower",32,O2,"The same, small, emergency",-31.66,-278.18,-31.5,24,emergency
-LP-OLF-34,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.15,-299.13,-31.5,24,emergency
-LP-OLF-35,"Oxygen room, lower",32,O2,"The same, small, emergency",-16.99,-278.62,-31.5,24,emergency
-LP-OLF-36,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-288.67,-31.5,24,emergency
-LP-OLF-37,"Oxygen room, lower",32,O2,"The same, small, emergency",-27.04,-288.67,-31.5,24,emergency
-LP-OLF-38,"Oxygen room, lower",32,O2,"The same, small, emergency",1.96,-288.67,-31.5,24,emergency
-LP-OLF-39,"Oxygen room, lower",32,O2,"The same, small, emergency",22.81,-292.25,-31.5,24,emergency
-LP-OLF-40,"Oxygen room, lower",32,O2,"The same, small, emergency",-12.54,-288.68,-31.5,24,emergency
-LP-OLF-41,"Oxygen room, lower",32,O2,"The same, small, emergency",16.46,-288.68,-31.5,24,emergency
-LP-OLF-42,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-288.66,-31.5,24,emergency
-LP-OLF-43,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-289.78,-31.5,24,emergency
-LP-OLF-44,"Oxygen room, lower",32,O2,"The same, small, emergency",13.03,-280.04,-31.5,24,emergency
-LP-OLF-45,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.51,-298.12,-31.5,24,emergency
-LP-OLF-46,"Oxygen room, lower",32,O2,"The same, small, emergency",33.11,-284.27,-31.5,24,emergency
+LP-OLF-31,"Oxygen room, lower",32,O2,"The same, small, emergency",31.72,-278.76,-31.5,24,emergency
+LP-OLF-32,"Oxygen room, lower",32,O2,"The same, small, emergency",-31.69,-278.87,-31.5,24,emergency
+LP-OLF-33,"Oxygen room, lower",32,O2,"The same, small, emergency",-24.15,-299.13,-31.5,24,emergency
+LP-OLF-34,"Oxygen room, lower",32,O2,"The same, small, emergency",-11.61,-278.43,-31.5,24,emergency
+LP-OLF-35,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-288.68,-31.5,24,emergency
+LP-OLF-36,"Oxygen room, lower",32,O2,"The same, small, emergency",-27.04,-288.68,-31.5,24,emergency
+LP-OLF-37,"Oxygen room, lower",32,O2,"The same, small, emergency",1.96,-288.67,-31.5,24,emergency
+LP-OLF-38,"Oxygen room, lower",32,O2,"The same, small, emergency",22.81,-292.25,-31.5,24,emergency
+LP-OLF-39,"Oxygen room, lower",32,O2,"The same, small, emergency",-12.54,-288.68,-31.5,24,emergency
+LP-OLF-40,"Oxygen room, lower",32,O2,"The same, small, emergency",16.46,-288.67,-31.5,24,emergency
+LP-OLF-41,"Oxygen room, lower",32,O2,"The same, small, emergency",38.82,-288.66,-31.5,24,emergency
+LP-OLF-42,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.82,-289.78,-31.5,24,emergency
+LP-OLF-43,"Oxygen room, lower",32,O2,"The same, small, emergency",7.54,-280.44,-31.5,24,emergency
+LP-OLF-44,"Oxygen room, lower",32,O2,"The same, small, emergency",-38.51,-298.12,-31.5,24,emergency
+LP-OLF-45,"Oxygen room, lower",32,O2,"The same, small, emergency",33.11,-284.27,-31.5,24,emergency
+LP-OLF-46,"Oxygen room, lower",32,O2,"The same, small, emergency",23.62,-283.13,-31.5,24,emergency
 LP-OLF-47,"Oxygen room, lower",32,O2,"The same, small, emergency",1.96,-285.67,-31.5,24,emergency
-LP-OLF-48,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-285.67,-31.5,24,emergency
-LP-OLF-49,"Oxygen room, lower",32,O2,"The same, small, emergency",-27.04,-285.67,-31.5,24,emergency
-LP-OLF-50,"Oxygen room, lower",32,O2,"The same, small, emergency",18.5,-278.18,-31.5,24,emergency
-LP-OLF-51,"Oxygen room, lower",32,O2,"The same, small, emergency",38.5,-295.86,-31.5,24,emergency
-LP-OLF-52,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.74,-284.25,-31.5,24,emergency
-LP-OLF-53,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.56,-296.71,-31.5,60,normal
-LP-OLF-54,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",14.53,-298.05,-31.5,60,normal
-LP-OLF-55,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",2.27,-297.01,-31.5,60,normal
-LP-OLF-56,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.22,-292.25,-31.5,60,normal
-LP-OLF-57,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.6,-298.84,-31.5,60,normal
-LP-OLF-58,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.74,-292.25,-31.5,60,normal
-LP-OLF-59,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.26,-292.25,-31.5,60,normal
-LP-OLF-60,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-23.1,-299.29,-31.5,60,normal
-LP-OLF-61,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-291.34,-31.5,60,normal
-LP-OLF-62,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.19,-288.25,-31.5,60,normal
-LP-OLF-63,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-283.36,-31.5,60,normal
-LP-OLF-64,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-13.43,-295.36,-31.5,60,normal
-LP-OLF-65,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.86,-299.38,-31.5,60,normal
-LP-OLF-66,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.86,-299.82,-31.5,60,normal
-LP-OLF-67,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.54,-280.44,-31.5,60,normal
-LP-OLF-68,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.09,-295.32,-31.5,60,normal
-LP-OLF-69,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.19,-284.25,-31.5,60,normal
-LP-OLF-70,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.91,-295.32,-31.5,60,normal
-LP-OLF-71,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.27,-287.34,-31.5,60,normal
-LP-OLF-72,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.69,-292.25,-31.5,60,normal
-LP-OLF-73,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-34.14,-299.03,-31.5,60,normal
-LP-OLF-74,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.73,-283.34,-31.5,60,normal
-LP-OLF-75,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",8.31,-292.25,-31.5,60,normal
-LP-OLF-76,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.77,-287.36,-31.5,60,normal
-LP-OLF-77,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-284.25,-31.5,60,normal
-LP-OLF-78,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",19.96,-299.82,-31.5,60,normal
-LP-OLF-79,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",38.51,-298.12,-31.5,60,normal
-LP-OLF-80,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-38.82,-294.28,-31.5,60,normal
-LP-OLF-81,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-14.62,-299.82,-31.5,60,normal
-LP-OLF-82,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.59,-278.18,-31.5,60,normal
-LP-OLF-83,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-283.13,-31.5,60,normal
-LP-OLF-84,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.62,-278.18,-31.5,60,normal
-LP-OLF-85,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.8,-278.18,-31.5,60,normal
-LP-OLF-86,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.42,-278.18,-31.5,60,normal
-LP-OLF-87,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",32.65,-299.03,-31.5,60,normal
-LP-OLF-88,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",23.77,-278.18,-31.5,60,normal
-LP-OLF-89,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.52,-278.62,-31.5,60,normal
-LP-OLF-90,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",9.06,-280.87,-31.5,60,normal
-LP-OLF-91,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-288.25,-31.5,60,normal
-LP-OLF-92,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.73,-287.36,-31.5,60,normal
-LP-OLF-93,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",0.31,-278.62,-31.5,60,normal
-LP-OLF-94,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-11.61,-278.43,-31.5,60,normal
-LP-OLF-95,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-287.36,-31.5,60,normal
-LP-OLF-96,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.9,-278.62,-31.5,60,normal
-LP-OLF-97,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.76,-297.83,-31.5,60,normal
-LP-OLF-98,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-29.42,-295.36,-31.5,60,normal
-LP-OLF-99,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-291.13,-31.5,60,normal
-LP-OLF-100,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-32.96,-278.38,-31.5,60,normal
-LP-OLF-101,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-5.38,-283.13,-31.5,60,normal
-LP-OLF-102,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.76,-284.25,-31.5,60,normal
-LP-OLF-103,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.19,-284.27,-31.5,60,normal
-LP-OLF-104,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",16.03,-280.04,-31.5,60,normal
-LP-OLF-105,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-4.69,-292.27,-31.5,60,normal
-LP-OLF-106,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.81,-284.25,-31.5,60,normal
-LP-OLF-107,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.63,-288.27,-31.5,60,normal
-LP-OLF-108,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.13,-292.27,-31.5,60,normal
-LP-OLF-109,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-12.54,-287.18,-31.5,60,normal
-LP-OLF-110,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",16.46,-287.18,-31.5,60,normal
+LP-OLF-48,"Oxygen room, lower",32,O2,"The same, small, emergency",30.96,-285.68,-31.5,24,emergency
+LP-OLF-49,"Oxygen room, lower",32,O2,"The same, small, emergency",-27.04,-285.68,-31.5,24,emergency
+LP-OLF-50,"Oxygen room, lower",32,O2,"The same, small, emergency",38.5,-295.86,-31.5,24,emergency
+LP-OLF-51,"Oxygen room, lower",32,O2,"The same, small, emergency",7.56,-296.73,-31.5,24,emergency
+LP-OLF-52,"Oxygen room, lower",32,O2,"The same, small, emergency",16.46,-285.67,-31.5,24,emergency
+LP-OLF-53,"Oxygen room, lower",32,O2,"The same, small, emergency",-12.54,-285.68,-31.5,24,emergency
+LP-OLF-54,"Oxygen room, lower",32,O2,"The same, small, emergency",-7.74,-284.25,-31.5,24,emergency
+LP-OLF-55,"Oxygen room, lower",32,O2,"The same, small, emergency",-19.88,-283.13,-31.5,24,emergency
+LP-OLF-56,"Oxygen room, lower",32,O2,"The same, small, emergency",-22.52,-299.38,-31.5,24,emergency
+LP-OLF-57,"Oxygen room, lower",32,O2,"The same, small, emergency",9.06,-280.87,-31.5,24,emergency
+LP-OLF-58,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",7.76,-297.84,-31.5,60,normal
+LP-OLF-59,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",14.53,-298.05,-31.5,60,normal
+LP-OLF-60,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.22,-292.25,-31.5,60,normal
+LP-OLF-61,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.6,-298.84,-31.5,60,normal
+LP-OLF-62,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",2.28,-296.99,-31.5,60,normal
+LP-OLF-63,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.74,-292.25,-31.5,60,normal
+LP-OLF-64,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.26,-292.25,-31.5,60,normal
+LP-OLF-65,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-291.34,-31.5,60,normal
+LP-OLF-66,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.19,-288.25,-31.5,60,normal
+LP-OLF-67,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",35.27,-283.36,-31.5,60,normal
+LP-OLF-68,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-13.43,-295.36,-31.5,60,normal
+LP-OLF-69,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.69,-292.25,-31.5,60,normal
+LP-OLF-70,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.86,-299.38,-31.5,60,normal
+LP-OLF-71,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-7.86,-299.82,-31.5,60,normal
+LP-OLF-72,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.19,-284.25,-31.5,60,normal
+LP-OLF-73,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.08,-295.31,-31.5,60,normal
+LP-OLF-74,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.93,-295.36,-31.5,60,normal
+LP-OLF-75,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-5.69,-278.87,-31.5,60,normal
+LP-OLF-76,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.28,-278.76,-31.5,60,normal
+LP-OLF-77,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.91,-295.32,-31.5,60,normal
+LP-OLF-78,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.27,-287.34,-31.5,60,normal
+LP-OLF-79,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.77,-287.36,-31.5,60,normal
+LP-OLF-80,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-284.25,-31.5,60,normal
+LP-OLF-81,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-38.82,-294.28,-31.5,60,normal
+LP-OLF-82,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-20.69,-284.25,-31.5,60,normal
+LP-OLF-83,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",19.96,-299.82,-31.5,60,normal
+LP-OLF-84,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",38.51,-298.12,-31.5,60,normal
+LP-OLF-85,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.17,-278.62,-31.5,60,normal
+LP-OLF-86,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",8.31,-292.25,-31.5,60,normal
+LP-OLF-87,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-14.62,-299.82,-31.5,60,normal
+LP-OLF-88,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-32.27,-278.74,-31.5,60,normal
+LP-OLF-89,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",20.0,-278.18,-31.5,60,normal
+LP-OLF-90,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",5.58,-278.62,-31.5,60,normal
+LP-OLF-91,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-35.64,-299.03,-31.5,60,normal
+LP-OLF-92,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",32.65,-299.03,-31.5,60,normal
+LP-OLF-93,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-283.13,-31.5,60,normal
+LP-OLF-94,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",38.82,-284.16,-31.5,60,normal
+LP-OLF-95,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-6.19,-288.25,-31.5,60,normal
+LP-OLF-96,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-27.52,-278.62,-31.5,60,normal
+LP-OLF-97,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",0.31,-278.62,-31.5,60,normal
+LP-OLF-98,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-36.92,-278.18,-31.5,60,normal
+LP-OLF-99,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-22.73,-287.36,-31.5,60,normal
+LP-OLF-100,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.9,-278.62,-31.5,60,normal
+LP-OLF-101,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-16.99,-278.62,-31.5,60,normal
+LP-OLF-102,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",10.67,-278.48,-31.5,60,normal
+LP-OLF-103,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-9.58,-283.13,-31.5,60,normal
+LP-OLF-104,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",21.37,-291.13,-31.5,60,normal
+LP-OLF-105,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",6.87,-291.13,-31.5,60,normal
+LP-OLF-106,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",15.31,-278.85,-31.5,60,normal
+LP-OLF-107,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-4.69,-292.27,-31.5,60,normal
+LP-OLF-108,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",9.81,-284.27,-31.5,60,normal
+LP-OLF-109,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",33.13,-292.27,-31.5,60,normal
+LP-OLF-110,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",22.81,-284.25,-31.5,60,normal
 LP-OLF-111,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-19.19,-288.27,-31.5,60,normal
-LP-OLF-112,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.04,-288.63,-31.5,60,normal
-LP-OLF-113,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.96,-288.63,-31.5,60,normal
-LP-OLF-114,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.96,-288.63,-31.5,60,normal
+LP-OLF-112,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-16.46,-288.61,-31.5,60,normal
+LP-OLF-113,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",12.54,-288.63,-31.5,60,normal
+LP-OLF-114,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-18.39,-299.82,-31.5,60,normal
+LP-OLF-115,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-33.69,-292.27,-31.5,60,normal
+LP-OLF-116,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-30.96,-288.61,-31.5,60,normal
+LP-OLF-117,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",27.04,-288.61,-31.5,60,normal
+LP-OLF-118,"Oxygen room, lower",32,O1,"Floodlight, stainless steel, sealed, no oil or grease",-1.96,-288.63,-31.5,60,normal
 LP-SHT-1,"Shield tank, tunnel and end room",13,T1,"Rail light, looks down, dimmable",14.6,-314.6,39.95,6,emergency
 LP-SHT-2,"Shield tank, tunnel and end room",13,T1,"Rail light, looks down, dimmable",19.22,-313.88,39.95,6,emergency
 LP-SHT-3,"Shield tank, tunnel and end room",13,T1,"Rail light, looks down, dimmable",15.01,-308.67,39.95,6,emergency
@@ -744,114 +748,194 @@ LP-SHM-6,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",19.6
 LP-SHM-7,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",13.32,-348.18,41.2,24,normal
 LP-SHM-8,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",19.68,-341.82,41.2,24,normal
 LP-SHM-9,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",21.0,-345.0,41.2,24,normal
-LP-CIS-1,"Cistern, planks",35,C2,"The same, emergency",-4.0,-319.0,-43.0,45,emergency
-LP-CIS-2,"Cistern, planks",35,C2,"The same, emergency",16.0,-319.0,-43.0,45,emergency
-LP-CIS-3,"Cistern, planks",35,C2,"The same, emergency",-24.0,-319.0,-43.0,45,emergency
-LP-CIS-4,"Cistern, planks",35,C2,"The same, emergency",-4.0,-349.0,-43.0,45,emergency
-LP-CIS-5,"Cistern, planks",35,C2,"The same, emergency",16.0,-349.0,-43.0,45,emergency
-LP-CIS-6,"Cistern, planks",35,C2,"The same, emergency",-16.0,-359.0,-43.0,45,emergency
-LP-CIS-7,"Cistern, planks",35,C2,"The same, emergency",46.0,-319.0,-43.0,45,emergency
-LP-CIS-8,"Cistern, planks",35,C2,"The same, emergency",46.0,-349.0,-43.0,45,emergency
-LP-CIS-9,"Cistern, planks",35,C2,"The same, emergency",-46.0,-319.0,-43.0,45,emergency
-LP-CIS-10,"Cistern, planks",35,C2,"The same, emergency",-46.0,-359.0,-43.0,45,emergency
-LP-CIS-11,"Cistern, planks",35,C2,"The same, emergency",-24.0,-379.0,-43.0,45,emergency
-LP-CIS-12,"Cistern, planks",35,C2,"The same, emergency",16.0,-379.0,-43.0,45,emergency
-LP-CIS-13,"Cistern, planks",35,C2,"The same, emergency",-4.0,-379.0,-43.0,45,emergency
-LP-CIS-14,"Cistern, planks",35,C2,"The same, emergency",35.35,-380.3,-43.0,45,emergency
-LP-CIS-15,"Cistern, planks",35,C2,"The same, emergency",-54.0,-379.0,-43.0,45,emergency
-LP-CIS-16,"Cistern, planks",35,C2,"The same, emergency",-16.0,-329.0,-43.0,45,emergency
-LP-CIS-17,"Cistern, planks",35,C2,"The same, emergency",24.0,-329.0,-43.0,45,emergency
-LP-CIS-18,"Cistern, planks",35,C2,"The same, emergency",46.0,-379.0,-43.0,45,emergency
-LP-CIS-19,"Cistern, planks",35,C2,"The same, emergency",-24.0,-349.0,-43.0,45,emergency
-LP-CIS-20,"Cistern, planks",35,C2,"The same, emergency",24.0,-359.0,-43.0,45,emergency
-LP-CIS-21,"Cistern, planks",35,C2,"The same, emergency",4.0,-329.0,-43.0,45,emergency
-LP-CIS-22,"Cistern, planks",35,C2,"The same, emergency",-46.0,-339.0,-43.0,45,emergency
-LP-CIS-23,"Cistern, planks",35,C2,"The same, emergency",4.0,-359.0,-43.0,45,emergency
-LP-CIS-24,"Cistern, planks",35,C2,"The same, emergency",54.0,-359.0,-43.0,45,emergency
-LP-CIS-25,"Cistern, planks",35,C2,"The same, emergency",-4.65,-308.3,-43.0,45,emergency
-LP-CIS-26,"Cistern, planks",35,C2,"The same, emergency",36.0,-329.0,-43.0,45,emergency
-LP-CIS-27,"Cistern, planks",35,C2,"The same, emergency",15.35,-308.3,-43.0,45,emergency
-LP-CIS-28,"Cistern, planks",35,C2,"The same, emergency",45.35,-308.3,-43.0,45,emergency
-LP-CIS-29,"Cistern, planks",35,C2,"The same, emergency",-24.65,-308.3,-43.0,45,emergency
-LP-CIS-30,"Cistern, planks",35,C2,"The same, emergency",-46.0,-309.0,-43.0,45,emergency
-LP-CIS-31,"Cistern, planks",35,C2,"The same, emergency",54.0,-329.0,-43.0,45,emergency
-LP-CIS-32,"Cistern, planks",35,C2,"The same, emergency",-26.0,-379.0,-43.0,45,emergency
-LP-CIS-33,"Cistern, planks",35,C2,"The same, emergency",-6.0,-379.0,-43.0,45,emergency
-LP-CIS-34,"Cistern, planks",35,C2,"The same, emergency",-54.0,-349.0,-43.0,45,emergency
-LP-CIS-35,"Cistern, planks",35,C2,"The same, emergency",14.0,-379.0,-43.0,45,emergency
-LP-CIS-36,"Cistern, planks",35,C2,"The same, emergency",-44.0,-379.0,-43.0,45,emergency
-LP-CIS-37,"Cistern, planks",35,C2,"The same, emergency",34.0,-329.0,-43.0,45,emergency
-LP-CIS-38,"Cistern, planks",35,C2,"The same, emergency",-36.0,-319.0,-43.0,45,emergency
-LP-CIS-39,"Cistern, planks",35,C2,"The same, emergency",-44.0,-309.0,-43.0,45,emergency
-LP-CIS-40,"Cistern, planks",35,C2,"The same, emergency",36.0,-349.0,-43.0,45,emergency
-LP-CIS-41,"Cistern, planks",35,C2,"The same, emergency",-34.0,-349.0,-43.0,45,emergency
-LP-CIS-42,"Cistern, planks",35,C2,"The same, emergency",25.35,-308.3,-43.0,45,emergency
-LP-CIS-43,"Cistern, planks",35,C2,"The same, emergency",-34.0,-319.0,-43.0,45,emergency
-LP-CIS-44,"Cistern, planks",35,C2,"The same, emergency",34.0,-349.0,-43.0,45,emergency
-LP-CIS-45,"Cistern, planks",35,C2,"The same, emergency",-54.0,-329.0,-43.0,45,emergency
-LP-CIS-46,"Cistern, planks",35,C2,"The same, emergency",-14.0,-309.0,-43.0,45,emergency
-LP-CIS-47,"Cistern, planks",35,C2,"The same, emergency",-36.0,-359.0,-43.0,45,emergency
-LP-CIS-48,"Cistern, planks",35,C2,"The same, emergency",14.0,-309.0,-43.0,45,emergency
-LP-CIS-49,"Cistern, planks",35,C2,"The same, emergency",46.0,-369.0,-43.0,45,emergency
-LP-CIS-50,"Cistern, planks",35,C2,"The same, emergency",44.0,-309.0,-43.0,45,emergency
-LP-CIS-51,"Cistern, planks",35,C2,"The same, emergency",-4.0,-339.0,-43.0,45,emergency
-LP-CIS-52,"Cistern, planks",35,C2,"The same, emergency",-16.0,-339.0,-43.0,45,emergency
-LP-CIS-53,"Cistern, planks",35,C2,"The same, emergency",14.0,-359.0,-43.0,45,emergency
-LP-CIS-54,"Cistern, planks",35,C2,"The same, emergency",-26.0,-309.0,-43.0,45,emergency
-LP-CIS-55,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-379.0,-43.0,60,normal
-LP-CIS-56,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-379.0,-43.0,60,normal
-LP-CIS-57,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-309.0,-43.0,60,normal
-LP-CIS-58,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-379.0,-43.0,60,normal
-LP-CIS-59,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-309.0,-43.0,60,normal
-LP-CIS-60,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-319.0,-43.0,60,normal
-LP-CIS-61,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-319.0,-43.0,60,normal
-LP-CIS-62,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-319.0,-43.0,60,normal
-LP-CIS-63,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-329.0,-43.0,60,normal
-LP-CIS-64,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-329.0,-43.0,60,normal
-LP-CIS-65,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-329.0,-43.0,60,normal
-LP-CIS-66,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-359.0,-43.0,60,normal
-LP-CIS-67,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-359.0,-43.0,60,normal
-LP-CIS-68,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-379.0,-43.0,60,normal
-LP-CIS-69,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-359.0,-43.0,60,normal
-LP-CIS-70,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-349.0,-43.0,60,normal
-LP-CIS-71,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-349.0,-43.0,60,normal
-LP-CIS-72,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-349.0,-43.0,60,normal
-LP-CIS-73,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-359.0,-43.0,60,normal
-LP-CIS-74,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-309.0,-43.0,60,normal
-LP-CIS-75,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-349.0,-43.0,60,normal
-LP-CIS-76,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-329.0,-43.0,60,normal
-LP-CIS-77,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-359.0,-43.0,60,normal
-LP-CIS-78,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-309.0,-43.0,60,normal
-LP-CIS-79,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-349.0,-43.0,60,normal
-LP-CIS-80,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-329.0,-43.0,60,normal
-LP-CIS-81,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-319.0,-43.0,60,normal
-LP-CIS-82,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-379.0,-43.0,60,normal
-LP-CIS-83,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-309.0,-43.0,60,normal
-LP-CIS-84,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-319.0,-43.0,60,normal
-LP-CIS-85,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-309.0,-43.0,60,normal
-LP-CIS-86,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-369.0,-43.0,60,normal
-LP-CIS-87,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-369.0,-43.0,60,normal
-LP-CIS-88,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-339.0,-43.0,60,normal
-LP-CIS-89,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-369.0,-43.0,60,normal
-LP-CIS-90,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-339.0,-43.0,60,normal
-LP-CIS-91,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-379.0,-43.0,60,normal
-LP-CIS-92,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-379.0,-43.0,60,normal
-LP-CIS-93,"Cistern, planks",35,C1,"Floodlight on a column, sealed",44.0,-379.0,-43.0,60,normal
-LP-CIS-94,"Cistern, planks",35,C1,"Floodlight on a column, sealed",26.0,-379.0,-43.0,60,normal
-LP-CIS-95,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-339.0,-43.0,60,normal
-LP-CIS-96,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-339.0,-43.0,60,normal
-LP-CIS-97,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-309.0,-43.0,60,normal
-LP-CIS-98,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-369.0,-43.0,60,normal
-LP-CIS-99,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-339.0,-43.0,60,normal
-LP-CIS-100,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-369.0,-43.0,60,normal
-LP-CIS-101,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-369.0,-43.0,60,normal
-LP-CIS-102,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-339.0,-43.0,60,normal
-LP-CIS-103,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-369.0,-43.0,60,normal
-LP-CIS-104,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-309.0,-43.0,60,normal
-LP-CIS-105,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-309.0,-43.0,60,normal
-LP-CIS-106,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-309.0,-43.0,60,normal
-LP-CIS-107,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-369.0,-43.0,60,normal
-LP-CIS-108,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-36.0,-379.0,-43.0,60,normal
-LP-CIS-109,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-36.0,-309.0,-43.0,60,normal
-LP-CIS-110,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-339.0,-43.0,60,normal
-LP-CIS-111,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-34.0,-379.0,-43.0,60,normal
+LP-CIS-1,"Cistern, planks",35,C2,"The same, emergency",-14.0,-339.0,-43.0,45,emergency
+LP-CIS-2,"Cistern, planks",35,C2,"The same, emergency",16.0,-339.0,-43.0,45,emergency
+LP-CIS-3,"Cistern, planks",35,C2,"The same, emergency",-24.0,-359.0,-43.0,45,emergency
+LP-CIS-4,"Cistern, planks",35,C2,"The same, emergency",6.0,-359.0,-43.0,45,emergency
+LP-CIS-5,"Cistern, planks",35,C2,"The same, emergency",-54.0,-329.0,-43.0,45,emergency
+LP-CIS-6,"Cistern, planks",35,C2,"The same, emergency",54.0,-329.0,-43.0,45,emergency
+LP-CIS-7,"Cistern, planks",35,C2,"The same, emergency",54.0,-359.0,-43.0,45,emergency
+LP-CIS-8,"Cistern, planks",35,C2,"The same, emergency",-54.0,-359.0,-43.0,45,emergency
+LP-CIS-9,"Cistern, planks",35,C2,"The same, emergency",4.0,-319.0,-43.0,45,emergency
+LP-CIS-10,"Cistern, planks",35,C2,"The same, emergency",-24.0,-329.0,-43.0,45,emergency
+LP-CIS-11,"Cistern, planks",35,C2,"The same, emergency",16.0,-319.0,-43.0,45,emergency
+LP-CIS-12,"Cistern, planks",35,C2,"The same, emergency",24.0,-359.0,-43.0,45,emergency
+LP-CIS-13,"Cistern, planks",35,C2,"The same, emergency",-6.0,-359.0,-43.0,45,emergency
+LP-CIS-14,"Cistern, planks",35,C2,"The same, emergency",4.0,-339.0,-43.0,45,emergency
+LP-CIS-15,"Cistern, planks",35,C2,"The same, emergency",-44.0,-339.0,-43.0,45,emergency
+LP-CIS-16,"Cistern, planks",35,C2,"The same, emergency",44.0,-339.0,-43.0,45,emergency
+LP-CIS-17,"Cistern, planks",35,C2,"The same, emergency",-44.0,-369.0,-43.0,45,emergency
+LP-CIS-18,"Cistern, planks",35,C2,"The same, emergency",44.0,-369.0,-43.0,45,emergency
+LP-CIS-19,"Cistern, planks",35,C2,"The same, emergency",-14.0,-319.0,-43.0,45,emergency
+LP-CIS-20,"Cistern, planks",35,C2,"The same, emergency",-44.0,-319.0,-43.0,45,emergency
+LP-CIS-21,"Cistern, planks",35,C2,"The same, emergency",44.0,-319.0,-43.0,45,emergency
+LP-CIS-22,"Cistern, planks",35,C2,"The same, emergency",26.0,-339.0,-43.0,45,emergency
+LP-CIS-23,"Cistern, planks",35,C2,"The same, emergency",26.0,-319.0,-43.0,45,emergency
+LP-CIS-24,"Cistern, planks",35,C2,"The same, emergency",-4.0,-369.0,-43.0,45,emergency
+LP-CIS-25,"Cistern, planks",35,C2,"The same, emergency",-26.0,-349.0,-43.0,45,emergency
+LP-CIS-26,"Cistern, planks",35,C2,"The same, emergency",26.0,-369.0,-43.0,45,emergency
+LP-CIS-27,"Cistern, planks",35,C2,"The same, emergency",-26.0,-319.0,-43.0,45,emergency
+LP-CIS-28,"Cistern, planks",35,C2,"The same, emergency",-26.0,-369.0,-43.0,45,emergency
+LP-CIS-29,"Cistern, planks",35,C2,"The same, emergency",6.0,-339.0,-43.0,45,emergency
+LP-CIS-30,"Cistern, planks",35,C2,"The same, emergency",14.0,-319.0,-43.0,45,emergency
+LP-CIS-31,"Cistern, planks",35,C2,"The same, emergency",14.0,-379.0,-43.0,45,emergency
+LP-CIS-32,"Cistern, planks",35,C2,"The same, emergency",-54.0,-379.0,-43.0,45,emergency
+LP-CIS-33,"Cistern, planks",35,C2,"The same, emergency",54.0,-379.0,-43.0,45,emergency
+LP-CIS-34,"Cistern, planks",35,C2,"The same, emergency",-16.0,-379.0,-43.0,45,emergency
+LP-CIS-35,"Cistern, planks",35,C2,"The same, emergency",-54.0,-309.0,-43.0,45,emergency
+LP-CIS-36,"Cistern, planks",35,C2,"The same, emergency",54.0,-309.0,-43.0,45,emergency
+LP-CIS-37,"Cistern, planks",35,C2,"The same, emergency",-54.0,-349.0,-43.0,45,emergency
+LP-CIS-38,"Cistern, planks",35,C2,"The same, emergency",54.0,-349.0,-43.0,45,emergency
+LP-CIS-39,"Cistern, planks",35,C2,"The same, emergency",16.0,-379.0,-43.0,45,emergency
+LP-CIS-40,"Cistern, planks",35,C2,"The same, emergency",-14.0,-379.0,-43.0,45,emergency
+LP-CIS-41,"Cistern, planks",35,C2,"The same, emergency",-26.0,-329.0,-43.0,45,emergency
+LP-CIS-42,"Cistern, planks",35,C2,"The same, emergency",26.0,-359.0,-43.0,45,emergency
+LP-CIS-43,"Cistern, planks",35,C2,"The same, emergency",-44.0,-349.0,-43.0,45,emergency
+LP-CIS-44,"Cistern, planks",35,C2,"The same, emergency",4.0,-359.0,-43.0,45,emergency
+LP-CIS-45,"Cistern, planks",35,C2,"The same, emergency",-16.0,-309.0,-43.0,45,emergency
+LP-CIS-46,"Cistern, planks",35,C2,"The same, emergency",44.0,-349.0,-43.0,45,emergency
+LP-CIS-47,"Cistern, planks",35,C2,"The same, emergency",-24.0,-349.0,-43.0,45,emergency
+LP-CIS-48,"Cistern, planks",35,C2,"The same, emergency",-4.0,-309.0,-43.0,45,emergency
+LP-CIS-49,"Cistern, planks",35,C2,"The same, emergency",-56.0,-329.0,-43.0,45,emergency
+LP-CIS-50,"Cistern, planks",35,C2,"The same, emergency",56.0,-329.0,-43.0,45,emergency
+LP-CIS-51,"Cistern, planks",35,C2,"The same, emergency",14.9,-308.1,-43.0,45,emergency
+LP-CIS-52,"Cistern, planks",35,C2,"The same, emergency",-44.0,-379.0,-43.0,45,emergency
+LP-CIS-53,"Cistern, planks",35,C2,"The same, emergency",44.0,-379.0,-43.0,45,emergency
+LP-CIS-54,"Cistern, planks",35,C2,"The same, emergency",44.0,-309.0,-43.0,45,emergency
+LP-CIS-55,"Cistern, planks",35,C2,"The same, emergency",-6.0,-339.0,-43.0,45,emergency
+LP-CIS-56,"Cistern, planks",35,C2,"The same, emergency",-44.0,-309.0,-43.0,45,emergency
+LP-CIS-57,"Cistern, planks",35,C2,"The same, emergency",16.0,-359.0,-43.0,45,emergency
+LP-CIS-58,"Cistern, planks",35,C2,"The same, emergency",-26.0,-379.0,-43.0,45,emergency
+LP-CIS-59,"Cistern, planks",35,C2,"The same, emergency",-6.0,-309.0,-43.0,45,emergency
+LP-CIS-60,"Cistern, planks",35,C2,"The same, emergency",26.0,-379.0,-43.0,45,emergency
+LP-CIS-61,"Cistern, planks",35,C2,"The same, emergency",26.0,-329.0,-43.0,45,emergency
+LP-CIS-62,"Cistern, planks",35,C2,"The same, emergency",-56.0,-379.0,-43.0,45,emergency
+LP-CIS-63,"Cistern, planks",35,C2,"The same, emergency",4.0,-379.0,-43.0,45,emergency
+LP-CIS-64,"Cistern, planks",35,C2,"The same, emergency",-44.0,-329.0,-43.0,45,emergency
+LP-CIS-65,"Cistern, planks",35,C2,"The same, emergency",54.0,-369.0,-43.0,45,emergency
+LP-CIS-66,"Cistern, planks",35,C2,"The same, emergency",-56.0,-309.0,-43.0,45,emergency
+LP-CIS-67,"Cistern, planks",35,C2,"The same, emergency",56.0,-309.0,-43.0,45,emergency
+LP-CIS-68,"Cistern, planks",35,C2,"The same, emergency",-44.0,-359.0,-43.0,45,emergency
+LP-CIS-69,"Cistern, planks",35,C2,"The same, emergency",-14.0,-359.0,-43.0,45,emergency
+LP-CIS-70,"Cistern, planks",35,C2,"The same, emergency",-56.0,-349.0,-43.0,45,emergency
+LP-CIS-71,"Cistern, planks",35,C2,"The same, emergency",56.0,-369.0,-43.0,45,emergency
+LP-CIS-72,"Cistern, planks",35,C2,"The same, emergency",14.0,-339.0,-43.0,45,emergency
+LP-CIS-73,"Cistern, planks",35,C2,"The same, emergency",44.0,-329.0,-43.0,45,emergency
+LP-CIS-74,"Cistern, planks",35,C2,"The same, emergency",-24.0,-319.0,-43.0,45,emergency
+LP-CIS-75,"Cistern, planks",35,C2,"The same, emergency",56.0,-349.0,-43.0,45,emergency
+LP-CIS-76,"Cistern, planks",35,C2,"The same, emergency",-56.0,-359.0,-43.0,45,emergency
+LP-CIS-77,"Cistern, planks",35,C2,"The same, emergency",-26.0,-359.0,-43.0,45,emergency
+LP-CIS-78,"Cistern, planks",35,C2,"The same, emergency",26.0,-309.0,-43.0,45,emergency
+LP-CIS-79,"Cistern, planks",35,C2,"The same, emergency",4.0,-329.0,-43.0,45,emergency
+LP-CIS-80,"Cistern, planks",35,C2,"The same, emergency",44.0,-359.0,-43.0,45,emergency
+LP-CIS-81,"Cistern, planks",35,C2,"The same, emergency",-26.0,-309.0,-43.0,45,emergency
+LP-CIS-82,"Cistern, planks",35,C2,"The same, emergency",24.0,-319.0,-43.0,45,emergency
+LP-CIS-83,"Cistern, planks",35,C2,"The same, emergency",46.0,-329.0,-43.0,45,emergency
+LP-CIS-84,"Cistern, planks",35,C2,"The same, emergency",-46.0,-329.0,-43.0,45,emergency
+LP-CIS-85,"Cistern, planks",35,C2,"The same, emergency",-16.0,-339.0,-43.0,45,emergency
+LP-CIS-86,"Cistern, planks",35,C2,"The same, emergency",6.0,-369.0,-43.0,45,emergency
+LP-CIS-87,"Cistern, planks",35,C2,"The same, emergency",26.0,-349.0,-43.0,45,emergency
+LP-CIS-88,"Cistern, planks",35,C2,"The same, emergency",55.9,-380.1,-43.0,45,emergency
+LP-CIS-89,"Cistern, planks",35,C2,"The same, emergency",-6.0,-369.0,-43.0,45,emergency
+LP-CIS-90,"Cistern, planks",35,C2,"The same, emergency",-46.0,-369.0,-43.0,45,emergency
+LP-CIS-91,"Cistern, planks",35,C2,"The same, emergency",-26.0,-339.0,-43.0,45,emergency
+LP-CIS-92,"Cistern, planks",35,C2,"The same, emergency",6.0,-319.0,-43.0,45,emergency
+LP-CIS-93,"Cistern, planks",35,C2,"The same, emergency",-4.0,-339.0,-43.0,45,emergency
+LP-CIS-94,"Cistern, planks",35,C2,"The same, emergency",-24.0,-369.0,-43.0,45,emergency
+LP-CIS-95,"Cistern, planks",35,C2,"The same, emergency",34.9,-306.1,-43.0,45,emergency
+LP-CIS-96,"Cistern, planks",35,C2,"The same, emergency",-46.0,-309.0,-43.0,45,emergency
+LP-CIS-97,"Cistern, planks",35,C2,"The same, emergency",46.0,-319.0,-43.0,45,emergency
+LP-CIS-98,"Cistern, planks",35,C2,"The same, emergency",16.0,-369.0,-43.0,45,emergency
+LP-CIS-99,"Cistern, planks",35,C2,"The same, emergency",-5.1,-380.1,-43.0,45,emergency
+LP-CIS-100,"Cistern, planks",35,C2,"The same, emergency",-35.1,-306.1,-43.0,45,emergency
+LP-CIS-101,"Cistern, planks",35,C2,"The same, emergency",56.0,-359.0,-43.0,45,emergency
+LP-CIS-102,"Cistern, planks",35,C2,"The same, emergency",24.0,-339.0,-43.0,45,emergency
+LP-CIS-103,"Cistern, planks",35,C2,"The same, emergency",24.0,-309.0,-43.0,45,emergency
+LP-CIS-104,"Cistern, planks",35,C2,"The same, emergency",-6.0,-319.0,-43.0,45,emergency
+LP-CIS-105,"Cistern, planks",35,C2,"The same, emergency",46.0,-339.0,-43.0,45,emergency
+LP-CIS-106,"Cistern, planks",35,C2,"The same, emergency",-45.1,-380.1,-43.0,45,emergency
+LP-CIS-107,"Cistern, planks",35,C2,"The same, emergency",-46.0,-339.0,-43.0,45,emergency
+LP-CIS-108,"Cistern, planks",35,C2,"The same, emergency",-5.1,-308.1,-43.0,45,emergency
+LP-CIS-109,"Cistern, planks",35,C2,"The same, emergency",24.9,-380.1,-43.0,45,emergency
+LP-CIS-110,"Cistern, planks",35,C2,"The same, emergency",14.0,-359.0,-43.0,45,emergency
+LP-CIS-111,"Cistern, planks",35,C2,"The same, emergency",-25.1,-380.1,-43.0,45,emergency
+LP-CIS-112,"Cistern, planks",35,C2,"The same, emergency",55.9,-308.1,-43.0,45,emergency
+LP-CIS-113,"Cistern, planks",35,C2,"The same, emergency",6.0,-379.0,-43.0,45,emergency
+LP-CIS-114,"Cistern, planks",35,C2,"The same, emergency",4.0,-349.0,-43.0,45,emergency
+LP-CIS-115,"Cistern, planks",35,C2,"The same, emergency",-56.0,-319.0,-43.0,45,emergency
+LP-CIS-116,"Cistern, planks",35,C2,"The same, emergency",-56.0,-369.0,-43.0,45,emergency
+LP-CIS-117,"Cistern, planks",35,C2,"The same, emergency",-25.1,-308.1,-43.0,45,emergency
+LP-CIS-118,"Cistern, planks",35,C2,"The same, emergency",44.9,-380.1,-43.0,45,emergency
+LP-CIS-119,"Cistern, planks",35,C2,"The same, emergency",14.0,-309.0,-43.0,45,emergency
+LP-CIS-120,"Cistern, planks",35,C2,"The same, emergency",-56.0,-339.0,-43.0,45,emergency
+LP-CIS-121,"Cistern, planks",35,C2,"The same, emergency",56.0,-339.0,-43.0,45,emergency
+LP-CIS-122,"Cistern, planks",35,C2,"The same, emergency",-54.0,-319.0,-43.0,45,emergency
+LP-CIS-123,"Cistern, planks",35,C2,"The same, emergency",-24.0,-339.0,-43.0,45,emergency
+LP-CIS-124,"Cistern, planks",35,C2,"The same, emergency",-16.0,-369.0,-43.0,45,emergency
+LP-CIS-125,"Cistern, planks",35,C2,"The same, emergency",-46.0,-349.0,-43.0,45,emergency
+LP-CIS-126,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-349.0,-43.0,60,normal
+LP-CIS-127,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-349.0,-43.0,60,normal
+LP-CIS-128,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-329.0,-43.0,60,normal
+LP-CIS-129,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-329.0,-43.0,60,normal
+LP-CIS-130,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-349.0,-43.0,60,normal
+LP-CIS-131,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-329.0,-43.0,60,normal
+LP-CIS-132,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-359.0,-43.0,60,normal
+LP-CIS-133,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-359.0,-43.0,60,normal
+LP-CIS-134,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-339.0,-43.0,60,normal
+LP-CIS-135,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-339.0,-43.0,60,normal
+LP-CIS-136,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-369.0,-43.0,60,normal
+LP-CIS-137,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-319.0,-43.0,60,normal
+LP-CIS-138,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-369.0,-43.0,60,normal
+LP-CIS-139,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-319.0,-43.0,60,normal
+LP-CIS-140,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-329.0,-43.0,60,normal
+LP-CIS-141,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-359.0,-43.0,60,normal
+LP-CIS-142,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-369.0,-43.0,60,normal
+LP-CIS-143,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-349.0,-43.0,60,normal
+LP-CIS-144,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-329.0,-43.0,60,normal
+LP-CIS-145,"Cistern, planks",35,C1,"Floodlight on a column, sealed",14.0,-369.0,-43.0,60,normal
+LP-CIS-146,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-369.0,-43.0,60,normal
+LP-CIS-147,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-359.0,-43.0,60,normal
+LP-CIS-148,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-319.0,-43.0,60,normal
+LP-CIS-149,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-329.0,-43.0,60,normal
+LP-CIS-150,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-349.0,-43.0,60,normal
+LP-CIS-151,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-369.0,-43.0,60,normal
+LP-CIS-152,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-319.0,-43.0,60,normal
+LP-CIS-153,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-349.0,-43.0,60,normal
+LP-CIS-154,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-349.0,-43.0,60,normal
+LP-CIS-155,"Cistern, planks",35,C1,"Floodlight on a column, sealed",14.0,-329.0,-43.0,60,normal
+LP-CIS-156,"Cistern, planks",35,C1,"Floodlight on a column, sealed",14.0,-349.0,-43.0,60,normal
+LP-CIS-157,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-329.0,-43.0,60,normal
+LP-CIS-158,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-349.0,-43.0,60,normal
+LP-CIS-159,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-309.0,-43.0,60,normal
+LP-CIS-160,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-309.0,-43.0,60,normal
+LP-CIS-161,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-309.0,-43.0,60,normal
+LP-CIS-162,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-309.0,-43.0,60,normal
+LP-CIS-163,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-379.0,-43.0,60,normal
+LP-CIS-164,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-379.0,-43.0,60,normal
+LP-CIS-165,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-309.0,-43.0,60,normal
+LP-CIS-166,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-309.0,-43.0,60,normal
+LP-CIS-167,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-379.0,-43.0,60,normal
+LP-CIS-168,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-379.0,-43.0,60,normal
+LP-CIS-169,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-379.0,-43.0,60,normal
+LP-CIS-170,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-45.1,-307.1,-43.0,60,normal
+LP-CIS-171,"Cistern, planks",35,C1,"Floodlight on a column, sealed",56.0,-319.0,-43.0,60,normal
+LP-CIS-172,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-379.0,-43.0,60,normal
+LP-CIS-173,"Cistern, planks",35,C1,"Floodlight on a column, sealed",44.9,-307.1,-43.0,60,normal
+LP-CIS-174,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-318.1,-43.0,60,normal
+LP-CIS-175,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-381.1,-43.0,60,normal
+LP-CIS-176,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-307.1,-43.0,60,normal
+LP-CIS-177,"Cistern, planks",35,C1,"Floodlight on a column, sealed",56.0,-379.0,-43.0,60,normal
+LP-CIS-178,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.9,-380.1,-43.0,60,normal
+LP-CIS-179,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-35.1,-307.1,-43.0,60,normal
+LP-CIS-180,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.9,-308.1,-43.0,60,normal
+LP-CIS-181,"Cistern, planks",35,C1,"Floodlight on a column, sealed",34.9,-307.1,-43.0,60,normal
+LP-CIS-182,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-15.1,-308.1,-43.0,60,normal
+LP-CIS-183,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.9,-308.1,-43.0,60,normal
+LP-CIS-184,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.9,-307.1,-43.0,60,normal
+LP-CIS-185,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.9,-380.1,-43.0,60,normal
+LP-CIS-186,"Cistern, planks",35,C1,"Floodlight on a column, sealed",32.9,-305.1,-43.0,60,normal
+LP-CIS-187,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-380.1,-43.0,60,normal
+LP-CIS-188,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-308.1,-43.0,60,normal
+LP-CIS-189,"Cistern, planks",35,C1,"Floodlight on a column, sealed",44.9,-308.1,-43.0,60,normal
+LP-CIS-190,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-45.1,-308.1,-43.0,60,normal
+LP-CIS-191,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.9,-308.1,-43.0,60,normal

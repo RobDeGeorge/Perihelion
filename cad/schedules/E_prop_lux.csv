@@ -5,7 +5,7 @@ area,deck,free floor m2,normal lamps,emergency lamps,lux average,lux least,emerg
 "Propellant hall, upper walkway",17,885,30,19,135,20,36.7,2.1,9,100.0
 "Oxygen room, upper, floor",21,1514,41,28,125,12,24.7,3.1,9,100.0
 "Oxygen room, upper, gallery",17,562,24,13,121,10,19.3,2.0,7,100.0
-"Oxygen room, lower",32,1294,62,52,136,11,30.3,4.4,37,100.0
+"Oxygen room, lower",32,1293,61,57,137,14,33.9,4.8,31,100.0
 "Shield tank, tunnel and end room",13,299,115,44,111,10,36.2,1.6,3,100.0
 "Shield tank, dome",13,186,7,2,102,16,23.2,1.4,3,100.0
-"Cistern, planks",35,1158,57,54,50,6,18.4,1.8,26,100.0
+"Cistern, planks",35,9126,66,125,56,3,30.8,1.4,45,100.0

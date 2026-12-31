@@ -17,9 +17,9 @@ def ways():
     o = {}
     for k in SETS:
         s = k[0]; q = 1 if s == 'A' else -1; t, h, n = TERM[k], HOLE[k], WALL[k]; zo = h[2]; a = [t, (t[0], t[1], zo), (t[0], h[1], zo) if n[0] else (h[0], t[1], zo), h]
-        i = {'A1': 0, 'A2': 1, 'B2': 0, 'B1': 1}[k]; xw = q*(9.9-.3*i); yf = -306.2-.3*i; yw = -304.2; xs = q*(32.0 if k == 'B2' else 31.7 if k == 'B1' else 31.9)      # i 0: the outer one of the pair at the forward wall
-        if k == 'A2': b = [(h[0], -316.5, zo), (xw, -316.5, zo), (xw, -316.5, ZR), (xw, yw, ZR)]
-        elif k == 'B2': b = [(h[0], -374.0, zo), (h[0], -374.0, ZR), (xs, -374.0, ZR), (xs, yf, ZR), (xw, yf, ZR), (xw, yw, ZR)]
+        i = {'A1': 0, 'A2': 1, 'B2': 0, 'B1': 1}[k]; xw = q*(9.9-.3*i); yf = -304.5-.3*i; yw = -304.2; xs = q*(33.6 if k == 'B2' else 33.3 if k == 'B1' else 33.5)      # i 0: the outer one of the pair at the forward wall
+        if k == 'A2': b = [(h[0], -316.5, zo), (xw, -316.5, zo), (xw, yw, zo)]
+        elif k == 'B2': b = [(h[0], -383.7, zo), (h[0], -383.7, ZR), (xs, -383.7, ZR), (xs, yf, ZR), (xw, yf, ZR), (xw, yw, ZR)]
         else: b = [(xs, h[1], zo), (xs, h[1], ZR), (xs, yf, ZR), (xw, yf, ZR), (xw, yw, ZR)]
         zv = ZV[1-i]
         if s == 'A': x = 8.22+.24*i; c = [(xw, yw, zv), (x, yw, zv), (x, yw, 68.6)]

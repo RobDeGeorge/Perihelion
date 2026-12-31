@@ -26,6 +26,7 @@ CFE-38-S,"Field at the starboard hangar mouth: our demand, not over 50 kW; batte
 CFE-38-P,"Field at the port hangar mouth: our demand, not over 50 kW; battery of 3 min",50.0,4,B,HB-36-B,1.0
 HSH-38-S,Rolled shutter of the starboard mouth: motor to lift it,30.0,3,A,HB-36-A,0.02
 HSH-38-P,Rolled shutter of the port mouth: motor to lift it,30.0,3,B,HB-36-B,0.02
+HGT-38-1,"Gate of the passage between the hangar bays, 10 x 6 m: motor opens it, shuts without power; kW assumed",7.5,3,A,HB-36-A,0.02
 DCK-23-S,"Docking collar starboard: hatch, petals, latches, target lamps, heaters",8.0,3,A,HL-23F-2,0.1
 DCK-23-P,"Docking collar port: hatch, petals, latches, target lamps, heaters",8.0,3,B,HL-23G-3,0.1
 HPG-38-1,Ground power of hangar pad 1,30.0,4,A,HB-36-A,0.33
