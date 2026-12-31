@@ -170,7 +170,7 @@ for d in DECKS:
         for e in (-1, 1):
             for j, (rest, run) in enumerate(((BW+.255, .84), (BW+.27, .46))): cur.items.append((f'Bulkhead_{name}_{(e+1)+j+1}', bl, at @ M.Translation((e*rest, (-.05, .05)[j], 0)), dict(shuts=-e*run, width=.42, height=BH)))      # drawn open; `shuts` is how far it runs along its own X to close
         T_ = at.to_3x3()
-        for k in (-1, 1): w = lambda y, h: at @ V((0, k*(BD+y), h)); r_ = T_ @ V((-k, 0, 0)); text(s, name, .10, w(.0125, 2.465), r_, UP_, PAINT, WHT); text(s, JOKES[(i*2+(k > 0)+(z < 0)) % 5], .042, w(.0125, 2.365), r_, UP_, PAINT, YEL)
+        for k in (-1, 1): w = lambda y, h: at @ V((0, k*(BD+y), h)); r_ = T_ @ V((-k, 0, 0)); text(s, name, .10, w(.0125, 2.465), r_, UP_, PAINT, WHT); first = name == 'PD-23-18' and abs(p[1]-280.85) < .01; print('garden bow door', name, p) if first and k < 0 else 0; [text(s, q_, .05, w(.0125, h_), r_, UP_, PAINT, YEL) for q_, h_ in (('THIS DOOR SHUTS FIRST', 2.385), ('IN AN ALARM USE THE THREE DOORS TO THE STERN', 2.315))] if first else text(s, JOKES[(i*2+(k > 0)+(z < 0)) % 5], .042, w(.0125, 2.365), r_, UP_, PAINT, YEL)      # A-608: PD-23-7 to 9 wait 160 s, this one does not
         o = V((*p, z)); X, Y = T_ @ V((1, 0, 0)), T_ @ V((0, 1, 0))
         for e in (-1, 1):
             q = [o+X*e*BW-Y*BD, o+X*e*BW+Y*BD]; ends = [o+X*e*(K.HW+.02)-Y*BD, o+X*e*(K.HW+.02)+Y*BD]
