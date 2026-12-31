@@ -84,6 +84,53 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 
 - **Oxygen pump OP-32 (Captain: electric motor, no gas turbine):** 872 kg/s, 1,330 kPa, one stage of 0.55 m at 1,790 rpm, motor 1,700 kW on a flange, 10.9 t, 4.31 m high, pipes DN 450. A wall of 40 mm with no opening but the shaft parts pump and motor. Under it a double seal with gas between, a drain to the open with sensors for oxygen and flow, and a 20 l bottle that holds the pressure until the pump is drained. The seal sits 0.6 m from the cold pump; about 170 W of heat flow down, so it needs the gas or a small heater and a trip on its temperature. No oil or grease on the pump side. Needs 19.4 m of liquid over the vapour pressure at full push. **Oxygen: materials, speeds and the seal must be checked by a maker and an oxygen specialist.**
 
+## Drain of the molten lead (`lead_dump.py`, `step/lead_dump.step`, `pictures/lead_dump.png`, `lead_dump_connections.csv`)
+**LIFE SAFETY. A first design: engineers have to check it, and a valve has to be tested at full size with hot lead before anyone relies on it.**
+- **From the sets:** places, 2.6 m outside in the cistern, two valves in a row, shut by current, opened by weight, heated (M-260). **Bore 0.40 m, decided by the Captain** in place of 0.60.
+- **How it works:** each valve is a flap that opens downwards. The lead over it pushes it open. A strut with a knee holds it shut, a trip bar and a magnet hold the knee. Without current the knee folds and the flap falls beside the bore; an oil damper takes the blow. A pin locks the trip bar by hand while people are in the cistern.
+- **Two more ways to open it:** a ram with argon on the lever; and a plug of nickel in the hottest lead that melts at 1,728 K (normal: 1,560). Then argon leaves the cylinder that carries the magnet, the magnet gives way and the knee tears itself free, without any electricity.
+- **Batteries for the magnets only:** 48 hours, about 38 kWh. Then the drain opens, unless power is back.
+- **The room between the two valves is always full of lead**, through a hole of 5 mm in the upper flap. Were it empty, a leaking upper valve would let lead fall on the lower one like a hammer. So the lower valve holds the pressure, and the upper one can be tried out at any time. If the lower one opens alone, the upper one holds; 3.7 kg/s come through the hole.
+- **Shutting a flap:** oil at 1.2 MPa in one side of the damper turns the shaft back, a small motor with a slipping clutch swings the trip bar behind the knee. It cannot hold a flap against the lead: even with its pump stalled it is seven times weaker, and the damper has plain holes in place of valves, so no oil can lock it.
+- **Pressure is higher than on M-260:** the coolers RCL lie in the lead up to z 20 to 22, so 50 m of lead stand over the valves, not 10 m: 5.0 MPa, 6.0 after a burst water tube. The maker of the reactor has to confirm the level.
+- **When one jams:** 25,000 t leave in 6.8 min through four pipes (3,660 t a minute), 9.1 through three, 13.7 through two, 27.3 through one. Assumes the lead is spread evenly over the height and flows freely to the outlets. One jet: 0.51 MN on the splash plate.
+- **Hot lead:** the steel behind the lining stays near 750 K during the drain and reaches up to 990 K later, when no pressure is left. The valves have to be replaced after a drain.
+- **Without heaters** the lead at the valves begins to freeze after about 66 hours, 18 after the batteries let go. The smaller valve alone would have frozen after 41, so it is kept at 750 K in place of 700 and has 0.1 m more insulation. Frozen valves are the one fault that can hit all four pipes at once: an alarm must come long before.
+- The valves hang on the reactor (37 t each, without lead) and move with it; their spout moves freely in the lower pipe, which hangs on floor FL7.
+- **Not done:** wear by lead at 19 m/s, creep of the nickel plug at 1,560 K, welds, creep, shocks, how a drive is tested with lead in it.
+
+## Interfaces of the reactor (`reactor_interfaces.py`, `reactor_interfaces.csv`, `reactor_lead.csv`, `step/reactor_interfaces.step`, `pictures/reactor_interfaces.png`)
+**Not a design of the reactor. The outside is the shape in the ship model; the inside is for its maker.** 47 connections with place, direction, size, medium, heat, pressure, load, and how far the reactor moves there when it is 120 K warmer than cold (drain: 400 K).
+- **Gas that follows the lead:** argon at 60 kPa absolute, 10.7 kg/s at first, 3.0 t for 2,584 m3 and 0.4 t more until the drain valves are shut. Two connections DN 300 at z 23.75, port and starboard, over the lead; each is enough alone. Valves that open by the pressure in the vessel, supply DN 100 at 1 MPa, 104 bottles of 80 l at 30 MPa in two racks (place not chosen). The exchangers and tanks outside the reactor need branches of the same supply. **When the lead is out, the vessel is open to space through the drains: no store can hold gas in it. So vessel, tanks and exchangers must stand 100 kPa from outside while empty and hot;** between rings every 5.1 m a wall of 32 mm does it with a factor of 3 (formula for a cold thin shell, without creep).
+- **From the sets:** feet (S-156), cooling loops RCL (M-251), drain and lead (M-260), gas of the four generators.
+- **Lead loops, proposed here, accepted by the Captain if the holes can be framed.** Hot at z 13.15, cold at z -17.45, between two magnet rings and between two posts; the two fore loops go through the double wall at y -341, the two aft ones at y -360. Holes of 2.7 m in the double wall. In the way: the helium lines of the oxygen room at z 12.4 and 12.8 behind the wall. Not checked: crane, look of the hall, supports, growth of the lead pipes themselves.
+- **Lead, 25,000 t:** reactor 7,700, exchangers 8,900, pipes 6,100, pumps and tanks 1,000, reserve 1,300 (volumes of M-260).
+- **The maker has to answer:** the level of the lead (taken: z 22), what the arms of the cooling loops join (they end at 13.2 m from the middle, the magnet rings at 10.3), whether the outside stays within 120 K, places for eight melting plugs in the hottest lead. Two openings of 2.9 x 3.4 m in the base for the drain valves are decided; plates close them that look like the base.
+- **Lead under the cold pipes**, about 1,100 t in the exchangers, stays there in an emergency and may freeze (Captain). It needs a small drain opened by hand and heating from the top down.
+
+## Outside changes of 31 December
+
+Sizes from `cad/schedules/outside_round6.csv`. Loads 1.10 g and 1.0 m/s2 with 1.35; that the field plates pull outside too is assumed. Hand formulas only. The hull is read from the model of the game (`hull_line.py`).
+
+**Radiators** (`rad_outside.py`, `step/rad_bank.step`, `step/rad_belly.step`, `rad_outside_{mass,connections,belly}.csv`, pictures `rad_bank`, `rad_belly`), 441 t:
+- **Beside the rear banks:** 48 strips of 15.95 x 7.0 m, x 47.05 to 63.0. They cannot start at x 45: the ammonia headers stand at x 45.4 to 46.8. That costs about 213 kW; the white headers give a part back. An outer edge at x 65.05 would bring all of it.
+- **Panel:** two aluminium skins of 1.5 mm, honeycomb, loops of pipe under the outer skin, two manifolds, 19 kg/m2 with ammonia. No shield against stones is drawn; a valve that shuts by itself belongs in each connection.
+- **Holders:** eight a side of a bank, 38 m from the rail at x 44 to the longeron of the frame at x 82.7, the first on the ring frame at y -173. They bend 320 mm under 1.10 g, so they are built with a rise. 200 mm free over the containers. The rail and the longeron have to be checked for them (S).
+- **Growth, 130 K:** inner feet fixed, outer feet slide: 34 mm outwards, 13 mm to the headers. Hoses DN50 under the headers take 67 mm along the ship.
+- **Belly:** 14 panels of 31 x 4.5 to 9.7 m, cut at the joints of the hull plates (y -264, -259.2, -249.6, -240, -230, -220, -210, -200), so that the chequers run on. On rods with ball ends, one fixed post and one guide post each. About 0.5 m outside the hull, from y -220 to the bow flat at z -45.15 (1.55 m): the oxygen line of the fuel cells (OF-24, z -44.8) leaves the hull at y -223 and passes behind them with 0.16 m to spare. Corners in `rad_outside_belly.csv`.
+
+**Reliefs in the belly** (`reliefs.py`, `step/relief_cistern.step`, `step/relief_hall.step`, `reliefs_{mass,connections}.csv`, picture `reliefs`). An engineer has to check it: life safety.
+- **Cistern, four:** two bursting discs that bulge against the pressure, 1.1 m, 1.5 mm, 130 kPa; the space between them is empty and watched. Cover of six petals of 2 mm held by soft straps; a cover that flies off on a line would tear its line. Hood over the mouth.
+- **Reactor hall, four:** a balanced valve of 1.6 m that the pressure of the hall opens with a piston of 0.8 m against springs: from 115 kPa, open at 130, shut again at 115. No electricity. Under it two leaves flush with the hull, on springs, with crush blocks for the first blow. The space between valve and leaves is open to space.
+- **Not done:** tests of discs and valve, seat of the valve when hot, dust from burnt sodium on the seat, wedge ring where the hull slopes 4 degrees (y -312).
+
+**Sodium channel** (`sodium_channel.py`, `step/sodium_channel.step`, `sodium_channel_{mass,connections}.csv`, picture `sodium_channel`), 70 t a side:
+- **Way:** four pipes side by side (two layers do not fit under 1.2 m), a steel wall between the two loops. All at the same height on the shoulder, z 63.66. The routes of set M still show two layers at y -385 to -386.
+- **Cover:** half lids of about 3 m, 300 kg, hinged on the outer walls, bolted to the middle: one loop can be opened while the other runs. In a dock argon has to be let in first.
+- **Heating:** two cables of 90 W/m on each pipe, one is enough. Without heat the cold pipe begins to freeze after 10 h. Thaw from an open end, never from the middle.
+- **Leak:** detectors on the floor and in the jackets; the floor of the shoulder catches 4.9 m3 or more for 1.8 m3 of one pipe.
+- **Growth:** 142 mm on the slope, two bellows; anchors as on M-257. Not checked here.
+
 ## Fuel cells
 - **Connections checked:** all 298 points in `fuel_cells_connections.csv` lie in the middle of a pipe end of the STEP files, so routes can go straight to them.
 - **From the sets:** places and outline of the modules, 3,586 kW of heat (at 4,383 kW, the load with both sides lost; the panels of M-228 hold 4,400 of the 4,800 kW), 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
