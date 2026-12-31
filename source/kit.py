@@ -142,13 +142,13 @@ def wedge_prof(w, t, b, rec=7, slot=4.5):
 WK = 'PPPFWFPPP'; DIG = .6
 
 
-def drop_slivers(bm, least=.002):
-    """remove triangles too thin to have a tangent (left over from cutting and triangulating); none is wider than `least`, m"""
+def drop_slivers(bm, least=.002, long=None):
+    """remove triangles too thin to have a tangent (left over from cutting and triangulating); none is wider than `least`, m. long: (length, width) of the long strips a cut leaves beside a joint, which go too"""
     import bmesh
     uv = bm.loops.layers.uv.active; bad = []
     for f in bm.faces:
         L = max(e.calc_length() for e in f.edges); a, b, c = (l[uv].uv for l in f.loops)
-        if f.calc_area() < L*least/2: bad.append(f)
+        if f.calc_area() < L*least/2 or (long and L > long[0] and f.calc_area() < L*long[1]/2): bad.append(f)
         elif abs((b-a).cross(c-a)) < 1e-9:       # a real face whose texture coordinates collapsed: give it valid ones
             for l, q in zip(f.loops, ((0, 0), (.1, 0), (0, .1))): l[uv].uv = a+type(a)(q)
     bmesh.ops.delete(bm, geom=bad, context='FACES')
