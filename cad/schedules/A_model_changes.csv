@@ -101,10 +101,10 @@ A99,"Garden, stern wall",22,"pressure bulkhead PB1, no opening",-47 to 47,205,0.
 A100,Under the cargo wells,25,"walls WB3, 50 mm, across the ship under each well, x 4.0 to 40.5 on both sides, crawl hole 0.80 x 0.60 at x +-22.25",+-4.0 to 40.5,281.0 / 288.1 / 295.2 / 302.4 / 309.5 / 317.5 / 321.8,"4.0 high, z -8 to -4",decided,S-158. Way in and crawl holes proposed. A-125
 A101,"Reactor hall, base of the reactor",31,"opening to take out a drain valve, shut by a plate that looks like the base; keep 8 m free in front of it",9.62,-334.38,"2.9 x 3.4, on the diagonal","done, 3d9ab67","drain valves of the lead, M-260. A-272B"
 A102,"Reactor hall, base of the reactor",31,"opening to take out a drain valve, shut by a plate that looks like the base; keep 8 m free in front of it",-9.62,-353.62,"2.9 x 3.4, on the diagonal","done, 3d9ab67","drain valves of the lead, M-260. A-272B"
-A103,03RS02,3,"window goes, the sodium channel covers it",23.55,-383.33,0.90 x 1.35,"done, c43c2d9",A-268
-A104,03RS02,3,"window goes, the sodium channel covers it",23.49,-381.73,0.90 x 1.35,"done, c43c2d9",A-268
-A105,03RP02,3,"window goes, the sodium channel covers it",-23.49,-381.73,0.90 x 1.35,"done, c43c2d9",A-268
-A106,03RP02,3,"window goes, the sodium channel covers it",-23.55,-383.33,0.90 x 1.35,"done, c43c2d9",A-268
+A103,03RS02,3,"window goes, the sodium channel covers it",23.55,-383.33,0.90 x 1.35,"done, e98826d",A-268
+A104,03RS02,3,"window goes, the sodium channel covers it",23.49,-381.73,0.90 x 1.35,"done, e98826d",A-268
+A105,03RP02,3,"window goes, the sodium channel covers it",-23.55,-383.33,0.90 x 1.35,"done, e98826d",A-268
+A106,03RP02,3,"window goes, the sodium channel covers it",-23.49,-381.73,0.90 x 1.35,"done, e98826d",A-268
 A107,Outside,,"Rear radiator bank over the spine, number: 1. white as today",-63 to 63,-176.0 to -88.7,"12 panels of 7.0 x 126 m, pitch 7.275, z 35.6 (as today)","done, c43c2d9",M-256. A-267
 A108,Outside,,"Rear radiator bank under the spine, number: 1. white as today",-63 to 63,-176.0 to -88.7,"12 panels of 7.0 x 126 m, pitch 7.275, z -35.6 (as today)","done, c43c2d9",M-256. A-267
 A109,Outside,,"Belly panels, number: 2 x 8. white; the black and white chequers of the belly run on across them",+-14 to +-45,-264.0 to -200.0,"31 x 7.7 m each, pitch 8.0, z 0.5 m outside the hull plates and parallel to them","done, c43c2d9",M-256. A-267

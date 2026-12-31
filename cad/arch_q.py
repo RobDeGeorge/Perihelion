@@ -137,7 +137,7 @@ def changes():
     for r in o:          # the ways out of the 27 rooms, accepted by the Captain on 31 December
         if r[7] == 'proposed' and ('A-843' in r[8] or r[1] == '24EN100'): r[7] = 'accepted'
     for r in o:          # built since, seen in the ship model abe0095
-        w = r[1]; c = next((c for k, c in DONE if w.startswith(k) and not r[7].startswith('proposed') and r[7] != 'accepted'), None) or ('c43c2d9' if w == 'Outside' and r[3].startswith(OUT_) or 'sodium channel covers' in r[3] else None); r[7] = f'done, {c}' if c else 'decided, not looked for in the new hull' if w == 'Outside' else r[7]
+        w = r[1]; c = next((c for k, c in DONE if w.startswith(k) and not r[7].startswith('proposed') and r[7] != 'accepted'), None) or ('e98826d' if 'sodium channel covers' in r[3] else 'c43c2d9' if w == 'Outside' and r[3].startswith(OUT_) else None); r[7] = f'done, {c}' if c else 'decided, not looked for in the new hull' if w == 'Outside' else r[7]
     add('Garden, PD-23-18', 23, 'sign on both faces of the bow door: THIS DOOR SHUTS FIRST. IN AN ALARM USE THE THREE DOORS TO THE STERN', '0.00', '280.85', 'text 50 mm high', 'decided, wording proposed', 'PD-23-7, 8 and 9 wait 160 s, this one does not. A-608')
     for r in parting()+tight_rooms(): add(*r)
     return o
