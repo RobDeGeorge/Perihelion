@@ -1,6 +1,12 @@
 alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+Exchanger shells without gas flow,LXB,P1,x,x,,,"Emergency blower of the bay starts, then the second",Both dead: 4 h to get one running
+Pin of a damper has sheared,LED,P1,x,x,,,Reactor start is locked,"Look at the foot, new pin"
+Start battery of a fuel cell not ready,FCS,P1,x,,,,Tie to the other battery by key,Repair within 24 h
+Columns of the cistern without nitrogen,NCC,P1,x,x,,,"Second fan starts, clock of 50 h runs",Repair within 50 h after a dump
+Oxygen in the slot behind screen SC1,SLT,P1,x,x,,,"At 4 %: XV-32-31, 32, XV-35-6, 7 shut, drain opens",Look for the leak at the bellows of LO-31 and GO-35
+Crane not locked while a coil segment hangs,IL-CR,P1,x,x,x,,"Hoist stops, brakes hold","Clear the hall, lock the crane, then go on"
 Damper of a lead vessel still locked while it cools,IL-DP,P1,x,x,,,Valve in the piston lets oil pass over 30 MPa,"Open it by hand at the cylinder, keep the lead hot"
-Field plates of the cistern off after a dump,IL-LD,P1,x,x,,,The other changer takes over,"Back within 22 h, step 4 of E-714 off"
+Field plates of the cistern: battery not ready,FPB,P1,x,x,,,Reactor cannot start,"Repair. If the reactor runs: planned stop within 24 h, proposed"
 Oxygen low at a hatch of the space under the cistern,NSP,P1,x,x,x,,Horn and lamp at the hatch,Leave; nobody goes in without a breathing set
 Floor FL7 over 80 °C,FL7,P1,x,x,,,No hall beside it can be emptied of air,Keep air in the halls until it is under 80
 Lead dumped: engines locked for ten days,IL-LD,P1,x,x,x,,"Engines shut, LO-31 emptied, ten days of small push only",Plan the path of the ship; nobody near the cistern
@@ -11,7 +17,7 @@ Burn of 28 days reached,IL-ME,P2,,x,,,None. At 30 days the engines are brought d
 Aft radiators: loop loses ammonia,RAS,P1,x,x,,,"Cross line shuts in 5 s, sections without pressure in 2 s",Read which section; helium machines and jump drive down first
 Outside line to the fuel cells: trip,OFL,P1,x,x,,,"Valves at both ends shut, pump stops",Is the unit needed? The other side carries on alone
 "Lead leaks, freezes, or a dump valve opens",LEAD,P1,x,x,x,x,"None, except the order to dump; the other row holds the lead",Look at the other row first; do not switch any supply
-"Oxygen under 19.5 % at the argon banks, refuges R41, R49 or in the reactor hall",LEAD,P1,x,x,x,x,Horn and red lamp at the place,"Out by the way you came. In a refuge: stay, read the display at the door"
+"Oxygen under 19.5 % at the argon banks, R41, R49, reactor hall",LEAD,P1,x,x,x,x,Horn and red lamp at the place,"Out by the way you came. In a refuge: stay, read the display at the door"
 Lead in the air over 0.05 mg/m3,LEAD,P1,x,x,x,,Extract with filter to full speed,"Masks on, leave the place"
 One half of the shield tank under 53.5 m,SHT,P1,x,x,x,x,No permit to start; stop of the reactor proposed,Look which half; close its drain; fill it
 Water under or beside the shield tank,SHT,P1,x,x,,x,Tunnel cleared if the ring leaks,Go to the length that is shown

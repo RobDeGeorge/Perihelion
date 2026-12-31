@@ -685,9 +685,9 @@ SO-06TA02,Sockets,06TA02,6,2.394,120,1,essential,B,no
 LT-06TC01,Lights,06TC01,6,0.288,277,1,life safety,B,no
 LE-06TC01,Emergency lights,06TC01,6,0.072,277,1,life safety,A,no
 SO-06TC01,Sockets,06TC01,6,1.539,120,1,life safety,B,no
-LT-06TC02,Lights,06TC02,6,0.288,277,1,life safety,A,no
-LE-06TC02,Emergency lights,06TC02,6,0.072,277,1,life safety,B,no
-SO-06TC02,Sockets,06TC02,6,1.539,120,1,life safety,A,no
+LT-06TC02,Lights,06TC02,6,0.27,277,1,life safety,A,no
+LE-06TC02,Emergency lights,06TC02,6,0.054,277,1,life safety,B,no
+SO-06TC02,Sockets,06TC02,6,1.881,120,1,life safety,A,no
 LT-06TC03,Lights,06TC03,6,0.16,277,1,critical,B,no
 SO-06TC03,Sockets,06TC03,6,0.684,120,1,critical,B,no
 LT-06TC04,Lights,06TC04,6,0.224,277,1,life safety,B,no
@@ -946,9 +946,9 @@ SO-07TA03,Sockets,07TA03,7,2.052,120,1,essential,A,no
 LT-07TC01,Lights,07TC01,7,0.288,277,1,life safety,B,no
 LE-07TC01,Emergency lights,07TC01,7,0.072,277,1,life safety,A,no
 SO-07TC01,Sockets,07TC01,7,1.539,120,1,life safety,B,no
-LT-07TC02,Lights,07TC02,7,0.288,277,1,life safety,A,no
-LE-07TC02,Emergency lights,07TC02,7,0.072,277,1,life safety,B,no
-SO-07TC02,Sockets,07TC02,7,1.539,120,1,life safety,A,no
+LT-07TC02,Lights,07TC02,7,0.27,277,1,life safety,A,no
+LE-07TC02,Emergency lights,07TC02,7,0.054,277,1,life safety,B,no
+SO-07TC02,Sockets,07TC02,7,1.881,120,1,life safety,A,no
 LT-07TC03,Lights,07TC03,7,0.224,277,1,life safety,B,no
 LE-07TC03,Emergency lights,07TC03,7,0.064,277,1,life safety,A,no
 SO-07TC03,Sockets,07TC03,7,0.855,120,1,life safety,B,no
@@ -1071,8 +1071,8 @@ SO-08TA04,Sockets,08TA04,8,1.539,120,1,essential,A,no
 LT-08TC01,Lights,08TC01,8,0.288,277,1,life safety,A,no
 LE-08TC01,Emergency lights,08TC01,8,0.072,277,1,life safety,B,no
 SO-08TC01,Sockets,08TC01,8,1.539,120,1,life safety,A,no
-LT-08TC02,Lights,08TC02,8,0.288,277,1,life safety,A,no
-LE-08TC02,Emergency lights,08TC02,8,0.072,277,1,life safety,B,no
+LT-08TC02,Lights,08TC02,8,0.27,277,1,life safety,A,no
+LE-08TC02,Emergency lights,08TC02,8,0.054,277,1,life safety,B,no
 SO-08TC02,Sockets,08TC02,8,1.539,120,1,life safety,A,no
 LT-08TC03,Lights,08TC03,8,0.224,277,1,life safety,A,no
 LE-08TC03,Emergency lights,08TC03,8,0.064,277,1,life safety,B,no
@@ -1217,8 +1217,8 @@ SO-09TC01,Sockets,09TC01,9,1.539,120,1,life safety,A,no
 LT-09TC02,Lights,09TC02,9,0.288,277,1,life safety,A,no
 LE-09TC02,Emergency lights,09TC02,9,0.072,277,1,life safety,B,no
 SO-09TC02,Sockets,09TC02,9,1.539,120,1,life safety,A,no
-LT-09TC03,Lights,09TC03,9,0.32,277,1,critical,A,no
-LE-09TC03,Emergency lights,09TC03,9,0.08,277,1,life safety,B,no
+LT-09TC03,Lights,09TC03,9,0.3,277,1,critical,A,no
+LE-09TC03,Emergency lights,09TC03,9,0.06,277,1,life safety,B,no
 SO-09TC03,Sockets,09TC03,9,1.026,120,1,critical,A,no
 LT-09TC04,Lights,09TC04,9,0.34,277,1,life safety,A,no
 LE-09TC04,Emergency lights,09TC04,9,0.08,277,1,life safety,B,no
@@ -3322,18 +3322,18 @@ LT-38HP01,Lights,38HP01,38,5.76,277,1,critical,A,no
 LE-38HP01,Emergency lights,38HP01,38,1.2,277,1,life safety,B,no
 SO-38HP01,Sockets,38HP01,38,2.223,120,1,critical,A,no
 EQ-38HP01,Equipment,38HP01,38,37.82,480,3,critical,A,no
-LT-38HC01,Lights,38HC01,38,0.783,277,1,critical,A,no
-LE-38HC01,Emergency lights,38HC01,38,0.162,277,1,life safety,B,no
-SO-38HC01,Sockets,38HC01,38,2.223,120,1,critical,A,no
-EQ-38HC01,Equipment,38HC01,38,5.244,480,3,critical,A,no
+LT-38HC01,Lights,38HC01,38,0.798,277,1,critical,A,no
+LE-38HC01,Emergency lights,38HC01,38,0.19,277,1,life safety,B,no
+SO-38HC01,Sockets,38HC01,38,2.907,120,1,critical,A,no
+EQ-38HC01,Equipment,38HC01,38,4.877,480,3,critical,A,no
 LT-38HC02,Lights,38HC02,38,0.53,277,1,essential,A,no
 LE-38HC02,Emergency lights,38HC02,38,0.106,277,1,life safety,B,no
 SO-38HC02,Sockets,38HC02,38,1.026,120,1,essential,A,no
 EQ-38HC02,Equipment,38HC02,38,1.52,208,3,essential,A,no
-LT-38HC03,Lights,38HC03,38,1.537,277,1,critical,B,no
+LT-38HC03,Lights,38HC03,38,1.59,277,1,critical,B,no
 LE-38HC03,Emergency lights,38HC03,38,0.318,277,1,life safety,A,no
-SO-38HC03,Sockets,38HC03,38,5.472,120,1,critical,B,no
-EQ-38HC03,Equipment,38HC03,38,17.48,480,3,critical,B,no
+SO-38HC03,Sockets,38HC03,38,7.011,120,1,critical,B,no
+EQ-38HC03,Equipment,38HC03,38,15.76,480,3,critical,B,no
 GDN-23-1,"Garden hall: plant lights and sockets, allowance",24EN119,24,180.0,480,3,normal,B,no
 GDN-23-2,"Garden hall: pumps, fans, general light, allowance",24EN119,24,70.0,480,3,essential,B,no
 HLL-23-1,"Cargo hold: lights and sockets A, allowance",23EM02,23,75.0,480,3,normal,A,no
@@ -3377,11 +3377,13 @@ SNP-A1,"Sodium pump of set SSTG-A1, in the cold pipe on the roof, allowance",06R
 SNP-A2,"Sodium pump of set SSTG-A2, in the cold pipe on the roof, allowance",06RC01,6,41.0,480,3,essential,A,no
 SNP-B1,"Sodium pump of set SSTG-B1, in the cold pipe on the roof, allowance",06RC01,6,41.0,480,3,essential,B,no
 SNP-B2,"Sodium pump of set SSTG-B2, in the cold pipe on the roof, allowance",06RC01,6,41.0,480,3,essential,B,no
-RCH-32-LN1,"Reactor hall, floor and cells: normal lights A, allowance",06RC01,6,5.2,480,3,normal,A,no
+FPB-36-A,"Batteries of the field plates, half A: charger, allowance",06RC01,6,15.0,480,3,essential,A,no
+FPB-36-B,"Batteries of the field plates, half B: charger, allowance",06RC01,6,15.0,480,3,essential,B,no
+RCH-32-LN1,"Reactor hall, floor and cells: normal lights A, allowance",06RC01,6,5.5,480,3,normal,A,no
 RCH-32-SO1,"Reactor hall, floor and cells: sockets A, in the cells dead while a set runs, allowance",06RC01,6,10.0,480,3,normal,A,no
 RCH-32-LE1,"Reactor hall, floor and cells: emergency lights and signs A, allowance",06RC01,6,1.2,277,1,life safety,A,no
 RCH-32-LK1,"Generator cells: locks, lamps and signs at the doors, interlock IL-NA A, allowance",06RC01,6,0.9,277,1,life safety,A,no
-RCH-32-LN2,"Reactor hall, floor and cells: normal lights B, allowance",06RC01,6,5.2,480,3,normal,B,no
+RCH-32-LN2,"Reactor hall, floor and cells: normal lights B, allowance",06RC01,6,5.5,480,3,normal,B,no
 RCH-32-SO2,"Reactor hall, floor and cells: sockets B, in the cells dead while a set runs, allowance",06RC01,6,10.0,480,3,normal,B,no
 RCH-32-LE2,"Reactor hall, floor and cells: emergency lights and signs B, allowance",06RC01,6,1.2,277,1,life safety,B,no
 RCH-32-LK2,"Generator cells: locks, lamps and signs at the doors, interlock IL-NA B, allowance",06RC01,6,0.9,277,1,life safety,B,no
@@ -3503,8 +3505,36 @@ PDP-24G,"4 power pressure doors, allowance",,24,1.48,208,3,critical,A,no
 PDP-24H,"4 power pressure doors, allowance",,24,1.48,208,3,critical,A,no
 PDP-24J,"3 power pressure doors, allowance",,24,1.11,208,3,critical,A,no
 PDP-35,"2 power pressure doors, allowance",,35,0.74,208,3,critical,A,no
-RCC-N,"Charger of the reactor cooling group N, 60 kW",06RP06,6,60.0,480,3,essential,B,no
-RCC-S,"Charger of the reactor cooling group S, 60 kW",06RS03,6,60.0,480,3,essential,A,no
+RCC-N,"Charger of the reactor cooling group N, 60 kW",06RP06,6,60.0,480,3,life safety,B,no
+RCC-S,"Charger of the reactor cooling group S, 60 kW",06RS03,6,60.0,480,3,life safety,A,no
+NCF-36-1,"Nitrogen fan under the cistern, M-269, 20 kW every day, 33 after a dump",06RC01,6,45.0,480,3,life safety,A,yes
+NCF-36-2,"Nitrogen fan under the cistern, M-269, 20 kW every day, 33 after a dump, standby",06RC01,6,45.0,480,3,life safety,B,yes
+GLP-36-1,"Glycol pump of the nitrogen loop, M-269",06RC01,6,7.0,480,3,normal,A,yes
+GLP-36-2,"Glycol pump of the nitrogen loop, M-269, standby",06RC01,6,7.0,480,3,normal,B,yes
+LPR-29-S,"Lead pump at a tenth of its flow for the reactor cooler, standby (only after a stop when the plates are lost)",06RC01,6,15.0,480,3,life safety,A,yes
+LPR-29-P,"Lead pump at a tenth of its flow for the reactor cooler, standby (only after a stop when the plates are lost)",06RC01,6,15.0,480,3,life safety,B,yes
+FSB-24-A,"Charger of the start battery for fuel cell unit A, E-721",06RC01,6,10.0,480,3,life safety,A,yes
+FSB-24-B,"Charger of the start battery for fuel cell unit B, E-721",06RC01,6,10.0,480,3,life safety,B,yes
+BK-32-S1,"Boiler of the life drum, oxygen, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
+BK-32-S2,"Boiler of the life drum, oxygen, spare, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
+BK-32-S3,"Boiler of the life tank, hydrogen, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
+BK-32-S4,"Boiler of the life tank, hydrogen, spare, fuel cell unit A, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,A,yes
+BK-32-P1,"Boiler of the life drum, oxygen, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
+BK-32-P2,"Boiler of the life drum, oxygen, spare, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
+BK-32-P3,"Boiler of the life tank, hydrogen, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
+BK-32-P4,"Boiler of the life tank, hydrogen, spare, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
+LXB-29-1,"Emergency blower of the lead exchanger shells, starboard fore, first, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,A,yes
+LXB-29-2,"Emergency blower of the lead exchanger shells, starboard fore, second, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,B,yes
+LXB-29-3,"Emergency blower of the lead exchanger shells, starboard aft, first, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,A,yes
+LXB-29-4,"Emergency blower of the lead exchanger shells, starboard aft, second, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,B,yes
+LXB-29-5,"Emergency blower of the lead exchanger shells, port fore, first, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,A,yes
+LXB-29-6,"Emergency blower of the lead exchanger shells, port fore, second, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,B,yes
+LXB-29-7,"Emergency blower of the lead exchanger shells, port aft, first, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,A,yes
+LXB-29-8,"Emergency blower of the lead exchanger shells, port aft, second, standby (only within 4 h after the gas stops and later)",06RC01,6,7.5,480,3,life safety,B,yes
+LXC-29-1,"Cooler pump of the emergency blowers, starboard fore, 4 kW assumed, standby",06RC01,6,4.0,480,3,life safety,A,yes
+LXC-29-2,"Cooler pump of the emergency blowers, starboard aft, 4 kW assumed, standby",06RC01,6,4.0,480,3,life safety,A,yes
+LXC-29-3,"Cooler pump of the emergency blowers, port fore, 4 kW assumed, standby",06RC01,6,4.0,480,3,life safety,B,yes
+LXC-29-4,"Cooler pump of the emergency blowers, port aft, 4 kW assumed, standby",06RC01,6,4.0,480,3,life safety,B,yes
 SHP-29-1,"Heat pump of the shield tank, port cold bay, only while the arc furnace is off",06RC08,6,136.0,480,3,normal,B,yes
 SHPP-29-1,Shield water pump of the heat pump,06RC01,6,2.5,480,3,normal,B,yes
 RP-23-1,"Refill pump, list of set P",06RC01,6,4.0,480,3,essential,A,yes

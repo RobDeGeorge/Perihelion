@@ -31,11 +31,11 @@ DOAS-08-1.TV-1,Cooling coil,PICV,DN50,2.67,2-10 V,spring,open
 DOAS-08-1.TV-2,Reheat coil,PICV,DN32,0.62,2-10 V,spring,shut
 DOAS-08-2.TV-1,Cooling coil,PICV,DN40,1.75,2-10 V,spring,open
 DOAS-08-2.TV-2,Reheat coil,PICV,DN25,0.41,2-10 V,spring,shut
-DOAS-09-1.TV-1,Cooling coil,PICV,DN40,1.18,2-10 V,spring,open
-DOAS-09-1.TV-2,Reheat coil,PICV,DN25,0.28,2-10 V,spring,shut
-DOAS-09-2.TV-1,Cooling coil,PICV,DN40,1.58,2-10 V,spring,open
-DOAS-09-2.TV-2,Reheat coil,PICV,DN25,0.37,2-10 V,spring,shut
-DOAS-09-3.TV-1,Cooling coil,PICV,DN40,1.80,2-10 V,spring,open
+DOAS-09-1.TV-1,Cooling coil,PICV,DN40,1.22,2-10 V,spring,open
+DOAS-09-1.TV-2,Reheat coil,PICV,DN25,0.29,2-10 V,spring,shut
+DOAS-09-2.TV-1,Cooling coil,PICV,DN40,1.54,2-10 V,spring,open
+DOAS-09-2.TV-2,Reheat coil,PICV,DN25,0.36,2-10 V,spring,shut
+DOAS-09-3.TV-1,Cooling coil,PICV,DN40,1.79,2-10 V,spring,open
 DOAS-09-3.TV-2,Reheat coil,PICV,DN25,0.42,2-10 V,spring,shut
 DOAS-10-1.TV-1,Cooling coil,PICV,DN40,2.00,2-10 V,spring,open
 DOAS-10-1.TV-2,Reheat coil,PICV,DN25,0.47,2-10 V,spring,shut
@@ -107,8 +107,8 @@ DOAS-35-2.TV-1,Cooling coil,PICV,DN40,1.34,2-10 V,spring,open
 DOAS-35-2.TV-2,Reheat coil,PICV,DN25,0.31,2-10 V,spring,shut
 DOAS-36-1.TV-1,Cooling coil,PICV,DN32,0.51,2-10 V,spring,open
 DOAS-36-1.TV-2,Reheat coil,PICV,DN15,0.12,2-10 V,spring,shut
-DOAS-38-1.TV-1,Cooling coil,PICV,DN65,3.88,2-10 V,spring,open
-DOAS-38-1.TV-2,Reheat coil,PICV,DN32,0.91,2-10 V,spring,shut
+DOAS-38-1.TV-1,Cooling coil,PICV,DN65,3.87,2-10 V,spring,open
+DOAS-38-1.TV-2,Reheat coil,PICV,DN32,0.90,2-10 V,spring,shut
 KXU-12-1.TV-1,Cooling coil,PICV,DN40,1.01,2-10 V,spring,open
 CRAH-03RC02-1.TV-1,Cooling coil,PICV,DN25,0.32,2-10 V,spring,open
 CRAH-03RC02-2.TV-1,Cooling coil,PICV,DN25,0.32,2-10 V,spring,open
@@ -262,7 +262,7 @@ CH-06-4.TV-1,Condenser mixing,"3-way, linear",DN200,43.9,2-10 V,spring,to exchan
 RAD-A.TV-1,Bypass of the radiators,"Globe, steel",DN150,30,4-20 mA,spring,shut
 "RAS-A-S, P","Aft radiators, 128 sections, 256 no.","Motor, steel","DN50, 40",-,"28 V, own battery",none,shut under low pressure
 CHW-A.XV-1,Make-up water,Solenoid,DN20,0.5,24 V,spring,shut
-"FCL-24-1, 2.XV-1","Panel pairs to the fuel cells, 6 pairs","3-way, steel, 2 each",DN125,28.0,28 V latching,none,stays
+"FCL-24-1, 2.XV-1","Panel pairs to the fuel cells, 6 pairs","3-way, steel, 2 each",DN125,28.1,28 V latching,none,stays
 "FCL-24-1, 2.TV-1",Bypass of the exchanger FCX,Globe,DN200,61.3,4-20 mA,spring,shut
 "VNT-01-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
 "VNT-03-1, 2","Vent to space, two keys","Double disc, 2 no.",DN600,-,hardwired,spring,shut
@@ -395,8 +395,8 @@ CHW-A.XV-1,Make-up water,Solenoid,DN20,0.5,24 V,spring,shut
 "BHV-24-9-CHWR1, 2","Bulkhead, deck 24, chilled water","Ball, 2 no.",DN125,-,24 V open/shut,none,stays open
 "BHV-24-9-HHWS1, 2","Bulkhead, deck 24, heating water","Ball, 2 no.",42x1.5,-,24 V open/shut,none,stays open
 "BHV-24-9-HHWR1, 2","Bulkhead, deck 24, heating water","Ball, 2 no.",42x1.5,-,24 V open/shut,none,stays open
-"BHV-24-10-CHWS1, 2","Bulkhead, deck 24, chilled water","Ball, 2 no.",DN80,-,24 V open/shut,none,stays open
-"BHV-24-10-CHWR1, 2","Bulkhead, deck 24, chilled water","Ball, 2 no.",DN80,-,24 V open/shut,none,stays open
+"BHV-24-10-CHWS1, 2","Bulkhead, deck 24, chilled water","Ball, 2 no.",DN100,-,24 V open/shut,none,stays open
+"BHV-24-10-CHWR1, 2","Bulkhead, deck 24, chilled water","Ball, 2 no.",DN100,-,24 V open/shut,none,stays open
 "BHV-24-10-HHWS1, 2","Bulkhead, deck 24, heating water","Ball, 2 no.",DN80,-,24 V open/shut,none,stays open
 "BHV-24-10-HHWR1, 2","Bulkhead, deck 24, heating water","Ball, 2 no.",DN80,-,24 V open/shut,none,stays open
 "BHV-24-11-CHWS1, 2","Bulkhead, deck 24, chilled water","Ball, 2 no.",35x1.5,-,24 V open/shut,none,stays open
@@ -450,7 +450,7 @@ DV-07.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN50,2.68,24 V open/
 DV-08.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN100,12.0,24 V open/shut,none,stays open
 DV-08.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN65,3.45,24 V open/shut,none,stays open
 DV-09.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN100,15.9,24 V open/shut,none,stays open
-DV-09.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN65,3.58,24 V open/shut,none,stays open
+DV-09.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN65,3.57,24 V open/shut,none,stays open
 DV-10.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN100,13.9,24 V open/shut,none,stays open
 DV-10.XV-1 HHW,"Deck valves, flow and return","Ball, 2 no.",DN65,4.47,24 V open/shut,none,stays open
 DV-11.XV-1 CHW,"Deck valves, flow and return","Ball, 2 no.",DN100,13.4,24 V open/shut,none,stays open

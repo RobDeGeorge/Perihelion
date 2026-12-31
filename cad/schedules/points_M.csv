@@ -24204,9 +24204,7 @@ RC-38HC01,"TV-2 Heating valve, PICV",AO,%,shuts without power
 RC-38HC01,AT-1 CO2 in the room,AI,ppm,"alarm P3 over 1000, 10 min; opens the flow controller"
 RC-38HC01,PT-1 Pressure to the corridor,AI,Pa,"alarm P3 wrong sign, 5 min"
 RC-38HC01,TT-2.2 Air leaving unit 2,AI,degC,
-RC-38HC01,TT-2.3 Air leaving unit 3,AI,degC,
 RC-38HC01,"LSH-1.2 Water in the drain pan, unit 2",DI,,alarm P3
-RC-38HC01,"LSH-1.3 Water in the drain pan, unit 3",DI,,alarm P3
 RC-38HC02,TT-1 Room temperature,AI,degC,"alarm P4 +-3 K, 30 min; in the wall unit"
 RC-38HC02,MT-1 Room humidity,AI,%,"alarm P4 over 65, 1 h; in the wall unit"
 RC-38HC02,TT-2 Air leaving the unit,AI,degC,
@@ -27875,23 +27873,26 @@ NAR-B2,"LSH-3.1 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
 NAR-B2,"LSH-3.2 Oil in a pan: fan coils, cooling sets",DI,,alarm P2; 2 inputs
 IL-R-1,"XS-1.1 Permit to start the reactor, channel 1 and 2",DI,,"alarm P2 channels differ; 2 inputs, read only"
 IL-R-1,"XS-1.2 Permit to start the reactor, channel 1 and 2",DI,,"alarm P2 channels differ; 2 inputs, read only"
-IL-R-1,"XS-2.1 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.2 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.3 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.4 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.5 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.6 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.7 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.8 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.9 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.10 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.11 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.12 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.13 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.14 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.15 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.16 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
-IL-R-1,"XS-2.17 Each condition of the permit, C-729",DI,,17 inputs; shows which one is missing
+IL-R-1,"XS-2.1 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.2 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.3 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.4 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.5 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.6 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.7 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.8 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.9 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.10 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.11 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.12 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.13 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.14 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.15 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.16 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.17 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.18 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.19 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
+IL-R-1,"XS-2.20 Each condition of the permit, C-729",DI,,20 inputs; shows which one is missing
 IL-R-1,"ZS-1.1 Hall crane stands at y -307.75, locked, no load",DI,,alarm P1 opens while the reactor runs; 2 inputs; the main switch of the crane is locked open by the same key
 IL-R-1,"ZS-1.2 Hall crane stands at y -307.75, locked, no load",DI,,alarm P1 opens while the reactor runs; 2 inputs; the main switch of the crane is locked open by the same key
 IL-R-1,"ZS-2 Doors of the cistern locked, dump valves free, nobody inside",DI,,"alarm P1; HD-35-1, HD-35-2; count is zero; lock IL-CIS, C-738"
@@ -28487,42 +28488,200 @@ LEAD-1,"AT-4.1 Oxygen over the ceiling of the heat exchanger halls, z 26.4 to 31
 LEAD-1,"AT-4.2 Oxygen over the ceiling of the heat exchanger halls, z 26.4 to 31.3",AI,%,"alarm P1 under 19.5; 4 inputs: each side one 0.3 m over the ceiling for argon, one 0.3 m under the top for helium *. Horn and red lamp at the way in, by relay. Nobody goes in under 19.5 %"
 LEAD-1,"AT-4.3 Oxygen over the ceiling of the heat exchanger halls, z 26.4 to 31.3",AI,%,"alarm P1 under 19.5; 4 inputs: each side one 0.3 m over the ceiling for argon, one 0.3 m under the top for helium *. Horn and red lamp at the way in, by relay. Nobody goes in under 19.5 %"
 LEAD-1,"AT-4.4 Oxygen over the ceiling of the heat exchanger halls, z 26.4 to 31.3",AI,%,"alarm P1 under 19.5; 4 inputs: each side one 0.3 m over the ceiling for argon, one 0.3 m under the top for helium *. Horn and red lamp at the way in, by relay. Nobody goes in under 19.5 %"
-LEAD-1,"TT-4.1 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.2 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.3 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.4 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.5 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.6 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.7 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.8 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.9 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.10 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.11 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.12 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.13 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.14 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.15 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.16 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.17 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.18 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.19 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.20 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.21 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.22 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.23 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.24 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.25 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.26 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.27 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.28 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.29 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.30 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.31 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.32 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.33 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.34 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.35 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
-LEAD-1,"TT-4.36 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 limit: designer of the shells; 36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
+LEAD-1,"TT-4.1 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.2 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.3 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.4 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.5 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.6 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.7 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.8 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.9 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.10 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.11 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.12 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.13 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.14 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.15 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.16 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.17 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.18 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.19 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.20 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.21 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.22 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.23 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.24 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.25 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.26 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.27 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.28 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.29 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.30 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.31 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.32 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.33 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.34 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.35 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.36 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.37 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.38 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.39 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.40 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.41 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.42 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.43 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.44 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.45 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.46 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.47 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.48 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.49 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.50 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.51 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.52 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.53 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.54 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.55 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.56 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.57 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.58 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.59 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.60 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.61 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.62 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.63 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.64 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.65 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.66 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.67 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.68 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.69 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.70 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.71 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.72 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.73 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.74 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.75 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.76 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.77 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.78 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.79 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.80 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.81 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.82 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.83 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.84 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.85 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.86 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.87 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.88 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.89 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.90 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.91 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.92 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.93 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.94 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.95 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.96 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.97 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.98 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.99 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.100 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.101 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.102 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.103 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.104 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.105 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.106 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.107 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.108 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.109 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.110 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.111 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.112 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.113 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.114 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.115 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.116 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.117 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.118 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.119 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.120 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.121 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.122 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.123 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.124 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.125 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.126 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.127 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.128 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.129 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.130 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.131 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.132 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.133 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.134 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.135 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.136 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.137 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,"TT-4.138 Shells of the lead exchangers, of the pump columns and of the pipes",AI,K,"alarm P1 over 790 K, trip 823 K; 138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,WT-1.1 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.2 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.3 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.4 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.5 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.6 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.7 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.8 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.9 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.10 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.11 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.12 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.13 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.14 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.15 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.16 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.17 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.18 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.19 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.20 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.21 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.22 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.23 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.24 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.25 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.26 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.27 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.28 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.29 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.30 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.31 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.32 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.33 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.34 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.35 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.36 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.37 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.38 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.39 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.40 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.41 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.42 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.43 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.44 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.45 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.46 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.47 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.48 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.49 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.50 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.51 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.52 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.53 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.54 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.55 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
+LEAD-1,WT-1.56 Pull at each sliding foot,AI,MN,"alarm P2 over 1.2 *, P1 over 1.6: the pin has sheared; 56 inputs *, one a damper"
 IL-RH-1,"QT-1 People inside, counter one at the doors",network,,alarm P1 not zero while the keys are asked
 IL-RH-1,"QT-2 People inside, counter two",network,,alarm P2 differs from QT-1 for 60 s; one key a person
 IL-RH-1,"XS-1 State of the hall: open to people, or closed",DI,,"alarm P1 neither state; two contacts, never both"
@@ -28950,6 +29109,38 @@ PDG-23-9,"XS-1.2 Shut before 160 s: 80 kPa, or the counters read empty",network,
 PDG-23-9,BE-1 A person in the door stops the leaf,network,,the leaf stays where it is and goes on when the door is free; under 80 kPa it shuts all the same
 PDG-23-9,XA-1 A gauge or a counter has failed,network,,alarm P1; table on C-736
 PDG-23-9,PDT-1 Difference over the door,network,,alarm P1 over 1.0; over 1.0 kPa the door does not open by hand from the garden
+LXB-29,XS-1.1 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.2 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.3 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.4 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.5 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.6 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.7 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,XS-1.8 Emergency blower runs,DI,,"alarm P2 one dead, P1 both of a bay; 8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,"XS-2.1 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.2 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.3 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.4 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.5 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.6 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.7 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,"XS-2.8 Emergency blower is ready: volts, test in 30 days *",DI,,alarm P1; 8 inputs
+LXB-29,FS-1.1 Gas flows along the shells,DI,,"alarm P1 stops: clock of 4 h runs; 4 inputs, one a bay"
+LXB-29,FS-1.2 Gas flows along the shells,DI,,"alarm P1 stops: clock of 4 h runs; 4 inputs, one a bay"
+LXB-29,FS-1.3 Gas flows along the shells,DI,,"alarm P1 stops: clock of 4 h runs; 4 inputs, one a bay"
+LXB-29,FS-1.4 Gas flows along the shells,DI,,"alarm P1 stops: clock of 4 h runs; 4 inputs, one a bay"
+LXB-29,HS-1.1 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.2 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.3 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.4 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.5 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.6 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.7 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+LXB-29,HS-1.8 Start of the blowers,DO,,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+PTL-23,XS-1.1 Lamp DO NOT USE is lit,DI,,"2 inputs, one a room"
+PTL-23,XS-1.2 Lamp DO NOT USE is lit,DI,,"2 inputs, one a room"
+PTL-23,"XS-2.1 Lamp, gyro and battery good",DI,,"alarm P2; 2 inputs; own gyro and battery, needs nothing from the ship"
+PTL-23,"XS-2.2 Lamp, gyro and battery good",DI,,"alarm P2; 2 inputs; own gyro and battery, needs nothing from the ship"
 IL-CIS,"TT-1.1 Reactor, hottest place of the lead and of the vessel",DI,,"alarm P2 the three differ for 1 h; 3 inputs, 2 of 3 must say cold; a dead one counts as hot"
 IL-CIS,"TT-1.2 Reactor, hottest place of the lead and of the vessel",DI,,"alarm P2 the three differ for 1 h; 3 inputs, 2 of 3 must say cold; a dead one counts as hot"
 IL-CIS,"TT-1.3 Reactor, hottest place of the lead and of the vessel",DI,,"alarm P2 the three differ for 1 h; 3 inputs, 2 of 3 must say cold; a dead one counts as hot"
@@ -28992,9 +29183,8 @@ IL-LD,"TT-2.3 Space below the cistern, beside LO-31",AI,°C,"alarm P1 over 120; 
 IL-LD,"TT-2.4 Space below the cistern, beside LO-31",AI,°C,"alarm P1 over 120; P2 under -40, oxygen leaks; 4 inputs *: two at each line, x 13 and -13"
 IL-LD,XS-5.1 Two keys against a collision are turned,DI,,"alarm P1; 2 inputs, one a key; time and name are logged"
 IL-LD,XS-5.2 Two keys against a collision are turned,DI,,"alarm P1; 2 inputs, one a key; time and name are logged"
-IL-LD,KC-2 Hours without the field plates of hall floor and cistern after a dump,network,,"alarm P2 at once, P1 at 12 h; 1 value; steel behind the lining has 200 °C after 22 h, M-268"
-IL-LD,"XS-4.1 Changer of the field plates runs, FPG-A and B",DI,,"alarm P2 one dead, P1 both; 2 inputs, E-720"
-IL-LD,"XS-4.2 Changer of the field plates runs, FPG-A and B",DI,,"alarm P2 one dead, P1 both; 2 inputs, E-720"
+IL-LD,XS-4.1 Field plates may come back,DI,,"alarm P1 plates on while not free; 2 inputs: ten days over, two keys, nobody in the cistern or its ways"
+IL-LD,XS-4.2 Field plates may come back,DI,,"alarm P1 plates on while not free; 2 inputs: ten days over, two keys, nobody in the cistern or its ways"
 NSP-36,AT-1.1 Oxygen outside at each hatch of the space under the cistern,AI,%,alarm P1 under 19.5; 4 inputs *: two at each of two hatches; horn and lamp by hard wire
 NSP-36,AT-1.2 Oxygen outside at each hatch of the space under the cistern,AI,%,alarm P1 under 19.5; 4 inputs *: two at each of two hatches; horn and lamp by hard wire
 NSP-36,AT-1.3 Oxygen outside at each hatch of the space under the cistern,AI,%,alarm P1 under 19.5; 4 inputs *: two at each of two hatches; horn and lamp by hard wire
@@ -29021,6 +29211,140 @@ CTH-35,"TT-2 Water in the coil, coldest place",AI,°C,"alarm P2 under 5: water m
 CTH-35,TT-3.1 Air of the cistern,AI,°C,"alarm P2 under 5 *; 2 inputs; without this heat it gets colder for weeks, M-268"
 CTH-35,TT-3.2 Air of the cistern,AI,°C,"alarm P2 under 5 *; 2 inputs; without this heat it gets colder for weeks, M-268"
 CTH-35,LSH-1 Leak under the coil,DI,,alarm P1; 1 input
+IL-CR,"ZS-1.1 Crane stands at its place, stop is locked: bow crane y -194.0 to -200.4",DI,,alarm P1 opens while a segment hangs; 4 inputs: channels 1 and 2 of each of two cranes
+IL-CR,"ZS-1.2 Crane stands at its place, stop is locked: bow crane y -194.0 to -200.4",DI,,alarm P1 opens while a segment hangs; 4 inputs: channels 1 and 2 of each of two cranes
+IL-CR,"ZS-1.3 Crane stands at its place, stop is locked: bow crane y -194.0 to -200.4",DI,,alarm P1 opens while a segment hangs; 4 inputs: channels 1 and 2 of each of two cranes
+IL-CR,"ZS-1.4 Crane stands at its place, stop is locked: bow crane y -194.0 to -200.4",DI,,alarm P1 opens while a segment hangs; 4 inputs: channels 1 and 2 of each of two cranes
+IL-CR,ZS-2.1 Crane carries the segment: hooks shut,DI,,"alarm P1 opens under load; 4 inputs, two a crane"
+IL-CR,ZS-2.2 Crane carries the segment: hooks shut,DI,,"alarm P1 opens under load; 4 inputs, two a crane"
+IL-CR,ZS-2.3 Crane carries the segment: hooks shut,DI,,"alarm P1 opens under load; 4 inputs, two a crane"
+IL-CR,ZS-2.4 Crane carries the segment: hooks shut,DI,,"alarm P1 opens under load; 4 inputs, two a crane"
+IL-CR,WT-1.1 Load on the segment hoist,AI,t,"alarm P1 over 400 *; 2 inputs; over 2 t * counts as ""a segment hangs"""
+IL-CR,WT-1.2 Load on the segment hoist,AI,t,"alarm P1 over 400 *; 2 inputs; over 2 t * counts as ""a segment hangs"""
+IL-CR,WT-2.1 Load on the crane,AI,t,alarm P1 over the load of the crane; 2 inputs
+IL-CR,WT-2.2 Load on the crane,AI,t,alarm P1 over the load of the crane; 2 inputs
+IL-CR,XS-1 Permit of the segment hoist,DO,,alarm P1 lost under load; 2 channels in the feeder of the hoist
+IL-CR,XS-2.1 Permit of the crane drives,DO,,"4 outputs, two a crane"
+IL-CR,XS-2.2 Permit of the crane drives,DO,,"4 outputs, two a crane"
+IL-CR,XS-2.3 Permit of the crane drives,DO,,"4 outputs, two a crane"
+IL-CR,XS-2.4 Permit of the crane drives,DO,,"4 outputs, two a crane"
+NCL-36,XS-1.1 Fan of the nitrogen loop runs,DI,,"alarm P2 one dead, P1 both; 2 inputs, one a fan; the second starts by itself after 30 s"
+NCL-36,XS-1.2 Fan of the nitrogen loop runs,DI,,"alarm P2 one dead, P1 both; 2 inputs, one a fan; the second starts by itself after 30 s"
+NCL-36,"TT-2.1 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.2 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.3 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.4 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.5 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.6 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.7 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.8 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.9 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.10 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.11 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.12 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.13 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.14 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.15 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.16 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.17 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.18 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.19 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.20 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.21 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.22 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.23 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.24 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.25 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.26 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.27 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.28 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.29 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.30 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.31 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"TT-2.32 Steel at the head of each column CC5, and of one CC4 in five",AI,°C,alarm P1 over 140 *; 32 inputs
+NCL-36,"XS-3 Third unit runs, started by hand, own fuel cell",DI,,1 input; no supply from the ship
+NCL-36,FT-1.1 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.2 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.3 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.4 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.5 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.6 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.7 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.8 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.9 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.10 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.11 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.12 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.13 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.14 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.15 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,FT-1.16 Nitrogen in each column CC5,AI,% of the design,"alarm P1 under 60 *; 16 inputs, one a column"
+NCL-36,"FT-2.1 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.2 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.3 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.4 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.5 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.6 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.7 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.8 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.9 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.10 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.11 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.12 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.13 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.14 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.15 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,"FT-2.16 Nitrogen in the columns CC4, five in a row",AI,% of the design,"alarm P2 under 60 *; 16 inputs, one for five columns"
+NCL-36,TT-1.1 Nitrogen back from the columns,AI,°C,"alarm P1 over 140 *; 4 inputs *, one a row of columns"
+NCL-36,TT-1.2 Nitrogen back from the columns,AI,°C,"alarm P1 over 140 *; 4 inputs *, one a row of columns"
+NCL-36,TT-1.3 Nitrogen back from the columns,AI,°C,"alarm P1 over 140 *; 4 inputs *, one a row of columns"
+NCL-36,TT-1.4 Nitrogen back from the columns,AI,°C,"alarm P1 over 140 *; 4 inputs *, one a row of columns"
+NCL-36,KC-1 Hours without a fan after a dump,network,,"alarm P1 at once; 1 value; without fans the columns hold 50 h, set S"
+FSB-24-A,XS-1 Start battery ready,DI,,alarm P1; 1 input
+FSB-24-A,QT-1 Charge of the start battery,network,,alarm P2 under 90; 1 value
+FSB-24-A,"FS-1.1 Flow at the coil, hydrogen and oxygen",DI,,alarm P2 coil on without flow; 2 inputs; hard wire to the coil: no flow = no current
+FSB-24-A,"FS-1.2 Flow at the coil, hydrogen and oxygen",DI,,alarm P2 coil on without flow; 2 inputs; hard wire to the coil: no flow = no current
+FSB-24-A,TSH-1.1 Limiter of the coil,DI,,alarm P2; 2 inputs
+FSB-24-A,TSH-1.2 Limiter of the coil,DI,,alarm P2; 2 inputs
+FSB-24-A,TT-1.1 Gas behind the coil,AI,°C,alarm P2 under 5 at the unit *; 2 inputs
+FSB-24-A,TT-1.2 Gas behind the coil,AI,°C,alarm P2 under 5 at the unit *; 2 inputs
+FSB-24-A,XS-2 Step of the start from black,network,,"alarm P1 stands over 5 min; 1 value, E-721"
+FSB-24-B,XS-1 Start battery ready,DI,,alarm P1; 1 input
+FSB-24-B,QT-1 Charge of the start battery,network,,alarm P2 under 90; 1 value
+FSB-24-B,"FS-1.1 Flow at the coil, hydrogen and oxygen",DI,,alarm P2 coil on without flow; 2 inputs; hard wire to the coil: no flow = no current
+FSB-24-B,"FS-1.2 Flow at the coil, hydrogen and oxygen",DI,,alarm P2 coil on without flow; 2 inputs; hard wire to the coil: no flow = no current
+FSB-24-B,TSH-1.1 Limiter of the coil,DI,,alarm P2; 2 inputs
+FSB-24-B,TSH-1.2 Limiter of the coil,DI,,alarm P2; 2 inputs
+FSB-24-B,TT-1.1 Gas behind the coil,AI,°C,alarm P2 under 5 at the unit *; 2 inputs
+FSB-24-B,TT-1.2 Gas behind the coil,AI,°C,alarm P2 under 5 at the unit *; 2 inputs
+FSB-24-B,XS-2 Step of the start from black,network,,"alarm P1 stands over 5 min; 1 value, E-721"
+SLT-36,"AT-1.1 Oxygen in the slot at the screen SC1: QT-35-2, 3, 4 of set P",AI,%,alarm P1 over 1; 3 inputs; 2 of 3 over 4 % shut the valves and open the drain
+SLT-36,"AT-1.2 Oxygen in the slot at the screen SC1: QT-35-2, 3, 4 of set P",AI,%,alarm P1 over 1; 3 inputs; 2 of 3 over 4 % shut the valves and open the drain
+SLT-36,"AT-1.3 Oxygen in the slot at the screen SC1: QT-35-2, 3, 4 of set P",AI,%,alarm P1 over 1; 3 inputs; 2 of 3 over 4 % shut the valves and open the drain
+SLT-36,"XS-1.1 Order to shut XV-32-31, 32 and XV-35-6, 7 and to open the drain of LO-31",DI,,"alarm P1; 2 inputs, channels 1 and 2; hard wire"
+SLT-36,"XS-1.2 Order to shut XV-32-31, 32 and XV-35-6, 7 and to open the drain of LO-31",DI,,"alarm P1; 2 inputs, channels 1 and 2; hard wire"
+SLT-36,"ZS-1 XV-32-31, 32, XV-35-6, 7 are shut, drain is open",network,,alarm P1 not there 10 s after the order; 5 values
+SLT-36,PT-1.1 Nitrogen between the double bellows: PT-35-11 to 14 of set P,AI,kPa,"alarm P2 under 110 or over 130 *; 4 inputs; normal 120 kPa, P-239"
+SLT-36,PT-1.2 Nitrogen between the double bellows: PT-35-11 to 14 of set P,AI,kPa,"alarm P2 under 110 or over 130 *; 4 inputs; normal 120 kPa, P-239"
+SLT-36,PT-1.3 Nitrogen between the double bellows: PT-35-11 to 14 of set P,AI,kPa,"alarm P2 under 110 or over 130 *; 4 inputs; normal 120 kPa, P-239"
+SLT-36,PT-1.4 Nitrogen between the double bellows: PT-35-11 to 14 of set P,AI,kPa,"alarm P2 under 110 or over 130 *; 4 inputs; normal 120 kPa, P-239"
+SLT-36,XS-2.1 Floor fan OXF-32-L of the lower oxygen room: order to run,DO,,"alarm P1 no flow after 30 s; 3 outputs; signal ""plates lost"" or IL-LD; first L1, then L2, L3"
+SLT-36,XS-2.2 Floor fan OXF-32-L of the lower oxygen room: order to run,DO,,"alarm P1 no flow after 30 s; 3 outputs; signal ""plates lost"" or IL-LD; first L1, then L2, L3"
+SLT-36,XS-2.3 Floor fan OXF-32-L of the lower oxygen room: order to run,DO,,"alarm P1 no flow after 30 s; 3 outputs; signal ""plates lost"" or IL-LD; first L1, then L2, L3"
+FPB-36-A,"XS-1.1 This half is ready: charged, inverter runs, last test good",DI,,"alarm P1 not ready while the reactor runs; 2 inputs, channels 1 and 2 of IL-R-1"
+FPB-36-A,"XS-1.2 This half is ready: charged, inverter runs, last test good",DI,,"alarm P1 not ready while the reactor runs; 2 inputs, channels 1 and 2 of IL-R-1"
+FPB-36-A,QT-1 Charge of the battery,network,,"alarm P2 under 95, P1 under 90; 1 value"
+FPB-36-A,EI-1 Volts on the plates of this half,AI,V,alarm P1 under 440 while lead is hot; 1 input
+FPB-36-A,XS-2 This half feeds the plates from the battery,DI,,alarm P1; 1 input
+FPB-36-A,TT-1 Hottest cell,network,,"alarm P2 over 45, P1 over 60 *; 1 value"
+FPB-36-A,AT-1 Gas in the steel box,AI,%,alarm P1 over 10 % of the lower limit; 1 input; box fan runs
+FPB-36-B,"XS-1.1 This half is ready: charged, inverter runs, last test good",DI,,"alarm P1 not ready while the reactor runs; 2 inputs, channels 1 and 2 of IL-R-1"
+FPB-36-B,"XS-1.2 This half is ready: charged, inverter runs, last test good",DI,,"alarm P1 not ready while the reactor runs; 2 inputs, channels 1 and 2 of IL-R-1"
+FPB-36-B,QT-1 Charge of the battery,network,,"alarm P2 under 95, P1 under 90; 1 value"
+FPB-36-B,EI-1 Volts on the plates of this half,AI,V,alarm P1 under 440 while lead is hot; 1 input
+FPB-36-B,XS-2 This half feeds the plates from the battery,DI,,alarm P1; 1 input
+FPB-36-B,TT-1 Hottest cell,network,,"alarm P2 over 45, P1 over 60 *; 1 value"
+FPB-36-B,AT-1 Gas in the steel box,AI,%,alarm P1 over 10 % of the lower limit; 1 input; box fan runs
 IL-DP-S,"XS-1.1 All of this side is warm, dampers may lock",DI,,"2 inputs, channels 1 and 2 of IL-DP"
 IL-DP-S,"XS-1.2 All of this side is warm, dampers may lock",DI,,"2 inputs, channels 1 and 2 of IL-DP"
 IL-DP-S,ZS-1.1 Damper is locked,DI,,"alarm P2 open 5 min after the order; 28 inputs, one a damper"

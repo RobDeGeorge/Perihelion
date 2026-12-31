@@ -174,7 +174,7 @@ def outside(no, pdf):
     s = Sheet(no, 'Outside radio and ship time', 'No scale', 'Antennas on the masts, dishes, clocks'); n = collections.Counter(q.kind for q in model()['dev'])
     from sheet import _outline
     side = _outline()[1]; k = 640/1000; X = lambda y: 350+y*k; Y = lambda z: 462+z*k; [s.p.add_patch(plt.Polygon(np.c_[X(q[:, 0]), Y(q[:, 1])], fc='#eef1f3', ec='#8a959f', lw=.6)) for q in side]
-    for i, (y, z, m) in enumerate(((196, 131, 'Main mast'), (191, 123, 'Second mast'), (201, 117, 'Third mast'), (176, 86, 'Dish 1, 14 m'), (176, 71, 'Dish 2, 18 m'), (-208, -68, 'Dish 3, 18 m'), (-268, 114, 'Aft mast'))): x = (520, 460, 575, 430, 400, 150, 180)[i]; yy = (556, 556, 556, 540, 524, 402, 556)[i]; ln(s, (X(y), Y(z)), (x, yy-1), w=.25, c=RED); s.t(x, yy, m, 7, ha='center', c=RED)
+    for i, (y, z, m) in enumerate(((196, 131, 'Main mast'), (191, 123, 'Second mast'), (201, 117, 'Third mast'), (176, 86, 'Dish 1, 14 m'), (176, 71, 'Dish 2, 18 m'), (-208, -68, 'Dish 3, 18 m'), (-268, 114, 'Aft mast'))): x = (520, 460, 575, 430, 400, 150, 180)[i]; yy = (556, 556, 556, 540, 524, 402, 556)[i]; ln(s, (X(y), Y(z)), (x, yy-1 if yy > Y(z) else yy+7), w=.25, c=RED); s.t(x, yy, m, 7, ha='center', c=RED)
     CAP = dict(R1=1e9, R2=1e8, R3=3e9, R4=2e6)                                # what the width of the radio band allows: 500 MHz, 50 MHz, 1.5 GHz and 1 MHz at 2 bit/s per Hz
     lam = lambda f: .2998/f; gain = lambda d, f: 10*math.log10(.6*(math.pi*d/lam(f))**2); fs = lambda km, f: 92.45+20*math.log10(km)+20*math.log10(f); au = 1.496e8
     def link(tx, gt, gr, km, f, T, bw): return 10*math.log10(tx)+gt+gr-fs(km, f)-3-(-228.6+10*math.log10(T)+10*math.log10(bw))

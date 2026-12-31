@@ -176,33 +176,35 @@ SF-06-1B,Supply fan,06TC10,1.1,480,3,HB-06-B/13,1.5,15,12 AWG,27,0.1,
 SF-06-1D,"Supply fan, standby",06TC10,1.1,480,3,HB-06-B/14,1.5,15,12 AWG,27,0.1,yes
 CVF-35-1,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-A/61,2.8,15,8 AWG,346,0.8,
 CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-A/62,2.8,15,8 AWG,346,0.8,
-LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/67,5.6,15,8 AWG,309,1.4,
-LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/68,5.6,15,8 AWG,309,1.4,
-LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/73,5.6,15,8 AWG,309,1.4,
-OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater.",aft halls,1.1,480,3,HB-06R-A/74,1.5,15,10 AWG,201,0.4,
-RP-23-1,"Refill pump, list of set P",aft halls,4.0,480,3,HB-06R-A/79,5.6,15,12 AWG,156,1.8,
-SH-06-1A,Shield water pump,06RC19,18.5,480,3,HB-06R-A/302,25.9,50,10 AWG,16,0.5,
-SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/80,25.9,50,4 AWG,282,2.6,
-SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/85,21.0,40,4 AWG,373,2.8,
-XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/86,1.0,15,10 AWG,236,0.3,
-XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/91,1.0,15,10 AWG,236,0.3,
-XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/92,1.0,15,10 AWG,236,0.3,
+GLP-36-1,"Glycol pump of the nitrogen loop, M-269",aft halls,7.0,480,4,HB-06R-A/67,9.8,20,10 AWG,156,1.9,
+LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/68,5.6,15,8 AWG,309,1.4,
+LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/73,5.6,15,8 AWG,309,1.4,
+LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/74,5.6,15,8 AWG,309,1.4,
+OP-32-1,"Helpers of the oxygen pump OP-32-1: oil, heater.",aft halls,1.1,480,3,HB-06R-A/79,1.5,15,10 AWG,201,0.4,
+RP-23-1,"Refill pump, list of set P",aft halls,4.0,480,3,HB-06R-A/80,5.6,15,12 AWG,156,1.8,
+SH-06-1A,Shield water pump,06RC19,18.5,480,3,HB-06R-A/301,25.9,50,10 AWG,16,0.5,
+SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/85,25.9,50,4 AWG,282,2.6,
+SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/86,21.0,40,4 AWG,373,2.8,
+XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/91,1.0,15,10 AWG,236,0.3,
+XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/92,1.0,15,10 AWG,236,0.3,
+XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/97,1.0,15,10 AWG,236,0.3,
 BP-06-1B,"Domestic booster, reactor housing",06RC03,4.0,480,2,HB-06R-B/50,5.6,15,12 AWG,32,0.4,
-CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/106,2.8,15,12 AWG,44,0.5,yes
+CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/111,2.8,15,12 AWG,44,0.5,yes
 CVF-35-2,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-B/55,2.8,15,8 AWG,346,0.8,
 CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-B/56,2.8,15,8 AWG,346,0.8,
 DP-06-1B,Soil transfer from VS-06 to deck 24 (standby),06RC03,0.8,480,2,HB-06R-B/61,1.0,15,12 AWG,32,0.1,yes
-HCP-06-1B,"Hot water circulation, reactor housing (standby)",06RC03,0.8,480,2,HB-06R-B/62,1.0,15,12 AWG,32,0.1,yes
-LP-32-4,Hydrogen feed pump of HT-32-4: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/67,5.6,15,8 AWG,309,1.4,
-LP-32-5,Hydrogen feed pump of HT-32-5: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/68,5.6,15,8 AWG,309,1.4,
-LP-32-6,Hydrogen feed pump of HT-32-6: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/73,5.6,15,8 AWG,309,1.4,
-OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater.",aft halls,1.1,480,3,HB-06R-B/74,1.5,15,10 AWG,201,0.4,
-RP-23-2,"Refill pump, list of set P, standby",aft halls,4.0,480,3,HB-06R-B/79,5.6,15,12 AWG,156,1.8,yes
-SH-06-1B,Shield water pump (standby),06RC19,18.5,480,3,HB-06R-B/302,25.9,50,10 AWG,16,0.5,yes
-SHPP-29-1,Shield water pump of the heat pump,aft halls,2.5,480,4,HB-06R-B/80,3.5,15,8 AWG,386,1.1,
-SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/85,25.9,50,4 AWG,282,2.6,
-SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/86,21.0,40,4 AWG,373,2.8,yes
-VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/91,4.2,15,12 AWG,32,0.3,
+GLP-36-2,"Glycol pump of the nitrogen loop, M-269, standby",aft halls,7.0,480,4,HB-06R-B/62,9.8,20,10 AWG,156,1.9,yes
+HCP-06-1B,"Hot water circulation, reactor housing (standby)",06RC03,0.8,480,2,HB-06R-B/67,1.0,15,12 AWG,32,0.1,yes
+LP-32-4,Hydrogen feed pump of HT-32-4: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/68,5.6,15,8 AWG,309,1.4,
+LP-32-5,Hydrogen feed pump of HT-32-5: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/73,5.6,15,8 AWG,309,1.4,
+LP-32-6,Hydrogen feed pump of HT-32-6: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/74,5.6,15,8 AWG,309,1.4,
+OP-32-2,"Helpers of the oxygen pump OP-32-2: oil, heater.",aft halls,1.1,480,3,HB-06R-B/79,1.5,15,10 AWG,201,0.4,
+RP-23-2,"Refill pump, list of set P, standby",aft halls,4.0,480,3,HB-06R-B/80,5.6,15,12 AWG,156,1.8,yes
+SH-06-1B,Shield water pump (standby),06RC19,18.5,480,3,HB-06R-B/301,25.9,50,10 AWG,16,0.5,yes
+SHPP-29-1,Shield water pump of the heat pump,aft halls,2.5,480,4,HB-06R-B/85,3.5,15,8 AWG,386,1.1,
+SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/86,25.9,50,4 AWG,282,2.6,
+SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/91,21.0,40,4 AWG,373,2.8,yes
+VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/92,4.2,15,12 AWG,32,0.3,
 RF-07-2A,Return fan,07TC15,0.8,480,3,HB-07-A/2,1.1,15,12 AWG,26,0.1,
 SF-07-2A,Supply fan,07TC15,0.8,480,3,HB-07-A/7,1.2,15,12 AWG,26,0.1,
 SF-07-2C,Supply fan,07TC15,0.8,480,3,HB-07-A/8,1.2,15,12 AWG,26,0.1,
@@ -730,36 +732,72 @@ EF-06-1A,Exhaust and smoke fan,06TC10,1.5,480,1,LM-06-A/1,2.1,15,12 AWG,27,0.1,
 EF-06-2A,Exhaust and smoke fan,06TC18,0.7,277,1,LM-06-A/2,3.0,15,12 AWG,70,0.9,
 EF-06-1B,"Exhaust and smoke fan, standby",06TC10,1.5,480,1,LM-06-B/1,2.1,15,12 AWG,27,0.1,yes
 EF-06-2B,"Exhaust and smoke fan, standby",06TC18,0.7,277,1,LM-06-B/2,3.0,15,12 AWG,70,0.9,yes
-EAU-32-S1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-A/14,2.4,15,6 AWG,615,0.8,
-EF-06-3A,Exhaust and smoke fan,06RC05,2.2,480,1,LM-06R-A/19,3.1,15,12 AWG,65,0.4,
-EHB-30-1,"Spray booster, engine hall starboard (concept), n.",deck 30,4.0,480,1,LM-06R-A/20,5.6,15,8 AWG,365,1.7,
-FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs onl.",aft halls,1.5,480,1,LM-06R-A/25,2.1,15,10 AWG,192,0.5,
-FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only.",aft halls,1.5,480,1,LM-06R-A/26,2.1,15,10 AWG,192,0.5,
-HXF-06-2A,"Hydrogen extract fan, spark-proof",06RC15,0.9,480,1,LM-06R-A/31,1.3,15,12 AWG,108,0.3,
-HXF-17-P1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/32,14.2,25,6 AWG,306,2.3,
-HXF-17-P3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/37,14.2,25,6 AWG,306,2.3,yes
-HXF-17-S1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/38,14.2,25,6 AWG,306,2.3,
-HXF-17-S3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/43,14.2,25,6 AWG,306,2.3,yes
-OXF-21-U1,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/44,5.2,15,10 AWG,169,1.1,
-OXF-21-U3,"Floor exhaust fan, upper oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/49,5.2,15,10 AWG,169,1.1,yes
-OXF-32-L1,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/50,5.2,15,10 AWG,200,1.3,
-OXF-32-L3,"Floor exhaust fan, lower oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/55,5.2,15,10 AWG,200,1.3,yes
-SPF-P,Pressure fan of stair P,06RC06,1.4,480,1,LM-06R-A/56,1.9,15,12 AWG,48,0.2,
-SU-15-3A,"Sump pump, tunnel of the shield tank",aft halls,11.0,480,1,LM-06R-A/61,15.4,30,6 AWG,266,2.2,
-XV-15-24,"Motor valve, tunnel drain",aft halls,0.8,480,1,LM-06R-A/62,1.0,15,10 AWG,236,0.3,
-EAU-32-P1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-B/14,2.4,15,6 AWG,615,0.8,
-EF-06-3B,"Exhaust and smoke fan, standby",06RC05,2.2,480,1,LM-06R-B/19,3.1,15,12 AWG,65,0.4,yes
-EHB-30-2,"Spray booster, engine hall port (concept), no spar.",deck 30,4.0,480,1,LM-06R-B/20,5.6,15,8 AWG,354,1.6,
-FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs onl.",aft halls,1.5,480,1,LM-06R-B/25,2.1,15,10 AWG,192,0.5,
-FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only.",aft halls,1.5,480,1,LM-06R-B/26,2.1,15,10 AWG,192,0.5,
-HXF-06-2B,"Hydrogen extract fan, spark-proof, standby",06RC15,0.9,480,1,LM-06R-B/31,1.3,15,12 AWG,108,0.3,yes
-HXF-17-P2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/32,14.2,25,6 AWG,306,2.3,
-HXF-17-S2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/37,14.2,25,6 AWG,306,2.3,
-JAU-32-1,"Air unit of the jump drive hall, stays on the net of.",aft halls,3.5,480,1,LM-06R-B/38,4.9,15,10 AWG,248,1.5,
-OXF-21-U2,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/43,5.2,15,10 AWG,169,1.1,
-OXF-32-L2,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/44,5.2,15,10 AWG,200,1.3,
-PGF-06-4,Refrigerant purge fan,06RC10,1.7,480,1,LM-06R-B/49,2.3,15,12 AWG,95,0.5,
-SU-15-3B,"Sump pump, tunnel of the shield tank (standby)",aft halls,11.0,480,1,LM-06R-B/50,15.4,30,6 AWG,266,2.2,yes
+BK-32-S1,"Boiler of the life drum, oxygen, fuel cell unit A, on.",aft halls,2.0,480,1,LM-06R-A/14,2.8,15,12 AWG,156,0.9,yes
+BK-32-S2,"Boiler of the life drum, oxygen, spare, fuel cell uni.",aft halls,2.0,480,1,LM-06R-A/19,2.8,15,12 AWG,156,0.9,yes
+BK-32-S3,"Boiler of the life tank, hydrogen, fuel cell unit A, o.",aft halls,2.0,480,1,LM-06R-A/20,2.8,15,12 AWG,156,0.9,yes
+BK-32-S4,"Boiler of the life tank, hydrogen, spare, fuel cell u.",aft halls,2.0,480,1,LM-06R-A/25,2.8,15,12 AWG,156,0.9,yes
+EAU-32-S1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-A/26,2.4,15,6 AWG,615,0.8,
+EF-06-3A,Exhaust and smoke fan,06RC05,2.2,480,1,LM-06R-A/31,3.1,15,12 AWG,65,0.4,
+EHB-30-1,"Spray booster, engine hall starboard (concept), n.",deck 30,4.0,480,1,LM-06R-A/32,5.6,15,8 AWG,365,1.7,
+FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs onl.",aft halls,1.5,480,1,LM-06R-A/37,2.1,15,10 AWG,192,0.5,
+FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only.",aft halls,1.5,480,1,LM-06R-A/38,2.1,15,10 AWG,192,0.5,
+FSB-24-A,"Charger of the start battery for fuel cell unit A, E-.",aft halls,10.0,480,1,LM-06R-A/43,14.0,25,10 AWG,156,2.7,
+HXF-06-2A,"Hydrogen extract fan, spark-proof",06RC15,0.9,480,1,LM-06R-A/44,1.3,15,12 AWG,108,0.3,
+HXF-17-P1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/49,14.2,25,6 AWG,306,2.3,
+HXF-17-P3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/50,14.2,25,6 AWG,306,2.3,yes
+HXF-17-S1,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/55,14.2,25,6 AWG,306,2.3,
+HXF-17-S3,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-A/56,14.2,25,6 AWG,306,2.3,yes
+LPR-29-S,Lead pump at a tenth of its flow for the reactor co.,aft halls,15.0,480,1,LM-06R-A/61,21.0,40,4 AWG,309,2.3,yes
+LXB-29-1,"Emergency blower of the lead exchanger shells, s.",aft halls,7.5,480,1,LM-06R-A/62,10.5,20,10 AWG,156,2.0,yes
+LXB-29-3,"Emergency blower of the lead exchanger shells, s.",aft halls,7.5,480,1,LM-06R-A/67,10.5,20,10 AWG,156,2.0,yes
+LXB-29-5,"Emergency blower of the lead exchanger shells, p.",aft halls,7.5,480,1,LM-06R-A/68,10.5,20,10 AWG,156,2.0,yes
+LXB-29-7,"Emergency blower of the lead exchanger shells, p.",aft halls,7.5,480,1,LM-06R-A/73,10.5,20,10 AWG,156,2.0,yes
+LXC-29-1,"Water pump of the emergency blowers, starboard.",aft halls,2.5,480,1,LM-06R-A/74,3.5,15,12 AWG,156,1.1,yes
+LXC-29-2,"Water pump of the emergency blowers, starboard.",aft halls,2.5,480,1,LM-06R-A/79,3.5,15,12 AWG,156,1.1,yes
+NCF-36-1,"Nitrogen fan under the cistern, M-269, 20 kW eve.",aft halls,45.0,480,1,LM-06R-A/80,62.9,125,1 AWG,156,1.8,
+OXF-21-U1,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/85,5.2,15,10 AWG,169,1.1,
+OXF-21-U3,"Floor exhaust fan, upper oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/86,5.2,15,10 AWG,169,1.1,yes
+OXF-32-L1,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-A/91,5.2,15,10 AWG,200,1.3,
+OXF-32-L3,"Floor exhaust fan, lower oxygen room, oil-free, st.",aft halls,3.8,480,1,LM-06R-A/92,5.2,15,10 AWG,200,1.3,yes
+SPF-P,Pressure fan of stair P,06RC06,1.4,480,1,LM-06R-A/97,1.9,15,12 AWG,48,0.2,
+SRV-36-1,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/98,1.4,15,12 AWG,63,0.2,
+SRV-36-3,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/103,1.4,15,12 AWG,63,0.2,
+SRV-36-5,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/104,1.4,15,12 AWG,63,0.2,
+SRV-36-7,Relief valve of the shield tank DN300: heater of pi.,06RC09,1.0,480,1,LM-06R-A/109,1.4,15,12 AWG,63,0.2,
+SU-15-3A,"Sump pump, tunnel of the shield tank",aft halls,11.0,480,1,LM-06R-A/110,15.4,30,6 AWG,266,2.2,
+THP-32-S,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,64.0,480,1,LM-06R-A/115,89.5,175,3/0 AWG,156,1.5,yes
+XV-15-24,"Motor valve, tunnel drain",aft halls,0.8,480,1,LM-06R-A/116,1.0,15,10 AWG,236,0.3,
+BK-32-P1,"Boiler of the life drum, oxygen, fuel cell unit B, on.",aft halls,2.0,480,1,LM-06R-B/14,2.8,15,12 AWG,156,0.9,yes
+BK-32-P2,"Boiler of the life drum, oxygen, spare, fuel cell uni.",aft halls,2.0,480,1,LM-06R-B/19,2.8,15,12 AWG,156,0.9,yes
+BK-32-P3,"Boiler of the life tank, hydrogen, fuel cell unit B, o.",aft halls,2.0,480,1,LM-06R-B/20,2.8,15,12 AWG,156,0.9,yes
+BK-32-P4,"Boiler of the life tank, hydrogen, spare, fuel cell u.",aft halls,2.0,480,1,LM-06R-B/25,2.8,15,12 AWG,156,0.9,yes
+EAU-32-P1,"Air unit of an energy hall, stays on the net of the.",aft halls,1.8,480,1,LM-06R-B/26,2.4,15,6 AWG,615,0.8,
+EF-06-3B,"Exhaust and smoke fan, standby",06RC05,2.2,480,1,LM-06R-B/31,3.1,15,12 AWG,65,0.4,yes
+EHB-30-2,"Spray booster, engine hall port (concept), no spar.",deck 30,4.0,480,1,LM-06R-B/32,5.6,15,8 AWG,354,1.6,
+FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs onl.",aft halls,1.5,480,1,LM-06R-B/37,2.1,15,10 AWG,192,0.5,
+FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only.",aft halls,1.5,480,1,LM-06R-B/38,2.1,15,10 AWG,192,0.5,
+FSB-24-B,"Charger of the start battery for fuel cell unit B, E-.",aft halls,10.0,480,1,LM-06R-B/43,14.0,25,10 AWG,156,2.7,
+HXF-06-2B,"Hydrogen extract fan, spark-proof, standby",06RC15,0.9,480,1,LM-06R-B/44,1.3,15,12 AWG,108,0.3,yes
+HXF-17-P2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/49,14.2,25,6 AWG,306,2.3,
+HXF-17-S2,"Roof exhaust fan of a propellant hall, explosion-pr.",aft halls,10.1,480,1,LM-06R-B/50,14.2,25,6 AWG,306,2.3,
+JAU-32-1,"Air unit of the jump drive hall, stays on the net of.",aft halls,3.5,480,1,LM-06R-B/55,4.9,15,10 AWG,248,1.5,
+LPR-29-P,Lead pump at a tenth of its flow for the reactor co.,aft halls,15.0,480,1,LM-06R-B/56,21.0,40,4 AWG,309,2.3,yes
+LXB-29-2,"Emergency blower of the lead exchanger shells, s.",aft halls,7.5,480,1,LM-06R-B/61,10.5,20,10 AWG,156,2.0,yes
+LXB-29-4,"Emergency blower of the lead exchanger shells, s.",aft halls,7.5,480,1,LM-06R-B/62,10.5,20,10 AWG,156,2.0,yes
+LXB-29-6,"Emergency blower of the lead exchanger shells, p.",aft halls,7.5,480,1,LM-06R-B/67,10.5,20,10 AWG,156,2.0,yes
+LXB-29-8,"Emergency blower of the lead exchanger shells, p.",aft halls,7.5,480,1,LM-06R-B/68,10.5,20,10 AWG,156,2.0,yes
+LXC-29-3,"Water pump of the emergency blowers, port fore,.",aft halls,2.5,480,1,LM-06R-B/73,3.5,15,12 AWG,156,1.1,yes
+LXC-29-4,"Water pump of the emergency blowers, port aft,.",aft halls,2.5,480,1,LM-06R-B/74,3.5,15,12 AWG,156,1.1,yes
+NCF-36-2,"Nitrogen fan under the cistern, M-269, 20 kW eve.",aft halls,45.0,480,1,LM-06R-B/79,62.9,125,1 AWG,156,1.8,yes
+OXF-21-U2,"Floor exhaust fan, upper oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/80,5.2,15,10 AWG,169,1.1,
+OXF-32-L2,"Floor exhaust fan, lower oxygen room, oil-free",aft halls,3.8,480,1,LM-06R-B/85,5.2,15,10 AWG,200,1.3,
+PGF-06-4,Refrigerant purge fan,06RC10,1.7,480,1,LM-06R-B/86,2.3,15,12 AWG,95,0.5,
+SRV-36-2,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/91,1.4,15,12 AWG,80,0.2,
+SRV-36-4,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/92,1.4,15,12 AWG,80,0.2,
+SRV-36-6,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/97,1.4,15,12 AWG,80,0.2,
+SRV-36-8,Relief valve of the shield tank DN300: heater of pi.,06RC08,1.0,480,1,LM-06R-B/98,1.4,15,12 AWG,80,0.2,
+SU-15-3B,"Sump pump, tunnel of the shield tank (standby)",aft halls,11.0,480,1,LM-06R-B/103,15.4,30,6 AWG,266,2.2,yes
+THP-32-P,"Pumps of the thrusters, oxygen and hydrogen, se.",aft halls,64.0,480,1,LM-06R-B/104,89.5,175,3/0 AWG,156,1.5,yes
 EF-06-4A,Exhaust and smoke fan,06RC07,1.7,480,1,LM-06RD-A/1,2.3,15,12 AWG,78,0.4,
 HXF-06-1A,"Hydrogen extract fan, spark-proof",06RC14,0.9,480,1,LM-06RD-A/2,1.3,15,12 AWG,120,0.3,
 SXF-15-PLT1A,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-A/7,25.5,45,10 AWG,78,2.5,yes
@@ -770,6 +808,8 @@ SXF-23-HEH1A,"Heat exchangers smoke fan, standby (runs only i.",06RC07,18.3,480,
 SXF-23-HEH2A,"Heat exchangers smoke fan, standby (runs only i.",06RC07,18.3,480,1,LM-06RD-A/20,25.5,45,10 AWG,78,2.5,yes
 SXF-32-NAC1A,"Nacelle drives smoke fan, standby (runs only in a.",06RC07,18.3,480,1,LM-06RD-A/25,25.5,45,10 AWG,78,2.5,yes
 SXF-32-NAC2A,"Nacelle drives smoke fan, standby (runs only in a.",06RC07,18.3,480,1,LM-06RD-A/26,25.5,45,10 AWG,78,2.5,yes
+THR-5,"Thruster pod for the flat turn, E-722: heaters ever.",06RC23,1.0,480,1,LM-06RD-A/31,1.4,15,12 AWG,27,0.1,
+THR-6,"Thruster pod for the flat turn, E-722: heaters ever.",06RC23,1.0,480,1,LM-06RD-A/32,1.4,15,12 AWG,27,0.1,
 EF-06-4B,"Exhaust and smoke fan, standby",06RC07,1.7,480,1,LM-06RD-B/1,2.3,15,12 AWG,78,0.4,yes
 HXF-06-1B,"Hydrogen extract fan, spark-proof, standby",06RC14,0.9,480,1,LM-06RD-B/2,1.3,15,12 AWG,120,0.3,yes
 SXF-15-PLT1B,"Engine plants smoke fan, standby (runs only in a f.",06RC07,18.3,480,1,LM-06RD-B/7,25.5,45,10 AWG,78,2.5,yes
@@ -780,6 +820,8 @@ SXF-23-HEH1B,"Heat exchangers smoke fan, standby (runs only i.",06RC07,18.3,480,
 SXF-23-HEH2B,"Heat exchangers smoke fan, standby (runs only i.",06RC07,18.3,480,1,LM-06RD-B/20,25.5,45,10 AWG,78,2.5,yes
 SXF-32-NAC1B,"Nacelle drives smoke fan, standby (runs only in a.",06RC07,18.3,480,1,LM-06RD-B/25,25.5,45,10 AWG,78,2.5,yes
 SXF-32-NAC2B,"Nacelle drives smoke fan, standby (runs only in a.",06RC07,18.3,480,1,LM-06RD-B/26,25.5,45,10 AWG,78,2.5,yes
+THR-7,"Thruster pod for the flat turn, E-722: heaters ever.",06RC23,1.0,480,1,LM-06RD-B/31,1.4,15,12 AWG,27,0.1,
+THR-8,"Thruster pod for the flat turn, E-722: heaters ever.",06RC23,1.0,480,1,LM-06RD-B/32,1.4,15,12 AWG,27,0.1,
 EF-07-1A,Exhaust and smoke fan,07TC14,2.4,480,1,LM-07-A/1,3.4,15,12 AWG,52,0.4,
 EF-07-2A,Exhaust and smoke fan,07TC15,1.1,480,1,LM-07-A/2,1.6,15,12 AWG,26,0.1,
 SPF-C,Pressure fan of stair C,07TC14,2.1,480,1,LM-07-A/7,3.0,15,12 AWG,52,0.3,
@@ -853,8 +895,12 @@ SXF-26-SPB1B,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480
 SXF-26-SPB2B,"Spine cargo bays smoke fan, standby (runs only i.",23EN97,18.3,480,1,LM-23G-B/7,25.5,45,10 AWG,44,1.4,yes
 EF-23-8A,Exhaust and smoke fan,23EN14,1.9,480,1,LM-23H-A/1,2.6,15,12 AWG,81,0.4,
 SPF-HS,Pressure fan of stair HS,23EN11,1.5,480,1,LM-23H-A/2,2.1,15,12 AWG,52,0.2,
+THR-1,"Thruster pod for the flat turn, E-722: heaters ever.",23ES13,1.0,480,1,LM-23H-A/7,1.4,15,12 AWG,15,0.0,
+THR-2,"Thruster pod for the flat turn, E-722: heaters ever.",23ES13,1.0,480,1,LM-23H-A/8,1.4,15,12 AWG,15,0.0,
 EF-23-8B,"Exhaust and smoke fan, standby",23EN14,1.9,480,1,LM-23H-B/1,2.6,15,12 AWG,81,0.4,yes
 SPF-HP,Pressure fan of stair HP,23EN20,1.5,480,1,LM-23J-A/1,2.1,15,12 AWG,52,0.2,
+THR-3,"Thruster pod for the flat turn, E-722: heaters ever.",23EP13,1.0,480,1,LM-23J-B/1,1.4,15,12 AWG,15,0.0,
+THR-4,"Thruster pod for the flat turn, E-722: heaters ever.",23EP13,1.0,480,1,LM-23J-B/2,1.4,15,12 AWG,15,0.0,
 CXF-29-1A,Carbon dioxide extract fan of the cold store,24EM02,0.9,480,1,LM-24-A/1,1.2,15,12 AWG,47,0.1,
 EF-24-1A,Exhaust and smoke fan,24EM01,2.1,480,1,LM-24-A/2,3.0,15,12 AWG,47,0.3,
 EF-24-2A,Exhaust and smoke fan,24EM02,1.6,480,1,LM-24-A/7,2.2,15,12 AWG,47,0.2,

@@ -24204,9 +24204,7 @@ RC-38HC01,RC-38HC01,38HC01,TV-2,"Heating valve, PICV",AO,0-10 V,0-100 %,,15 min,
 RC-38HC01,RC-38HC01,38HC01,AT-1,CO2 in the room,AI,"0-10 V, infrared",0-2000 ppm,"P3 over 1000, 10 min",5 min,opens the flow controller
 RC-38HC01,RC-38HC01,38HC01,PT-1,Pressure to the corridor,AI,0-10 V,-25-+25 Pa,"P3 wrong sign, 5 min",5 min,
 RC-38HC01,RC-38HC01,38HC01,TT-2.2,Air leaving unit 2,AI,10k thermistor,0-50 degC,,15 min,
-RC-38HC01,RC-38HC01,38HC01,TT-2.3,Air leaving unit 3,AI,10k thermistor,0-50 degC,,15 min,
 RC-38HC01,RC-38HC01,38HC01,LSH-1.2,"Water in the drain pan, unit 2",DI,float switch,open = wet,P3,change,
-RC-38HC01,RC-38HC01,38HC01,LSH-1.3,"Water in the drain pan, unit 3",DI,float switch,open = wet,P3,change,
 RC-38HC02,RC-38HC02,38HC02,TT-1,Room temperature,AI,"wall sensor, room bus",0-50 degC,"P4 +-3 K, 30 min",15 min,in the wall unit
 RC-38HC02,RC-38HC02,38HC02,MT-1,Room humidity,AI,"wall sensor, room bus",0-100 %,"P4 over 65, 1 h",15 min,in the wall unit
 RC-38HC02,RC-38HC02,38HC02,TT-2,Air leaving the unit,AI,10k thermistor,0-50 degC,,15 min,
@@ -27445,7 +27443,7 @@ NAR-B2,CP-06-3,06RC07,TT-5,Air of the hall at the unit HAU,AI,Pt1000,0-60 degC,P
 NAR-B2,CP-06-3,06RC07,LT-1,Oil in the tanks of both cooling sets,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,2 inputs; a fall is oil on a floor: pump off
 NAR-B2,CP-06-3,06RC07,LSH-3,"Oil in a pan: fan coils, cooling sets",DI,float switch,open = oil,P2,change,2 inputs
 IL-R-1,CP-06-3,06RC07,XS-1,"Permit to start the reactor, channel 1 and 2",DI,"safety relay, second contact",closed = given,P2 channels differ,change,"2 inputs, read only"
-IL-R-1,CP-06-3,06RC07,XS-2,"Each condition of the permit, C-729",DI,"safety relay, second contact",closed = good,,change,17 inputs; shows which one is missing
+IL-R-1,CP-06-3,06RC07,XS-2,"Each condition of the permit, C-729",DI,"safety relay, second contact",closed = good,,change,20 inputs; shows which one is missing
 IL-R-1,CP-06-3,06RC07,ZS-1,"Hall crane stands at y -307.75, locked, no load",DI,two cam switches and load cell,closed = good,P1 opens while the reactor runs,change,2 inputs; the main switch of the crane is locked open by the same key
 IL-R-1,CP-06-3,06RC07,ZS-2,"Doors of the cistern locked, dump valves free, nobody inside",DI,"safety relay, second contact",closed = good,P1,change,"HD-35-1, HD-35-2; count is zero; lock IL-CIS, C-738"
 IL-R-1,CP-06-3,06RC07,ZS-3,Tunnel doors on both sides of the tank wall can shut,DI,"safety relay, second contact",closed = good,P1,change,"2 inputs: drive has its battery, light curtain works, nothing in the way, shut test within 7 days"
@@ -27658,7 +27656,8 @@ LEAD-1,CP-06-3,06RC07,XA-9,"Oxygen outside the door, display inside refuges R41 
 LEAD-1,CP-06-3,06RC07,PT-4,Argon banks for the space of the lead,AI,4-20 mA,0-25 MPa,P1 under 18.0,1 min,"4 inputs, two a bank; under 18.0 no start of the reactor, M-263"
 LEAD-1,CP-06-3,06RC07,TT-3,Air and floor of the cistern,AI,thermocouple,250-1300 K,P1 over 350 K,1 s,4 inputs
 LEAD-1,CP-06-3,06RC07,AT-4,"Oxygen over the ceiling of the heat exchanger halls, z 26.4 to 31.3",AI,4-20 mA,0-25 %,P1 under 19.5,1 s,"4 inputs: each side one 0.3 m over the ceiling for argon, one 0.3 m under the top for helium *. Horn and red lamp at the way in, by relay. Nobody goes in under 19.5 %"
-LEAD-1,CP-06-3,06RC07,TT-4,"Shells of the lead exchangers, of the pump columns and of the pipes",AI,thermocouple on the shell,300-1300 K,P1 limit: designer of the shells,1 s,"36 inputs *: three at a place, four exchangers, four pumps, four loops. Places: 3D CAD set. Trip by two of three stops the reactor, hard wire. Locked until the shells are solved"
+LEAD-1,CP-06-3,06RC07,TT-4,"Shells of the lead exchangers, of the pump columns and of the pipes",AI,thermocouple on the shell,300-1300 K,"P1 over 790 K, trip 823 K",1 s,"138 inputs: three at each of 46 places, list of the 3D CAD set. Trip at 823 K by two of three stops the reactor, hard wire"
+LEAD-1,CP-06-3,06RC07,WT-1,Pull at each sliding foot,AI,"strain gauge at the pin of the damper, 4-20 mA",0-2 MN,"P2 over 1.2 *, P1 over 1.6: the pin has sheared",1 s,"56 inputs *, one a damper"
 IL-RH-1,CP-06-3,06RC07,QT-1,"People inside, counter one at the doors",network,"light curtains, direction",0-64,P1 not zero while the keys are asked,change,
 IL-RH-1,CP-06-3,06RC07,QT-2,"People inside, counter two",network,keys taken from the box KX-RH,0-64,P2 differs from QT-1 for 60 s,change,one key a person
 IL-RH-1,CP-06-3,06RC07,XS-1,"State of the hall: open to people, or closed",DI,"safety relay, second contact",closed = open to people,P1 neither state,change,"two contacts, never both"
@@ -27965,6 +27964,12 @@ PDG-23-9,CP-23-1,23EM01,XS-1,"Shut before 160 s: 80 kPa, or the counters read em
 PDG-23-9,CP-23-1,23EM01,BE-1,A person in the door stops the leaf,network,safety controller of 23-M,0/1,,change,the leaf stays where it is and goes on when the door is free; under 80 kPa it shuts all the same
 PDG-23-9,CP-23-1,23EM01,XA-1,A gauge or a counter has failed,network,safety controller of 23-M,0/1,P1,change,table on C-736
 PDG-23-9,CP-23-1,23EM01,PDT-1,Difference over the door,network,safety controller of 23-M,-110-+110 kPa,P1 over 1.0,1 s,over 1.0 kPa the door does not open by hand from the garden
+LXB-29,CP-06-3,06RC07,XS-1,Emergency blower runs,DI,flow switch behind it,closed = flow,"P2 one dead, P1 both of a bay",1 s,"8 inputs, two a bay: fore and aft, starboard and port"
+LXB-29,CP-06-3,06RC07,XS-2,"Emergency blower is ready: volts, test in 30 days *",DI,"safety relay, second contact",closed = ready,P1,change,8 inputs
+LXB-29,CP-06-3,06RC07,FS-1,Gas flows along the shells,DI,"safety relay, second contact",closed = flow,P1 stops: clock of 4 h runs,1 s,"4 inputs, one a bay"
+LXB-29,CP-06-3,06RC07,HS-1,Start of the blowers,DO,"relay, works without the BAS",closed = run,,change,8 outputs; by itself 10 min * after the gas stops; second blower of a bay after 30 s without flow
+PTL-23,CP-06-3,06RC07,XS-1,Lamp DO NOT USE is lit,DI,"safety relay, second contact",closed = lit,,change,"2 inputs, one a room"
+PTL-23,CP-06-3,06RC07,XS-2,"Lamp, gyro and battery good",DI,contact of the lamp,closed = good,P2,change,"2 inputs; own gyro and battery, needs nothing from the ship"
 IL-CIS,CP-06-3,06RC07,TT-1,"Reactor, hottest place of the lead and of the vessel",DI,"safety relay, second contact",closed = under 60 °C,P2 the three differ for 1 h,change,"3 inputs, 2 of 3 must say cold; a dead one counts as hot"
 IL-CIS,CP-06-3,06RC07,LT-1,Lead above the upper dump valves,DI,"safety relay, second contact",closed = no lead,P2 the three differ for 1 h,change,"3 inputs, 2 of 3 must say none; a dead one counts as lead, frozen lead counts too"
 IL-CIS,CP-06-3,06RC07,XS-1,Lock IL-CIS asks for shut doors,DI,"safety relay, second contact",closed = free,P2 taken away with a permit out,change,"2 inputs, channels 1 and 2"
@@ -27979,8 +27984,7 @@ IL-LD,CP-06-3,06RC07,ZS-1,"Drain valve of LO-31 open, starboard and port",networ
 IL-LD,CP-06-3,06RC07,TT-1,Steel of the cistern floor,AI,"thermocouple welded to the steel, 4-20 mA",0-500 °C,P1 over 120,10 s,"12 inputs *: 3 rows of 4, about one for 800 m2"
 IL-LD,CP-06-3,06RC07,TT-2,"Space below the cistern, beside LO-31",AI,"Pt1000, 4-20 mA",-200-+300 °C,"P1 over 120; P2 under -40, oxygen leaks",10 s,"4 inputs *: two at each line, x 13 and -13"
 IL-LD,CP-06-3,06RC07,XS-5,Two keys against a collision are turned,DI,"safety relay, second contact",closed = turned,P1,change,"2 inputs, one a key; time and name are logged"
-IL-LD,CP-06-3,06RC07,KC-2,Hours without the field plates of hall floor and cistern after a dump,network,"clock of IL-LD, contacts of FPG-A and B",0-48 h,"P2 at once, P1 at 12 h",1 min,"1 value; steel behind the lining has 200 °C after 22 h, M-268"
-IL-LD,CP-06-3,06RC07,XS-4,"Changer of the field plates runs, FPG-A and B",DI,contact of the changer,closed = runs,"P2 one dead, P1 both",change,"2 inputs, E-720"
+IL-LD,CP-06-3,06RC07,XS-4,Field plates may come back,DI,"safety relay, second contact",closed = free,P1 plates on while not free,change,"2 inputs: ten days over, two keys, nobody in the cistern or its ways"
 NSP-36,CP-06-3,06RC07,AT-1,Oxygen outside at each hatch of the space under the cistern,AI,"4-20 mA, 0.3 m over the floor",0-25 %,P1 under 19.5,1 s,4 inputs *: two at each of two hatches; horn and lamp by hard wire
 NSP-36,CP-06-3,06RC07,AT-2,"Oxygen inside, highest and lowest place",AI,4-20 mA,0-25 %,"P2 over 2 in service, for a visit P1 under 19.5",10 s,4 inputs *
 NSP-36,CP-06-3,06RC07,MT-1,Dew point inside,AI,4-20 mA,-100-+20 °C,"P3 over -80, P2 over -60 *",10 min,"2 inputs; ice on the hull begins at -84 to -44 °C, M-268"
@@ -27995,6 +27999,48 @@ CTH-35,CP-06-3,06RC07,ZS-2,"HV-1, valve by hand, outside the cistern",DI,end swi
 CTH-35,CP-06-3,06RC07,TT-2,"Water in the coil, coldest place",AI,"Pt100, 4-20 mA",-20-+60 °C,"P2 under 5: water moves on, P1 under 2 *",10 s,1 input
 CTH-35,CP-06-3,06RC07,TT-3,Air of the cistern,AI,"Pt100, 4-20 mA",-40-+60 °C,P2 under 5 *,1 min,"2 inputs; without this heat it gets colder for weeks, M-268"
 CTH-35,CP-06-3,06RC07,LSH-1,Leak under the coil,DI,two pins,closed = wet,P1,change,1 input
+IL-CR,CP-06-3,06RC07,ZS-1,"Crane stands at its place, stop is locked: bow crane y -194.0 to -200.4",DI,two switches at the bolt of the stop,closed = locked,P1 opens while a segment hangs,change,4 inputs: channels 1 and 2 of each of two cranes
+IL-CR,CP-06-3,06RC07,ZS-2,Crane carries the segment: hooks shut,DI,switch at each hook,closed = shut,P1 opens under load,change,"4 inputs, two a crane"
+IL-CR,CP-06-3,06RC07,WT-1,Load on the segment hoist,AI,"load cell, 4-20 mA",0-450 t,P1 over 400 *,0.1 s,"2 inputs; over 2 t * counts as ""a segment hangs"""
+IL-CR,CP-06-3,06RC07,WT-2,Load on the crane,AI,"load cell, 4-20 mA",0-450 t,P1 over the load of the crane,0.1 s,2 inputs
+IL-CR,CP-06-3,06RC07,XS-1,Permit of the segment hoist,DO,"safety relay, second contact",closed = may run,P1 lost under load,change,2 channels in the feeder of the hoist
+IL-CR,CP-06-3,06RC07,XS-2,Permit of the crane drives,DO,"safety relay, second contact",closed = may run,,change,"4 outputs, two a crane"
+NCL-36,CP-06-3,06RC07,XS-1,Fan of the nitrogen loop runs,DI,flow switch behind the fan,closed = flow,"P2 one dead, P1 both",10 s,"2 inputs, one a fan; the second starts by itself after 30 s"
+NCL-36,CP-06-3,06RC07,TT-2,"Steel at the head of each column CC5, and of one CC4 in five",AI,"Pt1000, 4-20 mA",-100-+300 °C,P1 over 140 *,10 s,32 inputs
+NCL-36,CP-06-3,06RC07,XS-3,"Third unit runs, started by hand, own fuel cell",DI,contact of the unit,closed = runs,,change,1 input; no supply from the ship
+NCL-36,CP-06-3,06RC07,FT-1,Nitrogen in each column CC5,AI,"thermal flow gauge, 4-20 mA",0-100 % of the design,P1 under 60 *,10 s,"16 inputs, one a column"
+NCL-36,CP-06-3,06RC07,FT-2,"Nitrogen in the columns CC4, five in a row",AI,"thermal flow gauge, 4-20 mA",0-100 % of the design,P2 under 60 *,10 s,"16 inputs, one for five columns"
+NCL-36,CP-06-3,06RC07,TT-1,Nitrogen back from the columns,AI,"Pt1000, 4-20 mA",-100-+300 °C,P1 over 140 *,10 s,"4 inputs *, one a row of columns"
+NCL-36,CP-06-3,06RC07,KC-1,Hours without a fan after a dump,network,clock of IL-LD,0-50 h,P1 at once,1 min,"1 value; without fans the columns hold 50 h, set S"
+FSB-24-A,CP-06-3,06RC07,XS-1,Start battery ready,DI,contact of its controller,closed = ready,P1,change,1 input
+FSB-24-A,CP-06-3,06RC07,QT-1,Charge of the start battery,network,its controller,0-100 %,P2 under 90,1 min,1 value
+FSB-24-A,CP-06-3,06RC07,FS-1,"Flow at the coil, hydrogen and oxygen",DI,flow switch,closed = flow,P2 coil on without flow,1 s,2 inputs; hard wire to the coil: no flow = no current
+FSB-24-A,CP-06-3,06RC07,TSH-1,Limiter of the coil,DI,"bimetal, reset by hand",closed = good,P2,change,2 inputs
+FSB-24-A,CP-06-3,06RC07,TT-1,Gas behind the coil,AI,"Pt100, 4-20 mA",-250-+100 °C,P2 under 5 at the unit *,1 s,2 inputs
+FSB-24-A,CP-06-3,06RC07,XS-2,Step of the start from black,network,start relay of the unit,0-8,P1 stands over 5 min,change,"1 value, E-721"
+FSB-24-B,CP-06-3,06RC07,XS-1,Start battery ready,DI,contact of its controller,closed = ready,P1,change,1 input
+FSB-24-B,CP-06-3,06RC07,QT-1,Charge of the start battery,network,its controller,0-100 %,P2 under 90,1 min,1 value
+FSB-24-B,CP-06-3,06RC07,FS-1,"Flow at the coil, hydrogen and oxygen",DI,flow switch,closed = flow,P2 coil on without flow,1 s,2 inputs; hard wire to the coil: no flow = no current
+FSB-24-B,CP-06-3,06RC07,TSH-1,Limiter of the coil,DI,"bimetal, reset by hand",closed = good,P2,change,2 inputs
+FSB-24-B,CP-06-3,06RC07,TT-1,Gas behind the coil,AI,"Pt100, 4-20 mA",-250-+100 °C,P2 under 5 at the unit *,1 s,2 inputs
+FSB-24-B,CP-06-3,06RC07,XS-2,Step of the start from black,network,start relay of the unit,0-8,P1 stands over 5 min,change,"1 value, E-721"
+SLT-36,CP-06-3,06RC07,AT-1,"Oxygen in the slot at the screen SC1: QT-35-2, 3, 4 of set P",AI,4-20 mA,0-25 %,P1 over 1,1 s,3 inputs; 2 of 3 over 4 % shut the valves and open the drain
+SLT-36,CP-06-3,06RC07,XS-1,"Order to shut XV-32-31, 32 and XV-35-6, 7 and to open the drain of LO-31",DI,"safety relay, second contact",closed = no order,P1,change,"2 inputs, channels 1 and 2; hard wire"
+SLT-36,CP-06-3,06RC07,ZS-1,"XV-32-31, 32, XV-35-6, 7 are shut, drain is open",network,"end switches, set P",open / shut,P1 not there 10 s after the order,change,5 values
+SLT-36,CP-06-3,06RC07,PT-1,Nitrogen between the double bellows: PT-35-11 to 14 of set P,AI,4-20 mA,0-250 kPa,P2 under 110 or over 130 *,10 s,"4 inputs; normal 120 kPa, P-239"
+SLT-36,CP-06-3,06RC07,XS-2,Floor fan OXF-32-L of the lower oxygen room: order to run,DO,"safety relay, second contact",on = run,P1 no flow after 30 s,change,"3 outputs; signal ""plates lost"" or IL-LD; first L1, then L2, L3"
+FPB-36-A,CP-06-3,06RC07,XS-1,"This half is ready: charged, inverter runs, last test good",DI,"safety relay, second contact",closed = ready,P1 not ready while the reactor runs,change,"2 inputs, channels 1 and 2 of IL-R-1"
+FPB-36-A,CP-06-3,06RC07,QT-1,Charge of the battery,network,its battery controller,0-100 %,"P2 under 95, P1 under 90",1 min,1 value
+FPB-36-A,CP-06-3,06RC07,EI-1,Volts on the plates of this half,AI,"transducer, 4-20 mA",0-600 V,P1 under 440 while lead is hot,0.1 s,1 input
+FPB-36-A,CP-06-3,06RC07,XS-2,This half feeds the plates from the battery,DI,contact of FPS,closed = battery,P1,change,1 input
+FPB-36-A,CP-06-3,06RC07,TT-1,Hottest cell,network,its battery controller,0-80 °C,"P2 over 45, P1 over 60 *",10 s,1 value
+FPB-36-A,CP-06-3,06RC07,AT-1,Gas in the steel box,AI,4-20 mA,0-100 %,P1 over 10 % of the lower limit,1 s,1 input; box fan runs
+FPB-36-B,CP-06-3,06RC07,XS-1,"This half is ready: charged, inverter runs, last test good",DI,"safety relay, second contact",closed = ready,P1 not ready while the reactor runs,change,"2 inputs, channels 1 and 2 of IL-R-1"
+FPB-36-B,CP-06-3,06RC07,QT-1,Charge of the battery,network,its battery controller,0-100 %,"P2 under 95, P1 under 90",1 min,1 value
+FPB-36-B,CP-06-3,06RC07,EI-1,Volts on the plates of this half,AI,"transducer, 4-20 mA",0-600 V,P1 under 440 while lead is hot,0.1 s,1 input
+FPB-36-B,CP-06-3,06RC07,XS-2,This half feeds the plates from the battery,DI,contact of FPS,closed = battery,P1,change,1 input
+FPB-36-B,CP-06-3,06RC07,TT-1,Hottest cell,network,its battery controller,0-80 °C,"P2 over 45, P1 over 60 *",10 s,1 value
+FPB-36-B,CP-06-3,06RC07,AT-1,Gas in the steel box,AI,4-20 mA,0-100 %,P1 over 10 % of the lower limit,1 s,1 input; box fan runs
 IL-DP-S,CP-06-3,06RC07,XS-1,"All of this side is warm, dampers may lock",DI,"safety relay, second contact",closed = warm,,change,"2 inputs, channels 1 and 2 of IL-DP"
 IL-DP-S,CP-06-3,06RC07,ZS-1,Damper is locked,DI,end switch at the valve in the cylinder,closed = locked,P2 open 5 min after the order,change,"28 inputs, one a damper"
 IL-DP-S,CP-06-3,06RC07,ZS-2,Damper is free,DI,end switch at the valve in the cylinder,closed = free,P1 locked 1 min after the release,change,28 inputs
