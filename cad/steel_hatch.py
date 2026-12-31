@@ -6,7 +6,7 @@ from shapely.ops import unary_union
 BLUE, RED, SOFT, BR = SB.BLUE, SB.RED, SB.SOFT, SB.BR; STL = '#a9c6dd'; PL = '#e8eff5'; ORA = '#c7761a'
 def hatch(pdf):
     s = Sheet('S-149', 'Container hatches in the spine', '520, 150, 15', 'Twenty-four round hatches in the sides of the spine, y -148 to 102', where=(0, unary_union([box(k*25-3, y-5, k*25+3, y+5) for k in (1, -1) for y in C.YH])))
-    a = s.view(24, 460, 640, 84, -190., -15., 520); s.t(26, 555, 'A  Starboard side of the spine, opened flat, bow to the right, 1:520', 10, w='bold'); draw(a, box(-185, -10.5, -60, 10.5), '#d5e4ef', INK, .5, 1); draw(a, box(-60, -10.5, 130, 10.5), PL, INK, .5, 1); label(a, -166, 0, 'plate 50', 2.6, BLUE, 9); label(a, -20, 0, 'plate 35', 2.6, BLUE, 9)
+    a = s.view(24, 460, 640, 84, -190., -15., 520); s.t(26, 555, 'A  Starboard side of the spine, opened flat, bow to the right, 1:520', 10, w='bold'); draw(a, box(-185, -10.5, -60, 10.5), '#d5e4ef', INK, .5, 1); draw(a, box(-60, -10.5, 130, 10.5), PL, INK, .5, 1); label(a, -166, 0, 'plate 55', 2.6, BLUE, 9); label(a, -20, 0, 'plate 38', 2.6, BLUE, 9)
     for y in C.YH:
         draw(a, box(y-C.LA-C.LT, -10.5, y+C.LA+C.LT, 10.5), '#c9dbe9', BLUE, .3, 2); draw(a, box(y-C.LA, -10.5, y+C.LA, 10.5), STL, BLUE, .5, 3); [draw(a, Point(y, z).buffer(2.3), 'w', ORA, 1.2, 5) for z in C.ZH]; label(a, y+13.6, 8.8, f'y {y:.0f}', 2.2, INK, 9)
     dim(a, (-148, -12.6), (-98, -12.6), 0, 9); dim(a, (122, -10.5), (122, 10.5), 0, 9)

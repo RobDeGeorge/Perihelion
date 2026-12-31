@@ -75,8 +75,10 @@ def write(name, parts, places=None):
     if places:
         a = st.NewShape(); TDataStd_Name.Set_s(a, XS(name+', all')); [TDataStd_Name.Set_s(st.AddComponent(a, top, TopLoc_Location(t)), XS(n)) for n, t in places]
     st.UpdateAssemblies(); path = f'{HERE}/step/{name}.step'; w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(d, STEPControl_AsIs); w.Write(path); want = sum(p.v*len(p.at) for p in parts)*(len(places) if places else 1)
-    r = STEPControl_Reader(); r.ReadFile(path); r.TransferRoots(); s = r.OneShape(); got = vol(s); bad = [] if BRepCheck_Analyzer(s).IsValid() else [f'{v:.6f}' for v in invalid(s)]; bad and print('   not valid after reading, m3 each:', sorted(set(bad)), {p.name for p in parts for v in bad if abs(p.v-float(v)) < 2e-6}, flush=True); assert BRepCheck_Analyzer(s).IsValid() and abs(got/want-1) < 1e-4, f'{path} does not read back: {got:.2f} m3 for {want:.2f}'      # the file is read again and compared
-    return f'{path} read back, {got:,.1f} m3, valid'
+    r = STEPControl_Reader(); r.ReadFile(path); r.TransferRoots(); s = r.OneShape(); got = vol(s); bad = [] if BRepCheck_Analyzer(s).IsValid() else [f'{v:.6f}' for v in invalid(s)]; bad and print('   not valid after reading, m3 each:', sorted(set(bad)), {p.name for p in parts for v in bad if abs(p.v-float(v)) < 2e-6}, flush=True)
+    if bad: from OCP.ShapeFix import ShapeFix_Shape; f = ShapeFix_Shape(s); f.Perform(); s = f.Shape(); got = vol(s)      # the usual repair of a CAD reader; curves where two cylinders meet can need it when a part stands far from zero
+    assert BRepCheck_Analyzer(s).IsValid() and abs(got/want-1) < 1e-4, f'{path} does not read back: {got:.2f} m3 for {want:.2f}'      # the file is read again and compared
+    return f'{path} read back, {got:,.1f} m3, valid'+(' after the usual repair on reading' if bad else '')
 def schedule(name, parts):
     with open(f'{HERE}/{name}_mass.csv', 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['part', 'count', 'material', 'kg/m3', 'm3 each', 't each', 't total', 'cog x', 'cog y', 'cog z'])

@@ -1,0 +1,185 @@
+tag,connection,x,y,z,state,gap m,nearest line,its tag,x there,y there,z there
+CH-24-1,"Chilled water in, 12 degC",65.230,181.320,-2.836,gap,2.81,chilled water return,CHW-24,67.11,181.32,-0.76
+CH-24-1,"Chilled water out, 6 degC",64.870,181.320,-2.836,gap,3.39,chilled water flow,CHW-24,67.78,181.32,-1.08
+CH-24-1,"Condenser water in, 38 degC",66.100,181.320,-2.796,no line,,,,,,
+CH-24-1,"Condenser water out, 45 degC",65.720,181.320,-2.796,no line,,,,,,
+CH-24-2,"Chilled water in, 12 degC",-43.670,182.220,-2.836,gap,12.85,chilled water return,CHW-24,-30.99,182.22,-0.77
+CH-24-2,"Chilled water out, 6 degC",-43.670,182.580,-2.836,gap,13.47,chilled water flow,CHW-24,-30.31,182.58,-1.08
+CH-24-2,"Condenser water in, 38 degC",-43.670,181.350,-2.796,no line,,,,,,
+CH-24-2,"Condenser water out, 45 degC",-43.670,181.730,-2.796,no line,,,,,,
+CH-24-3,"Chilled water in, 12 degC",41.780,162.020,-2.836,gap,3.65,chilled water return,CHW-24,41.78,159.03,-0.74
+CH-24-3,"Chilled water out, 6 degC",41.420,162.020,-2.836,gap,2.92,chilled water flow,CHW-24,41.42,159.68,-1.08
+CH-24-3,"Condenser water in, 38 degC",42.650,162.020,-2.796,no line,,,,,,
+CH-24-3,"Condenser water out, 45 degC",42.270,162.020,-2.796,no line,,,,,,
+CH-24-4,"Chilled water in, 12 degC",-56.320,181.320,-2.836,gap,12.94,chilled water return,CHW-24,-69.09,181.32,-0.76
+CH-24-4,"Chilled water out, 6 degC",-56.680,181.320,-2.836,gap,11.52,chilled water flow,CHW-24,-68.06,181.32,-1.08
+CH-24-4,"Condenser water in, 38 degC",-55.450,181.320,-2.796,no line,,,,,,
+CH-24-4,"Condenser water out, 45 degC",-55.830,181.320,-2.796,no line,,,,,,
+CH-24-5,"Chilled water in, 12 degC",54.430,182.220,-2.836,gap,12.85,chilled water return,CHW-24,67.11,182.22,-0.76
+CH-24-5,"Chilled water out, 6 degC",54.430,182.580,-2.836,gap,13.46,chilled water flow,CHW-24,67.78,182.58,-1.08
+CH-24-5,"Condenser water in, 38 degC",54.430,181.350,-2.796,no line,,,,,,
+CH-24-5,"Condenser water out, 45 degC",54.430,181.730,-2.796,no line,,,,,,
+CH-24-6,"Chilled water in, 12 degC",-32.870,162.020,-2.836,gap,2.81,chilled water return,CHW-24,-30.99,162.02,-0.76
+CH-24-6,"Chilled water out, 6 degC",-33.230,162.020,-2.836,gap,2.93,chilled water flow,CHW-24,-33.23,159.68,-1.08
+CH-24-6,"Condenser water in, 38 degC",-32.000,162.020,-2.796,no line,,,,,,
+CH-24-6,"Condenser water out, 45 degC",-32.380,162.020,-2.796,no line,,,,,,
+CH-03-1,"Chilled water in, 12 degC",-9.383,-305.275,81.084,gap,4.38,chilled water return,main,-13.20,-305.15,83.23
+CH-03-1,"Chilled water out, 6 degC",-9.063,-305.286,81.084,gap,3.92,chilled water flow,main,-12.52,-305.17,82.92
+CH-03-1,"Condenser water in, 38 degC",-10.172,-305.249,81.124,no line,,,,,,
+CH-03-1,"Condenser water out, 45 degC",-9.833,-305.260,81.124,no line,,,,,,
+CH-04-2,"Chilled water in, 12 degC",10.930,-291.770,77.084,gap,2.36,chilled water return,main,11.91,-291.74,79.23
+CH-04-2,"Chilled water out, 6 degC",10.930,-292.090,77.084,gap,2.48,chilled water flow,main,12.60,-292.03,78.92
+CH-04-2,"Condenser water in, 38 degC",10.930,-290.980,77.124,no line,,,,,,
+CH-04-2,"Condenser water out, 45 degC",10.930,-291.320,77.124,no line,,,,,,
+CH-05-3,"Chilled water in, 12 degC",11.202,-291.126,73.084,gap,2.78,chilled water return,main,12.97,-291.06,75.23
+CH-05-3,"Chilled water out, 6 degC",10.882,-291.138,73.084,gap,3.32,chilled water flow,main,13.65,-291.03,74.92
+CH-05-3,"Condenser water in, 38 degC",11.992,-291.096,73.124,no line,,,,,,
+CH-05-3,"Condenser water out, 45 degC",11.652,-291.109,73.124,no line,,,,,,
+CH-06-4,"Chilled water in, 12 degC",-12.879,-305.526,69.084,gap,4.32,chilled water return,main,-16.62,-305.38,71.23
+CH-06-4,"Chilled water out, 6 degC",-12.559,-305.539,69.084,gap,3.85,chilled water flow,main,-15.95,-305.40,70.92
+CH-06-4,"Condenser water in, 38 degC",-13.668,-305.495,69.124,no line,,,,,,
+CH-06-4,"Condenser water out, 45 degC",-13.328,-305.508,69.124,no line,,,,,,
+HHC-29-S1,"Helium return, 200 kPa",79.620,-365.028,-21.000,meets,0.00,helium return,HE PRH,79.62,-365.03,-21.00
+HHC-29-S1,"Helium, 1,600 kPa",78.380,-362.400,-21.000,meets,0.00,helium high pressure,HE PRH,78.38,-362.40,-21.00
+HHC-29-S1,"Cooling water in, 38 degC",78.700,-366.200,-21.000,gap,17.92,cooling water flow,JCW S,71.00,-381.90,-17.10
+HHC-29-S1,"Cooling water out, 45 degC",78.700,-364.900,-21.000,gap,18.77,cooling water return,JCW S,71.50,-381.90,-17.60
+HHC-29-S2,"Helium return, 200 kPa",79.620,-374.028,-21.000,meets,0.00,helium return,HE PRH,79.62,-374.03,-21.00
+HHC-29-S2,"Helium, 1,600 kPa",78.380,-371.400,-21.000,meets,0.00,helium high pressure,HE PRH,78.38,-371.40,-21.00
+HHC-29-S2,"Cooling water in, 38 degC",78.700,-375.200,-21.000,gap,10.93,cooling water flow,JCW S,71.00,-381.90,-17.10
+HHC-29-S2,"Cooling water out, 45 degC",78.700,-373.900,-21.000,gap,11.29,cooling water return,JCW S,71.50,-381.90,-17.60
+HCB-23-S1,"Cold helium to coil 1, 15 K",74.308,-263.062,3.200,meets,0.00,helium cold,HE TANK,74.31,-263.06,3.20
+HCB-23-S1,"Helium from coil 1, 19 K",74.308,-264.278,3.200,meets,0.00,helium cold,HE TANK,74.31,-264.28,3.20
+HCB-23-S1,"Cold helium to coil 2, 15 K",73.700,-262.886,3.200,meets,0.00,helium cold,HE TANK,73.70,-262.89,3.20
+HCB-23-S1,"Helium from coil 2, 19 K",73.700,-264.454,3.200,meets,0.00,helium cold,HE TANK,73.70,-264.45,3.20
+HCB-23-S1,"Helium return, 200 kPa",73.435,-263.062,3.200,meets,0.00,helium return,HE PRH,73.44,-263.06,3.20
+HCB-23-S1,"Helium, 1,600 kPa",73.435,-264.278,3.200,meets,0.00,helium high pressure,HE PRH,73.44,-264.28,3.20
+HCB-23-S2,"Cold helium to coil 1, 15 K",73.092,-260.738,3.200,meets,0.00,helium cold,HE TANK,73.09,-260.74,3.20
+HCB-23-S2,"Helium from coil 1, 19 K",73.092,-259.522,3.200,meets,0.00,helium cold,HE TANK,73.09,-259.52,3.20
+HCB-23-S2,"Cold helium to coil 2, 15 K",73.700,-260.914,3.200,meets,0.00,helium cold,HE TANK,73.70,-260.91,3.20
+HCB-23-S2,"Helium from coil 2, 19 K",73.700,-259.346,3.200,meets,0.00,helium cold,HE TANK,73.70,-259.35,3.20
+HCB-23-S2,"Helium return, 200 kPa",73.965,-260.738,3.200,meets,0.00,helium return,HE PRH,73.97,-260.74,3.20
+HCB-23-S2,"Helium, 1,600 kPa",73.965,-259.522,3.200,meets,0.00,helium high pressure,HE PRH,73.97,-259.52,3.20
+HHC-29-P1,"Helium return, 200 kPa",-79.620,-364.173,-21.000,meets,0.00,helium return,HE PRH,-79.62,-364.17,-21.00
+HHC-29-P1,"Helium, 1,600 kPa",-78.380,-366.800,-21.000,meets,0.00,helium high pressure,HE PRH,-78.38,-366.80,-21.00
+HHC-29-P1,"Cooling water in, 38 degC",-78.700,-363.000,-21.000,gap,20.78,cooling water flow,JCW P,-71.00,-381.90,-17.10
+HHC-29-P1,"Cooling water out, 45 degC",-78.700,-364.300,-21.000,gap,19.32,cooling water return,JCW P,-71.50,-381.90,-17.60
+HHC-29-P2,"Helium return, 200 kPa",-79.620,-373.173,-21.000,meets,0.00,helium return,HE PRH,-79.62,-373.17,-21.00
+HHC-29-P2,"Helium, 1,600 kPa",-78.380,-375.800,-21.000,meets,0.00,helium high pressure,HE PRH,-78.38,-375.80,-21.00
+HHC-29-P2,"Cooling water in, 38 degC",-78.700,-372.000,-21.000,gap,13.13,cooling water flow,JCW P,-71.00,-381.90,-17.10
+HHC-29-P2,"Cooling water out, 45 degC",-78.700,-373.300,-21.000,gap,11.72,cooling water return,JCW P,-71.50,-381.90,-17.60
+HCB-23-P1,"Cold helium to coil 1, 15 K",-73.092,-263.062,3.200,meets,0.00,helium cold,HE TANK,-73.09,-263.06,3.20
+HCB-23-P1,"Helium from coil 1, 19 K",-73.092,-264.278,3.200,meets,0.00,helium cold,HE TANK,-73.09,-264.28,3.20
+HCB-23-P1,"Cold helium to coil 2, 15 K",-73.700,-262.886,3.200,meets,0.00,helium cold,HE TANK,-73.70,-262.89,3.20
+HCB-23-P1,"Helium from coil 2, 19 K",-73.700,-264.454,3.200,meets,0.00,helium cold,HE TANK,-73.70,-264.45,3.20
+HCB-23-P1,"Helium return, 200 kPa",-73.965,-263.062,3.200,meets,0.00,helium return,HE PRH,-73.97,-263.06,3.20
+HCB-23-P1,"Helium, 1,600 kPa",-73.965,-264.278,3.200,meets,0.00,helium high pressure,HE PRH,-73.97,-264.28,3.20
+HCB-23-P2,"Cold helium to coil 1, 15 K",-74.308,-260.738,3.200,meets,0.00,helium cold,HE TANK,-74.31,-260.74,3.20
+HCB-23-P2,"Helium from coil 1, 19 K",-74.308,-259.522,3.200,meets,0.00,helium cold,HE TANK,-74.31,-259.52,3.20
+HCB-23-P2,"Cold helium to coil 2, 15 K",-73.700,-260.914,3.200,meets,0.00,helium cold,HE TANK,-73.70,-260.91,3.20
+HCB-23-P2,"Helium from coil 2, 19 K",-73.700,-259.346,3.200,meets,0.00,helium cold,HE TANK,-73.70,-259.35,3.20
+HCB-23-P2,"Helium return, 200 kPa",-73.435,-260.738,3.200,meets,0.00,helium return,HE PRH,-73.44,-260.74,3.20
+HCB-23-P2,"Helium, 1,600 kPa",-73.435,-259.522,3.200,meets,0.00,helium high pressure,HE PRH,-73.44,-259.52,3.20
+OHC-29-U,"Helium return, 200 kPa",40.220,-375.829,-21.800,meets,0.00,helium return,HE OXY,40.22,-375.83,-21.80
+OHC-29-U,"Helium, 1,600 kPa",41.600,-376.460,-21.800,meets,0.00,helium high pressure,HE OXY,41.60,-376.46,-21.80
+OHC-29-U,"Cooling water in, 38 degC",40.900,-375.015,-21.800,gap,11.34,cooling water flow,JCW S,49.80,-381.90,-20.40
+OHC-29-U,"Cooling water out, 45 degC",40.900,-375.750,-21.800,gap,11.32,cooling water return,JCW S,50.30,-381.90,-20.40
+OCB-21-U,"Cold helium to coil 1, 68 K",-14.822,-297.362,10.400,meets,0.00,helium cold,HE OXY,-14.82,-297.36,10.40
+OCB-21-U,"Helium from coil 1, 87 K",-14.822,-296.718,10.400,meets,0.00,helium cold,HE OXY,-14.82,-296.72,10.40
+OCB-21-U,"Cold helium to coil 2, 65 K",-14.500,-297.456,10.400,meets,0.00,helium cold,HE OXY,-14.50,-297.46,10.40
+OCB-21-U,"Helium from coil 2, 87 K",-14.500,-296.624,10.400,meets,0.00,helium cold,HE OXY,-14.50,-296.62,10.40
+OCB-21-U,"Helium return, 200 kPa",-14.360,-297.362,10.400,meets,0.00,helium return,HE OXY,-14.36,-297.36,10.40
+OCB-21-U,"Helium, 1,600 kPa",-14.360,-296.718,10.400,meets,0.00,helium high pressure,HE OXY,-14.36,-296.72,10.40
+OHC-29-L,"Helium return, 200 kPa",40.220,-372.429,-21.800,meets,0.00,helium return,HE OXY,40.22,-372.43,-21.80
+OHC-29-L,"Helium, 1,600 kPa",41.600,-373.060,-21.800,meets,0.00,helium high pressure,HE OXY,41.60,-373.06,-21.80
+OHC-29-L,"Cooling water in, 38 degC",40.900,-371.615,-21.800,gap,13.67,cooling water flow,JCW S,49.80,-381.90,-20.40
+OHC-29-L,"Cooling water out, 45 degC",40.900,-372.350,-21.800,gap,13.47,cooling water return,JCW S,50.30,-381.90,-20.40
+OCB-32-L,"Cold helium to coil 1, 68 K",29.178,-298.712,-33.600,meets,0.00,helium cold,HE OXY,29.18,-298.71,-33.60
+OCB-32-L,"Helium from coil 1, 87 K",29.178,-298.068,-33.600,meets,0.00,helium cold,HE OXY,29.18,-298.07,-33.60
+OCB-32-L,"Cold helium to coil 2, 65 K",29.500,-298.806,-33.600,meets,0.00,helium cold,HE OXY,29.50,-298.81,-33.60
+OCB-32-L,"Helium from coil 2, 87 K",29.500,-297.974,-33.600,meets,0.00,helium cold,HE OXY,29.50,-297.97,-33.60
+OCB-32-L,"Helium return, 200 kPa",29.640,-298.712,-33.600,meets,0.00,helium return,HE OXY,29.64,-298.71,-33.60
+OCB-32-L,"Helium, 1,600 kPa",29.640,-298.068,-33.600,meets,0.00,helium high pressure,HE OXY,29.64,-298.07,-33.60
+FP-12-1,Suction,-7.310,183.630,44.621,gap,6.94,fire tank pipe,"Tie, deck 12",-13.08,179.77,44.42
+FP-12-1,Discharge,-7.800,183.630,45.201,gap,6.59,fire tank pipe,"Tie, deck 12",-13.08,179.77,44.42
+FP-12-2,Suction,-10.540,172.910,44.621,gap,5.81,fire tank pipe,LV-12-1,-7.53,177.00,47.44
+FP-12-2,Discharge,-10.540,173.400,45.201,gap,5.20,fire tank pipe,LV-12-1,-7.53,177.00,47.44
+FP-03-1,Suction,0.850,-280.420,80.588,gap,9.31,fire tanks,Tie FT-03-1 to FT-03-2,4.45,-289.00,80.30
+FP-03-1,Discharge,0.850,-279.930,81.135,gap,9.79,fire tanks,Tie FT-03-1 to FT-03-2,4.45,-289.00,80.30
+FP-03-2,Suction,2.670,-276.850,80.588,gap,12.28,fire tanks,Tie FT-03-1 to FT-03-2,4.45,-289.00,80.30
+FP-03-2,Discharge,2.180,-276.850,81.135,gap,12.39,fire tanks,Tie FT-03-1 to FT-03-2,4.45,-289.00,80.30
+FP-22-1,Suction,51.300,204.580,4.558,no line,,,,,,
+FP-22-1,Discharge,51.300,205.070,5.076,no line,,,,,,
+FP-22-2,Suction,51.300,210.570,4.558,no line,,,,,,
+FP-22-2,Discharge,51.300,210.080,5.076,no line,,,,,,
+FP-22-3,Suction,-51.300,204.580,4.558,no line,,,,,,
+FP-22-3,Discharge,-51.300,205.070,5.076,no line,,,,,,
+FP-22-4,Suction,-51.300,210.570,4.558,no line,,,,,,
+FP-22-4,Discharge,-51.300,210.080,5.076,no line,,,,,,
+LP-32-1,Liquid hydrogen in,50.740,-281.500,-34.500,meets,0.00,liquid hydrogen,HT-32-1 to pump,50.74,-281.50,-34.50
+LP-32-1,"Liquid hydrogen out, into the riser",46.620,-281.500,-35.550,meets,0.42,liquid hydrogen,HT-32-1 pump to manifold,46.20,-281.50,-35.55
+LP-32-1,"Drive gas in, hydrogen 4,000 kPa 300 K",47.570,-281.500,-33.400,no line,,,,,,
+LP-32-1,"Gas out, 400 kPa 213 K",46.780,-281.500,-34.500,no line,,,,,,
+LP-32-2,Liquid hydrogen in,50.740,-252.500,-34.500,meets,0.00,liquid hydrogen,HT-32-2 to pump,50.74,-252.50,-34.50
+LP-32-2,"Liquid hydrogen out, into the riser",46.620,-252.500,-35.550,meets,0.42,liquid hydrogen,HT-32-2 pump to manifold,46.20,-252.50,-35.55
+LP-32-2,"Drive gas in, hydrogen 4,000 kPa 300 K",47.570,-252.500,-33.400,no line,,,,,,
+LP-32-2,"Gas out, 400 kPa 213 K",46.780,-252.500,-34.500,no line,,,,,,
+LP-32-3,Liquid hydrogen in,48.568,-231.000,-34.950,meets,0.00,liquid hydrogen,HT-32-3 to pump,48.57,-231.00,-34.95
+LP-32-3,"Liquid hydrogen out, into the riser",45.684,-231.000,-35.685,meets,0.28,liquid hydrogen,HT-32-3 pump to manifold,45.40,-231.00,-35.69
+LP-32-3,"Drive gas in, hydrogen 4,000 kPa 300 K",46.349,-231.000,-34.180,no line,,,,,,
+LP-32-3,"Gas out, 400 kPa 213 K",45.796,-231.000,-34.950,no line,,,,,,
+LP-32-4,Liquid hydrogen in,-50.740,-281.500,-34.500,meets,0.00,liquid hydrogen,HT-32-4 to pump,-50.74,-281.50,-34.50
+LP-32-4,"Liquid hydrogen out, into the riser",-46.620,-281.500,-35.550,meets,0.42,liquid hydrogen,HT-32-4 pump to manifold,-46.20,-281.50,-35.55
+LP-32-4,"Drive gas in, hydrogen 4,000 kPa 300 K",-47.570,-281.500,-33.400,no line,,,,,,
+LP-32-4,"Gas out, 400 kPa 213 K",-46.780,-281.500,-34.500,no line,,,,,,
+LP-32-5,Liquid hydrogen in,-50.740,-252.500,-34.500,meets,0.00,liquid hydrogen,HT-32-5 to pump,-50.74,-252.50,-34.50
+LP-32-5,"Liquid hydrogen out, into the riser",-46.620,-252.500,-35.550,meets,0.42,liquid hydrogen,HT-32-5 pump to manifold,-46.20,-252.50,-35.55
+LP-32-5,"Drive gas in, hydrogen 4,000 kPa 300 K",-47.570,-252.500,-33.400,no line,,,,,,
+LP-32-5,"Gas out, 400 kPa 213 K",-46.780,-252.500,-34.500,no line,,,,,,
+LP-32-6,Liquid hydrogen in,-48.568,-231.000,-34.950,meets,0.00,liquid hydrogen,HT-32-6 to pump,-48.57,-231.00,-34.95
+LP-32-6,"Liquid hydrogen out, into the riser",-45.684,-231.000,-35.685,meets,0.28,liquid hydrogen,HT-32-6 pump to manifold,-45.40,-231.00,-35.69
+LP-32-6,"Drive gas in, hydrogen 4,000 kPa 300 K",-46.349,-231.000,-34.180,no line,,,,,,
+LP-32-6,"Gas out, 400 kPa 213 K",-45.796,-231.000,-34.950,no line,,,,,,
+OP-32-1,Liquid oxygen in,25.810,-295.200,-35.200,meets,0.00,liquid oxygen,LO-31-S to the engines,25.81,-295.20,-35.20
+OP-32-1,Liquid oxygen out,23.740,-295.200,-35.200,meets,0.00,liquid oxygen,LO-31-S to the engines,23.74,-295.20,-35.20
+OP-32-1,"Seal gas in, nitrogen or helium",24.600,-294.600,-34.240,gap,1.29,oxygen gas,GO-32-S from the turbine,24.60,-295.20,-33.10
+OP-32-1,"Drain of the seal, to the open",24.600,-295.800,-34.380,gap,1.30,oxygen gas,GO-32-S from the turbine,24.60,-295.60,-33.10
+OP-32-2,Liquid oxygen in,-25.810,-295.200,-35.200,meets,0.00,liquid oxygen,LO-31-P to the engines,-25.81,-295.20,-35.20
+OP-32-2,Liquid oxygen out,-23.740,-295.200,-35.200,meets,0.00,liquid oxygen,LO-31-P to the engines,-23.74,-295.20,-35.20
+OP-32-2,"Seal gas in, nitrogen or helium",-24.600,-295.800,-34.240,gap,1.16,oxygen gas,GO-32-P from the turbine,-24.60,-295.60,-33.10
+OP-32-2,"Drain of the seal, to the open",-24.600,-294.600,-34.380,gap,1.41,oxygen gas,GO-32-P from the turbine,-24.60,-295.20,-33.10
+HT-32-1,"liquid outlet, fill and feed",61.500,-281.500,-31.950,meets,0.00,liquid hydrogen,HT-32-1 outlet,61.50,-281.50,-31.95
+HT-32-1,vent and relief,61.500,-281.500,31.750,meets,0.00,hydrogen vent,HT-32-1 vent,61.50,-281.50,31.75
+HT-32-2,"liquid outlet, fill and feed",58.500,-252.500,-30.450,meets,0.00,liquid hydrogen,HT-32-2 outlet,58.50,-252.50,-30.45
+HT-32-2,vent and relief,58.500,-252.500,30.250,meets,0.00,hydrogen vent,HT-32-2 vent,58.50,-252.50,30.25
+HT-32-3,"liquid outlet, fill and feed",51.000,-231.000,-30.950,meets,0.00,liquid hydrogen,HT-32-3 outlet,51.00,-231.00,-30.95
+HT-32-3,vent and relief,51.000,-231.000,30.750,meets,0.00,hydrogen vent,HT-32-3 vent,51.00,-231.00,30.75
+HT-32-4,"liquid outlet, fill and feed",-61.500,-281.500,-31.950,meets,0.00,liquid hydrogen,HT-32-4 outlet,-61.50,-281.50,-31.95
+HT-32-4,vent and relief,-61.500,-281.500,31.750,meets,0.00,hydrogen vent,HT-32-4 vent,-61.50,-281.50,31.75
+HT-32-5,"liquid outlet, fill and feed",-58.500,-252.500,-30.450,meets,0.00,liquid hydrogen,HT-32-5 outlet,-58.50,-252.50,-30.45
+HT-32-5,vent and relief,-58.500,-252.500,30.250,meets,0.00,hydrogen vent,HT-32-5 vent,-58.50,-252.50,30.25
+HT-32-6,"liquid outlet, fill and feed",-51.000,-231.000,-30.950,meets,0.00,liquid hydrogen,HT-32-6 outlet,-51.00,-231.00,-30.95
+HT-32-6,vent and relief,-51.000,-231.000,30.750,meets,0.00,hydrogen vent,HT-32-6 vent,-51.00,-231.00,30.75
+OT-21-1,liquid outlet and fill,-26.000,-288.600,11.688,meets,0.00,liquid oxygen,OT-21-1 outlet,-26.00,-288.60,11.69
+OT-21-1,vent and relief,-26.000,-288.600,29.312,meets,0.00,oxygen vent,OT-21-1 vent,-26.00,-288.60,29.31
+OT-21-2,liquid outlet and fill,0.000,-288.600,11.688,meets,0.00,liquid oxygen,OT-21-2 outlet,0.00,-288.60,11.69
+OT-21-2,vent and relief,0.000,-288.600,29.312,meets,0.00,oxygen vent,OT-21-2 vent,0.00,-288.60,29.31
+OT-21-3,liquid outlet and fill,26.000,-288.600,11.688,meets,0.00,liquid oxygen,OT-21-3 outlet,26.00,-288.60,11.69
+OT-21-3,vent and relief,26.000,-288.600,29.312,meets,0.00,oxygen vent,OT-21-3 vent,26.00,-288.60,29.31
+OT-32-1,liquid outlet and fill,-29.000,-284.600,-34.500,meets,0.00,liquid oxygen,OT-32-1 outlet,-29.00,-284.60,-34.50
+OT-32-1,vent and relief,-29.000,-284.600,-22.300,meets,0.00,oxygen vent,OT-32-1 vent,-29.00,-284.60,-22.30
+OT-32-2,liquid outlet and fill,-14.500,-284.600,-34.500,meets,0.00,liquid oxygen,OT-32-2 outlet,-14.50,-284.60,-34.50
+OT-32-2,vent and relief,-14.500,-284.600,-22.300,meets,0.00,oxygen vent,OT-32-2 vent,-14.50,-284.60,-22.30
+OT-32-3,liquid outlet and fill,0.000,-284.600,-34.500,meets,0.00,liquid oxygen,OT-32-3 outlet,0.00,-284.60,-34.50
+OT-32-3,vent and relief,0.000,-284.600,-22.300,meets,0.00,oxygen vent,OT-32-3 vent,0.00,-284.60,-22.30
+OT-32-4,liquid outlet and fill,14.500,-284.600,-34.500,meets,0.00,liquid oxygen,OT-32-4 outlet,14.50,-284.60,-34.50
+OT-32-4,vent and relief,14.500,-284.600,-22.300,meets,0.00,oxygen vent,OT-32-4 vent,14.50,-284.60,-22.30
+OT-32-5,liquid outlet and fill,29.000,-284.600,-34.500,meets,0.00,liquid oxygen,OT-32-5 outlet,29.00,-284.60,-34.50
+OT-32-5,vent and relief,29.000,-284.600,-22.300,meets,0.00,oxygen vent,OT-32-5 vent,29.00,-284.60,-22.30
+OT-32-6,liquid outlet and fill,-21.750,-285.600,-23.500,meets,0.00,liquid oxygen,OT-32-6 outlet,-21.75,-285.60,-23.50
+OT-32-6,vent and relief,-21.750,-284.600,-11.300,meets,0.00,oxygen vent,OT-32-6 vent,-21.75,-284.60,-11.30
+OT-32-7,liquid outlet and fill,-7.250,-285.600,-23.500,meets,0.00,liquid oxygen,OT-32-7 outlet,-7.25,-285.60,-23.50
+OT-32-7,vent and relief,-7.250,-284.600,-11.300,meets,0.00,oxygen vent,OT-32-7 vent,-7.25,-284.60,-11.30
+OT-32-8,liquid outlet and fill,7.250,-285.600,-23.500,meets,0.00,liquid oxygen,OT-32-8 outlet,7.25,-285.60,-23.50
+OT-32-8,vent and relief,7.250,-284.600,-11.300,meets,0.00,oxygen vent,OT-32-8 vent,7.25,-284.60,-11.30
+OT-32-9,liquid outlet and fill,21.750,-285.600,-23.500,meets,0.00,liquid oxygen,OT-32-9 outlet,21.75,-285.60,-23.50
+OT-32-9,vent and relief,21.750,-284.600,-11.300,meets,0.00,oxygen vent,OT-32-9 vent,21.75,-284.60,-11.30

@@ -1,8 +1,8 @@
 """Ends of the spine, twist, docking (step 25, sheet S-150). The tube of the spine sits in a collar at each end, joined by webs and two ring plates.   run: python struct_ends.py"""
 import math, numpy as np, struct_ship as W
 from struct_big import head, say, check, CHECKS, LINES
-N0 = len(CHECKS); FV = W.FH/math.sqrt(3); R = W.SR; TSR = 1+W.ls1(50.)[0]/(800*50.)
-END = dict(aft=dict(y0=-190., y1=-170., rc=(43., 33.), n=16, tw=50., td=60., tc=35., tt=50.), fore=dict(y0=152., y1=128., rc=(40., 33.), n=8, tw=30., td=30., tc=25., tt=35.))       # housing side and spine side of the joint, radius (half width) of the collar there, webs, plates mm: web, ring, collar, tube
+N0 = len(CHECKS); FV = W.FH/math.sqrt(3); R = W.SR; TSR = 1+W.ls1(55.)[0]/(800*55.)
+END = dict(aft=dict(y0=-190., y1=-170., rc=(43., 33.), n=16, tw=50., td=60., tc=35., tt=55.), fore=dict(y0=152., y1=128., rc=(40., 33.), n=8, tw=30., td=30., tc=25., tt=38.))       # housing side and spine side of the joint, radius (half width) of the collar there, webs, plates mm: web, ring, collar, tube
 def bend(y): return max(abs(W.cut(i, 'one', y)[1])*W.DAF for i in (0, 1))
 RES = {}
 head('25  Ends of the spine, twist, docking (S-150)')
@@ -24,7 +24,7 @@ def aft_hull(i, y):
     n, m, v = W.cut(i, 'one', y); f = W.C2['fore'][0]; a_ = W.C2['aft'][0]; tot = abs(f['V'])*XH_+abs(f['M'])+abs(a_['V'])*XH_+abs(a_['M']); return abs(m)*W.DAF*(1-(abs(f['V'])*XH_+abs(f['M']))/tot), n*W.DAF
 MB = max(aft_hull(i, -302.)[0] for i in (0, 1)); NB = max(aft_hull(i, -350.)[1] for i in (0, 1)); SB_ = (MB/(ZH*.025)+NB/(PH*.025))/1e6; S_F = max(abs(W.cut(i, 'one', -302.)[1]) for i in (0, 1))*W.DAF/(24900*.025)/1e6
 L25 = W.ls1(25.); check('Hull from y -412 to -302', 'plate 25 with LS1, one drive fails', SB_, L25[1], 'MPa')
-say(f'Aft of y -302 the hull is 198 m wide and 620 m round. There the fore pylons take a part of the bending away, {MB/1e9:.0f} GNm stay between the pylons and {SB_:.0f} MPa in 25 mm of plate. That is little, but plate without stiffeners gives way at {W.SCR0:.0f}. So stiffeners LS1 run on to y -412, the end of the aft pylon; the plate stays 25 mm. Behind it nothing pushes.')
+say(f'Aft of y -302 the hull is 198 m wide and 620 m round. There the fore pylons take a part of the bending away, {MB/1e9:.0f} GNm stay between the pylons and {SB_:.0f} MPa in 25 mm of plate. That is little, but plate without stiffeners gives way at {W.SCR0:.0f}. So stiffeners LS1 run on to y -412, the end of the aft pylon; the plate stays 25 mm. Behind it only the rear engines push (S-153); LS1 run on for them to y -468, about 1,700 t more.')
 AO = .5*abs(sum(p[0]*q[1]-q[0]*p[1] for p, q in zip(W.OCT, W.OCT[1:]+W.OCT[:1]))); T_ = 2e9; tt = T_/(2*AO*.035)/1e6; check('Spine', 'twist of 2 GNm, assumed', tt, FV, 'MPa')
 say(f'Twist: no drive twists the ship, both push in one plane. What can twist it are the rear engines, swung against each other, and thrusters. Taken: 2 GNm, about 50 MN on a lever of 40 m. The tube sees {tt:.0f} MPa. The hatches do not change that, their frames give back the cut plate.')
 def push(i, y0, F=1e6):
