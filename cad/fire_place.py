@@ -50,18 +50,19 @@ def spray():
         else: add(f'DV-32-{n}', 'pump and valves', c.q2, [(*p, dn) for p in along([P[4], P[5], P[6]], 1.5)[:-1]])
     check(all(s.k for s in o), 'Water sprays: a nozzle on the market gives the water at 3.5 bar', f"K up to {max((s.k or 999) for s in o):.0f}, {sum(len(s.at) for s in o)} nozzles"); return o
 # ------------------------------------------------ wet filters
-FLOOR = dict(SPB=-12., NAC=-36., TNK=4., PLU=32., PLL=-48.); NAMES = dict(SPB='Spine cargo bays', NAC='Nacelle drives', TNK='Tank galleries', PLU='Upper engine plant', PLL='Lower engine plant'); FAN = dict(SPB='SXF-26-SPB', NAC='SXF-32-NAC', TNK='SXF-22-TNK', PLU='SXF-15-PLT', PLL='SXF-15-PLT')
+FLOOR = dict(HLD=4., ENH=-28., VEH=-24., FAB=4., FST=-24., CST=-24., SPB=-12., NAC=-36., TNK=4., PLU=32., PLL=-48.); NAMES = dict(HLD='Main cargo hold', ENH='Engine halls', VEH='Vehicle hold', FAB='Fabrication hall', FST='Fore stores', CST='Cold store', SPB='Spine cargo bays', NAC='Nacelle drives', TNK='Tank galleries', PLU='Upper engine plant', PLL='Lower engine plant'); FAN = dict(SPB='SXF-26-SPB', NAC='SXF-32-NAC', TNK='SXF-22-TNK', PLU='SXF-15-PLT', PLL='SXF-15-PLT')
 WAY = dict(SPB=[[(2.05, -169.0, 10.0), (2.05, -169.0, 9.2), (2.2, -169.0, 9.2), (2.2, -168.4, 9.2)], [(21.5, 127.0, 9.0), (21.5, 127.0, 9.2), (5.4, 127.0, 9.2), (5.4, 126.4, 9.2)]],
            NAC=[[(146.2, -385.6, -3.6), (146.2, -385.6, -1.0), (159.0, -385.6, -1.0), (159.0, -424.4, -1.0)], [(152.6, -158.2, -3.6), (152.6, -158.2, -1.0), (159.0, -158.2, -1.0), (159.0, -156.6, -1.0)]],
            TNK=[[(46.2, 177.97, 23.3), (46.2, 177.97, 16.7), (52.4, 177.97, 16.7)], [(46.2, 186.99, 23.3), (46.2, 186.99, 16.7), (52.4, 186.99, 16.7)]],
            PLU=[[(10.5, -386.5, 36.), (10.5, -389.2, 36.), (14., -389.2, 36.), (14., -389.2, 50.5), (14., -422.4, 50.5)]], PLL=[[(10.5, -390.4, -26.6), (10.5, -390.4, -33.5), (14., -390.4, -33.5), (14., -422.4, -33.5)]])
+NEW = dict(HLD=23, ENH=23, VEH=29, FAB=23, FST=29, CST=29)          # halls whose fans got a place in set M, M-266, with the deck in the tag of the fan; ways of the water from fire_refuge.py
 SRC = dict(SPB='fire main of the bays', NAC='FW-32-E main', TNK='FM-23, side of the fabrication hall', PLU='FW-30 main', PLL='FW-30 main')
 T_OUT, H_EV, L_G, FACE = 60., 2400., 1.0, 3.          # degC of the smoke behind the filter; kJ/kg; L of water sprayed on a m3 of smoke, in a loop; m/s through the filter
 @functools.lru_cache(None)
 def wet():
     """[N]: one filter at each smoke fan whose place set M gives. Smoke as in set M: plume to 4 m over the floor"""
     o = []
-    for k in WAY:
+    for k in [*WAY, *NEW]:
         qc = 500. if k == 'TNK' else 3500.; m = .071*qc**(1/3)*4**(5/3)+.0018*qc; T = 24+qc/m; v = m*(273+T)/353./2; ev = qc/2*(T-T_OUT)/(T-24)/H_EV if T > T_OUT else 0.; bl = .3*ev+.2
         o.append(N(k=k, qc=qc, m=m/2, T=T, v=v, ev=ev, bl=bl, q=ev+bl, loop=v*L_G, area=v/FACE, kw=v*L_G/1000*250/.6*1.2, vol=(ev+bl)*5.4, tank=(ev+bl)*120/1000))
     check(max(w.q for w in o)/1000/(math.pi/4*(IDN[40]/1000)**2) <= 3., 'Wet smoke filters: speed in the water pipe DN 40, m/s at most 3', round(max(w.q for w in o)/1000/(math.pi/4*(IDN[40]/1000)**2), 1)); return o
@@ -72,6 +73,8 @@ def filters():
         for n, sx in enumerate((1, -1)):
             for j, P in enumerate(L):
                 pair = f'{FAN[k]}{1 if k == "PLU" else 2}' if k[:2] == 'PL' else f'{FAN[k]}{n+1}'; f = 'AB'[n] if k[:2] == 'PL' else 'AB'[j]; Q = [(sx*x, y, z) for x, y, z in P]; e = Q[-1]; o.append((k, pair, f, Q, [(e[0], e[1], e[2]-1.2), (e[0], e[1], FLOOR[k]+.15)]))
+    import json, os; W = json.load(open(os.path.dirname(os.path.abspath(__file__))+'/schedules/F_refuge_ways.json'))
+    for t, k, c in __import__('fire_refuge').fans(): e = tuple(c); P = [tuple(q) for q in W[t]['pts']]; o.append((k, f'SXF-{NEW[k]}-{t[3:-1]}', t[-1], P, [(e[0], e[1], e[2]-1.2), (e[0], e[1], FLOOR[k]+.15)]))
     return o
 # ------------------------------------------------ places
 def places():
@@ -101,6 +104,6 @@ def runs():
     x, a, b, z = FL.XH, FL.YA, FL.YB, FL.ZH+.8; o += [('sprinkler', 'DPC-36-1 air', [(-6.3, 197., -51.3), (-6.3, 197., z), (x, 197., z), (x, b, z)], .0269), ('sprinkler', 'DPC-36-2 air', [(-6.3, 198.3, -51.3), (-6.3, 198.3, z), (x, 198.3, z), (x, a, z)], .0269)]
     return o
 def rows(): return [('tag', 'what', 'hall', 'x', 'y', 'z', 'size x', 'size y', 'size z')]+places()
-def loads(): return [(f'WFP{pair[6:]}{f}', f'Pump of the wet smoke filter at {pair}{f}, runs with the fan', '', {'SPB': 26, 'NAC': 32, 'TNK': 22, 'PLU': 15, 'PLL': 15}[k], next(p for p in (.75, 1.5, 2.2, 4., 5.5, 7.5, 11., 15.) if p >= next(w.kw for w in wet() if w.k == k)), 480, 3, 'life safety', f, 'yes') for k, pair, f, P, D in filters()]
+def loads(): return [(f'WFP{pair[6:]}{f}', f'Pump of the wet smoke filter at {pair}{f}, runs with the fan', '', {**NEW, 'SPB': 26, 'NAC': 32, 'TNK': 22, 'PLU': 15, 'PLL': 15}[k], next(p for p in (.75, 1.5, 2.2, 4., 5.5, 7.5, 11., 15.) if p >= next(w.kw for w in wet() if w.k == k)), 480, 3, 'life safety', f, 'yes') for k, pair, f, P, D in filters()]
 def points_c(): return [(f'WF{pair[3:]}{f}', a, k, '', w) for k, pair, f, P, D in filters() for a, k, w in (('water valve open', 'DO', 'with the fan'), ('level in the filter low', 'DI', 'fan runs on, alarm'))]
-def open_points(): return [('Smoke fans without a place', 'Nine pairs of smoke fans have no place in set M: engine halls, heat exchanger halls, fabrication hall, cargo hold, cold store, fore stores, vehicle hold. Their wet filters get DN 40 from the fire main of the hall and DN 50 to the floor when the place is known.', 'Mechanical'), ('Wet smoke filters', 'The wet filter is a line of the 3D model and of set M. Kind, soot it holds back and pressure loss are not known. Assumed: spray tower with 1 L of water on a m³ of smoke in a loop.', 'Mechanical, filter maker')]
+def open_points(): return [('Smoke fans of the heat exchanger halls', 'SXF-23-HEH1 and HEH2 have no water: sodium of a leak runs into these halls. Recommended: a dry filter, steel wool and ceramic cloth, or no filter and the smoke out of the ship.', 'Mechanical, Captain'), ('Wet smoke filters', 'The wet filter is a line of the 3D model and of set M. Kind, soot it holds back and pressure loss are not known. Assumed: spray tower with 1 L of water on a m³ of smoke in a loop.', 'Mechanical, filter maker')]
