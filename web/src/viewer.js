@@ -63,7 +63,7 @@ async function fetchModel(name) {
   try {
     const r = await fetch(`ships/${name}.glb.gz`); if (!r.ok) throw Error(`${name}: ${r.status}`);
     const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    return (await loader.parseAsync(b, 'ships/')).scene;
+    const { scene } = await loader.parseAsync(b, 'ships/'); scene.traverse(o => { if (o.material?.name === 'Deck') o.material.roughness = 1.5; }); return scene;      // floor plates duller than their picture says, or every lamp leaves a white patch on them
   } finally { loading--; status(loading ? `Loading ${loading} models` : null); }
 }
 const drop = o => o.traverse(m => { if (m.isBatchedMesh) m.dispose(); else m.geometry?.dispose(); if (m.material) m.material.dispose(); });
@@ -277,7 +277,8 @@ function light() {
   if (here?.at || here?.lamps) lampsOf(here);
   else if (!open() && !roomAt(p)) { hall = inHall(p); if (!hall) for (const r of ship.rooms) if (r.win && present(r.id) && r.mid.distanceTo(p) - r.reach < 45) lampsOf(r); }      // outside, the lamps burn in the rooms whose windows are nearest
   if (!here || hall) { hall = inHall(p); if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
-  indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
+  indoors = !!(here || hall); flood = open(); bloom.strength = indoors ? .07 : .2;      // the glow of the lamps would lie over a room like fog
+  const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
   lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); l.updateMatrixWorld(); } });
   sun.intensity = work ? 1.1 : indoors ? 0 : 4; fill.intensity = work ? .5 : indoors ? 0 : .7; aft.intensity = work || indoors ? 0 : 1.4; sky.intensity = work ? 4 : indoors ? 1.5 : 1.1;
