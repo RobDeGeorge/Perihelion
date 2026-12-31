@@ -9,7 +9,7 @@ YW = SW.YW                     # bow face of the wall; the uprights stand on the
 YU = YW-(SW.T+SW.UP['h']+SW.UP['tf'])/1000          # stern face of the uprights
 WL, ZO, ZR = SH['z1']-1.2, 55.55, 55.71          # normal water level; overflow: lower edge of the pipe; middle of pipes under the roof, over the water
 YA, YF, YR = -372., -333., -338.          # risers to 06RC19; suction of the bow half; overflow and riser of the bow half
-STEAM, DESIGN, DN_ = 340., 5.0, 100          # t a day from one half that takes all the heat (lead); kg/s of the refill; refill line
+STEAM, DESIGN, DN_ = 348., 5.0, 100          # t a day from one half that takes all the heat (set M, day 14.6); kg/s of the refill; refill line
 RP = N(y=-268., kpa=300.)
 def half(k): return (SH['y0'], YU) if k == 'A' else (YW, SH['y1'])
 @functools.lru_cache(None)

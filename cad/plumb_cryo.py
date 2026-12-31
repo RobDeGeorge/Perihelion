@@ -145,13 +145,13 @@ def empty_o2():
 @functools.lru_cache(None)
 def calc():
     T = tanks(); o = N(T=T, R={t.tag: relief(t) for t in T}); U = runs(); L = lambda *w: sum(plen(p) for s, t, d, p in U if t.startswith(w))
-    o.m = {g: sum(t.V*SAT[g][101][2]*.95/1000 for t in T if t.gas == g and t.full) for g in ('H2', 'O2')}
+    o.m = {g: sum(t.V*SAT[g][101][2]*.95/1000 for t in T if t.gas == g and t.full) for g in ('H2', 'O2')}; o.kept = sum(t.V*SAT['O2'][101][2]*.95/1000 for t in T if t.tag in ('OT-32-1', 'OT-32-5'))          # life drums, locked away from the rear engines
     # feed: what the pipe takes
     o.feed = {}
     for g, name, dst in (('H2', 'LH-31-S', ((XA_, YEH, ZA_),)), ('O2', 'LO-31-S', ())):
         d = LINE[g][1]/1000; a = math.pi/4*d*d; Ls = L(name)+(plen([(0, PR['y1'], 0), (0, YAFT, 0)]) if g == 'H2' else 38.); rows = []
         for v in (2., 5., V_LIM[g]): m = SAT[g][101][2]*a*v; dp, _ = loss(g, m, d, Ls, 8.); rows.append((v, m, dp))
-        m = rows[-1][1]; o.feed[g] = N(d=d, L=Ls, rows=rows, m=m, both=2*m, hours=o.m[g]*1000/(2*m)/3600, dp=rows[-1][2], hammer=SAT[g][101][2]*Ls*V_LIM[g]/CLOSE/1000)
+        m = rows[-1][1]; o.feed[g] = N(d=d, L=Ls, rows=rows, m=m, both=2*m, hours=(o.m[g]-(o.kept if g == 'O2' else 0.))*1000/(2*m)/3600, dp=rows[-1][2], hammer=SAT[g][101][2]*Ls*V_LIM[g]/CLOSE/1000)
     up = 33.-(PR['floor']+1.5); F = o.feed; F['H2'].head = SAT['H2'][101][2]*G9*up/1000; F['O2'].head = SAT['O2'][101][2]*G9*(33.+35.2)/1000
     for g, eff in (('H2', .7), ('O2', .7)): f = F[g]; f.pump = f.dp+f.head+100.; f.kw = f.m/SAT[g][101][2]*f.pump/eff
     d = LINE['H2suc'][1]/1000; big = PR['tanks'][0]; h = (-big[3]-big[2]/2-.7)-(PR['floor']+1.5); o.suc = N(h=h, p=SAT['H2'][101][2]*G9*h/1000, dp=loss('H2', F['H2'].m, d, h+10., 2.5)[0]); m = F['H2'].m
@@ -168,7 +168,7 @@ def calc():
     o.empty.pull = e.V/(.00515*343*.58)/3600*math.log(101.3/5)           # hours to let the air of the tank out through DN 80
     # gas over the oxygen while it is fed
     V = o.feed['O2'].both/SAT['O2'][101][2]; g_ = o.drive['O2']; p_ = PGAS; w = V*p_*1000/259.8/g_.T2; ln = 300e3/259.8/g_.T2; o.gas = N(p=p_, V=V, kg=w, heat=w/2*(SAT['O2'][101][1]+.92*(g_.T2-SAT['O2'][101][0]))/1000, v=w/ln/(math.pi/4*.2073**2), have=(p_-P_CAB), p0=PGAS0, need=NPSP['O2'], relief=SET_P+P_CAB, all=o.m['O2']*1000/1141.2*p_*1000/259.8/g_.T2/1000, small=SMALL, small_h=465e3/SMALL/3600)
-    q_, d_ = o.feed['O2'].m, LINE['O2'][1]/1000; dv = LINE['O2fill'][1]/1000; l1, v1 = loss('O2', q_, d_, 38./3+16.2+12.4, 1.2); l2, v2 = loss('O2', 2*q_/9, dv, 6., 2.1); hz = (OX['low'][0]+7.6-DRUM.r+35.2)*1141.2*9.81/1000; full = OX['low'][0]+7.6+DRUM.r; o.npsh = N(l1=l1, l2=l2, h=hz, have=o.gas.have+hz-l1-l2, need=NPSP['O2'], start=PGAS0-P_CAB+hz+2*DRUM.r*.9*1141.2*9.81/1000-l1-l2, m155=math.sqrt(max(0., PGAS0-P_CAB+hz-NPSP['O2'])/(l1+l2)))
+    q_, d_ = o.feed['O2'].m, LINE['O2'][1]/1000; dv = LINE['O2fill'][1]/1000; l1, v1 = loss('O2', q_, d_, 38./3+16.2+12.4, 1.2); l2, v2 = loss('O2', 2*q_/7, dv, 6., 2.1); hz = (OX['low'][0]+7.6-DRUM.r+35.2)*1141.2*9.81/1000; full = OX['low'][0]+7.6+DRUM.r; o.npsh = N(l1=l1, l2=l2, h=hz, have=o.gas.have+hz-l1-l2, need=NPSP['O2'], start=PGAS0-P_CAB+hz+2*DRUM.r*.9*1141.2*9.81/1000-l1-l2, m155=math.sqrt(max(0., PGAS0-P_CAB+hz-NPSP['O2'])/(l1+l2)))
     check(min(o.npsh.have, o.npsh.start) >= NPSP['O2'], 'Oxygen feed pumps at full flow, kPa over the vapour pressure behind bends and valves, full tank and last of the tank, needed '+f"{NPSP['O2']:.0f}", f'{o.npsh.start:.0f}, {o.npsh.have:.0f}')
     check(op_lift() >= .4, 'Oxygen feed pumps: room beside the drums when the whole pump of 5.03 m is lifted, m at least 0.4', round(op_lift(), 2))
     check(P_CAB+NPSP['O2'] < p_ < .8*o.gas.relief, 'Oxygen tanks: gas for feeding, kPa absolute, over what the pump needs and under 80 % of the relief valves', f'{P_CAB+NPSP["O2"]:.0f} < {p_:.0f} < {.8*o.gas.relief:.0f}')

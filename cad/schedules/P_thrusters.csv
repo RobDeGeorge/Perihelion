@@ -1,0 +1,91 @@
+﻿what,name,x,y,z,direction of the gas x,y,z,thrust kN,size,state
+steady jet,BSU out1,31.746,464.2,12.808,0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BSU out2,31.746,459.8,12.808,0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BSU up,28.008,462.0,16.046,0.342,0.0,0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BSL out1,31.746,464.2,-12.808,0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BSL out2,31.746,459.8,-12.808,0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BSL up,28.008,462.0,-16.046,0.342,0.0,-0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BPU out1,-31.746,464.2,12.808,-0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BPU out2,-31.746,459.8,12.808,-0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BPU up,-28.008,462.0,16.046,-0.342,0.0,0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BPL out1,-31.746,464.2,-12.808,-0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BPL out2,-31.746,459.8,-12.808,-0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,BPL up,-28.008,462.0,-16.046,-0.342,0.0,-0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSU out1,88.046,-439.8,36.208,0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSU out2,88.046,-444.2,36.208,0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSU up,84.308,-442.0,39.446,0.342,0.0,0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSU aft,84.591,-447.1,37.591,0.324,-0.889,0.324,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSL out1,88.046,-439.8,-37.308,0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSL out2,88.046,-444.2,-37.308,0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSL up,84.308,-442.0,-40.546,0.342,0.0,-0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SSL aft,84.591,-447.1,-38.691,0.324,-0.889,-0.324,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPU out1,-88.046,-439.8,36.208,-0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPU out2,-88.046,-444.2,36.208,-0.94,0.0,0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPU up,-84.308,-442.0,39.446,-0.342,0.0,0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPU aft,-84.591,-447.1,37.591,-0.324,-0.889,0.324,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPL out1,-88.046,-439.8,-37.308,-0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPL out2,-88.046,-444.2,-37.308,-0.94,0.0,-0.342,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPL up,-84.308,-442.0,-40.546,-0.342,0.0,-0.94,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+steady jet,SPL aft,-84.591,-447.1,-38.691,-0.324,-0.889,-0.324,7.5,"mouth 0.72 m, point is the middle of the mouth","new, not in the 3D model"
+large bell,BSU,30.187,464.0,17.161,0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSU,30.187,460.0,17.161,0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSU,32.961,462.0,14.187,0.94,0.0,0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSU,30.644,467.945,15.044,0.324,0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSU,30.644,456.055,15.044,0.324,-0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSL,30.187,464.0,-17.161,0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSL,30.187,460.0,-17.161,0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSL,32.961,462.0,-14.187,0.94,0.0,-0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSL,30.644,467.945,-15.044,0.324,0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BSL,30.644,456.055,-15.044,0.324,-0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPU,-30.187,464.0,17.161,-0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPU,-30.187,460.0,17.161,-0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPU,-32.961,462.0,14.187,-0.94,0.0,0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPU,-30.644,467.945,15.044,-0.324,0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPU,-30.644,456.055,15.044,-0.324,-0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPL,-30.187,464.0,-17.161,-0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPL,-30.187,460.0,-17.161,-0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPL,-32.961,462.0,-14.187,-0.94,0.0,-0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPL,-30.644,467.945,-15.044,-0.324,0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,BPL,-30.644,456.055,-15.044,-0.324,-0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSU,86.487,-440.0,40.561,0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSU,86.487,-444.0,40.561,0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSU,89.261,-442.0,37.587,0.94,0.0,0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSU,86.944,-436.055,38.444,0.324,0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSU,86.944,-447.945,38.444,0.324,-0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSL,86.487,-440.0,-41.661,0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSL,86.487,-444.0,-41.661,0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSL,89.261,-442.0,-38.687,0.94,0.0,-0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSL,86.944,-436.055,-39.544,0.324,0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SSL,86.944,-447.945,-39.544,0.324,-0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPU,-86.487,-440.0,40.561,-0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPU,-86.487,-444.0,40.561,-0.342,0.0,0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPU,-89.261,-442.0,37.587,-0.94,0.0,0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPU,-86.944,-436.055,38.444,-0.324,0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPU,-86.944,-447.945,38.444,-0.324,-0.889,0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPL,-86.487,-440.0,-41.661,-0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPL,-86.487,-444.0,-41.661,-0.342,0.0,-0.94,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPL,-89.261,-442.0,-38.687,-0.94,0.0,-0.342,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPL,-86.944,-436.055,-39.544,-0.324,0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+large bell,SPL,-86.944,-447.945,-39.544,-0.324,-0.889,-0.324,60,"mouth 2.30 m, 0.1 m behind the point",in the 3D model; not needed for the turn
+pump,JPO-32-S1,35.6,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,11 kW
+pump,JPO-32-S2,34.2,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,11 kW
+pump,JPH-32-S1,55.0,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,30 kW
+pump,JPH-32-S2,56.4,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,30 kW
+hole,oxygen room floor,35.6,-279.6,-36.0,,,,,0.25 m,for set S
+hole,"belly, oxygen",52.0,-279.6,-52.2,,,,,0.25 m,for set S
+hole,"hall floor and belly, hydrogen",60.0,-245.2,-43.8,,,,,0.3 m,for set S
+hole,"front of the stern block, hydrogen",46.2,-204.0,-32.2,,,,,0.3 m,for set S
+hole,belly where the oxygen line comes out,12.5,-221.0,-43.7,,,,,0.25 m,for set S
+hole,"five frames of the spine, oxygen",7.0,,-25.35,,,,,0.25 m,for set S
+hole,"five frames of the spine, hydrogen",19.0,,-16.95,,,,,0.3 m,for set S
+pump,JPO-32-P1,-35.6,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,11 kW
+pump,JPO-32-P2,-34.2,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,11 kW
+pump,JPH-32-P1,-55.0,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,30 kW
+pump,JPH-32-P2,-56.4,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,30 kW
+hole,oxygen room floor,-35.6,-279.6,-36.0,,,,,0.25 m,for set S
+hole,"belly, oxygen",-52.0,-279.6,-52.2,,,,,0.25 m,for set S
+hole,"hall floor and belly, hydrogen",-60.0,-245.2,-43.8,,,,,0.3 m,for set S
+hole,"front of the stern block, hydrogen",-46.2,-204.0,-32.2,,,,,0.3 m,for set S
+hole,belly where the oxygen line comes out,-12.5,-221.0,-43.7,,,,,0.25 m,for set S
+hole,"five frames of the spine, oxygen",-7.0,,-25.35,,,,,0.25 m,for set S
+hole,"five frames of the spine, hydrogen",-19.0,,-16.95,,,,,0.3 m,for set S

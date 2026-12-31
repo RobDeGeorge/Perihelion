@@ -18,7 +18,7 @@ SLOTV = [(f'RV-35-{3+i}', f'Flap of the slot behind SC1, {s}', 'nitrogen, oxygen
 VALVES = SLOTV+[(t, f'{m[0].upper()+m[1:]}', 'liquid '+m.split()[0].lower(), dn, 'nitrogen, spring', 'stays') for t, m, _, dn in V_]+[(f'XV-32-{68+i}', f'Cross line {g}, {s}', f'liquid {g}', 25, 'motor, battery', 'shuts') for i, (g, s) in enumerate((g, s) for g in ('hydrogen', 'oxygen') for s in ('starboard end', 'port end'))]
 SLOT = N(dn=500, id=.495, od=.508, a=280., q=20., L=28., x=39.3, z=-42., K=.5+.3+.4+.25+1.5+1.)          # relief of the nitrogen slot behind SC1: DN, m, m2 of steel that oxygen can wet and kW/m2 (given by the lead), t of the spill; resistance of mouth, bellows, pipe, bend, flap, end
 def slot():
-    o = N(s=SLOT); o.m = SLOT.a*SLOT.q/CR.SAT['O2'][101][1]; A = lambda d: math.pi/4*d*d; o.can = {(dn, T): CR.flux(SLOT.K, 111.3, T)*A(d) for dn, d in ((400, .389), (500, .495)) for T in (120., 189., 300.)}; o.p = {(dn, T): o.m/(CR.flux(SLOT.K, 1., T)*A(d)) for dn, d in ((400, .389), (500, .495)) for T in (120., 189.)}; o.t = SLOT.L*1000/o.m/60
+    o = N(s=SLOT); o.m = SLOT.a*SLOT.q/CR.SAT['O2'][101][1]; A = lambda d: math.pi/4*d*d; o.can = {(dn, T): CR.flux(SLOT.K, 111.3, T)*A(d) for dn, d in ((400, .389), (500, .495)) for T in (120., 189., 300.)}; o.p = {(dn, T): o.m/(CR.flux(SLOT.K, 1., T)*A(d)) for dn, d in ((400, .389), (500, .495)) for T in (120., 189.)}; o.t = SLOT.L*1000/o.m/60; o.E = .02*7850*380*(189-90)/1e6; o.first = o.E*1e3*SLOT.a/CR.SAT['O2'][101][1]/1000; o.peak = 150*SLOT.a/CR.SAT['O2'][101][1]
     check(o.can[500, 189.] >= o.m, 'Relief of the slot behind SC1: one pipe DN 500 at 10 kPa, kg/s', f'{o.can[500, 189.]:.1f} of {o.m:.1f}'); return o
 def runs():
     """[(system, tag, outside m, points)]: own feeds of the fuel cells, cross lines"""
@@ -115,7 +115,7 @@ def points():
         for g, T in (('oxygen', OXT), ('hydrogen', HYT)): [a(T[s], *q) for q in ((f'gas in the mesh channel, {g}', 'AI', '%', 'capacitance in the outlet; over 5: other unit takes over by the cross line, channel is wetted again'), ('mass in the drum', 'AI', 't', 'two of three; under the lock: tank valve to the engines shuts and stays shut'), ('pressure over boiling', 'AI', 'kPa', 'under 10: boiler on'))]
     return P
 def open_points():
-    o = calc(); return [('Mesh channels of four life tanks', 'P-241: by hand formulas. Mesh, seams and dirt need a test on the ground with liquid oxygen and hydrogen, and a test without weight.', 'Maker of the drums'), ('Control thrusters', f'P-243: the 3D model has eight pods of five jets. No set has their tanks, pumps, lines or power. The flat turn needs {o.rate:.1f} kg/s for 24 h.', 'Lead, Owner'), ('Cold vents', 'P-242: tubes on the shell inside the vacuum jacket of every drum and tank: the drums cannot get them later. Weight and the effect of real flow are not checked.', 'Maker of the drums')]
+    o = calc(); return [('Mesh channels of four life tanks', 'P-241: by hand formulas. Mesh, seams and dirt need a test on the ground with liquid oxygen and hydrogen, and a test without weight.', 'Maker of the drums'), ('Cold vents', 'P-242: tubes on the shell inside the vacuum jacket of every drum and tank: the drums cannot get them later. Weight and the effect of real flow are not checked.', 'Maker of the drums')]
 if __name__ == '__main__':
     import sheet; sheet.load(); o = calc(); write()
     for g, q in o.g.items(): print(g, {k: (v if not isinstance(v, float) else round(v, 4)) for k, v in vars(q).items() if k != 'r'})

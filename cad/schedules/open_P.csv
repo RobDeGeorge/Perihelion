@@ -55,6 +55,9 @@ Refill pipe in the hall of the jump drive,"A water pipe DN 100, normally empty, 
 Gas for the reactor cooling cells: pressure,The cells get 130 kPa absolute. A hydrogen tank can be at 110 kPa: a small blower helps then. Set E to confirm.,Electrical
 Water of the reactor cooling cells,"328 kg a day from each cell falls through a pipe DN 25 into the shield tank below, with an air gap. Without gravity it needs a small pump.",Electrical
 Gas from tanks without gravity,The pipe may bring liquid: the evaporator is sized for it. How the liquid sits in the tanks is not checked.,Lead
+Mesh channels of four life tanks,"P-241: by hand formulas. Mesh, seams and dirt need a test on the ground with liquid oxygen and hydrogen, and a test without weight.",Maker of the drums
+Control thrusters,"P-243: the 3D model has eight pods of five jets. No set has their tanks, pumps, lines or power. The flat turn needs 5.8 kg/s for 24 h.","Lead, Owner"
+Cold vents,P-242: tubes on the shell inside the vacuum jacket of every drum and tank: the drums cannot get them later. Weight and the effect of real flow are not checked.,Maker of the drums
 Gas space of the oxygen tanks,"If one gas maker stops at full push, 9 minutes are left to go to half push. This rests on a gas space of 5 % in every tank, assumed. We ask for the real volumes.",3D CAD set
 Heat of the oxygen gas makers,"1.25 MW a side come from the shield water, stern half. If this half is drained, the rear engines get no push permit. The reactor may not start then either.",Controls
 Exchangers of the gas makers,"About 880 and 150 m² of finned surface a side, with assumed heat transfer. No maker asked.",Plumbing

@@ -81,7 +81,7 @@ def spots(i):
                 q = (x0+d[0]*k+n[0]*(DEEP+.15), y0+d[1]*k+n[1]*(DEEP+.15)); k += .5; b = Polygon([(q[0]+d[0]*u*w+n[0]*v, q[1]+d[1]*u*w+n[1]*v) for u, v in ((-1, 1.2), (1, 1.2), (1, -DEEP), (-1, -DEEP))])          # 1.2 m free before the door
                 if g.contains(b) and not any(t.intersects(b) for t in T) and W.near((q[0]-n[0]*DEEP/2, q[1]-n[1]*DEEP/2, z0+1.25), hall=i)[0]-w >= W.DRY: o.append((round(q[0], 1), round(q[1], 1), n, m))
     return o
-NEW = {'R110': (54.3, -266.6), 'R116': (-54.3, -266.6), 'R111': (60.03, -232.22), 'R117': (-60.03, -232.22)}          # places of set A; R110 and R116 stand free, set A still checks them
+NEW = {}          # places of set A for refuges that have to move; none left: the four of the propellant halls stand in A_refuges.csv
 def move(r, t=None):
     """place of set A for a refuge that moves, else the nearest of spots(): (x, y, way of the front, people); machines, stairs and doors there are not looked at"""
     import fire_water as W; (x, y, z), (a, b) = r['p'], r['n']; i = W.hall_of(x+a, y+b, z+1.25); L = [q for q in spots(i) if q[3] == r['room']]; q = min(L, key=lambda q: math.dist(q[:2], NEW.get(t, (x, y)))) if L else None

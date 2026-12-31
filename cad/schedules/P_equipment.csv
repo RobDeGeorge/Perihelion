@@ -6,6 +6,14 @@ AD-13-1,Desiccant dryer,13TK14,1.20 x 0.90 x 1.90
 AD-13-2,Desiccant dryer,13TK14,1.20 x 0.90 x 1.90
 AF-13-1,Filters,13TK14,1.00 x 0.50 x 1.60
 AR-13-1,Air receiver 2000 L,13TK14,1.30 x 1.30 x 2.60
+BK-32-P1,"Boiler of the life drum, port, oxygen, 2 kW, duty","Oxygen, lower",0.5 x 0.4 x 0.6
+BK-32-P2,"Boiler of the life drum, port, oxygen, 2 kW, spare","Oxygen, lower",0.5 x 0.4 x 0.6
+BK-32-P3,"Boiler of the life tank, port, hydrogen, 2 kW, duty",Propellant hall,0.5 x 0.4 x 0.6
+BK-32-P4,"Boiler of the life tank, port, hydrogen, 2 kW, spare",Propellant hall,0.5 x 0.4 x 0.6
+BK-32-S1,"Boiler of the life drum, starboard, oxygen, 2 kW, duty","Oxygen, lower",0.5 x 0.4 x 0.6
+BK-32-S2,"Boiler of the life drum, starboard, oxygen, 2 kW, spare","Oxygen, lower",0.5 x 0.4 x 0.6
+BK-32-S3,"Boiler of the life tank, starboard, hydrogen, 2 kW, duty",Propellant hall,0.5 x 0.4 x 0.6
+BK-32-S4,"Boiler of the life tank, starboard, hydrogen, 2 kW, spare",Propellant hall,0.5 x 0.4 x 0.6
 BL-15-HN,"Hydrogen blower for FCR-N, 110 to 130 kPa, no spark","Propellant hall, under the roof",0.4 x 0.4 x 0.5
 BL-15-HS,"Hydrogen blower for FCR-S, 110 to 130 kPa, no spark","Propellant hall, under the roof",0.4 x 0.4 x 0.5
 BL-24-1,"Air blowers, 2",24EN116,1.20 x 0.80 x 1.30

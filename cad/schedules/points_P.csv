@@ -987,6 +987,78 @@ EW-24EN136,flow,DI,,emergency shower in use
 EW-24EN137,flow,DI,,emergency shower in use
 EW-24EN141,flow,DI,,emergency shower in use
 EW-38HC03,flow,DI,,emergency shower in use
+BK-32-S1,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-S1,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-S1,second limiter,DI,,"own contact, no computer"
+BK-32-S1,flow,DI,,no flow for 2 s: off
+BK-32-S2,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-S2,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-S2,second limiter,DI,,"own contact, no computer"
+BK-32-S2,flow,DI,,no flow for 2 s: off
+BK-32-P1,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-P1,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-P1,second limiter,DI,,"own contact, no computer"
+BK-32-P1,flow,DI,,no flow for 2 s: off
+BK-32-P2,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-P2,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-P2,second limiter,DI,,"own contact, no computer"
+BK-32-P2,flow,DI,,no flow for 2 s: off
+BK-32-S3,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-S3,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-S3,second limiter,DI,,"own contact, no computer"
+BK-32-S3,flow,DI,,no flow for 2 s: off
+BK-32-S4,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-S4,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-S4,second limiter,DI,,"own contact, no computer"
+BK-32-S4,flow,DI,,no flow for 2 s: off
+BK-32-P3,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-P3,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-P3,second limiter,DI,,"own contact, no computer"
+BK-32-P3,flow,DI,,no flow for 2 s: off
+BK-32-P4,on,DO,,"with the fuel cell pump, from the battery"
+BK-32-P4,block temperature,AI,degC,"over 60: off, hand reset"
+BK-32-P4,second limiter,DI,,"own contact, no computer"
+BK-32-P4,flow,DI,,no flow for 2 s: off
+RV-35-3,order,DO,,shut without power
+RV-35-3,open and shut,DI,,
+RV-35-4,order,DO,,shut without power
+RV-35-4,open and shut,DI,,
+XV-32-60,order,DO,,stays without power
+XV-32-60,open and shut,DI,,
+XV-32-61,order,DO,,stays without power
+XV-32-61,open and shut,DI,,
+XV-32-62,order,DO,,stays without power
+XV-32-62,open and shut,DI,,
+XV-32-63,order,DO,,stays without power
+XV-32-63,open and shut,DI,,
+XV-32-64,order,DO,,stays without power
+XV-32-64,open and shut,DI,,
+XV-32-65,order,DO,,stays without power
+XV-32-65,open and shut,DI,,
+XV-32-66,order,DO,,stays without power
+XV-32-66,open and shut,DI,,
+XV-32-67,order,DO,,stays without power
+XV-32-67,open and shut,DI,,
+XV-32-68,order,DO,,shuts without power
+XV-32-68,open and shut,DI,,
+XV-32-69,order,DO,,shuts without power
+XV-32-69,open and shut,DI,,
+XV-32-70,order,DO,,shuts without power
+XV-32-70,open and shut,DI,,
+XV-32-71,order,DO,,shuts without power
+XV-32-71,open and shut,DI,,
+OT-32-5,"gas in the mesh channel, oxygen",AI,%,"capacitance in the outlet; over 5: other unit takes over by the cross line, channel is wetted again"
+OT-32-5,mass in the drum,AI,t,two of three; under the lock: tank valve to the engines shuts and stays shut
+OT-32-5,pressure over boiling,AI,kPa,under 10: boiler on
+HT-32-2,"gas in the mesh channel, hydrogen",AI,%,"capacitance in the outlet; over 5: other unit takes over by the cross line, channel is wetted again"
+HT-32-2,mass in the drum,AI,t,two of three; under the lock: tank valve to the engines shuts and stays shut
+HT-32-2,pressure over boiling,AI,kPa,under 10: boiler on
+OT-32-1,"gas in the mesh channel, oxygen",AI,%,"capacitance in the outlet; over 5: other unit takes over by the cross line, channel is wetted again"
+OT-32-1,mass in the drum,AI,t,two of three; under the lock: tank valve to the engines shuts and stays shut
+OT-32-1,pressure over boiling,AI,kPa,under 10: boiler on
+HT-32-5,"gas in the mesh channel, hydrogen",AI,%,"capacitance in the outlet; over 5: other unit takes over by the cross line, channel is wetted again"
+HT-32-5,mass in the drum,AI,t,two of three; under the lock: tank valve to the engines shuts and stays shut
+HT-32-5,pressure over boiling,AI,kPa,under 10: boiler on
 HT-32-1,pressure,AI,kPa,alarm 225 over the hall
 HT-32-1,level,AI,%,fill stops at 95
 HT-32-1,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
@@ -1608,7 +1680,7 @@ PJ-15-HS,nitrogen between the two pipes,AI,kPa,"change: one pipe leaks, alarm; w
 TT-15-OS,gas behind the evaporator,AI,K,under 250: heater; under 230: valve shuts
 PT-15-OS,gas pressure,AI,kPa,under 125: alarm
 PJ-15-OS,nitrogen between the two pipes,AI,kPa,"change: one pipe leaks, alarm; with gas in the room both valves shut"
-LT-32-6R,kept for the reactor cooling: 1.25 t in HT-32-6,AI,t,shuts the outlet valve of the tank to the engines; only the captain and the chief engineer together may take it off
+LT-32-5R,kept for the reactor cooling: 1.25 t in HT-32-5,AI,t,shuts the outlet valve of the tank to the engines; only the captain and the chief engineer together may take it off
 LT-21-1R,kept for the reactor cooling: 10.00 t in OT-21-1,AI,t,shuts the outlet valve of the tank to the engines; only the captain and the chief engineer together may take it off
 LT-32-3R,kept for the reactor cooling: 1.25 t in HT-32-3,AI,t,shuts the outlet valve of the tank to the engines; only the captain and the chief engineer together may take it off
 LT-21-3R,kept for the reactor cooling: 10.00 t in OT-21-3,AI,t,shuts the outlet valve of the tank to the engines; only the captain and the chief engineer together may take it off
@@ -1642,10 +1714,10 @@ LS-15-4,water on the floor of the end room,DI,,"flood alarm: tunnel door shuts, 
 QT-35-2,"oxygen in the nitrogen of the slot between cistern and SC1, through a tube to the cold side",AI,%,"1 %: alarm; 4 % at two of three: XV-32-31, 32 and XV-35-6, 7 shut, XV-35-2, 3 open"
 QT-35-3,"oxygen in the nitrogen of the slot between cistern and SC1, through a tube to the cold side",AI,%,"1 %: alarm; 4 % at two of three: XV-32-31, 32 and XV-35-6, 7 shut, XV-35-2, 3 open"
 QT-35-4,"oxygen in the nitrogen of the slot between cistern and SC1, through a tube to the cold side",AI,%,"1 %: alarm; 4 % at two of three: XV-32-31, 32 and XV-35-6, 7 shut, XV-35-2, 3 open"
-PT-35-11,"nitrogen between the two walls of the bellows at SC1, LO-31-S",AI,kPa,under 110: alarm
-PT-35-12,"nitrogen between the two walls of the bellows at SC1, LO-31-P",AI,kPa,under 110: alarm
-PT-35-13,"nitrogen between the two walls of the bellows at SC1, GO-35-S",AI,kPa,under 110: alarm
-PT-35-14,"nitrogen between the two walls of the bellows at SC1, GO-35-P",AI,kPa,under 110: alarm
+PI-35-11,"nitrogen between the two walls of the bellows at SC1, LO-31-S",AI,kPa,under 110: alarm
+PI-35-12,"nitrogen between the two walls of the bellows at SC1, LO-31-P",AI,kPa,under 110: alarm
+PI-35-13,"nitrogen between the two walls of the bellows at SC1, GO-35-S",AI,kPa,under 110: alarm
+PI-35-14,"nitrogen between the two walls of the bellows at SC1, GO-35-P",AI,kPa,under 110: alarm
 QT-06-1,shield water conductivity,AI,uS/cm,
 QT-06-2,radioactivity of the shield water,AI,Bq/L,
 SU-15-3A,running,DI,,

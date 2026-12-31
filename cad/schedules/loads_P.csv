@@ -221,10 +221,10 @@ SU-32-5,"Sump pump, jump drive hall, starboard",,32,1.1,480,3,"jump drive, ready
 SU-32-6,"Sump pump, jump drive hall, port",,32,1.1,480,3,"jump drive, ready",JD,yes
 SU-32-7,"Sump pump, energy hall, starboard",,32,1.1,480,3,"jump drive, ready",JD,yes
 SU-32-8,"Sump pump, energy hall, port",,32,1.1,480,3,"jump drive, ready",JD,yes
-FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs only with the fuel cell",,32,1.5,480,3,life safety,A,yes
-FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs only with the fuel cell",,32,1.5,480,3,life safety,B,yes
-FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only with the fuel cell",,32,1.5,480,3,life safety,A,yes
-FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only with the fuel cell",,32,1.5,480,3,life safety,B,yes
+FP2-32-S,"Hydrogen pump of the line to fuel cell A, runs only with the fuel cell",,32,3.0,480,3,life safety,A,yes
+FP2-32-P,"Hydrogen pump of the line to fuel cell B, runs only with the fuel cell",,32,3.0,480,3,life safety,B,yes
+FPO-32-S,"Oxygen pump of the line to fuel cell A, runs only with the fuel cell",,32,3.0,480,3,life safety,A,yes
+FPO-32-P,"Oxygen pump of the line to fuel cell B, runs only with the fuel cell",,32,3.0,480,3,life safety,B,yes
 PW-24-1,"Product water pump, fuel cell A, runs only with it",24ES07,24,0.37,480,3,life safety,A,yes
 PW-24-2,"Product water pump, fuel cell B, runs only with it",24EP07,24,0.37,480,3,life safety,B,yes
 XV-15-25,"Motor valve, Shield water of the charge, starboard, suction, on the tank",,15,1.1,480,3,"jump drive, ready",JD,yes
@@ -257,3 +257,11 @@ NB-35-1A,Nitrogen fan of the oxygen gas maker,,35,29,480,3,essential,A,yes
 NB-35-1B,"Nitrogen fan of the oxygen gas maker, standby",,35,29,480,3,essential,A,yes
 NB-35-2A,Nitrogen fan of the oxygen gas maker,,35,29,480,3,essential,B,yes
 NB-35-2B,"Nitrogen fan of the oxygen gas maker, standby",,35,29,480,3,essential,B,yes
+BK-32-S1,"Boiler of the life drum, starboard, oxygen, 2 kW, duty",,32,2.0,480,3,life safety,A,no
+BK-32-S2,"Boiler of the life drum, starboard, oxygen, 2 kW, spare",,32,2.0,480,3,life safety,A,no
+BK-32-P1,"Boiler of the life drum, port, oxygen, 2 kW, duty",,32,2.0,480,3,life safety,B,no
+BK-32-P2,"Boiler of the life drum, port, oxygen, 2 kW, spare",,32,2.0,480,3,life safety,B,no
+BK-32-S3,"Boiler of the life tank, starboard, hydrogen, 2 kW, duty",,32,2.0,480,3,life safety,A,no
+BK-32-S4,"Boiler of the life tank, starboard, hydrogen, 2 kW, spare",,32,2.0,480,3,life safety,A,no
+BK-32-P3,"Boiler of the life tank, port, hydrogen, 2 kW, duty",,32,2.0,480,3,life safety,B,no
+BK-32-P4,"Boiler of the life tank, port, hydrogen, 2 kW, spare",,32,2.0,480,3,life safety,B,no
