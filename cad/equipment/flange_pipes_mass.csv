@@ -161,40 +161,40 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "OT-21-3 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.056,0.44,0.4,26.000,-287.950,9.847
 "OT-21-3 vent and relief, inner pipe",1,steel 304L,7900.0,0.014,0.11,0.1,26.000,-288.603,31.802
 "OT-21-3 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.038,0.30,0.3,26.000,-288.600,31.850
-"OT-32-1 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.021,0.16,0.2,-29.000,-282.616,-35.064
-"OT-32-1 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,-29.000,-282.619,-35.067
-"OT-32-1 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-29.000,-282.696,-21.651
-"OT-32-1 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,-29.000,-282.702,-21.644
-"OT-32-2 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.021,0.16,0.2,-14.500,-282.616,-35.064
-"OT-32-2 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,-14.500,-282.619,-35.067
-"OT-32-2 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-14.500,-282.696,-21.651
-"OT-32-2 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,-14.500,-282.702,-21.644
-"OT-32-3 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.021,0.16,0.2,-0.000,-282.616,-35.064
-"OT-32-3 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,0.000,-282.619,-35.067
-"OT-32-3 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,0.000,-282.696,-21.651
-"OT-32-3 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,0.000,-282.702,-21.644
-"OT-32-4 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.021,0.16,0.2,14.500,-282.616,-35.064
-"OT-32-4 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,14.500,-282.619,-35.067
-"OT-32-4 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,14.500,-282.696,-21.651
-"OT-32-4 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,14.500,-282.702,-21.644
-"OT-32-5 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.021,0.16,0.2,29.000,-282.616,-35.064
-"OT-32-5 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,29.000,-282.619,-35.067
-"OT-32-5 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,29.000,-282.696,-21.651
-"OT-32-5 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,29.000,-282.702,-21.644
-"OT-32-6 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.019,0.15,0.2,-22.535,-284.647,-24.350
-"OT-32-6 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.032,0.25,0.3,-22.535,-284.651,-24.354
-"OT-32-6 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-21.750,-282.696,-10.651
-"OT-32-6 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,-21.750,-282.702,-10.644
-"OT-32-7 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.019,0.15,0.2,-8.035,-284.647,-24.350
-"OT-32-7 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.032,0.25,0.3,-8.035,-284.651,-24.354
-"OT-32-7 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-7.250,-282.696,-10.651
-"OT-32-7 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,-7.250,-282.702,-10.644
-"OT-32-8 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.019,0.15,0.2,8.035,-284.647,-24.350
-"OT-32-8 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.032,0.25,0.3,8.035,-284.651,-24.354
-"OT-32-8 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,7.250,-282.696,-10.651
-"OT-32-8 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,7.250,-282.702,-10.644
-"OT-32-9 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.019,0.15,0.2,22.535,-284.647,-24.350
-"OT-32-9 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.032,0.25,0.3,22.535,-284.651,-24.354
-"OT-32-9 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,21.750,-282.696,-10.651
-"OT-32-9 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.034,0.27,0.3,21.750,-282.702,-10.644
-TOTAL,,,,,,43.9,0.217,-267.423,-20.838
+"OT-32-1 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,-29.000,-282.549,-35.084
+"OT-32-1 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-29.000,-282.577,-35.090
+"OT-32-1 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-29.000,-282.632,-21.626
+"OT-32-1 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-29.000,-282.669,-21.616
+"OT-32-2 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,-14.500,-282.549,-35.084
+"OT-32-2 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-14.500,-282.577,-35.090
+"OT-32-2 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-14.500,-282.632,-21.626
+"OT-32-2 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-14.500,-282.669,-21.616
+"OT-32-3 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,-0.000,-282.549,-35.084
+"OT-32-3 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,0.000,-282.577,-35.090
+"OT-32-3 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,0.000,-282.632,-21.626
+"OT-32-3 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-0.000,-282.669,-21.616
+"OT-32-4 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,14.500,-282.549,-35.084
+"OT-32-4 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,14.500,-282.577,-35.090
+"OT-32-4 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,14.500,-282.632,-21.626
+"OT-32-4 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,14.500,-282.669,-21.616
+"OT-32-5 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.020,0.16,0.2,29.000,-282.549,-35.084
+"OT-32-5 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,29.000,-282.577,-35.090
+"OT-32-5 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,29.000,-282.632,-21.626
+"OT-32-5 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,29.000,-282.669,-21.616
+"OT-32-6 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,-22.572,-284.601,-24.397
+"OT-32-6 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,-22.572,-284.605,-24.400
+"OT-32-6 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-21.750,-282.632,-10.626
+"OT-32-6 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-21.750,-282.669,-10.616
+"OT-32-7 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,-8.072,-284.601,-24.397
+"OT-32-7 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,-8.072,-284.605,-24.400
+"OT-32-7 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,-7.250,-282.632,-10.626
+"OT-32-7 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,-7.250,-282.669,-10.616
+"OT-32-8 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,8.072,-284.601,-24.397
+"OT-32-8 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,8.072,-284.605,-24.400
+"OT-32-8 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,7.250,-282.632,-10.626
+"OT-32-8 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,7.250,-282.669,-10.616
+"OT-32-9 liquid outlet and fill, inner pipe",1,steel 304L,7900.0,0.018,0.15,0.1,22.572,-284.601,-24.397
+"OT-32-9 liquid outlet and fill, vacuum jacket",1,steel 304L,7900.0,0.031,0.24,0.2,22.572,-284.605,-24.400
+"OT-32-9 vent and relief, inner pipe",1,steel 304L,7900.0,0.013,0.10,0.1,21.750,-282.632,-10.626
+"OT-32-9 vent and relief, vacuum jacket",1,steel 304L,7900.0,0.033,0.26,0.3,21.750,-282.669,-10.616
+TOTAL,,,,,,43.7,0.218,-267.340,-20.822

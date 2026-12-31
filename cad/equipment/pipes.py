@@ -62,7 +62,7 @@ def make():
     for t in meets():
         c = C[t[0]+t[1]]; Q = [q for q in paths(t) if q[2] > .5 or 'into the riser' in t[1]]; nm = f'{t[0]} {t[1].split(",")[0]}'
         if not Q: left.append((nm, 'the route leaves the flange sideways')); continue
-        S, d, _ = max(Q, key=lambda q: q[2]); S = clip(S, LEN); S[-1] = S[-1]-un(S[-1]-S[-2])*(.15 if t[0] in ('LP-32-3', 'LP-32-6') and ' in' in t[1] else 0.)
+        S, d, _ = max(Q, key=lambda q: q[2]); S = clip(S, LEN); S[0] = S[0]+un(S[1]-S[0])*(0. if t[0][:5] != 'OT-32' else .265 if 'outlet' in t[1] and int(t[0][-1]) > 5 else .20); S[-1] = S[-1]-un(S[-1]-S[-2])*(.15 if t[0] in ('LP-32-3', 'LP-32-6') and ' in' in t[1] else 0.)
         if any(x0 < q[0] < x1 and y0 < q[1] < y1 and z0 < q[2] < z1 for q in S for x0, x1, y0, y1, z0, z1 in MOVES): left.append((nm, 'line still moves')); continue
         cold = 'cold' in t[7]; k = f'HE cold {c[8]}' if cold else c[8]
         if t[7].startswith('helium') and not cold:

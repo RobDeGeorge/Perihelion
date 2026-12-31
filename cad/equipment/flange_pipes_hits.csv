@@ -1,0 +1,21 @@
+pipe,against,what,own,state,common litres of metal,gap mm
+"LP-32-1 Liquid hydrogen out, vacuum jacket",machine,LP-32-1,own machine,hit,0.02,0
+"LP-32-2 Liquid hydrogen out, vacuum jacket",machine,LP-32-2,own machine,hit,0.02,0
+"LP-32-3 Liquid hydrogen out, vacuum jacket",machine,LP-32-3,own machine,hit,0.01,0
+"LP-32-4 Liquid hydrogen out, vacuum jacket",machine,LP-32-4,own machine,hit,0.02,0
+"LP-32-5 Liquid hydrogen out, vacuum jacket",machine,LP-32-5,own machine,hit,0.02,0
+"LP-32-6 Liquid hydrogen out, vacuum jacket",machine,LP-32-6,own machine,hit,0.01,0
+"OT-32-1 liquid outlet and fill, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-1 vent and relief, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-2 liquid outlet and fill, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-2 vent and relief, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-3 liquid outlet and fill, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-3 vent and relief, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-4 liquid outlet and fill, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-4 vent and relief, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-5 liquid outlet and fill, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-5 vent and relief, vacuum jacket",machine,OT-32_lower,own machine,hit,0.01,0
+"OT-32-6 vent and relief, vacuum jacket",machine,OT-32_upper,own machine,hit,0.01,0
+"OT-32-7 vent and relief, vacuum jacket",machine,OT-32_upper,own machine,hit,0.01,0
+"OT-32-8 vent and relief, vacuum jacket",machine,OT-32_upper,own machine,hit,0.01,0
+"OT-32-9 vent and relief, vacuum jacket",machine,OT-32_upper,own machine,hit,0.01,0
