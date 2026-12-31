@@ -1,24 +1,48 @@
-"""Ways of the gas pipes from the emergency blowers to the steel of the lead loops: in each bay a riser DN350 for supply and one for return, on them the two blower sets, the opening in wall SW2 to the generator sets, and a branch DN125 for each of the 12 parts. Shortest way with few bends through the map of lead_gas_space.py.
+"""Ways of the gas pipes from the emergency blowers to the steel of the lead loops: in each bay a riser DN450 for supply and one for return, on them the two blower sets, the opening in wall SW2 to the generator sets, and a branch DN125 for each of the 12 parts. Shortest way with few bends through the map of lead_gas_space.py.
 usage: python lead_gas_route.py folder-of-the-map [new] [redo 'bay:line;bay:line']   writes lead_gas_lines.csv"""
 import csv, heapq, math, sys, numpy as np, numba as nb
 import lead_gas as G
 from lead_gas_space import BOX, C_, HERE
 HOLE = dict(fore=dict(supply=(37.35, -341.2, -14.), ret=(37.35, -338.0, -14.)), aft=dict(supply=(37.35, -362.8, -14.), ret=(37.35, -359.6, -14.)))      # set M, not final
-SIZES = {'DN350': (G.OD/2, G.WT), 'DN200': (.10955, .008), 'DN150': (.08415, .0071), 'DN125': (.0699, .0063)}; INS = {'DN350': .10, 'DN200': .08, 'DN150': .08, 'DN125': .08}      # outer radius and wall; insulation
+SIZES = {'DN450': (.2285, .016), 'DN350': (G.OD/2, G.WT), 'DN200': (.10955, .008), 'DN150': (.08415, .0071), 'DN125': (.0699, .0063)}; INS = {'DN450': .10, 'DN350': .10, 'DN200': .08, 'DN150': .08, 'DN125': .08}      # outer radius and wall; insulation
 RAD = {k: SIZES[k][0]+INS[k] for k in SIZES}; NAME = lambda r: next(k for k in RAD if abs(RAD[k]-r) < 1e-6)
 TALL = {('aft', 'blower at x 61.5, gas out'), ('aft', 'blower at x 77.5, gas out')}      # these mains join the riser FARM higher than they start: the tall leg takes the movement in two joints
+def served(bay, part):
+    """what a pair of connections on the shell serves: length of header, its longest arm, radius of the shell there (as lead_exchangers.py lays the headers)"""
+    import lead_exchangers as X; q = X.BAYS[bay]; ln = lambda P: sum(math.dist(a, b) for a, b in zip(P, P[1:])); cx, cy = q['col']; R = X.RV[3]; e0, e1 = X.ZGC-1.-(R-X.RV[0]), X.ZGH+1.+(R-X.RV[0])
+    if part.startswith('hot pipe'): hp = q['hot'][::-1]; L = ln(hp); s1 = 8.75-hp[0][2]; s2 = ln(hp[:3])+math.dist(hp[2], hp[3])/2; m = (s1+s2)/2; return (m, max(s1, m-s1), X.RP[3]) if 'second' in part else (L-m, max(s2-m, L-s2), X.RP[3])
+    if part == 'cold pipe to the column': cp = q['cold']; L = ln(cp); s1 = ln(cp[:2])+math.dist(cp[1], cp[2])/2; return L, max(s1, L-s1), X.RP[3]
+    if part == 'cold pipe to the reactor': L = cx-X.RC[3]-.2-39.; return L, max(L-4+X.RC[3]+.2, 4.), X.RP[3]
+    if part == 'column': return 41.4, 34.5, X.RC[3]
+    if 'lower part' in part: return X.ZS0-.10-e0-.05, -10.6-e0-.05, R
+    if 'upper part' in part: return e1-.05-X.ZS1-.10, e1-.05+2., R
+    y = q['v'][0][1]; L = abs((-345.6 if q['gas'] < 0 else -354.4)-y)-R-.2; return L, L-.7, 1.05
+def tidy(R):
+    """a short step sideways just before the end of a line (the search works in cells of 0.2 m, the pipe it meets stands between them) cannot be bent in a wide pipe: the leg before it runs a little askew to the end instead"""
+    from itertools import groupby
+    o = []
+    for key, g in groupby(R, key=lambda q: tuple(q[:4])):
+        P = [np.array([float(v) for v in q[5:8]]) for q in g]
+        if len(P) >= 5:
+            j, a, e = (np.linalg.norm(P[i+1]-P[i]) for i in (-3, -4, -2)); D = 2*SIZES[key[3]][0]
+            if j < 1.2*D and a+e > 8*j: print(f'   {key[0]} {key[1]}: step of {j:.2f} m before the end taken out, the leg runs {math.degrees(math.atan2(j, a+e)):.1f} degrees askew'); P = P[:-3]+P[-1:]
+        o += [[*key, i, *(round(float(v), 3) for v in p)] for i, p in enumerate(P)]
+    return o
 def flows(bay):
-    """kg/s of gas for each part: the heat it takes with a good board, gas 50 K warmer on the way (lead_insulation.py)"""
-    import lead_insulation as LI, lead_shell_cooling as SC; i = ('fore', 'aft').index(bay); q = {}
+    """kg/s of gas for each pair of connections: the heat its part takes with a good board, gas 50 K warmer on the way (lead_insulation.py), shared by the length each pair serves"""
+    import lead_insulation as LI, lead_shell_cooling as SC, lead_exchangers as X; i = ('fore', 'aft').index(bay); q = {}
     for n, r, c, T, *Ln in LI.LEN: w = SC.W(r, c, SC.KF if n[:3] == 'gas' else None); q[n] = LI.hot(w, T, 663., 50., .20)[1]*Ln[i]/SC.CP/50.
-    f = {'hot pipe': q['hot lead pipe'], 'cold pipe to the column': .6*q['cold lead pipe'], 'cold pipe to the reactor': .4*q['cold lead pipe'], 'column': q['column']+q['column, wide top']}
-    for e in (1, 2): f |= {f'exchanger {e}, upper part': q['vessel, upper half']/2, f'exchanger {e}, lower part': q['vessel, lower half']/2, f'exchanger {e}, hot gas out': q['gas pipe, hot gas']/2, f'exchanger {e}, gas back': q['gas pipe, gas back']/2}
+    h1, h2 = served(bay, 'hot pipe')[0], served(bay, 'hot pipe, second')[0]; f = {'hot pipe': q['hot lead pipe']*h1/(h1+h2), 'hot pipe, second': q['hot lead pipe']*h2/(h1+h2), 'cold pipe to the column': .6*q['cold lead pipe'], 'cold pipe to the reactor': .4*q['cold lead pipe'], 'column': q['column']+q['column, wide top']}
+    R = X.RV[3]; e0, e1 = X.ZGC-1.-(R-X.RV[0]), X.ZGH+1.+(R-X.RV[0]); zm = (e0+e1)/2; ru, rl = q['vessel, upper half'], q['vessel, lower half']; lo = rl*served(bay, 'exchanger 1, lower part')[0]; up = rl*(zm-X.ZS1-.10)+ru*(e1-.05-zm); k = (ru+rl)/2/(lo+up)      # the lower header serves 4 m under the support ring, the upper one all the rest
+    for e in (1, 2): f |= {f'exchanger {e}, upper part': up*k, f'exchanger {e}, lower part': lo*k, f'exchanger {e}, hot gas out': q['gas pipe, hot gas']/2, f'exchanger {e}, gas back': q['gas pipe, gas back']/2}
     return f
 RHOG = 4.0e6*.040/8.314/688.
 def loss(sz, m, L, bends): ro, t = SIZES[sz]; d = 2*(ro-t); v = m/RHOG/(pi_*d*d/4); return v, (.016*L/d+.3*bends+1.8)*RHOG*v*v/2
 pi_ = math.pi
-def size(m): return next(k for k in ('DN125', 'DN150', 'DN200') if loss(k, m, 15., 4)[1] < 7e3 or k == 'DN200')
-RM, RB = RAD['DN350'], RAD['DN125']; SLACK = .05+.866*C_                                     # radius with insulation of mains and branches; free space
+def size(m): return next(k for k in ('DN125', 'DN150', 'DN200') if loss(k, m, 15., 4)[1] < 3e3 or k == 'DN200')
+MAIN = 'DN450'; MAINS = ('DN450', 'DN350'); RM, RB = RAD[MAIN], RAD['DN125']; R350 = RAD['DN350']; BIG = ('hot pipe', 'hot pipe, second', 'exchanger 1, upper part', 'exchanger 2, upper part')      # mains; the two short inlets of the fore sets stay DN350. BIG: parts whose connection on the shell is DN200
+def stub(n): return 'DN200' if n.rsplit(', ', 1)[0] in BIG or n in BIG else 'DN125'
+SLACK = .05+.866*C_                                     # radius with insulation of mains and branches; free space
 DIRS = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)])
 @nb.njit(cache=True)
 def search(d, need, goal, start, sdir, nmin, turn, soft):
@@ -59,12 +83,12 @@ class Bay:
         return d
     def goal(s, T, r):
         """cells beside a main of the net from which a short piece goes square into it"""
-        g = np.zeros(s.d.shape, bool); offs = (.6, .8) if r < RM else (.8, 1., 1.2)
+        g = np.zeros(s.d.shape, bool); o1 = math.ceil((RM+r+.06)/C_-1e-9)*C_; offs = (o1, o1+C_) if r < R350 else (o1, o1+C_, o1+2*C_)
         for a, b in T:
             a, b = np.array(a, float), np.array(b, float); n = max(1, round(math.dist(a, b)/C_*2)); m = int(np.argmax(np.abs(b-a)))
             for i in range(n+1):
                 q = a+(b-a)*i/n
-                if min(np.linalg.norm(q-a), np.linalg.norm(q-b)) < 1.0: continue                    # not in a bend of the main, not at its end
+                if min(np.linalg.norm(q-a), np.linalg.norm(q-b)) < 1.2: continue                    # not in a bend of the main, not at its end
                 for e in DIRS:
                     if e[m]: continue
                     for o in offs:
@@ -73,7 +97,7 @@ class Bay:
         return g
     def link(s, name, net, p, dr, r, nmin, turn, keep=(), tree=None, lead=.2):
         """from a flange at p, looking along dr, to the mains of the net"""
-        far = FAR if r < RM else FARM if (s.b, name) in TALL else 0.; T = tree or s.tree[net]
+        far = FAR if r < R350 else FARM if (s.b, name) in TALL else 0.; T = tree or s.tree[net]
         if (s.b, name) in OLD: return [np.array(v) for v in OLD[s.b, name][2]]
         dl = s.lines_room(); need = r+SLACK; p, dr = np.array(p, float), np.array(dr, float); best = None; ax = int(np.argmax(np.abs(dr)))
         for q_, q__ in keep:
@@ -118,6 +142,7 @@ def stubs(b):
         if r[0] != b or not r[1].startswith('Gas for the steel'): continue
         n = r[1][len('Gas for the steel, '):]; p = np.array([float(v) for v in r[2:5]]); w = n.rsplit(', ', 1)[1]
         if 'lower part' in n or 'upper part' in n: c = cen[n[:11]]; u = np.array((p[0]-c[0], p[1]-c[1], 0.)); u /= np.linalg.norm(u)
+        elif n.startswith('hot pipe, second'): u = np.array((0, np.sign(p[1]-X.BAYS[b]['hot'][-1][1]), 0.))
         elif n.startswith('column'): u = np.array((1., 0, 0)) if w == 'in' else np.array((0, np.sign(p[1]-X.BAYS[b]['col'][1]), 0.))
         else: u = np.array((0, 0, 1. if w == 'in' else -1.))
         o.append((n.rsplit(', ', 1)[0], 'supply' if w == 'in' else 'ret', p, u))
@@ -137,16 +162,17 @@ def main(folder):
         riser = {n: list(s.tree[n]) for n in s.tree}; guard = [(p, p+u*.8) for _, _, p, u in st]+[(p, p+d*1.2) for _, _, p, d in E]+[(np.array(HOLE[b][n]), np.array(HOLE[b][n])+(1.6, 0, 0)) for n in HOLE[b]]      # keep the room before every flange
         for (b_, n), (net, sz, P) in OLD.items():
             if b_ == b: s.take(n, net, P, RAD[sz])
-        if b == 'fore':                                                              # the two inlets look at each other, 1.6 m apart: each turns up at once with a short elbow, they join 2.4 m higher, so that neither is held straight between two fixed flanges
-            i = sorted((p for _, q, p, _ in E if q == 'gas in'), key=lambda p: p[0]); E = [e for e in E if e[1] != 'gas in']; A = [i[0], i[0]+(.4, 0, 0)]; B = [i[1], i[1]-(.4, 0, 0), i[1]+(-.4, 0, 2.4), i[0]+(.4, 0, 2.4)]; na, nb = 'blower at x 54.0, gas in', 'blower at x 60.0, gas in'
-            if ('fore', na) not in OLD: s.link(na, 'ret', A[-1]+(0, 0, 3.4), (0, 0, 1.), RM, 6, 1.5, guard); k = next(j for j, l in enumerate(s.L) if l[0] == na); s.L[k] = (na, 'ret', [tuple(float(v) for v in p) for p in A]+s.L[k][2][1:], RM)
-            Q = [np.array(p) for p in next(l for l in s.L if l[0] == na)[2]]; s.tree['ret'] += list(zip(Q, Q[1:])); ('fore', nb) in OLD or s.take(nb, 'ret', B, RM)
-        for n, q, p, d in E: net = 'supply' if q == 'gas out' else 'ret'; nm = f'{n.split(" ", 1)[1]}, {q}'; tall = (b, nm) in TALL; P = s.link(nm, net, p, d, RM, 6, 1.5, guard, riser[net] if tall else None); P and not tall and s.tree[net].extend(zip(P, P[1:]))
-        for net in ('supply', 'ret'): s.link(f'opening in wall SW2, {net}', net, HOLE[b][net], (1., 0, 0), RM, 6, 1.5, guard, riser[net], 1.2)      # joins the riser itself; its valve shuts the hall off
+        if b == 'fore':                                                              # the two inlets look at each other, 1.6 m apart: each leaves its set DN350 with a short elbow, turns up and becomes DN450 after 1.3 m; from there a main of its own
+            for (n, q, p, d) in [e for e in E if e[1] == 'gas in']:
+                nm = f'{n.split(" ", 1)[1]}, gas in'; up = np.array((0, 0, 1.) if p[0] < 57. else (0, 1., 0)); top = p+d*.4+up*(1.3 if up[2] else 1.0); (b, nm) in OLD or s.take(nm, 'ret', [p, p+d*.4, top], R350); P = s.link('main from the '+nm, 'ret', top, up, RM, 7, 1.5, guard)      # the first turns up, the second to the side: no room for two wide pipes 0.8 m apart; P and s.tree['ret'].extend(zip(P, P[1:]))
+            E = [e for e in E if e[1] != 'gas in']
+        for n, q, p, d in E: net = 'supply' if q == 'gas out' else 'ret'; nm = f'{n.split(" ", 1)[1]}, {q}'; tall = (b, nm) in TALL; P = s.link(nm, net, p, d, RM, 7, 1.5, guard, riser[net] if tall else None); P and not tall and s.tree[net].extend(zip(P, P[1:]))
+        for net in ('supply', 'ret'): s.link(f'opening in wall SW2, {net}', net, HOLE[b][net], (1., 0, 0), RM, 7, 1.5, guard, riser[net], 1.5)      # joins the riser itself; its valve shuts the hall off
         left = sorted(st, key=lambda q: (-fl[q[0]], min(math.dist(q[2], (a[0], a[1], q[2][2])) for a, _ in riser[q[1]])))               # the large ones first
         for n, net, p, u in left:
-            for sz in ('DN200', 'DN150', 'DN125')[('DN200', 'DN150', 'DN125').index(size(fl[n])):]:              # where the wide pipe finds no way, the next size down
+            for sz in ('DN200', 'DN150', 'DN125')[min(('DN200', 'DN150', 'DN125').index(v) for v in (size(fl[n]), stub(n))):]:              # where the wide pipe finds no way, the next size down
                 if s.link(f'{n}, {net}', net, p, u, RAD[sz], 4 if sz == 'DN200' else 3, .5, [g for g in guard if np.linalg.norm(g[0]-p) > .01 and not any(np.linalg.norm(g[0]-np.array(l[2][0])) < .01 for l in s.L)]): break
         R += [(b, n, net, NAME(r), i, *q) for n, net, P, r in s.L for i, q in enumerate(P)]
+    R = tidy(R)
     with open(f'{HERE}/lead_gas_lines.csv', 'w', newline='') as f: c = csv.writer(f); c.writerow(['bay', 'line', 'net', 'size', 'point', 'x', 'y', 'z']); c.writerows(R)
 if __name__ == '__main__': main(sys.argv[1])

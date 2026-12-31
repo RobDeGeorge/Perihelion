@@ -1,0 +1,27 @@
+bay,part,kg/s,supply branch,return branch,kPa in the two branches,kPa at the two tees into the headers,kPa along the two headers,kPa in a channel,kPa in all,kPa the throttle in the supply branch takes,"hole of its orifice plate, mm","largest orifice in a channel, kPa (at the connection; none at the far end)"
+fore,hot pipe,4.32,DN200,DN150,4.52,1.55,1.08,0.26,7.41,9.39,98,1.08
+fore,"hot pipe, second",2.63,DN200,DN200,0.83,1.08,0.62,0.26,2.80,14.00,74,0.62
+fore,cold pipe to the column,1.85,DN125,DN125,2.16,0.38,0.31,0.05,2.91,13.89,59,0.31
+fore,cold pipe to the reactor,1.23,DN125,DN125,1.49,0.16,0.03,0.38,2.06,14.74,49,0.03
+fore,column,4.13,DN150,DN200,6.18,3.32,5.08,0.14,14.72,2.07,111,5.08
+fore,"exchanger 1, upper part",6.46,DN200,DN200,5.10,4.98,2.86,2.62,15.56,1.23,151,2.86
+fore,"exchanger 1, lower part",0.95,DN125,DN125,0.87,0.13,0.02,1.48,2.50,14.29,44,0.02
+fore,"exchanger 1, hot gas out",2.01,DN150,DN150,1.90,1.04,0.82,0.16,3.92,12.88,64,0.82
+fore,"exchanger 1, gas back",1.00,DN125,DN125,0.82,0.26,0.20,0.04,1.32,15.48,44,0.20
+fore,"exchanger 2, upper part",6.46,DN200,DN200,6.33,4.98,2.86,2.62,16.80,0.00,201,2.86
+fore,"exchanger 2, lower part",0.95,DN125,DN125,1.25,0.13,0.02,1.48,2.88,13.92,44,0.02
+fore,"exchanger 2, hot gas out",2.01,DN150,DN150,2.47,1.04,0.82,0.16,4.48,12.31,65,0.82
+fore,"exchanger 2, gas back",1.00,DN125,DN125,1.16,0.26,0.20,0.04,1.66,15.14,45,0.20
+aft,hot pipe,4.01,DN200,DN200,2.34,2.01,1.50,0.29,6.15,10.66,93,1.50
+aft,"hot pipe, second",2.03,DN200,DN200,0.42,0.49,0.18,0.30,1.39,15.42,64,0.18
+aft,cold pipe to the column,1.55,DN125,DN125,2.04,0.19,0.09,0.06,2.38,14.44,54,0.09
+aft,cold pipe to the reactor,1.03,DN125,DN125,1.32,0.11,0.02,0.27,1.72,15.09,45,0.02
+aft,column,4.33,DN200,DN200,4.82,3.64,5.58,0.16,14.20,2.61,123,5.58
+aft,"exchanger 1, upper part",6.77,DN200,DN200,5.33,5.47,3.14,2.87,16.81,0.00,201,3.14
+aft,"exchanger 1, lower part",0.99,DN125,DN125,1.04,0.15,0.02,1.62,2.83,13.98,45,0.02
+aft,"exchanger 1, hot gas out",0.51,DN125,DN125,0.24,0.05,0.01,0.18,0.48,16.33,32,0.01
+aft,"exchanger 1, gas back",0.26,DN125,DN125,0.07,0.01,0.00,0.04,0.13,16.68,23,0.00
+aft,"exchanger 2, upper part",6.77,DN200,DN200,4.79,5.47,3.14,2.87,16.27,0.54,165,3.14
+aft,"exchanger 2, lower part",0.99,DN125,DN125,0.87,0.15,0.02,1.62,2.66,14.16,45,0.02
+aft,"exchanger 2, hot gas out",0.51,DN125,DN125,0.21,0.05,0.01,0.18,0.45,16.36,32,0.01
+aft,"exchanger 2, gas back",0.26,DN125,DN125,0.06,0.01,0.00,0.04,0.12,16.69,23,0.00
