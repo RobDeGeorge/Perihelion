@@ -3,8 +3,8 @@ import numpy as np
 from scipy.linalg import solve_banded
 E20, AL = 210e3, 1.2e-5
 kE = lambda T: float(np.interp(T, (100, 200, 300, 400, 500), (1., .9, .8, .7, .6))); kY = lambda T: float(np.interp(T, (20, 100, 200, 300, 400, 500), (1., .95, .9, .85, .8, .6)))          # stiffness as EN 1993-1-2; strength of S690QL lower than there, from memory: maker
-def heat(lay, steel, side, thick=.27, T0=1560., days=60, dt=900., loss=0., cool=0., lim=1e9, Tg=368.):
-    """cool: W/m2K from the steel to nitrogen of Tg (95 degC after a dump, M-269) that a fan drives through the hollow; lim: K, the third answer is the hour when the steel gets there
+def heat(lay, steel, side, thick=.27, T0=1560., days=60, dt=900., loss=0., cool=0., lim=1e9, Tg=385.):
+    """cool: W/m2K from the steel to nitrogen of Tg (112 degC after a dump, M-269) that a fan drives through the hollow; lim: K, the third answer is the hour when the steel gets there
     lay: [(m, W/mK, kg/m3, J/kgK)] from the lead inwards; flat, with the outer area of a square column of `side` for each layer; lead: thick m in front of each m2, loses nothing but to the column and `loss` W/m2K to the cistern at 400 K"""
     dz, k, rc, A = [], [], [], []; w = side/2+sum(l[0] for l in lay)
     for d, k_, r, c in lay:

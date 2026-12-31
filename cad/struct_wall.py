@@ -35,6 +35,7 @@ def boil(t, margin=1.06, t0=30.):
     return s/86400, f(s), f(s)/2.257*86.4
 BD, BQ, BT = boil(AFT); say(f'With only the aft half left its water starts to boil after about {BD:.0f} days and then gives off about {round(BT, -1):,.0f} t of steam a day ({BQ:.1f} MW). It needs a steam outlet to space that opens by pressure and a refill connection from other tanks, sets M and P.')
 say('One opening joins the halves, decided by the Captain: DN200 at x 30.5, z 50.6, 4.2 m under the water, hole 300 mm in the plate, sleeve welded in, a ring 100 x 20 round it on both faces. It lies between two uprights and cuts none. If one half boils dry, water of the other flows over. If one half tears, the other loses at most these 4.2 m. A rod through the tank roof (hole 100 mm at x 30.5, y -354.95) shuts it. Steam at 15 kPa over one half adds less than a tenth to the push of the water.')
+say('Three openings 0.8 x 0.6 m near the roof, z 55.30 to 55.90, at x -1.5, -0.5 and 0.5, each between two uprights, rim 100 x 20, over the highest water (55.21): both halves have one space for steam (M-270). So water of one half feeds the other when the reactor heats the tank, also while the ship turns. If one half tears, the other keeps its water.')
 say('Not checked: waves, the shock when a half empties fast, holes for sensors, rust in the narrow gaps to the trusses (0.35 m ahead, 0.20 m behind the uprights: paint and weld before the trusses close), the joint to the sides of the tank.')
 MYW = CHECKS[N0:]; bad = [c for c in MYW if c[2] > c[3]]
 if __name__ == '__main__':
