@@ -1,0 +1,195 @@
+tag,point,kind,unit,note
+XV-49-HMS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMS1,open and shut,DI,,
+XV-49-HMS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMS2,open and shut,DI,,
+XV-49-OMS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMS1,open and shut,DI,,
+XV-49-OMS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMS2,open and shut,DI,,
+XV-49-HLS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLS1,open and shut,DI,,
+XV-49-HLS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLS2,open and shut,DI,,
+XV-49-OLS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLS1,open and shut,DI,,
+XV-49-OLS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLS2,open and shut,DI,,
+XV-49-HUS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUS1,open and shut,DI,,
+XV-49-HUS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUS2,open and shut,DI,,
+XV-49-OUS1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUS1,open and shut,DI,,
+XV-49-OUS2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUS2,open and shut,DI,,
+XV-49-HMP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMP1,open and shut,DI,,
+XV-49-HMP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HMP2,open and shut,DI,,
+XV-49-OMP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMP1,open and shut,DI,,
+XV-49-OMP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OMP2,open and shut,DI,,
+XV-49-HLP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLP1,open and shut,DI,,
+XV-49-HLP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HLP2,open and shut,DI,,
+XV-49-OLP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLP1,open and shut,DI,,
+XV-49-OLP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OLP2,open and shut,DI,,
+XV-49-HUP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUP1,open and shut,DI,,
+XV-49-HUP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HUP2,open and shut,DI,,
+XV-49-OUP1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUP1,open and shut,DI,,
+XV-49-OUP2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OUP2,open and shut,DI,,
+XV-49-HM1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-1,open and shut,DI,,
+XV-49-OM1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-1,open and shut,DI,,
+XV-49-HM1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-2,open and shut,DI,,
+XV-49-OM1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-2,open and shut,DI,,
+XV-49-HM1-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-3,open and shut,DI,,
+XV-49-OM1-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-3,open and shut,DI,,
+XV-49-HM1-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-4,open and shut,DI,,
+XV-49-OM1-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-4,open and shut,DI,,
+XV-49-HM1-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-5,open and shut,DI,,
+XV-49-OM1-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-5,open and shut,DI,,
+XV-49-HM1-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM1-6,open and shut,DI,,
+XV-49-OM1-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM1-6,open and shut,DI,,
+XV-49-HM2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-1,open and shut,DI,,
+XV-49-OM2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-1,open and shut,DI,,
+XV-49-HM2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-2,open and shut,DI,,
+XV-49-OM2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-2,open and shut,DI,,
+XV-49-HM2-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-3,open and shut,DI,,
+XV-49-OM2-3,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-3,open and shut,DI,,
+XV-49-HM2-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-4,open and shut,DI,,
+XV-49-OM2-4,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-4,open and shut,DI,,
+XV-49-HM2-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-5,open and shut,DI,,
+XV-49-OM2-5,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-5,open and shut,DI,,
+XV-49-HM2-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HM2-6,open and shut,DI,,
+XV-49-OM2-6,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OM2-6,open and shut,DI,,
+XV-49-HL1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL1-1,open and shut,DI,,
+XV-49-OL1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL1-1,open and shut,DI,,
+XV-49-HL1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL1-2,open and shut,DI,,
+XV-49-OL1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL1-2,open and shut,DI,,
+XV-49-HL2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL2-1,open and shut,DI,,
+XV-49-OL2-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL2-1,open and shut,DI,,
+XV-49-HL2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HL2-2,open and shut,DI,,
+XV-49-OL2-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OL2-2,open and shut,DI,,
+XV-49-HU1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HU1-1,open and shut,DI,,
+XV-49-OU1-1,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OU1-1,open and shut,DI,,
+XV-49-HU1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-HU1-2,open and shut,DI,,
+XV-49-OU1-2,order,DO,,pair of hydrogen and oxygen by hard wire
+XV-49-OU1-2,open and shut,DI,,
+XV-49-G1,order,DO,,
+XV-49-G1,open and shut,DI,,
+XV-49-G2,order,DO,,
+XV-49-G2,open and shut,DI,,
+XV-49-TM1-1,order,DO,,
+XV-49-TM1-1,open and shut,DI,,
+XV-49-TM1-2,order,DO,,
+XV-49-TM1-2,open and shut,DI,,
+XV-49-TM1-3,order,DO,,
+XV-49-TM1-3,open and shut,DI,,
+XV-49-TM1-4,order,DO,,
+XV-49-TM1-4,open and shut,DI,,
+XV-49-TM1-5,order,DO,,
+XV-49-TM1-5,open and shut,DI,,
+XV-49-TM1-6,order,DO,,
+XV-49-TM1-6,open and shut,DI,,
+XV-49-TM2-1,order,DO,,
+XV-49-TM2-1,open and shut,DI,,
+XV-49-TM2-2,order,DO,,
+XV-49-TM2-2,open and shut,DI,,
+XV-49-TM2-3,order,DO,,
+XV-49-TM2-3,open and shut,DI,,
+XV-49-TM2-4,order,DO,,
+XV-49-TM2-4,open and shut,DI,,
+XV-49-TM2-5,order,DO,,
+XV-49-TM2-5,open and shut,DI,,
+XV-49-TM2-6,order,DO,,
+XV-49-TM2-6,open and shut,DI,,
+XV-32-60,order,DO,,
+XV-32-60,open and shut,DI,,
+XV-32-61,order,DO,,
+XV-32-61,open and shut,DI,,
+PT-49-HS,pressure at the group valves,AI,kPa,
+PT-49-HP,pressure at the group valves,AI,kPa,
+PT-49-OS,pressure at the group valves,AI,kPa,
+PT-49-OP,pressure at the group valves,AI,kPa,
+TT-49-HS,liquid temperature,AI,K,
+TT-49-HP,liquid temperature,AI,K,
+TT-49-OS,liquid temperature,AI,K,
+TT-49-OP,liquid temperature,AI,K,
+GD-49-1,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+GD-49-2,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+GD-49-3,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+GD-49-4,hydrogen at the top of the space y -425 to -468,AI,%,0.4 % shuts the groups
+HB-32-1,pressure of the helium bottles,AI,bar,under 200: no start
+HB-32-2,pressure of the helium bottles,AI,bar,under 200: no start
+OP-32-1M,"seal helium flow, three switches",DI,,"two of three low: motor stops, suction valve shuts, bottle holds the seal; by hard wire"
+OP-32-1M,seal helium pressure over oxygen,DI,,under 100 kPa: same
+OP-32-1M,seal bottle pressure,AI,bar,under 150: no start
+OP-32-1M,drain space oxygen,AI,%,over 23.5: motor stops
+OP-32-1M,drain space flow,DI,,"flow: inner seal leaks, motor stops, by hard wire"
+OP-32-1M,drain space temperature,AI,K,cold: motor stops
+OP-32-1M,motor casing nitrogen pressure,AI,Pa,under 50 over the room: alarm; lost: motor stops
+OP-32-1M,bearing temperature,AI,degC,high: motor stops
+OP-32-1M,vibration,AI,mm/s,high: motor stops
+OP-32-1M,winding temperature,AI,degC,high: motor stops
+OP-32-1M,speed,AO,1/min,follows the push of the engines
+EV-35-1,gas temperature,AI,K,under 250 or over 300: gas valve shuts
+EV-35-1,gas pressure,AI,kPa,
+EV-35-1,pressure of the middle loop,AI,kPa,"change: a wall leaks, gas maker shuts"
+OP-32-2M,"seal helium flow, three switches",DI,,"two of three low: motor stops, suction valve shuts, bottle holds the seal; by hard wire"
+OP-32-2M,seal helium pressure over oxygen,DI,,under 100 kPa: same
+OP-32-2M,seal bottle pressure,AI,bar,under 150: no start
+OP-32-2M,drain space oxygen,AI,%,over 23.5: motor stops
+OP-32-2M,drain space flow,DI,,"flow: inner seal leaks, motor stops, by hard wire"
+OP-32-2M,drain space temperature,AI,K,cold: motor stops
+OP-32-2M,motor casing nitrogen pressure,AI,Pa,under 50 over the room: alarm; lost: motor stops
+OP-32-2M,bearing temperature,AI,degC,high: motor stops
+OP-32-2M,vibration,AI,mm/s,high: motor stops
+OP-32-2M,winding temperature,AI,degC,high: motor stops
+OP-32-2M,speed,AO,1/min,follows the push of the engines
+EV-35-2,gas temperature,AI,K,under 250 or over 300: gas valve shuts
+EV-35-2,gas pressure,AI,kPa,
+EV-35-2,pressure of the middle loop,AI,kPa,"change: a wall leaks, gas maker shuts"

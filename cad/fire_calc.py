@@ -368,6 +368,9 @@ def mist(X):
         for i, m in q['rooms'].items():
             if 'mist' in m: n = len(m['mist']); act = min(n, math.ceil(139/(m['area']/n))); X['mist'].append(dict(room=i, type=RS[i].type, area=m['area'], n=n, act=act, Q=act*20., each=m['area']/n))
     Q = max(m['Q'] for m in X['mist']); X['mp'] = dict(Q=Q, p=110., kw=next(k for k in (30, 37, 45, 55, 75, 90, 110) if k >= Q/60000*110e5/.85/.95/1000*1.1), vol=Q*60/1000)
+def outwall(r, y):
+    """0.2 m inside the outer wall of a hall at y; the hall need not be a box"""
+    g = r.fp.intersection(LineString([(-200, y), (200, y)])).bounds; return (g[0]+.2, y) if r.fp.centroid.x < 0 else (g[2]-.2, y)
 def stations(X):
     """manual stations at every way out, hose stations and extinguishers placed so that walking distances hold"""
     for q in X['dk'].values():
@@ -378,7 +381,7 @@ def stations(X):
             for r in d.rooms:
                 if r.area in ('Hangar', 'Bridge'):
                     m = q['rooms'][r.id]; P = grid_points(r.fp, axes(r)[1], 17., 260.) if r.fp.area > 200 else [r.c.coords[0]]; W = [wallward(r, p) for p in P]; q['ext'] += W; q['extroom'].append(r.id)
-                    if r.fp.area > 1000: C = np.array(r.fp.bounds); q['hose'] += [(C[0]+.2 if r.fp.centroid.x < 0 else C[2]-.2, C[1]+12.), (C[0]+.2 if r.fp.centroid.x < 0 else C[2]-.2, C[3]-12.)]; q['pull'] += [(8.2*np.sign(r.fp.centroid.x), 201.5), (8.2*np.sign(r.fp.centroid.x), 237.)]
+                    if r.fp.area > 1000: C = np.array(r.fp.bounds); q['hose'] += [outwall(r, C[1]+12.), outwall(r, C[3]-12.)]; q['pull'] += [(8.2*np.sign(r.fp.centroid.x), 201.5), (8.2*np.sign(r.fp.centroid.x), 237.)]
             if d.no == 1: q['hose'].append((-3.2, 201.6))
             q['walk'] = dict(ext=0, hose=0, pull=0); continue
         rooms = [i for i in q['rooms'] if i in tap]; hs = [min(g, key=lambda n: math.dist(n, p)) for p in q['hose']]; N, big, w1 = cover_nodes(g, rooms, 39., hs); q['hose_n'] = N; q['hose'] = q['hose']+[side(g, n) for n in N[len(hs):]]; q['hoseroom'] = big; N2, big2, w2 = cover_nodes(g, rooms, 23.); q['ext'] = [side(g, n, .35) for n in N2]; q['extroom'] = big2

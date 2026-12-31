@@ -1,0 +1,77 @@
+valve,what,"OP-32-1 runs, OP-32-2 stands","OP-32-2 runs, OP-32-1 stands",pair or note
+XV-49-HM1-1,"Rear engine M1-1, hydrogen",open,open,"moves with XV-49-OM1-1, hard wire"
+XV-49-OM1-1,"Rear engine M1-1, oxygen",open,open,"moves with XV-49-HM1-1, hard wire"
+XV-49-TM1-1,"Rear engine M1-1, tap of the drive gas",open,open,opens over 5 MPa
+XV-49-HM1-2,"Rear engine M1-2, hydrogen",shut,shut,"moves with XV-49-OM1-2, hard wire"
+XV-49-OM1-2,"Rear engine M1-2, oxygen",shut,shut,"moves with XV-49-HM1-2, hard wire"
+XV-49-TM1-2,"Rear engine M1-2, tap of the drive gas",shut,shut,opens over 5 MPa
+XV-49-HM1-3,"Rear engine M1-3, hydrogen",open,open,"moves with XV-49-OM1-3, hard wire"
+XV-49-OM1-3,"Rear engine M1-3, oxygen",open,open,"moves with XV-49-HM1-3, hard wire"
+XV-49-TM1-3,"Rear engine M1-3, tap of the drive gas",open,open,opens over 5 MPa
+XV-49-HM1-4,"Rear engine M1-4, hydrogen",shut,shut,"moves with XV-49-OM1-4, hard wire"
+XV-49-OM1-4,"Rear engine M1-4, oxygen",shut,shut,"moves with XV-49-HM1-4, hard wire"
+XV-49-TM1-4,"Rear engine M1-4, tap of the drive gas",shut,shut,opens over 5 MPa
+XV-49-HM1-5,"Rear engine M1-5, hydrogen",open,open,"moves with XV-49-OM1-5, hard wire"
+XV-49-OM1-5,"Rear engine M1-5, oxygen",open,open,"moves with XV-49-HM1-5, hard wire"
+XV-49-TM1-5,"Rear engine M1-5, tap of the drive gas",open,open,opens over 5 MPa
+XV-49-HM1-6,"Rear engine M1-6, hydrogen",shut,shut,"moves with XV-49-OM1-6, hard wire"
+XV-49-OM1-6,"Rear engine M1-6, oxygen",shut,shut,"moves with XV-49-HM1-6, hard wire"
+XV-49-TM1-6,"Rear engine M1-6, tap of the drive gas",shut,shut,opens over 5 MPa
+XV-49-HM2-1,"Rear engine M2-1, hydrogen",open,open,"moves with XV-49-OM2-1, hard wire"
+XV-49-OM2-1,"Rear engine M2-1, oxygen",open,open,"moves with XV-49-HM2-1, hard wire"
+XV-49-TM2-1,"Rear engine M2-1, tap of the drive gas",open,open,opens over 5 MPa
+XV-49-HM2-2,"Rear engine M2-2, hydrogen",shut,shut,"moves with XV-49-OM2-2, hard wire"
+XV-49-OM2-2,"Rear engine M2-2, oxygen",shut,shut,"moves with XV-49-HM2-2, hard wire"
+XV-49-TM2-2,"Rear engine M2-2, tap of the drive gas",shut,shut,opens over 5 MPa
+XV-49-HM2-3,"Rear engine M2-3, hydrogen",open,open,"moves with XV-49-OM2-3, hard wire"
+XV-49-OM2-3,"Rear engine M2-3, oxygen",open,open,"moves with XV-49-HM2-3, hard wire"
+XV-49-TM2-3,"Rear engine M2-3, tap of the drive gas",open,open,opens over 5 MPa
+XV-49-HM2-4,"Rear engine M2-4, hydrogen",shut,shut,"moves with XV-49-OM2-4, hard wire"
+XV-49-OM2-4,"Rear engine M2-4, oxygen",shut,shut,"moves with XV-49-HM2-4, hard wire"
+XV-49-TM2-4,"Rear engine M2-4, tap of the drive gas",shut,shut,opens over 5 MPa
+XV-49-HM2-5,"Rear engine M2-5, hydrogen",open,open,"moves with XV-49-OM2-5, hard wire"
+XV-49-OM2-5,"Rear engine M2-5, oxygen",open,open,"moves with XV-49-HM2-5, hard wire"
+XV-49-TM2-5,"Rear engine M2-5, tap of the drive gas",open,open,opens over 5 MPa
+XV-49-HM2-6,"Rear engine M2-6, hydrogen",shut,shut,"moves with XV-49-OM2-6, hard wire"
+XV-49-OM2-6,"Rear engine M2-6, oxygen",shut,shut,"moves with XV-49-HM2-6, hard wire"
+XV-49-TM2-6,"Rear engine M2-6, tap of the drive gas",shut,shut,opens over 5 MPa
+XV-49-HL1-1,"Rear engine L1-1, hydrogen",open,open,"moves with XV-49-OL1-1, hard wire"
+XV-49-OL1-1,"Rear engine L1-1, oxygen",open,open,"moves with XV-49-HL1-1, hard wire"
+XV-49-HL1-2,"Rear engine L1-2, hydrogen",shut,shut,"moves with XV-49-OL1-2, hard wire"
+XV-49-OL1-2,"Rear engine L1-2, oxygen",shut,shut,"moves with XV-49-HL1-2, hard wire"
+XV-49-HL2-1,"Rear engine L2-1, hydrogen",shut,shut,"moves with XV-49-OL2-1, hard wire"
+XV-49-OL2-1,"Rear engine L2-1, oxygen",shut,shut,"moves with XV-49-HL2-1, hard wire"
+XV-49-HL2-2,"Rear engine L2-2, hydrogen",open,open,"moves with XV-49-OL2-2, hard wire"
+XV-49-OL2-2,"Rear engine L2-2, oxygen",open,open,"moves with XV-49-HL2-2, hard wire"
+XV-49-HU1-1,"Rear engine U1-1, hydrogen",open,shut,"moves with XV-49-OU1-1, hard wire"
+XV-49-OU1-1,"Rear engine U1-1, oxygen",open,shut,"moves with XV-49-HU1-1, hard wire"
+XV-49-HU1-2,"Rear engine U1-2, hydrogen",shut,open,"moves with XV-49-OU1-2, hard wire"
+XV-49-OU1-2,"Rear engine U1-2, oxygen",shut,open,"moves with XV-49-HU1-2, hard wire"
+XV-32-31,"Oxygen feed, starboard, behind OP-32-1",open,shut,
+XV-32-32,"Oxygen feed, port, behind OP-32-2",shut,open,
+XV-32-42,Cross line LO-36,open,open,only when both pumps stand and all engine valves are shut
+XV-32-43,Cross line LO-36,open,open,only when both pumps stand and all engine valves are shut
+XV-49-HMS1,"Rear group M, starboard, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-HMS2,"Rear group M, starboard, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-OMS1,"Rear group M, starboard, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-OMS2,"Rear group M, starboard, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-HLS1,"Rear group L, starboard, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-HLS2,"Rear group L, starboard, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-OLS1,"Rear group L, starboard, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-OLS2,"Rear group L, starboard, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-HUS1,"Rear group U, starboard, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-HUS2,"Rear group U, starboard, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-OUS1,"Rear group U, starboard, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-OUS2,"Rear group U, starboard, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-HMP1,"Rear group M, port, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-HMP2,"Rear group M, port, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-OMP1,"Rear group M, port, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-OMP2,"Rear group M, port, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-HLP1,"Rear group L, port, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-HLP2,"Rear group L, port, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-OLP1,"Rear group L, port, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-OLP2,"Rear group L, port, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-HUP1,"Rear group U, port, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-HUP2,"Rear group U, port, valve 2, y -458",open,open,"group valve, stays open"
+XV-49-OUP1,"Rear group U, port, valve 1, y -458",open,open,"group valve, stays open"
+XV-49-OUP2,"Rear group U, port, valve 2, y -458",open,open,"group valve, stays open"

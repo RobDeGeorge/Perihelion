@@ -49,7 +49,7 @@ def runs(): return [(SYS(t), t, p, OD[d]) for t, d, p in pipes()]
 # ------------------------------------------------ the network
 R3 = lambda p: tuple(round(v, 2) for v in p)
 HALLS = [('hold', 'Main cargo hold', 10685., (45.5, 313., ZH), ('FM-23-S1', 'FM-23-P1', 'FM-23-T1')), ('fab', 'Fabrication hall', 7197., (-46.2, 190., ZFB), ('FM-23-S4', 'FM-23-P4')), ('veh', 'Vehicle hold', 10706., (69.4, YV1, ZV), ('FM-29-S2', 'FM-29-P2')), ('cold', 'Cold store, at the valves', 6433., (49., 260., -21.), ('FM-29-S3', 'FM-29-P3')), ('fore', 'Fore stores', 10575., (0., YA, ZL), ('FM-29-T2',)), ('spine', 'Spine cargo bay, last zone', 9851., (XB, -169., ZB), ('FM-26-S', 'FM-26-P'))]          # L/min from F-204 to F-212; the far end; pipes in the hall itself
-NEED = 2.8          # bar at the pipe under the roof: 2.0 at the nozzle, 0.8 in zone valve and branch, as on F-204; cold store: see cold_need
+NEED = 2.8          # bar at the pipe under the roof: 2.0 at the nozzle, 0.8 in the feed of a zone with its valves, as on F-204; cold store: see cold_need
 COLD = 4.3          # bar at the dry valves: 2.0 at a head, 1.3 for 13 m of height, 1.0 for the dry pipes, assumed
 ZLOW = 7.25         # water in the tank when the fire is over, F-213
 FIT = 1.3           # length for bends and valves
@@ -101,38 +101,35 @@ def _at(P, u):
         if u <= L+1e-6: return tuple(round(p+(q-p)*u/L, 2) for p, q in zip(a, b))
         u -= L
     return P[-1]
-BR = N(dn=150, valve=.35, budget=.8)          # branch to a zone; bar in the zone valve, assumed; bar allowed for both
+BR = N(dn=150, valve=.25, budget=.8, kgm=OD)          # feed of a zone; bar in the hand valve and the non-return valve, assumed; bar allowed for valves and pipe together
 @functools.lru_cache(None)
 def zones():
-    """which zone hangs on which piece of main: {hall: N(n zones, m2 of one, feeds [(zone, point on the main, piece)], cut [(DN, point)] valves between the pieces, per zones on a piece at most, lost m2, far m of the longest branch, dp bar)}. Zones i across the ship from port, j to the bow"""
+    """every zone hangs on two pieces of main at once, each feed with a hand valve (open, position switch) and a non-return valve: {hall: N(n zones, area of one, feeds [(zone, (point, point), middle)], far m of the longest feed, dp bar, q L/min, m of pipe, both: zones with both feeds on one piece)}. Zones i across the ship from port, j to the bow"""
     from scipy.optimize import linear_sum_assignment
-    H, V, F, S, FO = HL.HOLD, HL.VEH, HL.FAB, HL.SPINE, HL.FORE; o = {}; U = {t.split(' ')[0]: (d, q) for t, d, q in sides()}
-    def grid(x0, x1, y0, y1, nx, ny): return {(i, j): (x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)}, (x1-x0)/nx, (y1-y0)/ny
-    near = lambda a, b: a != b and a[0] == b[0] and max(abs(a[1][0]-b[1][0]), abs(a[1][1]-b[1][1])) == 1
-    def put(name, dn, lines, area, dx, dy):
-        """lines: [(points of the main, [[zones of one piece], ...] in their order along it, {zone: middle})]"""
-        feeds, cut, k = [], [], 0; far = 0.
-        for P, G, C in lines:
-            L = plen(P); n = sum(len(g) for g in G); w = L/n; i = 0
-            for g in G:
-                for z in g: p = _at(P, (i+.5)*w); i += 1; feeds.append((z, p, k)); far = max(far, abs(p[0]-C[z][0])+abs(p[1]-C[z][1])+6.)
-                k += 1
-                if i < n: cut.append((dn, _at(P, i*w)))
-        per = {}; [per.setdefault(k_, []).append(z) for z, p, k_ in feeds]; bad = [(a, b) for q in per.values() for a in q for b in q if near(a, b)]; m = max(len(q) for q in per.values()); q = area*FC.HZ['EH1'].density; dp = FC.hazen(q, idn(BR.dn))*far*FIT+BR.valve
-        o[name] = N(n=len(feeds), area=area, feeds=feeds, cut=cut, per=m, pieces=len(per), lost=m*area, far=far, dp=dp, q=q)
-        check(not bad, f'{name}: no two zones side by side hang on the same piece of main', 'none'); check(dp <= BR.budget, f'{name}: loss in the longest branch DN {BR.dn} and its zone valve, bar at most {BR.budget}', f'{dp:.2f}, {far:.0f} m')
-    C, dx, dy = grid(-H['hx'], H['hx'], H['y0'], H['y1'], 6, 8); L_ = []
-    for k, sd in ((1, 'S'), (-1, 'P')): zz = [(sd, (i, j)) for j in range(8) for i in range(6) if (i+j) % 2 == (k > 0)]; L_.append(([(k*45.5, H['y0']+dy*0+1.2, ZH), (k*45.5, 358.6, ZH)], [[('h', z[1])] for z in zz], {('h', z[1]): C[z[1]] for z in zz}))
-    put('Main cargo hold', 250, L_, dx*dy, dx, dy); L_ = []
-    for k in (1, -1):
-        C, dx, dy = grid(*sorted((k*V['x0'], k*V['x1'])), V['y0'], V['y1'], 5, 6); P = [(k*x, y, ZV) for x, y in ((69.4, YV0), (69.4, YV1), (7.6, YV1), (7.6, 233.))]; Z = list(C); B = [_at(P, (i+.5)*plen(P)/30) for i in range(30)]; r, c = linear_sum_assignment([[abs(b[0]-C[z][0])+abs(b[1]-C[z][1]) for z in Z] for b in B]); L_.append((P, [[(k, Z[i])] for i in c], {(k, z): v for z, v in C.items()}))
-    put('Vehicle hold', 250, L_, dx*dy, dx, dy); L_ = []; C, dx, dy = grid(-F['hx'], F['hx'], F['y0'], F['y1'], 8, 4)
-    for k in (1, -1):
-        zz = [[i for i in range(8) if (i+j) % 2 == (k > 0)] for j in range(4)]; L_.append(([(k*46.2, 154.9, ZFB), (k*46.2, 190., ZFB)], [[('f', (i, j)) for i in g] for j, q in enumerate(zz) for g in (q[:2], q[2:])], {('f', z): v for z, v in C.items()}))
-    put('Fabrication hall', 200, L_, dx*dy, dx, dy); C, dx, dy = grid(-FO['x'], FO['x'], FO['y0'], FO['y1'], 6, 2); put('Fore stores', 250, [([(-XD, YA, ZL), (XD, YA, ZL)], [[('s', (i, j))] for i in range(6) for j in (0, 1)], {('s', z): v for z, v in C.items()})], dx*dy, dx, dy); L_ = []
-    for k in (1, -1):
-        C, dx, dy = grid(*sorted((k*S['x0'], k*S['x1'])), S['y0'], S['y1'], 2, 18); G = [[(i, 4*m+a), (i, 4*m+a+2)] for m in range(4) for a in (0, 1) for i in (0, 1)]+[[(i, j)] for j in (16, 17) for i in (0, 1)]; L_.append(([(k*XB, -169., ZB), (k*XB, 127., ZB)], [[(k, z) for z in g] for g in G], {(k, z): v for z, v in C.items()}))
-    put('Spine cargo bays', 300, L_, dx*dy, dx, dy); return o
+    H, V, F, S, FO = HL.HOLD, HL.VEH, HL.FAB, HL.SPINE, HL.FORE; o = {}; SC, E_, deg = sections(); own = {i: k for k, (t, s) in enumerate(SC) for i in s}
+    def grid(x0, x1, y0, y1, nx, ny): return {(i, j): (x0+(i+.5)*(x1-x0)/nx, y0+(j+.5)*(y1-y0)/ny) for i in range(nx) for j in range(ny)}, (x1-x0)/nx*(y1-y0)/ny
+    def piece(p):
+        for i, (a, b, *r) in enumerate(E_):
+            L = math.dist(a, b)
+            if L > .01 and abs(math.dist(a, p)+math.dist(p, b)-L) < 2e-3: return own[i]
+        raise ValueError(p)
+    def put(name, sets, area):
+        """sets: [({zone: middle}, line, line)]: the feeds of a zone start at the nearest free places of the two lines"""
+        feeds, far, m, bad = [], 0., 0., 0
+        for C, *P in sets:
+            Z = list(C); at = []
+            for p in P: B = [_at(p, (i+.5)*plen(p)/len(Z)) for i in range(len(Z))]; r, c = linear_sum_assignment([[(abs(b[0]-C[z][0])+abs(b[1]-C[z][1]))**2 for z in Z] for b in B]); at.append({Z[k]: B[i] for i, k in zip(r, c)})
+            for z in Z:
+                f = tuple(q[z] for q in at); feeds.append((z, f, C[z])); L = [abs(p[0]-C[z][0])+abs(p[1]-C[z][1])+6. for p in f]; far = max(far, *L); m += sum(L); bad += piece(f[0]) == piece(f[1])
+        q = area*FC.HZ['EH1'].density; dp = FC.hazen(q, idn(BR.dn))*far*FIT+BR.valve; o[name] = N(n=len(feeds), area=area, feeds=feeds, far=far, dp=dp, q=q, m=m, both=bad)
+        check(not bad, f'{name}: every zone hangs on two pieces of main with a motor valve between them; zones that do not', bad); check(dp <= BR.budget, f'{name}: loss in the longest feed DN {BR.dn} with its valves, bar at most {BR.budget}', f'{dp:.2f}, {far:.0f} m')
+    C, a = grid(-H['hx'], H['hx'], H['y0'], H['y1'], 6, 8); put('Main cargo hold', [(C, *[[(k*45.5, 267.2, ZH), (k*45.5, YF, ZH)] for k in (1, -1)])], a); L_ = []
+    for k in (1, -1): C, a = grid(*sorted((k*V['x0'], k*V['x1'])), V['y0'], V['y1'], 5, 6); L_.append(({(k, z): v for z, v in C.items()}, [(k*XD, YV0, ZV), (k*69.4, YV0, ZV), (k*69.4, YV1, ZV)], [(k*49., YV1, ZV), (k*7.6, YV1, ZV), (k*7.6, 233., ZV)]))
+    put('Vehicle hold', L_, a); C, a = grid(-F['hx'], F['hx'], F['y0'], F['y1'], 8, 4); put('Fabrication hall', [(C, *[[(k*46.2, 154.9, ZFB), (k*46.2, 190., ZFB)] for k in (1, -1)])], a)
+    C, a = grid(-FO['x'], FO['x'], FO['y0'], FO['y1'], 6, 2); put('Fore stores', [(C, *[[(k*XD, YA, ZL), (k*.5, YA, ZL)] for k in (1, -1)])], a); L_ = []
+    for k in (1, -1): C, a = grid(*sorted((k*S['x0'], k*S['x1'])), S['y0'], S['y1'], 2, 18); L_.append(({(k, z): v for z, v in C.items()}, *[[(e*XB, -168.5, ZB), (e*XB, 126.5, ZB)] for e in (1, -1)]))
+    put('Spine cargo bays', L_, a); return o
+def hand_valves(): return 2*sum(q.n for q in zones().values())
 def valves():
     """[(tag, DN, x, y, z, place)]: 0.8 m from the tee on each arm of 200 mm and more; one in the middle of each long piece"""
     S, E_, deg = sections(); o = []
@@ -142,7 +139,6 @@ def valves():
             for i in A:
                 a, b, d, L, t = E_[i]; w = b if a == v else a; u = [(q-p)/L for p, q in zip(v, w)]; e = min(.8, L*.4); o.append((d, *[round(p+e*q, 2) for p, q in zip(v, u)], t))
         elif v in DIV: o.append((E_[A[0]][2], *v, E_[A[0]][4]))
-    o += [(d, *v, f'x zone valve {h}') for h, q in zones().items() for d, v in q.cut]
     m = {}; out = []
     for d, x, y, z, t in o: s = 'S' if x > .01 else 'P' if x < -.01 else 'M'; m[s] = m.get(s, 0)+1; out.append((f'FV-22-{s}{m[s]:03d}', d, x, y, z, t.split(' ', 1)[1]))
     return out
