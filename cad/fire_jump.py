@@ -20,9 +20,11 @@ DISC_P = 20.                                    # kPa at which the disc of the d
 PANEL = 2*4.2*2*2.65; HOLE = .6                 # m2 of one outboard panel in the 3D model, flow factor
 CAB = (-7., 7., -261.7, -254.)                  # control cab over the corridor
 (SX, SY), (EX_, EY_) = J['switch'], E['switch']          # switch rooms, floor -36, 4 x 3 x 3 m
+import plumb_jump as PJ
 from plumb_jump import FW1; YW = -193.5 if FW1 else -190.2          # face of the front wall of the hall (S-150)
 X = None; XJ, YJ, ZJ = 37.5, -261.25, 9.6                 # main of the jump hall: where it comes through the aft wall, how it runs along that wall over the cab
 sg_ = lambda L: [(k*x, y, z, *n) for k in (1, -1) for x, y, z, *n in L]
+HXB = (20., -260.7)          # racks HXB-S and -P of set M on floor -36 at the aft wall: helium and xenon, 400 kg each, 2.2 x 1.5 x 3 m
 ex = lambda k, r: k*(XC+r)                      # x of a place in an energy hall from its distance to the axis of the nacelle, positive outboard
 # ------------------------------------------------ places
 HOSE = dict(JMP=[(k*37.1, y, z) for z in (G0, F0) for y in (-253., -221.) for k in (1, -1)]+[(-10.5, YJ-.3, F0), *([(37.1, -194.1, F0), (-37.1, -194.1, F0)] if FW1 else [(11., -190.75, F0)])], ENS=[(ex(1, -13.4), y, z) for z in EZ[::-1] for y in (-139.4, -117.6)], ENP=[(ex(-1, -13.4), y, z) for z in EZ[::-1] for y in (-139.4, -117.6)],
@@ -37,6 +39,7 @@ def places():
         GO=[(k*37.2, y, 1.5, 'at 1.5 m on the gallery: helium takes the air away') for k in (1, -1) for y in (-251.8, -203.8)]+[(k*x, y, top-.4, 'under the roof: helium gathers here') for k in (1, -1) for x, y in ((19., -226.),)]+[(0., -255., 6.4, 'in the control cab')]+[(k*24.4, -258.2, F0+1.5, 'at the helium cold boxes and compressors') for k in (1, -1)],
         S=[(-3.6, -257.8, 8.8, 'control cab, ceiling'), (3.6, -257.8, 8.8, 'control cab, ceiling')], H=[(k*(SX-.3), SY-1, -25.4, 'heat cable in the square duct of the bars') for k in (1, -1)]+[(k*SX, SY+1.2, F0+2.7, 'switch room, ceiling') for k in (1, -1)])
     o['JMP']['AS'] += [(k*(SX+.9), SY+1.6, F0+2.2, 'switch room: sampling pipe in the cabinets and under the floor') for k in (1, -1)]; o['JMP']['S'] += [(k*SX, SY-.6, F0+2.7, 'switch room, ceiling') for k in (1, -1)]; o['JMP']['GO'] += [(k*(SX-.9), SY+1.6, F0+1.5, 'switch room: nitrogen takes the air away') for k in (1, -1)]
+    o['JMP']['GO'] += [(k*(HXB[0]+1.4), HXB[1]+1., F0+.3, 'at the foot of the bottles of helium and xenon, set M: heavier than air') for k in (1, -1)]+[(k*(PJ.XS-1.2), PJ.YS, F0+.3, 'beside the pit: helium with xenon gathers low') for k in (1, -1)]
     for c, k in (('ENS', 1), ('ENP', -1)):
         o[c] = dict(AS=[(ex(k, -5.), -126., E['z1']-.5, 'sampling pipes under the roof and under both galleries')], VF=[(ex(k, -13.3), y, z+3.4, 'camera and infrared along the wells') for z, y in zip(EZ, (-149.3, -100.7, -149.3))], GO=[(ex(k, -13.3), y, z+1.5, 'at 1.5 m: helium or nitrogen takes the air away') for z, y in zip(EZ, (-141., -107.6, -141.))]+[(ex(k, -5.), -147., E['z1']-.6, 'under the roof: helium gathers here')],
                     H=[(ex(k, 1.5), -125., z, 'heat cable in the square duct of the bars') for z in (-24.8, -12.8)]+[(ex(k, EX_+1.2), EY_, F0+2.7, 'switch room, ceiling')], S=[(ex(k, EX_-.6), EY_, F0+2.7, 'switch room, ceiling')])

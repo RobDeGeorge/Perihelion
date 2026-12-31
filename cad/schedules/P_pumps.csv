@@ -1,7 +1,7 @@
 tag,room,use,n,stby,Q,dp,typ,abs,kw,ess,zone
 BP-13-1,13TC03,"Domestic booster, tower high",3,1,3.8684401500000005,739.2025741836021,"Vertical multistage, speed control",5.295483179546667,7.5,critical,HZ
 BP-13-2,13TC03,"Domestic booster, tower low",3,1,7.97366634,544.7257550164616,"Vertical multistage, speed control",8.0434470690849,11.0,critical,LZ
-BP-06-1,06RC03,"Domestic booster, reactor housing",3,1,3.123712,463.1375328217378,"Vertical multistage, speed control",2.679089386899363,4.0,critical,AZ
+BP-06-1,06RC03,"Domestic booster, reactor housing",3,1,3.152107,463.4851569295863,"Vertical multistage, speed control",2.705471865840458,4.0,critical,AZ
 TP-23-1,23EV01,Transfer to the aft break tank,2,1,0.18841643146209147,578.2342346267359,Vertical multistage,0.20175709451404314,0.37,critical,
 HCP-13-1,13TC03,"Hot water circulation, tower high",2,1,1.87,105.31550626991364,"Wet rotor, stainless",0.5626857049278244,0.75,critical,HZ
 HCP-13-2,13TC03,"Hot water circulation, tower low",2,1,3.91,188.97941466726468,"Wet rotor, stainless",2.1111700324257288,3.0,critical,LZ
@@ -13,11 +13,11 @@ DP-36-1,36HV01,Soil transfer from VS-36 to deck 24,2,1,0.9,613.8798379107565,"Pr
 DP-38-1,38HC03,Soil lift to VS-36,2,1,0.9,223.1230226080938,"Progressive cavity, macerator inlet",0.502026800868211,0.75,critical,
 DP-06-1,06RC03,Soil transfer from VS-06 to deck 24,2,1,0.9,266.50253349186346,"Progressive cavity, macerator inlet",0.5996307003566927,0.75,critical,
 DP-24A-1,24EN116,Vacuum tank to screen,2,1,2.0,150.0,"Progressive cavity, macerator inlet",0.7499999999999999,1.1,critical,
-VP-24A-1,24EN116,"Vacuum pumps, VS-24A",3,1,24.560015103811537,58.0,"Liquid ring, sealed on treated water",6.474913072823042,7.5,critical,
+VP-24A-1,24EN116,"Vacuum pumps, VS-24A",3,1,24.640015103811535,58.0,"Liquid ring, sealed on treated water",6.496003981913951,7.5,critical,
 VP-24B-1,24EN116,"Vacuum pumps, VS-24B",3,1,16.07219780532296,58.0,"Liquid ring, sealed on treated water",4.237215785039689,5.5,critical,
 VP-36-1,36HV01,"Vacuum pumps, VS-36",3,1,2.1163499999999997,58.0,"Liquid ring, sealed on treated water",0.5579468181818181,0.75,critical,
 VP-38-1,38HC03,"Vacuum pumps, VS-38",3,1,0.37250000000000005,58.0,"Liquid ring, sealed on treated water",0.09820454545454546,0.37,critical,
-VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.572555780432756,58.0,"Liquid ring, sealed on treated water",2.523673796659545,3.0,critical,
+VP-06-1,06RC03,"Vacuum pumps, VS-06",3,1,9.612555780432757,58.0,"Liquid ring, sealed on treated water",2.5342192512049992,3.0,critical,
 MP-24-1,24EN116,Membrane suction,2,1,0.5514771541950112,60.0,Rotary lobe,0.061275239355001246,0.37,critical,
 RP-24-1,24EN113,Reverse osmosis feed,2,1,0.5432049968820861,1500.0,High pressure multistage,1.508902769116906,2.2,critical,
 PP-24-1,24EN113,Product up to the test tanks on deck 13,2,1,0.8411212576279902,575.7556458086084,Horizontal multistage,0.8968153942388006,1.1,critical,

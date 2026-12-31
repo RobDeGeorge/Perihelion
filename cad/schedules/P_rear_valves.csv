@@ -73,8 +73,8 @@ XV-49-TM2-3,"Rear engine M2-3, tap of the drive gas","hydrogen, warm gas",25,"ni
 XV-49-TM2-4,"Rear engine M2-4, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
 XV-49-TM2-5,"Rear engine M2-5, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
 XV-49-TM2-6,"Rear engine M2-6, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
-XV-32-60,"Helium for the start of LP-32, starboard",helium,25,"nitrogen, spring",shuts
-XV-32-61,"Helium for the start of LP-32, port",helium,25,"nitrogen, spring",shuts
+XV-32-84,"Helium for the start of LP-32, starboard",helium,25,"nitrogen, spring",shuts
+XV-32-85,"Helium for the start of LP-32, port",helium,25,"nitrogen, spring",shuts
 PV-32-11,Surplus gas of HT-32-1 to the vent,hydrogen vent,80,pressure,works
 PV-32-12,Surplus gas of HT-32-2 to the vent,hydrogen vent,80,pressure,works
 PV-32-13,Surplus gas of HT-32-3 to the vent,hydrogen vent,80,pressure,works
@@ -93,7 +93,7 @@ BD-49-M2-3,"Burst disc on the tap of rear engine M2-3, 8.5 MPa",hydrogen vent,50
 BD-49-M2-4,"Burst disc on the tap of rear engine M2-4, 8.5 MPa",hydrogen vent,50,pressure,works
 BD-49-M2-5,"Burst disc on the tap of rear engine M2-5, 8.5 MPa",hydrogen vent,50,pressure,works
 BD-49-M2-6,"Burst disc on the tap of rear engine M2-6, 8.5 MPa",hydrogen vent,50,pressure,works
-XV-32-62,"Seal gas of OP-32-1, beside a hand valve and a reducer",helium,20,spring,opens
-XV-32-63,"Seal gas of OP-32-2, beside a hand valve and a reducer",helium,20,spring,opens
+XV-32-86,"Seal gas of OP-32-1, beside a hand valve and a reducer",helium,20,spring,opens
+XV-32-87,"Seal gas of OP-32-2, beside a hand valve and a reducer",helium,20,spring,opens
 HV-32-41D,"Drain of the seal of OP-32-1, locked open; shut only for work on the pump",oxygen vent,25,hand,stays
 HV-32-42D,"Drain of the seal of OP-32-2, locked open; shut only for work on the pump",oxygen vent,25,hand,stays

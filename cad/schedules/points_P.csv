@@ -1059,6 +1059,328 @@ OT-32-1,pressure over boiling,AI,kPa,under 10: boiler on
 HT-32-5,"gas in the mesh channel, hydrogen",AI,%,"capacitance in the outlet; over 5: other unit takes over by the cross line, channel is wetted again"
 HT-32-5,mass in the drum,AI,t,two of three; under the lock: tank valve to the engines shuts and stays shut
 HT-32-5,pressure over boiling,AI,kPa,under 10: boiler on
+JPO-32-S1,run,DO,,"turn, push; from the battery"
+JPO-32-S1,cold,AI,K,pump starts only when it is cold
+JPO-32-S1,pressure,AI,MPa,1.2
+JPO-32-S2,run,DO,,"turn, push; from the battery"
+JPO-32-S2,cold,AI,K,pump starts only when it is cold
+JPO-32-S2,pressure,AI,MPa,1.2
+JPH-32-S1,run,DO,,"turn, push; from the battery"
+JPH-32-S1,cold,AI,K,pump starts only when it is cold
+JPH-32-S1,pressure,AI,MPa,1.2
+JPH-32-S2,run,DO,,"turn, push; from the battery"
+JPH-32-S2,cold,AI,K,pump starts only when it is cold
+JPH-32-S2,pressure,AI,MPa,1.2
+JPO-32-P1,run,DO,,"turn, push; from the battery"
+JPO-32-P1,cold,AI,K,pump starts only when it is cold
+JPO-32-P1,pressure,AI,MPa,1.2
+JPO-32-P2,run,DO,,"turn, push; from the battery"
+JPO-32-P2,cold,AI,K,pump starts only when it is cold
+JPO-32-P2,pressure,AI,MPa,1.2
+JPH-32-P1,run,DO,,"turn, push; from the battery"
+JPH-32-P1,cold,AI,K,pump starts only when it is cold
+JPH-32-P1,pressure,AI,MPa,1.2
+JPH-32-P2,run,DO,,"turn, push; from the battery"
+JPH-32-P2,cold,AI,K,pump starts only when it is cold
+JPH-32-P2,pressure,AI,MPa,1.2
+XV-32-72,order,DO,,stays without power
+XV-32-72,open and shut,DI,,
+XV-32-73,order,DO,,stays without power
+XV-32-73,open and shut,DI,,
+XV-32-74,order,DO,,stays without power
+XV-32-74,open and shut,DI,,
+XV-32-75,order,DO,,stays without power
+XV-32-75,open and shut,DI,,
+XV-32-76,order,DO,,stays without power
+XV-32-76,open and shut,DI,,
+XV-32-77,order,DO,,stays without power
+XV-32-77,open and shut,DI,,
+XV-32-78,order,DO,,stays without power
+XV-32-78,open and shut,DI,,
+XV-32-79,order,DO,,stays without power
+XV-32-79,open and shut,DI,,
+XV-32-80,order,DO,,stays without power
+XV-32-80,open and shut,DI,,
+XV-32-81,order,DO,,stays without power
+XV-32-81,open and shut,DI,,
+XV-32-82,order,DO,,stays without power
+XV-32-82,open and shut,DI,,
+XV-32-83,order,DO,,stays without power
+XV-32-83,open and shut,DI,,
+XV-49-1,order,DO,,shuts without power
+XV-49-1,open and shut,DI,,
+XV-49-2,order,DO,,shuts without power
+XV-49-2,open and shut,DI,,
+XV-49-3,order,DO,,shuts without power
+XV-49-3,open and shut,DI,,
+XV-49-4,order,DO,,shuts without power
+XV-49-4,open and shut,DI,,
+XV-49-5,order,DO,,shuts without power
+XV-49-5,open and shut,DI,,
+XV-49-6,order,DO,,shuts without power
+XV-49-6,open and shut,DI,,
+XV-49-7,order,DO,,shuts without power
+XV-49-7,open and shut,DI,,
+XV-49-8,order,DO,,shuts without power
+XV-49-8,open and shut,DI,,
+XV-49-11,order,DO,,shuts without power
+XV-49-11,open and shut,DI,,
+XV-49-12,order,DO,,shuts without power
+XV-49-12,open and shut,DI,,
+XV-49-13,order,DO,,shuts without power
+XV-49-13,open and shut,DI,,
+XV-49-14,order,DO,,shuts without power
+XV-49-14,open and shut,DI,,
+XV-49-15,order,DO,,shuts without power
+XV-49-15,open and shut,DI,,
+XV-49-16,order,DO,,shuts without power
+XV-49-16,open and shut,DI,,
+XV-49-17,order,DO,,shuts without power
+XV-49-17,open and shut,DI,,
+XV-49-18,order,DO,,shuts without power
+XV-49-18,open and shut,DI,,
+XV-49-19,order,DO,,shuts without power
+XV-49-19,open and shut,DI,,
+XV-49-20,order,DO,,shuts without power
+XV-49-20,open and shut,DI,,
+XV-49-21,order,DO,,shuts without power
+XV-49-21,open and shut,DI,,
+XV-49-22,order,DO,,shuts without power
+XV-49-22,open and shut,DI,,
+XV-49-23,order,DO,,shuts without power
+XV-49-23,open and shut,DI,,
+XV-49-24,order,DO,,shuts without power
+XV-49-24,open and shut,DI,,
+XV-49-25,order,DO,,shuts without power
+XV-49-25,open and shut,DI,,
+XV-49-26,order,DO,,shuts without power
+XV-49-26,open and shut,DI,,
+pod BSU,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod BSU,hydrogen pressure,AI,MPa,the same
+pod BSU,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod BSU,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod BSU,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod BSU,gas bottles,AI,MPa,"20 full, 3 empty"
+pod BSU,vacuum of the jackets,AI,Pa,rises: leak
+pod BSL,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod BSL,hydrogen pressure,AI,MPa,the same
+pod BSL,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod BSL,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod BSL,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod BSL,gas bottles,AI,MPa,"20 full, 3 empty"
+pod BSL,vacuum of the jackets,AI,Pa,rises: leak
+pod BPU,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod BPU,hydrogen pressure,AI,MPa,the same
+pod BPU,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod BPU,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod BPU,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod BPU,gas bottles,AI,MPa,"20 full, 3 empty"
+pod BPU,vacuum of the jackets,AI,Pa,rises: leak
+pod BPL,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod BPL,hydrogen pressure,AI,MPa,the same
+pod BPL,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod BPL,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod BPL,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod BPL,gas bottles,AI,MPa,"20 full, 3 empty"
+pod BPL,vacuum of the jackets,AI,Pa,rises: leak
+pod SSU,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod SSU,hydrogen pressure,AI,MPa,the same
+pod SSU,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod SSU,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod SSU,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod SSU,gas bottles,AI,MPa,"20 full, 3 empty"
+pod SSU,vacuum of the jackets,AI,Pa,rises: leak
+pod SSL,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod SSL,hydrogen pressure,AI,MPa,the same
+pod SSL,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod SSL,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod SSL,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod SSL,gas bottles,AI,MPa,"20 full, 3 empty"
+pod SSL,vacuum of the jackets,AI,Pa,rises: leak
+pod SPU,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod SPU,hydrogen pressure,AI,MPa,the same
+pod SPU,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod SPU,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod SPU,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod SPU,gas bottles,AI,MPa,"20 full, 3 empty"
+pod SPU,vacuum of the jackets,AI,Pa,rises: leak
+pod SPL,oxygen pressure,AI,MPa,"under 0.4 at two of three: both valves of the pod shut, own box"
+pod SPL,hydrogen pressure,AI,MPa,the same
+pod SPL,"chamber pressure, each bell",AI,MPa,no flame in 0.5 s: valves of the jet shut
+pod SPL,"bell temperature, each bell",AI,degC,"high: thrust down, the turn takes longer"
+pod SPL,"igniter, each bell",DO,,"two sparks each, 24 V"
+pod SPL,gas bottles,AI,MPa,"20 full, 3 empty"
+pod SPL,vacuum of the jackets,AI,Pa,rises: leak
+airlock 23ES01,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23ES01,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23ES01,filling pump,DO,,stops at 6.2 MPa
+airlock 23ES01,suit oxygen,AI,MPa,6.2
+airlock 23ES03,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23ES03,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23ES03,filling pump,DO,,stops at 6.2 MPa
+airlock 23ES03,suit oxygen,AI,MPa,6.2
+airlock 23ES05,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23ES05,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23ES05,filling pump,DO,,stops at 6.2 MPa
+airlock 23ES05,suit oxygen,AI,MPa,6.2
+airlock 23ES09,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23ES09,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23ES09,filling pump,DO,,stops at 6.2 MPa
+airlock 23ES09,suit oxygen,AI,MPa,6.2
+airlock 23EP01,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23EP01,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23EP01,filling pump,DO,,stops at 6.2 MPa
+airlock 23EP01,suit oxygen,AI,MPa,6.2
+airlock 23EP03,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23EP03,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23EP03,filling pump,DO,,stops at 6.2 MPa
+airlock 23EP03,suit oxygen,AI,MPa,6.2
+airlock 23EP05,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23EP05,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23EP05,filling pump,DO,,stops at 6.2 MPa
+airlock 23EP05,suit oxygen,AI,MPa,6.2
+airlock 23EP09,pressure in the lock,AI,kPa,both hatches locked while it differs from the other side by over 1
+airlock 23EP09,oxygen in the lock,AI,%,under 19.5 or over 23.5: alarm
+airlock 23EP09,filling pump,DO,,stops at 6.2 MPa
+airlock 23EP09,suit oxygen,AI,MPa,6.2
+dock starboard,pressure in the neck,AI,kPa,hatch opens only within 1 of the ship
+dock starboard,leak of the seal,AI,Pa,watched 10 min before the hatch opens
+dock port,pressure in the neck,AI,kPa,hatch opens only within 1 of the ship
+dock port,leak of the seal,AI,Pa,watched 10 min before the hatch opens
+pad 1,hydrogen in the air,AI,%,"0.4 alarm, 1.0 shuts all pads: two of three"
+pad 1,oxygen in the air,AI,%,over 23.5 or under 19.5: shuts
+pad 1,cold in the tray,AI,degC,under -40: shuts
+pad 1,hose pulled,DI,,shuts
+pad 1,earth cable on,DI,,no fuel without it
+pad 1,emergency stop,DI,,"by wire: valves of the pad and of the side, thruster pumps"
+pad 1,pressure at the hose,AI,MPa,
+pad 2,hydrogen in the air,AI,%,"0.4 alarm, 1.0 shuts all pads: two of three"
+pad 2,oxygen in the air,AI,%,over 23.5 or under 19.5: shuts
+pad 2,cold in the tray,AI,degC,under -40: shuts
+pad 2,hose pulled,DI,,shuts
+pad 2,earth cable on,DI,,no fuel without it
+pad 2,emergency stop,DI,,"by wire: valves of the pad and of the side, thruster pumps"
+pad 2,pressure at the hose,AI,MPa,
+pad 3,hydrogen in the air,AI,%,"0.4 alarm, 1.0 shuts all pads: two of three"
+pad 3,oxygen in the air,AI,%,over 23.5 or under 19.5: shuts
+pad 3,cold in the tray,AI,degC,under -40: shuts
+pad 3,hose pulled,DI,,shuts
+pad 3,earth cable on,DI,,no fuel without it
+pad 3,emergency stop,DI,,"by wire: valves of the pad and of the side, thruster pumps"
+pad 3,pressure at the hose,AI,MPa,
+pad 4,hydrogen in the air,AI,%,"0.4 alarm, 1.0 shuts all pads: two of three"
+pad 4,oxygen in the air,AI,%,over 23.5 or under 19.5: shuts
+pad 4,cold in the tray,AI,degC,under -40: shuts
+pad 4,hose pulled,DI,,shuts
+pad 4,earth cable on,DI,,no fuel without it
+pad 4,emergency stop,DI,,"by wire: valves of the pad and of the side, thruster pumps"
+pad 4,pressure at the hose,AI,MPa,
+pad 5,hydrogen in the air,AI,%,"0.4 alarm, 1.0 shuts all pads: two of three"
+pad 5,oxygen in the air,AI,%,over 23.5 or under 19.5: shuts
+pad 5,cold in the tray,AI,degC,under -40: shuts
+pad 5,hose pulled,DI,,shuts
+pad 5,earth cable on,DI,,no fuel without it
+pad 5,emergency stop,DI,,"by wire: valves of the pad and of the side, thruster pumps"
+pad 5,pressure at the hose,AI,MPa,
+pad 6,hydrogen in the air,AI,%,"0.4 alarm, 1.0 shuts all pads: two of three"
+pad 6,oxygen in the air,AI,%,over 23.5 or under 19.5: shuts
+pad 6,cold in the tray,AI,degC,under -40: shuts
+pad 6,hose pulled,DI,,shuts
+pad 6,earth cable on,DI,,no fuel without it
+pad 6,emergency stop,DI,,"by wire: valves of the pad and of the side, thruster pumps"
+pad 6,pressure at the hose,AI,MPa,
+medical gases 10TS01,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 10TS01,medical air,AI,kPa,the same
+medical gases 10TS01,vacuum,AI,kPa,over -40: alarm
+medical gases 10TS06,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 10TS06,medical air,AI,kPa,the same
+medical gases 10TS06,vacuum,AI,kPa,over -40: alarm
+medical gases 10TP01,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 10TP01,medical air,AI,kPa,the same
+medical gases 10TP01,vacuum,AI,kPa,over -40: alarm
+medical gases 10TP06,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 10TP06,medical air,AI,kPa,the same
+medical gases 10TP06,vacuum,AI,kPa,over -40: alarm
+medical gases 10TA01,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 10TA01,medical air,AI,kPa,the same
+medical gases 10TA01,vacuum,AI,kPa,over -40: alarm
+medical gases 06RS08,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 06RS08,medical air,AI,kPa,the same
+medical gases 06RS08,side of the bottles empty,DI,,
+medical gases 23EN41,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 23EN41,medical air,AI,kPa,the same
+medical gases 23EN41,side of the bottles empty,DI,,
+medical gases 23EN45,oxygen,AI,kPa,"345, 20 % off: alarm at the bed and at the medbay desk"
+medical gases 23EN45,medical air,AI,kPa,the same
+medical gases 23EN45,side of the bottles empty,DI,,
+XV-23ES01-1,order,DO,,stays without power
+XV-23ES01-1,open and shut,DI,,
+XV-23ES03-1,order,DO,,stays without power
+XV-23ES03-1,open and shut,DI,,
+XV-23ES05-1,order,DO,,stays without power
+XV-23ES05-1,open and shut,DI,,
+XV-23ES09-1,order,DO,,stays without power
+XV-23ES09-1,open and shut,DI,,
+XV-23EP01-1,order,DO,,stays without power
+XV-23EP01-1,open and shut,DI,,
+XV-23EP03-1,order,DO,,stays without power
+XV-23EP03-1,open and shut,DI,,
+XV-23EP05-1,order,DO,,stays without power
+XV-23EP05-1,open and shut,DI,,
+XV-23EP09-1,order,DO,,stays without power
+XV-23EP09-1,open and shut,DI,,
+XV-23-71,order,DO,,stays without power
+XV-23-71,open and shut,DI,,
+XV-23-72,order,DO,,stays without power
+XV-23-72,open and shut,DI,,
+XV-38-1,order,DO,,shuts without power
+XV-38-1,open and shut,DI,,
+XV-38-2,order,DO,,shuts without power
+XV-38-2,open and shut,DI,,
+XV-38-3,order,DO,,shuts without power
+XV-38-3,open and shut,DI,,
+XV-38-4,order,DO,,shuts without power
+XV-38-4,open and shut,DI,,
+XV-38-11,order,DO,,shuts without power
+XV-38-11,open and shut,DI,,
+XV-38-12,order,DO,,shuts without power
+XV-38-12,open and shut,DI,,
+XV-38-13,order,DO,,shuts without power
+XV-38-13,open and shut,DI,,
+XV-38-14,order,DO,,shuts without power
+XV-38-14,open and shut,DI,,
+XV-38-15,order,DO,,shuts without power
+XV-38-15,open and shut,DI,,
+XV-38-16,order,DO,,shuts without power
+XV-38-16,open and shut,DI,,
+XV-38-17,order,DO,,shuts without power
+XV-38-17,open and shut,DI,,
+XV-38-18,order,DO,,shuts without power
+XV-38-18,open and shut,DI,,
+XV-38-19,order,DO,,shuts without power
+XV-38-19,open and shut,DI,,
+XV-38-20,order,DO,,shuts without power
+XV-38-20,open and shut,DI,,
+XV-38-21,order,DO,,shuts without power
+XV-38-21,open and shut,DI,,
+XV-38-22,order,DO,,shuts without power
+XV-38-22,open and shut,DI,,
+XV-49-31,order,DO,,shuts without power
+XV-49-31,open and shut,DI,,
+XV-49-32,order,DO,,shuts without power
+XV-49-32,open and shut,DI,,
+XV-49-33,order,DO,,shuts without power
+XV-49-33,open and shut,DI,,
+XV-49-34,order,DO,,shuts without power
+XV-49-34,open and shut,DI,,
+XV-49-35,order,DO,,shuts without power
+XV-49-35,open and shut,DI,,
+XV-49-36,order,DO,,shuts without power
+XV-49-36,open and shut,DI,,
+XV-49-37,order,DO,,shuts without power
+XV-49-37,open and shut,DI,,
+XV-49-38,order,DO,,shuts without power
+XV-49-38,open and shut,DI,,
 HT-32-1,pressure,AI,kPa,alarm 225 over the hall
 HT-32-1,level,AI,%,fill stops at 95
 HT-32-1,"level 97 %, own switch",DI,,shuts the fill valves by hard wire
@@ -1313,8 +1635,8 @@ XV-35-3,order,DO,,shuts without power
 XV-35-3,open and shut,DI,,
 XV-35-1,order,DO,,shuts without power
 XV-35-1,open and shut,DI,,
-XV-35-4,order,DO,,shuts at 115 kPa without power
-XV-35-4,open and shut,DI,,
+XV-35-14,order,DO,,shuts at 115 kPa without power
+XV-35-14,open and shut,DI,,
 XV-15-25,order,DO,,shuts without power
 XV-15-25,open and shut,DI,,
 XV-15-26,order,DO,,shuts without power
@@ -1355,125 +1677,125 @@ XV-24-3,order,DO,,shuts without power
 XV-24-3,open and shut,DI,,
 XV-24-4,order,DO,,shuts without power
 XV-24-4,open and shut,DI,,
-XV-49-HMS1,order,DO,,shuts without power
+XV-49-HMS1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HMS1,open and shut,DI,,
-XV-49-HMS2,order,DO,,shuts without power
+XV-49-HMS2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HMS2,open and shut,DI,,
-XV-49-OMS1,order,DO,,shuts without power
+XV-49-OMS1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OMS1,open and shut,DI,,
-XV-49-OMS2,order,DO,,shuts without power
+XV-49-OMS2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OMS2,open and shut,DI,,
-XV-49-HLS1,order,DO,,shuts without power
+XV-49-HLS1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HLS1,open and shut,DI,,
-XV-49-HLS2,order,DO,,shuts without power
+XV-49-HLS2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HLS2,open and shut,DI,,
-XV-49-OLS1,order,DO,,shuts without power
+XV-49-OLS1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OLS1,open and shut,DI,,
-XV-49-OLS2,order,DO,,shuts without power
+XV-49-OLS2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OLS2,open and shut,DI,,
-XV-49-HUS1,order,DO,,shuts without power
+XV-49-HUS1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HUS1,open and shut,DI,,
-XV-49-HUS2,order,DO,,shuts without power
+XV-49-HUS2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HUS2,open and shut,DI,,
-XV-49-OUS1,order,DO,,shuts without power
+XV-49-OUS1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OUS1,open and shut,DI,,
-XV-49-OUS2,order,DO,,shuts without power
+XV-49-OUS2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OUS2,open and shut,DI,,
-XV-49-HMP1,order,DO,,shuts without power
+XV-49-HMP1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HMP1,open and shut,DI,,
-XV-49-HMP2,order,DO,,shuts without power
+XV-49-HMP2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HMP2,open and shut,DI,,
-XV-49-OMP1,order,DO,,shuts without power
+XV-49-OMP1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OMP1,open and shut,DI,,
-XV-49-OMP2,order,DO,,shuts without power
+XV-49-OMP2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OMP2,open and shut,DI,,
-XV-49-HLP1,order,DO,,shuts without power
+XV-49-HLP1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HLP1,open and shut,DI,,
-XV-49-HLP2,order,DO,,shuts without power
+XV-49-HLP2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HLP2,open and shut,DI,,
-XV-49-OLP1,order,DO,,shuts without power
+XV-49-OLP1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OLP1,open and shut,DI,,
-XV-49-OLP2,order,DO,,shuts without power
+XV-49-OLP2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OLP2,open and shut,DI,,
-XV-49-HUP1,order,DO,,shuts without power
+XV-49-HUP1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HUP1,open and shut,DI,,
-XV-49-HUP2,order,DO,,shuts without power
+XV-49-HUP2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HUP2,open and shut,DI,,
-XV-49-OUP1,order,DO,,shuts without power
+XV-49-OUP1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OUP1,open and shut,DI,,
-XV-49-OUP2,order,DO,,shuts without power
+XV-49-OUP2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OUP2,open and shut,DI,,
-XV-49-HM1-1,order,DO,,shuts without power
+XV-49-HM1-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM1-1,open and shut,DI,,
-XV-49-OM1-1,order,DO,,shuts without power
+XV-49-OM1-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM1-1,open and shut,DI,,
-XV-49-HM1-2,order,DO,,shuts without power
+XV-49-HM1-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM1-2,open and shut,DI,,
-XV-49-OM1-2,order,DO,,shuts without power
+XV-49-OM1-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM1-2,open and shut,DI,,
-XV-49-HM1-3,order,DO,,shuts without power
+XV-49-HM1-3,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM1-3,open and shut,DI,,
-XV-49-OM1-3,order,DO,,shuts without power
+XV-49-OM1-3,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM1-3,open and shut,DI,,
-XV-49-HM1-4,order,DO,,shuts without power
+XV-49-HM1-4,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM1-4,open and shut,DI,,
-XV-49-OM1-4,order,DO,,shuts without power
+XV-49-OM1-4,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM1-4,open and shut,DI,,
-XV-49-HM1-5,order,DO,,shuts without power
+XV-49-HM1-5,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM1-5,open and shut,DI,,
-XV-49-OM1-5,order,DO,,shuts without power
+XV-49-OM1-5,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM1-5,open and shut,DI,,
-XV-49-HM1-6,order,DO,,shuts without power
+XV-49-HM1-6,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM1-6,open and shut,DI,,
-XV-49-OM1-6,order,DO,,shuts without power
+XV-49-OM1-6,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM1-6,open and shut,DI,,
-XV-49-HM2-1,order,DO,,shuts without power
+XV-49-HM2-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM2-1,open and shut,DI,,
-XV-49-OM2-1,order,DO,,shuts without power
+XV-49-OM2-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM2-1,open and shut,DI,,
-XV-49-HM2-2,order,DO,,shuts without power
+XV-49-HM2-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM2-2,open and shut,DI,,
-XV-49-OM2-2,order,DO,,shuts without power
+XV-49-OM2-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM2-2,open and shut,DI,,
-XV-49-HM2-3,order,DO,,shuts without power
+XV-49-HM2-3,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM2-3,open and shut,DI,,
-XV-49-OM2-3,order,DO,,shuts without power
+XV-49-OM2-3,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM2-3,open and shut,DI,,
-XV-49-HM2-4,order,DO,,shuts without power
+XV-49-HM2-4,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM2-4,open and shut,DI,,
-XV-49-OM2-4,order,DO,,shuts without power
+XV-49-OM2-4,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM2-4,open and shut,DI,,
-XV-49-HM2-5,order,DO,,shuts without power
+XV-49-HM2-5,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM2-5,open and shut,DI,,
-XV-49-OM2-5,order,DO,,shuts without power
+XV-49-OM2-5,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM2-5,open and shut,DI,,
-XV-49-HM2-6,order,DO,,shuts without power
+XV-49-HM2-6,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HM2-6,open and shut,DI,,
-XV-49-OM2-6,order,DO,,shuts without power
+XV-49-OM2-6,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OM2-6,open and shut,DI,,
-XV-49-HL1-1,order,DO,,shuts without power
+XV-49-HL1-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HL1-1,open and shut,DI,,
-XV-49-OL1-1,order,DO,,shuts without power
+XV-49-OL1-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OL1-1,open and shut,DI,,
-XV-49-HL1-2,order,DO,,shuts without power
+XV-49-HL1-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HL1-2,open and shut,DI,,
-XV-49-OL1-2,order,DO,,shuts without power
+XV-49-OL1-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OL1-2,open and shut,DI,,
-XV-49-HL2-1,order,DO,,shuts without power
+XV-49-HL2-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HL2-1,open and shut,DI,,
-XV-49-OL2-1,order,DO,,shuts without power
+XV-49-OL2-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OL2-1,open and shut,DI,,
-XV-49-HL2-2,order,DO,,shuts without power
+XV-49-HL2-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HL2-2,open and shut,DI,,
-XV-49-OL2-2,order,DO,,shuts without power
+XV-49-OL2-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OL2-2,open and shut,DI,,
-XV-49-HU1-1,order,DO,,shuts without power
+XV-49-HU1-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HU1-1,open and shut,DI,,
-XV-49-OU1-1,order,DO,,shuts without power
+XV-49-OU1-1,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OU1-1,open and shut,DI,,
-XV-49-HU1-2,order,DO,,shuts without power
+XV-49-HU1-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-HU1-2,open and shut,DI,,
-XV-49-OU1-2,order,DO,,shuts without power
+XV-49-OU1-2,order,DO,,shuts without power; pair of hydrogen and oxygen by hard wire
 XV-49-OU1-2,open and shut,DI,,
 XV-49-G1,order,DO,,shuts without power
 XV-49-G1,open and shut,DI,,
@@ -1503,14 +1825,14 @@ XV-49-TM2-5,order,DO,,shuts without power
 XV-49-TM2-5,open and shut,DI,,
 XV-49-TM2-6,order,DO,,shuts without power
 XV-49-TM2-6,open and shut,DI,,
-XV-32-60,order,DO,,shuts without power
-XV-32-60,open and shut,DI,,
-XV-32-61,order,DO,,shuts without power
-XV-32-61,open and shut,DI,,
-XV-32-62,order,DO,,opens without power
-XV-32-62,open and shut,DI,,
-XV-32-63,order,DO,,opens without power
-XV-32-63,open and shut,DI,,
+XV-32-84,order,DO,,shuts without power
+XV-32-84,open and shut,DI,,
+XV-32-85,order,DO,,shuts without power
+XV-32-85,open and shut,DI,,
+XV-32-86,order,DO,,opens without power
+XV-32-86,open and shut,DI,,
+XV-32-87,order,DO,,opens without power
+XV-32-87,open and shut,DI,,
 XV-15-33,order,DO,,stays without power
 XV-15-33,open and shut,DI,,
 XV-15-34,order,DO,,stays without power
@@ -1745,46 +2067,6 @@ SU-32-8,run,DI,,
 SU-32-8,fault,DI,,
 SU-32-8,level,AI,m,pit full at two of three: charging stops
 SU-32-8,conductivity,AI,uS/cm,
-XV-15-25,order,DO,,shuts without power
-XV-15-25,open and shut,DI,,
-XV-15-26,order,DO,,shuts without power
-XV-15-26,open and shut,DI,,
-XV-15-27,order,DO,,shuts without power
-XV-15-27,open and shut,DI,,
-XV-15-28,order,DO,,shuts without power
-XV-15-28,open and shut,DI,,
-XV-15-29,order,DO,,shuts without power
-XV-15-29,open and shut,DI,,
-XV-15-30,order,DO,,shuts without power
-XV-15-30,open and shut,DI,,
-XV-15-31,order,DO,,shuts without power
-XV-15-31,open and shut,DI,,
-XV-15-32,order,DO,,shuts without power
-XV-15-32,open and shut,DI,,
-XV-32-50,order,DO,,shuts without power
-XV-32-50,open and shut,DI,,
-XV-32-51,order,DO,,shuts without power
-XV-32-51,open and shut,DI,,
-XV-32-52,order,DO,,shuts without power
-XV-32-52,open and shut,DI,,
-XV-32-53,order,DO,,shuts without power
-XV-32-53,open and shut,DI,,
-XV-32-54,order,DO,,shuts without power
-XV-32-54,open and shut,DI,,
-XV-32-55,order,DO,,shuts without power
-XV-32-55,open and shut,DI,,
-XV-32-56,order,DO,,shuts without power
-XV-32-56,open and shut,DI,,
-XV-32-57,order,DO,,shuts without power
-XV-32-57,open and shut,DI,,
-XV-24-1,order,DO,,shuts without power
-XV-24-1,open and shut,DI,,
-XV-24-2,order,DO,,shuts without power
-XV-24-2,open and shut,DI,,
-XV-24-3,order,DO,,shuts without power
-XV-24-3,open and shut,DI,,
-XV-24-4,order,DO,,shuts without power
-XV-24-4,open and shut,DI,,
 FP2-32-S,run,DO,,with the start of the fuel cell
 FP2-32-S,running,DI,,
 FP2-32-S,pressure,AI,kPa,
@@ -1822,162 +2104,6 @@ PV-32-2,position,AO,%,"two reducers in series; shut with XV-32-42, 43"
 NB-23-J,pressure,AI,bar,
 NB-32-S,pressure,AI,bar,
 NB-32-P,pressure,AI,bar,
-XV-49-HMS1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HMS1,open and shut,DI,,
-XV-49-HMS2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HMS2,open and shut,DI,,
-XV-49-OMS1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OMS1,open and shut,DI,,
-XV-49-OMS2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OMS2,open and shut,DI,,
-XV-49-HLS1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HLS1,open and shut,DI,,
-XV-49-HLS2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HLS2,open and shut,DI,,
-XV-49-OLS1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OLS1,open and shut,DI,,
-XV-49-OLS2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OLS2,open and shut,DI,,
-XV-49-HUS1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HUS1,open and shut,DI,,
-XV-49-HUS2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HUS2,open and shut,DI,,
-XV-49-OUS1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OUS1,open and shut,DI,,
-XV-49-OUS2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OUS2,open and shut,DI,,
-XV-49-HMP1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HMP1,open and shut,DI,,
-XV-49-HMP2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HMP2,open and shut,DI,,
-XV-49-OMP1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OMP1,open and shut,DI,,
-XV-49-OMP2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OMP2,open and shut,DI,,
-XV-49-HLP1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HLP1,open and shut,DI,,
-XV-49-HLP2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HLP2,open and shut,DI,,
-XV-49-OLP1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OLP1,open and shut,DI,,
-XV-49-OLP2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OLP2,open and shut,DI,,
-XV-49-HUP1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HUP1,open and shut,DI,,
-XV-49-HUP2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HUP2,open and shut,DI,,
-XV-49-OUP1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OUP1,open and shut,DI,,
-XV-49-OUP2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OUP2,open and shut,DI,,
-XV-49-HM1-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM1-1,open and shut,DI,,
-XV-49-OM1-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM1-1,open and shut,DI,,
-XV-49-HM1-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM1-2,open and shut,DI,,
-XV-49-OM1-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM1-2,open and shut,DI,,
-XV-49-HM1-3,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM1-3,open and shut,DI,,
-XV-49-OM1-3,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM1-3,open and shut,DI,,
-XV-49-HM1-4,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM1-4,open and shut,DI,,
-XV-49-OM1-4,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM1-4,open and shut,DI,,
-XV-49-HM1-5,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM1-5,open and shut,DI,,
-XV-49-OM1-5,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM1-5,open and shut,DI,,
-XV-49-HM1-6,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM1-6,open and shut,DI,,
-XV-49-OM1-6,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM1-6,open and shut,DI,,
-XV-49-HM2-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM2-1,open and shut,DI,,
-XV-49-OM2-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM2-1,open and shut,DI,,
-XV-49-HM2-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM2-2,open and shut,DI,,
-XV-49-OM2-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM2-2,open and shut,DI,,
-XV-49-HM2-3,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM2-3,open and shut,DI,,
-XV-49-OM2-3,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM2-3,open and shut,DI,,
-XV-49-HM2-4,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM2-4,open and shut,DI,,
-XV-49-OM2-4,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM2-4,open and shut,DI,,
-XV-49-HM2-5,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM2-5,open and shut,DI,,
-XV-49-OM2-5,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM2-5,open and shut,DI,,
-XV-49-HM2-6,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HM2-6,open and shut,DI,,
-XV-49-OM2-6,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OM2-6,open and shut,DI,,
-XV-49-HL1-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HL1-1,open and shut,DI,,
-XV-49-OL1-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OL1-1,open and shut,DI,,
-XV-49-HL1-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HL1-2,open and shut,DI,,
-XV-49-OL1-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OL1-2,open and shut,DI,,
-XV-49-HL2-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HL2-1,open and shut,DI,,
-XV-49-OL2-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OL2-1,open and shut,DI,,
-XV-49-HL2-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HL2-2,open and shut,DI,,
-XV-49-OL2-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OL2-2,open and shut,DI,,
-XV-49-HU1-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HU1-1,open and shut,DI,,
-XV-49-OU1-1,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OU1-1,open and shut,DI,,
-XV-49-HU1-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-HU1-2,open and shut,DI,,
-XV-49-OU1-2,order,DO,,pair of hydrogen and oxygen by hard wire
-XV-49-OU1-2,open and shut,DI,,
-XV-49-G1,order,DO,,
-XV-49-G1,open and shut,DI,,
-XV-49-G2,order,DO,,
-XV-49-G2,open and shut,DI,,
-XV-49-TM1-1,order,DO,,
-XV-49-TM1-1,open and shut,DI,,
-XV-49-TM1-2,order,DO,,
-XV-49-TM1-2,open and shut,DI,,
-XV-49-TM1-3,order,DO,,
-XV-49-TM1-3,open and shut,DI,,
-XV-49-TM1-4,order,DO,,
-XV-49-TM1-4,open and shut,DI,,
-XV-49-TM1-5,order,DO,,
-XV-49-TM1-5,open and shut,DI,,
-XV-49-TM1-6,order,DO,,
-XV-49-TM1-6,open and shut,DI,,
-XV-49-TM2-1,order,DO,,
-XV-49-TM2-1,open and shut,DI,,
-XV-49-TM2-2,order,DO,,
-XV-49-TM2-2,open and shut,DI,,
-XV-49-TM2-3,order,DO,,
-XV-49-TM2-3,open and shut,DI,,
-XV-49-TM2-4,order,DO,,
-XV-49-TM2-4,open and shut,DI,,
-XV-49-TM2-5,order,DO,,
-XV-49-TM2-5,open and shut,DI,,
-XV-49-TM2-6,order,DO,,
-XV-49-TM2-6,open and shut,DI,,
-XV-32-60,order,DO,,
-XV-32-60,open and shut,DI,,
-XV-32-61,order,DO,,
-XV-32-61,open and shut,DI,,
-XV-32-62,order,DO,,
-XV-32-62,open and shut,DI,,
-XV-32-63,order,DO,,
-XV-32-63,open and shut,DI,,
 PT-49-HS,pressure at the group valves,AI,kPa,
 PT-49-HP,pressure at the group valves,AI,kPa,
 PT-49-OS,pressure at the group valves,AI,kPa,

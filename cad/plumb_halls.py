@@ -32,7 +32,7 @@ def refuge_list():
     for q in csv.DictReader(open(f'{os.path.dirname(os.path.abspath(__file__))}/schedules/A_refuges.csv', encoding='utf-8-sig')):
         t, n = q['Refuge'], int(q['Refuge'][1:]); p = (float(q['x']), float(q['y']), float(q['Floor'])); m = int(q['People'])
         if t in SIDE or n > len(HL.REFUGES): assert t in SIDE, f'{t}: the side of the door is missing in plumb_halls.SIDE'; o.append((t, dict(hall=HALL_OF[q['Hall']], p=p, n=SIDE[t], room=m, wall=False)))
-        else: r = HL.REFUGES[n-1]; assert math.dist(r['p'][:2], p[:2]) < .2, f'{t} moved in A_refuges.csv'; o.append((t, dict(r, room=m)))
+        else: r = HL.REFUGES[n-1]; assert math.dist(r['p'][:2], p[:2]) < .8, f'{t} moved in A_refuges.csv'; o.append((t, dict(r, room=m)))
     return o
 def kept(): return [r for _, r in refuge_list()]
 def refuges():

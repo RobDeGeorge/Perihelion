@@ -14,8 +14,8 @@ BK-32-S1,"Boiler of the life drum, starboard, oxygen, 2 kW, duty","Oxygen, lower
 BK-32-S2,"Boiler of the life drum, starboard, oxygen, 2 kW, spare","Oxygen, lower",0.5 x 0.4 x 0.6
 BK-32-S3,"Boiler of the life tank, starboard, hydrogen, 2 kW, duty",Propellant hall,0.5 x 0.4 x 0.6
 BK-32-S4,"Boiler of the life tank, starboard, hydrogen, 2 kW, spare",Propellant hall,0.5 x 0.4 x 0.6
-BL-15-HN,"Hydrogen blower for FCR-N, 110 to 130 kPa, no spark","Propellant hall, under the roof",0.4 x 0.4 x 0.5
-BL-15-HS,"Hydrogen blower for FCR-S, 110 to 130 kPa, no spark","Propellant hall, under the roof",0.4 x 0.4 x 0.5
+BL-15-HN,"Hydrogen blower for FCR-N, 110 to 130 kPa, no spark",Propellant hall,0.4 x 0.4 x 0.5
+BL-15-HS,"Hydrogen blower for FCR-S, 110 to 130 kPa, no spark",Propellant hall,0.4 x 0.4 x 0.5
 BL-24-1,"Air blowers, 2",24EN116,1.20 x 0.80 x 1.30
 BP-06-1,"Domestic booster, reactor housing",06RC03,1.60 x 0.80 x 1.60
 BP-13-1,"Domestic booster, tower high",13TC03,1.60 x 0.80 x 1.60
@@ -45,10 +45,10 @@ ET-06-1,Expansion vessel 80 L,06RC03,0.50 x 0.50 x 1.40
 ET-13-1,"Expansion vessels, 2 x 80 L",13TC03,0.50 x 0.50 x 1.40
 ET-29-P,"Expansion tank of the cooling water, port",Heat exch. hall,dia. 1.0 x 1.8
 ET-29-S,"Expansion tank of the cooling water, starboard",Heat exch. hall,dia. 1.0 x 1.8
-EV-15-HN,"Evaporator, hydrogen, for FCR-N: coil in a closed case","Propellant hall, under the roof",case 1.5 x 1.5 x 0.8
-EV-15-HS,"Evaporator, hydrogen, for FCR-S: coil in a closed case","Propellant hall, under the roof",case 1.5 x 1.5 x 0.8
-EV-15-ON,"Evaporator, oxygen, for FCR-N: coil in a closed case","Upper oxygen room, under the roof",case 1.5 x 1.5 x 0.8
-EV-15-OS,"Evaporator, oxygen, for FCR-S: coil in a closed case","Upper oxygen room, under the roof",case 1.5 x 1.5 x 0.8
+EV-15-HN,"Evaporator, hydrogen, for FCR-N: coil in a closed case",Propellant hall,case 1.5 x 1.5 x 0.8
+EV-15-HS,"Evaporator, hydrogen, for FCR-S: coil in a closed case",Propellant hall,case 1.5 x 1.5 x 0.8
+EV-15-ON,"Evaporator, oxygen, for FCR-N: coil in a closed case","Oxygen, upper",case 1.5 x 1.5 x 0.8
+EV-15-OS,"Evaporator, oxygen, for FCR-S: coil in a closed case","Oxygen, upper",case 1.5 x 1.5 x 0.8
 EV-24-1,Brine evaporator,24EN116,2.20 x 1.60 x 2.60
 EV-35-1,"Oxygen gas maker, starboard, with middle loop",Lower engine plant,"2.0 x 1.4 x 2.2, assumed"
 EV-35-2,"Oxygen gas maker, port, with middle loop",Lower engine plant,"2.0 x 1.4 x 2.2, assumed"
@@ -61,8 +61,8 @@ FPO-32-P,"Oxygen pump for the fuel cell, port","Oxygen, lower",0.8 x 0.6 x 0.9
 FPO-32-S,"Oxygen pump for the fuel cell, starboard","Oxygen, lower",0.8 x 0.6 x 0.9
 HB-32-1,"Helium bottles for the start of LP-32, 21 x 50 L",Propellant hall,"racks, place open"
 HB-32-2,"Helium bottles for the start of LP-32, 21 x 50 L",Propellant hall,"racks, place open"
-HB-32-3,"Helium bottles for the seal of OP-32-1, 13 x 50 L, reducer to 500 kPa",Lower oxygen room,"x +27.8, y -299.3, aft wall"
-HB-32-4,"Helium bottles for the seal of OP-32-2, 13 x 50 L, reducer to 500 kPa",Lower oxygen room,"x -27.8, y -299.3, aft wall"
+HB-32-3,"Helium bottles for the seal of OP-32-1, 11 x 50 L, reducer to 500 kPa",Lower oxygen room,"x +27.8, y -299.3, aft wall"
+HB-32-4,"Helium bottles for the seal of OP-32-2, 11 x 50 L, reducer to 500 kPa",Lower oxygen room,"x -27.8, y -299.3, aft wall"
 HCP-06-1,"Hot water circulation, reactor housing",06RC03,0.70 x 0.40 x 1.20
 HCP-13-1,"Hot water circulation, tower high",13TC03,0.70 x 0.40 x 1.20
 HCP-13-2,"Hot water circulation, tower low",13TC03,0.70 x 0.40 x 1.20
@@ -70,6 +70,14 @@ HCP-23-1,"Hot water circulation, main decks",23EV01,0.50 x 0.40 x 1.20
 HCP-35-1,"Hot water circulation, hangar",35HV01,0.70 x 0.40 x 1.20
 IP-09-1,"Irrigation, hydroponics on deck 9 and winter gardens",09TC03,1.60 x 0.80 x 1.60
 IX-06-1,Shield water ion exchanger,06RC19,1.6 x 1.6 x 2.4
+JPH-32-P1,"Pump of the thrusters, hydrogen, port, 0.5 kg/s, 1.2 MPa, 18 kW, duty",Propellant hall,0.6 x 0.6 x 1.0
+JPH-32-P2,"Pump of the thrusters, hydrogen, port, 0.5 kg/s, 1.2 MPa, 18 kW, spare",Propellant hall,0.6 x 0.6 x 1.0
+JPH-32-S1,"Pump of the thrusters, hydrogen, starboard, 0.5 kg/s, 1.2 MPa, 18 kW, duty",Propellant hall,0.6 x 0.6 x 1.0
+JPH-32-S2,"Pump of the thrusters, hydrogen, starboard, 0.5 kg/s, 1.2 MPa, 18 kW, spare",Propellant hall,0.6 x 0.6 x 1.0
+JPO-32-P1,"Pump of the thrusters, oxygen, port, 3.0 kg/s, 1.2 MPa, 8 kW, duty","Oxygen, lower",0.6 x 0.6 x 1.0
+JPO-32-P2,"Pump of the thrusters, oxygen, port, 3.0 kg/s, 1.2 MPa, 8 kW, spare","Oxygen, lower",0.6 x 0.6 x 1.0
+JPO-32-S1,"Pump of the thrusters, oxygen, starboard, 3.0 kg/s, 1.2 MPa, 8 kW, duty","Oxygen, lower",0.6 x 0.6 x 1.0
+JPO-32-S2,"Pump of the thrusters, oxygen, starboard, 3.0 kg/s, 1.2 MPa, 8 kW, spare","Oxygen, lower",0.6 x 0.6 x 1.0
 KF-23-1,Side stream filter,Fabrication hall,1.00 x 0.70 x 1.60
 KF-24-1,Catalytic filter for condensate,24EN113,1.40 x 0.90 x 2.00
 KP-24-1,Condensate pumps,24EN113,1.00 x 0.60 x 1.00
@@ -124,8 +132,19 @@ NX-13-6,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-7,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-8,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
 NX-13-9,"Nitrogen bundle 600 L, 200 bar",13TK14,1.00 x 0.80 x 1.90
+OB-23EP01,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23EP01,0.5 x 0.3 x 0.4
+OB-23EP03,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23EP03,0.5 x 0.3 x 0.4
+OB-23EP05,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23EP05,0.5 x 0.3 x 0.4
+OB-23EP09,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23EP09,0.5 x 0.3 x 0.4
+OB-23ES01,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23ES01,0.5 x 0.3 x 0.4
+OB-23ES03,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23ES03,0.5 x 0.3 x 0.4
+OB-23ES05,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23ES05,0.5 x 0.3 x 0.4
+OB-23ES09,"Filling pump for suits, oxygen, 6.2 MPa, 0.55 kW, metal diaphragm",23ES09,0.5 x 0.3 x 0.4
 "OD-21, OD-32",Oxygen basins: pit of the dump line,Oxygen rooms,1.5 x 1.5 x 1.0
+OM-06RS08,"Bottles 2 + 2 oxygen, 2 + 2 medical air, 50 L, changes over by itself",06RS08,1.2 x 0.4 x 1.9
 OM-13-1,"Oxygen manifold, automatic change-over",13TK08,1.60 x 0.40 x 1.90
+OM-23EN41,"Bottles 2 + 2 oxygen, 2 + 2 medical air, 50 L, changes over by itself",23EN41,1.2 x 0.4 x 1.9
+OM-23EN45,"Bottles 2 + 2 oxygen, 2 + 2 medical air, 50 L, changes over by itself",23EN45,1.2 x 0.4 x 1.9
 OP-32-1,"Oxygen feed pump, starboard, electric motor 1,700 kW","Oxygen, lower",2.5 x 1.6 x 1.8
 OP-32-2,"Oxygen feed pump, port, electric motor 1,700 kW","Oxygen, lower",2.5 x 1.6 x 1.8
 OS-23-1,"Oil separator, port pit",Fabrication hall,2.00 x 1.00 x 1.50

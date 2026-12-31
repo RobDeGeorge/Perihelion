@@ -106,7 +106,7 @@ BD-35-3A,"Bursting disc of the cistern, pipe 3, under the hood",relief of the ci
 BD-35-3B,"Bursting disc of the cistern, pipe 3, at the hull",relief of the cistern,1100,pressure,bursts at 130 kPa over vacuum
 BD-35-4A,"Bursting disc of the cistern, pipe 4, under the hood",relief of the cistern,1100,pressure,bursts at 130 kPa over vacuum
 BD-35-4B,"Bursting disc of the cistern, pipe 4, at the hull",relief of the cistern,1100,pressure,bursts at 130 kPa over vacuum
-XV-35-4,"SU-35-2, at the wall of the cistern, spring and own pilot",cistern drain,80,pilot,shuts at 115 kPa
+XV-35-14,"SU-35-2, at the wall of the cistern, spring and own pilot",cistern drain,80,pilot,shuts at 115 kPa
 XV-15-25,"Shield water of the charge, starboard, suction, on the tank",shield water,500,"motor, battery",shuts
 XV-15-26,"Shield water of the charge, starboard, suction, second",shield water,500,"motor, battery",shuts
 XV-15-27,"Shield water of the charge, starboard, return, on the tank",shield water,500,"motor, battery",shuts
@@ -127,6 +127,72 @@ XV-24-1,"Hydrogen gas, fuel cell, starboard, over the floor of its room",hydroge
 XV-24-2,"Hydrogen gas, fuel cell, port, over the floor of its room",hydrogen gas,100,spring,shuts
 XV-24-3,"Oxygen gas, fuel cell, starboard, over the floor of its room",oxygen gas,65,spring,shuts
 XV-24-4,"Oxygen gas, fuel cell, port, over the floor of its room",oxygen gas,65,spring,shuts
+RV-35-3,"Flap of the slot behind SC1, starboard","nitrogen, oxygen",500,"pressure, 10 kPa",shut
+RV-35-4,"Flap of the slot behind SC1, port","nitrogen, oxygen",500,"pressure, 10 kPa",shut
+XV-32-60,"Hydrogen from the life tank HT-32-2, starboard, on the outlet",liquid hydrogen,40,"nitrogen, spring",stays
+XV-32-61,"Hydrogen from the life tank HT-32-2, starboard, second",liquid hydrogen,40,"nitrogen, spring",stays
+XV-32-62,"Oxygen from the life drum OT-32-5, starboard, on the outlet",liquid oxygen,40,"nitrogen, spring",stays
+XV-32-63,"Oxygen from the life drum OT-32-5, starboard, second",liquid oxygen,40,"nitrogen, spring",stays
+XV-32-64,"Hydrogen from the life tank HT-32-5, port, on the outlet",liquid hydrogen,40,"nitrogen, spring",stays
+XV-32-65,"Hydrogen from the life tank HT-32-5, port, second",liquid hydrogen,40,"nitrogen, spring",stays
+XV-32-66,"Oxygen from the life drum OT-32-1, port, on the outlet",liquid oxygen,40,"nitrogen, spring",stays
+XV-32-67,"Oxygen from the life drum OT-32-1, port, second",liquid oxygen,40,"nitrogen, spring",stays
+XV-32-68,"Cross line hydrogen, starboard end",liquid hydrogen,25,"motor, battery",shuts
+XV-32-69,"Cross line hydrogen, port end",liquid hydrogen,25,"motor, battery",shuts
+XV-32-70,"Cross line oxygen, starboard end",liquid oxygen,25,"motor, battery",shuts
+XV-32-71,"Cross line oxygen, port end",liquid oxygen,25,"motor, battery",shuts
+XV-32-72,"Thrusters, oxygen, starboard: suction of the pumps",liquid oxygen,50,"motor, battery",stays
+XV-32-73,"Thrusters, oxygen, starboard: to the bow",liquid oxygen,50,"motor, battery",stays
+XV-32-74,"Thrusters, oxygen, starboard: to the stern",liquid oxygen,50,"motor, battery",stays
+XV-32-75,"Thrusters, hydrogen, starboard: suction of the pumps",liquid hydrogen,65,"motor, battery",stays
+XV-32-76,"Thrusters, hydrogen, starboard: to the bow",liquid hydrogen,65,"motor, battery",stays
+XV-32-77,"Thrusters, hydrogen, starboard: to the stern",liquid hydrogen,65,"motor, battery",stays
+XV-32-78,"Thrusters, oxygen, port: suction of the pumps",liquid oxygen,50,"motor, battery",stays
+XV-32-79,"Thrusters, oxygen, port: to the bow",liquid oxygen,50,"motor, battery",stays
+XV-32-80,"Thrusters, oxygen, port: to the stern",liquid oxygen,50,"motor, battery",stays
+XV-32-81,"Thrusters, hydrogen, port: suction of the pumps",liquid hydrogen,65,"motor, battery",stays
+XV-32-82,"Thrusters, hydrogen, port: to the bow",liquid hydrogen,65,"motor, battery",stays
+XV-32-83,"Thrusters, hydrogen, port: to the stern",liquid hydrogen,65,"motor, battery",stays
+XV-49-1,"Cross line at the bow, oxygen, starboard end",liquid oxygen,50,"motor, battery",shuts
+XV-49-2,"Cross line at the bow, oxygen, port end",liquid oxygen,50,"motor, battery",shuts
+XV-49-3,"Cross line at the bow, hydrogen, starboard end",liquid hydrogen,65,"motor, battery",shuts
+XV-49-4,"Cross line at the bow, hydrogen, port end",liquid hydrogen,65,"motor, battery",shuts
+XV-49-5,"Cross line at the stern, oxygen, starboard end",liquid oxygen,50,"motor, battery",shuts
+XV-49-6,"Cross line at the stern, oxygen, port end",liquid oxygen,50,"motor, battery",shuts
+XV-49-7,"Cross line at the stern, hydrogen, starboard end",liquid hydrogen,65,"motor, battery",shuts
+XV-49-8,"Cross line at the stern, hydrogen, port end",liquid hydrogen,65,"motor, battery",shuts
+XV-49-11,"Thruster pod BSU, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-12,"Thruster pod BSU, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-13,"Thruster pod BSL, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-14,"Thruster pod BSL, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-15,"Thruster pod BPU, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-16,"Thruster pod BPU, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-17,"Thruster pod BPL, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-18,"Thruster pod BPL, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-19,"Thruster pod SSU, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-20,"Thruster pod SSU, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-21,"Thruster pod SSL, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-22,"Thruster pod SSL, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-23,"Thruster pod SPU, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-24,"Thruster pod SPU, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+XV-49-25,"Thruster pod SPL, oxygen",liquid oxygen,50,"spring, own gauges",shuts
+XV-49-26,"Thruster pod SPL, hydrogen",liquid hydrogen,65,"spring, own gauges",shuts
+HV-49-1,"Hand valve, locked: bell of pod BSU that blows at the bridge, oxygen",liquid oxygen,25,"hand, locked",shut
+HV-49-2,"Hand valve, locked: bell of pod BSU that blows at the bridge, hydrogen",liquid hydrogen,25,"hand, locked",shut
+HV-49-3,"Hand valve, locked: bell of pod BSL that blows at the bridge, oxygen",liquid oxygen,25,"hand, locked",shut
+HV-49-4,"Hand valve, locked: bell of pod BSL that blows at the bridge, hydrogen",liquid hydrogen,25,"hand, locked",shut
+HV-49-5,"Hand valve, locked: bell of pod BPU that blows at the bridge, oxygen",liquid oxygen,25,"hand, locked",shut
+HV-49-6,"Hand valve, locked: bell of pod BPU that blows at the bridge, hydrogen",liquid hydrogen,25,"hand, locked",shut
+HV-49-7,"Hand valve, locked: bell of pod BPL that blows at the bridge, oxygen",liquid oxygen,25,"hand, locked",shut
+HV-49-8,"Hand valve, locked: bell of pod BPL that blows at the bridge, hydrogen",liquid hydrogen,25,"hand, locked",shut
+RV-49-1,"Relief of a shut piece of line, starboard, oxygen, to the bow",liquid oxygen,15,"spring, 1.8 MPa",shut
+RV-49-2,"Relief of a shut piece of line, starboard, oxygen, to the stern",liquid oxygen,15,"spring, 1.8 MPa",shut
+RV-49-3,"Relief of a shut piece of line, starboard, hydrogen, to the bow",liquid hydrogen,15,"spring, 1.8 MPa",shut
+RV-49-4,"Relief of a shut piece of line, starboard, hydrogen, to the stern",liquid hydrogen,15,"spring, 1.8 MPa",shut
+RV-49-5,"Relief of a shut piece of line, port, oxygen, to the bow",liquid oxygen,15,"spring, 1.8 MPa",shut
+RV-49-6,"Relief of a shut piece of line, port, oxygen, to the stern",liquid oxygen,15,"spring, 1.8 MPa",shut
+RV-49-7,"Relief of a shut piece of line, port, hydrogen, to the bow",liquid hydrogen,15,"spring, 1.8 MPa",shut
+RV-49-8,"Relief of a shut piece of line, port, hydrogen, to the stern",liquid hydrogen,15,"spring, 1.8 MPa",shut
 XV-49-HMS1,"Rear group M, starboard, valve 1, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
 XV-49-HMS2,"Rear group M, starboard, valve 2, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
 XV-49-OMS1,"Rear group M, starboard, valve 1, y -458",liquid oxygen,400,"nitrogen, spring",shuts
@@ -201,8 +267,8 @@ XV-49-TM2-3,"Rear engine M2-3, tap of the drive gas","hydrogen, warm gas",25,"ni
 XV-49-TM2-4,"Rear engine M2-4, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
 XV-49-TM2-5,"Rear engine M2-5, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
 XV-49-TM2-6,"Rear engine M2-6, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
-XV-32-60,"Helium for the start of LP-32, starboard",helium,25,"nitrogen, spring",shuts
-XV-32-61,"Helium for the start of LP-32, port",helium,25,"nitrogen, spring",shuts
+XV-32-84,"Helium for the start of LP-32, starboard",helium,25,"nitrogen, spring",shuts
+XV-32-85,"Helium for the start of LP-32, port",helium,25,"nitrogen, spring",shuts
 PV-32-11,Surplus gas of HT-32-1 to the vent,hydrogen vent,80,pressure,works
 PV-32-12,Surplus gas of HT-32-2 to the vent,hydrogen vent,80,pressure,works
 PV-32-13,Surplus gas of HT-32-3 to the vent,hydrogen vent,80,pressure,works
@@ -221,8 +287,8 @@ BD-49-M2-3,"Burst disc on the tap of rear engine M2-3, 8.5 MPa",hydrogen vent,50
 BD-49-M2-4,"Burst disc on the tap of rear engine M2-4, 8.5 MPa",hydrogen vent,50,pressure,works
 BD-49-M2-5,"Burst disc on the tap of rear engine M2-5, 8.5 MPa",hydrogen vent,50,pressure,works
 BD-49-M2-6,"Burst disc on the tap of rear engine M2-6, 8.5 MPa",hydrogen vent,50,pressure,works
-XV-32-62,"Seal gas of OP-32-1, beside a hand valve and a reducer",helium,20,spring,opens
-XV-32-63,"Seal gas of OP-32-2, beside a hand valve and a reducer",helium,20,spring,opens
+XV-32-86,"Seal gas of OP-32-1, beside a hand valve and a reducer",helium,20,spring,opens
+XV-32-87,"Seal gas of OP-32-2, beside a hand valve and a reducer",helium,20,spring,opens
 HV-32-41D,"Drain of the seal of OP-32-1, locked open; shut only for work on the pump",oxygen vent,25,hand,stays
 HV-32-42D,"Drain of the seal of OP-32-2, locked open; shut only for work on the pump",oxygen vent,25,hand,stays
 XV-15-33,"Fill and drain of the bow half, tank side",shield water,400,motor,stays

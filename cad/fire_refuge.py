@@ -127,6 +127,13 @@ def _look(only=None):
             if not len(Q): continue
             e1, e2 = Q[:, 1]-Q[:, 0], Q[:, 2]-Q[:, 0]; D = b-a; h = np.cross(D, e2); det = (e1*h).sum(1); ok = abs(det) > 1e-9; det = np.where(ok, det, 1.); s = a-Q[:, 0]; u = (s*h).sum(1)/det; q = np.cross(s, e1); v = (D*q).sum(1)/det; t = (e2*q).sum(1)/det; g = ok & (u >= 0) & (v >= 0) & (u+v <= 1) & (t > .002) & (t < .998); n += len(set(np.round(t[g]*np.linalg.norm(D)/.4).astype(int)))
         return n
+    import hull_check as HK; HG = HK.grid()
+    def beyond(p):
+        """m of the line outside the skin of the 3D hull"""
+        n = 0.
+        for a, b in zip(p, p[1:]):
+            L = math.dist(a, b); k = max(1, math.ceil(L)); n += sum(bool(HK.out([u+(v-u)*(i+.5)/k for u, v in zip(a, b)], HG)) for i in range(k))*L/k
+        return n
     def low(p):
         """m of the line that cross a hall more than 2.5 m from its walls and more than 3 m under its roof: cranes and loads"""
         n = 0.
@@ -171,7 +178,7 @@ def _look(only=None):
                 p, q = [m], list(m)
                 for k in o: q = list(q); q[k] = float(c[k]); p.append(tuple(q))
                 P.append((tag, sy, p))
-            for lv in (*(z1-.6 for g, z0, z1 in HS if g.buffer(2).contains(Point(c[:2])) and z0-1 <= c[2] <= z1), c[2]+1.5, m[2]-.5, m[2]+.5, m[2]-1., 3.3, -.7):
+            for lv in (*(z1-.6 for g, z0, z1 in HS if g.buffer(2).contains(Point(c[:2])) and z0-1 <= c[2] <= z1), c[2]+1.5, m[2]-.5, m[2]+.5, m[2]-1., m[2]-2., m[2]-3., m[2]-5., 3.3, -.7):
                 for o in ((0, 1), (1, 0)):
                     p, q = [m], list(m); q[2] = float(lv); p.append(tuple(q))
                     for k in o: q = list(q); q[k] = float(c[k]); p.append(tuple(q))
@@ -181,6 +188,8 @@ def _look(only=None):
             if best and L >= best[0]: break
             if str(p) in seen: continue
             seen.add(str(p)); n = through(p); co = L+6*n
+            if best and co >= best[0]: continue
+            co += 50*beyond(p)
             if best and co >= best[0]: continue
             co += 1.5*low(p)
             if best and co >= best[0]: continue
