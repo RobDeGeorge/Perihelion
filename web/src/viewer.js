@@ -105,8 +105,11 @@ const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id
 async function setHull(name) { const t = await fetchModel(name), b = new T.Box3().setFromObject(t), h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
 
 // ---- corridors, hangar, and the rooms that take the shape of the hull (built in place, many to a file)
-const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
-for (const s of ship.shells) { halls[s.name] = { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: [], shell: true }; for (const id of s.rooms) if (byId.has(id)) byId.get(id).shell = s.name; }
+// A section with several decks comes as one file per deck. For the light it stays one place: `whole`. Shells keep `shells_` in their name here: there are corridors and rooms called `reactor`
+const halls = {}; for (const s of [...ship.sections, ...ship.shells.map(s => ({ ...s, name: `shells_${s.name}`, lights: [], shell: true }))]) for (const q of s.parts ?? [s]) {
+  const h = halls[q.deck ? `${s.name}.${q.deck}` : s.name] = { file: q.file, box: new T.Box3(V3(...q.min), V3(...q.max)), lights: s.lights, shell: s.shell }; if (s.parts) h.whole = new T.Box3(V3(...s.min), V3(...s.max));
+  if (s.shell) { h.rooms = s.rooms.filter(id => byId.has(id) && (!q.deck || id.startsWith(q.deck))).map(id => byId.get(id)); for (const r of h.rooms) r.shell = q.deck ? `${s.name}.${q.deck}` : s.name; }
+}
 halls.hangar_in = { file: 'interior_hangar', box: new T.Box3(V3(-46, -62, -255), V3(46, -36, -180)), lights: [] };
 halls.gates = { file: 'interior_gates', box: new T.Box3(V3(-90, -50, -480), V3(90, 45, 430)), lights: [], fittings: true };      // the pressure doors of all the big halls
 const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Night: [100, 45, [.55, .7, 1]], Store: [330, 48, WARM], Soft: [330, 40, WARM], Work: [160, 30, WARM], Room: [45, 18, WARM], Niche: [12, 8, WARM], Water: [300, 48, [.35, .85, .95]], Cold: [340, 55, [.78, .9, 1]], Hot: [260, 26, [1, .4, .12]], Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
@@ -149,9 +152,14 @@ function stand(r) {
 }
 function unstand(id) { const n = standing.get(id); S.remove(n); turning.delete(n); standing.delete(id); stir(); }
 
-const sight = new T.Frustum(), tmpM = new T.Matrix4(), look = V3(), focus = V3(), tmp = V3(); let wantFull = false, fullHull = false;
+const sight = new T.Frustum(), tmpM = new T.Matrix4(), look = V3(), focus = V3(), tmp = V3(); let wantFull = false, hulling = false, hullAt = '';
+// Indoors, what lies behind closed doors comes when you get near: rooms from REACH metres, halls from HALL, both further the faster you go. Floors and ceilings hide more than walls, so height counts for more.
+const REACH = 26, HALL = 60, aisles = ship.sections.filter(s => s.file.startsWith('corridors_')).flatMap(s => s.lights);
+const inside = p => indoors || !!roomAt(p) || !!spaceAt(p) || aisles.some(([x, y, z]) => Math.abs(x - p.x) < 5 && Math.abs(z - p.z) < 5 && Math.abs(y - p.y) < 3);      // `indoors` is only known once something is loaded
+const offLevel = (p, low, high) => Math.max(0, low - p.y, p.y - high), toRoom = (p, r) => Math.hypot(Math.max(0, Math.hypot(p.x - r.mid.x, p.z - r.mid.z) - r.reach), offLevel(p, r.y, r.y + r.top) * 10);
+const toHall = (p, b) => Math.hypot(Math.max(0, b.min.x - p.x, p.x - b.max.x), Math.max(0, b.min.z - p.z, p.z - b.max.z), offLevel(p, b.min.y, b.max.y) * 7);
 function stream() {
-  const p = cam.position; cam.getWorldDirection(look); let outside = !indoors && !open(), near = outside ? 75 : 42, most = outside ? touch ? 8 : 22 : touch ? 5 : 12, deck = null; focus.copy(p);
+  const p = cam.position; cam.getWorldDirection(look); const within = !open() && inside(p), lead = Math.min(60, vel.length() * 3); let outside = !within && !open(), near = outside ? 75 : REACH + lead, most = outside ? touch ? 8 : 22 : touch ? 5 : 12, deck = null; focus.copy(p);
   if (st.cut === 'deck') { // what matters is the spot on the deck you are looking at
     deck = DECKS[st.at.deck]; const y = floorOf(deck); if (p.y > y + 3 && look.y < -.05) focus.addScaledVector(look, Math.min(400, (p.y - y) / -look.y)); focus.y = y; near = 75; most = touch ? 8 : 26;
   } else if (open()) { near = 70; most = touch ? 6 : 20; }
@@ -159,18 +167,20 @@ function stream() {
   // On a whole ship, sections left far behind go again, or a long flight would fill the memory
   const due = [], opened = open(); if (opened) sight.setFromProjectionMatrix(tmpM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
   for (const [k, h] of Object.entries(halls)) {
-    const b = h.box, far = b.distanceToPoint(p), called = deck ? b.min.y < floorOf(deck) + 3 && b.max.y > floorOf(deck) - 1 : st.cut === 'long' ? b.min.x < st.at.long + 3 : st.cut === 'cross' ? b.max.z > st.at.cross - 3 : opened || far < 60;
+    const b = h.box, far = b.distanceToPoint(p), called = deck ? b.min.y < floorOf(deck) + 3 && b.max.y > floorOf(deck) - 1 : st.cut === 'long' ? b.min.x < st.at.long + 3 : st.cut === 'cross' ? b.max.z > st.at.cross - 3 : opened || (!within ? far < 60 : h.rooms ? h.rooms.some(r => toRoom(p, r) < REACH + lead) : toHall(p, b) < HALL + lead);
     if (h.node) { if (!called && !opened && far > 130) leaveHall(k); else { const on = called || !opened; if (h.node.visible !== on) { h.node.visible = on; stir(); } } }
     else if (called && !h.busy && !(h.retry > performance.now())) due.push([st.cut === 'long' ? Math.max(0, st.at.long - b.max.x) : st.cut === 'cross' ? Math.max(0, b.min.z - st.at.cross) : far + (opened && !sight.intersectsBox(b) ? 1000 : 0), k]);
   }
-  due.sort((a, b) => a[0] - b[0]); for (const [, k] of due) if (loading < 4) loadHall(k);
-  const flat = r => { tmp.copy(focus).sub(r.mid); if (!deck) tmp.y *= 3; return tmp.length() - r.reach; };
+  due.sort((a, b) => a[0] - b[0]); for (const [, k] of due) if (loading < (opened ? 10 : 4)) loadHall(k);
+  const flat = r => { if (within) return toRoom(p, r); tmp.copy(focus).sub(r.mid); if (!deck) tmp.y *= 3; return tmp.length() - r.reach; };
   const cutaway = r => st.cut === 'long' && r.mid.x - r.reach > st.at.long || st.cut === 'cross' && r.mid.z + r.reach < st.at.cross;
   const want = ship.rooms.filter(r => r.at && (!deck || r.deck === deck) && (!outside || r.win) && !cutaway(r)).map(r => [flat(r), r]).filter(([d]) => d < near).sort((a, b) => a[0] - b[0]).slice(0, most), ids = new Set(want.map(q => q[1].id));
   let placed = 0;
   for (const [, r] of want) { if (standing.has(r.id)) { kind(r.model); continue; } if (!kinds.has(r.model) && fetching >= 3) continue; if (kind(r.model).node && placed++ < 3) stand(r); }
   for (const id of standing.keys()) if (!ids.has(id)) { const r = byId.get(id); if ((deck && r.deck !== deck) || standing.size > most + 4 || flat(r) > near * 1.35) unstand(id); }
-  glaze(); if (wantFull && !fullHull && box.distanceToPoint(p) < 160) { fullHull = true; setHull('perihelion_lod0').catch(e => { console.warn(e); setTimeout(() => { fullHull = false; }, 8000); }); }   // phones get the full hull, with its real window openings, only when close
+  glaze();
+  // phones get the middle hull from afar, and the full one, with its real window openings, only when close; indoors only near a window
+  if (wantFull && !hulling) { const close = box.distanceToPoint(p) < 160, name = close ? 'perihelion_lod0' : 'perihelion_lod1'; if (hullAt !== 'perihelion_lod0' && hullAt !== name && (!within || ship.rooms.some(r => r.win && toRoom(p, r) < REACH + lead))) { hulling = true; setHull(name).then(() => { hullAt = name; hulling = false; }, e => { console.warn(e); setTimeout(() => { hulling = false; }, 8000); }); } }
   // forget room models that nobody has been near for a while
   const loaded = [...kinds].filter(([, k]) => k.node).sort((a, b) => a[1].used - b[1].used), limit = touch ? 7 : 18;
   for (const [t, k] of loaded.slice(0, Math.max(0, loaded.length - limit))) if (![...standing.keys()].some(id => byId.get(id).model === t)) { drop(k.node); kinds.delete(t); }
@@ -270,7 +280,7 @@ for (const b of document.querySelectorAll('[data-lift]')) { b.onpointerdown = e 
 // ---- light: indoors only the lamps of the room or corridor you are in
 let flood = false; 
 // a big hall comes before the corridors round it; the main corridor runs under the garden's ridge and the cargo hold's road
-const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && h.box.clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7, interior_fab: 1.7, interior_vehicle: 6.9 }; return inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; };
+const inHall = p => { const inside = Object.values(halls).filter(h => h.node && h.lights.length && (h.whole ?? h.box).clone().expandByVector(V3(.5, .2, .5)).containsPoint(p)), under = { interior_garden: 8.9, interior_cargo: 1.7, interior_fab: 1.7, interior_vehicle: 6.9 }; return inside.find(h => h.file.startsWith('interior_') && !(p.y < 3 && Math.abs(p.x) < under[h.file])) ?? inside[0]; };
 function light() {
   const p = cam.position; here = roomAt(p); zone = here ? null : spaceAt(p) ?? (open() ? picked : null); const spots = []; let hall = null;
   const lampsOf = r => { if (r.lamps) for (const l of r.lamps) spots.push([V3(...l), 9, 11, WARM]); if (!r.at) return; const t = ship.templates[r.model], q = new T.Quaternion().setFromAxisAngle(Y, r.yaw), o = V3(...r.at); for (const l of t.lamps) spots.push([V3(...l.at).applyQuaternion(q).add(o), l.strength * 5.6, l.range * 1.25, l.colour]); };
@@ -443,4 +453,4 @@ function frame(now) {
 const q0 = new T.Quaternion(); R.setAnimationLoop(frame);
 window.perihelion = { panes, present, get hull() { return hull; }, cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching + preparing + Object.values(halls).filter(h => h.busy).length, get here() { return here; }, get marks() { return marks; }, get zone() { return zone; } };   // for the console and check.mjs
 // something to look at quickly, then the full hull
-setHull('perihelion_lod2').then(() => touch ? setHull('perihelion_lod1').then(() => { wantFull = true; }) : setHull('perihelion_lod0')).catch(e => { console.error(e); status('The hull did not load. Reload the page to try again.'); });
+setHull('perihelion_lod2').then(() => touch ? void (wantFull = true) : setHull('perihelion_lod0')).catch(e => { console.error(e); status('The hull did not load. Reload the page to try again.'); });
