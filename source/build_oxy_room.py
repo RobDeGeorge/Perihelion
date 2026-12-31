@@ -193,6 +193,7 @@ else:
     sign(wk, (32, YA+.14, F+3.1), YV, 5., .8, [('SAMPLES.  ALL THE SAME', .28, .1), ('BUT ONE OF THEM IS PEACH', .16, -.22, YEL)], NAVY)
     SOCK += [(f'Light_Bay_A{i}', V((x, YA+2.3, F+(5.2 if i % 2 else 16)))) for i, x in enumerate((-36, -24, -12, 0, 12, 24, 36))]+[(f'Light_Bay_R{i}', V((x, YB-1., z))) for i, (x, z) in enumerate(((-36.6, -24), (0, -8), (36.6, -24)))]
 SOCK += [(f'Light_Room_Way{i}', V((k*(HX+1.5), WY, DZ+2.2))) for i, k in enumerate((-1, 1))]
+UPR or masts(pr, SOCK, [(x, -279., F) for x in (-32., -20., -6., 15., 32.)], (0, -330, F), 5.)
 escape.fit('oxy_'+SIDE.lower(), [sh, tk, wk, pr], SOCK)
 
 # ================================================================== -> BLENDER
