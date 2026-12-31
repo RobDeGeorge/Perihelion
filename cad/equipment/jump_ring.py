@@ -124,9 +124,54 @@ def rails():
         hp.append(cut(box((x-.315, y0-1.5, c-.95), (x+.315, y0+1.5, c-.52)), box((x-.275, y0-1.46, c-.91), (x+.275, y0+1.46, c-.56))))
     beam = [cut(box((.355, q-.2, c-1.55), (8.645, q+.2, c-.55)), box((.395, q-.16, c-1.49), (8.605, q+.16, c-.61))) for q in yy]
     return [Part('Rail under the ceiling', rail, G, at, (.45, .60, .45)), Part('Carriage for a segment, two beams', compound(beam), G, None, (.95, .60, .20)), Part('Carriage for a segment, trucks', compound(hp), G), Part('Carriage for a segment, wheels', compound(wh), G)]
-def build(): return ring(), outer(), machine(), carry(), cranes(), rails()
+# ---- cold helium for the outer coil: sizes from set M. A ring line in the free corner beside the clamps, fed at both feet; vent from the top of the coil
+LO, LJ, LV = 1.53, .125, .1365                                                              # line beside the middle of the coil, inwards or outwards and aft; jacket of the cold line, of the vent
+INNER = [(.05, 0., .04445, .0032), (-.05, 0., .04445, .0032), (0., .07, .01685, .0026), (0., -.07, .01685, .0026)]      # two DN80 at 80 K, two DN25 at 20 K
+def arc(q, a0, a1, R, d): return torus(q, a0, a1, R).Moved(TopLoc_Location(move((0, d, 0))))
+def hollow(q, t, a0, a1, R, d): return cut(arc(q, a0, a1, R, d), arc(q-t, a0-.001, a1+.001, R, d))
+def folds(q, a0, a1, R, d): n = 7; w = (a1-a0)/n; return compound([hollow(q-.008, .003, a0, a1, R, d)]+[hollow(q+.022, .0299, a0+w*(k+.25), a0+w*(k+.75), R, d) for k in range(n)])
+def straight(a, b, q):
+    """bellows between two points"""
+    n = 7; at = lambda t: [p+(e-p)*t for p, e in zip(a, b)]; return compound([tube(a, b, q-.008, .003)]+[tube(at((k+.25)/n), at((k+.75)/n), q+.022, .0299) for k in range(n)])
+def bracket(e, side, q):
+    """collar round a line with a block on the slanted face of a clamp; side -1 inside the coil, 1 outside"""
+    R_ = R2+side*LO; w = .15/R_; k = math.sqrt(.5); u = lambda c, v: P(e, R2+side*(c+v)*k, -(c-v)*k); m = [u(AP2+.001, -.10), u(AP2+.001, .10), u(LO/k-q, .10), u(LO/k-q, -.10)]; T = (-math.sin(e), 0, math.cos(e))
+    b = prism([tuple(p-.15*t for p, t in zip(v, T)) for v in m], tuple(.30*t for t in T)); return fuse(hollow(q+.035, .032, e-w, e+w, R_, -LO), cut(b, arc(q+.003, e-2*w, e+2*w, R_, -LO)))
+def lines():
+    G, a, h = 'steel 304L', R2-LO, ST/2; s = spin(N, N); c = .35/a; k = math.sqrt(.5); at = lambda d, v=0.: P(0, R2-d*k, -d*k); here = lambda q: compound([moved(q, t) for t in s])      # turned solids, not turned places: these do not come back valid from STEP otherwise
+    L = [Part('Cold ring line, jacket', hollow(LJ, .005, -h+.95/a, h+c, a, -LO), G, s, (.75, .85, .95)), Part('Cold ring line, bellows', folds(LJ, -h+c, -h+.95/a, a, -LO), G, s, (.55, .65, .75)), Part('Cold ring line, inner pipes', compound([cut(arc(q, -h, h, a+x, y-LO), arc(q-t, -h-.001, h+.001, a+x, y-LO)) for x, y, q, t in INNER]), G, s),
+         Part('Cold ring line, brackets on the clamps', here(bracket(h, -1, LJ)), G), Part('Branches to the segments', here(cut(tube(at(B2+.01), at(LO/k-.05), .07, .004), cyl(at(LO/k)[:2]+(at(LO/k)[2]-.3,), at(LO/k)[:2]+(at(LO/k)[2]+.3,), LJ+.0008))), G, None, (.75, .85, .95))]
+    x = 9.9; z1 = Z-math.sqrt(a*a-x*x); y0, y1 = Y-5.4, Y-LO; A, B, C = (x, y0, F+2.4), (x, y0, z1), (x, y1, z1); jl = cyl(A, B, LJ); at_ = [gp_Trsf(), rot(O, (0, 0, 1), pi)]
+    b1, b2 = ((x, y0, F+2.9), (x, y0, F+3.5)), ((x, y0+1.2, z1), (x, y0+1.8, z1)); run = lambda q, ox, oy, m=0.: fuse(cyl((x+ox, y0+oy, F+2.4-m), (x+ox, y0+oy, z1-oy+q*.9), q), cyl((x+ox, y0+oy-q*.9, z1-oy), (x+ox, y1-LJ-.02+m, z1-oy), q))
+    J_ = cut(run(LJ, 0, 0), run(LJ-.005, 0, 0, .05), *[box((x-.3, min(p[1], q[1])-(.3 if p[1] == q[1] else 0), min(p[2], q[2])-(.3 if p[2] == q[2] else 0)), (x+.3, max(p[1], q[1])+(.3 if p[1] == q[1] else 0), max(p[2], q[2])+(.3 if p[2] == q[2] else 0))) for p, q in (b1, b2)])
+    J_ = cut(J_, arc(LJ+.0005, -pi, 0, a, -LO)); two = [gp_Trsf(), rot((0, Y, 0), (0, 0, 1), 0)]; mir = lambda q: compound([q, mirrored(q)])
+    L += [Part('Cold feed from a foot, jackets', mir(J_), G, None, (.75, .85, .95)), Part('Cold feed, bellows', mir(compound([straight(*b1, LJ), straight(*b2, LJ)])), G, None, (.55, .65, .75)), Part('Cold feed, inner pipes', mir(compound([cut(run(q, ox, oy), run(q-t, ox, oy, .05)) for ox, oy, q, t in INNER])), G)]
+    v = R2+LO; zv = 21.5; av = pi-math.asin((zv-Z)/v); xe, xv, yv = v*math.cos(av), -31.5, -229.; e1, e2 = pi/2+.6/v, pi/2+1.2/v; pv = lambda q, m: fuse(cyl((xe, Y-LO, zv), (xv-q*.9, Y-LO, zv), q), cyl((xv, Y-LO+q*.9, zv), (xv, yv-m, zv), q)); b3 = ((xv, Y-LO-.35, zv), (xv, Y-LO-.95, zv))
+    J2 = fuse(arc(LV, e2, av, v, -LO), pv(LV, 0)); J2 = cut(J2, fuse(arc(LV-.005, e2-.001, av, v, -LO), pv(LV-.005, .05)), box((xv-.3, b3[1][1], zv-.3), (xv+.3, b3[0][1], zv+.3))); cap = cut(arc(LV, pi/2-.35/v, e1, v, -LO), arc(LV-.005, pi/2-.345/v, e1+.001, v, -LO))
+    top = lambda d: P(pi/2, R2+d*k, -d*k); L += [Part('Vent, jackets', compound([J2, cap]), G, None, (.95, .80, .55)), Part('Vent, bellows', compound([folds(LV, e1, e2, v, -LO), straight(*b3, LV)]), G, None, (.75, .62, .45)), Part('Vent, branch from the coil', cut(tube(top(B2+.01), top(LO/k-.05), .09, .005), arc(LV+.0005, pi/2-.02, pi/2+.02, v, -LO)), G, None, (.95, .80, .55)),
+          Part('Vent, bracket on a clamp', compound([bracket(pi/2+h*(2*i+1), 1, LV) for i in range(4)]), G), Part('Vent, inner pipe DN150', cut(fuse(arc(.0842, pi/2-.2/v, av, v, -LO), pv(.0842, 0)), fuse(arc(.0802, pi/2-.196/v, av, v, -LO), pv(.0802, .05))), G)]
+    return L
+def points(shape, h=.08):
+    """points on the faces of a shape, about h apart"""
+    import numpy as np; from OCP.BRepMesh import BRepMesh_IncrementalMesh; from OCP.TopExp import TopExp_Explorer; from OCP.TopAbs import TopAbs_FACE; from OCP.TopoDS import TopoDS; from OCP.BRep import BRep_Tool
+    BRepMesh_IncrementalMesh(shape, 10, False, .3); e = TopExp_Explorer(shape, TopAbs_FACE); o = []; cast = getattr(TopoDS, 'Face_s', None) or TopoDS.Face
+    while e.More():
+        l = TopLoc_Location(); t = BRep_Tool.Triangulation_s(cast(e.Current()), l); e.Next()
+        if t is None: continue
+        T = l.Transformation(); q = np.array([(p.X(), p.Y(), p.Z()) for p in (t.Node(i+1).Transformed(T) for i in range(t.NbNodes()))])/K
+        for i in range(t.NbTriangles()):
+            a, b, c = q[[k-1 for k in t.Triangle(i+1).Get()]]; n = min(int(max(np.linalg.norm(b-a), np.linalg.norm(c-a), np.linalg.norm(c-b))/h)+1, 150); u, v = np.meshgrid(range(n+1), range(n+1)); m = u+v <= n; o.append(a+u[m][:, None]/n*(b-a)+v[m][:, None]/n*(c-a))
+    return np.concatenate(o)
+def apart(q):
+    """least distance of points from the outside of the lines, folds of the bellows included"""
+    import numpy as np; a, v, r, w = R2-LO, R2+LO, LJ+.022, LV+.022; zv = 21.5; av = pi-math.asin((zv-Z)/v); z1 = Z-math.sqrt(a*a-9.9**2); rho, t = np.hypot(q[:, 0], q[:, 2]-Z), np.arctan2(q[:, 2]-Z, q[:, 0]); d = [np.hypot(rho-a, q[:, 1]-Y+LO)-r, np.where((t > pi/2-.36/v) & (t < av), np.hypot(rho-v, q[:, 1]-Y+LO)-w, 99.)]
+    for A, B, k in [((v*math.cos(av), Y-LO, zv), (-31.5, Y-LO, zv), w), ((-31.5, Y-LO, zv), (-31.5, -229., zv), w)]+[j for x in (-9.9, 9.9) for j in (((x, Y-5.4, F+2.4), (x, Y-5.4, z1), r), ((x, Y-5.4, z1), (x, Y-LO, z1), r))]:
+        A, B = np.array(A), np.array(B); s = np.clip((q-A)@(B-A)/((B-A)@(B-A)), 0, 1); d.append(np.linalg.norm(q-A-s[:, None]*(B-A), axis=1)-k)
+    return float(np.min(d))
+def mirrored(q): t = gp_Trsf(); t.SetMirror(gp_Ax2(pt((0, 0, 0)), gp_Dir(1, 0, 0))); return BRepBuilderAPI_Transform(q, t, True).Shape()
+def build(): return ring(), outer(), machine(), carry(), cranes(), rails(), lines()
 if __name__ == '__main__':
-    A, D, B, C, E, V = build(); ALL = A+D+B+C+E+V; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  drive without cranes and rails {mr+md+mb+mc:,.0f} t, rails and carriage {total(V)[0]:,.0f} t'); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
+    A, D, B, C, E, V, W = build(); ALL = A+D+B+C+E+V+W; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  drive without cranes and rails {mr+md+mb+mc:,.0f} t, rails and carriage {total(V)[0]:,.0f} t, helium lines {total(W)[0]:,.1f} t'); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
     from generators import overlaps
     bad = []; by = lambda n, L=ALL: [p for p in L if p.name.startswith(n)]
     def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or bad.append(what)
@@ -141,6 +186,9 @@ if __name__ == '__main__':
     PR = 5.3; tz, bz = .40*.05, .60*.05; wz = 2*.02*.80; ys = (bz*.025+wz*.45+tz*.875)/(bz+tz+wz); I_ = bz*(ys-.025)**2+tz*(.875-ys)**2+wz*.8**2/12+wz*(ys-.45)**2; check('rail under the ceiling, 5.3 MN between webs 4.0 m apart', f'{PR*4/4*max(ys, .9-ys)/I_:.0f} MPa, webs {PR/wz:.0f} in shear, flange under a wheel {PR/16*.075/(.30*.05**2/6):.0f}; limits 627 and 362', PR*max(ys, .9-ys)/I_ < 400)
     Wb = 2*(.4*1.-.32*.88*.88*.88/1.)/6; check('carriage, segment between two rails', f'{PR*9/4/Wb:.0f} MPa', PR*9/4/Wb < 500); g = min(gap(p.all(), q.all()) for p in V for q in by('Outer coil, clamp')+E); check('rails and carriage pass coil and cranes', f'{g:.2f} m; {40-1.55-(Z+R2+AP2):.2f} m left between beam and clamps for the jacks', g > .3)
     o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in V]); [print('     ', *q) for q in o_]; check('carriage runs free on the rails', len(o_), not o_)
+    o_ = overlaps([Part(p.name, p.shape, p.mat, p.at if len(p.at) == 1 else [p.at[i] for i in (4, 5, 6)]) for p in W]); [print('     ', *q) for q in o_]; check('helium lines do not cut one another', len(o_), not o_)
+    near = sorted((min(apart(points(p.shape.Moved(TopLoc_Location(m)))) for m in p.at), p.name) for p in ALL if p not in W and p not in V); print('      nearest to the lines:', ', '.join(f'{n} {g:.2f}' for g, n in near[:7])); check('lines clear everything', f'{near[0][0]:.2f} m', near[0][0] > .04)
+    check('growth of the coil, 103 mm', f'{2*pi*103/24:.0f} mm in each of 24 bellows of the ring line; feeds of {Z-math.sqrt((R2-LO)**2-9.9**2)-F-2.4:.1f} and {5.4-LO:.1f} m turn {math.degrees(.103/3.9):.1f} deg in two bellows', True)
     clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
     g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)
     g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in E); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)

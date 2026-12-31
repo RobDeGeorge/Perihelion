@@ -58,4 +58,17 @@ Rail under the ceiling,9,steel S690QL,7850.0,4.592,36.05,324.4,-0.000,-226.000,3
 "Carriage for a segment, two beams",1,steel S690QL,7850.0,2.008,15.76,15.8,4.500,-203.000,38.950
 "Carriage for a segment, trucks",1,steel S690QL,7850.0,0.885,6.95,6.9,4.500,-203.000,39.345
 "Carriage for a segment, wheels",1,steel S690QL,7850.0,0.212,1.66,1.7,4.500,-203.000,39.750
-TOTAL,,,,,,18663.1,0.027,-225.970,2.158
+"Cold ring line, jacket",24,steel 304L,7900.0,0.030,0.24,5.8,-0.000,-227.530,1.400
+"Cold ring line, bellows",24,steel 304L,7900.0,0.009,0.07,1.7,-0.000,-227.530,1.400
+"Cold ring line, inner pipes",24,steel 304L,7900.0,0.019,0.15,3.6,-0.000,-227.530,1.400
+"Cold ring line, brackets on the clamps",1,steel 304L,7900.0,0.315,2.49,2.5,-0.000,-227.486,1.400
+Branches to the segments,1,steel 304L,7900.0,0.020,0.16,0.2,0.000,-227.275,1.400
+"Cold feed from a foot, jackets",1,steel 304L,7900.0,0.051,0.40,0.4,0.000,-230.492,-30.478
+"Cold feed, bellows",1,steel 304L,7900.0,0.035,0.28,0.3,0.000,-230.650,-31.162
+"Cold feed, inner pipes",1,steel 304L,7900.0,0.038,0.30,0.3,-0.000,-230.433,-30.501
+"Vent, jackets",1,steel 304L,7900.0,0.157,1.24,1.2,-17.195,-227.548,30.764
+"Vent, bellows",1,steel 304L,7900.0,0.019,0.15,0.2,-16.200,-227.855,29.209
+"Vent, branch from the coil",1,steel 304L,7900.0,0.001,0.01,0.0,-0.000,-227.274,36.674
+"Vent, bracket on a clamp",1,steel 304L,7900.0,0.052,0.41,0.4,-16.995,-227.492,30.836
+"Vent, inner pipe DN150",1,steel 304L,7900.0,0.079,0.63,0.6,-17.243,-227.558,30.686
+TOTAL,,,,,,18680.1,0.025,-225.972,2.159
