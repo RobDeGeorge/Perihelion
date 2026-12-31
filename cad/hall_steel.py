@@ -43,6 +43,7 @@ for q in RF.OUT:
 J = H.JUMP; hx = J['hx']                                              # floor of the jump hall S-146
 add('Floor FL3 of the jump hall', 'FL3', (0, J['y0'], J['z0']-1.9), (0, J['y1'], J['z0']-1.9), 2*hx, 3.8)
 for k in (1, -1): add('Side wall SW3 of the jump hall', 'SW3', (k*(hx+1.9), J['y0'], (J['z0']+J['z1'])/2), (k*(hx+1.9), J['y1'], (J['z0']+J['z1'])/2), 3.8, J['z1']-J['z0'])
+for k in (1, -1): [add('Pylon spar between the heat exchanger halls', 'S-147', (k*37, y, 0), (k*84.4, y, 0), .35, 48.) for y in (-354.22, -345.78)]
 U = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedules/S_under.json')))      # webs and edge walls under vehicle hold and cold store, S-160; roof boxes S-158 use the walls between rooms
 import struct_under as UD, struct_anch as AN, struct_open as OP
 for q in UD.BX:
