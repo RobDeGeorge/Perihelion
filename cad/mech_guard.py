@@ -29,11 +29,13 @@ def fans():
 def full(n):
     """triangles of the model as it is seen, not the coarse one: lamps, rails and ribs under a ceiling are only in this"""
     import trimesh; m = trimesh.load(f'{BG.SHIP}/interior_{n}.glb').to_mesh(); v = m.vertices; return np.c_[v[:, 0], -v[:, 2], v[:, 1]][m.faces]
+def tri_box(t, lo, hi):
+    """which triangles touch the box: exact, by planes that part the two (13 directions)"""
+    c, h = (lo+hi)/2, (hi-lo)/2; v = t-c; ok = ((v.max(1) > -h) & (v.min(1) < h)).all(1); e = np.stack([v[:, 1]-v[:, 0], v[:, 2]-v[:, 1], v[:, 0]-v[:, 2]], 1); n = np.cross(e[:, 0], e[:, 1])
+    for a in [n]+[np.cross(np.eye(3)[k], e[:, m]) for k in range(3) for m in range(3)]: q = np.einsum('ijk,ik->ij', v, a); r = np.abs(a)@h; ok &= (q.min(1) <= r+1e-9) & (q.max(1) >= -r-1e-9)
+    return ok
 def inside(n, lo, hi):
-    t = full(n); lo, hi = np.array(lo, float), np.array(hi, float); t = t[((t.max(1) > lo) & (t.min(1) < hi)).all(1)]; c = 0
-    for q in t:
-        k = min(60, max(2, int(np.ptp(q, 0).max()/.25)+1)); g = np.array([(i/k, j/k) for i in range(k+1) for j in range(k+1-i)]); p = q[0]+g[:, :1]*(q[1]-q[0])+g[:, 1:]*(q[2]-q[0]); c += bool(((p > lo) & (p < hi)).all(1).any())
-    return c
+    t = full(n); lo, hi = np.array(lo, float), np.array(hi, float); t = t[((t.max(1) > lo) & (t.min(1) < hi)).all(1)]; return int(tri_box(t, lo, hi).sum()) if len(t) else 0
 def near(lo, hi, own=()):
     import mech_cond as MC; A, B, W, I = MC.segs(); W = np.asarray(W).reshape(len(A), -1).max(1)[:, None]/2; k = ((np.minimum(A, B)-W < np.array(hi)) & (np.maximum(A, B)+W > np.array(lo))).all(1); return [I[i] for i in np.nonzero(k)[0] if I[i][2] not in own]
 @functools.lru_cache(None)
