@@ -56,10 +56,6 @@ WF-29-CSTA,wet smoke filter at SXF-29-CSTA,Cold store,-19.2,324.3,-12.0,2.0,2.0,
 WF-29-CSTB,wet smoke filter at SXF-29-CSTB,Cold store,19.2,324.3,-12.0,2.0,2.0,1.8
 WF-29-CSTC,wet smoke filter at SXF-29-CSTC,Cold store,-19.4,267.7,-12.0,2.0,2.0,1.8
 WF-29-CSTD,wet smoke filter at SXF-29-CSTD,Cold store,19.4,267.7,-12.0,2.0,2.0,1.8
-WF-23-HEH1A,wet smoke filter at SXF-23-HEH1A,Heat exchanger halls,70.3,-382.3,20.0,2.0,2.0,1.8
-WF-23-HEH1B,wet smoke filter at SXF-23-HEH1B,Heat exchanger halls,50.8,-305.7,20.0,2.0,2.0,1.8
-WF-23-HEH2A,wet smoke filter at SXF-23-HEH2A,Heat exchanger halls,-70.3,-382.3,20.0,2.0,2.0,1.8
-WF-23-HEH2B,wet smoke filter at SXF-23-HEH2B,Heat exchanger halls,-50.8,-305.7,20.0,2.0,2.0,1.8
 WFD-26-SPB1A,"open end of the drain of wet filter WF-26-SPB1A, 0.15 m over the floor of the hall, F-236",Spine cargo bays,2.2,-168.4,-12.0,0.2,0.2,0.3
 WFD-26-SPB1B,"open end of the drain of wet filter WF-26-SPB1B, 0.15 m over the floor of the hall, F-236",Spine cargo bays,5.4,126.4,-12.0,0.2,0.2,0.3
 WFD-26-SPB2A,"open end of the drain of wet filter WF-26-SPB2A, 0.15 m over the floor of the hall, F-236",Spine cargo bays,-2.2,-168.4,-12.0,0.2,0.2,0.3
@@ -94,10 +90,6 @@ WFD-29-CSTA,"open end of the drain of wet filter WF-29-CSTA, 0.15 m over the flo
 WFD-29-CSTB,"open end of the drain of wet filter WF-29-CSTB, 0.15 m over the floor of the hall, F-236",Cold store,19.2,324.3,-24.0,0.2,0.2,0.3
 WFD-29-CSTC,"open end of the drain of wet filter WF-29-CSTC, 0.15 m over the floor of the hall, F-236",Cold store,-19.4,267.7,-24.0,0.2,0.2,0.3
 WFD-29-CSTD,"open end of the drain of wet filter WF-29-CSTD, 0.15 m over the floor of the hall, F-236",Cold store,19.4,267.7,-24.0,0.2,0.2,0.3
-WFD-23-HEH1A,"open end of the drain of wet filter WF-23-HEH1A, 0.15 m over the floor of the hall, F-236",Heat exchanger halls,70.1,-382.3,-24.0,0.2,0.2,0.3
-WFD-23-HEH1B,"open end of the drain of wet filter WF-23-HEH1B, 0.15 m over the floor of the hall, F-236",Heat exchanger halls,50.8,-305.7,-24.0,0.2,0.2,0.3
-WFD-23-HEH2A,"open end of the drain of wet filter WF-23-HEH2A, 0.15 m over the floor of the hall, F-236",Heat exchanger halls,-70.1,-382.3,-24.0,0.2,0.2,0.3
-WFD-23-HEH2B,"open end of the drain of wet filter WF-23-HEH2B, 0.15 m over the floor of the hall, F-236",Heat exchanger halls,-50.8,-305.7,-24.0,0.2,0.2,0.3
 DAV-29-S,"dry valves of the five zones DA-29 of the cold store at the foot of the down, F-204; size assumed",Cold store,49.0,260.0,-22.5,0.6,2.4,1.5
 DAV-29-P,"dry valves of the five zones DA-29 of the cold store at the foot of the down, F-204; size assumed",Cold store,-49.0,260.0,-22.5,0.6,2.4,1.5
 RN-1-1,spray nozzle over refuge R1,Main cargo hold,45.4,288.45,6.75,0.2,0.2,0.2

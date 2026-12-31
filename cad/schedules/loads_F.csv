@@ -33,10 +33,6 @@ WFP-CSTA,"Pump of the wet smoke filter at SXF-29-CSTA, runs with the fan",,29,7.
 WFP-CSTB,"Pump of the wet smoke filter at SXF-29-CSTB, runs with the fan",,29,7.5,480,3,life safety,B,yes
 WFP-CSTC,"Pump of the wet smoke filter at SXF-29-CSTC, runs with the fan",,29,7.5,480,3,life safety,C,yes
 WFP-CSTD,"Pump of the wet smoke filter at SXF-29-CSTD, runs with the fan",,29,7.5,480,3,life safety,D,yes
-WFP-HEH1A,"Pump of the wet smoke filter at SXF-23-HEH1A, runs with the fan",,23,7.5,480,3,life safety,A,yes
-WFP-HEH1B,"Pump of the wet smoke filter at SXF-23-HEH1B, runs with the fan",,23,7.5,480,3,life safety,B,yes
-WFP-HEH2A,"Pump of the wet smoke filter at SXF-23-HEH2A, runs with the fan",,23,7.5,480,3,life safety,A,yes
-WFP-HEH2B,"Pump of the wet smoke filter at SXF-23-HEH2B, runs with the fan",,23,7.5,480,3,life safety,B,yes
 PA-25-1,"Water valve of the sensor bay, starboard",23,23,0.1,120,1,life safety,A,no
 PA-25-2,"Water valve of the sensor bay, port",23,23,0.1,120,1,life safety,B,no
 FV-22-S001,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,A,yes

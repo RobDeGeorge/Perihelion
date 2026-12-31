@@ -1489,14 +1489,6 @@ WF-29-CSTC,water valve open,DO,,with the fan
 WF-29-CSTC,level in the filter low,DI,,"fan runs on, alarm"
 WF-29-CSTD,water valve open,DO,,with the fan
 WF-29-CSTD,level in the filter low,DI,,"fan runs on, alarm"
-WF-23-HEH1A,water valve open,DO,,with the fan
-WF-23-HEH1A,level in the filter low,DI,,"fan runs on, alarm"
-WF-23-HEH1B,water valve open,DO,,with the fan
-WF-23-HEH1B,level in the filter low,DI,,"fan runs on, alarm"
-WF-23-HEH2A,water valve open,DO,,with the fan
-WF-23-HEH2A,level in the filter low,DI,,"fan runs on, alarm"
-WF-23-HEH2B,water valve open,DO,,with the fan
-WF-23-HEH2B,level in the filter low,DI,,"fan runs on, alarm"
 FV-22-S001,order,DO,,"open, shut; stays where it is without power"
 FV-22-S001,open and shut,DI,,not where it should be: trouble signal
 FV-22-S002,order,DO,,"open, shut; stays where it is without power"
