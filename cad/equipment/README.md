@@ -101,6 +101,17 @@ Hot gas instead of steam, 1,500 K at the turbine, and beside the reactor instead
 - **Clash:** FP-03-2 has 0.28 m before its suction flange. FC-03-1, FC-03-2 and JP-03-1 have to move 0.5 m to starboard; there is room.
 - **Not drawn:** water mist pumps, jockey pumps, valves, and any suction or discharge pipe of the fire pumps (none in `cad/routes`).
 
+## Dishes
+`dishes.py`, `step/dish_1.step` to `dish_3.step`, in ship axes, in the drawn pose. Sizes from `dish()` in source/build_ship.py.
+- **Each dish:** bowl of carbon fibre (two skins 1.5 on honeycomb 37, 24 ribs, closed back), hub with receivers and sender, feed tube with a small mirror in front, two pivots in a fork, turning table on a slewing ring, mast. Two motors with gear and brake on each axis; one brake pair holds alone with 1.5. Cable drum for one and a half turns.
+- **Weights:** 27 t (dish 1, 14 m), 39 t (dish 2, 18 m), 108 t (dish 3 under the spine, 18 m, 88 t of it the mast of 33 m).
+- **At the foot of the mast, for set S:** 0.26 MNm and 295 kN; 0.49 MNm and 426 kN; 2.38 MNm and 1,160 kN. Taken with 1.10 g and 1.0 m/s2 because it is not known whether the field plates reach out here. No factor of 1.35 in it.
+- **Pivot:** the ship model has none. It stands 0.42 of the radius behind the bowl, over the mast, so the bowl moves sideways while it tilts: in the drawn pose the vertex is 1.8 m, 3.1 m and 1.1 m beside the mast. The height is as drawn.
+- **Turning range:** tilt -10 to 90 deg over the deck by the fork; the hull takes away more, `dishes_limits.csv`. Bowl kept 0.3 m from the hull, steps of 15 and 10 deg.
+- **Fault of the places in the ship model:** dishes 1 and 2 stand too close to the tower. Dish 2 cannot look up at all (the edge of the terrace at z 73 is in the way) and turns only from 30 to 180 deg. Together they reach 62 % of the upper half of the sky; 97 % have a free beam. Dish 3 reaches 97 % of the lower half.
+- **Proposed:** mast of dish 1 6 m higher and 1.5 m further out, of dish 2 4 m higher and 2.5 m further out: 96 % together. Switch `TALLER` in the script. Not done: it changes the outline.
+- **Pointing:** the beam of 18 m at 32 GHz is 0.036 deg wide. 10 K between the front and back skin bend the rim 1.5 mm, so the bowl needs foil on its back and a small mirror that can be moved; that drive is not drawn, nor are cables, motors inside their cases and the bolts.
+
 ## Not covered
 Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks when they get cold, the door into HENRY III, ladders, instruments. For the machines: bolts, welds, cooling pipes, leads, the motor of each wheel, and how the spokes follow the rim when it grows at speed.
 

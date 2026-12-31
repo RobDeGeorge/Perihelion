@@ -1,0 +1,25 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Bowl, front skins",1,carbon fibre,1600.0,0.461,0.74,0.7,-28.177,174.258,81.188
+"Bowl, honeycomb",1,honeycomb,60.0,5.689,0.34,0.3,-28.177,174.258,81.188
+"Bowl, back skin",1,carbon fibre,1600.0,0.303,0.48,0.5,-28.096,174.323,81.058
+"Bowl, rib",24,carbon fibre,1600.0,0.008,0.01,0.3,-27.942,174.446,80.812
+"Bowl, rim",1,carbon fibre,1600.0,0.044,0.07,0.1,-28.876,173.699,82.306
+Hub,1,aluminium 2219,2840.0,0.519,1.47,1.5,-26.515,175.588,78.529
+Ring between hub and bowl,1,aluminium 2219,2840.0,0.021,0.06,0.1,-27.426,174.859,79.986
+"Feed tube, guide for the waves",1,carbon fibre,1600.0,0.031,0.05,0.0,-28.274,174.181,81.343
+Small mirror on the feed tube,1,aluminium 2219,2840.0,0.037,0.10,0.1,-29.340,173.328,83.049
+"Cap of the feed tube, glass",1,glass fibre G10,1900.0,0.002,0.00,0.0,-29.265,173.388,82.929
+Case for receivers and sender,1,aluminium 2219,2840.0,0.055,0.16,0.2,-26.715,175.428,78.848
+Pivot pin,2,steel S690QL,7850.0,0.032,0.25,0.5,-26.000,176.000,77.705
+"Fork, arm",2,steel S690QL,7850.0,0.114,0.89,1.8,-26.000,176.000,77.322
+Bearing of the pivot,2,steel S690QL,7850.0,0.039,0.31,0.6,-26.000,176.000,77.705
+"Drive of the pivot: motor, gear, brake",2,steel S690QL,7850.0,0.092,0.72,1.4,-26.000,176.000,77.705
+Turning table,1,steel S690QL,7850.0,0.464,3.65,3.6,-26.000,176.000,76.395
+"Slewing ring, inner",1,steel S690QL,7850.0,0.112,0.88,0.9,-26.000,176.000,76.175
+"Slewing ring, outer with teeth",1,steel S690QL,7850.0,0.295,2.32,2.3,-26.000,176.000,76.095
+"Drive of the table: motor, gear, brake",2,steel S690QL,7850.0,0.065,0.51,1.0,-26.000,176.000,75.910
+"Cable drum, one and a half turns",1,aluminium 2219,2840.0,0.038,0.11,0.1,-26.000,176.000,75.735
+Mast,1,steel S690QL,7850.0,1.006,7.90,7.9,-26.000,176.000,73.308
+Head of the mast,1,steel S690QL,7850.0,0.303,2.38,2.4,-26.000,176.000,75.821
+Foot flange on the hull,1,steel S690QL,7850.0,0.125,0.98,1.0,-26.000,176.000,71.030
+TOTAL,,,,,,27.4,-26.205,175.836,75.902
