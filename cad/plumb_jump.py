@@ -57,10 +57,10 @@ def pipes():
         # evaporator under the hull, then warm gas up through the floor to the trunks of set D at the corridor wall; product water. The vent is HYV-24 of set M
         T = TRUNK[s]; u = lambda a, b, c=0.: (T[c_][0]*k+.944*a-.330*b, T[c_][1]+.330*a+.944*b, c)
         for c_, n, tag, d, low in (('H2', 'hydrogen gas', f'HG-24-{s} to the fuel cells', .114, [(76.6, 300.)]), ('O2', 'oxygen gas', f'OG-24-{s} to the fuel cells', .073, [(75.4, None), (75.4, 300.)])):          # straight up under its own trunk (sleeves of set D); level only under the hull, over the evaporator
-            o.append((n, tag, d, q_(k, u(GAS_B, 0, -1.1), u(GAS_B, 0, ZGAS), *[(x_, y_ or u(GAS_B, 0)[1], ZGAS) for x_, y_ in low], (*low[-1], ZEV))))
+            o.append((n, tag, d, q_(k, u(GAS_B, 0, -4.), u(GAS_B, 0, ZGAS), *[(x_, y_ or u(GAS_B, 0)[1], ZGAS) for x_, y_ in low], (*low[-1], ZEV))))
         c_ = 'water'; P_ = [u(0, 0, -1.1), u(-.95, 0, -1.1), (74., 304.4, -1.1), (68.6, 304.4, -1.1), (68.6, 304.4, -.70), (67.94, 304.4, -.70), (67.94, 201.78, -.70)]
         o.append(('product water', f'PW-24-{s} from the fuel cells', .048, q_(k, *P_)+([(15., 201.78, -.70), (15., 200.95, -.70), (15., 200.95, -.60), (15., 198.6, -.60)] if k > 0 else [(15., 201.78, -.70)])))
-    return o
+    return o+__import__('plumb_fc').runs()
 def all_runs(): return [(s, t, p, d) for s, t, d, p in pipes()]
 YK, YJ = OUT['H2'][0][1], OUT['H2'][5][1]                   # m, both lines leave the stern block, follow the outside of the joint and turn in to the spine ahead of ring plate RP1 at y -170 (S-150): so they cross no web, no ring plate and no collar
 L_LINE = 760.                                   # m of the longest line, first guess for its size; checked below
