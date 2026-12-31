@@ -38,3 +38,4 @@ These are our own demands, not findings.
 5. **Thrusters:** exhaust speed 4,000 m/s at 0.10 MPa, and 60 hours of burning.
 6. **Lead exchangers:** a change of about 200 K within an hour in tubes and lining.
 7. **Inner board of the lead vessels:** 0.20 W/mK as a mean and 4 MPa for years behind brick.
+8. **Hot pipe of the lead loops, grade 91 (9Cr-1Mo-V-Nb), an engineer has to check before a reactor start:** creep strength 94 MPa at 873 K and 166 MPa at 823 K for 100,000 h, and twice the stress at the bends (assumed, not calculated). On it rests that the pipe may be between 823 and 841 K for 14 days in all, if an inner board is badly damaged. If not accepted: blowers of 38 and 33 kg/s, 310 kW in place of 242.
