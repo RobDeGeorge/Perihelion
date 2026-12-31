@@ -183,14 +183,27 @@ Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in th
 - Leads and helium to the outer coil: both coils in series, way between the clamps at y -229 or -223, 103 mm of growth to follow. Number and size: E (leads), M (helium).
 - **Holding the ring**: 0.5 m/s2 with 1.35, 11 MN, along y, across x and up; full in one direction with 30 % in the other two. Ties against lifting, stops along the ship at the four lower shoes (5.5 MN a saddle, 2.5 m above the floor). Open: shocks from docking, a broken cable or a jump.
 - Solids now 8245f5c: stops, ties and pistons 570 added. **For the floor (S): a saddle carries 86 MN at 1.10 g, 116 MN with 1.35** (the 79 MN above are at 1 g without a factor).
-- **Coil segments are changed only at 3.6 km (1.2 m/s2) or without weight.** Nine rails along the ship under the ceiling, x 0, +-9, +-18, +-27, +-33, y -252 to -199, each for 1.5 MN over 3 m instead of about 5 MN.
+- Coil segments: nine rails along the ship under the ceiling, x 0, +-9, +-18, +-27, +-33, y -252 to -199, 5.3 MN on one rail over 3 m (361 t at 1 g with 1.35, and the carriage). The roof can take it: it is built like SW3, two plates 3.8 m apart, webs plate 16 every 3.2 m; under each rail stands a web along the ship. One web takes the 5.3 MN with 87 MPa of shear, a rail beam 900 deep spans the 4.0 m between cross webs with 5.3 MNm. The pressure of the hall pushes the roof up with 150 kPa and helps. S draws this with floor and roof of the hall.
 - 138 refuges are built; 141 is the count of numbers, three oxygen refuges were taken out (e4ee526).
 
 # ROUND 6: aft radiators, once and for all
 - Cooling of the hydrogen and oxygen tanks: B of M-238, second screen at 90 K in the hydrogen tanks (Captain, for the owner, may be changed).
 - Set M sizes the aft panels once for: helium machines after the screen, oil and cells of the generators (Round 4, about 560 kW more), jump drive standing by (M-243). Then outside sizes and an outline for the owner, before anything is built: it changes the look.
 
-# ROUND 7: gravity from twin ships
+# FINISHING PERIHELION (lead, 31 December, after "finish perihelion first")
+In this order. 1 to 3 first, all else after.
+1. **Round 4**, generators beside the reactor: six sets being drawn, clash check, publish.
+2. **Round 5**, jump ring: floor and roof of the hall with saddles, rails and arms (S), leads (E), helium lines (M), hall sheets after the model has the coil (A, F, T). Rule for people to the owner.
+3. **Round 6**, aft radiators: size once, outline to the owner.
+4. **Round 8, structure of the hull and halls (S)**, the biggest gap: the ship as one beam and its thrusters, frames of the halls 16 to 64 m high, hangar bays that cut decks 35 and 36, what stands under decks 6 aft, 13, 24, 36 and under the big columns, pressure floors and roofs of the compartments on 23 and 24, pylons, bays A and B outside the hull.
+5. **Round 9, ways out and life support (A, F, C)**: escape pods with 144 seats for 380 people, hangar deck 168 m to a stair, dead ends, single doors, second ways out, crew numbers of the halls, smoke, pressure doors in the model.
+6. **Round 10, last pass of all sets**: rooms for boards, air units and telecom, holes and shafts agreed between A, S and the model, pipes up to every machine, overlaps, one count of windows.
+
+**Open points, 476 rows.** 80 rows of set P are notes on drains that keep their fall, not open: they go into a schedule of their own. Of the other 396 must be closed before the ship counts as finished: those on life safety, on structure that is missing, and on places where two sets or the model do not agree. Points that only a maker or a test can answer (coil, reactor, thrusters, wheels, armour, sodium) stay open for good and are marked "maker". Each row gets one of four marks in round 10: must, agree, maker, accepted.
+
+# ROUND 7: gravity from twin ships. PARKED
+**Parked by the owner on 31 December, typed in the Captain session: "if this is going to be a sister ship anyway lets finish perhelion first then we will figure out the sister ship cable portion".** No set changes for it: no 40 mm spine, no cable holds, no bridge, no weightless hours, no rule for the flywheels. The field plates stay the gravity of the sets, 1 g also during a jump. What follows is kept for later.
+
 **Decided by the owner, typed in the Captain session on 31 December: "Go with twin ships".** The field plates go. Perihelion turns with an identical ship, Aphelion, on cables: one turn a minute, 894.6 m from the middle. 1 g at the centre of mass, about 0.87 g at the top of the tower, 1.10 g at the keel. The floor feels tilted by atan(x / 895 m). No weight while docking, jumping, starting and stopping the turn. Study of Captain: study/twin/ on branch claude/relaxed-allen-zaxhav.
 Starts after rounds 4 and 5 are published. First: mass of the ship, the way of the cable pull into the hull, a list per set. No sheets before that.
 - **Flywheels at rest while the pair turns** (3D CAD set, taken over by the lead). All 16 axles lie across the ship and feel the whole turn: at full speed 20,300 kN fore and aft in each bearing (6,000 assumed possible), struts 571 MPa of 300. So they stay at rest, or under 28 % of speed, at 1.8 km. They are charged after reeling out to 3.6 km (5,060 kN, 142 MPa) or after unhooking: 41 minutes at 950 MW. So no jump is possible sooner than reeling out, unhooking and this charge. To check by E: that nothing else counts on energy in the wheels.
