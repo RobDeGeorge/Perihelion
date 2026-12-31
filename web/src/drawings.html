@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css?{v}"></head>
 <body>
 <nav class="nav" aria-label="Site"><a href="./">Perihelion</a><a href="./">Viewer</a><a href="drawings.html" aria-current="page">CAD drawings</a><span class="gap"></span><a href="https://github.com/RobDeGeorge/Perihelion/commits/main">Latest changes</a><a class="site" href="https://robdegeorge.com/">robdegeorge.com</a></nav>
-<main class="set"><div class="index" id="index"></div>
+<main class="set"><div class="index" id="index"><div class="seek"><input id="seek" type="search" placeholder="Find a sheet: number, title, deck" aria-label="Find a sheet by number, title or deck" autocomplete="off" spellcheck="false"><output id="hits" for="seek"></output></div></div>
 <div class="desk" id="desk"><p id="wait" role="status">Opening the drawing set</p>
 <figure class="map" id="map"><svg id="ship" viewBox="-512 -300 1024 510" role="img" aria-label="Where this sheet is on the ship"></svg><figcaption id="spot"></figcaption></figure>
 <div class="strip" id="strip"><button id="sheets" aria-expanded="false">Sheets</button><strong id="name"></strong><label id="same" hidden>Same deck <select id="trade"></select></label><span id="files" class="links"></span><span class="zoom"><button id="prev" aria-label="Previous sheet">‹</button><button id="next" aria-label="Next sheet">›</button><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></span></div></div></main>

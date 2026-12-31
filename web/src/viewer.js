@@ -48,11 +48,12 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--foot',
 // ---- models: gzipped .glb files whose pictures are shared between them
 const pictures = new Map(), TL = new T.ImageBitmapLoader().setOptions({ premultiplyAlpha: 'none', colorSpaceConversion: 'none' });      // unpacks pictures off the main thread
 if (!touch) MeshoptDecoder.useWorkers(2);
+const lean = touch || R.capabilities.maxTextureSize < 8192;      // the big sheets of screens at half size: see build.mjs
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).register(parser => ({
   name: 'shared_pictures',
   loadTexture(i) {
     const uri = parser.json.images[parser.json.textures[i].source ?? 0].uri;
-    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${uri}`).then(i => { const t = new T.Texture(i); t.needsUpdate = true; t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
+    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${lean && /\/screens\w*_emissive/.test(uri) ? uri.replace('textures/', 'textures/half/') : uri}`).then(i => { const t = new T.Texture(i); t.needsUpdate = true; t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
     return pictures.get(uri);
   },
 }));
