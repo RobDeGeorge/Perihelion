@@ -17,7 +17,7 @@ def bodies():
 BORE, OUT = .60, .82      # disc pipe: clear, outside; 100 mm of fibre with a lining of silicon carbide inside a steel pipe of 10 mm
 Z_N, Z_M = 22.62, -38.0      # height of the necks out of the side of the column; mouths in the cistern
 HALL = dict(fore=316, aft=220)      # kW through the insulation of the lead vessels into the hall, one side, lead_shell_cooling.csv
-DISC = dict(fore=[(48.732, -339.268, Z_N), (53.5, -334.5, Z_N), (53.5, -334.5, Z_M)], aft=[(48.732, -358.268, Z_N), (49.9, -357.1, Z_N), (49.9, -355.6, Z_N), (44.7, -355.6, Z_N-.3), (44.7, -355.6, -26.6), (48.2, -355.6, -29.0), (48.2, -355.6, Z_M)])      # necks at 45 degrees from starboard to bow. Fore: down between hot pipe and exchanger. Aft: in the hall between plate stacks and cold lead pipe, then clear of the pillar of the cistern at x 45
+DISC = dict(fore=[(48.732, -339.268, Z_N), (53.8, -334.2, Z_N), (53.8, -334.2, Z_M)], aft=[(48.732, -358.268, Z_N), (49.9, -357.1, Z_N), (49.9, -355.6, Z_N), (44.7, -355.6, Z_N-.3), (44.7, -355.6, -26.6), (48.2, -355.6, -29.0), (48.2, -355.6, Z_M)])      # necks at 45 degrees from starboard to bow. Fore: down between hot pipe and exchanger. Aft: in the hall between plate stacks and cold lead pipe, then clear of the pillar of the cistern at x 45
 AIR = dict(fore=[(45.268, -339.268, Z_N), (44.4, -338.4, Z_N)], aft=[(45.268, -358.268, Z_N), (44.4, -357.4, Z_N)])      # necks at 135 degrees, open into the hall
 DR_ = dict(fore=((51., -324.8), (69., -324.8), (48.95, -341.)), aft=((53.5, -361.2), (69.5, -361.2), (48.95, -360.)))
 def drain(x, y): return [(x, y, -24.6), (x, y, Z_M)] if x < 58 else [(x, y, -24.6), (x, y, -27.4), (57.4, y, -27.4-(x-57.4)*math.tan(math.radians(15))), (57.4, y, Z_M)]

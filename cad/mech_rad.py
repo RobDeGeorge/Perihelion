@@ -8,7 +8,7 @@ X_IF = {'S': (8.6, 11.9, 30.1), 'P': (-8.6, -11.9, -26.6, -30.1)}      # exchang
 RAIL, FRAMES, KG = (15., 44., 59.), (-173., -123., -73.), 18.6      # m from the middle; ring frames of the spine that carry the rails; kg/m2 of a panel full of ammonia
 READY, LOOPS, COLD = 655., 500., 170.        # kW: jump drive ready; reactor cooling loops while the reactor runs, into the shield tank; part of the ready heat that is colder than 45 degC: air units, screens
 HP = N(at=(-75., -381.05), size=(3.4, 1.5, 2.2), z=-24., t=5., tw=(20., 12.))      # heat pump of the shield tank in the port cold bay, on floor -24: middle, size, weight t, shield water in and out degC
-JHW = N(x=(-34.7, -34.25), y=(-260.75, -260.35), z=(-33.2, -32.85), up=38.2, jhc=(-27.6, -30.8, -34.), pump=(-36.5, -258.7, -36., .9, 1.8, 1.4))      # pair of the helium compressors of the jump hall, 38 and 45 degC: risers at the aft wall, headers, height under the roof, over the crane; pumps
+JHW = N(x=(-34.75, -34.30), y=(-260.75, -260.35), z=(-33.2, -32.85), up=38.2, jhc=(-27.6, -30.8, -34.), pump=(-36.5, -258.7, -36., .9, 1.8, 1.4))      # pair of the helium compressors of the jump hall, 38 and 45 degC: risers at the aft wall, headers, height under the roof, over the crane; pumps
 RFV = N(y=-381., z=-20.5, x=77.5, yr=-382., d=.0761)      # relief of the refrigerant from the cold bays: height, riser, pipe DN65
 RT = .016                                      # m, plate of the new rail, set S sheet S-163
 CHK = dict(y=(-259.2, -240.), alpha=.88)       # band of black and white checks round the hull, flight.marks(); black paint

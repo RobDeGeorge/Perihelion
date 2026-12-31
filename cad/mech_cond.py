@@ -90,7 +90,7 @@ HXS = (2., 2.2, 3.)                                    # m of an exchanger with 
 UP = {'CH-03-1': None, 'CH-06-4': ((-6.17, -306.), (-6.97, -306.)), 'CH-04-2': ((10.03, -306.), (10.48, -306.)), 'CH-05-3': ((8.65, -306.), (9.1, -306.))}      # through the plant rooms above, between the deck beams
 Z_ROOF, Z_AHX, Y_AHX = 84.95, 36., -186.4
 AHX = {'CH-03-1': -11.9, 'CH-06-4': -8.6, 'CH-04-2': 11.9, 'CH-05-3': 8.6}      # x of the exchangers on the front of the jump hall, over the spine
-HMX = N(z=(-16.2, -15.5), y=(-366.2, -365.6), up=76.4, hx=30.4, over=((76.4, -355.), (76.4, -300.), (71., -262.), (57., -232.), (40., -206.), (30.4, -192.)))      # pair of the cold bays: height and y of the headers, cold and warm; x of the riser; way over the hull
+HMX = N(z=(-16.2, -15.5), y=(-367.1, -366.5), up=76.4, hx=30.4, over=((76.4, -355.), (76.4, -300.), (71., -262.), (57., -232.), (40., -206.), (30.4, -192.)))      # pair of the cold bays: height and y of the headers, cold and warm; x of the riser; way over the hull
 def chillers():
     o = []
     for t, F in FL.items():
