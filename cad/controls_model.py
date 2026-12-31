@@ -62,7 +62,7 @@ VFD-2|Return and exhaust fans A, B: speed, power, fault (12 values)|network|Modb
 QT-1|Heat meters of both coils: flow, temperatures, energy|network|BACnet MS/TP|||15 min|'''
 BID_T = '''ZSO-{n}|Isolation damper {n} open|DI|end switch|closed = open|P2 not open 30 s after the order|change|
 ZSC-{n}|Isolation damper {n} shut|DI|end switch|closed = shut|P1 not shut 8 s after the order|change|
-XY-{n}|Isolation damper {n}, open|DO|24 V relay to the electric drive with a spring|on = open||change|shuts without power; in series with the pressure and fire relays'''
+XY-{n}|Isolation damper {n}, open|DO|24 V relay to the electric drive with a spring|on = open||change|held open by current, spring shut: shuts on loss of power, on signal and on smoke; in series with the pressure and fire relays'''
 STD_T = '''ZSO-S|Smoke transfer damper STD open|DI|end switch|closed = open|P1 not open 30 s after the order|change|also to the fire command panel
 ZSC-S|Smoke transfer damper STD shut|DI|end switch|closed = shut|P1 not shut while no smoke mode|change|
 XY-S|Smoke transfer damper STD, open|DO|24 V relay|on = open||change|also hardwired from the fire command panel; shuts without power'''

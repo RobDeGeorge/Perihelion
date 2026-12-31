@@ -10,12 +10,12 @@ def ladder(s, d, x, y, w, rows, out, name, size=6.6, dy=12.6, cw=(.52, .30, .18)
     for i, r in enumerate(rows):
         yy = y-i*dy; d.line([(xl, yy+2), (xl, yy-3)], FIRE, .7); d.line([(xl-1.8, yy-7.2), (xl+1.4, yy-3.2)], FIRE, .6); d.line([(xl, yy-7.4), (xl, yy-dy+2)], FIRE, .7); s.p.plot([xl+3, x+18], [yy-5.2]*2, c=GREY_, lw=.5, ls=':'); d.box(x+18, yy-10, w-18, 10.2, '', INK, '#f7f8f9' if i % 2 else 'w', .25, z=2)
         d.text(x+21, yy-4.9, r[0], 7, w='bold', ha='left'); d.text(x+29, yy-4.9, r[1], size, ha='left'); d.text(x+18+(w-18)*.60, yy-4.9, r[2], size, '#4a5560', ha='left'); d.text(x+w-2, yy-4.9, r[3], size, '#4a5560', ha='right')
-    yy = y-len(rows)*dy; d.box(x, yy-16, 150, 18, out, FIRE, '#fdeeee', .8, 7.6, w_='bold'); s.t(x, y+13, name, 11, w='bold'); return yy-16
+    yy = y-len(rows)*dy; d.box(x, yy-17, 150, 16, out, FIRE, '#fdeeee', .8, 7.6, w_='bold'); s.t(x, y+13, name, 11, w='bold'); return yy-16
 GREY_ = '#8a949e'
 def holding(s, d, x, y, w=296):
     """circuit of the magnets that hold the dump valves shut"""
     s.t(x, y, '5  Magnets of the lead dump valves: two rows, two batteries', 11, w='bold')
-    for i, (r, c, sd, o) in enumerate((('U', '#c0392b', 'A', 'upper'), ('L', '#1f5f99', 'B', 'lower'))):
+    for i, (r, c, sd, o) in enumerate((('U', '#1f5f99', 'A', 'upper'), ('L', '#c55a1b', 'B', 'lower'))):
         yy = y-34-i*34; bx_ = lambda q, ww, t, f='w', cc=INK: d.box(x+q, yy, ww, 24, t, cc, f, .6, 6.2); bx_(0, 38, f'side {sd}\nLM-06R-{sd}'); bx_(48, 38, f'charger\n1 kW'); bx_(96, 46, f'battery LDB-{r}\n24 kWh, 48 h', '#eef4fb', c); bx_(152, 40, 'clock: 48 h\nwithout charger', 'w', IPC); bx_(202, 40, 'order to dump\n2 of 3, or keys', '#fdeeee', FIRE); bx_(252, 44, f'4 magnets, {o}\nvalves, 4 x 0.1 kW', '#fdeeee', c); [d.line([(x+a, yy+12), (x+b, yy+12)], c, .9) for a, b in ((38, 48), (86, 96), (142, 152), (192, 202), (242, 252))]
     yy = y-34-34-10; [d.text(x, yy-i*8.4, t, 6.8, ha='left') for i, t in enumerate(('Current off = valve opens by weight. Lead runs only if the upper AND the lower valve of a pipe are open.', 'One dead battery, charger, wire or cabinet opens one row: the other row holds the lead.', 'Two more ways without electricity: argon ram by hand, melting plug at 1,728 K. A pin in the trip bar locks a valve: no start.', 'Contacts of each valve: shut ZS-1, open ZS-2, locked by hand ZS-3. Argon behind its magnet 0.5 MPa: PT-3, a leak opens it.'))]
 def halves_sheet(no, pdf):
