@@ -1,0 +1,71 @@
+bay,line,net,size,m,"MPa from the movement, 200 allowed",kN on its connection,joints,joints at m along the line,a joint bends by degrees at most
+fore,"riser, supply",supply,DN450,33.1,110,0.0,0,,0.0
+fore,"riser, ret",ret,DN450,33.1,106,0.0,0,,0.0
+fore,"blower at x 54.0, gas out",supply,DN450,14.7,94,14.8,0,,0.0
+fore,"blower at x 60.0, gas out",supply,DN450,14.1,35,22.6,1,1.24,0.2
+fore,"opening in wall SW2, supply",supply,DN450,22.5,172,48.5,0,,0.0
+fore,"opening in wall SW2, ret",ret,DN450,21.0,167,67.0,0,,0.0
+fore,"exchanger 1, upper part, supply",supply,DN200,12.1,157,12.5,0,,0.0
+fore,"exchanger 1, upper part, ret",ret,DN200,20.6,45,2.4,0,,0.0
+fore,"exchanger 2, upper part, supply",supply,DN200,24.1,26,0.6,0,,0.0
+fore,"exchanger 2, upper part, ret",ret,DN200,33.8,21,0.4,0,,0.0
+fore,"hot pipe, supply",supply,DN200,9.5,155,7.3,0,,0.0
+fore,"hot pipe, ret",ret,DN150,10.2,147,6.0,0,,0.0
+fore,"column, supply",supply,DN150,12.9,175,5.9,0,,0.0
+fore,"hot pipe, second, ret",ret,DN200,16.2,48,2.0,0,,0.0
+fore,"hot pipe, second, supply",supply,DN200,21.2,36,0.9,0,,0.0
+fore,"exchanger 1, hot gas out, ret",ret,DN150,10.5,65,2.7,0,,0.0
+fore,"exchanger 1, hot gas out, supply",supply,DN150,12.5,66,2.0,0,,0.0
+fore,"exchanger 2, hot gas out, ret",ret,DN150,23.5,39,0.6,0,,0.0
+fore,"exchanger 2, hot gas out, supply",supply,DN150,25.9,30,0.6,0,,0.0
+fore,"cold pipe to the column, supply",supply,DN125,5.0,22,0.8,1,0.30,0.1
+fore,"cold pipe to the column, ret",ret,DN125,7.9,37,0.7,1,0.30,1.1
+fore,"cold pipe to the reactor, supply",supply,DN125,17.7,165,2.3,0,,0.0
+fore,"cold pipe to the reactor, ret",ret,DN125,18.3,44,1.2,1,0.30,1.0
+fore,"exchanger 1, gas back, ret",ret,DN125,10.5,44,0.6,1,0.66,0.3
+fore,"exchanger 1, gas back, supply",supply,DN125,11.5,53,1.2,0,,0.0
+fore,"exchanger 2, gas back, ret",ret,DN125,23.5,178,2.2,0,,0.0
+fore,"exchanger 2, gas back, supply",supply,DN125,24.9,43,0.5,0,,0.0
+fore,"exchanger 1, lower part, supply",supply,DN125,12.2,84,0.7,0,,0.0
+fore,"exchanger 1, lower part, ret",ret,DN125,20.9,29,0.3,0,,0.0
+fore,"exchanger 2, lower part, supply",supply,DN125,23.8,44,0.4,0,,0.0
+fore,"exchanger 2, lower part, ret",ret,DN125,33.7,28,0.1,0,,0.0
+fore,"blower at x 54.0, gas in",ret,DN350,1.7,156,15.6,0,,0.0
+fore,"main from the blower at x 54.0, gas in",ret,DN450,16.3,65,0.0,0,,0.0
+fore,"column, ret",ret,DN200,18.6,75,4.0,1,0.98,0.5
+fore,"main from the blower at x 60.0, gas in",ret,DN450,19.4,56,0.0,0,,0.0
+fore,"blower at x 60.0, gas in",ret,DN350,1.4,121,12.1,0,,0.0
+aft,"riser, supply",supply,DN450,33.1,81,0.0,0,,0.0
+aft,"riser, ret",ret,DN450,33.1,125,0.0,0,,0.0
+aft,"blower at x 61.5, gas in",ret,DN450,6.6,86,91.4,1,1.24,1.5
+aft,"blower at x 61.5, gas out",supply,DN450,13.9,168,49.8,1,6.84,1.6
+aft,"blower at x 77.5, gas in",ret,DN450,19.5,124,36.8,1,1.34,0.2
+aft,"blower at x 77.5, gas out",supply,DN450,25.2,90,14.1,1,13.94,2.3
+aft,"opening in wall SW2, supply",supply,DN450,33.0,83,12.4,0,,0.0
+aft,"opening in wall SW2, ret",ret,DN450,30.0,177,55.5,0,,0.0
+aft,"exchanger 2, upper part, supply",supply,DN200,6.5,26,1.2,1,0.88,0.2
+aft,"exchanger 1, upper part, supply",supply,DN200,10.9,48,4.2,0,,0.0
+aft,"exchanger 2, upper part, ret",ret,DN200,19.3,10,0.3,0,,0.0
+aft,"exchanger 1, upper part, ret",ret,DN200,23.7,33,1.2,0,,0.0
+aft,"column, supply",supply,DN200,21.5,130,3.4,1,0.30,2.0
+aft,"column, ret",ret,DN200,26.1,181,6.6,0,,0.0
+aft,"hot pipe, supply",supply,DN200,21.0,162,5.8,0,,0.0
+aft,"hot pipe, ret",ret,DN200,23.0,114,3.5,0,,0.0
+aft,"hot pipe, second, supply",supply,DN200,5.7,164,6.7,1,0.68,1.1
+aft,"hot pipe, second, ret",ret,DN200,12.1,80,3.9,0,,0.0
+aft,"cold pipe to the column, ret",ret,DN125,12.7,77,0.8,1,0.30,0.2
+aft,"cold pipe to the column, supply",supply,DN125,13.9,132,5.2,0,,0.0
+aft,"cold pipe to the reactor, supply",supply,DN125,27.9,179,3.1,0,,0.0
+aft,"cold pipe to the reactor, ret",ret,DN125,25.0,91,1.4,1,0.30,2.3
+aft,"exchanger 2, lower part, supply",supply,DN125,7.0,8,0.2,2,1.06 5.27,1.7
+aft,"exchanger 1, lower part, supply",supply,DN125,11.4,169,4.0,0,,0.0
+aft,"exchanger 2, lower part, ret",ret,DN125,19.6,44,0.4,0,,0.0
+aft,"exchanger 1, lower part, ret",ret,DN125,25.8,77,0.7,0,,0.0
+aft,"exchanger 2, hot gas out, ret",ret,DN125,9.0,159,4.9,0,,0.0
+aft,"exchanger 2, hot gas out, supply",supply,DN125,10.4,142,3.8,0,,0.0
+aft,"exchanger 1, hot gas out, ret",ret,DN125,13.4,134,3.4,0,,0.0
+aft,"exchanger 1, hot gas out, supply",supply,DN125,14.8,86,1.8,0,,0.0
+aft,"exchanger 2, gas back, ret",ret,DN125,9.8,71,1.1,1,0.66,0.5
+aft,"exchanger 2, gas back, supply",supply,DN125,10.6,171,6.0,0,,0.0
+aft,"exchanger 1, gas back, supply",supply,DN125,16.0,120,2.9,1,1.28,2.0
+aft,"exchanger 1, gas back, ret",ret,DN125,14.0,36,1.2,2,6.17 10.17,0.7

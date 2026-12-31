@@ -1,0 +1,47 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"blower set, frame",4,steel S355,7850.0,0.547,4.30,17.2,63.250,-351.360,-23.910
+"blower set, six feet on the floor, bolted",4,steel S355,7850.0,0.005,0.04,0.2,63.250,-351.375,-23.995
+"blower set, cooler, shell with both heads",4,steel P91,7770.0,0.079,0.61,2.4,63.249,-350.880,-22.726
+"blower set, cooler, two tube plates, 850 holes not drawn",4,steel P91,7770.0,0.045,0.35,1.4,63.250,-350.875,-22.510
+"blower set, cooler, tubes 16 x 2",3400,steel 304L,7930.0,0.000,0.00,1.4,63.250,-350.875,-22.510
+"blower set, cooler, two water pipes DN100",4,steel 304L,7930.0,0.004,0.03,0.1,63.662,-350.875,-22.510
+"blower set, cooler, skirt",4,steel S355,7850.0,0.015,0.12,0.5,63.250,-350.875,-23.582
+"blower set, blower, collector",4,steel P91,7770.0,0.072,0.56,2.3,63.250,-351.791,-22.598
+"blower set, blower, wheel of 360 mm, 3,000 rpm",4,steel S690QL,7850.0,0.003,0.03,0.1,63.250,-351.800,-22.628
+"blower set, blower, guide ring from the pipe to the wheel",4,steel P91,7770.0,0.001,0.00,0.0,63.250,-351.800,-22.541
+"blower set, blower, ring of 13 guide vanes",4,steel P91,7770.0,0.005,0.04,0.2,63.250,-351.800,-22.590
+"blower set, motor, pressure shell",4,steel P91,7770.0,0.090,0.70,2.8,63.250,-351.800,-23.233
+"blower set, motor, 90 kW, stator",4,"electric motor, mean",6500.0,0.102,0.67,2.7,63.250,-351.800,-23.380
+"blower set, motor, rotor and shaft",4,steel S690QL,7850.0,0.025,0.20,0.8,63.250,-351.800,-23.341
+"blower set, heat stop between blower and motor, cooled by water",4,steel 304L,7930.0,0.001,0.01,0.0,63.250,-351.800,-22.880
+"blower set, motor, two water pipes DN25",4,steel 304L,7930.0,0.000,0.00,0.0,63.637,-351.800,-23.215
+"blower set, pipe from the cooler to the blower, DN350",4,steel P91,7770.0,0.039,0.30,1.2,63.252,-351.424,-21.666
+"blower set, pipes at both ends, DN350",4,steel P91,7770.0,0.015,0.12,0.5,63.255,-351.370,-22.831
+"blower set, bypass round the cooler, DN300",4,steel P91,7770.0,0.045,0.35,1.4,62.789,-350.847,-22.018
+"blower set, stop valve before the cooler, DN350, body",4,steel P91,7770.0,0.021,0.17,0.7,63.250,-350.445,-23.081
+"blower set, stop valve before the cooler, DN350, disc and shaft",4,steel 304L,7930.0,0.003,0.02,0.1,63.250,-350.445,-23.008
+"blower set, stop valve before the cooler, DN350, drive",4,aluminium 2219,2840.0,0.030,0.09,0.3,63.250,-350.445,-22.460
+"blower set, flap against back flow, DN350, body",4,steel P91,7770.0,0.021,0.17,0.7,63.250,-352.150,-22.591
+"blower set, flap against back flow, DN350, disc and shaft",4,steel 304L,7930.0,0.003,0.02,0.1,63.250,-352.150,-22.518
+"blower set, flap against back flow, DN350, damper and position switch",4,aluminium 2219,2840.0,0.030,0.09,0.3,63.250,-352.150,-21.970
+"blower set, stop valve behind the blower, DN350, body",4,steel P91,7770.0,0.021,0.17,0.7,63.250,-352.335,-22.591
+"blower set, stop valve behind the blower, DN350, disc and shaft",4,steel 304L,7930.0,0.003,0.02,0.1,63.250,-352.335,-22.518
+"blower set, stop valve behind the blower, DN350, drive",4,aluminium 2219,2840.0,0.030,0.09,0.3,63.250,-352.335,-21.970
+"blower set, control valve in the bypass, DN300",4,steel P91,7770.0,0.022,0.17,0.7,62.675,-350.595,-22.240
+"blower set, control valve in the bypass, drive",4,aluminium 2219,2840.0,0.012,0.03,0.1,62.460,-350.595,-22.240
+"blower set, insulation, 100 mm",4,microporous board,130.0,0.813,0.11,0.4,63.252,-351.124,-22.183
+"blower set, insulation of the bypass, 80 mm",4,microporous board,130.0,0.389,0.05,0.2,62.763,-350.857,-21.976
+"argon bottle, bottle, 2 MPa",2,steel S355,7850.0,0.456,3.58,7.2,43.499,-349.901,17.842
+"argon bottle, skirt under the bottle",2,steel S355,7850.0,0.011,0.09,0.2,43.500,-349.900,15.107
+"argon bottle, gas line DN300 to the bottle",2,steel 304L,7930.0,0.020,0.16,0.3,44.393,-349.006,21.376
+"argon bottle, joint 1 of the gas line, bellows with a hinge ring",2,steel 304L,7930.0,0.001,0.01,0.0,43.853,-349.546,20.779
+"argon bottle, joint 2 of the gas line, bellows with a hinge ring",2,steel 304L,7930.0,0.001,0.01,0.0,44.428,-348.971,21.410
+"argon bottle, joint 3 of the gas line, bellows with a hinge ring",2,steel 304L,7930.0,0.001,0.01,0.0,44.949,-348.449,22.159
+"argon bottle, tee on the neck of the air valve, DN500 with a branch DN300",2,steel 304L,7930.0,0.040,0.32,0.6,44.948,-348.448,22.628
+"argon bottle, cross of two beams HEB 260 under the bottle, the stop",2,steel S355,7850.0,0.064,0.50,1.0,43.500,-349.900,14.878
+"argon bottle, four hanger bars of 60 mm to the roof",2,steel S690QL,7850.0,0.107,0.84,1.7,43.500,-349.900,19.242
+"argon bottle, four plates under the roof",2,steel S355,7850.0,0.025,0.20,0.4,43.500,-349.900,23.980
+"argon bottle, ring round the bottle for the stays",2,steel S355,7850.0,0.021,0.17,0.3,43.461,-349.900,18.000
+"argon bottle, two stays 140 x 6.3 to wall SW2",2,steel S355,7850.0,0.033,0.26,0.5,40.058,-349.900,18.000
+"argon bottle, two plates on wall SW2",2,steel S355,7850.0,0.008,0.06,0.1,37.313,-349.900,18.000
+TOTAL,,,,,,52.2,58.519,-351.000,-13.380

@@ -63,6 +63,7 @@ REFUGES = [                              # nobody in a big hall is more than 60 
     refuge('none', 0, 0, 0, 0, 1, 4, False, gone=True),      # R142: the number is not used
     *[refuge('engine', k*8.72, -403.40, -28, k, 0, 4, False) for k in (1, -1)], *[refuge('nacelle', k*102.08, -375.98, -4, k*.3114, .9503, 4, False) for k in (1, -1)],      # R143 to R146
     refuge('fab', -14, 159.5, 4, 0, -1, 8, False)]      # R147
+REFUGES[115].update(p=(-49.5, -266., -36.), n=(1, 0)); REFUGES[116].update(p=(-60.03, -232.22, -36.), n=(.7863, -.6178))      # R116 and R117, port propellant hall: clear of the hydrogen pipes (A-291, rows A126 and A127)
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),

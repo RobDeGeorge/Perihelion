@@ -107,7 +107,7 @@ AWN = 47; MATS[AWN] = mk('AwningGlow', None, (.62, .58, .50), .95, 0, (1, .88, .
 def stall(s, c, g, v):
     """market stall with a striped roof, open to +y"""
     t, q = GOODS[v]; [bx(s, x-.03, x+.03, y-.03, y+.03, 0, h, PALEW) for x in (-1.05, 1.05) for y, h in ((-.55, 2.35), (.55, 2.05))]; n = 10
-    for k in range(n): a, b = -1.2+2.4*k/n, -1.2+2.4*(k+1)/n; F = [(a, .80, 2.0), (b, .80, 2.0), (b, -.65, 2.42), (a, -.65, 2.42)]; h = q if k % 2 else PAPERW; s.face(F[::-1], CLOTH, h); s.face([(x, y, z-.004) for x, y, z in F], CLOTH if k % 2 == 0 else AWN, shade(h, 1.3)); s.face([(b, .80, 2.0), (a, .80, 2.0), (a, .80, 1.84), ((a+b)/2, .80, 1.78), (b, .80, 1.84)][::-1], CLOTH, h); s.face([(b, .797, 2.0), (a, .797, 2.0), (a, .797, 1.84), ((a+b)/2, .797, 1.78), (b, .797, 1.84)], CLOTH, h)
+    for k in range(n): a, b = -1.2+2.4*k/n, -1.2+2.4*(k+1)/n; F = [(a, .80, 2.0), (b, .80, 2.0), (b, -.65, 2.42), (a, -.65, 2.42)]; h = q if k % 2 else PAPERW; s.face(F[::-1], CLOTH, h); s.face([(x, y, z-.004) for x, y, z in F], AWN if k % 2 == 0 else CLOTH, shade(h, 1.7)); s.face([(b, .80, 2.0), (a, .80, 2.0), (a, .80, 1.84), ((a+b)/2, .80, 1.78), (b, .80, 1.84)][::-1], CLOTH, h); s.face([(b, .797, 2.0), (a, .797, 2.0), (a, .797, 1.84), ((a+b)/2, .797, 1.78), (b, .797, 1.84)], CLOTH, h)
     cyl(s, (-1.05, .55, 2.02), (1.05, .55, 2.02), .012, None, 6, PAINT, INKW); [cyl(s, (x, .55, 2.01), (x, .55, 1.95), .018, None, 8, PAINT, INKW) or blob(s, (x, .55, 1.92), (.035, .035, .04), BAY, OFF, 1, 8) for x in (-.75, -.25, .25, .75)]
     bx(s, -1.1, 1.1, -.45, .50, .74, .80, PALEW, PAINT, .01); bx(s, -1.1, 1.1, .46, .50, .1, .74, q); T(s, t, fitted(t, .24, 1.9), 0, .44, PAPERW, .503); hit(c, -1.1, 1.1, -.58, .58, .9)
     for i in range(4):

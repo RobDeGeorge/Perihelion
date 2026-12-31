@@ -1,0 +1,28 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"fore: mains DN450, 457 x 16",1,steel P91,7770.0,3.716,28.88,28.9,51.833,-335.770,-12.796
+"fore: mains DN350, 356 x 12.5",1,steel P91,7770.0,0.008,0.07,0.1,56.858,-343.000,-23.092
+"fore: branches DN125, 140 x 6.3",1,steel P91,7770.0,0.536,4.16,4.2,56.714,-332.871,-12.432
+"fore: branches DN150, 168 x 7.1",1,steel P91,7770.0,0.329,2.56,2.6,56.494,-332.388,5.389
+"fore: branches DN200, 219 x 8",1,steel P91,7770.0,0.800,6.22,6.2,58.025,-332.253,-0.263
+fore: reducing flanges at the shells,1,steel P91,7770.0,0.013,0.10,0.1,56.044,-338.668,-11.986
+"fore: insulation of the mains, 100 mm",1,microporous board,130.0,29.034,3.77,3.8,51.844,-335.796,-12.799
+"fore: insulation of the branches, 80 mm",1,microporous board,130.0,27.419,3.56,3.6,57.294,-332.460,-3.924
+fore: bellows joints with gimbal ring,1,steel 304L,7930.0,0.012,0.09,0.1,53.595,-339.077,-15.514
+"fore: stop valves, bodies",1,steel P91,7770.0,0.246,1.91,1.9,53.490,-334.537,-5.102
+"fore: stop valves, discs",1,steel 304L,7930.0,0.012,0.09,0.1,53.057,-334.371,-6.770
+"fore: stop valves, drives",1,aluminium 2219,2840.0,0.419,1.19,1.2,53.416,-334.422,-6.141
+fore: flanges at blowers and wall,1,steel P91,7770.0,0.048,0.38,0.4,51.155,-341.987,-20.150
+fore: ties of the risers to exchanger 1,1,steel S355,7850.0,0.139,1.09,1.1,52.947,-332.209,0.000
+"aft: mains DN450, 457 x 16",1,steel P91,7770.0,4.125,32.05,32.0,60.395,-359.226,-13.178
+"aft: branches DN125, 140 x 6.3",1,steel P91,7770.0,0.608,4.73,4.7,59.598,-358.618,-8.433
+"aft: branches DN200, 219 x 8",1,steel P91,7770.0,0.861,6.69,6.7,58.482,-359.735,-0.531
+aft: reducing flanges at the shells,1,steel P91,7770.0,0.003,0.02,0.0,47.908,-360.908,-12.500
+"aft: insulation of the mains, 100 mm",1,microporous board,130.0,32.099,4.17,4.2,60.402,-359.234,-13.148
+"aft: insulation of the branches, 80 mm",1,microporous board,130.0,24.044,3.13,3.1,58.930,-359.196,-4.573
+aft: bellows joints with gimbal ring,1,steel 304L,7930.0,0.033,0.26,0.3,62.413,-358.723,-14.948
+"aft: stop valves, bodies",1,steel P91,7770.0,0.245,1.91,1.9,62.913,-358.390,-4.755
+"aft: stop valves, discs",1,steel 304L,7930.0,0.012,0.10,0.1,62.719,-358.531,-6.868
+"aft: stop valves, drives",1,aluminium 2219,2840.0,0.419,1.19,1.2,62.774,-358.288,-5.689
+aft: flanges at blowers and wall,1,steel P91,7770.0,0.059,0.46,0.5,61.645,-360.105,-20.675
+aft: ties of the risers to exchanger 1,1,steel S355,7850.0,0.152,1.20,1.2,61.546,-358.908,0.000
+TOTAL,,,,,,110.0,56.969,-347.134,-9.692

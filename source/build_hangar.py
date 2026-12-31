@@ -300,13 +300,28 @@ for sx in (1, -1):
 cyl(isl, (0, 217.5, DK), (0, 217.5, DK+.85), 1.1, 1.35, 24, HULL, DARK); cyl(isl, (0, 217.5, DK+.85), (0, 217.5, DK+.9), 1.45, None, 24, PAINT, BLK); cyl(isl, (0, 217.5, DK+.9), (0, 217.5, DK+.915), 1.12, None, 32, STRIP); cyl(isl, (0, 217.5, DK+.9), (0, 217.5, DK+.925), 1.04, None, 32, PAINT, BLK); screen(isl, 'radar', (0, 217.5, DK+.932), (0, 1, 0), (-1, 0, 0), 1.42, 1.42); hologram(isl, (0, 217.5, DK+1.62), 2.5);
 for i in range(12): a = math.pi*(i+.5)/6; r_ = V((-math.sin(a), math.cos(a), 0)); keys(isl, V((1.245*math.cos(a), 217.5+1.245*math.sin(a), DK+.9)), r_, (-math.cos(a), -math.sin(a), 0), .34, .13, 6, 2, .4)
 box(col, (0, 217.5, DK+.5), (2.4, 2.4, 1.))
+# pressure gate in the middle of the passage between the bays (A-845, row A195): two leaves of 5 x 6 m, shut; they open for a transfer and stand along the walls then. People use the wicket in the port-side leaf
+GT, WY, WW_, WH_ = .30, 219.6, 1.10, 2.10; GC_ = (.50, .20, .08)
+for y0, y1 in ((PS[0], 217.), (217., PS[1])):
+    cut_ = y0 < WY < y1; parts = [((y0, y1, WH_, 6.), ), ((y0, WY-WW_/2, 0, WH_), (WY+WW_/2, y1, 0, WH_))] if cut_ else [((y0, y1, 0, 6.), )]
+    for a_, b_, c_, d_ in [q for g in parts for q in g]: box(isl, (0, (a_+b_)/2, F0+(c_+d_)/2), (GT, b_-a_-.02, d_-c_), HULL, GC_); box(col, (0, (a_+b_)/2, F0+(c_+d_)/2), (GT, b_-a_, d_-c_))
+    for e in (-1, 1):
+        for z in (1.0, 3.0, 5.0): box(isl, (e*(GT/2+.06), (y0+y1)/2, F0+z+(1.3 if cut_ and z == 1.0 else 0)), (.12, y1-y0-.3, .18), HULL, shade(GC_, .8))
+        for y in (y0+.4, y1-.4): box(isl, (e*(GT/2+.06), y, F0+3), (.12, .18, 5.6), HULL, shade(GC_, .8))
+        for k in range(12): box(isl, (e*(GT/2+.012), y0+(y1-y0)*(k+.5)/12, F0+.2), (.02, (y1-y0)/12, .4), PAINT, YEL if k % 2 else BLK)
+        text(isl, 'PRESSURE GATE', .42, (e*(GT/2+.125), (y0+y1)/2, F0+3.9), (0, e, 0), (0, 0, 1), PAINT, WHT, 2); text(isl, 'OPENS FOR A TRANSFER. ASK CONTROL NICELY' if y0 < 215 else 'PEOPLE: THE SMALL DOOR, WHEN THE AIR IS EQUAL', .13, (e*(GT/2+.125), (y0+y1)/2, F0+3.45), (0, e, 0), (0, 0, 1), PAINT, YEL, 1)
+    for z in (.9, 3., 5.1): cyl(isl, (0, y0+.06 if y0 < 215 else y1-.06, F0+z-.35), (0, y0+.06 if y0 < 215 else y1-.06, F0+z+.35), .22, None, 12, MECH, GUN)
+for a_, b_, c_ in ((WY-WW_/2-.05, 0, WH_+.05), (WY+WW_/2+.05, 0, WH_+.05)): box(isl, (0, a_, F0+c_/2), (GT+.08, .10, c_), MECH, GUN)
+box(isl, (0, WY, F0+WH_+.05), (GT+.08, WW_+.2, .10), MECH, GUN)      # the wicket's leaf slides along the port face; it is Gate in build_gates.py
+cyl(isl, (0, 217, F0), (0, 217, F0+6), .07, None, 8, PAINT, BLK)
+
 for y, d in ((203.35, 1), (230.65, -1)):
     box(isl, (0, y+d*.03, DK+2.05), (9.8, .06, 2.15), PAINT, GUN)
     for nm, u, ww in ((('ship', 2.86, 3.7), ('radar', 0, 1.85), ('flight', -2.86, 3.7)) if d > 0 else (('flight', -2.86, 3.7), ('reactor', 0, 1.85), ('nav', 2.86, 3.7))): display(isl, nm, (u, y+d*.06, DK+2.05), (-d, 0, 0), (0, 0, 1), ww, 1.85, 0, .045)
 # lights
 for y in (195., 205.): sock(f'Light_Room_Ready_{int(y)}', (0, y, F0+3.1))
 for y in (228., 240.): sock(f'Light_Room_Work_{int(y)}', (0, y, F0+4.7))
-sock('Light_Room_Pass', (0, 217, F0+5.4)); sock('Light_Dim_Control_1', (0, 210, DK+3.1)); sock('Light_Dim_Control_2', (0, 224, DK+3.1))
+sock('Light_Room_Pass', (3.2, 217, F0+5.4)); sock('Light_Room_Pass2', (-3.2, 217, F0+5.4)); sock('Light_Dim_Control_1', (0, 210, DK+3.1)); sock('Light_Dim_Control_2', (0, 224, DK+3.1))
 sock('Spawn_Player', (14, 208, F0), note='player start, facing the pads'); sock('Spawn_Control', (0, 214, DK))
 
 # ================================================================== MOVING PARTS (own nodes)
@@ -354,6 +369,6 @@ if REN:
     for n, p, _ in SOCK:
         if n.startswith('Light_'): l = bpy.data.lights.new('l', 'POINT'); l.energy = 9000 if 'Bay' in n else 500 if 'Room' in n else 160; l.color = (1, .9, .76); l.shadow_soft_size = 1.; o = add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = 1280, 720; sc.cycles.samples = 24; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
-    E = 1.7; VW = {'bay': ((39, 189, F0+E+2.5), (16, 226, F0+4), 20), 'floor': ((14, 206, F0+E), (30, 238, F0+3.4), 20), 'control': ((-5.2, 207.2, DK+E), (9, 226, DK+1.0), 20), 'table': ((2.6, 214.6, DK+1.7), (-.2, 217.6, DK+1.35), 24), 'desk': ((I-3.0, 212.2, DK+1.75), (I-.9, 214.2, DK+1.05), 24), 'ready': ((5.6, 190.5, F0+E), (-3, 206, F0+1.1), 18), 'work': ((-6.2, 229.5, F0+E), (3, 237, F0+1.2), 18), 'ship': ((36.5, 227.5, F0+2.6), (25.2, 235, F0+3.6), 24), 'shipback': ((13.6, 225.6, F0+5.2), (27, 236, F0+3.8), 24), 'gallery': ((9.4, 192, DK+E), (24, 232, F0+3), 20)}
+    E = 1.7; VW = {'gate': ((-7.2, 214, F0+1.7), (0, 218.5, F0+2.4), 16), 'bay': ((39, 189, F0+E+2.5), (16, 226, F0+4), 20), 'floor': ((14, 206, F0+E), (30, 238, F0+3.4), 20), 'control': ((-5.2, 207.2, DK+E), (9, 226, DK+1.0), 20), 'table': ((2.6, 214.6, DK+1.7), (-.2, 217.6, DK+1.35), 24), 'desk': ((I-3.0, 212.2, DK+1.75), (I-.9, 214.2, DK+1.05), 24), 'ready': ((5.6, 190.5, F0+E), (-3, 206, F0+1.1), 18), 'work': ((-6.2, 229.5, F0+E), (3, 237, F0+1.2), 18), 'ship': ((36.5, 227.5, F0+2.6), (25.2, 235, F0+3.6), 24), 'shipback': ((13.6, 225.6, F0+5.2), (27, 236, F0+3.8), 24), 'gallery': ((9.4, 192, DK+E), (24, 232, F0+3), 20)}
     for k_ in (sys.argv[5].split(',') if len(sys.argv) > 5 else VW):
         p, t, f = VW[k_]; cam.matrix_local = M.Translation(V(p)) @ (V(t)-V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/h_{k_}.png'; bpy.ops.render.render(write_still=True)

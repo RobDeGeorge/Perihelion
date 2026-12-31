@@ -1,7 +1,7 @@
 """One heat exchanger hall, 46 x 80 x 48 m beside the reactor. The spar of the aft pylon parts it into a hot bay (forward) and a cold bay (aft). Same origin, axes and deck grid as the shell.
 Writes interior_heat_s.glb (or _p, a mirror image with its own props), its collider and hall_heat_s.json.   usage: SIDE=S python build_heat_hall.py <texdir> <outdir> 0 [render_dir [views [quick]]]"""
 from hall_kit import *
-import os, json, halls, deep, mach, cabin
+import os, json, halls, deep, mach, cabin, pipe_steel
 SIDE = os.environ.get('SIDE', 'S'); sx = 1 if SIDE == 'S' else -1; MX = M.Scale(sx, 4, (1, 0, 0)); ONE = sx > 0
 H = halls.HEAT; X0, X1, F, C, MO = (H[k] for k in ('x0', 'x1', 'z0', 'z1', 'mouth')); (CA, CB), (HA, HB) = H['aft'], H['fore']; DC, DH = H['way_y']
 CREAM = (.58, .52, .41); NAVY = (.05, .09, .16); ORANGE = (.82, .30, .05); COPPER = (.72, .30, .12); LAG = (.66, .67, .64); DRED = (.6, .05, .03); WOOD = (.46, .28, .13); FROST = (.80, .86, .90); ICE = (.62, .78, .88); SKYB = (.12, .32, .50); RUST = (.42, .14, .07)
@@ -92,7 +92,10 @@ def arc(s, o, r, z0, z1, a0, a1, n, mat, c, inside=False):
 VY = (HA+HB)/2-.2; RV = 5.4; OZ0, OZ1 = F+5.2, 10.6; HW = math.radians(44)
 def vessel(x, face, name, sub):
     o = (x, VY, 0); a0 = 0 if face > 0 else math.pi; d = XV*face
-    lathe(ma, o, [(6.4, F), (6.4, F+.5), (5.9, F+.8), (RV-.1, F+3.6)], 40, HULL, RUST, False); lathe(ma, o, [(RV, F+3.6), (RV, OZ0)], 40, HULL, CREAM, False)
+    lathe(ma, o, [(0, F+2.0), (3.5, F+2.3), (RV-.45, F+2.9), (RV, F+3.6)], 40, HULL, RUST, False)                    # dished bottom on four legs (cad/equipment/lead_exchangers_feet.csv), the floor under it stays free
+    for ex in (-3.4, 3.4):
+        for ey in (-3.4, 3.4): box(ma, (x+ex, VY+ey, F+.025), (.9, .9, .05), MECH, GUN); box(ma, (x+ex, VY+ey, F+1.6), (.5, .5, 3.1), HULL, RUST, .03); box(ma, (x+ex, VY+ey, F+.30), (.7, .7, .5), HULL, RUST, .05); [obox(ma, V((x+ex-k*.25*(ex > 0)*2+k*.25, VY+ey, F+.05)), XV, YV, UP, .012, .34, .9, PAINT, RUST, 0, True) for k in (0, 1)]
+    lathe(ma, o, [(RV, F+3.6), (RV, OZ0)], 40, HULL, CREAM, False)
     lathe(ma, o, [(RV, OZ1), (RV, 13.4), (RV+.35, 13.5), (RV+.35, 14.3), (RV, 14.4)], 40, HULL, CREAM, False); lathe(ma, o, [(RV, 14.4), (5.1, 16), (4.1, 17.4), (2.6, 18.4), (1.7, 18.7), (1.7, 19.2)], 40, HULL, ORANGE, False)
     for k in range(40): a = 2*math.pi*k/40; q = V((x+(RV+.18)*math.cos(a), VY+(RV+.18)*math.sin(a), 0)); cyl(ma, q+UP*13.3, q+UP*14.5, .12, None, 6, MECH, STEEL)
     arc(ma, o, RV, OZ0, OZ1, a0+HW, a0+2*math.pi-HW, 30, HULL, CREAM); arc(ma, o, RV-.5, OZ0, OZ1, a0+HW, a0+2*math.pi-HW, 24, PAINT, (.10, .06, .05), True)
@@ -255,6 +258,48 @@ import double_wall; ITEMS.append(('Heat_DoubleWall', double_wall.build(sx), M())
 import leads; leads.lead(ma, [(sx*(X1+.2), -362-19.5*(X1+.2-77)/65.4, -2-2.5*(X1+.2-77)/65.4), (sx*77, -362, -2), (sx*77, -304.2, -2)], (0, 0, 1), 1.7)      # jump leads, out of the aft pylon (build_nacelle.py) and on under the gallery
 if sx > 0:                                                                                   # the shaft from under the cistern comes up through the floor here; its cabin belongs to build_under.py
     import carve; q = halls.UNDER['shaft']; print('shaft', [(s.name, carve.cut(s, M(), (q[0], q[2], F-.1), (q[1], q[3], F+2.75))) for s in (sh, ma, gal, pr, col)])
+# ------------------------------------------------------------------ emergency blowers of the lead loops, argon bottles of the pump columns, cooling water and its steel (cad/equipment/lead_gas.py, S-165)
+def blower(x, y, a, no):
+    """set on one frame: cooler, blower with canned motor under it, pipe over both, valves. u along the set, gas in at +u"""
+    u, v = V((math.cos(a), math.sin(a), 0)), V((-math.sin(a), math.cos(a), 0)); o = V((x, y, F)); at = lambda p, q, z=0.: o+u*p+v*q+UP*z; BL = (.30, .45, .60)
+    for q in (-.95, .95): obox(ma, at(0, q), u, v, UP, 2.1, .10, .25, PAINT, GUN, 0, True)
+    for p in (-1.9, 0, 1.9): obox(ma, at(p, 0), u, v, UP, .10, .95, .24, PAINT, GUN, 0, True); [obox(ma, at(p, q), u, v, UP, .15, .15, .03, MECH, STEEL, 0, True) for q in (-.95, .95)]
+    obox(ma, at(0, 0, .25), u, v, UP, 2.1, 1.05, .02, FLOOR, STEEL, 0, True)
+    cyl(ma, at(1.0, 0, .45), at(1.0, 0, 2.25), .40, None, 22, HULL, BL); [cyl(ma, at(1.0, 0, z-.03), at(1.0, 0, z+.03), .50, None, 22, MECH, GUN) for z in (1.15, 1.80)]; cyl(ma, at(1.0, 0, .27), at(1.0, 0, .45), .30, None, 12, PAINT, GUN)
+    for z, c in ((1.29, FLOW_), (1.69, BACK_)): pipe(ma, [at(1.0, -.38, z), at(1.0, -1.25, z)], .057, c, HULL, 8, 9, STEEL)
+    pipe(ma, [at(2.2, 0, .92), at(1.38, 0, .92)], .28, LAG, HULL, 14, 9, ORANGE); pipe(ma, [at(1.0, 0, 2.2), at(1.0, 0, 2.57), at(-.85, 0, 2.57), at(-.85, 0, 1.6)], .28, LAG, HULL, 14, 9, ORANGE)
+    cyl(ma, at(-.85, 0, 1.12), at(-.85, 0, 1.68), .56, None, 24, HULL, BL); cyl(ma, at(-.85, 0, .30), at(-.85, 0, 1.12), .36, None, 20, HULL, TEAL); [cyl(ma, at(-.85, 0, z), at(-.85, 0, z+.04), .40, None, 20, MECH, GUN) for z in (.5, .8)]
+    pipe(ma, [at(-1.35, 0, 1.40), at(-2.2, 0, 1.40)], .28, LAG, HULL, 14, 9, ORANGE); pipe(ma, [at(1.62, 0, .92), at(1.62, .62, .92), at(-1.3, .62, 1.0), at(-1.3, 0, 1.3)], .15, LAG, HULL, 10, 9, ORANGE)
+    for p, z in ((1.86, .92), (-1.55, 1.40), (-1.92, 1.40)): cyl(ma, at(p-.095, 0, z), at(p+.095, 0, z), .33, None, 18, MECH, GUN); cyl(ma, at(p, 0, z), at(p, 0, z+.5), .03, None, 6, MECH, STEEL); obox(ma, at(p, 0, z+.46), u, v, UP, .14, .17, .32, PAINT, YEL if p > -1.6 else ORANGE, .02)
+    obox(ma, at(.1, -.98, .3), u, v, UP, .32, .10, 1.25, PAINT, CREAM, .02); sign(ma, at(.1, -1.09, 1.25)+V((0, 0, 0)), -v, .58, .5, [(f'BLOWER {no}', .085, .12), ('RUNS WHEN', .05, -.03, YEL), ('NOTHING ELSE DOES', .05, -.13, YEL)], DRED, WHT, .02)
+    obox(col, at(0, 0), u, v, UP, 2.2, 1.1, 2.8, PAINT, GUN)
+FLOW_, BACK_ = (.10, .30, .50), (.30, .46, .56)
+for i, (x, y, a) in enumerate(((54., -343., 0.), (60., -343., math.pi), (61.5, -360.5, math.pi/2), (77.5, -359., math.pi/2))): blower(x, y, a, i+1+(0 if ONE else 4))
+for (x, y), n in (((43.5, -340.4), 'FORE'), ((43.5, -359.4), 'AFT')):                         # 10 m3 of argon over each pump column, hung from the roof, stayed to the wall
+    lathe(ma, (x, y, 0), [(0, 15.1), (.5, 15.25), (.74, 15.6), (.80, 15.95), (.80, 19.75), (.74, 20.1), (.5, 20.45), (0, 20.6)], 24, HULL, (.42, .60, .42)); cyl(ma, (x, y, 14.99), (x, y, 15.4), .57, None, 20, HULL, GUN)
+    for b_ in ((1.5, .26), (.26, 2.5)): box(ma, (x, y, 14.86), (*b_, .26), PAINT, (.40, .48, .62))
+    for ex in (-.6, .6):
+        for ey in (-1.1, 1.1): cyl(ma, (x+ex, y+ey, 14.8), (x+ex, y+ey, C), .033, None, 8, MECH, STEEL); box(ma, (x+ex, y+ey, C-.02), (.4, .4, .04), MECH, GUN); box(ma, (x+ex*.5, y+ey, 14.86), (.9, .2, .2), PAINT, (.40, .48, .62))
+    cyl(ma, (x, y, 17.9), (x, y, 18.1), .84, None, 24, MECH, GUN); [(pipe_steel.bar(ma, (x-.6, y+e*.55, 18.), (37.3 if X0 < 37.3 else X0+.05, y+e*3.2, 18.), .14), box(ma, (max(X0, 37.3)+.03, y+e*3.2, 18.), (.04, .4, .4), MECH, GUN)) for e in (-1, 1)]
+    cyl(ma, (x, y, 20.55), (x, y, 21.0), .15, None, 12, MECH, STEEL); txt(ma, 'ARGON', .42, (x, y-.81, 17.2), (1, 0, 0), WHT); txt(ma, n, .2, (x, y-.81, 16.75), (1, 0, 0), WHT)
+def lead_x(x, y, no):
+    """aft lead exchanger, upright and closed, on four long legs with sliding plates (rows A152, A153; cad/equipment/lead_exchangers_place.csv)"""
+    lathe(ma, (x, y, 0), [(0, -15.4), (1.6, -15.0), (2.5, -14.1), (2.68, -13.2), (2.68, 10.6), (2.5, 11.5), (1.6, 12.4), (0, 12.8)], 32, HULL, CREAM)
+    for z in (-13.2, -7.2, -1.3, 4.6, 10.6): lathe(ma, (x, y, 0), [(2.68, z-.12), (2.80, z-.12), (2.80, z+.12), (2.68, z+.12)], 32, MECH, GUN, False)
+    for ex in (-1.9, 1.9):
+        for ey in (-2.9, 2.9):
+            box(ma, (x+ex, y+ey, F+.025), (.9, .9, .05), MECH, GUN); box(ma, (x+ex, y+ey, (F-12.6)/2), (.42, .42, -12.6-F), HULL, RUST, .03); box(col, (x+ex, y+ey, F+1.2), (.5, .5, 2.4))
+            box(ma, (x+ex*.86, y+ey*.72, -12.9), (.5, 1.9, .5), HULL, RUST, .04); [pipe_steel.bar(ma, (x+ex, y+ey, z0), (x-ex if k else x+ex, y+ey if k else y-ey, z1), .16, RUST) for k in (0, 1) for z0, z1 in ((F+.6, -18.6), ) if (ex > 0) == (k == 0) or True]
+    for e in (-1, 1): sign(ma, (x, y+e*2.72, 3.4), YV*e, 3.6, 1.5, [(f'LEAD EXCHANGER {no}', .32, .3), ('1200 DEGREES IN A GOOD MOOD', .15, -.3, YEL)], RUST)
+def column(x, y, n):
+    """column of a lead pump, its motor stands over the roof; catch pan round the foot (rows A154, A155)"""
+    cyl(ma, (x, y, F), (x, y, 14.75), 1.65, None, 28, HULL, LAG); cyl(ma, (x, y, 14.75), (x, y, C), 2.06, None, 28, HULL, RUST); cyl(col, (x, y, F), (x, y, F+2.4), 1.7, None, 12)
+    for z in (F+3, F+9, -8, -1, 6, 13): cyl(ma, (x, y, z-.1), (x, y, z+.1), 1.74, None, 28, MECH, GUN)
+    lathe(ma, (x, y, 0), [(1.65, F+.02), (2.3, F+.02), (2.4, F+.32), (2.32, F+.32), (2.24, F+.08), (1.65, F+.08)], 28, HULL, YEL, False); cyl(ma, (x, y, 14.6), (x, y, 14.9), 2.2, None, 28, MECH, GUN)
+    for e in (-1, 1): sign(ma, (x+e*1.67, y, F+2.6), XV*e, 1.9, .9, [(f'LEAD PUMP, {n}', .2, .18), ('THE PAN IS NOT A BATH', .1, -.2, YEL)], RUST)
+for i, x in enumerate((53.5, 69.5)): lead_x(x, -361.2, i+3+(0 if ONE else 4))
+column(47., -341., 'FORE'); column(47., -360., 'AFT')
+print('water pipes and steel', pipe_steel.fit(ma, col, (X0, CA, F, X1, HB, C), 'CWH-S' if ONE else 'CWH-P', lambda p: V((abs(p[0]), p[1], p[2]))))
 import escape; escape.fit('heat', [sh, ma, gal, pr], SOCK, sx)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER
@@ -274,6 +319,6 @@ if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.06, .065, .07, 1)
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 7000 if 'Hall' in n else 2500 if 'Hot' in n else 200; l.color = (1, .42, .14) if 'Hot' in n else (1, .92, .8); l.shadow_soft_size = 1.; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
-    E = 1.7; G = F+1.7; VW = {'lead': ((70, -371, -10), (79, -361, -2.5), 15), 'hot': ((X0+.8, DH+1.5, E), (62, -322, 2), 13), 'bridge': ((60, GF+2, E), (62, VY-4, 1), 13), 'desk': ((AX+3, HB-1, E), (62, -330, 2.5), 13), 'spar': ((60.8, GF, E), (60, HA, 5), 14), 'shutters': ((GO+.6, GB-1, E), (X1, -315, 2), 14), 'hfloor': ((60, HA+1.5, G), (62, -318, F+7), 13), 'pumps': ((60, -316.5, G), (72, -311, F+3), 14), 'nook': ((71.5, HA+9.5, G), (77.5, HA+3.5, F+1.6), 16), 'up': ((60, -306, G), (56, VY, 0), 13), 'board': ((60, GB+3, E), (60, HB, 7), 14), 'cold': ((X0+.8, DC+1.4, E), (64, -374, 2), 13), 'drum': ((62, GC+3.4, E), (62.5, CA, 4), 13), 'plates': ((45.5, -381.5, G), (60, -374, F+3), 14), 'crew': ((50.5, -381.4, G), (55, -381.8, F+1.3), 18) if ONE else ((49, -382.4, G), (62, -382, F+1), 14), 'cfloor': ((78.6, -382, G), (52, -374, F+9), 13), 'needles': ((56, GB-.9, E), (56, GB-3, 1.6), 15), 'coats': ((X0+3.2, DC+1.4, E), (X0, DC+6.8, 1.6), 16), 'top': ((38.5, -343, 20), (68, -320, -12), 13)}
+    E = 1.7; G = F+1.7; VW = {'aftx': ((62, -348.5, 1.7), (60, -361, -2), 15), 'cols': ((56, -350, G), (47, -352, -8), 15), 'blow': ((63, -336.5, G), (56, -343, F+1.4), 15), 'blow2': ((68, -352.5, G), (62, -361, F+1.6), 15), 'argon': ((52, -336, 6), (43.5, -340.4, 18.5), 16), 'feet': ((60, -334, G), (66, -327, F+1.5), 15), 'water': ((58, -357, G), (62, -367, -15), 14), 'lead': ((70, -371, -10), (79, -361, -2.5), 15), 'hot': ((X0+.8, DH+1.5, E), (62, -322, 2), 13), 'bridge': ((60, GF+2, E), (62, VY-4, 1), 13), 'desk': ((AX+3, HB-1, E), (62, -330, 2.5), 13), 'spar': ((60.8, GF, E), (60, HA, 5), 14), 'shutters': ((GO+.6, GB-1, E), (X1, -315, 2), 14), 'hfloor': ((60, HA+1.5, G), (62, -318, F+7), 13), 'pumps': ((60, -316.5, G), (72, -311, F+3), 14), 'nook': ((71.5, HA+9.5, G), (77.5, HA+3.5, F+1.6), 16), 'up': ((60, -306, G), (56, VY, 0), 13), 'board': ((60, GB+3, E), (60, HB, 7), 14), 'cold': ((X0+.8, DC+1.4, E), (64, -374, 2), 13), 'drum': ((62, GC+3.4, E), (62.5, CA, 4), 13), 'plates': ((45.5, -381.5, G), (60, -374, F+3), 14), 'crew': ((50.5, -381.4, G), (55, -381.8, F+1.3), 18) if ONE else ((49, -382.4, G), (62, -382, F+1), 14), 'cfloor': ((78.6, -382, G), (52, -374, F+9), 13), 'needles': ((56, GB-.9, E), (56, GB-3, 1.6), 15), 'coats': ((X0+3.2, DC+1.4, E), (X0, DC+6.8, 1.6), 16), 'top': ((38.5, -343, 20), (68, -320, -12), 13)}
     VW.update(escape.VIEWS) if len(sys.argv) > 5 else None
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; p, t = W(*p), W(*t); cam.matrix_local = M.Translation(p) @ (t-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/hx_{k}{lo}.png'; bpy.ops.render.render(write_still=True)

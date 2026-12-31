@@ -6,8 +6,8 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "fore: hot pipe, lining",1,silicon carbide,3100.0,11.591,35.93,35.9,55.294,-331.716,10.502
 "fore: hot pipe, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,55.671,55.67,55.7,55.271,-331.754,10.535
 "fore: hot pipe, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,15.997,123.98,124.0,55.231,-331.816,10.590
-"fore: hot pipe, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,130.979,36.67,36.7,55.201,-331.870,10.638
-"fore: hot pipe, second wall",1,"steel, jacket",7850.0,13.715,107.66,107.7,55.137,-331.971,10.729
+"fore: hot pipe, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,130.950,36.67,36.7,55.200,-331.871,10.638
+"fore: hot pipe, second wall",1,"steel, jacket",7850.0,13.711,107.63,107.6,55.137,-331.972,10.729
 "fore: cold pipe to the column, lead",1,"lead, molten, 1,380 K",9675.29,47.585,460.40,460.4,56.954,-331.305,-7.050
 "fore: cold pipe to the column, lining",1,silicon carbide,3100.0,8.169,25.32,25.3,56.921,-331.352,-7.050
 "fore: cold pipe to the column, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,39.142,39.14,39.1,56.899,-331.398,-7.050
@@ -27,8 +27,8 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "fore: exchanger 1, lining",1,silicon carbide,3100.0,32.186,99.78,99.8,50.984,-324.769,-1.300
 "fore: exchanger 1, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,70.316,70.32,70.3,50.973,-324.761,-1.299
 "fore: exchanger 1, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,30.463,236.09,236.1,50.970,-324.759,-1.299
-"fore: exchanger 1, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,139.064,38.94,38.9,50.937,-324.742,-1.168
-"fore: exchanger 1, second wall",1,"steel, jacket",7850.0,13.831,108.58,108.6,50.939,-324.744,-1.171
+"fore: exchanger 1, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,139.053,38.93,38.9,50.937,-324.742,-1.168
+"fore: exchanger 1, second wall",1,"steel, jacket",7850.0,13.830,108.57,108.6,50.939,-324.744,-1.171
 "fore: exchanger 1, hot gas out: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,51.000,-336.139,9.600
 "fore: exchanger 1, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,51.000,-336.236,9.600
 "fore: exchanger 1, hot gas out: insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,19.759,5.53,5.5,51.000,-336.277,9.600
@@ -70,8 +70,8 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "fore: exchanger 2, lining",1,silicon carbide,3100.0,32.185,99.77,99.8,69.016,-324.769,-1.300
 "fore: exchanger 2, bearing board and heaters",1,"board that bears the lead, 0.20 W/mK assumed, for the maker",1000.0,70.316,70.32,70.3,69.027,-324.761,-1.299
 "fore: exchanger 2, steel, gas along it keeps it under 823 K",1,"steel 9Cr-1Mo, aluminised",7750.0,30.463,236.09,236.1,69.030,-324.759,-1.299
-"fore: exchanger 2, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,139.063,38.94,38.9,69.063,-324.742,-1.168
-"fore: exchanger 2, second wall",1,"steel, jacket",7850.0,13.831,108.58,108.6,69.061,-324.744,-1.171
+"fore: exchanger 2, insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,139.053,38.93,38.9,69.063,-324.742,-1.168
+"fore: exchanger 2, second wall",1,"steel, jacket",7850.0,13.830,108.57,108.6,69.061,-324.744,-1.171
 "fore: exchanger 2, hot gas out: insulation inside",1,ceramic fibre,130.0,13.635,1.77,1.8,69.000,-336.139,9.600
 "fore: exchanger 2, hot gas out: pipe",1,"steel 9Cr-1Mo, aluminised",7750.0,3.592,27.84,27.8,69.000,-336.236,9.600
 "fore: exchanger 2, hot gas out: insulation",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,19.759,5.53,5.5,69.000,-336.277,9.600
@@ -149,9 +149,11 @@ fore: housing of the flywheel,1,steel S355,7850.0,0.452,3.55,3.5,47.000,-341.000
 "fore: motor 1,900 kW, 1,500 rpm",1,"motor, mean",3900.0,2.656,10.36,10.4,47.000,-341.000,30.100
 "fore: gas along the steel, hot pipe, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.939,7.28,7.3,54.970,-332.017,10.720
 "fore: gas along the steel, hot pipe, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.249,1.93,1.9,55.400,-331.174,11.275
-"fore: gas along the steel, hot pipe, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,51.200,-337.600,14.406
+"fore: gas along the steel, hot pipe, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,51.200,-337.600,14.405
+"fore: gas along the steel, hot pipe, second, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,60.000,-323.545,8.750
 "fore: gas along the steel, hot pipe, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.233,1.80,1.8,55.079,-332.378,9.846
-"fore: gas along the steel, hot pipe, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,51.200,-337.600,11.894
+"fore: gas along the steel, hot pipe, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,51.200,-337.600,11.895
+"fore: gas along the steel, hot pipe, second, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,60.000,-326.055,8.750
 "fore: gas along the steel, cold pipe to the column, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.635,4.92,4.9,56.880,-331.554,-7.050
 "fore: gas along the steel, cold pipe to the column, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.166,1.29,1.3,57.036,-331.313,-6.056
 "fore: gas along the steel, cold pipe to the column, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,53.500,-336.800,-5.794
@@ -168,9 +170,9 @@ fore: housing of the flywheel,1,steel S355,7850.0,0.452,3.55,3.5,47.000,-341.000
 "fore: gas along the steel, exchanger 1, lower part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.016,0.13,0.1,49.321,-323.121,-11.515
 "fore: gas along the steel, exchanger 1, lower part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,49.136,-322.936,-10.600
 "fore: gas along the steel, exchanger 1, upper part, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,52.679,-326.479,1.040
-"fore: gas along the steel, exchanger 1, upper part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,52.864,-326.664,-2.000
+"fore: gas along the steel, exchanger 1, upper part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,52.864,-326.664,-2.000
 "fore: gas along the steel, exchanger 1, upper part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,49.321,-323.121,1.040
-"fore: gas along the steel, exchanger 1, upper part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,49.136,-322.936,-2.000
+"fore: gas along the steel, exchanger 1, upper part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,49.136,-322.936,-2.000
 "fore: gas along the steel, exchanger 1, hot gas out, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.337,2.61,2.6,51.000,-336.420,9.600
 "fore: gas along the steel, exchanger 1, hot gas out, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,51.000,-336.440,10.744
 "fore: gas along the steel, exchanger 1, hot gas out, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,51.000,-327.980,10.906
@@ -187,9 +189,9 @@ fore: housing of the flywheel,1,steel S355,7850.0,0.452,3.55,3.5,47.000,-341.000
 "fore: gas along the steel, exchanger 2, lower part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.016,0.13,0.1,70.679,-323.121,-11.515
 "fore: gas along the steel, exchanger 2, lower part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,70.864,-322.936,-10.600
 "fore: gas along the steel, exchanger 2, upper part, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,67.321,-326.479,1.040
-"fore: gas along the steel, exchanger 2, upper part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,67.136,-326.664,-2.000
+"fore: gas along the steel, exchanger 2, upper part, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,67.136,-326.664,-2.000
 "fore: gas along the steel, exchanger 2, upper part, header DN125 out",1,"steel 9Cr-1Mo, aluminised",7750.0,0.081,0.63,0.6,70.679,-323.121,1.040
-"fore: gas along the steel, exchanger 2, upper part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.01,0.0,70.864,-322.936,-2.000
+"fore: gas along the steel, exchanger 2, upper part, way out through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.002,0.02,0.0,70.864,-322.936,-2.000
 "fore: gas along the steel, exchanger 2, hot gas out, channels",1,"steel 9Cr-1Mo, aluminised",7750.0,0.337,2.61,2.6,69.000,-336.420,9.600
 "fore: gas along the steel, exchanger 2, hot gas out, header DN125 in",1,"steel 9Cr-1Mo, aluminised",7750.0,0.075,0.58,0.6,69.000,-336.440,10.744
 "fore: gas along the steel, exchanger 2, hot gas out, way in through the wall",1,"steel 9Cr-1Mo, aluminised",7750.0,0.001,0.01,0.0,69.000,-327.980,10.906
