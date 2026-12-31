@@ -139,7 +139,7 @@ def changes():
     for r in o:          # built since, seen in the ship model abe0095
         w = r[1]; c = next((c for k, c in DONE if w.startswith(k)), None) or ('c43c2d9' if w == 'Outside' and r[3].startswith(OUT_) or 'sodium channel covers' in r[3] else None); r[7] = f'done, {c}' if c else 'decided, not looked for in the new hull' if w == 'Outside' else r[7]
     add('Garden, PD-23-18', 23, 'sign on both faces of the bow door: THIS DOOR SHUTS FIRST. IN AN ALARM USE THE THREE DOORS TO THE STERN', '0.00', '280.85', 'text 50 mm high', 'decided, wording proposed', 'PD-23-7, 8 and 9 wait 160 s, this one does not. A-608')
-    for r in parting(): add(*r)
+    for r in parting()+tight_rooms(): add(*r)
     return o
 DONE = [('R143', '3d9ab67'), ('R144', '3d9ab67'), ('R145', '3d9ab67'), ('R146', '3d9ab67'), ('R147', 'ca9c99d'), ('Reactor hall, base of the reactor', '3d9ab67'), ('Jump drive hall, front wall FW1', 'ac10f36'), ('Jump drive hall, D-23-231', 'ac10f36')]; OUT_ = ('Rear radiator bank', 'Belly panels', 'Sodium channel', 'Relief covers', 'Shutters of the reactor hall', 'Shield of the fuel cell lines')          # commits of the ship model
 PART = [(z, x, y) for z in (0, -4) for x, y in ((-45.5, 160.), (-45.5, 201.4), (-11.8, 363.), (-4.5, 381.))]          # eight doors that part the four corridor compartments between port and starboard: deck level, x, middle of the corridor
@@ -149,6 +149,17 @@ def parting():
     for z, x, y in PART:
         n = 23-int(z)//4; k = [q for q in PART if q[0] == z].index((z, x, y)); fore = y < 210
         o.append((f'Corridor across the ship, PD-{n}-{51+k}', n, 'new pressure door across the corridor, 2.6 wide, in a steel bulkhead 0.35 thick. Clear way 1.20 at the stern side, '+f'y {y-1.2:.2f} to {y:.2f}'+f'. ONE leaf 1.30 x 2.50 x 0.11, slides along y to the bow into a pocket in the bulkhead itself, y {y:.2f} to {y+1.3:.2f}: no room and no wall loses space. Open in daily use, shuts by itself without power, holds from both faces. In the leaf a hatch 0.60 x 1.20 clear, sill 0.40, opens by hand from both faces, with a valve that makes the pressure equal, a gauge and a window 0.20', f'{x:.2f}', f'{y-.6:.2f}', '1.20 x 2.40 clear', 'decided', f"x, y: middle of the clear way. Parts the corridor between port and starboard together with PD-{n}-{52+k if k%2 == 0 else 50+k}: 360 seats stay after a scrape of one whole side. It stands where no room has a door on each side of it, and with the doors shut every room keeps a way of at most {'56' if fore else '53'} m to a stair. The hatch is for a leaf that is stuck, not for a corridor without air: nobody can open it against a vacuum. A-844"))
+    return o
+TIGHT = {0: (('23EN66', 'x', 37), ('23EN69', 'x', 38), ('23EN74', 'y', 34), ('23EN78', 'y', 36), ('23EN79', 'y', 35), ('23EN83', 'y', 34)), -4: (('24EN59', 'far', 47), ('24EN68', 'far', 47), ('24EN75', 'x', 37), ('24EN84', 'x', 38), ('24EN89', 'y', 34), ('24EN93', 'y', 47), ('24EN94', 'y', 49), ('24EN102', 'y', 37), ('24EN106', 'y', 34))}          # rooms with doors into two pressure parts: which door becomes tight (x: in the line x +-66.65, y: in the line y 202.85, far: the other one), walk from the far corner through the plain door to a stair, m
+def tight_rooms():
+    """rows: fifteen rooms on decks 23 and 24 had a plain door on each side of a bulkhead"""
+    o = []
+    for z, L in TIGHT.items():
+        for i, k, w in L:
+            D_ = [e for e in A.doors(z) if e['q'].get('room') == i]; assert len(D_) == 2, i; r = next(r for r in DK[z].rooms if r.id == i); b = r.fp.bounds
+            on = [e for e in D_ if (abs(abs(e['q']['p'][0])-66.65) < .5 if k != 'y' else abs(e['q']['p'][1]-202.85) < .5)]; assert len(on) == 1, i; e = on[0] if k != 'far' else next(q for q in D_ if q is not on[0]); f = next(q for q in D_ if q is not e); x, y = e['q']['p']; side = {'x': 'outboard side', 'y': 'stern side', 'far': 'bow side'}[k]
+            line = f"wall x {'-' if x < 0 else ''}66.50 to {'-' if x < 0 else ''}66.80, y {b[1]:.2f} to {b[3]:.2f}" if k == 'x' else f'wall y 202.70 to 203.00, x {b[0]:.2f} to {b[2]:.2f}' if k == 'y' else f"walls y 259.90 to 260.20 and x {'-' if x < 0 else ''}54.70 to {'-' if x < 0 else ''}55.00, and the wall to {'24EN75' if x > 0 else '24EN84'}, y about 241.8"
+            o.append((f"{i} {r.type}, door {e['tag']}", DK[z].no, f"the plain door in the {side} of the room becomes a pressure door: one leaf 1.20 x 2.25 x 0.11, slides into the wall, steel frame. Normally shut, opens with its motor or by hand from both faces when the pressure is equal, valve and gauge on both faces, shuts by itself. Sill 0.02, flush strip; the seal comes down when the leaf is shut. Tight from floor to deck above: {line}. Pipes and cables through it get tight sleeves", f'{x:.2f}', f'{y:.2f}', '1.10 x 2.13 clear', 'decided', f"the room has doors into two pressure parts of the corridor and let the air past the bulkhead. The other door, {f['tag']}, stays plain; through it the way from the far corner to a stair is {w} m."+(' Here the door in the line of the bulkhead stays plain: it is the short way out, without it the way would be 73 m. So this other door becomes tight, and three walls of the room' if k == 'far' else ' The tight wall is the line of the bulkhead itself')))
     return o
 def write():
     import csv
