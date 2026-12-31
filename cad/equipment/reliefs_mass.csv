@@ -1,0 +1,40 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"hull ring 1,304 x 1,560, 60 thick",4,steel S690QL,7850.0,0.034,0.27,1.1,0.000,-344.000,-57.499
+"mouth, cone from 1,100 to 1,300",4,steel 304L,7930.0,0.034,0.27,1.1,0.000,-344.000,-57.253
+"cover, six petals 2 mm",24,"cover, aluminium 5083",2660.0,0.000,0.00,0.0,0.000,-344.000,-57.527
+"soft strap 50 x 2, two on each petal",48,"strap, soft steel",7850.0,0.000,0.00,0.0,0.000,-344.000,-57.522
+"lower disc 1.5 mm, bulged against the pressure",4,"disc, stainless 316L",7950.0,0.002,0.02,0.1,-0.000,-344.000,-56.925
+lower flange under the disc,4,steel 304L,7930.0,0.026,0.21,0.8,0.000,-344.000,-57.000
+lower flange over the disc,4,steel 304L,7930.0,0.026,0.21,0.8,0.000,-344.000,-56.958
+"lower bolts, 24 x M27",96,bolt 10.9,7850.0,0.000,0.00,0.1,0.000,-344.000,-56.974
+"upper disc 1.5 mm, bulged against the pressure",4,"disc, stainless 316L",7950.0,0.002,0.02,0.1,-0.000,-344.000,-44.196
+upper flange under the disc,4,steel 304L,7930.0,0.026,0.21,0.8,0.000,-344.000,-44.272
+upper flange over the disc,4,steel 304L,7930.0,0.026,0.21,0.8,0.000,-344.000,-44.230
+"upper bolts, 24 x M27",96,bolt 10.9,7850.0,0.000,0.00,0.1,0.000,-344.000,-44.245
+"pipe 1,140 x 20 at y -376",2,steel 304L,7930.0,0.910,7.21,14.4,0.000,-376.000,-50.754
+"rings of the pipe at y -376, 100 x 20, every 1.5 m",2,steel 304L,7930.0,0.062,0.49,1.0,-0.000,-376.000,-50.757
+"pipe 1,140 x 20 at y -312",2,steel 304L,7930.0,0.870,6.90,13.8,0.000,-312.000,-50.476
+"rings of the pipe at y -312, 100 x 20, every 1.5 m",2,steel 304L,7930.0,0.062,0.49,1.0,-0.000,-312.000,-50.200
+mouth over the upper disc,4,steel 304L,7930.0,0.015,0.12,0.5,0.000,-344.000,-44.105
+hood against lead,4,steel 304L,7930.0,0.095,0.75,3.0,0.000,-344.000,-43.455
+legs of the hood,16,steel 304L,7930.0,0.005,0.04,0.6,0.000,-344.000,-43.822
+"pressure sensor between the discs, two",8,aluminium 6061,2700.0,0.000,0.00,0.0,0.000,-344.000,-56.629
+"hull ring, square, 50 thick",4,steel S690QL,7850.0,0.057,0.45,1.8,0.000,-343.500,-57.512
+box over the shutter,4,steel 304L,7930.0,0.121,0.96,3.8,0.000,-343.500,-57.128
+"leaf of the shutter, two",8,hull plate steel,7850.0,0.021,0.17,1.3,0.000,-343.500,-57.519
+"hinge with spring, three on each leaf",24,spring steel,7850.0,0.001,0.01,0.1,0.000,-343.500,-57.417
+"crush block, two behind each leaf",16,"crush block, aluminium honeycomb",130.0,0.006,0.00,0.0,0.000,-343.500,-57.377
+"duct 1,640 x 20, lower piece",4,steel 304L,7930.0,0.084,0.67,2.7,0.000,-343.500,-56.502
+"duct 1,640 x 20, upper piece",4,steel 304L,7930.0,0.097,0.77,3.1,0.000,-343.500,-55.012
+"flange to the duct of set M, 32 x M24",4,steel 304L,7930.0,0.026,0.21,0.8,0.000,-343.500,-54.557
+body of the valve,4,steel S690QL,7850.0,0.153,1.20,4.8,-0.000,-343.500,-55.787
+"disc of the valve, hollow",4,steel S690QL,7850.0,0.087,0.68,2.7,0.000,-343.500,-55.787
+seal ring of the disc,4,graphite seal,1800.0,0.006,0.01,0.0,0.000,-343.500,-55.787
+shaft 160,4,steel S690QL,7850.0,0.054,0.42,1.7,0.000,-343.235,-55.787
+bearing housings,4,steel S690QL,7850.0,0.038,0.30,1.2,0.000,-343.500,-55.787
+lever,4,steel S690QL,7850.0,0.006,0.05,0.2,0.031,-342.100,-55.787
+"cylinder 800, hall gas below, space above",4,steel 304L,7930.0,0.039,0.31,1.2,0.300,-342.100,-55.027
+piston and rod,4,steel S690QL,7850.0,0.022,0.17,0.7,0.300,-342.100,-55.305
+"springs over the piston, seven sets",4,spring steel,7850.0,0.045,0.35,1.4,0.300,-342.100,-55.000
+bracket of the cylinder,4,steel 304L,7930.0,0.009,0.07,0.3,0.304,-342.623,-55.137
+TOTAL,,,,,,68.2,0.016,-344.004,-52.628
