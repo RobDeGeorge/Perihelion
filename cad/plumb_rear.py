@@ -77,7 +77,7 @@ def sat_p(g, T):
     """kPa where the liquid boils, from the two nearest rows of the table"""
     (p1, a), (p2, b) = [(p, SAT[g][p][0]) for p in (101, 376)]; B = math.log(p2/p1)/(1/a-1/b); return p1*math.exp(B*(1/a-1/T))
 GAS = dict(H2=N(T=219., eff=.6, cp=14.3, R=4124., v=60., back=400.), O2=N(T=300., eff=.6, cp=.918, R=259.8, v=30.)); PIN = dict(H2=4000., O2=10000.)          # gas in front of the turbines: hydrogen straight from the cooling jacket of an engine, let down; oxygen made in the vaporiser. With oxygen at 4,000 kPa the gas warms the line so much that the pump never catches up at full push
-HP = 14000.                    # kPa behind the cooling jacket, the least the CAD set names
+HP, HPX, BD = 7000., 19000., (8500., 50)                    # kPa: behind the shut-off valve on the engine, which lowers it; in the ring of the engine, the most (3D CAD set, engine_tap.py); burst disc behind each tap: opens at kPa, DN
 @functools.lru_cache(None)
 def calc():
     c = CR.calc(); o = N(rows=[], g={})
@@ -110,11 +110,13 @@ def calc():
         for _ in range(40): rise = max(b.dp0+b.dp+b.head+b.npsh for (r, e), b in b_.items() if r == run)+sat_p('O2', SAT['O2'][101][0]+rise/1141.2/.7*.3/1.7)-CR.PGAS0
         o.el[run] = N(rise=rise, kw=m/1141.2*rise/.7)
     o.bad = 4000.          # what the CAD set and the old basis give for the gas
-    o.mot = N(kw=1700., rpm=1790., cpl=.03, nm=o.el[1.].kw*1000/(1790*math.pi/30)/1000, flush=20.); M_ = o.mot; M_.hours = c.m['O2']*1000/(2*x[RUN].m)/3600; M_.he_h = M_.flush*.1785; M_.he = 2*M_.he_h*M_.hours; M_.nb = math.ceil(M_.he/2/HE.kg/HE.use); M_.drain = 10.; M_.left = M_.he_h*M_.drain/60          # helium to the seals of both pumps, 20 m3 at 0 degC an hour and pump, assumed; hours to burn all oxygen at 80 %; bottles a pump; minutes to drain a pump; check(o.el[1.].kw*(1+o.mot.cpl) <= o.mot.kw, 'Oxygen feed pump at full push with the loss of the coupling, kW, motor 1,700', f'{o.el[1.].kw*(1+o.mot.cpl):,.0f}')
+    o.mot = N(kw=1700., rpm=1790., cpl=.03, nm=o.el[1.].kw*1000/(1790*math.pi/30)/1000, flush=20.); M_ = o.mot; M_.hours = c.m['O2']*1000/(2*x[RUN].m)/3600; M_.he_h = M_.flush*.1785; M_.he = 2*M_.he_h*M_.hours; M_.nb = math.ceil(M_.he/2/HE.kg/HE.use); M_.drain = 10.; M_.left = M_.he_h*M_.drain/60          # helium to the seals of both pumps, 20 m3 at 0 degC an hour and pump, assumed; hours to burn all oxygen at 80 %; bottles a pump; minutes to drain a pump
+    check(o.el[1.].kw*(1+o.mot.cpl) <= o.mot.kw, 'Oxygen feed pump at full push with the loss of the coupling, kW, motor 1,700', f'{o.el[1.].kw*(1+o.mot.cpl):,.0f}')
+    o.bd = N(g=lambda p: p*1000*math.sqrt(1.4/4124/219)*(2/2.4)**3); o.bd.m = o.bd.g(HPX)*math.pi/4*.0273**2; o.bd.p = o.bd.m/(.8*math.pi/4*.0525**2)/o.bd.g(1.); check(o.bd.p < 1.21*BD[0], 'Tap of an engine, its valve fails wide open: kPa in front of the burst disc DN 50 at the sonic flow of the tap, under 121 % of its set pressure', f'{o.bd.p:,.0f} at {o.bd.m:.1f} kg/s')
     o.hpv = lambda m, d: m/(HP*1000/4124/219)/(math.pi/4*d*d)
     v = lambda k, l: math.pi/4*IDN[k]**2*l; o.vol = {g: {q: sum(v(dn, plen(p)) for a, b, t, dn, p, n in pipes() if a == g and b == q)/2 for q in ('-', 'M', 'L', 'U')} for g in ('H2', 'O2')}; o.len = {g: sum(plen(p) for a, b, t, dn, p, n in pipes() if a == g) for g in ('H2', 'O2')}
     o.inv = {g: {q: V*SAT[g][101][2] for q, V in o.vol[g].items()} for g in o.vol}; cyc = c.cyc; o.cyc = cyc; o.purge = {g: sum(V for q, V in o.vol[g].items() if q != '-')*2*cyc*110e3/CR.R_GAS[k]/293 for g, k in (('H2', 'He'), ('O2', 'N2'))}
-    o.start = start(o)
+    o.tapv = o.hpv(HE.tapmax, .0273); check(o.tapv <= 61, 'Tap of an engine, DN 25 at 7 MPa: speed with the most it gives, m/s, about 60', f'{o.tapv:.0f}'); o.start = start(o)
     # joints: the flange moves with the swing
     a = math.radians(SWING); o.move = {g: math.hypot(*OFF[g])*2*math.sin(a/2)*1000 for g in OFF}; o.arm = .55; o.bend = {g: math.degrees(o.move[g]/1000/o.arm) for g in OFF}
     # nearest hydrogen to oxygen among these pipes, jacket to jacket
@@ -129,7 +131,7 @@ def half():
     """half push: nine engines at full flow each, one oxygen pump for both sides over LO-36"""
     o = calc(); c = CR.calc(); run = [e for e in ENG if e not in standing(1)]; near = [e for e in run if side(e) > 0]; far = [e for e in run if side(e) < 0]; h = N(run=run, near=near, far=far); m1 = NEED['O2'][0]; m = m1*9; h.m = m; h.mx = m1*len(far)
     x = sum(ENG[e][0] for e in run)/9; z = sum(ENG[e][2] for e in run)/9; z18 = sum(q[2] for q in ENG.values())/18; h.x, h.z, h.z18 = x, z, z18; check(abs(x) < .6 and abs(z-z18) < .1, 'Half push: middle of the nine thrusts, m beside and over that of all eighteen', f'{x:.2f}, {z-z18:.2f}'); h.lever = 300.; h.turn = math.degrees(math.atan(abs(x)/h.lever))
-    L = c.feed['O2'].L; d = IDN[450]; La = abs(-389.-CR.YX); Lx = 2*CR.XL; lo = lambda q, l, K: CR.loss('O2', q, d, l, K); com = lo(m, L-La, 5.)[0]; dn = lambda e, tot: sum(CR.loss('O2', m1*min(n, tot if n == 9 else 3 if e[0] == 'M' and n > 1 else 1), IDN[D], l, K)[0] for D, l, n, K in chain(side(e), e, 'O2'))          # behind y -389: engines that really run
+    L = c.feed['O2'].L; d = IDN[450]; La = abs(-389.-CR.OPX[1]); Lx = 2*CR.XL; lo = lambda q, l, K: CR.loss('O2', q, d, l, K); com = lo(m, L-La, 5.)[0]; dn = lambda e, tot: sum(CR.loss('O2', m1*min(n, tot if n == 9 else 3 if e[0] == 'M' and n > 1 else 1), IDN[D], l, K)[0] for D, l, n, K in chain(side(e), e, 'O2'))          # behind y -389: engines that really run
     rho = SAT['O2'][101][2]; q = {}
     for E, tot, cross in ((near, len(near), 0.), (far, len(far), lo(h.mx, Lx, 3.)[0])):
         for e in E: q[e] = com+cross+lo(m1*tot, La, 3.)[0]+dn(e, tot)+rho*9.81*(ENG[e][2]+35.2)/1000+NEED['O2'][1]*9.81*rho/1000
@@ -152,9 +154,10 @@ def webs():
             if a[0] > 0 and min(a[1], b[1]) < WEB.y[1] and max(a[1], b[1]) > WEB.y[0]:
                 w = min([abs(a[0]-x) for x in WEB.x]+[abs(a[2]-z) for z in WEB.z])-WEB.t/2-d/2; r = min(abs(math.hypot(a[0]-x, a[2]-z)-r) for x, z, r in WEB.drums)-d/2; o.append((t, d, a[0], a[2], w, r)); check(min(a[1], b[1]) <= WEB.y[0] and max(a[1], b[1]) >= WEB.y[1], f'{t}: goes straight through between the webs of S-153', 'yes'); check(w > .15 and r > .15, f'{t}: free of webs and drums of S-153, m over 0.15', f'{w:.2f}, {r:.2f}')
     return o
-TAP, RG, YG = (-.39, -.26), 4.2, -481.          # tap for the drive gas at a main engine: y and z from the swing point, leaving downwards (3D CAD set); ring of the taps
+TAP, RG, YG = (.06, -1.09), 4.2, -481.          # tap for the drive gas at a main engine: end of its non-return valve, y and z from the swing point, leaving downwards (3D CAD set, engine_tap.step); ring of the taps
 LPF = {1: ((47.57, -281.5, -33.40), (46.78, -281.5, -34.50), .2191), 2: ((47.57, -252.5, -33.40), (46.78, -252.5, -34.50), .2191), 3: ((46.349, -231.0, -34.18), (45.796, -231.0, -34.95), .1683)}          # flanges of LP-32-1 to -3, 3D CAD set: gas in, gas out, outside of the outlet; -4 to -6 are the mirror image
-OPF = {1: ((24.6, -294.5, -33.59), 1, (24.6, -295.2, -33.10)), -1: ((-24.6, -295.9, -33.59), -1, (-24.6, -295.2, -33.10))}
+XD, YH_ = 52.5, -299.3          # m, outlet of the seal drains in the belly, 5 m from every other outlet; racks of the helium for the seals at the aft wall
+SEAL = {1: ((24.6, -294.6, -34.24), (24.6, -295.8, -34.38), 1), -1: ((-24.6, -295.8, -34.24), (-24.6, -294.6, -34.38), -1)}          # pumps OP-32-1 and -2, 3D CAD set 7d7e07d: seal gas DN 20 in, drain DN 25 out, side along y of the gas
 XG, ZG, XV, YR_ = 41.6, -28.5, 42.8, -453.          # hydrogen gas: beside the feed line in the gap; over the manifold in the hall; reducing station
 @functools.lru_cache(None)
 def gas():
@@ -163,13 +166,19 @@ def gas():
     for k, S in ((1, 'S'), (-1, 'P')):
         q = lambda *P: [(k*x, y, z) for x, y, z in P]; a = lambda s, t, d, p: o.append((s, t, d, p)); H = 'hydrogen gas'; O = 'oxygen gas'
         c_ = 36.; rg = lambda q_: (c_+RG*math.cos(math.radians(q_)), YG, 5+RG*math.sin(math.radians(q_)))
-        for e in [e for e in ENG if e[0] == 'M' and side(e) == k]:          # one DN 25 from the jacket of each main engine: flexible piece, stop valve, non-return valve, then the ring
-            x, y, z = ENG[e]; x = abs(x); q_ = min(range(0, 360, 60), key=lambda v: math.dist((c_+9*math.cos(math.radians(v)), 5+9*math.sin(math.radians(v))), (x, z))); ins = -1 if x > c_ else 1; a(H, f'GH-49-{e} tap', .0334, q((x, y+TAP[0], z+TAP[1]), (x, y+TAP[0], z-.9), (x, YG, z-.9), (x+1.4*ins, YG, z-.9), rg(q_)))
-        a(H, f'GH-49-{S} ring of the taps', .0603, q(*[rg(v) for v in range(0, 361, 60)])); a(H, f'GH-49-{S} from the jackets, 14 MPa', .0603, q(rg(240), (c_, YG, rg(240)[2]), (c_, YR_+1., rg(240)[2]), (XG, YR_+1., rg(240)[2]), (XG, YR_+1., ZH), (XG, YR_+3., ZH)))
+        for e in [e for e in ENG if e[0] == 'M' and side(e) == k]:          # one DN 25 from the end of the engine's tap to the ring; a burst disc DN 50 on it, open to space astern
+            x, y, z = ENG[e]; x = abs(x); q_ = min(range(0, 360, 60), key=lambda v: math.dist((c_+9*math.cos(math.radians(v)), 5+9*math.sin(math.radians(v))), (x, z))); ins = -1 if x > c_ else 1; a(H, f'GH-49-{e} tap', .0334, q((x, y+TAP[0], z+TAP[1]), (x, y+TAP[0], z-1.7), (x, YG, z-1.7), (x+1.4*ins, YG, z-1.7), rg(q_))); a('hydrogen vent', f'GH-49-{e} burst disc', .0603, q((x, y+TAP[0]+.35, z-1.7), (x, y+TAP[0]+.35, z-2.5)))
+        a(H, f'GH-49-{S} ring of the taps', .0603, q(*[rg(v) for v in range(0, 361, 60)])); a(H, f'GH-49-{S} from the taps, 7 MPa', .0603, q(rg(240), (c_, YG, rg(240)[2]), (c_, YR_+1., rg(240)[2]), (XG, YR_+1., rg(240)[2]), (XG, YR_+1., ZH), (XG, YR_+3., ZH)))
         a(H, f'GH-32-{S} drive gas', .1143, q((XG, YR_+3., ZH), (XG, -428.2, ZH), (42.4, -428.2, -33.6), (42.4, -383.5, -33.6), (XG, -383.5, ZH), (XG, -301.8, ZH), (XG, -301.8, ZG), (XV, -301.8, ZG), (XV, -231., ZG)))
         for i in (1, 2, 3):
             f, g_, d = LPF[i]; n = i+3*(k < 0); x, y, r, t = T_[i-1]; xt = x-3.*(1 if i < 3 else .55); zt = -t-r/2*math.sqrt(1-((x-xt)**2+1.69)/r/r)-.55; xe = g_[0]-.33; zl = -32.9 if i < 3 else -33.3
             a(H, f'GH-32-{n} drive gas to LP-32-{n}', .0889, q((XV, y, ZG), (f[0], y, ZG), f)); a(H, f'GH-32-{n} gas from LP-32-{n} to HT-32-{n}', d, q(g_, (xe, y, g_[2]), (xe, y+1.3, g_[2]), (xe, y+1.3, zl), (xt, y+1.3, zl), (xt, y+1.3, zt)))
+    return o+seal_runs()
+def seal_runs():
+    o = []
+    for k, S in ((1, 'S'), (-1, 'P')):
+        g_, d_, v = SEAL[k]; i = 1 if k > 0 else 2; yg, yd = g_[1]+(.55 if k > 0 else 1.2)*v, d_[1]-.55*v
+        o += [('helium', f'HE-32-{i} seal gas of OP-32-{i}', .0269, [g_, (g_[0], yg, g_[2]), (g_[0], yg, -33.1), (g_[0]+3.2*k, yg, -33.1), (g_[0]+3.2*k, YH_, -33.1), (g_[0]+3.2*k, YH_, -34.4)]), ('oxygen vent', f'OV-32-{i}D drain of the seal of OP-32-{i}', .0337, [d_, (d_[0], yd, d_[2]), (d_[0], yd, CR.ZB), (XD*k, yd, CR.ZB), (XD*k, yd, CR.BELLY)])]
     return o
 def runs(): return [(SYS[g], t, JK[g, dn], p) for g, q, t, dn, p, n in pipes()]+gas()
 if __name__ == '__main__':

@@ -26,9 +26,9 @@ CLOSE = 5.                                           # s, tank valves shut
 # line: inner tube DN and inside mm, outside of the jacket m
 LINE = dict(H2=(600, 590., 1.00), O2=(450, 440., .65), H2man=(900, 890., 1.40), H2suc=(1000, 988., 1.50), H2fill=(300, 306., .50), O2fill=(250, 255., .45), H2vent=(400, 394., .60), O2vent=(250, 255., .45))
 # drums OT-32 with dished heads: t of oxygen at 95 % full (set D), inside radius and that of the jacket m, middle, half of the round part m, posts of the upper drums (set S)
-EVX, EVY, YX = 18., -393., -302.          # gas makers in the lower engine plant; cross line between the two feed lines under the oxygen room
+EVX, EVY, ZX = 18., -393., -45.          # gas makers in the lower engine plant; height of the cross line between the two feed lines, over the middle belly tank (top z -49.5)
 DRUM = N(t=1542., r=6.1, rj=6.35, y=-287.7, half=4., posts=(-291.7, -283.7), up=.45)
-PGAS0, PGAS, NPSP = 155., 230., dict(H2=9., O2=48.)          # kPa absolute over the oxygen at the start with full tanks and at the end of a tank; kPa over the vapour pressure that the pumps need (set D)
+PGAS0, PGAS, NPSP, NPSH_CAD = 155., 255., dict(H2=9., O2=84.), 19.4          # OP-32 needs 19.4 m without an inducer (3D CAD set, 7d7e07d); 84 kPa = 7.5 m is what an inducer on the same shaft has to reach. kPa absolute over the oxygen at the start with full tanks and at the end of a tank; kPa over the vapour pressure that the pumps need (set D)
 def boil(liquid): return next(float(r['boil-off kg/day']) for r in csv.DictReader(open(f'{HERE}/schedules/mech_boiloff.csv')) if r['tank'] == f'All {liquid} tanks')          # the total of set M
 def tanks():
     """tanks with the numbers of the mechanical set"""
@@ -59,6 +59,8 @@ CELLS = dict(A1=(18.15, -351.30, 24.30, -336.70), A2=(-7.30, -325.85, 7.30, -319
 NA_WAY = (35.5, -386., -26., 61.); XDM, XSO = 6.6, 26.                              # sodium pipes behind the shield tank: x, y, heights (set M); x of the common drain and of the overflow, clear of them
 # spill of one tank in an oxygen room. From set M (M-233, mech_prop.spills): gas kg/s in the first minutes, m2 of relief for it at the wall of the room, kPa over the ship at which it opens, K of the gas
 ZO21, YO21 = 9.0, -279.11          # axis of the header of the balls: 2 m under its place in the 3D model, so that it passes under the landing of the door to stairs P (A-297); between the basin edge round the wall posts (-278.65) and the legs of the balls (-279.57), so it has the jacket of the feed line, not 0.90 m
+XB, ZB = (42., 47.5), -45.          # m, places of the outlets in the belly: two rows, clear of the three oxygen tanks in the belly (to x 37.5) and 5 m from one another; height where the pipes step out to them
+FILL = (30., -268., -53.4)          # coupling of the oxygen fill in the belly, ahead of the three belly tanks (they end at y -278)
 SPILL = N(gas=233., area=.75, over=5., T=120., foam=.20, basin=dict(up=1.5, lo=1.2)); XO_ = 38.3; YR = dict(up=-282.5, lo=-288.5); YD = dict(up=-285.2, lo=-292.); BELLY = -55.6; DUMP_V = 4.; ID = {700: .695, 800: .797, 900: .898}
 RTAG = dict(up=('RV-21-1', 'RV-21-2'), lo=('RV-32-1', 'RV-32-2')); RSH = dict(up=('XV-21-7', 'XV-21-8'), lo=('XV-32-46', 'XV-32-47')); DTAG = dict(up=('XV-21-5', 'XV-21-6'), lo=('XV-32-44', 'XV-32-45'))          # relief valves and the valves that shut behind them, starboard and port; the two valves of a dump line, at the basin and at the hull
 def flux(K, p, T, g=1.4, R_=259.8):
@@ -71,14 +73,14 @@ def relief_room():
     """{room: DN of its two relief pipes, kg/s they pass}. M gives the opening at the wall; the pipe to the belly takes a part of the pressure, so it is larger"""
     o = {}
     for k, top in (('up', OX['up'][0]+6.), ('lo', OX['low'][0]+6.)):
-        L = top-BELLY; q = lambda dn: flux(1/.75**2-1+.012*L/ID[dn], P_CAB+SPILL.over, SPILL.T)*math.pi/2*ID[dn]**2
+        L = top-BELLY+XB[0]-XO_; q = lambda dn: flux(1/.75**2-1+.6+.012*L/ID[dn], P_CAB+SPILL.over, SPILL.T)*math.pi/2*ID[dn]**2
         dn = next(d for d in ID if q(d) >= SPILL.gas); o[k] = N(top=top, L=L, dn=dn, q=q(dn), q700=q(700), od=round(ID[dn]+.21, 2))
     return o
 def dump():
     """{room: emptying of its basin}: flow by the weight of the liquid only, because a liquid at its boiling point is not pushed by the pressure of its own gas"""
     o = {}; rho = SAT['O2'][101][2]; d = .389; a = math.pi/4*d*d          # DN 400
     for k, fl, tk in (('up', OX['up'][0], 'V12'), ('lo', OX['low'][0], 'V13')):
-        V = max(t.V for t in tanks() if t.hall == tk)*.95; zin = fl-1.6; h = zin-BELLY; q = a*DUMP_V; dp, v = loss('O2', q*rho, d, h+4., 4.); left = rho*G9*h/1000-dp; ve = math.sqrt(2*left*1000/rho); nz = math.sqrt(q/.95/ve*4/math.pi)*1000; need = (v*v/19.62)*2.; under = fl+SPILL.foam-zin
+        V = max(t.V for t in tanks() if t.hall == tk)*.95; zin = fl-1.6; h = zin-BELLY; q = a*DUMP_V; dp, v = loss('O2', q*rho, d, h+4.+XB[1]-XO_, 4.6); left = rho*G9*h/1000-dp; ve = math.sqrt(2*left*1000/rho); nz = math.sqrt(q/.95/ve*4/math.pi)*1000; need = (v*v/19.62)*2.; under = fl+SPILL.foam-zin
         o[k] = N(V=V, t=V*rho/1000, h=h, q=q, m=q*rho, v=v, mins=V/q/60, nozzle=nz, ve=ve, push=q*rho*ve/1000, kpa=rho*G9*h/1000, need=need, under=under)
         check(under >= need, f'Dump line, {"upper" if k == "up" else "lower"} oxygen room: depth of the inlet, no boiling, m', f'{need:.1f} of {under:.1f}'); check(V/q/60 <= 120, f'Dump line, {"upper" if k == "up" else "lower"} oxygen room: basin empty in at most 120 min', round(V/q/60))
     return o
@@ -88,7 +90,7 @@ def gas_runs():
     """warm oxygen from the gas makers EV-35-1 and -2 in the lower engine plant to the top of every oxygen tank: keeps the pressure up while they empty"""
     z, y, d = OX['low'][1]-3.4, -296.25, .219; o = [('oxygen gas', 'GO-32 header', d, [(-29., y, z), (29., y, z)])]
     for k, s in ((1, 'S'), (-1, 'P')): o.append(('oxygen gas', f'GO-35-{s} from the gas maker', d, [(k*EVX, EVY+1.1, -36.6), (k*EVX, -390.3, -36.6), (k*14.2, -390.3, -36.6), (k*14.2, -390.3, ZL), (k*14.2, -293.6, ZL), (k*14.2, -293.6, z), (k*14.2, y, z)])); o.append(('liquid oxygen', f'LO-35-{s} to the gas maker', .20, [(k*XO, YL, ZO), (k*XO, EVY-1.4, ZO), (k*EVX, EVY-1.4, ZO), (k*EVX, EVY-1.4, -37.6)]))
-    o.append(('liquid oxygen', 'LO-36 cross line', LINE['O2'][2], [(-XL, YX, ZL), (XL, YX, ZL)]))
+    o.append(('liquid oxygen', 'LO-36 cross line', LINE['O2'][2], [(-XL, OPX[1], ZX), (XL, OPX[1], ZX)]))
     for i in range(9):
         x, zt = (14.5*(i-2) if i < 5 else 14.5*(i-6.5)), OX['low'][0]+(7.6 if i < 5 else 18.6)+DRUM.r; o.append(('oxygen gas', f'GO-32 to OT-32-{i+1}', .089, [(x, y, z), (x, -286.4, z), (x, -286.4, zt)]))
     zu = OX['up'][0]+21.9; o.append(('oxygen gas', 'GO-21 header', d, [(13., y, z), (13., y, zu), (13., -289.9, zu), (-26., -289.9, zu)])); o.append(('oxygen gas', 'GO-21 header', d, [(13., -289.9, zu), (26., -289.9, zu)])); return o+[('oxygen gas', f'GO-21 to OT-21-{i+1}', .168, [(x, -289.9, zu), (x, -289.9, OX['up'][0]+21.)]) for i, x in enumerate((-26., 0., 26.))]
@@ -102,7 +104,7 @@ def runs():
         o += [('liquid hydrogen', f'LH-32-{S} manifold', j('H2man'), [(sg*XH, PR['y1'], ZH), (sg*XH, YAFT, ZH)]), ('hydrogen vent', f'HV-15-{S} header', .8, [(sg*XV_, PR['y1'], ZV), (sg*XV_, YAFT+.8, ZV)]),
               ('liquid hydrogen', f'LH-31-{S} to the engines', j('H2'), [(sg*XH, YAFT, ZH), (sg*XH, -382.5, ZH), (sg*XA_, -382.5, ZA_), (sg*XA_, YEH, ZA_)]), ('liquid hydrogen', f'LH-31-{S} engine hall', j('H2'), [(sg*XA_, YEH, ZA_), (sg*XHE, YEH, ZA_), (sg*XHE, YEH, -26.)]),
               ('hydrogen vent', f'HV-15-{S} overboard', j('H2vent'), [(sg*XV_, YAFT+.8, ZV), (sg*83.6, YAFT+.8, ZV)]), ('liquid hydrogen', f'LF-32-{S} fill', j('H2fill'), [(sg*XH, YAFT+.7, ZH), (sg*XH, YAFT+.7, -32.4), (sg*87.4, YAFT+.7, -32.4)]),
-              ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*XL, OPX[1], -35.2), (sg*XL, OPX[1], ZL), (sg*XL, YL, ZL), (sg*XL, YL, ZO), (sg*XO, YL, ZO)]), ('oxygen dump', f'LD-31-{S} low point drain', .168, [(sg*XL, YLD, ZL-.30), (sg*XL, YLD, BELLY)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, YL, ZO), (sg*XE, YL, ZO), (sg*XE, YL, -26.)])]
+              ('liquid oxygen', f'LO-31-{S} to the engines', j('O2'), [(sg*37., -279., -35.2), (sg*37., OPX[1], -35.2), (sg*XL, OPX[1], -35.2), (sg*XL, OPX[1], ZL), (sg*XL, YL, ZL), (sg*XL, YL, ZO), (sg*XO, YL, ZO)]), ('oxygen dump', f'LD-31-{S} low point drain', .168, [(sg*XL, YLD, ZL-.30), (sg*XL, YLD, -73.6)]), ('liquid oxygen', f'LO-31-{S} engine hall', j('O2'), [(sg*XO, YL, ZO), (sg*XE, YL, ZO), (sg*XE, YL, -26.)])]
     o += [('liquid hydrogen', 'LH-15-P upper plant', j('H2'), [(-XHE, YEH, -26.), (-XHE, YEH, 33.)]), ('liquid oxygen', 'LO-15-S upper plant', j('O2'), [(XE, YL, -26.), (XE, YL, 33.)])]
     for i, x in enumerate((-26., 0., 26.)): o += [('liquid oxygen', f'OT-21-{i+1} outlet', .8, [(x, -288.6, C+4.2), (x, -288.6, C+1.1), (x, YO21, C+1.1), (x, YO21, ZO21)]), ('oxygen vent', f'OT-21-{i+1} vent', .6, [(x, -288.6, C+20.9), (x, -288.6, 34.1), (x, OX['y0']+.6, 34.1)])]
     for i in range(9):
@@ -110,11 +112,11 @@ def runs():
         if i < 5: o.append(('liquid oxygen', f'OT-32-{i+1} outlet', .45, [(x, -284.6, z-DRUM.r), (x, -284.6, -35.1), (x, -279., -35.1), (x, -279., -35.2)]))
         else: o.append(('liquid oxygen', f'OT-32-{i+1} outlet', .45, [(x, -285.6, z-DRUM.r), (x, -285.6, z-DRUM.rj-.70), (x+(1.1 if (x > 0) == (abs(x) > 8.) else -1.1), -285.6, z-DRUM.rj-.70), (x+(1.1 if (x > 0) == (abs(x) > 8.) else -1.1), -278.6, z-DRUM.rj-.70), (x+(1.1 if (x > 0) == (abs(x) > 8.) else -1.1), -278.6, -35.2)]))
     o += [('liquid oxygen', 'LO-21 header', j('O2'), [(-38.4, YO21, ZO21), (38.4, YO21, ZO21)]), ('liquid oxygen', 'LO-21 to the lower room', j('O2'), [(38., YO21, ZO21), (38., OX['y1']-.5, ZO21), (38., OX['y1']-.5, -35.2), (38., -279., -35.2)]), ('liquid oxygen', 'LO-32 header', j('O2'), [(-37., -279., -35.2), (38., -279., -35.2)]),
-          ('oxygen vent', 'OV-16 header', .7, [(-OX['hx'], OX['y0']+.6, 34.1), (OX['hx'], OX['y0']+.6, 34.1)]), ('oxygen vent', 'OV-25 header', .8, [(-OX['hx'], -279.5, OX['low'][1]-1.8), (OX['hx'], -279.5, OX['low'][1]-1.8)]), ('oxygen vent', 'OV-32 overboard', j('O2vent'), [(-36.9, OX['y0']+.6, 34.1), (-36.9, OX['y0']+.6, -58.8)]), ('oxygen vent', 'OV-25 joint', j('O2vent'), [(-36.9, -279.5, -5.8), (-36.9, OX['y0']+.6, -5.8)]),
-          ('liquid oxygen', 'OF-32 fill', j('O2fill'), [(30., -279., -35.2), (30., -279., -70.3)])]
+          ('oxygen vent', 'OV-16 header', .7, [(-OX['hx'], OX['y0']+.6, 34.1), (OX['hx'], OX['y0']+.6, 34.1)]), ('oxygen vent', 'OV-25 header', .8, [(-OX['hx'], -279.5, OX['low'][1]-1.8), (OX['hx'], -279.5, OX['low'][1]-1.8)]), ('oxygen vent', 'OV-32 overboard', j('O2vent'), [(-36.9, OX['y0']+.6, 34.1), (-36.9, OX['y0']+.6, ZB), (-XB[0], OX['y0']+.6, ZB), (-XB[0], OX['y0']+.6, -58.8)]), ('oxygen vent', 'OV-25 joint', j('O2vent'), [(-36.9, -279.5, -5.8), (-36.9, OX['y0']+.6, -5.8)]),
+          ('liquid oxygen', 'OF-32 fill', j('O2fill'), [(30., -279., -35.2), (30., -279., ZB), FILL[:2]+(ZB,), FILL])]
     for k, n, fl in (('up', 21, C), ('lo', 32, F)):
-        r = relief_room()[k]; o += [('oxygen vent', f'OR-{n}-{S} room relief', r.od, [(sg*XO_, YR[k], r.top), (sg*XO_, YR[k], BELLY)]) for sg, S in ((1, 'S'), (-1, 'P'))]
-        o += [('oxygen dump', f'OD-{n} dump line', j('O2'), [(-XO_+.9, YD[k], fl-.8), (-XO_+.9, YD[k], fl-1.6), (-XO_, YD[k], fl-1.6), (-XO_, YD[k], BELLY)])]
+        r = relief_room()[k]; o += [('oxygen vent', f'OR-{n}-{S} room relief', r.od, [(sg*XO_, YR[k], r.top), (sg*XO_, YR[k], ZB), (sg*XB[0], YR[k], ZB), (sg*XB[0], YR[k], BELLY)]) for sg, S in ((1, 'S'), (-1, 'P'))]
+        o += [('oxygen dump', f'OD-{n} dump line', j('O2'), [(-XO_+.9, YD[k], fl-.8), (-XO_+.9, YD[k], fl-1.6), (-XO_, YD[k], fl-1.6), (-XO_, YD[k], ZB), (-XB[1], YD[k], ZB), (-XB[1], YD[k], BELLY)])]
     o += gas_runs(); import plumb_tank as TK_, plumb_rcl as RC_; o += TK_.runs()+RC_.runs()+__import__('plumb_evap').runs()          # shield tank in two halves
     o += [('cistern drain', 'SU-35-2 suction', .114, [(40., CI['y0']+1.2, -49.2), (40., CI['y0']+1.2, -47.2), (40., CI['wall']-1.6, -47.2)])]
     # common drain of tunnel and cistern: up in the space between the walls y -384 and -388, over the shield tank, to the filters in 06RC19. Its top is 15.8 m over the water of the tank: no siphon
@@ -154,11 +156,11 @@ def calc():
     for g in ('H2', 'O2'):
         W = max(o.R[t.tag].worst[2] for t in T if t.gas == g); s = SAT[g][401]; d = LINE[g+'vent'][1]/1000; a = math.pi/4*d*d; o.vent[g] = N(W=W, p=W/a/s[4]*401, push=SIGMA*401.3e3/s[4]*W/1000, cap=a*s[4]*.5, a=a)          # pressure at the open end for this flow; cap: flow at half the tank pressure
         o.vent[g].bare = max(o.R[t.tag].bare_w for t in T if t.gas == g)
-    o.far = math.dist((83.6, YAFT+.8, ZV), (-36.9, OX['y0']+.6, -58.8)); o.far_fill = math.dist((87.4, YAFT+.7, -32.4), (30., -279., -70.3))
+    o.far = math.dist((83.6, YAFT+.8, ZV), (-XB[0], OX['y0']+.6, -58.8)); o.far_fill = math.dist((87.4, YAFT+.7, -32.4), FILL)
     # spill of oxygen
     a_up, a_lo = 2*OX['hx']*(OX['y1']-OX['y0']), 2*OX['hx']*(OX['y1']-OX['y0']); ball, drum = max(t.V for t in T if t.hall == 'V12')*.95, max(t.V for t in T if t.hall == 'V13')*.95; o.spill = N(ball=ball, drum=drum, up=ball/a_up, lo=drum/a_lo, all=9*drum/a_lo, p=drum/a_lo*1141*G9/1000)
     S_ = SPILL; o.rr, o.dump = relief_room(), dump(); [check(r.q >= S_.gas, f'Oxygen room, {n}: two relief pipes DN {r.dn}, kg/s, at least 233', round(r.q)) for r, n in ((o.rr['up'], 'upper'), (o.rr['lo'], 'lower'))]; check(o.spill.up < S_.basin['up'] and o.spill.lo < S_.basin['lo'], 'Oxygen rooms: the basin holds one whole tank, m deep', f"{o.spill.up:.2f} of {S_.basin['up']}, {o.spill.lo:.2f} of {S_.basin['lo']}")
-    out = [(e*XO_, y, BELLY) for e in (1, -1) for y in YR.values()]+[(-XO_, y, BELLY) for y in YD.values()]; hz = [(e*83.6, YAFT+.8, ZV) for e in (1, -1)]+[(e*87.4, YAFT+.7, -32.4) for e in (1, -1)]; o.out_h = min(math.dist(p, q) for p in out for q in hz); o.out_o = min(math.dist(p, (30., -279., -70.3)) for p in out); check(o.out_h > 40 and o.out_o > 15, 'Oxygen room outlets: m to hydrogen, to oxygen coupling', f'{o.out_h:.0f}, {o.out_o:.0f}'); o.rr1 = (P_CAB+S_.over)*S_.gas/(o.rr['up'].q/2)-P_CAB
+    out = [(e*XB[0], y, BELLY) for e in (1, -1) for y in YR.values()]+[(-XB[1], y, BELLY) for y in YD.values()]; hz = [(e*83.6, YAFT+.8, ZV) for e in (1, -1)]+[(e*87.4, YAFT+.7, -32.4) for e in (1, -1)]; o.out_h = min(math.dist(p, q) for p in out for q in hz); o.out_o = min(math.dist(p, FILL) for p in out); check(o.out_h > 40 and o.out_o > 15, 'Oxygen room outlets: m to hydrogen, to oxygen coupling', f'{o.out_h:.0f}, {o.out_o:.0f}'); o.rr1 = (P_CAB+S_.over)*S_.gas/(o.rr['up'].q/2)-P_CAB
     o.shield = shield(); o.cist = cistern(o); drains(o); rules(o); return o
 T_EV = 275.          # K of the gas from the gas makers
 DRIVE = dict(p=4000., T=300., eff=.6, back=400., gas=100., v=dict(H2=60., O2=30.)); CHILL = (.01, 60.)          # assumed: gas from the cooling jacket of the engine kPa and K, turbine, kPa behind the hydrogen turbine, K of the gas over the hydrogen, speed in the pipe; chill-down: part of the flow, kPa
