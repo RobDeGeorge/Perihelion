@@ -22,15 +22,20 @@ Strip 300 x 80 at floor and roof,2,steel S690QL,7850.0,2.736,21.48,43.0,-0.000,-
 "Tunnel piece, tube 25",1,steel S690QL,7850.0,2.063,16.19,16.2,16.500,-356.200,40.000
 "Tunnel piece, floor plate",1,steel S690QL,7850.0,0.430,3.37,3.4,16.500,-356.192,38.990
 "Bulkhead of the bow door, two plates 16 with ribs",1,steel S690QL,7850.0,0.582,4.57,4.6,16.500,-354.275,39.997
-"Leaf of the bow door, open",1,steel S690QL,7850.0,0.090,0.70,0.7,17.390,-355.230,40.127
+"Leaf of the bow door, open",1,steel S690QL,7850.0,0.092,0.72,0.7,17.390,-355.230,40.136
 "Seal of the bow door, two rings",1,rubber,1200.0,0.001,0.00,0.0,17.326,-355.230,40.127
+"Window of the bow door, glass 60, 250 clear",1,glass,2500.0,0.004,0.01,0.0,17.390,-355.230,40.512
 Hinges of the bow door,1,steel S690QL,7850.0,0.001,0.01,0.0,17.390,-354.426,40.109
 "Bolts of the bow door, 10 x 60, drawn back",1,steel S690QL,7850.0,0.003,0.02,0.0,15.913,-354.466,40.050
 "Bulkhead of the stern door, two plates 16 with ribs",1,steel S690QL,7850.0,0.582,4.57,4.6,16.500,-358.275,39.997
-"Leaf of the stern door, open",1,steel S690QL,7850.0,0.090,0.70,0.7,17.390,-357.320,40.127
+"Leaf of the stern door, open",1,steel S690QL,7850.0,0.092,0.72,0.7,17.390,-357.320,40.136
 "Seal of the stern door, two rings",1,rubber,1200.0,0.001,0.00,0.0,17.326,-357.320,40.127
+"Window of the stern door, glass 60, 250 clear",1,glass,2500.0,0.004,0.01,0.0,17.390,-357.320,40.512
 Hinges of the stern door,1,steel S690QL,7850.0,0.001,0.01,0.0,17.390,-358.124,40.109
 "Bolts of the stern door, 10 x 60, drawn back",1,steel S690QL,7850.0,0.003,0.02,0.0,15.913,-358.084,40.050
+"Lamp of the lock, 1.2 m",2,lamp,900.0,0.013,0.01,0.0,16.500,-356.350,42.265
+"Sign PRESSURE LOCK, 1.2 x 0.3",1,lamp,900.0,0.022,0.02,0.0,14.595,-356.350,40.700
+Holder of the sign,1,steel S690QL,7850.0,0.003,0.03,0.0,14.398,-356.350,40.699
 "Foot, stern",1,steel S690QL,7850.0,1.017,7.98,8.0,16.500,-358.275,36.889
 "Foot, bow",1,steel S690QL,7850.0,0.650,5.10,5.1,16.500,-354.950,36.933
-TOTAL,,,,,,996.1,1.194,-355.774,45.729
+TOTAL,,,,,,996.2,1.196,-355.774,45.729

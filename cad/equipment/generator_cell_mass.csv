@@ -1,6 +1,6 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"Cell, walls",1,cell panel,500.0,18.167,9.08,9.1,3.407,0.055,1.921
-"Cell, post 150 x 150 x 12.5",48,steel S690QL,7850.0,0.026,0.21,9.8,3.464,0.475,1.900
+"Cell, walls",1,cell panel,500.0,17.986,8.99,9.0,3.445,0.023,1.920
+"Cell, post 150 x 150 x 12.5",50,steel S690QL,7850.0,0.026,0.21,10.3,3.312,0.585,1.900
 "Cell, door 1",1,cell panel,500.0,0.194,0.10,0.1,-2.532,3.340,1.150
 "Cell, door 2",1,cell panel,500.0,0.194,0.10,0.1,9.617,3.340,1.150
 "Cell, sleeve with bellows, turbine",1,steel S355,7850.0,0.009,0.07,0.1,3.410,-2.835,1.550
@@ -40,4 +40,4 @@ Oil to the fan coils DN65,1,steel 304L,7930.0,0.005,0.04,0.0,8.374,0.348,3.400
 Oil from the fan coils DN65,1,steel 304L,7930.0,0.005,0.04,0.0,8.642,0.271,3.297
 Cable ladder 200 x 80 with 3 x 1C 750 kcmil,1,cable,3500.0,0.089,0.31,0.3,8.201,1.562,3.154
 Neutral cable,1,cable,3500.0,0.005,0.02,0.0,7.383,0.079,2.706
-TOTAL,,,,,,59.9,3.534,0.065,3.993
+TOTAL,,,,,,60.3,3.513,0.081,3.982
