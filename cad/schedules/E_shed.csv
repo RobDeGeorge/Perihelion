@@ -121,7 +121,10 @@ step,side,tag,name,circuit,class,kW at the generators
 1,A,SC-06R,Corridor sockets deck 7,DB-06R-A/25,4,0.15
 1,A,SC-06R,Corridor sockets deck 15,DB-06R-A/26,4,0.15
 1,A,SC-06R,Corridor sockets deck 30,DB-06R-A/27,4,0.15
+1,A,SC-06R,Corridor sockets deck 17,DB-06R-A/28,4,0.15
 1,A,SC-06R,Corridor sockets deck 6,DB-06R-A/29,4,0.31
+1,A,SC-06R,Corridor sockets deck 32,DB-06R-A/30,4,0.15
+1,A,SC-06R,Corridor sockets deck 21,DB-06R-A/31,4,0.15
 1,A,SC-06RD,Corridor sockets deck 6,DB-06RD-A/12,4,0.15
 1,A,SO-06RK10,Sockets,DB-06RD-A/2,4,0.92
 1,A,SO-06RK06,Sockets,DB-06RD-A/4,4,0.77

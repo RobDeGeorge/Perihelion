@@ -137,11 +137,11 @@ def deck_parts(z):
     if z in (4, -4, -8, -24, -48): return [('forward', box(-200, 142, 200, 600))]
     if z in (32, -28): return [('engine halls', box(-200, -600, 200, 0))]
     return [('', box(-200, -600, 200, 600))]
-LOBBIES = (24, 8, -36)          # decks 17, 21 and 32: nothing but the lobby of stairs P at a lock of the oxygen rooms, 13.5 m2. No plan sheets of their own in any set, they are on A-297
-def deck_sheets(prefix, base=100):
-    """one entry per plan sheet: [(number, deck height, part name, clip)], e.g. A-112, A-106A, A-106B"""
+LOBBIES = (24, 8, -36)          # decks 17, 21 and 32: nothing but the lobby of stairs P at a lock of the oxygen rooms, 13.5 m2. On A-297; plan sheets of their own only in set E (light, exit signs, socket, fire alarm panel), deck_sheets(lobbies=True)
+def deck_sheets(prefix, base=100, lobbies=False):
+    """one entry per plan sheet: [(number, deck height, part name, clip)], e.g. A-112, A-106A, A-106B. lobbies: also the decks that are only a lobby, for a set that has devices there (light, exit sign, socket, fire alarm panel)"""
     assert all(z in DK and not DK[z].rooms and DK[z].hall.area < 20 for z in LOBBIES), 'a lobby deck has more now: draw it'
-    return [(f'{prefix}-{base+DK[z].no}'+('' if len(P) == 1 else 'AB'[i]), z, nm, c) for z in sorted(DK, reverse=True) if z not in LOBBIES for P in [deck_parts(z)] for i, (nm, c) in enumerate(P)]
+    return [(f'{prefix}-{base+DK[z].no}'+('' if len(P) == 1 else 'AB'[i]), z, nm, c) for z in sorted(DK, reverse=True) if lobbies or z not in LOBBIES for P in [deck_parts(z)] for i, (nm, c) in enumerate(P)]
 def deck_view(no, title, z, nm, c, scale=None, back=True, tags=True):
     """a plan sheet of one deck, ready to draw services on -> (sheet, axes, scale). back = grey background instead of the full architectural plan. Draw in sheet metres: t2((x, y))"""
     d = DK[z]; con = unary_union([d.plate, *[r.fp for r in d.rooms]]).intersection(c); b = T2(con).bounds; w, h = b[2]-b[0]+8, b[3]-b[1]+8; sc = scale or pick(w, h)

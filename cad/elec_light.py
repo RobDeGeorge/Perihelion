@@ -1,6 +1,6 @@
 """Lighting and small power laid out in the real rooms: lumen method, corridor and emergency lighting, exit signs, sockets. Used by elec_model.py and telecom.py. No drawing here."""
 import math, functools, collections, numpy as np, networkx as nx
-import basis as B, geom as G, route as R; from geom import *; from sheet import DK, load; import halls as HL
+import basis as B, geom as G, route as R; from geom import *; from sheet import DK, LOBBIES, load; import halls as HL
 for _n, _like, _pp in (('First aid', 'Medbay', 6.), ('Suit store', 'Workshop', 6.)): B.TYPES.setdefault(_n, {**B.TYPES[_like], 'people': _pp})          # rooms of 31 December, not yet in basis.py; the same values as in arch_data.py
 def _cores():
     """CORES of source/corridors.py: stairs and lifts with the floors they serve. Read as text, because that file needs the modeller's own modules"""
@@ -272,4 +272,6 @@ def corridor_sockets(z):
         a, b = np.array(a), np.array(b); L = math.dist(a, b)
         if L < 8: continue
         n = math.ceil(L/15); t = (b-a)/L; m = np.array((-t[1], t[0])); out += [(tuple(a+t*L*(i+.5)/n+m*w/2), tuple(-m)) for i in range(n)]
+    if not out and z in LOBBIES and corridor(z)[1]:      # decks 17, 21 and 32: the lobby is shorter than 8 m and still gets one socket
+        a, b, w = max(corridor(z)[1], key=lambda q: math.dist(q[0], q[1])); a, b = np.array(a), np.array(b); L = math.dist(a, b); t = (b-a)/L; m = np.array((-t[1], t[0])); out.append((tuple(a+t*L/2+m*w/2), tuple(-m)))
     return out
