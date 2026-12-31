@@ -43,7 +43,7 @@ Run: `pip install cadquery-ocp`, then `python jump_ring.py`. `NOSTEP=1 python ta
 - **Assumed:** skirts, pads and blocks of glass fibre, girder ring, cradles, plates under the feet, 65 kg/m³ for the glass spheres, DN of the vents, two manways of 0.70 m in each drum.
 - **Loads in `tanks_feet.csv`:** weight at 1 g without factors, shared equally by the feet; sideways push at 0.5 m/s².
 - **Drums:** dished heads replace the flat ends of the model, which cannot hold 300 kPa. Outside length and radius stay.
-- **Pipes:** `tanks_routes.csv` lists every run of `cad/routes` that cuts the steel of a tank. Rectangular ducts are tested as a round bar of their smaller side. Outlets, vents and gas lines of the drums end in their jackets, as they should. The forward cradle of a lower drum has an opening of 0.54 m for the outlet, the pads inside one of 0.48 m. Still a clash: the outlets of the upper drums OT-32-6 to -9 cut the forward saddle at z -24.2; at -24.45 they pass.
+- **Pipes:** `tanks_routes.csv` lists every run of `cad/routes` that cuts the steel of a tank. Rectangular ducts are tested as a round bar of their smaller side. Outlets, vents and gas lines of the drums end in their jackets, as they should. The forward cradle of a lower drum has an opening of 0.54 m for the outlet, the pads inside one of 0.48 m. The outlets of the upper drums pass under the forward saddle at z -24.45.
 
 ## Turbine generators
 Hot gas instead of steam: decision of the owner of the ship. The steam set is in the history of `generators.py`.
@@ -63,7 +63,7 @@ Hot gas instead of steam: decision of the owner of the ship. The steam set is in
 ## Fuel cells
 - **From the sets:** places and outline of the modules, 3,586 kW of heat (at 4,383 kW, the load with both sides lost; the panels of M-228 hold 4,400 of the 4,800 kW), 61.5 L/s, 70/55 degC, buffer 3.5 m3, 262 kg/h of hydrogen at 5 bar.
 - **Own first design:** the inside of the modules (945 kg each), all pipes in the room, places of pumps, buffer and the two floor sleeves DN200. Branches and corners are drawn as square blocks. No supports, valves or insulation.
-- **Final routes, round 3:** the vents come from set M (HYV-24) and end at the modules, so none are drawn here. Set M has moved the extract duct HXF-24-5; it clears module 9 now. Hydrogen and oxygen should come up through the floor straight under their trunks (sleeves in `fuel_cells_connections.csv`): as routed in set P, HG-24 and OG-24 rise inside module 9 and cross trunks of other services (`fuel_cells_routes.csv`).
+- **Final routes, round 3:** the vents come from set M (HYV-24) and end at the modules, so none are drawn here. Set M has moved the extract duct HXF-24-5; it clears module 9 now. Hydrogen and oxygen (HG-24, OG-24 of set P) come up through the floor straight under their trunks and touch nothing else.
 - Each unit makes 2,360 kg/h of water at 4,800 kW, 2,160 at 4,400; it leaves at the corridor wall into PW-24 of set P.
 
 ## Chillers
