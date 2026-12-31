@@ -42,9 +42,9 @@ def inside(pdf):
         if r['tube'] != 'bracket' and float(r['x']) > 0: draw(a, Point_((float(r['x']), float(r['y'])), .13), BLUE, 'none', 0, 6)
     n = 0
     for q in C.STAND:
-        if q['x'] > 0: n += 1; draw(a, box(q['x']-.35, q['y']-.35, q['x']+.35, q['y']+.35), ORA if q['stop'] else NEW, RED, .5, 5); label(a, q['x']+.2, q['y']-.75, f"{'SD6' if q['stop'] else 'SD5'} {q['x']:.1f} / {q['y']:.1f}", 1.7, INK, 8)
-    draw(a, box(77.62, -363.78, 77.98, -363.42), RED, INK, .5, 7); draw(a, box(77.98, -363.68, 83, -363.52), NEW, RED, .4, 5); label(a, 79.6, -362.9, 'mast MA1', 2., RED, 9); label(a, 83.7, -371, 'XW3', 2.1, INK, 9, rotation=90); label(a, 60, -383.1, 'EW1', 2.1, INK, 9)
-    b = s.view(440, 262, 130, 300, 72.5, -26, 300); s.t(440, 570, 'B  Mast MA1, looking to the bow, 1:300', 10, w='bold')
+        if q['x'] > 0: n += 1; draw(a, box(q['x']-.35, q['y']-.35, q['x']+.35, q['y']+.35), ORA if q['stop'] else NEW, RED, .5, 5); q['stop'] and draw(a, box(min(q['x'], q['two'][0])-.12, min(q['y'], q['two'][1])-.12, max(q['x'], q['two'][0])+.12, max(q['y'], q['two'][1])+.12), ORA, RED, .4, 4); label(a, q['x']+.2, q['y']-.75, f"{'SD6' if q['stop'] else 'SD5'} {q['x']:.1f} / {q['y']:.1f}", 1.7, INK, 8)
+    draw(a, box(76.22, -362.88, 76.58, -362.52), RED, INK, .5, 7); draw(a, box(76.58, -362.78, 83, -362.62), NEW, RED, .4, 5); label(a, 79.6, -362.1, 'mast MA1', 2., RED, 9); label(a, 83.7, -371, 'XW3', 2.1, INK, 9, rotation=90); label(a, 60, -383.1, 'EW1', 2.1, INK, 9)
+    b = s.view(440, 262, 130, 300, 72.5, -26, 300); s.t(440, 570, 'B  Mast MA1, from starboard, bow to the right, 1:300', 10, w='bold')
     draw(b, box(72.5, -26, 85.4, -24), STL, INK, .5, 3); draw(b, box(72.5, 24, 83, 26), STL, INK, .5, 3); draw(b, box(83, -24, 85.4, 24), STL, INK, .5, 3); draw(b, box(76.2, -16, 76.6, 47), '#dfe8ee', BLUE, .5, 4); draw(b, box(77.62, -24, 77.98, 46), NEW, RED, .5, 5)
     for z in (-16, -8, 0, 8, 16): draw(b, box(77.98, z-.08, 83, z+.08), NEW, RED, .4, 5)
     for z in (-12.5, -5, 2.4, 9.9, 16.9, 32.2, 39.6): draw(b, box(76.2, z-.1, 77.62, z+.1), RED, RED, .3, 6)
@@ -66,7 +66,7 @@ def inside(pdf):
     s.table(300, 178, [('Member', 84, 'l'), ('Found', 15, 'r'), ('Limit', 15, 'r'), ('Unit', 11, 'l'), ('Use', 12, 'r')], [(m, f'{f:,.0f}', f'{l:,.0f}', u, f'{f/l*100:.0f}%') for m, k, f, l, u in C.MYR_], 7., head='Checks')
     SB.working(s, 300, 98, ['41'], 260)
     s.key([(NEW, RED, None, 'Stand SD5, bracket BK1'), (ORA, RED, None, 'Stand SD6, bracket BK2: takes a stop'), (BLUE, None, None, 'Pipe or holder'), (STL, INK, None, 'Steel as today')], 566)
-    s.notes(['#What this is', 'Steel for the cooling pipes that run far from every wall. Port stands: mirrored but for the last metres, see the list.', '#Lists', 'cad/schedules/S_pipe_steel.csv: every piece with both ends.', '#How far to trust it', 'Hand calculation. The way round machines is still to be checked by the 3D CAD set.', '#See', 'S-164 posts and holes, S-155 floor XF2, S-146 jump hall.'], 500, size=7.8, width=62); s.save(pdf)
+    s.notes(['#What this is', 'Steel for the cooling pipes that run far from every wall. Port stands: mirrored but for the last metres, see the list.', '#Lists', 'cad/schedules/S_pipe_steel.csv: every piece with both ends.', '#How far to trust it', 'Hand calculation. Second posts of SD6 are not yet checked against machines.', '#See', 'S-164 posts and holes, S-155 floor XF2, S-146 jump hall.'], 500, size=7.8, width=62); s.save(pdf)
 def Point_(q, r):
     from shapely.geometry import Point; return Point(q).buffer(r)
 if __name__ == '__main__':

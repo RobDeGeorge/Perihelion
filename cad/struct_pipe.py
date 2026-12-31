@@ -45,15 +45,34 @@ for r in sorted(ST, key=lambda r: (float(r['x']), float(r['y']))):
 FLR = -24.
 def side(r): q = r['q']; v = lambda a: max(abs(float(q[f'growth every day {a} kN'] or 0)), abs(float(q[f'growth empty and cold {a} kN'] or 0)))+abs(float(q[f'push 1 m/s2 any way {a} kN'] or 0)); return math.hypot(v('x'), v('y'))
 STAND = [dict(x=sum(float(r['x']) for r in g)/len(g), y=sum(float(r['y']) for r in g)/len(g), top=max(float(r['z']) for r in g), H=G_*sum(side(r) for r in g), V=G_*sum(r['F'] for r in g), stop=any(r['stay'] for r in g), n=len(g), g=g) for g in GRP]
+NEW_ = {(r['mark'], r['for']): r for r in rd('loops_steel_new.csv')}      # places the 3D CAD set found free of machines and pipes
 for s in STAND: s['stop'] = s['stop'] or s['H'] > 3.; s['h'] = s['top']-FLR; s['M'] = s['H']*s['h']+s['V']*.8
+for s in STAND:
+    x, y = s['x'], s['y']; r = NEW_.get(('SD6' if s['stop'] else 'SD5', s['g'][0]['holder'])); s['ok'] = bool(r)
+    if r: s['x'], s['y'] = float(r['x0']), float(r['y0'])
+    s['arm'] = max(math.hypot(s['x']-float(o['x']), s['y']-float(o['y'])) for o in s['g'])
+for s in STAND:
+    if not s['stop']: continue
+    fx, fy = (sum(max(abs(float(o['q'][f'growth {n} {a} kN'] or 0)) for n in ('every day', 'empty and cold'))+abs(float(o['q'][f'push 1 m/s2 any way {a} kN'] or 0)) for o in s['g']) for a in 'xy'); best = None      # second post 2 m on, along the larger push, on the side with more room
+    for d in ((1, 0), (-1, 0)) if fx > fy else ((0, 1), (0, -1)):
+        q = (s['x']+2*d[0], s['y']+2*d[1])
+        if 38.6 < abs(q[0]) < 82.6 and -381.6 < q[1] < -354.8:
+            m = min([math.dist(q, (float(o['x']), float(o['y']))) for o in ROW if o['holder'].startswith('CWH') and float(o['z']) < -13]+[math.dist(q, (o['x'], o['y'])) for o in STAND])
+            if best is None or m > best[0]: best = (m, q)
+    s['two'] = best[1]
 a_ = max((s for s in STAND if not s['stop']), key=lambda s: s['M']); c_ = max((s for s in STAND if s['stop']), key=lambda s: s['H']); check('Stand SD5, 250 x 250 x 10, cooler halls', f'{a_["h"]:.1f} m, {a_["H"]:.1f} kN aside, {a_["V"]:.0f} kN down', a_['M']*1e6/zb(250, 10), F355, 'MPa'); check('Stand SD5, top moves aside', 'same, foot held fast', a_['H']/G_*1e3*(a_['h']*1e3)**3/3/2.1e5/ib(250, 10), a_['h']*1e3/200, 'mm')
-check('Stand SD6 at a stop or a hard push, two posts and a slope', f'{c_["H"]:.0f} kN aside, slope 150 x 150 x 8, 45°', (c_['H']*1.42*1e3+c_['V']*1e3)/(4*142*8), .5*F355, 'MPa')
-MA_ = [r for r in RK if r['tube'] == 'mast']; NS_ = sum(r['F'] for r in MA_ if r['stay'] and float(r['x']) > 0)*G_; check('Mast MA1, 350 x 350 x 12.5', f'stops of both pipes, {NS_:.0f} kN at 1.4 m, half up, half down', NS_*1.4/2*1e6/zb(350, 12.5)+NS_*1e3/(4*337.5*12.5), F355, 'MPa'); check('Mast MA1, struts 150 x 150 x 8 to wall XW3', '5 m, slender', NS_*1.4/8*1e3/(4*142*8), .4*F355, 'MPa')
-say(f'{len(RK)} holders inside are too far from any steel for a post, or press on one bracket together. In the jump hall {len(BR)} hang on brackets on the side wall SW3, whose inner plate is at x 38: BK1 with both pipes, BK2 at the stops. Each foot spans two ribs, 0.80 m. In the aft cooler halls {len(ST)} holders stand on {len(STAND)} stands SD5 on floor XF2, {sum(s["stop"] for s in STAND)} of them as SD6 with a second post and a slope, where a stop is or growth pushes with more than 3 kN. The risers at x 76.4 get a mast MA1 on each side, from the floor through roof XR2 to the hull, x 77.8, y -363.6, with struts to wall XW3 every 8 m. Its top slides, so it does not push on the hull. Stands may move up to 1.5 m along the pipe if a machine is in the way.')
+check('Stand SD6 at a stop or a hard push, two posts and a slope', f'{c_["H"]:.0f} kN aside, slope 150 x 150 x 8, 60°', (c_['H']*2.*1e3+c_['V']*1e3)/(4*142*8), .5*F355, 'MPa')
+w_ = max(STAND, key=lambda s: s['arm']*(s['V']+s['H'])); check('Head arm of a stand, 150 x 150 x 8', f'{w_["g"][0]["holder"]}: {w_["V"]+w_["H"]:.0f} kN at {w_["arm"]:.2f} m', (w_['V']+w_['H'])*w_['arm']*1e6/zb(150, 8), F355, 'MPa')
+MA_ = [r for r in RK if r['tube'] == 'mast']; NS_ = sum(r['F'] for r in MA_ if r['stay'] and float(r['x']) > 0)*G_; check('Mast MA1, 350 x 350 x 12.5', f'stops of both pipes, {NS_:.0f} kN at 1.2 m, half up, half down', NS_*1.2/2*1e6/zb(350, 12.5)+NS_*1e3/(4*337.5*12.5), F355, 'MPa'); check('Mast MA1, struts 150 x 150 x 8 to wall XW3', '6.6 m, slenderness 114', NS_*1.2/8*1e3/(4*142*8), .38*F355, 'MPa')
+say(f'{len(RK)} holders inside are too far from any steel for a post, or press on one bracket together. In the jump hall {len(BR)} hang on brackets on the side wall SW3, whose inner plate is at x 38: BK1 with both pipes, BK2 at the stops. Each foot spans two ribs, 0.80 m. In the aft cooler halls {len(ST)} holders stand on {len(STAND)} stands SD5 on floor XF2, {sum(s["stop"] for s in STAND)} of them as SD6 with a second post and a slope, where a stop is or growth pushes with more than 3 kN. The risers at x 76.4 get a mast MA1 on each side, from the floor through roof XR2 to the hull, x 76.4, y -362.7, in front of the pipes, with struts to wall XW3 every 8 m. Its top slides, so it does not push on the hull. The 3D CAD set checked the pieces against machines, pipes and routes (not yet: second posts of SD6, wall SW3); 14 stands and both masts moved for that. Where a stand is beside its pipe, an arm at its head reaches over.')
+for k_, v in pair.items(): v[0]['line'] = NEW_.get((f'BK{2 if v[0]["stay"] else 1}', f'JHW {k_[5:]}'))
 LINES_ = [(f'BK{2 if v[0]["stay"] else 1}', f'JHW {k_[5:]}', (-J_['hx'], float(v[0]['y']), min(float(r['z']) for r in v)-.45), (max(float(r['x']) for r in v)+.2, float(v[0]['y']), min(float(r['z']) for r in v)-.45), .3 if v[0]['stay'] else .15) for k_, v in pair.items()]
 for s in STAND: LINES_.append(('SD6' if s['stop'] else 'SD5', s['g'][0]['holder'], (s['x'], s['y'], FLR), (s['x'], s['y'], min(float(r['z']) for r in s['g'])-.3), .25))
+LINES_ = [(m, n, *([tuple(float(NEW_[m, n][f'{a}{i}']) for a in 'xyz') for i in (0, 1)] if m[:2] == 'BK' and (m, n) in NEW_ else [a, b]), d) for m, n, a, b, d in LINES_]
+for s in STAND:
+    if s['stop']: n, z, q = s['g'][0]['holder'], min(float(r['z']) for r in s['g'])-.3, s['two']; LINES_ += [('SD6 second post', n, (*q, FLR), (*q, z), .25), ('SD6 head', n, (s['x'], s['y'], z-.12), (*q, z-.12), .25), ('SD6 slope', n, (s['x'], s['y'], max(FLR+.3, z-3.8)), (*q, z-.3), .15)]
 for k in (1, -1):
-    LINES_.append(('MA1', 'riser', (k*77.8, -363.6, FLR), (k*77.8, -363.6, 46.), .35)); [LINES_.append(('MA1 strut', 'riser', (k*77.8, -363.6, z), (k*83., -363.6, z), .15)) for z in (-16., -8., 0., 8., 16.)]
+    LINES_.append(('MA1', 'riser', (k*76.4, -362.7, FLR), (k*76.4, -362.7, 46.), .35)); [LINES_.append(('MA1 strut', 'riser', (k*76.4, -362.7, z), (k*83., -362.7, z), .15)) for z in (-16., -8., 0., 8., 16.)]
 MYR_ = CHECKS[N1:]; bad = [c for c in MYP+MYR_ if c[2] > c[3]]
 def out():
     with open(f'{HERE}/schedules/S_pipe_feet.csv', 'w', newline='', encoding='utf-8-sig') as f:
