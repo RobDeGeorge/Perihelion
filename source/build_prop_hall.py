@@ -118,6 +118,7 @@ pipe(wk, [(XH, YB+.2, ZH), (XH, YA+.1, ZH)], .7, LAG); pipe(wk, [(X0+.9, YB+.2, 
 [obox(wk, V((X0+.12, yy, ZH-.9)), YV, UP, XV, .15, .12, 1.9, HULL, GREY) for yy in range(-296, -214, 8)]; txt(wk, 'TO THE ENGINES', .7, (XH+.72, -275, ZH), (0, 1, 0), NAVY)
 
 # ================================================================== WALKWAYS
+TY, TH, *TBOX = H['tie']; STOOLS = []
 circ = lambda i, d: Point(TK[i][0], TK[i][1]).buffer(TK[i][2]+d, quad_segs=14)
 WELL = rect(X0, SA-1.6, M1+.2, SB)                                                         # the stairs
 def plat(g, z, skip, t=.24):
@@ -144,7 +145,10 @@ for z in (0., TOP):                                                             
         K = round(r*1.6)
         for k in range(K):
             a = 2*math.pi*(k+.5)/K; p, q = AT(i, a, 2.3), AT(i, a, .1)
-            if OUT_.contains(Point(p.x, p.y)) and BASE.contains(Point(p.x, p.y)): obox(wk, q-UP*.5+UP*z, (p-q).normalized(), V((-(p-q).y, (p-q).x, 0)).normalized(), UP, .01, .07, .24, HULL, TEAM); cyl(wk, p+UP*(z-.3), q+UP*(z-2.6), .1, None, 6, PAINT, TEAM, False)
+            if OUT_.contains(Point(p.x, p.y)) and BASE.contains(Point(p.x, p.y)): 
+                obox(wk, (p+q)/2-UP*.5+UP*z, (p-q).normalized(), V((-(p-q).y, (p-q).x, 0)).normalized(), UP, (p-q).length/2, .07, .24, HULL, TEAM)
+                if z == 0 and min(abs(p.lerp(q, e/8).y-TY) for e in range(9)) < TH+.45: STOOLS.append((p, q))      # its brace would run into the lower box of the tie: the arm stands on the box instead
+                else: cyl(wk, p+UP*(z-.3), q+UP*(z-2.6), .1, None, 6, PAINT, TEAM, False)
     for y in range(-292, -224, 8):
         if not SA-3 < y < SB+1: cyl(wk, (47.6, y, z-.3), (X0+.1, y, z-4), .14, None, 6, PAINT, TEAM, False)
 JOKE = {-32: ('DECK 31', 'EIGHT FLIGHTS TO TEA'), -28: ('DECK 30', 'THE LIFT WAS A RUMOUR'), -24: ('DECK 29', 'BREATHE OUT'), -20: ('DECK 28', 'NOW IN'), -16: ('DECK 27', 'HALF WAY.  TO HALF WAY'), -12: ('DECK 26', 'KNEES ARE A CHOICE'), -8: ('DECK 25', 'NEARLY WHERE YOU WERE'), -4: ('DECK 24', 'ONE MORE'), 4: ('DECK 22', 'STILL FUEL'), 8: ('DECK 21', 'ALSO FUEL'), 12: ('DECK 20', 'SPOILER: FUEL'), 16: ('DECK 19', 'YOU CAN SEE THE FUEL FROM HERE'), 20: ('DECK 18', 'ONE MORE')}
@@ -165,19 +169,59 @@ solid(sh, (WX-.96, YA, 2.6), (WX+.96, YA+.4, 2.9), PAINT, YEL); sign(sh, (WX, YA
 sign(sh, (WX+.955, -302, 1.7), -XV, 2.6, .8, [('NO SPARKS.  NO FLAMES.', .2, .2), ('NO JAZZ', .2, -.05, YEL), ('WOOL JUMPERS: ASK FIRST', .13, -.28)], DRED, WHT, .02)
 DOOR = escape.frame((sx*WX, YA, 0), (0, 1)); [s.mat(M()) for s in (sh, col)]; print('door cut', [escape.cut(s, DOOR, (-.955, -.38, .012), (.955, .8, 2.595)) for s in (sh, col)]); [s.mat(MX) for s in (sh, col)]
 
+# ================================================================== THE TIE: two closed steel boxes across the hall between the first and second tank, sheet S-147B. They carry the push of the fore pylon to the wall behind the jump hall.
+def tie():
+    fa, fb = TY-TH-.1, TY+TH+.1; EA, EB = xo(fa), xo(fb); SILV = (.62, .64, .66); k = random.Random(147); MID = (45.8, 71.)      # over the walkway there is steel sheet without foam: 2.80 m to walk under
+    for no, (z0, z1) in enumerate(TBOX):
+        up = no == 1; zb = z0-.1; zt = z1+.1; n = 26; X = [lerp(X0, 1, i/n) if 0 else i/n for i in range(n+1)]; rows = max(2, round((z1-z0)/1.27)); Z = [lerp(z0, z1, j/rows) for j in range(rows+1)]
+        for y, s_, E in ((fa, -1, EA), (fb, 1, EB)):
+            q = [lerp(X0, E, u) for u in X]; N = YV*s_; fc(col, [(X0, y, zb), (E, y, zb), (E, y, zt), (X0, y, zt)], N, HULL, OFF); fc(wk, [(X0, y, zb), (E, y, zb), (E, y, z0), (X0, y, z0)], N, PAINT, shade(TEAM, .8)) if not up else None
+            for i, (a, b) in enumerate(zip(q, q[1:])):
+                for j, (c, d) in enumerate(zip(Z, Z[1:])): band_ = up and j == rows-3; fc(wk, [(a+.012, y, c+.012), (b-.012, y, c+.012), (b-.012, y, d-.012), (a+.012, y, d-.012)], N, HULL, TEAM if band_ else shade(SILV, k.uniform(.9, 1.06)))
+                fc(wk, [(a, y-s_*.012, z0), (b, y-s_*.012, z0), (b, y-s_*.012, z1), (a, y-s_*.012, z1)], N, PAINT, (.10, .10, .11))
+            for i, x in enumerate(q[1:-1]): obox(wk, V((x, y, z0)), XV, N, UP, .035 if i % 3 else .11, .03 if i % 3 else .10, z1-z0, HULL, shade(SILV, .82) if i % 3 else CREAM, 0)       # seams, and every third one a rib
+            for c in Z[1:-1]: obox(wk, V(((X0+E)/2, y, c)), XV, UP, N, (E-X0)/2, .025, .035, HULL, shade(SILV, .8))
+            for (x, w_) in ((X0+.14, .5), (E-.10, .5)): obox(wk, V((x, y, zb)), XV, N, UP, w_/2, .16, zt-zb, HULL, YEL if up else CREAM); [cyl(wk, (x, y+s_*.16, c), (x, y+s_*.21, c), .055, None, 6, MECH, STEEL) for c in [z0+.4+.8*e for e in range(int((z1-z0)/.8))]]      # the flange on the wall
+            # roof, falling to both sides, with a gutter; its downpipe ends over a drain
+            fc(wk, [(X0, TY, z1+.20), (E, TY, z1+.20), (E, y, zt), (X0, y, zt)], UP, HULL, shade(SILV, 1.02)); fc(col, [(X0, TY, z1+.20), (E, TY, z1+.20), (E, y, zt), (X0, y, zt)], UP, HULL, OFF)
+            gy = y+s_*.08; box(wk, ((X0+E)/2, gy, z1+.02), (E-X0, .16, .02), PAINT, GREY); box(wk, ((X0+E)/2, y+s_*.15, z1+.08), (E-X0, .02, .13), PAINT, GREY); xd = E-.62 if up else X0+.55; ex = F+.25; cyl(wk, (xd, y+s_*.24, ex), (xd, y+s_*.24, z1+.03), .07, None, 10, PAINT, TEAM2, False); [cyl(wk, (xd, y+s_*.24, c), (xd, y+s_*.24, c+.08), .10, None, 10, PAINT, GREY) for c in [ex+4*e for e in range(int((z1-ex)/4)+1)]]; cyl(wk, (xd, y+s_*.24, F+.01), (xd, y+s_*.24, F+.06), .28, None, 18, MECH, GUN)
+        E = max(EA, EB)
+        for a, b, z in ((X0, MID[0], zb), (*MID, z0), (MID[1], E, zb)) if up else ((X0, E, zb),): P = [(a, fa, z), (min(b, EA), fa, z), (min(b, EB), fb, z), (a, fb, z)]; fc(wk, P, -UP, HULL, shade(SILV, .9)); fc(col, P, -UP, HULL, OFF)
+        if up:
+            for x in MID: s_ = 1 if x == MID[0] else -1; fc(wk, [(x, fa, zb), (x, fb, zb), (x, fb, z0), (x, fa, z0)], XV*s_, PAINT, YEL)
+            for y, s_ in ((fa, -1), (fb, 1)):
+                fc(wk, [(X0, y, zb), (MID[0], y, zb), (MID[0], y, z0), (X0, y, z0)], YV*s_, HULL, CREAM); fc(wk, [(MID[1], y, zb), (E, y, zb), (E, y, z0), (MID[1], y, z0)], YV*s_, HULL, CREAM)
+                for i in range(round((MID[1]-X0)/.5)): a = X0+.5*i; obox(wk, V((a+.25, y, z0)), XV, YV*s_, UP, .25, .012, .16, PAINT, YEL if i % 2 else BLK)        # stripes at head height, for those of 2.70 m
+            for x in (47.3, 52.5, 57.7, 62.9, 68.1): box(wk, (x, TY, z0-.012), (2.2, .16, .024), WHITE)
+        for y, s_ in ((fa, -1), (fb, 1)): x = 56.+4*s_; box(wk, (x, y+s_*.09, z0+.22), (.24, .16, .34), PAINT, WHT, .02); box(wk, (x, y+s_*.175, z0+.30), (.09, .01, .06), GREEN); txt(wk, 'NOSE', .06, (x, y+s_*.176, z0+.16), (-s_, 0, 0), BLK)       # smells for hydrogen
+    # writing on the upper box: to the stern, then to the bow
+    for y, s_, big_, L in ((fa-.10, -1, 'TB1', (('THIS IS WHAT HOLDS THE ENGINES ON', .42, .30), ('PLEASE DO NOT HANG COATS ON IT', .30, -.32, YEL))), (fb+.10, 1, 'TB1', (('1,212 TONNES OF STEEL, BOTH SIDES', .42, .30), ('AND ONE STICKER', .30, -.32, YEL)))):
+        sign(wk, (56.2, y, 8.2), YV*s_, 11., 1.7, L, NAVY); [txt(wk, big_, 1.9, (x, y+s_*.03, 12.6), (-s_, 0, 0), TEAM) for x in (47.2, 66.5)]
+        sign(wk, (45.4, y, 3.62), YV*s_, 3.2, .62, [('2.80 M.  TALLER THAN YOU', .17, .12), ('MEASURED WITH DEREK', .11, -.14, YEL)], GO)
+    # four pipes from the hot bay, each in a round sleeve through the upper box
+    B_ = [(78.9, YA-.3), (78.9, -291.), (78.85, -285.), (77.87, -276.), (77., -268.), (76.33, -262.4)]
+    for z, r_, c in ((5., .046, SKYB), (5.35, .046, ICE), (5.7, .07, ORANGE), (6.15, .137, LAG)):
+        pipe(wk, [(x-.12, y, z) for x, y in B_], r_+.02, c, PAINT, 10, 7.)
+        for y, s_ in ((fa, -1), (fb, 1)): x = 77.-.12+(y+268)*(76.33-77.)/5.6; lathe(wk, (0, 0, 0), [(0, 0)], 3) if 0 else None; cyl(wk, (x, y-s_*.05, z), (x, y+s_*.24, z), r_+.055, None, 18, MECH, STEEL); cyl(wk, (x, y-s_*.05, z), (x, y+s_*.17, z), r_+.10, None, 18, PAINT, YEL)
+    solid(wk, (75.75, -262.5, 4.6), (76.75, -261.9, 6.6), PAINT, CREAM, .03); [box(wk, (x, -261.89, 5.6), (.42, .02, 1.7), PAINT, shade(CREAM, .85)) for x in (76., 76.5)]; box(wk, (77., -262.2, 4.9), (.8, .12, .14), HULL, GREY); txt(wk, 'COLD BOX', .14, (76.25, -261.875, 6.25), (-1, 0, 0), BLK)
+    for p, q in STOOLS:                                                                     # walkway arms that stand on the lower box
+        m = min((p.lerp(q, e/8) for e in range(9)), key=lambda v: abs(v.y-TY)); y = min(fb-.12, max(fa+.12, m.y)); zz = TBOX[0][1]+.2-.1*abs(y-TY)/(TH+.1); cyl(wk, (m.x, y, zz), (m.x, y, -.26), .09, None, 10, PAINT, TEAM); cyl(wk, (m.x, y, zz-.02), (m.x, y, zz+.03), .17, None, 12, MECH, STEEL)
+    st = [math.hypot(x-TK[0][0], y-TK[0][1])-TK[0][2] for x, y in ((M1+.05, SA-1.6), (M1+.05, SB+1.6), (M1+.39, SA-1.89), (M1+.39, SB+1.89))]; print('tie: arms on it', len(STOOLS), ' free between the stairs and tank 1:', [round(q, 2) for q in st])
+tie()
+
 # ================================================================== DECK 23
 def desk(s, c):                                                                            # faces +y; people stand at -y
     box(s, (0, .1, .42), (5., .7, .85), HULL, CREAM, .04); box(c, (0, .1, .6), (5, .8, 1.2)); obox(s, V((0, .1, .85)), V((1, 0, 0)), YV, UP, 2.45, .33, .1, PAINT, GREY); box(s, (0, .5, 1.42), (4.9, .1, .8), PAINT, BLK); [display(s, n, (-1.8+1.2*i, .43, 1.42), (1, 0, 0), UP, 1.1, .66, 5, .03) for i, n in enumerate(('loop', 'life', 'power', 'alarms'))]
     keys(s, (0, -.08, .955), (1, 0, 0), YV, 2., .4, 16, 4, .3); cyl(s, (2.1, 0, .95), (2.1, 0, 1.05), .15, None, 20, PAINT, DRED); text(s, 'NOT A BISCUIT', .07, (2.1, -.22, .957), (1, 0, 0), YV, PAINT, BLK, 2); cabin.mug(s, -2.1, -.1, .95, (YEL, DRED)[ONE]); cabin.mug(s, -1.85, .05, .95, SKYB)
 put(68.6, -297.3, 0, 0, desk, wk); sign(wk, (68.6, YA+.2, 2.9), YV, 5.4, 1.5, [('FUEL HALL ONE' if ONE else 'FUEL HALL TWO', .46, .38), (f'{sum(TONS) if ONE else sum(TONS[:2]):,} TONNES WHEN FULL', .24, -.08, YEL), ('CURRENTLY: ENOUGH.  PROBABLY', .2, -.42)], NAVY)
 sign(wk, (50.5, YA+.2, 2.2), YV, 4.4, 2.4, [('HOUSE RULES', .3, .85, YEL), ('1  DO NOT LICK THE TANK', .18, .45), ('2  NOT EVEN FOR A BET', .18, .16), ('3  DEREK IS FINE NOW', .18, -.13), ('4  HIS TONGUE HAS ITS OWN LOCKER', .15, -.42), ('5  SEE RULE 1', .18, -.72, YEL)], DRED)
-for i in range(3): sign(wk, (X0+.14, -279.6+i*2.3, 2.1), XV, 2.1, 1.3, [(NAMES[i], .3, .34), (pct(i), .42, -.08, YEL), ((f'{TONS[i]:,} TONNES IF FULL' if i != EMPTY else 'EMPTY.  COME IN, HE LIKES IT'), .12, -.44)], TEAM if ONE else NAVY)
+for i in range(3): sign(wk, (X0+.14, -263.1+i*2.3, 2.1), XV, 2.1, 1.3, [(NAMES[i], .3, .34), (pct(i), .42, -.08, YEL), ((f'{TONS[i]:,} TONNES IF FULL' if i != EMPTY else 'EMPTY.  COME IN, HE LIKES IT'), .12, -.44)], TEAM if ONE else NAVY)
 def tele(s, c, w='LOOK DOWN: FREE'):
     cyl(s, (0, 0, 0), (0, 0, .05), .28, None, 18, MECH, GUN); cyl(s, (0, 0, .05), (0, 0, 1.15), .05, None, 10, PAINT, TEAM); box(s, (0, 0, 1.3), (.34, .5, .26), PAINT, TEAM, .05); [cyl(s, (e*.09, .25, 1.32), (e*.09, .36, 1.32), .06, None, 14, GLASS, OFF) or cyl(s, (e*.09, -.25, 1.32), (e*.09, -.32, 1.32), .035, None, 12, PAINT, BLK) for e in (-1, 1)]; cyl(c, (0, 0, 0), (0, 0, 1.4), .3, None, 6); text(s, w, .06, (0, -.256, 1.21), (1, 0, 0), UP, PAINT, WHT, 2)
 put(77.6, -297.6, 0, -.5, tele); put(47.9, -258.6, 0, -1.2, lambda s, c: tele(s, c, 'STILL FUEL'))
 def foam(s, c):                                                                            # foam cannon
     cyl(s, (0, 0, 0), (0, 0, .06), .4, None, 20, MECH, GUN); cyl(s, (0, 0, .06), (0, 0, .95), .14, None, 14, PAINT, DRED); cabin.blob(s, (0, 0, 1.05), (.24, .24, .2), PAINT, DRED, 1, 14); cyl(s, (0, .1, 1.1), (0, 1.25, 1.42), .09, .13, 14, PAINT, DRED); cyl(s, (0, 1.25, 1.42), (0, 1.29, 1.431), .13, None, 14, PAINT, BLK); [cyl(s, (e*.05, -.1, 1.05), (e*.3, -.55, 1.15), .02, None, 6, PAINT, BLK) for e in (-1, 1)]; cyl(c, (0, 0, 0), (0, 0, 1.2), .4, None, 8); text(s, 'FOAM', .13, (0, -.145, .6), (1, 0, 0), UP, PAINT, WHT, 2)
-for x, y, z, a in ((56.3, -297.4, 0, .3), (47.6, -274, 0, -1.6), (47.6, -274, TOP, -1.6), (64, -297.4, TOP, .2), (47.2, -240.2, 0, -.9)): put(x, y, z, a, foam)
+for x, y, z, a in ((56.3, -297.4, 0, .3), (47.5, -261.4, 0, -1.6), (47.5, -261.4, TOP, -1.6), (64, -297.4, TOP, .2), (47.2, -240.2, 0, -.9)): put(x, y, z, a, foam)
 sign(wk, (X0+.14, -254.4, 2.1), XV, 2.6, 1.5, [('FOAM', .4, .42), ('POINT AT FIRE', .2, .02), ('NOT AT BIRTHDAYS', .2, -.26, YEL), ('AGAIN', .2, -.5, YEL)], DRED); sign(wk, (X0+.14, -226.2, 2.2), XV, 3., 1.5, [('END OF THE LINE' if ONE else 'HENRY III IS OUT', .3, .36), (('LITTLE JOAN DOES THE LAWN MOWER' if ONE else 'WALK ROUND TO THE HATCH AND COME IN'), .15, -.04, YEL), (('BIG JOAN DOES THE SHIP' if ONE else 'MIND THE STEP.  HE MINDS'), .15, -.34)], NAVY)
 
 # a cradle for the window cleaner, who has no windows
@@ -250,7 +294,7 @@ put(KX, KY, F, .3, kiosk); [put(KX-1.+i*1.1, KY-2.2-.2*(i % 2), F, i, lambda s, 
 if ONE:
     def lockers(s, c): [(box(s, (-.9+.6*i, 0, .95), (.57, .5, 1.9), PAINT, SKYB, .02), box(s, (-.9+.6*i-.18, -.26, 1.), (.03, .03, .18), MECH, STEEL)) for i in range(4)]; box(c, (0, 0, .95), (2.4, .5, 1.9)); [text(s, w, .09, (-.9+.6*i, -.262, 1.6), (1, 0, 0), UP, PAINT, k, 2) for i, (w, k) in enumerate((('COATS', WHT), ('BOOTS', WHT), ('TONGUE', YEL), ('SPARE', WHT)))]
     put(78.6, -297.6, F, -.5, lockers)
-sign(wk, (X0+.14, -277.4, F+4.4), XV, 6.4, 2.2, [('DECK 32', .8, .5), ('PUMPS, SNOW AND LUNCH', .32, -.2, YEL), ('LOOK UP.  ALL OF THAT IS FUEL', .24, -.68)], TEAM if not ONE else NAVY)
+sign(wk, (X0+.14, -259.8, F+4.4), XV, 6.4, 2.2, [('DECK 32', .8, .5), ('PUMPS, SNOW AND LUNCH', .32, -.2, YEL), ('LOOK UP.  ALL OF THAT IS FUEL', .24, -.68)], TEAM if not ONE else NAVY)
 sign(wk, (WX, YA+.2, F+3.6), YV, 7., 1.8, [('NOTHING HERE SMELLS OF ANYTHING', .32, .45), ('IF IT DOES, IT IS DEREK' if ONE else 'IF IT DOES, IT IS THE SOUP', .28, -.05, YEL), ('ALARM: LONG BEEP.  LUNCH: SHORT BEEP', .2, -.5)], NAVY)
 [put(x, y, F, a, lambda s, c: mach.cone(s, 0, 0)) for x, y, a in ((46, -278.6, 0), (52, -285.6, 1), (46.6, -249.6, 2))]; put(45.6, -284.2, F, 0, lambda s, c: pods.bucket(s, 0, 0, YEL))
 
@@ -272,7 +316,8 @@ if EMPTY is not None:
     SOCK += [('Light_Room_Henry1', W(x, y, 5.5)), ('Light_Work_Henry2', W(x, y, -14)), ('Light_Work_Henry3', W(x, y, 18))]
 
 # Lamps hang in the free places between the tanks and the wall, 4 to 5 m from both, and are weak ones: the strong Bay kind that hung here burnt everything white (see check_lamps.py).
-for n, z in (('Top', 30.5), ('Mid', 16), ('Low', -2.5), ('Lower', -16), ('Floor', -29.4)): SOCK += [(f'Light_Soft_{n}{i}', W(a, b, z)) for i, (a, b) in enumerate(((71, -264), (75, -294.7), (49.5, -266), (48, -294.7), (51, -233) if z > -20 else (60, -237)))]
+for n, z in (('Top', 30.5), ('Mid', 13), ('Low', -2.5), ('Lower', -16), ('Floor', -29.4)): SOCK += [(f'Light_Soft_{n}{i}', W(a, b, z)) for i, (a, b) in enumerate((*(((71, -264), (49.5, -266)) if n not in ('Mid', 'Low') else ((73.4, -260.6), (74.6, -271.2), (48.2, -260.6), (48.4, -270.2))), (75, -294.7), (48, -294.7), (51, -233) if z > -20 else (60, -237)))]       # the tie parts the hall between z -6 and 18: lamps on both sides of it
+SOCK += [('Light_Work_Bow', W(46.2, -219.6, F+5.2)), ('Light_Work_Bow2', W(47.2, -227.4, F+5.2)), ('Light_Work_Bow3', W(45.6, -238.5, F+5.2)), *[(f'Light_Work_Walk{i}{j}', W(x, y, z+3.9)) for i, z in enumerate((0, TOP)) for j, (x, y) in enumerate(((44.6, -229.5), (55.5, -239.6), (46.6, -248.6)))]]
 SOCK += [('Light_Work_Rink', W(SX-6.5, SY-3.5, F+6)), ('Light_Room_Kiosk', W(KX+1.2, KY-3.2, F+4))]
 SOCK.append(('Light_Room_Way', W(WX, -302, 2.2)))
 escape.fit('prop', [sh, tk, wk, pr], SOCK, sx)
@@ -291,6 +336,6 @@ if REN:
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.055, .06, .065, 1)
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 2600 if 'Bay' in n else 160; l.color = (1, .92, .8); l.shadow_soft_size = .5; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
-    E = 1.7; VW = {'out': ((60, -297.2, E), (60, -304, 1.4), 13), 'enter': ((60, -299, E), (52, -285, 3), 13), 'up': ((44.5, -297.5, E), (56, -262, 18), 12), 'down': ((46.6, -296, E), (47, -262, -34), 13), 'desk': ((72.6, -299.2, E), (66, -296, 1.), 15), 'mid': ((47.4, -270.5, E), (60, -250, 6), 13), 'fore': ((47.4, -246, E), (51, -231, 3), 14), 'top': ((45, -297, TOP+E), (62, -276, TOP+4), 13), 'garden': ((56, -299, TOP+E), (45, -290, TOP+1), 14), 'stair': ((47.6, -257, F+E), (43, -268, F+9), 13), 'snow': ((50.4, -290.5, F+E), (62, -279, F+1.6), 14), 'pump': ((45.2, -277.4, F+E), (49, -282, F+1.4), 15), 'kiosk': ((57, -259, F+E), (63.4, -252, F+1.4), 16), 'floor': ((76, -298, F+E), (58, -270, F+7), 12), 'henry': ((51, -236.4, E), (51, -228, 3.6), 13), 'henryd': ((51, -233.4, E+.4), (51.4, -229.4, -20), 13), 'henryo': ((48.6, -242.4, E), (51, -237, 1.6), 16)}
+    E = 1.7; VW = {'out': ((60, -297.2, E), (60, -304, 1.4), 13), 'enter': ((60, -299, E), (52, -285, 3), 13), 'up': ((44.5, -297.5, E), (56, -262, 18), 12), 'down': ((46.6, -296, E), (47, -262, -34), 13), 'desk': ((72.6, -299.2, E), (66, -296, 1.), 15), 'mid': ((47.4, -260., E), (60, -250, 6), 13), 'tieaft': ((47.0, -279.4, E), (56, -266, 6.5), 11), 'tiebow': ((46.6, -255.6, E), (57, -265, 6), 11), 'under': ((46.9, -268.2, E), (52, -262, 2.2), 11), 'tietop': ((50.5, -268.6, TOP+E), (62, -265.5, 17), 12), 'tiefloor': ((49, -262.6, F+E), (55, -266.5, -5), 11), 'sleeve': ((72.0, -262.2, 6.2), (76.9, -264.9, 5.6), 16), 'bowfloor': ((47, -218, F+E), (47.5, -240, F+1.4), 12), 'fore': ((47.4, -246, E), (51, -231, 3), 14), 'top': ((45, -297, TOP+E), (62, -276, TOP+4), 13), 'garden': ((56, -299, TOP+E), (45, -290, TOP+1), 14), 'stair': ((47.6, -262, F+E), (43, -272, F+9), 13), 'snow': ((50.4, -290.5, F+E), (62, -279, F+1.6), 14), 'pump': ((45.2, -277.4, F+E), (49, -282, F+1.4), 15), 'kiosk': ((57, -259, F+E), (63.4, -252, F+1.4), 16), 'floor': ((76, -298, F+E), (58, -270, F+7), 12), 'henry': ((51, -236.4, E), (51, -228, 3.6), 13), 'henryd': ((51, -233.4, E+.4), (51.4, -229.4, -20), 13), 'henryo': ((48.6, -242.4, E), (51, -237, 1.6), 16)}
     VW = {k: (W(*p), W(*q), f) for k, (p, q, f) in VW.items()}; VW.update(escape.VIEWS)
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; p, t = V(p), V(t); cam.matrix_local = M.Translation(p) @ (t-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/ph_{k}{lo}.png'; bpy.ops.render.render(write_still=True)

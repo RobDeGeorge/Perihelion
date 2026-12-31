@@ -14178,7 +14178,7 @@
   },
   {
    "id": "06RS08",
-   "type": "Workshop",
+   "type": "First aid",
    "area": "Reactor housing",
    "deck": 6,
    "floor_y": 68,
@@ -17082,7 +17082,7 @@
   },
   {
    "id": "06RP08",
-   "type": "Workshop",
+   "type": "Suit store",
    "area": "Reactor housing",
    "deck": 6,
    "floor_y": 68,

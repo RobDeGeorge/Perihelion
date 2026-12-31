@@ -4,9 +4,9 @@ from struct_big import head, say, check, box, CHECKS
 from struct_calc import E, FH, FD, _H
 N0 = len(CHECKS); G = 9.81; YC = -344.
 # ---- cells, solids of cad/equipment (generator_cell_place.csv, commit 79129f9 of the 3D CAD set). A1 as (x0, y0, x1, y1); the others are turned about the core
-CELL = dict(A1=(18.15, -351.30, 24.30, -336.70), A2=(-7.30, -325.85, 7.30, -319.70), B1=(-24.30, -351.30, -18.15, -336.70), B2=(-7.30, -368.30, 7.30, -362.15)); ZF, ZROOF, ZHOOD = -32., -27.90, -25.75
+CELL = dict(A1=(18.15, -351.30, 24.30, -336.70), A2=(-7.30, -325.85, 7.30, -319.70), B1=(-24.30, -351.30, -18.15, -336.70), B2=(-7.30, -368.30, 7.30, -362.15)); ZF, ZROOF, ZHOOD = -32., -27.90, -25.26
 RAIL = dict(A1=((17.88, -336.70, 17.88, -351.30), (30.15, -337.00, 30.15, -349.80)), B1=((-17.88, -351.30, -17.88, -336.70), (-30.15, -351.00, -30.15, -338.20)), B2=((7.30, -361.88, -7.30, -361.88), (7.00, -374.15, -5.80, -374.15)))
-SET_T, CELL_T, PK, DLF, UP, WHEEL, LIFT = 70., 53., 42., 1.8, 4900., 135., 30.         # t, t, kPa in the cell with both ends open, factor for the sudden load, kN up at the walls with that factor, kN a wheel, t
+SET_T, CELL_T, PK, DLF, UP, WHEEL, LIFT = 70., 60., 46., 1.8, 5370., 135., 30.         # t, t, kPa in the cell with both ends open, factor for the sudden load, kN up at the walls with that factor, kN a wheel, t
 LX, LY = 5.85, 14.30; PER = 2*(6.15+14.6); AR = 6.15*14.6
 head('19  Turbine generators beside the reactor (S-144)')
 say(f'Each set weighs {SET_T:.0f} t, its cell with roof and hood {CELL_T:.0f} t: {(SET_T+CELL_T)*G/AR:.1f} kPa over the area of the cell, 20 kPa under the set. The floor of the hall and the columns CC4 are taken for 25 kPa of machines (S-133), so they carry it.')
@@ -27,9 +27,10 @@ P3 = max(R2, R2b); M3 = P3*5+(1.35*31+7.5)*SPAN/2*SPAN**2/8; check('Floor girder
 NCB = 4935+P3*4; A_, T_, PC = box(500, 25, 12.); check('CC4 column beside a cell', 'full floor and a burst together', NCB, PC, 'kN')
 NB = int(PER/.6); check('Anchors of the cell walls', f'{NB} bolts M24, 8.8, every 0.60 m, {UP/1e3:.1f} MN in all', UP/NB, 203., 'kN')
 RB_ = I(400, 0, 14, 300, 24); check('Rail beam FR1', f'two wheels of {WHEEL:.0f} kN, x 1.5, over 2.50 m', 1.5*WHEEL*2.5/4*1e6/RB_.Z*1.15, FD, 'MPa')
-say(f'A broken gas duct fills the cell to {PK:.0f} kPa for a moment (3D CAD set, both ends open). It comes so fast that the steel moves {DLF} times as far as at rest. The roof pulls up on the walls while the floor is pushed down: {UP/1e3:.1f} MN on {PER:.1f} m of wall, taken by {NB} bolts into the floor beams. The columns feel no pull. The beams FB1, 0.80 m deep, stand every 2.50 m under a cell and carry both at once: {M2:,.0f} kNm.')
+say(f'A broken gas duct fills the cell to {PK:.0f} kPa for a moment (3D CAD set, worst case). It comes so fast that the steel moves {DLF} times as far as at rest. The roof pulls up on the walls while the floor is pushed down: {UP/1e3:.1f} MN on {PER:.1f} m of wall, taken by {NB} bolts into the floor beams. The columns feel no pull. The beams FB1, 0.80 m deep, stand every 2.50 m under a cell and carry both at once: {M2:,.0f} kNm.')
 say(f'The girders FG1 run from column to column, 10 m. Between floor (-32) and roof of the cistern (-36) are 4 m, so 1.20 m of depth has room. The oxygen lines LO-31 no longer run there. All other beams of the hall floor are still open.')
 say(f'The lifting frame of {LIFT:.0f} t for A1, B1 and B2 runs on the cell wall and on a rail 6 m in front of the cell. Two wheels of {WHEEL:.0f} kN are too much for the plate, so a beam FR1 lies under the rail, on the floor beams. A2 is served by the hall crane.')
+say('To set a part down, the strip in front of the cell must be free. Today the pipes of the cell cross it. They have to run along the outer wall of the cell to one end, at most 6.5 m over the floor, and leave there: aft end for A1, bow end for B1, port end for B2. No rail or crane higher up helps, a steam main of the big turbines lies over A1 and B1 at -14 to -12.')
 # ---- radiator
 Y0, Y1, NP, Z0, Z1 = -428., -284., 15, 94., 148.; W_ = (Y1-Y0)/NP; YM = [Y0+3*W_*i for i in range(6)]; ZS, XS, ZX = 122., 16., 84.; KGM = 100.
 head('20  Radiator of the generators (S-145)')
