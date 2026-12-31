@@ -5,6 +5,7 @@ SSTG-A1,outside corner 3,24.300,-351.300,-32,
 SSTG-A1,outside corner 4,24.300,-336.700,-32,
 SSTG-A1,door 1,24.300,-338.050,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-A1,door 2,24.300,-350.200,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
+SSTG-A1,hole for argon in,24.300,-344.200,-28.43,round 0.15
 SSTG-A1,"opening for sodium, hot",24.300,-341.050,-28.85,0.48 x 0.48
 SSTG-A1,"opening for sodium, cold",24.300,-339.450,-28.85,0.48 x 0.48
 SSTG-A1,"opening for argon out, DN400",24.300,-342.550,-29.05,0.52 x 0.52
@@ -19,6 +20,7 @@ SSTG-A2,outside corner 3,7.300,-319.700,-32,
 SSTG-A2,outside corner 4,-7.300,-319.700,-32,
 SSTG-A2,door 1,-5.950,-319.700,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-A2,door 2,6.200,-319.700,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
+SSTG-A2,hole for argon in,0.200,-319.700,-28.43,round 0.15
 SSTG-A2,"opening for sodium, hot",-2.950,-319.700,-28.85,0.48 x 0.48
 SSTG-A2,"opening for sodium, cold",-4.550,-319.700,-28.85,0.48 x 0.48
 SSTG-A2,"opening for argon out, DN400",-1.450,-319.700,-29.05,0.52 x 0.52
@@ -33,6 +35,7 @@ SSTG-B1,outside corner 3,-24.300,-336.700,-32,
 SSTG-B1,outside corner 4,-24.300,-351.300,-32,
 SSTG-B1,door 1,-24.300,-349.950,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-B1,door 2,-24.300,-337.800,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
+SSTG-B1,hole for argon in,-24.300,-343.800,-28.43,round 0.15
 SSTG-B1,"opening for sodium, hot",-24.300,-346.950,-28.85,0.48 x 0.48
 SSTG-B1,"opening for sodium, cold",-24.300,-348.550,-28.85,0.48 x 0.48
 SSTG-B1,"opening for argon out, DN400",-24.300,-345.450,-29.05,0.52 x 0.52
@@ -47,6 +50,7 @@ SSTG-B2,outside corner 3,-7.300,-368.300,-32,
 SSTG-B2,outside corner 4,7.300,-368.300,-32,
 SSTG-B2,door 1,5.950,-368.300,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
 SSTG-B2,door 2,-6.200,-368.300,-32,"clear 1.10 x 2.10, sill 0.10, opens outwards"
+SSTG-B2,hole for argon in,-0.200,-368.300,-28.43,round 0.15
 SSTG-B2,"opening for sodium, hot",2.950,-368.300,-28.85,0.48 x 0.48
 SSTG-B2,"opening for sodium, cold",4.550,-368.300,-28.85,0.48 x 0.48
 SSTG-B2,"opening for argon out, DN400",1.450,-368.300,-29.05,0.52 x 0.52

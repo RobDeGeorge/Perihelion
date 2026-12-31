@@ -1,5 +1,5 @@
 part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
-"Cell, walls",1,cell panel,500.0,18.170,9.08,9.1,3.407,0.056,1.921
+"Cell, walls",1,cell panel,500.0,18.167,9.08,9.1,3.407,0.055,1.921
 "Cell, post 150 x 150 x 12.5",48,steel S690QL,7850.0,0.026,0.21,9.8,3.464,0.475,1.900
 "Cell, door 1",1,cell panel,500.0,0.194,0.10,0.1,-2.532,3.340,1.150
 "Cell, door 2",1,cell panel,500.0,0.194,0.10,0.1,9.617,3.340,1.150
@@ -10,6 +10,13 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "Cell, roof beam HEB 260",10,steel S690QL,7850.0,0.070,0.55,5.5,3.400,0.225,3.930
 "Cell, roof panel, to lift off",4,cell panel,500.0,0.812,0.41,1.6,3.400,0.225,4.110
 "Cell, relief flap, hinged on one long side",40,relief flap,350.0,0.022,0.01,0.3,3.400,0.225,4.070
+"Cell, closing plate between the beams",18,steel S355,7850.0,0.003,0.03,0.5,3.400,0.225,3.930
+"Blades, side frames",5,steel 304L,7930.0,0.012,0.09,0.5,3.400,0.225,3.930
+"Blade, two sheets of 1 mm",125,steel 304L,7930.0,0.001,0.01,0.7,3.400,0.225,3.930
+"Blade, shaft 20 mm",125,steel S690QL,7850.0,0.000,0.00,0.4,3.393,0.225,3.930
+"Blade, lever",125,steel S355,7850.0,0.000,0.00,0.0,2.719,0.207,3.948
+"Blades, rod that turns them",5,steel S690QL,7850.0,0.001,0.01,0.1,2.706,0.182,3.973
+"Blades, spring with catch and damper",5,steel S355,7850.0,0.002,0.02,0.1,2.659,-0.084,3.902
 "Hood, one section, frame and side plates",9,steel S690QL,7850.0,0.187,1.47,13.2,3.379,0.225,5.495
 "Hood, bars over and under the mesh",9,steel S355,7850.0,0.026,0.20,1.8,3.391,0.225,6.064
 "Hood, wire mesh",9,wire mesh,388.0,0.692,0.27,2.4,3.400,0.225,6.063
@@ -24,4 +31,4 @@ Oil to the fan coils DN65,1,steel 304L,7930.0,0.005,0.04,0.0,8.374,0.348,3.400
 Oil from the fan coils DN65,1,steel 304L,7930.0,0.005,0.04,0.0,8.642,0.271,3.297
 Cable ladder 200 x 80 with 3 x 1C 750 kcmil,1,cable,3500.0,0.089,0.31,0.3,8.201,1.562,3.154
 Neutral cable,1,cable,3500.0,0.005,0.02,0.0,7.383,0.079,2.706
-TOTAL,,,,,,52.3,3.558,0.044,3.752
+TOTAL,,,,,,54.5,3.550,0.051,3.759
