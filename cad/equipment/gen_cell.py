@@ -1,4 +1,4 @@
-"""Closed cell round one turbine generator in the reactor hall: steel walls with posts, roof of panels that can be lifted, light flaps under a hood that open when a hot duct breaks, two doors with sills, sleeves for the hot ducts, openings for sodium, relief panels. Asked by the drawings session: sodium may not stand in the open hall, argon has to stay in.
+"""Closed cell round one turbine generator in the reactor hall: steel walls with posts, roof of panels that can be lifted, light flaps under a hood open to the reactor that open when a hot duct breaks, two doors with sills, sleeves for the hot ducts, openings for sodium, relief panels. Asked by the drawings session: sodium may not stand in the open hall, argon has to stay in.
 Same axes as the set (gas_loop.py). Own first design, first order figures. generators.py uses it."""
 from kit import *
 import gas_loop as GL
@@ -7,7 +7,7 @@ A, B, T, H, SILL = (-3.75, -2.70), (10.55, 3.15), .15, 3.80, .10                
 DOORS, DW, DH = ((-2.55, 'door 1'), (9.60, 'door 2')), 1.10, 2.10                            # in the wall away from the reactor
 POST, PW, PITCH = .15, .0125, 1.00                                                         # posts 150 x 150 x 12.5, largest spacing
 HB, BF, NB = .26, .13, 9; BP = (B[0]-A[0]+2*T-2*BF)/NB; BX_ = [A[0]-T+BF+i*BP for i in range(NB+1)]      # roof beams HEB 260
-RELIEF, LEAF, HOOD = (4, 5, 6), 8, 2.10                                                    # bays of the roof with flaps, flaps in each, clear height of the hood
+RELIEF, LEAF, HOOD = (3, 4, 5, 6, 7), 8, 3.00                                                    # bays of the roof with flaps, flaps in each, clear height of the hood
 WALLO = [*[(x, GL.NAE[1], .24, .24, f'sodium, {k}') for k, (x, _) in GL.NAF.items()], (1.95, 2.95, .26, .26, 'argon out, DN400'), (5.60, 3.20, .25, .15, 'oil in and out, DN125'), (7.30, 3.20, .15, .15, '13.8 kV cables and neutral')]      # x, z, half width, half height
 OPEN = [(x-DW/2-.02, x+DW/2+.02) for x, _ in DOORS]+[(x-w, x+w) for x, _, w, _, _ in WALLO]; HOLE = [(GL.XT-.40, GL.XT+.40), (GL.XR-.37, GL.XR+.37)]
 def line(a, b, holes):
@@ -29,11 +29,13 @@ def build():
     b = cut(box((-BF, Y0, H), (BF, Y1, H+HB)), box((-.005, -9, H+.0175), (-BF-1, 9, H+HB-.0175)), box((.005, -9, H+.0175), (BF+1, 9, H+HB-.0175))); add('Cell, roof beam HEB 260', b, 'steel S355', [move((x, 0, 0)) for x in BX_])
     q = (X1-X0)/NB; add('Cell, roof panel, to lift off', box((.005, Y0, H+HB), (q-.005, Y1, H+HB+.10)), 'cell panel', [move((X0+i*q, 0, 0)) for i in range(NB) if i not in RELIEF])
     e = (B[1]-A[1])/LEAF; add('Cell, relief flap, hinged on one long side', box((.02, .005, H+HB), (BP-.02, e-.005, H+HB+.02)), 'relief flap', [move((BX_[i], A[1]+j*e, 0)) for i in RELIEF for j in range(LEAF)])
-    zt = H+HB; HX = [BX_[RELIEF[0]]+.08, *[BX_[i] for i in RELIEF[1:]], BX_[RELIEF[-1]+1]-.08+.0]; g = fuse(box((-.06, Y0, zt), (.06, Y0+.12, zt+HOOD)), box((-.06, Y1-.12, zt), (.06, Y1, zt+HOOD)), cut(box((-.10, Y0, zt+HOOD), (.10, Y1, zt+HOOD+.20)), box((-.0045, -9, zt+HOOD+.015), (-1, 9, zt+HOOD+.185)), box((.0045, -9, zt+HOOD+.015), (1, 9, zt+HOOD+.185)))); add('Hood, frame HEB 200 on posts, hood lifts off with the roof', g, 'steel S355', [move((x, 0, 0)) for x in HX])
-    x0, x1 = HX[0]-.10, HX[-1]+.10; add('Hood, plates 12 mm, open at both ends', fuse(box((x0, Y0-.012, zt+HOOD+.20), (x1, Y1+.012, zt+HOOD+.212)), box((x0, Y0-.012, zt+.02), (x1, Y0, zt+HOOD+.205)), box((x0, Y1, zt+.02), (x1, Y1+.012, zt+HOOD+.205))), 'steel S355'); return L
-TOP = H+HB+HOOD+.212
+    zt, w = H+HB, BP-.01; C = lambda x, d, y0, y1, z0, z1, t=.012: cut(box((min(x, x+d*.09), y0, z0), (max(x, x+d*.09), y1, z1)), box((min(x+d*t, x+d), y0-1, z0+.016), (max(x+d*t, x+d), y1+1, z1-.016)))      # channel 280 x 90
+    leg = lambda x, d, y: cut(box((min(x, x+d*.09), y, zt), (max(x, x+d*.09), y+.145, zt+HOOD)), box((min(x+d*.012, x+d), y+.012, zt-1), (max(x+d*.012, x+d*.078), y+.133, zt+HOOD+1)))
+    fr = [fuse(C(x, d, Y0, Y1, zt+HOOD, zt+HOOD+.28), leg(x, d, Y0), leg(x, d, Y1-.145)) for x, d in ((.005, 1), (.005+w, -1))]; pl = fuse(box((.005, Y0-.012, zt+HOOD+.28), (.005+w, Y1+.012, zt+HOOD+.292)), box((.005, Y1, zt+.02), (.005+w, Y1+.012, zt+HOOD+.285)))
+    add('Hood, one section, open to the reactor', fuse(*fr, pl), 'steel S355', [move((BX_[i], 0, 0)) for i in RELIEF]); add('Hood, side plate 12 mm', box((0, Y0, zt+.02), (.012, Y1, zt+HOOD+.28)), 'steel S355', [move((BX_[RELIEF[0]]-.012, 0, 0)), move((BX_[RELIEF[-1]+1], 0, 0))]); return L
+TOP = H+HB+HOOD+.292
 def burst(ends=2):
-    """a hot duct breaks right through and the gas comes out of both ends: pressure in the cell against time, kPa at the peak. The whole loop is taken as hot as the hot duct and all mixes at once, both on the safe side. Flaps start at 5 kPa, stop at 80 degrees so that they fall shut again and keep the argon in, and turn by their own weight of 7 kg/m2; behind them the two ends of the hood."""
+    """a hot duct breaks right through and the gas comes out of both ends: pressure in the cell against time, kPa at the peak. The whole loop is taken as hot as the hot duct and all mixes at once, both on the safe side. Flaps start at 5 kPa, stop at 80 degrees so that they fall shut again and keep the argon in, and turn by their own weight of 7 kg/m2; behind them the open side of the hood."""
     Rg, g = 8.314/.040, 5/3; F = figures(); V, ml, m0 = F['vol'], F['mass'], F['mass']; T_, p = 330., 101325.; M = p*V/Rg/T_; x = v = t = pk = 0.; dt, b = 2e-5, (B[1]-A[1])/LEAF; op = False
     while t < .6:
         f = ml/m0; q, Th = F['mdot']*ends*f**1.33, GL.T3*f**.667; dp = p-101325; op = op or dp > 5e3
@@ -44,11 +46,11 @@ def burst(ends=2):
 def figures():
     """gas of a loop and flow out of one end of a broken hot duct, areas"""
     R = 8.314/.040; S = math.pi*GL.BORE['from_source']**2; md = .727*GL.STATE['from_source'][0]*1e6*S/math.sqrt(R*GL.T3); k = 1e6/R
-    mass = k*(2.0/1100*2.1*.56*1.2+2.06/950*3.02*.3+4/900*3.02*.3+2.04/700*6.5+2/480*4.5+4/660*.6+3.9/1500*1.3+3.95/1157*1.6); return dict(area=len(RELIEF)*(BP-2*BF)*(B[1]-A[1]), hood=2*(HOOD-.0)*(B[1]-A[1]), mdot=md, mass=mass, vol=(B[0]-A[0])*(B[1]-A[1])*H)
+    mass = k*(2.0/1100*2.1*.56*1.2+2.06/950*3.02*.3+4/900*3.02*.3+2.04/700*6.5+2/480*4.5+4/660*.6+3.9/1500*1.3+3.95/1157*1.6); return dict(area=len(RELIEF)*(BP-2*BF)*(B[1]-A[1]), hood=len(RELIEF)*(BP-.19)*HOOD, mdot=md, mass=mass, vol=(B[0]-A[0])*(B[1]-A[1])*H)
 def strength(p):
     """MPa at p kPa inside: posts (hinged at both ends), roof beams, frames of the hood; kN that pull each post up; the hood gets the part of the pressure that is lost behind the flaps"""
     b, h = POST*1e3, (POST-2*PW)*1e3; ps = posts(); rows = [sorted(x for x, y in ps if abs(y-Y) < 1e-6) for Y in (A[1]-T, B[1]+T-POST)]; w = max((z[i+1]-z[i-1])/2 for z in rows for i in range(1, len(z)-1)); F = figures(); ph = p*F['area']**2/(F['area']**2+F['hood']**2); s = B[1]-A[1]; W = (b**4-h**4)/6/b
-    return dict(post=p*w*H*H/8*1e6/W, spacing=w, beam=p*BP*s*s/8*1e6/1.148e6, hood=ph*BP*(s+.15)**2/8*1e6/.570e6, up=p*(B[0]-A[0])*s*(1-len(RELIEF)/NB)+ph*len(RELIEF)*BP*s)
+    return dict(post=p*w*H*H/8*1e6/W, spacing=w, beam=p*BP*s*s/8*1e6/1.148e6, hood=ph*BP*(s+.15)**2/8*1e6/.896e6, leg=ph*BP*HOOD*HOOD/2/4*1e6/(2*.181e6), push=ph*len(RELIEF)*BP*HOOD, up=p*(B[0]-A[0])*s*(1-len(RELIEF)/NB)+ph*len(RELIEF)*BP*s)
 def walk(h=.10):
     """longest walk from any place in the cell to the nearer door, over a net of 0.1 m with 8 directions, at least 0.25 m from the machine"""
     import heapq; ob = [(-2.96, 1.90, -1.34, 1.34), (.98, 4.0, 1.3, 2.02), (1.8, 4.75, -.8, .8), (2.4, 9.78, -1.1, 1.1), (-2.55, 4.72, -1.90, -1.34), (GL.XT-.33, GL.XT+.33, -3, -.5), (GL.XR-.30, GL.XR+.30, -3, -1.)]

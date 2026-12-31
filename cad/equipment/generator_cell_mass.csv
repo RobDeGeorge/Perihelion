@@ -8,8 +8,8 @@ part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
 "Second wall of the hot duct, turbine",1,steel S355,7850.0,0.102,0.80,0.8,4.308,-4.520,1.550
 "Second wall of the hot duct, source",1,steel S355,7850.0,0.104,0.81,0.8,-0.341,-4.751,1.550
 "Cell, roof beam HEB 260",10,steel S355,7850.0,0.070,0.55,5.5,3.400,0.225,3.930
-"Cell, roof panel, to lift off",6,cell panel,500.0,0.992,0.50,3.0,2.589,0.225,4.110
-"Cell, relief flap, hinged on one long side",24,relief flap,350.0,0.022,0.01,0.2,4.993,0.225,4.070
-"Hood, frame HEB 200 on posts, hood lifts off with the roof",4,steel S355,7850.0,0.107,0.84,3.4,4.993,0.225,5.609
-"Hood, plates 12 mm, open at both ends",1,steel S355,7850.0,0.621,4.87,4.9,4.993,0.225,5.879
-TOTAL,,,,,,37.6,3.622,0.035,3.214
+"Cell, roof panel, to lift off",4,cell panel,500.0,0.992,0.50,2.0,1.372,0.225,4.110
+"Cell, relief flap, hinged on one long side",40,relief flap,350.0,0.022,0.01,0.3,4.993,0.225,4.070
+"Hood, one section, open to the reactor",5,steel S355,7850.0,0.303,2.38,11.9,4.973,0.854,6.671
+"Hood, side plate 12 mm",2,steel S355,7850.0,0.241,1.89,3.8,4.993,0.225,5.710
+TOTAL,,,,,,44.2,3.820,0.233,3.866
