@@ -174,3 +174,7 @@ Shaking and weight pulling unevenly on the tanks, shrinking of the inner tanks w
 - **Foot, for the drawings set:** opening 10.8 m, frame 14 x 14 m. Up 10 MN from the ropes, plus 8 MN of pressure between ring and hatch; down 19 MN from stack and hub half when stowed; sideways about 1 MN; without the factor 1.35. It should break away at about 20 MN.
 - **The stack has no reserve:** a ring of 120 mm and two layers of 40 mm at the outside, 2 x 100 mm at the inner edge, where the fabric gathers. That needs fabric and shield packed to 500 kg/m³. With 400 the stack is 36 m high and 13 m of it stand on the hull. A maker has to fold a sample first.
 - Assumed: 20 kg/m² for fabric and shield, folds of 0.20 m, hub 500 t in all. For the maker: folds that stay tight after many uses, fire, small meteorites. Not looked at: swinging while it is hauled, a rope that breaks, one ship without power.
+
+## Flanges and drawn pipes
+
+`flange_gaps.py` compares every pipe flange of chillers, helium machines, pumps and tanks with the routes in `cad/routes` and writes `flange_gaps.csv` (state, gap, nearest line of the matching system). Power and the fuel cells are not in it. No pipe is bent to reach a flange; gaps go to the drawings session.
