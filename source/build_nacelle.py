@@ -96,11 +96,14 @@ for e in (-1, 1): sign(sh, P3(e*20.2, YA, W+3.5), NORTHW, 5.4, 1.6, [(ONE, .62, 
 # ================================================================== WALKWAYS ON DECK 26, BRIDGES, STAIRS
 def deck(x0, y0, x1, y1, z=W): bx(gal, x0, y0, z-.16, x1, y1, z, FLOOR, STEEL, 0, True)
 def rl(x0, y0, x1, y1, z=W): rail(gal, P3(x0, y0, z), P3(x1, y1, z))
+HA, HB, HC, HD = -22.83, -21.93, -379.55, -377.85                                            # hole of 0.9 x 1.7 m for the jump lead in the inboard walkway (sheet A-299C)
 for e in (-1, 1):
-    deck(e*16, YA, e*24.1, YB); gaps = [(b-1.2, b+1.2) for b in H['bridges']]+[(t-1.6, t) for s, t in H['stairs'] if s == e]; y = YA
+    if e > 0: deck(16, YA, 24.1, YB)
+    else: deck(-16, YA, -24.1, HC); deck(-16, HD, -24.1, YB); deck(-16, HC, HB, HD); deck(HA, HC, -24.1, HD); [bx(gal, x-.06, -384.25, W-.5, x+.06, -371.75, W-.16, HULL, GREY) for x in (HA-.07, HB+.07)]
+    gaps = [(b-1.2, b+1.2) for b in H['bridges']]+[(t-1.6, t) for s, t in H['stairs'] if s == e]; y = YA
     for a, b in sorted(gaps): rl(e*16, y, e*16, a); y = b
     rl(e*16, y, e*16, YB)
-    for j in range(1, 44): y = YA+6.25*j; bx(gal, e*16, y-.09, W-.5, e*24.1, y+.09, W-.16, HULL, GREY); j % 2 and cyl(gal, P3(e*16.4, y, W-.4), P3(e*19.4, y, ZC+4.7), .14, None, 6, PAINT, TINT)
+    for j in range(1, 44): y = YA+6.25*j; [bx(gal, a, y-.09, W-.5, b, y+.09, W-.16, HULL, GREY) for a, b in ([(e*16, HB+.07), (HA-.07, e*24.1)] if e < 0 and HC < y < HD else [(e*16, e*24.1)])]; j % 2 and cyl(gal, P3(e*16.4, y, W-.4), P3(e*19.4, y, ZC+4.7), .14, None, 6, PAINT, TINT)
     for y, t in ((-405.5, 'AFT'), (-342., 'STILL GOING'), (-280., 'HALF WAY.  ISH'), (-206., 'KEEP LEFT.  OR RIGHT')): sign(sh, P3(e*24.1, y, W+2.45), P3(0, 0, 0)-P3(e, 0, 0), 4.2, .7, [(t, .32, 0)], shade(TINT, .5))
 for b in H['bridges']:
     deck(-16, b-1.2, 16, b+1.2); [rl(-16, b+e*1.2, 16, b+e*1.2) for e in (-1, 1)]; [bx(gal, -16, b+e*1.1-.1, W-.75, 16, b+e*1.1+.1, W-.16, HULL, TINT) for e in (-1, 1)]
@@ -242,7 +245,12 @@ def desk(s, c):                                                                 
     hbox(s, c, (-3, -.5, 0), (3, .5, .85), HULL, CREAM, .04); obox(s, V((0, .1, .85)), V((1, 0, 0)), V((0, 1, 0)), UP, 2.95, .35, .1, PAINT, GREY); [display(s, n, (-2.2+1.1*i, .42, 1.42), (1, 0, 0), UP, 1., .62, 5, .03) for i, n in enumerate(('power', 'loop', 'reactor', 'vibes', 'alarms'))]; box(s, (0, .5, 1.42), (5.7, .1, .8), PAINT, BLK); keys(s, (0, -.12, .955), (1, 0, 0), (0, 1, 0), 2.2, .4, 16, 4, .3); cyl(s, (2.4, -.1, .95), (2.4, -.1, 1.05), .16, None, 20, PAINT, DRED); text(s, 'NOT THIS ONE', .08, (2.4, -.38, .957), (1, 0, 0), (0, 1, 0), PAINT, BLK, 2); cabin.mug(s, -2.6, -.2, .95, YEL); stool(s, c, -1, -1.2, SEA); stool(s, c, 1.2, -1.3, SEA); stores.duck(s, 1.6, -.2, .95, .3, 1.6)
 place(pr, M.Translation(P3(-17.2, -397.4, W)) @ M.Rotation(A_IN, 4, 'Z'), desk); sign(gal, P3(-16.04, -397.4, W+2.55), IN, 5, .8, [(ONE+' CONTROL', .42, .08), ('ON     ALSO ON', .16, -.27, YEL)], shade(TINT, .5)); [cyl(gal, P3(-16, -397.4+e*2.4, W), P3(-16, -397.4+e*2.4, W+2.95), .05, None, 8, PAINT, STEEL) for e in (-1, 1)]
 SOCK += [(f'Light_Bay_{i}', P3((-14, 14)[i % 2], y, -5.)) for i, y in enumerate((-414., -376.5, -339., -301.5, -264., -226.5, -189., -160.))]+[(f'Light_Bay_F{i}', P3(-10.5, y, -26.)) for i, y in enumerate(BY)]+[(f'Light_Room_Way{i}', TM @ V((.3, u, z))) for i, (u, z) in enumerate(((88.5, 3.2), (102, 0.), (122, -4.2), (138.5, -8.2)))]
-import leads; leads.lead(mc, [P3(-17, YB, W-2.4), P3(-17, YB-2., W-2.4), P3(-21.4, YB-8.5, W-2.4), P3(-21.4, -380, W-2.4), P3(-24.6, -380, W-2.4)], (0, 0, -1), .9)      # jump leads from the energy store, on the ledge under the inboard walkway
+import leads; leads.lead(mc, [P3(-17, YB, W-2.4), P3(-17, YB-2., W-2.4), P3(-21.4, YB-8.5, W-2.4), P3(-21.4, -374., W-2.4)], (0, 0, -1), .9)      # jump leads from the energy store, on the ledge under the inboard walkway
+UW = halls.HEAT['x1']; leads.lead(mc, [P3(-21.4, -374., W-2.4), P3(-21.4, -376.5, W-2.4), P3(142.4-XC, -381.5, -9.), P3(142.4-XC, -381.5, -4.5), P3(UW+.2-XC, -362-19.5*(UW+.2-77)/65.4, -2-2.5*(UW+.2-77)/65.4)], words=('JUMP LEAD', 'NOBODY WILL EVER READ THIS'))      # up through the edge of the walkway and through the aft pylon to the heat exchanger hall
+KA, KB, KC = -21.7, -382.2, -377.5                                                         # its cage on the walkway
+for a, b in (((KA, KB), (KA, KC)), ((KA, KC), (-24.05, KC)), ((KA, KB), (-24.05, KB))):
+    a, b = P3(*a, W), P3(*b, W); L = (b-a).length; n = round(L/.16); [cyl(gal, a.lerp(b, i/n), a.lerp(b, i/n)+UP*2.1, .035 if i in (0, n) else .012, None, 5, PAINT, YEL if i in (0, n) else STEEL, False) for i in range(n+1)]; [cyl(gal, a+UP*z, b+UP*z, .03, None, 5, PAINT, YEL, False) for z in (.12, 1.1, 2.1)]
+box(col, P3((KA-24.1)/2, (KB+KC)/2, W+1.05), (24.1+KA, KC-KB, 2.1)); sign(gal, P3(KA+.05, (KB+KC)/2, W+1.62), P3(1, 0, 0)-P3(0, 0, 0), 2.2, .7, [('190,000 AMPS LIVE HERE', .15, .18), ('DO NOT FEED THE CABLE', .15, -.06, YEL), ('IT WENT UP.  IT IS SHY', .1, -.25)], NAVY)
 escape.fit('nacelle', [sh, wy, gal, mc, pr], SOCK, sx)
 
 # ================================================================== -> BLENDER
@@ -261,5 +269,5 @@ if REN:
     for n, p in SOCK: l = bpy.data.lights.new('l', 'POINT'); l.energy = 2600 if 'Bay' in n else 160; l.color = (1, .92, .8); l.shadow_soft_size = .5; add('l', l, None, M.Translation(p))
     cam = add('c', bpy.data.cameras.new('c')); cam.data.clip_start = .05; sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = (800, 480) if QUICK else (1600, 960); sc.cycles.samples = 8 if QUICK else 32; sc.cycles.max_bounces = 4; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .3
     VW = {'long': (P3(-19, -425, W+1.7), P3(-6, -340, -14), 14), 'bridge': (P3(1.5, -390, W+1.7), P3(0, -330, -19), 14), 'desk': (P3(-22.5, -390.6, W+1.7), P3(-14, -400, W+.6), 16), 'fore': (P3(-12, -185, W+1.7), P3(2, -153, -18), 14), 'aft': (P3(-14, -389, W+1.9), P3(0, -428, -18), 14), 'under': (P3(0, -300, F+1.7), P3(0, -250, F+3), 14)}
-    VW.update({f'p{i}': (TM @ V((.6, u, z+1.7)), TM @ V((-.4, t, q)), 14) for i, (u, z, t, q) in enumerate(((85.2, 0, 96, -1), (96.4, -4, 110, -3.6), (115.5, -8, 132, -8), (140.5, -12, 128, -7)))}); VW.update({f'f{i}': (P3(-13.6, y-6.5, F+2.6), P3(0, y+1, F+2.2), 14) for i, y in enumerate(BY)}); VW.update(escape.VIEWS)
+    VW.update({'cage': (P3(-17.2, -375.4, W+1.7), P3(-22.8, -380.4, W+1.3), 15), 'hole': (P3(-15, -372, W-1.9), P3(-22.4, -379, W-1.), 15)}); VW.update({f'p{i}': (TM @ V((.6, u, z+1.7)), TM @ V((-.4, t, q)), 14) for i, (u, z, t, q) in enumerate(((85.2, 0, 96, -1), (96.4, -4, 110, -3.6), (115.5, -8, 132, -8), (140.5, -12, 128, -7)))}); VW.update({f'f{i}': (P3(-13.6, y-6.5, F+2.6), P3(0, y+1, F+2.2), 14) for i, y in enumerate(BY)}); VW.update(escape.VIEWS)
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else VW): p, t, f = VW[k]; p, t = V(p), V(t); cam.matrix_local = M.Translation(p) @ (t-p).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); cam.data.lens = f; sc.render.filepath = f'{REN}/nc_{k}{lo}.png'; bpy.ops.render.render(write_still=True)

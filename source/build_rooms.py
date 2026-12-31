@@ -2,7 +2,7 @@
 Writes room_<type>.glb, room_<type>_collider.glb and rooms.json.   usage: python build_rooms.py <texdir> <outdir> 0 [render_dir [views]]"""
 from interior_kit import *
 import door_move
-import json, cabin, bridge, mess, reactor, medbay, hydro, lounge, mach, gym, office, shop, galley, observe, stores, pods, eva, lab, comp, pilot, officer, brief, ops, senior, laundry, vault, power, air, tankroom, deep, shelter
+import json, cabin, bridge, mess, reactor, medbay, hydro, lounge, mach, genroom, gym, office, shop, galley, observe, stores, pods, eva, lab, comp, pilot, officer, brief, ops, senior, laundry, vault, power, air, tankroom, deep, shelter
 REN = sys.argv[4] if len(sys.argv) > 4 else None
 PLAN = json.load(open(f'{OUT}/deck_plan.json')); W = lambda q: V((q[0], -q[2], q[1])); B = lambda v: [round(v.x, 3), round(v.z, 3), round(-v.y, 3)]
 place = []; templates = {}
@@ -64,7 +64,9 @@ for r in PLAN['rooms']:
     door = loc(W(r['door'])); assert off < .06 and (r['type'] not in CORE or abs((a-b).length/2-CORE[r['type']][1].HX) < .01 and abs((a-d).length/2-CORE[r['type']][1].HY) < .01) and (abs(door) < slack or abs(door-door_move.MOVES[r['id']][1]) < .06), (r['id'], off, door)
     kind = r['type']; mv = door_move.MOVES.get(r['id'])
     if mv and mv[0]: t = templates[kind]; kind += ' '+r['id']; templates[kind] = {**t, 'file': t['file'][:-4]+f"_{r['id'].lower()}.glb", 'collider': t['file'][:-4]+f"_{r['id'].lower()}_collider.glb", 'variants': [f'Setting_{mv[2]}']}      # a model of its own, made by build_room.py with DOOR=<room id>
-    place.append(dict(id=r['id'], type=kind, at=B(o), yaw=round(math.atan2(out.y, out.x)-math.pi/2, 5), door=round(door, 3), variant=(2*k if r['type'] == 'Operations room' else k) % max(3, len(templates[r['type']]['variants'])) if kind == r['type'] else 0, shut=[i+1 for i in miss]))
+    gen = genroom.ROOMS.get(r['id'])
+    if gen is not None: kind += ' '+r['id']; templates[kind] = dict(file='room_generator.glb', collider='room_generator_collider.glb', half=[mach.HX, mach.HY], height=[-.5, 3.4], variants=['Setting_A', 'Setting_B'], lamps=[dict(at=B(V(p)), strength=round(q*2.4, 2), range=w, colour=mach.COLOUR[c_]) for p, q, w, c_ in genroom.LAMPS])      # the four with a turbine generator and sodium
+    place.append(dict(id=r['id'], type=kind, at=B(o), yaw=round(math.atan2(out.y, out.x)-math.pi/2, 5), door=round(door, 3), variant=(2*k if r['type'] == 'Operations room' else k) % max(3, len(templates[r['type']]['variants'])) if kind == r['type'] else gen or 0, shut=[i+1 for i in miss]))
 json.dump(dict(templates=templates, rooms=place), open(f'{OUT}/rooms.json', 'w')); print('rooms placed', len(place), 'shuttered windows', sum(len(p['shut']) for p in place), 'doors off centre', [(p['id'], p['door']) for p in place if abs(p['door']) > .1])
 
 if REN:
