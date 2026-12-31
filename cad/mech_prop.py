@@ -170,7 +170,7 @@ def pipes():
     for m, k, zz, x0 in ((m1, 'U', 10.1, 38.1), (m2, 'L', -6.6, 38.1)):
         bx, by, bz, dx, dy, dh = U['OCB_'+k]; j = 0 if k == 'U' else 1
         zf = bz+dh; fx, fy = (bx+.14, by-.362), (bx+.14, by+.282); yo = U['OHC'][j][1]
-        add('HE OXY', 'helium high pressure', [(41.6, yo-.86, -21.8), (41.6, yo-.86, -21.3), (38.1, yo-.86, -21.3), (38.1, yo-.86, zz), (38.1, -299.2, zz), (bx+.42, -299.2, zz), (bx+.42, -299.2, zf+.25), (bx+.42, fy[1], zf+.25), (*fy, zf+.25), (*fy, zf)], m.phi[2]/1000)
+        add('HE OXY', 'helium high pressure', [(41.6, yo-.86, -21.8), (41.6, yo-.86, -21.3), (38.1, yo-.86, -21.3), (38.1, yo-.86, zz), (38.1, -299.42, zz), (bx+.42, -299.42, zz), (bx+.42, -299.42, zf+.25), (bx+.42, fy[1], zf+.25), (*fy, zf+.25), (*fy, zf)], m.phi[2]/1000)
         add('HE OXY', 'helium return', [(40.22, yo-.229, -21.8), (40.22, yo-.229, -21.3), (38.4, yo-.229, -21.3), (38.4, yo-.229, zz+.35), (38.4, -299.2, zz+.35), (fx[0], -299.2, zz+.35), (fx[0], -299.2, zf+.25), (*fx, zf+.25), (*fx, zf)], m.plo[2]/1000)
         for q in cold_o2(k): add('HE OXY', 'helium cold', q, COLD_D['O2'])
     for sx in (1, -1):
@@ -293,12 +293,14 @@ def check(D_, routes=None):
     sh, C_ = self_hits(), circuits(); T += [('Helium pipes of the tank cooling clear each other and the ducts and pipes of the halls', not sh, str(sh[:4] or '')), ('Each cold turbine can carry the tanks on its coil', all(q[4] >= q[3]*1.05 for q in C_), f'{len(C_)} turbines, the fullest carries {max(100*q[3]/q[4] for q in C_):.0f} % of its cold'), ('Helium enters the tanks above the freezing point', all(q[5] > CY.FREEZE['H2' if q[0] < 'V12' else 'O2']+.8 for q in C_), ', '.join(f'{q[5]:.1f}' for q in C_)+' K')]
     if routes is not None: r = door_hits(routes); T.append(('Every run of this set stays out of the hall doors and their pockets', not r, f'{len(routes):,} runs, {len(keepouts())} doors {r[:3] or ""}'))
     return T
+SLV_W = (-358.4, -354.15)      # y of the wall across the shield tank with its two pressure doors: the supply air of the tunnel passes both plates in welded sleeves, a valve that shuts by itself on each
 def model_hits():
     bad = []; n = 0; U = UNIT; sl_ = tie_sleeves()
     for tag, nm, P, d in pipes():
         for a, b in zip(P, P[1:]):
             if any(t == tag and n_ == nm for t, n_, *_ in sl_) and min(a[1], b[1]) < TIE['y'][0] and max(a[1], b[1]) > TIE['y'][1]:      # through its sleeve in the tie
                 at_ = lambda y: tuple(a[k]+(b[k]-a[k])*(y-a[1])/(b[1]-a[1]) for k in range(3)); s_ = 1 if b[1] > a[1] else -1; lo, hi = TIE['y'][0]-.15-d/2, TIE['y'][1]+.15+d/2; pc_ = [*pieces(a, at_(lo if s_ > 0 else hi)), *pieces(at_(hi if s_ > 0 else lo), b)]
+            elif tag == 'TUS' and a[1] < SLV_W[0] and b[1] > SLV_W[1]: pc_ = [*pieces(a, (a[0], SLV_W[0]-.1, a[2])), *pieces((a[0], SLV_W[1]+.1, a[2]), b)]
             else: pc_ = pieces(a, b)
             for m, p, q in pc_: e = (q-p)/np.linalg.norm(q-p)*.06; n += 1; k = BG.hits(m, p+e, q-e, d, d); k and bad.append((tag, nm, m, [round(float(v), 2) for v in (*p, *q)], k))
     ub = []; nu = 0

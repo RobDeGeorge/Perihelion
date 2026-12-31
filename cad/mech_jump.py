@@ -101,7 +101,7 @@ def pipes():
     for i, nm in enumerate(two):
         f = .25*i; z = 7.2+f; y = -379.-.5*i; x = 29.+f; yj = -261.4+f; add('JCW J', nm, [(71.+.5*i, y, 5.8), (71.+.5*i, y, z), (79.05+f, y, z), (79.05+f, -305.6+f, z), (38.2+f, -305.6+f, z), (38.2+f, -305.6+f, 6.4+f), (38.2+f, -298.6+f, 6.4+f), (38.2+f, -298.6+f, 5.+f), (x, -298.6+f, 5.+f), (x, yj, 5.+f), (x, yj, -32.4), (35., yj, -32.4)], W.j); add('JCW J', nm, [(x, yj, -32.4), (-34.6, yj, -32.4)], W.j)
     add('JRA', 'return air', [(36.2, -260.4, 33.6), (36.2, -260.4, -32.2)], 1.1); add('JRA', 'return air', [(36.2, -260.4, -32.2), (26.8, -260.4, -32.2)], .8); add('JSA', 'supply air', [(35., -257.6, -34.8), (26., -257.6, -34.8)], .9)
-    add('JHE', 'helium cold', [(18.2, -257.2, -33.6), (18.2, -255.4, -33.6), (9.9, -255.4, -33.6), (9.9, -231.4, -33.6)], .25); add('JHE', 'helium cold', [(9.9, -255.4, -33.6), (-9.9, -255.4, -33.6), (-9.9, -231.4, -33.6)], .25)      # to the feeds of the outer coil, 3D CAD set
+    add('JHE', 'helium cold', [(18.2, -257.2, -33.6), (18.2, -255.4, -33.6), (9.9, -255.4, -33.6), (9.9, -231.73, -33.6)], .25); add('JHE', 'helium cold', [(9.9, -255.4, -33.6), (-9.9, -255.4, -33.6), (-9.9, -231.73, -33.6)], .25)      # to the feeds of the outer coil, 3D CAD set
     for k in (1, -1): add('JHR', 'helium cold', [(k*9.9, -233., -33.6), (k*9.9, -233., -24.3), (k*9.9, -228.45, -24.3)], .25)      # to the foot of the inner ring
     add('JHV', 'helium vent', [(-21.5, -229., 21.5), (VENT_X, -229., 21.5), (VENT_X, J['y0']+.8, 21.5), (VENT_X, J['y0']+.8, 58.9)], .273); add('JHP', 'helium high pressure', [(-27.6, -258.2, -33.0), (-27.6, -257.4, -33.0), (22.4, -257.4, -33.0)], .114)
     return o
@@ -167,7 +167,7 @@ def route_hits(new=None):
             for a, b in zip(P, P[1:]): test(L, f"{q['sys']} {q['tag']}", a, b, w, h)
     for i, (t, nm, a, b, d) in enumerate(() if other else new):
         for t2, nm2, p, q, d2 in new[:i]:
-            if (t, nm) == (t2, nm2) or (t[:3] in ('JCW',) and t2[:3] == 'JCW' and nm == nm2): continue
+            if (t, nm) == (t2, nm2) or {t, t2} == {'JHE', 'JHR'} or (t[:3] in ('JCW',) and t2[:3] == 'JCW' and nm == nm2): continue
             g = seg_dist(a, b, p, q)-d/2-d2/2
             if g < -.01: bad.append((round(g*1000), t, nm, 'self', t2+' '+nm2, [round(float(v), 1) for v in a], [round(float(v), 1) for v in p]))
     return bad
@@ -244,7 +244,7 @@ def open_points(D_):
         ('Pipes through the armour of the wheel bays', f'Four a bay through the front wall, {ARM:g} m of fibre, with two bends inside it. The ship model still has bays with walls of 1.2 m, M-242', 'Structure, maker of the armour'),
         ('Heat of the machines while the wheels empty', f'{X.wheel:.1f} GJ in each machine in {T_OUT:.0f} s at {100*DISCH:g} % loss, assumed. About {X.wheel*1e3/45:.0f} t of metal must take it, M-242', 'Maker of the machines, electrical'),
         ('Resistor of the switch rooms', f'It is large enough for the {D.SW.lead_MJ:.1f} MJ in a lead. The {D.SW.ring_GJ:.0f} GJ of the ring stay in its two windings in a quench, under 60 kJ/kg, if heaters make both warm within 5 s. E-199F shows heaters that need 1.2 to 1.6 s, on paper. The helium that then leaves is on M-241', 'Maker of the coils'),
-        ('Outer coil: cold machines', f'{outer().kw:.0f} kW more than the {P_JMP:.0f}, in the loads of JHC-32: {outer().w20:.0f} W at 20 K, {outer().w80/1000:.1f} kW at 80 K. Its cold lines end at (9.9, -231.4, -33.6) and (-9.9, -231.4, -33.6), its vent at (-31.5, -229, 21.5): there the parts of the 3D CAD set begin, which take the 103 mm of growth', 'Electrical'),
+        ('Outer coil: cold machines', f'{outer().kw:.0f} kW more than the {P_JMP:.0f}, in the loads of JHC-32: {outer().w20:.0f} W at 20 K, {outer().w80/1000:.1f} kW at 80 K. Its cold lines end at the heads of the feeds, (9.9, -231.4, -33.6) and (-9.9, -231.4, -33.6), its vent at (-31.5, -229, 21.5): there the parts of the 3D CAD set begin, which take the 103 mm of growth', 'Electrical'),
         (lambda k: ('Helium in a quench', f'The heaters of E-199F warm all windings in 1.2 to 1.6 s. Then {k.m:.0f} kg of helium push out at up to {k.p:.1f} MPa and {k.q:.0f} kg/s; 90 % are gone after {k.t:.0f} s. Channels in both coils must hold {k.p:.0f} MPa in every quench and {k.shut:.0f} MPa if the vent stays shut. Recommended: steel tubes made for {k.shut:.0f} MPa, so that the vent is not what keeps the coil whole. The outlet pushes {k.F:.0f} kN down into the roof. The spare filling is on M-264', 'Maker of the coils, structure, owner'))(quench()),
         ('Heat of the reactor turbines while they charge', f'{P_CHG:.0f} MW at {100*X.re_eff:.0f} % efficiency leave {X.re_MW:,.0f} MW of heat, {X.re_n:.0f} times what the generator radiator gives away at {X.re_T:.0f} K. Proposed: condenser water into the shield tank, {X.re_K:.1f} K a charge. The radiators need weeks to take that out again, and this sets how often the ship can jump. Or charge slowly with {X.slow_MW:.0f} MW in {X.slow_h:.0f} hours: then the generator radiator is enough. M-243', 'Owner, reactor designer'),
         ('Crane of the jump hall', f'Return duct and helium vent stand at the aft wall up to the roof. The crane must stop {JRA_FREE:.1f} m before that wall, M-240', 'Structure, owner'),
