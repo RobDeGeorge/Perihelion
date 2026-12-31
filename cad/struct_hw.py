@@ -31,7 +31,7 @@ say(f'So the walls are made like the roofs of S-155: two plates with webs every 
 say('The garden shows no rib. On port and starboard the wall stands between garden and water tank, 2.4 of 3.0 m. To the cargo hold there are only 0.8 m, so that wall has the thickest plates. The help of the hold roof at +20 is not counted. At the stern it starts over deck 21. Below, where decks touch the garden, bulkhead PB1 holds the pressure from deck to deck.')
 say('Not on this sheet, since they have steel already: reactor hall to heat exchangers (double wall, S-132), oxygen rooms to jump hall (S-143), the walls at the pylon spar (S-147), the wall behind the jump hall. Spine bays and sensor bays: S-159.')
 say('Doors and gates go through both plates in a tunnel with walls of 25 mm between two webs: free width up to 2.9 m without cutting a web. A wider gate cuts webs and gets a frame of 50 mm. Things that hang on these walls, cranes and galleries, sit on the webs, every 3.0 m.')
-say('Pipes and ducts may cross these walls between two webs. Risers that already stand in the space may stay, between two webs, through round holes with a ring in the webs they meet, up to 0.6 m; larger ones need a place of their own.')
+say('Pipes and ducts may cross these walls between two webs. Risers that already stand in the space may stay, between two webs, through round holes with a ring in the webs they meet, up to 0.6 m; larger ones need a place of their own. The sodium risers have a shaft of their own in EW1, x 33 to 38, S-161.')
 say(f'Together {AT:,.0f} m² and about {round(WT, -2):,.0f} t.')
 MYH = CHECKS[N0:]; bad = [c for c in MYH if c[2] > c[3]]
 if __name__ == '__main__':
