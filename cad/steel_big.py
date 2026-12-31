@@ -6,14 +6,14 @@ BLUE, RED, SOFT, BR, WET = '#1f5f99', '#b3261e', '#5b6b78', '#7a4a1e', '#dcecf6'
 P2 = lambda *q: Polygon(q)
 def bar(ax, a, b, w, fc='#a9c6dd', ec=BLUE, z=5, lw=.2):
     d = np.array(b, float)-np.array(a, float); n = np.array((-d[1], d[0]))/np.hypot(*d)*w/2; a, b = np.array(a), np.array(b); draw(ax, Polygon([a-n, b-n, b+n, a+n]), fc, ec, lw, z)
-def working(s, x, y, heads, wd, low=18):
+def working(s, x, y, heads, wd, low=18, gap=1.8):
     s.t(x, y, 'Working', 10, w='bold'); y -= 7
     for h in heads:
         i = next(i for i, l in enumerate(W.LINES) if l.startswith('#'+h))
         if len(heads) > 1: s.t(x, y, W.LINES[i].lstrip('#0123456789 '), 8, w='bold', va='top'); y -= 5
         for m in itertools.takewhile(lambda l: not l.startswith('#'), W.LINES[i+1:]):
             for l in textwrap.wrap(m, wd): s.t(x, y, l, 8, va='top'); y -= 4.5
-            y -= 1.8
+            y -= gap
     if y < low: print('WORKING OFF THE SHEET', heads, y)
     return y
 CH_ = lambda x, y, s, q: s.table(x, y, [('Member', 58, 'l'), ('Check', 66, 'l'), ('Found', 20, 'r'), ('Limit', 20, 'r'), ('Unit', 13, 'l'), ('Use', 13, 'r')], [(a, b, f'{d:,.0f}', f'{c:,.0f}', u, f'{d/c:.0%}') for a, b, d, c, u in q], 6.6, head='Checks')
@@ -96,5 +96,5 @@ def propellant(pdf):
     for x in (-26., 0., 26.): c = T(x, -288.6); draw(b, Point(*c).buffer(W.RB), '#e3eefa', BLUE, .4, 3); label(b, *c, f'O2\n{W.mb:,.0f} t', 2.4, INK, 9, box_=False)
     label(b, -244, 24, 'Upper oxygen room drawn, floor at +8.\nThe lower one, floor at -36, has nine drums.', 2.2, SOFT, 9); s.bar(40, 256, 440); s.bow(200, 256); s.bar(262, 256, 600)
     y = s.table(470, 548, [('Hydrogen tank', 26, 'l'), ('Radius', 16, 'r'), ('Height', 16, 'r'), ('m³', 18, 'r'), ('t', 14, 'r'), ('Legs', 12, 'r'), ('kN a leg', 18, 'r'), ('Shell, MPa', 20, 'r')], [(f"{i+1}, x ±{q['x']}, y {q['y']}", f"{q['r']:.1f}", f"{2*q['t']+q['r']:.0f}", f"{q['vol']:,.0f}", f"{q['m']:,.0f}", q['legs'], f"{q['N']:,.0f}", f"{q['sh']:.0f}") for i, q in enumerate(W.PT)], 6.6, head='Hydrogen tanks, one of each on either side')
-    CH_(470, y-18, s, [c for c in W.OWN if c[0].split()[0] in ('CC4', 'CC5', 'FL8', 'FL8,', 'CP4', 'CP4,', 'CP5', 'Hydrogen', 'Leg', 'Oxygen', 'Basin,', 'Rack', 'Ball,', 'Header')]); basin(s); screen(s); under(s); working(s, 24, 236, ['14'], 176); working(s, 292, 236, ['15'], 112)
+    CH_(470, y-18, s, [c for c in W.OWN if c[0].split()[0] in ('CC4', 'CC5', 'FL8', 'FL8,', 'CP4', 'CP4,', 'CP5', 'Hydrogen', 'Leg', 'Oxygen', 'Basin,', 'Rack', 'Ball,', 'Header')]); basin(s); screen(s); under(s); working(s, 24, 236, ['14'], 176, gap=.8); working(s, 292, 236, ['15'], 112)
     s.notes(['#What this is', 'The three heavy things round the reactor that are not water for people: the empty cistern, the hydrogen and the oxygen.', '#How it stands', 'The double wall of the reactor hall ends on the cistern. Two rows of its columns become much stronger.', '#For the owner', f'The tanks hold {W.MR:.1f} times as much oxygen as hydrogen. If the engines burn the two, about six is right. See the working.', '#Not covered', 'Boil-off (set M), tanks that shake when the engines start, the empty tank with the way in, and the feet of the rack OP1. The floors at -36 and +8: S-154.']); s.save(pdf)
