@@ -348,12 +348,12 @@ def power_rooms(z):
                     else: on[l.room].add(sd)
     return on, near
 def spine_b():
-    """13.8 kV cables that leave the corridors. B: down the aft riser to deck 23, over the cross corridor, under the corridor floor through the jump drive hall, along the port cargo bays under their gallery in a duct with 2 h lining, and through the wall behind the cross corridor at y 160. A: from the floor of its switchgear room down a shaft of its own to the starboard way of deck 23. The aft tie goes through the wall between the two switchgear rooms"""
+    """13.8 kV cables that leave the corridors, and the four feeders of the generators from the reactor hall. B: down the aft riser to deck 23, over the cross corridor, under the corridor floor through the jump drive hall, along the port cargo bays under their gallery in a duct with 2 h lining, and through the wall behind the cross corridor at y 160. A: from the floor of its switchgear room down a shaft of its own to the starboard way of deck 23. The aft tie goes through the wall between the two switchgear rooms"""
     import elec_model as EM, elec_tube as ET; x = EM.SPINE_X; t = 'MV-23-B/spine'; s = '13.8 kV B'; rx, ry = EM.riser_spot('R', 'duct', .16); b = ET.AFT; y1 = EM.SPINE_Y; o = []
     o += [R.run(s, 'MV-RR-B', [(rx, ry, 68+T_MV), (rx, ry, T_MV)], w=.1, h=.1), R.run(s, t, [(rx, ry, T_MV), (rx, b, T_MV), (x, b, T_MV), (x, b, 2.0)], w=.14, h=.06), R.run(s, t, [(x, b, 2.0), *ET.way_b(x, ET.MV_X, EM.BAY_Z, EM.BAY_Y[0])[::-1], (x, EM.BAY_Y[1], EM.BAY_Z), (x, EM.BAY_Y[1], 2.0), (x, y1, 2.0)], w=.2, h=.2), R.run(s, t, [(x, y1, 2.0), (x, y1, T_MV), (x, 160.-.99, T_MV)], w=.14, h=.06)]
     ax, ay = EM.SHAFT_A; o += [R.run('13.8 kV A', 'MV-RA-A', [(ax, ay, 68.), (ax, ay, T_MV), (ax, ay+.6, T_MV), (ax+.99, ay+.6, T_MV)], w=.1, h=.1)]
     a, b_ = (EM.room(EM.MSG[q]).fp.centroid for q in 'AB'); o += [R.run('13.8 kV A', 'MV-06-TIE', [(.9, a.y, 68+3.3), (-.9, b_.y, 68+3.3)], w=.14, h=.06)]
-    return o
+    import elec_cells as CE; return o+CE.runs()      # the four feeders of the generator cells
 def clashes(rs, only=None):
     """[(depth, run i, piece i, run j, piece j, overlap)] of the runs of one deck"""
     G = [(i, n, *q) for i, r in enumerate(rs) for n, q in enumerate(shapes(r))]
@@ -408,7 +408,7 @@ def power():
             if b.z == z: k = ('bus', b.tag); go(b.tag, place(EM.room(Q[b.board].room)), k, 'busway '+b.side, b.tag+'/in', 1.0, b.w/1000, .10, T_BUS); u = M['DF'][b.board].uss; rr = None if b.own_deck else near_riser(z, riser_point(u[4], u[-1], z)); rr and go(b.tag, place(rr), k, 'busway '+b.side, b.tag+'/out', 1.0, b.w/1000, .10, T_BUS)
         for w in M['CW'].values():
             if w.z == z: k = ('bus', w.tag); go(w.tag, place(EM.room(M['S'][w.uss].room)), k, 'busway '+w.side, w.tag+'/in', 1.0, .165, .10, T_BUS)
-        mvr = [(r_, s) for d in (EM.MSG, EM.TSG) for s, r_ in d.items()]+[(EM.SUB[g][s], s) for g in EM.SUB for s in 'AB']+[(r_, s) for s, r_ in EM.EPU.items()]+[(r_, k[0]) for k, r_ in EM.GEN.items()]
+        mvr = [(r_, s) for d in (EM.MSG, EM.TSG) for s, r_ in d.items() if r_ != EM.MSG['A']]+[(EM.SUB[g][s], s) for g in EM.SUB for s in 'AB' if EM.SUB[g][s] != EM.MSG['A']]+[(r_, s) for s, r_ in EM.EPU.items()]
         for rid, s in dict.fromkeys(mvr):
             if rid in rs and ('mv', s) in S: go(rid, place(rs[rid]), ('mv', s), '13.8 kV '+s, f'MV-{rid}', 1.3, .14, .06, T_MV)
         for rid, sd in el.items():                                                                  # ladders into the electrical rooms

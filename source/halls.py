@@ -62,7 +62,7 @@ SPACES = [
     h('Upper engine plant', -44, 44, -425, -388, 32, 52, 'hall', 'Pump and tanks for the upper thruster. Reached from stairs L on deck 15.', built=True),
     h('Lower engine plant', -44, 44, -425, -388, -48, -32, 'hall', 'Pumps for the two lower thrusters, flywheels and the bilge. Reached from stairs L on deck 35.', built=True),
     h('Heat exchanger hall', 37, 83, -384, -304, -24, 24, 'hall', 'Takes heat from the reactor out to the fins and pylons. The spar of the aft pylon parts it into a hot and a cold bay, each reached from the reactor gallery on deck 23.', True, True),
-    h('Jump drive', -38, 38, -262, -190, -36, 40, 'hall', 'A ring 59 m across that stands round the main corridor, with six turning hoops. Reached from four doors on the main corridor on deck 23.', built=True),
+    h('Jump drive', -38, 38, -262, -190, -36, 40, 'hall', 'Two rings that stand round the main corridor: one 59 m across with six turning hoops inside it, and round that a second coil, 72 m across. Reached from four doors on the main corridor on deck 23.', built=True),
     h('Energy store', 152, 180, -150, -100, -36, -8, 'hall', 'Eight flywheels in armoured bays that hold half the energy for one jump, in the nose of the nacelle, more than 80 m from the hydrogen. Reached from the nacelle drive hall on decks 26 and 32.', True, True),
     h('Shield tank', -57, 57, -384, -306, 36, 56, 'tank', 'Water between the reactor and the crew rooms above it. A dry glass tunnel with a dome leads into it from the gallery of the upper engine plant on deck 13.', built=True),
     h('Coolant cistern', -60, 60, -384, -304, -48, -36, 'tank', 'Kept empty, so that the reactor can be drained into it in an emergency. Reached from the lower engine plant on deck 35.', built=True),

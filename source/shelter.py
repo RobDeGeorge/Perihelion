@@ -4,10 +4,23 @@ from coreroom import *
 HX, HY = 7.05, 6.; WALL_Y = -HY+.06; Y1 = HY-.08
 MUSTARD = (.80, .52, .10); QUILT = (.60, .56, .46); NAVYS = (.06, .10, .20); TANG_ = (.84, .32, .06); TEALS = (.06, .32, .34); ROSEY = (.68, .24, .24); CREAMY = (.82, .77, .64); ASH_ = (.24, .26, .29)
 COLOUR = {'w': [1, .84, .60], 'c': [.86, .93, 1], 'r': [1, .30, .16]}
+DESK = CLOCK = M(); BACKREST = None; WEST_IN = 0.                                  # moved by configure() in the rooms beside stairs T
 CX, CY = 0., 1.0                                                                 # middle ring of seats round the water column
+def places(i):
+    """where the storm desk and the clock of this shelter hang"""
+    import notch; x0, x1, y1 = notch.NOTCH[i]
+    if i == '09TC02': return DESK, CLOCK
+    if i == '06TC02': return T(.18, y1-WALL_Y), CLOCK
+    t = T(x0+WALL_Y, (-HY+y1)/2-3.86, math.pi/2); return t, t
+def configure(i):
+    """rooms beside stairs T (notch.py): the storm desk moves to the walls of the shaft"""
+    global DESK, CLOCK, BACKREST, WEST_IN, SPIN
+    if i == '09TC02': WEST_IN = .31; return
+    DESK, CLOCK = places(i)
+    BACKREST = i; SPIN = [(n, f, CLOCK @ m) for n, f, m in SPIN]
 def room(s, col):
     s.fine = (.9, 1.4); shell(s, col, HX, HY, CREAMY, NAVYS, TANG_, (FLOOR, (.58, .56, .52)), SKIN, ((.50, .46, .37), NAVYS, ASH_), ((-5.1, .09, TANG_), (5.0, .09, TEALS)), 2.7, .46)
-    quilt(s); benches(s, col); bunks_(s, col); ring_(s, col); stores_(s, col); storm(s, col); games(s, col); floor_(s)
+    quilt(s); benches(s, col); bunks_(s, col); ring_(s, col); stores_(s, col); put(storm, s, col, DESK); put(clock_, s, None, CLOCK); signs(s); games(s, col); floor_(s)
 def quilt(s):
     """buttoned padding over the walls between the benches and the lockers"""
     def pad_(m, L, z0, z1, nx, nz, c):
@@ -15,7 +28,7 @@ def quilt(s):
         for i in range(nx):
             for j in range(nz): x, z = (i+.5-nx/2)*L/nx, z0+(j+.5)*(z1-z0)/nz; w, h = L/nx/2, (z1-z0)/nz/2; g = lambda u, v, x=x, z=z: V((x+w*(2*u-1), -.012-.10*(math.sin(math.pi*u)*math.sin(math.pi*v))**.45, z+h*(2*v-1))); surf(s, g, 5, 4, CLOTH, shade(c, (1, .93)[(i+j) % 2]))
         s.mat(M())
-    pad_(side('W', -.2, HX, HY), 11.0, 1.02, 2.62, 13, 2, QUILT); pad_(side('E', 1.9, HX, HY), 7.6, 1.02, 2.62, 9, 2, QUILT)
+    pad_(T(WEST_IN, 0) @ side('W', -.2, HX, HY), 11.0, 1.02, 2.62, 13, 2, QUILT); pad_(side('E', *((2.85, HX, HY) if BACKREST == '08TC02' else (1.9, HX, HY))), 5.6 if BACKREST == '08TC02' else 7.6, 1.02, 2.62, 7 if BACKREST == '08TC02' else 9, 2, QUILT)
 def floor_(s):
     for r0, r1, c in ((1.95, 2.10, TANG_), (2.25, 2.32, MUSTARD)): [s.face([(CX+r*math.cos(a), CY+r*math.sin(a), .006) for a, r in ((t, r0), (t, r1), (u, r1), (u, r0))], PAINT, c) for t, u in [(2*math.pi*i/56, 2*math.pi*(i+1)/56) for i in range(56)]]
     quad(s, -.55, -5.2, -.47, -1.35, .006, PAINT, TANG_); quad(s, .47, -5.2, .55, -1.35, .006, PAINT, TANG_)
@@ -25,7 +38,7 @@ def seat(s, x, y, a, c, strap=True):
     s.mat(M())
 def benches(s, col):
     """fold-out jump seats down both side walls: twenty-two places"""
-    for q, (m, n, c) in enumerate(((side('W', -.35, HX, HY), 14, TEALS), (side('E', 2.6, HX, HY), 8, TEALS))):
+    for q, (m, n, c) in enumerate(((T(WEST_IN, 0) @ side('W', -.35, HX, HY), 14, TEALS), (side('E', *((3.0, HX, HY) if BACKREST == '08TC02' else (2.6, HX, HY))), 7 if BACKREST == '08TC02' else 8, TEALS))):
         L = n*.72; cbox(col, (-L/2, -.62, 0), (L/2, 0, .50), m); s.mat(m); box(s, (0, -.30, .20), (L, .52, .34), PAINT, NAVYS, .01); [box(s, ((i+.5-n/2)*.72, -.562, .20), (.64, .012, .26), PAINT, shade(NAVYS, 1.7), .003) for i in range(n)]; box(s, (0, -.08, 2.72), (L, .14, .07), PAINT, TANG_); s.mat(M())
         for i in range(n): w = m @ T((i+.5-n/2)*.72, -.0, math.pi); A = At(s, w); seat(A, 0, 0, 0, (TANG_, TEALS, MUSTARD)[(i*2+q) % 3]); s.mat(m); text(s, str(i+1+14*q), .10, ((i+.5-n/2)*.72, -.0725, 2.715), EAST, UP, PAINT, WHT, 1) if False else None; s.mat(M())
 def bunks_(s, col):
@@ -49,9 +62,12 @@ def stores_(s, col):
 def storm(s, col):
     """starboard of the door: storm desk, with a big round clock whose hand is a moving part"""
     y = WALL_Y; a, b = 1.45, 4.55; solid(s, col, (a, y, 0), (b, y+.62, .80), PAINT, NAVYS, .012); box(s, ((a+b)/2, y+.33, .82), (b-a+.06, .70, .04), PAINT, CREAMY, .01); display(s, 'weather', (2.10, y, 1.70), F_N, UP, 1.10, .86, 9); display(s, 'muster', (3.18, y, 1.70), F_N, UP, .82, .86, 7); display(s, 'life', (4.08, y, 1.70), F_N, UP, .72, .72, 6); [keys(s, (a+.6+i*.95, y+.33, .842), WEST, NORTH, .52, .20, 9, 4, .4) for i in range(3)]; [box(s, (a+.52+i*1.03, y+.624, .42), (.96, .012, .66), PAINT, shade(NAVYS, 1.7), .004) for i in range(3)]; swivel(s, col, 2.6, y+1.05, math.pi-.2, TANG_, True); s.mat(M())
-    x, z = 5.75, 1.75; cyl(s, (x, y, z), (x, y+.06, z), .52, None, 44, PAINT, TANG_); cyl(s, (x, y+.06, z), (x, y+.064, z), .47, None, 44, PAINT, WHT); seg = ((0, .62, GREEN_S), (.62, .84, MUSTARD), (.84, 1., (.72, .08, .05)))
+def clock_(s):
+    y = WALL_Y; x, z = 5.75, 1.75; cyl(s, (x, y, z), (x, y+.06, z), .52, None, 44, PAINT, TANG_); cyl(s, (x, y+.06, z), (x, y+.064, z), .47, None, 44, PAINT, WHT); seg = ((0, .62, GREEN_S), (.62, .84, MUSTARD), (.84, 1., (.72, .08, .05)))
     for a0, a1, c in seg: n = 14; A = [math.pi*1.25-(math.pi*1.5)*(a0+(a1-a0)*i/n) for i in range(n+1)]; [s.face([(x-r*math.cos(t), y+.0665, z+r*math.sin(t)) for t, r in ((p, .30), (p, .44), (q, .44), (q, .30))][::-1], PAINT, c) for p, q in zip(A, A[1:])]
-    text(s, 'STORM', .10, (x, y+.0665, z-.22), F_N, UP, PAINT, BLK, 1); text(s, 'CALM', .05, (x+.30, y+.0665, z-.36), F_N, UP, PAINT, BLK, 1); text(s, 'HIDE', .05, (x-.30, y+.0665, z-.36), F_N, UP, PAINT, BLK, 1); wall_clock(s, 1.10, HY, 2.42, 'STORM TIME', 2, 15)
+    text(s, 'STORM', .10, (x, y+.0665, z-.22), F_N, UP, PAINT, BLK, 1); text(s, 'CALM', .05, (x+.30, y+.0665, z-.36), F_N, UP, PAINT, BLK, 1); text(s, 'HIDE', .05, (x-.30, y+.0665, z-.36), F_N, UP, PAINT, BLK, 1)
+def signs(s):
+    wall_clock(s, 1.10, HY, 2.42, 'STORM TIME', 2, 15)
     s.mat(side('S', -3.9, HX, HY)); box(s, (0, -.012, 1.80), (3.0, .022, 1.0), PAINT, NAVYS); [text(s, t, q, (0, -.0245, z), EAST, UP, PAINT, c, 1) for t, q, z, c in (('WHEN THE BELL GOES', .15, 2.12, WHT), ('1 WALK   2 SIT   3 STRAP IN', .125, 1.86, MUSTARD), ('4 DO NOT TELL GHOST STORIES', .10, 1.64, WHT), ('(this means you, Okafor)', .075, 1.46, ROSEY))]; s.mat(M())
 GREEN_S = (.16, .46, .22)
 GX, GY = -2.9, -2.6
@@ -65,21 +81,23 @@ def bed(s, x, y, a, c, k, who=True):
 def balloon(s, x, y, z, c, tie): lob(s, (x, y, z), (.135, .135, .17), PAINT, c, 14, 9); cyl(s, (x, y, z-.19), (x, y, z-.165), .02, .006, 8, PAINT, c); tube(s, [(x, y, z-.18), ((x+tie[0])/2+.05, (y+tie[1])/2, (z+tie[2])/2), tie], .003, WHT, 4)
 def setting(s, kind):
     k = random.Random(ord(kind)); C = (TANG_, TEALS, MUSTARD, ROSEY)
-    if kind == 'A': mugs(s, [(4.1, WALL_Y+.45, .842), (GX+.12, GY+.30, .757)], (TANG_, TEALS)); [box(s, (5.9, -2.6+.0*i, .22+i*.44), (.70, .50, .42), PAINT, (TANG_, TEALS, MUSTARD)[i], .03) for i in range(3)]; [label(s, (5.545, -2.6, .24+i*.44), F_W, .40, ('MASKS', 'LIGHTS', 'RADIO')[i], WHT, BLK, .065) for i in range(3)]; cone(s, 6.5, -5.4)
+    if kind == 'A':
+        def spare(q): [box(q, (5.9, -2.6, .22+i*.44), (.70, .50, .42), PAINT, (TANG_, TEALS, MUSTARD)[i], .03) for i in range(3)]; [label(q, (5.545, -2.6, .24+i*.44), F_W, .40, ('MASKS', 'LIGHTS', 'RADIO')[i], WHT, BLK, .065) for i in range(3)]
+        mugs(s, [tuple(DESK @ V((4.1, WALL_Y+.45, .842))), (GX+.12, GY+.30, .757)], (TANG_, TEALS)); put(spare, s, None, T(.55, 1.2) if BACKREST else M()); cone(s, 6.5, -5.4)
     elif kind == 'B':
-        [bed(s, x, y, a, C[i % 4], k, i % 3 != 2) for i, (x, y, a) in enumerate(((2.9, 1.6, .15), (3.85, 1.4, -.05), (4.85, 1.6, .10), (3.1, -1.3, 1.5), (3.2, -2.35, 1.62), (-3.2, 1.3, -.1), (-4.2, 1.2, .08)))]; [pillow(s, x, y, .01, a, C[i % 4], .20, .8) for i, (x, y, a) in enumerate(((1.5, -.6, .4), (-1.5, -.4, 2.), (-1.8, 2.6, 1.)))]
+        [bed(s, x, y, a, C[i % 4], k, i % 3 != 2) for i, (x, y, a) in enumerate(((2.9, 1.6, .15), (3.85, 1.4, -.05), (4.85, 1.6, .10), *(((5.45, -2.3, 0.), (6.4, -2.4, .08)) if BACKREST == '06TC02' else ((3.1, -1.3, 1.5), (3.2, -2.35, 1.62))), (-3.2, 1.3, -.1), (-4.2, 1.2, .08)))]; [pillow(s, x, y, .01, a, C[i % 4], .20, .8) for i, (x, y, a) in enumerate(((1.5, -.6, .4), (-1.5, -.4, 2.), (-1.8, 2.6, 1.)))]
         for x, y in ((2.3, .5), (-2.5, 2.4), (GX+.1, GY+.3)): z = .757 if y < -1 else .0; cyl(s, (x, y, z), (x, y, z+.04), .08, None, 16, PAINT, NAVYS); cyl(s, (x, y, z+.04), (x, y, z+.20), .055, None, 16, BAY, OFF); cyl(s, (x, y, z+.20), (x, y, z+.24), .08, .04, 16, PAINT, NAVYS)
-        stores.bear(s, 3.05, 2.35, .20, .2); s.mat(M()); cabin.cat(s, 4.75, 1.0, .235); mugs(s, [(2.05, .9, .0), (-2.2, .9, 0), (3.4, WALL_Y+.45, .842)], C); cabin.guitar(s, -5.75, 5.0-.0, .5) if False else None; [book(s, x, y, .002, a, c) for x, y, a, c in ((2.3, 2.2, .5, ROSEY), (-2.4, .5, 1.2, TEALS))]; s.mat(M()); note(s, side('S', 6.6, HX, HY) @ M.Translation((0, 0, 1.70)) if False else T(3.0, -HY+.06, math.pi, 2.42), ('HOUR 31',), MUSTARD, .50, .16, BLK, .09)
+        stores.bear(s, 3.05, 2.35, .20, .2); s.mat(M()); cabin.cat(s, 4.75, 1.0, .235); mugs(s, [(2.05, .9, .0), (-2.2, .9, 0), tuple(DESK @ V((3.4, WALL_Y+.45, .842)))], C); cabin.guitar(s, -5.75, 5.0-.0, .5) if False else None; [book(s, x, y, .002, a, c) for x, y, a, c in ((2.3, 2.2, .5, ROSEY), (-2.4, .5, 1.2, TEALS))]; s.mat(M()); note(s, side('S', 6.6, HX, HY) @ M.Translation((0, 0, 1.70)) if False else T(3.0, -HY+.06, math.pi, 2.42), ('HOUR 31',), MUSTARD, .50, .16, BLK, .09)
     else:
         x, y = GX, GY; cyl(s, (x+.05, y-.05, .757), (x+.05, y-.05, .77), .20, None, 26, PAINT, WHT); [cyl(s, (x+.05, y-.05, a), (x+.05, y-.05, b), r, None, 26, PAINT, c) for a, b, r, c in ((.77, .87, .165, (.36, .17, .08)), (.87, .895, .170, (.90, .60, .66)), (.895, .97, .11, (.36, .17, .08)), (.97, .99, .115, (.90, .60, .66)))]
         for i in range(8): t = 2*math.pi*i/8; q = (x+.05+.075*math.cos(t), y-.05+.075*math.sin(t)); cyl(s, (*q, .99), (*q, 1.05), .006, None, 6, PAINT, C[i % 4]); lob(s, (*q, 1.066), (.007, .007, .014), BAY, OFF, 6, 4)
-        for (p, q, n) in (((-6.6, -5.0, 2.95), (0, -2.0, 2.85), 14), ((0, -2.0, 2.85), (6.6, -4.6, 2.95), 14), ((-6.6, 2.8, 2.95), (-.5, 1.0, 2.75), 12), ((.5, 1.0, 2.75), (6.6, 3.0, 2.95), 12)):
+        for (p, q, n) in (((-6.6, -5.0, 2.95), (0, -2.0, 2.85), 14), ((0, -2.0, 2.85), (4.1 if BACKREST == '08TC02' else 6.6, -4.6, 2.95), 14), ((-6.6, 2.8, 2.95), (-.5, 1.0, 2.75), 12), ((.5, 1.0, 2.75), (6.6, 3.0, 2.95), 12)):
             a, b = V(p), V(q); g = lambda u: a.lerp(b, u)-UP*.35*math.sin(math.pi*u); d = (b-a).normalized()
             for i in range(n): u = (i+.5)/n; o = g(u); tri = [o-d*.12, o+d*.12, o-UP*.26]; s.face(tri, CLOTH, C[i % 4]); s.face(tri[::-1], CLOTH, C[i % 4]); cyl(s, g(i/n), g((i+1)/n), .004, None, 4, PAINT, WHT, False)
         [balloon(s, *p, C[i % 4], t) for i, (p, t) in enumerate((((-3.9, -2.4, 2.1), (x-.9, y+.3, .76)), ((-3.65, -2.9, 2.35), (x-.9, y+.3, .76)), ((-4.1, -2.75, 1.9), (x-.9, y+.3, .76)), ((-1.8, -2.2, 2.2), (x+.9, y+.3, .76)), ((-1.65, -2.6, 1.95), (x+.9, y+.3, .76)), ((1.0, .4, 2.3), (.9, .5, .54)), ((1.25, .7, 2.05), (.9, .5, .54))))]
         s.mat(side('S', -3.9, HX, HY)); extrude(s, [(-1.75, -.06, 2.72), (1.75, -.06, 2.72), (1.75, -.06, 2.36), (-1.75, -.06, 2.36)], (0, -.004, 0), CLOTH, WHT); text(s, 'HAPPY BIRTHDAY MAYA', .20, (0, -.0665, 2.54), EAST, UP, PAINT, ROSEY, 1); s.mat(M())
         for i, (X, Y, c, r) in enumerate(((x+1.35, y+.35, TEALS, TANG_), (x+1.55, y-.15, MUSTARD, ROSEY), (x+1.3, y-.45, ROSEY, WHT))): h = (.30, .22, .16)[i]; s.mat(T(X, Y, i*.5)); box(s, (0, 0, h/2), (.32, .28, h), PAINT, c, .006); box(s, (0, 0, h/2), (.05, .286, h+.006), PAINT, r); box(s, (0, 0, h/2), (.326, .05, h+.006), PAINT, r); [torus(s, (e*.05, 0, h+.035), EAST, UP, .04, .010, r, 12, 5) for e in (-1, 1)]; s.mat(M())
-        [cyl(s, (a, b, .757), (a, b, .764), .10, None, 20, PAINT, WHT) for a, b in ((x-.7, y+.34), (x+.02, y+.36), (x-.7, y-.36))]; [cyl(s, (a, b, h), (a, b, h+.17), .07, .004, 14, PAINT, c) for a, b, h, c in ((x+.80, y-.02, .757, TANG_), (2.6, WALL_Y+.4, .842, ROSEY))]; mugs(s, [(x-.25, y+.40, .757), (x+.3, y+.38, .757), (x-.3, y-.40, .757)], C)
+        [cyl(s, (a, b, .757), (a, b, .764), .10, None, 20, PAINT, WHT) for a, b in ((x-.7, y+.34), (x+.02, y+.36), (x-.7, y-.36))]; [cyl(s, (a, b, h), (a, b, h+.17), .07, .004, 14, PAINT, c) for a, b, h, c in ((x+.80, y-.02, .757, TANG_), (*(DESK @ V((2.6, WALL_Y+.4, .842))), ROSEY))]; mugs(s, [(x-.25, y+.40, .757), (x+.3, y+.38, .757), (x-.3, y-.40, .757)], C)
         s.mat(M()); [quad(s, a, b, a+.045, b+.03, .008, PAINT, c) for a, b, c in [(x+k.gauss(0, 1.4), y+k.gauss(0, 1.1), k.choice(C)) for _ in range(90)] if -HX+.7 < a < HX-.7 and -HY+.2 < b]
 def needle(s): box(s, (0, 0, .13), (.022, .006, .36), PAINT, BLK); cyl(s, (0, -.006, 0), (0, .010, 0), .035, None, 14, PAINT, BLK)
 SPIN = [('Swing_Z_4_24_StormNeedle', needle, M.Translation((5.75, WALL_Y+.072, 1.75)) @ M.Rotation(.95, 4, 'Y'))]

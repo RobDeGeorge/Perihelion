@@ -5,6 +5,10 @@ HX, HY = 7.05, 6.; WALL_Y = -HY+.06; Y1 = HY-.08
 AQUA = (.08, .34, .40); DEEP = (.04, .15, .22); SHELL = (.72, .75, .72); CORAL = (.82, .30, .14); RUBBERY = (.10, .11, .12); ALU = (.50, .54, .56); MUST_ = (.80, .54, .10)
 COLOUR = {'c': [.80, .95, 1], 'w': [1, .88, .68], 'b': [.30, .80, 1]}
 TX, TY_ = 3.55, (-1.35, 2.95); R = 1.55; TOP = 2.55
+SIGN = 5.35
+def configure(i):
+    """the room beside stairs T (notch.py)"""
+    global SIGN; SIGN = 4.1
 def room(s, col):
     s.fine = (.9, 1.4); shell(s, col, HX, HY, (.62, .68, .67), DEEP, CORAL, (FLOOR, (.56, .66, .68)), SKIN, ((.44, .50, .51), DEEP, RUBBERY), (), 2.7)
     tanks(s, col); aisle(s, col); header(s, col); skid(s, col); wall_(s, col)
@@ -48,7 +52,7 @@ def wall_(s, col):
     # tasting bar: a tap for every tank
     a, b = -4.3, -1.75; solid(s, col, (a, y, 0), (b, y+.50, .92), PAINT, WALNUT, .012); box(s, ((a+b)/2, y+.27, .94), (b-a+.06, .60, .045), PAINT, SHELL, .01); box(s, ((a+b)/2, y+.012, 1.45), (b-a, .024, .72), PAINT, AQUA); text(s, 'TASTE TEST', .15, ((a+b)/2, y+.0255, 1.70), F_N, UP, PAINT, WHT, 2)
     for i in range(4): x = b-.38-i*.60; cyl(s, (x, y+.02, 1.36), (x, y+.17, 1.36), .022, None, 10, PAINT, BRASS); pipe(s, [(x, y+.17, 1.36), (x, y+.23, 1.36), (x, y+.23, 1.25)], .018, BRASS); cyl(s, (x, y+.12, 1.38), (x, y+.12, 1.44), .012, None, 6, PAINT, BRASS); box(s, (x, y+.12, 1.45), (.10, .025, .025), PAINT, (AQUA, CORAL, MUST_, SHELL)[i], .005); text(s, f'TANK {i+1}', .055, (x, y+.0255, 1.52), F_N, UP, PAINT, WHT, 1); cyl(s, (x+.1, y+.38, .963), (x+.1, y+.38, 1.07), .032, .036, 14, GLASS, OFF, False); cyl(s, (x+.1, y+.38, .966), (x+.1, y+.38, 1.02), .030, None, 14, PAINT, (.30, .55, .62))
-    wall_clock(s, -1.15, HY, 2.42, 'BATH TIME', 7, 30); s.mat(side('S', 5.35, HX, HY)); box(s, (0, -.012, 1.80), (2.0, .022, .90), PAINT, WHT); [text(s, t, q, (0, -.0245, z), EAST, UP, PAINT, c, 1) for t, q, z, c in (('THIS WATER HAS BEEN DRUNK', .092, 2.05, DEEP), ('4,116 TIMES.', .15, 1.84, CORAL), ('IT IS FINE. IT IS VERY CLEAN.', .080, 1.60, DEEP))]; s.mat(M()); cbox(col, (0, 0, 0), (0, 0, 0)) if False else None
+    wall_clock(s, -1.15, HY, 2.42, 'BATH TIME', 7, 30); s.mat(side('S', SIGN, HX, HY)); box(s, (0, -.012, 1.80), (2.0, .022, .90), PAINT, WHT); [text(s, t, q, (0, -.0245, z), EAST, UP, PAINT, c, 1) for t, q, z, c in (('THIS WATER HAS BEEN DRUNK', .092, 2.05, DEEP), ('4,116 TIMES.', .15, 1.84, CORAL), ('IT IS FINE. IT IS VERY CLEAN.', .080, 1.60, DEEP))]; s.mat(M()); cbox(col, (0, 0, 0), (0, 0, 0)) if False else None
     for x in (-.30, .30): cyl(s, (x, y, 2.74), (x, y+.045, 2.74), .13, None, 24, PAINT, CORAL); cyl(s, (x, y+.045, 2.74), (x, y+.048, 2.74), .11, None, 24, PAINT, WHT); [box(s, (x+.09*math.cos(t), y+.049, 2.74+.09*math.sin(t)), (.012, .003, .012), PAINT, BLK) for t in [2*math.pi*i/10 for i in range(10)]]
 def fish(c, r=1.):
     """drawn swimming a circle round the middle of its node"""
@@ -61,7 +65,7 @@ def setting(s, kind):
     kind != 'B' and (cyl(s, (x4, y-.10, 1.32), (x4, y-.26, 1.32), .022, None, 8, PAINT, STEEL), wheel(s, (x4, y-.27, 1.32), SOUTH, .19, MUST_))
     if kind != 'C':
         cx, cy = TX-R+.36, TY_[0]; [tube(s, [(cx+dx, cy+dy, .63), (cx+dx+.03, cy+dy+.02, .85+h*.3), (cx+dx-.02, cy+dy-.02, .85+h*.7), (cx+dx+.02, cy+dy, .85+h)], .012, (.12, .42, .20), 5) for dx, dy, h in ((-.1, .38, .5), (-.05, .44, .3), (.05, -.40, .6), (.0, -.45, .35))]
-    if kind == 'A': mugs(s, [(3.0, WALL_Y+.40, .882)], (CORAL,)); board(s, 1.9, WALL_Y+.33, .882, .2); s.mat(M()); cone(s, .95, 4.4); note(s, T(-.0, 0) @ side('E', -4.6, HX, HY) @ M.Translation((0, 0, 1.6)), ('LAST DIP:', '3.41 M', 'ALL GOOD'), PAPER, .40, .36)
+    if kind == 'A': mugs(s, [(3.0, WALL_Y+.40, .882)], (CORAL,)); board(s, 1.9, WALL_Y+.33, .882, .2); s.mat(M()); cone(s, .95, 4.4); note(s, (T(5.11, -4.6, -math.pi/2) if SIGN < 5 else side('E', -4.6, HX, HY)) @ M.Translation((0, 0, 1.6)), ('LAST DIP:', '3.41 M', 'ALL GOOD'), PAPER, .40, .36)
     elif kind == 'B':
         px, py = x4, y-.75; out = [(px+(.95+.22*math.sin(3*t)+.12*math.sin(5*t+1))*math.cos(t)*1.35, py-.35+(.75+.15*math.sin(4*t))*math.sin(t)) for t in [2*math.pi*i/40 for i in range(40)]]; s.face([(a, min(b, y-.1), .009) for a, b in out], WATER)
         for i in range(9): t = .9*i/9; p = V((x4, y-.12-t*1.05, 1.32+.35*t-1.9*t*t)); q = V((x4, y-.12-(t+.1)*1.05, 1.32+.35*(t+.1)-1.9*(t+.1)**2)); q.z > .02 and cyl(s, p, q, .035+.02*i/9, .035+.02*(i+1)/9, 10, GLASS, OFF, False); q.z > .02 and cyl(s, p, q, .015, None, 6, PAINT, (.55, .75, .80), False)

@@ -508,6 +508,8 @@ GR-ENP-1,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the leve
 GR-ENP-2,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
 GR-ENP-3,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
 GR-ENP-4,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-RCF-1,Gas alarm repeater: healthy,network,,"Reactor hall, floor: shows the level and the words of the panels GR and IL-NA of the four cells"
+GR-RCF-2,Gas alarm repeater: healthy,network,,"Reactor hall, floor: shows the level and the words of the panels GR and IL-NA of the four cells"
 GR-PRS-5,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
 GR-PRP-5,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
 GR-OXU-5,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"

@@ -2493,11 +2493,3 @@ FSD-38HP01-S,38HP01,S,DOAS-38-1,2,shut
 FSD-38HP01-R,38HP01,R,DOAS-38-1,2,shut
 FSD-38HS01-S,38HS01,S,DOAS-38-1,2,shut
 FSD-38HS01-R,38HS01,R,DOAS-38-1,2,shut
-FSD-06RP04-US,06RP04,"fan coils, supply",06RP03,2,shut
-FSD-06RP04-UR,06RP04,"fan coils, return",06RP03,2,shut
-FSD-06RP07-US,06RP07,"fan coils, supply",06RP06,2,shut
-FSD-06RP07-UR,06RP07,"fan coils, return",06RP06,2,shut
-FSD-06RS04-US,06RS04,"fan coils, supply",06RS03,2,shut
-FSD-06RS04-UR,06RS04,"fan coils, return",06RS03,2,shut
-FSD-06RS07-US,06RS07,"fan coils, supply",06RS06,2,shut
-FSD-06RS07-UR,06RS07,"fan coils, return",06RS06,2,shut

@@ -103,8 +103,8 @@ def sources(z, kind='A'):
     return S
 def blk(i): return 'aft' if i[2] == 'R' else 'fwd'
 def tree(z, targets, kind='A'): T = R.tree(z, sources(z, kind), targets); [e.pop('q', 0) for e in T.edges.values()]; return T
-SODIUM_ROOMS = ('06RP04', '06RP07', '06RS04', '06RS07')          # turbine generators with sodium pipes: no water, no drain, no compressed air
-def fixtures_of(r): return {k: n for k, n in B.TYPES[r.type]['fixtures'].items()} if r.id not in SODIUM_ROOMS else {}
+FREE_ROOMS = ('06RP04', '06RP07', '06RS04', '06RS07')               # the generators have left these rooms for the reactor hall: reserve stores until the owner gives them a use. No fixtures, no compressed air; normal sprinklers and detectors
+def fixtures_of(r): return {k: n for k, n in B.TYPES[r.type]['fixtures'].items()} if r.id not in FREE_ROOMS else {}
 # ---- where the fixtures stand
 CELL = {'Crew cabin': {'WC': [(-4.20, -1.38, 90)], 'LAV': [(-2.95, -2.66, 0)], 'SH': [(-4.13, -2.45, 0)], 'SK': [(4.32, -1.20, 90)]},
         'Pilot cabin': {'WC': [(-4.20, -1.38, 90)], 'LAV': [(-2.95, -2.66, 0)], 'SH': [(-4.13, -2.45, 0)]},
@@ -256,7 +256,7 @@ def lane_fit(q, k, e):
     raise ValueError(f"deck {q['no']} {k}: {tries[-1]}")
 def deck(z, X):
     d = DK[z]; q = dict(z=z, no=d.no); rs = {r.id: r for r in d.rooms}; wet = [i for i, r in rs.items() if fixtures_of(r) and 'riser' not in r.type.lower()]; q['wet'] = wet; done = {v['no']: v for v in X['dk'].values()}; pa = PASS.get(d.no)
-    air = [i for i, r in rs.items() if AIR_ROOMS.get(r.type) and i not in SODIUM_ROOMS]; o2 = [i for i, r in rs.items() if r.type in O2_ROOMS]; n2 = [i for i, r in rs.items() if r.type in N2_ROOMS]; cond = [i for i, r in rs.items() if B.TYPES[r.type]['people'] and r.area != 'Bridge' and r.type != 'Crop hall' and i not in SODIUM_ROOMS]
+    air = [i for i, r in rs.items() if AIR_ROOMS.get(r.type) and i not in FREE_ROOMS]; o2 = [i for i, r in rs.items() if r.type in O2_ROOMS]; n2 = [i for i, r in rs.items() if r.type in N2_ROOMS]; cond = [i for i, r in rs.items() if B.TYPES[r.type]['people'] and r.area != 'Bridge' and r.type != 'Crop hall' and i not in FREE_ROOMS]
     fu = lambda j: {i: sum(FU(rs[i], k)[j]*c for k, c in fixtures_of(rs[i]).items()) for i in wet}; F = [fu(0), fu(1), fu(2)]; q['fu'] = F
     val = {'fc': F[0], 'fh': F[1], 'ft': F[2], 'ew': {i: fixtures_of(rs[i]).get('EW', 0) for i in wet}, 'du': {i: sum(FIX[k]['du']*c for k, c in fixtures_of(rs[i]).items()) for i in wet}, 'air': {i: AIR_ROOMS[rs[i].type] for i in air}, 'nair': {i: 1 for i in air}, 'no2': {i: 1 for i in o2}, 'nn2': {i: 1 for i in n2}, 'cd': {i: B.loads(rs[i])['latent']/2450 for i in cond}, 'ncd': {i: 1 for i in cond}}
     q['val'] = {k: dict(v) for k, v in val.items()}; q['at'] = {k: {b_: sum(v for i, v in w.items() if blk(i) == b_) for b_ in ('fwd', 'aft')} for k, w in val.items()}
@@ -394,7 +394,7 @@ def vacuum(X):
     X['vs'] = VS
     b = X['bal']; day = b['mbr_in']; pop = {k: v[0] for k, v in X['zone_day'].items()}; t = sum(pop.values()); X['soil'] = {'VS-24B': day*pop['GZ']/t, 'VS-36': day*pop['KZ']/t*.8, 'VS-38': day*pop['KZ']/t*.2, 'VS-06': day*pop['AZ']/t, 'VS-24A': day*(pop['HZ']+pop['LZ'])/t}
 def gases(X):
-    n = B.PEAK_ABOARD; a = [(r, AIR_ROOMS[r.type]) for r in by_id().values() if AIR_ROOMS.get(r.type) and r.id not in SODIUM_ROOMS]; s = sum(q for _, q in a); div = .20; X['air'] = dict(outlets=len(a), sum=s, div=div, Q=s*div*1.1+15); c = X['air']; c['kw'] = next(p for p in (15, 22, 30, 37, 45, 55, 75, 90) if p >= c['Q']/2*.42); c['rec'] = next(v for v in (1000, 2000, 3000, 4000) if v >= c['Q']*10); c['dn'] = 65; speed = lambda q, dn: q/8/1000/(math.pi*(ID(dn)/2000)**2); c['v'] = speed(c['Q'], 65); c['aft'] = aq = sum(q for r, q in a if blk(r.id) == 'aft')*max(div, 1/math.sqrt(max(1, sum(blk(r.id) == 'aft' for r, _ in a)))); c['v_aft'] = speed(aq, 40); check(c['v'] <= 8, 'Compressed air: speed in the main and the riser DN 65, m/s at most 8', round(c['v'], 1)); check(c['v_aft'] <= 8, 'Compressed air: speed in the pipe through the spine DN 40, m/s at most 8', round(c['v_aft'], 1))
+    n = B.PEAK_ABOARD; a = [(r, AIR_ROOMS[r.type]) for r in by_id().values() if AIR_ROOMS.get(r.type) and r.id not in FREE_ROOMS]; s = sum(q for _, q in a); div = .20; X['air'] = dict(outlets=len(a), sum=s, div=div, Q=s*div*1.1+15); c = X['air']; c['kw'] = next(p for p in (15, 22, 30, 37, 45, 55, 75, 90) if p >= c['Q']/2*.42); c['rec'] = next(v for v in (1000, 2000, 3000, 4000) if v >= c['Q']*10); c['dn'] = 65; speed = lambda q, dn: q/8/1000/(math.pi*(ID(dn)/2000)**2); c['v'] = speed(c['Q'], 65); c['aft'] = aq = sum(q for r, q in a if blk(r.id) == 'aft')*max(div, 1/math.sqrt(max(1, sum(blk(r.id) == 'aft' for r, _ in a)))); c['v_aft'] = speed(aq, 40); check(c['v'] <= 8, 'Compressed air: speed in the main and the riser DN 65, m/s at most 8', round(c['v'], 1)); check(c['v_aft'] <= 8, 'Compressed air: speed in the pipe through the spine DN 40, m/s at most 8', round(c['v_aft'], 1))
     vol = sum(r.fp.area*r.h for r in by_id().values())+sum(d.hall.area*3.7 for d in DK.values())+(GARDEN['box'][2]-GARDEN['box'][0])*(GARDEN['box'][3]-GARDEN['box'][1])*GARDEN['top']; m = vol*1.2; leak = m*.0001; X['gas'] = dict(volume=vol, leak=leak, o2=n*B.O2_PERSON+leak*.232, n2=leak*.755, days=30)
     g = X['gas']; bank = .6*200*1.331/1000*1000/1000; g['o2kg'] = .6*266; g['n2kg'] = .6*224; g['o2n'] = math.ceil(3*g['o2']/g['o2kg']); g['n2n'] = math.ceil(30*g['n2']/g['n2kg'])        # 600 L bundles of 12 cylinders at 200 bar
     med = [r.id for r in by_id().values() if r.type == 'Medbay']; X['med'] = dict(rooms=med, beds=4, o2=len(med)*(10+3*6)/60*.5, air=len(med)*4*20/60*.5, vac=len(med)*4*40/60*.4)

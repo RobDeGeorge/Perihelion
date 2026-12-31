@@ -1,12 +1,12 @@
 Tag,Name,Room,kW,V,Class,Circuit,A,Trip A,Wire,m,Drop %,Standby
-FCP-24-1A,Fuel cell cooling pump,24EP07,17.7,480,2,AX-24-A/1,24.7,45,4 AWG,258,2.2,
-FCP-24-2B,"Fuel cell cooling pump, standby",24ES07,17.7,480,2,AX-24-A/2,24.7,45,10 AWG,23,0.7,yes
-NH3P-E-1A,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.6,480,2,AX-24-A/7,33.0,60,3 AWG,252,2.4,
-NH3P-E-2B,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.6,480,2,AX-24-A/8,33.0,60,3 AWG,252,2.4,yes
-FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,17.7,480,2,AX-24-B/1,24.7,45,10 AWG,23,0.7,yes
-FCP-24-2A,Fuel cell cooling pump,24ES07,17.7,480,2,AX-24-B/2,24.7,45,4 AWG,258,2.2,
-NH3P-E-1B,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.6,480,2,AX-24-B/7,33.0,60,3 AWG,252,2.4,yes
-NH3P-E-2A,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.6,480,2,AX-24-B/8,33.0,60,3 AWG,252,2.4,
+FCP-24-1A,Fuel cell cooling pump,24EP07,17.2,480,2,AX-24-A/1,24.0,45,4 AWG,258,2.2,
+FCP-24-2B,"Fuel cell cooling pump, standby",24ES07,17.2,480,2,AX-24-A/2,24.0,45,10 AWG,23,0.7,yes
+NH3P-E-1A,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.5,480,2,AX-24-A/7,32.9,60,3 AWG,252,2.4,
+NH3P-E-2B,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.5,480,2,AX-24-A/8,32.9,60,3 AWG,252,2.4,yes
+FCP-24-1B,"Fuel cell cooling pump, standby",24EP07,17.2,480,2,AX-24-B/1,24.0,45,10 AWG,23,0.7,yes
+FCP-24-2A,Fuel cell cooling pump,24ES07,17.2,480,2,AX-24-B/2,24.0,45,4 AWG,258,2.2,
+NH3P-E-1B,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.5,480,2,AX-24-B/7,32.9,60,3 AWG,252,2.4,yes
+NH3P-E-2A,"Ammonia pump of the fuel cell loop, outside the p.",23EM02,23.5,480,2,AX-24-B/8,32.9,60,3 AWG,252,2.4,
 CF-03-1,Scrubber blower,03TC04,1.0,480,2,CB-03/1,1.4,15,12 AWG,38,0.1,
 LIFT-F1,"Fore lift 1, 1000 kg, 2.5 m/s",03TC05,18.5,480,2,CB-03/2,25.9,50,10 AWG,34,1.1,
 CF-03-2,Scrubber blower,03RC05,1.4,480,2,CB-03R/1,2.0,15,12 AWG,81,0.3,
@@ -37,16 +37,12 @@ CRAH-06TS03-3,"Precision cooler, standby",06TS03,1.1,480,2,CB-06-C1/13,1.5,15,12
 BP-06-1A,"Domestic booster, reactor housing",06RC03,4.0,480,2,CB-06R/1,5.6,15,12 AWG,32,0.4,
 BP-06-1C,"Domestic booster, reactor housing (standby)",06RC03,4.0,480,2,CB-06R/2,5.6,15,12 AWG,32,0.4,yes
 DP-06-1A,Soil transfer from VS-06 to deck 24,06RC03,0.8,480,2,CB-06R/7,1.0,15,12 AWG,32,0.1,
-GOP-RS07-A,Oil pump of the cooler of generator SSTG-A1,06RS06,2.0,480,2,CB-06R/8,2.8,15,12 AWG,74,0.4,
-HCP-06-1A,"Hot water circulation, reactor housing",06RC03,0.8,480,2,CB-06R/13,1.0,15,12 AWG,32,0.1,
-VP-06-1A,"Vacuum pumps, VS-06",06RC03,3.0,480,2,CB-06R/14,4.2,15,12 AWG,32,0.3,
-VP-06-1C,"Vacuum pumps, VS-06 (standby)",06RC03,3.0,480,2,CB-06R/19,4.2,15,12 AWG,32,0.3,yes
+HCP-06-1A,"Hot water circulation, reactor housing",06RC03,0.8,480,2,CB-06R/8,1.0,15,12 AWG,32,0.1,
+VP-06-1A,"Vacuum pumps, VS-06",06RC03,3.0,480,2,CB-06R/13,4.2,15,12 AWG,32,0.3,
+VP-06-1C,"Vacuum pumps, VS-06 (standby)",06RC03,3.0,480,2,CB-06R/14,4.2,15,12 AWG,32,0.3,yes
 CF-06-3,Scrubber blower,06RC05,0.8,480,2,CB-06R-C1/1,1.1,15,12 AWG,33,0.1,
-CRAH-06RC02-1,Precision cooler,06RC02,0.7,277,2,CB-06R-C1/17,2.8,15,12 AWG,22,0.3,
-GOP-RP07-B,"Oil pump of the cooler of generator SSTG-B1, stan.",06RP06,2.0,480,2,CB-06R-C1/2,2.8,15,12 AWG,59,0.3,yes
-GOP-RS04-A,Oil pump of the cooler of generator SSTG-A2,06RS03,2.0,480,2,CB-06RD/1,2.8,15,12 AWG,92,0.5,
+CRAH-06RC02-1,Precision cooler,06RC02,0.7,277,2,CB-06R-C1/12,2.8,15,12 AWG,22,0.3,
 CF-06-4,Scrubber blower,06RC07,1.0,480,2,CB-06RD-C1/1,1.5,15,12 AWG,46,0.1,
-GOP-RP04-B,"Oil pump of the cooler of generator SSTG-B2, stan.",06RP03,2.0,480,2,CB-06RD-C1/2,2.8,15,12 AWG,41,0.2,yes
 CF-07-2,Scrubber blower,07TC15,0.8,480,2,CB-07/2,1.2,15,12 AWG,26,0.1,
 CF-07-1,Scrubber blower,07TC14,1.1,480,2,CB-07-C1/1,1.5,15,12 AWG,70,0.2,
 CMP-07-1,CO2 compressor to store,07TC08,0.7,277,2,CB-07-C1/23,2.8,15,12 AWG,61,0.7,
@@ -173,31 +169,29 @@ CRAH-06TS03-2,Precision cooler,06TS03,1.1,480,2,HB-06-B/2,1.5,15,12 AWG,69,0.2,
 RF-06-1B,"Return fan, standby",06TC10,0.9,480,3,HB-06-B/7,1.2,15,12 AWG,27,0.1,yes
 SF-06-1B,Supply fan,06TC10,1.1,480,3,HB-06-B/8,1.5,15,12 AWG,27,0.1,
 SF-06-1D,"Supply fan, standby",06TC10,1.1,480,3,HB-06-B/13,1.5,15,12 AWG,27,0.1,yes
-CVF-35-1,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-A/32,2.8,15,8 AWG,346,0.8,
-CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-A/37,2.8,15,8 AWG,346,0.8,
-LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/38,5.6,15,8 AWG,309,1.4,
-LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/43,5.6,15,8 AWG,309,1.4,
-LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/44,5.6,15,8 AWG,309,1.4,
+CVF-35-1,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-A/38,2.8,15,8 AWG,346,0.8,
+CVF-35-3,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-A/43,2.8,15,8 AWG,346,0.8,
+LP-32-1,Hydrogen feed pump of HT-32-1: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/44,5.6,15,8 AWG,309,1.4,
+LP-32-2,Hydrogen feed pump of HT-32-2: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/49,5.6,15,8 AWG,309,1.4,
+LP-32-3,Hydrogen feed pump of HT-32-3: chill-down and b.,aft halls,4.0,480,3,HB-06R-A/50,5.6,15,8 AWG,309,1.4,
 NCH-32-1,Chiller of the nacelle units,06RC07,36.3,480,4,HB-06R-A/301,50.8,90,6 AWG,16,0.4,
 NCH-32-3,Chiller of the nacelle units,06RC07,36.3,480,4,HB-06R-A/302,50.8,90,6 AWG,16,0.4,
-OP-32-1,Oxygen feed pump starboard: chill-down and bea.,aft halls,1.1,480,3,HB-06R-A/49,1.5,15,10 AWG,201,0.4,
+OP-32-1,Oxygen feed pump starboard: chill-down and bea.,aft halls,1.1,480,3,HB-06R-A/55,1.5,15,10 AWG,201,0.4,
 SH-06-1A,Shield water pump,06RC19,18.5,480,3,HB-06R-A/303,25.9,50,10 AWG,16,0.5,
-SU-29-3A,"Sump pump, starboard hall, hot bay",23SV06,1.1,480,4,HB-06R-A/50,1.5,15,12 AWG,102,0.3,
-SU-29-4A,"Sump pump, starboard hall, cold bay",23SV06,1.1,480,4,HB-06R-A/55,1.5,15,12 AWG,102,0.3,
-SU-29-5A,"Sump pump, port hall, hot bay",23SV06,1.1,480,4,HB-06R-A/56,1.5,15,12 AWG,102,0.3,
-SU-29-6A,"Sump pump, port hall, cold bay",23SV06,1.1,480,4,HB-06R-A/61,1.5,15,12 AWG,102,0.3,
-SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/62,25.9,50,4 AWG,282,2.6,
-SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/67,21.0,40,4 AWG,373,2.8,
-XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/68,1.0,15,10 AWG,236,0.3,
-XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/73,1.0,15,10 AWG,236,0.3,
-XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/74,1.0,15,10 AWG,236,0.3,
-BP-06-1B,"Domestic booster, reactor housing",06RC03,4.0,480,2,HB-06R-B/26,5.6,15,12 AWG,32,0.4,
+SU-29-3A,"Sump pump, starboard hall, hot bay",23SV06,1.1,480,4,HB-06R-A/56,1.5,15,12 AWG,102,0.3,
+SU-29-4A,"Sump pump, starboard hall, cold bay",23SV06,1.1,480,4,HB-06R-A/61,1.5,15,12 AWG,102,0.3,
+SU-29-5A,"Sump pump, port hall, hot bay",23SV06,1.1,480,4,HB-06R-A/62,1.5,15,12 AWG,102,0.3,
+SU-29-6A,"Sump pump, port hall, cold bay",23SV06,1.1,480,4,HB-06R-A/67,1.5,15,12 AWG,102,0.3,
+SU-32-3,"Sump pump, propellant hall starboard, no spark",aft halls,18.5,480,4,HB-06R-A/68,25.9,50,4 AWG,282,2.6,
+SU-35-2A,"Sump pump, cistern",aft halls,15.0,480,4,HB-06R-A/73,21.0,40,4 AWG,373,2.8,
+XV-15-21,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/74,1.0,15,10 AWG,236,0.3,
+XV-15-22,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/79,1.0,15,10 AWG,236,0.3,
+XV-15-23,"Motor valve, shield water",aft halls,0.8,480,4,HB-06R-A/80,1.0,15,10 AWG,236,0.3,
+BP-06-1B,"Domestic booster, reactor housing",06RC03,4.0,480,2,HB-06R-B/32,5.6,15,12 AWG,32,0.4,
 CRAH-06RC02-2,"Precision cooler, standby",06RC02,0.7,277,2,HB-06R-B/96,2.8,15,12 AWG,44,0.5,yes
-CVF-35-2,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-B/31,2.8,15,8 AWG,346,0.8,
-CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-B/32,2.8,15,8 AWG,346,0.8,
-DP-06-1B,Soil transfer from VS-06 to deck 24 (standby),06RC03,0.8,480,2,HB-06R-B/37,1.0,15,12 AWG,32,0.1,yes
-GOP-RP07-A,Oil pump of the cooler of generator SSTG-B1,06RP06,2.0,480,2,HB-06R-B/38,2.8,15,12 AWG,91,0.5,
-GOP-RS07-B,"Oil pump of the cooler of generator SSTG-A1, stan.",06RS06,2.0,480,2,HB-06R-B/43,2.8,15,12 AWG,74,0.4,yes
+CVF-35-2,"Entry fan of the cistern, supply, runs only with a p.",aft halls,2.0,480,4,HB-06R-B/37,2.8,15,8 AWG,346,0.8,
+CVF-35-4,"Entry fan of the cistern, exhaust, runs only with a.",aft halls,2.0,480,4,HB-06R-B/38,2.8,15,8 AWG,346,0.8,
+DP-06-1B,Soil transfer from VS-06 to deck 24 (standby),06RC03,0.8,480,2,HB-06R-B/43,1.0,15,12 AWG,32,0.1,yes
 HCP-06-1B,"Hot water circulation, reactor housing (standby)",06RC03,0.8,480,2,HB-06R-B/44,1.0,15,12 AWG,32,0.1,yes
 LP-32-4,Hydrogen feed pump of HT-32-4: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/49,5.6,15,8 AWG,309,1.4,
 LP-32-5,Hydrogen feed pump of HT-32-5: chill-down and b.,aft halls,4.0,480,3,HB-06R-B/50,5.6,15,8 AWG,309,1.4,
@@ -213,8 +207,6 @@ SU-29-6B,"Sump pump, port hall, cold bay (standby)",23SV06,1.1,480,4,HB-06R-B/68
 SU-32-4,"Sump pump, propellant hall port, no spark",aft halls,18.5,480,4,HB-06R-B/73,25.9,50,4 AWG,282,2.6,
 SU-35-2B,"Sump pump, cistern (standby)",aft halls,15.0,480,4,HB-06R-B/74,21.0,40,4 AWG,373,2.8,yes
 VP-06-1B,"Vacuum pumps, VS-06",06RC03,3.0,480,2,HB-06R-B/79,4.2,15,12 AWG,32,0.3,
-GOP-RP04-A,Oil pump of the cooler of generator SSTG-B2,06RP03,2.0,480,2,HB-06RD-B/1,2.8,15,12 AWG,73,0.4,
-GOP-RS04-B,"Oil pump of the cooler of generator SSTG-A2, stan.",06RS03,2.0,480,2,HB-06RD-B/2,2.8,15,12 AWG,92,0.5,yes
 RF-07-2A,Return fan,07TC15,0.8,480,3,HB-07-A/2,1.1,15,12 AWG,26,0.1,
 SF-07-2A,Supply fan,07TC15,0.8,480,3,HB-07-A/7,1.2,15,12 AWG,26,0.1,
 SF-07-2C,Supply fan,07TC15,0.8,480,3,HB-07-A/8,1.2,15,12 AWG,26,0.1,
@@ -245,10 +237,10 @@ BP-13-2B,"Domestic booster, tower low",13TC03,11.0,480,2,HB-13-A/2,15.4,30,10 AW
 CRAH-13TC23-2,"Precision cooler, standby",13TC23,0.7,277,2,HB-13-A/30,2.8,15,12 AWG,14,0.2,yes
 HCP-13-1B,"Hot water circulation, tower high (standby)",13TC03,0.8,480,2,HB-13-A/7,1.0,15,12 AWG,130,0.3,yes
 HCP-13-2B,"Hot water circulation, tower low (standby)",13TC03,3.0,480,2,HB-13-A/8,4.2,15,12 AWG,130,1.1,yes
-HHWP-13-1,Heating water pump,13TC06,24.3,480,3,HB-13-A/303,33.9,60,8 AWG,16,0.4,
+HHWP-13-1,Heating water pump,13TC06,24.2,480,3,HB-13-A/303,33.8,60,8 AWG,16,0.4,
 HP-13-1,Heat pump,13TC06,172.2,480,3,HB-13-A/304,240.9,450,350 kcmil,16,0.3,
 TT-13-1B,Tested water through PT-13-1 to the potable tank.,13TC10,0.8,480,2,HB-13-A/13,1.0,15,12 AWG,60,0.1,yes
-HHWP-13-2,"Heating water pump, standby",13TC06,24.3,480,3,HB-13-B/302,33.9,60,8 AWG,16,0.4,yes
+HHWP-13-2,"Heating water pump, standby",13TC06,24.2,480,3,HB-13-B/302,33.8,60,8 AWG,16,0.4,yes
 HP-13-2,Heat pump,13TC06,172.2,480,3,HB-13-B/303,240.9,450,350 kcmil,16,0.3,
 SF-13-3B,Supply fan,13TA01,0.9,480,3,HB-13-B/1,1.3,15,12 AWG,135,0.4,
 SF-13-3D,"Supply fan, standby",13TA01,0.9,480,3,HB-13-B/2,1.3,15,12 AWG,135,0.4,yes
@@ -258,8 +250,8 @@ GHU-23-5,Garden unit fan,23EM01,5.6,480,4,HB-23-A/25,7.8,15,12 AWG,23,0.4,
 HLD-23-1,Cargo hold unit fan,23EM01,5.6,480,4,HB-23-A/26,7.8,15,12 AWG,23,0.4,
 HLD-23-3,"Cargo hold unit fan, standby",23EM01,5.6,480,4,HB-23-A/31,7.8,15,12 AWG,23,0.4,yes
 HLD-23-CR1,"Cargo hold: travelling crane 1, allowance",23EM02,90.0,480,3,HB-23-A/32,125.9,225,2/0 AWG,88,1.5,
-NH3P-A-1,"Ammonia loop pump, outside the pressure hull",23EM02,24.9,480,3,HB-23-A/37,34.9,70,8 AWG,16,0.5,
-NH3P-A-3,"Ammonia loop pump, outside the pressure hull, st.",23EM02,24.9,480,3,HB-23-A/38,34.9,70,8 AWG,16,0.5,yes
+NH3P-A-1,"Ammonia loop pump, outside the pressure hull",23EM02,24.8,480,3,HB-23-A/37,34.7,70,8 AWG,16,0.5,
+NH3P-A-3,"Ammonia loop pump, outside the pressure hull, st.",23EM02,24.8,480,3,HB-23-A/38,34.7,70,8 AWG,16,0.5,yes
 NH3P-F-1,"Ammonia loop pump, outside the pressure hull",23EM02,73.4,480,3,HB-23-A/43,102.6,200,1 AWG,16,0.3,
 NH3P-F-3,"Ammonia loop pump, outside the pressure hull, st.",23EM02,73.4,480,3,HB-23-A/44,102.6,200,1 AWG,16,0.3,yes
 RF-23-1A,Return fan,23EM01,0.6,277,3,HB-23-A/63,2.6,15,12 AWG,23,0.2,
@@ -269,7 +261,7 @@ GHU-23-4,Garden unit fan,23EM01,5.6,480,4,HB-23-B/19,7.8,15,12 AWG,23,0.4,
 GHU-23-6,"Garden unit fan, standby",23EM01,5.6,480,4,HB-23-B/20,7.8,15,12 AWG,23,0.4,yes
 HLD-23-2,Cargo hold unit fan,23EM01,5.6,480,4,HB-23-B/25,7.8,15,12 AWG,23,0.4,
 HLD-23-CR2,"Cargo hold: travelling crane 2, allowance",23EM02,90.0,480,3,HB-23-B/26,125.9,225,2/0 AWG,88,1.5,
-NH3P-A-2,"Ammonia loop pump, outside the pressure hull",23EM02,24.9,480,3,HB-23-B/31,34.9,70,8 AWG,16,0.5,
+NH3P-A-2,"Ammonia loop pump, outside the pressure hull",23EM02,24.8,480,3,HB-23-B/31,34.7,70,8 AWG,16,0.5,
 NH3P-F-2,"Ammonia loop pump, outside the pressure hull",23EM02,73.4,480,3,HB-23-B/32,102.6,200,1 AWG,16,0.3,
 RF-23-1B,"Return fan, standby",23EM01,0.6,277,3,HB-23-B/53,2.6,15,12 AWG,23,0.2,yes
 CRAH-23EN77-2,"Precision cooler, standby",23EN77,1.1,480,2,HB-23F-B/1,1.5,15,12 AWG,39,0.1,yes
@@ -385,11 +377,11 @@ RF-03-2B,"Return fan, standby",03RC05,1.2,480,3,HL-03R-1/1,1.7,15,12 AWG,22,0.1,
 SF-03-2B,Supply fan,03RC05,1.3,480,3,HL-03R-1/2,1.9,15,12 AWG,22,0.1,
 SF-03-2D,"Supply fan, standby",03RC05,1.3,480,3,HL-03R-1/7,1.9,15,12 AWG,22,0.1,yes
 CWP-03-1,Condenser water pump,03RC08,12.9,480,3,HL-03R-3/1,18.1,35,12 AWG,30,1.1,
-HHWP-03-1,Heating water pump,03RC08,4.1,480,3,HL-03R-3/2,5.7,15,12 AWG,30,0.4,
+HHWP-03-1,Heating water pump,03RC08,4.0,480,3,HL-03R-3/2,5.6,15,12 AWG,30,0.4,
 HP-03-1,Heat pump,03RC08,43.1,480,3,HL-03R-3/7,60.2,110,4 AWG,30,0.6,
 PCHP-03-1,Primary chilled water pump,03RC08,5.6,480,3,HL-03R-3/8,7.8,15,12 AWG,30,0.5,
 RF-03-2A,Return fan,03RC05,1.2,480,3,HL-03R-3/13,1.7,15,12 AWG,34,0.1,
-SCHP-03-1,Secondary chilled water pump,03RC08,14.9,480,3,HL-03R-3/14,20.9,40,10 AWG,30,0.8,
+SCHP-03-1,Secondary chilled water pump,03RC08,15.2,480,3,HL-03R-3/14,21.3,40,10 AWG,30,0.8,
 SF-03-2A,Supply fan,03RC05,1.3,480,3,HL-03R-3/19,1.9,15,12 AWG,34,0.1,
 SF-03-2C,Supply fan,03RC05,1.3,480,3,HL-03R-3/20,1.9,15,12 AWG,34,0.1,
 RF-03-3B,"Return fan, standby",03RC07,1.5,480,3,HL-03RD-1/1,2.2,15,12 AWG,25,0.1,yes
@@ -402,11 +394,11 @@ RF-04-2A,Return fan,04RC05,0.6,277,3,HL-04R-1/12,2.4,15,12 AWG,23,0.2,
 SF-04-2A,Supply fan,04RC05,1.1,480,3,HL-04R-1/1,1.5,15,12 AWG,23,0.1,
 SF-04-2C,Supply fan,04RC05,1.1,480,3,HL-04R-1/2,1.5,15,12 AWG,23,0.1,
 CWP-04-2,Condenser water pump,04RC08,12.9,480,3,HL-04R-4/1,18.1,35,12 AWG,23,0.9,
-HHWP-04-2,"Heating water pump, standby",04RC08,4.1,480,3,HL-04R-4/2,5.7,15,12 AWG,23,0.3,yes
+HHWP-04-2,"Heating water pump, standby",04RC08,4.0,480,3,HL-04R-4/2,5.6,15,12 AWG,23,0.3,yes
 HP-04-2,Heat pump,04RC08,43.1,480,3,HL-04R-4/7,60.2,110,4 AWG,23,0.5,
 PCHP-04-2,Primary chilled water pump,04RC08,5.6,480,3,HL-04R-4/8,7.8,15,12 AWG,23,0.4,
 RF-04-2B,"Return fan, standby",04RC05,0.6,277,3,HL-04R-4/20,2.4,15,12 AWG,40,0.4,yes
-SCHP-04-2,Secondary chilled water pump,04RC08,14.9,480,3,HL-04R-4/13,20.9,40,10 AWG,23,0.6,
+SCHP-04-2,Secondary chilled water pump,04RC08,15.2,480,3,HL-04R-4/13,21.3,40,10 AWG,23,0.6,
 SF-04-2B,Supply fan,04RC05,1.1,480,3,HL-04R-4/14,1.5,15,12 AWG,40,0.1,
 SF-04-2D,"Supply fan, standby",04RC05,1.1,480,3,HL-04R-4/19,1.5,15,12 AWG,40,0.1,yes
 RF-04-3B,"Return fan, standby",04RC07,1.5,480,3,HL-04RD-1/1,2.1,15,12 AWG,26,0.1,yes
@@ -421,7 +413,7 @@ SF-05-2D,"Supply fan, standby",05RC05,1.1,480,3,HL-05R-1/7,1.6,15,12 AWG,24,0.1,
 CWP-05-3,Condenser water pump,05RC08,12.9,480,3,HL-05R-3/1,18.1,35,12 AWG,29,1.1,
 PCHP-05-3,Primary chilled water pump,05RC08,5.6,480,3,HL-05R-3/2,7.8,15,12 AWG,29,0.5,
 RF-05-2A,Return fan,05RC05,1.3,480,3,HL-05R-3/7,1.8,15,12 AWG,39,0.1,
-SCHP-05-3,Secondary chilled water pump,05RC08,14.9,480,3,HL-05R-3/8,20.9,40,10 AWG,29,0.8,
+SCHP-05-3,Secondary chilled water pump,05RC08,15.2,480,3,HL-05R-3/8,21.3,40,10 AWG,29,0.8,
 SF-05-2A,Supply fan,05RC05,1.1,480,3,HL-05R-3/13,1.6,15,12 AWG,39,0.1,
 SF-05-2C,Supply fan,05RC05,1.1,480,3,HL-05R-3/14,1.6,15,12 AWG,39,0.1,
 RF-05-3B,"Return fan, standby",05RC07,1.8,480,3,HL-05RD-1/1,2.5,15,12 AWG,28,0.1,yes
@@ -439,17 +431,15 @@ SF-06-2C,Supply fan,06TC18,1.0,480,3,HL-06-3/7,1.4,15,12 AWG,30,0.1,
 RF-06-3B,"Return fan, standby",06RC05,0.9,480,3,HL-06R-1/2,1.2,15,12 AWG,25,0.1,yes
 SF-06-3B,Supply fan,06RC05,1.3,480,3,HL-06R-1/7,1.9,15,12 AWG,25,0.1,
 SF-06-3D,"Supply fan, standby",06RC05,1.3,480,3,HL-06R-1/8,1.9,15,12 AWG,25,0.1,yes
-GWP-06-1,"Condenser water pump, generator coolers",06RC10,4.6,480,3,HL-06R-2/2,6.4,15,12 AWG,26,0.3,
 RF-06-3A,Return fan,06RC05,0.9,480,3,HL-06R-5/1,1.2,15,12 AWG,42,0.1,
 SF-06-3A,Supply fan,06RC05,1.3,480,3,HL-06R-5/2,1.9,15,12 AWG,42,0.2,
 SF-06-3C,Supply fan,06RC05,1.3,480,3,HL-06R-5/7,1.9,15,12 AWG,42,0.2,
 CWP-06-4,"Condenser water pump, standby",06RC10,12.9,480,3,HL-06R-6/1,18.1,35,12 AWG,35,1.3,yes
-GWP-06-2,"Condenser water pump, generator coolers, stand.",06RC10,4.6,480,3,HL-06R-6/2,6.4,15,12 AWG,35,0.5,yes
-PCHP-06-4,"Primary chilled water pump, standby",06RC10,5.6,480,3,HL-06R-6/7,7.8,15,12 AWG,35,0.6,yes
-SCHP-06-4,"Secondary chilled water pump, standby",06RC10,14.9,480,3,HL-06R-6/8,20.9,40,10 AWG,35,0.9,yes
-BCWP-23-2,Condenser water pump to the heat exchanger hal.,06RC07,12.7,480,3,HL-06RD-1/2,17.7,35,12 AWG,29,1.1,yes
-BSWP-23-1,"Shield water pump of the second way out, standb.",06RC07,5.7,480,4,HL-06RD-1/7,8.0,15,12 AWG,29,0.5,yes
-BSWP-23-2,"Shield water pump of the second way out, standb.",06RC07,5.7,480,4,HL-06RD-1/8,8.0,15,12 AWG,29,0.5,yes
+PCHP-06-4,"Primary chilled water pump, standby",06RC10,5.6,480,3,HL-06R-6/2,7.8,15,12 AWG,35,0.6,yes
+SCHP-06-4,"Secondary chilled water pump, standby",06RC10,15.2,480,3,HL-06R-6/7,21.3,40,10 AWG,35,0.9,yes
+BCWP-23-2,Condenser water pump to the heat exchanger hal.,06RC07,12.6,480,3,HL-06RD-1/2,17.7,35,12 AWG,29,1.1,yes
+BSWP-23-1,"Shield water pump of the second way out, standb.",06RC07,5.7,480,4,HL-06RD-1/7,7.9,15,12 AWG,29,0.5,yes
+BSWP-23-2,"Shield water pump of the second way out, standb.",06RC07,5.7,480,4,HL-06RD-1/8,7.9,15,12 AWG,29,0.5,yes
 ENH-23-2,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-1/13,7.8,15,12 AWG,29,0.5,
 ENH-23-4,"Engine halls unit fan, standby",06RC07,5.6,480,4,HL-06RD-1/14,7.8,15,12 AWG,29,0.5,yes
 ENH-23-6,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-1/19,7.8,15,12 AWG,29,0.5,
@@ -471,7 +461,7 @@ PLT-15-5,Engine plants unit fan,06RC07,5.6,480,4,HL-06RD-1/62,7.8,15,12 AWG,29,0
 RF-06-4B,"Return fan, standby",06RC07,1.8,480,3,HL-06RD-1/67,2.6,15,12 AWG,29,0.2,yes
 SF-06-4B,Supply fan,06RC07,1.9,480,3,HL-06RD-1/68,2.6,15,12 AWG,29,0.2,
 SF-06-4D,"Supply fan, standby",06RC07,1.9,480,3,HL-06RD-1/73,2.6,15,12 AWG,29,0.2,yes
-BCWP-23-1,Condenser water pump to the heat exchanger hal.,06RC07,12.7,480,3,HL-06RD-3/1,17.7,35,12 AWG,40,1.5,yes
+BCWP-23-1,Condenser water pump to the heat exchanger hal.,06RC07,12.6,480,3,HL-06RD-3/1,17.7,35,12 AWG,40,1.5,yes
 ENH-23-1,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/2,7.8,15,12 AWG,40,0.6,
 ENH-23-3,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/7,7.8,15,12 AWG,40,0.6,
 ENH-23-5,Engine halls unit fan,06RC07,5.6,480,4,HL-06RD-3/8,7.8,15,12 AWG,40,0.6,
@@ -611,7 +601,7 @@ SF-23-5C,Supply fan,23EN55,1.5,480,3,HL-23E-1/13,2.1,15,12 AWG,16,0.1,
 RF-23-3B,"Return fan, standby",23EN47,0.9,480,3,HL-23E-3/1,1.3,15,12 AWG,16,0.0,yes
 RF-23-5B,"Return fan, standby",23EN55,0.9,480,3,HL-23E-3/2,1.3,15,12 AWG,14,0.0,yes
 SF-23-3B,Supply fan,23EN47,0.7,277,3,HL-23E-3/16,2.9,15,12 AWG,16,0.2,
-SF-23-3D,"Supply fan, standby",23EN47,0.7,277,3,HL-23E-3/18,2.9,15,12 AWG,16,0.2,yes
+SF-23-3D,"Supply fan, standby",23EN47,0.7,277,3,HL-23E-3/21,2.9,15,12 AWG,16,0.2,yes
 SF-23-5B,Supply fan,23EN55,1.5,480,3,HL-23E-3/7,2.1,15,12 AWG,14,0.1,
 SF-23-5D,"Supply fan, standby",23EN55,1.5,480,3,HL-23E-3/8,2.1,15,12 AWG,14,0.1,yes
 RF-23-6B,"Return fan, standby",23EN106,1.1,480,3,HL-23F-1/7,1.5,15,12 AWG,20,0.1,yes
@@ -951,11 +941,11 @@ PCHP-24-6,"Primary chilled water pump, standby",24EN138,8.6,480,3,USS-M-B/12,12.
 SCHP-24-2,Secondary chilled water pump,24EN120,25.8,480,3,USS-M-B/14,36.1,70,8 AWG,24,0.7,
 SCHP-24-4,Secondary chilled water pump,24EN121,25.8,480,3,USS-M-B/15,36.1,70,8 AWG,47,1.4,
 SCHP-24-6,"Secondary chilled water pump, standby",24EN138,25.8,480,3,USS-M-B/16,36.1,70,8 AWG,24,0.7,yes
-CH-03-1,Chiller,03RC08,258.6,480,3,USS-R-A/4,361.7,700,2 x 4/0 AWG,53,0.9,
-CH-05-3,Chiller,05RC08,258.6,480,3,USS-R-A/5,361.7,700,2 x 4/0 AWG,19,0.3,
-FP-03-1,"Fire pump, reactor housing",03RC03,110.0,480,1,USS-R-A/3,153.8,1200,4/0 AWG,42,0.7,
-SBP-15-2,"Spray and hose booster, upper engine plant and.",deck 15,55.0,480,1,USS-R-A/2,76.9,600,2/0 AWG,214,2.8,yes
-CH-04-2,Chiller,04RC08,258.6,480,3,USS-R-B/4,361.7,700,2 x 4/0 AWG,35,0.6,
-CH-06-4,"Chiller, standby",06RC10,258.6,480,3,USS-R-B/5,361.7,700,2 x 4/0 AWG,29,0.5,yes
-FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110.0,480,1,USS-R-B/3,153.8,1200,4/0 AWG,52,0.9,yes
-SBP-15-1,"Spray and hose booster, upper engine plant and.",deck 15,55.0,480,1,USS-R-B/2,76.9,600,2/0 AWG,206,2.7,
+CH-03-1,Chiller,03RC08,258.6,480,3,USS-R-A/6,361.7,700,2 x 4/0 AWG,53,0.9,
+CH-05-3,Chiller,05RC08,258.6,480,3,USS-R-A/7,361.7,700,2 x 4/0 AWG,19,0.3,
+FP-03-1,"Fire pump, reactor housing",03RC03,110.0,480,1,USS-R-A/5,153.8,1200,4/0 AWG,42,0.7,
+SBP-15-2,"Spray and hose booster, upper engine plant and.",deck 15,55.0,480,1,USS-R-A/4,76.9,600,2/0 AWG,214,2.8,yes
+CH-04-2,Chiller,04RC08,258.6,480,3,USS-R-B/6,361.7,700,2 x 4/0 AWG,35,0.6,
+CH-06-4,"Chiller, standby",06RC10,258.6,480,3,USS-R-B/7,361.7,700,2 x 4/0 AWG,29,0.5,yes
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,110.0,480,1,USS-R-B/5,153.8,1200,4/0 AWG,52,0.9,yes
+SBP-15-1,"Spray and hose booster, upper engine plant and.",deck 15,55.0,480,1,USS-R-B/4,76.9,600,2/0 AWG,206,2.7,

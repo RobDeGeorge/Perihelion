@@ -70,7 +70,7 @@ def water_plan(no, z, nm, c, pdf):
     for r in d.rooms:                                            # gas outlets just inside the door
         if not c.contains(r.fp.centroid): continue
         for k, (sy, S) in enumerate((('air', {a for a, v in AIR_ROOMS.items() if v}), ('o2', O2_ROOMS), ('n2', N2_ROOMS))):
-            if r.type in S and mains.get(sy) and r.id not in PC.SODIUM_ROOMS:
+            if r.type in S and mains.get(sy) and r.id not in PC.FREE_ROOMS:
                 p, nn, t = entry(r); st = nearest_on(mains[sy], p)
                 if st is None: continue
                 o = p-t*(.55+.35*k)*max(1, sc/300); e = o+nn*.9; line(ax, [t2(st), t2(o), t2(e)], COL[sy], .2, 6.2); ax.plot(*t2(e), marker='s', ms=2.6, c=COL[sy], mec=INK, mew=.3, zorder=7); gas += 1

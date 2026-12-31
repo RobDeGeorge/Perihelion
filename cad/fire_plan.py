@@ -3,8 +3,8 @@ from plumb_draw import *
 import plumb as PL, plumb_calc as PC, fire_calc as FC
 from plumb import keys
 X = None; RS = {}; Y_ = {}
-HC = {'LH': '#e6f2e4', 'OH1': '#fbf0cc', 'OH2': '#f9d9ad', 'EH1': '#f3bfb3', 'AGENT': '#ddd6f2', 'MIST': '#cfeaf4', 'ARGON': '#c4e6ec'}
-HN = {'LH': 'Light hazard', 'OH1': 'Ordinary hazard 1', 'OH2': 'Ordinary hazard 2', 'EH1': 'Extra hazard 1', 'AGENT': 'Clean agent, FK-5-1-12', 'MIST': 'Water mist', 'ARGON': 'Sodium: no water, argon, F-228'}
+HC = {'LH': '#e6f2e4', 'OH1': '#fbf0cc', 'OH2': '#f9d9ad', 'EH1': '#f3bfb3', 'AGENT': '#ddd6f2', 'MIST': '#cfeaf4'}
+HN = {'LH': 'Light hazard', 'OH1': 'Ordinary hazard 1', 'OH2': 'Ordinary hazard 2', 'EH1': 'Extra hazard 1', 'AGENT': 'Clean agent, FK-5-1-12', 'MIST': 'Water mist'}
 RED, MIST, AGC = '#c01818', '#a3218e', '#5b3fa8'
 KIND = {'S': ('o', '#1b6ca8', 'Smoke detector'), 'H': ('s', '#c0392b', 'Heat detector, 57 degC and rate of rise'), 'IR': ('D', '#b8860b', 'Triple infrared flame detector'), 'GH': ('o', '#7a2fa0', 'Hydrogen detector'), 'GO': ('o', '#0b8f6a', 'Oxygen detector, too much and too little'),  'AS': ('p', '#0b7285', 'Aspirating smoke unit'), 'ST': ('^', '#2f7d32', 'Strobe'), 'MS': ('P', '#c01818', 'Manual station'), 'RL': ('h', AGC, 'Agent release module'), 'AB': ('X', AGC, 'Agent abort switch'), 'MR': ('*', AGC, 'Agent manual release'), 'DS': ('8', '#0b7285', 'Duct smoke detector'), 'WF': ('<', '#1f6fd0', 'Flow switch'), 'TS': ('>', '#1f6fd0', 'Tamper switch'), 'CM': ('d', '#7a4a1e', 'Control module'), 'DH': ('v', '#555555', 'Door holder'), 'RR': ('v', '#7a0f0f', 'Door release relay, supervised'), 'RC': ('d', '#2f7d32', 'Refuge: door shut, in use'), 'VF': ('D', '#e07b18', 'Video and infrared flame detector'), 'BD': ('H', '#1b6ca8', 'Beam smoke detector')}
 BK = lambda b: '' if b == 'fwd' else 'R'
@@ -22,7 +22,7 @@ def stations(q):
 def zvs(q): return q.get('zv', [])       # zone valves of a deck: tag, place p, zones a and b, DN
 def head_text(q, i):
     m = q['rooms'][i]
-    return f"{len(m['heads'])} heads" if 'heads' in m else 'argon, F-228' if 'argon' in m else f"{m['n']} x {m['bottle']} L" if 'kg' in m else f"{len(m['mist'])} nozzles"
+    return f"{len(m['heads'])} heads" if 'heads' in m else f"{m['n']} x {m['bottle']} L" if 'kg' in m else f"{len(m['mist'])} nozzles"
 def relief(r):
     """middle of the pressure relief flap in the corridor wall, beside the door"""
     p, n, t = entry(r); w = (r.door[1] if r.door else 1.)/2; return p-t*(w+.55)
@@ -61,7 +61,6 @@ def supp_plan(no, z, nm, c, pdf):
             L_['h'] += m['heads']; nh[m['haz']] += len(m['heads'])
         elif 'mist' in m:
             L_['m'] += m['mist']; st = nearest_on(main, entry(r)[0]) if main else None; nh['MIST'] += len(m['mist']); [line(ax, [t2(a), t2(b)], MIST, .35, 6) for a, b in mist_tree(r, m['mist'])]; e = entry(r)[0]; line(ax, [t2(e)], MIST, .35, 6); pl.put(pl.around(t2(e), (4, 6, 9, 12, 16)), f'ZM-{r.id}', 2.0, MIST, lead=t2(e))
-        elif 'argon' in m: P(m['nozzles'], 'D', 4.4, '#1f7a8c'); nh['ARGON'] += 1; g = t2(r.c.coords[0]); pl.put(pl.around(g, (3.5, 5, 7, 10, 14)), 'no water: argon, F-228', 1.8, '#1f7a8c', lead=g) or print('NO ROOM FOR', no, r.id)
         else:
             L_['a'] += m['nozzles']; nh['AGENT'] += m['n']; e = relief(r); t = entry(r)[2]; line(ax, [t2(e-t*.4), t2(e+t*.4)], AGC, .9, 8.4)
     hall = [p for p in q['hall'] if c.contains(Point(p))]
@@ -87,15 +86,15 @@ def supp_plan(no, z, nm, c, pdf):
     if W: it.append(f"Hardest area: {HN[W['haz']]}, {W['n']} heads in {', '.join(list(W['rooms'])[:3])}: {W['Q']:.0f} L/min and {W['P']:.1f} bar at the deck valve. F-301")
     if ag: it += ['#Gas rooms', f"{len(ag)} rooms, {sum(m['kg'] for m in ag):,.0f} kg of FK-5-1-12 in {sum(m['n'] for m in ag)} cylinders. Schedule F-603"]
     if nh['MIST']: it += ['#Water mist', f"{nh['MIST']} nozzles, 20 L/min each at 100 bar: F-604"]
-    if nh['ARGON']: it += ['#Sodium', f"{nh['ARGON']} generator rooms with sodium pipes have no water at all: argon, F-228"]
     if d.no == 1: it.append(mist_text(q)+' The mist pipe rises from deck 3. Deck 2 has no plan and no shaft: open point')
     if d.no == 24: it.append('Under the garden pond the ceiling is 2.60 and there is no void. The main goes round it. The branches step down at its edge and hang under the ceiling, heads at 2.45')
     if d.no == 38: it += __import__('fire_dry').notes()
     if d.no == 23: it += ['#Halls', 'Garden F-203, cargo hold F-204, engine halls F-205, vehicle hold F-206, fabrication hall F-207, stores F-209, F-210']
+    no == 'F-106B' and it.extend(['#Free rooms', ', '.join(PC.FREE_ROOMS)+': reserve stores until the owner gives them a use, sprinklers as for stores'])
     q['walk'].get('ext') and it.extend(['#Walking distance', f"To an extinguisher {q['walk']['ext']:.0f} m (limit 23). Hose station: 30 m of hose and 9 m of jet reach every point, worst {q['walk']['hose']:.0f} m"])
     it += ['#Pipes', 'Mains in the wet lane at 2.86 to 3.06 above the floor, branches at 3.60 to 3.695 under the slab; under a deep beam (DB5, DB6) they dip to 3.42 to 3.52. Sizes in rooms: table on F-501. Heads sit in the ceiling, at least 0.10 m from a wall and 1.8 m apart']
     y = s.notes(it, size=8); K_ = [(HC[h], '#9aa4ac', None, f"{HN[h]}{f', {FC.HZ[h].density} L/min m² over {FC.HZ[h].area:.0f} m²' if h in FC.HZ else ''}") for h in HC if h in hz]+([('line', RED, '-', 'SP  Sprinkler main and branches')] if main or nh else [])+([('line', RED, (0, (5, 2.5)), 'Dry pipe, fills at a fire')] if d.no == 38 else [])+([('line', '#7a0f0f', (0, (5, 3)), 'Refill DN 150 of the reactor housing')] if z == 0 else [])
-    y = keys(s, K_, y-3); y = marks(s, ([('o', RED, 'Sprinkler in a room')] if L_['h'] else [])+([('o', '#f0716a', 'Sprinkler in the corridor')] if hall else [])+([('o', MIST, 'Water mist nozzle; line: mist pipe')] if L_['m'] else [])+([('D', AGC, 'Gas nozzle; bar at the wall: relief flap')] if L_['a'] else [])+([('D', '#1f7a8c', 'Argon nozzle, F-228')] if nh['ARGON'] else [])+([('s', RED, 'FH  Hose station 38 mm')] if hs else [])+([('^', '#e07b18', 'FE  Extinguisher, F-606')] if fe else [])+([('D', '#ffd23f', 'ZV  Zone valve, F-607')] if V_ or d.no == 38 else [])+([('D', 'w', 'ZR  Valve at a door in a bulkhead')] if D_ else []), y); finish(s, pdf)
+    y = keys(s, K_, y-3); y = marks(s, ([('o', RED, 'Sprinkler in a room')] if L_['h'] else [])+([('o', '#f0716a', 'Sprinkler in the corridor')] if hall else [])+([('o', MIST, 'Water mist nozzle; line: mist pipe')] if L_['m'] else [])+([('D', AGC, 'Gas nozzle; bar at the wall: relief flap')] if L_['a'] else [])+([('s', RED, 'FH  Hose station 38 mm')] if hs else [])+([('^', '#e07b18', 'FE  Extinguisher, F-606')] if fe else [])+([('D', '#ffd23f', 'ZV  Zone valve, F-607')] if V_ or d.no == 38 else [])+([('D', 'w', 'ZR  Valve at a door in a bulkhead')] if D_ else []), y); finish(s, pdf)
 def marks(s, L, y, st=5.6):
     st = min(st, (y-203)/max(1, len(L)))
     if st < 3.4: print('LEGEND TOO LONG', s.no)

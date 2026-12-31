@@ -1,5 +1,5 @@
 item,why,decision needed from
-Overlaps with other sets,"892 places over 10 mm are left, 123 of them with Mechanical. clash_PF.csv gives the reason of each and who moves","Lead, all trades"
+Overlaps with other sets,"912 places over 10 mm are left, 122 of them with Mechanical. clash_PF.csv gives the reason of each and who moves","Lead, all trades"
 Vacuum toilets and drains on all decks,The basis asks for vacuum on decks 23 and 24. Gravity would need up to 2.5 m of fall on deck 24; the lane is 0.48 m high,Lead
 Floor drain bodies,"90 mm deep recesses in the 300 mm slab, one at every floor drain",Structure
 Pipes through the closed shaft,"Suction and booster pipes of 13TC03 run through the closed shaft beside the wet riser on deck 13, outside of the lanes","Lead, Mechanical"
@@ -24,8 +24,8 @@ Halls without routed drains,"Engine plants, spine cargo bays, nacelle drives, ta
 Reactor housing,"One cold feed, one soil pipe and one air pipe, 470 m along the spine. A break there leaves half a day of water",Lead
 Heaters in the wet riser rooms,Aisles of 0.45 m (deck 23) and 0.55 m (deck 35) are below the usual 0.9 m,Mechanical
 Water quality,Drinking water made from waste needs an approved test plan before anybody drinks it; two tank rooms hold the water until the test is done,Owner
-Feed rate of the engines,"Not known. One hydrogen line takes 194 kg/s, one oxygen line 814 kg/s. Feed pumps at that flow need 734 kW a hall and 1,165 kW a side",Engine maker
-Feed pumps: turbines,"Assumed: gas from the cooling jacket of the engine drives them, 0.6 kg/s of hydrogen a hall and 26 kg/s of oxygen a side, 4,000 kPa, 300 K. The ship gives only chill-down and bearing pumps (loads_P). The gas pipes are not routed until this is confirmed","Owner, thruster maker"
+Feed rate of the engines,"Not known. One hydrogen line takes 194 kg/s, one oxygen line 814 kg/s. Feed pumps at that flow need 734 kW a hall and 1,200 kW a side",Engine maker
+Feed pumps: turbines,"Assumed: gas from the cooling jacket of the engine drives them, 0.6 kg/s of hydrogen a hall and 28 kg/s of oxygen a side, 4,000 kPa, 300 K. The ship gives only chill-down and bearing pumps (loads_P). The gas pipes are not routed until this is confirmed","Owner, thruster maker"
 Hydrogen tank without its jacket in a fire,"The relief valves cover a fire with the filling in place. If the jacket is lost, 56 MW boil off 142 kg/s from BIG JOAN: that needs a burst disc of 473 mm. We recommend one extra burst disc DN 500 on each big tank with its own pipe DN 650 straight to space, besides the monitors of F-221","Fire engineer, tank maker"
 Oxygen rooms: hull and floors,"New for the spill of one tank: basins of stainless steel on 0.2 m of foam glass, 1.5 and 1.2 m high, with steps at the two lower doors; six holes in the belly (P-222); two pits 1.0 m deep","Architect, Structure"
 Oxygen rooms: one relief valve stuck,"Both valves of a room are needed. With one alone the first minutes bring 79 kPa over the ship, not 5. Walls and doors have to stand that, or each room gets a third pipe, which we recommend","Structure, Mechanical"
@@ -34,7 +34,9 @@ New halls: pits and holes,"Sumps SU-35-2 and SU-15-3, sleeves of the feed lines 
 Shield tank: hole in the tunnel,"A broken pane lets 20 m³/s in; the tunnel is 1 m deep in 25 s, the walk out takes 58 s. The glass must hold with one layer broken","Architect, Structure"
 Shield tank: gas over the water,"Radiation splits water into hydrogen and oxygen. Amount, and the air change of the 1.2 m over the water, are not known","Reactor maker, Mechanical"
 Shield water plant,Room 06RC19 is a proposal: three filters of about 15 t each,"Architect, Structure"
-Cistern: coolant,"Nature, amount and temperature are not known. The floor takes 12 t/m². Water of the puddle may not meet a coolant that reacts with it",Reactor maker
+Oxygen pipes under the cistern,"LO-31-S and -P now hang at z -52 under the floor of the cistern, x 13 and -13. The steel there is not drawn in any set. Hangers, holes in the floor at -36, in the rib and in the belly: table on P-222","Structure, Architect"
+Shield tank over the sodium,"167,170 m³ of water stand above the hall with the four generator cells. The floor of the tank must stay tight when the hall warms up or sees pressure from burning sodium (F-229)","Structure, 3D CAD set"
+Cistern: coolant,"Nature, amount and temperature are not known. The floor takes 12 t/m². The hall stays dry: water may not meet a coolant that reacts with it",Reactor maker
 Aft halls: fire water,"The drain main DM-15 takes only the shield tunnel and the cistern. Fire water of the engine plants, engine halls and propellant halls, up to 570 m³, has no tank to go to. We recommend a holding tank of 600 m³ aft","Lead, Architect"
 Lines to the fuel cells,"Routed outside the hull, P-228: four vacuum-jacketed lines of 620 to 720 m. Sleeves in the ribs of the spine, in the aft cone and in the hull under both rooms are needed, and a shield against stones from space.","Structure, Architect"
 Product water of the fuel cells,104 t a day go to the water plant. 247 kW of cold are needed for it while both units run.,Mechanical

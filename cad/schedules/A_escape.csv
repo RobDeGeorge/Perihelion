@@ -250,20 +250,20 @@ Room,Type,People,From the door m,Stair,"From the farthest corner m, 3D model",Do
 06RS01,Machinery room,2,20.8,Stairs L,47.4,,
 06RS02,Workshop,6,44.1,Stairs L,58.6,,
 06RS03,Stores,1,31.8,Stairs N,40.9,,
-06RS04,Machinery room,2,15.2,Stairs N,38.0,,
+06RS04,Machinery room,2,15.2,Stairs N,29.3,,
 06RS05,Workshop,6,19.5,Stairs N,33.5,,
 06RS06,Stores,1,36.2,Stairs N,44.5,,
-06RS07,Machinery room,2,43.3,Stairs R,70.4,,yes
+06RS07,Machinery room,2,43.3,Stairs R,57.6,,
 06RS08,Workshop,6,19.5,Stairs R,33.6,,
 06RS09,Stores,1,17.4,Stairs R,25.3,,
 06RF01,Machinery room,2,31.3,Stairs R,53.9,,
 06RP01,Machinery room,2,24.0,Stairs L,39.6,,
 06RP02,Workshop,6,47.3,Stairs L,61.7,,yes
 06RP03,Stores,1,32.0,Stairs M,40.7,,
-06RP04,Machinery room,2,15.4,Stairs M,33.9,,
+06RP04,Machinery room,2,15.4,Stairs M,29.3,,
 06RP05,Workshop,6,19.7,Stairs M,33.4,,
 06RP06,Stores,1,36.4,Stairs M,44.9,,
-06RP07,Machinery room,2,48.3,Stairs R,66.3,,yes
+06RP07,Machinery room,2,48.3,Stairs R,62.6,,yes
 06RP08,Workshop,6,24.5,Stairs R,38.8,,
 06RP09,Stores,1,22.3,Stairs R,31.0,,
 06TC01,Storm shelter,40,46.1,Stairs A,60.9,,yes

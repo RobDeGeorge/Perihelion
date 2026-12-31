@@ -68,12 +68,12 @@ TX-R-B,Winding temperature,AI,degC,"alarm 130, trip 150"
 SSTG-A1,"kW, kvar, volts, frequency",network,,
 SSTG-A1,Bearing and winding temperature,network,degC,
 SSTG-A1,Start and stop,network,,from the power management system only
-SSTG-B1,"kW, kvar, volts, frequency",network,,
-SSTG-B1,Bearing and winding temperature,network,degC,
-SSTG-B1,Start and stop,network,,from the power management system only
 SSTG-A2,"kW, kvar, volts, frequency",network,,
 SSTG-A2,Bearing and winding temperature,network,degC,
 SSTG-A2,Start and stop,network,,from the power management system only
+SSTG-B1,"kW, kvar, volts, frequency",network,,
+SSTG-B1,Bearing and winding temperature,network,degC,
+SSTG-B1,Start and stop,network,,from the power management system only
 SSTG-B2,"kW, kvar, volts, frequency",network,,
 SSTG-B2,Bearing and winding temperature,network,degC,
 SSTG-B2,Start and stop,network,,from the power management system only
@@ -742,22 +742,66 @@ PTW-35,Cistern: power off,DO,,"normal lights, tools and fans, as soon as a dump 
 BM-32-S,"Bond at the fill coupling, starboard",AI,ohm,over 10 ohm: XV-32-15 and 17 stay shut
 BM-32-P,"Bond at the fill coupling, port",AI,ohm,over 10 ohm: XV-32-16 and 18 stay shut
 BM-32-O,"Bond at the fill coupling, oxygen",AI,ohm,over 10 ohm: XV-32-33 and 34 stay shut
-IL-NA-1,"Sodium smoke, room 06RS07, detector 1 and 2",BI,,to the bridge
-IL-NA-1,"Trip: sodium pumps stop, valves shut, SSTG-A1 stops",BI,,hard wire
-IL-NA-1,Valves of the loop shut,BI,,
-IL-NA-1,"Argon: 30 s run, released, held",BI,,from GR-06RS07
-IL-NA-2,"Sodium smoke, room 06RP07, detector 1 and 2",BI,,to the bridge
-IL-NA-2,"Trip: sodium pumps stop, valves shut, SSTG-B1 stops",BI,,hard wire
-IL-NA-2,Valves of the loop shut,BI,,
-IL-NA-2,"Argon: 30 s run, released, held",BI,,from GR-06RP07
-IL-NA-3,"Sodium smoke, room 06RS04, detector 1 and 2",BI,,to the bridge
-IL-NA-3,"Trip: sodium pumps stop, valves shut, SSTG-A2 stops",BI,,hard wire
-IL-NA-3,Valves of the loop shut,BI,,
-IL-NA-3,"Argon: 30 s run, released, held",BI,,from GR-06RS04
-IL-NA-4,"Sodium smoke, room 06RP04, detector 1 and 2",BI,,to the bridge
-IL-NA-4,"Trip: sodium pumps stop, valves shut, SSTG-B2 stops",BI,,hard wire
-IL-NA-4,Valves of the loop shut,BI,,
-IL-NA-4,"Argon: 30 s run, released, held",BI,,from GR-06RP04
+IL-NA-1,Cell A1: smoke detector 1 and 2,BI,,from GR-A1
+IL-NA-1,"Cell A1: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-1,Cell A1: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-1,"Trip of set SSTG-A1: pump SNP-A1 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-1,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-1,"Argon: 30 s run, released, held",BI,,from GR-A1
+IL-NA-1,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-1,Trips of the other cells,none,,a cell trips only on its own signals
+DL-A1-1,"Door 1 of cell A1: locked, shut",BI,,cam switches
+DL-A1-1,Door 1 of cell A1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A1-1,Door 1 of cell A1: opened by the bar,BI,,trips the set
+DL-A1-2,"Door 2 of cell A1: locked, shut",BI,,cam switches
+DL-A1-2,Door 2 of cell A1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A1-2,Door 2 of cell A1: opened by the bar,BI,,trips the set
+PTW-A1,Permit to work beside cell A1,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-NA-2,Cell B1: smoke detector 1 and 2,BI,,from GR-B1
+IL-NA-2,"Cell B1: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-2,Cell B1: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-2,"Trip of set SSTG-B1: pump SNP-B1 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-2,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-2,"Argon: 30 s run, released, held",BI,,from GR-B1
+IL-NA-2,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-2,Trips of the other cells,none,,a cell trips only on its own signals
+DL-B1-1,"Door 1 of cell B1: locked, shut",BI,,cam switches
+DL-B1-1,Door 1 of cell B1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B1-1,Door 1 of cell B1: opened by the bar,BI,,trips the set
+DL-B1-2,"Door 2 of cell B1: locked, shut",BI,,cam switches
+DL-B1-2,Door 2 of cell B1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B1-2,Door 2 of cell B1: opened by the bar,BI,,trips the set
+PTW-B1,Permit to work beside cell B1,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-NA-3,Cell A2: smoke detector 1 and 2,BI,,from GR-A2
+IL-NA-3,"Cell A2: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-3,Cell A2: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-3,"Trip of set SSTG-A2: pump SNP-A2 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-3,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-3,"Argon: 30 s run, released, held",BI,,from GR-A2
+IL-NA-3,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-3,Trips of the other cells,none,,a cell trips only on its own signals
+DL-A2-1,"Door 1 of cell A2: locked, shut",BI,,cam switches
+DL-A2-1,Door 1 of cell A2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A2-1,Door 1 of cell A2: opened by the bar,BI,,trips the set
+DL-A2-2,"Door 2 of cell A2: locked, shut",BI,,cam switches
+DL-A2-2,Door 2 of cell A2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A2-2,Door 2 of cell A2: opened by the bar,BI,,trips the set
+PTW-A2,Permit to work beside cell A2,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-NA-4,Cell B2: smoke detector 1 and 2,BI,,from GR-B2
+IL-NA-4,"Cell B2: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-4,Cell B2: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-4,"Trip of set SSTG-B2: pump SNP-B2 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-4,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-4,"Argon: 30 s run, released, held",BI,,from GR-B2
+IL-NA-4,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-4,Trips of the other cells,none,,a cell trips only on its own signals
+DL-B2-1,"Door 1 of cell B2: locked, shut",BI,,cam switches
+DL-B2-1,Door 1 of cell B2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B2-1,Door 1 of cell B2: opened by the bar,BI,,trips the set
+DL-B2-2,"Door 2 of cell B2: locked, shut",BI,,cam switches
+DL-B2-2,Door 2 of cell B2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B2-2,Door 2 of cell B2: opened by the bar,BI,,trips the set
+PTW-B2,Permit to work beside cell B2,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
 IL-BS-1,"BSWP-23-1, 2 free to start: ammonia pumps NH3P-A off",BI,,"hard wire between the starters, both ways"
 IL-BS-1,"BSWP-23-1, 2 run",BI,,
 IL-J-1,"10 doors and gates shut and bolted, channels 1 and 2",BI,,hard wire; the controls set only shows it

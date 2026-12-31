@@ -1,0 +1,9 @@
+door,cell,x,y,lock,lamp and sign
+DL-A1-1,A1,24.3,-338.05,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-A1-2,A1,24.3,-350.2,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-A2-1,A2,-5.95,-319.7,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-A2-2,A2,6.2,-319.7,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-B1-1,B1,-24.3,-349.95,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-B1-2,B1,-24.3,-337.8,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-B2-1,B2,5.95,-368.3,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"
+DL-B2-2,B2,-6.2,-368.3,"motor lock, bar inside","lamp red, yellow, green; sign with letters 60 mm"

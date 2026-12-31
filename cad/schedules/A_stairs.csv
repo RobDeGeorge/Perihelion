@@ -2,7 +2,7 @@ Stairs,x,y,Doors on decks,Doors,"Height, m","Longest closed part, m",Door faces
 L,1.6,-423.9,"3 to 7, 15, 23, 30, 35",9,128,32,to the bow
 M,-10.4,-352.8,3 to 7,5,16,,to the bow
 N,10.6,-352.8,3 to 7,5,16,,to the bow
-P,10.9,-271.9,"7, 23",2,64,64,to the bow
+P,10.9,-271.9,"7, 17, 21, 23, 32",5,100,40,to the bow
 R,2.5,-271.9,"3 to 6, 23",5,80,68,to the bow
 JS,71.1,175.4,"23, 24",2,4,,to the bow
 JP,-71.1,175.4,"23, 24",2,4,,to the bow

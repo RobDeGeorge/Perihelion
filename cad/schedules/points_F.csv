@@ -1142,70 +1142,80 @@ GA-06-3,energy hall port: under 20.2 % at one,DI,,notice
 GA-06-3,energy hall port: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
 GA-06-3,energy hall port: under 18 % at two,DO,,breathing set only
 GA-06-3,energy hall port: sensor faulty,DI,,
-GR-06RP04,sodium smoke 1,AI,%,sampling unit at the ceiling
-GR-06RP04,sodium smoke 2,AI,%,sampling unit over the tray
-GR-06RP04,wire on the tray,DI,,sodium closes the circuit
-GR-06RP04,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
-GR-06RP04,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
-GR-06RP04,door shut,DI,,argon only with the door shut
-GR-06RP04,hold button,DI,,"inside, beside the door"
-GR-06RP04,argon released,DI,,
-GR-06RP04,"oxygen 1, 0.3 m over the floor",AI,%,
-GR-06RP04,"oxygen 2, 1.5 m",AI,%,
-GR-06RP04,oxygen in the corridor at the door,AI,%,0.3 m over the floor
-GR-06RP04,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
-GR-06RP04,outlet to space open,DI,,
-GR-06RP04,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
-GR-06RP07,sodium smoke 1,AI,%,sampling unit at the ceiling
-GR-06RP07,sodium smoke 2,AI,%,sampling unit over the tray
-GR-06RP07,wire on the tray,DI,,sodium closes the circuit
-GR-06RP07,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
-GR-06RP07,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
-GR-06RP07,door shut,DI,,argon only with the door shut
-GR-06RP07,hold button,DI,,"inside, beside the door"
-GR-06RP07,argon released,DI,,
-GR-06RP07,"oxygen 1, 0.3 m over the floor",AI,%,
-GR-06RP07,"oxygen 2, 1.5 m",AI,%,
-GR-06RP07,oxygen in the corridor at the door,AI,%,0.3 m over the floor
-GR-06RP07,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
-GR-06RP07,outlet to space open,DI,,
-GR-06RP07,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
-GR-06RS04,sodium smoke 1,AI,%,sampling unit at the ceiling
-GR-06RS04,sodium smoke 2,AI,%,sampling unit over the tray
-GR-06RS04,wire on the tray,DI,,sodium closes the circuit
-GR-06RS04,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
-GR-06RS04,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
-GR-06RS04,door shut,DI,,argon only with the door shut
-GR-06RS04,hold button,DI,,"inside, beside the door"
-GR-06RS04,argon released,DI,,
-GR-06RS04,"oxygen 1, 0.3 m over the floor",AI,%,
-GR-06RS04,"oxygen 2, 1.5 m",AI,%,
-GR-06RS04,oxygen in the corridor at the door,AI,%,0.3 m over the floor
-GR-06RS04,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
-GR-06RS04,outlet to space open,DI,,
-GR-06RS04,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
-GR-06RS07,sodium smoke 1,AI,%,sampling unit at the ceiling
-GR-06RS07,sodium smoke 2,AI,%,sampling unit over the tray
-GR-06RS07,wire on the tray,DI,,sodium closes the circuit
-GR-06RS07,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
-GR-06RS07,sodium alarm,DO,,"hard wire: set trips, sodium pump stops, air dampers of the room shut"
-GR-06RS07,door shut,DI,,argon only with the door shut
-GR-06RS07,hold button,DI,,"inside, beside the door"
-GR-06RS07,argon released,DI,,
-GR-06RS07,"oxygen 1, 0.3 m over the floor",AI,%,
-GR-06RS07,"oxygen 2, 1.5 m",AI,%,
-GR-06RS07,oxygen in the corridor at the door,AI,%,0.3 m over the floor
-GR-06RS07,room over corridor,AI,Pa,"opens the outlet at 150 Pa, shuts it at 50 Pa"
-GR-06RS07,outlet to space open,DI,,
-GR-06RS07,safe to enter,DO,,"lamp at the door: oxygen over 19.5 %, no smoke"
-GR-06RP07,"pressure of the main bottles, store 06RP06",AI,bar,
-GR-06RP07,"pressure of the reserve, store 06RP06",AI,bar,
-GR-06RP07,"oxygen, store 06RP06",AI,%,horn and lamp under 19.5 %
-GR-06RS07,"pressure of the main bottles, store 06RS06",AI,bar,
-GR-06RS07,"pressure of the reserve, store 06RS06",AI,bar,
-GR-06RS07,"oxygen, store 06RS06",AI,%,horn and lamp under 19.5 %
-GA-06-3,"oxygen at the foot of stairs L, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
-GA-06-3,"oxygen at the foot of stairs M, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
-GA-06-3,"oxygen at the foot of stairs N, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
-GA-06-3,"oxygen at the foot of stairs P, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
-GA-06-3,"oxygen at the foot of the lift pit, deck 23",AI,%,argon of the sodium rooms sinks; horn and lamp under 19.5 %
+GR-A1,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-A1,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-A1,wire on the floor,DI,,sodium closes the circuit
+GR-A1,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-A1,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-A1,heat,DI,,two detectors
+GR-A1,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-A1,door 1 shut,DI,,argon only with both doors shut
+GR-A1,door 2 shut,DI,,argon only with both doors shut
+GR-A1,hold button,DI,,"inside, beside each door"
+GR-A1,argon released,DI,,
+GR-A1,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-A1,"oxygen 2, 1.5 m",AI,%,
+GR-A1,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-A1,outlet valves open,DI,,
+GR-A1,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-A1,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-A2,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-A2,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-A2,wire on the floor,DI,,sodium closes the circuit
+GR-A2,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-A2,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-A2,heat,DI,,two detectors
+GR-A2,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-A2,door 1 shut,DI,,argon only with both doors shut
+GR-A2,door 2 shut,DI,,argon only with both doors shut
+GR-A2,hold button,DI,,"inside, beside each door"
+GR-A2,argon released,DI,,
+GR-A2,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-A2,"oxygen 2, 1.5 m",AI,%,
+GR-A2,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-A2,outlet valves open,DI,,
+GR-A2,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-A2,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-B1,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-B1,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-B1,wire on the floor,DI,,sodium closes the circuit
+GR-B1,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-B1,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-B1,heat,DI,,two detectors
+GR-B1,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-B1,door 1 shut,DI,,argon only with both doors shut
+GR-B1,door 2 shut,DI,,argon only with both doors shut
+GR-B1,hold button,DI,,"inside, beside each door"
+GR-B1,argon released,DI,,
+GR-B1,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-B1,"oxygen 2, 1.5 m",AI,%,
+GR-B1,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-B1,outlet valves open,DI,,
+GR-B1,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-B1,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-B2,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-B2,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-B2,wire on the floor,DI,,sodium closes the circuit
+GR-B2,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-B2,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-B2,heat,DI,,two detectors
+GR-B2,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-B2,door 1 shut,DI,,argon only with both doors shut
+GR-B2,door 2 shut,DI,,argon only with both doors shut
+GR-B2,hold button,DI,,"inside, beside each door"
+GR-B2,argon released,DI,,
+GR-B2,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-B2,"oxygen 2, 1.5 m",AI,%,
+GR-B2,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-B2,outlet valves open,DI,,
+GR-B2,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-B2,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-A1,"pressure of the main bottles, side A",AI,bar,
+GR-A1,"pressure of the reserve, side A",AI,bar,
+GR-A1,"oxygen at the bottles, side A",AI,%,horn and lamp under 19.5 %
+GR-B1,"pressure of the main bottles, side B",AI,bar,
+GR-B1,"pressure of the reserve, side B",AI,bar,
+GR-B1,"oxygen at the bottles, side B",AI,%,horn and lamp under 19.5 %
+GR-A1,"leak between the plates of the sodium shaft, starboard",DI,,behind the shield tank
+GR-B1,"leak between the plates of the sodium shaft, port",DI,,behind the shield tank
+GA-06-3,oxygen at the floor hatch of the reactor hall,AI,%,argon sinks to the cistern; horn and lamp under 19.5 %

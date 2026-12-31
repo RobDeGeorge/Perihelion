@@ -209,9 +209,12 @@ def door_hits(runs):
                 if k.any(): bad.append((hall, g(q, 'tag'), g(q, 'sys') or g(q, 'system'), [round(float(c), 2) for c in X[k][0]])); break
     return bad
 def runs(run): return [run(nm, tag, pts, dia=d) for tag, nm, pts, d in pipes()]
+def cells(q):
+    """kW that the four generator cells (three run) give to the aft radiators over what these were laid out with: oil coolers, and chilled water with the work of the chillers"""
+    import mech_sodium as SO; z = SO.size(); return z.cw-q.ext+z.chw*(1+1/q.cop)
 def radiators(P):
     """what the aft radiators must give away with the new halls, and the two ways to close the gap: areas in m2 for both banks together, with the 10 % reserve of the design"""
-    D = size(); q = P['aft']; b = CY.total(); net = (q.dark+q.sun)/1000; o = N(cap=q.a_bank*net, base=q.rej); o.spare = o.cap-o.base; o.prop = 2*D.H2.cool; o.oxy = D.O2U.cool+D.O2L.cool; o.halls = (o.prop+o.oxy)*(1+1/q.cop); o.mach = D.rej; o.now = o.base+o.halls; o.need = o.now+o.mach; o.short = o.need-o.cap
+    D = size(); q = P['aft']; b = CY.total(); net = (q.dark+q.sun)/1000; o = N(cap=q.a_bank*net, base=q.rej); o.spare = o.cap-o.base; o.prop = 2*D.H2.cool; o.oxy = D.O2U.cool+D.O2L.cool; o.halls = (o.prop+o.oxy)*(1+1/q.cop); o.mach = D.rej; o.now = o.base+o.halls; o.cells = cells(q); o.now += o.cells; o.need = o.now+o.mach; o.short = o.need-o.cap
     o.mach2 = b.H2.screen_kw+b.H2.q+b.O2.rej; o.save = b.H2.kw-b.H2.screen_kw; o.short2 = o.now+o.mach2-o.cap; a = lambda kw: max(0., 2*(kw*1.10/net-q.a_bank)); ln = lambda kw: math.ceil(kw*1.10/net/q.bank_w/q.pan_n*2)/2; o.area, o.area2 = a(o.need), a(o.now+o.mach2); o.len0, o.len1, o.len2 = q.pan_l, ln(o.need), ln(o.now+o.mach2); return o
 # ---------------------------------------------------------------- one oxygen tank empties onto the floor
 SPL = N(plate=25*7.85, ribs=100., c=380., h_film=120., dT_leid=35., wet=600., eps=.9, u_void=1.5, sink=.15, gap=5., t_gas=120., foam=.045, foam_t=.20, foam_c=130*600., pan=6*7.9, alpha=1.0e-5)

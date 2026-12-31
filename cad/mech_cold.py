@@ -1,5 +1,5 @@
 """Cold store and seed vault of deck 29, and the second way out for the heat of the aft chillers through the heat exchanger halls. Sizes from source/halls.py."""
-import ast, math, os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'source'))
+import ast, functools, math, os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'source'))
 import halls as H_, basis as B
 CS, HX = H_.COLD, H_.HEAT
 T = dict(store=-25., vault=-18., dock=2.); T_OUT = 22.                # degC
@@ -42,7 +42,13 @@ def fin(D):
     q = D.plant['aft']; import mech_jump as MJ; t = N(kw=q.rej/2, u=3000., ts=(MJ.T_SH, MJ.T_SH+12.)); a_, b_ = 45-t.ts[1], 38-t.ts[0]; t.dt = (b_-a_)/math.log(b_/a_); t.A = t.kw*1000/t.u/t.dt; t.q = t.kw/KW_CW; t.qf = t.kw/(4.18*.998*12); t.sc = size_pipe(t.q); rm = [r for d in DK.values() for r in d.rooms if r.id in q.rooms]; c = min(rm, key=lambda r: r.deck.z); x = (HX['x0']+HX['x1'])/2; y = sum(HX['aft'])/2; t.at = (x, y); t.down = c.deck.z-0.; t.L = abs(c.c.x-x)+abs(c.c.y-y)+t.down; t.dp = 5*math.ceil((2*t.L*1.4*t.sc[2]/1000+50+20)*1.1/5); t.kwp = t.q*t.dp/1000/PUMP_EFF; t.motor = motor(t.kwp); t.vol = 2*2*t.L*math.pi*(int(t.sc[0][2:])/2000)**2
     t.ss = size_pipe(t.qf); t.Ls = MJ.route_len('JSW')+abs(x-51.)+abs(y+382.); t.dps = 5*math.ceil((2*t.Ls*1.5*t.ss[2]/1000+50+20)*1.1/5); t.kws = t.qf*t.dps/1000/PUMP_EFF; t.motors = motor(t.kws); t.m = MJ.size().X.m; t.day = q.rej*86400e3/(t.m*4186); t.room = MJ.SH_MAX-MJ.T_SH; t.days = t.room/t.day; t.g = gen_radiator(); return t
 VIEW_GR = .835                                                       # part of space that both faces of the flat radiator see, measured with rays on the hull model
+FIN_H = 148.                                                         # m: top of the radiator, decided by the owner on 31 December. source/flight.py still says 136 until the outside is built anew; then this line does nothing and can go
+GEN = dict(kw=12430., n=3, eff=.29, Th=662., Tc=442., white=.20, aged=.30, drop=10.)      # heat of one set, sets that run, efficiency, K of the sodium in and out, part of the sunlight that the white coating takes in, new and old, K from the sodium to the surface
+def gen_cap(A, al=0., view=VIEW_GR, eps=.88, drop=GEN['drop'], back=0., n=400):
+    """MW that the radiator gives away with sodium from Th to Tc; al: part of the sunlight taken in, sun straight on one face; back: W/m2 from hot parts of the ship"""
+    from mech_plant import SIG; e = eps*.93*view*SIG; s = 1361*al*.93/2+back; d = (GEN['Th']-GEN['Tc'])/n; return A/sum(d/(e*(GEN['Th']-drop-d*(i+.5))**4-s) for i in range(n))*(GEN['Th']-GEN['Tc'])/1e6
+@functools.lru_cache(None)
 def gen_radiator():
-    """the flat radiator of the turbine generators: size from source/flight.py, heat and sodium loop from elec_model.py; what it gives away at the assumed 620 K, and the temperature it needs"""
-    import re; from mech_plant import N, SIG; rd = lambda f: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read(); F = eval(re.search(r'FIN = (dict\(.*?\))', rd('../source/flight.py')).group(1)); e = rd('elec_model.py'); v = lambda k: float(re.search(k+r' *= *([\d.]+)', e).group(1)); g = N(F, T=620., q=v('HX_GEN')*(1/v('HX_EFF')-1), eff=v('HX_EFF'), dT=float(re.search(r'HX = P\(.*?dt=([\d.]+)', e).group(1)))
-    g.A = 2*g.n*((g.y1-g.y0)/g.n-.35)*(g.z1-g.z0); g.em = .88*.93*VIEW_GR*SIG; g.cap = g.A*g.em*g.T**4/1000; g.need = (g.q*1000/g.A/g.em)**.25; g.hot, g.cold = g.need+g.dT/2-273.15, g.need-g.dT/2-273.15; return g
+    """the flat radiator of the turbine generators: place from source/flight.py, height and coating as decided; what it gives away in full sun and edge-on"""
+    import re; from mech_plant import N; F = eval(re.search(r'FIN = (dict\(.*?\))', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../source/flight.py')).read()).group(1)); g = N(F); g.z1 = max(g.z1, FIN_H); g.q = GEN['kw']*GEN['n']; g.eff = GEN['eff']; g.hot, g.cold = GEN['Th']-273.15, GEN['Tc']-273.15
+    g.w = (g.y1-g.y0)/g.n-.35; g.h = g.z1-g.z0; g.A = 2*g.n*g.w*g.h; g.edge, g.sun, g.old = (gen_cap(g.A, a)*1000 for a in (0., GEN['white'], GEN['aged'])); g.cap = g.sun; a, b = GEN['Tc']-GEN['drop'], GEN['Th']-GEN['drop']; g.T = (3*(b-a)/(a**-3-b**-3))**.25; return g

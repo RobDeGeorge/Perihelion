@@ -26949,14 +26949,6 @@ BHX-23-2,CP-06-4,06RC07,HS-1,"Condenser water pump, start",DO,24 V relay,on = ru
 BHX-23-2,CP-06-4,06RC07,YS-1,Condenser water pump runs,DI,current switch,closed = run,P2,change,
 BHX-23-2,CP-06-4,06RC07,HS-2,"Shield water pump BSWP, start",DO,24 V relay,on = run,,change,"IL-BS-1 of set E, hard wire: never with the ammonia pumps NH3P"
 BHX-23-2,CP-06-4,06RC07,YS-2,Shield water pump BSWP runs,DI,current switch,closed = run,P2,change,
-GWP-06,CP-06-P4,06RC10,TT-1,Condenser water to the exchangers,AI,"Pt1000, well",0-100 degC,"P2 over 40, 5 min",1 min,
-GWP-06,CP-06-P4,06RC10,TT-2,Condenser water from the exchangers,AI,"Pt1000, well",0-100 degC,P2 over 48,1 min,
-GWP-06,CP-06-P4,06RC10,FT-1,Condenser water flow,AI,"4-20 mA, magnetic",0-120 %,"P2 under 85 %, 30 s",1 min,
-GWP-06,CP-06-P4,06RC10,SC-1,Speed of the running pump,AO,0-10 V,0-100 %,,1 min,holds 7 K
-GWP-06,CP-06-P4,06RC10,HS-1,"Pump 1, start",DO,24 V relay,on = run,,change,
-GWP-06,CP-06-P4,06RC10,HS-2,"Pump 2, start",DO,24 V relay,on = run,,change,starts when pump 1 fails
-GWP-06,CP-06-P4,06RC10,YS-1,Pump 1 runs,DI,current switch,closed = run,P2,change,
-GWP-06,CP-06-P4,06RC10,YS-2,Pump 2 runs,DI,current switch,closed = run,P2,change,
 FCL-24-1,CP-24-8,24EP07,TT-1,Water from the fuel cells,AI,"Pt1000, well",0-120 degC,P2 over 74; P1 over 80,10 s,
 FCL-24-1,CP-24-8,24EP07,TT-2,Water to the fuel cells,AI,"Pt1000, well",0-120 degC,P2 over 60 or under 45,10 s,
 FCL-24-1,CP-24-8,24EP07,FT-1,Flow of the cell loop,AI,"4-20 mA, magnetic",0-120 %,"P1 under 85 %, 10 s",10 s,
@@ -27475,74 +27467,138 @@ JSR-32-4,CP-06-4,06RC07,TT-1,Air of the switch room,AI,Pt1000,0-100 degC,"P3 ove
 JSR-32-4,CP-06-4,06RC07,TT-2,Resistor inside the room,AI,"thermocouple, 4-20 mA",0-300 degC,"P2 over 60, P1 over 100",1 s,a switching warms it by 14 K; over 60 no new charge
 JSR-32-4,CP-06-4,06RC07,ZS-1,Door of the room is shut and locked,DI,cam switch,closed = shut,P2 open 60 s,change,
 JSR-32-4,CP-06-4,06RC07,ZD-1,Door may be opened,DO,"24 V, over a contact of the gas panel and of IL-J-1",on = free,,change,lock stays shut without power; from inside it always opens
-NAR-06RP04,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RP04, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RP04,CP-06-4,06RC07,XS-2,"Release panel GR-06RP04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
-NAR-06RP04,CP-06-4,06RC07,XS-3,"Interlock IL-NA-4 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
-NAR-06RP04,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RP04: a jacket leaks
-NAR-06RP04,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RP04",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RP04,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
-NAR-06RP04,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
-NAR-06RP04,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
-NAR-06RP04,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RP04",on = run,,change,"2 outputs, one on duty"
-NAR-06RP04,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
-NAR-06RP04,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RP04",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RP04,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
-NAR-06RP04,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
-NAR-06RP04,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
-NAR-06RP04,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
-NAR-06RP04,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
-NAR-06RP04,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
-NAR-06RP07,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RP07, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RP07,CP-06-4,06RC07,XS-2,"Release panel GR-06RP07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
-NAR-06RP07,CP-06-4,06RC07,XS-3,"Interlock IL-NA-2 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
-NAR-06RP07,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RP07: a jacket leaks
-NAR-06RP07,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RP07",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RP07,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
-NAR-06RP07,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
-NAR-06RP07,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
-NAR-06RP07,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RP07",on = run,,change,"2 outputs, one on duty"
-NAR-06RP07,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
-NAR-06RP07,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RP07",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RP07,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
-NAR-06RP07,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
-NAR-06RP07,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
-NAR-06RP07,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
-NAR-06RP07,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
-NAR-06RP07,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
-NAR-06RS04,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RS04, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RS04,CP-06-4,06RC07,XS-2,"Release panel GR-06RS04: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
-NAR-06RS04,CP-06-4,06RC07,XS-3,"Interlock IL-NA-3 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
-NAR-06RS04,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RS04: a jacket leaks
-NAR-06RS04,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RS04",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RS04,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
-NAR-06RS04,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
-NAR-06RS04,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
-NAR-06RS04,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RS04",on = run,,change,"2 outputs, one on duty"
-NAR-06RS04,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
-NAR-06RS04,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RS04",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RS04,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
-NAR-06RS04,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
-NAR-06RS04,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
-NAR-06RS04,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
-NAR-06RS04,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
-NAR-06RS04,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
-NAR-06RS07,CP-06-4,06RC07,XS-1,Sodium alarm of the room,DI,"second contact of GR-06RS07, hard wire",closed = good,P1,change,"the same relay shuts dampers, fans and oil by hard wire"
-NAR-06RS07,CP-06-4,06RC07,XS-2,"Release panel GR-06RS07: smoke 1 and 2, wire on the tray, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
-NAR-06RS07,CP-06-4,06RC07,XS-3,"Interlock IL-NA-1 has tripped: sodium pumps, valves, turbine",network,BACnet/IP from set E,0/1,P1,change,read only
-NAR-06RS07,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of both sodium pipes,AI,4-20 mA,0-250 kPa,P1 under 110,1 min,2 inputs; also hardwired to GR-06RS07: a jacket leaks
-NAR-06RS07,CP-06-4,06RC07,ZD-1,"Fire dampers of the fan coil ducts, hold open",DO,"24 V, over a contact of GR-06RS07",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RS07,CP-06-4,06RC07,ZS-1,Fire dampers of the fan coil ducts are shut,DI,cam switch,closed = shut,P1 not shut 15 s after the alarm,change,2 inputs
-NAR-06RS07,CP-06-4,06RC07,PDT-1,Room against the corridor,AI,4-20 mA,-500-+500 Pa,"P2 over 100, P1 over 250",1 s,set F opens the outlet at 150 Pa
-NAR-06RS07,CP-06-4,06RC07,ZS-2,Both valves of the overpressure outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
-NAR-06RS07,CP-06-4,06RC07,HS-1,"Oil pump of the generator cooler, start",DO,"24 V, over a contact of GR-06RS07",on = run,,change,"2 outputs, one on duty"
-NAR-06RS07,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
-NAR-06RS07,CP-06-4,06RC07,XV-1,"Oil valves in the store, both pipes",DO,"24 V, over a contact of GR-06RS07",on = open,,change,"2 outputs; spring shut, shut without power"
-NAR-06RS07,CP-06-4,06RC07,ZS-3,Oil valves are shut,DI,end switch,closed = shut,P2 not as ordered 20 s,change,2 inputs
-NAR-06RS07,CP-06-4,06RC07,TT-1,Oil to the generator,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 42
-NAR-06RS07,CP-06-4,06RC07,TT-2,Oil from the generator,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 52
-NAR-06RS07,CP-06-4,06RC07,TV-1,Water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
-NAR-06RS07,CP-06-4,06RC07,LT-1,Oil in the tank of the cooler,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,a fall is oil on a floor: pump off
-NAR-06RS07,CP-06-4,06RC07,LSH-1,Water under fan coils and cooler in the store,DI,leak cable relay,open = wet,P2,change,2 inputs
+NAR-A1,CP-06-4,06RC07,XS-1,Sodium alarm of the cell,DI,"second contact of GR-A1, hard wire",closed = good,P1,change,the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-A1,CP-06-4,06RC07,XS-2,"Alarm panel GR-A1: smoke 1 and 2, oxygen, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-A1,CP-06-4,06RC07,XS-3,"Interlock IL-NA-1 has tripped: set, breaker, sodium pump, valves",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-A1,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of the loop,network,"from IL-NA-1, three sensors of set E",0-250 kPa abs.,P1 under 130,1 min,3 values; two of three low trip the set by hard wire
+NAR-A1,CP-06-4,06RC07,ZS-1,Sodium valves NAV-1 to NAV-4 are shut,network,from IL-NA-1,0/1,P1 not 5 s after a trip,change,"4 values, read only"
+NAR-A1,CP-06-4,06RC07,LSH-1,"Sodium in the gutter, in the catch tank",DI,"spark plug sensor, relay",open = sodium,P1,change,2 inputs; also hardwired to GR-A1
+NAR-A1,CP-06-4,06RC07,LSH-2,Water between the plates of the riser shaft,DI,leak cable relay,open = wet,P1,change,nobody opens the shaft before it is dry
+NAR-A1,CP-06-4,06RC07,PDT-1,Cell against the hall,AI,4-20 mA,-100-+100 Pa,P2 over 60 with argon,1 s,for the eye only: set F holds 20 to 50 Pa
+NAR-A1,CP-06-4,06RC07,ZS-2,Both valves of the argon outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-A1,CP-06-4,06RC07,ZS-3,"Flaps in the roof, three rows",DI,end switches in series,closed = shut,P1,change,3 inputs; an open flap: no work in the hall
+NAR-A1,CP-06-4,06RC07,HS-1,"Oil pump of the set, GOP, start",DO,"24 V, over a contact of GR-A1",on = run,,change,"2 outputs, one on duty"
+NAR-A1,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-A1,CP-06-4,06RC07,HS-2,"Cold oil pump, CCP, start",DO,"24 V, over a contact of GR-A1",on = run,,change,"2 outputs, one on duty"
+NAR-A1,CP-06-4,06RC07,YS-2,Cold oil pump runs,DI,current switch,closed = run,"P2 none runs, 1 min",change,2 inputs
+NAR-A1,CP-06-4,06RC07,HS-3,"Condenser water pump, GCP, start",DO,24 V relay,on = run,,change,"2 outputs, one on duty"
+NAR-A1,CP-06-4,06RC07,YS-3,Condenser water pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 1 min",change,2 inputs
+NAR-A1,CP-06-4,06RC07,HS-4,"Fan coil in the cell, start",DO,"24 V, over a contact of GR-A1",on = run,,change,"2 outputs, one on duty"
+NAR-A1,CP-06-4,06RC07,YS-4,Fan coil runs,DI,current switch,closed = run,"P1 none runs, 1 min",change,2 inputs
+NAR-A1,CP-06-4,06RC07,HS-5,"Unit for the air of the hall, HAU, start",DO,"24 V, over a contact of GR-A1",on = run,,change,
+NAR-A1,CP-06-4,06RC07,YS-5,Unit for the air of the hall runs,DI,current switch,closed = run,P3,change,
+NAR-A1,CP-06-4,06RC07,HS-6,"Heaters of the standing sodium loop, NAH, allow",DO,24 V relay,on = allowed,,change,their own controller holds 120 degC
+NAR-A1,CP-06-4,06RC07,TT-6,Coldest place of the sodium loop,AI,"thermocouple, transmitter",0-500 degC,"P2 under 112, P1 under 105",1 min,4 inputs; sodium melts at 98
+NAR-A1,CP-06-4,06RC07,XV-1,"Oil valves at the double wall, both loops",DO,"24 V, over a contact of GR-A1",on = open,,change,2 outputs for 4 valves; spring shut
+NAR-A1,CP-06-4,06RC07,ZS-4,Oil valves are shut,DI,end switches,closed = shut,P2 not as ordered 20 s,change,4 inputs
+NAR-A1,CP-06-4,06RC07,TT-1,Oil to the set,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 45
+NAR-A1,CP-06-4,06RC07,TT-2,Oil from the set,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 55
+NAR-A1,CP-06-4,06RC07,TV-1,Condenser water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-A1,CP-06-4,06RC07,TT-3,Cold oil to the cell,AI,"Pt1000, well",0-50 degC,"P2 over 18, 5 min",1 min,"normal 12, never under 10"
+NAR-A1,CP-06-4,06RC07,TV-2,Chilled water of the cold oil,AO,2-10 V,0-100 %,,1 min,holds TT-3
+NAR-A1,CP-06-4,06RC07,TT-4,"Air of the cell, at the two fan coils",AI,Pt1000,0-100 degC,"P2 over 48, P1 over 55",1 min,2 inputs; normal 40
+NAR-A1,CP-06-4,06RC07,TT-5,Air of the hall at the unit HAU,AI,Pt1000,0-60 degC,P3 over 32,5 min,normal 28
+NAR-A1,CP-06-4,06RC07,LT-1,Oil in the tanks of both cooling sets,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,2 inputs; a fall is oil on a floor: pump off
+NAR-A1,CP-06-4,06RC07,LSH-3,"Oil in a pan: fan coils, cooling sets",DI,float switch,open = oil,P2,change,2 inputs
+NAR-B1,CP-06-4,06RC07,XS-1,Sodium alarm of the cell,DI,"second contact of GR-B1, hard wire",closed = good,P1,change,the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-B1,CP-06-4,06RC07,XS-2,"Alarm panel GR-B1: smoke 1 and 2, oxygen, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-B1,CP-06-4,06RC07,XS-3,"Interlock IL-NA-2 has tripped: set, breaker, sodium pump, valves",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-B1,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of the loop,network,"from IL-NA-2, three sensors of set E",0-250 kPa abs.,P1 under 130,1 min,3 values; two of three low trip the set by hard wire
+NAR-B1,CP-06-4,06RC07,ZS-1,Sodium valves NAV-1 to NAV-4 are shut,network,from IL-NA-2,0/1,P1 not 5 s after a trip,change,"4 values, read only"
+NAR-B1,CP-06-4,06RC07,LSH-1,"Sodium in the gutter, in the catch tank",DI,"spark plug sensor, relay",open = sodium,P1,change,2 inputs; also hardwired to GR-B1
+NAR-B1,CP-06-4,06RC07,LSH-2,Water between the plates of the riser shaft,DI,leak cable relay,open = wet,P1,change,nobody opens the shaft before it is dry
+NAR-B1,CP-06-4,06RC07,PDT-1,Cell against the hall,AI,4-20 mA,-100-+100 Pa,P2 over 60 with argon,1 s,for the eye only: set F holds 20 to 50 Pa
+NAR-B1,CP-06-4,06RC07,ZS-2,Both valves of the argon outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-B1,CP-06-4,06RC07,ZS-3,"Flaps in the roof, three rows",DI,end switches in series,closed = shut,P1,change,3 inputs; an open flap: no work in the hall
+NAR-B1,CP-06-4,06RC07,HS-1,"Oil pump of the set, GOP, start",DO,"24 V, over a contact of GR-B1",on = run,,change,"2 outputs, one on duty"
+NAR-B1,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-B1,CP-06-4,06RC07,HS-2,"Cold oil pump, CCP, start",DO,"24 V, over a contact of GR-B1",on = run,,change,"2 outputs, one on duty"
+NAR-B1,CP-06-4,06RC07,YS-2,Cold oil pump runs,DI,current switch,closed = run,"P2 none runs, 1 min",change,2 inputs
+NAR-B1,CP-06-4,06RC07,HS-3,"Condenser water pump, GCP, start",DO,24 V relay,on = run,,change,"2 outputs, one on duty"
+NAR-B1,CP-06-4,06RC07,YS-3,Condenser water pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 1 min",change,2 inputs
+NAR-B1,CP-06-4,06RC07,HS-4,"Fan coil in the cell, start",DO,"24 V, over a contact of GR-B1",on = run,,change,"2 outputs, one on duty"
+NAR-B1,CP-06-4,06RC07,YS-4,Fan coil runs,DI,current switch,closed = run,"P1 none runs, 1 min",change,2 inputs
+NAR-B1,CP-06-4,06RC07,HS-5,"Unit for the air of the hall, HAU, start",DO,"24 V, over a contact of GR-B1",on = run,,change,
+NAR-B1,CP-06-4,06RC07,YS-5,Unit for the air of the hall runs,DI,current switch,closed = run,P3,change,
+NAR-B1,CP-06-4,06RC07,HS-6,"Heaters of the standing sodium loop, NAH, allow",DO,24 V relay,on = allowed,,change,their own controller holds 120 degC
+NAR-B1,CP-06-4,06RC07,TT-6,Coldest place of the sodium loop,AI,"thermocouple, transmitter",0-500 degC,"P2 under 112, P1 under 105",1 min,4 inputs; sodium melts at 98
+NAR-B1,CP-06-4,06RC07,XV-1,"Oil valves at the double wall, both loops",DO,"24 V, over a contact of GR-B1",on = open,,change,2 outputs for 4 valves; spring shut
+NAR-B1,CP-06-4,06RC07,ZS-4,Oil valves are shut,DI,end switches,closed = shut,P2 not as ordered 20 s,change,4 inputs
+NAR-B1,CP-06-4,06RC07,TT-1,Oil to the set,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 45
+NAR-B1,CP-06-4,06RC07,TT-2,Oil from the set,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 55
+NAR-B1,CP-06-4,06RC07,TV-1,Condenser water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-B1,CP-06-4,06RC07,TT-3,Cold oil to the cell,AI,"Pt1000, well",0-50 degC,"P2 over 18, 5 min",1 min,"normal 12, never under 10"
+NAR-B1,CP-06-4,06RC07,TV-2,Chilled water of the cold oil,AO,2-10 V,0-100 %,,1 min,holds TT-3
+NAR-B1,CP-06-4,06RC07,TT-4,"Air of the cell, at the two fan coils",AI,Pt1000,0-100 degC,"P2 over 48, P1 over 55",1 min,2 inputs; normal 40
+NAR-B1,CP-06-4,06RC07,TT-5,Air of the hall at the unit HAU,AI,Pt1000,0-60 degC,P3 over 32,5 min,normal 28
+NAR-B1,CP-06-4,06RC07,LT-1,Oil in the tanks of both cooling sets,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,2 inputs; a fall is oil on a floor: pump off
+NAR-B1,CP-06-4,06RC07,LSH-3,"Oil in a pan: fan coils, cooling sets",DI,float switch,open = oil,P2,change,2 inputs
+NAR-A2,CP-06-4,06RC07,XS-1,Sodium alarm of the cell,DI,"second contact of GR-A2, hard wire",closed = good,P1,change,the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-A2,CP-06-4,06RC07,XS-2,"Alarm panel GR-A2: smoke 1 and 2, oxygen, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-A2,CP-06-4,06RC07,XS-3,"Interlock IL-NA-3 has tripped: set, breaker, sodium pump, valves",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-A2,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of the loop,network,"from IL-NA-3, three sensors of set E",0-250 kPa abs.,P1 under 130,1 min,3 values; two of three low trip the set by hard wire
+NAR-A2,CP-06-4,06RC07,ZS-1,Sodium valves NAV-1 to NAV-4 are shut,network,from IL-NA-3,0/1,P1 not 5 s after a trip,change,"4 values, read only"
+NAR-A2,CP-06-4,06RC07,LSH-1,"Sodium in the gutter, in the catch tank",DI,"spark plug sensor, relay",open = sodium,P1,change,2 inputs; also hardwired to GR-A2
+NAR-A2,CP-06-4,06RC07,LSH-2,Water between the plates of the riser shaft,DI,leak cable relay,open = wet,P1,change,nobody opens the shaft before it is dry
+NAR-A2,CP-06-4,06RC07,PDT-1,Cell against the hall,AI,4-20 mA,-100-+100 Pa,P2 over 60 with argon,1 s,for the eye only: set F holds 20 to 50 Pa
+NAR-A2,CP-06-4,06RC07,ZS-2,Both valves of the argon outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-A2,CP-06-4,06RC07,ZS-3,"Flaps in the roof, three rows",DI,end switches in series,closed = shut,P1,change,3 inputs; an open flap: no work in the hall
+NAR-A2,CP-06-4,06RC07,HS-1,"Oil pump of the set, GOP, start",DO,"24 V, over a contact of GR-A2",on = run,,change,"2 outputs, one on duty"
+NAR-A2,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-A2,CP-06-4,06RC07,HS-2,"Cold oil pump, CCP, start",DO,"24 V, over a contact of GR-A2",on = run,,change,"2 outputs, one on duty"
+NAR-A2,CP-06-4,06RC07,YS-2,Cold oil pump runs,DI,current switch,closed = run,"P2 none runs, 1 min",change,2 inputs
+NAR-A2,CP-06-4,06RC07,HS-3,"Condenser water pump, GCP, start",DO,24 V relay,on = run,,change,"2 outputs, one on duty"
+NAR-A2,CP-06-4,06RC07,YS-3,Condenser water pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 1 min",change,2 inputs
+NAR-A2,CP-06-4,06RC07,HS-4,"Fan coil in the cell, start",DO,"24 V, over a contact of GR-A2",on = run,,change,"2 outputs, one on duty"
+NAR-A2,CP-06-4,06RC07,YS-4,Fan coil runs,DI,current switch,closed = run,"P1 none runs, 1 min",change,2 inputs
+NAR-A2,CP-06-4,06RC07,HS-5,"Unit for the air of the hall, HAU, start",DO,"24 V, over a contact of GR-A2",on = run,,change,
+NAR-A2,CP-06-4,06RC07,YS-5,Unit for the air of the hall runs,DI,current switch,closed = run,P3,change,
+NAR-A2,CP-06-4,06RC07,HS-6,"Heaters of the standing sodium loop, NAH, allow",DO,24 V relay,on = allowed,,change,their own controller holds 120 degC
+NAR-A2,CP-06-4,06RC07,TT-6,Coldest place of the sodium loop,AI,"thermocouple, transmitter",0-500 degC,"P2 under 112, P1 under 105",1 min,4 inputs; sodium melts at 98
+NAR-A2,CP-06-4,06RC07,XV-1,"Oil valves at the double wall, both loops",DO,"24 V, over a contact of GR-A2",on = open,,change,2 outputs for 4 valves; spring shut
+NAR-A2,CP-06-4,06RC07,ZS-4,Oil valves are shut,DI,end switches,closed = shut,P2 not as ordered 20 s,change,4 inputs
+NAR-A2,CP-06-4,06RC07,TT-1,Oil to the set,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 45
+NAR-A2,CP-06-4,06RC07,TT-2,Oil from the set,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 55
+NAR-A2,CP-06-4,06RC07,TV-1,Condenser water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-A2,CP-06-4,06RC07,TT-3,Cold oil to the cell,AI,"Pt1000, well",0-50 degC,"P2 over 18, 5 min",1 min,"normal 12, never under 10"
+NAR-A2,CP-06-4,06RC07,TV-2,Chilled water of the cold oil,AO,2-10 V,0-100 %,,1 min,holds TT-3
+NAR-A2,CP-06-4,06RC07,TT-4,"Air of the cell, at the two fan coils",AI,Pt1000,0-100 degC,"P2 over 48, P1 over 55",1 min,2 inputs; normal 40
+NAR-A2,CP-06-4,06RC07,TT-5,Air of the hall at the unit HAU,AI,Pt1000,0-60 degC,P3 over 32,5 min,normal 28
+NAR-A2,CP-06-4,06RC07,LT-1,Oil in the tanks of both cooling sets,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,2 inputs; a fall is oil on a floor: pump off
+NAR-A2,CP-06-4,06RC07,LSH-3,"Oil in a pan: fan coils, cooling sets",DI,float switch,open = oil,P2,change,2 inputs
+NAR-B2,CP-06-4,06RC07,XS-1,Sodium alarm of the cell,DI,"second contact of GR-B2, hard wire",closed = good,P1,change,the same relay stops fans and oil pumps and shuts the oil valves by hard wire
+NAR-B2,CP-06-4,06RC07,XS-2,"Alarm panel GR-B2: smoke 1 and 2, oxygen, argon released, held, fault",network,BACnet/IP from set F,0/1,P2 any fault,change,"6 values, read only"
+NAR-B2,CP-06-4,06RC07,XS-3,"Interlock IL-NA-4 has tripped: set, breaker, sodium pump, valves",network,BACnet/IP from set E,0/1,P1,change,read only
+NAR-B2,CP-06-4,06RC07,PT-1,Nitrogen in the jacket of the loop,network,"from IL-NA-4, three sensors of set E",0-250 kPa abs.,P1 under 130,1 min,3 values; two of three low trip the set by hard wire
+NAR-B2,CP-06-4,06RC07,ZS-1,Sodium valves NAV-1 to NAV-4 are shut,network,from IL-NA-4,0/1,P1 not 5 s after a trip,change,"4 values, read only"
+NAR-B2,CP-06-4,06RC07,LSH-1,"Sodium in the gutter, in the catch tank",DI,"spark plug sensor, relay",open = sodium,P1,change,2 inputs; also hardwired to GR-B2
+NAR-B2,CP-06-4,06RC07,LSH-2,Water between the plates of the riser shaft,DI,leak cable relay,open = wet,P1,change,nobody opens the shaft before it is dry
+NAR-B2,CP-06-4,06RC07,PDT-1,Cell against the hall,AI,4-20 mA,-100-+100 Pa,P2 over 60 with argon,1 s,for the eye only: set F holds 20 to 50 Pa
+NAR-B2,CP-06-4,06RC07,ZS-2,Both valves of the argon outlet are shut,DI,end switches in series,closed = shut,P1 open without alarm,change,2 inputs; the valves are of set F
+NAR-B2,CP-06-4,06RC07,ZS-3,"Flaps in the roof, three rows",DI,end switches in series,closed = shut,P1,change,3 inputs; an open flap: no work in the hall
+NAR-B2,CP-06-4,06RC07,HS-1,"Oil pump of the set, GOP, start",DO,"24 V, over a contact of GR-B2",on = run,,change,"2 outputs, one on duty"
+NAR-B2,CP-06-4,06RC07,YS-1,Oil pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 10 s",change,2 inputs
+NAR-B2,CP-06-4,06RC07,HS-2,"Cold oil pump, CCP, start",DO,"24 V, over a contact of GR-B2",on = run,,change,"2 outputs, one on duty"
+NAR-B2,CP-06-4,06RC07,YS-2,Cold oil pump runs,DI,current switch,closed = run,"P2 none runs, 1 min",change,2 inputs
+NAR-B2,CP-06-4,06RC07,HS-3,"Condenser water pump, GCP, start",DO,24 V relay,on = run,,change,"2 outputs, one on duty"
+NAR-B2,CP-06-4,06RC07,YS-3,Condenser water pump runs,DI,current switch,closed = run,"P1 none runs while the set turns, 1 min",change,2 inputs
+NAR-B2,CP-06-4,06RC07,HS-4,"Fan coil in the cell, start",DO,"24 V, over a contact of GR-B2",on = run,,change,"2 outputs, one on duty"
+NAR-B2,CP-06-4,06RC07,YS-4,Fan coil runs,DI,current switch,closed = run,"P1 none runs, 1 min",change,2 inputs
+NAR-B2,CP-06-4,06RC07,HS-5,"Unit for the air of the hall, HAU, start",DO,"24 V, over a contact of GR-B2",on = run,,change,
+NAR-B2,CP-06-4,06RC07,YS-5,Unit for the air of the hall runs,DI,current switch,closed = run,P3,change,
+NAR-B2,CP-06-4,06RC07,HS-6,"Heaters of the standing sodium loop, NAH, allow",DO,24 V relay,on = allowed,,change,their own controller holds 120 degC
+NAR-B2,CP-06-4,06RC07,TT-6,Coldest place of the sodium loop,AI,"thermocouple, transmitter",0-500 degC,"P2 under 112, P1 under 105",1 min,4 inputs; sodium melts at 98
+NAR-B2,CP-06-4,06RC07,XV-1,"Oil valves at the double wall, both loops",DO,"24 V, over a contact of GR-B2",on = open,,change,2 outputs for 4 valves; spring shut
+NAR-B2,CP-06-4,06RC07,ZS-4,Oil valves are shut,DI,end switches,closed = shut,P2 not as ordered 20 s,change,4 inputs
+NAR-B2,CP-06-4,06RC07,TT-1,Oil to the set,AI,"Pt1000, well",0-100 degC,"P2 over 50, P1 over 60",1 min,normal 45
+NAR-B2,CP-06-4,06RC07,TT-2,Oil from the set,AI,"Pt1000, well",0-100 degC,P2 over 62,1 min,normal 55
+NAR-B2,CP-06-4,06RC07,TV-1,Condenser water of the oil cooler,AO,2-10 V,0-100 %,,1 min,holds TT-1
+NAR-B2,CP-06-4,06RC07,TT-3,Cold oil to the cell,AI,"Pt1000, well",0-50 degC,"P2 over 18, 5 min",1 min,"normal 12, never under 10"
+NAR-B2,CP-06-4,06RC07,TV-2,Chilled water of the cold oil,AO,2-10 V,0-100 %,,1 min,holds TT-3
+NAR-B2,CP-06-4,06RC07,TT-4,"Air of the cell, at the two fan coils",AI,Pt1000,0-100 degC,"P2 over 48, P1 over 55",1 min,2 inputs; normal 40
+NAR-B2,CP-06-4,06RC07,TT-5,Air of the hall at the unit HAU,AI,Pt1000,0-60 degC,P3 over 32,5 min,normal 28
+NAR-B2,CP-06-4,06RC07,LT-1,Oil in the tanks of both cooling sets,AI,4-20 mA,0-100 %,"P2 under 70, P1 under 50",1 min,2 inputs; a fall is oil on a floor: pump off
+NAR-B2,CP-06-4,06RC07,LSH-3,"Oil in a pan: fan coils, cooling sets",DI,float switch,open = oil,P2,change,2 inputs
 LOB-29,CP-24-1,24EM01,TT-1,Hall temperature (4 in average),AI,10k thermistor,0-50 degC,"P3 +-4 K, 30 min",15 min,
 LOB-29,CP-24-1,24EM01,MT-1,Hall humidity,AI,4-20 mA,0-100 %,"P3 over 75, 1 h",15 min,
 LOB-29,CP-24-1,24EM01,AT-1,CO2 in the hall,AI,"4-20 mA, infrared",0-5000 ppm,"P2 over 1000 or, garden, under 300",5 min,
