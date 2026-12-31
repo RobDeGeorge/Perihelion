@@ -373,7 +373,7 @@ Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, se
 ## Drawings and CAD
 `cad/` holds the drawing set. Every sheet is A1, true vector, and made from the same plan as the models. A small key plan above the title block marks in red where on the ship a sheet is.
 
-- **Sets** in `cad/pdf/`, one PDF per discipline: G general, A architectural, S structural, M mechanical, P plumbing, F fire, E electrical, T telecom, C building automation. 891 sheets. The jump drive hall and its energy store were built later and are not drawn yet.
+- **Sets** in `cad/pdf/`, one PDF per discipline: G general, A architectural, S structural, M mechanical, P plumbing, F fire, E electrical, T telecom, C building automation. 934 sheets. The jump drive is on A-298 to A-299D, S-141, S-142, M-240 to M-244, P-226, P-227, F-225 to F-227, E-199 to E-199E, T-197 to T-197C and C-721 on.
 - **One basis**: `cad/basis.py` holds the numbers every set works from (pressure, loads, air, water, power, clear heights, service lanes). It is printed on G-002. `cad/BRIEF.md` has the rules for a new sheet. `cad/schedules/` has the tables as csv, and `open_*.csv` the open points shown on G-003.
 - **Structure**: `cad/struct_calc.py` is the written calculation and stops if a member is overloaded. `cad/framing.py` places every frame and beam from the plan. `cad/steel.py` draws the sheets. Cabin pressure against vacuum sizes the hull: 25 mm plate, frames every 1.60 m between the windows, a deck tie every 4 m.
 - **DXF** `cad/dxf/deck_NN.dxf`: one per deck, in metres, bow along +X.

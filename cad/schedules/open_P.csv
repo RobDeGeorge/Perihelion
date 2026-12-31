@@ -1,5 +1,5 @@
 item,why,decision needed from
-Overlaps with other sets,"899 places over 10 mm are left, 125 of them with Mechanical. clash_PF.csv gives the reason of each and who moves","Lead, all trades"
+Overlaps with other sets,"892 places over 10 mm are left, 123 of them with Mechanical. clash_PF.csv gives the reason of each and who moves","Lead, all trades"
 Vacuum toilets and drains on all decks,The basis asks for vacuum on decks 23 and 24. Gravity would need up to 2.5 m of fall on deck 24; the lane is 0.48 m high,Lead
 Floor drain bodies,"90 mm deep recesses in the 300 mm slab, one at every floor drain",Structure
 Pipes through the closed shaft,"Suction and booster pipes of 13TC03 run through the closed shaft beside the wet riser on deck 13, outside of the lanes","Lead, Mechanical"
@@ -87,7 +87,7 @@ Halls without rooms,"Cargo hold, engine halls, reactor hall and other big spaces
 "Drain keeps its fall, deck 24, x -1.09, y 208.51","SP-24EN97, sprinkler, gives way to VD-24 by 10 mm",Fire
 "Drain keeps its fall, deck 24, x -1.09, y 208.94","SP-24EN98, sprinkler, gives way to VD-24 by 10 mm",Fire
 "Drain keeps its fall, deck 24, x -1.19, y 200.34","SP-24, sprinkler, gives way to VD-24 by 60 mm",Fire
-"Drain keeps its fall, deck 24, x 0.55, y 220.11","SP-24, sprinkler, gives way to VD-24 by 12 mm",Fire
+"Drain keeps its fall, deck 24, x 0.28, y 220.11","SP-24, sprinkler, gives way to VD-24 by 12 mm",Fire
 "Drain keeps its fall, deck 24, x 1.39, y 181.93","SD-24, soil, pumped, gives way to VD-24 by 49 mm",Plumbing
 "Drain keeps its fall, deck 24, x 28.92, y 200.68","IR-24, irrigation water, gives way to VD-24 by 28 mm",Plumbing
 "Drain keeps its fall, deck 24, x 28.95, y 158.99","CW-24, domestic cold water, gives way to VD-24 by 24 mm",Plumbing

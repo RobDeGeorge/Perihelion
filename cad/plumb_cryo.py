@@ -82,7 +82,7 @@ OPX, SMALL = (24.6, -295.2), 95.          # place of the oxygen feed pumps, lyin
 def gas_runs():
     """warm oxygen from the outlet of the pump turbines to the top of every oxygen tank: keeps the pressure up while they empty"""
     z, y, d = OX['low'][1]-3.4, -296.25, .219; o = [('oxygen gas', 'GO-32 header', d, [(-24.6, y, z), (29., y, z)])]
-    for k, s in ((1, 'S'), (-1, 'P')): o.append(('oxygen gas', f'GO-32-{s} from the turbine', d, [(k*24.6, OPX[1], OX['low'][0]+2.9), (k*24.6, y, OX['low'][0]+2.9), (k*24.6, y, z)]))
+    for k, s in ((1, 'S'), (-1, 'P')): o.append(('oxygen gas', f'GO-32-{s} from the turbine', d, [(k*24.6, OPX[1], OX['low'][0]+2.9), (k*24.6, -295.6, OX['low'][0]+2.9), (k*24.6, -295.6, z), (k*24.6, y, z)]))
     for i in range(9):
         x, zt = (14.5*(i-2) if i < 5 else 14.5*(i-6.5)), OX['low'][0]+(7.6 if i < 5 else 18.6)+DRUM.r; o.append(('oxygen gas', f'GO-32 to OT-32-{i+1}', .089, [(x, y, z), (x, -286.4, z), (x, -286.4, zt)]))
     zu = OX['up'][0]+21.9; o.append(('oxygen gas', 'GO-21 header', d, [(13., y, z), (13., y, zu), (13., -289.9, zu), (-26., -289.9, zu)])); o.append(('oxygen gas', 'GO-21 header', d, [(13., -289.9, zu), (26., -289.9, zu)])); return o+[('oxygen gas', f'GO-21 to OT-21-{i+1}', .168, [(x, -289.9, zu), (x, -289.9, OX['up'][0]+21.)]) for i, x in enumerate((-26., 0., 26.))]
