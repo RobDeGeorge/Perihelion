@@ -32,11 +32,17 @@ export async function pack(tree, atOnce = false) {
       const n = b.addInstance(id); b.setMatrixAt(n, m.matrixWorld); m.userData.slot = [b, n];
       if (!atOnce && performance.now() - since > 8) { await breath(); since = performance.now(); }      // let the picture and the controls go on
     }
-    b.computeBoundingSphere(); b.boundingSphere.radius += 25;      // room for doors, cranes and fans to move
+    lighten(b); b.computeBoundingSphere(); b.boundingSphere.radius += 25;      // room for doors, cranes and fans to move
     for (const m of parts) m.geometry = m.geometry.boundingSphere ? hollow(m.geometry) : m.geometry;
     b.matrixAutoUpdate = false; b.matrixWorld.copy(still); out.add(b);
   }
   sync(tree, false); return out;
+}
+/** The graphics card has its own copy of the shading data, so ours can go once it is sent. Measuring needs places and corners only */
+function gone() { this.array = new this.array.constructor(0); }
+function lighten(b) {
+  const all = b.geometry.attributes; for (const n in all) if (n !== 'position') all[n].onUpload(gone);
+  b.raycast = function (...a) { b.geometry.attributes = { position: all.position }; try { T.BatchedMesh.prototype.raycast.apply(b, a); } finally { b.geometry.attributes = all; } };
 }
 /** Only the size of a part is needed once its points are in the batch */
 const hollows = new WeakMap();
