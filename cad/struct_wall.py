@@ -4,7 +4,7 @@ from struct_big import head, say, check, CHECKS, LINES
 from struct_calc import E, FH, _H
 N0 = len(CHECKS); S = _H.SHIELD; HX, Y0, Y1, F, C, X, G = (S[k] for k in ('hx', 'y0', 'y1', 'z0', 'z1', 'x', 'deck')); DY, DR = S['dome']
 YW = -355.30          # bow face of the plate: between the trusses at y -354 (box 1,200) and -357 (box 900), 1.95 m free
-T, SP = 20., 1.0; UP = dict(h=1000., tw=14., bf=350., tf=35.); WL = B.WL; H = WL-F; L = C-F; TRM = dict(h=1000., tw=30., bf=500., tf=50.); ZT, RT, RO = G+1., 2.4, 2.75          # tunnel: middle z, radius; radius of the hole
+T, SP = 20., 1.0; UP = dict(h=1000., tw=14., bf=350., tf=35.); WL = B.WL; H = WL-F; L = C-F; TRM = dict(h=1000., tw=30., bf=600., tf=55.); ZT, RT, RO = G+1., 2.4, 2.75          # tunnel: middle z, radius; radius of the hole
 AFT, FORE = [B.TONS*q/(Y1-Y0) for q in (YW-Y0, Y1-YW)]
 head('26  Wall across the shield tank (S-151)')
 say(f'Both groups of the reactor cooling give their heat to the shield water. If the floor of the tank tears, both would stand dry. A tight wall at y {YW:.1f} gives each its own water: {round(FORE, -3):,.0f} t ahead, {round(AFT, -3):,.0f} t behind. It stands between two trusses, {abs(YW-(DY-DR)):.1f} m behind the glass dome. In the plane of the truss itself there is no room, its posts and diagonals fill it.')
@@ -20,7 +20,7 @@ SH = RB*2*HX/2*1e3/((Y1-Y0)*1e3*25); check('Floor of the tank, plate 25', 'push 
 # hole for the tunnel
 nc = 2*RO/SP; pz = q0*(WL-ZT)/H; PH = pz*2*RO*SP; a1 = ZT+RO-F; a2 = ZT-RO-F; NT = pz*2*RO*2*RO/2; b_ = 1.35; At, It, Zt, _ = sect(TRM); PT = NT+q0*.95*RO*(a2)/2; Mt = MM*(SP/2+.5)+pz*2*RO*RO*(ZT-F)*(C-ZT)/L*1.0
 check('Uprights beside the tunnel', f'{Mt:,.0f} kNm', Mt*1e6/Zt, FH, 'MPa')
-say(f'The tunnel goes through a hole of {2*RO:.1f} m. It cuts {nc:.0f} uprights; a stronger one, 30 mm web and flange 500 x 50, stands on each side with a beam over and under the hole. A bellows ring between hole and tunnel follows the {DEF:.0f} mm and holds {pz:.0f} kPa from either side. On each side of the wall the tunnel has a pressure door, so broken glass does not join the halves.')
+say(f'The tunnel goes through a hole of {2*RO:.1f} m. It cuts {nc:.0f} uprights; a stronger one, 30 mm web and flange 600 x 55, stands on each side with a beam over and under the hole. A bellows ring between hole and tunnel follows the {DEF:.0f} mm and holds {pz:.0f} kPa from either side. On each side of the wall the tunnel has a pressure door, so broken glass does not join the halves.')
 # the wall as a girder: it is stiffer than the trusses and draws load
 bw = 3.; w = (B.QF+B.QR)*bw; Mg = max(w*B.XS**2/2-w*(HX-B.XS)**2/2, w*(HX-B.XS)**2/2); Vg = w*max(B.XS, HX-B.XS); tau = Vg*1e3/((L-1)*1e3*T); check('Wall as a girder across the ship', f'shear, takes {bw:.0f} m of tank, floor and roof', tau, min(FH/math.sqrt(3), 5.34*math.pi**2*E/12/.91*(T/(SP*1e3))**2/1.1), 'MPa'); Ac = 2*600*25+300*80; check('Wall as a girder across the ship', 'strip along floor and roof, 300 x 80 with the plates', Mg*1e3/(L-.5)*1e0/Ac, FH, 'MPa')
 say(f'The wall is stiffer than the trusses beside it, so it takes a part of the tank: counted {bw:.0f} m, half the way to each neighbour, {w:,.0f} kN per metre. For that it has a strip 300 x 80 along floor and roof.')
