@@ -1,0 +1,29 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Room, outer skin",1,steel skin,7850.0,0.355,2.79,2.8,0.022,0.157,1.488
+"Room, inner skin",1,steel skin,7850.0,0.302,2.37,2.4,0.029,0.172,1.487
+"End of the lead, cold vessel",1,steel 304L,7930.0,0.039,0.31,0.3,1.000,-0.000,2.172
+"End of the lead, insulator",1,epoxy,1900.0,0.034,0.06,0.1,1.000,-0.000,1.550
+"End of the lead, copper core",1,copper,8960.0,0.032,0.28,0.3,1.000,0.000,1.550
+Lower bar,1,copper,8960.0,0.093,0.83,0.8,-0.013,-0.000,0.800
+Upper bar,1,copper,8960.0,0.051,0.46,0.5,-0.557,-0.000,1.800
+Vacuum interrupter,4,porcelain and vacuum,2600.0,0.039,0.10,0.4,-0.547,-0.000,1.300
+"Bypass, vacuum switch",4,porcelain and vacuum,2600.0,0.034,0.09,0.4,-0.547,-0.000,2.250
+Insulator of the upper bar,3,epoxy,1900.0,0.004,0.01,0.0,-0.547,0.000,2.250
+Return bar on the roof,1,copper,8960.0,0.091,0.82,0.8,-0.560,-0.000,2.700
+"Return, strap to the lead",1,copper,8960.0,0.033,0.30,0.3,1.042,0.000,2.740
+"Return, plate at the wall",1,copper,8960.0,0.072,0.64,0.6,-1.780,-0.000,2.305
+"Bars out, inner tube",1,copper,8960.0,0.044,0.39,0.4,-1.748,-0.000,1.800
+"Bars out, insulation",1,epoxy,1900.0,0.039,0.07,0.1,-1.773,-0.000,1.800
+"Bars out, outer tube",1,copper,8960.0,0.033,0.29,0.3,-2.000,-0.000,1.800
+"Main contact, lower block",1,copper,8960.0,0.026,0.23,0.2,-0.587,-0.170,0.800
+"Main contact, upper block",1,copper,8960.0,0.026,0.23,0.2,-0.588,-0.170,1.800
+"Main contact, bridge",1,copper,8960.0,0.107,0.96,1.0,-0.588,-0.280,1.300
+"Main contact, pull rod",2,epoxy,1900.0,0.004,0.01,0.0,-0.580,-0.750,1.300
+"Main contact, drive",1,cabinet,500.0,0.058,0.03,0.0,-0.580,-1.270,1.300
+Capacitor,1,film capacitor,1300.0,0.924,1.20,1.2,-0.540,0.630,1.400
+"Capacitor, tie to the bars",2,copper,8960.0,0.011,0.10,0.2,-0.800,0.240,1.300
+Resistor,1,resistor grid,2000.0,0.106,0.21,0.2,0.425,-0.475,0.875
+"Resistor, tie to the bar",1,copper,8960.0,0.001,0.01,0.0,0.425,-0.150,0.800
+Post insulator,12,epoxy,1900.0,0.006,0.01,0.1,-0.046,0.052,0.450
+Charger and control,1,cabinet,500.0,0.357,0.18,0.2,1.555,-1.145,0.950
+TOTAL,,,,,,13.8,-0.283,0.069,1.586
