@@ -239,7 +239,8 @@ YS-2|Vacuum pump 4 runs|DI|current switch|closed = run|P2|change|
 XA-1|Hot water set fault|DI|dry contact|open = fault|P3|change|'''
 PDR_T = '''ZSC-1|Pressure door shut and latched|DI|safety switch|closed = shut|P1 not shut 10 s after the order|change|also to the safety controller
 ZSO-1|Pressure door held open|DI|contact of the door magnet|closed = held||change|
-XA-1|Door fault, light curtain or closer|DI|dry contact|open = fault|P2|change|'''
+XA-1|Door fault, light curtain or closer|DI|dry contact|open = fault|P2|change|
+'''+__import__('controls_dev').DVX_T
 VNT_T = '''ZSC-V|Vent valves to space, both shut|DI|end switches in series|closed = shut|P1 not shut without order|change|2 valves VNT
 ZSO-V|Vent valves to space, both open|DI|end switches in series|closed = open||change|
 HS-V|Two keys for the vent valves turned|DI|key switches in series|closed|P1|change|the keys open the valves by hard wire; the BAS cannot'''

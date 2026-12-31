@@ -17,7 +17,7 @@ def free():
     import json, os; R = []
     for f in 'EFMPT':
         for q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'routes', f+'.json'))):
-            h = max(q.get('w') or 0, q.get('h') or 0, q.get('d') or 0)/2; R += [(q['tag'], h, a, b) for a, b in zip(q['pts'], q['pts'][1:]) if not q['tag'].startswith(('CL-23', 'DT-23'))]
+            h = max(q.get('w') or 0, q.get('h') or 0, q.get('d') or 0)/2; R += [(q['tag'], h, a, b) for a, b in zip(q['pts'], q['pts'][1:]) if not q['tag'].startswith(('CL-23', 'DT-23', 'TW-', 'DV-'))]
     A, B, H = (np.array([r[i] for r in R], float) for i in (2, 3, 1)); u = B-A; L = (u*u).sum(1)+1e-9; o = {}
     for t, w in WAY.items():
         best = (99., '')

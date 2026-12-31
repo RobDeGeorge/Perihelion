@@ -54,7 +54,7 @@ XS-3|Wheels slow, bolts of the hall free, starboard and port|DI|second contact o
 QT-1|People inside, four zones, counter one|network|two light curtains in each door, they see the direction; set E|0-{n}|P1 not zero while the permit is asked|change|4 values
 QT-2|People inside, four zones, counter two|network|camera over each door; set E|0-{n}|P2 differs from QT-1 for 60 s|change|4 values
 QT-3|Refuge R{r0} to R{r1} is empty|network|light cell and scale, set E|0-8|P1 not empty while the permit is asked|change|{nr} values
-HS-1|BAS ready: cooling, helium, tank, oxygen are good|DO|24 V relay, to input CL of IL-J-1|on = good||change|one of several contacts in line; the BAS can take the permit away, not give it
+HS-1|BAS ready: cooling, helium, tank, oxygen are good, nobody outside, hatches and collars free|DO|24 V relay, to input CL of IL-J-1|on = good||change|one of several contacts in line; the BAS can take the permit away, not give it
 TT-1|Shield tank beside the outlets to the jump drive|AI|4-20 mA, second output of the safety relay|0-50 °C|P2 over 24, no charge|10 s|6 inputs, three a side, 2 of 3; a dead one counts as warm, C-738
 XS-4|Quench heaters: four circuits whole, two a side|DI|second contact of the monitor|closed = whole|P1|change|4 inputs; measured with a small current before each charge, E-199F
 ZS-4|Quench switches S1 to S8 are shut and answer|DI|switch position|closed = shut|P1 open|change|8 inputs

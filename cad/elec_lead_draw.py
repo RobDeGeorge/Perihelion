@@ -1,8 +1,8 @@
 """Sheet E-718: supply for the molten lead of the reactor (M-260): heating of the dump valves, magnets that hold them shut, heating from cold. Numbers of the lead: set M, mech_lead.py; of the valves: 3D CAD set, equipment/README and lead_dump_connections.csv, copied to E_lead_dump_places.csv"""
 from elec_model import SQ3
 import sheet as K; from elec_balance_draw import *
-N_ = Q.N; LEAD = N_(heat=20., pipes=4, up=2800., days=14, keep=620., pumps=7.6, shaft=7100., start=50., fly=10., loss=5.5, oil=11.)       # M-260: kW a valve, dump pipes, kW from cold, days, kW to stay liquid, MW of the pumps from the board of the turbines, kW on their shafts, kW at a tenth of the flow, s of the flywheel, kW a pipe that are really lost, kW of one oil pump
-MAG = N_(kw=.1, h=48., freeze=66.); MAG.bat = 4*MAG.kw*MAG.h/.8       # kW of the magnet of one valve, h that the battery of a row holds, h until lead without heaters freezes; kWh with 80 % used
+N_ = Q.N; LEAD = N_(heat=10., pipes=4, up=2800., days=14, keep=620., pumps=7.6, shaft=7100., start=50., fly=10., loss=5.5, oil=11.)       # M-260: kW a valve, dump pipes, kW from cold, days, kW to stay liquid, MW of the pumps from the board of the turbines, kW on their shafts, kW at a tenth of the flow, s of the flywheel, kW a pipe that are really lost, kW of one oil pump
+MAG = N_(kw=.1, h=48., freeze=58.); MAG.bat = 4*MAG.kw*MAG.h/.8       # kW of the magnet of one valve, h that the battery of a row holds, h until lead without heaters freezes; kWh with 80 % used
 def states():
     """[(state, heating kW, rest of the ship kW, together, source, verdict)]"""
     d = Q.dark(); g = EG.EPU_MAX*2; F = EM.FC_EFF*SF.H2_KWH; r = []
@@ -12,13 +12,13 @@ def states():
     r.append(('From cold, generator sets', LEAD.up, '', '', 'none', 'not possible: the sets take their heat from this reactor. Cold lead, no sets'))
     a = LEAD.keep+d.core; r.append(('Kept liquid, reactor stopped', LEAD.keep, d.core, a, 'fuel cells', f'{t(a, 24):.1f} t of hydrogen a day; {d.left/t(a, 24):.0f} days with what is left after 72 h')); return r
 def e718(no, pdf):
-    L, d = LEAD, Q.dark(); s = Sheet(no, 'Lead of the reactor: heating, dump valves, start from cold', 'No scale', 'Supply for sheet M-260. Heating always on, magnets on two batteries of their own', where=[(-32, box(-34, -384, 34, -304))]); head(s, 18, 562, 'A  Heating of the eight dump valves, 160 kW built in, 22 kW on average, class 1')
+    L, d = LEAD, Q.dark(); s = Sheet(no, 'Lead of the reactor: heating, dump valves, start from cold', 'No scale', 'Supply for sheet M-260. Heating always on, magnets on two batteries of their own', where=[(-32, box(-34, -384, 34, -304))]); head(s, 18, 562, 'A  Heating of the eight dump valves, 80 kW built in, 22 kW on average, class 1')
     for sd, y in (('A', 536), ('B', 398)): bus(s, 24, 330, y, '', COL[sd]); s.t(24, y+(1.6 if sd == 'A' else -5), f'LM-06R-{sd}, 480 V, class 1: sets, then fuel cells in 10 s', 6.4, w='bold', c=COL[sd])
     for i in range(4):
         x = 40+i*74; s.p.add_patch(plt.Rectangle((x-6, 420), 62, 90, fc='#f7f4ee', ec=INK, lw=.8, zorder=1)); s.t(x+25, 512.5, f'Pipe {i+1}', 7.6, ha='center', w='bold')
-        for v, yy in (('upper valve', 478), ('lower valve', 434)): bx(s, x+2, yy, 46, 24, f'{v}\n2 x 10 kW', INK, 'w')
+        for v, yy in (('upper valve', 478), ('lower valve', 434)): bx(s, x+2, yy, 46, 24, f'{v}\nA and B: 5 kW each', INK, 'w')
         ln(s, (x+8, 536), (x+8, 518), (x-3, 518), (x-3, 490), (x+2, 490), c=COL['A']); ln(s, (x-3, 490), (x-3, 446), (x+2, 446), c=COL['A']); brk(s, x+8, 527, f'LDH-A{i+1}', c=COL['A']); ln(s, (x+44, 398), (x+44, 412), (x+53, 412), (x+53, 446), (x+48, 446), c=COL['B']); ln(s, (x+53, 446), (x+53, 490), (x+48, 490), c=COL['B']); brk(s, x+44, 405, f'LDH-B{i+1}', c=COL['B'])
-    s.t(24, 376, 'Every valve has two heaters. Each circuit heats half of both valves of a pipe: 20 kW, 480 V, 24 A,\nmineral insulated cable, not on the ladders. \nThat half alone keeps a valve at 750 K: loss 5.5 kW a pipe, one circuit gives 20.', 7, linespacing=1.4)
+    s.t(24, 376, 'Two circuits a pipe, A and B, each 10 kW, 480 V, 12 A, mineral insulated cable, not on the ladders. Each heats BOTH valves:\nterminals on opposite sides of the pipe, A beside the upper valve, B beside the lower one, 3D CAD set.\nOne circuit alone keeps both valves at 750 K: loss 5.5 kW a pipe, one circuit gives 10.', 7, linespacing=1.4)
     X = 374; head(s, X-4, 562, 'B  Magnets that hold the valves shut: two rows, two batteries')
     for (r_, o, sd), y in zip((('U', 'upper', 'A'), ('L', 'lower', 'B')), (512, 464)):
         c = COL[sd]; ln(s, (X+46, y+13), (X+300, y+13), c=c); bx(s, X, y, 46, 26, f'LM-06R-{sd}\nclass 1', c); bx(s, X+56, y, 42, 26, 'charger\n1 kW', c); bx(s, X+108, y, 52, 26, f'battery LDB-{r_}\n{MAG.bat:.0f} kWh', c, '#eef4fb'); bx(s, X+170, y, 40, 26, f'clock\n{MAG.h:.0f} h', INK); bx(s, X+220, y, 40, 26, 'relay\n2 of 3', IL, '#fdf2fb'); bx(s, X+270, y, 38, 26, f'4 magnets\n{o}', RED, '#fdeeee')
