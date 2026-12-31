@@ -372,7 +372,8 @@ bridge_outline = [(-20.15, 203.3), (20.15, 203.3), (17.05, 230.25), (10.1, 239.5
 ROOMS.append(dict(id='01BF01', type='Bridge', area='Bridge', deck=1, floor=88, side='forward', width=40.2, depth=36.2, height=3.7, fp=[V((*q, 88)) for q in bridge_outline], wins=[V((0, 241, 90))], status='modelled'))
 for sx in (-1, 1): hollow_tier(*[[(sx*x, y, z) for x, y in ((3.5, 213.4), (11.7, 213.4), (11.7, 230.6), (3.5, 230.6))] for z in (86.6, 88.4)], 0.)      # the bridge's sunken crew pits (bridge.py)
 for n, t, z, (x0, x1, y0, y1), hh in (('38HS01', 'Hangar bay A', -60, (8, 41.6, 186, 248), 18), ('38HP01', 'Hangar bay B', -60, (-41.6, -8, 186, 248), 18), ('38HC01', 'Ready room', -60, (-7.6, 7.6, 188.5, 211.5), 3.6), ('38HC02', 'Drive-through', -60, (-7.6, 7.6, 212, 222), 6.4), ('38HC03', 'Hangar workshop', -60, (-7.6, 7.6, 222.5, 245.5), 5.4), ('36HC01', 'Flight control', -52, (-7.6, 7.6, 203.4, 230.6), 3.5)):
-    ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], wins=[], status='modelled'))
+    taper = .1*(y1-y0) if t.startswith('Hangar bay') else 0.      # the open side of the bays follows the hull, which gets narrower towards the bow: edge() in build_hangar.py
+    ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1-taper*(x1 > 8), y1), (x0+taper*(x0 < -8), y1))], wins=[], status='modelled'))
 def env(area, z):
     """clear space inside the hull skin, floor to ceiling, on one deck of one block"""
     from shapely.geometry import Polygon
