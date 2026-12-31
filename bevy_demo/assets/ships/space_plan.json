@@ -453,6 +453,141 @@
  },
  {
   "id": "V13",
+  "name": "Cold space under the cistern",
+  "side": "",
+  "kind": "tank",
+  "use": "Between the floor of the cistern and the hull, full of dry nitrogen at -44 to -84 degrees. Entry with a permit only: by two hatches in the lower engine plant on deck 35, or by the shaft from the starboard heat exchanger hall.",
+  "built": true,
+  "floor": -58,
+  "top": -49,
+  "area": 8598,
+  "volume": 77386,
+  "outline": [
+   [
+    -55.0,
+    -351.04
+   ],
+   [
+    -55.0,
+    -348.83
+   ],
+   [
+    -52.47,
+    -347.77
+   ],
+   [
+    -51.74,
+    -345.98
+   ],
+   [
+    -52.44,
+    -330.19
+   ],
+   [
+    -46.58,
+    -301.81
+   ],
+   [
+    -36.35,
+    -301.81
+   ],
+   [
+    -34.39,
+    -301.0
+   ],
+   [
+    -17.61,
+    -301.0
+   ],
+   [
+    -15.65,
+    -301.81
+   ],
+   [
+    -10.35,
+    -301.81
+   ],
+   [
+    -8.39,
+    -301.0
+   ],
+   [
+    8.39,
+    -301.0
+   ],
+   [
+    10.35,
+    -301.81
+   ],
+   [
+    15.65,
+    -301.81
+   ],
+   [
+    17.61,
+    -301.0
+   ],
+   [
+    34.39,
+    -301.0
+   ],
+   [
+    36.35,
+    -301.81
+   ],
+   [
+    46.58,
+    -301.81
+   ],
+   [
+    52.44,
+    -330.19
+   ],
+   [
+    51.74,
+    -345.98
+   ],
+   [
+    52.47,
+    -347.77
+   ],
+   [
+    55.0,
+    -348.83
+   ],
+   [
+    55.0,
+    -351.04
+   ],
+   [
+    52.15,
+    -352.18
+   ],
+   [
+    51.39,
+    -353.84
+   ],
+   [
+    49.98,
+    -386.0
+   ],
+   [
+    -49.98,
+    -386.0
+   ],
+   [
+    -51.39,
+    -353.84
+   ],
+   [
+    -52.15,
+    -352.18
+   ]
+  ],
+  "holes": []
+ },
+ {
+  "id": "V14",
   "name": "Propellant hall",
   "side": "S",
   "kind": "hall",
@@ -527,7 +662,7 @@
   "holes": []
  },
  {
-  "id": "V14",
+  "id": "V15",
   "name": "Propellant hall",
   "side": "P",
   "kind": "hall",
@@ -602,7 +737,7 @@
   "holes": []
  },
  {
-  "id": "V15",
+  "id": "V16",
   "name": "Upper oxygen room",
   "side": "",
   "kind": "hall",
@@ -633,7 +768,7 @@
   "holes": []
  },
  {
-  "id": "V16",
+  "id": "V17",
   "name": "Lower oxygen room",
   "side": "",
   "kind": "hall",
@@ -664,7 +799,7 @@
   "holes": []
  },
  {
-  "id": "V17",
+  "id": "V18",
   "name": "Nacelle drive",
   "side": "S",
   "kind": "hall",
@@ -823,7 +958,7 @@
   "holes": []
  },
  {
-  "id": "V18",
+  "id": "V19",
   "name": "Nacelle drive",
   "side": "P",
   "kind": "hall",
@@ -982,7 +1117,7 @@
   "holes": []
  },
  {
-  "id": "V19",
+  "id": "V20",
   "name": "Spine cargo bay",
   "side": "S",
   "kind": "hall",
@@ -1013,7 +1148,7 @@
   "holes": []
  },
  {
-  "id": "V20",
+  "id": "V21",
   "name": "Spine cargo bay",
   "side": "P",
   "kind": "hall",
@@ -1044,7 +1179,7 @@
   "holes": []
  },
  {
-  "id": "V21",
+  "id": "V22",
   "name": "Main cargo hold",
   "side": "",
   "kind": "hall",
@@ -1075,7 +1210,7 @@
   "holes": []
  },
  {
-  "id": "V22",
+  "id": "V23",
   "name": "Cargo wells",
   "side": "S",
   "kind": "hall",
@@ -1138,7 +1273,7 @@
   "holes": []
  },
  {
-  "id": "V23",
+  "id": "V24",
   "name": "Cargo wells",
   "side": "P",
   "kind": "hall",
@@ -1185,7 +1320,7 @@
   "holes": []
  },
  {
-  "id": "V24",
+  "id": "V25",
   "name": "Freight lift",
   "side": "",
   "kind": "plant",
@@ -1216,7 +1351,7 @@
   "holes": []
  },
  {
-  "id": "V25",
+  "id": "V26",
   "name": "Water tank",
   "side": "S",
   "kind": "tank",
@@ -1275,7 +1410,7 @@
   "holes": []
  },
  {
-  "id": "V26",
+  "id": "V27",
   "name": "Water tank",
   "side": "P",
   "kind": "tank",
@@ -1334,7 +1469,7 @@
   "holes": []
  },
  {
-  "id": "V27",
+  "id": "V28",
   "name": "Garden",
   "side": "S",
   "kind": "hall",
@@ -1437,7 +1572,7 @@
   "holes": []
  },
  {
-  "id": "V28",
+  "id": "V29",
   "name": "Garden",
   "side": "P",
   "kind": "hall",
@@ -1556,7 +1691,7 @@
   "holes": []
  },
  {
-  "id": "V29",
+  "id": "V30",
   "name": "Fabrication hall",
   "side": "",
   "kind": "hall",
@@ -1619,7 +1754,7 @@
   "holes": []
  },
  {
-  "id": "V30",
+  "id": "V31",
   "name": "Vehicle hold",
   "side": "S",
   "kind": "hall",
@@ -1682,7 +1817,7 @@
   "holes": []
  },
  {
-  "id": "V31",
+  "id": "V32",
   "name": "Vehicle hold",
   "side": "P",
   "kind": "hall",
@@ -1753,7 +1888,7 @@
   "holes": []
  },
  {
-  "id": "V32",
+  "id": "V33",
   "name": "Cold store",
   "side": "",
   "kind": "hall",
@@ -1840,7 +1975,7 @@
   "holes": []
  },
  {
-  "id": "V33",
+  "id": "V34",
   "name": "Seed vault",
   "side": "",
   "kind": "hall",
@@ -1871,7 +2006,7 @@
   "holes": []
  },
  {
-  "id": "V34",
+  "id": "V35",
   "name": "Fore stores",
   "side": "",
   "kind": "hall",
@@ -1918,7 +2053,7 @@
   "holes": []
  },
  {
-  "id": "V35",
+  "id": "V36",
   "name": "Sensor bay",
   "side": "S",
   "kind": "plant",
@@ -2005,7 +2140,7 @@
   "holes": []
  },
  {
-  "id": "V36",
+  "id": "V37",
   "name": "Sensor bay",
   "side": "P",
   "kind": "plant",

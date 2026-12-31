@@ -1,0 +1,106 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"CWH-S return, pipe",1,steel 304L,7900.0,1.722,13.60,13.6,64.497,-308.701,27.713
+"CWH-S return, insulation",1,"insulation, foam in a steel sheet",90.0,7.597,0.68,0.7,64.016,-310.769,26.253
+"CWH-S return, holders",1,"holder, steel 304L",7900.0,0.318,2.51,2.5,63.346,-289.408,40.286
+"CWH-S return, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,48.195,-337.356,-10.567
+"CWH-S flow, pipe",1,steel 304L,7900.0,1.725,13.63,13.6,64.697,-308.529,27.314
+"CWH-S flow, insulation",1,"insulation, foam in a steel sheet",90.0,7.630,0.69,0.7,64.194,-310.738,25.780
+"CWH-S flow, holders",1,"holder, steel 304L",7900.0,0.310,2.45,2.5,63.884,-289.652,39.385
+"CWH-S flow, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,48.470,-337.212,-10.567
+"CWH-P return, pipe",1,steel 304L,7900.0,1.755,13.86,13.9,-64.957,-309.952,26.885
+"CWH-P return, insulation",1,"insulation, foam in a steel sheet",90.0,7.979,0.72,0.7,-65.051,-313.908,24.195
+"CWH-P return, holders",1,"holder, steel 304L",7900.0,0.319,2.52,2.5,-63.737,-289.705,40.098
+"CWH-P return, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,-52.540,-337.258,-10.358
+"CWH-P flow, pipe",1,steel 304L,7900.0,1.760,13.90,13.9,-65.201,-309.875,26.463
+"CWH-P flow, insulation",1,"insulation, foam in a steel sheet",90.0,8.034,0.72,0.7,-65.326,-314.081,23.669
+"CWH-P flow, holders",1,"holder, steel 304L",7900.0,0.312,2.46,2.5,-64.296,-290.097,39.128
+"CWH-P flow, flanges",1,steel 304L,7900.0,0.008,0.06,0.1,-52.895,-337.414,-10.358
+"JHW-P return, pipe",1,steel 304L,7900.0,0.273,2.16,2.2,-34.261,-240.613,18.688
+"JHW-P return, insulation",1,"insulation, foam in a steel sheet",90.0,4.715,0.42,0.4,-34.264,-240.637,18.666
+"JHW-P return, holders",1,"holder, steel 304L",7900.0,0.050,0.39,0.4,-32.727,-218.768,26.415
+"JHW-P return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-29.206,-238.117,-11.222
+"JHW-P flow, pipe",1,steel 304L,7900.0,0.271,2.14,2.1,-33.875,-241.030,18.553
+"JHW-P flow, insulation",1,"insulation, foam in a steel sheet",90.0,4.685,0.42,0.4,-33.873,-241.090,18.434
+"JHW-P flow, holders",1,"holder, steel 304L",7900.0,0.028,0.22,0.2,-33.786,-241.529,17.523
+"JHW-P flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-29.756,-237.968,-11.222
+"CWA-03-1 return, pipe",1,steel 304L,7900.0,0.568,4.49,4.5,-11.278,-245.106,66.719
+"CWA-03-1 return, insulation",1,"insulation, foam in a steel sheet",90.0,2.648,0.24,0.2,-11.278,-245.106,66.720
+"CWA-03-1 return, holders",1,"holder, steel 304L",7900.0,0.166,1.31,1.3,-11.574,-233.480,61.089
+"CWA-03-1 return, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-11.146,-246.775,59.374
+"CWA-03-1 flow, pipe",1,steel 304L,7900.0,0.568,4.49,4.5,-10.882,-245.111,66.720
+"CWA-03-1 flow, insulation",1,"insulation, foam in a steel sheet",90.0,2.648,0.24,0.2,-10.882,-245.110,66.721
+"CWA-03-1 flow, holders",1,"holder, steel 304L",7900.0,0.166,1.31,1.3,-11.154,-233.505,61.090
+"CWA-03-1 flow, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-10.757,-246.780,59.374
+"CWA-04-2 return, pipe",1,steel 304L,7900.0,0.648,5.12,5.1,10.860,-251.791,68.200
+"CWA-04-2 return, insulation",1,"insulation, foam in a steel sheet",90.0,3.019,0.27,0.3,10.860,-251.767,68.196
+"CWA-04-2 return, holders",1,"holder, steel 304L",7900.0,0.170,1.34,1.3,11.188,-234.813,61.453
+"CWA-04-2 return, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,11.305,-239.640,57.374
+"CWA-04-2 flow, pipe",1,steel 304L,7900.0,0.645,5.10,5.1,11.304,-251.627,68.158
+"CWA-04-2 flow, insulation",1,"insulation, foam in a steel sheet",90.0,3.007,0.27,0.3,11.304,-251.618,68.157
+"CWA-04-2 flow, holders",1,"holder, steel 304L",7900.0,0.170,1.34,1.3,11.633,-234.783,61.450
+"CWA-04-2 flow, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,11.525,-239.810,57.374
+"CWA-05-3 return, pipe",1,steel 304L,7900.0,0.673,5.31,5.3,8.864,-253.884,68.080
+"CWA-05-3 return, insulation",1,"insulation, foam in a steel sheet",90.0,3.135,0.28,0.3,8.863,-253.860,68.078
+"CWA-05-3 return, holders",1,"holder, steel 304L",7900.0,0.174,1.37,1.4,8.535,-236.460,61.945
+"CWA-05-3 return, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,10.186,-239.698,55.374
+"CWA-05-3 flow, pipe",1,steel 304L,7900.0,0.669,5.29,5.3,9.228,-253.607,68.086
+"CWA-05-3 flow, insulation",1,"insulation, foam in a steel sheet",90.0,3.120,0.28,0.3,9.227,-253.583,68.083
+"CWA-05-3 flow, holders",1,"holder, steel 304L",7900.0,0.174,1.38,1.4,8.952,-236.493,61.987
+"CWA-05-3 flow, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,10.236,-239.704,55.374
+"CWA-06-4 return, pipe",1,steel 304L,7900.0,0.648,5.12,5.1,-7.508,-252.690,67.587
+"CWA-06-4 return, insulation",1,"insulation, foam in a steel sheet",90.0,3.024,0.27,0.3,-7.509,-252.682,67.587
+"CWA-06-4 return, holders",1,"holder, steel 304L",7900.0,0.170,1.34,1.3,-7.758,-235.321,61.386
+"CWA-06-4 return, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-11.024,-246.898,53.374
+"CWA-06-4 flow, pipe",1,steel 304L,7900.0,0.644,5.09,5.1,-8.092,-252.314,67.580
+"CWA-06-4 flow, insulation",1,"insulation, foam in a steel sheet",90.0,3.002,0.27,0.3,-8.092,-252.306,67.580
+"CWA-06-4 flow, holders",1,"holder, steel 304L",7900.0,0.169,1.33,1.3,-8.292,-234.869,61.316
+"CWA-06-4 flow, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-11.074,-246.904,53.374
+"ammonia flow, pipe",1,steel 304L,7900.0,6.596,52.11,52.1,0.000,-166.745,-2.216
+"ammonia flow, insulation",1,"insulation, foam in a steel sheet",90.0,20.321,1.83,1.8,0.000,-167.134,-4.662
+"ammonia flow, holders",1,"holder, steel 304L",7900.0,0.834,6.59,6.6,-0.000,-176.955,0.242
+"ammonia return, pipe",1,steel 304L,7900.0,6.745,53.28,53.3,0.001,-167.113,-1.518
+"ammonia return, insulation",1,"insulation, foam in a steel sheet",90.0,20.785,1.87,1.9,-0.000,-167.494,-4.089
+"ammonia return, holders",1,"holder, steel 304L",7900.0,0.904,7.14,7.1,-0.000,-177.656,-0.200
+"CWF-24-1 return, pipe",1,steel 304L,7900.0,0.232,1.84,1.8,63.231,167.597,-4.834
+"CWF-24-1 return, holders",1,"holder, steel 304L",7900.0,0.007,0.06,0.1,63.221,169.388,-4.520
+"CWF-24-1 return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,64.550,163.866,-4.092
+"CWF-24-1 flow, pipe",1,steel 304L,7900.0,0.224,1.77,1.8,63.589,167.020,-4.913
+"CWF-24-1 flow, holders",1,"holder, steel 304L",7900.0,0.006,0.05,0.0,63.450,166.960,-5.024
+"CWF-24-1 flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,64.585,163.866,-4.092
+"CWF-24-2 return, pipe",1,steel 304L,7900.0,0.235,1.86,1.9,-44.538,167.905,-4.918
+"CWF-24-2 return, holders",1,"holder, steel 304L",7900.0,0.006,0.05,0.0,-44.570,168.153,-5.024
+"CWF-24-2 return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-44.120,163.881,-4.092
+"CWF-24-2 flow, pipe",1,steel 304L,7900.0,0.232,1.83,1.8,-44.105,167.713,-4.970
+"CWF-24-2 flow, holders",1,"holder, steel 304L",7900.0,0.006,0.05,0.0,-44.120,168.153,-5.024
+"CWF-24-2 flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-43.895,164.071,-4.092
+"CWF-24-3 return, pipe",1,steel 304L,7900.0,0.131,1.03,1.0,39.921,157.322,-4.387
+"CWF-24-3 return, holders",1,"holder, steel 304L",7900.0,0.005,0.04,0.0,39.815,157.881,-4.168
+"CWF-24-3 return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,41.075,154.216,-4.092
+"CWF-24-3 flow, pipe",1,steel 304L,7900.0,0.123,0.97,1.0,40.213,156.860,-4.502
+"CWF-24-3 flow, holders",1,"holder, steel 304L",7900.0,0.004,0.03,0.0,39.950,156.480,-4.835
+"CWF-24-3 flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,41.110,154.216,-4.092
+"CWF-24-4 return, pipe",1,steel 304L,7900.0,0.233,1.84,1.8,-58.364,167.613,-4.830
+"CWF-24-4 return, holders",1,"holder, steel 304L",7900.0,0.007,0.06,0.1,-58.375,169.388,-4.520
+"CWF-24-4 return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-57.025,163.866,-4.092
+"CWF-24-4 flow, pipe",1,steel 304L,7900.0,0.225,1.77,1.8,-58.006,167.038,-4.909
+"CWF-24-4 flow, holders",1,"holder, steel 304L",7900.0,0.006,0.05,0.0,-58.150,166.960,-5.024
+"CWF-24-4 flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-56.990,163.866,-4.092
+"CWF-24-5 return, pipe",1,steel 304L,7900.0,0.235,1.86,1.9,53.562,167.905,-4.918
+"CWF-24-5 return, holders",1,"holder, steel 304L",7900.0,0.006,0.05,0.0,53.530,168.153,-5.024
+"CWF-24-5 return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,53.980,163.881,-4.092
+"CWF-24-5 flow, pipe",1,steel 304L,7900.0,0.232,1.83,1.8,53.995,167.713,-4.970
+"CWF-24-5 flow, holders",1,"holder, steel 304L",7900.0,0.006,0.05,0.0,53.980,168.153,-5.024
+"CWF-24-5 flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,54.205,164.071,-4.092
+"CWF-24-6 return, pipe",1,steel 304L,7900.0,0.131,1.03,1.0,-34.688,157.311,-4.392
+"CWF-24-6 return, holders",1,"holder, steel 304L",7900.0,0.005,0.04,0.0,-34.790,157.881,-4.168
+"CWF-24-6 return, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-33.550,154.216,-4.092
+"CWF-24-6 flow, pipe",1,steel 304L,7900.0,0.123,0.97,1.0,-34.394,156.849,-4.509
+"CWF-24-6 flow, holders",1,"holder, steel 304L",7900.0,0.004,0.03,0.0,-34.650,156.480,-4.835
+"CWF-24-6 flow, flanges",1,steel 304L,7900.0,0.003,0.02,0.0,-33.515,154.216,-4.092
+"CWF-FAB return, pipe",1,steel 304L,7900.0,0.079,0.62,0.6,-39.400,156.228,-5.231
+"CWF-FAB return, holders",1,"holder, steel 304L",7900.0,0.003,0.02,0.0,-39.400,155.359,-5.400
+"CWF-FAB return, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-39.400,155.156,-4.106
+"CWF-FAB flow, pipe",1,steel 304L,7900.0,0.079,0.62,0.6,-39.850,156.228,-5.231
+"CWF-FAB flow, holders",1,"holder, steel 304L",7900.0,0.003,0.02,0.0,-39.850,155.359,-5.400
+"CWF-FAB flow, flanges",1,steel 304L,7900.0,0.002,0.02,0.0,-39.850,155.156,-4.106
+TOTAL,,,,,,270.4,-0.756,-194.529,19.482
