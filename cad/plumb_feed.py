@@ -106,6 +106,13 @@ def fittings():
 def write():
     import csv, os
     with open(f'{os.path.dirname(os.path.abspath(__file__))}/schedules/P_oxygen_drum_fittings.csv', 'w', newline='', encoding='utf-8-sig') as f: csv.writer(f).writerows(fittings())
+def places():
+    """where the pumps and evaporators of the fuel cell line stand: [(tag, what, hall, x, y, z underside, size x, y, z)]. A pump sits where the pipe from its life tank or drum ends and the line LF-24 or OF-24 begins; an evaporator at the four pipe ends under the hull, y 300"""
+    o = []
+    for k, s, u in ((1, 'S', 'A'), (-1, 'P', 'B')):
+        o += [(f'FP2-32-{s}', f'Hydrogen pump of the line to fuel cell {u}, on a bracket at the manifold LH-32', 'Propellant hall', k*44.3, -214., -30.65, .8, .6, .9), (f'FPO-32-{s}', f'Oxygen pump of the line to fuel cell {u}, under the header LO-32', 'Lower oxygen room', 30. if k > 0 else -29., -279., -36.05, .8, .6, .9),
+              (f'EVF-24-{s}', f'Evaporator for hydrogen and oxygen of fuel cell {u}, under the hull', 'Outside', k*75.3, 300.6, -16.7, 1.6, 1.2, 1.8)]
+    return o
 def equip(): return [(f'BK-32-{s}{i}', f'Boiler of the life drum, {n}, oxygen, 2 kW, {u}', 'Oxygen, lower', '0.5 x 0.4 x 0.6') for s, n in (('S', 'starboard'), ('P', 'port')) for i, u in ((1, 'duty'), (2, 'spare'))]+[(f'BK-32-{s}{i}', f'Boiler of the life tank, {n}, hydrogen, 2 kW, {u}', 'Propellant hall', '0.5 x 0.4 x 0.6') for s, n in (('S', 'starboard'), ('P', 'port')) for i, u in ((3, 'duty'), (4, 'spare'))]
 def loads(): return [(t, n, '', 32, 2., 480, 3, 'life safety', 'A' if t[6] == 'S' else 'B', 'no') for t, n, *_ in equip()]
 def points():

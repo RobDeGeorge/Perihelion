@@ -45,7 +45,7 @@ def aft():
     F = FLANGE; return [('FS-03-1 suction FP-03-1', 250, [F['FP-03-1'][0], (.85, -281.15, 80.588)]), ('FS-03-2 suction FP-03-2', 250, [F['FP-03-2'][0], (3.40, -276.85, 80.588), (3.40, -281.15, 80.588)]), ('FM-03-1 discharge FP-03-1', 150, [F['FP-03-1'][1], (.85, -279.93, Z03), (.85, -276.85, Z03), (.85, -275.10, Z03), (-5.95, -275.10, Z03), (-5.95, -273.30, Z03)]), ('FM-03-2 discharge FP-03-2', 150, [F['FP-03-2'][1], (2.18, -276.85, Z03), (.85, -276.85, Z03)]), ('FT-03 test line', 150, [(.85, -279.93, Z03), (.85, -281.60, Z03), (.85, -281.60, 82.80)])]
 def SYS(t): return 'fire tanks' if t[:2] == 'FS' else 'fire main'
 def pipes(): return sides()+small()
-def runs(): return [(SYS(t), t, p, OD[d]) for t, d, p in pipes()]+[('fire main', t, p, OD[BR.dn]) for t, p in feed_runs()]
+def runs(): return [(SYS(t), t, p, OD[d]) for t, d, p in pipes()]+[('fire main', t, p, OD[BR.dn]) for t, p in feed_runs()+headers()]
 # ------------------------------------------------ the network
 R3 = lambda p: tuple(round(v, 2) for v in p)
 HALLS = [('hold', 'Main cargo hold', 10685., (45.5, 313., ZH), ('FM-23-S1', 'FM-23-P1', 'FM-23-T1')), ('fab', 'Fabrication hall', 7197., (-46.2, 190., ZFB), ('FM-23-S4', 'FM-23-P4')), ('veh', 'Vehicle hold', 10706., (69.4, YV1, ZV), ('FM-29-S2', 'FM-29-P2')), ('cold', 'Cold store, at the valves', 6433., (49., 260., -21.), ('FM-29-S3', 'FM-29-P3')), ('fore', 'Fore stores', 10575., (0., YA, ZL), ('FM-29-T2',)), ('spine', 'Spine cargo bay, last zone', 9851., (XB, -169., ZB), ('FM-26-S', 'FM-26-P'))]          # L/min from F-204 to F-212; the far end; pipes in the hall itself
@@ -157,6 +157,30 @@ def feed_runs():
                     o.append((r.tag, [P[0]]+[b for a, b in zip(P, P[1:]) if math.dist(a, b) > .02]))
     return o
 @functools.lru_cache(None)
+def headers():
+    """[(tag, points)]: the two feeds of a zone end in the middle of the zone, side by side or one over the other. A short header DN 150 joins them there; the pipes of the zone hang on it. It runs level along x or y and keeps HCLEAR m between its axis and every other feed, header and main"""
+    from shapely import STRtree; from shapely.geometry import LineString
+    F = dict(feed_runs()); G, Z, T = [], [], []
+    def add(t, p):
+        for a, b in zip(p, p[1:]): G.append(LineString([a[:2], (b[0]+1e-6, b[1])])); Z.append((min(a[2], b[2]), max(a[2], b[2]))); T.append(t)
+    [add(t, p) for t, p in F.items()]; [add(t, p) for t, d, p in pipes()]; TR = STRtree(G); n0 = len(G); o = []; bad = []
+    def hits(p, own):
+        n = 0
+        for a, b in zip(p, p[1:]):
+            g = LineString([a[:2], (b[0]+1e-6, b[1])]); z0, z1 = min(a[2], b[2]), max(a[2], b[2]); n += sum(1 for j in [*TR.query(g, predicate='dwithin', distance=HCLEAR), *range(n0, len(G))] if T[j] not in own and Z[j][0]-HCLEAR < z1 and Z[j][1]+HCLEAR > z0 and G[j].distance(g) < HCLEAR)
+        return n
+    for t in sorted(F):
+        if t[-1] != 'A' or t[:-1]+'B' not in F: continue
+        a, b = F[t][-1], F[t[:-1]+'B'][-1]; C = []
+        for z in (a[2], b[2], min(a[2], b[2])-.3, max(a[2], b[2])+.3, min(a[2], b[2])-.6, max(a[2], b[2])+.6):
+            for m in ((a[0], b[1]), (b[0], a[1])): p = [a, (*a[:2], z), (*m, z), (*b[:2], z), b]; C.append([p[0]]+[v for u, v in zip(p, p[1:]) if math.dist(u, v) > .02])
+        C = [p for p in C if len(p) > 1]; best = min(C, key=lambda p: (hits(p, (t, t[:-1]+'B')), plen(p))) if C else None
+        if not best: continue          # the two feeds end at one point
+        if hits(best, (t, t[:-1]+'B')): bad.append(t[:-1])
+        o.append((t[:-1]+' header', best)); add(t[:-1]+' header', best)
+    check(not bad, f'Hall fire main: the two feeds of every zone meet in a header that keeps {HCLEAR} m to the other feeds; zones where it does not', ', '.join(bad) or f'none of {len(o)}'); return o
+HCLEAR = .22          # m between the axes of a header and another pipe DN 150: 50 mm of air
+@functools.lru_cache(None)
 def bundles():
     """{hall: (most feeds side by side within 2 m, kg/m of them, share of the hall ceiling covered by feeds)}"""
     o = {}
@@ -205,6 +229,8 @@ def calc():
         w = q/60000/(v*(idn(dn)/1000)**2); los = FC.hazen(q, idn(dn))*L_/BAR+w*w/19.62*2.5; have = 101.3/9.79-.24+lvl-z-los; o.npsh[n] = (q, w, lvl-z, los, have, need); check(have >= need+.5, f'{n}: suction head at the pump with the tank at its lowest, m, at least {need}+0.5', f'{have:.1f}')
     return o
 def plen(p): return sum(math.dist(a, b) for a, b in zip(p, p[1:]))
+HOLES = [('Tank wall, suction outlets', 450, (58., -58.), (211., 213.), (6.9,)), ('Tank wall, test line', 300, (58., -58.), (207.6,), (8.,))]          # holes of the fire pumps FP-22 in the wall of the ship water tanks, as in the table of F-213: what, mm, x, y, z
+def hole_rows(): return [(n, x, y, z, d, 'set S: plate and stiffening round the hole') for n, d, X, Y, Z in HOLES for x in X for y in Y for z in Z]
 def loads(): return [(t, f'Motor valve DN {d}, hall fire main: {n}', '', 22 if z > 4 else 29, .75 if d < 300 else 1.1, 480, 3, 'life safety', 'A' if t[6] != 'P' else 'B', 'yes') for t, d, x, y, z, n in valves()]
 def points_c():
     o = [r for t, *_ in valves() for r in ((t, 'order', 'DO', '', 'open, shut; stays where it is without power'), (t, 'open and shut', 'DI', '', 'not where it should be: trouble signal'))]

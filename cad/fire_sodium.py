@@ -45,8 +45,11 @@ def plen(p): return sum(math.dist(a, b) for a, b in zip(p, p[1:]))
 def runs():
     """argon to the cells and the drain of the tray: [(tag, points, outside diameter)]"""
     g = lambda c, u, z, d=0.: (*at(c, u, HALF[1]+d), z); o = []
-    o += [('AR-A1', [(23.5, -306., -29.9), (23.5, -306., ZA), (32., -306., ZA), (32., -351.5, ZA), g('A1', -7.5, ZA, STRIP), g('A1', OPEN_['argon'], ZA, STRIP), g('A1', OPEN_['argon'], ZA)], .076), ('AR-A2', [(21.2, -306., -29.9), (21.2, -306., ZA), (.2, -306., ZA), g('A2', OPEN_['argon'], ZA)], .076)]
-    o += [('AR-B1', [(-4., -379.6, -29.9), (-4., -379.6, ZA), (-32., -379.6, ZA), (-32., -336.5, ZA), g('B1', -7.5, ZA, STRIP), g('B1', OPEN_['argon'], ZA, STRIP), g('B1', OPEN_['argon'], ZA)], .076), ('AR-B2', [(-3., -379.6, -29.9), (-3., -379.6, ZA), (-7.9, -379.6, ZA), g('B2', -7.9, ZA, STRIP), g('B2', OPEN_['argon'], ZA, STRIP), g('B2', OPEN_['argon'], ZA)], .076)]
+    ZP = ZF+1.5; pa = lambda a, b: [(*a, ZA), (*a, ZP), (*b, ZP), (*b, ZA)]          # at its release panel GR every pipe comes down to the valve in the panel, 1.5 m over the floor, and goes up again
+    o += [('AR-A1', [(23.5, -306., -29.9), (23.5, -306., ZA), (32., -306., ZA), *pa((32., GR['A1'][1]+.15), (32., GR['A1'][1]-.15)), (28.5, GR['A1'][1]-.15, ZA), (28.5, -351.5, ZA), g('A1', -7.5, ZA, STRIP), g('A1', OPEN_['argon'], ZA, STRIP), g('A1', OPEN_['argon'], ZA)], .076), ('AR-A2', [(21.2, -306., -29.9), (21.2, -306., ZA), *pa((GR['A2'][0]+.15, -306.), (GR['A2'][0]-.15, -306.)), (.2, -306., ZA), g('A2', OPEN_['argon'], ZA)], .076)]
+    o += [('AR-B1', [(-4., -379.6, -29.9), (-4., -379.6, ZA), (-32., -379.6, ZA), *pa((-32., GR['B1'][1]-.15), (-32., GR['B1'][1]+.15)), (-28.5, GR['B1'][1]+.15, ZA), (-28.5, -336.5, ZA), g('B1', -7.5, ZA, STRIP), g('B1', OPEN_['argon'], ZA, STRIP), g('B1', OPEN_['argon'], ZA)], .076)]
+    yb, zb = GR['B2'][1]+.45, ZA-.15          # B2: over the bottles to its panel at the aft wall, then 0.15 m under AR-B1, which it crosses
+    o += [('AR-B2', [(-3., -379.6, -29.9), (-3., -379.6, ZA), (-3., yb, ZA), (GR['B2'][0]+.15, yb, ZA), (GR['B2'][0]+.15, yb, ZP), (GR['B2'][0]-.15, yb, ZP), (GR['B2'][0]-.15, yb, zb), (GR['B2'][0]-.15, -369.05, zb), g('B2', -7.9, zb, STRIP), g('B2', OPEN_['argon'], zb, STRIP), g('B2', OPEN_['argon'], ZA, STRIP), g('B2', OPEN_['argon'], ZA)], .076)]
     return o
 SYS = lambda t: 'argon' if t[:2] == 'AR' else 'cistern drain'
 # ------------------------------------------------ devices, powder, points

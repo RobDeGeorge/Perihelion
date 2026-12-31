@@ -27,7 +27,10 @@ def runs():
     """[(system, tag, outside m, points)]"""
     s_ = lambda t: 'vacuum drain' if 'drain' in t else 'tank vent' if 'vent' in t else 'domestic cold water'
     return [(s_(t), f'DW-22-{i} {t}', D[dn][0], [(k*x, y, z) for x, y, z in p]) for i, k in ((1, 1), (2, -1)) for t, dn, p in ways()]
-def bodies(): return {f'DWT-22-{i}': (box(min(k*SKID[0], k*SKID[2]), SKID[1], max(k*SKID[0], k*SKID[2]), SKID[3]), SKID[4], SKID[5]) for i, k in ((1, 1), (2, -1))}
+def bodies():
+    """bodies of machines of this set that no room holds: {tag: (plan, z from, z to)}: the two water treatment skids, and the pumps and evaporators of the fuel cell line (plumb_feed.places)"""
+    import plumb_feed as PFD; o = {f'DWT-22-{i}': (box(min(k*SKID[0], k*SKID[2]), SKID[1], max(k*SKID[0], k*SKID[2]), SKID[3]), SKID[4], SKID[5]) for i, k in ((1, 1), (2, -1))}
+    o.update({t: (box(x-a/2, y-b/2, x+a/2, y+b/2), z, z+h) for t, w, hl, x, y, z, a, b, h in PFD.places()}); return o
 @functools.lru_cache(None)
 def calc():
     b = PH.big(); W = {t: (dn, p) for t, dn, p in ways()}; L = lambda t: CR.plen(W[t][1]); v = lambda q, dn: q/1000/(math.pi/4*D[dn][1]**2); o = N(b=b, Q=b['Q']/3.6)

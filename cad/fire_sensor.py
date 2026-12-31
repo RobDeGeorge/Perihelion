@@ -20,7 +20,7 @@ def runs():
     o = []; L = lines(); D = FRF.DNS
     for k, S in ((1, 'S'), (-1, 'P')):
         s = START[k]; zt = L[0][1]; P = [s, (s[0], VY, s[2]), (k*VX, VY, s[2]), (k*VX, VY, ZV), (k*(VX-.5), VY, ZV), (k*(VX-.5), VY, zt), (k*mid(L[0][0]), VY, zt), *[(k*mid(y), y, zc(y)-DROP) for y in (L[0][0], KNEE, L[-1][0])]]; o.append(('sprinkler', f'SP-25-{S} main of the sensor bay', P, D[DN['main']][0]))
-        o += [('sprinkler', f'SP-25-{S} branch {i+1}', [(k*X[0], y, z), (k*X[-1], y, z)], D[DN['branch']][0]) for i, (y, z, X) in enumerate(L)]
+        o += [('sprinkler', f'SP-25-{S} branch {i+1}', [(k*mid(y), y, zc(y)-DROP), (k*x, y, zc(y)-DROP)], D[DN['branch']][0]) for i, (y, z, X) in enumerate(L) for x in (X[0], X[-1])]          # each branch is drawn as two arms that start at the tee in the main
     return o
 @functools.lru_cache(None)
 def calc():

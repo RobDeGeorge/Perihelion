@@ -103,8 +103,10 @@ MAINS = ('FM-', 'FW-30-S', 'FW-30-P', 'FW-32-ES main', 'FW-32-EP main', 'SP-22',
 M_FANS = dict(HLD1=[(-40.74, 267.7, 18.7), (40.74, 358.3, 18.7)], ENH1=[(54.3, -423.3, 26.7), (9.3, -389.7, 26.7)], ENH2=[(-54.3, -423.3, 26.7), (-9.3, -389.7, 26.7)], VEH1=[(22.3, 177.7, -9.3), (52.3, 260.3, -9.3)], VEH2=[(-22.3, 177.7, -9.3), (-52.3, 260.3, -9.3)], FAB1=[(-45.2, 169., 22.7), (45.2, 169., 22.7)], FST1=[(-44.2, 164., -9.3), (44.2, 164., -9.3)], CST=[(-19.2, 324.3, -9.3), (19.2, 324.3, -9.3)], CST_=[(-19.4, 267.7, -9.3), (19.4, 267.7, -9.3)])          # middle of the smoke fans of set M, M-266, that have a wet filter now; the filter hangs under the fan
 def fans(): return [(f'WF-{k.rstrip("_")}{"ABCD"[i+2*(k == "CST_")]}', k[:3], (x, y, z-1.5)) for k, L in M_FANS.items() for i, (x, y, z) in enumerate(L)]
 MORE = {'Reactor hall': ('FW-30-S main', 'FW-30-P main', 'FW-15 hose main', 'FW-15-S hose riser', 'FW-15-P hose riser', 'FW-32-J', 'FW-30-S hoses', 'FW-30-P hoses'), 'Heat exchanger halls': ('FW-30-S hose', 'FW-30-P hose', 'FW-32-ES main', 'FW-32-EP main', 'FW-15-S main', 'FW-15-P main', 'FW-32-J'), 'Engine halls': ('FW-30-S main', 'FW-30-P main', 'FW-30-S hose', 'FW-30-P hose'), 'Upper engine plant': ('FW-15 plant main', 'FW-15 pump header'), 'Lower engine plant': ('FW-30-S main', 'FW-30-P main', 'FW-30-S hose', 'FW-30-P hose'), 'Propellant halls': ('FW-15-S main', 'FW-15-P main', 'FW-17'), 'Upper oxygen room': ('FW-17', 'FW-15-S hose riser', 'FW-15-P hose riser'), 'Lower oxygen room': ('FW-15-S main', 'FW-15-P main', 'FW-32-S oxygen', 'FW-32-P oxygen'), 'Jump drive hall': ('FW-32-J',)}          # mains with water in them up to the valve, for the refuges of the other halls
+FAN_MAINS = {}          # other mains for the wet filter of a hall, by its code; none. The heat exchanger halls get no water: sodium of a leak runs into them
 FIXED = {'R29': ('FW-15-P hose riser', [(-39., -328.5, 34.8), (32.85, -328.5, 34.8), (32.85, -329.5, 34.8), (32.85, -329.5, -28.75)]), 'R30': ('FW-15-P hose riser', [(-39., -336., 34.8), (-33., -336., 34.8), (-33., -336., -29.15), (-33.4, -336., -29.15)]), 'R142': ('FW-15-P hose riser', [(-39., -333., 34.8), (-13., -333., 34.8), (-13., -358.5, 34.8), (-32.85, -358.5, 34.8), (-32.85, -358.5, -28.75)])}
 # ways set by hand in the reactor hall: from the hose riser at x -39 over the roof plate of the hall, z +34.8, between the cells and their gutters, then one hole in the roof and down the wall to the refuge. The roof plate stands between the water and the hall; nothing runs over a cell, an open gutter or a sodium pipe, nothing within 3 m of sodium. The search alone would cross the open hall at z -21.6 or pass under the sodium in the double wall
+OWN = __import__('re').compile(r'WF-\d\d-(%s)[A-D]? (water|drain)' % '|'.join(sorted({k.rstrip('_') for k in M_FANS})))
 def _look(only=None):
     import fire_water as FWA, fire_feed as FF, itertools, trimesh, glob, shapely; from shapely import STRtree; from shapely.geometry import LineString, Point, Polygon, box
     J = {s: json.load(open(f'{HERE}/routes/{s}.json')) for s in 'SMETPF'}; G, A, B, T = [], [], [], []
@@ -116,10 +118,10 @@ def _look(only=None):
             for i in range(n): u, v = [[a[k]+(b[k]-a[k])*(i+j)/n for k in range(3)] for j in (0, 1)]; yield LineString([u[:2], v[:2]]).buffer(w/2, cap_style=2), min(u[2], v[2])-h/2, max(u[2], v[2])+h/2
     for s, R in J.items():
         for r in R:
-            if r['tag'].startswith(('RW-', *('WF-'+k.rstrip('_') for k in M_FANS))): continue
+            if r['tag'].startswith('RW-') or OWN.fullmatch(r['tag']): continue          # the pipes that are looked for here are no obstacles for themselves
             w, h = (r['d'], r['d']) if r.get('d') else (r['w'], r['h'])
             for g, a, b in pcs(r['pts'], w, h): G.append(g); A.append(a); B.append(b); T.append(r['tag'])
-    TR = STRtree(G); SH = f'{HERE}/../bevy_demo/assets/ships'; M = []
+    TR = STRtree(G); SH = f'{HERE}/../bevy_demo/assets/ships'; M = []; TANK = next((Polygon(q['outline']).buffer(.5), float(q['floor'])-.5, float(q['top'])+.5) for q in json.load(open(SH+'/space_plan.json')) if q['name'] == 'Shield tank'); wet = lambda p: any(TANK[1] < q[2] < TANK[2] and TANK[0].contains(Point(q[:2])) for a, b in zip(p, p[1:]) for q in (a, b, tuple((u+v)/2 for u, v in zip(a, b))))          # no branch starts in the shield tank and none goes through it
     for f in glob.glob(SH+'/interior_*_collider.glb')+glob.glob(SH+'/corridors_*_collider.glb'): m = trimesh.load(f, force='mesh'); v = m.vertices; M.append(np.c_[v[:, 0], -v[:, 2], v[:, 1]][m.faces])
     M = np.concatenate(M); LO, HI = M.min(1), M.max(1); HS = [(Polygon(q['outline']), float(q['floor']), float(q['top'])) for q in json.load(open(SH+'/space_plan.json'))]
     def through(p, d=.1):
@@ -174,7 +176,7 @@ def _look(only=None):
         for tag, sy, u, v in MN:
             u, v = np.array(u), np.array(v); d = v-u; L = np.linalg.norm(d)
             if h in MORE and c[2] > 12. and not (tag.startswith(('FW-17', 'FW-15 p', 'FW-15 h')) or 'hose riser' in tag): continue          # too high for the shield tank alone: behind the booster
-            if not (tag.startswith(MORE[h]) if h in MORE else tag.startswith(MAINS)) or tag[:5] == 'FW-30' and h not in MORE and (h != 'ENH' or tag[-4:] != 'main' and tag[-5:] != 'hoses') or L < .3 or np.minimum(u, v)[1] > c[1]+75 or np.maximum(u, v)[1] < c[1]-75: continue
+            if not (tag.startswith(MORE[h]) if h in MORE else tag.startswith(FAN_MAINS.get(h, MAINS))) or tag[:5] == 'FW-30' and h not in MORE and (h != 'ENH' or tag[-4:] != 'main' and tag[-5:] != 'hoses') or L < .3 or np.minimum(u, v)[1] > c[1]+75 or np.maximum(u, v)[1] < c[1]-75: continue
             s0 = min(1., max(0., float((c-u)@d)/L**2))
             for ds in (0, -1, 1, -2.5, 2.5, -5, 5, -9, 9):
                 s = s0+ds/L
@@ -197,6 +199,7 @@ def _look(only=None):
             if best and L >= best[0]: break
             if str(p) in seen: continue
             seen.add(str(p))
+            if wet(p): continue
             if FF.bad_way(p): continue          # never over a cell, an open gutter or a sodium pipe, never within 3 m of sodium
             n = through(p); co = L+6*n
             if best and co >= best[0]: continue
