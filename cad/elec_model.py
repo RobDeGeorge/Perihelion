@@ -3,7 +3,7 @@ elec.py draws it, telecom.py reads its load centres. Everything is calculated fr
     M = elec_model.model()      a dict, kept in schedules/.elec.pkl until an input changes"""
 import os, sys, math, csv, glob, json, pickle, hashlib, functools, collections, numpy as np
 import sheet as _K, halls as HL; from elec_refuges import refuge_list      # source/halls.py: sizes of the big halls
-from geom import *; import basis as B, route as R, elec_light as L; import sheet as K; from sheet import DK, HERE, load
+from geom import *; import basis as B, route as R, elec_light as L, elec_cells as CE; import sheet as K; from sheet import DK, HERE, load
 SCH = f'{HERE}/schedules'; SQ3 = math.sqrt(3)
 # ---------------------------------------------------------------- conductors: 75 degC copper (NEC table 310.16 pattern), impedance in steel conduit (chapter 9, table 9), ohm per km
 WIRE = [('12', 25, 6.6, .223, 3.31), ('10', 35, 3.9, .207, 5.26), ('8', 50, 2.56, .213, 8.37), ('6', 65, 1.61, .210, 13.3), ('4', 85, 1.02, .197, 21.2), ('3', 100, .82, .194, 26.7), ('2', 115, .62, .187, 33.6), ('1', 130, .49, .187, 42.4), ('1/0', 150, .39, .180, 53.5), ('2/0', 175, .33, .177, 67.4), ('3/0', 200, .253, .171, 85.), ('4/0', 230, .203, .167, 107.), ('250', 255, .171, .171, 127.), ('300', 285, .144, .167, 152.), ('350', 310, .125, .164, 177.), ('400', 335, .108, .161, 203.), ('500', 380, .089, .157, 253.), ('600', 420, .075, .157, 304.)]
@@ -33,11 +33,11 @@ CLS = {'life safety': 1, 'critical': 2, 'essential': 3, 'normal': 4}; CNAME = {1
 load()
 def at(z, typ, x, y): """id of the room of this type nearest to a place: rooms are never named by a fixed number"""; return min((r for r in DK[z].rooms if r.type == typ), key=lambda r: math.dist(r.c.coords[0], (x, y))).id
 _sd = lambda z, typ, x, y: {'A': at(z, typ, x, y), 'B': at(z, typ, -x, y)}
-MSG = _sd(68, 'Plant room', 6.9, -297.6); GEN = {f'{s}{i+1}': r for i, y in enumerate((-301.3, -358.9)) for s, r in _sd(68, 'Machinery room', 21., y).items()}; EPU = _sd(-4, 'Machinery room', 78.3, 304.5)
+MSG = _sd(68, 'Plant room', 6.9, -297.6); FREE = {f'{s}{i+1}': r for i, y in enumerate((-301.3, -358.9)) for s, r in _sd(68, 'Machinery room', 21., y).items()}; EPU = _sd(-4, 'Machinery room', 78.3, 304.5)
 SUB = {'U': {'A': at(68, 'Power room', -6.4, 207.5), 'B': at(68, 'Power room', -6.3, 227.3)}, 'L': {'A': at(40, 'Power room', 18.8, 227.3), 'B': at(40, 'Power room', -9.4, 255.4)}, 'R': MSG, 'M': _sd(-4, 'Switchgear room', 37., 190.), 'C': _sd(-4, 'Switchgear room', 49., 171.)}; TSG = SUB['M']; GROUPS = 'ULMCR'      # U decks 1 to 6, L decks 7 to 13, M decks 23 to 38, C crop lights, R reactor housing
 UPS = {'U': {'A': at(68, 'Power room', 6.4, 207.5), 'B': at(68, 'Power room', 6.1, 227.6)}, 'L': {'A': at(44, 'Power room', 6.1, 282.4), 'B': at(44, 'Power room', -9.4, 255.4)}, 'R': _sd(68, 'Plant room', 8., -341.), 'M': _sd(-4, 'Battery room', 75., 170.)}
 REMOTE_R = {z: at(z, 'Plant room', -8., -412.1) for z in (80, 76, 72, 68)}; MINE = {*MSG.values(), *REMOTE_R.values(), *UPS['R'].values()}; HANGAR_BOARD = at(-60, 'Hangar workshop', 0., 234.)
-for _q in (list(GEN.values()), [r for g in 'ULMC' for d in (SUB, UPS) if g in d for r in d[g].values()], [*MSG.values(), *REMOTE_R.values()], list(EPU.values()), [*MSG.values(), *UPS['R'].values()]): assert len(set(_q)) == len(_q), 'two uses for one room'
+for _q in (list(FREE.values()), [r for g in 'ULMC' for d in (SUB, UPS) if g in d for r in d[g].values()], [*MSG.values(), *REMOTE_R.values()], list(EPU.values()), [*MSG.values(), *UPS['R'].values()]): assert len(set(_q)) == len(_q), 'two uses for one room'
 RISER = {'A': (-3.85, 217.3), 'B': (-3.85, 257.6), 'R': (-5.4, -271.9), 'C': (lambda r: r.c.coords[0])(next(r for r in DK[-48].rooms if r.type == 'Power riser'))}      # C: decks 24 to 36
 RISER_Y = {'A': .10, 'B': 1.35, 'duct': 2.40, 'CA': .80, 'CB': 3.10, 'CU': 1.55}                         # where things begin in a riser closet, from the end away from the door: clear of the deck beams, which cross the closet at 0.68, 2.28 and 3.88
 def riser_spot(k, what, l):
@@ -87,10 +87,11 @@ def reach_pt(src, z, p):
     zs = Z(src); s = room(src); g = L.near(z, p)
     if z == zs: return L.dist(z, L.tap(z, src), g)+L.stub(z, s)+math.dist(g, p)
     v = AFT_WAY if p[1] < -350 and z < 64 else RISER['R'] if s.fp.centroid.y < 0 else RISER['A'] if min(zs, z) > -40 else RISER['C']; g0, g1 = L.near(zs, v), L.near(z, v); return L.dist(zs, L.tap(zs, src), g0)+L.stub(zs, s)+math.dist(g0, v)+math.dist(g1, v)+vert(zs, z)+L.dist(z, g1, g)+math.dist(g, p)
-HALL2 = ('PRH-', 'OXR-', 'SHT-', 'CIS-', 'JMP-', 'ENS-', 'ENP-26-')      # lights and sockets of the halls V08 to V16
+HALL2 = ('PRH-', 'OXR-', 'SHT-', 'CIS-', 'JMP-', 'ENS-', 'ENP-26-', 'RCH-', 'SNP-')      # lights and sockets of the halls V08 to V16 and of the floor of the reactor hall; sodium pumps on the roof
 JFAN = [('JAU-32-1', 'Air unit of the jump drive hall', 3.5, 'B'), ('EAU-32-S1', 'Air unit of an energy hall', 1.75, 'A'), ('EAU-32-P1', 'Air unit of an energy hall', 1.75, 'B')]      # one fan a hall stays on the net of the ship (set M); taken from here as long as loads_M.csv does not have them
 def at_hall(t, dk=''):
     """middle of the place of a machine in the halls V08 to V13, (x, y, height)"""
+    if t[:4] in ('GR-A', 'GR-B') and t[3:5] in CE.GR: return (*CE.GR[t[3:5]][:2], -32.)
     e = -1 if '-P' in t or t[:5] == 'LP-32' and t[-1] in '456' or t in ('SU-32-4', 'OP-32-2') else 1
     for k, p in (('JAU', (34., -259.6, -36.)), ('EAU', (e*154., -106., -36.)), ('HXF', (e*73.7, -262., 24.)), ('OXF-21', (-21., -297., 8.)), ('OXF-32', (25., -298.6, -36.)), ('LKF-17', (e*40.5, -297.3, 24.)), ('LKF-32', (e*40.5, -297.3, -36.)), ('TUF', (20.4, -390., 39.)), ('CVF', (19.6, -390., -48.)), ('LP', (e*48.8, -268., -36.)), ('OP', (e*21.8, -294.4, -36.)), ('SU-15', (19.2, -389., 32.)), ('SU-32', (e*46., -298., -36.)), ('SU-35', (40., -383., -48.)), ('DV-32', (60., -300., -36.)), ('DV-30', (60., -400., -24.)), ('DV-15', (0., -400., 32.)), ('DV-35', (0., -400., -48.)), ('CP-32-3', (39.2, -262., -24.)), ('CP-32', ((-1 if t == 'CP-32-2' else 1)*39.2, -284., -24.)), ('GA', (0., -310., 72.))):      # valve panels: 16 and 38 m aft of y -300 in the heat halls, controls_prop.SAFE; the length of the way counts only the distance from there
         if t.startswith(k): return p
@@ -99,7 +100,8 @@ def hall_m(src, p):
     """m of cable from a board of deck 6 aft to a place in the halls V08 to V13. Down the aft riser to deck 23, through the reactor gallery and the hot bay to the propellant halls; from the corridor of deck 23 up or down to the oxygen rooms; down the way beside stairs L to tunnel and cistern"""
     x, y, z = p; s = room(src)
     if abs(x) > 140. and y > -160.: return reach_pt(src, 0, RISER['R'])+90.+(83.-30.)+59.+(369.-150.)+abs(y+150.)+abs(z)+15.      # energy halls: hot bay, pylon, along the nacelle drive
-    if z > 60: return reach_pt(src, Z(src), (x, y))+10.
+    if z > 60: return reach_pt(src, Z(src), (x, y))+10.+abs(z-Z(src))
+    if y > -385. and z == -32.: return reach_pt(src, 0, RISER['R'])+32.+32.+abs(x)+abs(y+304.)+20.      # floor of the reactor hall: corridor of deck 23, down the forward wall
     if y < -302.: return abs(s.c.x)+abs(s.c.y+420.)+abs(Z(src)-z)+abs(x)+abs(y+420.)+20.
     a = reach_pt(src, 0, RISER['R'])
     return a+(math.dist(RISER['R'], (8., -300.)) if abs(x) < 42 else 30.+34.+25.+abs(abs(x)-60.)+27.)+(abs(abs(x)-8.) if abs(x) < 42 else 0.)+abs(y+300.)+abs(z)+15.
@@ -113,6 +115,7 @@ def home(C, z, p):
     if p[1] < -60 and z < 68: return [c for c in C if c['code'] == '06R']
     return [c for c in C if c['z'] == z and (c['part'] == 'aft') == (p[1] < 0 and z > 0)] or ([c for c in C if c['z'] == -4 and not c['main']] if -40 < z < 0 else [c for c in C if c['code'] == ('03' if z == 88 else '13' if 0 < z-30 < 10 else '23' if z > 0 else '38')])      # decks 25 and 29: the nearest outer centre of deck 24; the ladder in front of the main Electrical room is full
 # ---------------------------------------------------------------- loads of the other trades
+GONE = ('GR-06R', 'GOP-RP', 'GOP-RS')      # panels and oil pumps of the generator rooms on deck 6, which are gone; for lists of other sets that still have them
 def others(quiet=False):
     """rows of loads_*.csv, and an estimate for every trade that has not written one yet"""
     out = []; have = set()
@@ -121,11 +124,11 @@ def others(quiet=False):
         if k == 'E': continue
         have.add(k[0])
         for q in csv.DictReader(open(f)):
-            if not q.get('tag') or (q.get('side') or '').strip() == 'JD': continue      # side JD hangs on the transformer of the jump drive, not on the net of the ship
+            if not q.get('tag') or (q.get('side') or '').strip() == 'JD' or q['tag'].startswith(GONE): continue      # side JD hangs on the transformer of the jump drive, not on the net of the ship
             es = (q.get('essential') or 'normal').strip().lower(); fl = lambda v, d=0.: float(v) if str(v).strip() not in ('', 'None') else d; v = int(fl(q.get('volts'), 480)); v = 480 if v in (460, 480, 440, 277) and int(fl(q.get('phases'), 3)) == 3 else v; ph = int(fl(q.get('phases'), 3)); v = 208 if ph == 3 and v < 400 else v; v = 277 if ph == 1 and v > 240 else 120 if ph == 1 else v
             out.append(dict(tag=q['tag'], name=q['name'], room=(q.get('room') or '').strip(), deck=(q.get('deck') or '').strip(), kw=fl(q['kw']), v=v, ph=ph, cls=next((c for n, c in CLS.items() if es.startswith(n[:6])), 4), side=(q.get('side') or 'A').strip().upper().replace(' ', ''), motor=(q.get('motor') or '').strip().lower().startswith('y'), src=k, at=tuple(float(q[c]) for c in 'xyz') if q.get('x') and q.get('z') else None, standby='standby' in q['name'].lower() or 'stand-by' in q['name'].lower()))
     t_ = {q['tag'] for q in out}; out += [dict(tag=t, name=n+', stays on the net of the ship', room='', deck='32', kw=k, v=480, ph=3, cls=1, side=s, motor=True, src='M', at=None, standby=False) for t, n, k, s in JFAN if t not in t_ and 'M' in have]
-    out += [dict(tag=f'GR-{r}', name=f'Release panel argon and sodium alarm, room {r}', room=r, deck='6', kw=.3, v=120, ph=1, cls=1, side=g[0], motor=False, src='F', at=None, standby=False) for g, r in NA_ROOMS.items() if f'GR-{r}' not in t_ and 'F' in have]      # as fire_sodium.loads(), as long as loads_F.csv does not have them
+    out += [dict(tag=f'GR-{g}', name=f'Release panel argon and sodium alarm, cell {g}, reactor hall', room='', deck='32', kw=.3, v=120, ph=1, cls=1, side=g[0], motor=False, src='F', at=None, standby=False) for g in CE.SETS if f'GR-{g}' not in t_ and 'F' in have]      # as long as loads_F.csv does not have them
     if 'M' not in have:
         quiet or print('WARNING loads_M.csv is missing: chillers, pumps and fans are estimated from basis.loads')
         for g, z0, rooms in (('U', -4, (at(-4, 'Chiller room', 49., 190.), at(-4, 'Chiller room', -49., 190.))), ('R', 68, (at(68, 'Plant room', 7., -311.), at(68, 'Plant room', -7., -311.)))):
@@ -145,7 +148,7 @@ def others(quiet=False):
 # ---------------------------------------------------------------- the model
 def key():
     h = hashlib.sha1(repr([i for i, _ in refuge_list()]).encode())
-    for f in [__file__, L.__file__, B.__file__, K.G.__file__, R.__file__, f'{K.G.SRC}/deck_plan.json', f'{K.G.SRC}/layout.json', *sorted(glob.glob(f'{SCH}/loads_*.csv'))]:
+    for f in [__file__, CE.__file__, L.__file__, B.__file__, K.G.__file__, R.__file__, f'{K.G.SRC}/deck_plan.json', f'{K.G.SRC}/layout.json', *sorted(glob.glob(f'{SCH}/loads_*.csv'))]:
         if not f.endswith('loads_E.csv'): h.update(open(f, 'rb').read())
     return h.hexdigest()[:16]
 _M = {}
@@ -223,7 +226,7 @@ def niche(rid, w):
     return best and best[1:]
 HALL_DF = {'LP-': .1, 'OP-': .1, 'SU-': .1, 'CVF': 0., 'XV-': 0.}      # demand factors of machines that run seldom: chill-down pumps only before the engines start, sump pumps, fans of a permit, valves on the move
 COOLERS = ('HHC-29-', 'OHC-29-', 'HWP-29-', 'OWP-29-')      # cooling machines that keep the propellant liquid, and their pumps: on transformers of their own in the heat halls
-LATE = ('SPB-26-', 'SXF-26-', 'TNK-22-', 'SXF-22-', 'SBP-', 'EHB-', 'DPC-', 'GOP-', 'GR-06')       # loads that came after the closets were placed: they go to the nearest closet, and move none
+LATE = ('SPB-26-', 'SXF-26-', 'TNK-22-', 'SXF-22-', 'SBP-', 'EHB-', 'DPC-', 'GR-A', 'GR-B')       # loads that came after the closets were placed: they go to the nearest closet, and move none
 CLOSET_SIDE = {'06R-1': 'B', '06R-2': 'A', '06R-3': 'B', '06R-4': 'A'}       # sides as laid out in routes/E.json
 def small(l): return l.kind == 'motor' and l.ph == 1 and l.kw < .5 and not l.standby                    # fan coils and other small fans share circuits, each with its own switch
 def locals_(C, loads, side):
@@ -263,10 +266,6 @@ def locals_(C, loads, side):
                         l.side = s; side[l.room] = s; l.board = f"{'HL' if l.v > 240 else 'DL'}-{ident}"
                     else: l.board = f"{('CB' if l.v > 240 else 'DC') if typ == 'C' else 'UB' if l.v > 240 else 'DU'}-{ident}"
                     l.L = reach3(h, room(l.room)); l.lc = ident
-    for l in loads:                                                                                    # critical oil pumps and argon panels: from the nearest closet of their kind on their own deck, where it is nearer than the main board
-        for t_, ty, b_ in (('GOP-', 'C', 'CB'), ('GR-06', 'U', 'DU')):
-            q = min((q for q in out if q.typ == ty and q.code == l.code), key=lambda q: reach3(q.room, room(l.room)), default=None) if (l.tag or '').startswith(t_) and l.board == f'{b_}-{l.code}' else None
-            if q and reach3(q.room, room(l.room)) < l.L: l.board = f'{b_}-{q.id}'; l.L = reach3(q.room, room(l.room)); l.lc = q.id
     return out
 def stacked(rid): r = room(rid); return r.deck.z >= 68 and r.fp.centroid.y < 0 and min(r.fp.distance(room(m).fp) for m in MSG.values()) < 1.5      # plant rooms right above or beside the main substations of the reactor housing: cables go straight up through them
 TAP_KW = 15.      # motors from this size on have a tap box of their own on the deck busway
@@ -294,7 +293,7 @@ def build(quiet=False):
             if n: add(kind='light', room=rid, z=z, code=c['code'], desc='Lights', kw=n*w/1000, v=277, ph=1, pf=PF['light'], cls=cl, side=s, items=n, L=far, board=board(c['code'], 277, cl, s), df=.9)
             if n_em: add(kind='em', room=rid, z=z, code=c['code'], desc='Emergency lights', kw=n_em*w/1000, v=277, ph=1, pf=PF['light'], cls=1, side=opp(s), items=n_em, L=reach3(c['elec'][opp(s)], r), board=board(c['code'], 277, 1, opp(s), True))      # emergency lights hang on the other side than the normal lights of the room
             so = L.sockets(z, rid); add(kind='socket', room=rid, z=z, code=c['code'], desc='Sockets', kw=len(so)*B.SOCKET_VA/1000*PF['socket'], v=120, ph=1, pf=PF['socket'], cls=cl, side=s, items=len(so), L=far, board=board(c['code'], 120, cl, s))
-            kw = q['equip']*r.fp.area/1000; skip = r.type in OWN or rid in MINE or rid in GEN.values() or rid in EPU.values() or (r.type in ('Telecom room', 'Data riser') and T_racks) or (r.type in PLANT and in_room.get(rid)) or (q['equip'] <= 20 and r.area != 'Hangar')
+            kw = q['equip']*r.fp.area/1000; skip = r.type in OWN or rid in MINE or rid in FREE.values() or rid in EPU.values() or (r.type in ('Telecom room', 'Data riser') and T_racks) or (r.type in PLANT and in_room.get(rid)) or (q['equip'] <= 20 and r.area != 'Hangar')
             if r.type == 'Crop hall': kw *= 1. if r.h > 3 else 2/3; l = add(kind='equip', room=rid, z=z, code=c['code'], desc='Grow lights', tag=f'GL-{rid}', kw=kw, v=480, ph=3, pf=.95, cls=4, side='A' if r.c.x > 0 else 'B', L=None, board=(lambda q: f"USS-{'C' if abs(L.tap(z, rid)[0]) >= 60 or abs(L.tap(z, rid)[0]) >= 36 and L.tap(z, rid)[1] > 215 or L.tap(z, rid)[1] > 240 and 20 < abs(r.c.x) < 28 else 'M'}-{q}")('A' if r.c.x > 0 else 'B'), df=DF_EQ['Crop hall'], src='E'); grow.append(l); skip = True      # each hall has its own feeder: the lights are switched and shed at the substation
             if not skip and kw > 0:
                 it = r.type in IT; kw = max(kw-sum(q_['kw'] for q_ in in_room.get(rid, []) if q_['src'] == 'T'), 0.) if it else kw; m = max(1, math.ceil(kw/40)); m = max(m, 2) if it and kw > 8 else m; p = kw/m
@@ -313,7 +312,7 @@ def build(quiet=False):
         sd = 'AB'[i//2]; l = add(kind='motor', room=SUB['M'][sd], z=-4, code='24', desc=f"Hall fire pump, {'port' if i > 1 else 'starboard'} tank gallery"+(' (standby)' if i < 2 else ''), tag=f'FP-22-{i+1}', kw=HALL_FP['kw'], v=480, ph=3, pf=PF['motor'], cls=1, side=sd, L=reach_pt(SUB['M'][sd], 4, (HALL_FP['x']*(1-i//2*2), HALL_FP['y']))+15., board=f'USS-M-{sd}', df=0. if i < 2 else DF_MOTOR, standby=i < 2, motor=True, src='allow', fixed=True, place='deck 22'); big.append(l)
     for t_, sd, kw, cl, ds, p_, bd, df in NEW_HALLS:
         c = by[bd[3:5]+('R' if bd[3:6] == '06R' else '')]; q_ = c['elec'][sd]; add(kind='equip', room=q_, z=c['z'], code=c['code'], desc=ds+', allowance', tag=t_, kw=kw, v=277 if bd[:2] == 'LS' else 480, ph=1 if bd[:2] == 'LS' else 3, pf=.9, cls=cl, side=sd, L=hall_m(q_, p_) if t_.startswith(HALL2) else reach_pt(q_, p_[2], p_[:2])+15., board=bd, df=df, src='allow', place='aft halls' if t_.startswith(HALL2) else None)
-        if t_.startswith('ENP-15-AX'): l = loads[-1]; l.update(board=f'USS-R-{sd}', fixed=True, L=reach_pt(SUB['R'][sd], p_[2], p_[:2])+15.); big.append(l)      # a cable of its own from the substation: with it the busway BW-R would have under 15 % spare
+        if t_.startswith(('ENP-15-AX', 'SNP-')): l = loads[-1]; l.update(board=f'USS-R-{sd}', fixed=True, L=hall_m(SUB['R'][sd], p_) if t_[0] == 'S' else reach_pt(SUB['R'][sd], p_[2], p_[:2])+15.); big.append(l)      # a cable of its own from the substation: with it the busway BW-R would have under 15 % spare
     rf_ = collections.defaultdict(list)                           # refuges of the big halls: light, telephone, fan and scrubber of their own air
     for i, q_ in refuge_list(): x_, y_, z_ = q_['p']; zd = min(DK, key=lambda z: (abs(z-z_), z)); zd = zd if y_ > 0 or zd >= 64 else 0; c = min(home(C, -9 if zd == -4 else zd, (x_, y_)), key=lambda c: (abs(c['z']-z_), math.dist((x_, y_), room(c['elec']['A']).c.coords[0]))); rf_[c['code'], 'AB'[i % 2]].append((i+1, x_, y_, z_))
     for (k, sd), q in sorted(rf_.items()):
@@ -333,6 +332,7 @@ def build(quiet=False):
         if q['tag'].startswith('EHB-'):      # spray boosters of the engine halls, one in each hall: from the life safety boards of deck 6 aft, which have both supplies. Not in the sums, as the spray boosters above
             sd, E_ = q['side'], HL.ENGINE; e_ = by['06R']['elec'][sd]; add(kind='motor', room=e_, z=by['06R']['z'], code='06R', desc=q['name'], tag=q['tag'], kw=q['kw'], v=480, ph=3, pf=PF['motor'], cls=1, side=sd, L=reach_pt(e_, E_['z0'], ((E_['x0']+E_['x1'])/2*(1 if sd == 'A' else -1), E_['y1']-5.))+15., board=f'LM-06R-{sd}', df=0., motor=True, src=q['src'], place='deck 30'); continue
         if q['tag'].startswith(COOLERS): cool.append(q); continue
+        if q['tag'].startswith(AUX): continue      # helpers of the generator sets: on the transformers of the heat halls, in HEX
         hall_ = not rid and q['src'] != 'est' and not q['tag'].startswith('NH3P-')      # apart from the ammonia pumps on deck 23 a machine without a room stands in one of the halls V08 to V13 or in an engine plant: all are fed from the boards of deck 6 aft
         if hall_: rid = by['06R']['elec'][q['side'] if q['side'] in ('A', 'B') else 'A']
         if rid not in cc:
@@ -588,10 +588,10 @@ def build(quiet=False):
     tot = collections.Counter(); var = 0
     for u in S.values(): tot.update({k: v*DIV for k, v in u.normal.items()}); var += u.var*DIV
     fab = {s: P(k3=sum(q[3]*q[4] for q in FAB if q[2] == s and q[5] == 3), k4=sum(q[3]*q[4] for q in FAB if q[2] == s and q[5] == 4), tan=.62) for s in 'AB'}; furn = FURNACE['kw']; f3, f4 = (sum(q[k] for q in fab.values()) for k in ('k3', 'k4')); tot[3] += f3; tot[4] += f4+furn; hx = {s: P(k3=sum(q[3]*q[4] for q in HEX if q[2] == s and q[5] == 3), k4=sum(q[3]*q[4] for q in HEX if q[2] == s and q[5] == 4)) for s in 'AB'}; tot[3] += hx['A'].k3+hx['B'].k3; tot[4] += hx['A'].k4+hx['B'].k4; var += sum(q.k3+q.k4 for q in hx.values())*.62; var += (f3+f4)*.62+furn*math.tan(math.acos(FURNACE['pf']))      # the fabrication hall has its own transformers on the 13.8 kV of the bow
-    loss = sum(u.loss for u in S.values()); aux, eng = 500., round(400.-sum(q[2]*q[7] for q in NEW_HALLS if q[0].startswith('ENP-') and q[3] == 3)/2*DIV); tot[2] += 2*aux; tot[3] += loss+2*eng; var += 2*(aux+eng)*.6; total = sum(tot.values()); ess = total-tot[4]; kva = math.hypot(total, var); g_ = sum(l.kw*l.df for l in grow)*DIV+furn+sum(q[3]*q[4] for q in FAB if q[5] == 4 and '-LT' not in q[0] and '-SO' not in q[0])+sum(l.kw*l.df for l in loads if (l.tag or '').startswith('VEH-29-CH'))*DIV; need_ = max(total/3*1.1, (total-g_)/2*1.05, ess/2*1.1); unit = up(need_, [1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000]); gen_kva = unit/.8      # any two carry everything except the crop lights, the furnace, the big machines of the fabrication hall and the vehicle charging, any three carry everything
+    loss = sum(u.loss for u in S.values()); aux, eng = 500., round(400.-sum(q[2]*q[7] for q in NEW_HALLS if q[0].startswith('ENP-') and q[3] == 3)/2*DIV); tot[2] += 2*aux; tot[3] += loss+2*eng; var += 2*(aux+eng)*.6; total = sum(tot.values()); ess = total-tot[4]; kva = math.hypot(total, var); g_ = sum(l.kw*l.df for l in grow)*DIV+furn+sum(q[3]*q[4] for q in FAB if q[5] == 4 and '-LT' not in q[0] and '-SO' not in q[0])+sum(l.kw*l.df for l in loads if (l.tag or '').startswith('VEH-29-CH'))*DIV; need_ = max(total/3*1.1, (total-g_)/2*1.05, ess/2*1.1); unit = int(CE.KW); gen_kva = unit/.8      # any two carry everything except the crop lights, the furnace, the big machines of the fabrication hall and the vehicle charging, any three carry everything
     epu_need = tot[1]+tot[2]+tot[3]; epu = up(1.03*max(epu_need/2, *(sum(v*DIV for g in GROUPS for k, v in S[f'USS-{g}-{s}'].normal.items() if k != 4)+loss/2+aux+eng+fab[s].k3+hx[s].k3 for s in 'AB')), [1000, 1500, 2000, 2400, 2600, 2800, 3000, 3200, 3400, 3600, 4000, 4400, 4800, 5200, 5600]); MV = P(gen_need=need_, total=total, by=tot, var=var, kva=kva, ess=ess, gen_kw=unit, gen_kva=gen_kva, gen_amps=gen_kva*1000/(B.V_GEN*SQ3), xd=.15, aux=aux, eng=eng, epu=epu, epu_need=epu_need, loss=loss, fab=fab, furn=furn, shed0=g_, hx=hx, cool={s: P(rows=[q for q in cool if cool_side(q) == s], kw=sum(q['kw'] for q in cool if cool_side(q) == s), run=sum(cool_run(q, cool) for q in cool if cool_side(q) == s)) for s in 'AB'})
     mvL = {}
-    for k_, rm in GEN.items(): mvL[f'SSTG-{k_}'] = L.reach(68, MSG[k_[0]], room(rm))+8
+    for k_ in CE.SETS: mvL[f'SSTG-{k_}'] = CE.length(k_)
     TZ = 0; spine = lambda s: (8.+68+4, math.dist(SHAFT_A, L.near(0, SHAFT_A))+plen(0, mv_path('spine', 'A')), 14.) if s == 'A' else (L.dist(68, L.tap(68, MSG[s]), L.near(68, RISER['R']))+68+8, SPINE_Y-RISER['R'][1]+plen(0, mv_path('spine', 'B')), 24.+2*(2.-BAY_Z)+6.2)      # all 13.8 kV of the bow runs on deck 23 and drops through the floor into the Switchgear rooms: the lane of deck 24 is full of busway
     for s in 'AB': a = spine(s); mvL[f'spine {s}'] = sum(a); MV[f'spine_{s}'] = a
     foot = lambda s: plen(0, mv_path('riser', s))+14
@@ -604,10 +604,11 @@ def build(quiet=False):
     for s in 'AB': mvL[f'HX {s}'] = (80. if s == 'A' else L.dist(68, L.tap(68, MSG[s]), L.near(68, RISER['R']))+76.)+math.dist(SHAFT_A if s == 'A' else RISER['R'], (HX_AT[s][0], HX_AT[s][1]))+12.      # down the aft riser to deck 23, through the reactor hall gallery and the door of the hot bay
     hk = 1.18*max(hx['A'].k3+hx['B'].k3, *(q.k3+q.k4+MV.cool[s].run*1.05 for s, q in hx.items())); fk = {s: math.hypot(fab[s].k3+fab[s].k4, (fab[s].k3+fab[s].k4)*.62) for s in 'AB'}; fur = furn/FURNACE['pf']; MV.L = mvL; MV.cable = {}
     MW_ = [('2/0', 195, .35, .15, 16.), ('4/0', 260, .22, .14, 25.), ('350', 345, .13, .13, 35.), ('500', 420, .095, .125, 50.), ('2 x 350', 690, .065, .065, 70.), ('2 x 500', 840, .0475, .0625, 99.), ('3 x 500', 1260, .032, .042, 99.)]; load_ = lambda gs: max(sum(S[f'USS-{g}-A'].lost_kva for g in gs), *(sum(S[f'USS-{g}-{s}'].kva for g in gs) for s in 'AB')); fwd = max(load_('ULMC')+f3*1.18, *(sum(S[f'USS-{g}-{s}'].kva for g in 'ULMC')+fk[s]+(fur if s == 'B' else 0) for s in 'AB'))   # 15 kV shielded EPR copper, 3 x 1C in tray: A, ohm per km, ohm per km, kA for 0.2 s
-    for k_ in mvL: i = MV.gen_amps if k_.startswith('SSTG') else (fk[k_[-1]]+(fur if k_[-1] == 'B' else 0))*1000/(B.V_GEN*SQ3) if k_.startswith('FAB') else hk*1000/(B.V_GEN*SQ3) if k_.startswith('HX') else epu/.9*1000/(B.V_GEN*SQ3) if k_.startswith('EPU') else 2*MV.gen_amps if k_ == 'aft tie' else (load_(k_[0]) if k_[0] in 'ULMC' and k_[1] == ' ' else fwd)*1000/(B.V_GEN*SQ3); w = next(w for w in MW_ if w[1] >= i*1.25); MV.cable[k_] = P(wire=w[0], amp=w[1], r=w[2], x=w[3], ka=w[4], L=mvL[k_], i=i, vd=100*SQ3*i*mvL[k_]/1000*(w[2]*.85+w[3]*.53)/B.V_GEN)
+    GW_ = [('500', round(CE.least('500')), .095, .125, 50.), ('750', round(CE.least('750')), .064, .118, 75.)]      # cables of the generators: A at the hottest place of their way; NFPA 70 article 445.13 asks for 115 % of the generator current
+    for k_ in mvL: i = MV.gen_amps if k_.startswith('SSTG') else (fk[k_[-1]]+(fur if k_[-1] == 'B' else 0))*1000/(B.V_GEN*SQ3) if k_.startswith('FAB') else hk*1000/(B.V_GEN*SQ3) if k_.startswith('HX') else epu/.9*1000/(B.V_GEN*SQ3) if k_.startswith('EPU') else 2*MV.gen_amps if k_ == 'aft tie' else (load_(k_[0]) if k_[0] in 'ULMC' and k_[1] == ' ' else fwd)*1000/(B.V_GEN*SQ3); w = next(w for w in (GW_ if k_.startswith('SSTG') else MW_) if w[1] >= i*(1.15 if k_.startswith('SSTG') else 1.25)); MV.cable[k_] = P(wire=w[0], amp=w[1], r=w[2], x=w[3], ka=w[4], L=mvL[k_], i=i, vd=100*SQ3*i*mvL[k_]/1000*(w[2]*.85+w[3]*.53)/B.V_GEN)
     # ---------------------------------------------------------- short circuit: largest (both sides tied, all generators running, motors feeding back) and at the end of each circuit
     base = 10.                                                                                         # MVA
-    zg = 1j*MV.xd*base/(gen_kva/1000)/4; zc = lambda k_, v=13.8: complex(MV.cable[k_].r, MV.cable[k_].x)*MV.cable[k_].L/1000/(v*v/base); src = {'msg': zg+zc('SSTG-A1')/4}; SC = {}
+    zg = 1j*MV.xd*base/(gen_kva/1000)/4; zc = lambda k_, v=13.8: complex(MV.cable[k_].r, MV.cable[k_].x)*MV.cable[k_].L/1000/(v*v/base); src = {'msg': zg+1/sum(1/zc(f'SSTG-{k_}') for k_ in CE.SETS)}; SC = {}
     for s in 'AB': src[f'tsg{s}'] = src['msg']+zc(f'spine {s}')*.5; SC[f'TSG-{s}'] = base/(SQ3*13.8)/abs(src[f'tsg{s}'])
     SC['MSG-A'] = SC['MSG-B'] = base/(SQ3*13.8)/abs(src['msg']); zb = .48**2/base; Zat = {}
     mot = {g: sum(l.kw*l.df/l.pf for l in loads if l.motor and by[l.code]['group'] == g) for g in GROUPS}
@@ -719,20 +720,29 @@ def bays(rect, nx, ny, h, lamp='H2'):
 _c, _f, _h = HL.COLD, HL.FORE, HL.HEAT; _v = _c['vault']; HR = {'dock': (-_c['dock'], _c['y0'], _c['dock'], _c['yd']), 'store': (-_c['x'], _c['yd'], _c['x'], _c['y1']), 'vault': (_v[0], _v[2], _v[1], _v[3]), 'fore': (-_f['x'], _f['y0'], _f['x'], _f['y1']), 'hot': (_h['x0'], _h['fore'][0], _h['x1'], _h['fore'][1]), 'cold': (_h['x0'], _h['aft'][0], _h['x1'], _h['aft'][1])}
 HB_ = {'dock': bays(HR['dock'], 11, 2, _c['z1']-_c['z0']), 'store': bays(HR['store'], 9, 5, _c['z1']-_c['z0']), 'vault': bays(HR['vault'], 4, 3, _c['z1']-_c['vz'], 'H1'), 'fore': bays(HR['fore'], 10, 2, _f['z1']-_f['z0']), 'hot': bays(HR['hot'], 5, 6, _h['z1']-_h['z0']), 'cold': bays(HR['cold'], 5, 5, _h['z1']-_h['z0'])}      # {part of a hall: (places, lux)}
 lampkw = lambda k, sd: sum(L.LUM['H1' if k == 'vault' else 'H2'][2] for p in HB_[k][0] if p[2] % 2 == 'AB'.index(sd))/1000
-GEN_LOSS = .03; FC_EFF = .55; TURB = 600.; HX_GEN = 16500.; HX_EFF = .30; HX = P(q=HX_GEN*(1/HX_EFF-1)/2, cp=1.27, dt=150., rho=850., dp=5., eff=.65)      # per hall: heat the turbine generators leave with three of four running; sodium, 5 bar
-HX.kgs = HX.q/HX.cp/HX.dt; HX.shaft = HX.kgs/HX.rho*HX.dp*100/HX.eff; HX.motor = up(HX.shaft/2*1.25, [30, 37, 45, 55, 75, 90, 110, 132, 160]); HX.df = HX.shaft/.93/4/HX.motor      # four pumps share the duty, two alone can carry it
+GEN_LOSS = .03; FC_EFF = .55; TURB = 600.; HX_GEN = 16500.; HX_EFF = .29; HX = P(q=12400., cp=1.27, dt=220., rho=850.)      # helium and xenon, 1,500 K at the turbine; heat one set gives to its sodium loop, 442 to 662 K
+HX.kgs = HX.q/HX.cp/HX.dt; HX.ls = 1000*HX.kgs/HX.rho; SODIUM = CE.SIGNAL
 COLD29 = [('CSL-29-1', 'Cold store and dock: lights A', 'A', lampkw('dock', 'A')+lampkw('store', 'A'), .9, 4, None), ('CSL-29-2', 'Cold store and dock: lights B', 'B', lampkw('dock', 'B')+lampkw('store', 'B'), .9, 4, None), ('SVL-29-1', 'Seed vault: lights A', 'A', lampkw('vault', 'A'), .9, 4, None), ('SVL-29-2', 'Seed vault: lights B', 'B', lampkw('vault', 'B'), .9, 4, None),
           ('CSK-29-1', 'Stacker crane A', 'A', 30., .3, 4, (-14.6, 303.)), ('CSK-29-2', 'Stacker crane B', 'B', 30., .3, 4, (14.6, 303.)), ('CSK-29-3', 'Stacker crane C', 'A', 30., .3, 4, (29., 303.)), ('CSS-29-1', 'Truck charging and sockets A', 'A', 25., .5, 4, (46., 281.)), ('CSS-29-2', 'Truck charging and sockets B', 'B', 25., .5, 4, (-46., 281.))]      # (tag, name, side, kW, demand factor, class, place). Refrigeration racks, air coolers and door heaters are in loads_M.csv: REF, EVS, EVV, EVD, DHT
 FORE29 = [('FSL-29-1', 'Fore stores: lights A', 'A', lampkw('fore', 'A'), .9, 4, None), ('FSL-29-2', 'Fore stores: lights B', 'B', lampkw('fore', 'B'), .9, 4, None), ('FSK-29-1', 'Overhead crane, 8 t', 'A', 18., .4, 4, (6., 164.)), ('FSS-29-1', 'Sockets and shelf drives A', 'A', 15., .5, 4, (40., 158.)), ('FSS-29-2', 'Sockets and shelf drives B', 'B', 15., .5, 4, (-40., 158.))]
-HEX = [r for k, (q, nm) in enumerate(((1, 'starboard'), (-1, 'port'))) for r in (*[(f'HXP-23-{4*k+i+1}', f'Coolant pump {4*k+i+1}, {nm}', 'AB'[i % 2], HX.motor, HX.df, 3, (q*x, _h['fore'][1]-7.6)) for i, x in enumerate((47., 55., 65., 73.))], *[(f'HHF-23-{2*k+i+1}', f'Hall fan {2*k+i+1}, 8 m, {nm}', 'AB'[i], 22., .5, 3, (q*x, _h['aft'][0]+1.5)) for i, x in enumerate((54., 71.))],
+HEX = [r for k, (q, nm) in enumerate(((1, 'starboard'), (-1, 'port'))) for r in (*[(f'HHF-23-{2*k+i+1}', f'Hall fan {2*k+i+1}, 8 m, {nm}', 'AB'[i], 22., .5, 3, (q*x, _h['aft'][0]+1.5)) for i, x in enumerate((54., 71.))],
        *[(f'HXL-23-{2*k+i+1}', f'Lights {sd}, {nm}', sd, lampkw('hot', sd)+lampkw('cold', sd), .9, 4, None) for i, sd in enumerate('AB')], (f'HXS-23-{k+1}', f'Sockets, desk, shutters, {nm}', 'AB'[k], 15., .5, 3, (q*70., -309.)))]
-HX_TX = 500; HX_AT = {'A': (40., -341.), 'B': (-40., -341.)}                                          # one transformer in each hall
+AUX = ('GOP-23-', 'GCP-23-', 'CCP-23-', 'FCU-32-A', 'FCU-32-B', 'HAU-32-', 'NAH-')      # helpers of the generator sets in loads_M.csv: oil, condenser water, cold oil, fan coils of the cells, air of the reactor hall, trace heating
+def aux_rows():
+    """rows of set M for the four sets, as HEX. Sums hold three full sets out of four; trace heating runs on the one loop that stands"""
+    f = f'{SCH}/loads_M.csv'; o = []
+    for q in csv.DictReader(open(f)) if os.path.exists(f) else ():
+        if q['tag'].startswith(AUX): st = 'standby' in q['name'].lower(); o.append((q['tag'], q['name'], q['side'].strip()[:1], float(q['kw']), 0. if st else .25 if q['tag'].startswith('NAH-') else .75, 3, None))
+    return o
+def fc_change(s, hx):
+    """kW that side s has less (hx: in the heat halls, else sodium pumps on substation R) when both sides are lost and the fuel cells feed. All four sets stand then: no pump, no hall air unit runs for them. Fed are the trace heating of all loops of the side and what one set needs to start again. Each side is counted with that set, because it may be on either"""
+    if not hx: return CE.SNP_KW*(.75*sum(k[0] == s for k in CE.SETS)-1)
+    r = [q for q in HEX if q[0].startswith(AUX) and q[2] == s]; one = max([sum(q[3] for q in r if q[4] and k in q[0] and not q[0].startswith(('NAH-', 'HAU-'))) for k in CE.SETS]); return sum(q[3]*q[4] for q in r)-sum(q[3] for q in r if q[0].startswith('NAH-'))-one
+HEX += aux_rows(); HX_TX = 500; HX_AT = {'A': (40., -341.), 'B': (-40., -341.)}                                          # one transformer in each hall
 HALL_FEED = [(t, sum(q[3] for q in g if (q[2], q[5]) == (sd, cl)), cl, nm, sd, sum(q[3]*q[4] for q in g if (q[2], q[5]) == (sd, cl))/sum(q[3] for q in g if (q[2], q[5]) == (sd, cl)), False, 'C', Lx) for g, Lx, l_ in ((COLD29, 150., (('CLD-29-1', 'A', 4, 'Cold store: lights, cranes, charging A, allowance'), ('CLD-29-2', 'B', 4, 'Cold store: lights, cranes, charging B, allowance'))), (FORE29, 70., (('FSF-29-1', 'A', 4, 'Fore stores: lights, crane, sockets A, allowance'), ('FSF-29-2', 'B', 4, 'Fore stores: lights, sockets B, allowance')))) for t, sd, cl, nm in l_]      # feeders from the substations C on deck 24, down through its floor
 VEH_KW = 110.                                                                                      # vehicle hold: 2 x 63 x 86 m and the road between, 11,000 m2 at 10 W/m2
 CHARGE = {'rover': (4, 22.), 'buggy': (5, 7.), 'crawler': (2, 50.), 'loader': (3, 11.)}; CHARGE_DF = .4      # charging points for the vehicles that stand in the starboard hall, and the share the charge control lets run at once
 CRIT_SIDE = {**dict.fromkeys('04 05 23H 24J'.split(), 'A'), **dict.fromkeys('03 03R 03RD 04R 04RD 05R 05RD 06 06R 06RD 07 08 09 10 11 12 13 23 23D 23E 23F 23G 23J 24 24D 24E 24F 24G 24H 35 36 38'.split(), 'B')}      # normal side of the critical boards as laid out in routes/E.json: fixed, so that small load changes move no feeder. A code that is missing goes to the lighter side
-NA_ROOMS = dict(zip(('A1', 'B1', 'A2', 'B2'), ('06RS07', '06RP07', '06RS04', '06RP04')))                    # generator rooms with liquid sodium: no water in them, set F takes the sprinklers out
-SODIUM = [('One smoke detector of the room, set F, or a leak in the jacket', 'alarm on the bridge and in the reactor control room'), ('Second detector, or the button outside the door', 'release panel GR trips IL-NA of the room, by hard wire'), ('IL-NA, at once', 'sodium pumps of that loop stop, their valves shut'), ('IL-NA, at once', 'turbine stops, breaker of the generator opens'), ('IL-NA, at once', 'air dampers shut; fan coils and oil pump in the store stop, oil valves shut'), ('GR, argon: no oxygen left in the room', 'horn and light for 30 s, then release; light over the door'), ('Hold button inside', 'holds back the argon only, not the trip'), ('Wire broken or power lost', 'fault alarm; valves stay as they are'), ('Water', 'none in these rooms: sprinklers taken out by set F')]
 HALL_FP = dict(kw=72., x=51., y=209.); PDOOR_KW = .37; GATES = ('HD-23-5', 'HD-23-6'); HPD = dict(tag='HPD-38-1', kw=2000., kwh=7150., asked=5476.)      # hall fire pumps, four of about 5,340 l/min at 5.6 bar, and their place in the starboard gallery (F-213); motor of a power pressure door, 1/2 hp; pumps that empty a hangar bay: energy and power of sheet C (bay sheet). They run only while the arc furnace is off, on its feeder's share
 REFUGE_KW, REFUGE_H = .10, 24.                                                                      # kW: fan of the scrubber 60 W, light 15 W, telephone and gauges 25 W; hours it lives on its own battery
 _p = HL.PLANT; _t = HL.TANK; ENP_LUX = 200.; ENP_LT = round((2*_p['hx']*(_p['y1']-_p['y0']))*ENP_LUX/(150*.75*.8*.9)/1000, 0)      # kW of light in one engine plant: 200 lux, 150 lm/W, three quarters of it on the working plane, .8 x .9 for age and dirt
@@ -745,10 +755,10 @@ def long_halls():
     return o
 NEW_HALLS = [r for no, nm, z in (('15', 'Upper engine plant', _p['up'][0]), ('35', 'Lower engine plant', _p['low'][0])) for i, sd in enumerate('AB') for r in ((f'ENP-{no}-LT{i+1}', sd, ENP_LT/2, 4, f'{nm}: lights and sockets {sd}', (0., -420., z), f'HB-06R-{sd}', .9), (f'ENP-{no}-AX{i+1}', sd, 45., 3, f'{nm}: oil pumps, valves, flywheel and turbine auxiliaries {sd}', (0., -420., z), f'HB-06R-{sd}', .6))]+[
              (f'DWT-22-{i+1}', sd, 30., 3, f'Drinking-water tank, {nm}: three pumps, ultraviolet, lights', (x*_t['x0'], _t['way_y'], 4.), f'HB-23-{sd}', .6) for i, (sd, nm, x) in enumerate((('A', 'starboard', 1), ('B', 'port', -1)))]       # (tag, side, kW, class, name, end of the feeder, board, demand factor)
-NEW_HALLS += long_halls()
+NEW_HALLS += long_halls()+CE.loads(DIV)
 NEW_HALLS += [*[(f'PRH-32-LN{i+1}', sd, 8.4, 4, f'Propellant hall, {nm}: normal lights, off at 1.0 % hydrogen', (e*60., -262., 0.), f'HB-06R-{sd}', .9) for i, (sd, nm, e) in enumerate((('A', 'starboard', 1), ('B', 'port', -1)))], *[(f'PRH-32-SO{i+1}', sd, 10., 4, f'Propellant hall, {nm}: sockets and welding outlets, live only with a permit', (e*60., -262., 0.), f'HB-06R-{sd}', .1) for i, (sd, nm, e) in enumerate((('A', 'starboard', 1), ('B', 'port', -1)))],
               *[(f'PRH-32-LE{2*i+j+1}', sd, 1.9, 1, f'Propellant hall, {nm}: emergency lights and signs {sd}', (e*60., -262., 0.), f'LS-06R-{sd}', 1.) for i, (nm, e) in enumerate((('starboard', 1), ('port', -1))) for j, sd in enumerate('AB')],
-              ('OXR-21-LN1', 'A', 4.0, 4, 'Oxygen room, upper: normal lights', (0., -289., 24.), 'HB-06R-A', .9), ('OXR-32-LN2', 'B', 4.8, 4, 'Oxygen room, lower: normal lights', (0., -289., -36.), 'HB-06R-B', .9), *[(f'OXR-21-LE{i+1}', sd, 1.2, 1, f'Oxygen rooms: emergency lights and signs {sd}', (0., -289., 8.), f'LS-06R-{sd}', 1.) for i, sd in enumerate('AB')],
+              ('OXR-21-LN1', 'A', 4.0, 4, 'Oxygen room, upper: normal lights', (0., -289., 24.), 'HB-06R-A', .9), ('OXR-32-LN2', 'B', 4.8, 4, 'Oxygen room, lower: normal lights', (0., -289., -36.), 'HB-06R-B', .9), *[(f'OXR-21-LE{i+1}', sd, 1.4, 1, f'Oxygen rooms: emergency lights and signs {sd}', (0., -289., 8.), f'LS-06R-{sd}', 1.) for i, sd in enumerate('AB')],
               ('SHT-13-LN1', 'A', 1.1, 4, 'Shield tank, tunnel and dome: normal lights', (16.5, -350., 39.), 'HB-06R-A', .9), *[(f'SHT-13-LE{i+1}', sd, .25, 1, f'Shield tank, tunnel and dome: emergency lights and signs {sd}', (16.5, -350., 39.), f'LS-06R-{sd}', 1.) for i, sd in enumerate('AB')],
               ('CIS-35-LN1', 'A', 4.3, 4, 'Cistern: normal lights, live only with a permit', (19.6, -350., -48.), 'HB-06R-A', 0.), *[(f'CIS-35-LE{i+1}', sd, 1.6, 1, f'Cistern: emergency lights and signs {sd}, live only with a permit', (19.6, -350., -48.), f'LS-06R-{sd}', 0.) for i, sd in enumerate('AB')]]
 NEW_HALLS += [(f'{t}-{d}-{k}{i+1}', sd, round(w/2, 3), 1, f'{nm}: {ds} {sd}', p, f'LS-06R-{sd}', 1.) for t, d, nm, p, le, sg in (('JMP', 23, 'Jump drive hall', (0., -226., 0.), 2.6, 1.2), ('ENS', 26, 'Energy hall, starboard', (155., -125., -12.), .9, .6), ('ENP', 26, 'Energy hall, port', (-155., -125., -12.), .9, .6)) for k, w, ds in (('LE', le, 'emergency lights and signs'), ('SG', sg, 'lock, count of people, cameras, radio, control of the switch rooms')) for i, sd in enumerate('AB')]      # kW as elec_jump.SHIP without the supplies of set F, they are in loads_F.csv
@@ -787,7 +797,7 @@ def mv_ways():
     def put(s, z, p):
         for e in pairs(p):
             if s not in out[z, e]: out[z, e] += s
-    go('B', 68, L.tap(68, MSG['B']), L.near(68, RISER['R'])); [go(k[0], 68, L.tap(68, MSG[k[0]]), L.tap(68, r)) for k, r in GEN.items()]
+    go('B', 68, L.tap(68, MSG['B']), L.near(68, RISER['R']))
     for s in 'AB': [put(s, 0, mv_path(k, s)) for k in ('spine', 'riser', 'EPU', 'FAB')]; go(s, 40, L.near(40, RISER[s]), L.tap(40, SUB['L'][s]))
     go('A', 68, L.near(68, RISER['A']), L.tap(68, SUB['U']['A'])); go('B', 64, L.near(64, RISER['B']), L.near(64, RISER['A'])); go('B', 68, L.near(68, RISER['A']), L.tap(68, SUB['U']['B'])); go('A', 0, over(TSG['A']), over(TSG['B'])); return {k: ''.join(sorted(v)) for k, v in out.items()}
 def mv_near(near=10.):

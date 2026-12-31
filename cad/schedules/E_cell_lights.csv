@@ -1,0 +1,179 @@
+tag,area,deck,type,luminaire,x,y,z,W,circuit
+LP-RCF-1,"Reactor hall, floor",32,C2,"The same, emergency",-10.07,-314.89,-26.5,45,emergency
+LP-RCF-2,"Reactor hall, floor",32,C2,"The same, emergency",11.76,-374.43,-26.5,45,emergency
+LP-RCF-3,"Reactor hall, floor",32,C2,"The same, emergency",-9.82,-372.59,-26.5,45,emergency
+LP-RCF-4,"Reactor hall, floor",32,C2,"The same, emergency",16.64,-312.85,-26.5,45,emergency
+LP-RCF-5,"Reactor hall, floor",32,C2,"The same, emergency",-24.8,-312.24,-26.5,45,emergency
+LP-RCF-6,"Reactor hall, floor",32,C2,"The same, emergency",-25.35,-375.66,-26.5,45,emergency
+LP-RCF-7,"Reactor hall, floor",32,C2,"The same, emergency",25.36,-335.53,-26.5,45,emergency
+LP-RCF-8,"Reactor hall, floor",32,C2,"The same, emergency",-25.36,-352.77,-26.5,45,emergency
+LP-RCF-9,"Reactor hall, floor",32,C2,"The same, emergency",28.56,-363.79,-26.5,45,emergency
+LP-RCF-10,"Reactor hall, floor",32,C2,"The same, emergency",-27.92,-335.81,-26.5,45,emergency
+LP-RCF-11,"Reactor hall, floor",32,C2,"The same, emergency",25.1,-312.24,-26.5,45,emergency
+LP-RCF-12,"Reactor hall, floor",32,C2,"The same, emergency",8.94,-330.85,-26.5,45,emergency
+LP-RCF-13,"Reactor hall, floor",32,C2,"The same, emergency",9.83,-356.26,-26.5,45,emergency
+LP-RCF-14,"Reactor hall, floor",32,C2,"The same, emergency",0.79,-305.86,-26.5,45,emergency
+LP-RCF-15,"Reactor hall, floor",32,C2,"The same, emergency",-10.1,-332.02,-26.5,45,emergency
+LP-RCF-16,"Reactor hall, floor",32,C2,"The same, emergency",-10.28,-355.81,-26.5,45,emergency
+LP-RCF-17,"Reactor hall, floor",32,C2,"The same, emergency",27.34,-377.0,-26.5,45,emergency
+LP-RCF-18,"Reactor hall, floor",32,C2,"The same, emergency",29.28,-349.81,-26.5,45,emergency
+LP-RCF-19,"Reactor hall, floor",32,C2,"The same, emergency",-4.67,-380.3,-26.5,45,emergency
+LP-RCF-20,"Reactor hall, floor",32,C2,"The same, emergency",-30.91,-363.79,-26.5,45,emergency
+LP-RCF-21,"Reactor hall, floor",32,C2,"The same, emergency",30.26,-323.79,-26.5,45,emergency
+LP-RCF-22,"Reactor hall, floor",32,C2,"The same, emergency",-29.97,-323.79,-26.5,45,emergency
+LP-RCF-23,"Reactor hall, floor",32,C2,"The same, emergency",11.86,-373.29,-26.5,45,emergency
+LP-RCF-24,"Reactor hall, floor",32,C2,"The same, emergency",15.89,-319.75,-26.5,45,emergency
+LP-RCF-25,"Reactor hall, floor",32,C2,"The same, emergency",-9.83,-316.09,-26.5,45,emergency
+LP-RCF-26,"Reactor hall, floor",32,C2,"The same, emergency",-29.86,-377.0,-26.5,45,emergency
+LP-RCF-27,"Reactor hall, floor",32,C2,"The same, emergency",-27.82,-336.28,-26.5,45,emergency
+LP-RCF-28,"Reactor hall, floor",32,C2,"The same, emergency",7.62,-376.89,-26.5,45,emergency
+LP-RCF-29,"Reactor hall, floor",32,C2,"The same, emergency",-0.7,-305.87,-26.5,45,emergency
+LP-RCF-30,"Reactor hall, floor",32,C2,"The same, emergency",-32.9,-305.61,-26.5,45,emergency
+LP-RCF-31,"Reactor hall, floor",32,C2,"The same, emergency",25.36,-373.86,-26.5,45,emergency
+LP-RCF-32,"Reactor hall, floor",32,C2,"The same, emergency",28.1,-304.16,-26.5,45,emergency
+LP-RCF-33,"Reactor hall, floor",32,C2,"The same, emergency",25.36,-353.38,-26.5,45,emergency
+LP-RCF-34,"Reactor hall, floor",32,C2,"The same, emergency",-14.85,-383.84,-26.5,45,emergency
+LP-RCF-35,"Reactor hall, floor",32,C2,"The same, emergency",-16.64,-313.15,-26.5,45,emergency
+LP-RCF-36,"Reactor hall, floor",32,C2,"The same, emergency",-15.79,-360.49,-26.5,45,emergency
+LP-RCF-37,"Reactor hall, floor",32,C2,"The same, emergency",16.64,-353.02,-26.5,45,emergency
+LP-RCF-38,"Reactor hall, floor",32,C2,"The same, emergency",29.38,-336.28,-26.5,45,emergency
+LP-RCF-39,"Reactor hall, floor",32,C2,"The same, emergency",16.64,-314.35,-26.5,45,emergency
+LP-RCF-40,"Reactor hall, floor",32,C2,"The same, emergency",-27.92,-349.81,-26.5,45,emergency
+LP-RCF-41,"Reactor hall, floor",32,C2,"The same, emergency",29.86,-376.71,-26.5,45,emergency
+LP-RCF-42,"Reactor hall, floor",32,C2,"The same, emergency",-11.33,-316.11,-26.5,45,emergency
+LP-RCF-43,"Reactor hall, floor",32,C2,"The same, emergency",-7.36,-383.84,-26.5,45,emergency
+LP-RCF-44,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",12.26,-375.33,-26.5,60,normal
+LP-RCF-45,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-10.09,-371.39,-26.5,60,normal
+LP-RCF-46,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.57,-314.89,-26.5,60,normal
+LP-RCF-47,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.31,-372.61,-26.5,60,normal
+LP-RCF-48,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",12.97,-373.45,-26.5,60,normal
+LP-RCF-49,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",17.6,-312.24,-26.5,60,normal
+LP-RCF-50,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-17.3,-312.24,-26.5,60,normal
+LP-RCF-51,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.59,-371.39,-26.5,60,normal
+LP-RCF-52,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",5.26,-380.63,-26.5,60,normal
+LP-RCF-53,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-313.25,-26.5,60,normal
+LP-RCF-54,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",3.98,-380.34,-26.5,60,normal
+LP-RCF-55,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",15.79,-321.21,-26.5,60,normal
+LP-RCF-56,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",29.28,-335.81,-26.5,60,normal
+LP-RCF-57,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",10.0,-331.91,-26.5,60,normal
+LP-RCF-58,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",10.89,-355.2,-26.5,60,normal
+LP-RCF-59,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.16,-333.08,-26.5,60,normal
+LP-RCF-60,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.34,-354.75,-26.5,60,normal
+LP-RCF-61,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",11.06,-332.97,-26.5,60,normal
+LP-RCF-62,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",25.36,-313.55,-26.5,60,normal
+LP-RCF-63,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-29.18,-325.41,-26.5,60,normal
+LP-RCF-64,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",28.88,-325.41,-26.5,60,normal
+LP-RCF-65,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.7,-375.72,-26.5,60,normal
+LP-RCF-66,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-9.04,-330.96,-26.5,60,normal
+LP-RCF-67,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",29.38,-350.28,-26.5,60,normal
+LP-RCF-68,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-9.22,-356.87,-26.5,60,normal
+LP-RCF-69,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-27.82,-350.28,-26.5,60,normal
+LP-RCF-70,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",15.79,-361.38,-26.5,60,normal
+LP-RCF-71,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",28.76,-323.79,-26.5,60,normal
+LP-RCF-72,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",24.19,-375.76,-26.5,60,normal
+LP-RCF-73,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-28.47,-323.79,-26.5,60,normal
+LP-RCF-74,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",30.02,-363.79,-26.5,60,normal
+LP-RCF-75,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",15.79,-359.88,-26.5,60,normal
+LP-RCF-76,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.2,-305.87,-26.5,60,normal
+LP-RCF-77,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-27.34,-376.7,-26.5,60,normal
+LP-RCF-78,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",23.57,-305.78,-26.5,60,normal
+LP-RCF-79,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-28.75,-365.41,-26.5,60,normal
+LP-RCF-80,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-16.64,-375.44,-26.5,60,normal
+LP-RCF-81,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-27.95,-363.78,-26.5,60,normal
+LP-RCF-82,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",27.38,-349.81,-26.5,60,normal
+LP-RCF-83,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",11.35,-305.87,-26.5,60,normal
+LP-RCF-84,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-29.72,-336.28,-26.5,60,normal
+LP-RCF-85,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-15.79,-321.51,-26.5,60,normal
+LP-RCF-86,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",29.05,-365.41,-26.5,60,normal
+LP-RCF-87,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-10.42,-382.26,-26.5,60,normal
+LP-RCF-88,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-29.82,-349.81,-26.5,60,normal
+LP-RCF-89,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-16.05,-305.46,-26.5,60,normal
+LP-RCF-90,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",14.48,-305.69,-26.5,60,normal
+LP-RCF-91,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-22.35,-382.13,-26.5,60,normal
+LP-RCF-92,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",23.54,-382.18,-26.5,60,normal
+LP-RCF-93,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.64,-325.07,-26.5,60,normal
+LP-RCF-94,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.13,-313.54,-26.5,60,normal
+LP-RCF-95,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-314.75,-26.5,60,normal
+LP-RCF-96,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",27.38,-335.81,-26.5,60,normal
+LP-RCF-97,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-333.73,-26.5,60,normal
+LP-RCF-98,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",8.77,-357.32,-26.5,60,normal
+LP-RCF-99,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-354.27,-26.5,60,normal
+LP-RCF-100,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-15.79,-361.99,-26.5,60,normal
+LP-RCF-101,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-3.26,-380.13,-26.5,60,normal
+LP-RCF-102,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.13,-343.58,-26.5,60,normal
+LP-RCF-103,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-16.64,-325.37,-26.5,60,normal
+LP-RCF-104,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-22.4,-305.87,-26.5,60,normal
+LP-RCF-105,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",22.11,-305.87,-26.5,60,normal
+LP-RCF-106,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-5.2,-304.16,-26.5,60,normal
+LP-RCF-107,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.13,-313.84,-26.5,60,normal
+LP-RCF-108,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.64,-329.57,-26.5,60,normal
+LP-RCF-109,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.32,-314.92,-26.5,60,normal
+LP-RCF-110,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.13,-344.19,-26.5,60,normal
+LP-RCF-111,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",5.36,-304.17,-26.5,60,normal
+LP-RCF-112,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-16.64,-328.37,-26.5,60,normal
+LP-RCF-113,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",22.05,-382.13,-26.5,60,normal
+LP-RCF-114,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-23.89,-375.76,-26.5,60,normal
+LP-RCF-115,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",25.36,-357.88,-26.5,60,normal
+LP-RCF-116,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",29.8,-373.72,-26.5,60,normal
+LP-RCF-117,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.64,-366.74,-26.5,60,normal
+LP-RCF-118,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-6.7,-304.16,-26.5,60,normal
+LP-RCF-119,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",6.86,-304.16,-26.5,60,normal
+LP-RCF-120,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-330.73,-26.5,60,normal
+LP-RCF-121,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-11.86,-382.13,-26.5,60,normal
+LP-RCF-122,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.13,-353.78,-26.5,60,normal
+LP-RCF-123,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-358.77,-26.5,60,normal
+LP-RCF-124,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-14.79,-365.63,-26.5,60,normal
+LP-RCF-125,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",25.36,-319.55,-26.5,60,normal
+LP-RCF-126,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-28.4,-304.16,-26.5,60,normal
+LP-RCF-127,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.13,-374.14,-26.5,60,normal
+LP-RCF-128,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.88,-317.58,-26.5,60,normal
+LP-RCF-129,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.88,-339.52,-26.5,60,normal
+LP-RCF-130,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-369.66,-26.5,60,normal
+LP-RCF-131,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",8.37,-376.3,-26.5,60,normal
+LP-RCF-132,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",7.42,-328.64,-26.5,60,normal
+LP-RCF-133,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.88,-340.45,-26.5,60,normal
+LP-RCF-134,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-13.29,-335.2,-26.5,60,normal
+LP-RCF-135,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-13.46,-352.63,-26.5,60,normal
+LP-RCF-136,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.13,-374.44,-26.5,60,normal
+LP-RCF-137,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-17.85,-383.84,-26.5,60,normal
+LP-RCF-138,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.05,-383.84,-26.5,60,normal
+LP-RCF-139,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.88,-308.61,-26.5,60,normal
+LP-RCF-140,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.88,-308.31,-26.5,60,normal
+LP-RCF-141,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-7.63,-376.3,-26.5,60,normal
+LP-RCF-142,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.88,-357.52,-26.5,60,normal
+LP-RCF-143,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",25.36,-329.53,-26.5,60,normal
+LP-RCF-144,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-12.83,-316.11,-26.5,60,normal
+LP-RCF-145,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.88,-358.13,-26.5,60,normal
+LP-RCF-146,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.64,-315.85,-26.5,60,normal
+LP-RCF-147,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.97,-380.85,-26.5,60,normal
+LP-RCF-148,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",14.03,-351.99,-26.5,60,normal
+LP-RCF-149,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",2.52,-380.47,-26.5,60,normal
+LP-RCF-150,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",14.09,-336.25,-26.5,60,normal
+LP-RCF-151,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",29.61,-383.83,-26.5,60,normal
+LP-RCF-152,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",31.1,-304.16,-26.5,60,normal
+LP-RCF-153,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.88,-370.41,-26.5,60,normal
+LP-RCF-154,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",27.55,-365.41,-26.5,60,normal
+LP-RCF-155,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-7.42,-328.79,-26.5,60,normal
+LP-RCF-156,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-3.7,-304.16,-26.5,60,normal
+LP-RCF-157,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.64,-365.24,-26.5,60,normal
+LP-RCF-158,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-7.42,-358.97,-26.5,60,normal
+LP-RCF-159,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-30.68,-325.41,-26.5,60,normal
+LP-RCF-160,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",10.41,-305.24,-26.5,60,normal
+LP-RCF-161,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.36,-344.92,-26.5,60,normal
+LP-RCF-162,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.88,-330.54,-26.5,60,normal
+LP-RCF-163,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-29.91,-383.83,-26.5,60,normal
+LP-RCF-164,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",7.42,-359.61,-26.5,60,normal
+LP-RCF-165,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.31,-322.26,-26.5,60,normal
+LP-RCF-166,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-19.05,-305.46,-26.5,60,normal
+LP-RCF-167,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.61,-383.84,-26.5,60,normal
+LP-RCF-168,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",14.55,-383.84,-26.5,60,normal
+LP-RCF-169,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-16.82,-335.76,-26.5,60,normal
+LP-RCF-170,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",16.64,-317.35,-26.5,60,normal
+LP-RCF-171,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-14.48,-366.89,-26.5,60,normal
+LP-RCF-172,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-32.88,-346.16,-26.5,60,normal
+LP-RCF-173,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",3.87,-304.22,-26.5,60,normal
+LP-RCF-174,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",1.18,-380.13,-26.5,60,normal
+LP-RCF-175,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-16.64,-353.62,-26.5,60,normal
+LP-RCF-176,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",-25.36,-320.75,-26.5,60,normal
+LP-RCF-177,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",32.92,-317.29,-26.5,60,normal
+LP-RCF-178,"Reactor hall, floor",32,C1,"Floodlight on a column, sealed",27.48,-336.28,-26.5,60,normal
