@@ -1,6 +1,6 @@
 """New places for the stands of S_pipe_steel.csv that stand in something: the nearest free place up to 1.5 m away, 60 mm clear of all else over the whole height; a stand that is no longer under its pipe gets an arm at its head.
 The masts beside the risers move in front of them, the brackets of the jump hall pair go beside the risers on a rib of wall SW3 and to the common places of the holders (number 10 is 0.1 m lower, clear of the fire main).
-Writes loops_steel_new.csv: the whole list with the new places, same columns.   usage: as loops_steel_check.py, after it (reads loops_steel_hits.csv)"""
+First step, for the list of 372dad7; the list there now is of loops_steel_frames.py. Writes loops_steel_new.csv: the whole list with the new places, same columns.   usage: as loops_steel_check.py, after it (reads loops_steel_hits.csv)"""
 import csv, glob, json, math, multiprocessing as mp, os
 from loops_steel_check import HERE, D_, bar, steel, runs, apart
 from kit import cyl, gap
