@@ -10,9 +10,9 @@ The one place for this list. A point goes only when it is drawn, counted and see
 |---|---|---|---|
 | 1 | Field plates of reactor hall, cistern and the four heat exchanger halls on the same batteries and the same switch, half of the rows on A, half on B: weight in reactor and loops is always the same. Else the lead runs backwards into the loops | E, C | decided, being drawn |
 | 2 | Five battery cabinets in each room, about 23 minutes at the end of life and in the cold; fuel cells take over in about 4 minutes, tested every month | E, C | decided, fits in both rooms (E), 864 kW in six floors; being drawn |
-| 3 | The case that one hall has weight and another has none: does the dump make the back flow worse, or do all plates of the loops go off together? | M, C | open |
-| 4 | Shock in pipes, bellows and discs when the flow of the lead turns | M, CAD | open |
-| 5 | Flap in the cold pipe, and in the hot pipe the other way: possible or not; if yes, position seen from outside, moved by hand at every stop | CAD, M | open |
+| 3 | One hall loses its weight and the others keep it: the lead flow turns after 0.3 s, a disc breaks at 0.8 s (set M, first count). Remedy: all floors over lead have the same weight at any time, within 0.3 s by wire, or plates in strings through every hall | E, C | way known, E checks which |
+| 4 | Shock when the flow turns: up to 6 MPa in the disc pipe made for 4; with point 3 solved at most 1 MPa. Disc pressure, disc pipe and bellows to be checked | M, CAD | open |
+| 5 | Flap in the cold pipe: looked at and dropped. It does not stop the blow of the first second and would have to move in lead of 1,200 K after years | - | closed |
 | 6 | Emergency blowers of the lead exchangers, two a bay, gas not under 640 K, bypass, a valve for each part | CAD, M, E | decided, size from M, CAD draws |
 | 7 | Shells of the lead exchangers cooled over their whole life, thermometers, trip by two of three | CAD, M, C | in the 3D parts, check with 640 K and with lead that stays inside open |
 | 8 | Dump: valves open in 10 s, two heaters and a thermometer in each valve, by itself on two of three signals, hold switch with spring return | CAD, M, E, C | logic decided, 10 s not confirmed |
