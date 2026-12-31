@@ -146,7 +146,8 @@ def bell(s, x, y, z, r, L):
     cyl(s, (x, y+4, z), P(0, .24), r*.78, r*.80, 32, METAL, GUN); cyl(s, P(0, .24), P(0, .30), r*.80, r*.96, 32, METAL, NICKEL, False)
     for (t0, a), (t1, b) in zip(prof, prof[1:]): cyl(s, P(0, t0), P(0, t1), r*a, r*b, 32, METAL, BELL, False)
     if LOD == 2: return
-    for t, a in ((.45, .90), (.62, .89), (.80, .945), (.985, 1.045)): cyl(s, P(0, t-.008), P(0, t+.008), r*a*1.025, None, 32, METAL, NICKEL, False)
+    for t, a, h in ((.45, .90, 1.025), (.62, .89, 1.025), (.80, .945, 1.025), (.985, 1.045, 1.008)): cyl(s, P(0, t-.008), P(0, t+.008), r*a*h,      # the last hoop is thin: the main and lower bells pass each other by half a metre
+            None, 32, METAL, NICKEL, False)
     for i in range(3):                       # turbopumps round the powerhead
         a = 2*math.pi*(i+.25)/3; c, q = math.cos(a)*r*.86, math.sin(a)*r*.86; cyl(s, (x+c, y+1, z+q), (x+c, y-L*.2, z+q), r*.13, None, 12, METAL, NICKEL)
     for a in (math.pi*.25, math.pi*.75): c, q = math.cos(a), math.sin(a); cyl(s, (x+c*r*1.04, y+3, z+q*r*1.04), (x+c*r*.92, y-L*.45, z+q*r*.92), r*.035, None, 8, METAL, WHITE_PAINT)

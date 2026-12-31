@@ -48,6 +48,7 @@ def drop(cut):
     for s, gone in cut.items():
         keep = [i for i in range(len(s.f)) if i not in gone]; new = {j: k for k, j in enumerate(keep)}; s.f, s.m, s.c, s.s = ([a[i] for i in keep] for a in (s.f, s.m, s.c, s.s)); s.uvs = {new[i]: u for i, u in s.uvs.items() if i in new}
 JOBS = []
+HOLES = []                                   # (point on the skin, radius, sections, axes): round openings in the panels, where a mast stands on the skin itself
 def whole(q):
     """texture of a panel from its corners: whole frame bays"""
     from flight import bilinear
@@ -59,6 +60,14 @@ def stand(sec, walls, fields, fair=.8, axes=UP, out=0., bays=None, border=True):
 def build():
     from flight import bilinear
     cut = {}; n_cut = n_border = n_scrap = 0; new = []
+    for o, r, on, T in HOLES:
+        n0 = n_cut; q = Matrix(T) @ V(o); ring = Polygon([(q.x+r*math.cos(math.pi*i/16), q.y+r*math.sin(math.pi*i/16)) for i in range(32)])
+        for g in (f.view(T) for f in FIELDS if f.s in on and f.hh):
+            if not g.ok or not g.poly.intersects(ring) or abs(g.z(q.x, q.y)-q.z) > 1: continue
+            for x in list(g.f.panels):
+                i0, i1, a, c = x; p = plan([g.A @ k for k in a]).buffer(0)
+                if p.intersects(ring): cut.setdefault(g.f.s, set()).update(range(i0, i1)); g.f.panels.remove(x); n_cut += 1; g.f.raw += [(g.lift(k), c, whole(a)) for k in pieces(p.difference(ring))]
+        assert n_cut > n0, 'no panels round this mast'
     for sec, walls, on, fair, T, out, bays, border in JOBS:
         A = Matrix(T); B = A.transposed(); walls = [[A @ p for p in w] for w in walls]; roof = min(p.z for w in walls for p in w[2:]); F = [g for g in (f.view(T) for f in FIELDS if f.s in on) if g.ok and g.c.z < roof-2]      # not the roof of the block itself
         def surf(x, y):
