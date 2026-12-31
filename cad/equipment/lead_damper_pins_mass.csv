@@ -1,0 +1,12 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"fore: shear pins of the dampers, 60 mm with two grooves",1,steel S690QL,7850.0,0.019,0.15,0.1,57.400,-328.040,-14.188
+fore: two break wires in each pin,1,copper,8960.0,0.000,0.00,0.0,57.400,-328.040,-14.183
+"fore: box with the plug of the two wires, on the head of each pin",1,aluminium 2219,2840.0,0.002,0.01,0.0,57.400,-328.040,-13.988
+fore: forks that hold the pin,1,steel S355,7850.0,0.067,0.52,0.5,57.400,-328.040,-14.200
+fore: catch: holds the damper in its place when the pin is gone,1,steel S355,7850.0,0.053,0.41,0.4,57.400,-328.040,-14.200
+"aft: shear pins of the dampers, 60 mm with two grooves",1,steel S690QL,7850.0,0.007,0.06,0.1,54.250,-357.390,8.262
+aft: two break wires in each pin,1,copper,8960.0,0.000,0.00,0.0,54.250,-357.390,8.267
+"aft: box with the plug of the two wires, on the head of each pin",1,aluminium 2219,2840.0,0.001,0.00,0.0,54.250,-357.390,8.462
+aft: forks that hold the pin,1,steel S355,7850.0,0.027,0.21,0.2,54.250,-357.390,8.250
+aft: catch: holds the damper in its place when the pin is gone,1,steel S355,7850.0,0.021,0.17,0.2,54.250,-357.390,8.250
+TOTAL,,,,,,1.5,56.500,-336.426,-7.783

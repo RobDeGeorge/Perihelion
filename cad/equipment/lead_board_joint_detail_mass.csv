@@ -1,0 +1,9 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"steel of the shell, 80 mm",1,steel S355,7850.0,0.384,3.01,3.0,1.200,1.000,-0.040
+"inner layer of board, panels 1.2 x 1.0 m",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,0.869,0.24,0.2,1.200,1.000,0.093
+"inner layer, strips of fibre in the joints",1,"ceramic fibre, strip pressed into the joint",128.0,0.010,0.00,0.0,1.200,1.000,0.093
+"inner layer, bands 50 x 1.5 with a spring buckle",1,steel 304L,7930.0,0.001,0.01,0.0,1.180,1.025,0.186
+"outer layer of board, panels 1.2 x 1.0 m",1,"microporous board, 0.034 W/mK, in panels that come off",280.0,0.869,0.24,0.2,1.200,1.000,0.282
+"outer layer, strips of fibre in the joints",1,"ceramic fibre, strip pressed into the joint",128.0,0.019,0.00,0.0,1.200,1.000,0.281
+"outer layer, bands 50 x 1.5 with a spring buckle",1,steel 304L,7930.0,0.001,0.01,0.0,1.180,1.025,0.375
+TOTAL,,,,,,3.5,1.200,1.000,-0.007

@@ -1,0 +1,104 @@
+what,kind,x,y,z,plate,kN along z at 1.1 g with factor 1.35,kN sideways
+"fore gas pipe opening in wall SW2, supply","post on the floor, presses",50.75,-334.60,-24.0,"400 x 400, 4 bolts M20",26.3,3.9
+"fore gas pipe opening in wall SW2, supply","post on the floor, presses",42.50,-336.30,-24.0,"400 x 400, 4 bolts M20",28.4,4.3
+"fore gas pipe opening in wall SW2, ret","post on the floor, presses",50.90,-333.20,-24.0,"400 x 400, 4 bolts M20",38.4,5.8
+"fore gas pipe exchanger 1, upper part, ret","spring can under the roof, pulls",47.70,-331.25,24.0,"300 x 300, 4 bolts M16",7.7,0.0
+"fore gas pipe exchanger 2, upper part, supply","spring can under the roof, pulls",65.34,-334.60,24.0,"300 x 300, 4 bolts M16",9.0,0.1
+"fore gas pipe exchanger 2, upper part, ret","spring can under the roof, pulls",70.70,-333.20,24.0,"300 x 300, 4 bolts M16",6.3,0.0
+"fore gas pipe exchanger 2, upper part, ret","spring can under the roof, pulls",62.05,-333.20,24.0,"300 x 300, 4 bolts M16",6.4,0.0
+"fore gas pipe exchanger 2, upper part, ret","spring can under the roof, pulls",72.30,-329.25,24.0,"300 x 300, 4 bolts M16",6.2,0.0
+"fore gas pipe hot pipe, ret","spring can under the roof, pulls",53.90,-335.05,24.0,"300 x 300, 4 bolts M16",2.7,0.0
+"fore gas pipe column, supply","post on the floor, presses",49.65,-340.54,-24.0,"400 x 400, 4 bolts M20",1.7,0.3
+"fore gas pipe column, supply","post on the floor, presses",49.65,-341.46,-24.0,"400 x 400, 4 bolts M20",1.7,0.3
+"fore gas pipe hot pipe, second, ret","spring can under the roof, pulls",58.40,-333.20,24.0,"300 x 300, 4 bolts M16",6.0,0.1
+"fore gas pipe hot pipe, second, supply","spring can under the roof, pulls",55.55,-323.69,24.0,"300 x 300, 4 bolts M16",3.3,0.0
+"fore gas pipe hot pipe, second, supply","spring can under the roof, pulls",55.55,-322.41,24.0,"300 x 300, 4 bolts M16",3.3,0.0
+"fore gas pipe hot pipe, second, supply","spring can under the roof, pulls",54.90,-328.05,24.0,"300 x 300, 4 bolts M16",6.1,0.1
+"fore gas pipe exchanger 1, hot gas out, ret","spring can under the roof, pulls",53.50,-328.53,24.0,"300 x 300, 4 bolts M16",3.8,0.0
+"fore gas pipe exchanger 1, hot gas out, supply","spring can under the roof, pulls",52.90,-331.88,24.0,"300 x 300, 4 bolts M16",3.3,0.0
+"fore gas pipe exchanger 2, hot gas out, ret","spring can under the roof, pulls",54.30,-328.53,24.0,"300 x 300, 4 bolts M16",5.3,0.0
+"fore gas pipe exchanger 2, hot gas out, ret","spring can under the roof, pulls",61.85,-328.44,24.0,"300 x 300, 4 bolts M16",2.4,0.0
+"fore gas pipe exchanger 2, hot gas out, ret","spring can under the roof, pulls",61.85,-327.52,24.0,"300 x 300, 4 bolts M16",2.4,0.0
+"fore gas pipe exchanger 2, hot gas out, supply","spring can under the roof, pulls",62.15,-327.98,24.0,"300 x 300, 4 bolts M16",6.5,0.1
+"fore gas pipe exchanger 2, hot gas out, supply","spring can under the roof, pulls",58.37,-334.60,24.0,"300 x 300, 4 bolts M16",4.9,0.0
+"fore gas pipe cold pipe to the column, supply","spring can under the roof, pulls",53.50,-335.75,24.0,"300 x 300, 4 bolts M16",1.0,0.0
+"fore gas pipe cold pipe to the column, ret","post on the floor, presses",53.85,-333.80,-24.0,"400 x 400, 4 bolts M20",1.2,0.2
+"fore gas pipe cold pipe to the column, ret","post on the floor, presses",54.75,-333.80,-24.0,"400 x 400, 4 bolts M20",1.2,0.2
+"fore gas pipe cold pipe to the reactor, supply","post on the floor, presses",43.00,-339.40,-24.0,"400 x 400, 4 bolts M20",2.7,0.4
+"fore gas pipe cold pipe to the reactor, supply","post on the floor, presses",43.46,-338.80,-24.0,"400 x 400, 4 bolts M20",3.2,0.5
+"fore gas pipe cold pipe to the reactor, ret","post on the floor, presses",43.00,-341.50,-24.0,"400 x 400, 4 bolts M20",2.0,0.3
+"fore gas pipe cold pipe to the reactor, ret","post on the floor, presses",49.65,-343.00,-24.0,"400 x 400, 4 bolts M20",3.3,0.5
+"fore gas pipe exchanger 1, gas back, ret","post on the floor, presses",53.50,-330.08,-24.0,"400 x 400, 4 bolts M20",2.1,0.3
+"fore gas pipe exchanger 2, gas back, ret","post on the floor, presses",65.22,-333.20,-24.0,"400 x 400, 4 bolts M20",2.4,0.4
+"fore gas pipe exchanger 2, gas back, ret","post on the floor, presses",69.00,-332.68,-24.0,"400 x 400, 4 bolts M20",2.4,0.4
+"fore gas pipe exchanger 2, gas back, ret","post on the floor, presses",59.37,-333.20,-24.0,"400 x 400, 4 bolts M20",2.4,0.4
+"fore gas pipe exchanger 2, gas back, supply","post on the floor, presses",64.22,-334.60,-24.0,"400 x 400, 4 bolts M20",1.9,0.3
+"fore gas pipe exchanger 2, gas back, supply","post on the floor, presses",57.97,-334.60,-24.0,"400 x 400, 4 bolts M20",2.5,0.4
+"fore gas pipe exchanger 2, gas back, supply","spring can under the roof, pulls",67.22,-334.60,24.0,"300 x 300, 4 bolts M16",2.5,0.0
+"fore gas pipe exchanger 1, lower part, supply","post on the floor, presses",54.10,-329.79,-24.0,"400 x 400, 4 bolts M20",2.5,0.4
+"fore gas pipe exchanger 1, lower part, ret","post on the floor, presses",47.70,-331.25,-24.0,"400 x 400, 4 bolts M20",2.1,0.3
+"fore gas pipe exchanger 1, lower part, ret","spring can under the roof, pulls",48.35,-332.75,24.0,"300 x 300, 4 bolts M16",1.1,0.0
+"fore gas pipe exchanger 1, lower part, ret","spring can under the roof, pulls",48.35,-333.65,24.0,"300 x 300, 4 bolts M16",1.1,0.0
+"fore gas pipe exchanger 1, lower part, ret","spring can under the roof, pulls",48.15,-326.05,24.0,"300 x 300, 4 bolts M16",1.0,0.0
+"fore gas pipe exchanger 1, lower part, ret","spring can under the roof, pulls",47.25,-326.05,24.0,"300 x 300, 4 bolts M16",1.0,0.0
+"fore gas pipe exchanger 2, lower part, supply","spring can under the roof, pulls",55.60,-327.30,24.0,"300 x 300, 4 bolts M16",2.4,0.0
+"fore gas pipe exchanger 2, lower part, supply","post on the floor, presses",55.10,-330.39,-24.0,"400 x 400, 4 bolts M20",2.5,0.4
+"fore gas pipe exchanger 2, lower part, supply","post on the floor, presses",61.40,-327.30,-24.0,"400 x 400, 4 bolts M20",2.3,0.4
+"fore gas pipe exchanger 2, lower part, ret","post on the floor, presses",70.70,-333.20,-24.0,"400 x 400, 4 bolts M20",3.5,0.5
+"fore gas pipe exchanger 2, lower part, ret","post on the floor, presses",61.45,-333.65,-24.0,"400 x 400, 4 bolts M20",1.8,0.3
+"fore gas pipe exchanger 2, lower part, ret","post on the floor, presses",61.45,-332.75,-24.0,"400 x 400, 4 bolts M20",1.8,0.3
+"fore gas pipe exchanger 2, lower part, ret","spring can under the roof, pulls",72.75,-327.05,24.0,"300 x 300, 4 bolts M16",1.5,0.0
+"fore gas pipe exchanger 2, lower part, ret","spring can under the roof, pulls",71.85,-327.05,24.0,"300 x 300, 4 bolts M16",1.5,0.0
+"fore gas pipe column, ret","spring can under the roof, pulls",48.40,-343.40,24.0,"300 x 300, 4 bolts M16",4.9,0.0
+"fore gas pipe column, ret","spring can under the roof, pulls",57.00,-342.25,24.0,"300 x 300, 4 bolts M16",7.5,0.0
+"fore gas pipe main from the blower at x 60.0, gas in","post on the floor, presses",56.40,-333.20,-24.0,"400 x 400, 4 bolts M20",27.6,4.1
+"aft gas pipe blower at x 61.5, gas out","post on the floor, presses",63.70,-361.15,-24.0,"400 x 400, 4 bolts M20",19.7,3.0
+"aft gas pipe blower at x 77.5, gas in","post on the floor, presses",76.25,-356.20,-24.0,"400 x 400, 4 bolts M20",27.7,4.2
+"aft gas pipe blower at x 77.5, gas out","post on the floor, presses",65.85,-361.80,-24.0,"400 x 400, 4 bolts M20",35.8,5.4
+"aft gas pipe opening in wall SW2, supply","post on the floor, presses",50.20,-362.80,-24.0,"400 x 400, 4 bolts M20",46.9,7.0
+"aft gas pipe opening in wall SW2, ret","spring can under the roof, pulls",45.25,-356.80,24.0,"300 x 300, 4 bolts M16",42.6,0.1
+"aft gas pipe exchanger 2, upper part, ret","spring can under the roof, pulls",66.10,-357.60,24.0,"300 x 300, 4 bolts M16",6.5,0.0
+"aft gas pipe exchanger 2, upper part, ret","spring can under the roof, pulls",72.90,-358.35,24.0,"300 x 300, 4 bolts M16",6.3,0.0
+"aft gas pipe exchanger 1, upper part, ret","spring can under the roof, pulls",61.30,-356.76,24.0,"300 x 300, 4 bolts M16",3.3,0.0
+"aft gas pipe exchanger 1, upper part, ret","spring can under the roof, pulls",61.30,-358.44,24.0,"300 x 300, 4 bolts M16",3.3,0.0
+"aft gas pipe exchanger 1, upper part, ret","spring can under the roof, pulls",50.70,-357.60,24.0,"300 x 300, 4 bolts M16",7.9,0.1
+"aft gas pipe column, supply","post on the floor, presses",56.90,-360.00,-24.0,"400 x 400, 4 bolts M20",8.0,1.2
+"aft gas pipe column, ret","post on the floor, presses",49.50,-357.75,-24.0,"400 x 400, 4 bolts M20",9.7,1.5
+"aft gas pipe hot pipe, supply","spring can under the roof, pulls",57.05,-359.00,24.0,"300 x 300, 4 bolts M16",7.8,0.1
+"aft gas pipe hot pipe, ret","spring can under the roof, pulls",61.30,-357.60,24.0,"300 x 300, 4 bolts M16",5.2,0.1
+"aft gas pipe hot pipe, ret","spring can under the roof, pulls",59.30,-362.20,24.0,"300 x 300, 4 bolts M16",7.7,0.1
+"aft gas pipe hot pipe, second, ret","spring can under the roof, pulls",64.50,-358.25,24.0,"300 x 300, 4 bolts M16",6.3,0.1
+"aft gas pipe cold pipe to the column, supply","spring can under the roof, pulls",60.85,-357.10,24.0,"300 x 300, 4 bolts M16",3.5,0.0
+"aft gas pipe cold pipe to the reactor, supply","post on the floor, presses",49.05,-356.75,-24.0,"400 x 400, 4 bolts M20",1.7,0.3
+"aft gas pipe cold pipe to the reactor, supply","post on the floor, presses",49.05,-357.65,-24.0,"400 x 400, 4 bolts M20",1.7,0.3
+"aft gas pipe cold pipe to the reactor, supply","post on the floor, presses",57.20,-359.00,-24.0,"400 x 400, 4 bolts M20",4.4,0.7
+"aft gas pipe cold pipe to the reactor, supply","post on the floor, presses",43.65,-356.75,-24.0,"400 x 400, 4 bolts M20",1.0,0.1
+"aft gas pipe cold pipe to the reactor, supply","post on the floor, presses",43.65,-357.65,-24.0,"400 x 400, 4 bolts M20",1.0,0.1
+"aft gas pipe cold pipe to the reactor, ret","post on the floor, presses",59.40,-357.00,-24.0,"400 x 400, 4 bolts M20",2.4,0.4
+"aft gas pipe cold pipe to the reactor, ret","post on the floor, presses",48.25,-357.00,-24.0,"400 x 400, 4 bolts M20",2.3,0.3
+"aft gas pipe cold pipe to the reactor, ret","post on the floor, presses",53.90,-357.00,-24.0,"400 x 400, 4 bolts M20",2.3,0.3
+"aft gas pipe cold pipe to the reactor, ret","post on the floor, presses",43.00,-357.50,-24.0,"400 x 400, 4 bolts M20",2.2,0.3
+"aft gas pipe exchanger 2, lower part, supply","post on the floor, presses",66.13,-358.63,-24.0,"400 x 400, 4 bolts M20",1.4,0.2
+"aft gas pipe exchanger 1, lower part, supply","post on the floor, presses",59.77,-357.83,-24.0,"400 x 400, 4 bolts M20",1.2,0.2
+"aft gas pipe exchanger 1, lower part, supply","post on the floor, presses",59.77,-359.43,-24.0,"400 x 400, 4 bolts M20",1.2,0.2
+"aft gas pipe exchanger 2, lower part, ret","spring can under the roof, pulls",66.10,-358.40,24.0,"300 x 300, 4 bolts M16",1.2,0.0
+"aft gas pipe exchanger 2, lower part, ret","spring can under the roof, pulls",66.10,-356.80,24.0,"300 x 300, 4 bolts M16",1.2,0.0
+"aft gas pipe exchanger 2, lower part, ret","post on the floor, presses",72.90,-358.10,-24.0,"400 x 400, 4 bolts M20",2.3,0.3
+"aft gas pipe exchanger 2, lower part, ret","spring can under the roof, pulls",72.00,-358.05,24.0,"300 x 300, 4 bolts M16",1.0,0.0
+"aft gas pipe exchanger 2, lower part, ret","spring can under the roof, pulls",72.00,-357.15,24.0,"300 x 300, 4 bolts M16",1.0,0.0
+"aft gas pipe exchanger 1, lower part, ret","post on the floor, presses",62.90,-358.20,-24.0,"400 x 400, 4 bolts M20",2.2,0.3
+"aft gas pipe exchanger 1, lower part, ret","post on the floor, presses",60.90,-365.20,-24.0,"400 x 400, 4 bolts M20",2.4,0.4
+"aft gas pipe exchanger 1, lower part, ret","post on the floor, presses",62.90,-364.40,-24.0,"400 x 400, 4 bolts M20",2.5,0.4
+"aft gas pipe exchanger 1, lower part, ret","post on the floor, presses",54.90,-365.20,-24.0,"400 x 400, 4 bolts M20",2.5,0.4
+"aft gas pipe exchanger 2, hot gas out, supply","spring can under the roof, pulls",66.10,-358.02,24.0,"300 x 300, 4 bolts M16",2.8,0.0
+"aft gas pipe exchanger 1, hot gas out, ret","spring can under the roof, pulls",59.00,-357.57,24.0,"300 x 300, 4 bolts M16",1.4,0.0
+"aft gas pipe exchanger 1, hot gas out, ret","spring can under the roof, pulls",59.00,-358.47,24.0,"300 x 300, 4 bolts M16",1.4,0.0
+"aft gas pipe exchanger 1, hot gas out, supply","spring can under the roof, pulls",60.10,-357.57,24.0,"300 x 300, 4 bolts M16",1.8,0.0
+"aft gas pipe exchanger 1, hot gas out, supply","spring can under the roof, pulls",60.10,-358.47,24.0,"300 x 300, 4 bolts M16",1.8,0.0
+"aft gas pipe exchanger 2, gas back, ret","post on the floor, presses",68.22,-357.20,-24.0,"400 x 400, 4 bolts M20",2.0,0.3
+"aft gas pipe exchanger 2, gas back, supply","post on the floor, presses",66.02,-357.85,-24.0,"400 x 400, 4 bolts M20",1.4,0.2
+"aft gas pipe exchanger 2, gas back, supply","post on the floor, presses",66.02,-356.95,-24.0,"400 x 400, 4 bolts M20",1.4,0.2
+"aft gas pipe exchanger 1, gas back, supply","post on the floor, presses",57.18,-358.20,-24.0,"400 x 400, 4 bolts M20",3.2,0.5
+"aft gas pipe exchanger 1, gas back, ret","post on the floor, presses",57.98,-357.40,-24.0,"400 x 400, 4 bolts M20",2.6,0.4
+"aft gas pipe exchanger 1, gas back, ret","post on the floor, presses",59.53,-357.40,-24.0,"400 x 400, 4 bolts M20",0.6,0.1
+"aft gas pipe exchanger 1, gas back, ret","post on the floor, presses",60.83,-357.40,-24.0,"400 x 400, 4 bolts M20",0.9,0.1
