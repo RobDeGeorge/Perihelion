@@ -1,11 +1,13 @@
 """Do real cables, which only pull, keep the pair straight?  Two rigid ships, side weights as points, every cable a spring with a little damping.
 Works in the frame that turns once a minute: finds the steady position, then the eigenvalues of small motions. A positive real part grows.
+Only the stretch of the cables is damped. Sloshing is not in it: without side weights the spin is not the state of least energy, so losses inside the ships would tip it over slowly.
 run: python study/twin/cables.py"""
 import json, math, os
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Ro
 H = os.path.dirname(os.path.abspath(__file__)); W = 2*math.pi/60; OM = np.array([0, W, 0.]); G = 9.81; RR = G/W**2; EA_ = 230e9; SIG = 500e6
+Y7 = (440, 325, 200, 80, -40, -180, -300)            # hull places of the drawings session, from the centre of mass; the four cables at the nacelles are left out
 def case(M, J, a=0., mw=0., ys=(-300, -100, 100, 300), ye=350., zeta=.02, direct=True, hubonly=False):
     """a, mw: distance and mass of a side weight; ye: where its cables hold on the ships, fore and aft of the centre"""
     n = 4 if mw else 2; m = np.array([M, M]+[mw]*(n-2)); X0 = np.array([[0, 0, -RR], [0, 0, RR], [a, 0, 0], [-a, 0, 0]])[:n]; flip = [np.eye(3), np.diag([-1., 1, -1])]
@@ -46,9 +48,9 @@ def case(M, J, a=0., mw=0., ys=(-300, -100, 100, 300), ye=350., zeta=.02, direct
     for j in range(N):
         h = 1e-3 if j < 6*n else 1e-6; e = np.zeros(N); e[j] = h; A[:, j] = (f(s0+e)-f(s0-e))/(2*h)
     ev, vec = np.linalg.eig(A); i = ev.real.argmax(); vv = np.abs(vec[:, i])
-    return dict(grow=float(ev.real.max()), freq=float(ev[i].imag), efold_s=float(1/ev.real.max()) if ev.real.max() > 1e-6 else None, residual=float(bad), pull_MN=[round(min(pull)), round(max(pull))], yaw_pitch_roll=[float(x) for x in vv[6*n:6*n+3]])
+    return dict(grow=float(ev.real.max()), freq=float(ev[i].imag), efold_s=float(1/ev.real.max()) if ev.real.max() > 1e-6 else None, residual=float(bad), pull_MN=[round(min(pull)), round(max(pull))], yaw_pitch_roll=[float(x) for x in vv[6*n:6*n+3]], rest_deg=[[round(math.degrees(x), 2) for x in s0[6*n+3*i:6*n+3*i+3]] for i in (0, 1)], rest_pos=[[round(float(x), 1) for x in s0[3*i:3*i+3]] for i in range(n)])
 if __name__ == '__main__':
     t = json.load(open(H+'/twin.json')); M = t['mass_t']*1e3; J = (6.05e13, 5.23e12, 6.27e13); out = {}
-    for name, kw in [('pair alone', {})]+[(f'side weights {mw/1e6:.0f} kt at {a} m, held at +-{ye} m', dict(a=a, mw=mw, ye=ye)) for a in (900, 1800) for mw in (19e6, 40e6, 76e6, 120e6) for ye in (350,)]:
+    for name, kw in [('pair alone', {}), ('pair alone, seven places', dict(ys=Y7)), ('seven places, side weights 19 kt at 1800 m', dict(ys=Y7, a=1800, mw=19e6))]+[(f'side weights {mw/1e6:.0f} kt at {a} m, held at +-{ye} m', dict(a=a, mw=mw, ye=ye)) for a in (900, 1800) for mw in (19e6, 40e6, 76e6, 120e6) for ye in (350,)]:
         r = case(M, J, **kw); out[name] = r; print(name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k != 'yaw_pitch_roll'}, [round(x, 3) for x in r['yaw_pitch_roll']])
     json.dump(out, open(H+'/cables.json', 'w'), indent=1)
