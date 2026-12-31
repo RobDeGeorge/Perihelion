@@ -1,0 +1,13 @@
+insulation,bay,kW to the gas,kW to the hall,"steel in service, hottest, K",steel with 16 kg/s of 640 K,with 32 kg/s,kg/s needed for 800 K,kW of the cooler
+"as it is: brick 0.35, fibre 0.10",fore,1722,301,756,915,822,40,1614
+"as it is: brick 0.35, fibre 0.10",aft,1522,209,756,899,810,35,1432
+"better outside: microporous board 0.034 in place of the fibre, same sizes",fore,1918,105,758,949,842,46,1830
+"better outside: microporous board 0.034 in place of the fibre, same sizes",aft,1658,73,758,925,824,40,1584
+"better inside: board that bears the lead behind the brick, 0.20 on the whole",fore,961,301,739,811,749,18,849
+"better inside: board that bears the lead behind the brick, 0.20 on the whole",aft,808,209,739,794,737,15,722
+"better inside, best case: panels between ribs, 0.12 on the whole",fore,552,301,734,752,713,9,450
+"better inside, best case: panels between ribs, 0.12 on the whole",aft,426,209,734,735,702,7,352
+outside 0.034 and inside 0.20,fore,1157,105,741,845,767,23,1072
+outside 0.034 and inside 0.20,aft,945,73,741,819,751,19,878
+outside 0.034 and inside 0.12,fore,748,105,740,787,734,14,682
+outside 0.034 and inside 0.12,aft,562,73,740,762,718,11,514
