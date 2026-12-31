@@ -45,6 +45,7 @@ for k in (-1, 1):                                                               
     for g in (-1, 1): fc(sh, [T(HX, g*.96, 0), T(WL, g*.96, 0), T(WL, g*.96, 1.2), T(HX, g*.96, 1.2)], (0, -g, 0), PAINT, SKYB); fc(sh, [T(HX, g*.96, 1.2), T(WL, g*.96, 1.2), T(WL, g*.96, 2.6), T(HX, g*.96, 2.6)], (0, -g, 0), HULL, CREAM); fc(col, [T(HX, g*.96, 0), T(WL, g*.96, 0), T(WL, g*.96, 2.6), T(HX, g*.96, 2.6)], (0, -g, 0), HULL, OFF); solid(sh, T(HX-.4, g*.96, 0), T(HX, g*1.3, 2.9), PAINT, YEL)
     solid(sh, T(HX-.4, -.96, 2.6), T(HX, .96, 2.9), PAINT, YEL); sign(sh, T(HX-.14, 0, 3.4), (-k, 0, 0), 2.7, .6, [('FUEL HALL '+('ONE' if k > 0 else 'TWO')+'  WAY OUT', .2, 0)], GO)
     sign(sh, T(HX+1.5, .955, 1.7), (0, -1, 0), 2.4, .8, [('OXYGEN AHEAD', .2, .2), ('EVERYTHING BURNS IN IT', .13, -.04, YEL), ('EVEN YOUR SANDWICH', .13, -.25)], DRED, WHT, .02)
+    sign(sh, T(HX+1.5, -.955, 1.7), (0, 1, 0), 2.4, .8, [('ONE DOOR AT A TIME', .18, .2), ('HYDROGEN AND OXYGEN HAVE MET BEFORE', .085, -.04, YEL), ('IT WAS LOUD', .13, -.25)], NAVY, WHT, .02)
     print('door cut', [escape.cut(s, escape.frame((k*HX, WY, DZ), (-k, 0)), (-.955, -.38, .012), (.955, .8, 2.595)) for s in (sh, col)])
 
 # ------------------------------------------------------------------ ways out through the bow wall to stairs P, sheet A-297
