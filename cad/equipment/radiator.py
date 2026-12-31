@@ -9,7 +9,7 @@ Q, TH, TC, FLOW, CP, RHO = 37.3e6, 672., 452., .052, 1270., 850.                
 EPS, SUN, VIEW, KC, SB = .88, .20*1361, .835, 300., 5.67e-8                                    # coating and view factor from set M; carbon sheet 300 W/mK along its face, assumed
 # ---- one panel, its middle at y 0. Four loops, three sets run and one stands by: tube after tube belongs to another loop, so the tiles stay warm over the resting one. Up in one half of the panel, down in the other
 WC = WP/4; NT = 20; PT_ = WC/NT; RT, TT = .0125, .0025; XT = .1815; TILE = .006; ZA, GROW = 94.70, 17e-6*(562-293); ZTOP = Z0+(Z1-Z0)/(1+GROW)-.06; ZM = ZTOP-.12; ROWS = 54; PR = (ZM-.10-ZA)/ROWS     # steel grows by 0.44 % from cold to hot: the cold panel ends lower, hot it reaches the drawn top
-ZJ = [93.65, 93.95, 94.25, 94.55]; YC = [-WP/2+WC*(j+.5) for j in range(4)]; RM = .057; ZT = [ZM-.13*j for j in range(4)]; LOOP = ('A1', 'B1', 'A2', 'B2'); XH = 1.2; RH = .75; PH = .10955
+ZJ = [93.65, 93.95, 94.25, 94.55]; YC = [-WP/2+WC*(j+.5) for j in range(4)]; RM = .057; CAP = .010; ZT = [ZM-.13*j for j in range(4)]; LOOP = ('A1', 'B1', 'A2', 'B2'); XH = 1.2; RH = .75; PH = .10955
 YB = WP/2-19*PT_                                                                            # branches, midway between two tubes
 GIRT = (100.4, 111.1, 121.9, 132.6, 143.4)
 def panel():
@@ -18,7 +18,7 @@ def panel():
     turn = rot((0, 0, 0), (0, 0, 1), pi); L.append(Part('Tile of a face, clamped to 20 tubes', s, 'carbon, high heat flow', [move((0, YC[j], ZA+PR*r)).Multiplied(t) for j in range(4) for r in range(ROWS) for t in (gp_Trsf(), turn)]))
     for j in range(4): L.append(Part(f'Tubes of loop {LOOP[j]}', tube((0, 0, ZJ[j]), (0, 0, ZT[j]), RT, TT), G, [move((e*XT, tube_y(b, k), 0)) for b in range(4) for k in range(j, NT, 4) for e in (-1, 1)], (.70, .72, .75)))
     st = tube((RM+.0005, 0, 0), (XT-RT-.0005, 0, 0), RT, TT); L.append(Part('Bend between tube and manifold', st, G, [move((0, tube_y(b, k), z)).Multiplied(t) for b in range(4) for k in range(NT) for z in (ZJ[k % 4], ZT[k % 4]) for t in (gp_Trsf(), turn)]))
-    can = lambda a, b: cut(cyl((0, a, 0), (0, b, 0), RM), cyl((0, a+.004, 0), (0, b-.004, 0), RM-.004)); h = WP/2-.02
+    can = lambda a, b: cut(cyl((0, a, 0), (0, b, 0), RM), cyl((0, a+CAP, 0), (0, b-CAP, 0), RM-.004)); h = WP/2-.02
     L.append(Part('Manifold at the foot, hot', can(-h, -.02), G, [move((0, 0, z)) for z in ZJ], (.85, .35, .20))); L.append(Part('Manifold at the foot, cold', can(.02, h), G, [move((0, 0, z)) for z in ZJ], (.30, .45, .75))); L.append(Part('Manifold at the top', can(-h, h), G, [move((0, 0, z)) for z in ZT]))
     br = compound([tube((RM+.001, 0, 0), (.22, 0, 0), .038, .003), tube((.40, 0, 0), (XH-PH-.001, 0, 0), .038, .003)]); val = cut(box((.2201, -.10, -.12), (.3999, .10, .12)), cyl((.2, 0, 0), (.45, 0, 0), .035)); pl = [m for z in ZJ for m in (move((0, -YB, z)), move((0, YB, z)).Multiplied(turn))]
     L += [Part('Branch to a header pipe', br, G, pl), Part('Valve of a loop', val, G, pl, (.85, .65, .20))]

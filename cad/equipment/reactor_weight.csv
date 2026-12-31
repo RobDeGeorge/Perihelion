@@ -1,0 +1,11 @@
+"ESTIMATE, t",low,middle,high,z m,assumed
+"Magnet rings, 9",6130.0,9810.0,15950.0,0.4,"t/m3 over the drawn volume: a third metal, half metal, nearly full"
+Shield between core and rings,0.0,3150.0,6290.0,0.8,none drawn; 0.9 m is free there; high: full of steel and water
+Inner wall that takes the heat,500.0,900.0,1500.0,0.8,must store 70 GJ after a stop
+Base,210.0,420.0,840.0,-28.0,"plate and ribs as 30, 60, 120 mm of steel"
+Bell under the roof,180.0,350.0,700.0,31.0,"as 20, 40, 80 mm of steel"
+"Frame, 8 posts with arms",360.0,520.0,880.0,0.0,"boxes 0.55 x 0.80, 58 m"
+"Turning field rings, 4",150.0,260.0,360.0,3.0,
+"Coolers RCX inside, pipes",100.0,200.0,300.0,1.0,
+Coolant in it,50.0,150.0,400.0,0.0,which one is not known
+TOTAL,7700.0,15800.0,27200.0,0.4/0.5/0.5,"centre x 0, y -344"

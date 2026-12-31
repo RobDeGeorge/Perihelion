@@ -54,17 +54,17 @@ from jump_ring import solids
 def one(s): return max(solids(s), key=vol)
 def put(p, s): p.__init__(p.name, s, p.mat, p.at, p.col)
 # ---- frames: a lattice drum of tubes and hollow balls from the engineering block to the swings, 25 m behind it
-SPOT = -497.-Q.YE+468.                                                                       # gimbal, exits at y -497, from the face of the block at y -468
-FR = dict(main=dict(n=12, R=12., eng=range(0, 12, 2), col=(.1365, .0125), ring=(.1095, .010), dia=(.1095, .010), spoke=(.0841, .008), ball=(.36, .035), a0=0., bells=2),
-          small=dict(n=6, R=4., eng=(0, 3), col=(.1095, .010), ring=(.1095, .010), dia=(.1095, .010), spoke=(.0572, .0063), ball=(.42, .035), a0=0., bells=3))
+EXIT = dict(main=-492.3, small=-498.5); SPOT = {k: v-Q.YE+468. for k, v in EXIT.items()}       # exits, ship y; gimbal from the face of the block at y -468. Main bells: behind the iris at y -492.8, on 9 m, or the jets burn its edge. Small bells: near the lip, or they burn the liner (engine_lip.py)
+FR = dict(main=dict(spot=SPOT['main'], n=12, R=9., eng=range(0, 12, 2), col=(.1365, .0125), ring=(.1095, .010), dia=(.1095, .010), spoke=(.0841, .008), ball=(.36, .035), a0=0., bells=2),
+          small=dict(spot=SPOT['small'], lv=(0, .263, .526, .79, 1), n=6, R=4., eng=(0, 3), col=(.1095, .016), ring=(.1095, .010), dia=(.1095, .010), spoke=(.0572, .0063), ball=(.42, .035), a0=0., bells=3))
 FT = .30                                                                                     # middle of the half balls at the feet, behind the face of the block
 def net(f):
     """points and tubes: (a, b, kind); balls at level 0 stand on the block"""
-    n, R = f['n'], f['R']; H_ = SPOT+.281+f['ball'][0]; nb = 4; N, E = [], []; at = lambda l, i: l*n+i % n
-    for l in range(nb+1): N += [(R*math.cos(f['a0']+2*pi*i/n), -FT+(H_+FT)*l/nb, R*math.sin(f['a0']+2*pi*i/n)) for i in range(n)]
+    n, R = f['n'], f['R']; H_ = f['spot']+.281+f['ball'][0]; nb = 4; lv = f.get('lv', (0, .25, .5, .75, 1)); N, E = [], []; at = lambda l, i: l*n+i % n
+    for l in range(nb+1): N += [(R*math.cos(f['a0']+2*pi*i/n), -FT+(H_+FT)*lv[l], R*math.sin(f['a0']+2*pi*i/n)) for i in range(n)]
     for l in range(nb):
         for i in range(n): E.append((at(l, i), at(l+1, i), 'col')); E.append((at(l+1, i), at(l+1, i+1), 'ring')); E.append((at(l, i), at(l+1, i+1), 'dia') if (l+i) % 2 == 0 else (at(l, i+1), at(l+1, i), 'dia'))
-    for l in (nb-1, nb): N.append((0., -FT+(H_+FT)*l/nb, 0.)); E += [(len(N)-1, at(l, i), 'spoke') for i in range(n)]
+    for l in (nb-1, nb): N.append((0., -FT+(H_+FT)*lv[l], 0.)); E += [(len(N)-1, at(l, i), 'spoke') for i in range(n)]
     E.append((len(N)-2, len(N)-1, 'spoke')); return N, E, [at(nb, i) for i in f['eng']]
 def solve(f, load):
     """beam frame, feet clamped; load: node -> (Fx, Fy, Fz, Mx, My, Mz) in N; returns highest stress in MPa, highest share of the buckling load, sway of the engines in mm, feet"""
