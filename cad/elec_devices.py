@@ -20,6 +20,14 @@ def goals():
 def runs(base):
     """from the nearest ladder of its side to each device: along the ship, across, then up or down. Two trunks through the spine to the container hatches"""
     import route as R; A = {s: [(np.array(a, float), np.array(b, float)) for q in base if q['sys'] in ('cable ladder '+s, 'busway '+s) for a, b in zip(q['pts'], q['pts'][1:])] for s in 'AB'}; o = []
+    HH = {s: [(q.get('h') or q.get('d') or 0.)/2 for q in base if q['sys'] in ('cable ladder '+s, 'busway '+s) for _ in q['pts'][1:]] for s in 'AB'}      # half height of each piece of A, in the same order
+    def lift(s, w, d, high=False):
+        """COORDINATION.md rule 1: a line that leaves a ladder or busway in its lane (3.10 to 3.35 above the floor) starts on top of it, rises in the lane to the lower edge of the top layer (LAYER['top']) and runs there, under the sprinkler branches, over ducts, mains and the other lanes. high: at the upper edge instead, for the thin lines of side B that go to the walls of the reactor hall in one bundle with those of side A"""
+        import basis as B; u = w[0]; h = u[2] % 4.; n = next((i for i, v in enumerate(w) if abs(v[2]-u[2]) > .001), len(w))
+        if not 3.10 < h < 3.35 or n < 2: return w
+        P0 = np.array([a for a, _ in A[s]]); U = np.array([b for _, b in A[s]])-P0; k = np.clip(((np.array(u)-P0)*U).sum(1)/((U*U).sum(1)+1e-9), 0, 1); i = int(np.abs(P0+U*k[:, None]-np.array(u)).sum(1).argmin()); hh = HH[s][i] if i < len(HH[s]) else 0.
+        zt = round(u[2]-h+(B.LAYER['top'][1]-d/2-.002 if high else B.LAYER['top'][0]+d/2+.002), 3); back = [w[n-1]] if n < len(w) and math.dist(w[n][:2], w[n-1][:2]) > .02 else []
+        return [(u[0], u[1], u[2]+hh), (u[0], u[1], zt), *[(v[0], v[1], zt) for v in w[1:n]], *back, *w[n:]]
     TR = {s: [(k*4.6, 150., 2.4), (k*4.6, 128.2, 2.4), (k*2.95, 127.8, 3.), (k*2.95, -152., 3.)] for s, k in (('A', 1), ('B', -1))}      # on the wall of the main corridor, over doors and windows; the trunks before stood free 2 m beside it
     def special(t, s, p):
         """ways that keep to walls, roofs and the lane of the 13.8 kV cables; None: way() is enough"""
@@ -45,18 +53,27 @@ def runs(base):
         if y > 394.7 and g[:3] == 'OLT': u = near(s, (k*26.6, 394., 3.)); r = lambda v: 11.8-max(0, v-430)*.0875; return [u, (k*26.6, u[1], u[2]), (k*26.6, 394.95, u[2]), (k*26.6, 394.95, 11.8), *([(k*26.6, 430., 11.8)] if y > 430 else []), (k*26.6, y, r(y)), (x, y, r(y)), p]      # under the roof of the sensor bay
         return None
     def near(s, p):
-        P0 = np.array([a for a, _ in A[s]]); U = np.array([b for _, b in A[s]])-P0; k = np.clip(((np.array(p)-P0)*U).sum(1)/((U*U).sum(1)+1e-9), 0, 1); Q_ = P0+U*k[:, None]; i = int(np.abs(Q_-np.array(p)).sum(1).argmin()); return tuple(float(v) for v in Q_[i])
+        P0 = np.array([a for a, _ in A[s]]); P1 = np.array([b for _, b in A[s]]); U = P1-P0; k = np.clip(((np.array(p)-P0)*U).sum(1)/((U*U).sum(1)+1e-9), 0, 1); Q_ = P0+U*k[:, None]; D_ = np.abs(Q_-np.array(p)).sum(1); i = int(D_.argmin())
+        low = (P0[:, 2] % 4. > 3.10) & (P0[:, 2] % 4. < 3.35) & (np.abs(P1[:, 2]-P0[:, 2]) < .001)          # pieces in the lane: a line leaves the ladder there, not where the ladder itself has risen to the top layer, if such a piece is at most 6 m further
+        if low.any() and not low[i]: j = int(np.where(low, D_, 1e9).argmin()); i = j if D_[j] <= D_[i]+6. else i
+        return tuple(float(v) for v in Q_[i])
+    def door_way(s, p):
+        """pressure door of a corridor: its drive sits in the middle, under both air mains. The line crosses in the top layer to the gap between the supply main and the power lane (u 0.675), goes down there and reaches the drive under the return main"""
+        u = near(s, p); v = np.array(u[:2])-np.array(p[:2]); L_ = float(np.linalg.norm(v))
+        if not .68 <= L_ <= 1.6 or not 3.10 < u[2] % 4. < 3.35 or u[2] < p[2]: return None
+        e = np.array(p[:2])+v/L_*.675; return [u, (float(e[0]), float(e[1]), u[2]), (float(e[0]), float(e[1]), p[2]), p]
     def way(q, p):
         far = -310 < p[1] < -270 and abs(q[2]-p[2]) > 3; dx = math.copysign(2.9, p[0]) if far and 38 < abs(p[0]) < 40 else 0.; dy = (1.6 if p[1] > -300 else -1.6) if far else 0.      # down beside the walls of the oxygen rooms, not in them
         w = [q, (q[0], p[1]+dy, q[2]), (p[0]+dx, p[1]+dy, q[2]), (p[0]+dx, p[1]+dy, p[2]), (p[0]+dx, p[1], p[2]), p]
         return [v for i, v in enumerate(w) if not i or math.dist(v, w[i-1]) > .02]
-    for s in 'AB': q = near(s, TR[s][0]); o.append(R.run('conduit '+s, f'DV-26-{s}', way(q, TR[s][0])+TR[s][1:], dia=.08)); A[s] += [(np.array(a), np.array(b)) for a, b in zip(TR[s], TR[s][1:])]
+    for s in 'AB': q = near(s, TR[s][0]); o.append(R.run('conduit '+s, f'DV-26-{s}', lift(s, way(q, TR[s][0]), .08)+TR[s][1:], dia=.08)); A[s] += [(np.array(a), np.array(b)) for a, b in zip(TR[s], TR[s][1:])]
     for i, p in enumerate(V.HATCH24): s = 'A' if p[0] > 0 else 'B'; x = math.copysign(2.95, p[0]); y = p[1]+.1*(p[2] > 0); q = (math.copysign(22.3, p[0]), y, p[2]+2.7); o.append(R.run('conduit '+s, f'DV-CHH-{i+1}', [(x, y, 3.), (x, y, 11.8), (q[0], y, 11.8), q], dia=.03))
     for t, s, p in goals():
-        w = [v for v in special(t, s, p) or []]; w = [v for i, v in enumerate(w) if not i or math.dist(v, w[i-1]) > .02] if w else way(near(s, p), p) if not -197 < p[1] < -189 else [(u := near(s, p)), (u[0], -186., u[2]), (p[0], -186., u[2]), (p[0], p[1], u[2]), p]      # gates of the jump drive hall: through the box of the main corridor in FW1
-        if len(w) > 1: o.append(R.run('conduit '+s, t, w, dia=.065 if 'LXB' in t else .05 if t.startswith(('DV-SNB', 'DV-CFE', 'DV-HPG', 'DV-AL')) else .03))
+        w = [v for v in special(t, s, p) or []]; sp_ = bool(w); w = w or (t.startswith('DV-PD') and door_way(s, p)) or []; w = [v for i, v in enumerate(w) if not i or math.dist(v, w[i-1]) > .02] if w else way(near(s, p), p) if not -197 < p[1] < -189 else [(u := near(s, p)), (u[0], -186., u[2]), (p[0], -186., u[2]), (p[0], p[1], u[2]), p]      # gates of the jump drive hall: through the box of the main corridor in FW1
+        d_ = .065 if 'LXB' in t else .05 if t.startswith(('DV-SNB', 'DV-CFE', 'DV-HPG', 'DV-AL')) else .03
+        if len(w) > 1: o.append(R.run('conduit '+s, t, lift(s, w, d_, high=sp_ and s == 'B' and d_ <= .03), dia=d_))
     c = EM.room('05RS01').fp.centroid; f = (-12.7, -271.4, 69.5)      # fire contacts FAX-PL from the panel FACP-06R in 06RC02 to the cabinets of the field plates, one way port on deck 6, one starboard and up to deck 5
-    o += [R.run('conduit A', 'IL-PL-F-U', [f, (-12.7, -271.4, 71.2), (-15.6, -271.4, 71.2), (-15.6, -384., 71.2), (-8.8, -384., 71.2), (-8.8, -384., 69.5)], dia=.03), R.run('conduit B', 'IL-PL-F-L', [f, (-12.7, -271.4, 70.9), (15.6, -271.4, 70.9), (15.6, -271.4, 75.2), (15.6, c.y, 75.2), (c.x, c.y, 75.2), (c.x, c.y, 73.5)], dia=.03)]
+    o += [R.run('conduit A', 'IL-PL-F-U', [f, (-12.7, -271.4, 71.2), (-15.6, -271.4, 71.2), (-15.6, -384., 71.2), (-8.8, -384., 71.2), (-8.8, -384., 69.5)], dia=.03), R.run('conduit B', 'IL-PL-F-L', [f, (-12.7, -271.4, 70.9), (15.6, -271.4, 70.9), (15.6, -271.4, 75.2), (15.6, c.y, 75.2), (c.x, c.y, 75.2), (c.x, c.y, 73.5)], dia=.03)]      # tried in the top layer on 31 December: 90 overlaps with pipes and sprinkler branches instead of 17, so they stay at 3.2 and 2.9
     return o
 # ---------------------------------------------------------------- E-725
 def e725(no, pdf):
