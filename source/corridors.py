@@ -23,12 +23,12 @@ CORES = {                       # x of stair and lifts, y of the lobby wall they
     **{f'Store_{s}': dict(stair=31.*k, lifts=(), y=333.2, stops=[-8, -24], label=f'STAIRS K{s}') for s, k in (('S', 1), ('P', -1))},      # out of the cold store, up to the escape gallery and on to stairs H
     'Engine': dict(stair=1.6, lifts=(), y=-421.3, stops=[80, 76, 72, 68, 64, 32, 0, -28, -48], label='STAIRS L'),      # out of the engine halls and the aft end of the reactor decks
     **{f'House{i}': dict(stair=x, lifts=(), y=-350.25, stops=[80, 76, 72, 68, 64], label=f'STAIRS {l}') for i, x, l in ((1, -10.4, 'M'), (2, 10.6, 'N'))},      # middle of the reactor decks, down to the passage on deck 7
-    'Down': dict(stair=10.95, lifts=(), y=AFT_LOBBY-HW, stops=[64, 0], label='STAIRS P'),      # from that passage straight to the aft lift lobby
+    'Down': dict(stair=10.95, lifts=(), y=AFT_LOBBY-HW, stops=[64, 24, 8, 0, -36], label='STAIRS P'),      # from that passage straight to the aft lift lobby and on past the oxygen rooms
     'Court': dict(stair=-12.84, lifts=(), y=173.02, turn=180, stops=[52, 48, 44, 40, 36], label='STAIRS Q'),      # aft end of the lower tower decks; its door faces aft
     'Aft': dict(stair=2.5, lifts=(-.6, -3.1), y=AFT_LOBBY-HW, stops=[80, 76, 72, 68, 0]),
     'Hangar': dict(stair=0., lifts=(), y=182.5, stops=[-24, -48, -52, -60], label='STAIRS F')}
 NW = 2.1                        # width of the escape passages: 1.5 m between the wall panels
-NAMES = {88: 'Bridge', 36: 'Escape passage', 32: 'Upper engine plant', 0: 'Main deck', 4: 'Fabrication hall', -4: 'Lower main deck', -8: 'Escape gallery', -28: 'Engine rooms', -24: 'Vehicle hold', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
+NAMES = {88: 'Bridge', 36: 'Escape passage', 32: 'Upper engine plant', 24: 'Oxygen gallery', 8: 'Upper oxygen room', 0: 'Main deck', 4: 'Fabrication hall', -4: 'Lower main deck', -8: 'Escape gallery', -28: 'Engine rooms', -24: 'Vehicle hold', -36: 'Lower oxygen room', -48: 'Pilot quarters', -52: 'Flight control', -60: 'Hangar'}
 
 def meet(a, b):
     (p, d), (q, e) = a, b; k = d.x*e.y-d.y*e.x; t = ((q.x-p.x)*e.y-(q.y-p.y)*e.x)/k; return (p.x+d.x*t, p.y+d.y*t)
@@ -140,6 +140,9 @@ def layout(rooms, trench=None, env=None, windows=None):
         deck('equator', -24, [([(sx*34.6, y0), (sx*34.6, yk), (sx*29.7, yk)], W, False)], core('Store_'+n, -24)+[dict(p=(sx*34.6, y0), kind='open', w=1.6, label='COLD STORE')])
         deck('equator', -8, [([(sx*29.7, yk), (sx*41, yk), (sx*41, yh), (sx*46.3, yh)], W, False)], core('Store_'+n, -8)+core('Prow_'+n, -8))
     for z in (32, 0, -28, -48): xe = halls.ENGINE['x0']-.3; deck('core_engine', z, [([(-xe, -420.), (xe, -420.)], W, False)], core('Engine', z)+[dict(p=(sx*xe, -420.), kind='open', w=1.6, label='ENGINE PLANT' if z in (32, -48) else 'ENGINE '+('ONE' if sx > 0 else 'TWO')) for sx in (1, -1)])
+    # lobbies of stairs P at the locks of the oxygen rooms
+    q_ = halls.OXY_OUT; yo, yl = q_['end']+.3, AFT_LOBBY-HW+NW/2
+    for z, *_ in q_['levels']: z = int(z); deck('core_house', z, [([(q_['x'], yo), (q_['x'], yl)], 1.6, False), ([(q_['x']-.8, yl), (12.5, yl)], NW, False)], core('Down', z)+[dict(p=(q_['x'], yo), kind='open', w=1.2, label='OXYGEN ROOM')])
     # spine, aft lobby and the two ways into the reactor hall
     hx, hy = halls.HALL['way'], halls.HALL['y1']+.3
     deck('spine', 0, [([(0, 146.), (0, AFT_LOBBY)], SPINE_W, False), ([(-hx-HW, AFT_LOBBY), (12.5, AFT_LOBBY)], W, False)]+[([(sx*hx, AFT_LOBBY), (sx*hx, hy)], W, False) for sx in (1, -1)], core('Aft', 0)+core('Down', 0)+[dict(p=(sx*hx, hy), kind='open', w=1.6, label='REACTOR HALL') for sx in (1, -1)], [((-SPINE_W/2, 146.), (SPINE_W/2, 146.))])

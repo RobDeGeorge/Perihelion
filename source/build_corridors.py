@@ -23,16 +23,6 @@ def leafmesh(name, w, c):
     return s
 ROOM_LEAF, WIDE_LEAF, LIFT_LEAF = leafmesh('RoomLeaf', 1.1, GREY), leafmesh('WideLeaf', .8, GREY), leafmesh('LiftLeaf', .66, (.42, .33, .12))
 
-def tight_leaf(name, *words):
-    """gas tight leaf of the generator rooms and argon stores (sheet A-508): hinged at its origin, over a sill of 0.10 m, front to the corridor at +y"""
-    s = proto(name); w, h = 1.10, DOOR_H-.10; box(s, (w/2, 0, .10+h/2), (w, .08, h), HULL, OFF, .015); X = V((1, 0, 0)); up = V((0, 0, 1))
-    for z in (.42, 1.02, 1.95): cyl(s, (-.02, .03, z-.08), (-.02, .03, z+.08), .03, None, 10, PAINT, STEEL); box(s, (.16, .045, z), (.32, .02, .07), PAINT, STEEL)
-    for e, r in ((1, -X), (-1, X)):
-        box(s, (w/2, e*.044, 1.77), (.28, .016, .34), PAINT, DARK); box(s, (w/2, e*.05, 1.77), (.22, .012, .28), WHITE, (.55, .75, .85)); box(s, (w/2, e*.046, 1.34), (.98, .016, .40), PAINT, YEL); o = V((w/2, e*.0555, 1.34)); [text(s, t, z, o+up*d, r, up, PAINT, k) for t, z, d, k in zip(words, (.082, .072, .072), (.10, -.02, -.13), (BLK,)*3)]
-        box(s, (w/2, e*.046, .30), (.98, .016, .26), PAINT, DARK)
-    cyl(s, (w-.12, .04, 1.0), (w-.12, .09, 1.0), .035, None, 12, PAINT, STEEL); box(s, (w-.12, .09, 1.0), (.05, .03, .30), PAINT, RED_); box(s, (w/2, -.085, 1.0), (.86, .05, .07), PAINT, RED_); [box(s, (x, -.06, 1.0), (.05, .06, .09), PAINT, STEEL) for x in (.18, .92)]; return s
-RED_ = (.55, .04, .03); TIGHT = {r: l for l, rs in ((tight_leaf('TightLeaf', 'SODIUM:  NO WATER', 'ARGON:  LEAVE', 'AT THE HORN'), ('06RS04', '06RS07', '06RP04', '06RP07')), (tight_leaf('ArgonLeaf', '82 ARGON BOTTLES', 'LOOK AT THE METER', 'THEN BREATHE'), ('06RS06', '06RP06'))) for r in rs}
-
 def wall_run(s, c, poly, z, doors, skips, stripe):
     """dress every edge of the corridor outline with panels, ribs and light strips, leaving door openings"""
     for ring in [poly.exterior]+list(poly.interiors):
@@ -92,8 +82,6 @@ def doorway(s, c, p, t, n, z, q):
         if shut: c.face([o-T*(w/2+.16), o+T*(w/2+.16), o+T*(w/2+.16)+up*2.7, o-T*(w/2+.16)+up*2.7][::-1])
         rot = M(((T.x, N_.x, 0, 0), (T.y, N_.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))); ex = dict(room=q.get('room', ''), slide=0. if shut else w-.02, type=q['label'].capitalize(), width=w); tag = q.get('room', '')+('B' if q.get('second') else '') or q['label'].title().replace(' ', '')
         if w > 1.2: [cur.items.append((f'RoomDoor_{tag}_{i+1}', WIDE_LEAF, M.Translation(o+T*k*w/4-N_*.12) @ rot, dict(ex, slide=k*(w/2-.02) if ex['slide'] else 0.))) for i, k in enumerate((1, -1))]
-        elif q.get('room') in TIGHT:
-            cur.items.append((f'RoomDoor_{tag}', TIGHT[q['room']], M.Translation(o-T*w/2+N_*.385) @ rot, dict(ex, swing=2.9))); obox(s, o+N_*.27, T, N_, up, w/2, .06, .10, PAINT, YEL, 0, True); g = [o+T*a*w/2+N_*b+up*z for a, b, z in ((-1, .33, 0), (1, .33, 0), (1, .33, .1), (-1, .33, .1), (1, .21, .1), (-1, .21, .1), (1, .21, 0), (-1, .21, 0))]; [c.face([g[i] for i in f]) for f in ((1, 0, 3, 2), (2, 3, 5, 4), (4, 5, 7, 6))]; cyl(s, o+T*(w/2+.08)+N_*.33+up*2.0, o+T*(w/2+.08)+N_*.42+up*2.0, .05, None, 14, RED, OFF)
         else: cur.items.append((f'RoomDoor_{tag}', ROOM_LEAF, M.Translation(o-N_*.12) @ rot, ex))
 
 def junction(q, n, w, poly):

@@ -36,7 +36,7 @@ def fit(hall, secs, SOCK, side=0):
         T = frame(p, n); c = [cut(s, T, (-1.0, -.5, .012), (1.0, .28, 2.6)) for s in (sh, col)]; print('way', i, p, 'faces cut', c); report(secs[1:], T, (-1.1, -1.6, .15), (1.1, .2, 2.6), f'way {i} {p}')
         report(secs[:1]+[col], T, (-.7, -1.6, .15), (.7, -.01, 2.0), f'way {i} {p}'); sh.mat(T); way(sh, words); sh.mat(M()); q = frame(p, n); VIEWS[f'w{i}'] = tuple(q @ V((-1.6, -5.5, 1.7))), tuple(q @ V((0, 0, 1.5))), 24
     for k, r in enumerate(halls.REFUGES):
-        if r['hall'] != hall or not mine(r['p']) or (hall == 'sensor' and r['room'] == 8): continue      # those two are older than this file
+        if r['hall'] != hall or r.get('gone') or not mine(r['p']) or (hall == 'sensor' and r['room'] == 8): continue      # those two are older than this file
         T = frame(r['p'], r['n']); h = 3.1 if r['room'] == 8 else 1.7; near = inside(sh, T, (-.75, -.62, .3), (.75, .3, 2.3)) if r['wall'] else {}; f = min(.62, max([.4]+[.04-q.y for _, P in near.values() for q in P])) if r['wall'] else .1; c = [cut(s, T, (-.75, -.62, .012), (.75, .3, 2.3)) for s in (sh, col)] if r['wall'] else []; what = f"refuge {k+1} {r['p']}"; print(what, 'faces cut', c)
         report(secs[1:], T, (-.8, -1.6, .15), (.8, .2, 2.3), what); report(secs[:1]+[col], T, (-.5, -1.6, .15), (.5, -.01, 2.0), what)
         if not r['wall']: report(secs+[col], T, (-h, 0, .1), (h, 2.3, 2.7), what+' body')
