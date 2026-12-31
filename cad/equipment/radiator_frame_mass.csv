@@ -1,0 +1,11 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+Mast,6,steel S690QL,7850.0,4.915,38.58,231.5,-0.000,-356.000,118.491
+Stay,12,steel S690QL,7850.0,1.585,12.44,149.3,0.000,-356.000,102.822
+"Girt between two masts, inside the panels",25,steel S690QL,7850.0,0.320,2.51,62.9,0.000,-356.000,121.880
+"Header pipes, hot",15,steel 304L,7930.0,0.152,1.20,18.0,1.200,-355.700,94.100
+"Header pipes, hot, bellows",15,steel 304L,7930.0,0.031,0.24,3.7,1.200,-360.500,94.100
+"Jacket of the header, hot",15,steel 304L,7930.0,0.135,1.07,16.1,1.202,-355.994,94.100
+"Header pipes, cold",15,steel 304L,7930.0,0.152,1.20,18.0,-1.200,-355.700,94.100
+"Header pipes, cold, bellows",15,steel 304L,7930.0,0.031,0.24,3.7,-1.200,-360.500,94.100
+"Jacket of the header, cold",15,steel 304L,7930.0,0.135,1.07,16.1,-1.202,-356.006,94.100
+TOTAL,,,,,,519.2,-0.000,-356.043,110.847
