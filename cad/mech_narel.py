@@ -16,7 +16,7 @@ def relief():
     for c, y0, y1, x in (('A1', -340.25, -348.8, 34.5), ('B1', -347.75, -348.85, -36.5)):      # under the other pipes along the cell to its aft end, then up and across: the floor of the lifting frame stays free
         k, yc = LI.side(c), LI.CATCH[c]; o.append((f'NRL-{c}', [(k*24.3, y0, -28.85), (k*24.6, y0, -28.85), (k*24.6, y0, -29.45), (k*24.6, y1, -29.45), (k*26.1, y1, -29.45), (k*26.1, y1, -25.2), (x, y1, -25.2), (x, y1, -24.), (x, yc, -24.), (x, yc, LI.Z_CATCH+LI.CATCH_S[2])]))
     for c, a, z, x in (('A2', [(-3.75, -319.7), (-3.75, -319.2)], -27.6, 36.5), ('B2', [(3.75, -368.3), (3.75, -368.8)], -28.85, -34.5)):      # out below the outlets of the loop, then round the end of the big set in the hall, x 17.8 to 24.2, z -30.5 to -25.5
-        y, yc, u = a[1][1], LI.CATCH[c], 6.3 if c == 'A2' else -6.9; w = -312.1 if c == 'A2' else -375.9; o.append((f'NRL-{c}', [(*a[0], -28.85), (*a[1], -28.85), (*a[1], -30.3), (u, y, -30.3), (u, y, z), (u, w, z), (x, w, z), (x, w, -24.), (x, yc, -24.), (x, yc, LI.Z_CATCH+LI.CATCH_S[2])]))
+        y, yc, u = a[1][1], LI.CATCH[c], 6.3 if c == 'A2' else -6.9; w = -312.1 if c == 'A2' else -376.5; o.append((f'NRL-{c}', [(*a[0], -28.85), (*a[1], -28.85), (*a[1], -30.3), (u, y, -30.3), (u, y, z), (u, w, z), (x, w, z), (x, w, -24.), (x, yc, -24.), (x, yc, LI.Z_CATCH+LI.CATCH_S[2])]))
     return o
 def runs(run): return [run('sodium relief', t, P, dia=D_REL) for t, P in relief()]
 def refuge(P, d):

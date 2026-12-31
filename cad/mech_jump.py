@@ -107,9 +107,9 @@ def pipes():
     add('JHE', 'helium cold', [(18.2, -257.2, -33.6), (18.2, -255.4, -33.6), (9.9, -255.4, -33.6), (9.9, -231.73, -33.6)], .25); add('JHE', 'helium cold', [(9.9, -255.4, -33.6), (-9.9, -255.4, -33.6), (-9.9, -231.73, -33.6)], .25)      # to the feeds of the outer coil, 3D CAD set
     add('JHE', 'helium cold', [(14., -257.7, -33.6), (14., -255.4, -33.6)], .25); add('JHP', 'helium high pressure', [(14., -257.4, -33.0), (14., -257.7, -33.0)], .114); add('JHP', 'helium high pressure', [(-34., -258.2, -33.0), (-27.6, -258.2, -33.0)], .114)
     add('JHL', 'helium return', [(22.4, -257.1, -33.0), (-34., -257.1, -33.0)], .219); add('JHL', 'helium return', [(14., -257.1, -33.0), (14., -257.1, -32.6), (14., -257.7, -32.6)], .219)
-    add('JVR', 'helium vent', [(X_JW, -230.2, 21.5), (X_JW, J['y0']+.8, 21.5), (X_JW, J['y0']+.8, 58.9)], .457)
+    add('JVR', 'helium vent', [(X_JW, -230.2, 21.5), (X_JW, J['y0']+.8, 21.5), (X_JW, J['y0']+.8, 60.2)], .457)
     for k in (1, -1): add('JHR', 'helium cold', [(k*9.9, -233., -33.6), (k*9.9, -233., -24.3), (k*9.9, -228.45, -24.3)], .25)      # to the foot of the inner ring
-    add('JHV', 'helium vent', [(-21.5, -229., 21.5), (VENT_X, -229., 21.5), (VENT_X, J['y0']+.8, 21.5), (VENT_X, J['y0']+.8, 58.9)], .273); add('JHP', 'helium high pressure', [(-27.6, -258.2, -33.0), (-27.6, -257.4, -33.0), (22.4, -257.4, -33.0)], .114)
+    add('JHV', 'helium vent', [(-21.5, -229., 21.5), (VENT_X, -229., 21.5), (VENT_X, J['y0']+.8, 21.5), (VENT_X, J['y0']+.8, 60.2)], .273); add('JHP', 'helium high pressure', [(-27.6, -258.2, -33.0), (-27.6, -257.4, -33.0), (22.4, -257.4, -33.0)], .114)
     return o
 def route_len(tag):
     """m one way of the starboard main"""
@@ -159,7 +159,7 @@ def route_hits(new=None):
         r = max(w, h)/2; k = ((lo < np.maximum(a, b)+r) & (hi > np.minimum(a, b)-r)).all(1)
         for i in np.nonzero(k)[0]:
             t, nm, p, q, d = new[i]; g = seg_dist(p, q, a, b)-d/2-min(w, h)/2
-            if (t[:3], name.split(' ')[-1][:3]) in (('JHV', 'JHB'), ('JHP', 'JHF')) or t[:3] == 'JSW' and 'SHP-W' in name: continue      # they join there
+            if (t[:3], name.split(' ')[-1][:3]) in (('JHV', 'JHB'), ('JHP', 'JHF')) or t[:3] == 'JSW' and ('SHP-W' in name or ' LMS-' in name): continue      # they join there
             if g < -.01: bad.append((round(g*1000), t, nm, L, name, [round(float(v), 1) for v in a], [round(float(v), 1) for v in p]))
     for a, b, w in leads(): test('lead', 'duct of the jump lead', a, b, w, w)
     mine = {t for t, *_ in pipes()}

@@ -38,7 +38,7 @@ def sheet(no, pdf):
     for x in (165, 182, 199, 216):
         L([(x, 70), (x, 30)], INK, 2.4); [draw(a, box(x-3.6, z, x+3.6, z+4), 'w', RED, 1.1, 6) for z in (60, 50)]
     label(a, 262, 55, 'four dump pipes, two valves each,\nheld shut by current, open by weight', 2.1, RED, 9)
-    draw(a, box(24, 6, 400, 30), '#f2f3f4', INK, 1., 2); draw(a, box(24, 6, 400, 11), '#c9ced2', 'none', .1, 3); label(a, 215, 20, 'cistern: 25,000 t = 2,580 m³, 0.27 m deep, floor of magnesia brick and steel', 2.3, INK, 9, box_=False); L([(372, 30), (372, 60), (410, 60)], GRN, 1.8); draw(a, box(368, 42, 376, 45), 'w', GRN, 1.2, 6); label(a, 372, 68, 'four discs 1.1 m to space, 130 kPa', 2.1, GRN, 9)
+    draw(a, box(24, 6, 400, 30), '#f2f3f4', INK, 1., 2); draw(a, box(24, 6, 400, 11), '#c9ced2', 'none', .1, 3); label(a, 215, 20, 'cistern: 25,000 t = 2,580 m³, 0.27 m deep; floor 100 magnesia, 300 insulating brick, steel: M-268', 2.3, INK, 9, box_=False); L([(372, 30), (372, 60), (410, 60)], GRN, 1.8); draw(a, box(368, 42, 376, 45), 'w', GRN, 1.2, 6); label(a, 372, 68, 'four discs 1.1 m to space, 130 kPa', 2.1, GRN, 9)
     b = s.view(460, 430, 220, 126, -2.6, -1.55, 40); s.t(462, 566, 'B  Dump pipe, cut, 1:40', 10, w='bold')
     for r, c, n in ((1.3, '#e4e7ea', None), (1.27, '#f4ead9', None), (.62, '#f3c9a5', None), (.5, '#8a8f94', None), (.2, 'w', None)): draw(b, Point(-1, 0).buffer(r), c, INK, .6, 4+int(20*(1.4-r)))
     for t_, y in (('bore 0.40 m', 1.15), ('silicon carbide and graphite, 300 mm', .7), ('heaters, two circuits, always on, 120 mm', .25), ('insulation 650 mm', -.2), ('second wall, steel 30 mm, leak sensor in the gap', -.65), ('outside 2.60 m, as in the 3D model', -1.1)): b.text(.65, y, t_, fontsize=7, va='center', color=INK, zorder=30)
@@ -53,7 +53,7 @@ def sheet(no, pdf):
         ('3', 'Start from cold', '14 days with 2.8 MW, then 0.6 MW to stay liquid. No room for it in the balance with one set lost: from the shore, or with all four sets and crop lights off.'),
         ('4', 'Dump valves', 'Two in a row on each pipe, shut by current, open by weight. Heated always, 8 x 20 kW. Magnets on batteries for 48 h, then they let go, while the lead is still liquid (68 h).'),
         ('', '', 'The room between two valves is full of lead on purpose, through a hole of 5 mm: no hammer. Leak sensor at the foot of the second wall. By hand: pin at the valve. Melting link too.'),
-        ('5', 'Three of four pipes are enough', f'{md(3)*.06:,.0f} t a minute with three, {STOCK/md(3)/60:.0f} minutes; with all four {STOCK/md(4)/60:.0f}. Splash plate of 60 mm under each, 0.5 MN.'),
+        ('5', 'Three of four pipes are enough', f'{md(3)*.06:,.0f} t a minute with three, {STOCK/md(3)/60:.0f} minutes; with all four {STOCK/md(4)/60:.0f}. Splash plate of 60 mm with 100 mm of silicon carbide under each, 0.5 MN, M-268.'),
         ('6', 'Weight and thrust', 'S-156: 82 % with 7,700 t of lead on top of the heaviest reactor. 24 MN along the ship from the drives. Pumps run down in 10 s: a quick stop would give 25 MPa.'),
         ('7', 'Brake of the magnets', 'About 0.5 MPa and 7 MW of pumps with a lining that insulates; 9 MPa without. Field and speed are assumed.'),
         ('8', 'Air of the cistern', 'Hot lead heats it by 1.7 K a second. Four discs of 1.1 m to space, 130 kPa. F: way to the hull, outside push in balance.'),

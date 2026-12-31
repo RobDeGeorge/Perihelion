@@ -60,6 +60,14 @@ def top(x, y, r=.7):
         if abs(n[2]) < 1e-9: continue
         z = max(z, *(a[2]-(n[0]*(u-a[0])+n[1]*(v-a[1]))/n[2] for g in getattr(i, 'geoms', [i]) for u, v in (g.exterior.coords if g.geom_type == 'Polygon' else g.coords)))
     return float(z)
+def plates(x, y):
+    """all heights of the ship model at the point (x, y), low to high"""
+    t = _cells()[int(math.floor(y/4))]; t = t[(t[:, :, 0].min(1) <= x) & (t[:, :, 0].max(1) >= x) & (t[:, :, 1].min(1) <= y) & (t[:, :, 1].max(1) >= y)]; o = []
+    for a, b, c in t:
+        d = (b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
+        if abs(d) < 1e-9: continue
+        u = ((x-a[0])*(c[1]-a[1])-(c[0]-a[0])*(y-a[1]))/d; v = ((b[0]-a[0])*(y-a[1])-(x-a[0])*(b[1]-a[1]))/d; u >= 0 and v >= 0 and u+v <= 1 and o.append(float(a[2]+u*(b[2]-a[2])+v*(c[2]-a[2])))
+    return sorted(o)
 def over(W, gap=.55, step=4.):
     """a pipe laid over the hull along the points W (x, y): straight pieces that keep `gap` between its axis and the hull; few bends"""
     P = []
@@ -114,8 +122,8 @@ def bays():
             xn = (45.3, 45.75)[i]; yn = -380.6+.3*(z == max(h.z)); add(i, [(xn, y, z), (xn, yn, z), (38.4+.4*i, yn, z), (38.4+.4*i, yn, -21.9)], d8); add(i, [(40.5+.4*i, yn, z), (40.5+.4*i, yn, -21.9)], d8)      # the two chillers of the nacelle at the aft wall
             xb = (60.6, 61.6)[i]; add(i, [(xb, y, z), (xb, -369.2, z), (xb, -369.2, -21.3)], DH)
     return o
-MAIN = {'CH-24-1': ('x', 67.11, 67.78, (184.4, 1.15, 0), (184.85, 1.15, .38)), 'CH-24-4': ('x', -69.09, -68.41, (184.8, 2.9, 0), (192.6, 1.95, .8)), 'CH-24-5': ('y', 200.4, 201.07, (46.2, 1.15, 0), (46.6, 1.15, 0)), 'CH-24-2': ('y', 200.4, 201.07, (-51.5, 1.15, 0), (-47.9, 1.15, 0)), 'CH-24-3': ('x', 29.01, 30.12, (165.6, 2.5, 0), (166.8, 1.55, .6)), 'CH-24-6': ('x', -30.99, -30.31, (165.6, 1.15, 0), (165.2, 1.15, .16)), 'CH-03-1': ('x', -13.42, -12.72, (-311., 2.5, 0), (-309., 1.95, 0)),
-        'CH-04-2': ('x', 12.09, 12.76, (-295.5, 1.15, 0), (-296.5, 1.15, .24)), 'CH-05-3': ('x', 13.19, 13.86, (-298.7, 1.15, 0), (-295.5, 1.15, .44)), 'CH-06-4': ('x', -16.85, -16.16, (-310.6, 2.5, 0), (-311., 1.75, 0))}      # mains of the deck, return and flow: which way the branch crosses to them, their x or y, place along the main
+MAIN = {'CH-24-1': ('x', 67.11, 67.78, (184.4, 1.15, 0), (184.85, 1.15, .38)), 'CH-24-4': ('x', -69.09, -68.41, (184.8, 2.9, 0), (192.6, 1.95, .8)), 'CH-24-5': ('y', 200.4, 201.07, (46.2, 1.15, 0), (46.6, 1.15, 0)), 'CH-24-2': ('y', 200.4, 201.07, (-51.5, 1.15, 0), (-50.72, 1.15, 0)), 'CH-24-3': ('x', 29.01, 30.12, (165.6, 2.5, 0), (166.8, 1.55, .6)), 'CH-24-6': ('x', -30.99, -30.31, (165.6, 1.15, 0), (165.2, 1.15, .16)), 'CH-03-1': ('x', -13.42, -12.72, (-311., 2.5, 0), (-309., 1.95, 0)),
+        'CH-04-2': ('x', 12.09, 12.76, (-295.5, 1.15, 0), (-296.5, 1.15, .24)), 'CH-05-3': ('x', 13.19, 13.86, (-298.7, 1.15, 0), (-295.5, 1.15, .44)), 'CH-06-4': ('x', -16.85, -16.16, (-310.6, 2.5, 0), (-309., 2., 0))}      # mains of the deck, return and flow: which way the branch crosses to them, their x or y, place along the main
 ZM = (3.24, 2.92); ZX = 3.80                           # m over the floor: mains, return and flow; branch where it crosses the corridor, over ducts and trays, between two deck beams
 def branch(t, i, at=None, v=None, dl=None):
     """flange, up, along the room, up between two beams at v in front of the wall, over all lanes of the corridor, down beside the duct (dl before the main), main"""

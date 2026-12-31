@@ -48,7 +48,7 @@ def jacket(p=150e3, T=100., d=.428, f=.6):
     return f*math.pi/4*d*d*p*math.sqrt(1.667/(MJ.R_HE*T))*(2/2.667)**2
 def outside():
     """m that the end of the vent stands over the hull, and that the pipe is one line from both coils to there"""
-    import mech_cond as MC; P = [p for p in MJ.pipes() if p[0] == 'JHV'][0][2]; e = P[-1]; return e[2]-MC.top(e[0], e[1], .2), P
+    import mech_cond as MC; P = [p for p in MJ.pipes() if p[0] == 'JHV'][0][2]; e = P[-1]; return e[2]-MC.top(e[0], e[1]+1.6, .2), P      # beside the pipe: the hull of round 6 has the pipe itself
 def checks():
     o = size(); u, P = outside(); q = MJ.quench(); return [('Quench: the helium goes in one closed pipe from both coils to space', u > .3 and max(p[2] for p in P) == P[-1][2] and math.dist(P[1], (-31.5, -229., 21.5)) < .05, f'ends {u:.1f} m over the hull at x {P[-1][0]:g}, y {P[-1][1]:g}, z {P[-1][2]:g}; the vent of the outer coil joins at (-31.5, -229, 21.5)'), ('Spare helium: the bottles give 480 kg', o.out >= RACK.kg, f'{o.out:.0f} kg out of {o.full:.0f}'), ('Spare helium: rack, relief and filling pipe clear of model and runs', not clash(), f'{clash()[:4]}'), ('After a quench the machines can cool both coils again', cool()[0] < 900, f'{cool()[0]:.0f} days')]
 def total(k=1., extra=0.): return cool(k, extra)[0]+sum(d for _, d in CHK)
