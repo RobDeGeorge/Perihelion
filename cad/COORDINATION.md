@@ -218,9 +218,10 @@ In this order. 1 to 3 first, all else after.
 - Field meters at the gate. At every jump people with a pacemaker or metal in the body stay forward of y 0 until measured fields say less is enough.
 - Loose steel: carts, tools and extinguishers in the zone fixed or not magnetic (F: extinguishers).
 - **Conditions, no jump before both are met:** C shows that reactor and plant run from the tower; the quench heaters are designed and shown to act in time.
+- No jump with more people on board than there are pod seats forward of the gate (Captain).
 - Practice run with count, without charge, before the first jump and after every change of crew.
 
-**Escape pods.** Ten more rooms with four pods of six: 24ES03, 24ES05, 24ES08 and the same on port (pod axis 1.9 m over the floor), 06RS02, 06RS08, 06RP02, 06RP08. With the six of today 288 seats forward and 96 aft. Lead: during a jump everybody is forward, so 384 are needed there: four more rooms, places from the exterior session. Until then a jump with everybody on board leaves 92 people without a seat.
+**Escape pods. Decided by the Captain: 384 seats forward, 96 aft, 480 in all.** Ten more rooms with four pods of six: 24ES03, 24ES05, 24ES08 and the same on port (pod axis 1.9 m over the floor), 06RS02, 06RS08, 06RP02, 06RP08. With the six of today 288 seats forward and 96 aft. Lead: during a jump everybody is forward, so 384 are needed there: four more rooms, places from the exterior session. Until then a jump with everybody on board leaves 92 people without a seat.
 Never more than 96 people aft at once (about 100 expected: 20 cabins and the watch); the gate HD-23-7 counts and warns at 90. Proposed by the lead, waits for the Captain.
 **Hangar bays A and B** follow the hull now (branch claude/hangar-bays, bc71a9a): draw from the footprint, not from its bounding box (arch_holes.py, line 56).
 
