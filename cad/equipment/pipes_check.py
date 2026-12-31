@@ -1,4 +1,4 @@
-"""The drawn pipes (pipes.py) against machines, tanks and steel. Machines from their STEP files, steel from cad/routes/S.json as full rectangles (an I-beam counts as a box, so a hit may still be free between its flanges).
+"""The drawn pipes (pipes.py) against machines, tanks and steel. Machines from their STEP files, steel from cad/routes/S.json and S_halls.json as full rectangles (an I-beam counts as a box, so a hit may still be free between its flanges).
 Writes flange_pipes_hits.csv: common volume (hit), or gap under 50 mm (near). usage: python pipes_check.py"""
 from kit import *
 import pipes as PI, ship, helium_machines as HM, pumps as PU, json
@@ -16,7 +16,8 @@ def machines():
     return o
 def steel(boxes):
     o = []
-    for q in json.load(open(f'{HERE}/../routes/S.json')):
+    H_ = os.environ.get('HALLS') or f'{HERE}/../routes/S_halls.json'                       # steel of the halls, from the drawings session
+    for q in json.load(open(f'{HERE}/../routes/S.json'))+(json.load(open(H_)) if os.path.exists(H_) else []):
         for a, b in zip(q['pts'], q['pts'][1:]):
             m = q.get('d') or max(q['w'], q['h']); lo = [min(u, v)-m for u, v in zip(a, b)]; hi = [max(u, v)+m for u, v in zip(a, b)]
             if math.dist(a, b) < .01 or not any(all(lo[i] < c[i+3] and c[i] < hi[i] for i in range(3)) for c in boxes): continue
