@@ -57,7 +57,7 @@ def layout(rooms, trench=None, env=None, windows=None):
     def shaped(i, kind, area, z, side, f): p = Polygon(f); b = p.minimum_rotated_rectangle.exterior.coords; w_, d_ = sorted((math.dist(b[0], b[1]), math.dist(b[1], b[2])))[::-1]; return dict(id=i, type=kind, area=area, deck=round((92-z)/4), floor=z, side=side, width=round(w_, 2), depth=round(d_, 2), height=3.4, fp=[V((*q, z)) for q in f], wins=[], shaped=True, status='to model')
     def corners(area, name, z, d, clip=None):
         """rooms round the corners of the hull, between the straight rooms"""
-        e = env(area, z); e = e.intersection(clip) if clip is not None else e; hall = shape(d); loop = Polygon(hall.exterior); mine = [Polygon([q.xy for q in r['fp']]) for r in rooms if r['floor'] == z and r['id'][2] == area and r['side'] != 'core']
+        e = env(area, z); e = e.intersection(clip) if clip is not None else e; hall = shape(d); loop = Polygon(hall.exterior); mine = [Polygon([q.xy for q in r.get('claim', r['fp'])]) for r in rooms if r['floor'] == z and r['id'][2] == area and r['side'] != 'core']
         got, left = shaping.ring(e, loop, hall, mine); d['shafts'] = d.get('shafts', [])+left; got.sort(key=lambda p: (-round(p.centroid.y/6), -p.centroid.x))
         for k, p in enumerate(got):
             r = shaped(f'{round((92-z)/4):02d}{area}K{k+1:02d}', '', name, z, 'corner', shaping.footprint(p, hall)); r['type'] = shaping.corner(z, p, windows(r) > 1); rooms.append(r)

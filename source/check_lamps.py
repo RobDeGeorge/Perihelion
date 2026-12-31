@@ -29,7 +29,7 @@ for f in sorted(glob.glob(f'{A}/interior_*.glb')):
         far = sorted(h[3] if (h := T.ray_cast(q, r, 60))[0] else 60 for r in RAYS if r.z < .35); least = ENOUGH*far[len(far)//2]**2; able = [k for k in STEPS if LAMP[k] < I and LAMP[k] >= min(least, 330)]
         to = next((k for k in able if burnt(LAMP[k]) <= OKAY(LAMP[k])), able[-1] if able else kind) if kind in STEPS or kind not in LAMP else ''
         if to == kind: continue
-        bad += 1
+        bad += bool(to)
         if to: new['Socket_Light_'+nm] = 'Socket_Light_'+to+nm[len(kind):]
         print(f'{name:18s} {nm:20s} strength {I:5.0f} burnt {burnt(I):5.0f} m2  at {q.x:7.1f} {q.y:7.1f} {q.z:6.1f}  {"-> "+to if to else "coloured, left"}')
     if FIX and new:
@@ -37,3 +37,4 @@ for f in sorted(glob.glob(f'{A}/interior_*.glb')):
         for o in j['nodes']: o['name'] = new.get(o.get('name'), o.get('name'))
         t = json.dumps(j, separators=(',', ':')).encode(); t += b' '*(-len(t) % 4); b = b[:8]+struct.pack('<III', 20+len(t)+len(b)-20-k, len(t), 0x4E4F534A)+t+b[20+k:]; open(f, 'wb').write(b)
 print('lamps', total, 'that burn something', bad)
+sys.exit(0 if FIX else min(bad, 1))

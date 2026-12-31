@@ -4,6 +4,7 @@ SHAFT = (-9.6, -6.4, 184.96)            # port and starboard face and forward fa
 NOTCH = {                               # room id: in room space x of both sides and y of the end of what is lost
     '06TC02': (1.58, 4.78, -1.19), '07TC02': (2.72, 5.92, -.59), '08TC02': (4.16, 8., .01), '09TC03': (5.14, 8., .61), '09TC02': (-8., -6.74, 7.)}
 LAMPS = {'06TC02': {1: (.6, -4.2, 2.6)}, '07TC02': {1: (1.3, -3.2, 2.6)}, '08TC02': {1: (2.6, -3.2, 2.6)}, '09TC03': {3: (4.4, -4.7, 2.6)}}      # lamps that would hang in the shaft
+SPOTS = {'06TC02': {'desk': (3.88, .15, 0)}, '07TC02': {'desk': (1.38, -3.46, 0), 'storm clock': (1.98, -1.46, 0)}, '08TC02': {'desk': (2.82, -3.16, 0), 'storm clock': (3.42, -1.16, 0)}}      # where to stand at the desk and the clock, for placing.py
 def lamps(i, L):
     """the lamp list of build_rooms.py, in Bevy's axes, with those moved"""
     return [{**q, 'at': [p[0], p[2], -p[1]]} if (p := LAMPS.get(i, {}).get(k)) else q for k, q in enumerate(L)]
