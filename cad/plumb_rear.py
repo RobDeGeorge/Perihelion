@@ -25,12 +25,12 @@ def pipes():
     for k, S in ((1, 'S'), (-1, 'P')):
         c, hx = 36.*k, 17.*k; v = lambda r, a, y: (c+r*math.cos(math.radians(a))*k, y, 5+r*math.sin(math.radians(a))); E = [e for e in ENG if side(e) == k]; M = [e for e in E if e[0] == 'M']; L = [e for e in E if e[0] == 'L']; U = [e for e in E if e[0] == 'U'][0]
         a = lambda g, q, t, dn, p, n: o.append((g, q, t, dn, p, n)); fh, fo = v(RH, 300, YRH), v(RO, 240, YRO)
-        a('H2', '-', f'LH-49-{S} to the rear engines', 600, [(k*XH, -389., ZH), (k*XH, YL, ZH), (k*XH, YH, ZH)], 9)
+        a('H2', '-', f'LH-49-{S} to the rear engines', 600, [(k*CR.XA_, CR.YEH, CR.ZA_), (k*CR.XA_, -430., CR.ZA_), (k*XH, -430., ZH), (k*XH, YL, ZH), (k*XH, YH, ZH)], 9)
         a('H2', 'M', f'LH-49-{S}M main group', 500, [(k*XH, YH, ZH), (k*XH, YH, fh[2]), (fh[0], YH, fh[2]), fh], 6)
         a('H2', 'U', f'LH-49-{S}U upper engine', 200, [(k*XH, YH, fh[2]), (k*XH, YH, 30.), (ENG[U][0]+.64, YH, 30.), (ENG[U][0]+.64, YH, 38.), (ENG[U][0]+.64, -474., 38.)], 1)
         a('H2', 'L', f'LH-49-{S}L lower engines', 300, [(k*XH, YL, ZH), (k*XH, YL, -35.5), (hx+.64, YL, -35.5), (hx+.64, -472., -35.5)], 2)
         a('H2', 'L', f'LH-49-{S}L header', 300, [(ENG[L[0]][0]+.64, -472., -35.5), (hx+.64, -472., -35.5), (ENG[L[1]][0]+.64, -472., -35.5)], 1)
-        a('O2', '-', f'LO-49-{S} to the rear engines', 450, [(k*XO, -389., ZO), (k*XO, -389.8, ZO), (k*XO, -389.8, ZGAP), (k*XO, YO, ZGAP)], 9)
+        a('O2', '-', f'LO-49-{S} to the rear engines', 450, [(k*XO, CR.YL, ZO), (k*XO, -430., ZO), (k*XO, -434., ZGAP), (k*XO, YO, ZGAP)], 9)
         a('O2', 'M', f'LO-49-{S}M main group', 400, [(k*XO, YO, ZGAP), (k*XO, YO, fo[2]), (fo[0], YO, fo[2]), fo], 6)
         a('O2', 'U', f'LO-49-{S}U upper engine', 200, [(k*XO, YO, fo[2]), (k*XO, YO, 25.), (ENG[U][0]-.60, YO, 25.), (ENG[U][0]-.60, YO, 38.), (ENG[U][0]-.60, -474., 38.)], 1)
         a('O2', 'L', f'LO-49-{S}L lower engines', 250, [(k*XO, YO, ZGAP), (hx-.60, YO, ZGAP), (hx-.60, -476., ZGAP)], 2)
@@ -166,7 +166,7 @@ def gas():
         for e in [e for e in ENG if e[0] == 'M' and side(e) == k]:          # one DN 25 from the jacket of each main engine: flexible piece, stop valve, non-return valve, then the ring
             x, y, z = ENG[e]; x = abs(x); q_ = min(range(0, 360, 60), key=lambda v: math.dist((c_+9*math.cos(math.radians(v)), 5+9*math.sin(math.radians(v))), (x, z))); ins = -1 if x > c_ else 1; a(H, f'GH-49-{e} tap', .0334, q((x, y+TAP[0], z+TAP[1]), (x, y+TAP[0], z-.9), (x, YG, z-.9), (x+1.4*ins, YG, z-.9), rg(q_)))
         a(H, f'GH-49-{S} ring of the taps', .0603, q(*[rg(v) for v in range(0, 361, 60)])); a(H, f'GH-49-{S} from the jackets, 14 MPa', .0603, q(rg(240), (c_, YG, rg(240)[2]), (c_, YR_+1., rg(240)[2]), (XG, YR_+1., rg(240)[2]), (XG, YR_+1., ZH), (XG, YR_+3., ZH)))
-        a(H, f'GH-32-{S} drive gas', .1143, q((XG, YR_+3., ZH), (XG, -301.8, ZH), (XG, -301.8, ZG), (XV, -301.8, ZG), (XV, -231., ZG)))
+        a(H, f'GH-32-{S} drive gas', .1143, q((XG, YR_+3., ZH), (XG, -428.2, ZH), (42.4, -428.2, -33.6), (42.4, -383.5, -33.6), (XG, -383.5, ZH), (XG, -301.8, ZH), (XG, -301.8, ZG), (XV, -301.8, ZG), (XV, -231., ZG)))
         for i in (1, 2, 3):
             f, g_, d = LPF[i]; n = i+3*(k < 0); x, y, r, t = T_[i-1]; xt = x-3.*(1 if i < 3 else .55); zt = -t-r/2*math.sqrt(1-((x-xt)**2+1.69)/r/r)-.55; xe = g_[0]-.33; zl = -32.9 if i < 3 else -33.3
             a(H, f'GH-32-{n} drive gas to LP-32-{n}', .0889, q((XV, y, ZG), (f[0], y, ZG), f)); a(H, f'GH-32-{n} gas from LP-32-{n} to HT-32-{n}', d, q(g_, (xe, y, g_[2]), (xe, y+1.3, g_[2]), (xe, y+1.3, zl), (xt, y+1.3, zl), (xt, y+1.3, zt)))
