@@ -58,10 +58,10 @@ Arm to the side wall,4,steel S690QL,7850.0,0.386,3.03,12.1,0.000,-226.000,1.400
 Jack in an arm,4,steel S690QL,7850.0,0.214,1.68,6.7,0.000,-226.000,1.400
 Shoe between arm and clamp,4,steel S690QL,7850.0,4.312,33.85,135.4,0.000,-226.000,1.400
 Wall plate of an arm,4,steel S690QL,7850.0,2.298,18.04,72.1,0.000,-226.000,1.400
-"Crane, trolley frame",2,steel S690QL,7850.0,2.827,22.19,44.4,9.000,-226.000,36.744
-"Crane, claws under the rail",2,steel S690QL,7850.0,0.289,2.27,4.5,0.000,-226.000,34.943
-"Crane, two girders",2,steel S690QL,7850.0,56.503,443.55,887.1,0.000,-226.000,34.500
-"Crane, end trucks",2,steel S690QL,7850.0,1.577,12.38,24.8,0.000,-226.000,36.060
+"Crane, trolley frame",2,steel S690QL,7850.0,2.827,22.19,44.4,9.000,-214.345,36.744
+"Crane, claws under the rail",2,steel S690QL,7850.0,0.289,2.27,4.5,0.000,-214.345,34.943
+"Crane, two girders",2,steel S690QL,7850.0,56.503,443.55,887.1,0.000,-214.345,34.500
+"Crane, end trucks",2,steel S690QL,7850.0,1.577,12.38,24.8,0.000,-214.345,36.060
 Rail under the ceiling,9,steel S690QL,7850.0,4.592,36.05,324.4,-0.000,-226.000,39.948
 "Carriage for a segment, two beams",1,steel S690QL,7850.0,2.008,15.76,15.8,4.500,-212.000,38.950
 "Carriage for a segment, trucks",1,steel S690QL,7850.0,0.885,6.95,6.9,4.500,-212.000,39.345
@@ -104,4 +104,4 @@ Cold branches to the segments of the ring,1,steel 304L,7900.0,0.028,0.22,0.2,-0.
 "Lead, inner conductors",1,copper,8960.0,0.155,1.39,1.4,0.000,-226.000,-29.425
 "Lead, outer conductors",1,copper,8960.0,0.248,2.22,2.2,-0.000,-226.000,-29.425
 "Lead, insulation",1,glass fibre G10,1900.0,0.998,1.90,1.9,-0.000,-226.000,-29.425
-TOTAL,,,,,,18941.9,0.026,-225.985,2.132
+TOTAL,,,,,,18941.9,0.026,-225.394,2.132
