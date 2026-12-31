@@ -8,13 +8,13 @@ from shapely.ops import unary_union
 from mathutils.geometry import tessellate_polygon
 PLAN = json.load(open(f'{OUT}/deck_plan.json')); GL = json.load(open(f'{OUT}/windows.json')); DOORS = {}; [DOORS.setdefault(q['room'], []).append(q) for d in json.load(open(f'{OUT}/layout.json')) for q in d['doors'] if q['kind'] == 'room']
 H, SILL, HEAD, HALF, DOOR_TOP = 3.4, 1.25, 2.6, .45, 2.6
-import snug, wash, crops as farm; snug.deal(PLAN['rooms']); wash.deal(PLAN['rooms']); farm.deal(PLAN['rooms']); OWN = {**{i: snug for i in snug.PLACE}, **{i: wash for i in wash.PLACE}, **{i: farm for i in farm.PLACE}}      # rooms with walls, floor and furniture of their own
+import snug, wash, changing, crops as farm; snug.deal(PLAN['rooms']); wash.deal(PLAN['rooms']); farm.deal(PLAN['rooms']); changing.deal(PLAN['rooms']); OWN = {**{i: snug for i in snug.PLACE}, **{i: wash for i in wash.PLACE}, **{i: farm for i in farm.PLACE}, **{i: changing for i in changing.PLACE}}      # rooms with walls, floor and furniture of their own
 ONLY = os.environ.get('ONLY', '').split(','); import links; LINK = links.places({r['id']: [V((p[0], -p[2])) for p in r['footprint']] for r in PLAN['rooms'] if r.get('shaped')})
 KIND = {r['id']: r['type'] for r in PLAN['rooms']}
 for a, b, m, n, g, no in LINK: DOORS.setdefault(a, []).insert(0, dict(p=tuple(m), n=tuple(-n), depth=g/2, w=1.1)); DOORS.setdefault(b, []).insert(0, dict(p=tuple(m), n=tuple(n), depth=g/2, w=1.1))
 for m in (HULL, FLOOR): SCALE[m] = 4.
 WOOD = (.33, .20, .11); GREENS = ((.10, .28, .08), (.16, .36, .10), (.08, .22, .10)); CUSHION = {'Corner lounge': (.50, .20, .10), 'Reading room': (.12, .26, .22), 'Winter garden': (.62, .52, .36), 'Lookout': (.10, .22, .36), 'Quiet room': (.25, .28, .40)}
-TINT = {'Reading room': (.72, .66, .56), 'Corner lounge': (.78, .70, .60), 'Winter garden': (.76, .80, .72), 'Locker room': (.70, .76, .80)}; TECH = ('riser', 'Switchgear', 'Battery', 'Chiller', 'plant', 'Warehouse', 'Crop', 'Freight', 'Parts', 'Repair', 'Cold', 'Electrical', 'Telecom', 'Air handling', 'Pump', 'Plant', 'store', 'Cleaners')
+TINT = {'Reading room': (.72, .66, .56), 'Corner lounge': (.78, .70, .60), 'Winter garden': (.76, .80, .72)}; TECH = ('riser', 'Switchgear', 'Battery', 'Chiller', 'plant', 'Warehouse', 'Crop', 'Freight', 'Parts', 'Repair', 'Cold', 'Electrical', 'Telecom', 'Air handling', 'Pump', 'Plant', 'store', 'Cleaners')
 T3 = lambda q, z: V((q[0], q[1], z)); UP = V((0, 0, 1)); Z = [0]
 def solid(s, c, o, t, n, w, d, h, mat, col, ch=0., z0=0.):
     """box w along the wall, d deep, h high; o = middle of its foot"""
@@ -222,13 +222,12 @@ class Room:
         elif y == 'Plant room': s.grid(1.8, 1.8, tank(.85, 2.6, shade(OFF, .95)), 3.4, 3.4, 4); s.grid(3.2, 1.6, ahu(3.2, 1.5, 1.9), 5.0, 3.2, 4); s.along(1.5, .85, 1.0, pump, gap=.7, most=6); s.along(.8, .6, 2.1, cabinet(.8, .6, 2.1, (.52, .56, .58), True), most=5)
         elif y in ('Wet riser', 'Aft riser'): s.along(.36, .34, 2.1, pipes((BLUE, RUST, GREENS[2], STEEL, OCH, (.5, .06, .05))), edges=back, most=12)
         elif 'store' in y or y == 'Cleaners room': s.along(1.6, .55, 2.1, shelf, windows=False)
-        elif y == 'Locker room': s.along(.42, .5, 1.95, cabinet(.42, .5, 1.95, (.24, .38, .48), False), most=60); s.grid(1.6, .45, lambda o, t, n, k: sol(o, t, n, 1.6, .42, .44, PAINT, WOOD, .02), 2.2, 1.9, 6)
         elif s.id in OWN: print(s.id, *OWN[s.id].fit(s))      # studies, quiet rooms, washrooms
         elif y == 'Reading room': s.along(1.6, .6, .45, bench(col), windows=True, most=14); s.along(1.6, .55, 2.1, shelf, windows=False, most=10); s.grid(2.5, 2.5, chairs(col, 3), 3.4, 3.1, 5)
         elif y == 'Winter garden': s.along(1.6, .65, .5, planter, most=18); s.grid(2.5, 2.5, chairs(col, 3), 3.4, 3.1, 4)
         elif y == 'Corner lounge': s.along(1.6, .6, .45, bench(col), windows=True, most=14); s.grid(2.5, 2.5, chairs(col, 4), 3.4, 3.2, 6)
         elif y == 'Lookout': s.along(1.6, .6, .45, bench(col), windows=True, most=5)
-PART = lambda r: ('tower_snug_high' if r['deck'] < 11 else 'tower_snug_low') if r['id'] in snug.PLACE else ('wash_tower' if r['area'] == 'Command tower' else 'wash_reactor' if r['area'] == 'Reactor housing' else 'wash_middle') if r['id'] in wash.PLACE else 'crops_'+('port' if r['footprint'][0][0] < 0 else 'starboard')+('_out' if abs(sum(p[0] for p in r['footprint'])/len(r['footprint'])) > 58 else '_in') if r['id'] in farm.PLACE else {'Command tower': 'tower_high' if r['floor_y'] >= 60 else 'tower_low', 'Reactor housing': 'reactor'}.get(r['area']) or (('deck23' if r['floor_y'] == 0 else 'deck24')+('_aft' if -r['footprint'][0][2] < 241 else '_bow') if r['side'] == 'middle' else 'rest'); parts = {}
+PART = lambda r: ('tower_snug_high' if r['deck'] < 11 else 'tower_snug_low') if r['id'] in snug.PLACE else ('wash_tower' if r['area'] == 'Command tower' else 'wash_reactor' if r['area'] == 'Reactor housing' else 'wash_middle') if r['id'] in wash.PLACE else 'crops_'+('port' if r['footprint'][0][0] < 0 else 'starboard')+('_out' if abs(sum(p[0] for p in r['footprint'])/len(r['footprint'])) > 58 else '_in') if r['id'] in farm.PLACE else 'lockers_tower' if r['id'] in changing.PLACE else {'Command tower': 'tower_high' if r['floor_y'] >= 60 else 'tower_low', 'Reactor housing': 'reactor'}.get(r['area']) or (('deck23' if r['floor_y'] == 0 else 'deck24')+('_aft' if -r['footprint'][0][2] < 241 else '_bow') if r['side'] == 'middle' else 'rest'); parts = {}
 for r in PLAN['rooms']:
     if r.get('shaped') and (ONLY == [''] or r['id'] in ONLY or r['type'] in ONLY): q = Room(r); q.shell(); [q.link(m, n, g, no, KIND[b]) for a, b, m, n, g, no in LINK if a == q.id]; q.furnish(); parts.setdefault(PART(r), []).append(q)
 info = {}
