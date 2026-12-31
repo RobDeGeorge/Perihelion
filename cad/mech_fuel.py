@@ -1,10 +1,10 @@
-"""Heat of the electrical plant. Turbine generators: water coolers on the condenser water of the aft chillers. Fuel cells: a loop of their own to a part of the forward radiators, on emergency power.
-heat_list() = the only input from the electrical set: schedules/E_heat.csv, the full load loss of a generator from schedules/open_E.csv, the heat of the fuel cells from schedules/E_fuel_cells.csv and the extract of battery rooms from schedules/E_extract.csv. If one of them is missing the program stops."""
+"""Heat of the electrical plant. Turbine generators: oil coolers on the condenser water of the aft chillers, M-246. Fuel cells: a loop of their own to a part of the forward radiators, on emergency power.
+heat_list() = the only input from the electrical set: schedules/E_heat.csv, the heat of the fuel cells from schedules/E_fuel_cells.csv and the extract of battery rooms from schedules/E_extract.csv. If one of them is missing the program stops."""
 import csv, math, os, re, collections, basis as B
 HERE = os.path.dirname(os.path.abspath(__file__)); SCH = os.path.join(HERE, 'schedules')
-GEN_ROOMS = ('06RP04', '06RP07', '06RS04', '06RS07'); FC_ROOMS = ('24EP07', '24ES07')
-HOST = {'06RP04': '06RP03', '06RP07': '06RP06', '06RS04': '06RS03', '06RS07': '06RS06'}      # generator rooms with sodium: no water in them, their fan coils stand in this store, M-246
-FC_EFF, TO_WATER, FC_AIR = .55, .90, .01              # efficiency as in the electrical set; share of the generator loss that its water cooler takes; share of the fuel cell heat that reaches the room, the housings are cooled by the loop
+GEN_KW, GEN_LAID = 165., 445.5                 # kW lost by a generator at full power (3 % of 5,500, 3D CAD set); kW of generator coolers that chillers' water, pumps and radiators aft were laid out with. What the cells need more is counted in mech_prop.radiators, no main is changed
+FC_ROOMS = ('24EP07', '24ES07')
+FC_EFF, FC_AIR = .55, .01              # efficiency as in the electrical set; share of the fuel cell heat that reaches the room, the housings are cooled by the loop
 FC_T, FC_NH3 = (70., 55.), (65., 50.)                 # degC, flow and return: cell loop, ammonia
 LEAK_A, LEAK_CD, LEAK_P, H2_LIM, H2_MIX = 1.0, .8, 500., .04, 1.25      # hydrogen leak for the extract: hole in mm2, flow factor, kPa over the room; lower limit 4 %; factor for uneven mixing
 CELL_KWH, GAS_WH = .9, .5                               # lithium iron phosphate: one battery cell, litres of gas it sets free per Wh when it fails (assumed)
@@ -25,9 +25,8 @@ def heat_list():
         for r in csv.reader(open(f)):
             try: o[r[0]] = (keep(r[0], round(float(r[1]), 1)), float(r[2]))
             except (ValueError, IndexError): pass
-    f = os.path.join(SCH, 'open_E.csv'); t = open(f).read() if os.path.exists(f) else ''; m = re.search(r'([\d,.]+) kW at full power', t)
-    if not m or not o: raise ValueError('open_E.csv does not give the heat of a generator at full power, or E_heat.csv is missing')
-    return dict(rooms=o, gen_full=float(m.group(1).replace(',', '')), fc=fc_heat(), ext=extracts())
+    if not o: raise ValueError('E_heat.csv is missing')
+    return dict(rooms=o, gen_full=GEN_KW, fc=fc_heat(), ext=extracts())
 def read_(name):
     """rows of a file of the electrical set; the program stops if it is missing or empty"""
     f = os.path.join(SCH, name); R_ = list(csv.DictReader(open(f))) if os.path.exists(f) else []
@@ -47,9 +46,9 @@ def leak():
 def size(M, D):
     """corrects the room units where the electrical set gives more heat than the basis, and gives the heat of generators and fuel cells"""
     from mech_plant import N, finish_room, RC; H = heat_list(); f = N(gen_full=H['gen_full'], fc=H['fc'], more=[])
-    f.gen_n = 3; f.gen_all = max(sum(H['rooms'].get(r, (105.4,))[0] for r in GEN_ROOMS), f.gen_n*f.gen_full); f.gen_water = TO_WATER*f.gen_all; f.fc_air = FC_AIR*keep('fuel cell', f.fc)
+    f.gen_n = 3; f.gen_water = GEN_LAID; f.fc_air = FC_AIR*keep('fuel cell', f.fc)
     for i, q in M.rooms.items():
-        have = q.area*B.TYPES[q.type]['equip']/1000; e = (1-TO_WATER)*f.gen_full if i in GEN_ROOMS else f.fc_air if i in FC_ROOMS else H['rooms'].get(i, (0., 0.))[0]
+        have = q.area*B.TYPES[q.type]['equip']/1000; e = f.fc_air if i in FC_ROOMS else H['rooms'].get(i, (0., 0.))[0]
         if e > have+.05: d = (e-have)*1000; q.sens += d; q.total += 10*math.ceil(d*1.1/(RC*(B.T_DB[1]-B.T_SUPPLY))/10); finish_room(q); f.more.append((i, have, e))
     return f
 def finish(D):
@@ -73,7 +72,7 @@ def finish(D):
     except OSError: f.tank_rooms = []
 def emergency_load(D):
     """heat that the forward chillers must still take while the fuel cells carry the ship: the running loads of the classes life safety, critical and essential of all sets, 0.8 of them at the same time. Machines that give their heat straight to the radiators or outside, standby sets, fire pumps and cranes at rest do not count"""
-    o = collections.Counter(); skip = re.compile(r'^(CH-|HP-|CWP|FWP|GWP|NH3P|FCP|BCWP|CLD|HXP|FP-|MP-|SXF|SPF|PGF|CXF|.*-CR\d|FL-|EF-)')
+    o = collections.Counter(); skip = re.compile(r'^(CH-|HP-|CWP|FWP|GCP-|GOP-|CCP-|NAH-|HAU-32|FCU-32-[AB]|SNP-|NH3P|FCP|BCWP|CLD|HXP|FP-|MP-|SXF|SPF|PGF|CXF|.*-CR\d|FL-|EF-)')
     for d in 'EFMPT':
         fn = os.path.join(SCH, f'loads_{d}.csv')
         for r in csv.DictReader(open(fn)) if os.path.exists(fn) else []:
