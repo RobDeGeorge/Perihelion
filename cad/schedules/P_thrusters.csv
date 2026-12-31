@@ -43,21 +43,9 @@ pump,JPO-32-S1,35.6,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
 pump,JPO-32-S2,34.2,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
 pump,JPH-32-S1,55.0,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
 pump,JPH-32-S2,56.4,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
-hole,oxygen room floor,35.6,-279.6,-36.0,,,,,0.25 m,for set S
-hole,"belly, oxygen",52.0,-279.6,-52.2,,,,,0.25 m,for set S
-hole,"hall floor and belly, hydrogen",60.0,-245.2,-43.8,,,,,0.3 m,for set S
-hole,"front of the stern block, hydrogen",46.2,-204.0,-32.2,,,,,0.3 m,for set S
-hole,belly where the oxygen line comes out,12.5,-221.0,-43.7,,,,,0.25 m,for set S
-hole,"five frames of the spine, oxygen",7.0,,-25.35,,,,,0.25 m,for set S
-hole,"five frames of the spine, hydrogen",19.0,,-16.95,,,,,0.3 m,for set S
+hole,every hole: P_thruster_holes.csv,,,,,,,,,for set S
 pump,JPO-32-P1,-35.6,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
 pump,JPO-32-P2,-34.2,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
 pump,JPH-32-P1,-55.0,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
 pump,JPH-32-P2,-56.4,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
-hole,oxygen room floor,-35.6,-279.6,-36.0,,,,,0.25 m,for set S
-hole,"belly, oxygen",-52.0,-279.6,-52.2,,,,,0.25 m,for set S
-hole,"hall floor and belly, hydrogen",-60.0,-245.2,-43.8,,,,,0.3 m,for set S
-hole,"front of the stern block, hydrogen",-46.2,-204.0,-32.2,,,,,0.3 m,for set S
-hole,belly where the oxygen line comes out,-12.5,-221.0,-43.7,,,,,0.25 m,for set S
-hole,"five frames of the spine, oxygen",-7.0,,-25.35,,,,,0.25 m,for set S
-hole,"five frames of the spine, hydrogen",-19.0,,-16.95,,,,,0.3 m,for set S
+hole,every hole: P_thruster_holes.csv,,,,,,,,,for set S
