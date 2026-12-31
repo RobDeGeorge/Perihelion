@@ -105,8 +105,8 @@ const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id
 async function setHull(name) { const t = await fetchModel(name), b = new T.Box3().setFromObject(t), h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
 
 // ---- corridors, hangar, and the rooms that take the shape of the hull (built in place, many to a file)
-// A section with several decks comes as one file per deck. For the light it stays one place: `whole`. Shells keep `shells_` in their name here: there are corridors and rooms called `reactor`
-const halls = {}; for (const s of [...ship.sections, ...ship.shells.map(s => ({ ...s, name: `shells_${s.name}`, lights: [], shell: true }))]) for (const q of s.parts ?? [s]) {
+// A section with several decks comes as one file per deck. For the light it stays one place: `whole`. No two may share a name: build.mjs checks it
+const halls = {}; for (const s of [...ship.sections, ...ship.shells.map(s => ({ ...s, lights: [], shell: true }))]) for (const q of s.parts ?? [s]) {
   const h = halls[q.deck ? `${s.name}.${q.deck}` : s.name] = { file: q.file, box: new T.Box3(V3(...q.min), V3(...q.max)), lights: s.lights, shell: s.shell }; if (s.parts) h.whole = new T.Box3(V3(...s.min), V3(...s.max));
   if (s.shell) { h.rooms = s.rooms.filter(id => byId.has(id) && (!q.deck || id.startsWith(q.deck))).map(id => byId.get(id)); for (const r of h.rooms) r.shell = q.deck ? `${s.name}.${q.deck}` : s.name; }
 }
