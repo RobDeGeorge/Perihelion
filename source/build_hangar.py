@@ -210,7 +210,10 @@ for sx in (1, -1):
     for t_, y, z, sz in (('READY ROOM', 194.2, F0+3.2, .7), ('WORKSHOP', 240.2, F0+3.6, .8), ('FLIGHT CONTROL', 219., DK+3.35, .62)): text(isl, t_, sz, (sx*(I+.02), y, z), (0, sx, 0), (0, 0, 1), PAINT, BLK)
 isl.mat(M())
 i_ = I-w
-for y in (YA+.5, YB-.85): wall(isl, 'y', y, .35, -I, I, F0, DK+4, [(4.78, 7.42, DK, DK+2.7)], HULL, OFF)      # the deck 36 corridor passes through
+for y in (YA+.5, YB-.85): wall(isl, 'y', y, .35, -I, I, F0, DK+4, [(-7.8, 4.6, DK, DK+4), (4.78, 7.42, DK, DK+2.7)], HULL, OFF)      # the rooms of deck 36 and its corridor pass through
+solid(isl, (-I+.02, YA+.02, DK-.30), (I-.02, YB-.02, DK-.02), HULL, STEEL, 0, False)       # tight plate over the whole block, so the rooms above keep their air when a bay is open
+for x in (-I, I-w):       # posts at the four corners carry the ends of the upper decks
+    for y in (YA, YB-.5): solid(isl, (x, y, F0), (x+w, y+.5, DK+4), HULL, OFF)
 # cross walls, floors, ceilings
 for y in (RD[0]-.0, RD[1], WS[0]-.35, WS[1]): solid(isl, (-i_, y, F0), (i_, y+.35, G1), HULL, WARM)
 quads = lambda y0, y1, z, up, mat, c: [isl.face(([(x, y, z), (x+x_, y, z), (x+x_, y+y_, z), (x, y+y_, z)] if up else [(x, y, z), (x, y+y_, z), (x+x_, y+y_, z), (x+x_, y, z)]), mat, c) for x_ in [2*i_/8] for y_ in [(y1-y0)/max(1, round((y1-y0)/2))] for x in [-i_+k*x_ for k in range(8)] for y in [y0+k*y_ for k in range(max(1, round((y1-y0)/2)))]]

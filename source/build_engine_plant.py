@@ -178,13 +178,33 @@ else:
             f = [V((e*o, y, z)) for y, z in P]; w.face(f if e > 0 else f[::-1], CLOTH, c)
             if i % 3 != 2: [w.face((g if (g[1]-g[0]).cross(g[2]-g[0]).x*e > 0 else g[::-1]), CLOTH, c) for k in (-1, 1) for g in [[V((e*o, k*.32, 0)), V((e*o, k*.58, -.25)), V((e*o, k*.48, -.36)), V((e*o, k*.32, -.24))]]]
         ITEMS.append((f'Swing_Z_{6+i % 4}_{7+i % 3*2}_Wash{i}', w, M.Translation((9.6, -397.6-1.6*i, F+2.34))))
-    post(pr, 11.4, -396.4, NORTHW, 1.9, 1., [('LAUNDRY', .28, .2), ('DRY IN 9 MINUTES', .15, -.08, YEL), ('SMELLS OF ENGINE FOR LIFE', .12, -.3)], 1.3)
+    post(pr, 13.2, -396.4, NORTHW, 1.9, 1., [('LAUNDRY', .28, .2), ('DRY IN 9 MINUTES', .15, -.08, YEL), ('SMELLS OF ENGINE FOR LIFE', .12, -.3)], 1.3)
     def urn(s, c): box(s, (0, 0, .45), (1.8, .7, .9), PAINT, WOOD, .02); box(c, (0, 0, .5), (1.8, .7, 1.)); lathe(s, (-.4, 0, .9), [(.26, 0), (.3, .1), (.3, .6), (.2, .72), (.05, .8), (0, .8)], 24, PAINT, COPPER); cyl(s, (-.4, -.3, 1.05), (-.4, -.42, 1.05), .02, None, 8, MECH, BRASS); [cabin.mug(s, .1+.2*i, -.1+.12*(i % 2), .9, k) for i, k in enumerate((WHT, YEL, DRED, TEAM2))]; text(s, 'COOLANT', .13, (-.4, -.356, .66), (1, 0, 0), UP, PAINT, WHT, 2); text(s, '(TEA)', .11, (-.4, -.356, .5), (1, 0, 0), UP, PAINT, YEL, 2)
     put(-11.6, -389.8, F, 0, urn); put(-10.2, -396.8, F, math.pi, bench); put(30.2, -390., F, 0, workbench); put(-30.4, -390., F, 0, workbench); put(-10.8, -404., F, 1.2, lambda s, c: mach.deckchair(s, 0, 0, 0))
     q = random.Random(6); [put(x, y, F, 0, lambda s, c: pods.bucket(s, 0, 0, (YEL, TEAM2, DRED)[int(abs(x)) % 3])) for x, y in ((12.4, -413.5), (-12.6, -412.), (21.6, -417.5), (-22.4, -395.5), (-8.6, -412.4), (24.6, -396.))]
     for x, y in ((12.4, -413.5), (-12.6, -412.), (-8.6, -412.4)): dr = proto(f'Drip{x}'); cabin.blob(dr, (0, 0, 0), (.025, .025, .045), WATER, OFF, 1, 8); ITEMS.append((f'Slide_Y_17_130_Drip{int(abs(x)*10)}', dr, M.Translation((x, y, F+1.7))))
 SOCK += [(f'Light_Bay_{i}', V((x, y, C-2.6))) for i, (x, y) in enumerate(((-32, -399), (-14, -412), (14, -412), (32, -399), (-31, -416), (31, -416), (0, -394)))]+[('Light_Room_Desk', V((0, PYY+2., G+2.6)))]+[(f'Light_Room_Under{e}', V((e*40.6, -412, F+3.6))) for e in (-1, 1)]+[(f'Light_Room_Door{e}', V((e*9.2, -420, F+4.2))) for e in (-1, 1)]
 
+if not UP_:
+    # ------------------------------------------------------------ two hatches in the floor, down to the cold space under the cistern (A-296B, build_under.py). They stand open while somebody is below
+    import carve; U = halls.UNDER; h0, h1 = U['hatch']
+    for e in (-1, 1):
+        x = e*U['x']; [carve.cut(s, M(), (x-.5, h0, F-.4), (x+.5, h1, F+.3)) for s in (sh, col)]; m = (h0+h1)/2; L = h1-h0
+        [fc(sh, [(x+k*.5, h0, F-.3), (x+k*.5, h1, F-.3), (x+k*.5, h1, F), (x+k*.5, h0, F)], (-k, 0, 0), PAINT, YEL, True) for k in (-1, 1)]; [fc(sh, [(x-.5, y, F-.3), (x+.5, y, F-.3), (x+.5, y, F), (x-.5, y, F)], (0, k, 0), PAINT, YEL, True) for y, k in ((h0, 1), (h1, -1))]
+        for k in (-1, 1):                                                                  # leaves, folded up: half a metre each; springs, rubber, then the posts with the chain
+            solid(pr, (x+k*.52, h0+.02, F), (x+k*.60, h1-.02, F+.50), HULL, YEL, .01); box(pr, (x+k*.515, m, F+.25), (.012, L-.3, .34), MECH, GUN); [box(pr, (x+k*.608, h0+.3+.4*i, F+.25), (.012, .2, .5), PAINT, BLK) for i in range(9)]
+            for i in range(5): cyl(pr, (x+k*.74, h0+L*i/4, F), (x+k*.74, h0+L*i/4, F+1.07), .03, None, 8, PAINT, (YEL, BLK)[i % 2])
+            for i in range(4):
+                for j in range(8): f = lambda t: F+1.0-.16*4*t*(1-t); a, b = j/8, (j+1)/8; cyl(pr, (x+k*.74, h0+L*(i+a)/4, f(a)), (x+k*.74, h0+L*(i+b)/4, f(b)), .012, None, 5, MECH, STEEL, False)
+            fc(col, [(x+k*.74, h0, F), (x+k*.74, h1, F), (x+k*.74, h1, F+1.1), (x+k*.74, h0, F+1.1)], (k, 0, 0), HULL, OFF); fc(col, [(x+k*.74, h0, F), (x+k*.74, h1, F), (x+k*.74, h1, F+1.1), (x+k*.74, h0, F+1.1)], (-k, 0, 0), HULL, OFF)
+        rail(pr, (x-.74, h1+.06, F), (x+.74, h1+.06, F)); y = h1+.12; sign(pr, (x, y, F+1.42), SOUTHW, 1.7, .74, [('NITROGEN.  NO AIR', .15, .22, YEL), ('-44 TO -84 C EVERY DAY, WARMER WHEN THE LOOP RUNS', .055, .08), ('ENTRY ONLY WITH PERMIT, AIR MEASURED, NEVER ALONE', .055, -.02), ('COLD BURNS THE SKIN: GLOVES AND FACE COVER', .055, -.12), (f'HATCH HH-35-{1 if e > 0 else 2}', .06, -.26, YEL)], DRED); [cyl(pr, (x+k*.7, y+.03, F), (x+k*.7, y+.03, F+1.75), .03, None, 8, PAINT, STEEL) for k in (-1, 1)]
+        # the attendant's place beside the hatch: gauge, permits with names and the count, telephone, fan with heater and its hose down the hatch
+        bx = x+e*1.62; box(pr, (bx, h1-.5, F+.95), (.10, 1.5, 1.7), PAINT, NAVY, .02); box(col, (bx, h1-.5, F+.95), (.14, 1.5, 1.9)); d = V((-e, 0, 0)); o = V((bx-e*.055, 0, 0)); r_ = UP.cross(d); at = lambda u, z: o+V((0, h1-.5, F+z))+r_*u
+        show(pr, 'life', at(-.38, 1.45), d, .56, .38); keys(pr, at(-.38, 1.13), r_, UP, .4, .1, 8, 2, .4); obox(pr, at(.32, 1.33), r_, UP, d, .26, .34, .012, PAINT, WHT)
+        for t, z, q, c in (('PERMIT', 1.60, .07, DRED), ('DOWN BELOW:', 1.50, .05, BLK), ('LINDQVIST', 1.42, .045, NAVY), ('OYELARAN', 1.35, .045, NAVY), ('PENGUIN', 1.28, .045, NAVY), ('COUNT: 2', 1.18, .06, BLK), ('(HE LIVES THERE)', 1.09, .035, BLK)): text(pr, t, q, at(.32, z)+d*.016, r_, UP, PAINT, c, 2)
+        obox(pr, at(-.5, .72), r_, UP, d, .09, .14, .06, PAINT, DRED, .01); text(pr, 'PHONE', .05, at(-.5, .92)+d*.014, r_, UP, PAINT, WHT, 2); obox(pr, at(.1, .72), r_, UP, d, .26, .16, .03, PAINT, YEL, .01); text(pr, 'KEY OF THE DOOR: ASK ME', .034, at(.1, .72)+d*.045, r_, UP, PAINT, BLK, 2)
+        fx, fy = x+e*1.5, h0-.35; box(pr, (fx, fy, F+.45), (.7, .9, .7), PAINT, ORANGE, .04); box(col, (fx, fy, F+.45), (.7, .9, .9)); cyl(pr, (fx-e*.36, fy, F+.52), (fx-e*.42, fy, F+.52), .26, None, 18, MECH, BLK); text(pr, 'FAN', .12, (fx, fy-.456, F+.6), (1, 0, 0), UP, PAINT, WHT, 2); text(pr, 'FOUR HOURS FIRST', .05, (fx, fy-.456, F+.45), (1, 0, 0), UP, PAINT, WHT, 2)
+        H_ = [V(p) for p in ((fx, fy+.45, F+.45), (fx, fy+.9, F+.40), (fx-e*.2, fy+1.5, F+.95), (x+e*.62, fy+1.7, F+.80), (x+e*.40, fy+1.75, F+.35), (x+e*.36, fy+1.8, F-.9))]; [cyl(pr, a, b, .13, None, 10, CLOTH, YEL, False) for a, b in zip(H_, H_[1:])]
 import escape; escape.fit('plant_'+KIND.lower(), [sh, mc, gal, pr], SOCK)      # doors to the stairs, and the refuges
 
 # ================================================================== -> BLENDER

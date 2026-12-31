@@ -7,8 +7,8 @@ def notice(s, o, right, w, h, lines, bg, lead):
     for q in lines:
         if q: text(s, q[0], min(q[1], .92*w/len(q[0])*1.45), o+n*.0235+UP*z, right, UP, PAINT, q[2] if len(q) > 2 else WHT, 2)
         z -= lead
-def lead_loops(s, o, right):      # the last line stays empty until the limit of the relief valves is known (set M)
-    notice(s, o, right, .60, .40, [('LEAD LOOPS WITHOUT A RESTART', .030, YEL), ('DUMP THE LEAD BY DAY 10,', .030), ('SOONER IF A PIPE GETS COLD.', .030), ('THEN TURN THE SHIP,', .030), ('BEFORE DAY 12.', .030), None], SIGNRED, .062)
+def lead_loops(s, o, right):      # the second part, in yellow, is the limit of the relief valves (set M)
+    notice(s, o, right, .60, .40, [('LEAD LOOPS WITHOUT A RESTART', .030, YEL), ('DUMP THE LEAD BY DAY 10,', .030), ('SOONER IF A PIPE GETS COLD.', .030), ('THEN TURN THE SHIP,', .030), ('BEFORE DAY 12.', .030), ('RELIEF VALVES PROTECT THE', .026, YEL), ('SHIELD TANK FOR A DAY OR TWO', .026, YEL), ('WITHOUT GRAVITY, NOT LONGER', .026, YEL)], SIGNRED, .0475)
 def balance(s, o, right): notice(s, o, right, .60, .40, [('PORT AND', .05), ('STARBOARD', .05), ('THE SAME.', .05), ('DIFFERENCE AT', .05, YEL), ('MOST 250,000 t m', .05, YEL)], SIGNBLUE, .076)
 def turning(s, o, right, to, left):
     """beside the door of a pod room whose pods do not leave free in a turn: red lamp with its own battery and gyro, below it the way to the nearest other room"""
