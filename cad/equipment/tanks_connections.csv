@@ -1,0 +1,37 @@
+tag,connection,x,y,z,dir x,dir y,dir z,DN,jacket m,source
+HT-32-1,"liquid outlet, fill and feed",61.500,-281.500,-31.950,0,0,-1,1000,1.5,P: plumb_cryo
+HT-32-1,vent and relief,61.500,-281.500,31.750,0,0,1,300,0.8,P: jacket; DN assumed
+HT-32-2,"liquid outlet, fill and feed",58.500,-252.500,-30.450,0,0,-1,1000,1.5,P: plumb_cryo
+HT-32-2,vent and relief,58.500,-252.500,30.250,0,0,1,300,0.8,P: jacket; DN assumed
+HT-32-3,"liquid outlet, fill and feed",51.000,-231.000,-30.950,0,0,-1,1000,1.5,P: plumb_cryo
+HT-32-3,vent and relief,51.000,-231.000,30.750,0,0,1,300,0.8,P: jacket; DN assumed
+HT-32-4,"liquid outlet, fill and feed",-61.500,-281.500,-31.950,0,0,-1,1000,1.5,P: plumb_cryo
+HT-32-4,vent and relief,-61.500,-281.500,31.750,0,0,1,300,0.8,P: jacket; DN assumed
+HT-32-5,"liquid outlet, fill and feed",-58.500,-252.500,-30.450,0,0,-1,1000,1.5,P: plumb_cryo
+HT-32-5,vent and relief,-58.500,-252.500,30.250,0,0,1,300,0.8,P: jacket; DN assumed
+HT-32-6,"liquid outlet, fill and feed",-51.000,-231.000,-30.950,0,0,-1,1000,1.5,P: plumb_cryo
+HT-32-6,vent and relief,-51.000,-231.000,30.750,0,0,1,300,0.8,P: jacket; DN assumed
+OT-21-1,liquid outlet and fill,-26.000,-288.600,11.688,0,0,-1,400,0.8,"P: place, jacket; end moved to the jacket"
+OT-21-1,vent and relief,-26.000,-288.600,29.312,0,0,1,200,0.6,"P: place, jacket; DN assumed"
+OT-21-2,liquid outlet and fill,0.000,-288.600,11.688,0,0,-1,400,0.8,"P: place, jacket; end moved to the jacket"
+OT-21-2,vent and relief,0.000,-288.600,29.312,0,0,1,200,0.6,"P: place, jacket; DN assumed"
+OT-21-3,liquid outlet and fill,26.000,-288.600,11.688,0,0,-1,400,0.8,"P: place, jacket; end moved to the jacket"
+OT-21-3,vent and relief,26.000,-288.600,29.312,0,0,1,200,0.6,"P: place, jacket; DN assumed"
+OT-32-1,liquid outlet and fill,-29.000,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-1,vent and relief,-29.000,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-2,liquid outlet and fill,-14.500,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-2,vent and relief,-14.500,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-3,liquid outlet and fill,0.000,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-3,vent and relief,0.000,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-4,liquid outlet and fill,14.500,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-4,vent and relief,14.500,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-5,liquid outlet and fill,29.000,-284.600,-34.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-5,vent and relief,29.000,-284.600,-22.300,0,0,1,200,0.56,P: first point of its route
+OT-32-6,liquid outlet and fill,-21.750,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-6,vent and relief,-21.750,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-7,liquid outlet and fill,-7.250,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-7,vent and relief,-7.250,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-8,liquid outlet and fill,7.250,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-8,vent and relief,7.250,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route
+OT-32-9,liquid outlet and fill,21.750,-285.600,-23.500,0,0,-1,250,0.45,P: first point of its route
+OT-32-9,vent and relief,21.750,-284.600,-11.300,0,0,1,200,0.56,P: first point of its route

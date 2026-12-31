@@ -1,0 +1,145 @@
+"""The jump drive as solids: ring in 24 segments, clamps, turning hoops, cage, saddles, arms. Sizes from halls.JUMP; sections from S-141 (cad/struct_jump.py) and source/build_jump_drive.py.
+usage: python jump_ring.py      writes step/jump_ring.step and jump_ring_mass.csv"""
+from kit import *
+MAT.setdefault('PTFE on steel', (6500., (.80, .80, .72)))
+H = halls.JUMP; Y, Z, R, RC, F, HX = (H[k] for k in ('y', 'z', 'R', 'r', 'z0', 'hx')); O = (0, Y, Z); AX = (0, 1, 0); N = 24; ST = 2*pi/N
+P = lambda a, r, d=0.: (r*math.cos(a), Y+d, Z+r*math.sin(a))                              # angle from starboard upwards, distance from the axis, distance forward
+spin = lambda k, n: [rot(O, AX, -2*pi*i/n) for i in range(k)]
+# ---- section of the coil, radii from its middle. Assumed: 2,475 t of fibre, the rest is what fits inside the case of the model
+BORE, CASE, CASE_T, BAND = .30, RC-.12, .04, RC-.02; FIBRE = 2475/1.6/(1-24*.024/(2*pi*H['R']))      # m3 of fibre; owner, 31 December: "Keep today's ring size", so 2,475 t at 500 MPa and the wheels feed the rest of the 2.32 TJ through the ring during the jump
+R_F = CASE-CASE_T; R_W = math.sqrt(R_F**2-FIBRE/(2*pi*R*pi))
+def torus(r, a0, a1, R=R):                                                                      # piece of a round bar bent round the axis of the ring
+    from OCP.gp import gp_Circ; e = BRepBuilderAPI_MakeEdge(gp_Circ(gp_Ax2(pt(P(a0, R)), gp_Dir(-math.sin(a0), 0, math.cos(a0))), r*K)).Edge(); f = BRepBuilderAPI_MakeFace(BRepBuilderAPI_MakeWire(e).Wire(), True).Face()
+    return BRepPrimAPI_MakeRevol(f, gp_Ax1(pt(O), gp_Dir(0, -1, 0)), a1-a0).Shape()
+def octagon(ap, a, R=R): c = ap/math.cos(pi/8); return [P(a, R+c*math.cos(pi*(k+.5)/4), c*math.sin(pi*(k+.5)/4)) for k in range(8)]
+def octring(ap, a0, a1, R=R): return BRepPrimAPI_MakeRevol(face(octagon(ap, a0, R)), gp_Ax1(pt(O), gp_Dir(0, -1, 0)), a1-a0).Shape()
+def ring(): 
+    j = .012/R; a0, a1 = -ST/2+j, ST/2-j; g = .55/R; A0, A1 = -ST/2+g, ST/2-g; L = []
+    L.append(Part('Winding pack', cut(torus(R_W, a0, a1), torus(BORE, a0, a1)), 'winding pack', spin(N, N)))
+    L.append(Part('Bands of carbon fibre', cut(torus(R_F, a0, a1), torus(R_W, a0, a1)), 'carbon fibre', spin(N, N)))
+    L.append(Part('Case', cut(torus(CASE, a0, a1), torus(R_F, a0, a1)), 'steel S690QL', spin(N, N)))
+    bands = []
+    for q in range(9): u = A0+(A1-A0)*(q+.5)/9; w = .011; bands.append(cut(torus(BAND, u-w, u+w), torus(CASE, u-w, u+w)))
+    L.append(Part('Cooling bands of one segment', compound(bands), 'copper', spin(N, N)))
+    w = .62/R; e = ST/2; L.append(Part('Clamp', cut(octring(RC+.56, e-w, e+w), torus(CASE+.001, e-w, e+w)), 'steel S690QL', spin(N, N))); return L
+# ---- second coil round the first, against its field. Owner, 31 December: "Add second winding". Built for 0.28 TJ, runs at 0.17 TJ: the second calculation of the drawings set gives 9 % more pull, and the rest is reserve. Currents 1 to QC, so that the far field nearly cancels; forces from ring_options.py; fibre at 500 MPa; same current density, case and cooling as the ring
+import ring_options as RO
+E2, R2, QC = .28, 34., .654; FO = RO.case(E2, QC, R2); W2 = math.sqrt((R_W**2-BORE**2)*QC+.2**2); F2 = math.sqrt(W2**2+FO['F2']/500/pi/(1-24*.030/(2*pi*R2))); C2 = F2+CASE_T; B2 = C2+.062; AP2 = math.ceil((B2+.38)*50)/50; LW, LL, LR = 1.6, 1.0, (R+RC+.56+R2-AP2)/2      # radii of winding, fibre, case, bands, clamp; link: width along the ship, half length, radius of its middle
+def outer():
+    j = .015/R2; a0, a1 = -ST/2+j, ST/2-j; g = .55/R2; A0, A1 = -ST/2+g, ST/2-g; t = lambda q, a=a0, b=a1: torus(q, a, b, R2); s = spin(N, N); w = .62/R2; e = ST/2; bands = []
+    for q in range(11): u = A0+(A1-A0)*(q+.5)/11; bands.append(cut(t(B2, u-.011, u+.011), t(C2, u-.011, u+.011)))
+    L = [Part('Outer coil, winding pack', cut(t(W2), t(.2)), 'winding pack', s), Part('Outer coil, bands of carbon fibre', cut(t(F2), t(W2)), 'carbon fibre', s), Part('Outer coil, case', cut(t(C2), t(F2)), 'steel S690QL', s, (.35, .55, .80)),
+         Part('Outer coil, cooling bands of one segment', compound(bands), 'copper', s), Part('Outer coil, clamp', cut(octring(AP2, e-w, e+w, R2), t(C2+.001, e-w, e+w)), 'steel S690QL', s)]
+    q = lambda r, x: (x, Y-LW/2, Z-r); n = 9; b = LW/n; slot = lambda i, pts: move((0, i*b+.004, 0)); half = spin(N, N); half = [rot(O, AX, ST/2).Multiplied(m) for m in half]      # drawn at the lowest point, x along the ring
+    lug = [(LR-1.3, -.60), (LR-1.3, -.08), (LR-1.0, -.10), (LR-.17, -.77), (LR+.19, -.80), (LR+.19, -1.21), (LR-.17, -1.23), (LR-1., -.62)]; hole = lambda x: cyl((x, Y-LW/2-.02, Z-LR), (x, Y+LW/2+.02, Z-LR), .102)
+    def plates(pts, idx, x): one = prism([q(*p) for p in pts], (0, b-.008, 0)); return cut(compound([one.Moved(TopLoc_Location(slot(i, 0))) for i in idx]), hole(x))
+    inn = cut(plates(lug, range(1, n, 2), -LL), revolve(octagon(RC+.56, 0), O, AX)); out = cut(plates([(2*LR-r, -x) for r, x in lug], range(1, n, 2), LL), revolve(octagon(AP2, 0, R2), O, AX))
+    ends = compound([plates([(LR+.18*math.cos(k*pi/8), e*LL+.18*math.sin(k*pi/8)) for k in range(16)]+[], range(0, n, 2), e*LL) for e in (-1, 1)])
+    neck = [box((e*LL-.12*0+(.0 if e < 0 else -.30), Y-LW/2+i*b+.004, Z-LR-.10), (e*LL+(.30 if e < 0 else 0), Y-LW/2+(i+1)*b-.004, Z-LR+.10)) for e in (-1, 1) for i in range(0, n, 2)]; neck = cut(cut(compound(neck), compound([cyl((e*LL, Y-1, Z-LR), (e*LL, Y+1, Z-LR), .18) for e in (-1, 1)])), hole(-LL))
+    body = compound([box((-.70, Y-LW/2, Z-LR+e*.10-.015), (.70, Y+LW/2, Z-LR+e*.10+.015)) for e in (-1, 1)]+[box((e*.685-.015, Y-LW/2, Z-LR-.085), (e*.685+.015, Y+LW/2, Z-LR+.085)) for e in (-1, 1)])
+    G = 'steel S690QL'; return L+[Part('Link, lugs on the ring', inn, G, half, (.25, .25, .30)), Part('Link, lugs on the outer coil', out, G, half, (.25, .25, .30)), Part('Link, strut', compound([ends, neck, body]), G, half, (.85, .25, .20)), Part('Link, pin', compound([cyl((e*LL, Y-LW/2-.015, Z-LR), (e*LL, Y+LW/2+.015, Z-LR), .10) for e in (-1, 1)]), G, half, (.9, .9, .9))]
+# ---- hoops and cage
+HO = H['hoops']; VANES = 24
+def hoopshell(r, y, t=.012):
+    q = lambda a, b, c, d: [(a, Y+y+c, Z), (b, Y+y+c, Z), (b, Y+y+d, Z), (a, Y+y+d, Z)]; return cut(revolve(q(r-.1, r+.8, -1, 1), O, AX), revolve(q(r-.1+t, r+.8-t, -1+t, 1-t), O, AX))
+def swept(r, y, j): return revolve([(r-.1-(.75-.12*j), Y+y-.75, Z), (r-.1, Y+y-1, Z), (r+.8, Y+y-1, Z), (r+.8, Y+y+1, Z), (r-.1, Y+y+1, Z), (r-.1-(.75-.12*j), Y+y+.75, Z)], O, AX)      # all the room a hoop takes when it turns
+def bar(a, b, w, h, side, t=None):
+    """square bar or box from a to b; w across (along side), h the other way"""
+    n = lambda v: [c/math.sqrt(sum(q*q for q in v)) for c in v]; x = lambda p, q: [p[1]*q[2]-p[2]*q[1], p[2]*q[0]-p[0]*q[2], p[0]*q[1]-p[1]*q[0]]
+    u = n([q-p for p, q in zip(a, b)]); s = n(side); v = x(u, s)
+    f = lambda w, h: prism([[a[i]+s[i]*w/2*i0+v[i]*h/2*i1 for i in range(3)] for i0, i1 in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [q-p for p, q in zip(a, b)]); return cut(f(w, h), f(w-2*t, h-2*t)) if t else f(w, h)
+STEP = 1.5                                                                                 # the arms run level this far before and behind a hoop, so that it clears them
+def way(stepped=True): return [(3.10, R-1.5)]+[(y+e, r+1.75) for y, r in HO for e in ((-STEP, STEP) if stepped and y != HO[-1][0] else (-STEP, 0) if stepped else (0,))]
+def arm(d, stepped=True, t=.02): w = way(stepped); s = (0, 0, 1); return [bar(P(0, r0, d*d0), P(0, r1, d*d1), .64, .64, s, t) for (d0, r0), (d1, r1) in zip(w, w[1:])]
+PW, PT = .50, .06                                                                          # each arm ends in a post along the radius, which slides in a sleeve on the clamp: ring and cage grow and shrink apart, eight posts a side keep the middle
+def post(d): b = lambda h, r0, r1: box((r0, min(d*(3.05-h), d*(3.05+h))+Y, Z-h), (r1, max(d*(3.05-h), d*(3.05+h))+Y, Z+h)); return cut(b(PW/2, R-1.9, R+.6), b(PW/2-PT, R-1.84, R+.54)), b(PW/2, R-1.9, R+.6)
+def guide(d):
+    g, t = PW/2+.006, .06; b = lambda y0, y1, h: box((R-.9, Y+min(d*y0, d*y1), Z-h), (R+.4, Y+max(d*y0, d*y1), Z+h)); return cut(cut(b(2.4, 3.05+g+t, g+t), box((R-2, Y+min(d*(3.05-g), d*(3.05+g)), Z-g), (R+2, Y+max(d*(3.05-g), d*(3.05+g)), Z+g))), revolve(octagon(RC+.561, 0), O, AX))
+def machine():
+    L = []
+    for j, (y, r) in enumerate(HO):
+        sides = [gp_Trsf(), move((0, -2*y, 0))]; L.append(Part(f'Hoop {j+1}', hoopshell(r, y), 'steel S690QL', sides))
+        v = box((r-.1-(.75-.12*j), Y+y-.75, Z-.10), (r-.1, Y+y+.75, Z+.10)); L.append(Part(f'Vane of hoop {j+1}', v, 'copper', [m.Multiplied(t) for m in sides for t in spin(VANES, VANES)]))
+        o = [(r+1.1, Y+y-1.25, Z-1.1), (r+1.6, Y+y+1.25, Z+1.1)]; g = .025; pad = cut(box(*o), box([c+g for c in o[0]], [c-g for c in o[1]])); half = rot(O, AX, pi/8); L.append(Part(f'Magnet housing of hoop {j+1}', pad, 'steel S690QL', [m.Multiplied(half).Multiplied(t) for m in sides for t in spin(8, 8)]))
+        q = lambda a, b, h: [(a, Y+y-h, Z), (b, Y+y-h, Z), (b, Y+y+h, Z), (a, Y+y+h, Z)]; L.append(Part(f'Tie ring {j+1}', cut(revolve(q(r+1.75-.16, r+1.75+.16, .16), O, AX), revolve(q(r+1.75-.144, r+1.75+.144, .144), O, AX)), 'steel S690QL', sides))
+    for d in (-1, 1): L.append(Part(f'Cage arm {"aft" if d < 0 else "fore"}', compound([post(d)[0]]+[cut(q, post(d)[1]) for q in arm(d)]), 'steel S690QL', [rot(O, AX, pi/8).Multiplied(t) for t in spin(8, 8)])); L.append(Part(f'Guide of a cage arm {"aft" if d < 0 else "fore"}', guide(d), 'steel S690QL', [rot(O, AX, pi/8).Multiplied(t) for t in spin(8, 8)], (.80, .45, .15)))
+    return L
+# ---- saddles and arms to the walls, plates of S-141
+ARM_Z = 12.; AP = RC+.56; L0 = 5.6; HW, AJ, ROWS, SY = .95, .42, (-1.7, 0, 1.7), 2.3; GROW = 500e6/165e9*R2; GN, ACC = 1.10*9.81, .5; TR = .55; PJ, HJ, JH, STROKE = .285, .375, 1.0, .30      # saddles and arms hold the outer coil, the links hold the ring; half length of a shoe, places of its jacks; growth of the outer coil at full charge; jacks: piston and housing radius, height at rest, stroke
+QS = [1.5*ST, 2.5*ST]; XC = [(R2+AP2)*math.sin(q) for q in QS]; ZT = [Z-(R2+AP2+.02)*math.cos(q)-.62*math.sin(q)-.35 for q in QS]; ZB = [z-.06-JH for z in ZT]; OFF = [GROW*math.sin(q)/2 for q in QS]; SX = sum(XC+OFF)/2      # the two clamps over a saddle: middle, underside of the shoe, top of the saddle, half the way of the slide
+JACKS = [(k, XC[k]+OFF[k]+a, y+b) for k in (0, 1) for a in (-AJ, AJ) for y in ROWS for b in (0,)]
+def solids(s):
+    from OCP.TopExp import TopExp_Explorer; from OCP.TopAbs import TopAbs_SOLID; e = TopExp_Explorer(s, TopAbs_SOLID); out = []
+    while e.More(): out.append(e.Current()); e.Next()
+    return out
+def carry(R=R2, AP=AP2):
+    ap = AP+.02; whole = revolve(octagon(ap, 0, R), O, AX); more = revolve(octagon(ap+.10, 0, R), O, AX); L = []; t = .04; mirror = rot(O, (0, 0, 1), pi); two = [gp_Trsf(), mirror]; S6 = 'steel S690QL'
+    a, b = SX-L0, SX+L0; xs = (XC[0]+OFF[0]+XC[1]+OFF[1])/2; f = F+1.
+    poly = lambda y, g, h: prism([(a+g, y, f-h), (b-g, y, f-h), (b-g, y, ZB[1]-g), (xs+g, y, ZB[1]-g), (xs+g, y, ZB[0]-g), (a+g, y, ZB[0]-g)], (0, 1.6-2*g, 0)); body = []
+    for yy in ROWS:                                                              # box with a step, plates across it under each row of jacks and at the step
+        body.append(cut(poly(Y+yy-.8, 0, 0), poly(Y+yy-.8+t, t, .5)))
+        for k in (0, 1):
+            for e in (-AJ, AJ): x = XC[k]+OFF[k]+e; body.append(box((x-.02, Y+yy-.8+t, f), (x+.02, Y+yy+.8-t, ZB[k]-t)))
+            x = XC[k]+OFF[k]; body += [box((x-.28, Y+yy-.02, max(f, ZB[k]-1.5)), (x+.28, Y+yy+.02, ZB[k]-t)), box((x-HW, Y+yy-.8, ZB[k]), (x+HW, Y+yy+.8, ZB[k]+.10))]
+        body.append(box((xs+.0, Y+yy-.8+t, f), (xs+t, Y+yy+.8-t, ZB[0]-t)))
+    L += [Part('Saddle, foot', boxed((SX-7, Y-4.2, F), (SX+7, Y+4.2, f), .06, (10, 7), 2), S6, two), Part('Saddle, three boxes', compound(body), S6, two)]
+    for k in (0, 1):
+        x, z = XC[k], ZT[k]; o = cut(box((x-HW, Y-SY, z), (x+HW, Y+SY, z+1.6)), whole); w = 2*SY/12
+        for n in range(12): o = cut(o, cut(box((x-HW+.05, Y-SY+w*n+.02, z+.12), (x+HW-.05, Y-SY+w*(n+1)-.02, z+2.4)), more))
+        big = lambda s: max(solids(s), key=vol); cl = revolve(octagon(AP+.02+1.6, 0, R), O, AX); o = common(o, cl); L.append(Part(f'Shoe {k+1} under a clamp', big(o), S6, two)); L.append(Part(f'Slide plate {k+1}', box((x-HW, Y-SY, z-.06), (x+HW, Y+SY, z)), 'PTFE on steel', two, (.80, .80, .72)))
+    # stops along the ship beside the shoes; ties against lifting, from the foot to the clamps, with a pull cylinder that follows the growth
+    for k in (0, 1):
+        q = QS[k]; xr, zr = (R+TR)*math.sin(q), Z-(R+TR)*math.cos(q); xa_, xb_ = xr+.25, XC[k]+.90; st, lg, cy, rd = [], [], [], []
+        for e in (-1, 1):
+            bx = lambda x0, x1, y0, y1, z0, z1: box((x0, Y+min(e*y0, e*y1), z0), (x1, Y+max(e*y0, e*y1), z1)); zt = ZT[k]+.35
+            st += [cut(bx(xa_, xb_, 2.32, 2.68, ZB[k]+.10, zt), bx(xa_+.06, xb_-.06, 2.38, 2.62, ZB[k]+.16, zt-.06)), bx(xa_, xb_, 2.50, 2.68, ZB[k]-1., ZB[k]+.10)]
+            lg.append(cut(cut(bx(xr-.13, xr+.13, 1.80, 2.92, zr-.2, zr+.2), bx(xr-.05, xr+.05, 2.60, 3.0, zr-.3, zr+.3)), cyl((xr-.2, Y+e*2.76, zr), (xr+.2, Y+e*2.76, zr), .051)))
+            cy.append(cut(cyl((xr, Y+e*2.76, f), (xr, Y+e*2.76, f+.90), .20), fuse(cyl((xr, Y+e*2.76, f+.06), (xr, Y+e*2.76, f+.82), .161), cyl((xr, Y+e*2.76, f+.8), (xr, Y+e*2.76, f+1), .046))))
+            rd += [cut(fuse(cyl((xr, Y+e*2.76, f+.45), (xr, Y+e*2.76, zr-.05), .045), cyl((xr, Y+e*2.76, f+.45), (xr, Y+e*2.76, f+.57), .160), cyl((xr-.045, Y+e*2.76, zr), (xr+.045, Y+e*2.76, zr), .11)), cyl((xr-.2, Y+e*2.76, zr), (xr+.2, Y+e*2.76, zr), .051)), cyl((xr-.14, Y+e*2.76, zr), (xr+.14, Y+e*2.76, zr), .05)]
+        L += [Part(f'Stop {k+1} along the ship', compound(st), S6, two, (.80, .45, .15)), Part(f'Tie {k+1}, lug on the clamp', cut(compound(lg), revolve(octagon(AP+.001, 0, R), O, AX)), S6, two), Part(f'Tie {k+1}, pull cylinder', compound(cy), S6, two, (.30, .45, .60)), Part(f'Tie {k+1}, rod and pin', compound(rd), S6, two, (.85, .25, .20))]
+    at = [move((x, Y+y, ZB[k]+.10)) for k, x, y in JACKS]; at = at+[mirror.Multiplied(m) for m in at]; h = JH-.10
+    L.append(Part('Jack, housing', cut(cyl((0, 0, 0), (0, 0, h-.12), HJ), cyl((0, 0, .10), (0, 0, h), PJ+.001)), S6, at, (.30, .45, .60))); L.append(Part('Jack, piston', cyl((0, 0, .10+STROKE), (0, 0, h), PJ), S6, at, (.70, .74, .78)))
+    x = lambda z: math.sqrt((R+AP+.02)**2-z*z); four = [m.Multiplied(q) for m in two for q in (gp_Trsf(), rot(O, (1, 0, 0), pi))]; xa = x(ARM_Z+.35)+.5
+    L.append(Part('Arm to the side wall', compound([bar((xa+.40, Y, Z+ARM_Z), (HX-.7, Y, Z+ARM_Z), .7, 1., (0, 0, 1), .04), box((xa+1.6, Y-.46, Z+ARM_Z-.31), (xa+1.68, Y+.46, Z+ARM_Z+.31))]), 'steel S690QL', four))
+    zz = Z+ARM_Z; sl = cut(box((xa, Y-.57, zz-.52), (xa+1.4, Y+.57, zz+.52)), box((xa+.06, Y-.52, zz-.47), (xa+2, Y+.52, zz+.47))); L.append(Part('Sleeve of a shoe, slides on the arm', sl, 'steel S690QL', four, (.55, .35, .60)))
+    L.append(Part('Jack in an arm', compound([cut(cyl((xa+.06, Y, zz), (xa+.90, Y, zz), .25), cyl((xa+.14, Y, zz), (xa+1, Y, zz), .201)), cyl((xa+.14+.30, Y, zz), (xa+1.6, Y, zz), .20)]), 'steel S690QL', four, (.30, .45, .60)))
+    a0, a1 = math.asin((ARM_Z-.55)/(R+AP)), 1.5*ST+.62/R; w = [P(a0, R+AP+.02), P(a1, R+AP+.02)]; shoe = cut(prism([(q[0]-1, Y-1.0, q[2]) for q in w]+[(x(ARM_Z+.35)+.5, Y-1.0, w[1][2]), (x(ARM_Z+.35)+.5, Y-1.0, w[0][2])], (0, 2., 0)), revolve(octagon(AP+.02, 0, R), O, AX)); 
+    S = solids(shoe)
+    L.append(Part('Shoe between arm and clamp', max(S, key=lambda s: cog(s)[0]), 'steel S690QL', four)); L.append(Part('Wall plate of an arm', boxed((HX-.7, Y-2.3, Z+ARM_Z-1.7), (HX, Y+2.3, Z+ARM_Z+1.7), .04, (5, 4), 0), 'steel S690QL', four)); return L
+YC = AP2+.35+3.2                                                                          # middle of a crane from the plane of the coils, nearest place
+def cranes():
+    at = [move((0, e*YC, 0)) for e in (-1, 1)]; g = [cut(box((-36.3, Y+e*2.4-.45, 32.5), (36.3, Y+e*2.4+.45, 36.5)), box((-36.26, Y+e*2.4-.41, 32.54), (36.26, Y+e*2.4+.41, 36.46))) for e in (-1, 1)]
+    tr = [box((7, Y-2.85, 36.56), (11, Y+2.85, 36.62)), box((7, Y-2.85, 36.90), (11, Y+2.85, 36.95))]+[box((7+i, Y-2.85, 36.62), (7.04+i, Y+2.85, 36.90)) for i in (0, .98, 1.98, 2.98, 3.96)]
+    cl = [fuse(box((min(e*36.50, e*36.56), Y+q-.4, 34.55), (max(e*36.50, e*36.56), Y+q+.4, 35.62)), box((min(e*36.50, e*36.85), Y+q-.4, 34.55), (max(e*36.50, e*36.85), Y+q+.4, 34.64))) for e in (-1, 1) for q in (-2.4, 2.4)]
+    return [Part('Crane, trolley frame', compound(tr), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, claws under the rail', compound(cl), 'steel S690QL', at, (.80, .45, .15)), Part('Crane, two girders', compound(g), 'steel S690QL', at, (.95, .76, .20)), Part('Crane, end trucks', compound([cut(box((e*36.86-.55, Y-3.2, 35.62), (e*36.86+.55, Y+3.2, 36.5)), box((e*36.86-.52, Y-3.17, 35.65), (e*36.86+.52, Y+3.17, 36.47))) for e in (-1, 1)]), 'steel S690QL', at, (.40, .40, .45))]
+def build(): return ring(), outer(), machine(), carry(), cranes()
+if __name__ == '__main__':
+    A, D, B, C, E = build(); ALL = A+D+B+C+E; print('Jump drive'); m, c = schedule('jump_ring', ALL); mr, md, mb, mc, me = (total(q)[0] for q in (A, D, B, C, E)); print(f'  ring {mr:,.0f} t, second coil with links {md:,.0f}, hoops and cage {mb:,.0f}, saddles and arms {mc:,.0f}, girders of two cranes {me:,.0f}')
+    from generators import overlaps
+    bad = []; by = lambda n, L=ALL: [p for p in L if p.name.startswith(n)]
+    def check(what, value, ok): print('  ', 'ok  ' if ok else 'FAIL', what, value, flush=True); ok or bad.append(what)
+    fib = by('Outer coil, bands')[0].m*N; check('fibre of the outer coil', f'{fib:,.0f} t, field needs {FO["F2"]/500*2*pi*R2*1.6:,.0f}; {FO["F2"]:,.0f} MN round the coil', fib >= .999*FO['F2']/500*2*pi*R2*1.6)
+    print(f'   {E2} TJ in both coils, currents 1 to {QC}; 0.5 mT at {FO["ax"]:.0f} m on the axis, {FO["sd"]:.0f} sideways; {FO["kJ"]:.0f} kJ/kg in a quench; radii of the outer coil: winding {W2:.3f}, fibre {F2:.3f}, case {C2:.3f}, bands {B2:.3f}, clamps {AP2:.2f}'); check('ring pressed inwards', f'{-FO["F1"]:.0f} MN round it, {-FO["F1"]/RO.FIB1:.0f} MPa if the fibre bears it alone', FO['F1'] < 0)
+    gs = HX-R2-AP2; gf = Z-R2-AP2-F; gc = H['z1']-Z-R2-AP2; check('outer coil in the hall', f'{gs:.2f} m to the side walls, {gf:.2f} to the floor, {gc:.2f} to the ceiling; walkway {gs-GROW:.2f} at full charge', gs-GROW > 1.6 and gf > .5 and gc > .5)
+    cage = compound([p.all() for p in by('Cage')+by('Magnet')+by('Tie')])
+    for j, (y, r) in enumerate(HO):
+        for d in (-1, 1): g = gap(swept(r, d*y, j), cage); check(f'hoop {j+1} {"aft" if d < 0 else "fore"} turns free of the cage', f'{g:.3f} m', g > .1)
+    G_ = by('Guide'); g = min(gap(a.all(), b.all()) for a, b in zip(by('Cage arm'), G_)); check('posts slide in the guides', f'gap {g*1e3:.0f} mm, 200 mm of way each way', .003 < g < .01); g = min(gap(p.all(), q.all()) for p in by('Cage arm') for q in by('Clamp')+by('Bands')); check('arms and posts clear of the ring', f'{g:.2f} m', g > .1); o_ = overlaps([Part(p.name, p.shape, 'steel S690QL', p.at) for p in G_+by('Clamp')+by('Cage arm')]); check('guides clear of clamps and arms', len(o_), not o_)
+    Q_ = 1.35*mb*GN/8/1e3; MB_ = Q_*(HO[0][0]-3.05)/2; wb = (.64**4-.60**4)/12/.32; check('cage arms carry the cage', f'{Q_:.1f} MN across an arm at 1.10 g, arm {MB_/wb:.0f} MPa, post {MB_/(2*(PW-PT)**2*PT):.0f} in shear, limits 627 and 362', MB_/wb < 627 and MB_/(2*(PW-PT)**2*PT) < 362); sh = .003*R; check('way of the guides', f'{sh*1e3:.0f} mm if the ring cools to 20 K and the cage stays warm, {-FO["F1"]/RO.FIB1/165e3*R*1e3:.0f} mm at 0.28 TJ', sh+.03 < .2)
+    clamps = by('Outer coil, clamp')[0].all(); g = gap(clamps, compound([p.all() for p in by('Shoe 1')+by('Shoe 2')])); check('clamps rest on the shoes', f'gap {g*1e3:.0f} mm', .001 < g < .03)
+    g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)
+    g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in E); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)
+    g = min(gap(p.all(), by('Clamp')[0].all()) for p in E); check('cranes pass the ring', f'{g:.2f} m', g > .3)
+    MO = mr+md+mb; W = MO*GN/2/1e3; nj = 4*len(ROWS); NJ = W*1.35*1.25/nj; pj = NJ/(pi*PJ**2); sn = [math.sin(q) for q in QS]; cs = [math.cos(q) for q in QS]; print(f'   a saddle carries {W:.0f} MN at 1.10 g; friction of the slides {.05*W:.1f} MN at 5 %')
+    check(f'jacks, {nj} to a saddle, joined', f'{NJ:.1f} MN each with 1.35 and 1.25, {pj:.0f} MPa oil, wall {pj*PJ/(HJ-PJ):.0f} MPa', pj < 50 and pj*PJ/(HJ-PJ) < 300); cr = NJ/(4*HJ*.04); check('plates of the box under a jack', f'{cr:.0f} MPa', cr < 300)
+    print(f'   the outer coil grows by up to {GROW*1e3:.0f} mm in radius at full charge, {2*pi*GROW/N*1e3:.0f} mm in a segment'); check('joints of the outer coil', '30 mm open', 2*pi*GROW/N < .029); check('stroke of the jacks', f'{GROW*cs[0]*1e3:.0f} of {STROKE*1e3:.0f} mm', GROW*cs[0] < STROKE)
+    for k in (0, 1): e = PJ+AJ+OFF[k]; check(f'shoe {k+1} slides {GROW*sn[k]*1e3:.0f} mm and stays over its pistons', f'{(HW-e)*1e3:.0f} mm to spare', e < HW)
+    HA = 1.35*MO*.5; ph = HA/2/(pi*.20**2)/1e3; check('jacks in the arms, 0.5 m/s2 across', f'{HA/2:,.0f} kN, {ph:.0f} MPa', ph < 50)
+    FA = 1.35*MO*ACC/1e3; FS = FA/4; h = ZT[0]+.15-ZB[0]-.10; b_ = min(XC[k]+.90-(R2+TR)*math.sin(QS[k])-.25 for k in (0, 1)); WS = (b_*.36**3-(b_-.12)*.24**3)/12/.18
+    check('stops along the ship, 0.5 m/s2', f'{FA:.1f} MN in all, {FS:.1f} each, {FS*h/WS:.0f} MPa at their foot', FS*h/WS < 300); FT = FA*1.0/8; check('ties against lifting', f'{FT:.2f} MN each, rod {FT/(pi*.045**2):.0f} MPa, oil {FT/(pi*(.16**2-.045**2)):.0f} MPa, pin {FT/2/(pi*.05**2):.0f} in shear, lug {FT*.82/(.16*.4**2/6):.0f}', FT/(pi*.045**2) < 450 and FT*.82/(.16*.4**2/6) < 450); check('cylinders follow the coil', f'{GROW*cs[0]*1e3:.0f} of 390 mm down', GROW*cs[0] < .35)
+    g = min(gap(by(f'Stop {k+1}')[0].all(), by(f'Shoe {k+1} under')[0].all()) for k in (0, 1)); check('stops beside the shoes', f'gap {g*1e3:.0f} mm', .005 < g < .03); T_ = compound([p.all() for p in by('Tie 1')+by('Tie 2') if 'lug' not in p.name]); g = min(gap(T_, p.all()) for p in by('Outer coil, bands')+by('Outer coil, clamp')+by('Shoe')+by('Stop')); check('rods clear of coil, shoes and stops', f'{g:.2f} m', g > .02)
+    NL = 1.35*(mr+mb)*GN/12/1e3; k1 = 1/(2*LL/(80e9*LW*.06)+(2*LL)**3/(12*206e9*.06*LW**3/12))/1e9; b = LW/9-.008; check('links hold the coils in one plane', f'{24*k1:.0f} MN/mm without pins and lugs, needed more than {FO["k"]:.2f}', 24*k1 > 10*FO['k'])
+    check('links carry the ring', f'{NL:.1f} MN in the most loaded: strut {NL/(LW*.06):.0f} MPa, necks {NL/(5*b*.20):.0f}, pin {NL/8/(pi*.1**2):.0f} in shear, lugs {NL*.83/(4*b*.52**2/6):.0f} in bending, limit 627', NL*.83/(4*b*.52**2/6) < 627 and NL/(LW*.06) < 627); rel = GROW-FO['F1']/RO.FIB1/165e3*R; print(f'   the coils move {rel*1e3:.0f} mm apart in radius; the struts turn by {math.degrees(rel/2/LL):.1f} degrees')
+    from OCP.gp import gp_Trsf as _T; one = lambda p: Part(p.name, p.shape, p.rho if isinstance(p.rho, str) else 'steel S690QL', p.at[:max(1, len(p.at)//2)]); o_ = overlaps([one(p) for p in C]); [print('     ', *q) for q in o_]; check('no two parts of the saddles and arms in the same place', len(o_), not o_)
+    K_ = [Part(p.name, p.shape, 'steel S690QL', p.at[:1]) for p in by('Link')]+[Part(p.name, p.shape, 'steel S690QL', p.at) for p in by('Clamp')+by('Outer coil, clamp')]; o_ = overlaps(K_); [print('     ', *q) for q in o_]; check('links clear of each other and the clamps', len(o_), not o_)
+    print('failed:', bad or 'none'); None if os.environ.get('NOSTEP') or bad else print(write('jump_ring', ALL)); sys.exit(bool(bad))

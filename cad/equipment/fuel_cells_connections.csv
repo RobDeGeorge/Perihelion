@@ -1,0 +1,299 @@
+tag,connection,x,y,z,dir x,dir y,dir z,DN
+EPU-A/1,Product water,84.026,297.074,-1.800,0,0,1,20
+EPU-A/1,"Cooling water in, 55 degC",83.867,297.166,-1.800,0,0,1,50
+EPU-A/1,"Cooling water out, 70 degC",83.613,297.332,-1.800,0,0,1,50
+EPU-A/1,"Hydrogen, 5 bar",83.399,297.490,-1.800,0,0,1,25
+EPU-A/1,"Oxygen, 5 bar",83.264,297.602,-1.800,0,0,1,20
+EPU-A/1,Vent of hydrogen side,83.123,297.732,-1.800,0,0,1,20
+EPU-A/2,Product water,79.307,310.573,-1.800,0,0,1,20
+EPU-A/2,"Cooling water in, 55 degC",79.148,310.665,-1.800,0,0,1,50
+EPU-A/2,"Cooling water out, 70 degC",78.894,310.831,-1.800,0,0,1,50
+EPU-A/2,"Hydrogen, 5 bar",78.680,310.989,-1.800,0,0,1,25
+EPU-A/2,"Oxygen, 5 bar",78.545,311.101,-1.800,0,0,1,20
+EPU-A/2,Vent of hydrogen side,78.404,311.231,-1.800,0,0,1,20
+EPU-A/3,Product water,79.942,292.615,-1.800,0,0,1,20
+EPU-A/3,"Cooling water in, 55 degC",80.035,292.774,-1.800,0,0,1,50
+EPU-A/3,"Cooling water out, 70 degC",80.200,293.028,-1.800,0,0,1,50
+EPU-A/3,"Hydrogen, 5 bar",80.358,293.243,-1.800,0,0,1,25
+EPU-A/3,"Oxygen, 5 bar",80.470,293.377,-1.800,0,0,1,20
+EPU-A/3,Vent of hydrogen side,80.601,293.518,-1.800,0,0,1,20
+EPU-A/4,Product water,78.479,295.102,-1.800,0,0,1,20
+EPU-A/4,"Cooling water in, 55 degC",78.638,295.009,-1.800,0,0,1,50
+EPU-A/4,"Cooling water out, 70 degC",78.892,294.844,-1.800,0,0,1,50
+EPU-A/4,"Hydrogen, 5 bar",79.106,294.686,-1.800,0,0,1,25
+EPU-A/4,"Oxygen, 5 bar",79.241,294.574,-1.800,0,0,1,20
+EPU-A/4,Vent of hydrogen side,79.382,294.443,-1.800,0,0,1,20
+EPU-A/5,Product water,78.049,296.329,-1.800,0,0,1,20
+EPU-A/5,"Cooling water in, 55 degC",78.209,296.236,-1.800,0,0,1,50
+EPU-A/5,"Cooling water out, 70 degC",78.462,296.071,-1.800,0,0,1,50
+EPU-A/5,"Hydrogen, 5 bar",78.677,295.913,-1.800,0,0,1,25
+EPU-A/5,"Oxygen, 5 bar",78.811,295.801,-1.800,0,0,1,20
+EPU-A/5,Vent of hydrogen side,78.952,295.670,-1.800,0,0,1,20
+EPU-A/6,Product water,77.620,297.556,-1.800,0,0,1,20
+EPU-A/6,"Cooling water in, 55 degC",77.779,297.463,-1.800,0,0,1,50
+EPU-A/6,"Cooling water out, 70 degC",78.033,297.298,-1.800,0,0,1,50
+EPU-A/6,"Hydrogen, 5 bar",78.247,297.140,-1.800,0,0,1,25
+EPU-A/6,"Oxygen, 5 bar",78.382,297.028,-1.800,0,0,1,20
+EPU-A/6,Vent of hydrogen side,78.523,296.897,-1.800,0,0,1,20
+EPU-A/7,Product water,77.190,298.783,-1.800,0,0,1,20
+EPU-A/7,"Cooling water in, 55 degC",77.350,298.690,-1.800,0,0,1,50
+EPU-A/7,"Cooling water out, 70 degC",77.604,298.525,-1.800,0,0,1,50
+EPU-A/7,"Hydrogen, 5 bar",77.818,298.367,-1.800,0,0,1,25
+EPU-A/7,"Oxygen, 5 bar",77.952,298.255,-1.800,0,0,1,20
+EPU-A/7,Vent of hydrogen side,78.093,298.124,-1.800,0,0,1,20
+EPU-A/8,Product water,76.761,300.010,-1.800,0,0,1,20
+EPU-A/8,"Cooling water in, 55 degC",76.920,299.917,-1.800,0,0,1,50
+EPU-A/8,"Cooling water out, 70 degC",77.174,299.752,-1.800,0,0,1,50
+EPU-A/8,"Hydrogen, 5 bar",77.388,299.594,-1.800,0,0,1,25
+EPU-A/8,"Oxygen, 5 bar",77.523,299.482,-1.800,0,0,1,20
+EPU-A/8,Vent of hydrogen side,77.664,299.351,-1.800,0,0,1,20
+EPU-A/9,Product water,76.331,301.237,-1.800,0,0,1,20
+EPU-A/9,"Cooling water in, 55 degC",76.491,301.144,-1.800,0,0,1,50
+EPU-A/9,"Cooling water out, 70 degC",76.745,300.979,-1.800,0,0,1,50
+EPU-A/9,"Hydrogen, 5 bar",76.959,300.821,-1.800,0,0,1,25
+EPU-A/9,"Oxygen, 5 bar",77.093,300.709,-1.800,0,0,1,20
+EPU-A/9,Vent of hydrogen side,77.234,300.578,-1.800,0,0,1,20
+EPU-A/10,Product water,83.597,298.301,-1.800,0,0,1,20
+EPU-A/10,"Cooling water in, 55 degC",83.438,298.393,-1.800,0,0,1,50
+EPU-A/10,"Cooling water out, 70 degC",83.184,298.559,-1.800,0,0,1,50
+EPU-A/10,"Hydrogen, 5 bar",82.970,298.717,-1.800,0,0,1,25
+EPU-A/10,"Oxygen, 5 bar",82.835,298.829,-1.800,0,0,1,20
+EPU-A/10,Vent of hydrogen side,82.694,298.960,-1.800,0,0,1,20
+EPU-A/11,Product water,83.168,299.528,-1.800,0,0,1,20
+EPU-A/11,"Cooling water in, 55 degC",83.009,299.621,-1.800,0,0,1,50
+EPU-A/11,"Cooling water out, 70 degC",82.755,299.786,-1.800,0,0,1,50
+EPU-A/11,"Hydrogen, 5 bar",82.541,299.944,-1.800,0,0,1,25
+EPU-A/11,"Oxygen, 5 bar",82.406,300.056,-1.800,0,0,1,20
+EPU-A/11,Vent of hydrogen side,82.265,300.187,-1.800,0,0,1,20
+EPU-A/12,Product water,82.739,300.755,-1.800,0,0,1,20
+EPU-A/12,"Cooling water in, 55 degC",82.580,300.848,-1.800,0,0,1,50
+EPU-A/12,"Cooling water out, 70 degC",82.326,301.013,-1.800,0,0,1,50
+EPU-A/12,"Hydrogen, 5 bar",82.112,301.171,-1.800,0,0,1,25
+EPU-A/12,"Oxygen, 5 bar",81.977,301.283,-1.800,0,0,1,20
+EPU-A/12,Vent of hydrogen side,81.836,301.414,-1.800,0,0,1,20
+EPU-A/13,Product water,82.310,301.982,-1.800,0,0,1,20
+EPU-A/13,"Cooling water in, 55 degC",82.151,302.075,-1.800,0,0,1,50
+EPU-A/13,"Cooling water out, 70 degC",81.897,302.240,-1.800,0,0,1,50
+EPU-A/13,"Hydrogen, 5 bar",81.683,302.399,-1.800,0,0,1,25
+EPU-A/13,"Oxygen, 5 bar",81.548,302.510,-1.800,0,0,1,20
+EPU-A/13,Vent of hydrogen side,81.407,302.641,-1.800,0,0,1,20
+EPU-A/14,Product water,81.881,303.209,-1.800,0,0,1,20
+EPU-A/14,"Cooling water in, 55 degC",81.722,303.302,-1.800,0,0,1,50
+EPU-A/14,"Cooling water out, 70 degC",81.468,303.468,-1.800,0,0,1,50
+EPU-A/14,"Hydrogen, 5 bar",81.254,303.626,-1.800,0,0,1,25
+EPU-A/14,"Oxygen, 5 bar",81.119,303.738,-1.800,0,0,1,20
+EPU-A/14,Vent of hydrogen side,80.978,303.868,-1.800,0,0,1,20
+EPU-A/15,Product water,81.452,304.437,-1.800,0,0,1,20
+EPU-A/15,"Cooling water in, 55 degC",81.293,304.529,-1.800,0,0,1,50
+EPU-A/15,"Cooling water out, 70 degC",81.039,304.695,-1.800,0,0,1,50
+EPU-A/15,"Hydrogen, 5 bar",80.825,304.853,-1.800,0,0,1,25
+EPU-A/15,"Oxygen, 5 bar",80.690,304.965,-1.800,0,0,1,20
+EPU-A/15,Vent of hydrogen side,80.549,305.096,-1.800,0,0,1,20
+EPU-A/16,Product water,81.023,305.664,-1.800,0,0,1,20
+EPU-A/16,"Cooling water in, 55 degC",80.864,305.756,-1.800,0,0,1,50
+EPU-A/16,"Cooling water out, 70 degC",80.610,305.922,-1.800,0,0,1,50
+EPU-A/16,"Hydrogen, 5 bar",80.396,306.080,-1.800,0,0,1,25
+EPU-A/16,"Oxygen, 5 bar",80.261,306.192,-1.800,0,0,1,20
+EPU-A/16,Vent of hydrogen side,80.120,306.323,-1.800,0,0,1,20
+EPU-A/17,Product water,80.594,306.891,-1.800,0,0,1,20
+EPU-A/17,"Cooling water in, 55 degC",80.435,306.984,-1.800,0,0,1,50
+EPU-A/17,"Cooling water out, 70 degC",80.181,307.149,-1.800,0,0,1,50
+EPU-A/17,"Hydrogen, 5 bar",79.967,307.307,-1.800,0,0,1,25
+EPU-A/17,"Oxygen, 5 bar",79.832,307.419,-1.800,0,0,1,20
+EPU-A/17,Vent of hydrogen side,79.691,307.550,-1.800,0,0,1,20
+EPU-A/18,Product water,80.165,308.118,-1.800,0,0,1,20
+EPU-A/18,"Cooling water in, 55 degC",80.006,308.211,-1.800,0,0,1,50
+EPU-A/18,"Cooling water out, 70 degC",79.752,308.376,-1.800,0,0,1,50
+EPU-A/18,"Hydrogen, 5 bar",79.538,308.534,-1.800,0,0,1,25
+EPU-A/18,"Oxygen, 5 bar",79.403,308.646,-1.800,0,0,1,20
+EPU-A/18,Vent of hydrogen side,79.262,308.777,-1.800,0,0,1,20
+EPU-A/19,Product water,79.736,309.345,-1.800,0,0,1,20
+EPU-A/19,"Cooling water in, 55 degC",79.577,309.438,-1.800,0,0,1,50
+EPU-A/19,"Cooling water out, 70 degC",79.323,309.603,-1.800,0,0,1,50
+EPU-A/19,"Hydrogen, 5 bar",79.109,309.762,-1.800,0,0,1,25
+EPU-A/19,"Oxygen, 5 bar",78.974,309.874,-1.800,0,0,1,20
+EPU-A/19,Vent of hydrogen side,78.833,310.004,-1.800,0,0,1,20
+EPU-A/20,Product water,78.878,311.800,-1.800,0,0,1,20
+EPU-A/20,"Cooling water in, 55 degC",78.719,311.892,-1.800,0,0,1,50
+EPU-A/20,"Cooling water out, 70 degC",78.465,312.058,-1.800,0,0,1,50
+EPU-A/20,"Hydrogen, 5 bar",78.251,312.216,-1.800,0,0,1,25
+EPU-A/20,"Oxygen, 5 bar",78.116,312.328,-1.800,0,0,1,20
+EPU-A/20,Vent of hydrogen side,77.975,312.459,-1.800,0,0,1,20
+EPU-A/21,Product water,78.449,313.027,-1.800,0,0,1,20
+EPU-A/21,"Cooling water in, 55 degC",78.290,313.119,-1.800,0,0,1,50
+EPU-A/21,"Cooling water out, 70 degC",78.036,313.285,-1.800,0,0,1,50
+EPU-A/21,"Hydrogen, 5 bar",77.822,313.443,-1.800,0,0,1,25
+EPU-A/21,"Oxygen, 5 bar",77.687,313.555,-1.800,0,0,1,20
+EPU-A/21,Vent of hydrogen side,77.546,313.686,-1.800,0,0,1,20
+EPU-A/22,Product water,78.020,314.254,-1.800,0,0,1,20
+EPU-A/22,"Cooling water in, 55 degC",77.861,314.347,-1.800,0,0,1,50
+EPU-A/22,"Cooling water out, 70 degC",77.607,314.512,-1.800,0,0,1,50
+EPU-A/22,"Hydrogen, 5 bar",77.393,314.670,-1.800,0,0,1,25
+EPU-A/22,"Oxygen, 5 bar",77.258,314.782,-1.800,0,0,1,20
+EPU-A/22,Vent of hydrogen side,77.117,314.913,-1.800,0,0,1,20
+EPU-A/23,Product water,77.591,315.481,-1.800,0,0,1,20
+EPU-A/23,"Cooling water in, 55 degC",77.432,315.574,-1.800,0,0,1,50
+EPU-A/23,"Cooling water out, 70 degC",77.178,315.739,-1.800,0,0,1,50
+EPU-A/23,"Hydrogen, 5 bar",76.964,315.898,-1.800,0,0,1,25
+EPU-A/23,"Oxygen, 5 bar",76.829,316.009,-1.800,0,0,1,20
+EPU-A/23,Vent of hydrogen side,76.688,316.140,-1.800,0,0,1,20
+EPU-A/24,Product water,81.169,293.044,-1.800,0,0,1,20
+EPU-A/24,"Cooling water in, 55 degC",81.262,293.204,-1.800,0,0,1,50
+EPU-A/24,"Cooling water out, 70 degC",81.427,293.458,-1.800,0,0,1,50
+EPU-A/24,"Hydrogen, 5 bar",81.586,293.672,-1.800,0,0,1,25
+EPU-A/24,"Oxygen, 5 bar",81.697,293.806,-1.800,0,0,1,20
+EPU-A/24,Vent of hydrogen side,81.828,293.947,-1.800,0,0,1,20
+EPU-A room,"Product water, at the corridor wall",76.164,301.549,-1.100,-0.944,-0.330,0,40
+EPU-A room,"Hydrogen, 5 bar, sleeve in the floor",76.874,302.243,-4.000,0,0,-1,100
+EPU-A room,"Oxygen, 5 bar, sleeve in the floor",76.782,302.507,-4.000,0,0,-1,65
+EPU-A room,"Cooling water to FCX, sleeve in the floor",76.169,305.167,-4.000,0,0,-1,200
+EPU-A room,"Cooling water from FCX, sleeve in the floor",74.566,309.745,-4.000,0,0,-1,200
+EPU-B/1,Product water,-83.696,298.018,-1.800,0,0,1,20
+EPU-B/1,"Cooling water in, 55 degC",-83.629,297.846,-1.800,0,0,1,50
+EPU-B/1,"Cooling water out, 70 degC",-83.534,297.558,-1.800,0,0,1,50
+EPU-B/1,"Hydrogen, 5 bar",-83.465,297.301,-1.800,0,0,1,25
+EPU-B/1,"Oxygen, 5 bar",-83.429,297.130,-1.800,0,0,1,20
+EPU-B/1,Vent of hydrogen side,-83.400,296.940,-1.800,0,0,1,20
+EPU-B/2,Product water,-78.977,311.517,-1.800,0,0,1,20
+EPU-B/2,"Cooling water in, 55 degC",-78.910,311.345,-1.800,0,0,1,50
+EPU-B/2,"Cooling water out, 70 degC",-78.815,311.057,-1.800,0,0,1,50
+EPU-B/2,"Hydrogen, 5 bar",-78.746,310.800,-1.800,0,0,1,25
+EPU-B/2,"Oxygen, 5 bar",-78.710,310.629,-1.800,0,0,1,20
+EPU-B/2,Vent of hydrogen side,-78.681,310.439,-1.800,0,0,1,20
+EPU-B/3,Product water,-80.886,292.945,-1.800,0,0,1,20
+EPU-B/3,"Cooling water in, 55 degC",-80.715,293.012,-1.800,0,0,1,50
+EPU-B/3,"Cooling water out, 70 degC",-80.427,293.108,-1.800,0,0,1,50
+EPU-B/3,"Hydrogen, 5 bar",-80.170,293.177,-1.800,0,0,1,25
+EPU-B/3,"Oxygen, 5 bar",-79.998,293.212,-1.800,0,0,1,20
+EPU-B/3,Vent of hydrogen side,-79.808,293.241,-1.800,0,0,1,20
+EPU-B/4,Product water,-78.809,294.158,-1.800,0,0,1,20
+EPU-B/4,"Cooling water in, 55 degC",-78.876,294.330,-1.800,0,0,1,50
+EPU-B/4,"Cooling water out, 70 degC",-78.971,294.617,-1.800,0,0,1,50
+EPU-B/4,"Hydrogen, 5 bar",-79.040,294.875,-1.800,0,0,1,25
+EPU-B/4,"Oxygen, 5 bar",-79.076,295.046,-1.800,0,0,1,20
+EPU-B/4,Vent of hydrogen side,-79.104,295.236,-1.800,0,0,1,20
+EPU-B/5,Product water,-78.379,295.385,-1.800,0,0,1,20
+EPU-B/5,"Cooling water in, 55 degC",-78.446,295.557,-1.800,0,0,1,50
+EPU-B/5,"Cooling water out, 70 degC",-78.542,295.845,-1.800,0,0,1,50
+EPU-B/5,"Hydrogen, 5 bar",-78.611,296.102,-1.800,0,0,1,25
+EPU-B/5,"Oxygen, 5 bar",-78.646,296.273,-1.800,0,0,1,20
+EPU-B/5,Vent of hydrogen side,-78.675,296.463,-1.800,0,0,1,20
+EPU-B/6,Product water,-77.950,296.612,-1.800,0,0,1,20
+EPU-B/6,"Cooling water in, 55 degC",-78.017,296.784,-1.800,0,0,1,50
+EPU-B/6,"Cooling water out, 70 degC",-78.112,297.072,-1.800,0,0,1,50
+EPU-B/6,"Hydrogen, 5 bar",-78.181,297.329,-1.800,0,0,1,25
+EPU-B/6,"Oxygen, 5 bar",-78.217,297.500,-1.800,0,0,1,20
+EPU-B/6,Vent of hydrogen side,-78.245,297.690,-1.800,0,0,1,20
+EPU-B/7,Product water,-77.520,297.839,-1.800,0,0,1,20
+EPU-B/7,"Cooling water in, 55 degC",-77.588,298.011,-1.800,0,0,1,50
+EPU-B/7,"Cooling water out, 70 degC",-77.683,298.299,-1.800,0,0,1,50
+EPU-B/7,"Hydrogen, 5 bar",-77.752,298.556,-1.800,0,0,1,25
+EPU-B/7,"Oxygen, 5 bar",-77.787,298.727,-1.800,0,0,1,20
+EPU-B/7,Vent of hydrogen side,-77.816,298.917,-1.800,0,0,1,20
+EPU-B/8,Product water,-77.091,299.066,-1.800,0,0,1,20
+EPU-B/8,"Cooling water in, 55 degC",-77.158,299.238,-1.800,0,0,1,50
+EPU-B/8,"Cooling water out, 70 degC",-77.253,299.526,-1.800,0,0,1,50
+EPU-B/8,"Hydrogen, 5 bar",-77.322,299.783,-1.800,0,0,1,25
+EPU-B/8,"Oxygen, 5 bar",-77.358,299.954,-1.800,0,0,1,20
+EPU-B/8,Vent of hydrogen side,-77.386,300.144,-1.800,0,0,1,20
+EPU-B/9,Product water,-76.661,300.293,-1.800,0,0,1,20
+EPU-B/9,"Cooling water in, 55 degC",-76.729,300.465,-1.800,0,0,1,50
+EPU-B/9,"Cooling water out, 70 degC",-76.824,300.753,-1.800,0,0,1,50
+EPU-B/9,"Hydrogen, 5 bar",-76.893,301.010,-1.800,0,0,1,25
+EPU-B/9,"Oxygen, 5 bar",-76.928,301.181,-1.800,0,0,1,20
+EPU-B/9,Vent of hydrogen side,-76.957,301.371,-1.800,0,0,1,20
+EPU-B/10,Product water,-83.267,299.245,-1.800,0,0,1,20
+EPU-B/10,"Cooling water in, 55 degC",-83.200,299.073,-1.800,0,0,1,50
+EPU-B/10,"Cooling water out, 70 degC",-83.105,298.785,-1.800,0,0,1,50
+EPU-B/10,"Hydrogen, 5 bar",-83.036,298.528,-1.800,0,0,1,25
+EPU-B/10,"Oxygen, 5 bar",-83.000,298.357,-1.800,0,0,1,20
+EPU-B/10,Vent of hydrogen side,-82.971,298.167,-1.800,0,0,1,20
+EPU-B/11,Product water,-82.838,300.472,-1.800,0,0,1,20
+EPU-B/11,"Cooling water in, 55 degC",-82.771,300.300,-1.800,0,0,1,50
+EPU-B/11,"Cooling water out, 70 degC",-82.676,300.013,-1.800,0,0,1,50
+EPU-B/11,"Hydrogen, 5 bar",-82.607,299.755,-1.800,0,0,1,25
+EPU-B/11,"Oxygen, 5 bar",-82.571,299.584,-1.800,0,0,1,20
+EPU-B/11,Vent of hydrogen side,-82.542,299.394,-1.800,0,0,1,20
+EPU-B/12,Product water,-82.409,301.699,-1.800,0,0,1,20
+EPU-B/12,"Cooling water in, 55 degC",-82.342,301.527,-1.800,0,0,1,50
+EPU-B/12,"Cooling water out, 70 degC",-82.247,301.240,-1.800,0,0,1,50
+EPU-B/12,"Hydrogen, 5 bar",-82.178,300.983,-1.800,0,0,1,25
+EPU-B/12,"Oxygen, 5 bar",-82.142,300.811,-1.800,0,0,1,20
+EPU-B/12,Vent of hydrogen side,-82.113,300.621,-1.800,0,0,1,20
+EPU-B/13,Product water,-81.980,302.926,-1.800,0,0,1,20
+EPU-B/13,"Cooling water in, 55 degC",-81.913,302.754,-1.800,0,0,1,50
+EPU-B/13,"Cooling water out, 70 degC",-81.818,302.467,-1.800,0,0,1,50
+EPU-B/13,"Hydrogen, 5 bar",-81.749,302.210,-1.800,0,0,1,25
+EPU-B/13,"Oxygen, 5 bar",-81.713,302.038,-1.800,0,0,1,20
+EPU-B/13,Vent of hydrogen side,-81.684,301.848,-1.800,0,0,1,20
+EPU-B/14,Product water,-81.551,304.153,-1.800,0,0,1,20
+EPU-B/14,"Cooling water in, 55 degC",-81.484,303.982,-1.800,0,0,1,50
+EPU-B/14,"Cooling water out, 70 degC",-81.389,303.694,-1.800,0,0,1,50
+EPU-B/14,"Hydrogen, 5 bar",-81.320,303.437,-1.800,0,0,1,25
+EPU-B/14,"Oxygen, 5 bar",-81.284,303.266,-1.800,0,0,1,20
+EPU-B/14,Vent of hydrogen side,-81.255,303.075,-1.800,0,0,1,20
+EPU-B/15,Product water,-81.122,305.381,-1.800,0,0,1,20
+EPU-B/15,"Cooling water in, 55 degC",-81.055,305.209,-1.800,0,0,1,50
+EPU-B/15,"Cooling water out, 70 degC",-80.960,304.921,-1.800,0,0,1,50
+EPU-B/15,"Hydrogen, 5 bar",-80.891,304.664,-1.800,0,0,1,25
+EPU-B/15,"Oxygen, 5 bar",-80.855,304.493,-1.800,0,0,1,20
+EPU-B/15,Vent of hydrogen side,-80.826,304.303,-1.800,0,0,1,20
+EPU-B/16,Product water,-80.693,306.608,-1.800,0,0,1,20
+EPU-B/16,"Cooling water in, 55 degC",-80.626,306.436,-1.800,0,0,1,50
+EPU-B/16,"Cooling water out, 70 degC",-80.531,306.148,-1.800,0,0,1,50
+EPU-B/16,"Hydrogen, 5 bar",-80.462,305.891,-1.800,0,0,1,25
+EPU-B/16,"Oxygen, 5 bar",-80.426,305.720,-1.800,0,0,1,20
+EPU-B/16,Vent of hydrogen side,-80.397,305.530,-1.800,0,0,1,20
+EPU-B/17,Product water,-80.264,307.835,-1.800,0,0,1,20
+EPU-B/17,"Cooling water in, 55 degC",-80.197,307.663,-1.800,0,0,1,50
+EPU-B/17,"Cooling water out, 70 degC",-80.102,307.376,-1.800,0,0,1,50
+EPU-B/17,"Hydrogen, 5 bar",-80.033,307.118,-1.800,0,0,1,25
+EPU-B/17,"Oxygen, 5 bar",-79.997,306.947,-1.800,0,0,1,20
+EPU-B/17,Vent of hydrogen side,-79.968,306.757,-1.800,0,0,1,20
+EPU-B/18,Product water,-79.835,309.062,-1.800,0,0,1,20
+EPU-B/18,"Cooling water in, 55 degC",-79.768,308.890,-1.800,0,0,1,50
+EPU-B/18,"Cooling water out, 70 degC",-79.673,308.603,-1.800,0,0,1,50
+EPU-B/18,"Hydrogen, 5 bar",-79.604,308.346,-1.800,0,0,1,25
+EPU-B/18,"Oxygen, 5 bar",-79.568,308.174,-1.800,0,0,1,20
+EPU-B/18,Vent of hydrogen side,-79.539,307.984,-1.800,0,0,1,20
+EPU-B/19,Product water,-79.406,310.289,-1.800,0,0,1,20
+EPU-B/19,"Cooling water in, 55 degC",-79.339,310.118,-1.800,0,0,1,50
+EPU-B/19,"Cooling water out, 70 degC",-79.244,309.830,-1.800,0,0,1,50
+EPU-B/19,"Hydrogen, 5 bar",-79.175,309.573,-1.800,0,0,1,25
+EPU-B/19,"Oxygen, 5 bar",-79.139,309.402,-1.800,0,0,1,20
+EPU-B/19,Vent of hydrogen side,-79.110,309.211,-1.800,0,0,1,20
+EPU-B/20,Product water,-78.548,312.744,-1.800,0,0,1,20
+EPU-B/20,"Cooling water in, 55 degC",-78.481,312.572,-1.800,0,0,1,50
+EPU-B/20,"Cooling water out, 70 degC",-78.386,312.284,-1.800,0,0,1,50
+EPU-B/20,"Hydrogen, 5 bar",-78.317,312.027,-1.800,0,0,1,25
+EPU-B/20,"Oxygen, 5 bar",-78.281,311.856,-1.800,0,0,1,20
+EPU-B/20,Vent of hydrogen side,-78.252,311.666,-1.800,0,0,1,20
+EPU-B/21,Product water,-78.119,313.971,-1.800,0,0,1,20
+EPU-B/21,"Cooling water in, 55 degC",-78.052,313.799,-1.800,0,0,1,50
+EPU-B/21,"Cooling water out, 70 degC",-77.957,313.511,-1.800,0,0,1,50
+EPU-B/21,"Hydrogen, 5 bar",-77.888,313.254,-1.800,0,0,1,25
+EPU-B/21,"Oxygen, 5 bar",-77.852,313.083,-1.800,0,0,1,20
+EPU-B/21,Vent of hydrogen side,-77.823,312.893,-1.800,0,0,1,20
+EPU-B/22,Product water,-77.690,315.198,-1.800,0,0,1,20
+EPU-B/22,"Cooling water in, 55 degC",-77.623,315.026,-1.800,0,0,1,50
+EPU-B/22,"Cooling water out, 70 degC",-77.528,314.739,-1.800,0,0,1,50
+EPU-B/22,"Hydrogen, 5 bar",-77.459,314.482,-1.800,0,0,1,25
+EPU-B/22,"Oxygen, 5 bar",-77.423,314.310,-1.800,0,0,1,20
+EPU-B/22,Vent of hydrogen side,-77.394,314.120,-1.800,0,0,1,20
+EPU-B/23,Product water,-77.261,316.425,-1.800,0,0,1,20
+EPU-B/23,"Cooling water in, 55 degC",-77.194,316.253,-1.800,0,0,1,50
+EPU-B/23,"Cooling water out, 70 degC",-77.099,315.966,-1.800,0,0,1,50
+EPU-B/23,"Hydrogen, 5 bar",-77.030,315.709,-1.800,0,0,1,25
+EPU-B/23,"Oxygen, 5 bar",-76.994,315.537,-1.800,0,0,1,20
+EPU-B/23,Vent of hydrogen side,-76.966,315.347,-1.800,0,0,1,20
+EPU-B/24,Product water,-82.113,293.374,-1.800,0,0,1,20
+EPU-B/24,"Cooling water in, 55 degC",-81.942,293.442,-1.800,0,0,1,50
+EPU-B/24,"Cooling water out, 70 degC",-81.654,293.537,-1.800,0,0,1,50
+EPU-B/24,"Hydrogen, 5 bar",-81.397,293.606,-1.800,0,0,1,25
+EPU-B/24,"Oxygen, 5 bar",-81.225,293.641,-1.800,0,0,1,20
+EPU-B/24,Vent of hydrogen side,-81.035,293.670,-1.800,0,0,1,20
+EPU-B room,"Product water, at the corridor wall",-76.190,301.474,-1.100,0.944,-0.330,0,40
+EPU-B room,"Hydrogen, 5 bar, sleeve in the floor",-76.940,302.054,-4.000,0,0,-1,100
+EPU-B room,"Oxygen, 5 bar, sleeve in the floor",-76.848,302.318,-4.000,0,0,-1,65
+EPU-B room,"Cooling water to FCX, sleeve in the floor",-76.169,305.167,-4.000,0,0,-1,200
+EPU-B room,"Cooling water from FCX, sleeve in the floor",-74.566,309.745,-4.000,0,0,-1,200
