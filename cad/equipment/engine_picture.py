@@ -30,7 +30,7 @@ if __name__ == '__main__':
     E_ = cached(EN.engine(), .004); FR = {k: cached(EN.frame(k), .02) for k in EN.FR}; B = {k: cached(BE.bell(k), .02, .05) for k in BE.BELLS}
     def one(ren, nm, x, z):
         put(ren, B[nm], at(x, BE.Y0, z)); f = BE.BELLS[nm]['frame']; put(ren, FR[f], at(x, BE.Y0, z)); N, E, en = EN.net(EN.FR[f])
-        for i in en: put(ren, E_, at(x+N[i][0], BE.Y0+EN.SPOT, z+N[i][2]))
+        for i in en: put(ren, E_, at(x+N[i][0], BE.Y0+EN.SPOT[f], z+N[i][2]))
     def all_(ren): [one(ren, nm, x, z) for nm, b in BE.BELLS.items() for x, z in b['at']]
     for M in FR.values():
         for _, p in M: p.col = (.50, .52, .55)
