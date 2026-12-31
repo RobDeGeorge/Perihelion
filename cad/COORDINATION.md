@@ -179,6 +179,9 @@ Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in th
 - 0.5 mT at 121 m on the axis and 107 m to the side, 0.6 T in the corridor. Two calculations agree within 2 m.
 - Time: the ring fills in 9 s, the wheels push the rest through in 56 s: the jump takes about 65 s. Leads and switches as before, 100 kV and 193 kA a side. Whether the jump works with 0.17 TJ in the ring is for the maker of the drive.
 - Saddles 79 MN each, middle at x +-17.84, foot 14.0 x 8.4 m. Arms at z 13.4 and -10.6, plates 4.6 x 3.4 m at y -226, 5.4 MN each. Walkways at 0 about 1.9 m past the coil, less a guard (F, A). Leads and helium lines to the outer coil (E, M) and the way to change a coil segment are open.
+- Solids now 1d5fcaf (same values). Change of a coil segment, idea of the 3D CAD set: rails under the ceiling with strand jacks, cranes parked at the ends, heaviest piece 361 t, about 5 MN on the ceiling: to be taken by the roof of the hall, whose depth of 3.8 m is open (S).
+- Leads and helium to the outer coil: both coils in series, way between the clamps at y -229 or -223, 103 mm of growth to follow. Number and size: E (leads), M (helium).
+- Without weight: ties hold about 16,000 t on the saddles against lifting, 0.5 m/s2 with 1.35, 11 MN.
 - 138 refuges are built; 141 is the count of numbers, three oxygen refuges were taken out (e4ee526).
 
 # ROUND 6: aft radiators, once and for all
@@ -188,7 +191,7 @@ Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in th
 # ROUND 7: gravity from twin ships
 **Decided by the owner, typed in the Captain session on 31 December: "Go with twin ships".** The field plates go. Perihelion turns with an identical ship, Aphelion, on cables: one turn a minute, 894.6 m from the middle. 1 g at the centre of mass, about 0.87 g at the top of the tower, 1.10 g at the keel. The floor feels tilted by atan(x / 895 m). No weight while docking, jumping, starting and stopping the turn. Study of Captain: study/twin/ on branch claude/relaxed-allen-zaxhav.
 Starts after rounds 4 and 5 are published. First: mass of the ship, the way of the cable pull into the hull, a list per set. No sheets before that.
-- Noted at once (lead): the bearings of the flywheels were sized for a ship turning at 0.01 rad/s (S-142). One turn a minute is 0.105 rad/s, ten times as much. Wheels whose axis does not lie along the axis of the turn need other bearings or another direction.
+- **Flywheels at rest while the pair turns** (3D CAD set, taken over by the lead). All 16 axles lie across the ship and feel the whole turn: at full speed 20,300 kN fore and aft in each bearing (6,000 assumed possible), struts 571 MPa of 300. So they stay at rest, or under 28 % of speed, at 1.8 km. They are charged after reeling out to 3.6 km (5,060 kN, 142 MPa) or after unhooking: 41 minutes at 950 MW. So no jump is possible sooner than reeling out, unhooking and this charge. To check by E: that nothing else counts on energy in the wheels.
 
 ### First answers (lead, first order, 31 December). To be worked out with the round itself
 - **Mass: 760,000 to 960,000 t**, Captain's estimate holds (730,000 to 930,000). Missing there: armour of the flywheels (16,100 t in each nacelle nose), steel of the shield tank (22,700 t), the jump drive at 17,100 t. Hull at 350 kg/m2 is still an assumption and the largest part.
