@@ -8,7 +8,7 @@ class _By:
     def __getitem__(s, i): return by_id()[i]
 BY = _By()
 X = None; BAR = .0979
-STAIR = dict(H=(43.95, 361.15), K=(29.95, 332.65), E=(70.05, 219.35), L=(.50, -421.80))          # feed pipe in the corner of a stair, beside the door: |x|, y
+STAIR = dict(H=(43.95, 361.15), K=(29.95, 332.65), E=(70.05, 219.35), L=(.50, -421.80), D=(9.90, -269.85))          # feed pipe in the corner of a stair, beside the door: |x|, y
 Z_ = lambda no: 92.-4*no
 def corner_node(d, g): return [(float(x), float(y)) for p, w, c in d.paths for x, y in p if g.buffer(-.2).contains(Point(x, y))]
 def pieces():
@@ -25,6 +25,7 @@ def pieces():
             elif near('E'): w, nm = 'E', f'end of stairs E, {sd}'
             elif near('H'): w, nm = 'H', f'corridor H to K, {sd}'
             elif near('K'): w, nm = 'K', f'corridor to the cold store, {sd}'
+            elif near('D'): w, nm = 'D', 'landing of stairs Down'          # aft, beside the lifts; decks 17, 21, 32
             elif g.distance(Point(PC.rpos('FP', d.no))) < 6: w, nm = 'riser', 'lift lobby'
             else: w, nm = '', f'corridor at {c.x:.0f}, {c.y:.0f}'
             out.append((d.no, g, w, nm, not d.rooms))
@@ -58,7 +59,7 @@ def lay(X):
     for no, g, w, nm, new in pieces():
         d = DK[Z_(no)]; z = d.floor_z if hasattr(d, 'floor_z') else Z_(no); sh = types.SimpleNamespace(hall=g, paths=d.paths); heads = [tuple(map(float, h)) for h in FC.along_halls(sh, 4.5, 3.3)] or [(g.centroid.x, g.centroid.y)]; s, _ = FC.samples(g, .25); far = float(np.sqrt(((s[:, None]-np.array(heads)[None])**2).sum(2)).min(1).max())
         L = dict(no=no, z=z, hall=g, way=w, name=nm, new=new, heads=heads, area=g.area, far=far, block='aft' if w == 'L' and no != 7 else 'fwd'); n_[no] += 1; L['k'] = n_[no]; L['zv'] = f"ZV-{no:02d}{'R' if not new else ''}-{n_[no]}" if no != 7 else 'ZV-07R-1'
-        L['tap'] = (-4.72, 200.75) if w == 'riser' else (STAIR['L'][0], -420.95) if w == 'L' and no != 7 else (-4.852, -269.0) if no == 7 else ((1 if g.centroid.x > 0 else -1)*(70.42 if w == 'E' else STAIR[w][0]), STAIR[w][1]+(1.35 if w == 'H' else .9)) if w else heads[0]
+        L['tap'] = (-4.72, 200.75) if w == 'riser' else (STAIR['L'][0], -420.95) if w == 'L' and no != 7 else (-4.852, -269.0) if no == 7 else (STAIR['D'][0]+.35, -268.95) if w == 'D' else ((1 if g.centroid.x > 0 else -1)*(70.42 if w == 'E' else STAIR[w][0]), STAIR[w][1]+(1.35 if w == 'H' else .9)) if w else heads[0]
         if new:
             G, N = walk(g); B = list(heads); det = [off(g, p, B) for p in (FC.along_halls(sh, 11.8, 6.4) or [(g.centroid.x, g.centroid.y)])]; B += det; st = [off(g, p, B) for p in (FC.along_halls(sh, 29., 15.5) or [(g.centroid.x, g.centroid.y)])]; pull, hose, door = [], [], []
             for o in d.doors:
@@ -79,10 +80,10 @@ def feeds(X):
     def src(L, Q, tot):
         """bar at the valve of the piece with Q L/min flowing"""
         z = L['z']+3.5; w = L['way']; d = pid(L['dn'])
-        if w in ('riser', 'H', 'E', 'K'):
+        if w in ('riser', 'H', 'E', 'K', 'D'):
             p = prv['out']+(prv['z']-z)*BAR-hz(tot, pid(200))*abs(prv['z']-z)*1.3
-            if w != 'riser': p -= hz(tot, pid(150))*{'H': 230., 'K': 230., 'E': 95.}[w]*1.3
-            return p-hz(Q, d)*{'riser': 8., 'H': 6., 'E': 24., 'K': 6+34+18}[w]*1.3-.35
+            if w != 'riser': p -= hz(tot, pid(150))*{'H': 230., 'K': 230., 'E': 95., 'D': 480.}[w]*1.3
+            p -= hz(Q, d)*{'riser': 8., 'H': 6., 'E': 24., 'K': 6+34+18, 'D': 2+abs(z-3.5)}[w]*1.3+.35; return min(p, 5.) if w == 'D' and L['no'] == 32 else p          # PRV-F-32R
         x = tot/aft['rated']; p = aft['p']*(C_[0]-C_[1]*x*x)+(zt-(Z_(7)+2.8))*BAR-hz(tot, pid(150))*(zt-Z_(7))*1.3-.35
         if L['no'] == 7: return p-hz(Q, d)*14*1.3
         p -= hz(Q, pid(100))*165*1.3; v15 = 5.5-hz(Q, d)*5; p15 = min(p+(Z_(7)-Z_(15))*BAR-hz(Q, d)*33*1.3, v15) if L['no'] != 7 else p; p = p15+(Z_(15)-Z_(L['no']))*BAR-hz(Q, d)*(Z_(15)-Z_(L['no']))*1.3
@@ -90,7 +91,7 @@ def feeds(X):
     for L in out:
         G, N = walk(L['hall']); L['len'] = max(reach(G, N, [L['tap']]).values()) if L['no'] != 7 else 250.
         for dn in (65, 80, 100):
-            L['dn'] = dn; Q = L['Q']; L['left'] = src(L, Q, Q+hq)-hz(Q, pid(dn))*L['len']*1.3; L['hbar'] = src(L, hq, hq)-hz(hq, pid(dn))*L['len']*1.3+.22; L['need'] = 1.5; L['still'] = (prv['out']+(prv['z']-L['z']-1.2)*BAR) if L['way'] != 'L' else aft['churn']+(zt-L['z']-1.2)*BAR if L['no'] == 7 else 5.5+(Z_(15)+2.2-(L['z']+1.2)+1)*BAR if L['no'] != 35 else 5.+.25
+            L['dn'] = dn; Q = L['Q']; L['left'] = src(L, Q, Q+hq)-hz(Q, pid(dn))*L['len']*1.3; L['hbar'] = src(L, hq, hq)-hz(hq, pid(dn))*L['len']*1.3+.22; L['need'] = 1.5; L['still'] = 5.25 if L['way'] == 'D' and L['no'] == 32 else (prv['out']+(prv['z']-L['z']-1.2)*BAR) if L['way'] != 'L' else aft['churn']+(zt-L['z']-1.2)*BAR if L['no'] == 7 else 5.5+(Z_(15)+2.2-(L['z']+1.2)+1)*BAR if L['no'] != 35 else 5.+.25
             if L['left'] >= L['need'] and L['hbar'] >= 4.5: break
         if L['no'] == 7 or L['way'] == 'L': L['dn'] = 100
         S['pstat'][L['no']] = max(S['pstat'].get(L['no'], 0), L['still']) if L['new'] else S['pstat'].get(L['no'], L['still'])
@@ -156,6 +157,7 @@ def routes(s, X):
         if w == 'riser': fx, fy = PC.rpos('FP', no); F(tag, [(fx, fy, h), (X1, fy, h) if abs(X1-fx) > .05 else (fx, fy, h), (X1, Y1, h), (X2, Y1, h), (X2, ty, h), (X2, ty, top(L))], L['dn'])
         elif w == 'H': x, y = sg*STAIR['H'][0], STAIR['H'][1]; m = main('SP-24', x, 361.83); F(tag, [(x, 361.83, m), (x, y, m), (x, y, h), (tx, ty, h), (tx, ty, top(L))], L['dn'])
         elif w == 'E': x, y = sg*STAIR['E'][0], STAIR['E'][1]; m = main('SP-24', x, 220.03); F(tag, [(x, 220.03, m), (x, y, m), (x, y, h), (tx, y, h), (tx, ty, h), (tx, ty, top(L))], L['dn'])
+        elif w == 'D': x, y = STAIR['D']; m = main('SP-23', x+.3, -269.21); F(tag, [(x, -269.21, m), (x, y, m), (x, y, h), (tx, y, h), (tx, ty, h), (tx, ty, top(L))], L['dn'])
         elif w == 'K': U = get(25, 'H', sg); x, y = sg*STAIR['K'][0], STAIR['K'][1]; e = min((b for a, b, n, _ in tree(U, DK[U['z']])), key=lambda p: math.dist(p, (x, y))); hu = top(U); F(tag, [(*e, hu), (x, e[1], hu), (x, e[1], U['z']+RT.UNDER), (x, y, U['z']+RT.UNDER), (x, y, h), (tx, ty, h), (tx, ty, top(L))], L['dn'])
         elif no == 7:
             fx, fy = PC.rpos('AFT', 7) if False else next((q['pts'][0][0], q['pts'][0][1]) for q in run if q['tag'] == 'FP aft riser'); v = RT.AFT_OUT; ye = -269.211; ex = 5.95; m = main('SP-07', ex, ye); F(tag, [(fx, fy, h), (fx, fy+.5, h), (v, fy+.5, h), (v, ye, h), (ex, ye, h), (ex, ye, m)], 100)
@@ -213,7 +215,7 @@ def plan(s, ax, L, tags=True):
 def sheet(pdf):
     from fire_plan import RED, KIND, marks
     from plumb import keys
-    P = [L for L in X['lobbies'] if L['no'] != 7 and L is not X['lobby']]; pk = lambda no, sg=0, w='': next(L for L in P if L['no'] == no and (not w or L['way'] == w) and (not sg or L['hall'].centroid.x*sg > 0)); s = Sheet('F-215', 'Corridors without rooms: fire protection', 150, 'Decks 14, 15, 22, 23, 25, 29, 30, 35', where=[(L['z'], L['hall']) for L in P]); K_ = set()
+    P = [L for L in X['lobbies'] if L['no'] != 7 and L is not X['lobby']]; pk = lambda no, sg=0, w='': next(L for L in P if L['no'] == no and (not w or L['way'] == w) and (not sg or L['hall'].centroid.x*sg > 0)); s = Sheet('F-215', 'Corridors without rooms: fire protection', 150, 'Decks 14, 15, 17, 21, 22, 23, 25, 29, 30, 32, 35', where=[(L['z'], L['hall']) for L in P]); K_ = set()
     def view(L, x, y, w, h, k, name):
         nonlocal K_
         b = unary_union([L['hall'], *[p for _, _, p in DK[L['z']].shaft if p.distance(L['hall']) < .6]]).bounds; ax = s.view(x, y, w, h, (b[1]+b[3])/2-w*k/2000, -(b[0]+b[2])/2-h*k/2000, k, z=L['z']); s.t(x, y+h+2.5, name, 9, w='bold'); K_ |= plan(s, ax, L)
@@ -222,11 +224,12 @@ def sheet(pdf):
     x = 380
     for no in (15, 23, 30, 35): view(pk(no, 0, 'L'), x, 60, 74, 110, 125, f'Deck {no}, stairs L, 1:125'); x += 77
     view(pk(29, 1, 'K'), 378, 456, 92, 86, 150, 'Deck 29, to the cold store, stbd'); view(pk(29, -1, 'K'), 480, 456, 92, 86, 150, 'The same, port'); view(pk(29, 1, 'E'), 130, 44, 118, 86, 75, 'Deck 29, end of stairs E, stbd, 1:75'); view(pk(29, -1, 'E'), 254, 44, 118, 86, 75, 'The same, port, 1:75')
-    f = lambda v, n=1: f'{v:.{n}f}'; W_ = {'riser': 'wet riser, forward', 'H': 'SP-24 through stairs H', 'K': 'deck 25 through stairs K', 'E': 'SP-24 through stairs E', 'L': 'SP-07 through stairs L'}
+    for i, no in enumerate((17, 21, 32)): view(pk(no, 0, 'D'), 380+100*i, 186, 92, 88, 100, f'Deck {no}, stairs Down, 1:100')
+    f = lambda v, n=1: f'{v:.{n}f}'; W_ = {'riser': 'wet riser, forward', 'H': 'SP-24 through stairs H', 'K': 'deck 25 through stairs K', 'E': 'SP-24 through stairs E', 'L': 'SP-07 through stairs L', 'D': 'SP-23 through stairs Down'}
     rows = [(L['no'], L['name'], W_[L['way']] if L['no'] != 7 else 'aft riser', L['zv'], L['dn'], f(L['area'], 0), len(L['heads']), f(L['Q'], 0), f(L['left']), f(L['hbar']) if L['hose'] else '', f(L['still'])) for L in X['lobbies']]
     y = s.table(378, 440, [('Deck', 10, 'c'), ('Corridor', 58, 'l'), ('Feed', 50, 'l'), ('Valve', 21, 'l'), ('DN', 10, 'c'), ('m²', 11, 'r'), ('Heads', 12, 'r'), ('L/min', 13, 'r'), ('Left, bar', 16, 'r'), ('Hose, bar', 17, 'r'), ('At rest, bar', 20, 'r')], rows, 6.6, row=5.4, head='Feeds. Left: at the last sprinkler with a hose open, needs 1.5. Hose: at the last station, needs 4.5'); y = 440-5.4*(len(rows)+1)-22
     N = [L for L in X['lobbies'] if L['new']]
-    T_ = ['#How it is fed', 'No riser room here. Lift lobbies take water from the wet riser behind them. The others take it from the nearest main, by a pipe in the corner of a stair beside the door.', '#Stairs L', 'The pipe hangs on the main of deck 7 aft, and that main on the aft riser with the pumps FP-03. PRV-F-15R and PRV-F-35R hold the pressure under 12.1 bar.', '#Alarm', 'The devices hang on the panel of the nearest deck with a panel. Smoke in a lift lobby recalls the lifts.', '#Walking distance', f"To a hose station {max(L['walk'][0] for L in N):.0f} m (limit 39), extinguisher {max(L['walk'][1] for L in N):.0f} m (23), manual station {max(L['walk'][2] for L in N):.0f} m (61).", '#Open points', 'Stairs: Architect confirms that the corner beside the door stays free. Floor holes there: Structure', 'The deck 29 lobby and its corridor to the fore stores: F-206']
+    T_ = ['#How it is fed', 'No riser room here. Lift lobbies take water from the wet riser behind them. The others take it from the nearest main, by a pipe in the corner of a stair beside the door.', '#Stairs L', 'The pipe hangs on the main of deck 7 aft, and that main on the aft riser with the pumps FP-03. PRV-F-15R and PRV-F-35R hold the pressure under 12.1 bar.', '#Stairs Down', 'Aft, beside the lifts: decks 17, 21 and 32 hang on the main of deck 23. PRV-F-32R brings deck 32 to 5 bar.', '#Alarm', 'The devices hang on the panel of the nearest deck with a panel. Smoke in a lift lobby recalls the lifts.', '#Walking distance', f"To a hose station {max(L['walk'][0] for L in N):.0f} m (limit 39), extinguisher {max(L['walk'][1] for L in N):.0f} m (23), manual station {max(L['walk'][2] for L in N):.0f} m (61).", '#Open points', 'Stairs: Architect confirms that the corner beside the door stays free. Floor holes there: Structure', 'The deck 29 lobby and its corridor to the fore stores: F-206']
     y = s.notes(T_, size=8.2); keys(s, [('line', RED, '-', 'Sprinkler pipe'), ('#dfe5e9', INK, None, 'Stair or lift')], y-3); marks(s, [('s', RED, 'FH  Hose station 38 mm'), ('^', '#e07b18', 'FE  Extinguisher'), ('D', RED, 'ZV  Zone valve'), ('o', RED, 'Sprinkler')]+[(KIND[q][0], KIND[q][1], f'{q}  {KIND[q][2]}') for q in sorted(K_)], y-18); s.bar(130, 26, 150); finish(s, pdf)
 def jobs(): return [('F-215', sheet, ())]
 LINKS = 2.2

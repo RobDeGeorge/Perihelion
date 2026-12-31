@@ -1,6 +1,6 @@
 """Fire protection plans: suppression (F-1xx), detection and alarm (F-15x), pump rooms, garden, cargo hold and engine halls (F-2xx)."""
 from plumb_draw import *
-import plumb as PL, plumb_calc as PC, fire_calc as FC
+import plumb as PL, plumb_calc as PC, fire_calc as FC, fire_agent as FAG
 from plumb import keys
 X = None; RS = {}; Y_ = {}
 HC = {'LH': '#e6f2e4', 'OH1': '#fbf0cc', 'OH2': '#f9d9ad', 'EH1': '#f3bfb3', 'AGENT': '#ddd6f2', 'MIST': '#cfeaf4'}
@@ -62,6 +62,7 @@ def supp_plan(no, z, nm, c, pdf):
         elif 'mist' in m:
             L_['m'] += m['mist']; st = nearest_on(main, entry(r)[0]) if main else None; nh['MIST'] += len(m['mist']); [line(ax, [t2(a), t2(b)], MIST, .35, 6) for a, b in mist_tree(r, m['mist'])]; e = entry(r)[0]; line(ax, [t2(e)], MIST, .35, 6); pl.put(pl.around(t2(e), (4, 6, 9, 12, 16)), f'ZM-{r.id}', 2.0, MIST, lead=t2(e))
         else:
+            [line(ax, [t2(a), t2(b)], AGC, .35, 6) for a, b, _ in m.get('tree', ())]; [draw(ax, T2(Point(p).buffer(FAG.CYL[m['bottle']][0]/2)), '#c9bbea', AGC, .3, 8) for p in m.get('cyl', ())]
             L_['a'] += m['nozzles']; nh['AGENT'] += m['n']; e = relief(r); t = entry(r)[2]; line(ax, [t2(e-t*.4), t2(e+t*.4)], AGC, .9, 8.4)
     hall = [p for p in q['hall'] if c.contains(Point(p))]
     for p in hall:
@@ -81,7 +82,7 @@ def supp_plan(no, z, nm, c, pdf):
     lost and print('NO ROOM FOR AGENT TAGS', no, lost)
     if main: size_tags(ax, pl, T, ('spr',), ('SP',), c, sc, c=RED, least=14)
     H = [w for w in X['hyd'] if w['deck'] == d.no and w['block'] in B_ and w['haz'] != 'Garden']; W = max(H, key=lambda w: w['pump']) if H else None; ag = [q['rooms'][r.id] for r in d.rooms if c.contains(r.fp.centroid) and q['rooms'][r.id]['haz'] == 'AGENT']; it = [f'#Deck {d.no}', f"{sum(v for k, v in nh.items() if k in FC.HZ)} sprinklers in rooms, {len(hall)} in corridors"]
-    if d.no == 38: it.append('7 zones: two bays from 36HV01, two corridors and three rooms from the main of deck 36. Types and valves: F-607')
+    if d.no == 38: it.append('Bays open to space in use: their pipes are dry and drained, slope 4 mm a metre back to the valve; all valves are in warm rooms, 36HV01 and the corridor of deck 36. Branches end 1.0 to 1.4 m inside the slanted edge. Hoses on end and inner wall: 40 m reach all of the floor, aircraft not counted'); it.append('7 zones: two bays from 36HV01, two corridors and three rooms from the main of deck 36. Types and valves: F-607')
     elif any(b in q['zones'] for b in B_) and d.no != 1: it.append(' and '.join(f"{q['zone_area'][b]:,.0f} m² in {q['zones'][b]} zone{'s' if q['zones'][b] > 1 else ''}, fed from {q['src'][b]}" for b in B_)+(f'. One zone may have {FC.SYS_MAX["LH"]:,} m². Valves ZV on the limits stay open and shut only for a broken pipe: '+(f'F-{379+d.no}, ' if d.no in (23, 24) else '')+'F-607' if any(q['zones'][b] > 1 for b in B_) else ''))
     if W: it.append(f"Hardest area: {HN[W['haz']]}, {W['n']} heads in {', '.join(list(W['rooms'])[:3])}: {W['Q']:.0f} L/min and {W['P']:.1f} bar at the deck valve. F-301")
     if ag: it += ['#Gas rooms', f"{len(ag)} rooms, {sum(m['kg'] for m in ag):,.0f} kg of FK-5-1-12 in {sum(m['n'] for m in ag)} cylinders. Schedule F-603"]
@@ -93,8 +94,8 @@ def supp_plan(no, z, nm, c, pdf):
     no == 'F-106B' and it.extend(['#Free rooms', ', '.join(PC.FREE_ROOMS)+': reserve stores until the owner gives them a use, sprinklers as for stores'])
     q['walk'].get('ext') and it.extend(['#Walking distance', f"To an extinguisher {q['walk']['ext']:.0f} m (limit 23). Hose station: 30 m of hose and 9 m of jet reach every point, worst {q['walk']['hose']:.0f} m"])
     it += ['#Pipes', 'Mains in the wet lane at 2.86 to 3.06 above the floor, branches at 3.60 to 3.695 under the slab; under a deep beam (DB5, DB6) they dip to 3.42 to 3.52. Sizes in rooms: table on F-501. Heads sit in the ceiling, at least 0.10 m from a wall and 1.8 m apart']
-    y = s.notes(it, size=8); K_ = [(HC[h], '#9aa4ac', None, f"{HN[h]}{f', {FC.HZ[h].density} L/min m² over {FC.HZ[h].area:.0f} m²' if h in FC.HZ else ''}") for h in HC if h in hz]+([('line', RED, '-', 'SP  Sprinkler main and branches')] if main or nh else [])+([('line', RED, (0, (5, 2.5)), 'Dry pipe, fills at a fire')] if d.no == 38 else [])+([('line', '#7a0f0f', (0, (5, 3)), 'Refill DN 150 of the reactor housing')] if z == 0 else [])
-    y = keys(s, K_, y-3); y = marks(s, ([('o', RED, 'Sprinkler in a room')] if L_['h'] else [])+([('o', '#f0716a', 'Sprinkler in the corridor')] if hall else [])+([('o', MIST, 'Water mist nozzle; line: mist pipe')] if L_['m'] else [])+([('D', AGC, 'Gas nozzle; bar at the wall: relief flap')] if L_['a'] else [])+([('s', RED, 'FH  Hose station 38 mm')] if hs else [])+([('^', '#e07b18', 'FE  Extinguisher, F-606')] if fe else [])+([('D', '#ffd23f', 'ZV  Zone valve, F-607')] if V_ or d.no == 38 else [])+([('D', 'w', 'ZR  Valve at a door in a bulkhead')] if D_ else []), y); finish(s, pdf)
+    y = s.notes(it, size=8 if d.no != 38 else 7.2); K_ = [(HC[h], '#9aa4ac', None, f"{HN[h]}{f', {FC.HZ[h].density} L/min m² over {FC.HZ[h].area:.0f} m²' if h in FC.HZ else ''}") for h in HC if h in hz]+([('line', RED, '-', 'SP  Sprinkler main and branches')] if main or nh else [])+([('line', RED, (0, (5, 2.5)), 'Dry pipe, fills at a fire')] if d.no == 38 else [])+([('line', '#7a0f0f', (0, (5, 3)), 'Refill DN 150 of the reactor housing')] if z == 0 else [])
+    y = keys(s, K_, y-3); y = marks(s, ([('o', RED, 'Sprinkler in a room')] if L_['h'] else [])+([('o', '#f0716a', 'Sprinkler in the corridor')] if hall else [])+([('o', MIST, 'Water mist nozzle; line: mist pipe')] if L_['m'] else [])+([('D', AGC, 'Gas nozzle; line: pipe; circle: cylinder; bar at the wall: relief flap')] if L_['a'] else [])+([('s', RED, 'FH  Hose station 38 mm')] if hs else [])+([('^', '#e07b18', 'FE  Extinguisher, F-606')] if fe else [])+([('D', '#ffd23f', 'ZV  Zone valve, F-607')] if V_ or d.no == 38 else [])+([('D', 'w', 'ZR  Valve at a door in a bulkhead')] if D_ else []), y); finish(s, pdf)
 def marks(s, L, y, st=5.6):
     st = min(st, (y-203)/max(1, len(L)))
     if st < 3.4: print('LEGEND TOO LONG', s.no)
@@ -115,7 +116,7 @@ def det_plan(no, z, nm, c, pdf):
     left and it.append(f'{left} numbers do not fit at this scale; F-605 lists them by room')
     it += ['#Spacing', 'Smoke detectors 9.1 m apart, heat detectors 6.1 m; no point of a ceiling further than 0.7 of that']; q['walk'].get('pull') and it.append(f"Manual station at every stair and at most 61 m away; worst {q['walk']['pull']:.0f} m")
     it += ['#Alarm', 'Strobes by room size, 15 to 185 cd; cabins 110 cd and a low tone of 520 Hz at the bed. The voice message comes from the speakers of set T, F-701']; n['RL'] and it.append('Gas rooms: two detectors must agree before gas is released, F-502'); it += ['#What happens', 'Cause and effect: F-702. One deck block is one smoke zone, as on M-707']
-    y = s.notes(it, size=8); marks(s, [(KIND[k][0], KIND[k][1], f'{KIND[k][2]}, {n[k]}') for k in KIND if n[k]]+([('s', '#7a0f0f', 'Fire alarm panel')] if P_ else []), y-3); finish(s, pdf)
+    y = s.notes(it, size=8 if d.no != 38 else 7.2); marks(s, [(KIND[k][0], KIND[k][1], f'{KIND[k][2]}, {n[k]}') for k in KIND if n[k]]+([('s', '#7a0f0f', 'Fire alarm panel')] if P_ else []), y-3); finish(s, pdf)
 PR = {}; DRY_ = ('38HS01', '38HP01', '38HC02')          # rooms open to space with the hangar doors
 def panel_room(t):
     if not PR:
@@ -207,5 +208,5 @@ def hold_sheet(pdf):
         h = len(m) < 24
         for l in textwrap.wrap(m, 112): s.t(390, y, l, 9.5 if h else 8, w='bold' if h else 'normal', va='top'); y -= 5.8 if h else 4.6
         y -= 1.8
-    y = s.notes(['#State', 'A concept with flow and storage. Pipes are not routed: the hold has no riser room and no fire pump room yet.', '#Open points', f"Water: {Q['vol']:,.0f} m³ is more than all tanks of the tower hold ({X['sup']['V']:.0f}). It comes from the ship water tanks beside the garden", 'The pump rooms in the tank galleries are a proposal, F-213. The same pumps serve the vehicle hold, F-206', f"Loss of {Q['air']*.9:.0f} t of air, and a side force of {Q['thrust']:.0f} kN at the start, if the hold is opened to space", 'The list of dangerous cargo and where it may stand', f"Load of the water on the well floors, {Q['floor_kpa']:.1f} kPa"], size=8.2); keys(s, [('line', RED, '-', 'Main DN 200, three sides'), ('none', RED, None, 'DZ  Deluge zone'), ('#f0c4c0', RED, None, 'Four zones that open together (example)'), ('#e3dcd2', '#8a7a68', None, 'Well for containers'), ('#9cc7e8', '#3d86ad', None, 'Fire water after 90 minutes')], y-4); s.bar(40, 40, 300); finish(s, pdf)
+    y = s.notes(['#State', 'A concept with flow and storage. The main is F-230; branches and nozzles are not routed.', '#Open points', f"Water: {Q['vol']:,.0f} m³ is more than all tanks of the tower hold ({X['sup']['V']:.0f}). It comes from the ship water tanks beside the garden", 'The pump rooms in the tank galleries are a proposal, F-213. The same pumps serve the vehicle hold, F-206', f"Loss of {Q['air']*.9:.0f} t of air, and a side force of {Q['thrust']:.0f} kN at the start, if the hold is opened to space", 'The list of dangerous cargo and where it may stand', f"Load of the water on the well floors, {Q['floor_kpa']:.1f} kPa"], size=8.2); keys(s, [('line', RED, '-', 'Main DN 250, three sides, F-230'), ('none', RED, None, 'DZ  Deluge zone'), ('#f0c4c0', RED, None, 'Four zones that open together (example)'), ('#e3dcd2', '#8a7a68', None, 'Well for containers'), ('#9cc7e8', '#3d86ad', None, 'Fire water after 90 minutes')], y-4); s.bar(40, 40, 300); finish(s, pdf)
 def engine_sheet(pdf): __import__('fire_engine').engine_sheet(pdf)          # F-205, hydrogen and oxygen

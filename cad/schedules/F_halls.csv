@@ -1,7 +1,7 @@
 hall,code,hazard,m2,means,L/min,min,m3,water from,state
 Garden,GDN,plants,"5,659","monitors, two at once","4,746",60,285,"tower tanks, wet riser","F-203, designed"
 Main cargo hold,HLD,Extra 1,"8,648","deluge, 4 zones, and hoses","10,685",90,962,"hall fire pumps, F-213","F-204, concept"
-"Engine halls, two",ENG,"hydrogen, oxygen","5,328","spray on steel and valve, hoses","4,239",90,382,shield tank,"F-205, concept"
+"Engine halls, two",ENG,"hydrogen, oxygen","5,328","spray on steel and valve, hoses","3,423",90,308,shield tank,"F-205, concept"
 "Vehicle hold, two halves",VEH,Extra 1,"10,836","deluge, 4 zones","10,706",90,964,"hall fire pumps, F-213","F-206, concept"
 Fabrication hall,FAB,Extra 1,"3,478","deluge, 4 zones","7,197",90,648,"hall fire pumps, F-213","F-207, concept"
 "Heat exchanger halls, two",HX,"oil, coolant","6,550",spray on the pumps,"4,831",90,435,shield tank,"F-208, concept"
@@ -14,8 +14,8 @@ Lower engine plant,PLL,"hydrogen, oxygen","3,177",spray on the pumps,"5,462",90,
 "Nacelle drives, two",NAC,Ordinary 2,"26,510","spray at one ring, hoses","1,762",60,106,pumps FP-03,"F-212, concept"
 "Water tank galleries, two",TNK,Ordinary 1,"1,184",closed sprinklers,"1,963",60,118,"wet riser, deck 22","F-213, concept"
 Reactor hall,RCT,"sodium, oil, cable","5,440","argon in the four cells, clear the hall",-,-,-,no water,"F-229, concept"
-"Sensor bays, two",SNS,electronics,"2,967","not designed: detectors, extinguishers",-,-,-,"wet mains, deck 23",open
-"Propellant halls, two",PRP,hydrogen,"5,132","spray on legs and pumps, hoses","6,332",90,570,shield tank,"F-221, concept"
+"Sensor bays, two",SNS,electronics,"2,967","dry pipes, water after smoke","2,226",60,134,"deck 23 main, tower tanks","F-241, concept"
+"Propellant halls, two",PRP,hydrogen,"5,132","spray on the legs of tanks 1 and 4, hoses","3,705",90,333,shield tank,"F-221, concept"
 Upper oxygen room,OXU,oxygen,"1,716",none on the liquid; hoses for people,-,-,-,booster SBP-15,"F-223, concept"
 Lower oxygen room,OXL,oxygen,"1,716",none on the liquid; hoses for people,-,-,-,main of the prop. hall,"F-223, concept"
 Shield tank tunnel,SHD,no fire load,497,"detectors, extinguishers",-,-,-,none,"F-224, concept"
