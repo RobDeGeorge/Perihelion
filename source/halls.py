@@ -58,7 +58,8 @@ REFUGES = [                              # nobody in a big hall is more than 60 
     *[refuge('jump', *q) for q in ((38, -211, 0, -1, 0), (-38, -232, 0, 1, 0), (38, -243, JUMP['z0'], -1, 0), (-38, -210, JUMP['z0'], 1, 0))],
     *[refuge(f"energy_{'sp'[k < 0]}", k*(ENERGY['x']+ENERGY['ref']), ENERGY['y1'], z, 0, -1, 4) for k in (1, -1) for z in (ENERGY['z0'], *ENERGY['levels'])],
     refuge('none', 0, 0, 0, 0, 1, 4, False, gone=True),      # R142: the number is not used
-    *[refuge('engine', k*8.72, -403.40, -28, k, 0, 4, False) for k in (1, -1)], *[refuge('nacelle', k*102.08, -375.98, -4, k*.3114, .9503, 4, False) for k in (1, -1)]]      # R143 to R146
+    *[refuge('engine', k*8.72, -403.40, -28, k, 0, 4, False) for k in (1, -1)], *[refuge('nacelle', k*102.08, -375.98, -4, k*.3114, .9503, 4, False) for k in (1, -1)],      # R143 to R146
+    refuge('fab', -14, 159.5, 4, 0, -1, 8, False)]      # R147
 def h(name, x0, x1, y0, y1, z0, z1, kind, use, pair=False, built=False): return dict(name=name, x=(x0, x1), y=(y0, y1), z=(z0, z1), kind=kind, use=use, pair=pair, built=built)
 SPACES = [
     h('Reactor hall', -34, 34, -384, -304, -32, 32, 'hall', 'The main reactor, four turbines and the crane. Reached from the aft lift lobby on deck 23.', built=True),
