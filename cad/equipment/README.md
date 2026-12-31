@@ -15,6 +15,7 @@ STEP files in millimetres, ship axes (x starboard, y bow, z up), one named and c
 | `fuel_cells.py` | `step/fuel_cells_EPU-A.step`, `_EPU-B.step`, `fuel_cells_{mass,feet,connections,envelope,routes}.csv`, `fuel_cell_module_mass.csv` | 2 x 24 modules of 200 kW, headers, trunks, pumps FCP-24, buffer tanks, in place in 24ES07 and 24EP07 |
 | `places_mech.py` | `places_mech.json` | Where set M puts chillers and helium machines, and their ratings (90 s). Run it first when set M changes |
 | `chillers.py` | `step/chiller_*.step`, `chillers_{mass,feet,connections,envelope,routes}.csv` | Six chillers CH-24 of 1,550 kW and CH-03 to -06 of 1,000 kW, each for the right and the left hand, one at the origin and all in place |
+| `loops.py`, `loops_check.py`, `loops_picture.py` | `step/loops_{ammonia,water_aft,water_fore}.step`, `loops_{mass,holders}.csv`, `loops_hits.csv` | Pipes of the condenser water and the ammonia with insulation, holders and flanges, in place; the check against all machines and the steel. Need `ROUTES=` the folder of the route files |
 | `helium_cycle.py` | | Flow, power and exchangers of the helium machines, first order |
 | `helium_machines.py` | `step/helium_compressor_*.step`, `step/cold_box_*.step`, `helium_{mass,feet,connections,envelope,routes}.csv` | Compressor sets HHC-29 (4) and OHC-29 (2), cold boxes HCB-23 (4) and OCB (2), starboard and port |
 | `places_pumps.py` | `places_pumps.json` | Duties and places of the pumps from the sets F and P (90 s) |
@@ -160,6 +161,16 @@ Sizes from `cad/schedules/outside_round6.csv`. Loads 1.10 g and 1.0 m/s2 with 1.
 
 ## Are the pipes open? (`open_pipes.py`)
 Looks along every connection into tanks and generator sets until the first wall. It found that the nine oxygen drums OT-32 had no holes for outlet and vent; now they have holes, stubs and rims. Lead exchangers and dump valves are checked in their own scripts. Pumps, chillers, fuel cells and helium machines are outsides only, there is nothing to look into.
+
+## Pipes of the cooling loops (`loops.py`, `loops_holders.csv`, `pictures/loops_{aft,outside}.png`)
+Condenser water from chillers and cold machines to the exchangers outside, and ammonia from there to the headers of the radiators. Ways of set M (6b663f5), stainless steel 304L, 30 nets, 271 t empty with holders. **An engineer has to check it.**
+- **Checked:** growth every day at most 158 MPa of 172, empty and cold 343 of 400, weight with pressure 59 of 115, with a push of 1 m/s2 sideways 149 of 153. Frame of beams, formulas and limits of the B31.3 kind from memory. **Assumed:** 110 K of growth for ammonia and 60 K for water outside every day, 130 K empty and cold, 4.0 and 1.6 MPa.
+- **Holders:** 889, and 90 flanges at machines; forces and movement of each are in the csv. 74 are stops, 135 have a spring. They are drawn as clamps, outside with a post to the hull; the steel under those inside, the springs and the feet on the hull plates are not drawn or checked.
+- **Pipes move** up to 268 mm every day. Pairs never touch while they move.
+- **Forces on flanges:** up to 29 kN every day at the fore chillers, 26 kN at the exchangers of the cold bays, 53 kN there empty and cold. No maker has given a limit yet.
+- **Every pipe is open inside,** tees included; `loops.py` looks through each straight piece. The first drawing had more than a dozen closed or half open tees where a branch sits at the end of a header.
+- **Changed against set M:** the starboard cold bay pair runs 3.2 m further aft, at y -366.5 and -367.1, because it went through both lead exchangers. Over the step in the hull at y -354 the pairs lie higher, and the heads of the return risers are 0.4 m higher. The aft chiller pipes begin 80 mm lower, at the flanges. Two branches at compressors P1 (cold bay) and 3 (jump hall) reach their line now. Flexible hoses at the six stubs of the jump hall compressors.
+- **Open:** two fore returns pass 24 mm beside deck beams DB5. The way of the ammonia from the headers to exchangers and pumps is not in the routes, nor a jump hall pair to starboard. Six holders stand inside the front wall of the jump hall since it became 3.5 m thick; there the pipes need sleeves. Holes in hull and roof XR2 are not cut. Frames F1 and WF1 count as hits only because their boxes in the route file stand out of the sloping hull.
 
 ## Lead heat exchangers and pump columns (`lead_exchangers.py`, `step/lead_exchangers.step`, `step/lead_channels.step`, `pictures/lead_exchangers.png`, `pictures/lead_channels.png`, `lead_exchangers_{place,feet,connections,thermometers}.csv`, `lead_shell_cooling.csv`)
 **Own first design, starboard; port is the mirror image. Nobody has built such an exchanger: a maker has to do it again.** Ceramic tubes joined to ceramic plates 3.8 m across, for years in lead at 1,560 K, are the hardest part.
