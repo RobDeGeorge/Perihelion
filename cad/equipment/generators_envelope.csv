@@ -1,5 +1,5 @@
 tag,room,x,y,z floor,"shaft to the exciter, deg from +x",length,width,height,service space m
-SSTG-A1,reactor hall,21.000,-340.600,-32.000,-90.00,12.73,3.96,3.32,from -2.98 to 9.75 along the shaft; without the hot ducts
-SSTG-A2,reactor hall,-3.400,-323.000,-32.000,0.00,12.73,3.96,3.32,from -2.98 to 9.75 along the shaft; without the hot ducts
-SSTG-B1,reactor hall,-21.000,-347.400,-32.000,90.00,12.73,3.96,3.32,from -2.98 to 9.75 along the shaft; without the hot ducts
-SSTG-B2,reactor hall,3.400,-365.000,-32.000,180.00,12.73,3.96,3.32,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-A1,reactor hall,21.000,-340.600,-32.000,-90.00,12.73,3.96,3.26,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-A2,reactor hall,-3.400,-323.000,-32.000,0.00,12.73,3.96,3.26,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-B1,reactor hall,-21.000,-347.400,-32.000,90.00,12.73,3.96,3.26,from -2.98 to 9.75 along the shaft; without the hot ducts
+SSTG-B2,reactor hall,3.400,-365.000,-32.000,180.00,12.73,3.96,3.26,from -2.98 to 9.75 along the shaft; without the hot ducts
