@@ -84,39 +84,52 @@ def dressing(s, col):
     label(s, (x, y-.066, 3.17), F_S, 1.3, 'ARMS UP, PLEASE', MUST, BLK, .06)
     # step stool
     a, b = x+1.25, y+.75; cbox(col, (a-.22, b-.17, 0), (a+.22, b+.17, .40)); box(s, (a, b, .385), (.44, .34, .03), PAINT, CORAL, .01); [cyl(s, (a+p*.19, b+q*.14, 0), (a+p*.16, b+q*.11, .37), .015, None, 8, PAINT, STEEL) for p in (-1, 1) for q in (-1, 1)]
-DY0, DY1, DZ = -1.35, -.35, 2.12
+DY0, DY1, DZ = -1.40, -.30, 2.10; TW, LIN = .25, .25           # pressure door 1.10 x 2.10 clear; pressure wall and the lining of the lock, both 0.25 m (A-845)
 def partition(s, col):
-    a, b = .60, 2.20; wall(s, col, 'x', XP, .12, -HY+.05, HY-.07, 0, CEIL, [(DY0, DY1, 0, DZ), (a, b, 1.0, 2.2)], SKIN, PALE_); box(s, (XP+.06, 0, 3.16), (.12, 4.2, .33), PAINT, PINE); cbox(col, (XP, a, 1.0), (XP+.12, b, 2.2)); pane(s, XP+.06, a, b, 1.0, 2.2)
-    for k, x in ((-1, XP), (1, XP+.12)):
+    """pressure wall of the lock with one porthole and a hinged pressure door, which stands open on the side of the suit room"""
+    pz, py, pr = 1.62, 1.40, .15; wall(s, col, 'x', XP, TW, -HY+.05, HY-.07, 0, CEIL, [(DY0, DY1, 0, DZ), (py-pr, py+pr, pz-pr, pz+pr)], SKIN, PALE_); box(s, (XP+TW/2, 0, 3.16), (TW, 4.2, .33), PAINT, PINE)
+    cbox(col, (XP+.05, py-pr, pz-pr), (XP+TW-.05, py+pr, pz+pr)); s.face([(XP+TW/2, py-pr, pz-pr), (XP+TW/2, py+pr, pz-pr), (XP+TW/2, py+pr, pz+pr), (XP+TW/2, py-pr, pz+pr)], GLASS)
+    for k, x in ((-1, XP), (1, XP+TW)):
         X = x+k*.02; F_ = F_W if k < 0 else F_E
-        for y0, y1, z0, z1 in ((a-.09, a, .91, 2.29), (b, b+.09, .91, 2.29), (a, b, .91, 1.0), (a, b, 2.2, 2.29)): box(s, (X, (y0+y1)/2, (z0+z1)/2), (.05, y1-y0, z1-z0), PAINT, CORAL, .006)
-        [cyl(s, (X, y, z), (X+k*.035, y, z), .020, None, 8, PAINT, STEEL) for y in (a-.045, (a+b)/2, b+.045) for z in (.955, 2.245)]
-        for i in range(24):                                       # striped frame round the doorway
-            L = [(DY0-.07, z) for z in (.13, .40, .67, .94, 1.21, 1.48, 1.75, 2.02)]+[(y, DZ+.07) for y in (-1.285, -1.10, -.91, -.725, -.54, -.41)]+[(DY1+.07, z) for z in (2.02, 1.75, 1.48, 1.21, .94, .67, .40, .13)]
-            if i < len(L): y, z = L[i]; side = abs(z-DZ-.07) > .001; box(s, (X, y, z), (.05, .14, .272) if side else (.05, .19 if 8 < i < 13 else .17, .14), PAINT, YEL if i % 2 else BLK)
+        ring(s, (x+k*.012, py, pz), NORTH, UP, pr+.045, .050, BRASS, 28); [cyl(s, (x, py+(pr+.045)*math.cos(q*.7854), pz+(pr+.045)*math.sin(q*.7854)), (x+k*.07, py+(pr+.045)*math.cos(q*.7854), pz+(pr+.045)*math.sin(q*.7854)), .014, None, 6, PAINT, STEEL) for q in range(8)]
+        for y0, y1, z0, z1 in ((DY0-.12, DY0, 0, DZ+.12), (DY1, DY1+.12, 0, DZ+.12), (DY0, DY1, DZ, DZ+.12)): box(s, (X, (y0+y1)/2, (z0+z1)/2), (.06, y1-y0, z1-z0), PAINT, GRAPH, .008)      # steel frame the leaf seals on
+        for i in range(12): z = .12+i*.172; [box(s, (x+k*.052, y, z), (.012, .09, .086), PAINT, YEL if i % 2 else BLK) for y in (DY0-.06, DY1+.06)]
         label(s, (x+k*.004, (DY0+DY1)/2, 2.52), F_, 1.14, 'AIRLOCK' if k < 0 else 'INSIDE', CORAL, WHT, .17)
-        o = V((x+k*.03, DY1+.42, 1.38)); keys(s, (x, o.y, 1.38), F_, UP, .20, .26, 3, 4, .5); cyl(s, (x, o.y, 1.70), (x+k*.03, o.y, 1.70), .06, None, 16, PAINT, GRAPH); disc(s, (x+k*.032, o.y, 1.70), F_, UP, .045, GREEN, OFF, 16)
-    label(s, (XP-.002, 1.40, .72), F_W, 1.6, 'KNOCK FIRST. SOMEBODY MAY BE IN SPACE', PAPER, BLK, .052)
-    # inner hatch folded flat against the wall
-    O = outline(28, .50, 1.02); c = V((XP-.16, -2.0, 1.12)); extrude(s, [c+V((0, p, q)) for p, q in O], (.11, 0, 0), PAINT, CORAL, RUB); extrude(s, [c+V((0, p*.80, q*.88)) for p, q in O], (-.03, 0, 0), PAINT, SUIT); cbox(col, (XP-.26, -2.5, 0), (XP, -1.5, 2.15)); h = c+V((-.10, 0, -.05)); ring(s, h, F_W, UP, .19, .018, RUB, 22); cyl(s, h, c+V((0, 0, -.05)), .035, None, 12, PAINT, STEEL); [cyl(s, h, h+(F_W*math.sin(q*2.0944)+UP*math.cos(q*2.0944))*.19, .012, None, 7, PAINT, STEEL) for q in range(3)]
-    cyl(s, c+V((-.03, 0, .52)), c+V((-.05, 0, .52)), .17, None, 24, PAINT, GRAPH); disc(s, c+V((-.052, 0, .52)), F_W, UP, .13, GLASS, OFF, 22); text(s, 'CLOSE ME', .085, c+V((-.034, 0, -.50)), F_W, UP, PAINT, CORAL, 1); [box(s, (XP-.06, -1.47, z), (.12, .10, .18), PAINT, STEEL, .01) for z in (.6, 1.7)]
+        o = V((x+k*.03, DY1+.46, 1.38)); keys(s, (x, o.y, 1.38), F_, UP, .20, .26, 3, 4, .5); cyl(s, (x, o.y, 1.70), (x+k*.03, o.y, 1.70), .06, None, 16, PAINT, GRAPH); disc(s, (x+k*.032, o.y, 1.70), F_, UP, .045, GREEN, OFF, 16)
+        g = V((x, DY1+.86, 1.66)); box(s, g+V((k*.012, 0, -.20)), (.024, .30, .74), PAINT, SUIT, .006); cyl(s, g, g+V((k*.06, 0, 0)), .105, None, 22, PAINT, GRAPH); disc(s, g+V((k*.062, 0, 0)), F_, UP, .09, PAINT, PAPER, 20)      # pressure gauge and equalising valve, on both faces
+        [box(s, g+V((k*.064, .078*math.sin(q), .078*math.cos(q))), (.004, .008, .016), PAINT, BLK) for q in (-2.2, -1.5, -.75, 0, .75, 1.5, 2.2)]; obox(s, g+V((k*.066, .025, .022)), F_, (NORTH*.75+UP*.66).normalized(), (NORTH*-.66+UP*.75).normalized(), .003, .045, .006, PAINT, CORAL)
+        v = g+V((0, 0, -.42)); cyl(s, v, v+V((k*.11, 0, 0)), .035, None, 12, PAINT, STEEL); ring(s, v+V((k*.11, 0, 0)), NORTH, UP, .085, .013, CORAL, 18); [cyl(s, v+V((k*.11, 0, 0)), v+V((k*.11, .085*math.cos(q*2.094), .085*math.sin(q*2.094))), .009, None, 6, PAINT, CORAL) for q in range(3)]
+        text(s, 'KPA', .035, g+V((k*.026, 0, -.17)), F_, UP, PAINT, BLK, 1); text(s, 'EQUALISE', .032, g+V((k*.026, 0, -.52)), F_, UP, PAINT, CORAL, 1)
+    label(s, (XP-.002, 1.40, 1.16), F_W, 1.0, 'KNOCK FIRST', PAPER, BLK, .085); label(s, (XP-.002, 1.40, 1.02), F_W, 1.0, 'SOMEBODY MAY BE IN SPACE', PAPER, BLK, .045)
+    # the pressure door, open flat against the wall: plate with ribs, a hand wheel that drives eight dogs, hinges at the aft edge of the doorway
+    W_, H_ = DY1-DY0+.10, DZ+.06; c = V((XP-.085, DY0-.03-W_/2, H_/2)); box(s, c, (.07, W_, H_), PAINT, CORAL, .02); box(s, c+V((.04, 0, 0)), (.014, W_-.10, H_-.10), CLOTH, RUB); cbox(col, (XP-.16, c.y-W_/2, 0), (XP, c.y+W_/2, H_))
+    [box(s, c+V((-.045, 0, z)), (.03, W_-.16, .05), PAINT, shade(CORAL, .8), .008) for z in (-.72, -.30, .62)]; [box(s, c+V((-.045, y, 0)), (.03, .05, H_-.16), PAINT, shade(CORAL, .8), .008) for y in (-.42, .42)]
+    h = c+V((-.12, 0, .12)); ring(s, h, F_W, UP, .20, .018, RUB, 24); cyl(s, h, c+V((0, 0, .12)), .035, None, 12, PAINT, STEEL); [cyl(s, h, h+(F_W*math.sin(q*2.0944)+UP*math.cos(q*2.0944))*.20, .012, None, 7, PAINT, STEEL) for q in range(3)]
+    [box(s, c+V((-.045, e*(W_/2-.05), z)), (.03, .12, .06), PAINT, STEEL, .008) for e in (-1, 1) for z in (-.80, -.27, .27, .80)]; [cyl(s, (XP-.05, DY0-.03, z-.11), (XP-.05, DY0-.03, z+.11), .035, None, 10, PAINT, STEEL) for z in (.35, 1.08, 1.80)]
+    cyl(s, c+V((-.036, 0, .62)), c+V((-.05, 0, .62)), .14, None, 24, PAINT, GRAPH); disc(s, c+V((-.052, 0, .62)), F_W, UP, .10, GLASS, OFF, 22); text(s, 'CLOSE ME', .085, c+V((-.037, 0, -.50)), F_W, UP, PAINT, WHT, 1); text(s, 'PRESSURE DOOR', .05, c+V((-.037, 0, -.63)), F_W, UP, PAINT, WHT, 1)
 
 def lock(s, col):
-    """the airlock itself: padded walls, grating, rails, two jet packs, tether reels"""
-    a, b = XP+.12, HX-.05; quad(s, a, -2.94, b, Y1, .006, PAINT, GRAPH); [quad(s, a+.10+i*.30, -2.80, a+.34+i*.30, Y1-.12, .009, PAINT, shade(GRAPH, 2.1 if i % 2 else 1.7)) for i in range(13)]
-    hazard(s, HA-.9, 1.90, HA+.9, 2.16, .012)
+    """the airlock itself: a pressure box inside the room, 0.25 m thick, with padded walls, grating, rails, two jet packs, tether reels"""
+    a, b = XP+TW, HX-.05-LIN; Y1L, WYL, CL = Y1-LIN, WALL_Y+LIN, CEIL-LIN; hx0, hx1, hz = HA-1.0, HA+1.0, 2.70
+    for lo, hi in (((b, WALL_Y, 0), (HX-.05, Y1, CEIL)), ((a, WALL_Y, 0), (b, WYL, CEIL)), ((a, Y1L, 0), (hx0, Y1, CEIL)), ((hx1, Y1L, 0), (b, Y1, CEIL)), ((hx0, Y1L, hz), (hx1, Y1, CEIL)), ((a, WYL, CL), (b, Y1L, CEIL))):
+        box(s, (V(lo)+V(hi))/2, V(hi)-V(lo), PAINT, PALE_); cbox(col, lo, hi)
+    for x in (hx0, hx1): box(s, (x, Y1L+LIN/2, hz/2), (.03, LIN+.01, hz), PAINT, GRAPH)
+    box(s, (HA, Y1L+LIN/2, hz), (2.03, LIN+.01, .03), PAINT, GRAPH)
+    for x, y in ((a+.9, -1.5), (a+.9, 1.5), (b-.9, -1.5), (b-.9, 1.5)): box(s, (x, y, CL-.02), (.9, .22, .04), PAINT, GRAPH, .01); box(s, (x, y, CL-.045), (.82, .16, .012), GLASS, OFF)      # lamps under the pressure ceiling
+    quad(s, a, WYL, b, Y1L, .006, PAINT, GRAPH); [quad(s, a+.10+i*.30, WYL+.12, a+.34+i*.30, Y1L-.12, .009, PAINT, shade(GRAPH, 2.1 if i % 2 else 1.7)) for i in range(12)]; quad(s, hx0, Y1L, hx1, Y1, .007, PAINT, GRAPH)
+    hazard(s, HA-.9, 1.66, HA+.9, 1.92, .012)
     # quilted pads
     P = lambda F, o, u, w: [obox(s, o+u*((i+.5)*w[0])+UP*(.62+j*.72), u, UP, F, w[0]/2-.012, .345, .05, CLOTH, (MUST, shade(MUST, .86))[(i+j) % 2], .035) for i in range(w[1]) for j in range(3)]
-    P(NORTH, V((b, WALL_Y, 0)), WEST, ((b-a)/5, 5)); P(WEST, V((b, Y1, 0)), SOUTH, (5.86/7, 7)); P(SOUTH, V((a, Y1, 0)), EAST, (.60, 2)); P(SOUTH, V((HA+.78, Y1, 0)), EAST, (.60, 2))
-    for y0, y1, z in ((-2.7, 2.6, 2.52), ): tube(s, [(b-.16, y0, z), (b-.16, y1, z)], .022, CORAL, 10); [cyl(s, (b, y, z), (b-.16, y, z), .016, None, 8, PAINT, STEEL) for y in (y0+.1, 0, y1-.1)]
+    P(NORTH, V((b, WYL, 0)), WEST, ((b-a)/5, 5)); P(WEST, V((b, Y1L, 0)), SOUTH, ((Y1L-WYL)/7, 7)); P(SOUTH, V((a, Y1L, 0)), EAST, ((hx0-a)/2, 2)); P(SOUTH, V((hx1, Y1L, 0)), EAST, ((b-hx1)/2, 2))
+    for y0, y1, z in ((-2.45, 2.35, 2.52), ): tube(s, [(b-.16, y0, z), (b-.16, y1, z)], .022, CORAL, 10); [cyl(s, (b, y, z), (b-.16, y, z), .016, None, 8, PAINT, STEEL) for y in (y0+.1, 0, y1-.1)]
     for e in (-1, 1): x = HA+e*.86; tube(s, [(x, Y1, .55), (x, Y1-.13, .60), (x, Y1-.13, 1.85), (x, Y1, 1.90)], .022, CORAL, 10)
-    tube(s, [(a+.3, WALL_Y+.18, 2.52), (b-.3, WALL_Y+.18, 2.52)], .022, CORAL, 10); [cyl(s, (x, WALL_Y, 2.52), (x, WALL_Y+.18, 2.52), .016, None, 8, PAINT, STEEL) for x in (a+.5, b-.5)]
-    [jetpack(s, col, b-.05, y, c) for y, c in ((-1.05, CORAL), (.35, SKY_))]
-    for i, x in enumerate((6.0, 6.75, 7.5)):                       # tether reels
-        cbox(col, (x-.28, WALL_Y, .9), (x+.28, WALL_Y+.36, 1.5)); box(s, (x, WALL_Y+.09, 1.20), (.44, .12, .56), PAINT, GRAPH, .02); [cyl(s, (x, WALL_Y+q, 1.24), (x, WALL_Y+q+.02, 1.24), .20, None, 26, PAINT, SUIT) for q in (.15, .30)]; [torus(s, (x, WALL_Y+.185+q*.034, 1.24), EAST, UP, .150, .020, (CORAL, MUST, SKY_)[i], 22, 6) for q in range(4)]; cyl(s, (x, WALL_Y+.15, 1.24), (x, WALL_Y+.36, 1.24), .035, None, 12, PAINT, STEEL)
-        tube(s, [(x-.165, WALL_Y+.24, 1.20), (x-.19, WALL_Y+.24, .80), (x-.12, WALL_Y+.25, .62), (x-.02, WALL_Y+.24, .70)], .012, (CORAL, MUST, SKY_)[i], 6); box(s, (x-.01, WALL_Y+.24, .73), (.05, .03, .10), PAINT, STEEL, .008)
-    label(s, W(6.75, 1.76, .06), F_N, 1.7, 'CLIP ON. THEN CLIP ON AGAIN', SUIT, CORAL, .062)
-    display(s, 'airlock', (8.55, WALL_Y+.05, 1.72), F_N, UP, .62, .62, 6, .025); box(s, (HA, .3, 3.27), (.3, .3, .10), PAINT, GRAPH, .02)
+    tube(s, [(a+.3, WYL+.18, 2.52), (b-.3, WYL+.18, 2.52)], .022, CORAL, 10); [cyl(s, (x, WYL, 2.52), (x, WYL+.18, 2.52), .016, None, 8, PAINT, STEEL) for x in (a+.5, b-.5)]
+    [jetpack(s, col, b-.05, y, c) for y, c in ((-.95, CORAL), (.35, SKY_))]
+    for i, x in enumerate((6.1, 6.8, 7.5)):                        # tether reels
+        cbox(col, (x-.28, WYL, .9), (x+.28, WYL+.36, 1.5)); box(s, (x, WYL+.09, 1.20), (.44, .12, .56), PAINT, GRAPH, .02); [cyl(s, (x, WYL+q, 1.24), (x, WYL+q+.02, 1.24), .20, None, 26, PAINT, SUIT) for q in (.15, .30)]; [torus(s, (x, WYL+.185+q*.034, 1.24), EAST, UP, .150, .020, (CORAL, MUST, SKY_)[i], 22, 6) for q in range(4)]; cyl(s, (x, WYL+.15, 1.24), (x, WYL+.36, 1.24), .035, None, 12, PAINT, STEEL)
+        tube(s, [(x-.165, WYL+.24, 1.20), (x-.19, WYL+.24, .80), (x-.12, WYL+.25, .62), (x-.02, WYL+.24, .70)], .012, (CORAL, MUST, SKY_)[i], 6); box(s, (x-.01, WYL+.24, .73), (.05, .03, .10), PAINT, STEEL, .008)
+    label(s, (6.8, WYL+.06, 1.76), F_N, 1.7, 'CLIP ON. THEN CLIP ON AGAIN', SUIT, CORAL, .062)
+    display(s, 'airlock', (8.45, WYL+.05, 1.72), F_N, UP, .62, .62, 6, .025); box(s, (HA, .3, CL-.05), (.3, .3, .10), PAINT, GRAPH, .02)
 def jetpack(s, col, X, y, c):
     """on its wall bracket, back to the wall, seat side facing -x"""
     cbox(col, (X-.75, y-.45, 0), (X, y+.45, 1.9)); s.mat(M.Translation((X, y, 0)) @ M.Rotation(-math.pi/2, 4, 'Z')); box(s, (0, -.07, 1.0), (.5, .14, 1.3), PAINT, GRAPH, .02); box(s, (0, -.27, 1.16), (.74, .28, 1.02), PAINT, SUIT, .05); box(s, (0, -.415, 1.16), (.40, .02, .86), CLOTH, RUB, .008); box(s, (0, -.27, 1.70), (.60, .24, .10), PAINT, c, .03)

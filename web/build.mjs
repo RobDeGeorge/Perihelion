@@ -6,6 +6,7 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
+import { PDFDocument } from 'pdf-lib';
 import sharp from 'sharp';
 import { WEBP } from './webp.mjs';
 
@@ -14,7 +15,7 @@ const src = join(root, 'bevy_demo/assets/ships'), cad = join(root, 'cad'), ships
 const json = async f => JSON.parse(await readFile(f, 'utf8'));
 const skip = !!process.env.SKIP_MODELS;
 if (!skip) await rm(out, { recursive: true, force: true });
-await mkdir(join(ships, 'textures'), { recursive: true });
+await mkdir(join(ships, 'textures/half'), { recursive: true }); const HALF = /^screens\w*_emissive/;
 
 async function models() {
   const files = (await readdir(src)).filter(f => f.endsWith('.glb') && !f.endsWith('_collider.glb'));
@@ -24,7 +25,11 @@ async function models() {
   for (const [f, size] of sized.sort((a, b) => b[1] - a[1])) { const l = lanes.reduce((a, b) => a.size <= b.size ? a : b); l.size += size; l.files.push(f); }
   await Promise.all(lanes.filter(l => l.files.length).map(l => new Promise((ok, bad) =>
     spawn(process.execPath, [join(here, 'models.mjs'), src, ships, ...l.files], { stdio: 'inherit' }).on('error', bad).on('exit', (c, signal) => c === 0 ? ok() : bad(new Error(`models.mjs ${signal ? `was stopped by ${signal}, often for lack of memory` : `failed (${c})`}`))))));
-  for (const f of await readdir(join(src, 'textures'))) if (f.endsWith('.png')) await sharp(join(src, 'textures', f)).webp(WEBP(f)).toFile(join(ships, 'textures', f.replace('.png', '.webp')));
+  for (const f of await readdir(join(src, 'textures'))) if (f.endsWith('.png')) {
+    await sharp(join(src, 'textures', f)).webp(WEBP(f)).toFile(join(ships, 'textures', f.replace('.png', '.webp')));
+    // the sheets of screens are up to 8192 high: more than some phones can take, and most of the picture memory. Phones get them at half size
+    if (HALF.test(f)) { const { width } = await sharp(join(src, 'textures', f)).metadata(); await sharp(join(src, 'textures', f)).resize(Math.round(width / 2)).webp(WEBP(f)).toFile(join(ships, 'textures/half', f.replace('.png', '.webp'))); }
+  }
 }
 
 async function data() {
@@ -57,6 +62,12 @@ async function drawings() {
   const order = 'GASMPFETC', names = (await readdir(join(cad, 'pdf'))).filter(f => /^[A-Z]\.json$/.test(f)).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
   const sets = await Promise.all(names.map(async n => { const s = await json(join(cad, 'pdf', n)), file = `${s.id}.pdf`; await cp(join(cad, 'pdf', file), join(out, 'cad', file)); return { ...s, file, size: (await stat(join(out, 'cad', file))).size }; }));
   if (!sets.length) throw new Error('no drawing sets in cad/pdf');
+  // Every sheet also as a file of its own, cad/<set>/<number>.pdf: to show one page of a set, a browser would have to fetch nearly all of its file, up to 23 MB
+  for (const s of sets) {
+    const all = await PDFDocument.load(await readFile(join(cad, 'pdf', s.file))); await mkdir(join(out, 'cad', s.id), { recursive: true });
+    if (all.getPageCount() < Math.max(...s.sheets.map(q => q.page))) throw new Error(`${s.file} has fewer pages than ${s.id}.json lists`);
+    for (const q of s.sheets) { if (!/^[\w.-]+$/.test(q.no)) throw new Error(`sheet number ${q.no} cannot be a file name`); const one = await PDFDocument.create(), [page] = await one.copyPages(all, [q.page - 1]); one.addPage(page); one.setTitle(`${q.no} ${q.title}`); await writeFile(join(out, 'cad', s.id, `${q.no}.pdf`), await one.save()); }
+  }
   for (const d of ['dxf', 'schedules']) await cp(join(cad, d), join(out, 'cad', d), { recursive: true }).catch(e => { if (e.code !== 'ENOENT') throw e; });
   await cp(join(cad, 'keyplan.json'), join(out, 'cad/keyplan.json'));
   const steps = (await readdir(join(cad, 'step'))).filter(f => f.endsWith('.step'));

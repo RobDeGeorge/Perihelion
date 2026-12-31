@@ -48,11 +48,12 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--foot',
 // ---- models: gzipped .glb files whose pictures are shared between them
 const pictures = new Map(), TL = new T.ImageBitmapLoader().setOptions({ premultiplyAlpha: 'none', colorSpaceConversion: 'none' });      // unpacks pictures off the main thread
 if (!touch) MeshoptDecoder.useWorkers(2);
+const lean = touch || R.capabilities.maxTextureSize < 8192;      // the big sheets of screens at half size: see build.mjs
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).register(parser => ({
   name: 'shared_pictures',
   loadTexture(i) {
     const uri = parser.json.images[parser.json.textures[i].source ?? 0].uri;
-    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${uri}`).then(i => { const t = new T.Texture(i); t.needsUpdate = true; t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
+    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${lean && /\/screens\w*_emissive/.test(uri) ? uri.replace('textures/', 'textures/half/') : uri}`).then(i => { const t = new T.Texture(i); t.needsUpdate = true; t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
     return pictures.get(uri);
   },
 }));
@@ -104,10 +105,23 @@ function dress() {
 const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id)?.shell]?.node, glaze = () => { for (const [id, o] of panes) if (show(o, !present(id))) stir(); };
 const JETS = { EngineGlow: [.36, .62], JetCore: [.45, 1] }, jets = new Set(), BLUE = new T.Color(.42, .74, 1), PALE = new T.Color(.62, .84, 1);
 /** The light of the engines, set for the bloom of this page: near, each engine can be seen in its bell; from afar they run together into one blue glow. The halo is wider near the stern: brighter gas would hide the engines */
-function burn() { const far = T.MathUtils.smoothstep(Math.hypot(cam.position.x, cam.position.y, cam.position.z - 500), 150, 600); if (!indoors) bloom.strength += .24 * (1 - far); for (const m of jets) { const [a, b] = JETS[m.name]; m.emissiveIntensity = m.userData.full * (a + (b - a) * far); if (m.name === 'EngineGlow') m.emissive.lerpColors(PALE, BLUE, far); } }
+function burn() { const far = T.MathUtils.smoothstep(Math.hypot(cam.position.x, cam.position.y, cam.position.z - 500), 150, 600); if (!indoors) bloom.strength += .24 * (1 - far); shine(far); for (const m of jets) { const [a, b] = JETS[m.name]; m.emissiveIntensity = m.userData.full * (a + (b - a) * far); if (m.name === 'EngineGlow') m.emissive.lerpColors(PALE, BLUE, far); } }
+// Phones draw no bloom. There each bell and each nacelle gets one soft patch of light instead, found from the shape of the glowing parts: seen from astern only, never indoors or with the ship opened
+const halos = [], HAZE = [new T.Color(.14, .42, 1), new T.Color(.22, .52, 1)], SOFT = touch && (() => { const c = document.createElement('canvas'), g = c.getContext('2d'), k = g.createRadialGradient(64, 64, 0, 64, 64, 64); c.width = c.height = 128; for (const [at, a] of [[0, .75], [.15, .5], [.4, .16], [.7, .04], [1, 0]]) k.addColorStop(at, `rgba(255,255,255,${a})`); g.fillStyle = k; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
+function halo(t) {
+  for (const h of halos.splice(0)) { S.remove(h); h.material.dispose(); } const found = [], v = V3();
+  t.traverse(o => { if (!o.isMesh || !/^Engine(Glow|Core)$/.test(o.material.name) || !o.geometry.index) return; const p = o.geometry.attributes.position, ix = o.geometry.index, par = Int32Array.from({ length: p.count }, (_, i) => i), top = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; }, parts = new Map(), same = new Map();
+    for (let i = 0; i < p.count; i++) { const k = `${Math.round(p.getX(i) * 20)},${Math.round(p.getY(i) * 20)},${Math.round(p.getZ(i) * 20)}`, j = same.get(k); if (j === undefined) same.set(k, i); else par[top(i)] = top(j); }      // corners at one place belong together
+    for (let i = 0; i < ix.count; i += 3) { const a = top(ix.getX(i)); par[top(ix.getX(i + 1))] = a; par[top(ix.getX(i + 2))] = a; }
+    for (let i = 0; i < p.count; i++) { const k = top(i); if (!parts.has(k)) parts.set(k, new T.Box3()); parts.get(k).expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld)); }
+    for (const b of parts.values()) { const c = b.getCenter(V3()); found.push({ x: c.x, y: c.y, z: c.z, r: Math.max(b.max.x - b.min.x, b.max.y - b.min.y) / 2, core: o.material.name === 'EngineCore' }); } });
+  const spots = []; for (const f of found.sort((a, b) => b.r - a.r)) { const s = spots.find(s => Math.hypot(s.x - f.x, s.y - f.y) < s.r); if (!s && f.r > 8) spots.push(f); }      // the biggest ring of each bell, and what lies inside it
+  for (const s of spots) { const h = new T.Sprite(new T.SpriteMaterial({ map: SOFT, color: s.core ? HAZE[1] : HAZE[0], blending: T.AdditiveBlending, depthTest: false, depthWrite: false })); h.position.set(s.x, s.y, s.z); h.userData = s; h.renderOrder = 6; h.raycast = () => {}; halos.push(h); S.add(h); }
+}
+function shine(far) { for (const h of halos) { const aft = tmp.copy(cam.position).sub(h.position).normalize().z, a = indoors || open() ? 0 : T.MathUtils.smoothstep(aft, .08, .55), u = h.userData; h.visible = a > 0; h.material.opacity = a * (u.core ? 1 : .5 + .3 * far); h.scale.setScalar(u.r * (u.core ? 6 : 3)); h.updateMatrixWorld(); } }
 async function setHull(name) { const t = await fetchModel(name), b = new T.Box3(); t.updateMatrixWorld(true);
   t.traverse(o => { if (!o.isMesh) return; const k = JETS[o.material.name]; if (!k) b.expandByObject(o); else if (!jets.has(o.material)) { o.material.userData.full = o.material.emissiveIntensity; jets.add(o.material); } });      // jets are no part of the size of the ship
-  const h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); for (const m of jets) if (!h.children.some(c => c.material === m)) jets.delete(m); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
+  if (touch) halo(t); const h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); for (const m of jets) if (!h.children.some(c => c.material === m)) jets.delete(m); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
 
 // ---- corridors, hangar, and the rooms that take the shape of the hull (built in place, many to a file)
 // A section with several decks comes as one file per deck. For the light it stays one place: `whole`. No two may share a name: build.mjs checks it
