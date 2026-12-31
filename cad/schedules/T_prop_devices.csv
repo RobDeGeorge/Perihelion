@@ -150,60 +150,65 @@ RA-OXU-2,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",
 RA-OXU-3,radio antenna,"Oxygen room, upper","stainless steel, clean for oxygen",16.24,-299.47,28.5,53
 GR-OXU-3,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",38.85,-296.68,26.6,76
 GR-OXU-4,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",-38.47,-298.12,26.6,104
-SP-OXL-1,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",7.59,-298.77,-31.5,
+SP-OXL-1,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",7.59,-298.79,-31.5,
 SP-OXL-2,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-279.13,-31.5,
 SP-OXL-3,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-279.26,-31.5,
 SP-OXL-4,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-8.48,-299.79,-31.5,
-SP-OXL-5,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-20.2,-278.21,-31.5,
+SP-OXL-5,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-19.66,-278.88,-31.5,
 SP-OXL-6,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-283.55,-31.5,
-SP-OXL-7,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",20.34,-278.21,-31.5,
-SP-OXL-8,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",24.45,-284.29,-31.5,
-SP-OXL-9,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-24.73,-284.29,-31.5,
-SP-OXL-10,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-10.65,-278.35,-31.5,
-SP-OXL-11,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-293.53,-31.5,
-SP-OXL-12,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-287.57,-31.5,
-SP-OXL-13,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",8.21,-287.55,-31.5,
-SP-OXL-14,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-283.55,-31.5,
-SP-OXL-15,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-290.06,-31.5,
-SP-OXL-16,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-9.96,-291.11,-31.5,
-SP-OXL-17,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",24.45,-288.29,-31.5,
-SP-OXL-18,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-23.55,-288.29,-31.5,
-SP-OXL-19,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-287.53,-31.5,
-SP-OXL-20,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",4.62,-278.21,-31.5,
-SP-OXL-21,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",37.83,-299.79,-31.5,
-SP-OXL-22,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",6.29,-287.85,-31.5,
-SP-OXL-23,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-6.29,-287.55,-31.5,
-SP-OXL-24,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-281.66,-31.5,
-SP-OXL-25,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-16.18,-299.79,-31.5,
+SP-OXL-7,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",22.71,-287.57,-31.5,
+SP-OXL-8,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-20.79,-287.55,-31.5,
+SP-OXL-9,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",15.03,-278.21,-31.5,
+SP-OXL-10,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-291.13,-31.5,
+SP-OXL-11,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-283.55,-31.5,
+SP-OXL-12,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-283.57,-31.5,
+SP-OXL-13,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-8.77,-287.11,-31.5,
+SP-OXL-14,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-290.06,-31.5,
+SP-OXL-15,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",8.21,-287.55,-31.5,
+SP-OXL-16,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",20.79,-287.85,-31.5,
+SP-OXL-17,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-25.95,-284.29,-31.5,
+SP-OXL-18,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",31.4,-299.01,-31.5,
+SP-OXL-19,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",2.22,-278.21,-31.5,
+SP-OXL-20,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-3.07,-291.11,-31.5,
+SP-OXL-21,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-17.89,-299.79,-31.5,
+SP-OXL-22,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-287.53,-31.5,
+SP-OXL-23,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",17.08,-278.63,-31.5,
+SP-OXL-24,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",9.95,-288.29,-31.5,
+SP-OXL-25,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-16.09,-278.21,-31.5,
+SP-OXL-26,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",4.62,-278.21,-31.5,
+SP-OXL-27,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-281.66,-31.5,
+SP-OXL-28,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",24.47,-284.29,-31.5,
+SP-OXL-29,horn speaker,"Oxygen room, lower","stainless steel, clean for oxygen",-17.56,-291.11,-31.5,
 ET-OXL-1,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",38.85,-297.81,-34.6,
 ET-OXL-2,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-296.53,-34.6,
-ET-OXL-3,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",-37.31,-278.21,-34.6,
+ET-OXL-3,emergency telephone,"Oxygen room, lower","stainless steel, clean for oxygen",-36.11,-278.21,-34.6,
 CAM-OXL-1,camera,"Oxygen room, lower","stainless steel, clean for oxygen",5.38,-299.36,-31.0,64
 CAM-OXL-2,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-280.33,-31.0,127
 CAM-OXL-3,camera,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-280.46,-31.0,97
 CAM-OXL-4,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-8.39,-278.21,-31.0,99
-CAM-OXL-5,camera,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-291.57,-31.0,74
-CAM-OXL-6,camera,"Oxygen room, lower","stainless steel, clean for oxygen",22.71,-287.55,-31.0,74
-CAM-OXL-7,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-23.26,-291.11,-31.0,101
-CAM-OXL-8,camera,"Oxygen room, lower","stainless steel, clean for oxygen",9.04,-291.11,-31.0,68
-CAM-OXL-9,camera,"Oxygen room, lower","stainless steel, clean for oxygen",17.08,-278.63,-31.0,77
+CAM-OXL-5,camera,"Oxygen room, lower","stainless steel, clean for oxygen",2.51,-287.55,-31.0,78
+CAM-OXL-6,camera,"Oxygen room, lower","stainless steel, clean for oxygen",23.24,-278.21,-31.0,83
+CAM-OXL-7,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-23.55,-284.29,-31.0,108
+CAM-OXL-8,camera,"Oxygen room, lower","stainless steel, clean for oxygen",9.03,-291.11,-31.0,68
+CAM-OXL-9,camera,"Oxygen room, lower","stainless steel, clean for oxygen",25.67,-284.29,-31.0,80
 CAM-OXL-10,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-13.78,-299.79,-31.0,82
-CAM-OXL-11,camera,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-283.55,-31.0,72
-CAM-OXL-12,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-291.55,-31.0,89
-CAM-OXL-13,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-24.46,-287.11,-31.0,106
-CAM-OXL-14,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-291.13,-31.0,116
-CAM-OXL-15,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-10.25,-284.29,-31.0,94
-CAM-OXL-16,camera,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-287.66,-31.0,89
-CAM-OXL-17,camera,"Oxygen room, lower","stainless steel, clean for oxygen",31.4,-299.01,-31.0,71
-CAM-OXL-18,camera,"Oxygen room, lower","stainless steel, clean for oxygen",20.79,-287.83,-31.0,71
-RA-OXL-1,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",6.61,-299.07,-31.5,63
-RA-OXL-2,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-5.15,-278.6,-31.5,95
+CAM-OXL-11,camera,"Oxygen room, lower","stainless steel, clean for oxygen",17.01,-287.55,-31.0,68
+CAM-OXL-12,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-11.99,-287.57,-31.0,93
+CAM-OXL-13,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-25.5,-278.21,-31.0,116
+CAM-OXL-14,camera,"Oxygen room, lower","stainless steel, clean for oxygen",24.47,-288.29,-31.0,75
+CAM-OXL-15,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-10.23,-284.29,-31.0,94
+CAM-OXL-16,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-293.53,-31.0,114
+CAM-OXL-17,camera,"Oxygen room, lower","stainless steel, clean for oxygen",38.79,-287.66,-31.0,89
+CAM-OXL-18,camera,"Oxygen room, lower","stainless steel, clean for oxygen",-18.76,-291.11,-31.0,96
+CAM-OXL-19,camera,"Oxygen room, lower","stainless steel, clean for oxygen",37.83,-299.79,-31.0,76
+RA-OXL-1,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",2.99,-299.07,-31.5,67
+RA-OXL-2,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-32.94,-278.47,-31.5,123
 RA-OXL-3,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",38.64,-278.21,-31.5,99
-RA-OXL-4,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-286.33,-31.5,121
-RA-OXL-5,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",12.63,-278.21,-31.5,78
-RA-OXL-6,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",1.99,-294.05,-31.5,73
-RA-OXL-7,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",23.53,-291.11,-31.5,71
-RA-OXL-8,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-20.25,-284.29,-31.5,105
+RA-OXL-4,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",12.63,-278.21,-31.5,78
+RA-OXL-5,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",1.99,-294.05,-31.5,73
+RA-OXL-6,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-7.19,-278.21,-31.5,98
+RA-OXL-7,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",-38.79,-286.33,-31.5,121
+RA-OXL-8,radio antenna,"Oxygen room, lower","stainless steel, clean for oxygen",23.54,-291.11,-31.5,71
 GR-OXL-1,gas alarm repeater,"Oxygen room, lower","stainless steel, clean for oxygen",38.85,-296.61,-33.4,83
 GR-OXL-2,gas alarm repeater,"Oxygen room, lower","stainless steel, clean for oxygen",-38.41,-298.63,-33.4,111
 SP-SHD-1,horn speaker,Shield tank tunnel,IP67,18.37,-324.56,41.4,
@@ -219,84 +224,107 @@ ET-SHD-3,emergency telephone,Shield tank tunnel,IP67,16.87,-352.53,40.4,
 CAM-SHD-2,camera,Shield tank tunnel,IP67,22.86,-349.05,42.0,66
 RA-SHD-2,radio antenna,Shield tank tunnel,IP67,22.14,-350.01,41.4,64
 GR-SHD-2,gas alarm repeater,Shield tank tunnel,IP67,15.67,-352.5,41.6,64
-SP-CST-1,horn speaker,Cistern,"IP67, power only with a permit",5.0,-339.75,-43.5,
-SP-CST-2,horn speaker,Cistern,"IP67, power only with a permit",-5.0,-358.25,-43.5,
-SP-CST-3,horn speaker,Cistern,"IP67, power only with a permit",-5.0,-379.75,-43.5,
-SP-CST-4,horn speaker,Cistern,"IP67, power only with a permit",5.0,-328.25,-43.5,
-SP-CST-5,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-309.75,-43.5,
-SP-CST-6,horn speaker,Cistern,"IP67, power only with a permit",45.0,-378.25,-43.5,
-SP-CST-7,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-359.75,-43.5,
-SP-CST-8,horn speaker,Cistern,"IP67, power only with a permit",45.0,-309.75,-43.5,
-SP-CST-9,horn speaker,Cistern,"IP67, power only with a permit",15.0,-379.75,-43.5,
-ET-CST-1,emergency telephone,Cistern,"IP67, power only with a permit",-15.0,-379.75,-46.6,
-ET-CST-2,emergency telephone,Cistern,"IP67, power only with a permit",25.0,-379.75,-46.6,
-ET-CST-3,emergency telephone,Cistern,"IP67, power only with a permit",15.0,-328.25,-46.6,
-ET-CST-4,emergency telephone,Cistern,"IP67, power only with a permit",-55.0,-328.25,-46.6,
-CAM-CST-1,camera,Cistern,"IP67, power only with a permit",15.0,-339.75,-43.0,98
-CAM-CST-2,camera,Cistern,"IP67, power only with a permit",-25.0,-349.75,-43.0,67
-CAM-CST-3,camera,Cistern,"IP67, power only with a permit",-15.0,-338.25,-43.0,70
-CAM-CST-4,camera,Cistern,"IP67, power only with a permit",15.0,-349.75,-43.0,88
-CAM-CST-5,camera,Cistern,"IP67, power only with a permit",25.0,-328.25,-43.0,120
-CAM-CST-6,camera,Cistern,"IP67, power only with a permit",-15.0,-369.75,-43.0,38
-CAM-CST-7,camera,Cistern,"IP67, power only with a permit",55.0,-369.75,-43.0,108
-RA-CST-1,radio antenna,Cistern,"IP67, power only with a permit",5.0,-329.75,-43.5,98
-RA-CST-2,radio antenna,Cistern,"IP67, power only with a permit",5.0,-368.25,-43.5,59
-GR-CST-1,gas alarm repeater,Cistern,"IP67, power only with a permit",-25.0,-379.75,-45.4,35
-GR-CST-2,gas alarm repeater,Cistern,"IP67, power only with a permit",15.0,-378.25,-45.4,57
-SP-JMP-1,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-244.15,-31.5,
-SP-JMP-2,horn speaker,Jump drive hall,"no iron, power off before the jump",-2.85,-208.18,-31.5,
-SP-JMP-3,horn speaker,Jump drive hall,"no iron, power off before the jump",32.3,-224.0,-31.5,
-SP-JMP-4,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.36,-243.93,-31.5,
-SP-JMP-5,horn speaker,Jump drive hall,"no iron, power off before the jump",-27.59,-224.85,-31.5,
-SP-JMP-6,horn speaker,Jump drive hall,"no iron, power off before the jump",37.47,-250.47,-31.5,
-SP-JMP-7,horn speaker,Jump drive hall,"no iron, power off before the jump",-2.85,-201.15,-31.5,
-SP-JMP-8,horn speaker,Jump drive hall,"no iron, power off before the jump",-4.94,-231.01,-31.5,
-SP-JMP-9,horn speaker,Jump drive hall,"no iron, power off before the jump",-3.25,-205.86,-31.5,
-SP-JMP-10,horn speaker,Jump drive hall,"no iron, power off before the jump",37.79,-237.17,-31.5,
-SP-JMP-11,horn speaker,Jump drive hall,"no iron, power off before the jump",-2.85,-196.35,-31.5,
+SP-CST-1,horn speaker,Cistern,"IP67, power only with a permit",-5.0,-368.23,-43.5,
+SP-CST-2,horn speaker,Cistern,"IP67, power only with a permit",5.0,-309.77,-43.5,
+SP-CST-3,horn speaker,Cistern,"IP67, power only with a permit",15.0,-378.23,-43.5,
+SP-CST-4,horn speaker,Cistern,"IP67, power only with a permit",-45.0,-319.77,-43.5,
+SP-CST-5,horn speaker,Cistern,"IP67, power only with a permit",45.0,-319.77,-43.5,
+SP-CST-6,horn speaker,Cistern,"IP67, power only with a permit",-15.0,-349.77,-43.5,
+SP-CST-7,horn speaker,Cistern,"IP67, power only with a permit",-25.0,-318.23,-43.5,
+SP-CST-8,horn speaker,Cistern,"IP67, power only with a permit",45.0,-318.23,-43.5,
+SP-CST-9,horn speaker,Cistern,"IP67, power only with a permit",-5.0,-379.77,-43.5,
+SP-CST-10,horn speaker,Cistern,"IP67, power only with a permit",35.0,-330.27,-43.5,
+SP-CST-11,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-348.23,-43.5,
+SP-CST-12,horn speaker,Cistern,"IP67, power only with a permit",-15.0,-369.77,-43.5,
+SP-CST-13,horn speaker,Cistern,"IP67, power only with a permit",55.0,-359.77,-43.5,
+SP-CST-14,horn speaker,Cistern,"IP67, power only with a permit",25.0,-318.23,-43.5,
+SP-CST-15,horn speaker,Cistern,"IP67, power only with a permit",-45.0,-338.23,-43.5,
+SP-CST-16,horn speaker,Cistern,"IP67, power only with a permit",-45.0,-349.77,-43.5,
+SP-CST-17,horn speaker,Cistern,"IP67, power only with a permit",25.0,-358.23,-43.5,
+SP-CST-18,horn speaker,Cistern,"IP67, power only with a permit",-35.0,-317.73,-43.5,
+SP-CST-19,horn speaker,Cistern,"IP67, power only with a permit",35.0,-370.27,-43.5,
+SP-CST-20,horn speaker,Cistern,"IP67, power only with a permit",55.0,-368.23,-43.5,
+SP-CST-21,horn speaker,Cistern,"IP67, power only with a permit",-15.0,-348.23,-43.5,
+SP-CST-22,horn speaker,Cistern,"IP67, power only with a permit",-55.0,-378.23,-43.5,
+SP-CST-23,horn speaker,Cistern,"IP67, power only with a permit",-15.0,-379.77,-43.5,
+SP-CST-24,horn speaker,Cistern,"IP67, power only with a permit",-15.0,-328.23,-43.5,
+ET-CST-1,emergency telephone,Cistern,"IP67, power only with a permit",-25.0,-379.77,-46.6,
+ET-CST-2,emergency telephone,Cistern,"IP67, power only with a permit",15.0,-379.77,-46.6,
+ET-CST-3,emergency telephone,Cistern,"IP67, power only with a permit",25.0,-328.23,-46.6,
+ET-CST-4,emergency telephone,Cistern,"IP67, power only with a permit",-35.0,-327.73,-46.6,
+ET-CST-5,emergency telephone,Cistern,"IP67, power only with a permit",25.0,-368.23,-46.6,
+ET-CST-6,emergency telephone,Cistern,"IP67, power only with a permit",25.0,-319.77,-46.6,
+CAM-CST-1,camera,Cistern,"IP67, power only with a permit",5.0,-329.77,-43.0,98
+CAM-CST-2,camera,Cistern,"IP67, power only with a permit",-15.0,-309.77,-43.0,98
+CAM-CST-3,camera,Cistern,"IP67, power only with a permit",-15.0,-359.77,-43.0,48
+CAM-CST-4,camera,Cistern,"IP67, power only with a permit",45.0,-378.23,-43.0,90
+CAM-CST-5,camera,Cistern,"IP67, power only with a permit",35.0,-327.73,-43.0,130
+CAM-CST-6,camera,Cistern,"IP67, power only with a permit",-45.0,-358.23,-43.0,79
+CAM-CST-7,camera,Cistern,"IP67, power only with a permit",-35.0,-370.27,-43.0,57
+CAM-CST-8,camera,Cistern,"IP67, power only with a permit",-25.0,-328.23,-43.0,89
+CAM-CST-9,camera,Cistern,"IP67, power only with a permit",25.0,-339.77,-43.0,108
+CAM-CST-10,camera,Cistern,"IP67, power only with a permit",45.0,-338.23,-43.0,130
+CAM-CST-11,camera,Cistern,"IP67, power only with a permit",35.0,-380.27,-43.0,78
+RA-CST-1,radio antenna,Cistern,"IP67, power only with a permit",5.0,-368.23,-43.5,59
+RA-CST-2,radio antenna,Cistern,"IP67, power only with a permit",-5.0,-309.77,-43.5,108
+RA-CST-3,radio antenna,Cistern,"IP67, power only with a permit",-15.0,-378.23,-43.5,29
+RA-CST-4,radio antenna,Cistern,"IP67, power only with a permit",-5.0,-348.23,-43.5,69
+GR-CST-1,gas alarm repeater,Cistern,"IP67, power only with a permit",-25.0,-378.23,-45.4,36
+GR-CST-2,gas alarm repeater,Cistern,"IP67, power only with a permit",25.0,-379.77,-45.4,66
+SP-JMP-1,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-244.62,-31.5,
+SP-JMP-2,horn speaker,Jump drive hall,"no iron, power off before the jump",-2.85,-210.93,-31.5,
+SP-JMP-3,horn speaker,Jump drive hall,"no iron, power off before the jump",32.29,-223.94,-31.5,
+SP-JMP-4,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.49,-238.69,-31.5,
+SP-JMP-5,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-256.6,-31.5,
+SP-JMP-6,horn speaker,Jump drive hall,"no iron, power off before the jump",-19.83,-204.3,-31.5,
+SP-JMP-7,horn speaker,Jump drive hall,"no iron, power off before the jump",37.39,-228.15,-31.5,
+SP-JMP-8,horn speaker,Jump drive hall,"no iron, power off before the jump",2.85,-214.02,-31.5,
+SP-JMP-9,horn speaker,Jump drive hall,"no iron, power off before the jump",-26.83,-224.16,-31.5,
+SP-JMP-10,horn speaker,Jump drive hall,"no iron, power off before the jump",31.85,-222.97,-31.5,
+SP-JMP-11,horn speaker,Jump drive hall,"no iron, power off before the jump",6.31,-223.87,-31.5,
 ET-JMP-1,emergency telephone,Jump drive hall,"no iron, power off before the jump",-29.71,-208.64,-34.6,
 ET-JMP-2,emergency telephone,Jump drive hall,"no iron, power off before the jump",31.44,-242.51,-34.6,
-ET-JMP-3,emergency telephone,Jump drive hall,"no iron, power off before the jump",-5.94,-228.13,-34.6,
-ET-JMP-4,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.85,-214.02,-34.6,
+ET-JMP-3,emergency telephone,Jump drive hall,"no iron, power off before the jump",-5.59,-228.13,-34.6,
+ET-JMP-4,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.85,-212.82,-34.6,
 ET-JMP-5,emergency telephone,Jump drive hall,"no iron, power off before the jump",-37.79,-261.39,-34.6,
-CAM-JMP-1,camera,Jump drive hall,"no iron, power off before the jump",-2.85,-241.0,-31.0,158
-CAM-JMP-2,camera,Jump drive hall,"no iron, power off before the jump",-2.85,-212.98,-31.0,186
-CAM-JMP-3,camera,Jump drive hall,"no iron, power off before the jump",31.9,-222.96,-31.0,188
-RA-JMP-1,radio antenna,Jump drive hall,"no iron, power off before the jump",-2.85,-245.8,-31.5,154
-RA-JMP-2,radio antenna,Jump drive hall,"no iron, power off before the jump",-19.97,-203.11,-31.5,213
+CAM-JMP-1,camera,Jump drive hall,"no iron, power off before the jump",-2.85,-240.16,-31.0,159
+CAM-JMP-2,camera,Jump drive hall,"no iron, power off before the jump",2.85,-208.02,-31.0,185
+CAM-JMP-3,camera,Jump drive hall,"no iron, power off before the jump",25.03,-230.15,-31.0,174
+RA-JMP-1,radio antenna,Jump drive hall,"no iron, power off before the jump",-2.85,-246.16,-31.5,153
+RA-JMP-2,radio antenna,Jump drive hall,"no iron, power off before the jump",3.1,-206.86,-31.5,186
 GR-JMP-1,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-31.49,-208.54,-33.4,221
 GR-JMP-2,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",29.71,-243.12,-33.4,168
-SP-JMP-12,horn speaker,Jump drive hall,"no iron, power off before the jump",-22.6,-251.74,4.5,
-SP-JMP-13,horn speaker,Jump drive hall,"no iron, power off before the jump",22.32,-251.74,4.5,
-SP-JMP-14,horn speaker,Jump drive hall,"no iron, power off before the jump",-22.58,-200.26,4.5,
-SP-JMP-15,horn speaker,Jump drive hall,"no iron, power off before the jump",21.88,-200.26,4.5,
-SP-JMP-16,horn speaker,Jump drive hall,"no iron, power off before the jump",37.41,-232.42,4.5,
-SP-JMP-17,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.52,-237.51,4.5,
-SP-JMP-18,horn speaker,Jump drive hall,"no iron, power off before the jump",6.94,-251.74,4.5,
-SP-JMP-19,horn speaker,Jump drive hall,"no iron, power off before the jump",-30.04,-213.65,4.5,
-SP-JMP-20,horn speaker,Jump drive hall,"no iron, power off before the jump",32.68,-200.26,4.5,
-SP-JMP-21,horn speaker,Jump drive hall,"no iron, power off before the jump",-13.0,-251.74,4.5,
-SP-JMP-22,horn speaker,Jump drive hall,"no iron, power off before the jump",5.32,-193.65,4.5,
-ET-JMP-6,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-253.69,1.4,
-ET-JMP-7,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-197.65,1.4,
-ET-JMP-8,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.89,-260.68,1.4,
-ET-JMP-9,emergency telephone,Jump drive hall,"no iron, power off before the jump",-5.01,-193.65,1.4,
-ET-JMP-10,emergency telephone,Jump drive hall,"no iron, power off before the jump",-33.44,-207.49,1.4,
+SP-JMP-12,horn speaker,Jump drive hall,"no iron, power off before the jump",-22.99,-251.74,4.5,
+SP-JMP-13,horn speaker,Jump drive hall,"no iron, power off before the jump",22.43,-251.74,4.5,
+SP-JMP-14,horn speaker,Jump drive hall,"no iron, power off before the jump",-22.19,-200.26,4.5,
+SP-JMP-15,horn speaker,Jump drive hall,"no iron, power off before the jump",22.97,-200.26,4.5,
+SP-JMP-16,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.39,-227.35,4.5,
+SP-JMP-17,horn speaker,Jump drive hall,"no iron, power off before the jump",37.46,-227.28,4.5,
+SP-JMP-18,horn speaker,Jump drive hall,"no iron, power off before the jump",7.05,-251.74,4.5,
+SP-JMP-19,horn speaker,Jump drive hall,"no iron, power off before the jump",-4.99,-251.74,4.5,
+SP-JMP-20,horn speaker,Jump drive hall,"no iron, power off before the jump",30.17,-200.26,4.5,
+SP-JMP-21,horn speaker,Jump drive hall,"no iron, power off before the jump",-37.79,-225.29,4.5,
+SP-JMP-22,horn speaker,Jump drive hall,"no iron, power off before the jump",5.96,-193.71,4.5,
+ET-JMP-6,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-253.58,1.4,
+ET-JMP-7,emergency telephone,Jump drive hall,"no iron, power off before the jump",2.89,-198.74,1.4,
+ET-JMP-8,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.89,-254.44,1.4,
+ET-JMP-9,emergency telephone,Jump drive hall,"no iron, power off before the jump",-2.89,-198.18,1.4,
+ET-JMP-10,emergency telephone,Jump drive hall,"no iron, power off before the jump",-33.44,-208.29,1.4,
 ET-JMP-11,emergency telephone,Jump drive hall,"no iron, power off before the jump",7.16,-254.96,1.4,
-ET-JMP-12,emergency telephone,Jump drive hall,"no iron, power off before the jump",33.44,-241.18,1.4,
-CAM-JMP-4,camera,Jump drive hall,"no iron, power off before the jump",37.36,-237.74,5.0,143
-CAM-JMP-5,camera,Jump drive hall,"no iron, power off before the jump",-36.24,-228.02,5.0,168
-CAM-JMP-6,camera,Jump drive hall,"no iron, power off before the jump",-11.01,-193.65,5.0,177
-CAM-JMP-7,camera,Jump drive hall,"no iron, power off before the jump",6.52,-193.65,5.0,160
-RA-JMP-3,radio antenna,Jump drive hall,"no iron, power off before the jump",-11.8,-251.74,4.5,121
-RA-JMP-4,radio antenna,Jump drive hall,"no iron, power off before the jump",14.17,-252.66,4.5,105
-GR-JMP-3,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",2.89,-260.74,2.6,99
-GR-JMP-4,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",2.89,-198.85,2.6,161
-GR-JMP-5,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-6.41,-254.65,2.6,114
-GR-JMP-6,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-2.89,-198.57,2.6,167
-GR-JMP-7,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-33.44,-206.29,2.6,190
+ET-JMP-12,emergency telephone,Jump drive hall,"no iron, power off before the jump",33.44,-241.07,1.4,
+CAM-JMP-4,camera,Jump drive hall,"no iron, power off before the jump",37.36,-233.75,5.0,147
+CAM-JMP-5,camera,Jump drive hall,"no iron, power off before the jump",-37.36,-245.13,5.0,152
+CAM-JMP-6,camera,Jump drive hall,"no iron, power off before the jump",9.2,-194.09,5.0,158
+CAM-JMP-7,camera,Jump drive hall,"no iron, power off before the jump",-37.36,-222.04,5.0,175
+RA-JMP-3,radio antenna,Jump drive hall,"no iron, power off before the jump",-12.19,-251.74,4.5,121
+RA-JMP-4,radio antenna,Jump drive hall,"no iron, power off before the jump",13.05,-251.74,4.5,105
+GR-JMP-3,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",2.89,-260.63,2.6,99
+GR-JMP-4,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",7.16,-193.71,2.6,161
+GR-JMP-5,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-2.89,-260.29,2.6,105
+GR-JMP-6,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-6.04,-193.71,2.6,175
+GR-JMP-7,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",-33.44,-210.69,2.6,185
 GR-JMP-8,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",8.94,-254.65,2.6,100
-GR-JMP-9,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",33.44,-244.78,2.6,134
+GR-JMP-9,gas alarm repeater,Jump drive hall,"no iron, power off before the jump",33.44,-244.67,2.6,134
 SP-ENS-1,horn speaker,"Energy hall, starboard",IP65,167.86,-117.53,-32.6,
 SP-ENS-2,horn speaker,"Energy hall, starboard",IP65,152.19,-139.28,-32.6,
 SP-ENS-3,horn speaker,"Energy hall, starboard",IP65,152.19,-127.15,-32.6,
@@ -351,79 +379,77 @@ CAM-ENP-4,camera,"Energy hall, port",IP65,-168.81,-138.08,-8.0,137
 RA-ENP-3,radio antenna,"Energy hall, port",IP65,-168.81,-139.28,-8.6,136
 GR-ENP-3,gas alarm repeater,"Energy hall, port",IP65,-146.69,-145.81,-9.4,108
 GR-ENP-4,gas alarm repeater,"Energy hall, port",IP65,-156.81,-116.78,-9.4,148
-SP-RCF-1,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-9.71,-315.57,-27.5,
+SP-RCF-1,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-9.71,-315.56,-27.5,
 SP-RCF-2,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-9.71,-372.07,-27.5,
-SP-RCF-3,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",13.34,-311.7,-27.5,
-SP-RCF-4,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",12.87,-373.21,-27.5,
-SP-RCF-5,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-24.03,-312.21,-27.5,
-SP-RCF-6,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.18,-345.1,-27.5,
-SP-RCF-7,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.09,-342.99,-27.5,
-SP-RCF-8,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",1.62,-380.09,-27.5,
-SP-RCF-9,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-0.71,-313.14,-27.5,
-SP-RCF-10,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.07,-380.16,-27.5,
-SP-RCF-11,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.86,-310.84,-27.5,
-SP-RCF-12,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-30.55,-363.76,-27.5,
+SP-RCF-3,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",6.33,-308.46,-27.5,
+SP-RCF-4,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",11.38,-373.55,-27.5,
+SP-RCF-5,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.17,-345.08,-27.5,
+SP-RCF-6,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.14,-342.44,-27.5,
+SP-RCF-7,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-24.03,-312.21,-27.5,
+SP-RCF-8,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.86,-310.84,-27.5,
+SP-RCF-9,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.07,-380.16,-27.5,
+SP-RCF-10,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",15.78,-322.18,-27.5,
+SP-RCF-11,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",1.6,-380.09,-27.5,
+SP-RCF-12,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-28.57,-363.76,-27.5,
 SP-RCF-13,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.55,-363.76,-27.5,
 SP-RCF-14,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-29.49,-323.76,-27.5,
-SP-RCF-15,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-327.55,-27.5,
+SP-RCF-15,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.71,-325.44,-27.5,
 SP-RCF-16,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",29.39,-377.15,-27.5,
-SP-RCF-17,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.71,-325.44,-27.5,
-SP-RCF-18,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-358.16,-27.5,
-SP-RCF-19,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-13.01,-331.91,-27.5,
-SP-RCF-20,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-359.37,-27.5,
-SP-RCF-21,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.86,-350.34,-27.5,
-SP-RCF-22,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-13.47,-376.36,-27.5,
-SP-RCF-23,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.83,-312.21,-27.5,
-SP-RCF-24,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.96,-349.95,-27.5,
-SP-RCF-25,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",11.26,-360.24,-27.5,
-SP-RCF-26,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.37,-335.78,-27.5,
-SP-RCF-27,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-328.75,-27.5,
-SP-RCF-28,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",21.69,-381.18,-27.5,
-SP-RCF-29,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.62,-323.76,-27.5,
-SP-RCF-30,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.86,-311.04,-27.5,
-SP-RCF-31,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.28,-374.94,-27.5,
-SP-RCF-32,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-332.4,-27.5,
-SP-RCF-33,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.35,-308.46,-27.5,
-SP-RCF-34,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",18.3,-383.81,-27.5,
-SP-RCF-35,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-355.76,-27.5,
-SP-RCF-36,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",5.95,-311.69,-27.5,
+SP-RCF-17,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.02,-359.71,-27.5,
+SP-RCF-18,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-13.01,-331.93,-27.5,
+SP-RCF-19,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-359.37,-27.5,
+SP-RCF-20,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",5.94,-311.7,-27.5,
+SP-RCF-21,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-29.24,-350.02,-27.5,
+SP-RCF-22,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-13.45,-376.36,-27.5,
+SP-RCF-23,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-333.55,-27.5,
+SP-RCF-24,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.83,-312.21,-27.5,
+SP-RCF-25,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.96,-349.95,-27.5,
+SP-RCF-26,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",11.26,-360.24,-27.5,
+SP-RCF-27,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",21.69,-381.18,-27.5,
+SP-RCF-28,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.33,-308.46,-27.5,
+SP-RCF-29,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-29.24,-322.02,-27.5,
+SP-RCF-30,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-30.67,-365.44,-27.5,
+SP-RCF-31,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.62,-323.76,-27.5,
+SP-RCF-32,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-331.2,-27.5,
+SP-RCF-33,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-356.57,-27.5,
+SP-RCF-34,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.86,-309.85,-27.5,
+SP-RCF-35,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",18.3,-383.81,-27.5,
+SP-RCF-36,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",13.35,-311.69,-27.5,
 SP-RCF-37,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",29.66,-365.44,-27.5,
-SP-RCF-38,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-3.37,-371.51,-27.5,
-SP-RCF-39,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.91,-337.27,-27.5,
-SP-RCF-40,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-373.1,-27.5,
-SP-RCF-41,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-30.76,-325.44,-27.5,
-SP-RCF-42,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-31.53,-356.69,-27.5,
-SP-RCF-43,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-6.07,-380.16,-27.5,
-SP-RCF-44,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-1.21,-316.55,-27.5,
-SP-RCF-45,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-328.6,-27.5,
-SP-RCF-46,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",31.75,-363.76,-27.5,
-SP-RCF-47,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.11,-323.32,-27.5,
-SP-RCF-48,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-329.95,-27.5,
-SP-RCF-49,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-365.29,-27.5,
+SP-RCF-38,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-354.83,-27.5,
+SP-RCF-39,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-6.07,-380.16,-27.5,
+SP-RCF-40,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.91,-337.27,-27.5,
+SP-RCF-41,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.08,-338.8,-27.5,
+SP-RCF-42,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.81,-377.15,-27.5,
+SP-RCF-43,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-2.71,-304.19,-27.5,
+SP-RCF-44,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",31.75,-363.76,-27.5,
+SP-RCF-45,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.11,-323.32,-27.5,
+SP-RCF-46,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.86,-331.87,-27.5,
+SP-RCF-47,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-6.46,-375.8,-27.5,
+SP-RCF-48,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-328.75,-27.5,
+SP-RCF-49,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-362.03,-27.5,
 SP-RCF-50,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",21.02,-382.89,-27.5,
-SP-RCF-51,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",33.81,-315.48,-27.5,
-SP-RCF-52,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-365.9,-27.5,
-SP-RCF-53,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-13.86,-379.6,-27.5,
-SP-RCF-54,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.39,-355.64,-27.5,
-SP-RCF-55,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.11,-333.53,-27.5,
-SP-RCF-56,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-333.6,-27.5,
+SP-RCF-51,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",13.26,-359.76,-27.5,
+SP-RCF-52,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.39,-323.46,-27.5,
+SP-RCF-53,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-15.77,-319.84,-27.5,
+SP-RCF-54,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.5,-354.94,-27.5,
+SP-RCF-55,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-364.09,-27.5,
 ET-RCF-1,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",27.31,-375.59,-30.6,
-ET-RCF-2,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.81,-377.15,-30.6,
-ET-RCF-3,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",3.65,-317.11,-30.6,
-ET-RCF-4,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-33.17,-335.01,-30.6,
-CAM-RCF-1,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",6.33,-308.46,-27.0,153
-CAM-RCF-2,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-11.32,-382.11,-27.0,244
-CAM-RCF-3,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.38,-349.76,-27.0,228
-CAM-RCF-4,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.39,-332.25,-27.0,192
-CAM-RCF-5,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-374.89,-27.0,226
-CAM-RCF-6,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-313.28,-27.0,181
-CAM-RCF-7,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.16,-325.44,-27.0,204
+ET-RCF-2,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-29.89,-375.59,-30.6,
+ET-RCF-3,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-0.82,-317.11,-30.6,
+CAM-RCF-1,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-23.55,-305.84,-27.0,180
+CAM-RCF-2,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",12.57,-380.11,-27.0,227
+CAM-RCF-3,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.39,-332.25,-27.0,192
+CAM-RCF-4,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-363.23,-27.0,240
+CAM-RCF-5,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-16.61,-326.4,-27.0,194
+CAM-RCF-6,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.88,-312.21,-27.0,163
+CAM-RCF-7,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-14.46,-372.56,-27.0,238
 CAM-RCF-8,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.39,-359.24,-27.0,219
-RA-RCF-1,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-23.55,-305.84,-27.5,181
-RA-RCF-2,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",17.75,-380.11,-27.5,232
-RA-RCF-3,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",25.39,-334.65,-27.5,195
-GR-RCF-1,gas alarm repeater,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",29.89,-375.22,-29.4,242
-GR-RCF-2,gas alarm repeater,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-29.89,-375.59,-29.4,259
+RA-RCF-1,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",24.44,-305.69,-27.5,165
+RA-RCF-2,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",16.61,-374.89,-27.5,226
+RA-RCF-3,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.39,-357.23,-27.5,234
+GR-RCF-1,gas alarm repeater,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",29.89,-375.21,-29.4,242
+GR-RCF-2,gas alarm repeater,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-27.25,-375.63,-29.4,256
 DO-RCF-1,outlet of the ship control network,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.2,-352.8,-30.8,223
 DO-RCF-2,outlet of the ship control network,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",12.55,-305.8,-30.8,156
 DO-RCF-3,outlet of the ship control network,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-332.8,-30.8,220
@@ -431,34 +457,33 @@ DO-RCF-4,outlet of the ship control network,"Reactor hall, floor","IP65, 50 °C;
 AP-RCF-1,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-5.0,-305.9,-27.0,162
 AP-RCF-2,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-5.0,-382.1,-27.0,238
 AP-RCF-3,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.2,-350.0,-27.0,216
-AP-RCF-4,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-345.0,-27.0,228
+AP-RCF-4,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-350.0,-27.0,233
 AP-RCF-5,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",15.0,-305.9,-27.0,155
 AP-RCF-6,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",10.0,-382.1,-27.0,226
-AP-RCF-7,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.0,-382.1,-27.0,246
-AP-RCF-8,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.0,-305.9,-27.0,170
-AP-RCF-9,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.0,-305.9,-27.0,182
-AP-RCF-10,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-380.0,-27.0,263
+AP-RCF-7,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-25.0,-305.9,-27.0,182
+AP-RCF-8,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.0,-382.1,-27.0,246
+AP-RCF-9,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",30.0,-305.9,-27.0,170
+AP-RCF-10,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-30.0,-382.1,-27.0,263
 AP-RCF-11,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-15.0,-382.1,-27.0,248
 AP-RCF-12,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",10.0,-305.9,-27.0,150
 AP-RCF-13,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",32.2,-340.0,-27.0,206
-AP-RCF-14,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-360.0,-27.0,243
-AP-RCF-15,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-340.0,-27.0,223
+AP-RCF-14,wireless access point,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-32.2,-340.0,-27.0,223
 CAM-RCF-9,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",23.95,-337.05,-28.6,197
 RA-RCF-4,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",23.95,-342.8,-28.7,202
-ET-RCF-5,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",24.0,-339.3,-30.6,
-SP-RCF-57,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",23.95,-346.2,-28.8,
+ET-RCF-4,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",24.0,-339.3,-30.6,
+SP-RCF-56,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",23.95,-346.2,-28.8,
 CAM-RCF-10,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-6.95,-320.05,-28.6,180
 RA-RCF-5,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-1.2,-320.05,-28.7,174
-ET-RCF-6,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-4.7,-320.0,-30.6,
-SP-RCF-58,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",2.2,-320.05,-28.8,
+ET-RCF-5,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-4.7,-320.0,-30.6,
+SP-RCF-57,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",2.2,-320.05,-28.8,
 CAM-RCF-11,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-23.95,-350.95,-28.6,227
 RA-RCF-6,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-23.95,-345.2,-28.7,222
-ET-RCF-7,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-24.0,-348.7,-30.6,
-SP-RCF-59,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-23.95,-341.8,-28.8,
+ET-RCF-6,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-24.0,-348.7,-30.6,
+SP-RCF-58,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-23.95,-341.8,-28.8,
 CAM-RCF-12,camera,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",6.95,-367.95,-28.6,214
 RA-RCF-7,radio antenna,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",1.2,-367.95,-28.7,219
-ET-RCF-8,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",4.7,-368.0,-30.6,
-SP-RCF-60,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-2.2,-367.95,-28.8,
+ET-RCF-7,emergency telephone,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",4.7,-368.0,-30.6,
+SP-RCF-59,horn speaker,"Reactor hall, floor","IP65, 50 °C; in the cells 60 °C",-2.2,-367.95,-28.8,
 GR-PRS-5,gas alarm repeater,"Propellant hall, starboard","Class I, Division 1, Group B",56.4,-304.35,2.6,30
 GR-PRP-5,gas alarm repeater,"Propellant hall, port","Class I, Division 1, Group B",-56.4,-304.35,2.6,30
 GR-OXU-5,gas alarm repeater,"Oxygen room, upper","stainless steel, clean for oxygen",40.5,-295.1,26.6,79

@@ -18,7 +18,7 @@ ZC-05R-4,05RP05,Computer room,88,8,0,20,116,57,2 x 48 + 1 x 24,1 x 24,,1 x 48,3,
 TR-06,06TC12,Telecom room,163,29,2,0,194,81,4 x 48 + 1 x 24,1 x 48,1 x 24,,6,3,,"1,120","8,680",3.0,1.6,3.8
 ZC-06-1,06TC17,Small store,67,9,0,0,76,56,2 x 48,1 x 24,,,2,,1,478,"3,620",0.8,0.5,
 ZC-06-2,06TS03,Computer room,102,9,0,0,111,48,3 x 48,1 x 24,,,3,,1,456,"5,060",1.0,0.7,
-TR-06R,06RC02,Telecom room,117,62,4,4,187,83,3 x 48 + 1 x 24,2 x 48,1 x 24,1 x 24,5,7,,"1,026","9,420",5.7,2.4,15.3
+TR-06R,06RC02,Telecom room,116,62,4,4,186,83,3 x 48 + 1 x 24,2 x 48,1 x 24,1 x 24,5,7,,"1,026","9,420",5.7,2.4,15.3
 ZC-06R-1,06RC23,Plant room,49,9,0,0,58,62,1 x 48 + 1 x 24,1 x 24,,,2,,1,552,"2,920",0.9,0.4,
 ZC-06R-2,06RS03,Stores,40,7,0,0,47,59,1 x 48 + 1 x 24,1 x 24,,,2,,1,385,"2,920",0.7,0.4,
 ZC-06R-3,06RP03,Stores,51,7,2,0,60,83,1 x 48 + 1 x 24,1 x 24,1 x 24,,2,,1,418,"3,660",0.8,0.5,
@@ -112,9 +112,9 @@ ZC-SPB-P1,hall,"Spine cargo bays, port, forward half",6,3,3,0,12,open,1 x 24,1 x
 ZC-SPB-P2,hall,"Spine cargo bays, port, aft half",6,3,3,0,12,open,1 x 24,1 x 24,1 x 24,,1,,1,48,"2,220",0.3,0.3,
 ZC-PRS,hall,"Heat exchanger hall starboard, at the door of the propellant hall",0,25,0,0,25,0,,1 x 48,,,1,,1,169,"1,440",0.4,0.2,
 ZC-PRP,hall,"Heat exchanger hall port, at the door of the propellant hall",0,27,0,0,27,0,,1 x 48,,,1,,1,195,"1,440",0.4,0.2,
-ZC-OXY,hall,"Reactor hall, forward wall",0,45,0,0,45,0,,1 x 48 + 1 x 24,,,2,,1,312,"2,180",0.6,0.3,
+ZC-OXY,hall,"Reactor hall, forward wall",0,46,0,0,46,0,,1 x 48 + 1 x 24,,,2,,1,325,"2,180",0.6,0.3,
 ZC-SHT,hall,"Upper engine plant, at the door of the tunnel",0,6,0,0,6,0,,1 x 24,,,1,,1,26,740,0.1,0.1,
-ZC-CIS,hall,"Lower engine plant, at a door of the cistern",0,11,0,0,11,0,,1 x 24,,,1,,1,91,740,0.2,0.1,
+ZC-CIS,hall,"Lower engine plant, at a door of the cistern",0,17,0,0,17,0,,1 x 24,,,1,,1,143,740,0.2,0.1,
 ZC-VEH1,corridor,Corridor,5,2,0,0,7,76,1 x 24,1 x 24,,,1,,1,102,"1,480",0.3,0.2,
 ZC-VEH2,corridor,Corridor,5,2,0,0,7,76,1 x 24,1 x 24,,,1,,1,102,"1,480",0.3,0.2,
 ZC-VEH3,corridor,Corridor,5,2,0,0,7,76,1 x 24,1 x 24,,,1,,1,102,"1,480",0.3,0.2,

@@ -225,12 +225,12 @@ RK-ZC-PRS/A,"Racks and devices of ZC-PRS, circuit A",06RC02,6,0.1794,120,1,life 
 RK-ZC-PRS/B,"Racks and devices of ZC-PRS, circuit B",06RC02,6,0.1794,120,1,life safety,B,no,66.0,-304.35,0
 RK-ZC-PRP/A,"Racks and devices of ZC-PRP, circuit A",06RC02,6,0.1917,120,1,life safety,A,no,-66.0,-304.35,0
 RK-ZC-PRP/B,"Racks and devices of ZC-PRP, circuit B",06RC02,6,0.1917,120,1,life safety,B,no,-66.0,-304.35,0
-RK-ZC-OXY/A,"Racks and devices of ZC-OXY, circuit A",06RC02,6,0.2817,120,1,life safety,A,no,15.0,-304.35,0
-RK-ZC-OXY/B,"Racks and devices of ZC-OXY, circuit B",06RC02,6,0.2817,120,1,life safety,B,no,15.0,-304.35,0
+RK-ZC-OXY/A,"Racks and devices of ZC-OXY, circuit A",06RC02,6,0.2878,120,1,life safety,A,no,15.0,-304.35,0
+RK-ZC-OXY/B,"Racks and devices of ZC-OXY, circuit B",06RC02,6,0.2878,120,1,life safety,B,no,15.0,-304.35,0
 RK-ZC-SHT/A,"Racks and devices of ZC-SHT, circuit A",06RC02,6,0.0672,120,1,life safety,A,no,20.5,-384.5,32
 RK-ZC-SHT/B,"Racks and devices of ZC-SHT, circuit B",06RC02,6,0.0672,120,1,life safety,B,no,20.5,-384.5,32
-RK-ZC-CIS/A,"Racks and devices of ZC-CIS, circuit A",06RC02,6,0.0978,120,1,life safety,A,no,-15.6,-384.5,-48
-RK-ZC-CIS/B,"Racks and devices of ZC-CIS, circuit B",06RC02,6,0.0978,120,1,life safety,B,no,-15.6,-384.5,-48
+RK-ZC-CIS/A,"Racks and devices of ZC-CIS, circuit A",06RC02,6,0.1222,120,1,life safety,A,no,-15.6,-384.5,-48
+RK-ZC-CIS/B,"Racks and devices of ZC-CIS, circuit B",06RC02,6,0.1222,120,1,life safety,B,no,-15.6,-384.5,-48
 RK-ZC-VEH1/A,"Racks and devices of ZC-VEH1, circuit A",24EM06,24,0.1356,120,1,life safety,A,no,38.5,176.3,-24
 RK-ZC-VEH1/B,"Racks and devices of ZC-VEH1, circuit B",24EM06,24,0.1356,120,1,life safety,B,no,38.5,176.3,-24
 RK-ZC-VEH2/A,"Racks and devices of ZC-VEH2, circuit A",24EM06,24,0.1356,120,1,life safety,A,no,38.5,261.7,-24

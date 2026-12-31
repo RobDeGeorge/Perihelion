@@ -3425,9 +3425,9 @@ OXR-21-LE2,"Oxygen rooms: emergency lights and signs B, allowance",06RC01,6,1.4,
 SHT-13-LN1,"Shield tank, tunnel and dome: normal lights, allowance",06RC01,6,1.1,480,3,normal,A,no
 SHT-13-LE1,"Shield tank, tunnel and dome: emergency lights and signs A, allowance",06RC01,6,0.25,277,1,life safety,A,no
 SHT-13-LE2,"Shield tank, tunnel and dome: emergency lights and signs B, allowance",06RC01,6,0.25,277,1,life safety,B,no
-CIS-35-LN1,"Cistern: normal lights, live only with a permit, allowance",06RC01,6,4.3,480,3,normal,A,no
-CIS-35-LE1,"Cistern: emergency lights and signs A, live only with a permit, allowance",06RC01,6,1.6,277,1,life safety,A,no
-CIS-35-LE2,"Cistern: emergency lights and signs B, live only with a permit, allowance",06RC01,6,1.6,277,1,life safety,B,no
+CIS-35-LN1,"Cistern: normal lights, live only with a permit, allowance",06RC01,6,6.0,480,3,normal,A,no
+CIS-35-LE1,"Cistern: emergency lights and signs A, live only with a permit, allowance",06RC01,6,2.8,277,1,life safety,A,no
+CIS-35-LE2,"Cistern: emergency lights and signs B, live only with a permit, allowance",06RC01,6,2.8,277,1,life safety,B,no
 JMP-23-LE1,"Jump drive hall: emergency lights and signs A, allowance",06RC01,6,1.3,277,1,life safety,A,no
 JMP-23-LE2,"Jump drive hall: emergency lights and signs B, allowance",06RC01,6,1.3,277,1,life safety,B,no
 JMP-23-SG1,"Jump drive hall: lock, count of people, cameras, radio, control of the switch rooms A, allowance",06RC01,6,0.6,277,1,life safety,A,no
@@ -3617,16 +3617,16 @@ BK-32-P3,"Boiler of the life tank, hydrogen, fuel cell unit B, on the start batt
 BK-32-P4,"Boiler of the life tank, hydrogen, spare, fuel cell unit B, on the start battery, standby (only while the unit runs)",06RC01,6,2.0,480,3,life safety,B,yes
 LXB-29-1,"Emergency blower of the lead exchanger shells, starboard fore, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
 LXB-29-2,"Emergency blower of the lead exchanger shells, starboard fore, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
-LXB-29-3,"Emergency blower of the lead exchanger shells, starboard aft, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,55.0,480,3,life safety,A,yes
-LXB-29-4,"Emergency blower of the lead exchanger shells, starboard aft, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,55.0,480,3,life safety,B,yes
+LXB-29-3,"Emergency blower of the lead exchanger shells, starboard aft, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
+LXB-29-4,"Emergency blower of the lead exchanger shells, starboard aft, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
 LXB-29-5,"Emergency blower of the lead exchanger shells, port fore, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
 LXB-29-6,"Emergency blower of the lead exchanger shells, port fore, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
-LXB-29-7,"Emergency blower of the lead exchanger shells, port aft, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,55.0,480,3,life safety,A,yes
-LXB-29-8,"Emergency blower of the lead exchanger shells, port aft, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,55.0,480,3,life safety,B,yes
-LXC-29-1,"Water pump of the emergency blowers, starboard fore, 10 kW for four bays, set M, standby",06RC01,6,2.5,480,3,life safety,A,yes
-LXC-29-2,"Water pump of the emergency blowers, starboard aft, 10 kW for four bays, set M, standby",06RC01,6,2.5,480,3,life safety,A,yes
-LXC-29-3,"Water pump of the emergency blowers, port fore, 10 kW for four bays, set M, standby",06RC01,6,2.5,480,3,life safety,B,yes
-LXC-29-4,"Water pump of the emergency blowers, port aft, 10 kW for four bays, set M, standby",06RC01,6,2.5,480,3,life safety,B,yes
+LXB-29-7,"Emergency blower of the lead exchanger shells, port aft, first, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,A,yes
+LXB-29-8,"Emergency blower of the lead exchanger shells, port aft, second, standby: one a bay runs, 35 kg/s fore, 30 aft",06RC01,6,90.0,480,3,life safety,B,yes
+SGP-SA,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, starboard, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,A,yes
+SGP-SB,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, starboard, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,B,yes
+SGP-PA,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, port, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,A,yes
+SGP-PB,"Water pump of the emergency blowers, closed loop to the fore half of the shield tank, port, 8 kW, set M, standby",06RC01,6,8.0,480,3,life safety,B,yes
 SHP-29-1,"Heat pump of the shield tank, port cold bay, only while the arc furnace is off",06RC08,6,136.0,480,3,normal,B,yes
 SHPP-29-1,Shield water pump of the heat pump,06RC01,6,2.5,480,3,normal,B,yes
 RP-23-1,"Refill pump, list of set P",06RC01,6,4.0,480,3,essential,A,yes
@@ -3662,8 +3662,9 @@ NAV-24-1,"Star camera, sun sensor and gyros at the bow, battery of 2 h",23ES13,2
 NAV-06-2,"Star camera and gyros at the reactor block, battery of 2 h",05RS02,5,0.3,480,3,life safety,B,no
 CFE-38-S,"Field at the starboard hangar mouth: our demand, not over 50 kW; battery of 3 min",36HA04,36,50.0,480,3,normal,A,no
 CFE-38-P,"Field at the port hangar mouth: our demand, not over 50 kW; battery of 3 min",36HA04,36,50.0,480,3,normal,B,no
-HSH-38-S,Rolled shutter of the starboard mouth: motor to lift it,36HA04,36,30.0,480,3,essential,A,yes
-HSH-38-P,Rolled shutter of the port mouth: motor to lift it,36HA04,36,30.0,480,3,essential,B,yes
+HSH-38-S,"Leaves of the starboard mouth, from the sides: allowance to open them; size waits for set A",36HA04,36,30.0,480,3,essential,A,yes
+HSH-38-P,"Leaves of the port mouth, from the sides: allowance to open them; size waits for set A",36HA04,36,30.0,480,3,essential,B,yes
+HGT-38-1,"Gate of the passage between the hangar bays, 10 x 6 m: motor opens it, shuts without power; kW assumed",36HA04,36,7.5,480,3,essential,A,no
 DCK-23-S,"Docking collar starboard: hatch, petals, latches, target lamps, heaters",23ES03,23,8.0,480,3,essential,A,no
 DCK-23-P,"Docking collar port: hatch, petals, latches, target lamps, heaters",23EP03,23,8.0,480,3,essential,A,no
 HPG-38-1,Ground power of hangar pad 1,36HA04,36,30.0,480,3,normal,A,no

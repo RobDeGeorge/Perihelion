@@ -1,12 +1,12 @@
 ﻿part,set,hall,circuit,tag,m in the hall,"m, no steel or roof within 0.5 m","m, no steel or roof within 1 m","m, no steel or roof within 2 m","m, no steel or roof within 4 m","m, also no wall or floor within 0.5 m",largest distance m,from,to,"kg a metre, assumed",tray width m,safety
-sum,E,all halls,,,9836,3776,3658,3285,1726,796,,,,,,
-sum,T,all halls,,,313,313,313,300,0,299,,,,,,
-hall,E,reactor hall,,,3715,973,932,685,258,438,,,,,,
-hall,E,spine cargo bays,,,1839,1351,1327,1280,242,296,,,,,,
+sum,E,all halls,,,10465,3660,3460,2939,1684,287,,,,,,
+sum,T,all halls,,,318,318,318,8,0,7,,,,,,
+hall,E,reactor hall,,,4011,843,730,634,216,212,,,,,,
+hall,E,heat exchanger hall,,,1567,35,0,0,0,35,,,,,,
 hall,E,oxygen room,,,42,36,30,11,0,30,,,,,,
-hall,E,heat exchanger hall,,,1239,26,0,0,0,26,,,,,,
+hall,E,garden,,,3,3,3,3,0,3,,,,,,
+hall,E,spine cargo bays,,,1842,1354,1330,984,242,2,,,,,,
 hall,E,sensor bay,,,331,45,42,36,29,2,,,,,,
-hall,E,garden,,,2,2,2,2,0,2,,,,,,
 hall,E,fore stores,,,15,13,12,11,8,1,,,,,,
 hall,E,cold store,,,28,26,24,22,17,1,,,,,,
 hall,E,upper engine plant,,,314,147,140,126,96,0,,,,,,
@@ -20,22 +20,22 @@ hall,E,fabrication hall,,,5,5,5,1,0,0,,,,,,
 hall,E,water tank,,,5,5,5,3,0,0,,,,,,
 hall,E,jump drive,,,10,10,10,0,0,0,,,,,,
 hall,E,vehicle hold,,,27,26,25,23,16,0,,,,,,
-hall,T,spine cargo bays,,,298,298,298,298,0,297,,,,,,
+hall,T,spine cargo bays,,,304,304,304,6,0,5,,,,,,
 hall,T,garden,,,2,2,2,2,0,2,,,,,,
 hall,T,garden pond,,,12,12,12,0,0,0,,,,,,
-needs a bracket,E,spine cargo bays,"13.8 kV, also from the fuel cells",MV-23-B/spine,,,,,,296.4,1.8,"(-4.6, -169.2, -1.2)","(-4.6, 127.2, -1.2)",40,0.20,yes
-needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B2/hall,,,,,,130.0,7.9,"(-3.9, -368.3, -28.8)","(-9.9, -304.7, -24.0)",40,0.20,yes
-needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A1/hall,,,,,,77.6,3.1,"(24.3, -347.9, -28.8)","(9.9, -304.7, -24.0)",40,0.20,yes
-needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B1/hall,,,,,,69.7,3.1,"(-24.3, -340.1, -28.8)","(-9.6, -304.7, -24.0)",40,0.20,yes
-needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A2/hall,,,,,,25.5,7.9,"(3.9, -319.7, -28.8)","(9.6, -304.7, -24.0)",40,0.20,yes
+needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B1/hall,,,,,,24.0,0.7,"(-33.3, -304.8, -24.0)","(-9.6, -304.6, -24.0)",40,0.20,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-3,,,,,,21.7,2.8,"(-13.3, -304.7, -29.2)","(-6.5, -319.6, -29.2)",3,0.03,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-4,,,,,,21.5,2.8,"(13.4, -304.7, -29.2)","(6.8, -319.6, -29.2)",3,0.03,yes
+needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A2/hall,,,,,,20.7,3.1,"(3.9, -319.7, -28.8)","(9.6, -304.7, -28.8)",40,0.20,yes
+needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B2/hall,,,,,,14.9,3.1,"(-3.9, -368.3, -28.8)","(-3.9, -383.2, -28.8)",40,0.20,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-7,,,,,,14.9,2.8,"(6.5, -383.3, -29.2)","(6.5, -368.4, -29.2)",3,0.03,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-8,,,,,,14.9,2.8,"(-6.8, -383.3, -29.2)","(-6.8, -368.4, -29.2)",3,0.03,yes
+needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B1/hall,,,,,,9.0,3.1,"(-24.3, -340.1, -28.8)","(-33.3, -340.1, -28.8)",40,0.20,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-1,,,,,,8.8,2.8,"(33.2, -337.5, -29.2)","(24.4, -337.5, -29.2)",3,0.03,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-2,,,,,,8.8,2.8,"(33.2, -350.8, -29.2)","(24.4, -350.8, -29.2)",3,0.03,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-5,,,,,,8.8,2.8,"(-33.2, -350.5, -29.2)","(-24.4, -350.5, -29.2)",3,0.03,yes
 needs a bracket,E,reactor hall,"doors, airlocks, outside",DV-HD-31-6,,,,,,8.8,2.8,"(-33.2, -337.2, -29.2)","(-24.4, -337.2, -29.2)",3,0.03,yes
+needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A1/hall,,,,,,8.7,3.1,"(24.3, -347.9, -28.8)","(33.0, -347.9, -28.8)",40,0.20,yes
 needs a bracket,E,oxygen room,"13.8 kV, also from the fuel cells",MV-OP-A,,,,,,5.5,3.3,"(22.5, -299.5, -31.0)","(23.2, -296.6, -33.0)",40,0.20,yes
 needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A1/cell,,,,,,5.5,3.1,"(21.0, -349.4, -29.5)","(24.3, -347.9, -28.8)",40,0.10,yes
 needs a bracket,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B1/cell,,,,,,5.5,3.1,"(-21.0, -338.6, -29.5)","(-24.3, -340.1, -28.8)",40,0.10,yes
@@ -52,6 +52,10 @@ needs a bracket,E,reactor hall,field plates of the lead halls,FPC-B,,,,,,3.0,0.9
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-D-21-02,,,,,,2.6,0.8,"(8.3, -273.0, 11.8)","(8.3, -274.6, 10.8)",3,0.03,yes
 needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-2,,,,,,2.3,0.9,"(60.0, -345.2, -23.5)","(60.0, -343.0, -23.0)",3,0.07,yes
 needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-6,,,,,,2.3,0.9,"(-60.0, -345.2, -23.5)","(-60.0, -343.0, -23.0)",3,0.07,yes
+needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-SA,,,,,,2.3,0.8,"(66.0, -345.2, -23.4)","(66.0, -343.0, -23.2)",3,0.03,yes
+needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-PA,,,,,,2.3,0.8,"(-66.0, -345.2, -23.4)","(-66.0, -343.0, -23.2)",3,0.03,yes
+needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-SB,,,,,,2.3,0.8,"(69.5, -345.2, -23.2)","(69.5, -343.0, -23.2)",3,0.03,yes
+needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-PB,,,,,,2.3,0.8,"(-69.5, -345.2, -23.2)","(-69.5, -343.0, -23.2)",3,0.03,yes
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-HD-21-1,,,,,,2.2,0.8,"(8.3, -276.3, 11.8)","(8.3, -277.5, 10.8)",3,0.03,yes
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-D-32-02,,,,,,2.1,0.8,"(8.3, -273.0, -33.0)","(8.3, -274.6, -33.2)",3,0.03,yes
 needs a bracket,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-1,,,,,,1.9,0.9,"(54.0, -344.8, -23.5)","(54.0, -343.0, -23.0)",3,0.07,yes
@@ -60,17 +64,20 @@ needs a bracket,E,reactor hall,field plates of the lead halls,FPC-A,,,,,,1.8,0.9
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-HD-32-5,,,,,,1.7,0.8,"(8.3, -276.3, -33.0)","(8.3, -277.5, -33.2)",3,0.03,yes
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-HD-32-5,,,,,,1.5,0.8,"(8.3, -276.3, 25.8)","(8.3, -276.3, 24.3)",3,0.03,yes
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-HD-21-1,,,,,,1.5,0.8,"(8.3, -276.3, 25.8)","(8.3, -276.3, 24.3)",3,0.03,yes
+needs a bracket,E,spine cargo bays,"13.8 kV, also from the fuel cells",MV-23-B/spine,,,,,,1.2,0.7,"(-4.6, -169.2, -1.2)","(-3.4, -169.2, -1.2)",40,0.20,yes
+needs a bracket,E,spine cargo bays,"13.8 kV, also from the fuel cells",MV-23-B/spine,,,,,,1.2,0.7,"(-3.4, 127.2, -1.2)","(-4.6, 127.2, -1.2)",40,0.20,yes
 needs a bracket,E,sensor bay,small thrusters,TW-A1,,,,,,1.2,1.5,"(27.5, 460.0, 8.8)","(27.5, 460.0, 7.6)",5,0.06,yes
 needs a bracket,E,sensor bay,small thrusters,TW-B1,,,,,,1.2,1.5,"(-27.5, 460.0, 8.8)","(-27.5, 460.0, 7.6)",5,0.06,yes
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-D-32-02,,,,,,1.0,0.8,"(8.3, -273.0, 25.7)","(8.3, -273.0, 24.7)",3,0.03,yes
 needs a bracket,E,oxygen room,"doors, airlocks, outside",DV-D-21-02,,,,,,1.0,0.8,"(8.3, -273.0, 25.8)","(8.3, -273.0, 24.8)",3,0.03,yes
-needs a bracket,E,garden,cable ladder 480 V,CL-23-Ba/20,,,,,,1.0,3.2,"(3.5, 222.3, 3.3)","(4.5, 222.3, 3.3)",60,0.14,no
-needs a bracket,T,spine cargo bays,fibre between the main rooms,BB-S-B,,,,,,297.4,2.5,"(-5.2, 127.7, -1.2)","(-5.2, -169.7, -1.2)",3,0.05,yes
-safety,E,spine cargo bays,"13.8 kV, also from the fuel cells",MV-23-B/spine,298,298,298,298,0,296,2.5,"(-4.6, -170.0, -1.2)","(-4.6, 128.0, -1.2)",,,yes
-safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B2/hall,159,138,137,64,29,130,8.0,"(-3.9, -368.5, -28.8)","(-9.9, -304.2, 4.6)",,,yes
-safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A1/hall,107,86,85,33,0,78,3.9,"(24.5, -347.9, -28.8)","(9.9, -304.2, 4.6)",,,yes
-safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B1/hall,99,78,77,33,0,70,4.0,"(-24.5, -340.1, -28.8)","(-9.6, -304.2, 4.2)",,,yes
-safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A2/hall,54,34,33,28,12,26,8.0,"(3.9, -319.5, -28.8)","(9.6, -304.2, 4.2)",,,yes
+needs a bracket,E,garden,cable ladder 480 V,CL-23-Ba/18,,,,,,1.0,3.2,"(3.5, 222.3, 3.3)","(4.5, 222.3, 3.3)",60,0.14,no
+needs a bracket,T,spine cargo bays,fibre between the main rooms,BB-S-B,,,,,,2.7,1.2,"(-5.2, 127.0, -1.2)","(-3.4, 126.8, -1.6)",3,0.05,yes
+needs a bracket,T,spine cargo bays,fibre between the main rooms,BB-S-B,,,,,,2.7,1.2,"(-3.4, -168.8, -1.6)","(-5.2, -169.0, -1.2)",3,0.05,yes
+safety,E,spine cargo bays,"13.8 kV, also from the fuel cells",MV-23-B/spine,302,302,302,3,0,2,2.5,"(-4.6, -169.9, -1.2)","(-4.6, 128.0, -1.2)",,,yes
+safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B2/hall,182,53,29,24,0,15,3.9,"(-3.9, -368.5, -28.8)","(-9.9, -304.2, 4.6)",,,yes
+safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-B1/hall,102,41,16,11,0,33,4.0,"(-24.6, -340.1, -28.8)","(-9.6, -304.2, 4.2)",,,yes
+safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A1/hall,110,40,16,11,0,9,3.9,"(24.5, -347.9, -28.8)","(9.9, -304.2, 4.6)",,,yes
+safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-SSTG-A2/hall,54,29,28,22,0,21,4.0,"(3.9, -319.5, -28.8)","(9.6, -304.2, 4.3)",,,yes
 safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-OP-B,63,11,10,8,4,0,5.7,"(-25.5, -304.2, 7.2)","(-25.5, -304.2, -3.3)",,,yes
 safety,E,reactor hall,"13.8 kV, also from the fuel cells",MV-OP-A,63,11,10,8,4,0,5.7,"(22.5, -304.2, 7.1)","(22.5, -304.2, -3.3)",,,yes
 safety,E,oxygen room,"13.8 kV, also from the fuel cells",MV-OP-A,6,6,5,4,0,6,3.3,"(22.5, -299.2, -31.0)","(23.0, -296.6, -33.0)",,,yes
@@ -120,6 +127,8 @@ safety,E,reactor hall,"doors, airlocks, outside",DV-LXB-29-5,72,22,21,19,0,0,3.6
 safety,E,reactor hall,"doors, airlocks, outside",DV-LXB-29-1,72,22,21,19,0,0,3.6,"(14.2, -304.2, 7.1)","(33.0, -304.2, 4.4)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-LXB-29-7,112,22,21,19,0,0,3.5,"(-14.4, -304.2, 7.3)","(-33.0, -304.2, 4.5)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-LXB-29-3,112,22,21,19,0,0,3.5,"(14.4, -304.2, 7.3)","(33.0, -304.2, 4.5)",,,yes
+safety,E,reactor hall,"doors, airlocks, outside",DV-SGP-PA,72,22,21,19,0,0,3.4,"(-14.6, -304.2, 7.4)","(-33.0, -304.2, 4.6)",,,yes
+safety,E,reactor hall,"doors, airlocks, outside",DV-SGP-SA,72,22,21,19,0,0,3.4,"(14.6, -304.2, 7.4)","(33.0, -304.2, 4.6)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-5,137,20,19,15,4,9,5.0,"(-13.5, -304.2, 7.5)","(-33.0, -350.5, -29.2)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-6,123,20,18,15,4,9,5.1,"(-13.6, -304.2, 7.6)","(-33.0, -337.2, -29.2)",,,yes
 safety,E,reactor hall,"doors, airlocks, outside",DV-HD-31-1,124,20,18,15,4,9,4.8,"(13.2, -304.2, 7.1)","(33.0, -337.5, -29.2)",,,yes
@@ -182,6 +191,10 @@ safety,E,way to the nacelle,"doors, airlocks, outside",DV-HD-26-4,66,3,2,0,0,0,1
 safety,E,spine cargo bays,"doors, airlocks, outside",DV-PD-23-2,2,2,2,2,0,0,3.2,"(-3.0, -152.2, 3.0)","(-2.7, -154.0, 3.0)",,,yes
 safety,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-2,79,2,0,0,0,2,0.9,"(60.0, -345.0, -23.4)","(60.0, -343.2, -23.0)",,,yes
 safety,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-6,79,2,0,0,0,2,0.9,"(-60.0, -345.0, -23.4)","(-60.0, -343.2, -23.0)",,,yes
+safety,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-SA,76,2,0,0,0,2,0.8,"(66.0, -345.0, -23.3)","(66.0, -343.2, -23.2)",,,yes
+safety,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-PA,76,2,0,0,0,2,0.8,"(-66.0, -345.0, -23.3)","(-66.0, -343.2, -23.2)",,,yes
+safety,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-SB,89,2,0,0,0,2,0.8,"(69.5, -345.0, -23.2)","(69.5, -343.2, -23.2)",,,yes
+safety,E,heat exchanger hall,"doors, airlocks, outside",DV-SGP-PB,89,2,0,0,0,2,0.8,"(-69.5, -345.0, -23.2)","(-69.5, -343.2, -23.2)",,,yes
 safety,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-1,64,2,0,0,0,2,0.9,"(54.0, -344.6, -23.4)","(54.0, -343.2, -23.1)",,,yes
 safety,E,heat exchanger hall,"doors, airlocks, outside",DV-LXB-29-5,64,2,0,0,0,2,0.9,"(-54.0, -344.6, -23.4)","(-54.0, -343.2, -23.1)",,,yes
 safety,E,way to the nacelle,"doors, airlocks, outside",DV-HD-26-1,65,1,1,0,0,0,1.8,"(135.7, -386.0, -4.1)","(135.9, -386.0, -5.0)",,,yes
@@ -199,5 +212,5 @@ safety,E,reactor hall,field plates of the lead halls,FPC-B,67,14,12,8,1,3,4.3,"(
 safety,E,reactor hall,field plates of the lead halls,FPC-A,66,13,11,8,1,2,4.3,"(12.0, -304.2, 7.2)","(12.0, -306.0, -31.2)",,,yes
 safety,E,sensor bay,small thrusters,TW-B1,82,14,13,11,9,1,9.9,"(-43.0, 394.8, -1.2)","(-27.5, 460.0, 8.6)",,,yes
 safety,E,sensor bay,small thrusters,TW-A1,76,10,9,7,5,1,8.7,"(27.1, 394.8, 3.3)","(27.5, 460.0, 8.6)",,,yes
-safety,T,spine cargo bays,fibre between the main rooms,BB-S-B,298,298,298,298,0,297,3.2,"(-5.2, 128.0, -1.2)","(-5.2, -170.0, -1.2)",,,yes
+safety,T,spine cargo bays,fibre between the main rooms,BB-S-B,304,304,304,6,0,5,3.1,"(-5.2, 128.0, -1.2)","(-5.2, -170.0, -1.2)",,,yes
 safety,T,garden pond,"speaker loops, voice alarm",PB-24-31,12,12,12,0,0,0,1.3,"(28.8, 233.4, -1.3)","(28.8, 245.3, -1.3)",,,yes

@@ -155,7 +155,7 @@ def others(quiet=False):
         have.add(k[0])
         for q in csv.DictReader(open(f)):
             if not q.get('tag') or (q.get('side') or '').strip() == 'JD' or q['tag'].startswith(GONE): continue      # side JD hangs on the transformer of the jump drive, not on the net of the ship
-            es = (q.get('essential') or 'normal').strip().lower(); fl = lambda v, d=0.: float(v) if str(v).strip() not in ('', 'None') else d; v = int(fl(q.get('volts'), 480)); v = 480 if v in (460, 480, 440, 277) and int(fl(q.get('phases'), 3)) == 3 else v; ph = int(fl(q.get('phases'), 3)); v = 208 if ph == 3 and v < 400 else v; v = 277 if ph == 1 and v > 240 else 120 if ph == 1 else v
+            es = 'normal' if q['tag'].startswith('WH-13') else (q.get('essential') or 'normal').strip().lower(); fl = lambda v, d=0.: float(v) if str(v).strip() not in ('', 'None') else d; v = int(fl(q.get('volts'), 480)); v = 480 if v in (460, 480, 440, 277) and int(fl(q.get('phases'), 3)) == 3 else v; ph = int(fl(q.get('phases'), 3)); v = 208 if ph == 3 and v < 400 else v; v = 277 if ph == 1 and v > 240 else 120 if ph == 1 else v
             out.append(dict(tag=q['tag'], name=q['name'], room=(q.get('room') or '').strip(), deck=(q.get('deck') or '').strip(), kw=fl(q['kw']), v=v, ph=ph, cls=next((c for n, c in CLS.items() if es.startswith(n[:6])), 4), side=(q.get('side') or 'A').strip().upper().replace(' ', ''), motor=(q.get('motor') or '').strip().lower().startswith('y'), src=k, at=tuple(float(q[c]) for c in 'xyz') if q.get('x') and q.get('z') else None, standby='standby' in q['name'].lower() or 'stand-by' in q['name'].lower()))
     t_ = {q['tag'] for q in out}; out += [dict(tag=t, name=n+', stays on the net of the ship', room='', deck='32', kw=k, v=480, ph=3, cls=1, side=s, motor=True, src='M', at=None, standby=False) for t, n, k, s in JFAN if t not in t_ and 'M' in have]
     out += [dict(tag=f'GR-{g}', name=f'Release panel argon and sodium alarm, cell {g}, reactor hall', room='', deck='32', kw=.3, v=120, ph=1, cls=1, side=g[0], motor=False, src='F', at=None, standby=False) for g in CE.SETS if f'GR-{g}' not in t_ and 'F' in have]      # as long as loads_F.csv does not have them
@@ -195,7 +195,7 @@ def model(quiet=False):
 class P(dict):
     __getattr__ = dict.__getitem__
     def __setattr__(s, k, v): s[k] = v
-BUS_CU = {800: (.047, .022, 100), 1000: (.038, .018, 115), 1200: (.031, .015, 130), 1350: (.027, .013, 140), 1600: (.022, .011, 165)}      # copper plug-in busway laid flat: ohm per km, ohm per km, width mm. Usual catalogue values
+BUS_CU = {800: (.047, .022, 100), 1000: (.038, .018, 115), 1200: (.031, .015, 130), 1350: (.027, .013, 140), 1600: (.022, .011, 165), 2000: (.018, .009, 200)}      # copper plug-in busway laid flat: ohm per km, ohm per km, width mm. Usual catalogue values
 BUS_D = {225: (.24, .075, 75), 400: (.125, .045, 75), 600: (.078, .032, 85), **BUS_CU}      # deck busways: the small frames as well
 def up24(rid):
     """deck 23 is fed from the trunks of deck 24, straight up through a fire-stopped sleeve between the two corridors: (node below, node above, metres left along deck 23)"""
@@ -809,7 +809,7 @@ NEW_HALLS += [*[(f'PRH-32-LN{i+1}', sd, 8.4, 4, f'Propellant hall, {nm}: normal 
               *[(f'PRH-32-LE{2*i+j+1}', sd, 1.9, 1, f'Propellant hall, {nm}: emergency lights and signs {sd}', (e*60., -262., 0.), f'LS-06R-{sd}', 1.) for i, (nm, e) in enumerate((('starboard', 1), ('port', -1))) for j, sd in enumerate('AB')],
               ('OXR-21-LN1', 'A', 4.0, 4, 'Oxygen room, upper: normal lights', (0., -289., 24.), 'HB-06R-A', .9), ('OXR-32-LN2', 'B', 4.8, 4, 'Oxygen room, lower: normal lights', (0., -289., -36.), 'HB-06R-B', .9), *[(f'OXR-21-LE{i+1}', sd, 1.4, 1, f'Oxygen rooms: emergency lights and signs {sd}', (0., -289., 8.), f'LS-06R-{sd}', 1.) for i, sd in enumerate('AB')],
               ('SHT-13-LN1', 'A', 1.1, 4, 'Shield tank, tunnel and dome: normal lights', (16.5, -350., 39.), 'HB-06R-A', .9), *[(f'SHT-13-LE{i+1}', sd, .25, 1, f'Shield tank, tunnel and dome: emergency lights and signs {sd}', (16.5, -350., 39.), f'LS-06R-{sd}', 1.) for i, sd in enumerate('AB')],
-              ('CIS-35-LN1', 'A', 4.3, 4, 'Cistern: normal lights, live only with a permit', (19.6, -350., -48.), 'HB-06R-A', 0.), *[(f'CIS-35-LE{i+1}', sd, 1.6, 1, f'Cistern: emergency lights and signs {sd}, live only with a permit', (19.6, -350., -48.), f'LS-06R-{sd}', 0.) for i, sd in enumerate('AB')]]
+              ('CIS-35-LN1', 'A', 6.0, 4, 'Cistern: normal lights, live only with a permit', (19.6, -350., -48.), 'HB-06R-A', 0.), *[(f'CIS-35-LE{i+1}', sd, 2.8, 1, f'Cistern: emergency lights and signs {sd}, live only with a permit', (19.6, -350., -48.), f'LS-06R-{sd}', 0.) for i, sd in enumerate('AB')]]
 NEW_HALLS += [(f'{t}-{d}-{k}{i+1}', sd, round(w/2, 3), 1, f'{nm}: {ds} {sd}', p, f'LS-06R-{sd}', 1.) for t, d, nm, p, le, sg in (('JMP', 23, 'Jump drive hall', (0., -226., 0.), 2.6, 1.2), ('ENS', 26, 'Energy hall, starboard', (155., -125., -12.), .9, .6), ('ENP', 26, 'Energy hall, port', (-155., -125., -12.), .9, .6)) for k, w, ds in (('LE', le, 'emergency lights and signs'), ('SG', sg, 'lock, count of people, cameras, radio, control of the switch rooms')) for i, sd in enumerate('AB')]      # kW as elec_jump.SHIP without the supplies of set F, they are in loads_F.csv
 def cool_side(q): return 'B' if q['tag'].split('-')[2][0] == 'P' else 'A'      # each heat hall feeds its own machines; those of the oxygen rooms stand to starboard
 def cool_run(q, rows):
@@ -864,7 +864,7 @@ def sleeve(r1):
     c = room(r1).fp.centroid; q = [r for r in DK[-4].rooms if r.type == 'Electrical room' and r.fp.centroid.distance(c) < 14]
     return min(q, key=lambda r: r.fp.centroid.distance(c)).id if q else None
 def room_c(c): e = c['elec']; return e['B'] if c['code'] in CRIT_B else max(e['A'], e['B'], key=lambda r: room(r).fp.area)      # where the critical board stands: in the larger of two rooms
-def base_tag(t): return t[:-1].rstrip('-')      # BP-13-2B -> BP-13-2, CRAH-05TC06-2 -> CRAH-05TC06
+def base_tag(t): return 'BK-32' if t.startswith('BK-32-') else t[:-1].rstrip('-')      # BP-13-2B -> BP-13-2, CRAH-05TC06-2 -> CRAH-05TC06
 def own_pipe(l): return l.tag.startswith(('FP-', 'MP-', 'SBP-'))      # fire and mist pumps: each feeder in a steel conduit of its own between the ladders, no other cable with it (NEC 695.6 pattern)
 OWN_DUCT = ('UB-04R', 'CB-24F-C1')                                                               # feeders in steel conduits of their own, one for each side: the ladder of their corridor would be over 80 % full
 def fire_ways(M):
@@ -899,8 +899,8 @@ def riser_way(M, w):
 def fill_say(M):
     """one true sentence on the fullest ladder"""
     q = [(fill(v), z, math.dist(*e)) for z, E in M['tray'].items() for e, v in E.items()]; g = lambda v: max(v) if isinstance(v, (tuple, list)) else v; o = [(g(a), z, l) for a, z, l in q if g(a) > .75]
-    return 'No ladder is over 75 % full.' if not o else f"The aim is 75 % at most. {len(o)} piece{'s' if len(o) > 1 else ''}, {sum(l for *_, l in o):.0f} m on deck {', '.join(sorted({str(DK[z].no) for _, z, _ in o}))}, reach{'es' if len(o) == 1 else ''} {100*max(o)[0]:.0f} %. NEC allows 100 %."
-OWN_TUBE = ('SHP-', 'RSB-', 'DR-DISH3', 'RF-DISH3', 'LDH-', 'LDB-', 'LDO-')      # steel tubes from the board (also for the heat pump of the shield tank and the valve boxes of the aft radiators, outside the hull) to the dish under the jump hall, T-706, and mineral insulated cables to the dump valves of the lead, E-718: not on the ladders
+    return 'No ladder is over 75 % full.' if not o else f"The aim is 75 % at most. {len(o)} piece{'s' if len(o) > 1 else ''}, {sum(l for *_, l in o):.0f} m on deck {', '.join(sorted({str(DK[z].no) for _, z, _ in o}))}, reach{'es' if len(o) == 1 else ''} {100*max(o)[0]:.0f} %. NEC allows 100 %. Chargers RCC and refuges at deck 6: steel tubes of their own."
+OWN_TUBE = ('RCC-', 'RFG-06R', 'SHP-', 'RSB-', 'DR-DISH3', 'RF-DISH3', 'LDH-', 'LDB-', 'LDO-')      # steel tubes from the board (also for the heat pump of the shield tank and the valve boxes of the aft radiators, outside the hull) to the dish under the jump hall, T-706, and mineral insulated cables to the dump valves of the lead, E-718: not on the ladders
 def trays(M):
     """cable area on every corridor edge, side A and side B: {deck height: {(node, node): [A, B, circuits A, circuits B, sides with a busway]}}. One-phase circuits share a cable three by three. Cables of three-phase motors have no neutral: 15 % less area. Boards with two supplies lay their circuits on the emptier side"""
     out = {z: {} for z in DK}; Q = M['Q']; bw = bus_edges(M); mv = mv_ways()

@@ -769,7 +769,10 @@ VSD-OP-32-2,OP-32-2: safe stop,BI,,"hard wire of the trips, E-715"
 VSD-OP-32-2,OP-32-2: runs,BI,,to the start permit of the engines of its side
 SHP-29-1,Heat pump of the shield tank may run,DO,,"only while arc furnace, hangar pumps and oxygen pumps stand: IL-23-1, and four sets on or three with the sets under 85 %"
 PMS-F,Only fuel cells run: steps 2 and 3 go off in,network,min,"by itself 60 min after the last set, own clock and contacts at both units; P1 10 min before; a person at the panel can hold it for 60 min, once; not while the blowers of the lead exchangers run fast"
-PMS-F,Step 4 goes off in,network,h,"by order, or by itself after 72 h"
+PMS-F,Step 4 goes off in,network,h,"by order, or by itself after 72 h; P1 10 min before; a person at the panel can hold it for 24 h *, once"
+PMS-1,ONE fuel cell unit alone carries the ship,DI,,by wire from the breakers of both units
+PMS-1,"One unit alone and a fire: supply and return fans, lifts F2 and A2, compressor AC-13-2, sockets of the machine rooms and cold rooms off",DO,,"PMS-1 and FAX-FP-2 in one line of relays, for 1 h; blowers by bay, rule on C-740; not with two units or with a generator set"
+PMS-1,"One unit alone, no fire: supply and return fans 90 %, compressor AC-13-2 off",DO,,"supply and return alike; a fan unit goes back to full over 1,000 ppm in its return air; AC-13-2 starts under 600 kPa"
 PMS-P,Push permit,DO,,"four sets on, tie closed, load under 85 % without the pumps"
 PMS-P,Push limit,network,%,step P of the shedding
 PMS-P,A generator set lost during a push,BI,,by wire from the four generator breakers: steps 0 and 1 in 0.3 s

@@ -158,7 +158,7 @@ def up_(v, q): return next((x for x in q if x >= v), q[-1])
 @functools.lru_cache(None)
 def ladders():
     """3D runs: everything in the corridors and into the rooms (elec_lanes), 13.8 kV cable B beside the spine, risers"""
-    M = model(); out, left = EN.power(); NOT_DRAWN[:] = left; out = out+EN.spine_b(); h = EM.TRAY[1]
+    M = model(); out, left = EN.power(); NOT_DRAWN[:] = left; out = out+EN.spine_b(out); h = EM.TRAY[1]
     for q, s, w in (('CA', 'A', .60), ('CB', 'B', .60), ('CU', 'C', .30)): p = EM.riser_spot('C', q, w); out.append(R.run('cable ladder '+s, f'CL-RC-{s}', [(*p, -52), (*p, -4+3.0)], w=.10, h=w))
     SP_ = {}
     for t, w_ in M['W'].items():

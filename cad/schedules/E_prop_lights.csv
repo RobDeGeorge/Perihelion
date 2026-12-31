@@ -748,194 +748,218 @@ LP-SHM-6,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",19.6
 LP-SHM-7,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",13.32,-348.18,41.2,24,normal
 LP-SHM-8,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",19.68,-341.82,41.2,24,normal
 LP-SHM-9,"Shield tank, dome",13,T2,"Post light 2.2 m, looks down, dimmable",21.0,-345.0,41.2,24,normal
-LP-CIS-1,"Cistern, planks",35,C2,"The same, emergency",-14.0,-339.0,-43.0,45,emergency
-LP-CIS-2,"Cistern, planks",35,C2,"The same, emergency",16.0,-339.0,-43.0,45,emergency
-LP-CIS-3,"Cistern, planks",35,C2,"The same, emergency",-24.0,-359.0,-43.0,45,emergency
-LP-CIS-4,"Cistern, planks",35,C2,"The same, emergency",6.0,-359.0,-43.0,45,emergency
-LP-CIS-5,"Cistern, planks",35,C2,"The same, emergency",-54.0,-329.0,-43.0,45,emergency
-LP-CIS-6,"Cistern, planks",35,C2,"The same, emergency",54.0,-329.0,-43.0,45,emergency
-LP-CIS-7,"Cistern, planks",35,C2,"The same, emergency",54.0,-359.0,-43.0,45,emergency
-LP-CIS-8,"Cistern, planks",35,C2,"The same, emergency",-54.0,-359.0,-43.0,45,emergency
-LP-CIS-9,"Cistern, planks",35,C2,"The same, emergency",4.0,-319.0,-43.0,45,emergency
-LP-CIS-10,"Cistern, planks",35,C2,"The same, emergency",-24.0,-329.0,-43.0,45,emergency
-LP-CIS-11,"Cistern, planks",35,C2,"The same, emergency",16.0,-319.0,-43.0,45,emergency
-LP-CIS-12,"Cistern, planks",35,C2,"The same, emergency",24.0,-359.0,-43.0,45,emergency
-LP-CIS-13,"Cistern, planks",35,C2,"The same, emergency",-6.0,-359.0,-43.0,45,emergency
-LP-CIS-14,"Cistern, planks",35,C2,"The same, emergency",4.0,-339.0,-43.0,45,emergency
-LP-CIS-15,"Cistern, planks",35,C2,"The same, emergency",-44.0,-339.0,-43.0,45,emergency
-LP-CIS-16,"Cistern, planks",35,C2,"The same, emergency",44.0,-339.0,-43.0,45,emergency
-LP-CIS-17,"Cistern, planks",35,C2,"The same, emergency",-44.0,-369.0,-43.0,45,emergency
-LP-CIS-18,"Cistern, planks",35,C2,"The same, emergency",44.0,-369.0,-43.0,45,emergency
-LP-CIS-19,"Cistern, planks",35,C2,"The same, emergency",-14.0,-319.0,-43.0,45,emergency
-LP-CIS-20,"Cistern, planks",35,C2,"The same, emergency",-44.0,-319.0,-43.0,45,emergency
-LP-CIS-21,"Cistern, planks",35,C2,"The same, emergency",44.0,-319.0,-43.0,45,emergency
-LP-CIS-22,"Cistern, planks",35,C2,"The same, emergency",26.0,-339.0,-43.0,45,emergency
-LP-CIS-23,"Cistern, planks",35,C2,"The same, emergency",26.0,-319.0,-43.0,45,emergency
-LP-CIS-24,"Cistern, planks",35,C2,"The same, emergency",-4.0,-369.0,-43.0,45,emergency
-LP-CIS-25,"Cistern, planks",35,C2,"The same, emergency",-26.0,-349.0,-43.0,45,emergency
-LP-CIS-26,"Cistern, planks",35,C2,"The same, emergency",26.0,-369.0,-43.0,45,emergency
-LP-CIS-27,"Cistern, planks",35,C2,"The same, emergency",-26.0,-319.0,-43.0,45,emergency
-LP-CIS-28,"Cistern, planks",35,C2,"The same, emergency",-26.0,-369.0,-43.0,45,emergency
-LP-CIS-29,"Cistern, planks",35,C2,"The same, emergency",6.0,-339.0,-43.0,45,emergency
-LP-CIS-30,"Cistern, planks",35,C2,"The same, emergency",14.0,-319.0,-43.0,45,emergency
-LP-CIS-31,"Cistern, planks",35,C2,"The same, emergency",14.0,-379.0,-43.0,45,emergency
-LP-CIS-32,"Cistern, planks",35,C2,"The same, emergency",-54.0,-379.0,-43.0,45,emergency
-LP-CIS-33,"Cistern, planks",35,C2,"The same, emergency",54.0,-379.0,-43.0,45,emergency
-LP-CIS-34,"Cistern, planks",35,C2,"The same, emergency",-16.0,-379.0,-43.0,45,emergency
-LP-CIS-35,"Cistern, planks",35,C2,"The same, emergency",-54.0,-309.0,-43.0,45,emergency
-LP-CIS-36,"Cistern, planks",35,C2,"The same, emergency",54.0,-309.0,-43.0,45,emergency
-LP-CIS-37,"Cistern, planks",35,C2,"The same, emergency",-54.0,-349.0,-43.0,45,emergency
-LP-CIS-38,"Cistern, planks",35,C2,"The same, emergency",54.0,-349.0,-43.0,45,emergency
-LP-CIS-39,"Cistern, planks",35,C2,"The same, emergency",16.0,-379.0,-43.0,45,emergency
-LP-CIS-40,"Cistern, planks",35,C2,"The same, emergency",-14.0,-379.0,-43.0,45,emergency
-LP-CIS-41,"Cistern, planks",35,C2,"The same, emergency",-26.0,-329.0,-43.0,45,emergency
-LP-CIS-42,"Cistern, planks",35,C2,"The same, emergency",26.0,-359.0,-43.0,45,emergency
-LP-CIS-43,"Cistern, planks",35,C2,"The same, emergency",-44.0,-349.0,-43.0,45,emergency
-LP-CIS-44,"Cistern, planks",35,C2,"The same, emergency",4.0,-359.0,-43.0,45,emergency
-LP-CIS-45,"Cistern, planks",35,C2,"The same, emergency",-16.0,-309.0,-43.0,45,emergency
-LP-CIS-46,"Cistern, planks",35,C2,"The same, emergency",44.0,-349.0,-43.0,45,emergency
-LP-CIS-47,"Cistern, planks",35,C2,"The same, emergency",-24.0,-349.0,-43.0,45,emergency
-LP-CIS-48,"Cistern, planks",35,C2,"The same, emergency",-4.0,-309.0,-43.0,45,emergency
-LP-CIS-49,"Cistern, planks",35,C2,"The same, emergency",-56.0,-329.0,-43.0,45,emergency
-LP-CIS-50,"Cistern, planks",35,C2,"The same, emergency",56.0,-329.0,-43.0,45,emergency
-LP-CIS-51,"Cistern, planks",35,C2,"The same, emergency",14.9,-308.1,-43.0,45,emergency
-LP-CIS-52,"Cistern, planks",35,C2,"The same, emergency",-44.0,-379.0,-43.0,45,emergency
-LP-CIS-53,"Cistern, planks",35,C2,"The same, emergency",44.0,-379.0,-43.0,45,emergency
-LP-CIS-54,"Cistern, planks",35,C2,"The same, emergency",44.0,-309.0,-43.0,45,emergency
-LP-CIS-55,"Cistern, planks",35,C2,"The same, emergency",-6.0,-339.0,-43.0,45,emergency
-LP-CIS-56,"Cistern, planks",35,C2,"The same, emergency",-44.0,-309.0,-43.0,45,emergency
-LP-CIS-57,"Cistern, planks",35,C2,"The same, emergency",16.0,-359.0,-43.0,45,emergency
-LP-CIS-58,"Cistern, planks",35,C2,"The same, emergency",-26.0,-379.0,-43.0,45,emergency
-LP-CIS-59,"Cistern, planks",35,C2,"The same, emergency",-6.0,-309.0,-43.0,45,emergency
-LP-CIS-60,"Cistern, planks",35,C2,"The same, emergency",26.0,-379.0,-43.0,45,emergency
-LP-CIS-61,"Cistern, planks",35,C2,"The same, emergency",26.0,-329.0,-43.0,45,emergency
-LP-CIS-62,"Cistern, planks",35,C2,"The same, emergency",-56.0,-379.0,-43.0,45,emergency
-LP-CIS-63,"Cistern, planks",35,C2,"The same, emergency",4.0,-379.0,-43.0,45,emergency
-LP-CIS-64,"Cistern, planks",35,C2,"The same, emergency",-44.0,-329.0,-43.0,45,emergency
-LP-CIS-65,"Cistern, planks",35,C2,"The same, emergency",54.0,-369.0,-43.0,45,emergency
-LP-CIS-66,"Cistern, planks",35,C2,"The same, emergency",-56.0,-309.0,-43.0,45,emergency
-LP-CIS-67,"Cistern, planks",35,C2,"The same, emergency",56.0,-309.0,-43.0,45,emergency
-LP-CIS-68,"Cistern, planks",35,C2,"The same, emergency",-44.0,-359.0,-43.0,45,emergency
-LP-CIS-69,"Cistern, planks",35,C2,"The same, emergency",-14.0,-359.0,-43.0,45,emergency
-LP-CIS-70,"Cistern, planks",35,C2,"The same, emergency",-56.0,-349.0,-43.0,45,emergency
-LP-CIS-71,"Cistern, planks",35,C2,"The same, emergency",56.0,-369.0,-43.0,45,emergency
-LP-CIS-72,"Cistern, planks",35,C2,"The same, emergency",14.0,-339.0,-43.0,45,emergency
-LP-CIS-73,"Cistern, planks",35,C2,"The same, emergency",44.0,-329.0,-43.0,45,emergency
-LP-CIS-74,"Cistern, planks",35,C2,"The same, emergency",-24.0,-319.0,-43.0,45,emergency
-LP-CIS-75,"Cistern, planks",35,C2,"The same, emergency",56.0,-349.0,-43.0,45,emergency
-LP-CIS-76,"Cistern, planks",35,C2,"The same, emergency",-56.0,-359.0,-43.0,45,emergency
-LP-CIS-77,"Cistern, planks",35,C2,"The same, emergency",-26.0,-359.0,-43.0,45,emergency
-LP-CIS-78,"Cistern, planks",35,C2,"The same, emergency",26.0,-309.0,-43.0,45,emergency
-LP-CIS-79,"Cistern, planks",35,C2,"The same, emergency",4.0,-329.0,-43.0,45,emergency
-LP-CIS-80,"Cistern, planks",35,C2,"The same, emergency",44.0,-359.0,-43.0,45,emergency
-LP-CIS-81,"Cistern, planks",35,C2,"The same, emergency",-26.0,-309.0,-43.0,45,emergency
-LP-CIS-82,"Cistern, planks",35,C2,"The same, emergency",24.0,-319.0,-43.0,45,emergency
-LP-CIS-83,"Cistern, planks",35,C2,"The same, emergency",46.0,-329.0,-43.0,45,emergency
-LP-CIS-84,"Cistern, planks",35,C2,"The same, emergency",-46.0,-329.0,-43.0,45,emergency
-LP-CIS-85,"Cistern, planks",35,C2,"The same, emergency",-16.0,-339.0,-43.0,45,emergency
-LP-CIS-86,"Cistern, planks",35,C2,"The same, emergency",6.0,-369.0,-43.0,45,emergency
-LP-CIS-87,"Cistern, planks",35,C2,"The same, emergency",26.0,-349.0,-43.0,45,emergency
-LP-CIS-88,"Cistern, planks",35,C2,"The same, emergency",55.9,-380.1,-43.0,45,emergency
-LP-CIS-89,"Cistern, planks",35,C2,"The same, emergency",-6.0,-369.0,-43.0,45,emergency
-LP-CIS-90,"Cistern, planks",35,C2,"The same, emergency",-46.0,-369.0,-43.0,45,emergency
-LP-CIS-91,"Cistern, planks",35,C2,"The same, emergency",-26.0,-339.0,-43.0,45,emergency
-LP-CIS-92,"Cistern, planks",35,C2,"The same, emergency",6.0,-319.0,-43.0,45,emergency
-LP-CIS-93,"Cistern, planks",35,C2,"The same, emergency",-4.0,-339.0,-43.0,45,emergency
-LP-CIS-94,"Cistern, planks",35,C2,"The same, emergency",-24.0,-369.0,-43.0,45,emergency
-LP-CIS-95,"Cistern, planks",35,C2,"The same, emergency",34.9,-306.1,-43.0,45,emergency
-LP-CIS-96,"Cistern, planks",35,C2,"The same, emergency",-46.0,-309.0,-43.0,45,emergency
-LP-CIS-97,"Cistern, planks",35,C2,"The same, emergency",46.0,-319.0,-43.0,45,emergency
-LP-CIS-98,"Cistern, planks",35,C2,"The same, emergency",16.0,-369.0,-43.0,45,emergency
-LP-CIS-99,"Cistern, planks",35,C2,"The same, emergency",-5.1,-380.1,-43.0,45,emergency
-LP-CIS-100,"Cistern, planks",35,C2,"The same, emergency",-35.1,-306.1,-43.0,45,emergency
-LP-CIS-101,"Cistern, planks",35,C2,"The same, emergency",56.0,-359.0,-43.0,45,emergency
-LP-CIS-102,"Cistern, planks",35,C2,"The same, emergency",24.0,-339.0,-43.0,45,emergency
-LP-CIS-103,"Cistern, planks",35,C2,"The same, emergency",24.0,-309.0,-43.0,45,emergency
-LP-CIS-104,"Cistern, planks",35,C2,"The same, emergency",-6.0,-319.0,-43.0,45,emergency
-LP-CIS-105,"Cistern, planks",35,C2,"The same, emergency",46.0,-339.0,-43.0,45,emergency
-LP-CIS-106,"Cistern, planks",35,C2,"The same, emergency",-45.1,-380.1,-43.0,45,emergency
-LP-CIS-107,"Cistern, planks",35,C2,"The same, emergency",-46.0,-339.0,-43.0,45,emergency
-LP-CIS-108,"Cistern, planks",35,C2,"The same, emergency",-5.1,-308.1,-43.0,45,emergency
-LP-CIS-109,"Cistern, planks",35,C2,"The same, emergency",24.9,-380.1,-43.0,45,emergency
-LP-CIS-110,"Cistern, planks",35,C2,"The same, emergency",14.0,-359.0,-43.0,45,emergency
-LP-CIS-111,"Cistern, planks",35,C2,"The same, emergency",-25.1,-380.1,-43.0,45,emergency
-LP-CIS-112,"Cistern, planks",35,C2,"The same, emergency",55.9,-308.1,-43.0,45,emergency
-LP-CIS-113,"Cistern, planks",35,C2,"The same, emergency",6.0,-379.0,-43.0,45,emergency
-LP-CIS-114,"Cistern, planks",35,C2,"The same, emergency",4.0,-349.0,-43.0,45,emergency
-LP-CIS-115,"Cistern, planks",35,C2,"The same, emergency",-56.0,-319.0,-43.0,45,emergency
-LP-CIS-116,"Cistern, planks",35,C2,"The same, emergency",-56.0,-369.0,-43.0,45,emergency
-LP-CIS-117,"Cistern, planks",35,C2,"The same, emergency",-25.1,-308.1,-43.0,45,emergency
-LP-CIS-118,"Cistern, planks",35,C2,"The same, emergency",44.9,-380.1,-43.0,45,emergency
-LP-CIS-119,"Cistern, planks",35,C2,"The same, emergency",14.0,-309.0,-43.0,45,emergency
-LP-CIS-120,"Cistern, planks",35,C2,"The same, emergency",-56.0,-339.0,-43.0,45,emergency
-LP-CIS-121,"Cistern, planks",35,C2,"The same, emergency",56.0,-339.0,-43.0,45,emergency
-LP-CIS-122,"Cistern, planks",35,C2,"The same, emergency",-54.0,-319.0,-43.0,45,emergency
-LP-CIS-123,"Cistern, planks",35,C2,"The same, emergency",-24.0,-339.0,-43.0,45,emergency
-LP-CIS-124,"Cistern, planks",35,C2,"The same, emergency",-16.0,-369.0,-43.0,45,emergency
-LP-CIS-125,"Cistern, planks",35,C2,"The same, emergency",-46.0,-349.0,-43.0,45,emergency
-LP-CIS-126,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-349.0,-43.0,60,normal
-LP-CIS-127,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-349.0,-43.0,60,normal
-LP-CIS-128,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-329.0,-43.0,60,normal
-LP-CIS-129,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-329.0,-43.0,60,normal
-LP-CIS-130,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-349.0,-43.0,60,normal
-LP-CIS-131,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-329.0,-43.0,60,normal
-LP-CIS-132,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-359.0,-43.0,60,normal
-LP-CIS-133,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-359.0,-43.0,60,normal
-LP-CIS-134,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-339.0,-43.0,60,normal
-LP-CIS-135,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-339.0,-43.0,60,normal
-LP-CIS-136,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-369.0,-43.0,60,normal
-LP-CIS-137,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-319.0,-43.0,60,normal
-LP-CIS-138,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-54.0,-369.0,-43.0,60,normal
-LP-CIS-139,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.0,-319.0,-43.0,60,normal
-LP-CIS-140,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-329.0,-43.0,60,normal
-LP-CIS-141,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-359.0,-43.0,60,normal
-LP-CIS-142,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-369.0,-43.0,60,normal
-LP-CIS-143,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-349.0,-43.0,60,normal
-LP-CIS-144,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-329.0,-43.0,60,normal
-LP-CIS-145,"Cistern, planks",35,C1,"Floodlight on a column, sealed",14.0,-369.0,-43.0,60,normal
-LP-CIS-146,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-369.0,-43.0,60,normal
-LP-CIS-147,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-359.0,-43.0,60,normal
-LP-CIS-148,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-319.0,-43.0,60,normal
-LP-CIS-149,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-329.0,-43.0,60,normal
-LP-CIS-150,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-349.0,-43.0,60,normal
-LP-CIS-151,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-369.0,-43.0,60,normal
-LP-CIS-152,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-319.0,-43.0,60,normal
-LP-CIS-153,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-349.0,-43.0,60,normal
-LP-CIS-154,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-16.0,-349.0,-43.0,60,normal
-LP-CIS-155,"Cistern, planks",35,C1,"Floodlight on a column, sealed",14.0,-329.0,-43.0,60,normal
-LP-CIS-156,"Cistern, planks",35,C1,"Floodlight on a column, sealed",14.0,-349.0,-43.0,60,normal
-LP-CIS-157,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-329.0,-43.0,60,normal
-LP-CIS-158,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-349.0,-43.0,60,normal
-LP-CIS-159,"Cistern, planks",35,C1,"Floodlight on a column, sealed",6.0,-309.0,-43.0,60,normal
-LP-CIS-160,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-309.0,-43.0,60,normal
-LP-CIS-161,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-14.0,-309.0,-43.0,60,normal
-LP-CIS-162,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.0,-309.0,-43.0,60,normal
-LP-CIS-163,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-379.0,-43.0,60,normal
-LP-CIS-164,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-6.0,-379.0,-43.0,60,normal
-LP-CIS-165,"Cistern, planks",35,C1,"Floodlight on a column, sealed",16.0,-309.0,-43.0,60,normal
-LP-CIS-166,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-24.0,-309.0,-43.0,60,normal
-LP-CIS-167,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.0,-379.0,-43.0,60,normal
-LP-CIS-168,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-46.0,-379.0,-43.0,60,normal
-LP-CIS-169,"Cistern, planks",35,C1,"Floodlight on a column, sealed",46.0,-379.0,-43.0,60,normal
-LP-CIS-170,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-45.1,-307.1,-43.0,60,normal
-LP-CIS-171,"Cistern, planks",35,C1,"Floodlight on a column, sealed",56.0,-319.0,-43.0,60,normal
-LP-CIS-172,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-4.0,-379.0,-43.0,60,normal
-LP-CIS-173,"Cistern, planks",35,C1,"Floodlight on a column, sealed",44.9,-307.1,-43.0,60,normal
-LP-CIS-174,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-318.1,-43.0,60,normal
-LP-CIS-175,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-381.1,-43.0,60,normal
-LP-CIS-176,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-307.1,-43.0,60,normal
-LP-CIS-177,"Cistern, planks",35,C1,"Floodlight on a column, sealed",56.0,-379.0,-43.0,60,normal
-LP-CIS-178,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.9,-380.1,-43.0,60,normal
-LP-CIS-179,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-35.1,-307.1,-43.0,60,normal
-LP-CIS-180,"Cistern, planks",35,C1,"Floodlight on a column, sealed",24.9,-308.1,-43.0,60,normal
-LP-CIS-181,"Cistern, planks",35,C1,"Floodlight on a column, sealed",34.9,-307.1,-43.0,60,normal
-LP-CIS-182,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-15.1,-308.1,-43.0,60,normal
-LP-CIS-183,"Cistern, planks",35,C1,"Floodlight on a column, sealed",4.9,-308.1,-43.0,60,normal
-LP-CIS-184,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.9,-307.1,-43.0,60,normal
-LP-CIS-185,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.9,-380.1,-43.0,60,normal
-LP-CIS-186,"Cistern, planks",35,C1,"Floodlight on a column, sealed",32.9,-305.1,-43.0,60,normal
-LP-CIS-187,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-380.1,-43.0,60,normal
-LP-CIS-188,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-55.1,-308.1,-43.0,60,normal
-LP-CIS-189,"Cistern, planks",35,C1,"Floodlight on a column, sealed",44.9,-308.1,-43.0,60,normal
-LP-CIS-190,"Cistern, planks",35,C1,"Floodlight on a column, sealed",-45.1,-308.1,-43.0,60,normal
-LP-CIS-191,"Cistern, planks",35,C1,"Floodlight on a column, sealed",54.9,-308.1,-43.0,60,normal
+LP-CIS-1,"Cistern, floor",35,C2,"The same, emergency",-24.23,-349.0,-43.0,45,emergency
+LP-CIS-2,"Cistern, floor",35,C2,"The same, emergency",5.77,-349.0,-43.0,45,emergency
+LP-CIS-3,"Cistern, floor",35,C2,"The same, emergency",-54.23,-349.0,-43.0,45,emergency
+LP-CIS-4,"Cistern, floor",35,C2,"The same, emergency",54.23,-349.0,-43.0,45,emergency
+LP-CIS-5,"Cistern, floor",35,C2,"The same, emergency",-14.23,-329.0,-43.0,45,emergency
+LP-CIS-6,"Cistern, floor",35,C2,"The same, emergency",15.77,-329.0,-43.0,45,emergency
+LP-CIS-7,"Cistern, floor",35,C2,"The same, emergency",-54.23,-329.0,-43.0,45,emergency
+LP-CIS-8,"Cistern, floor",35,C2,"The same, emergency",54.23,-329.0,-43.0,45,emergency
+LP-CIS-9,"Cistern, floor",35,C2,"The same, emergency",-14.23,-369.0,-43.0,45,emergency
+LP-CIS-10,"Cistern, floor",35,C2,"The same, emergency",15.77,-369.0,-43.0,45,emergency
+LP-CIS-11,"Cistern, floor",35,C2,"The same, emergency",-54.23,-369.0,-43.0,45,emergency
+LP-CIS-12,"Cistern, floor",35,C2,"The same, emergency",4.23,-339.0,-43.0,45,emergency
+LP-CIS-13,"Cistern, floor",35,C2,"The same, emergency",-24.23,-319.0,-43.0,45,emergency
+LP-CIS-14,"Cistern, floor",35,C2,"The same, emergency",54.23,-369.0,-43.0,45,emergency
+LP-CIS-15,"Cistern, floor",35,C2,"The same, emergency",5.77,-319.0,-43.0,45,emergency
+LP-CIS-16,"Cistern, floor",35,C2,"The same, emergency",25.77,-349.0,-43.0,45,emergency
+LP-CIS-17,"Cistern, floor",35,C2,"The same, emergency",4.23,-369.0,-43.0,45,emergency
+LP-CIS-18,"Cistern, floor",35,C2,"The same, emergency",-25.77,-339.0,-43.0,45,emergency
+LP-CIS-19,"Cistern, floor",35,C2,"The same, emergency",-25.77,-369.0,-43.0,45,emergency
+LP-CIS-20,"Cistern, floor",35,C2,"The same, emergency",-44.23,-319.0,-43.0,45,emergency
+LP-CIS-21,"Cistern, floor",35,C2,"The same, emergency",44.23,-319.0,-43.0,45,emergency
+LP-CIS-22,"Cistern, floor",35,C2,"The same, emergency",-5.77,-349.0,-43.0,45,emergency
+LP-CIS-23,"Cistern, floor",35,C2,"The same, emergency",24.23,-349.0,-43.0,45,emergency
+LP-CIS-24,"Cistern, floor",35,C2,"The same, emergency",4.23,-319.0,-43.0,45,emergency
+LP-CIS-25,"Cistern, floor",35,C2,"The same, emergency",-44.23,-359.0,-43.0,45,emergency
+LP-CIS-26,"Cistern, floor",35,C2,"The same, emergency",44.23,-359.0,-43.0,45,emergency
+LP-CIS-27,"Cistern, floor",35,C2,"The same, emergency",5.77,-369.0,-43.0,45,emergency
+LP-CIS-28,"Cistern, floor",35,C2,"The same, emergency",25.77,-319.0,-43.0,45,emergency
+LP-CIS-29,"Cistern, floor",35,C2,"The same, emergency",-24.23,-369.0,-43.0,45,emergency
+LP-CIS-30,"Cistern, floor",35,C2,"The same, emergency",-25.77,-319.0,-43.0,45,emergency
+LP-CIS-31,"Cistern, floor",35,C2,"The same, emergency",-44.23,-339.0,-43.0,45,emergency
+LP-CIS-32,"Cistern, floor",35,C2,"The same, emergency",33.73,-369.0,-43.0,45,emergency
+LP-CIS-33,"Cistern, floor",35,C2,"The same, emergency",44.23,-339.0,-43.0,45,emergency
+LP-CIS-34,"Cistern, floor",35,C2,"The same, emergency",54.23,-309.0,-43.0,45,emergency
+LP-CIS-35,"Cistern, floor",35,C2,"The same, emergency",-54.23,-309.0,-43.0,45,emergency
+LP-CIS-36,"Cistern, floor",35,C2,"The same, emergency",14.23,-329.0,-43.0,45,emergency
+LP-CIS-37,"Cistern, floor",35,C2,"The same, emergency",-15.77,-329.0,-43.0,45,emergency
+LP-CIS-38,"Cistern, floor",35,C2,"The same, emergency",24.23,-309.0,-43.0,45,emergency
+LP-CIS-39,"Cistern, floor",35,C2,"The same, emergency",-14.23,-309.0,-43.0,45,emergency
+LP-CIS-40,"Cistern, floor",35,C2,"The same, emergency",36.27,-379.0,-43.0,45,emergency
+LP-CIS-41,"Cistern, floor",35,C2,"The same, emergency",-36.27,-379.0,-43.0,45,emergency
+LP-CIS-42,"Cistern, floor",35,C2,"The same, emergency",-4.23,-359.0,-43.0,45,emergency
+LP-CIS-43,"Cistern, floor",35,C2,"The same, emergency",-25.77,-359.0,-43.0,45,emergency
+LP-CIS-44,"Cistern, floor",35,C2,"The same, emergency",25.77,-339.0,-43.0,45,emergency
+LP-CIS-45,"Cistern, floor",35,C2,"The same, emergency",55.9,-380.1,-43.0,45,emergency
+LP-CIS-46,"Cistern, floor",35,C2,"The same, emergency",-15.77,-379.0,-43.0,45,emergency
+LP-CIS-47,"Cistern, floor",35,C2,"The same, emergency",4.9,-308.1,-43.0,45,emergency
+LP-CIS-48,"Cistern, floor",35,C2,"The same, emergency",-45.77,-339.0,-43.0,45,emergency
+LP-CIS-49,"Cistern, floor",35,C2,"The same, emergency",45.77,-339.0,-43.0,45,emergency
+LP-CIS-50,"Cistern, floor",35,C2,"The same, emergency",14.23,-379.0,-43.0,45,emergency
+LP-CIS-51,"Cistern, floor",35,C2,"The same, emergency",-45.77,-379.0,-43.0,45,emergency
+LP-CIS-52,"Cistern, floor",35,C2,"The same, emergency",-55.77,-319.0,-43.0,45,emergency
+LP-CIS-53,"Cistern, floor",35,C2,"The same, emergency",55.77,-319.0,-43.0,45,emergency
+LP-CIS-54,"Cistern, floor",35,C2,"The same, emergency",-15.77,-309.0,-43.0,45,emergency
+LP-CIS-55,"Cistern, floor",35,C2,"The same, emergency",45.77,-359.0,-43.0,45,emergency
+LP-CIS-56,"Cistern, floor",35,C2,"The same, emergency",15.77,-379.0,-43.0,45,emergency
+LP-CIS-57,"Cistern, floor",35,C2,"The same, emergency",-55.77,-369.0,-43.0,45,emergency
+LP-CIS-58,"Cistern, floor",35,C2,"The same, emergency",-5.77,-379.0,-43.0,45,emergency
+LP-CIS-59,"Cistern, floor",35,C2,"The same, emergency",24.23,-339.0,-43.0,45,emergency
+LP-CIS-60,"Cistern, floor",35,C2,"The same, emergency",-35.1,-306.1,-43.0,45,emergency
+LP-CIS-61,"Cistern, floor",35,C2,"The same, emergency",35.9,-307.1,-43.0,45,emergency
+LP-CIS-62,"Cistern, floor",35,C2,"The same, emergency",-55.77,-339.0,-43.0,45,emergency
+LP-CIS-63,"Cistern, floor",35,C2,"The same, emergency",-14.23,-339.0,-43.0,45,emergency
+LP-CIS-64,"Cistern, floor",35,C2,"The same, emergency",55.77,-339.0,-43.0,45,emergency
+LP-CIS-65,"Cistern, floor",35,C2,"The same, emergency",-15.77,-359.0,-43.0,45,emergency
+LP-CIS-66,"Cistern, floor",35,C2,"The same, emergency",33.73,-379.0,-43.0,45,emergency
+LP-CIS-67,"Cistern, floor",35,C2,"The same, emergency",-45.77,-319.0,-43.0,45,emergency
+LP-CIS-68,"Cistern, floor",35,C2,"The same, emergency",-33.73,-379.0,-43.0,45,emergency
+LP-CIS-69,"Cistern, floor",35,C2,"The same, emergency",45.77,-319.0,-43.0,45,emergency
+LP-CIS-70,"Cistern, floor",35,C2,"The same, emergency",-45.77,-359.0,-43.0,45,emergency
+LP-CIS-71,"Cistern, floor",35,C2,"The same, emergency",-4.23,-349.0,-43.0,45,emergency
+LP-CIS-72,"Cistern, floor",35,C2,"The same, emergency",15.77,-319.0,-43.0,45,emergency
+LP-CIS-73,"Cistern, floor",35,C2,"The same, emergency",44.23,-369.0,-43.0,45,emergency
+LP-CIS-74,"Cistern, floor",35,C2,"The same, emergency",-14.23,-319.0,-43.0,45,emergency
+LP-CIS-75,"Cistern, floor",35,C2,"The same, emergency",-25.77,-329.0,-43.0,45,emergency
+LP-CIS-76,"Cistern, floor",35,C2,"The same, emergency",15.77,-359.0,-43.0,45,emergency
+LP-CIS-77,"Cistern, floor",35,C2,"The same, emergency",-44.23,-349.0,-43.0,45,emergency
+LP-CIS-78,"Cistern, floor",35,C2,"The same, emergency",44.23,-329.0,-43.0,45,emergency
+LP-CIS-79,"Cistern, floor",35,C2,"The same, emergency",-15.77,-339.0,-43.0,45,emergency
+LP-CIS-80,"Cistern, floor",35,C2,"The same, emergency",55.77,-359.0,-43.0,45,emergency
+LP-CIS-81,"Cistern, floor",35,C2,"The same, emergency",14.23,-339.0,-43.0,45,emergency
+LP-CIS-82,"Cistern, floor",35,C2,"The same, emergency",-4.23,-379.0,-43.0,45,emergency
+LP-CIS-83,"Cistern, floor",35,C2,"The same, emergency",44.23,-349.0,-43.0,45,emergency
+LP-CIS-84,"Cistern, floor",35,C2,"The same, emergency",-44.23,-369.0,-43.0,45,emergency
+LP-CIS-85,"Cistern, floor",35,C2,"The same, emergency",-4.23,-319.0,-43.0,45,emergency
+LP-CIS-86,"Cistern, floor",35,C2,"The same, emergency",-44.23,-329.0,-43.0,45,emergency
+LP-CIS-87,"Cistern, floor",35,C2,"The same, emergency",-14.23,-359.0,-43.0,45,emergency
+LP-CIS-88,"Cistern, floor",35,C2,"The same, emergency",25.77,-329.0,-43.0,45,emergency
+LP-CIS-89,"Cistern, floor",35,C2,"The same, emergency",5.77,-359.0,-43.0,45,emergency
+LP-CIS-90,"Cistern, floor",35,C2,"The same, emergency",45.77,-379.0,-43.0,45,emergency
+LP-CIS-91,"Cistern, floor",35,C2,"The same, emergency",25.77,-309.0,-43.0,45,emergency
+LP-CIS-92,"Cistern, floor",35,C2,"The same, emergency",-25.77,-349.0,-43.0,45,emergency
+LP-CIS-93,"Cistern, floor",35,C2,"The same, emergency",-55.1,-307.1,-43.0,45,emergency
+LP-CIS-94,"Cistern, floor",35,C2,"The same, emergency",25.77,-359.0,-43.0,45,emergency
+LP-CIS-95,"Cistern, floor",35,C2,"The same, emergency",55.9,-308.1,-43.0,45,emergency
+LP-CIS-96,"Cistern, floor",35,C2,"The same, emergency",14.23,-309.0,-43.0,45,emergency
+LP-CIS-97,"Cistern, floor",35,C2,"The same, emergency",-25.77,-309.0,-43.0,45,emergency
+LP-CIS-98,"Cistern, floor",35,C2,"The same, emergency",-55.1,-380.1,-43.0,45,emergency
+LP-CIS-99,"Cistern, floor",35,C2,"The same, emergency",-55.77,-349.0,-43.0,45,emergency
+LP-CIS-100,"Cistern, floor",35,C2,"The same, emergency",4.23,-329.0,-43.0,45,emergency
+LP-CIS-101,"Cistern, floor",35,C2,"The same, emergency",55.77,-349.0,-43.0,45,emergency
+LP-CIS-102,"Cistern, floor",35,C2,"The same, emergency",-55.77,-359.0,-43.0,45,emergency
+LP-CIS-103,"Cistern, floor",35,C2,"The same, emergency",55.77,-369.0,-43.0,45,emergency
+LP-CIS-104,"Cistern, floor",35,C2,"The same, emergency",-15.1,-308.1,-43.0,45,emergency
+LP-CIS-105,"Cistern, floor",35,C2,"The same, emergency",-44.23,-309.0,-43.0,45,emergency
+LP-CIS-106,"Cistern, floor",35,C2,"The same, emergency",-55.77,-329.0,-43.0,45,emergency
+LP-CIS-107,"Cistern, floor",35,C2,"The same, emergency",44.23,-309.0,-43.0,45,emergency
+LP-CIS-108,"Cistern, floor",35,C2,"The same, emergency",55.77,-329.0,-43.0,45,emergency
+LP-CIS-109,"Cistern, floor",35,C2,"The same, emergency",4.23,-379.0,-43.0,45,emergency
+LP-CIS-110,"Cistern, floor",35,C2,"The same, emergency",44.9,-380.1,-43.0,45,emergency
+LP-CIS-111,"Cistern, floor",35,C2,"The same, emergency",25.77,-369.0,-43.0,45,emergency
+LP-CIS-112,"Cistern, floor",35,C2,"The same, emergency",-25.77,-379.0,-43.0,45,emergency
+LP-CIS-113,"Cistern, floor",35,C2,"The same, emergency",4.23,-309.0,-43.0,45,emergency
+LP-CIS-114,"Cistern, floor",35,C2,"The same, emergency",-14.23,-379.0,-43.0,45,emergency
+LP-CIS-115,"Cistern, floor",35,C2,"The same, emergency",5.77,-379.0,-43.0,45,emergency
+LP-CIS-116,"Cistern, floor",35,C2,"The same, emergency",24.9,-308.1,-43.0,45,emergency
+LP-CIS-117,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-24.23,-339.0,-43.0,60,normal
+LP-CIS-118,"Cistern, floor",35,C1,"Floodlight on a column, sealed",5.77,-339.0,-43.0,60,normal
+LP-CIS-119,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-54.23,-339.0,-43.0,60,normal
+LP-CIS-120,"Cistern, floor",35,C1,"Floodlight on a column, sealed",15.77,-349.0,-43.0,60,normal
+LP-CIS-121,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-24.23,-359.0,-43.0,60,normal
+LP-CIS-122,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-14.23,-349.0,-43.0,60,normal
+LP-CIS-123,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-54.23,-359.0,-43.0,60,normal
+LP-CIS-124,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-4.23,-339.0,-43.0,60,normal
+LP-CIS-125,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-24.23,-329.0,-43.0,60,normal
+LP-CIS-126,"Cistern, floor",35,C1,"Floodlight on a column, sealed",54.23,-339.0,-43.0,60,normal
+LP-CIS-127,"Cistern, floor",35,C1,"Floodlight on a column, sealed",5.77,-329.0,-43.0,60,normal
+LP-CIS-128,"Cistern, floor",35,C1,"Floodlight on a column, sealed",24.23,-329.0,-43.0,60,normal
+LP-CIS-129,"Cistern, floor",35,C1,"Floodlight on a column, sealed",14.23,-359.0,-43.0,60,normal
+LP-CIS-130,"Cistern, floor",35,C1,"Floodlight on a column, sealed",54.23,-359.0,-43.0,60,normal
+LP-CIS-131,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.77,-329.0,-43.0,60,normal
+LP-CIS-132,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.77,-359.0,-43.0,60,normal
+LP-CIS-133,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-54.23,-319.0,-43.0,60,normal
+LP-CIS-134,"Cistern, floor",35,C1,"Floodlight on a column, sealed",24.23,-359.0,-43.0,60,normal
+LP-CIS-135,"Cistern, floor",35,C1,"Floodlight on a column, sealed",4.23,-359.0,-43.0,60,normal
+LP-CIS-136,"Cistern, floor",35,C1,"Floodlight on a column, sealed",15.77,-339.0,-43.0,60,normal
+LP-CIS-137,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-15.77,-349.0,-43.0,60,normal
+LP-CIS-138,"Cistern, floor",35,C1,"Floodlight on a column, sealed",54.23,-319.0,-43.0,60,normal
+LP-CIS-139,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-4.23,-369.0,-43.0,60,normal
+LP-CIS-140,"Cistern, floor",35,C1,"Floodlight on a column, sealed",14.23,-319.0,-43.0,60,normal
+LP-CIS-141,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.77,-339.0,-43.0,60,normal
+LP-CIS-142,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-15.77,-369.0,-43.0,60,normal
+LP-CIS-143,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-15.77,-319.0,-43.0,60,normal
+LP-CIS-144,"Cistern, floor",35,C1,"Floodlight on a column, sealed",24.23,-369.0,-43.0,60,normal
+LP-CIS-145,"Cistern, floor",35,C1,"Floodlight on a column, sealed",45.77,-329.0,-43.0,60,normal
+LP-CIS-146,"Cistern, floor",35,C1,"Floodlight on a column, sealed",24.23,-319.0,-43.0,60,normal
+LP-CIS-147,"Cistern, floor",35,C1,"Floodlight on a column, sealed",14.23,-349.0,-43.0,60,normal
+LP-CIS-148,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.77,-319.0,-43.0,60,normal
+LP-CIS-149,"Cistern, floor",35,C1,"Floodlight on a column, sealed",45.77,-349.0,-43.0,60,normal
+LP-CIS-150,"Cistern, floor",35,C1,"Floodlight on a column, sealed",33.73,-339.0,-43.0,60,normal
+LP-CIS-151,"Cistern, floor",35,C1,"Floodlight on a column, sealed",14.23,-369.0,-43.0,60,normal
+LP-CIS-152,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-339.0,-43.0,60,normal
+LP-CIS-153,"Cistern, floor",35,C1,"Floodlight on a column, sealed",45.77,-369.0,-43.0,60,normal
+LP-CIS-154,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.77,-369.0,-43.0,60,normal
+LP-CIS-155,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-359.0,-43.0,60,normal
+LP-CIS-156,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-45.77,-329.0,-43.0,60,normal
+LP-CIS-157,"Cistern, floor",35,C1,"Floodlight on a column, sealed",33.73,-359.0,-43.0,60,normal
+LP-CIS-158,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-45.77,-349.0,-43.0,60,normal
+LP-CIS-159,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-45.77,-369.0,-43.0,60,normal
+LP-CIS-160,"Cistern, floor",35,C1,"Floodlight on a column, sealed",4.23,-349.0,-43.0,60,normal
+LP-CIS-161,"Cistern, floor",35,C1,"Floodlight on a column, sealed",33.73,-329.0,-43.0,60,normal
+LP-CIS-162,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-319.0,-43.0,60,normal
+LP-CIS-163,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-4.23,-329.0,-43.0,60,normal
+LP-CIS-164,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-349.0,-43.0,60,normal
+LP-CIS-165,"Cistern, floor",35,C1,"Floodlight on a column, sealed",33.73,-349.0,-43.0,60,normal
+LP-CIS-166,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-339.0,-43.0,60,normal
+LP-CIS-167,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-369.0,-43.0,60,normal
+LP-CIS-168,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-359.0,-43.0,60,normal
+LP-CIS-169,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-329.0,-43.0,60,normal
+LP-CIS-170,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-329.0,-43.0,60,normal
+LP-CIS-171,"Cistern, floor",35,C1,"Floodlight on a column, sealed",33.73,-319.0,-43.0,60,normal
+LP-CIS-172,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-369.0,-43.0,60,normal
+LP-CIS-173,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-349.0,-43.0,60,normal
+LP-CIS-174,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-319.0,-43.0,60,normal
+LP-CIS-175,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-319.0,-43.0,60,normal
+LP-CIS-176,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-359.0,-43.0,60,normal
+LP-CIS-177,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-369.0,-43.0,60,normal
+LP-CIS-178,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-329.0,-43.0,60,normal
+LP-CIS-179,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-339.0,-43.0,60,normal
+LP-CIS-180,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-349.0,-43.0,60,normal
+LP-CIS-181,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-24.23,-379.0,-43.0,60,normal
+LP-CIS-182,"Cistern, floor",35,C1,"Floodlight on a column, sealed",24.23,-379.0,-43.0,60,normal
+LP-CIS-183,"Cistern, floor",35,C1,"Floodlight on a column, sealed",25.77,-379.0,-43.0,60,normal
+LP-CIS-184,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-44.23,-379.0,-43.0,60,normal
+LP-CIS-185,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-4.23,-309.0,-43.0,60,normal
+LP-CIS-186,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-24.23,-309.0,-43.0,60,normal
+LP-CIS-187,"Cistern, floor",35,C1,"Floodlight on a column, sealed",45.77,-309.0,-43.0,60,normal
+LP-CIS-188,"Cistern, floor",35,C1,"Floodlight on a column, sealed",15.77,-309.0,-43.0,60,normal
+LP-CIS-189,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.77,-309.0,-43.0,60,normal
+LP-CIS-190,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-45.77,-309.0,-43.0,60,normal
+LP-CIS-191,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-54.23,-379.0,-43.0,60,normal
+LP-CIS-192,"Cistern, floor",35,C1,"Floodlight on a column, sealed",54.23,-379.0,-43.0,60,normal
+LP-CIS-193,"Cistern, floor",35,C1,"Floodlight on a column, sealed",5.77,-309.0,-43.0,60,normal
+LP-CIS-194,"Cistern, floor",35,C1,"Floodlight on a column, sealed",44.23,-379.0,-43.0,60,normal
+LP-CIS-195,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-36.27,-309.0,-43.0,60,normal
+LP-CIS-196,"Cistern, floor",35,C1,"Floodlight on a column, sealed",36.27,-309.0,-43.0,60,normal
+LP-CIS-197,"Cistern, floor",35,C1,"Floodlight on a column, sealed",33.73,-309.0,-43.0,60,normal
+LP-CIS-198,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-33.73,-309.0,-43.0,60,normal
+LP-CIS-199,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-45.1,-380.1,-43.0,60,normal
+LP-CIS-200,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-55.77,-379.0,-43.0,60,normal
+LP-CIS-201,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-55.77,-309.0,-43.0,60,normal
+LP-CIS-202,"Cistern, floor",35,C1,"Floodlight on a column, sealed",55.9,-379.1,-43.0,60,normal
+LP-CIS-203,"Cistern, floor",35,C1,"Floodlight on a column, sealed",55.77,-309.0,-43.0,60,normal
+LP-CIS-204,"Cistern, floor",35,C1,"Floodlight on a column, sealed",14.9,-308.1,-43.0,60,normal
+LP-CIS-205,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-5.1,-308.1,-43.0,60,normal
+LP-CIS-206,"Cistern, floor",35,C1,"Floodlight on a column, sealed",44.9,-308.1,-43.0,60,normal
+LP-CIS-207,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-45.1,-308.1,-43.0,60,normal
+LP-CIS-208,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-25.1,-308.1,-43.0,60,normal
+LP-CIS-209,"Cistern, floor",35,C1,"Floodlight on a column, sealed",54.9,-380.1,-43.0,60,normal
+LP-CIS-210,"Cistern, floor",35,C1,"Floodlight on a column, sealed",34.9,-306.1,-43.0,60,normal
+LP-CIS-211,"Cistern, floor",35,C1,"Floodlight on a column, sealed",54.9,-308.1,-43.0,60,normal
+LP-CIS-212,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-35.1,-307.1,-43.0,60,normal
+LP-CIS-213,"Cistern, floor",35,C1,"Floodlight on a column, sealed",55.77,-379.0,-43.0,60,normal
+LP-CIS-214,"Cistern, floor",35,C1,"Floodlight on a column, sealed",-55.1,-308.1,-43.0,60,normal
+LP-CIS-215,"Cistern, floor",35,C1,"Floodlight on a column, sealed",34.9,-307.1,-43.0,60,normal
