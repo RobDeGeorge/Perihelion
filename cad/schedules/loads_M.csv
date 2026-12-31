@@ -743,9 +743,9 @@ FCU-04TC08,Fan coil unit,04TC08,4,0.014,277,1,normal,B,yes
 FCU-04TC09,Fan coil unit,04TC09,4,0.014,277,1,normal,A,yes
 FCU-04TC10,Fan coil unit,04TC10,4,0.014,277,1,normal,A,yes
 FCU-04TC11,Fan coil unit,04TC11,4,0.035,277,1,normal,A,yes
-FCU-04TK01,Fan coil unit,04TK01,4,0.252,277,1,normal,A,yes
+FCU-04TK01,Fan coil unit,04TK01,4,0.248,277,1,normal,A,yes
 FCU-04TK02,Fan coil unit,04TK02,4,0.014,277,1,normal,B,yes
-FCU-04TK03,Fan coil unit,04TK03,4,0.221,277,1,normal,B,yes
+FCU-04TK03,Fan coil unit,04TK03,4,0.213,277,1,normal,B,yes
 FCU-04TK04,Fan coil unit,04TK04,4,0.172,277,1,normal,A,yes
 FCU-04TK05,Fan coil unit,04TK05,4,0.172,277,1,normal,B,yes
 FCU-04TP01,Fan coil unit,04TP01,4,0.14,277,1,normal,B,yes
@@ -859,10 +859,10 @@ FCU-05TC11,Fan coil unit,05TC11,5,0.07,277,1,normal,B,yes
 FCU-05TC12,Fan coil unit,05TC12,5,0.031,277,1,normal,A,yes
 FCU-05TC13,Fan coil unit,05TC13,5,0.014,277,1,normal,A,yes
 FCU-05TC14,Fan coil unit,05TC14,5,0.014,277,1,normal,B,yes
-FCU-05TK01,Fan coil unit,05TK01,5,0.073,277,1,normal,A,yes
+FCU-05TK01,Fan coil unit,05TK01,5,0.067,277,1,normal,A,yes
 FCU-05TK02,Fan coil unit,05TK02,5,0.014,277,1,normal,A,yes
 FCU-05TK03,Fan coil unit,05TK03,5,0.073,277,1,normal,B,yes
-FCU-05TK04,Fan coil unit,05TK04,5,0.063,277,1,normal,B,yes
+FCU-05TK04,Fan coil unit,05TK04,5,0.059,277,1,normal,B,yes
 FCU-05TK05,Fan coil unit,05TK05,5,0.077,277,1,normal,A,yes
 FCU-05TK06,Fan coil unit,05TK06,5,0.056,277,1,normal,B,yes
 FCU-05TP01,Fan coil unit,05TP01,5,0.077,277,1,normal,B,yes
@@ -1039,8 +1039,8 @@ FCU-07TC18,Fan coil unit,07TC18,7,0.038,277,1,normal,A,yes
 FCU-07TC19,Fan coil unit,07TC19,7,0.014,277,1,normal,A,yes
 FCU-07TC20,Fan coil unit,07TC20,7,0.014,277,1,normal,B,yes
 FCU-07TF01,Fan coil unit,07TF01,7,0.014,277,1,normal,A,yes
-FCU-07TK01,Fan coil unit,07TK01,7,0.27,277,1,normal,A,yes
-FCU-07TK02,Fan coil unit,07TK02,7,0.27,277,1,normal,B,yes
+FCU-07TK01,Fan coil unit,07TK01,7,0.266,277,1,normal,A,yes
+FCU-07TK02,Fan coil unit,07TK02,7,0.266,277,1,normal,B,yes
 FCU-07TK03,Fan coil unit,07TK03,7,0.161,277,1,normal,A,yes
 FCU-07TK04,Fan coil unit,07TK04,7,0.161,277,1,normal,B,yes
 FCU-07TP01,Fan coil unit,07TP01,7,0.052,277,1,normal,B,yes
@@ -1100,8 +1100,8 @@ FCU-08TC29,Fan coil unit,08TC29,8,0.014,277,1,normal,B,yes
 FCU-08TC30,Fan coil unit,08TC30,8,0.018,277,1,normal,A,yes
 FCU-08TC31,Fan coil unit,08TC31,8,0.031,277,1,normal,A,yes
 FCU-08TF01,Fan coil unit,08TF01,8,0.035,277,1,normal,A,yes
-FCU-08TK01,Fan coil unit,08TK01,8,0.087,277,1,normal,A,yes
-FCU-08TK02,Fan coil unit,08TK02,8,0.087,277,1,normal,B,yes
+FCU-08TK01,Fan coil unit,08TK01,8,0.081,277,1,normal,A,yes
+FCU-08TK02,Fan coil unit,08TK02,8,0.081,277,1,normal,B,yes
 FCU-08TK03,Fan coil unit,08TK03,8,0.077,277,1,normal,A,yes
 FCU-08TK04,Fan coil unit,08TK04,8,0.067,277,1,normal,B,yes
 FCU-08TP01,Fan coil unit,08TP01,8,0.035,277,1,normal,B,yes
@@ -1167,8 +1167,8 @@ FCU-09TC29,Fan coil unit,09TC29,9,0.025,277,1,normal,A,yes
 FCU-09TC30,Fan coil unit,09TC30,9,0.021,277,1,normal,B,yes
 FCU-09TC31,Fan coil unit,09TC31,9,0.014,277,1,normal,A,yes
 FCU-09TF01,Fan coil unit,09TF01,9,0.084,277,1,normal,A,yes
-FCU-09TK01,Fan coil unit,09TK01,9,0.077,277,1,normal,A,yes
-FCU-09TK02,Fan coil unit,09TK02,9,0.077,277,1,normal,B,yes
+FCU-09TK01,Fan coil unit,09TK01,9,0.073,277,1,normal,A,yes
+FCU-09TK02,Fan coil unit,09TK02,9,0.073,277,1,normal,B,yes
 FCU-09TK03,Fan coil unit,09TK03,9,0.063,277,1,normal,A,yes
 FCU-09TK04,Fan coil unit,09TK04,9,0.067,277,1,normal,B,yes
 FCU-09TP01-1,Fan coil unit,09TP01,9,0.241,277,1,normal,B,yes
@@ -1246,8 +1246,8 @@ FCU-10TC44,Fan coil unit,10TC44,10,0.014,277,1,normal,B,yes
 FCU-10TC45,Fan coil unit,10TC45,10,0.031,277,1,normal,A,yes
 FCU-10TC46,Fan coil unit,10TC46,10,0.028,277,1,normal,B,yes
 FCU-10TF01,Fan coil unit,10TF01,10,0.084,277,1,normal,A,yes
-FCU-10TK01,Fan coil unit,10TK01,10,0.2,277,1,normal,A,yes
-FCU-10TK02,Fan coil unit,10TK02,10,0.2,277,1,normal,B,yes
+FCU-10TK01,Fan coil unit,10TK01,10,0.196,277,1,normal,A,yes
+FCU-10TK02,Fan coil unit,10TK02,10,0.196,277,1,normal,B,yes
 FCU-10TK03,Fan coil unit,10TK03,10,0.15,277,1,normal,A,yes
 FCU-10TK04,Fan coil unit,10TK04,10,0.15,277,1,normal,B,yes
 FCU-10TP01,Fan coil unit,10TP01,10,0.241,277,1,normal,B,yes
@@ -1336,7 +1336,7 @@ FCU-11TC52,Fan coil unit,11TC52,11,0.014,277,1,normal,A,yes
 FCU-11TC53,Fan coil unit,11TC53,11,0.014,277,1,normal,B,yes
 FCU-11TF01,Fan coil unit,11TF01,11,0.035,277,1,normal,A,yes
 FCU-11TK01,Fan coil unit,11TK01,11,0.063,277,1,normal,B,yes
-FCU-11TK02,Fan coil unit,11TK02,11,0.081,277,1,normal,A,yes
+FCU-11TK02,Fan coil unit,11TK02,11,0.077,277,1,normal,A,yes
 FCU-11TK03,Fan coil unit,11TK03,11,0.042,277,1,normal,B,yes
 FCU-11TK04,Fan coil unit,11TK04,11,0.077,277,1,normal,A,yes
 FCU-11TK05,Fan coil unit,11TK05,11,0.056,277,1,normal,B,yes
@@ -1433,7 +1433,7 @@ FCU-12TC55,Fan coil unit,12TC55,12,0.014,277,1,normal,B,yes
 FCU-12TC56,Fan coil unit,12TC56,12,0.014,277,1,normal,A,yes
 FCU-12TC57,Fan coil unit,12TC57,12,0.014,277,1,normal,B,yes
 FCU-12TF01,Fan coil unit,12TF01,12,0.091,277,1,normal,A,yes
-FCU-12TK01,Fan coil unit,12TK01,12,0.084,277,1,normal,A,yes
+FCU-12TK01,Fan coil unit,12TK01,12,0.077,277,1,normal,A,yes
 FCU-12TK02,Fan coil unit,12TK02,12,0.108,277,1,normal,B,yes
 FCU-12TK03,Fan coil unit,12TK03,12,0.014,277,1,normal,A,yes
 FCU-12TK04,Fan coil unit,12TK04,12,0.014,277,1,normal,B,yes
@@ -1530,8 +1530,8 @@ FCU-13TC62,Fan coil unit,13TC62,13,0.014,277,1,normal,A,yes
 FCU-13TC63,Fan coil unit,13TC63,13,0.014,277,1,normal,A,yes
 FCU-13TF01,Fan coil unit,13TF01,13,0.014,277,1,normal,A,yes
 FCU-13TF02,Fan coil unit,13TF02,13,0.014,277,1,normal,B,yes
-FCU-13TK01,Fan coil unit,13TK01,13,0.196,277,1,normal,A,yes
-FCU-13TK02,Fan coil unit,13TK02,13,0.196,277,1,normal,B,yes
+FCU-13TK01,Fan coil unit,13TK01,13,0.193,277,1,normal,A,yes
+FCU-13TK02,Fan coil unit,13TK02,13,0.193,277,1,normal,B,yes
 FCU-13TK03,Fan coil unit,13TK03,13,0.014,277,1,normal,A,yes
 FCU-13TK04,Fan coil unit,13TK04,13,0.014,277,1,normal,B,yes
 FCU-13TK05,Fan coil unit,13TK05,13,0.014,277,1,normal,A,yes
@@ -1555,10 +1555,10 @@ FCU-13TV02,Fan coil unit,13TV02,13,0.014,277,1,critical,B,yes
 FCU-13TV03,Fan coil unit,13TV03,13,0.014,277,1,critical,B,yes
 FCU-13TV04,Fan coil unit,13TV04,13,0.014,277,1,critical,B,yes
 FCU-13TV05,Fan coil unit,13TV05,13,0.014,277,1,critical,B,yes
-FCU-23EK01,Fan coil unit,23EK01,23,0.035,277,1,normal,A,yes
-FCU-23EK02,Fan coil unit,23EK02,23,0.035,277,1,normal,B,yes
-FCU-23EK03,Fan coil unit,23EK03,23,0.07,277,1,normal,A,yes
-FCU-23EK04,Fan coil unit,23EK04,23,0.07,277,1,normal,B,yes
+FCU-23EK01,Fan coil unit,23EK01,23,0.021,277,1,normal,A,yes
+FCU-23EK02,Fan coil unit,23EK02,23,0.021,277,1,normal,B,yes
+FCU-23EK03,Fan coil unit,23EK03,23,0.067,277,1,normal,A,yes
+FCU-23EK04,Fan coil unit,23EK04,23,0.067,277,1,normal,B,yes
 FCU-23EK05,Fan coil unit,23EK05,23,0.018,277,1,normal,A,yes
 FCU-23EK06,Fan coil unit,23EK06,23,0.018,277,1,normal,B,yes
 FCU-23EK07,Fan coil unit,23EK07,23,0.084,277,1,normal,A,yes
@@ -1746,8 +1746,8 @@ FCU-23EV03,Fan coil unit,23EV03,23,0.014,277,1,critical,B,yes
 FCU-23EV04,Fan coil unit,23EV04,23,0.014,277,1,critical,B,yes
 FCU-23EV05,Fan coil unit,23EV05,23,0.014,277,1,critical,B,yes
 FCU-23SV06,Fan coil unit,23SV06,23,0.014,277,1,critical,B,yes
-FCU-24EK01,Fan coil unit,24EK01,24,0.031,277,1,normal,A,yes
-FCU-24EK02,Fan coil unit,24EK02,24,0.031,277,1,normal,B,yes
+FCU-24EK01,Fan coil unit,24EK01,24,0.018,277,1,normal,A,yes
+FCU-24EK02,Fan coil unit,24EK02,24,0.018,277,1,normal,B,yes
 FCU-24EK03,Fan coil unit,24EK03,24,0.014,277,1,normal,A,yes
 FCU-24EK04,Fan coil unit,24EK04,24,0.014,277,1,normal,B,yes
 FCU-24EK05,Fan coil unit,24EK05,24,0.014,277,1,normal,A,yes
@@ -2189,11 +2189,11 @@ SCHP-24-3,Secondary chilled water pump,24EN131,24,25.841,480,3,essential,A,yes
 SCHP-24-4,Secondary chilled water pump,24EN121,24,25.841,480,3,essential,B,yes
 SCHP-24-5,Secondary chilled water pump,24EN110,24,25.841,480,3,essential,A,yes
 SCHP-24-6,"Secondary chilled water pump, standby",24EN138,24,25.841,480,3,essential,B,yes
-HHWP-13-1,Heating water pump,13TC06,13,24.259,480,3,essential,A,yes
-HHWP-13-2,"Heating water pump, standby",13TC06,13,24.259,480,3,essential,B,yes
-NH3P-F-1,"Ammonia loop pump, outside the pressure hull",,23,73.391,480,3,essential,A,yes
-NH3P-F-2,"Ammonia loop pump, outside the pressure hull",,23,73.391,480,3,essential,B,yes
-NH3P-F-3,"Ammonia loop pump, outside the pressure hull, standby",,23,73.391,480,3,essential,A,yes
+HHWP-13-1,Heating water pump,13TC06,13,24.156,480,3,essential,A,yes
+HHWP-13-2,"Heating water pump, standby",13TC06,13,24.156,480,3,essential,B,yes
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",,23,73.361,480,3,essential,A,yes
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",,23,73.361,480,3,essential,B,yes
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull, standby",,23,73.361,480,3,essential,A,yes
 FWP-24-1,"Condenser water pump, fabrication hall",24EN138,24,9.093,480,3,essential,A,yes
 FWP-24-2,"Condenser water pump, fabrication hall, standby",24EN138,24,9.093,480,3,essential,B,yes
 CH-03-1,Chiller,03RC08,3,258.584,480,3,essential,A,yes

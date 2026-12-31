@@ -17,11 +17,11 @@ SCHP-24-3,Secondary chilled water pump,24EN131,61.7,285,25.8,30.0,A,duty
 SCHP-24-4,Secondary chilled water pump,24EN121,61.7,285,25.8,30.0,B,duty
 SCHP-24-5,Secondary chilled water pump,24EN110,61.7,285,25.8,30.0,A,duty
 SCHP-24-6,Secondary chilled water pump,24EN138,61.7,285,25.8,30.0,B,standby
-HHWP-13-1,Heating water pump,13TC06,33.7,490,24.3,30.0,A,duty
-HHWP-13-2,Heating water pump,13TC06,33.7,490,24.3,30.0,B,standby
-NH3P-F-1,"Ammonia loop pump, outside the pressure hull",outside,269.8,185,73.4,90.0,A,duty
-NH3P-F-2,"Ammonia loop pump, outside the pressure hull",outside,269.8,185,73.4,90.0,B,duty
-NH3P-F-3,"Ammonia loop pump, outside the pressure hull",outside,269.8,185,73.4,90.0,A,standby
+HHWP-13-1,Heating water pump,13TC06,33.5,490,24.2,30.0,A,duty
+HHWP-13-2,Heating water pump,13TC06,33.5,490,24.2,30.0,B,standby
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",outside,269.7,185,73.4,90.0,A,duty
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",outside,269.7,185,73.4,90.0,B,duty
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull",outside,269.7,185,73.4,90.0,A,standby
 FWP-24-1,"Condenser water pump, fabrication hall",24EN138,37.5,165,9.1,11.0,A,duty
 FWP-24-2,"Condenser water pump, fabrication hall",24EN138,37.5,165,9.1,11.0,B,standby
 PCHP-03-1,Primary chilled water pump,03RC08,39.8,95,5.6,7.5,A,duty
