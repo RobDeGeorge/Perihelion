@@ -4,7 +4,7 @@
 
 | File (`bevy_demo/assets/ships/`) | Triangles | Use |
 |---|---|---|
-| `perihelion_lod0.glb` | 244k | under 2.5 km |
+| `perihelion_lod0.glb` | 254k | under 2.5 km |
 | `perihelion_lod1.glb` | 81k | 2.5 to 7 km |
 | `perihelion_lod2.glb` | 18k | beyond 7 km |
 | `perihelion_collider.glb` | 15k | static trimesh collision, no textures |
@@ -57,10 +57,10 @@ Run the demo: `cd bevy_demo && cargo run` (drag to orbit, wheel to zoom, W/S for
 
 - **Skin**: debris shield panels on standoffs, 9.6 m long, with every joint on a web frame of the structure (4.8 m). White, because white paint takes in little sun and gives off heat well.
 - **Panel joints**: every line on the outside is a joint between two parts. Along a hull each strip keeps the same number of panel rows from end to end, so joints run on through the bends and the panels taper. The walls of the decks are divided like the gores of a nose cone, with a joint on every bend, one at every deck, and a strip over the bend to close it. Joints keep at least 12 cm from a window frame and step aside for the windows; `build_ship.py` stops if one does not. Small parts are one piece, cylinders have whole panels round them, bare bulkheads show the frames and ribs of an orthogrid.
-- **Feet**: where one block stands on another (command tower and its tiers, reactor housing, hangar), `source/feet.py` stops the panels of the lower block at a border course parallel to the wall. Its joints are in line with those of the wall, and a fairing covers the corner, as at the root of a wing. Scraps under 9 m2 become part of the panel beside them. LOD0 only.
+- **Feet**: where one block stands on another (command tower and its tiers, reactor housing, hangar) and where the arms meet the engine pods, `source/feet.py` stops the panels of the lower block at a border course parallel to the wall. Its joints are in line with those of the wall, and a fairing covers the corner, as at the root of a wing. Scraps under 9 m2 become part of the panel beside them. At the hull end the arms go into the recess of the pipes, where they get a collar on its floor and no border. LOD0 only.
 - **Windows at bends**: none nearer than 50 cm to a bend, so that the closing strip has room.
 - **Radiators on the spine**: the two banks of sheet M-224, 90 m wide on top and underneath, 24 panels a side, for the 42 degC ammonia loops. They face opposite ways, so the sun can only be on one.
-- **Radiators on the reactor housing**: one flat black wall on the centre line for the 38.5 MW of waste heat of the generators. The 620 K panel temperature is assumed.
+- **Radiators on the reactor housing**: one flat white wall on the centre line, 144 m long and 54 m high, for the 37.3 MW of waste heat of the generators (sodium, 662 to 442 K). White takes in 20 % of the sunlight; black would lose about 40 % in full sun. It sees 77 % of space; hull and nacelles pass on most of what they catch, so 91 % of the heat gets away. The roof beside it runs at about 150 degC.
 - **Engines**: flared nozzles with hoops, turbopumps and gimbal actuators. All five on the block end at Y -500, so that none blows on its neighbour. The irises work as before.
 - **Control thrusters**: eight pods of five jets at the ends of the ship, leaning 20 degrees outwards. They turn it either way about every axis without pushing it, and still turn it with one pod dead.
 - **Dishes**: two on the command tower, one under the front of the engineering block. Together they reach the whole sky.
@@ -398,6 +398,7 @@ Reactor hall, garden, cargo hold, two engine halls, two heat exchanger halls, se
 - **It reads** `deck_plan.json`, `rooms.json`, `interiors.json`, `space_plan.json` (big spaces: amber outline while planned, green once `built`), every `.glb` that is not a collider, `cad/pdf`, `cad/dxf` and `cad/step`. New rooms and new room types appear by themselves. A new model that is not listed in those files needs a line in `web/src/viewer.js`.
 - **It relies on** the node names described here (`Setting_*`, `Shutter_*`, `DoorPanel`, `Spin_*`, `Swing_*`, `RoomDoor_*`, `Socket_Light_*`), `Pane_<room id>` for the glass that goes once a room is loaded, and `shells.json`.
 - **Behind the walls**: `cad/routes/<letter>.json` holds steel, ducts, pipes and cables as straight lengths; each file becomes a layer in the viewer.
+- **Speed**: `web/src/pack.js` joins the parts of the hull and of each section into one draw per material. Doors, fans and panes are still separate nodes in `userData.tree`; after moving one call `sync`, to hide one call `show`. The scene does not update places by itself, and the picture is drawn only when something changes: call `stir()` after any change that should be seen. Sections more than 130 m away are dropped.
 - **Size**: `web/models.mjs` shrinks the models about eightfold and leaves the originals alone.
 - **Build it here**: `cd web && npm ci && node build.mjs`, then serve `web/dist` (`python3 -m http.server -d dist`). `SKIP_MODELS=1 node build.mjs` redoes only the pages and data.
 
