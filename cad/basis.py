@@ -86,6 +86,7 @@ Galley|6|20|1400|120|12|500|45|-|OH1|3|plant|SK4 GT1 DW1|4
 Lounge|24|4|0|10|8|200|30|0|LH|4|public|SK1|6
 Gym|20|6|0|10|9|300|40|-|LH|4|public|DF1|4
 Medbay|8|6|100|30|14|500|30|+|LH|2|public|LAV2 SK2 WC1|12
+First aid|6|6|100|30|14|500|30|+|LH|2|public|SK1 EW1|12
 Laboratory|8|10|700|60|14|500|40|-|OH1|2|office|SK4 EW1|16
 Hydroponics|3|6|0|180|4|300|45|0|LH|2|plant|SK2 HB4|4
 Office|6|4|0|15|9|500|30|0|LH|3|office||12
@@ -94,6 +95,7 @@ Operations room|14|6|0|60|8|300|30|0|AGENT|1|office||40
 Computer room|2|4|0|500|8|300|50|+|AGENT|1|plant||48
 Stores|1|1|0|2|5|200|45|0|OH2|4|store||2
 Workshop|6|6|300|40|12|500|50|-|OH2|3|plant|SK1 EW1|6
+Suit store|6|6|300|40|12|500|50|-|OH2|3|plant|SK1|6
 EVA prep|8|6|0|25|10|300|45|0|OH1|2|public|SK1 DF1|8
 Escape pods|0|2|0|10|7|200|45|0|LH|1|public||4
 Reactor control|8|6|0|60|9|300|30|+|AGENT|1|office||40

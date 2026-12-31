@@ -75,7 +75,7 @@ SHAFT = (-3.4, -422.95)                                                    # pip
 def pyl(x, v): return (x, NA['way_y']+v+NA['k']*(x-NA['u1']))
 def way():
     """the pipe way from the cold bay to the nacelle, starboard: [(x, y, z)]"""
-    v = 1.65; o = [(44.5, -360.5, -17.), (44.5, -356., -17.), (81.4, -356., -17.), (81.4, -356., 3.6), (81.4, NA['way_y']+v, 3.6), (*pyl(NA['ceil'][0][0]+.3, v), 3.6)]
+    v = 1.65; o = [(42.8, -381., -20.4), (42.8, -381., -17.6), (42.8, -380., -17.6), (81.4, -380., -17.6), (81.4, -356., -17.6), (81.4, -356., 3.6), (81.4, NA['way_y']+v, 3.6), (*pyl(NA['ceil'][0][0]+.3, v), 3.6)]
     for (a, b, t), (_, _, t2_) in zip(NA['ceil'], (*NA['ceil'][1:], (0, 0, None))):
         if t2_ is not None: o += [(*pyl(b-.6, v), t-.55), (*pyl(b-.6, v), t2_-.55)]
     return o+[(*pyl(143.05, v), NA['ceil'][-1][2]-.55), (143.05, -426., NA['ceil'][-1][2]-.55)]
@@ -85,11 +85,11 @@ def places():
     """{k: N(units=[(x, y)], fans=[(x, y, z)])} of the starboard side; for the plants PLU and PLL"""
     o = {}; dx, dy, h = SIZE['SPB']; o['SPB'] = N(z=SP['z0'], units=[spot('spine_s', 3.65, y-8, SP['z0'], dx, dy, h) for y in SP['slots']], fans=[(SMK_X+.2, y, SMK_Z) for y in (SP['y0']+1.6, SP['y1']-1.6)])
     dx, dy, h = SIZE['NAC']; o['NAC'] = N(z=NA['walk'], units=[spot('nacelle_s', 143.15, y, NA['walk'], dx, dy, h) for y in (-407., -358., -308., -258., -208.)], fans=[(NA['x']+s, y, -1.) for s, y in ((-7., NA['y0']+2.), (-7., NA['y1']-2.))])
-    dx, dy, h = SIZE['TNK']; o['TNK'] = N(z=TK['z0'], units=[spot('water_s', 51.0, y, TK['z0'], dx, dy, h, (0, .25)) for y in (205.2, 209.4)], fans=[(54., y, TK['z1']-1.3) for y in (178., 187.)])
+    dx, dy, h = SIZE['TNK']; o['TNK'] = N(z=TK['z0'], units=[spot('water_s', 51.0, y, TK['z0'], dx, dy, h, (0, .25)) for y in (234.4, 238.6)], fans=[(54., y, TK['z1']-1.3) for y in (178., 187.)])
     dx, dy, h = SIZE['PLT']
     for k, n, z, t in (('PLU', 'plant_u', PT['up'][0], PT['up'][1]), ('PLL', 'plant_l', PT['low'][0], PT['low'][1])): o[k] = N(z=z, units=[spot(n, sx*x, y, z, dx, dy, h, (sx*.5, 0)) for sx, x, y in ((1, 11.5, -423.), (-1, 11.5, -423.), (-1, 14.5, -393.2))], fans=[(sx*14., -424., t-1.5) for sx in (1, -1)])
     return o
-def cw_at(): return dict(ch=[(40.6, -358.2), (40.6, -361.2)], size=(3.2, 1.3, 2.0), pump=[(43.9, -358.2), (43.9, -361.2)])      # chillers and pump sets on the floor of the cold bay
+def cw_at(): return dict(ch=[(38.6, -381.8), (40.7, -381.8)], size=(1.3, 3.2, 2.0), pump=[(42.8, -382.2), (42.8, -380.2)])      # chillers and pump sets on the floor of the cold bay, at its aft wall: the lead pipes to the reactor pass over y -364 to -356
 def pipes(D):
     """[(tag, system, points, diameter, through walls)] of the new mains, both sides"""
     g = {h.k: h for h in D.halls}; o = []; od = lambda s: MM.PIPE_OD[s[0]]+.05; P = places(); pair = ('chilled water flow', 'chilled water return')
@@ -103,13 +103,13 @@ def pipes(D):
     c = D.nac; d = od(c.sc); W = way()
     for sx in (1, -1):
         for i, nm in enumerate(pair):
-            q = [(sx*(x+(-.24*i if 80 < x < 82 else 0)), y+(-.24*i if x < 142 or j < len(W)-1 and False else 0) if x < 143 or j < len(W)-1 else y, z) if not 44 < x < 45 else (sx*(x-.24*i), y+(-.24*i if y > -358 else 0), z) for j, (x, y, z) in enumerate(W)]; q[-2] = (sx*(143.05+.24*i), pyl(143.05+.24*i, 1.65)[1]-.24*i, W[-2][2]); q[-1] = (sx*(143.05+.24*i), P['NAC'].units[0][1], W[-1][2])
+            q = [(sx*(x+(-.24*i if x < 82 else 0)), y+(.24*i if y == -380. else 0 if y < -380. else -.24*i if x < 142 else 0) if x < 143 or j < len(W)-1 else y, z) for j, (x, y, z) in enumerate(W)]; q[-2] = (sx*(143.05+.24*i), pyl(143.05+.24*i, 1.65)[1]-.24*i, W[-2][2]); q[-1] = (sx*(143.05+.24*i), P['NAC'].units[0][1], W[-1][2])
             o.append(('CHW NAC', nm, q, d, 1)); o.append(('CHW NAC', nm, [q[-2], (sx*(143.05+.24*i), P['NAC'].units[-1][1], W[-1][2])], d, 0))
             for x, yu in P['NAC'].units: o.append(('CHW NAC', nm, [(sx*(143.05+.24*i), yu, W[-1][2]), (sx*(143.05+.24*i), yu, NA['walk']+SIZE['NAC'][2]+.15)], od(size_pipe(c.q/g['NAC'].duty)), 0))
     s = size_pipe(g['TNK'].chw/2); d = od(s)
     for sx in (1, -1):
         for i, nm in enumerate(pair):
-            y = 201.97 if sx > 0 else 200.78; z = 7.15-.14*i; xg = 50.75+.14*i; xc = (49.28 if sx > 0 else 49.0)+.14*i; o.append(('CHW TNK', nm, [(sx*xc, 201.4, 3.0), (sx*xc, y, 3.0), (sx*xc, y, z)], d, 1)); o.append(('CHW TNK', nm, [(sx*xc, y, z), (sx*xg, y, z)], d, 1)); o.append(('CHW TNK', nm, [(sx*xg, y, z), (sx*xg, P['TNK'].units[-1][1], z)], d, 0)); [o.append(('CHW TNK', nm, [(sx*xg, yu, z), (sx*xg, yu, TK['z0']+SIZE['TNK'][2]+.15)], d, 0)) for _, yu in P['TNK'].units]
+            y = 201.97 if sx > 0 else 200.78; z = 9.95-.14*i; xg = 50.75+.14*i; xc = (49.28 if sx > 0 else 49.0)+.14*i; o.append(('CHW TNK', nm, [(sx*xc, 201.4, 3.0), (sx*xc, y, 3.0), (sx*xc, y, z)], d, 1)); o.append(('CHW TNK', nm, [(sx*xc, y, z), (sx*xg, y, z)], d, 1)); zl = 6.78-.14*i; xo = 52.85+.14*i; ys = 223.+.3*i; o.append(('CHW TNK', nm, [(sx*xg, y, z), (sx*xg, ys, z), (sx*xo, ys, z), (sx*xo, ys, zl), (sx*xo, P['TNK'].units[-1][1]+.3*i, zl)], d, 0)); [o.append(('CHW TNK', nm, [(sx*xo, yu+.3*i, zl), (sx*(xo-1.1), yu+.3*i, zl), (sx*(xo-1.1), yu+.3*i, TK['z0']+SIZE['TNK'][2]+.15)], od(s), 0)) for _, yu in P['TNK'].units]      # over the pump room of set F, then under the stair to the units forward of it
     qe, qp = g['ENH'].chw, g['PLT'].chw; tz = lambda z: z+3.35; X, Y = SHAFT; st = [(68+3.21, 32, qe+qp), (tz(32), 0, qe+qp/2), (tz(0), -28, qe/2+qp/2), (tz(-28), -48, qp/2)]
     for i, nm in enumerate(pair):
         o.append(('CHW aft plants', nm, [(X+.32*i, -421.1, 71.21), (X+.32*i, Y, 71.21)], od(size_pipe(qe+qp)), 1))
@@ -205,7 +205,7 @@ def inlets(D):
         _, z, nm, q, v = best; b_ = q.bounds; L = abs(z-x.z)+(v.distance(DK[z].hall) if nm != 'garden hall' else 0.)+2.; u = x.q/1000/(w*l); dh = 2*w*l/(w+l); dp = .018*L/dh*.6*u*u+(.5+.3*2+2*.5+1.)*.6*u*u; o.append(N(x, z2=z, deck2=DK[z].no, room2=nm, w=b_[2]-b_[0], l=b_[3]-b_[1], at2=(v.x, v.y), L2=L, v=u, dp=dp, need=45.+60.+40.+dp))
     return o
 def damper_rows(D):
-    o = []; R_ = 'Fire 2 h and airtight'; S5 = 'Spring shut 5 s'
+    import mech_guard as GU; o = GU.damper_rows(); R_ = 'Fire 2 h and airtight'; S5 = 'Spring shut 5 s'
     for x in D.inlets: o += [(f'SID-{x.stair}-1', x.tag, f'Inlet 1 of the stair fan, corridor of deck {x.deck}', f'{x.w*1000:.0f}x{x.l*1000:.0f}', 'Smoke and fire damper, leakage class I', 'Motor 15 s, stays', 'As it is'), (f'SID-{x.stair}-2', x.tag, f'Inlet 2, slab to deck {x.deck2}, {x.room2}', f'{x.w*1000:.0f}x{x.l*1000:.0f}', 'Smoke and fire damper 2 h, leakage class I', 'Motor 15 s, stays', 'As it is')]
     for c in D.corr: o += [(f'SD-{c.no:02d}-{k}'+(str(i+1) if c.n > 1 else ''), '-', f'{c.way[0].upper()+c.way[1:]}, to deck {c.no}', f'round {c.d*1000:.0f}', R_, S5, 'Shut') for i in range(c.n) for k in 'SR']
     for sx in 'SP': o += [(f'SMD-26-{sx}{i+1}', f'SXF-26-SPB{"1" if sx == "S" else "2"}', f'Smoke main of the spine bays, bay {i+1}, {"starboard" if sx == "S" else "port"}', '1000x800', 'Smoke damper 250 degC, opens in the bay on fire only', 'Motor 15 s, stays', 'As it is') for i in range(len(SP['slots']))]

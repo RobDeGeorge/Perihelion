@@ -1,0 +1,191 @@
+tag,what,hall,x,y,z,size x,size y,size z
+SBP-15-1,spray and hose booster,Upper engine plant,2.6,-390.0,32.0,0.9,1.6,1.2
+SBP-15-2,spray and hose booster,Upper engine plant,-2.6,-390.0,32.0,0.9,1.6,1.2
+EHB-30-1,spray booster,Engine hall S,9.2,-391.0,-28.0,1.2,0.6,0.8
+DV-30-1,deluge valve DN 150,Engine hall S,10.5,-390.4,-25.5,0.6,0.6,0.8
+EHB-30-2,spray booster,Engine hall P,-9.2,-391.0,-28.0,1.2,0.6,0.8
+DV-30-2,deluge valve DN 150,Engine hall P,-10.5,-390.4,-25.5,0.6,0.6,0.8
+DV-15-1,deluge valve,Upper engine plant,-2.6,-390.0,33.9,0.6,0.6,0.8
+DV-15-2,deluge valve,Upper engine plant,-1.3,-390.0,33.9,0.6,0.6,0.8
+DV-35-1,"deluge valve DN 150, over the plant it serves",Engine hall P,-10.5,-390.4,-27.7,0.6,0.6,0.8
+DV-35-2,"deluge valve DN 150, over the plant it serves",Engine hall P,-10.5,-389.2,-27.7,0.6,0.6,0.8
+DV-32-1,deluge valve DN 100,Propellant hall S,46.0,-277.3,-35.1,0.6,0.6,0.8
+DV-32-4,deluge valve DN 100,Propellant hall P,-46.0,-277.3,-35.1,0.6,0.6,0.8
+PA-23-J,pre-action valve of the cab,Jump drive,9.0,-259.6,9.2,0.6,0.6,0.8
+DPC-36-1,"air compressor, dry pipes",36HV01,-6.3,197.0,-52.0,0.6,0.8,0.7
+DPC-36-2,"air compressor, dry pipes, standby",36HV01,-6.3,198.3,-52.0,0.6,0.8,0.7
+GR-A1,release panel of the argon and valve on the pipe,Reactor hall,32.2,-354.0,-32.0,0.6,0.3,2.0
+GR-A2,release panel of the argon and valve on the pipe,Reactor hall,11.35,-305.8,-32.0,0.6,0.3,2.0
+GR-B1,release panel of the argon and valve on the pipe,Reactor hall,-32.2,-334.0,-32.0,0.6,0.3,2.0
+GR-B2,release panel of the argon and valve on the pipe,Reactor hall,-11.35,-382.2,-32.0,0.6,0.3,2.0
+Cell A1,generator cell,Reactor hall,21.23,-344.0,-32.0,6.150000000000002,14.600000000000023,6.739999999999998
+Cell A2,generator cell,Reactor hall,0.0,-322.77,-32.0,14.6,6.150000000000034,6.739999999999998
+Cell B1,generator cell,Reactor hall,-21.23,-344.0,-32.0,6.150000000000002,14.600000000000023,6.739999999999998
+Cell B2,generator cell,Reactor hall,0.0,-365.23,-32.0,14.6,6.150000000000034,6.739999999999998
+WF-26-SPB1A,wet smoke filter at SXF-26-SPB1A,Spine cargo bays,2.2,-168.4,8.0,2.0,2.0,1.8
+WF-26-SPB1B,wet smoke filter at SXF-26-SPB1B,Spine cargo bays,5.4,126.4,8.0,2.0,2.0,1.8
+WF-26-SPB2A,wet smoke filter at SXF-26-SPB2A,Spine cargo bays,-2.2,-168.4,8.0,2.0,2.0,1.8
+WF-26-SPB2B,wet smoke filter at SXF-26-SPB2B,Spine cargo bays,-5.4,126.4,8.0,2.0,2.0,1.8
+WF-32-NAC1A,wet smoke filter at SXF-32-NAC1A,Nacelle drives,159.0,-424.4,-2.2,2.0,2.0,1.8
+WF-32-NAC1B,wet smoke filter at SXF-32-NAC1B,Nacelle drives,159.0,-156.6,-2.2,2.0,2.0,1.8
+WF-32-NAC2A,wet smoke filter at SXF-32-NAC2A,Nacelle drives,-159.0,-424.4,-2.2,2.0,2.0,1.8
+WF-32-NAC2B,wet smoke filter at SXF-32-NAC2B,Nacelle drives,-159.0,-156.6,-2.2,2.0,2.0,1.8
+WF-22-TNK1A,wet smoke filter at SXF-22-TNK1A,Tank galleries,52.4,177.97,15.5,1.1,1.1,1.8
+WF-22-TNK1B,wet smoke filter at SXF-22-TNK1B,Tank galleries,52.4,186.99,15.5,1.1,1.1,1.8
+WF-22-TNK2A,wet smoke filter at SXF-22-TNK2A,Tank galleries,-52.4,177.97,15.5,1.1,1.1,1.8
+WF-22-TNK2B,wet smoke filter at SXF-22-TNK2B,Tank galleries,-52.4,186.99,15.5,1.1,1.1,1.8
+WF-15-PLT1A,wet smoke filter at SXF-15-PLT1A,Upper engine plant,14.0,-422.4,49.3,2.0,2.0,1.8
+WF-15-PLT1B,wet smoke filter at SXF-15-PLT1B,Upper engine plant,-14.0,-422.4,49.3,2.0,2.0,1.8
+WF-15-PLT2A,wet smoke filter at SXF-15-PLT2A,Lower engine plant,14.0,-422.4,-34.7,2.0,2.0,1.8
+WF-15-PLT2B,wet smoke filter at SXF-15-PLT2B,Lower engine plant,-14.0,-422.4,-34.7,2.0,2.0,1.8
+WF-23-HLD1A,wet smoke filter at SXF-23-HLD1A,Main cargo hold,-40.74,267.7,16.0,2.0,2.0,1.8
+WF-23-HLD1B,wet smoke filter at SXF-23-HLD1B,Main cargo hold,40.74,358.3,16.0,2.0,2.0,1.8
+WF-23-ENH1A,wet smoke filter at SXF-23-ENH1A,Engine halls,54.3,-423.3,24.0,2.0,2.0,1.8
+WF-23-ENH1B,wet smoke filter at SXF-23-ENH1B,Engine halls,9.3,-389.7,24.0,2.0,2.0,1.8
+WF-23-ENH2A,wet smoke filter at SXF-23-ENH2A,Engine halls,-54.3,-423.3,24.0,2.0,2.0,1.8
+WF-23-ENH2B,wet smoke filter at SXF-23-ENH2B,Engine halls,-9.3,-389.7,24.0,2.0,2.0,1.8
+WF-29-VEH1A,wet smoke filter at SXF-29-VEH1A,Vehicle hold,22.3,177.7,-12.0,2.0,2.0,1.8
+WF-29-VEH1B,wet smoke filter at SXF-29-VEH1B,Vehicle hold,52.3,260.3,-12.0,2.0,2.0,1.8
+WF-29-VEH2A,wet smoke filter at SXF-29-VEH2A,Vehicle hold,-22.3,177.7,-12.0,2.0,2.0,1.8
+WF-29-VEH2B,wet smoke filter at SXF-29-VEH2B,Vehicle hold,-52.3,260.3,-12.0,2.0,2.0,1.8
+WF-23-FAB1A,wet smoke filter at SXF-23-FAB1A,Fabrication hall,-45.2,169.0,20.0,2.0,2.0,1.8
+WF-23-FAB1B,wet smoke filter at SXF-23-FAB1B,Fabrication hall,45.2,169.0,20.0,2.0,2.0,1.8
+WF-29-FST1A,wet smoke filter at SXF-29-FST1A,Fore stores,-44.2,164.0,-12.0,2.0,2.0,1.8
+WF-29-FST1B,wet smoke filter at SXF-29-FST1B,Fore stores,44.2,164.0,-12.0,2.0,2.0,1.8
+WF-29-CSTA,wet smoke filter at SXF-29-CSTA,Cold store,-19.2,324.3,-12.0,2.0,2.0,1.8
+WF-29-CSTB,wet smoke filter at SXF-29-CSTB,Cold store,19.2,324.3,-12.0,2.0,2.0,1.8
+WF-29-CSTC,wet smoke filter at SXF-29-CSTC,Cold store,-19.4,267.7,-12.0,2.0,2.0,1.8
+WF-29-CSTD,wet smoke filter at SXF-29-CSTD,Cold store,19.4,267.7,-12.0,2.0,2.0,1.8
+SN-30-1-1,"spray nozzle, thruster",,46.59,-398.0,5.67,0.1,0.1,0.1
+SN-30-1-2,"spray nozzle, thruster",,46.04,-398.0,8.52,0.1,0.1,0.1
+SN-30-1-3,"spray nozzle, thruster",,44.72,-398.0,11.11,0.1,0.1,0.1
+SN-30-1-4,"spray nozzle, thruster",,42.7,-398.0,13.19,0.1,0.1,0.1
+SN-30-1-5,"spray nozzle, thruster",,40.21,-398.0,14.66,0.1,0.1,0.1
+SN-30-1-6,"spray nozzle, thruster",,37.44,-398.0,15.42,0.1,0.1,0.1
+SN-30-1-7,"spray nozzle, thruster",,34.56,-398.0,15.42,0.1,0.1,0.1
+SN-30-1-8,"spray nozzle, thruster",,31.79,-398.0,14.66,0.1,0.1,0.1
+SN-30-1-9,"spray nozzle, thruster",,29.3,-398.0,13.19,0.1,0.1,0.1
+SN-30-1-10,"spray nozzle, thruster",,27.28,-398.0,11.11,0.1,0.1,0.1
+SN-30-1-11,"spray nozzle, thruster",,25.96,-398.0,8.52,0.1,0.1,0.1
+SN-30-1-12,"spray nozzle, thruster",,25.41,-398.0,5.67,0.1,0.1,0.1
+SN-30-1-13,"spray nozzle, thruster",,25.64,-398.0,2.79,0.1,0.1,0.1
+SN-30-1-14,"spray nozzle, thruster",,26.62,-398.0,0.09,0.1,0.1,0.1
+SN-30-1-15,"spray nozzle, thruster",,28.27,-398.0,-2.27,0.1,0.1,0.1
+SN-30-1-16,"spray nozzle, thruster",,30.49,-398.0,-4.1,0.1,0.1,0.1
+SN-30-1-17,"spray nozzle, thruster",,33.12,-398.0,-5.29,0.1,0.1,0.1
+SN-30-2-18,"spray nozzle, thruster",,-46.59,-398.0,5.67,0.1,0.1,0.1
+SN-30-2-19,"spray nozzle, thruster",,-46.04,-398.0,8.52,0.1,0.1,0.1
+SN-30-2-20,"spray nozzle, thruster",,-44.72,-398.0,11.11,0.1,0.1,0.1
+SN-30-2-21,"spray nozzle, thruster",,-42.7,-398.0,13.19,0.1,0.1,0.1
+SN-30-2-22,"spray nozzle, thruster",,-40.21,-398.0,14.66,0.1,0.1,0.1
+SN-30-2-23,"spray nozzle, thruster",,-37.44,-398.0,15.42,0.1,0.1,0.1
+SN-30-2-24,"spray nozzle, thruster",,-34.56,-398.0,15.42,0.1,0.1,0.1
+SN-30-2-25,"spray nozzle, thruster",,-31.79,-398.0,14.66,0.1,0.1,0.1
+SN-30-2-26,"spray nozzle, thruster",,-29.3,-398.0,13.19,0.1,0.1,0.1
+SN-30-2-27,"spray nozzle, thruster",,-27.28,-398.0,11.11,0.1,0.1,0.1
+SN-30-2-28,"spray nozzle, thruster",,-25.96,-398.0,8.52,0.1,0.1,0.1
+SN-30-2-29,"spray nozzle, thruster",,-25.41,-398.0,5.67,0.1,0.1,0.1
+SN-30-2-30,"spray nozzle, thruster",,-25.64,-398.0,2.79,0.1,0.1,0.1
+SN-30-2-31,"spray nozzle, thruster",,-26.62,-398.0,0.09,0.1,0.1,0.1
+SN-30-2-32,"spray nozzle, thruster",,-28.27,-398.0,-2.27,0.1,0.1,0.1
+SN-30-2-33,"spray nozzle, thruster",,-30.49,-398.0,-4.1,0.1,0.1,0.1
+SN-30-2-34,"spray nozzle, thruster",,-33.12,-398.0,-5.29,0.1,0.1,0.1
+SN-15-1-35,"spray nozzle, legs of both ball tanks",,23.0,-398.7,42.35,0.1,0.1,0.1
+SN-15-1-36,"spray nozzle, legs of both ball tanks",,20.3,-399.39,42.35,0.1,0.1,0.1
+SN-15-1-37,"spray nozzle, legs of both ball tanks",,18.1,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-38,"spray nozzle, legs of both ball tanks",,16.92,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-39,"spray nozzle, legs of both ball tanks",,16.92,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-40,"spray nozzle, legs of both ball tanks",,18.1,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-41,"spray nozzle, legs of both ball tanks",,20.3,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-42,"spray nozzle, legs of both ball tanks",,23.0,-411.3,42.35,0.1,0.1,0.1
+SN-15-1-43,"spray nozzle, legs of both ball tanks",,25.7,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-44,"spray nozzle, legs of both ball tanks",,27.9,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-45,"spray nozzle, legs of both ball tanks",,29.08,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-46,"spray nozzle, legs of both ball tanks",,29.08,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-47,"spray nozzle, legs of both ball tanks",,27.9,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-48,"spray nozzle, legs of both ball tanks",,25.7,-399.39,42.35,0.1,0.1,0.1
+SN-15-1-49,"spray nozzle, legs of both ball tanks",,-23.0,-398.7,42.35,0.1,0.1,0.1
+SN-15-1-50,"spray nozzle, legs of both ball tanks",,-25.7,-399.39,42.35,0.1,0.1,0.1
+SN-15-1-51,"spray nozzle, legs of both ball tanks",,-27.9,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-52,"spray nozzle, legs of both ball tanks",,-29.08,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-53,"spray nozzle, legs of both ball tanks",,-29.08,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-54,"spray nozzle, legs of both ball tanks",,-27.9,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-55,"spray nozzle, legs of both ball tanks",,-25.7,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-56,"spray nozzle, legs of both ball tanks",,-23.0,-411.3,42.35,0.1,0.1,0.1
+SN-15-1-57,"spray nozzle, legs of both ball tanks",,-20.3,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-58,"spray nozzle, legs of both ball tanks",,-18.1,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-59,"spray nozzle, legs of both ball tanks",,-16.92,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-60,"spray nozzle, legs of both ball tanks",,-16.92,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-61,"spray nozzle, legs of both ball tanks",,-18.1,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-62,"spray nozzle, legs of both ball tanks",,-20.3,-399.39,42.35,0.1,0.1,0.1
+SN-15-2-63,"spray nozzle, pump, upper plant",,0.0,-399.0,42.65,0.1,0.1,0.1
+SN-15-2-64,"spray nozzle, pump, upper plant",,0.0,-400.0,42.65,0.1,0.1,0.1
+SN-15-2-65,"spray nozzle, pump, upper plant",,0.0,-401.0,42.65,0.1,0.1,0.1
+SN-15-2-66,"spray nozzle, pump, upper plant",,0.0,-402.0,42.65,0.1,0.1,0.1
+SN-15-2-67,"spray nozzle, pump, upper plant",,0.0,-403.0,42.65,0.1,0.1,0.1
+SN-15-2-68,"spray nozzle, pump, upper plant",,0.0,-404.0,42.65,0.1,0.1,0.1
+SN-15-2-69,"spray nozzle, pump, upper plant",,0.0,-405.0,42.65,0.1,0.1,0.1
+SN-15-2-70,"spray nozzle, pump, upper plant",,0.0,-406.0,42.65,0.1,0.1,0.1
+SN-15-2-71,"spray nozzle, pump, upper plant",,0.0,-407.0,42.65,0.1,0.1,0.1
+SN-15-2-72,"spray nozzle, pump, upper plant",,0.0,-408.0,42.65,0.1,0.1,0.1
+SN-15-2-73,"spray nozzle, pump, upper plant",,0.0,-409.0,42.65,0.1,0.1,0.1
+SN-15-2-74,"spray nozzle, pump, upper plant",,0.0,-410.0,42.65,0.1,0.1,0.1
+SN-15-2-75,"spray nozzle, pump, upper plant",,0.0,-411.0,42.65,0.1,0.1,0.1
+SN-15-2-76,"spray nozzle, pump, upper plant",,0.0,-412.0,42.65,0.1,0.1,0.1
+SN-15-2-77,"spray nozzle, pump, upper plant",,0.0,-413.0,42.65,0.1,0.1,0.1
+SN-15-2-78,"spray nozzle, pump, upper plant",,0.0,-414.0,42.65,0.1,0.1,0.1
+SN-15-2-79,"spray nozzle, pump, upper plant",,0.0,-415.0,42.65,0.1,0.1,0.1
+SN-35-1-80,"spray nozzle, pump, lower plant",,-17.0,-399.0,-33.35,0.1,0.1,0.1
+SN-35-1-81,"spray nozzle, pump, lower plant",,-17.0,-401.0,-33.35,0.1,0.1,0.1
+SN-35-1-82,"spray nozzle, pump, lower plant",,-17.0,-403.0,-33.35,0.1,0.1,0.1
+SN-35-1-83,"spray nozzle, pump, lower plant",,-17.0,-405.0,-33.35,0.1,0.1,0.1
+SN-35-1-84,"spray nozzle, pump, lower plant",,-17.0,-407.0,-33.35,0.1,0.1,0.1
+SN-35-1-85,"spray nozzle, pump, lower plant",,-17.0,-409.0,-33.35,0.1,0.1,0.1
+SN-35-1-86,"spray nozzle, pump, lower plant",,-17.0,-411.0,-33.35,0.1,0.1,0.1
+SN-35-1-87,"spray nozzle, pump, lower plant",,-17.0,-413.0,-33.35,0.1,0.1,0.1
+SN-35-2-88,"spray nozzle, pump, lower plant",,17.0,-399.0,-33.75,0.1,0.1,0.1
+SN-35-2-89,"spray nozzle, pump, lower plant",,17.0,-401.0,-33.75,0.1,0.1,0.1
+SN-35-2-90,"spray nozzle, pump, lower plant",,17.0,-403.0,-33.75,0.1,0.1,0.1
+SN-35-2-91,"spray nozzle, pump, lower plant",,17.0,-405.0,-33.75,0.1,0.1,0.1
+SN-35-2-92,"spray nozzle, pump, lower plant",,17.0,-407.0,-33.75,0.1,0.1,0.1
+SN-35-2-93,"spray nozzle, pump, lower plant",,17.0,-409.0,-33.75,0.1,0.1,0.1
+SN-35-2-94,"spray nozzle, pump, lower plant",,17.0,-411.0,-33.75,0.1,0.1,0.1
+SN-35-2-95,"spray nozzle, pump, lower plant",,17.0,-413.0,-33.75,0.1,0.1,0.1
+SN-32-1-96,"spray nozzle, legs of the tank",,68.53,-286.97,-31.34,0.1,0.1,0.1
+SN-32-1-97,"spray nozzle, legs of the tank",,69.38,-285.77,-31.34,0.1,0.1,0.1
+SN-32-1-98,"spray nozzle, legs of the tank",,69.95,-284.4,-31.34,0.1,0.1,0.1
+SN-32-1-99,"spray nozzle, legs of the tank",,70.3,-282.97,-31.34,0.1,0.1,0.1
+SN-32-1-100,"spray nozzle, legs of the tank",,70.49,-281.5,-31.34,0.1,0.1,0.1
+SN-32-1-101,"spray nozzle, legs of the tank",,70.3,-280.03,-31.34,0.1,0.1,0.1
+SN-32-1-102,"spray nozzle, legs of the tank",,69.95,-278.6,-31.34,0.1,0.1,0.1
+SN-32-1-103,"spray nozzle, legs of the tank",,69.38,-277.23,-31.34,0.1,0.1,0.1
+SN-32-1-104,"spray nozzle, legs of the tank",,68.53,-276.03,-31.34,0.1,0.1,0.1
+SN-32-1-105,"spray nozzle, legs of the tank",,67.56,-274.92,-31.34,0.1,0.1,0.1
+SN-32-1-106,"spray nozzle, legs of the tank",,66.39,-274.02,-31.34,0.1,0.1,0.1
+SN-32-1-107,"spray nozzle, legs of the tank",,65.08,-273.34,-31.34,0.1,0.1,0.1
+SN-32-1-108,"spray nozzle, legs of the tank",,63.7,-272.8,-31.34,0.1,0.1,0.1
+SN-32-1-109,"spray nozzle, legs of the tank",,62.23,-272.61,-31.34,0.1,0.1,0.1
+SN-32-1-110,"spray nozzle, legs of the tank",,60.77,-272.61,-31.34,0.1,0.1,0.1
+SN-32-1-111,"spray nozzle, legs of the tank",,59.3,-272.8,-31.34,0.1,0.1,0.1
+SN-32-1-112,"spray nozzle, legs of the tank",,57.92,-273.34,-31.34,0.1,0.1,0.1
+SN-32-1-113,"spray nozzle, legs of the tank",,56.61,-274.02,-31.34,0.1,0.1,0.1
+SN-32-1-114,"spray nozzle, legs of the tank",,55.44,-274.92,-31.34,0.1,0.1,0.1
+SN-32-4-115,"spray nozzle, legs of the tank",,-68.53,-286.97,-31.34,0.1,0.1,0.1
+SN-32-4-116,"spray nozzle, legs of the tank",,-69.38,-285.77,-31.34,0.1,0.1,0.1
+SN-32-4-117,"spray nozzle, legs of the tank",,-69.95,-284.4,-31.34,0.1,0.1,0.1
+SN-32-4-118,"spray nozzle, legs of the tank",,-70.3,-282.97,-31.34,0.1,0.1,0.1
+SN-32-4-119,"spray nozzle, legs of the tank",,-70.49,-281.5,-31.34,0.1,0.1,0.1
+SN-32-4-120,"spray nozzle, legs of the tank",,-70.3,-280.03,-31.34,0.1,0.1,0.1
+SN-32-4-121,"spray nozzle, legs of the tank",,-69.95,-278.6,-31.34,0.1,0.1,0.1
+SN-32-4-122,"spray nozzle, legs of the tank",,-69.38,-277.23,-31.34,0.1,0.1,0.1
+SN-32-4-123,"spray nozzle, legs of the tank",,-68.53,-276.03,-31.34,0.1,0.1,0.1
+SN-32-4-124,"spray nozzle, legs of the tank",,-67.56,-274.92,-31.34,0.1,0.1,0.1
+SN-32-4-125,"spray nozzle, legs of the tank",,-66.39,-274.02,-31.34,0.1,0.1,0.1
+SN-32-4-126,"spray nozzle, legs of the tank",,-65.08,-273.34,-31.34,0.1,0.1,0.1
+SN-32-4-127,"spray nozzle, legs of the tank",,-63.7,-272.8,-31.34,0.1,0.1,0.1
+SN-32-4-128,"spray nozzle, legs of the tank",,-62.23,-272.61,-31.34,0.1,0.1,0.1
+SN-32-4-129,"spray nozzle, legs of the tank",,-60.77,-272.61,-31.34,0.1,0.1,0.1
+SN-32-4-130,"spray nozzle, legs of the tank",,-59.3,-272.8,-31.34,0.1,0.1,0.1
+SN-32-4-131,"spray nozzle, legs of the tank",,-57.92,-273.34,-31.34,0.1,0.1,0.1
+SN-32-4-132,"spray nozzle, legs of the tank",,-56.61,-274.02,-31.34,0.1,0.1,0.1
+SN-32-4-133,"spray nozzle, legs of the tank",,-55.44,-274.92,-31.34,0.1,0.1,0.1

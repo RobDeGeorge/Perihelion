@@ -1,0 +1,106 @@
+part,item,value,status,note
+RCX-N,"middle x, y, m","-14.25, -330.0",FINAL,"ship metres, checked against trusses, wall, dome and tunnel"
+RCX-N,"height z, m",37 to 40,FINAL,tube length 3.0 upright; 1 m free under the tubes for the water to come in
+RCX-N,"outside size allowed, m",2.6 x 2.6 x 3.4,FINAL,upper head may reach z 40.4
+RCX-N,heat promised for the group,"50 MW, 12.5 a bundle",FINAL,"four loops, one bundle each"
+RCX-N,"heat calculated for the group, tank at 18 / 30 / 71 degC",73 / 69 / 57 MW,MAY MOVE,"own sum, hottest water 300 degC"
+RCX-N,inside of the tubes: water,"15 MPa, 32 kg/s a loop, in 300 degC at the top, out 187 at the bottom",MAY MOVE,"tank at 30 degC, moves by its weight alone"
+RCX-N,"design pressure and temperature, inside","17.5 MPa, 350 degC",FINAL,relief valve set at 17.5
+RCX-N,outside of the tubes: tank water,"0.29 MPa abs at z 37, 18 to 103 degC",FINAL,"open bundle in the tank, no shell; screen against dirt only"
+RCX-N,tubes,"four bundles of 480 tubes 25 x 2, 3.0 long",MAY MOVE,"452 m2 in all, wall conductivity 17 W/mK (stainless or alloy), 13 t a group"
+RCX-N,pressure loss allowed in the whole loop,59 kPa,FINAL,of this the bundle about a tenth
+RCX-N,"connection RCL-N4-H, x, y, z","-13.35, -329.35, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N3-H, x, y, z","-14.65, -329.35, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N2-H, x, y, z","-13.35, -330.65, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N1-H, x, y, z","-14.65, -330.65, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N1-C, x, y, z","-15.15, -330.65, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N4-C, x, y, z","-13.85, -329.35, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N3-C, x, y, z","-15.15, -329.35, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+RCX-N,"connection RCL-N2-C, x, y, z","-13.85, -330.65, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+Shaft RCL-N,"middle x, y, m","-14.25, -332.35",FINAL,set S has the hole in the design of the hall floor
+Shaft RCL-N,"clear inside, m",1.70 x 1.70,FINAL,
+Shaft RCL-N,"plate, mm",15,MAY MOVE,"S355 or better, for 0.60 MPa abs inside as accident, set S to confirm"
+Shaft RCL-N,frames,"135 deep at most with the plate, every 0.5 m, none at the walkway, z -0.5 to 0.5",MAY MOVE,there the plate is doubled; at the roof beams of the hall 0.26 m stay free; between the plates of the hall floor the frames go on after the shaft is set
+Shaft RCL-N,"outside with frames, m",1.97 x 1.97; 1.76 at the walkway,MAY MOVE,without the fire cover
+Shaft RCL-N,fire cover,"60 mm outside, 2 h",MAY MOVE,
+Shaft RCL-N,"top and foot, z",+32 and -37.0,FINAL,"through the hall floor -32 to -36, ends under the roof of the cistern"
+Shaft RCL-N,"holes in hall floor and cistern roof, m",1.90 x 1.90 clear,FINAL,S
+Shaft RCL-N,flap at the foot,"two leaves 0.85 x 1.70, open downwards only, seat from below; weights hold them shut, open at 5 kPa, shut again",MAY MOVE,"keeps hall and cistern air apart; coolant stands at -37.55 at most, 0.55 m under the foot"
+Shaft RCL-N,push of a burst pipe,"up to 1.8 MN upwards on the shaft, 0.37 MN sideways at the break, under 2 s",MAY MOVE,own sum; the same 1.8 MN downwards on the cistern floor
+Shaft RCL-N,peak pressure in the shaft,"0.50 MPa abs, made for 0.60",FINAL,
+Shaft RCL-N,"pipe RCL-N4-H, place in the shaft x, y","-13.70, -331.80",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 20.20, at the reactor (-10.41, -335.88)"
+Shaft RCL-N,"pipe RCL-N3-H, place in the shaft x, y","-14.25, -331.80",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 20.80, at the reactor (-10.41, -335.88)"
+Shaft RCL-N,"pipe RCL-N2-H, place in the shaft x, y","-13.70, -332.90",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 21.40, at the reactor (-10.41, -335.88)"
+Shaft RCL-N,"pipe RCL-N1-H, place in the shaft x, y","-13.70, -332.35",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 22.00, at the reactor (-9.84, -335.18)"
+Shaft RCL-N,"pipe RCL-N1-C, place in the shaft x, y","-14.80, -332.90",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -18.70, at the reactor (-10.03, -335.41)"
+Shaft RCL-N,"pipe RCL-N4-C, place in the shaft x, y","-14.80, -331.80",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -17.50, at the reactor (-10.22, -335.64)"
+Shaft RCL-N,"pipe RCL-N3-C, place in the shaft x, y","-14.80, -332.35",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -19.30, at the reactor (-9.84, -335.18)"
+Shaft RCL-N,"pipe RCL-N2-C, place in the shaft x, y","-14.25, -332.90",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -18.10, at the reactor (-9.84, -335.18)"
+Shaft RCL-N,supports,"one fixed point for each pipe at z 0, guides every 4 m, whip holders at every second guide",MAY MOVE,"growth up 74, down 48 mm"
+Shaft RCL-N,"weight with pipes and water, t",133,MAY MOVE,plate 15 and frames instead of 10
+Arms of RCL-N,from shaft to reactor shell r 13.2,"box round four pipes: hot z +19.6 to +22.6, cold -19.9 to -16.9; 0.60 MPa abs, open to the shaft",MAY MOVE,height with the insulation; bellows of the box at the reactor by its maker
+Head box N,"inside x, y, z","x -15.70 to -12.80, y -333.70 to -328.55, z 32.05 to 35.95",MAY MOVE,"under the cooler and over the shaft, one box: this is also the box under the cooler"
+Head box N,holds,from outside or inside 0.23 MPa of tank water; 0.60 MPa abs as accident,FINAL,"roof is the tank floor, tied to the box floor by the walls"
+Head box N,relief plate to the shaft,"2.0 m2, breaks at 0.25 MPa over; pipes pass the floor in welded sleeves",MAY MOVE,"peak then 0.50 MPa in N, 0.38 in S"
+Head box N,sleeves in the tank floor,"eight, inside 230 mm, gap drained to a sensor",MAY MOVE,
+RCV-N1,"gas cushion vessel, box x y z","(-23.50, -331.38, 32.42) to (-16.30, -330.42, 33.38)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCV-N2,"gas cushion vessel, box x y z","(-23.50, -331.38, 33.82) to (-16.30, -330.42, 34.77)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCV-N3,"gas cushion vessel, box x y z","(-23.50, -329.58, 32.42) to (-16.30, -328.62, 33.38)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCV-N4,"gas cushion vessel, box x y z","(-23.50, -329.58, 33.82) to (-16.30, -328.62, 34.77)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCX-S,"middle x, y, m","22.9, -360.0",FINAL,"ship metres, checked against trusses, wall, dome and tunnel"
+RCX-S,"height z, m",37 to 40,FINAL,tube length 3.0 upright; 1 m free under the tubes for the water to come in
+RCX-S,"outside size allowed, m",2.6 x 2.6 x 3.4,FINAL,upper head may reach z 40.4
+RCX-S,heat promised for the group,"50 MW, 12.5 a bundle",FINAL,"four loops, one bundle each"
+RCX-S,"heat calculated for the group, tank at 18 / 30 / 71 degC",73 / 69 / 57 MW,MAY MOVE,"own sum, hottest water 300 degC"
+RCX-S,inside of the tubes: water,"15 MPa, 32 kg/s a loop, in 300 degC at the top, out 187 at the bottom",MAY MOVE,"tank at 30 degC, moves by its weight alone"
+RCX-S,"design pressure and temperature, inside","17.5 MPa, 350 degC",FINAL,relief valve set at 17.5
+RCX-S,outside of the tubes: tank water,"0.29 MPa abs at z 37, 18 to 103 degC",FINAL,"open bundle in the tank, no shell; screen against dirt only"
+RCX-S,tubes,"four bundles of 480 tubes 25 x 2, 3.0 long",MAY MOVE,"452 m2 in all, wall conductivity 17 W/mK (stainless or alloy), 13 t a group"
+RCX-S,pressure loss allowed in the whole loop,59 kPa,FINAL,of this the bundle about a tenth
+RCX-S,"connection RCL-S1-H, x, y, z","22.50, -360.65, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S3-H, x, y, z","22.50, -359.35, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S2-H, x, y, z","23.80, -360.65, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S4-H, x, y, z","23.80, -359.35, 40.00",MAY MOVE,"hot, from below beside the bundle to the top head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S3-C, x, y, z","22.00, -359.35, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S2-C, x, y, z","23.30, -360.65, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S1-C, x, y, z","22.00, -360.65, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+RCX-S,"connection RCL-S4-C, x, y, z","23.30, -359.35, 37.00",MAY MOVE,"cold, bottom head; pipe 193.7 x 16, butt weld"
+Shaft RCL-S,"middle x, y, m","12.5, -361.0",FINAL,set S has the hole in the design of the hall floor
+Shaft RCL-S,"clear inside, m",1.70 x 1.70,FINAL,
+Shaft RCL-S,"plate, mm",15,MAY MOVE,"S355 or better, for 0.60 MPa abs inside as accident, set S to confirm"
+Shaft RCL-S,frames,"135 deep at most with the plate, every 0.5 m, none at the walkway, z -0.5 to 0.5",MAY MOVE,there the plate is doubled; at the roof beams of the hall 0.26 m stay free; between the plates of the hall floor the frames go on after the shaft is set
+Shaft RCL-S,"outside with frames, m",1.97 x 1.97; 1.76 at the walkway,MAY MOVE,without the fire cover
+Shaft RCL-S,fire cover,"60 mm outside, 2 h",MAY MOVE,
+Shaft RCL-S,"top and foot, z",+32 and -37.0,FINAL,"through the hall floor -32 to -36, ends under the roof of the cistern"
+Shaft RCL-S,"holes in hall floor and cistern roof, m",1.90 x 1.90 clear,FINAL,S
+Shaft RCL-S,flap at the foot,"two leaves 0.85 x 1.70, open downwards only, seat from below; weights hold them shut, open at 5 kPa, shut again",MAY MOVE,"keeps hall and cistern air apart; coolant stands at -37.55 at most, 0.55 m under the foot"
+Shaft RCL-S,push of a burst pipe,"up to 1.8 MN upwards on the shaft, 0.37 MN sideways at the break, under 2 s",MAY MOVE,own sum; the same 1.8 MN downwards on the cistern floor
+Shaft RCL-S,peak pressure in the shaft,"0.50 MPa abs, made for 0.60",FINAL,
+Shaft RCL-S,"pipe RCL-S1-H, place in the shaft x, y","11.95, -361.00",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 21.40, at the reactor (7.09, -355.17)"
+Shaft RCL-S,"pipe RCL-S3-H, place in the shaft x, y","11.95, -360.45",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 22.00, at the reactor (7.34, -354.99)"
+Shaft RCL-S,"pipe RCL-S2-H, place in the shaft x, y","12.50, -360.45",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 20.80, at the reactor (7.58, -354.81)"
+Shaft RCL-S,"pipe RCL-S4-H, place in the shaft x, y","13.05, -360.45",FINAL,"hot, 193.7 x 16, insulation 90 mm; arm at z 20.20, at the reactor (7.34, -354.99)"
+Shaft RCL-S,"pipe RCL-S3-C, place in the shaft x, y","11.95, -361.55",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -18.70, at the reactor (8.06, -354.46)"
+Shaft RCL-S,"pipe RCL-S2-C, place in the shaft x, y","12.50, -361.55",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -19.30, at the reactor (7.58, -354.81)"
+Shaft RCL-S,"pipe RCL-S1-C, place in the shaft x, y","13.05, -361.55",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -18.10, at the reactor (8.30, -354.28)"
+Shaft RCL-S,"pipe RCL-S4-C, place in the shaft x, y","13.05, -361.00",FINAL,"cold, 193.7 x 16, insulation 90 mm; arm at z -17.50, at the reactor (8.30, -354.28)"
+Shaft RCL-S,supports,"one fixed point for each pipe at z 0, guides every 4 m, whip holders at every second guide",MAY MOVE,"growth up 74, down 48 mm"
+Shaft RCL-S,"weight with pipes and water, t",133,MAY MOVE,plate 15 and frames instead of 10
+Arms of RCL-S,from shaft to reactor shell r 13.2,"box round four pipes: hot z +19.6 to +22.6, cold -19.9 to -16.9; 0.60 MPa abs, open to the shaft",MAY MOVE,height with the insulation; bellows of the box at the reactor by its maker
+Head box S,"inside x, y, z","x 11.05 to 24.35, y -362.35 to -358.55, z 32.05 to 35.95",MAY MOVE,"under the cooler and over the shaft, one box: this is also the box under the cooler"
+Head box S,holds,from outside or inside 0.23 MPa of tank water; 0.60 MPa abs as accident,FINAL,"roof is the tank floor, tied to the box floor by the walls"
+Head box S,relief plate to the shaft,"2.0 m2, breaks at 0.25 MPa over; pipes pass the floor in welded sleeves",MAY MOVE,"peak then 0.50 MPa in N, 0.38 in S"
+Head box S,sleeves in the tank floor,"eight, inside 230 mm, gap drained to a sensor",MAY MOVE,
+RCV-S1,"gas cushion vessel, box x y z","(26.40, -361.48, 32.42) to (33.60, -360.52, 33.38)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCV-S2,"gas cushion vessel, box x y z","(26.40, -361.48, 33.82) to (33.60, -360.52, 34.77)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCV-S3,"gas cushion vessel, box x y z","(26.40, -359.48, 32.42) to (33.60, -358.52, 33.38)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+RCV-S4,"gas cushion vessel, box x y z","(26.40, -359.48, 33.82) to (33.60, -358.52, 34.77)",MAY MOVE,"3 m3, 0.95 x 7.2 m, 17.5 MPa, 8.2 t, on the cold pipe with DN50; two relief valves 17.5 MPa, outlet under tank water"
+Feet in the cistern,"middle to dump pipe (-10, -329.2)","N 5.3 m, S 39.0 m",FINAL,
+Feet in the cistern,"middle to dump pipe (-10, -348.8)","N 17.0 m, S 25.6 m",FINAL,
+Feet in the cistern,"middle to dump pipe (10, -348.8)","N 29.3 m, S 12.5 m",FINAL,
+Feet in the cistern,"middle to refuge (-30, -307.25)","N 29.6 m, S 68.5 m",FINAL,
+Feet in the cistern,"middle to refuge (0, -381.7)","N 51.3 m, S 24.1 m",FINAL,
+Feet in the cistern,"middle to way out (-19.6, -384)","N 51.9 m, S 39.5 m",FINAL,
+Feet in the cistern,"middle to way out (19.6, -384)","N 61.8 m, S 24.1 m",FINAL,
+Feet in the cistern,one foot to the other,39.2 m,FINAL,
+Feet in the cistern,"column (-15, -329) to foot N, column (15, -359) to foot S",1.45 m and 0.60 m clear at the capitals,FINAL,the brick arch at x -15 between y -339 and -329 is in the way of foot N: take it out there

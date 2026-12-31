@@ -9,7 +9,7 @@ LAMP = {'P1': ('Floodlight, Class I Division 1 Group B, 24 V control', 5000, 45,
 # area: hall, floor height, name, deck, collision model, target lux, height of the lamps over the floor, normal lamp, emergency lamp
 AREA = {'PRF': ('PRP', F0, 'Propellant hall, floor', 32, 'prop_s', 100., 4.5, 'P2', 'P1'), 'PRL': ('PRP', W0, 'Propellant hall, lower walkway', 23, 'prop_s', 100., 3.6, 'P2', 'P1'), 'PRV': ('PRP', W0, 'Port hall, lower walkway and empty tank', 23, 'prop_p', 100., 3.6, 'P2', 'P1'), 'PRU': ('PRP', W1, 'Propellant hall, upper walkway', 17, 'prop_s', 100., 3.6, 'P2', 'P1'),
         'OUF': ('OXU', OX['up'][0], 'Oxygen room, upper, floor', 21, 'oxy_u', 100., 4.5, 'O1', 'O2'), 'OUG': ('OXU', OX['walk'], 'Oxygen room, upper, gallery', 17, 'oxy_u', 100., 3.6, 'O1', 'O2'), 'OLF': ('OXL', OX['low'][0], 'Oxygen room, lower', 32, 'oxy_l', 100., 4.5, 'O1', 'O2'),
-        'SHT': ('SHD', SH['deck'], 'Shield tank, tunnel and end room', 13, 'shield', 100., .95, 'T1', 'T1'), 'SHM': ('SHD', SH['deck'], 'Shield tank, dome', 13, 'shield', 100., 2.2, 'T2', 'T2'), 'CIS': ('CST', CI['z0'], 'Cistern, planks', 35, 'cistern', 50., 5., 'C1', 'C2')}
+        'SHT': ('SHD', SH['deck'], 'Shield tank, tunnel and end room', 13, 'shield', 100., .95, 'T1', 'T1'), 'SHM': ('SHD', SH['deck'], 'Shield tank, dome', 13, 'shield', 100., 2.2, 'T2', 'T2'), 'CIS': ('CST', CI['z0'], 'Cistern, floor', 35, 'cistern', 50., 5., 'C1', 'C2')}
 BOTH = ('PRF', 'PRU')                         # the same on both sides of the ship; the lower walkway differs, one tank to port is empty and open
 DOORS = [(x, y, z, n) for h, (x, y, z), n, t in HL.WAYS if h in ('prop', 'heat', 'plant_u', 'plant_l') and t in ('OXYGEN', 'PROPELLANT', 'SHIELD TANK', 'CISTERN')]+[(8.3, OX['y1'], OX['up'][0], (0, -1))]      # the last: way out of the upper oxygen room to stairs P, sheet A-297
 def doors_at(z): return [d for d in DOORS if abs(d[2]-z) < 1]
@@ -28,11 +28,14 @@ def clear(R, a, b):
     """True where nothing stands between the points a and b"""
     if R is None: return np.ones(len(a), bool)
     return ~shapely.intersects(R, shapely.linestrings(np.stack([a, b], 1)))
+def cist_cols():
+    """[(x, y, half side)] of the brick round the columns of the cistern, source/build_cistern.py"""
+    return [(x, y, 1.15 if abs(x) == CI['heavy'] else .65) for x in (-55.+10*i for i in range(12)) for y in (CI['y0']+5+10*j for j in range(8))]
 def ground(a):
     """free floor of the area"""
     h, z, _, _, n = AREA[a][:5]
     if h == 'SHD': import arch_shield as AS; g = AS.TUNNEL.union(AS.ENDR); d = Point(SH['x'], SH['dome'][0]).buffer(SH['dome'][1]-.3); return g.intersection(d) if a == 'SHM' else g.difference(d)
-    if h == 'CST': import arch_shield as AS; return unary_union(AS.planks())
+    if h == 'CST': l = CI['lining']; return box(-CI['hx']+l, CI['y0']+l, CI['hx']-l, CI['y1']-l).difference(unary_union([box(x-q, y-q, x+q, y+q) for x, y, q in cist_cols()]))
     return FU.floor(n, z)[1]
 def key():
     s = hashlib.sha1(open(__file__, 'rb').read().split(b'# ==== end of the lamps')[0]); s.update(open(f'{HERE}/../source/halls.py', 'rb').read()); s.update(repr([refs(z) for z in (F0, W0, W1, OX['up'][0], SH['deck'], CI['z0'])]).encode()); [s.update(open(f'{TK.SHIP}/interior_{n}_collider.glb', 'rb').read()) for n in sorted({q[4] for q in AREA.values()})]; return s.hexdigest()[:12]
@@ -48,13 +51,15 @@ def solve(a):
     h, z, nm, dk, n, lux, up, ln, le = AREA[a]; R = block(a); g = ground(a); g = g if R is None else g.difference(unary_union([q.buffer(.05) for q in polygonize(unary_union(R)) if q.area < 30.])); g = unary_union([q for q in getattr(g, 'geoms', [g]) if q.area > 3.]).difference(unary_union([RT.shape(q).buffer(.05) for _, q in refs(z)])); st = 1. if g.area > 250 else .5; x0, y0, x1, y1 = g.bounds; P = np.array([(x, y) for x in np.arange(x0+st/2, x1, st) for y in np.arange(y0+st/2, y1, st) if g.contains(Point(x, y))]); R is None or shapely.prepare(R); keep = unary_union([Point(d[0], d[1]).buffer(.95+.94) for d in doors_at(z)]+[Point(q['p'][0]+q['n'][0]*.5, q['p'][1]+q['n'][1]*.5).buffer(1.) for _, q in refs(z)]+[Point(x, y).buffer(.8) for x, y, k in exits(a) if k == 'stair'])
     if h == 'PRP' and z == F0: keep = keep.union(FU.d1(F0).buffer(.3))
     C = []
-    if h == 'CST': C = [(x+q*1.0, y) for x in (-55.+10*i for i in range(12)) for y in (CI['y0']+5+10*j for j in range(8)) for q in (1, -1) if g.distance(Point(x, y)) < 6]
+    if h == 'CST': C = [(x+q*(w+.12), y) for x, y, w in cist_cols() for q in (1, -1)]
     else:
         for q in getattr(g, 'geoms', [g]):
             e = q.buffer(-.12); [C.extend(tuple(r.interpolate(t).coords[0]) for t in np.arange(0, r.length, 1.5)) for p in getattr(e, 'geoms', [e]) if not p.is_empty for r in (p.exterior, *p.interiors) if r.length > 2]
         if a == 'SHM': C += [(SH['x']+r*math.cos(t), SH['dome'][0]+r*math.sin(t)) for r in (3.5, 4.5) for t in np.arange(0, 6.2, math.pi/8)]
     C = np.array([c for c in C if not keep.contains(Point(c))]); d2 = ((C[:, None]-P[None])**2).sum(2); K = up*up/(d2+up*up)**2/math.pi*LLF
     i_, j_ = np.nonzero(d2 < 45**2); m = clear(R, C[i_], P[j_]); K[d2 >= 45**2] = 0; K[i_[~m], j_[~m]] = 0
+    dark = np.array([p for p, n_ in zip(P, (K > 0).sum(0)) if n_ < 8])      # a pocket that hardly any place at the walls can see gets a place of its own: behind the moved stair
+    if len(dark): C = np.vstack([C, dark]); d2 = ((dark[:, None]-P[None])**2).sum(2); K2 = up*up/(d2+up*up)**2/math.pi*LLF; i_, j_ = np.nonzero(d2 < 45**2); m = clear(R, dark[i_], P[j_]); K2[d2 >= 45**2] = 0; K2[i_[~m], j_[~m]] = 0; K2[np.arange(len(dark)), [int(np.hypot(*(P-q).T).argmin()) for q in dark]] = 1/(up*up)/math.pi*LLF; K = np.vstack([K, K2])
     E = np.zeros(len(P)); out = []; used = np.zeros(len(C), bool)
     def grow(t, cap, done, em):
         nonlocal E; e = K*LAMP[t][1]
@@ -115,8 +120,8 @@ def bonds():
             ('Fill coupling, hydrogen', 2, 'hull, x 87, z -32', 'bond plug, proved before the valve opens', '2/0 flexible', '1'), ('Fill coupling, oxygen', 1, 'hull, under the lower room', 'bond plug, proved before the valve opens', '2/0 flexible', '1'), ('Vents and dumps overboard', 'each', 'at the hull', 'clamp to the hull at the outlet', '2/0', '0.1'), ('Walkways, stairs, rails', 'each 15 m', 'halls and rooms', 'strap to the ring', '6 AWG', '1'), ('Cold boxes, compressors, pumps', 'each', 'at the foot', 'strap to the ring', '2 AWG', '1'), ('Ducts and dampers', 'each joint', 'exhaust and supply', 'jumper over the soft joint', '6 AWG braid', '1'),
             ('Floor of the halls', 'whole', 'coating', 'conductive floor to the ring', '-', '1,000,000'), ('Door leaves', 'each leaf', 'hall doors', 'flexible braid', '6 AWG braid', '1')]
 FILL = [('1', 'Couple the bond plug first. The hose comes after it.'), ('2', 'A monitor sends a small safe current through ship, plug and tender. Over 10 ohm the fill valves XV-32-15 to 18 stay shut.'), ('3', 'Couple the hose, purge it with helium, then open the valves.'), ('4', 'After the fill: valves shut, purge, hose off. The bond plug comes off last.')]
-# ---- interlock of the three large loads that may be left waiting, and the load manager of the vehicle chargers
-LOCK = [('52-HC-A', 'Tank cooling, starboard and oxygen', 'TX-HC-A, starboard heat hall'), ('52-HC-B', 'Tank cooling, port', 'TX-HC-B, port heat hall'), ('52-AF', 'Arc furnace FAB-23-AF1', 'TSG-B, deck 24'), ('52-HP', 'Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay', 'TSG-B, deck 24')]
+# ---- interlock of the large loads that may be left waiting, and of the oxygen pumps that shut them all out, and the load manager of the vehicle chargers
+LOCK = [('52-HC-A', 'Tank cooling, starboard and oxygen', 'TX-HC-A, starboard heat hall'), ('52-HC-B', 'Tank cooling, port', 'TX-HC-B, port heat hall'), ('52-AF', 'Arc furnace FAB-23-AF1', 'TSG-B, deck 24'), ('52-HP', 'Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay', 'TSG-B, deck 24'), ('52-OP-A', 'Oxygen pump OP-32-1, 1,700 kW: E-715', 'MSG-A, deck 6 aft'), ('52-OP-B', 'Oxygen pump OP-32-2, 1,700 kW: E-715', 'MSG-B, deck 6 aft')]
 BATT = {'rover': 100., 'buggy': 20., 'crawler': 250., 'loader': 40.}; CH_EFF = .9        # kWh of the battery of one vehicle, assumed: the makers are not known
 def charge():
     """[(vehicle, number, kW, kWh, h alone, h when all charge)]"""
@@ -124,8 +129,8 @@ def charge():
 def points():
     """points for the controls set, in the columns of points_E.csv"""
     o = []; a = lambda *r: o.append(r)
-    for t, n, w in LOCK: a(t, f'{n}: breaker closed', 'DI', '', 'two contacts: hard-wired to the interlock and to the power management'); a(t, f'{n}: request to run', 'DI', '', 'from the operator or the plant controls'); a(t, f'{n}: free to close', 'DO', '', 'given to one of the three groups at a time; no signal means open')
-    a('IL-23-1', 'Interlock of tank cooling, arc furnace and hangar pumps: healthy', 'DI', '', 'relays in TSG-B and in both cooling switches, two wires on two ways; a broken wire opens the cooling breakers'); a('IL-23-1', 'Interlock: which group has the turn', 'network', '', 'cooling, furnace, hangar pumps or none')
+    for t, n, w in LOCK: a(t, f'{n}: breaker closed', 'DI', '', 'two contacts: hard-wired to the interlock and to the power management'); a(t, f'{n}: request to run', 'DI', '', 'from the operator or the plant controls'); a(t, f'{n}: free to close', 'DO', '', 'given to one of the groups at a time; no signal means open')
+    a('IL-23-1', 'Interlock of tank cooling, arc furnace, hangar pumps and oxygen pumps: healthy', 'DI', '', 'relays in TSG-B and in both cooling switches, two wires on two ways; a broken wire opens the cooling breakers'); a('IL-23-1', 'Interlock: which group has the turn', 'network', '', 'cooling, furnace, hangar pumps, oxygen pumps or none')
     a('LMV-29', 'Vehicle charging: sum of all chargers', 'network', 'kW', 'load manager, limit 40 % of the connected load'); a('LMV-29', 'Vehicle charging: limit', 'network', '%', '40 % in normal operation, 0 in step 0'); a('LMV-29', 'Vehicle charging: shed', 'DO', '', 'step 0, opens VEH-29-CH1 and CH2 if the manager does not obey in 2 s')
     for h, t in (('starboard', 'S'), ('port', 'P')): a(f'EPO-32-{t}', f'Propellant hall, {h}: power off', 'DI', '', 'hard-wired from GA-06-1 at 1.0 % hydrogen, two of three sensors, and from the push buttons'); a(f'EPO-32-{t}', f'Propellant hall, {h}: all named breakers open', 'DI', '', 'proof of the trip within 1 s'); a(f'PTW-32-{t}', f'Propellant hall, {h}: sockets live', 'DI', '', 'permit key turned and hydrogen under 0.4 %')
     for t, r in (('21', 'upper'), ('32', 'lower')): a(f'EPO-{t}-O', f'Oxygen room, {r}: normal lights and pump motors off', 'DO', '', 'at 23.5 % oxygen, two of three, from GA-06-2')

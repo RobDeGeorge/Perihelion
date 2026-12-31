@@ -20,22 +20,26 @@ DISC_P = 20.                                    # kPa at which the disc of the d
 PANEL = 2*4.2*2*2.65; HOLE = .6                 # m2 of one outboard panel in the 3D model, flow factor
 CAB = (-7., 7., -261.7, -254.)                  # control cab over the corridor
 (SX, SY), (EX_, EY_) = J['switch'], E['switch']          # switch rooms, floor -36, 4 x 3 x 3 m
+import plumb_jump as PJ
+from plumb_jump import FW1; YW = -193.5 if FW1 else -190.2          # face of the front wall of the hall (S-150)
 X = None; XJ, YJ, ZJ = 37.5, -261.25, 9.6                 # main of the jump hall: where it comes through the aft wall, how it runs along that wall over the cab
 sg_ = lambda L: [(k*x, y, z, *n) for k in (1, -1) for x, y, z, *n in L]
+HXB = (20., -260.7)          # racks HXB-S and -P of set M on floor -36 at the aft wall: helium and xenon, 400 kg each, 2.2 x 1.5 x 3 m
 ex = lambda k, r: k*(XC+r)                      # x of a place in an energy hall from its distance to the axis of the nacelle, positive outboard
 # ------------------------------------------------ places
-HOSE = dict(JMP=[(k*37.1, y, z) for z in (G0, F0) for y in (-253., -221.) for k in (1, -1)]+[(-10.5, YJ-.3, F0), (11., -190.75, F0)], ENS=[(ex(1, -13.4), y, z) for z in EZ[::-1] for y in (-139.4, -117.6)], ENP=[(ex(-1, -13.4), y, z) for z in EZ[::-1] for y in (-139.4, -117.6)],
+HOSE = dict(JMP=[(k*37.1, y, z) for z in (G0, F0) for y in (-253., -221.) for k in (1, -1)]+[(-10.5, YJ-.3, F0), *([(37.1, -194.1, F0), (-37.1, -194.1, F0)] if FW1 else [(11., -190.75, F0)])], ENS=[(ex(1, -13.4), y, z) for z in EZ[::-1] for y in (-139.4, -117.6)], ENP=[(ex(-1, -13.4), y, z) for z in EZ[::-1] for y in (-139.4, -117.6)],
             ENG=[(k*x, y, z) for k in (1, -1) for z in (EN['z0'], 0.) for x, y in ((11.6, -389.72), (64., -389.72))])
-EXT = dict(JMP=[(k*37.2, y, z) for z in (G0, F0) for y in (-255., -223.) for k in (1, -1)]+[(5.6, -254.6, 4.9), (27., -190.6, F0), (-27., -190.6, F0)], ENS=[(ex(1, -13.4), -119.4, z) for z in EZ[::-1]], ENP=[(ex(-1, -13.4), -119.4, z) for z in EZ[::-1]])
+EXT = dict(JMP=[(k*37.2, y, z) for z in (G0, F0) for y in (-255., -223.) for k in (1, -1)]+[(5.6, -254.6, 4.9), (27., YW-.5, F0), (-27., YW-.5, F0)], ENS=[(ex(1, -13.4), -119.4, z) for z in EZ[::-1]], ENP=[(ex(-1, -13.4), -119.4, z) for z in EZ[::-1]])
 @functools.lru_cache(None)
 def places():
     """{hall: {kind: [(x, y, z, note)]}}"""
     top = J['z1']-.6; o = {}
     o['JMP'] = dict(AS=[(x, y, top, 'sampling pipes under the roof, 16 holes, 22 m apart at most') for x in (-19., 19.) for y in (-244., -208.)]+[(0., -258., 8.7, 'sampling pipe in the control cab, its cabinets and under its floor')],
-        BD=[(k*35.2, -226., z, 'beam along the side wall, 70 m; the ring and the hoops stay clear of it') for z in (-15., 17.) for k in (1, -1)], VF=[(k*37.3, y, z, 'camera and infrared, sees flames and smoke on the floor') for k in (1, -1) for y, z in ((-260.9, -20.), (-191.1, -20.))]+[(k*37.3, y, 20., 'camera and infrared, sees the upper half') for k, y in ((1, -260.9), (-1, -191.1))],
+        BD=[(k*35.2, -226., z, 'beam along the side wall, 70 m; the ring and the hoops stay clear of it') for z in (-15., 17.) for k in (1, -1)], VF=[(k*37.3, y, z, 'camera and infrared, sees flames and smoke on the floor') for k in (1, -1) for y, z in ((-260.9, -20.), (YW-.9, -20.))]+[(k*37.3, y, 20., 'camera and infrared, sees the upper half') for k, y in ((1, -260.9), (-1, YW-.9))],
         GO=[(k*37.2, y, 1.5, 'at 1.5 m on the gallery: helium takes the air away') for k in (1, -1) for y in (-251.8, -203.8)]+[(k*x, y, top-.4, 'under the roof: helium gathers here') for k in (1, -1) for x, y in ((19., -226.),)]+[(0., -255., 6.4, 'in the control cab')]+[(k*24.4, -258.2, F0+1.5, 'at the helium cold boxes and compressors') for k in (1, -1)],
         S=[(-3.6, -257.8, 8.8, 'control cab, ceiling'), (3.6, -257.8, 8.8, 'control cab, ceiling')], H=[(k*(SX-.3), SY-1, -25.4, 'heat cable in the square duct of the bars') for k in (1, -1)]+[(k*SX, SY+1.2, F0+2.7, 'switch room, ceiling') for k in (1, -1)])
     o['JMP']['AS'] += [(k*(SX+.9), SY+1.6, F0+2.2, 'switch room: sampling pipe in the cabinets and under the floor') for k in (1, -1)]; o['JMP']['S'] += [(k*SX, SY-.6, F0+2.7, 'switch room, ceiling') for k in (1, -1)]; o['JMP']['GO'] += [(k*(SX-.9), SY+1.6, F0+1.5, 'switch room: nitrogen takes the air away') for k in (1, -1)]
+    o['JMP']['GO'] += [(k*(HXB[0]+1.4), HXB[1]+1., F0+.3, 'at the foot of the bottles of helium and xenon, set M: heavier than air') for k in (1, -1)]+[(k*(PJ.XS-1.2), PJ.YS, F0+.3, 'beside the pit: helium with xenon gathers low') for k in (1, -1)]
     for c, k in (('ENS', 1), ('ENP', -1)):
         o[c] = dict(AS=[(ex(k, -5.), -126., E['z1']-.5, 'sampling pipes under the roof and under both galleries')], VF=[(ex(k, -13.3), y, z+3.4, 'camera and infrared along the wells') for z, y in zip(EZ, (-149.3, -100.7, -149.3))], GO=[(ex(k, -13.3), y, z+1.5, 'at 1.5 m: helium or nitrogen takes the air away') for z, y in zip(EZ, (-141., -107.6, -141.))]+[(ex(k, -5.), -147., E['z1']-.6, 'under the roof: helium gathers here')],
                     H=[(ex(k, 1.5), -125., z, 'heat cable in the square duct of the bars') for z in (-24.8, -12.8)]+[(ex(k, EX_+1.2), EY_, F0+2.7, 'switch room, ceiling')], S=[(ex(k, EX_-.6), EY_, F0+2.7, 'switch room, ceiling')])
@@ -64,27 +68,31 @@ def pipes():
     """[(tag, points, DN)] of the fire mains of this file"""
     o = []; a = lambda t, p, dn: o.append((t, p, dn))
     # jump hall: gravity from the shield tank, over the main of the starboard propellant hall
-    a('FW-32-J main', [(53.6, FP.YA, 34.), (XJ, FP.YA, 34.), (XJ, FP.YA, 6.3), (XJ, YJ-1.4, 6.3), (XJ, YJ-1.4, 5.4), (XJ, YJ, 5.4), (37.1, YJ, 5.4), (37.1, YJ, ZJ)], 200); a('FW-32-J loop', [(37.1, YJ, ZJ), (-37.1, YJ, ZJ)], 150)
+    a('FW-32-J main', [(53.6, FP.YA, 34.), (XJ, FP.YA, 34.), (XJ, FP.YA, 5.9), (XJ, YJ-1.4, 5.9), (XJ, YJ-1.4, 5.4), (XJ, YJ, 5.4), (37.1, YJ, 5.4), (37.1, YJ, ZJ)], 200); a('FW-32-J loop', [(37.1, YJ, ZJ), (-37.1, YJ, ZJ)], 150)
     a('FW-32-JP side', [(-37.1, YJ, ZJ), (-37.1, YJ, 5.4)], 150)
     for k, s in ((1, 'S'), (-1, 'P')):
         a(f'FW-32-J{s} side', q_(k, (37.1, YJ, 5.4), (37.1, -221., 5.4)), 150)
         for y in (-253., -221.): a(f'FW-32-J{s} drop', q_(k, (37.1, y, 5.4), (37.1, y, F0+1.2)), 65)
-    a('FW-32-JS side', [(37.1, -221., 5.4), (37.1, -190.75, 5.4), (11., -190.75, 5.4)], 100); a('FW-32-JS drop', [(11., -190.75, 5.4), (11., -190.75, F0+1.2)], 65); a('FW-32-JP drop', [(-10.5, YJ, ZJ), (-10.5, YJ-.3, ZJ), (-10.5, YJ-.3, F0+1.2)], 65); a('PA-23-J cab', [(9., YJ, ZJ), (9., -258., ZJ), (-6., -258., ZJ)], 65)
+    if not FW1: a('FW-32-JS side', [(37.1, -221., 5.4), (37.1, -190.75, 5.4), (11., -190.75, 5.4)], 100); a('FW-32-JS drop', [(11., -190.75, 5.4), (11., -190.75, F0+1.2)], 65)
+    for s, k in (('S', 1), ('P', -1)) if FW1 else (): a(f'FW-32-J{s} side', q_(k, (37.1, -221., 5.4), (37.1, -194.1, 5.4)), 100); a(f'FW-32-J{s} drop', q_(k, (37.1, -194.1, 5.4), (37.1, -194.1, F0+1.2)), 65)          # behind the front wall FW1, y -193.5 to -190 (S-150)
+    a('FW-32-JP drop', [(-10.5, YJ, ZJ), (-10.5, YJ-.3, ZJ), (-10.5, YJ-.3, F0+1.2)], 65); a('PA-23-J cab', [(9., YJ, ZJ), (9., -258., ZJ), (-6., -258., ZJ)], 65)
     # energy halls: from the side of the shield tank through the heat exchanger hall, the way to the nacelle and along it
     for k, s in ((1, 'S'), (-1, 'P')):
         w = [(x, *way(x)) for x in (84.6, 95., 114., 136., 137.2)]
         a(f'FW-32-E{s} main', q_(k, (56.2, -372., 38.), (59., -372., 38.), (59., -372., 21.), (79.8, -372., 21.), (79.8, -372., w[0][2]), (79.8, w[0][1], w[0][2]), *w, (137.2, -385.6, w[-1][2]), (139.2, -385.6, w[-1][2]), (139.2, -385.6, ZN), (XN, -385.6, ZN), (XN, -158.2, ZN), (XE, -158.2, ZN), (XE, -158.2, -9.35), (XE, -149.2, -9.35), (XE, -117.6, -9.35)), 150)
         for y in (-139.4, -117.6): a(f'FW-32-E{s} drop', q_(k, (XE, y, -9.35), (XE, y, EZ[0]+1.2)), 65)
         # engine hall
-        a(f'FW-30-{s} main', q_(k, (9.2, -383., 37.), (9.2, YG, 37.), (9.2, YG, -26.6), (9.2, -390.4, -26.6)), 250)
-        a(f'FW-30-{s} spray', q_(k, (9.2, -390.4, -26.6), (9.2, -390.4, ZS), (EN['axis'][0], -390.4, ZS), (EN['axis'][0], YR, ZS), (EN['axis'][0], YR, EN['axis'][1]-11.)), 150); a(f'FW-30-{s} ring', ring(k, YR, 11., *EN['axis']), 150)
-        a(f'FW-30-{s} valve spray', q_(k, (EN['axis'][0], YR, -24.), (43.2, YR, -24.), (43.2, -391.4, -24.)), 100); a(f'FW-30-{s} hoses', q_(k, (9.2, YG, 2.4), (9.2, YH, 2.4), (64., YH, 2.4)), 100)
+        a(f'FW-30-{s} main', q_(k, (10.5, -383., 37.), (10.5, YG, 37.), (10.5, YG, -26.6), (10.5, -390.4, -26.6)), 250)
+        a(f'FW-30-{s} spray', q_(k, (10.5, -390.4, -26.6), (10.5, -390.4, ZS), (EN['axis'][0], -390.4, ZS), (EN['axis'][0], YR, ZS), (EN['axis'][0], YR, EN['axis'][1]-11.)), 150); a(f'FW-30-{s} ring', ring(k, YR, 11., *EN['axis']), 150)
+        a(f'FW-30-{s} hoses', q_(k, (10.5, YG, 2.4), (10.5, YH, 2.4), (64., YH, 2.4)), 100)
         for x in (11.6, 64.): a(f'FW-30-{s} hose', q_(k, (x, YH, 2.4), (x, YH, EN['z0']+1.2)), 65)
     # plants: upper from the booster SBP-15, lower by gravity from the port main
     a('FW-15 plant main', [(-2.6, -390., 33.), (-2.6, -390., 35.4), (-2.6, -389., 35.4), (-24., -389., 35.4)], 200); a('FW-15 plant main', [(-2.6, -389., 35.4), (24., -389., 35.4)], 200)
     for k, s in ((1, 'S'), (-1, 'P')): a(f'FW-15-{s} tank ring', q_(k, (24., -389., 35.4), (24., -389., 42.4), (24., -398.4, 42.4), (23., -398.4, 42.4)), 100); a(f'FW-15-{s} tank ring', flat(k, 23., -405., 6.6, 42.4), 100)
-    a('FW-15 pump spray', [(-2.6, -389., 35.4), (-2.6, -389., 43.), (0., -389., 43.), (0., -415., 43.)], 100)
-    a('FW-35 main', [(-9.2, YG, -26.6), (-9.2, YG, -33.), (-9.2, -389.4, -33.), (-17., -389.4, -33.), (-17., -413., -33.)], 150); a('FW-35 main', [(-9.2, -389.4, -33.), (17., -389.4, -33.), (17., -413., -33.)], 150); return o
+    a('FW-15 pump spray', [(-1.3, -390., 33.), (-1.3, -390., 43.), (0., -390., 43.), (0., -415., 43.)], 100)          # its own valve DV-15-2 behind the boosters
+    a('FW-35 main', [(-10.5, -390.4, -26.6), (-10.5, -390.4, -33.), (-17., -390.4, -33.), (-17., -413., -33.)], 150); a('FW-35 main', [(-10.5, -389.2, -26.6), (-10.5, -389.2, -33.4), (17., -389.2, -33.4), (17., -413., -33.4)], 150)          # two valves in the engine hall port, over the plant
+    for k, s in ((1, 'S'), (-1, 'P')): a(f'FW-30-{s} EHB in', q_(k, (10.5, -389.9, -26.6), (9.4, -389.9, -26.6), (9.4, -389.9, -27.6), (9.4, -390.7, -27.6)), 125); a(f'FW-30-{s} EHB out', q_(k, (9., -391.3, -27.6), (9., -391.7, -27.6), (9., -391.7, -26.1), (10.5, -391.7, -26.1), (10.5, -390.4, -26.1)), 125)          # booster beside the main, the main itself is the way round it with a check valve
+    return o
 def plen(tag): return sum(CR.plen(p) for t, p, dn in pipes() if t == tag)
 @functools.lru_cache(None)
 def wires():

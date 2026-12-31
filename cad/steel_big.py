@@ -6,14 +6,14 @@ BLUE, RED, SOFT, BR, WET = '#1f5f99', '#b3261e', '#5b6b78', '#7a4a1e', '#dcecf6'
 P2 = lambda *q: Polygon(q)
 def bar(ax, a, b, w, fc='#a9c6dd', ec=BLUE, z=5, lw=.2):
     d = np.array(b, float)-np.array(a, float); n = np.array((-d[1], d[0]))/np.hypot(*d)*w/2; a, b = np.array(a), np.array(b); draw(ax, Polygon([a-n, b-n, b+n, a+n]), fc, ec, lw, z)
-def working(s, x, y, heads, wd, low=18):
+def working(s, x, y, heads, wd, low=18, gap=1.8):
     s.t(x, y, 'Working', 10, w='bold'); y -= 7
     for h in heads:
         i = next(i for i, l in enumerate(W.LINES) if l.startswith('#'+h))
         if len(heads) > 1: s.t(x, y, W.LINES[i].lstrip('#0123456789 '), 8, w='bold', va='top'); y -= 5
         for m in itertools.takewhile(lambda l: not l.startswith('#'), W.LINES[i+1:]):
             for l in textwrap.wrap(m, wd): s.t(x, y, l, 8, va='top'); y -= 4.5
-            y -= 1.8
+            y -= gap
     if y < low: print('WORKING OFF THE SHEET', heads, y)
     return y
 CH_ = lambda x, y, s, q: s.table(x, y, [('Member', 58, 'l'), ('Check', 66, 'l'), ('Found', 20, 'r'), ('Limit', 20, 'r'), ('Unit', 13, 'l'), ('Use', 13, 'r')], [(a, b, f'{d:,.0f}', f'{c:,.0f}', u, f'{d/c:.0%}') for a, b, d, c, u in q], 6.6, head='Checks')
@@ -47,8 +47,8 @@ def shield(pdf):
     draw(b, Polygon([T(X-2.3, Y0), T(X+2.3, Y0), T(X+2.3, Y1-8), T(X-2.3, Y1-8)]), 'w', INK, .2, 5.5); draw(b, Point(*T(X, DY)).buffer(DR), 'w', INK, .3, 6); label(b, *T(X, DY), 'Dome', 2.2, INK, 9, box_=False); label(b, *T(-47, -369), 'TT1', 2.4, BLUE, 9); label(b, *T(-47, W.GAP[0]), 'TT2', 2.4, RED, 9); label(b, *T(-47, W.YR), 'TT2', 2.4, RED, 9); draw(b, Polygon([T(X-4.6, Y1-8), T(X+4.6, Y1-8), T(X+4.6, Y1), T(X-4.6, Y1)]), 'w', INK, .2, 5.6); label(b, *T(-20, DY), 'TG3 below\nthe floor', 2.2, '#2e7d4f', 9); label(b, *T(-35.5, -345), 'SW2', 2.2, BR, 9)
     dim(b, T(-59.5, W.GAP[0]), T(-59.5, W.GAP[1]), -1, 7); s.bow(520, 300); s.bar(40, 222, 400)
     f = lambda k, n: f'box {W.SIZES[k][n][0]} x {W.SIZES[k][n][1]}'; g = lambda d: f'{d.h:.0f} deep, web {d.tw}, flanges {d.bf} x {d.tf}'
-    s.table(24, 206, [('Mark', 14, 'l'), ('Part', 62, 'l'), ('Size, mm', 96, 'l'), ('Steel', 18, 'l')], [(k, p, z, 'S690QL') for k, p, z in [('TT1', f'{len(W.TY)} trusses, every 6.0 m', f"chords {f('TT1','ch')}, diagonals {f('TT1','dg')}"), ('', 'posts', f('TT1', 'po')), ('TT2', 'beside the dome and the end room', f"chords {f('TT2','ch')}, diagonals {f('TT2','dg')}"), ('', 'posts', f('TT2', 'po')), ('TG3', 'Girder under the gap, every 4.0 m', g(W.TG3)), ('TF3', 'Frame on sides and ends, every 6.0 m', g(W.TF3)), ('TS2', 'Stiffener of floor and sides, 0.60 m', 'T 380 x 18 + 280 x 32 on 25 plate'), ('SW2', 'Double wall, x 34 and 37', 'two 25 plates, ribs F1 every 0.80 m'), ('CC5', '16 columns in the cistern', 'box 1500 x 70')]], 6.6, head='Parts')
-    CH_(24, 128, s, [c for c in W.CHECKS if c[0].split()[0] in ('TT1', 'TT2', 'TG3', 'TS2', 'TP25', 'TF3', 'SW2', 'Post', 'End')]); working(s, 385, 296, ['13'], 128)
+    s.table(24, 206, [('Mark', 14, 'l'), ('Part', 62, 'l'), ('Size, mm', 96, 'l'), ('Steel', 18, 'l')], [(k, p, z, 'S690QL') for k, p, z in [('TT1', f'{len(W.TY)} trusses, every 6.0 m', f"chords {f('TT1','ch')}, diagonals {f('TT1','dg')}"), ('', 'posts', f('TT1', 'po')), ('TT2', 'beside the dome and the end room', f"chords {f('TT2','ch')}, diagonals {f('TT2','dg')}"), ('', 'posts', f('TT2', 'po')), ('TG3', 'Girder under the gap, every 4.0 m', g(W.TG3)), ('TF3', 'Frame on sides and ends, every 6.0 m', g(W.TF3)), ('TS2', 'Stiffener of floor and sides, 0.60 m', 'T 380 x 18 + 280 x 32 on 25 plate'), ('SW2', 'Double wall, x 34 and 37', 'two 25 plates, ribs F1 every 0.80 m'), ('CC5', '16 columns in the cistern', 'box 1500 x 85')]], 6.6, head='Parts')
+    CH_(24, 147, s, [c for c in W.OWN if c[0].split()[0] in ('TT1', 'TT2', 'TG3', 'TS2', 'TP25', 'TF3', 'TF3,', 'SW2', 'Post', 'End') or c[0].endswith('in SW2') or 'for a lead loop' in c[0]]); working(s, 385, 296, ['13'], 128)
     s.notes(['#What this is', f'{W.TONS:,.0f} t of water between the reactor and the rooms above it, over a hall that is 68 m wide. It is the heaviest thing in the ship.', '#Why trusses', 'Girders under the tank have only 4 m of height; they would need flanges 140 mm thick and 2 m wide. Inside the tank there are 19 m.', '#Compared with the 3D model', 'The model shows the trusses, the double wall and the posts beside its doors as drawn here.', '#Not covered', 'Joints of the trusses, waves when the ship pushes, rust, and the field plates: they pull on the water, and the pull back on them has to be held somewhere. If they lie in the tank floor, most of this load closes there and the steel below gets lighter.']); s.save(pdf)
 def basin(s):
     """section through the edge of the basin in the upper oxygen room"""
@@ -65,6 +65,18 @@ def basin(s):
     label(v, 1.55, 1.05, 'Liquid if one\nball empties', 2.1, BLUE, 9, box_=False); label(v, 2.4, 1.2, 'Leg of\na ball', 2.1, INK, 9, box_=False)
     s.table(470, 226, [('Part of the cold floor', 48, 'l'), ('Size', 122, 'l')], [('Sheet', '304L, 2 mm, folds 60 wide and 45 high every 340 mm both ways'), ('Insulation', f'foam glass {t*1000:.0f} mm, in two layers with staggered joints'), ('Under legs and cradles', 'blocks of glass fibre G10, 300 x 300 x 200'), ('Collar', '304L, 120 mm high, welded to sheet and leg'), ('Height at the walls', f"upper room {h:.1f} m, lower room {W.HB['low']:.1f} m"), ('Steel floor below', f'stays at {W.tf:.0f} °C')], 6.6)
     s.table(470, 168, [('Openings for the oxygen pipes, set P', 62, 'l'), ('Round, m', 24, 'l'), ('x, y', 84, 'l')], [('Belly and floor -36, room relief', '4 x 1.15', '±38.3, -282.5 and ±38.3, -288.5'), ('Belly, dump lines', '2 x 0.75', '-38.3, -285.2 and -38.3, -292.0'), ('Floor -36, dump line of the upper room', '0.75', '-38.3, -285.2'), ('Floor +8 and roof -4, relief of the upper room', '2 x 1.15', '±38.3, -282.5'), ('Roof -4, dump line of the upper room', '0.75', '-38.3, -285.2'), ('Pit in floor +8 and floor -36', '1.5 x 1.5, 1.0 deep', '-37.4, -285.2 and -37.4, -292.0')], 6.6); s.t(470, 133, 'Each opening gets a ring of plate with the area that was cut out. The pits are part of the cold floor.', 7.5)
+def under(s):
+    v = s.view(293, 350, 156, 56, -62.4, -74.5, 800); s.t(293, 409, 'E  Across the ship at y -344, 1:800', 10, w='bold'); HL = '#c9ced2'; BR = '#e2b98a'
+    draw(v, box(-60, -36, 60, -34), HL, INK, .4, 3); draw(v, box(-60, -48.2, 60, -47.8), BR, INK, .2, 3); draw(v, box(-60, -49.4, 60, -48.2), HL, INK, .4, 3); draw(v, box(-60, -57.3, 60, -56.9), INK, INK, .3, 5)
+    for x in range(-55, 60, 10): h = 1.15 if abs(x) == 35 else .65; b = h-.4; draw(v, box(x-h, -47.8, x+h, -36), BR, INK, .2, 4); draw(v, box(x-b, -47.8, x+b, -36), BLUE, BLUE, .2, 5); draw(v, box(x-b, -57, x+b, -49.4), BLUE, BLUE, .2, 5)
+    for x in (-26, 0, 26): draw(v, Point(x, -61).buffer(11.5, 48).intersection(box(-60, -80, 60, -57.3)), '#eef0f2', INK, .6, 4); label(v, x, -66, 'reserve tank', 1.8, INK, 9)
+    label(v, 0, -42, 'cistern', 2.2, INK, 9); label(v, 0, -53.2, 'nitrogen, posts CP4 and CP5', 2., INK, 9); label(v, 48.5, -60, 'hull -57', 2., INK, 9); label(v, 49, -52, 'FL8', 2., INK, 9)
+def screen(s):
+    v = s.view(470, 20, 112, 98, -314., -58.5, 270); s.t(470, 121, 'D  Screen SC1 between cistern and oxygen, x 0, bow to the right, 1:270', 10, w='bold'); HL = '#c9ced2'; BR = '#e2b98a'
+    for g, c in ((box(-314, -57, -286, -56), HL), (box(-314, -36, -304, -32), HL), (box(-314, -48.8, -304, -48.2), HL), (box(-304.3, -48.8, -304, -36), HL), (box(-300, -36.6, -286, -36), HL)): draw(v, g, c, INK, .5, 3)
+    draw(v, box(-314, -48.2, -304.3, -47.8), BR, INK, .3, 4); draw(v, box(-314, -36.4, -304.3, -36), BR, INK, .3, 4); draw(v, box(-304.7, -47.8, -304.3, -36.4), BR, INK, .3, 4); draw(v, box(-300.81, -56, -300.5, -36), BLUE, BLUE, .4, 5); draw(v, box(-300.5, -56, -300.35, -36), '#f0dfae', INK, .2, 5); draw(v, box(-304, -36.3, -300.5, -36), BLUE, BLUE, .4, 5)
+    [draw(v, Point(y, z).buffer(r), '#dceaf7', BLUE, .8, 6) for y, z, r in ((-299.4+.35, -44, .575), (-295.2, -46, .45))]
+    label(v, -309.5, -42, 'cistern', 2.4, INK, 9); label(v, -302.4, -50.5, 'nitrogen', 2., INK, 9); label(v, -293.5, -52.5, 'under the oxygen room', 2.2, INK, 9); label(v, -293, -34, 'lower oxygen room', 2.2, INK, 9); label(v, -309, -34, 'floor FL7', 2.2, INK, 9); label(v, -292, -43, 'oxygen vent\nand feed', 2., BLUE, 9); label(v, -305, -54.2, 'cold hull', 2., INK, 9); dim(v, (-304, -38.2), (-300.5, -38.2), 0, 9)
 def propellant(pdf):
     K, PR, O = H.CIST, H.PROP, H.OXY; s = Sheet('S-133', 'Cistern and propellant tanks', '440, 600, 25', 'Floors at -48, -36 and +8', where=(-48, unary_union([box(-K['hx'], K['y0'], K['hx'], K['y1']), Polygon(PR['outer']), Polygon([(-x, y) for x, y in PR['outer']]), box(-O['hx'], O['y0'], O['hx'], O['y1'])])))
     T = lambda x, y: (y, -x); a = s.view(24, 268, 208, 282, K['y0']-2., -62., 440); s.t(30, 552, 'A  Cistern, floor at -48, 1:440', 10, w='bold'); draw(a, Polygon([T(-K['hx'], K['y0']), T(K['hx'], K['y0']), T(K['hx'], K['y1']), T(-K['hx'], K['y1'])]), '#f1f2f4', INK, .6, 1)
@@ -73,6 +85,7 @@ def propellant(pdf):
             x, y = -55.+10*i, K['y0']+5+10*j; big = abs(x) == 35; w = .75 if big else .25; q = T(x, y); draw(a, box(q[0]-w, q[1]-w, q[0]+w, q[1]+w), BR if big else BLUE, 'none', .1, 5)
     for k in (1, -1): label(a, *T(k*38.6, -344), 'Under the double wall: CC5', 2.4, BR, 9)
     label(a, *T(0, -344), 'CC4 everywhere else', 2.4, BLUE, 9); dim(a, T(-60, -369), T(-60, -359), -4, 7)
+    s.t(24, 246, 'NO BLANKET on the hull outside, x -60 to 60, y -384 to -304, and no insulation inside: with it the floor steel gets 195 °C after a dump.', 8, '#b3261e', 'bold')
     b = s.view(245, 268, 170, 282, PR['y0']-5, -84.6, 600); s.t(250, 552, 'B  Hydrogen and oxygen, 1:600', 10, w='bold')
     for k in (1, -1):
         draw(b, Polygon([T(k*x, y) for x, y in PR['outer']]), '#f1f2f4', INK, .6, 1)
@@ -81,7 +94,7 @@ def propellant(pdf):
             for n in range(q['legs']): an = 2*math.pi*(n+.5)/q['legs']; draw(b, Point(c[0]+(q['r']-.2)*math.cos(an), c[1]+(q['r']-.2)*math.sin(an)).buffer(.5), INK, 'none', .1, 6)
     draw(b, Polygon([T(-O['hx'], O['y0']), T(O['hx'], O['y0']), T(O['hx'], O['y1']), T(-O['hx'], O['y1'])]), '#f1f2f4', INK, .5, 1)
     for x in (-26., 0., 26.): c = T(x, -288.6); draw(b, Point(*c).buffer(W.RB), '#e3eefa', BLUE, .4, 3); label(b, *c, f'O2\n{W.mb:,.0f} t', 2.4, INK, 9, box_=False)
-    label(b, -244, 0, 'Upper oxygen room drawn, floor at +8.\nThe lower one, floor at -36, has nine drums.', 2.2, SOFT, 9); s.bar(40, 256, 440); s.bow(200, 256); s.bar(262, 256, 600)
+    label(b, -244, 24, 'Upper oxygen room drawn, floor at +8.\nThe lower one, floor at -36, has nine drums.', 2.2, SOFT, 9); s.bar(40, 256, 440); s.bow(200, 256); s.bar(262, 256, 600)
     y = s.table(470, 548, [('Hydrogen tank', 26, 'l'), ('Radius', 16, 'r'), ('Height', 16, 'r'), ('m³', 18, 'r'), ('t', 14, 'r'), ('Legs', 12, 'r'), ('kN a leg', 18, 'r'), ('Shell, MPa', 20, 'r')], [(f"{i+1}, x ±{q['x']}, y {q['y']}", f"{q['r']:.1f}", f"{2*q['t']+q['r']:.0f}", f"{q['vol']:,.0f}", f"{q['m']:,.0f}", q['legs'], f"{q['N']:,.0f}", f"{q['sh']:.0f}") for i, q in enumerate(W.PT)], 6.6, head='Hydrogen tanks, one of each on either side')
-    CH_(470, y-18, s, [c for c in W.CHECKS if c[0].split()[0] in ('CC4', 'CC5', 'Hydrogen', 'Leg', 'Oxygen', 'Basin,', 'Rack', 'Ball,', 'Header')]); basin(s); working(s, 24, 236, ['14', '15'], 175)
-    s.notes(['#What this is', 'The three heavy things round the reactor that are not water for people: the empty cistern, the hydrogen and the oxygen.', '#How it stands', 'The double wall of the reactor hall ends on the cistern. Two rows of its columns become much stronger.', '#For the owner', f'The tanks hold {W.MR:.1f} times as much oxygen as hydrogen. If the engines burn the two, about six is right. See the working.', '#Not covered', 'Boil-off (set M), tanks that shake when the engines start, the empty tank with the way in, what carries the floors at -36 and +8, and the feet of the rack OP1.']); s.save(pdf)
+    CH_(470, y-18, s, [c for c in W.OWN if c[0].split()[0] in ('CC4', 'CC5', 'CC5,', 'Screen', 'Plug', 'FL8', 'FL8,', 'CP4', 'CP4,', 'CP5', 'Hydrogen', 'Leg', 'Oxygen', 'Basin,', 'Rack', 'Ball,', 'Header')]); basin(s); screen(s); under(s); working(s, 24, 236, ['14'], 176, gap=.8); working(s, 292, 236, ['15'], 112)
+    s.notes(['#What this is', 'The three heavy things round the reactor that are not water for people: the empty cistern, the hydrogen and the oxygen.', '#How it stands', 'The double wall of the reactor hall ends on the cistern. Two rows of its columns become much stronger.', '#For the owner', f'The tanks hold {W.MR:.1f} times as much oxygen as hydrogen. If the engines burn the two, about six is right. See the working.', '#Not covered', 'Boil-off (set M), tanks that shake when the engines start, the empty tank with the way in, and the feet of the rack OP1. The floors at -36 and +8: S-154.']); s.save(pdf)

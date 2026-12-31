@@ -1,0 +1,5 @@
+door,deck,to,x,y,clear_w,m_to_well_corner
+D-23-11,23,23EM01 Air handling room,-1.30,274.55,1.10,7.0
+D-23-12,23,23EM02 Electrical room,1.30,274.55,1.10,7.0
+D-23-225,23,Cargo hold,3.70,313.50,1.60,4.0
+D-23-226,23,Cargo hold,-3.70,313.50,1.60,4.0

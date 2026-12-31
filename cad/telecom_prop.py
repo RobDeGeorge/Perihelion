@@ -15,10 +15,10 @@ def fire(h, z):
     import fire_prop as FP; D = FP.places()[{'PRS': 'PRP', 'PRP': 'PRP'}.get(h, h)]; k = {'PRS': 1, 'PRP': -1}.get(h, 0); return [(p[0], p[1], t) for t in ('ST', 'MS', 'IR', 'GO', 'AS') for p in D.get(t, []) if z-.5 < p[2] < z+8 and p[0]*k >= 0]
 def lay(h, a, k):
     """devices of one area. Greedy: each new one goes where it helps most points of the free floor"""
-    hh, z, nm, dk = Q.AREA[a][:4]; g = Q.ground(a); g = unary_union([q for q in getattr(g, 'geoms', [g]) if q.area > 3.]).difference(unary_union([RT.shape(q).buffer(.05) for _, q in Q.refs(z)])); st = 2. if g.area > 250 else 1.; x0, y0, x1, y1 = g.bounds; P = np.array([(x, y) for x in np.arange(x0+st/2, x1, st) for y in np.arange(y0+st/2, y1, st) if g.contains(Point(x, y))]); R = Q.block(a); R is None or shapely.prepare(R)
+    hh, z, nm, dk = Q.AREA[a][:4]; g = Q.ground(a); g = g.difference(unary_union([q.buffer(.05) for q in shapely.ops.polygonize(unary_union(Q.block(a))) if q.area < 30.])) if h == 'CST' else g; g = unary_union([q for q in getattr(g, 'geoms', [g]) if q.area > 3.]).difference(unary_union([RT.shape(q).buffer(.05) for _, q in Q.refs(z)])); st = 2. if g.area > 250 else 1.; x0, y0, x1, y1 = g.bounds; P = np.array([(x, y) for x in np.arange(x0+st/2, x1, st) for y in np.arange(y0+st/2, y1, st) if g.contains(Point(x, y))]); R = Q.block(a); R is None or shapely.prepare(R)
     _, _, noise, W, S1, up, _ = H[h]; need = max(65., noise+OVER)+LINE; m_ = -1 if a == 'PRV' else k; keep = unary_union([Point(d[0]*(-1 if a == 'PRV' else 1), d[1]).buffer(.95+1.62) for d in Q.doors_at(z)]+[Point(d[0], d[1]).buffer(.95+1.62) for d in Q.doors_at(z)]+[Point(q['p'][0]+q['n'][0]*.5, q['p'][1]+q['n'][1]*.5).buffer(1.) for _, q in Q.refs(z)]+[Point(x, y).buffer(.8) for x, y, t in Q.exits(a) if t == 'stair']+[Point(l[0], l[1]).buffer(.45) for l in Q.lamps()[a].lamps]+[Point(k*x, y).buffer(.6) for x, y, t in fire(h, z)]+[Point(s[0], s[1]).buffer(.5) for s in Q.lamps()[a].signs[0]])
     if h[:2] == 'PR' and z == Q.F0: keep = keep.union(FU.d1(z).buffer(.3))
-    if h == 'CST': C = [(x, y+q*.75) for x in (-55.+10*i for i in range(12)) for y in (CI['y0']+5+10*j for j in range(8)) for q in (1, -1) if g.distance(Point(x, y)) < 6]
+    if h == 'CST': C = [(x, y+q*(w+.12)) for x, y, w in Q.cist_cols() for q in (1, -1)]
     else:
         C = []
         for q in getattr(g, 'geoms', [g]):

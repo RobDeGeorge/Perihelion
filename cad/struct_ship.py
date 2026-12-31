@@ -8,6 +8,17 @@ N0 = len(CHECKS); G9 = 9.81; ACC = .5; F0 = 200e6; DAF = 2.; GF = 1.35; NU = .3
 XN = 166.; MN = (51.8e6, 60.8e6)
 import json
 _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schedules/ship_mass.json'); MASS = json.load(open(_f)); Y = np.array(MASS['y']); W = [np.array(MASS['light'])*1e3, np.array(MASS['heavy'])*1e3]      # kg in each slice of 2 m, without nacelles
+# steel added since the masses were counted, t from y to y (S-144 to S-154); its places stay
+ADD = [(14800, -418, -246, 'pylons'), (10800, -185, 130, 'spine, 55 and 38 mm'), (1300, -185, 130, 'hatches'), (11400, -302, -170, 'hull aft of the spine, joints'), (12500, -384, -304, 'lining of the cistern'), (800, -301, -300, 'screen SC1'), (5500, -384, -304, 'floor FL8 and posts under the cistern'), (150, -384, -170, 'posts and stands of the cooling pipes'), (4600, -193.5, -190, 'front wall FW1 of the jump drive hall'), (3300, -412, -302, 'stiffeners aft'), (1700, -468, -412, 'stiffeners to the rear engines'), (1212, -267, -264, 'tie TB1'), (10100, -262, -190, 'jump hall, floor and roof'), (970, -357, -354, 'wall of the shield tank'), (25800, -386, -302, 'lead loops: exchangers, pump columns, pipes, 14,100 t of lead in them'), (7700, -350, -338, 'lead in the reactor'), (2800, -468, -462, 'behind the rear engines'), (4860, -300, -213, 'floors, hydrogen'), (2740, -300, -278, 'floors, oxygen'), (6150, -384, -304, 'floor FL7 under the reactor'), (1600, -176, -73, 'aft radiators, wide banks'), (90, -264, -200, 'belly panels, ammonia'), (1000, -460, 470, 'refuges: boxes, cold store, bottles'), (1100, -386, -302, 'shield tank, stronger trusses'), (650, 130, 395, 'beams, party walls and pillars of the decks, stronger'), (350, 176, 326, 'columns and trusses of the holds, stronger')]
+_R = [(5153, 205, 265), (9776, 266, 360), (2359, 154, 191), (3614*2, -425, -388), (2077+2884, -346, -304), (1368+1881, -386, -356), (4544, -300, -213), (1656, -300, -278), (2208, -425, -388), (10618, -170, 128), (5431, 395, 470), (1197, 205, 265), (1829, 266, 360), (735, 154, 191)]          # S-155; in the light ship a third is taken as already in the allowance for the halls (Captain)
+for _t, _a, _b in _R:
+    _k = (Y >= _a) & (Y <= _b)
+    for _w, _f in zip(W, (39.4/59.4, 1.)): _w[_k] += _f*_t*1e3/_k.sum()
+_H = [(3700, 205, 265), (1960, 266, 360), (2200, 154, 191), (21280, -425, -384), (8100, -386, -300), (4130, -304, -278), (10410, 176, 262), (6000, 266, 326), (4310, -170, 128), (510, 390, 395), (12150, 176, 326)]          # walls of the big halls, S-157; boxes S-158; core of the spine S-159; under the holds S-160
+for _t, _a, _b in _H: _i = (Y >= _a) & (Y <= _b); [_w.__setitem__(_i, _w[_i]+_t*1e3/_i.sum()) for _w in W]
+_k, _c = (Y >= -470) & (Y <= -300), (Y >= -356) & (Y <= -332)          # the reactor stands at y -344, not spread over the allowance
+for _w, _t in zip(W, (7700., 27200.)): _w[_k] -= _t*1e3/_k.sum(); _w[_c] += _t*1e3/_c.sum(); assert _w.min() >= 0
+for _t, _a, _b, _n in ADD: _k = (Y >= _a) & (Y <= _b); [_w.__setitem__(_k, _w[_k]+_t*1e3/_k.sum()) for _w in W]
 # ---- frame program: straight beams in space with bending, shear, torsion
 def frame(nodes, beams, loads, fixed):
     """nodes {n: (x, y, z)}; beams [(a, b, A, Iy, Iz, J, Ay, Az, ref)], local x from a to b, local y in the plane of ref; returns displacements and end forces (local) at a and b"""
@@ -72,17 +83,17 @@ MP = sum(s['per'] for s in ROOT.values())*62.7*TPY/1e3*7.85*TSR; say(f'One side 
 # root: the bending becomes pairs of forces across the ship, in walls that are there; one new tie between two hydrogen tanks
 YW = dict(W1=-386., W2=-350., W3=-302., W4=-265.5)          # wall behind the reactor hall, spar between the heat exchanger bays, wall in front of them, new tie TB1
 MA, MF = (max(abs(c[n][0]['M']) for c in (C1, C2)) for n in ('aft', 'fore')); FA_, FF_ = MA/(YW['W2']-YW['W1']), MF/(YW['W4']-YW['W3']); BY_ = FA_*(YW['W2']-YW['W1'])/(YW['W3']-YW['W1']); V1_ = FA_-BY_; VH = max(V1_, FA_-V1_)
-TBH, TBT, TBW, TBL = 24., 30., 1.2, 36.          # new tie: height m, two plates mm, their distance m, free length m
-sg = FF_/(2*TBT/1e3*TBH)/1e6; it = TBW/2; lt = TBL/it/93.9*math.sqrt(690/235); pt = .5*(1+.49*(lt-.2)+lt**2); XT_ = 1/(pt+math.sqrt(pt**2-lt**2)); STB = min(XT_, RHOB)*627
+TBZ = ((-6., -1.), (2.8, 18.)); TBT, TBW, TBL = 40., 1.2, 36.; TBH = sum(b-a for a, b in TBZ); TBC = sum((b*b-a*a)/2 for a, b in TBZ)/TBH; ECC = TBC-6.; TBI = 2*TBT/1e3*sum((b-a)**3/12+(b-a)*((a+b)/2-TBC)**2 for a, b in TBZ)          # new tie in two boxes, under and over the walkway of deck 23: heights, two plates mm, their distance m, free length m; its middle, its offset to the middle of the pylon m, inertia m4
+sg = (FF_/(2*TBT/1e3*TBH)+FF_*abs(ECC)*max(TBC-TBZ[0][0], TBZ[1][1]-TBC)/TBI)/1e6; it = TBW/2; lt = TBL/it/93.9*math.sqrt(690/235); pt = .5*(1+.49*(lt-.2)+lt**2); XT_ = 1/(pt+math.sqrt(pt**2-lt**2)); STB = min(XT_, RHOB)*627
 check('Tie TB1 between two tanks', 'pressed, buckling over 36 m', sg, STB, 'MPa'); check('Pylon spar in the hull, y -350', 'two plates of 30 mm, 18 m high counted', FA_/(2*.030*18)/1e6, FH, 'MPa'); check('Floor and roof of the heat exchanger halls', 'shear, plates of 25 mm, 46 m wide', VH/(2*46*.025)/1e6, FH/math.sqrt(3), 'MPa')
 say(f'At the hull the bending becomes pairs of forces across the ship: aft pylon {FA_/1e6:.0f} MN in the walls at y {YW["W1"]:.0f} and {YW["W2"]:.0f}, fore pylon {FF_/1e6:.0f} MN at y {YW["W3"]:.0f} and {YW["W4"]:.1f}. Three of these walls are there. The spar at y {YW["W2"]:.0f} ends at the reactor hall: floor and roof of the heat exchanger halls take its force to the walls before and behind, as deep flat beams. With both drives the forces of the two sides meet in the walls and cancel; with one drive they turn the ship.')
-say(f'New: tie TB1 through each propellant hall, between the first and the second tank, where 3.2 m are free. A closed box {TBW} m thick, two plates of {TBT:.0f} mm, z -6 to 18, from the hull to the double wall behind the jump hall. It hangs over the walkway at -12, so people and air pass under it and over it. It leaves 1.0 m to each tank.')
+say(f'New: tie TB1 through each propellant hall, between the first and the second tank, where 3.0 m are free. Two closed boxes {TBW} m thick, plates of {TBT:.0f} mm: one under the walkway of deck 23, z -6 to -1, one over it, z 2.8 to 18. People walk between them. The boxes run from the hull to the double wall behind the jump hall and leave 0.9 m to each tank. The stairs of the hall have moved 6.2 m aft for it, S-147B.')
 VS = max(sum(abs(c[n][0]['V']) for n in PYL) for c in (C1, C2)); tq = VS/(2*.025*111+0)/1e6; check('Hull side at the pylons', 'push along the ship, shear in the plate over 111 m', tq/2, FH/math.sqrt(3), 'MPa')
 # ---- 23 ship as one beam
 head('23  The ship as one beam (S-148)')
 SR = 25.; OCT = [(k*x, z) for k, L_ in ((1, 1), (-1, -1)) for x, z in [(.42*SR, SR), (SR, .42*SR), (SR, -.42*SR), (.42*SR, -SR)][::L_]]; YCH = -60.          # outline of the spine as in source/build_ship.py
 PER = sum(math.dist(OCT[i], OCT[(i+1) % 8]) for i in range(8)); IU = sum(math.dist(p, q)*(p[0]**2+q[0]**2+p[0]*q[0])/3 for p, q in zip(OCT, OCT[1:]+OCT[:1]))          # round, m; second moment for 1 m of plate
-TA_, TF_, T0_ = 50., 35., 25.          # plate aft of YCH, ahead of it, plate of the rest of the hull
+TA_, TF_, T0_ = 55., 38., 25.          # plate aft of YCH, ahead of it, plate of the rest of the hull
 tsp = lambda y: TA_ if y < YCH else TF_
 ASP = lambda y: PER*tsp(y)/1e3; ZSP = lambda y: IU*tsp(y)/1e3/SR
 def cut(i, case, y):
@@ -100,7 +111,7 @@ def ls1(tp, hw=180., tw=12., bf=140., tf=20.):
 say(f'Weight does not bend the ship: each deck and its field plates pull on what stands between them, so the pull closes in place. What bends the ship is the push of the drives. The narrow part is the spine, y -185 to 130, a tube with eight sides, 50 m across and {PER:.0f} m round. The beams outside it at x 83, which hold the containers, have no diagonals to the spine and are not counted.')
 say(f'Both drives push the hull ahead of them with up to {max(t[1] for t in TAB)/1e6:.0f} MN. One drive alone turns the ship with {AL*1e4:.1f} x 10⁻⁴ rad/s² and bends the spine with up to {max(t[3] for t in TAB)/1e9:.1f} GNm, factor 2.0 included. At the bow that is {AL*(500-CG):.2f} m/s² sideways, under the 0.5 m/s² all equipment is made for.')
 say(f'The usual hull plate of 25 mm is not enough here: {S25B:.0f} MPa of {FH:.0f}. So the plate is {TA_:.0f} mm from the reactor to y {YCH:.0f} and {TF_:.0f} mm from there to the tower. Pushed along the ship, 25 mm between ring frames 1.60 m apart gives way at {SCR0:.0f} MPa. Stiffeners LS1 along the ship, T 180 x 12 + 140 x 20 every {b_/1e3:.1f} m, run through the ring frames and prevent that: {ls1(TA_)[1]:.0f} and {ls1(TF_)[1]:.0f} MPa.')
-for nm, tp, f in (('Spine aft, plate 50', TA_, lambda y: y < YCH), ('Spine fore, plate 35', TF_, lambda y: y >= YCH)):
+for nm, tp, f in ((f'Spine aft, plate {TA_:.0f}', TA_, lambda y: y < YCH), (f'Spine fore, plate {TF_:.0f}', TF_, lambda y: y >= YCH)):
     for m, k in (('one drive fails', 6), ('both drives, with 1.35', 5)): check(nm, m, max(t[k] for t in TAB if f(t[0])), ls1(tp)[1], 'MPa')
 VQ = max(t[4]/ (ASP(t[0])/2) for t in TAB)/1e6; check('Spine', 'shear, one drive fails', VQ, FH/math.sqrt(3), 'MPa')
 WM = [(m.sum()/1e3) for m in W]
@@ -108,7 +119,7 @@ def side(i, yb, ya):
     """sideways push shared by thrusters at bow yb and stern ya: bending along the spine for 1 m/s2, over its section modulus"""
     m = W[i]; mm = m.copy(); k = (Y >= -420) & (Y <= -250); mm[k] += 2*MN[i]/k.sum(); M = mm.sum(); cg = (mm*Y).sum()/M; Fb = M*(cg-ya)/(yb-ya); return [(y, abs(Fb*max(yb-y, 0)-(mm[Y >= y]*(Y[Y >= y]-y)).sum())) for y in np.arange(-185, 131, 5.)]
 SD = side(0, 400., -440.)+side(1, 400., -440.); MS1 = max(m for _, m in SD); ALIM = min(ls1(tsp(y))[1]*1e6*ZSP(y)/(m*GF) for y, m in SD); say(f'Sideways push from thrusters at the bow (y 400) and stern (y -440): 1 m/s² bends the spine with {MS1/1e9:.0f} GNm. The spine allows {ALIM:.2f} m/s² with 1.35. Basis: 0.05 m/s², with a lock that holds all thrusters together well under the limit, also with a stuck valve.')
-MST = 7.85*(PER*((TA_-T0_)*(185+YCH)+(TF_-T0_)*(130-YCH))/1e3+ls1(TA_)[0]/1e6*PER/.8*315); say(f'Thicker plate and LS1 add about {round(MST, -2):,.0f} t, about 1 % of the ship. The frames of the 24 container hatches are on S-149, about 1,300 t more. Not covered: the ends of the spine; twist; docking. All weights are estimates.')
+MST = 7.85*(PER*((TA_-T0_)*(185+YCH)+(TF_-T0_)*(130-YCH))/1e3+ls1(TA_)[0]/1e6*PER/.8*315); say(f'Thicker plate and LS1 add about {round(MST, -2):,.0f} t, about 1 % of the ship. The frames of the 24 container hatches are on S-149, about 1,300 t more. The ends of the spine, twist and docking are on S-150, about 11,400 t more. All weights are estimates.')
 MYP = [c for c in CHECKS[N0:] if c[0].startswith(('Pylon', 'Tie TB1', 'Floor and roof of the heat', 'Hull side'))]; MYS = [c for c in CHECKS[N0:] if c[0].startswith('Spine')]; bad = [c for c in CHECKS[N0:] if c[2] > c[3]]
 if __name__ == '__main__':
     i = next(i for i, l in enumerate(LINES) if l.startswith('#22')); print('\n'.join(LINES[i:])); [print(f'{a:30s} {b:50s} {d:9.1f} {c:9.1f} {u:5s} {d/c:5.2f}', '<<<' if d > c else '') for a, b, d, c, u in CHECKS[N0:]]

@@ -1,12 +1,12 @@
 hall,units,duty,standby,L/s each,cooling kW,CHW L/s,fan kW,air changes,treated air L/s
 Garden hall,GHU-23-1 to 6,5,1,"8,000",345,13.7,5.6,0.9,550
-Cargo hold,HLD-23-1 to 3,2,1,"8,000",143,5.7,5.6,0.3,190
+Cargo hold,HLD-23-1 to 3,2,1,"8,000",187,7.4,5.6,0.3,190
 "Engine halls, 2 halls",ENH-23-1 to 8,6,2,"8,000",388,15.4,5.6,0.6,100
-"Vehicle hold, 2 halls",VEH-29-1 to 6,4,2,"8,000",254,10.1,5.6,0.7,220
-Fabrication hall,FAB-23-1 to 4,3,1,"8,000",271,10.8,5.6,1.2,140
+"Vehicle hold, 2 halls",VEH-29-1 to 6,4,2,"8,000",308,12.3,5.6,0.7,220
+Fabrication hall,FAB-23-1 to 4,3,1,"8,000",288,11.5,5.6,1.2,140
 "Engine plants, 2 halls",PLT-15-1 to 6,4,2,"8,000",209,8.3,5.6,1.0,80
 "Heat exchangers, 2 halls",HEH-23-1 to 8,6,2,"8,000",400,15.9,5.6,0.5,80
-Fore stores,FST-29-1 to 2,1,1,"8,000",36,1.4,5.6,1.2,60
-"Spine cargo bays, 2 halls",SPB-26-1 to 12,10,2,"2,000",75,3.0,1.4,0.3,(110)
+Fore stores,FST-29-1 to 2,1,1,"8,000",43,1.7,5.6,1.2,60
+"Spine cargo bays, 2 halls",SPB-26-1 to 12,10,2,"2,000",134,5.3,1.4,0.3,(110)
 "Nacelle drives, 2 halls",NAC-32-1 to 10,8,2,"4,000",276,11.0,2.8,0.1,(40)
-"Tank galleries, 2 halls",TNK-22-1 to 4,2,2,"3,000",49,1.9,2.1,1.3,40
+"Tank galleries, 2 halls",TNK-22-1 to 4,2,2,"3,000",55,2.2,2.1,1.3,40

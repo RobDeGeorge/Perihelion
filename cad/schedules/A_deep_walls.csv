@@ -1,0 +1,55 @@
+no,hall,leads_to,wall_S157,passage_m,x,y,clear_w,from_middle_between_webs_m,move_to_clear_m,what,lamp,free_depth_behind_wall_m
+D-30-02,Engine halls,Stairs L,EW4,2.4,6.00,-420.00,1.6,0.50,0.00,stays,yes,9.6
+D-30-03,Engine halls,Stairs L,EW4,2.4,-6.00,-420.00,1.6,0.50,0.00,stays,yes,9.6
+D-23-203,Engine halls,Stairs L,EW4,2.4,6.00,-420.00,1.6,0.50,0.00,stays,yes,9.6
+D-23-204,Engine halls,Stairs L,EW4,2.4,-6.00,-420.00,1.6,0.50,0.00,stays,yes,9.6
+HD-13-1,Upper engine plant,"Shield tank, tunnel",LW1,3.9,16.50,-388.00,1.83,-1.00,0.47,move 0.47 to starboard,yes,0.0
+HD-17-1,Propellant halls,Oxygen room,OW3,3.0,42.00,-297.30,1.83,1.20,-0.66,"stays, set S cuts one web",yes,0.0
+HD-17-2,Propellant halls,Oxygen room,OW3,3.0,-42.00,-297.30,1.83,1.20,-0.66,"stays, set S cuts one web",yes,0.0
+HD-17-4,Upper oxygen room,"Lock, propellant hall to oxygen room",OW3,3.0,39.10,-297.30,1.83,1.20,-0.67,"stays, set S cuts one web",yes,0.0
+HD-17-5,Upper oxygen room,"Lock, propellant hall to oxygen room",OW3,3.0,-39.10,-297.30,1.83,1.20,-0.67,"stays, set S cuts one web",yes,0.0
+HD-23-1,Heat exchanger halls,Nacelle drive,XW3,2.4,83.00,-369.20,1.83,1.30,-0.77,"stays, set S cuts one web",yes,7.6
+HD-23-2,Heat exchanger halls,Nacelle drive,XW3,2.4,-83.00,-369.20,1.83,1.30,-0.77,"stays, set S cuts one web",yes,7.6
+HD-23-3,Heat exchanger halls,Propellant hall,XW1,3.9,60.00,-304.00,1.83,0.50,0.00,stays,yes,0.0
+HD-23-4,Heat exchanger halls,Propellant hall,XW1,3.9,-60.00,-304.00,1.83,0.50,0.00,stays,yes,0.0
+HD-32-1,Propellant halls,Oxygen room,OW4,3.0,42.00,-297.30,1.83,1.20,-0.66,"stays, set S cuts one web",yes,0.0
+HD-32-2,Propellant halls,Oxygen room,OW4,3.0,-42.00,-297.30,1.83,1.20,-0.66,"stays, set S cuts one web",yes,0.0
+HD-32-6,Lower oxygen room,"Lock, propellant hall to oxygen room",OW4,3.0,39.10,-297.30,1.83,1.20,-0.67,"stays, set S cuts one web",yes,0.0
+HD-32-7,Lower oxygen room,"Lock, propellant hall to oxygen room",OW4,3.0,-39.10,-297.30,1.83,1.20,-0.67,"stays, set S cuts one web",yes,0.0
+HD-35-1,Lower engine plant,Coolant cistern,LW2,3.9,-19.60,-388.00,1.83,-1.10,0.57,"stays, set S cuts one web",yes,0.0
+HD-35-2,Lower engine plant,Coolant cistern,LW2,3.9,19.60,-388.00,1.83,-0.90,0.36,move 0.36 to starboard,yes,0.0
+HD-23-12,Engine halls,Reactor hall,EW1,3.9,17.00,-384.10,1.83,0.50,0.00,stays,yes,0.0
+HD-23-13,Engine halls,Reactor hall,EW1,3.9,-17.00,-384.10,1.83,0.50,0.00,stays,yes,0.0
+R1,Main cargo hold,refuge,HW2,refuge stands in the wall,46.00,290.00,,-1.50,,set S frames the box,,1.6
+R2,Main cargo hold,refuge,HW2,refuge stands in the wall,46.00,346.35,,0.85,,set S frames the box,,1.6
+R3,Main cargo hold,refuge,HW2,refuge stands in the wall,-46.00,290.00,,-1.50,,set S frames the box,,1.6
+R4,Main cargo hold,refuge,HW2,refuge stands in the wall,-46.00,346.35,,0.85,,set S frames the box,,1.6
+R5,Main cargo hold,refuge,HW1,refuge stands in the wall,1.25,360.00,,0.75,,set S frames the box,,16.8
+R8,Fabrication hall,refuge,AW4,refuge stands in the wall,47.00,157.50,,-1.00,,set S frames the box,,0.6
+R9,Fabrication hall,refuge,AW4,refuge stands in the wall,-47.00,157.50,,-1.00,,set S frames the box,,0.6
+R25,Engine halls,refuge,EW3,refuge stands in the wall,78.00,-408.50,,0.00,,set S frames the box,,11.2
+R26,Engine halls,refuge,EW1,refuge stands in the wall,61.35,-388.00,,-0.15,,set S frames the box,,0.0
+R27,Engine halls,refuge,EW3,refuge stands in the wall,-78.00,-408.50,,0.00,,set S frames the box,,11.2
+R28,Engine halls,refuge,EW1,refuge stands in the wall,-61.35,-388.00,,-0.15,,set S frames the box,,0.0
+R34,Reactor hall,refuge,OW2,refuge stands in the wall,2.80,-304.00,,1.30,,set S frames the box,,0.0
+R38,Heat exchanger halls,refuge,EW1,refuge stands in the wall,44.00,-384.00,,0.50,,set S frames the box,,0.0
+R40,Heat exchanger halls,refuge,EW1,refuge stands in the wall,39.50,-384.00,,-1.00,,set S frames the box,,0.0
+R42,Heat exchanger halls,refuge,XW1,refuge stands in the wall,59.70,-304.00,,0.20,,set S frames the box,,0.0
+R43,Heat exchanger halls,refuge,XW1,refuge stands in the wall,66.50,-304.00,,1.00,,set S frames the box,,0.0
+R44,Heat exchanger halls,refuge,XW1,refuge stands in the wall,41.00,-304.00,,-0.50,,set S frames the box,,0.0
+R45,Heat exchanger halls,refuge,XW1,refuge stands in the wall,78.00,-304.00,,0.50,,set S frames the box,,0.0
+R46,Heat exchanger halls,refuge,EW1,refuge stands in the wall,-44.00,-384.00,,0.50,,set S frames the box,,0.0
+R48,Heat exchanger halls,refuge,EW1,refuge stands in the wall,-39.50,-384.00,,-1.00,,set S frames the box,,0.0
+R50,Heat exchanger halls,refuge,XW1,refuge stands in the wall,-59.70,-304.00,,0.20,,set S frames the box,,0.0
+R51,Heat exchanger halls,refuge,XW1,refuge stands in the wall,-66.50,-304.00,,1.00,,set S frames the box,,0.0
+R52,Heat exchanger halls,refuge,XW1,refuge stands in the wall,-41.00,-304.00,,-0.50,,set S frames the box,,0.0
+R53,Heat exchanger halls,refuge,XW1,refuge stands in the wall,-78.00,-304.00,,0.50,,set S frames the box,,0.0
+R54,Upper engine plant,refuge,LW5,refuge stands in the wall,44.00,-394.60,,-1.10,,set S frames the box,,23.6
+R55,Upper engine plant,refuge,LW5,refuge stands in the wall,-44.00,-394.60,,-1.10,,set S frames the box,,23.6
+R56,Lower engine plant,refuge,LW6,refuge stands in the wall,44.00,-394.60,,-1.10,,set S frames the box,,24.6
+R57,Lower engine plant,refuge,LW6,refuge stands in the wall,-44.00,-394.60,,-1.10,,set S frames the box,,24.6
+R98,Water tanks,refuge,GW1,refuge stands in the wall,50.00,214.50,,-1.00,,set S frames the box,,0.6
+R99,Water tanks,refuge,GW1,refuge stands in the wall,50.00,244.00,,-1.50,,set S frames the box,,0.6
+R100,Water tanks,refuge,GW1,refuge stands in the wall,-50.00,214.50,,-1.00,,set S frames the box,,0.6
+R101,Water tanks,refuge,GW1,refuge stands in the wall,-50.00,244.00,,-1.50,,set S frames the box,,0.6
+R124,Upper oxygen room,refuge,OW1,refuge stands in the wall,-8.40,-300.00,,-0.90,,set S frames the box,,0.0

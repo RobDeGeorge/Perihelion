@@ -1,0 +1,17 @@
+item,value,unit
+spare helium in bottles,559,kg
+of it comes out,513,kg
+weight of the rack,22.6,t
+cooling after a quench,338,days
+quench to next jump,344,days
+JHB point 1,-20.60 -256.48 -34.80,x y z
+JHB point 2,-20.60 -256.48 -32.00,x y z
+JHB point 3,-32.40 -256.48 -32.00,x y z
+JHB point 4,-32.40 -260.60 -32.00,x y z
+JHB point 5,-32.40 -260.60 52.00,x y z
+JHB point 6,-31.50 -260.60 52.00,x y z
+JHB point 7,-31.50 -261.20 52.00,x y z
+JHF point 1,-20.20 -256.48 -35.65,x y z
+JHF point 2,-20.20 -256.48 -32.70,x y z
+JHF point 3,-20.20 -257.40 -32.70,x y z
+JHF point 4,-20.20 -257.40 -33.00,x y z

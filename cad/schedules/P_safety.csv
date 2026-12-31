@@ -1,0 +1,59 @@
+﻿what,name,x,y,z,size,for
+hole,23ES01 wall to the corridor,73.0,158.77,2.32,0.14 m,"A, tight sleeve"
+hole,23ES01 wall of the lock,72.61,158.06,2.72,0.14 m,"A, tight sleeve"
+hole,23ES01 wall of the lock,72.68,157.99,3.6,0.05 m,"A, tight sleeve"
+valve,XV-23ES01-1,72.89,158.3,2.72,24 V,E
+hole,23ES03 wall to the corridor,99.48,188.07,2.32,0.14 m,"A, tight sleeve"
+hole,23ES03 wall of the lock,99.67,187.29,2.72,0.14 m,"A, tight sleeve"
+hole,23ES03 wall of the lock,99.77,187.28,3.6,0.05 m,"A, tight sleeve"
+valve,XV-23ES03-1,99.71,187.64,2.72,24 V,E
+hole,23ES05 wall to the corridor,88.88,265.22,2.32,0.14 m,"A, tight sleeve"
+hole,23ES05 wall of the lock,89.4,264.6,2.72,0.14 m,"A, tight sleeve"
+hole,23ES05 wall of the lock,89.49,264.63,3.6,0.05 m,"A, tight sleeve"
+valve,XV-23ES05-1,89.28,264.94,2.72,24 V,E
+hole,23ES09 wall to the corridor,67.71,325.6,2.32,0.14 m,"A, tight sleeve"
+hole,23ES09 wall of the lock,68.23,324.98,2.72,0.14 m,"A, tight sleeve"
+hole,23ES09 wall of the lock,68.32,325.01,3.6,0.05 m,"A, tight sleeve"
+valve,XV-23ES09-1,68.11,325.32,2.72,24 V,E
+hole,23EP01 wall to the corridor,-79.93,164.83,2.32,0.14 m,"A, tight sleeve"
+hole,23EP01 wall of the lock,-80.68,165.12,2.72,0.14 m,"A, tight sleeve"
+hole,23EP01 wall of the lock,-80.75,165.04,3.6,0.05 m,"A, tight sleeve"
+valve,XV-23EP01-1,-80.41,164.88,2.72,24 V,E
+hole,23EP03 wall to the corridor,-100.5,197.22,2.32,0.14 m,"A, tight sleeve"
+hole,23EP03 wall of the lock,-100.86,197.94,2.72,0.14 m,"A, tight sleeve"
+hole,23EP03 wall of the lock,-100.96,197.93,3.6,0.05 m,"A, tight sleeve"
+valve,XV-23EP03-1,-100.82,197.58,2.72,24 V,E
+hole,23EP05 wall to the corridor,-85.84,273.9,2.32,0.14 m,"A, tight sleeve"
+hole,23EP05 wall of the lock,-85.85,274.71,2.72,0.14 m,"A, tight sleeve"
+hole,23EP05 wall of the lock,-85.94,274.75,3.68,0.05 m,"A, tight sleeve"
+valve,XV-23EP05-1,-85.97,274.38,2.72,24 V,E
+hole,23EP09 wall to the corridor,-64.61,334.26,2.32,0.14 m,"A, tight sleeve"
+hole,23EP09 wall of the lock,-64.62,335.07,2.72,0.14 m,"A, tight sleeve"
+hole,23EP09 wall of the lock,-64.71,335.11,3.68,0.05 m,"A, tight sleeve"
+valve,XV-23EP09-1,-64.74,334.73,2.72,24 V,E
+hole,"bay S, wall over the opening, oxygen",43.0,188.0,-39.0,0.25 m,S
+hole,"bay S, wall over the opening, hydrogen",43.0,191.5,-39.0,0.3 m,S
+hole,"bay S, wall over the opening, oxygen vent",43.0,189.4,-39.0,0.12 m,S
+hole,"bay S, wall over the opening, hydrogen vent",43.0,193.5,-39.0,0.12 m,S
+hole,"bay S, ceiling, oxygen",8.5,188.0,-42.0,0.25 m,S
+hole,"bay S, ceiling, hydrogen",8.9,191.5,-42.0,0.3 m,S
+hole,"bay S, ceiling, oxygen vent",8.85,189.4,-42.0,0.12 m,S
+hole,"bay S, ceiling, hydrogen vent",9.25,193.5,-42.0,0.12 m,S
+hole,"bay S, floor and belly, tray at y 194.4",12.7,194.4,-60.0,0.18 m,S
+hole,"bay S, floor and belly, tray at y 212.4",12.7,212.4,-60.0,0.18 m,S
+hole,"bay S, floor and belly, tray at y 230.4",12.7,230.4,-60.0,0.18 m,S
+hole,"engine hall S, aft wall, hydrogen",49.0,-425.0,-16.0,1.05 m,S
+hole,"engine hall S, aft wall, oxygen",23.0,-425.0,-16.0,0.75 m,S
+hole,"bay P, wall over the opening, oxygen",-43.0,188.0,-39.0,0.25 m,S
+hole,"bay P, wall over the opening, hydrogen",-43.0,191.5,-39.0,0.3 m,S
+hole,"bay P, wall over the opening, oxygen vent",-43.0,189.4,-39.0,0.12 m,S
+hole,"bay P, wall over the opening, hydrogen vent",-43.0,193.5,-39.0,0.12 m,S
+hole,"bay P, ceiling, oxygen",-8.5,188.0,-42.0,0.25 m,S
+hole,"bay P, ceiling, hydrogen",-8.9,191.5,-42.0,0.3 m,S
+hole,"bay P, ceiling, oxygen vent",-8.85,189.4,-42.0,0.12 m,S
+hole,"bay P, ceiling, hydrogen vent",-9.25,193.5,-42.0,0.12 m,S
+hole,"bay P, floor and belly, tray at y 194.4",-12.7,194.4,-60.0,0.18 m,S
+hole,"bay P, floor and belly, tray at y 212.4",-12.7,212.4,-60.0,0.18 m,S
+hole,"bay P, floor and belly, tray at y 230.4",-12.7,230.4,-60.0,0.18 m,S
+hole,"engine hall P, aft wall, hydrogen",-49.0,-425.0,-16.0,1.05 m,S
+hole,"engine hall P, aft wall, oxygen",-23.0,-425.0,-16.0,0.75 m,S

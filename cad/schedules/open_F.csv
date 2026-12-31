@@ -1,28 +1,41 @@
 item,why,decision needed from
-Overlaps with other sets,416 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
-Hangar: dry pipe case,"If the bays became plain dry pipes, 6,515 L/min for 90 min = 586 m³ would be needed. The tanks hold 553 m³ and last 85 min.",Fire engineer
+Overlaps with other sets,555 places over 10 mm between sprinkler pipes and other sets are left. clash_PF.csv gives the reason of each and who moves.,all trades
+Hangar: heads 18 m over the floor,"Not proven that these sprinklers put out a fire. The flow of 12.2 L/min m² comes from tables made for much lower ceilings. Over 18 m the smoke cools and spreads, so heads open late, and the drops may dry up before they reach the fire. Way out: fast heads with large drops, proven by a fire test at this height; or a deluge in zones, opened by the flame detectors. Two zones of 232 m² need 5,661 L/min; a pump may give up to 7,050 at lower pressure: pipes and tank not calculated for it","Fire engineer, owner"
+Hangar: dry pipe case,"If the bays became plain dry pipes, 6,621 L/min for 90 min = 596 m³ would be needed. The tanks hold 553 m³ and last 84 min.",Fire engineer
 Hangar: preaction valves,"Room for them in 36HV01, compressor, pressure switch, drains and a slope of 2 to 4 mm/m are not drawn; the 3D pipes are level. The filling time needs a test.",Fire
+Heads without a pipe,Corridor heads: 2 on deck 38.,Fire
 Hangar: supports of the main to bay A,"It crosses the closed space over the ceiling of deck 35. No steel is drawn there to hang it on, and no hatch to reach it.","Structural, Architect"
-Fire pipes in stairs feed other rooms,"Stairs EP, ES, HP, HS, KP, KS, L. NFPA 101 lets a stair hold only what serves the stair: to be checked against NFPA 101, or a shaft of their own.","Fire, Architect, lead"
-Hoses in the hangar bays,"Dry pipe DN 100, 493 L in each bay, full after about 78 s with one hose. Two hoses open leave 5.2 bar, 4.5 needed.",Fire
+Fire pipes in stairs feed other rooms,"Stairs Down, EP, ES, HP, HS, KP, KS, L. NFPA 101 lets a stair hold only what serves the stair: to be checked against NFPA 101, or a shaft of their own.","Fire, Architect, lead"
+Hoses in the hangar bays,"Dry pipe DN 100, 610 L in each bay, full after about 97 s with one hose. Two hoses open leave 5.2 bar, 4.5 needed.",Fire
+Fire main of the big halls,"F-230: 2,463 m of pipe, 89 motor valves, 317 t full of water. Holes on F-231. People need a way to the valves in the gap between the halls and the tank walls.","Structure, Architect, Electrical"
+Suction of FP-12-2,"0.58 m between flange and wall: a short bend only. The maker has to accept it, or the pump moves.","Maker, set D"
+Sensor bays and freight lift,"Sensor bays have hoses and detectors only; the lift platform has no heads of its own, F-232.","Fire, Telecom"
+Heating and chilled water of deck 3 under sodium,"HHW-03 and CHW-03 run 1.35 m under the sodium pipes NAL-A1 and NAL-B2 at y -385 to -386, F-233.",Mechanical
+Smoke fans of the heat exchanger halls,"SXF-23-HEH1 and HEH2 have no water: sodium of a leak runs into these halls. Set M gives them a dry filter, M-266. How much soot it holds: maker.",Mechanical
+Wet smoke filters,"The wet filter is a line of the 3D model and of set M. Kind, soot it holds back and pressure loss are not known. Assumed: spray tower with 1 L of water on a m³ of smoke in a loop.","Mechanical, filter maker"
+Refuges over sodium gutters: fire rated box,"R36 and R37 stand on deck 23 in the wall of the reactor hall, over or beside the open gutters of cells B1 and A1. They get no water. Proposed in its place: front and door rated 2 h with 60 mm of ceramic felt behind a steel sheet, own air for 24 h, powder for metal fires inside. The felt needs 80 mm in front of the wall and a fire test of the door.","Architect, Structure"
+Refuges in the coolant cistern,"R127, R128, R129, R130, R131: after a dump the floor is covered with lead of about 1,200 K. No spray and no plate helps for 24 h. Asked: use them only when the reactor is cold.",Captain
+Water in the jump drive hall,The spray over a refuge there opens only after the drive has no current. The handle inside the refuge stops the drive first.,"Electrical, Controls"
 Jump drive hall: fire main beside the second coil,"FW-32-J passes the clamps at 1.3 m on both galleries; the rule was 5 m from the ring. It stays dry of field forces only with insulating pieces, brackets without a loop, and proof that a quench of the coil does not break it","Maker of the ring, Structure"
 Burst wheel of the energy halls,"Not covered by fire protection: neighbour wheels, a harder hit than the armour was made for, wheels that cannot give their energy away, people in the nacelle. The outer panel must open to space at once, F-227.","Structure, Electrical"
 Round jump lead between the oxygen rooms,"Needs a second outer wall with nitrogen in the gap over 41 m, and the proof that an arc stays inside. The 3D model has one wall.",Maker of the lead
-Pipes at the fire pumps,Suction and discharge pieces between the pumps FP and the mains are not in the routes; the flanges are known from set D.,"Fire protection, next step"
 Skin of the armour in the energy halls,The 10 mm skin needs 50 mm of ceramic felt and a sheet against a fire in the hall: a fire test and room in front of it.,"Structure, Architect"
-Generator cells: argon is not tested,"526 m³ of argon flood a cell of 318 m³ in 120 s. A test with burning sodium is open. The outlet valves must hold 20 to 50 Pa at 4.4 m³/s: 5 % too much gas adds 70 Pa in a second. If the flaps lift, argon goes to the hall and nothing breaks","Specialist, 3D CAD set"
-Generator cells: argon after a burst,"The seams lose 400 m³/h, so the reserve of 25 bottles lasts 1.4 h; with latched flaps 14 h. A pool of 6 m³ needs roughly 1.6 to 3 h until it is under 115 °C and cannot light again. We recommend flaps that latch again by themselves; else 57 bottles in reserve a side","3D CAD set, Owner"
+Generator cells: argon is not tested,526 m³ of argon flood a cell of 318 m³ in 120 s. A test with burning sodium is open. The outlet valves must hold 20 to 50 Pa at 4.4 m³/s: 5 % too much gas adds 70 Pa in a second.,"Specialist, 3D CAD set"
+Generator cells: argon after a burst,"57 bottles in reserve a side last 3.25 h if the cell loses at most 369 m³/h, or 288 if only the second row of blades is shut. A pool of 7 m³ needs roughly 1.9 to 4 h until it cannot light again. The gaps of the blades are assumed: test each cell before the first start, at most 200 m³/h at 20 Pa. A blade stuck in both rows: the argon does not last","3D CAD set, Owner"
 Reactor hall: sodium outside a cell,"Nothing puts it out. 0.4 m³ make the hall deadly, 5 m³ bring 44 kPa if the hall is shut. The hall needs an opening to space that works by pressure","Mechanical, Structure"
 "Reactor hall: one event, several sets","The two loops of a side share the double wall and the shaft behind the shield tank. A fire there takes two sets, one at the reactor all four. Then fuel cells and batteries carry life safety alone",Owner
-Sodium shaft: water behind the wall,"FW-30-P hoses runs 2.2 m from the shaft, on the other side of the wall at y -388, and hoses of the engine halls and plants reach that wall. It must be tight against water and stand 2 h","Structure, Architect"
+Sodium shaft: water behind the wall,"FW-15-P hose riser runs 2.2 m from the shaft, on the other side of the wall at y -388, and hoses of the engine halls and plants reach that wall. It must be tight against water and stand 2 h","Structure, Architect"
 Double wall: water on the other side,"The sodium runs in the double wall 1 to 3 m from the spray and the hoses of the heat exchanger halls (F-208), with one steel plate between them, and 19 m³ catch tanks stand in its foot. The plate must be tight and stand 2 h of fire","Structure, Mechanical"
-Refuge R29 under sodium pipes,"The sodium of cell A2 runs over it in the double wall. The jacket and a gutter keep drops away; a jet from a break does not stop there. The refuge should move, or the pipe","Architect, Mechanical"
-Reactor hall: argon bottles,"2 x 75 bottles, 10 t a side, stand where the 3D model has barrels and crates. Floor load to be checked","Architect, Structure"
+Reactor hall: argon bottles,"2 x 107 bottles, 14 t a side, stand where the 3D model has barrels and crates. Floor load to be checked","Architect, Structure"
 Reactor hall: big generators,"What cools the four big generators is not known. If it is hydrogen, a leak beside the cells is a serious risk","Mechanical, Electrical"
+Fire contacts for the lead dump: radiation,"The dose at the detectors in the reactor hall and in the heat exchanger halls is not known. Electronics of a flame detector last to about 100 Gy (assumed). If there is more, the heads stand behind the wall and look through a tube.","Reactor designer, set F"
+Fire contacts for the lead dump: cables of the plates,"A fire inside a closed cabinet or tray is seen late by a flame detector. A heat cable lies along every way FPC of set E in the shafts, in the hollow floor and through the double walls. Beyond them, in the heat exchanger halls, set E has not drawn the cables to the plates.",Set E
+Sensor bays: water on the floor,100 mm after 60 min if all heads of the design area run. There is no drain in the bays. A pump on wheels brings it to a wet room of deck 24.,Lead: fixed drain or not
+Cistern after a relief,It is empty of air afterwards. Doors and hatches hold cabin air from outside then: 101 kPa on the wall and roof the other way round,"Structure, Architect"
 Valve pieces in the riser rooms,"The pieces between riser and deck main, 4 to 5 m, are drawn on F-501 but are not in the 3D model.",Fire
 Feed pipes in stairs,"Pipes DN 65 to DN 100 stand in a corner of stairs E, H, K and L, F-215. The corner beside the door must stay free, and each floor needs a hole.","Architect, Structure"
-Cargo hold: water supply,"10,685 L/min for 90 min = 962 m³. Taken from the ship water tanks. F-213 proposes the pump rooms in the tank galleries; pumps and mains are not in the 3D model.","Lead, Architect"
-Engine halls: water supply,"4,239 L/min for 90 min = 382 m³ from the shield tank. Using it lowers the shield by 43 mm.",Lead
+Cargo hold: water supply,"10,685 L/min for 90 min = 962 m³. Taken from the ship water tanks. F-213 proposes the pump rooms in the tank galleries; the pumps are in the 3D CAD set, the main is F-230.","Lead, Architect"
+Engine halls: water supply,"3,423 L/min for 90 min = 308 m³ from the shield tank. Using it lowers the shield by 35 mm.",Lead
 Engines: fuel taken as given,"Liquid hydrogen and oxygen are taken as fuel in the engine halls and plants, as on P-223. No foam is left there. The kind of engine has to be confirmed.","Owner, thruster maker"
 Upper engine plant: two ball tanks,"The 3D model has two balls of 463 m³ beside the pump: 31 t of hydrogen, 502 t of oxygen. No other sheet counts them. We recommend to take them out: the lines of P-223 feed the pump.","Owner, Architect"
 Shield tank empty,"Engine halls and propellant halls have fire water only while it is full to 54.78 m, the low alarm of LT-15-1. When it is drained in a dock, the hydrogen tanks have to be empty too, or the dock gives the water.","Lead, controls"
@@ -42,7 +55,7 @@ Garden,Monitors need a flow test in place; the strip over the planted roof is re
 Refill pipe in the spine,"DN 150 beside the sprinkler main, 493 m, 16 bar at rest. It hangs under the return main, 2.62 to 3.06 m over the floor, and rises in a second row in the aft riser room 06RV04.","Lead, Plumbing"
 Fabrication hall: ways out,"Both ways out go down into the pits, which hold the oil tanks and take the fire water. A third way out at the floor of the hall, +4 m, is needed",Architect
 Fabrication hall: pits under water,"648 m³ in 90 min stand 1.20 m deep in both pits, or 2.39 m in one: 23 kPa on the floor. Both passages have doors now; that they hold this water is not shown","Structure, Architect"
-Vehicle hold: water supply,"10,706 L/min for 90 min = 964 m³ from the pumps of the cargo hold, not built. Fire shutters at the road and at the freight lift are not in the model. Fuel and batteries of the vehicles are not known.","Lead, Architect, owner"
+Vehicle hold: water supply,"10,706 L/min for 90 min = 964 m³ from the pumps FP-22, main F-230. Fire shutters at the road and at the freight lift are not in the model. Fuel and batteries of the vehicles are not known.","Lead, Architect, owner"
 Flow meters that read both ways,Zones fed from two sides need them. NFPA 72 lists switches for one direction; a listed device must be found.,Fire engineer
 Warehouses,Extra hazard 1 covers goods up to 3.0 m high under a ceiling of 3.4 m. Plastics or racks need a storage design.,Owner
 Battery rooms,"Gas puts out a burning cable, but does not cool lithium cells. If lithium is chosen the rooms need water as well.",Electrical
@@ -52,4 +65,4 @@ Relief flaps of gas rooms,Walls of gas rooms must carry 500 Pa; flaps up to 650 
 Spare gas,One charge for the largest room is aboard. After a release in more rooms there is no second one.,Owner
 Smoke extract,M-707 does not reach six air changes on most decks. The fire design relies on closed rooms and sprinklers.,"Fire engineer, Mechanical"
 No fire brigade,Hoses are 38 mm and the crew fights the fire. Training and air masks for 24 people are assumed.,Owner
-Hall fire water,Water of a fire stays in the wells of the hold (2.3 kPa) and on the engine hall floor (143 mm).,Structure
+Hall fire water,Water of a fire stays in the wells of the hold (2.3 kPa) and on the engine hall floor (116 mm).,Structure

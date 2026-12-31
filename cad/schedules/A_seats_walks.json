@@ -1,0 +1,68 @@
+{
+"rows": [
+{
+"what": "Forward, port lost: from a pod room",
+"m": 208.8,
+"min": 3.5,
+"carried": 8.7,
+"from": "24EP03",
+"to": "24ES03"
+},
+{
+"what": "Forward, port lost: from any room",
+"m": 194.2,
+"min": 3.98,
+"carried": 9.21,
+"from": "13TK02",
+"to": "06TS02"
+},
+{
+"what": "Forward, starboard lost: from a pod room",
+"m": 208.8,
+"min": 3.5,
+"carried": 8.7,
+"from": "24ES03",
+"to": "24EP03"
+},
+{
+"what": "Forward, starboard lost: from any room",
+"m": 200.5,
+"min": 4.09,
+"carried": 9.48,
+"from": "13TK02",
+"to": "06TP02"
+},
+{
+"what": "Aft, port lost: from a pod room",
+"m": 93.7,
+"min": 1.6,
+"carried": 3.9,
+"from": "06RP07",
+"to": "06RS07"
+},
+{
+"what": "Aft, port lost: from any room",
+"m": 203.9,
+"min": 5.41,
+"carried": 11.52,
+"from": "23SV06",
+"to": "06RS07"
+},
+{
+"what": "Aft, starboard lost: from a pod room",
+"m": 126.6,
+"min": 2.4,
+"carried": 5.8,
+"from": "03RS01",
+"to": "06RP04"
+},
+{
+"what": "Aft, starboard lost: from any room",
+"m": 208.7,
+"min": 5.49,
+"carried": 11.72,
+"from": "23SV06",
+"to": "06RP07"
+}
+]
+}

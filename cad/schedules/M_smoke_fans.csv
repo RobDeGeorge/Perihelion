@@ -1,0 +1,23 @@
+fan,hall,x,y,z middle of the fan,free square for fan and wet filter m,free from z,to z,flow m3/s
+SXF-23-HLD1A,Cargo hold,-40.74,267.70,18.70,2.4,15.70,19.65,12.2
+SXF-23-HLD1B,Cargo hold,40.74,358.30,18.70,2.4,15.70,19.65,12.2
+SXF-23-ENH1A,"Engine hall, starboard",54.30,-423.30,26.70,2.4,23.70,27.65,12.2
+SXF-23-ENH1B,"Engine hall, starboard",9.30,-389.70,26.70,2.4,23.70,27.65,12.2
+SXF-23-ENH2A,"Engine hall, port",-54.30,-423.30,26.70,2.4,23.70,27.65,12.2
+SXF-23-ENH2B,"Engine hall, port",-9.30,-389.70,26.70,2.4,23.70,27.65,12.2
+SXF-29-VEH1A,"Vehicle hold, starboard",22.30,177.70,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-VEH1B,"Vehicle hold, starboard",52.30,260.30,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-VEH2A,"Vehicle hold, port",-22.30,177.70,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-VEH2B,"Vehicle hold, port",-52.30,260.30,-9.30,2.4,-12.30,-8.35,12.2
+SXF-23-FAB1A,Fabrication hall,-45.20,169.00,22.70,2.4,19.70,23.65,12.2
+SXF-23-FAB1B,Fabrication hall,45.20,169.00,22.70,2.4,19.70,23.65,12.2
+SXF-23-HEH1A,"Heat exchanger hall, starboard",70.30,-382.30,22.70,2.4,19.70,23.65,12.2
+SXF-23-HEH1B,"Heat exchanger hall, starboard",50.80,-305.70,22.70,2.4,19.70,23.65,12.2
+SXF-23-HEH2A,"Heat exchanger hall, port",-70.30,-382.30,22.70,2.4,19.70,23.65,12.2
+SXF-23-HEH2B,"Heat exchanger hall, port",-50.80,-305.70,22.70,2.4,19.70,23.65,12.2
+SXF-29-FST1A,Fore stores,-44.20,164.00,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-FST1B,Fore stores,44.20,164.00,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-CSTA,"Cold store, store",-19.20,324.30,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-CSTB,"Cold store, store",19.20,324.30,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-CSTC,"Cold store, dock",-19.40,267.70,-9.30,2.4,-12.30,-8.35,12.2
+SXF-29-CSTD,"Cold store, dock",19.40,267.70,-9.30,2.4,-12.30,-8.35,12.2

@@ -97,13 +97,22 @@ def aligned(z):
     """part of the web frames that stand within 0.4 m of a web frame one deck down, measured along the wall"""
     if z-4 not in DK: return None
     lo = [(np.array(p), o) for k, p, o, r in frame(z-4)['frames'] if k == 'WF1']; up = [(np.array(p), o) for k, p, o, r in frame(z)['frames'] if k == 'WF1']; g = lambda p, o: min((abs(float(np.dot(q-p, (-o[1], o[0])))) for q, o2 in lo if np.linalg.norm(q-p) < 3 and np.dot(o, o2) > .95), default=9); return sum(g(p, o) < .4 for p, o in up)/max(1, len(up))
+def lean(p, o, ups):
+    """(height, way inwards) to which a frame follows the hull over its storey: it ends where the hull steps back, under the roof there"""
+    way = []
+    for h, g in ups: way.append((h, 0. if g.contains(Point(*(p-o*.02))) else hits(p-o*.02, o, g, 60)))          # 0: upright, or the hull gets wider
+    for h, d in way:
+        if d is not None and d <= 1.3*h+.05 and all(e is None or e > 3 or e-d*k/h < .3 for k, e in way if k < h): return h, d          # e over 3 m: that cut through the model has a gap
+    return (4., 0.) if not ups else (.5, 0.)
 def lines():
     """the steel as straight lengths in 3D for the website, in the form of route.run"""
     import route; out = []; H_ = {b.name: (b.h/1000, max(.1, getattr(b, 'bf', 150)/1000)) for b in Q.DB}
     for z in DK:
-        f = frame(z); up = unary_union([Polygon(p.exterior) for p in polys(G.hull(z+4))]) if z < 88 else None
+        f = frame(z); ups = [(h, unary_union([Polygon(p.exterior) for p in polys(G.hull(z+h))])) for h in (4., 3.9, 3., 2., 1., .5)] if z < 88 else []
         for k, p, o, r in f['frames']:
-            p, o = np.array(p), np.array(o); d = hits(p-o*.01, o, up, 1.6) if up is not None else None; a = p+o*.285; b = a+o*(d or 0); out.append(route.run('Hull frame '+k, r, [(*a, z), (*b, z+4)], .25 if k == 'WF1' else .15, .32, n=[round(float(v), 3) for v in o]))
+            p, o = np.array(p), np.array(o); h, d = lean(p, o, ups)
+            if h < 1: continue          # the hull steps back at this floor: no frame above it
+            a = p+o*.285; b = a+o*d; out.append(route.run('Hull frame '+k, r, [(*a, z), (*b, z+h)], .25 if k == 'WF1' else .15, .32, n=[round(float(v), 3) for v in o]))
         for m, a, b, r, s in f['beams']: out.append(route.run('Deck beam '+m, r, [(*a, z-Q.FINISH-H_[m][0]/2), (*b, z-Q.FINISH-H_[m][0]/2)], H_[m][1], H_[m][0]))
         for m, a, b, r in f['girders']: out.append(route.run('Girder under pillars', r, [(*a, z-Q.FINISH-.2), (*b, z-Q.FINISH-.2)], .28, .4))
         for p, r in f['pillars']: out.append(route.run('Pillar', r, [(*p, z-4), (*p, z-.6)], dia=.22))

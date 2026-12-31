@@ -62,7 +62,7 @@ VFD-2|Return and exhaust fans A, B: speed, power, fault (12 values)|network|Modb
 QT-1|Heat meters of both coils: flow, temperatures, energy|network|BACnet MS/TP|||15 min|'''
 BID_T = '''ZSO-{n}|Isolation damper {n} open|DI|end switch|closed = open|P2 not open 30 s after the order|change|
 ZSC-{n}|Isolation damper {n} shut|DI|end switch|closed = shut|P1 not shut 8 s after the order|change|
-XY-{n}|Isolation damper {n}, open|DO|24 V relay to the air valve|on = open||change|shuts without power; in series with the pressure and fire relays'''
+XY-{n}|Isolation damper {n}, open|DO|24 V relay to the electric drive with a spring|on = open||change|held open by current, spring shut: shuts on loss of power, on signal and on smoke; in series with the pressure and fire relays'''
 STD_T = '''ZSO-S|Smoke transfer damper STD open|DI|end switch|closed = open|P1 not open 30 s after the order|change|also to the fire command panel
 ZSC-S|Smoke transfer damper STD shut|DI|end switch|closed = shut|P1 not shut while no smoke mode|change|
 XY-S|Smoke transfer damper STD, open|DO|24 V relay|on = open||change|also hardwired from the fire command panel; shuts without power'''
@@ -81,7 +81,7 @@ XY-1|Fire and smoke dampers of the room, hold open|DO|24 V relay|on = open||chan
 SP-1|Set point, mode and lights from the wall unit (6 values)|network|room bus|||change|'''
 CROP_X = [('AT-1', 'CO2 in the hall', 'AI', '0-10 V, infrared', '0-2000 ppm', 'P2 over 1000 or under 250, 10 min', '5 min', 'plants take CO2 up while the lamps are on'), ('TT-3', 'Air at the lowest plant level', 'AI', '10k thermistor', '0-50 degC', 'P3 over 29, 15 min', '15 min', ''), ('MT-2', 'Humidity between the plants', 'AI', '0-10 V', '0-100 %', 'P3 over 85, 1 h', '15 min', ''), ('LC-1', 'Lamps: level, energy, order to dim or shed (4 values)', 'network', 'BACnet/IP', '', 'P3 no answer', '15 min', 'to the lighting panel of the hall')]
 from controls_fuel import FCL_T
-import controls_big as BIG, controls_prop as PRO, controls_jump as JMP
+import controls_big as BIG, controls_prop as PRO, controls_jump as JMP, controls_late as LAT
 def T(txt, **k):
     o = []
     for l in txt.strip().split('\n'):
@@ -239,7 +239,8 @@ YS-2|Vacuum pump 4 runs|DI|current switch|closed = run|P2|change|
 XA-1|Hot water set fault|DI|dry contact|open = fault|P3|change|'''
 PDR_T = '''ZSC-1|Pressure door shut and latched|DI|safety switch|closed = shut|P1 not shut 10 s after the order|change|also to the safety controller
 ZSO-1|Pressure door held open|DI|contact of the door magnet|closed = held||change|
-XA-1|Door fault, light curtain or closer|DI|dry contact|open = fault|P2|change|'''
+XA-1|Door fault, light curtain or closer|DI|dry contact|open = fault|P2|change|
+'''+__import__('controls_dev').DVX_T
 VNT_T = '''ZSC-V|Vent valves to space, both shut|DI|end switches in series|closed = shut|P1 not shut without order|change|2 valves VNT
 ZSO-V|Vent valves to space, both open|DI|end switches in series|closed = open||change|
 HS-V|Two keys for the vent valves turned|DI|key switches in series|closed|P1|change|the keys open the valves by hard wire; the BAS cannot'''
@@ -423,7 +424,7 @@ XY-1|Tie dampers, open|DO|24 V relay|on = open||change|stay where they are witho
     p1 = {}
     for q in D.plant.values():
         for i, rm in enumerate(q.rooms): d = byid[rm].deck.no; p = panel(f'CP-{rm[:2]}-P{i+1}', rm, d, 'Plant module '+q.chs[i].tag); p1[(q.part, i)] = p; add(q.chs[i].tag, 'CH', rm, d, p, T(CH_T)+(T(CH2_T) if q.part == 'aft' else []))
-        rm = q.hp_rooms[0]; d = byid[rm].deck.no; ph = panel(f'CP-{rm[:2]}-P{len(q.rooms)+1}', rm, d, 'Heat pumps and heating pumps') if rm not in q.rooms else p1[(q.part, 0)]; add('HHW-'+q.k, 'HHW', rm, d, ph, T(HHW_T)); add('CHW-'+q.k, 'CHW', rm, d, ph, T(CHW_T)); add('RAD-'+q.k, 'RAD', q.rooms[-1], byid[q.rooms[-1]].deck.no, p1[(q.part, len(q.rooms)-1)], T(RAD_T))
+        rm = q.hp_rooms[0]; d = byid[rm].deck.no; ph = panel(f'CP-{rm[:2]}-P{len(q.rooms)+1}', rm, d, 'Heat pumps and heating pumps') if rm not in q.rooms else p1[(q.part, 0)]; add('HHW-'+q.k, 'HHW', rm, d, ph, T(HHW_T)); add('CHW-'+q.k, 'CHW', rm, d, ph, T(CHW_T)); add('RAD-'+q.k, 'RAD', q.rooms[-1], byid[q.rooms[-1]].deck.no, p1[(q.part, len(q.rooms)-1)], T(RAD_T) if q.part == 'fwd' else [p for p in T(RAD_T) if p[0] not in ('TT-A', 'TT-B', 'XV-A', 'XV-B', 'HS-1', 'FS-1')]+T(LAT.PUMP4_T))
     for (z, part), H in sorted(D.hyd.items(), reverse=True):
         us = [u for u in D.units if u.z == z and u.part == part]
         if us: add(f'DV-{DK[z].no:02d}{"" if part == "fwd" else "A"}', 'DECKV', us[0].room, DK[z].no, pan['CP-'+us[0].tag[5:]], T(DECKV_T))
@@ -454,7 +455,7 @@ XY-1|Tie dampers, open|DO|24 V relay|on = open||change|stay where they are witho
     fr = D.plant['fwd'].rooms[-1]; add('FWP-24', 'FWP', fr, byid[fr].deck.no, next(v for v in pan.values() if v.room == fr and v.tag[-3:-1] == '-P'), T(FWP_T)); he = next(h for h in D.halls if h.k == 'HEH'); u = next(u for u in D.units if u.tag == he.unit); [add(f'BHX-23-{i+1}', 'BHX', u.room, u.deck, pan['CP-'+u.tag[5:]], T(BHX_T)) for i in range(2)]
     import mech_fuel as FU
     for i, rm in enumerate(FU.FC_ROOMS): u = of[rm]; add(f'FCL-24-{i+1}', 'FCL', rm, 24, pan['CP-'+u.tag[5:]], T(FCL_T, n=f'{D.fuel.n//2}'))
-    BIG.add_all(D, add, pan, T); PRO.add_all(D, add, pan, T); JMP.add_all(D, add, pan, T)
+    BIG.add_all(D, add, pan, T); PRO.add_all(D, add, pan, T); JMP.add_all(D, add, pan, T); LAT.add_all(D, add, pan, T)
     if D.lobby: u = next(u for u in D.units if u.tag == D.lobby.unit); p = pan['CP-'+u.tag[5:]]; add('LOB-29', 'HALL', u.room, 29, p, T(HALL_T)); add(D.lobby.tag, 'HRU', u.room, 29, p, T(HRU_T)); zones.append(('29', -24, 'fwd')); add('PZ-29', 'CAB', u.room, 29, p, T(CAB_T)); add('SZ-29', 'SMK', u.room, 29, p, T(SMK_T))
     for e in E:
         if e.kind == 'SMK' and e.tag[3:] in vz: e.pts += T(VNT_T)
@@ -484,4 +485,4 @@ def points_rows(S):
     return o
 def unit(r):
     q = r.split(' '); return ' '.join(q[1:]) if len(q) > 1 else r if r in ('litres',) else ''
-CTRL_NAMES = {'DOAS': 'Air units (DOAS)', 'TIE': 'Tie dampers between duct zones', 'ROOM': 'Rooms: fan coil, flow controllers, fire dampers', 'CRAH': 'Precision coolers', 'HRU': 'Hangar, garden and hall units', 'KXU': 'Kitchen unit', 'CH': 'Chiller modules', 'CHW': 'Chilled water distribution', 'HHW': 'Heating water', 'RAD': 'Ammonia loop and radiators', 'DECKV': 'Deck valves, meters and leak detection', 'OGA': 'Oxygen makers', 'SAB': 'CO2 reduction', 'GAS': 'Gas store and make-up', 'TCC': 'Trace gas cleaning', 'CPR': 'Scrubber regeneration', 'CAB': 'Cabin pressure, per zone', 'SMK': 'Smoke control, per zone', 'BHD': 'Bulkhead dampers', 'H2X': 'Extract of battery and fuel cell rooms', 'SPF': 'Stair pressurisation', 'BAY': 'Hangar bays', 'HALL': 'Garden, holds and machine halls', 'RFG': 'Refrigeration racks of the cold store', 'RFC': 'Air coolers of the cold store', 'RFZ': 'Zones of the cold store and seed vault', 'FWP': 'Condenser water of the fabrication hall', 'FCL': 'Fuel cell cooling loops', 'PDR': 'Pressure doors', 'BHX': 'Second way out through the heat exchanger halls', **BIG.NAMES, **PRO.NAMES, **JMP.NAMES}
+CTRL_NAMES = {'DOAS': 'Air units (DOAS)', 'TIE': 'Tie dampers between duct zones', 'ROOM': 'Rooms: fan coil, flow controllers, fire dampers', 'CRAH': 'Precision coolers', 'HRU': 'Hangar, garden and hall units', 'KXU': 'Kitchen unit', 'CH': 'Chiller modules', 'CHW': 'Chilled water distribution', 'HHW': 'Heating water', 'RAD': 'Ammonia loop and radiators', 'DECKV': 'Deck valves, meters and leak detection', 'OGA': 'Oxygen makers', 'SAB': 'CO2 reduction', 'GAS': 'Gas store and make-up', 'TCC': 'Trace gas cleaning', 'CPR': 'Scrubber regeneration', 'CAB': 'Cabin pressure, per zone', 'SMK': 'Smoke control, per zone', 'BHD': 'Bulkhead dampers', 'H2X': 'Extract of battery and fuel cell rooms', 'SPF': 'Stair pressurisation', 'BAY': 'Hangar bays', 'HALL': 'Garden, holds and machine halls', 'RFG': 'Refrigeration racks of the cold store', 'RFC': 'Air coolers of the cold store', 'RFZ': 'Zones of the cold store and seed vault', 'FWP': 'Condenser water of the fabrication hall', 'FCL': 'Fuel cell cooling loops', 'PDR': 'Pressure doors', 'BHX': 'Second way out through the heat exchanger halls', **BIG.NAMES, **PRO.NAMES, **LAT.NAMES, **JMP.NAMES}

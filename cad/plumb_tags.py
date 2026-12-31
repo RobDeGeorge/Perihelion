@@ -15,7 +15,7 @@ def tags():
     out = collections.defaultdict(lambda: collections.defaultdict(set))
     for p in sorted(glob.glob(f'{HERE}/schedules/*.csv')):
         f = os.path.basename(p)
-        if f.startswith(SKIP) or f.startswith('A_rooms'): continue
+        if f.startswith(SKIP) or f.startswith('A_rooms') or f == 'F_steel_coat.csv': continue          # the coat list names machines of set P, it gives no tags
         R_ = list(csv.reader(open(p)))
         if not R_ or R_[0][0] not in COLS: continue
         for r in R_[1:]:
@@ -33,6 +33,6 @@ def zones():
     return out
 def double():
     """tags of plumbing or fire protection that another set, or the other of the two, also uses"""
-    return sorted((t, *sorted(S)) for t, S in tags().items() if len(S) > 1 and set(S) & {'P', 'F'} and not (t.startswith('FACP') and set(S) <= {'E', 'F'}))+sorted((t, *sorted(S)) for t, S in zones().items() if len(S) > 1)
+    return sorted((t, *sorted(S)) for t, S in tags().items() if len(S) > 1 and set(S) & {'P', 'F'} and not (t.startswith('FACP') and set(S) <= {'E', 'F'}) and not (t.startswith('DWT-22-') and set(S) <= {'E', 'P'}))+sorted((t, *sorted(S)) for t, S in zones().items() if len(S) > 1)
 if __name__ == '__main__':
     T = tags(); D = double(); print('tags read:', len(T), 'sets:', sorted({k for v in T.values() for k in v})); print('double:', len(D)); [print(*d) for d in D[:60]]

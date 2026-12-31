@@ -427,6 +427,8 @@ CB-23J,Transfer switch position,DI,,
 CB-23J,Other supply available,DI,,alarm if not
 LM-23J-A,Transfer switch position,DI,,
 LM-23J-A,Other supply available,DI,,alarm if not
+LM-23J-B,Transfer switch position,DI,,
+LM-23J-B,Other supply available,DI,,alarm if not
 HB-24-A,kW and kWh,network,kW,Modbus TCP
 HB-24-A,"Main, tie and shed contactor state",DI,,
 HB-24-A,Shed class 4,DO,,from the power management system
@@ -599,6 +601,8 @@ CB-24-C2,Transfer switch position,DI,,
 CB-24-C2,Other supply available,DI,,alarm if not
 CB-24D-C1,Transfer switch position,DI,,
 CB-24D-C1,Other supply available,DI,,alarm if not
+CB-24D-C2,Transfer switch position,DI,,
+CB-24D-C2,Other supply available,DI,,alarm if not
 CB-24F-C1,Transfer switch position,DI,,
 CB-24F-C1,Other supply available,DI,,alarm if not
 CB-24F-C2,Transfer switch position,DI,,
@@ -711,21 +715,30 @@ LCP-22,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-25,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-15,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-30,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-17,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-21,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-32,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 LCP-14,Lighting control: scenes and faults of the deck,network,,BACnet/SC
 52-HC-A,"Tank cooling, starboard and oxygen: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
 52-HC-A,"Tank cooling, starboard and oxygen: request to run",DI,,from the operator or the plant controls
-52-HC-A,"Tank cooling, starboard and oxygen: free to close",DO,,given to one of the three groups at a time; no signal means open
+52-HC-A,"Tank cooling, starboard and oxygen: free to close",DO,,given to one of the groups at a time; no signal means open
 52-HC-B,"Tank cooling, port: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
 52-HC-B,"Tank cooling, port: request to run",DI,,from the operator or the plant controls
-52-HC-B,"Tank cooling, port: free to close",DO,,given to one of the three groups at a time; no signal means open
+52-HC-B,"Tank cooling, port: free to close",DO,,given to one of the groups at a time; no signal means open
 52-AF,Arc furnace FAB-23-AF1: breaker closed,DI,,two contacts: hard-wired to the interlock and to the power management
 52-AF,Arc furnace FAB-23-AF1: request to run,DI,,from the operator or the plant controls
-52-AF,Arc furnace FAB-23-AF1: free to close,DO,,given to one of the three groups at a time; no signal means open
+52-AF,Arc furnace FAB-23-AF1: free to close,DO,,given to one of the groups at a time; no signal means open
 52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
 52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: request to run",DI,,from the operator or the plant controls
-52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: free to close",DO,,given to one of the three groups at a time; no signal means open
-IL-23-1,"Interlock of tank cooling, arc furnace and hangar pumps: healthy",DI,,"relays in TSG-B and in both cooling switches, two wires on two ways; a broken wire opens the cooling breakers"
-IL-23-1,Interlock: which group has the turn,network,,"cooling, furnace, hangar pumps or none"
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: free to close",DO,,given to one of the groups at a time; no signal means open
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715: request to run",DI,,from the operator or the plant controls
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715: free to close",DO,,given to one of the groups at a time; no signal means open
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715: request to run",DI,,from the operator or the plant controls
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715: free to close",DO,,given to one of the groups at a time; no signal means open
+IL-23-1,"Interlock of tank cooling, arc furnace, hangar pumps and oxygen pumps: healthy",DI,,"relays in TSG-B and in both cooling switches, two wires on two ways; a broken wire opens the cooling breakers"
+IL-23-1,Interlock: which group has the turn,network,,"cooling, furnace, hangar pumps, oxygen pumps or none"
 LMV-29,Vehicle charging: sum of all chargers,network,kW,"load manager, limit 40 % of the connected load"
 LMV-29,Vehicle charging: limit,network,%,"40 % in normal operation, 0 in step 0"
 LMV-29,Vehicle charging: shed,DO,,"step 0, opens VEH-29-CH1 and CH2 if the manager does not obey in 2 s"
@@ -742,6 +755,40 @@ PTW-35,Cistern: power off,DO,,"normal lights, tools and fans, as soon as a dump 
 BM-32-S,"Bond at the fill coupling, starboard",AI,ohm,over 10 ohm: XV-32-15 and 17 stay shut
 BM-32-P,"Bond at the fill coupling, port",AI,ohm,over 10 ohm: XV-32-16 and 18 stay shut
 BM-32-O,"Bond at the fill coupling, oxygen",AI,ohm,over 10 ohm: XV-32-33 and 34 stay shut
+52-OP-A,OP-32-1: breaker on MSG-A closed,DI,,two contacts: interlock IL-23-1 and power management
+52-OP-A,OP-32-1: free to close,DO,,"only with four sets on, tie closed, furnace, tank cooling and hangar pumps open"
+VSD-OP-32-1,OP-32-1: speed asked,network,%,"from the engine controls, limited by the power management"
+VSD-OP-32-1,"OP-32-1: kW, speed, fault",network,,
+VSD-OP-32-1,OP-32-1: safe stop,BI,,"hard wire of the trips, E-715"
+VSD-OP-32-1,OP-32-1: runs,BI,,to the start permit of the engines of its side
+52-OP-B,OP-32-2: breaker on MSG-B closed,DI,,two contacts: interlock IL-23-1 and power management
+52-OP-B,OP-32-2: free to close,DO,,"only with four sets on, tie closed, furnace, tank cooling and hangar pumps open"
+VSD-OP-32-2,OP-32-2: speed asked,network,%,"from the engine controls, limited by the power management"
+VSD-OP-32-2,"OP-32-2: kW, speed, fault",network,,
+VSD-OP-32-2,OP-32-2: safe stop,BI,,"hard wire of the trips, E-715"
+VSD-OP-32-2,OP-32-2: runs,BI,,to the start permit of the engines of its side
+SHP-29-1,Heat pump of the shield tank may run,DO,,"only while arc furnace, hangar pumps and oxygen pumps stand: IL-23-1, and four sets on or three with the sets under 85 %"
+PMS-F,Only fuel cells run: steps 2 and 3 go off in,network,min,"by itself 60 min after the last set, own clock and contacts at both units; P1 10 min before; a person at the panel can hold it for 60 min, once; not while the blowers of the lead exchangers run fast"
+PMS-F,Step 4 goes off in,network,h,"by order, or by itself after 72 h; P1 10 min before; a person at the panel can hold it for 24 h *, once"
+PMS-1,ONE fuel cell unit alone carries the ship,DI,,by wire from the breakers of both units
+PMS-1,"One unit alone and a fire: supply and return fans, lifts F2 and A2, compressor AC-13-2, sockets of the machine rooms and cold rooms off",DO,,"PMS-1 and FAX-FP-2 in one line of relays, for 1 h; blowers by bay, rule on C-740; not with two units or with a generator set"
+PMS-1,"One unit alone, no fire: supply and return fans 90 %, compressor AC-13-2 off",DO,,"supply and return alike; a fan unit goes back to full over 1,000 ppm in its return air; AC-13-2 starts under 600 kPa"
+PMS-P,Push permit,DO,,"four sets on, tie closed, load under 85 % without the pumps"
+PMS-P,Push limit,network,%,step P of the shedding
+PMS-P,A generator set lost during a push,BI,,by wire from the four generator breakers: steps 0 and 1 in 0.3 s
+PMS-P,Safe stop of the push: wire failed and under 58.5 Hz,DO,,second way only; both pumps alike
+CLK-CROP,"Crop lamps: groups 1, 2, 3 on",BI,,"contacts of the feeders GL on four substations; two groups on hold the third one open, by wire"
+CLK-CROP,Crop lamps: order of the groups,DO,,"from the clock of set C, 16 h on and 8 h off"
+RCB-N,Reactor cooling group N: battery charge,network,%,under 90 %: no start of the reactor
+RCB-N,Reactor cooling group N: ready,BI,,"battery, fuel cell, all drives and cables tested: start permit of the reactor, by wire"
+FCR-N,"Fuel cell 25 kW of group N: ready, runs",BI,,
+FCR-N,"Hydrogen in room 06RP06, 3 sensors",AI,% LEL,"alarm 10, valves shut 25"
+RCP-N,"Loop pumps N1 to 4 and stirrers: run, speed, amps",network,,start by themselves when the reactor has stopped and there is no gravity or a loop flows under 5 kg/s
+RCB-S,Reactor cooling group S: battery charge,network,%,under 90 %: no start of the reactor
+RCB-S,Reactor cooling group S: ready,BI,,"battery, fuel cell, all drives and cables tested: start permit of the reactor, by wire"
+FCR-S,"Fuel cell 25 kW of group S: ready, runs",BI,,
+FCR-S,"Hydrogen in room 06RS03, 3 sensors",AI,% LEL,"alarm 10, valves shut 25"
+RCP-S,"Loop pumps S1 to 4 and stirrers: run, speed, amps",network,,start by themselves when the reactor has stopped and there is no gravity or a loop flows under 5 kg/s
 IL-NA-1,Cell A1: smoke detector 1 and 2,BI,,from GR-A1
 IL-NA-1,"Cell A1: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
 IL-NA-1,Cell A1: pressure in the cell,AI,kPa,over 5 kPa: trip
@@ -749,6 +796,8 @@ IL-NA-1,"Trip of set SSTG-A1: pump SNP-A1 stops, sodium valves shut",BI,,"hard w
 IL-NA-1,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
 IL-NA-1,"Argon: 30 s run, released, held",BI,,from GR-A1
 IL-NA-1,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-1,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-1,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
 IL-NA-1,Trips of the other cells,none,,a cell trips only on its own signals
 DL-A1-1,"Door 1 of cell A1: locked, shut",BI,,cam switches
 DL-A1-1,Door 1 of cell A1: free to open,DO,,no signal means locked from outside; the bar inside always opens
@@ -764,6 +813,8 @@ IL-NA-2,"Trip of set SSTG-B1: pump SNP-B1 stops, sodium valves shut",BI,,"hard w
 IL-NA-2,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
 IL-NA-2,"Argon: 30 s run, released, held",BI,,from GR-B1
 IL-NA-2,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-2,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-2,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
 IL-NA-2,Trips of the other cells,none,,a cell trips only on its own signals
 DL-B1-1,"Door 1 of cell B1: locked, shut",BI,,cam switches
 DL-B1-1,Door 1 of cell B1: free to open,DO,,no signal means locked from outside; the bar inside always opens
@@ -779,6 +830,8 @@ IL-NA-3,"Trip of set SSTG-A2: pump SNP-A2 stops, sodium valves shut",BI,,"hard w
 IL-NA-3,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
 IL-NA-3,"Argon: 30 s run, released, held",BI,,from GR-A2
 IL-NA-3,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-3,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-3,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
 IL-NA-3,Trips of the other cells,none,,a cell trips only on its own signals
 DL-A2-1,"Door 1 of cell A2: locked, shut",BI,,cam switches
 DL-A2-1,Door 1 of cell A2: free to open,DO,,no signal means locked from outside; the bar inside always opens
@@ -794,6 +847,8 @@ IL-NA-4,"Trip of set SSTG-B2: pump SNP-B2 stops, sodium valves shut",BI,,"hard w
 IL-NA-4,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
 IL-NA-4,"Argon: 30 s run, released, held",BI,,from GR-B2
 IL-NA-4,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-4,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-4,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
 IL-NA-4,Trips of the other cells,none,,a cell trips only on its own signals
 DL-B2-1,"Door 1 of cell B2: locked, shut",BI,,cam switches
 DL-B2-1,Door 1 of cell B2: free to open,DO,,no signal means locked from outside; the bar inside always opens
@@ -812,6 +867,8 @@ IL-J-1,"No emergency button pressed, channels 1 and 2",BI,,hard wire; the contro
 IL-J-1,"Refuges R132 to R141 empty, channels 1 and 2",BI,,hard wire; the controls set only shows it
 IL-J-1,"Cold: lead and ring under 25 K, vacuum good, channels 1 and 2",BI,,hard wire; the controls set only shows it
 IL-J-1,"No fire alarm, oxygen over 19.5 %, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Quench heaters ready, both sides, E-199F, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Shield tank not over 24 °C, C-738, channels 1 and 2",BI,,hard wire; the controls set only shows it
 IL-J-1,Permit to charge,BI,,hard wire
 IL-J-1,Channels differ,BI,,alarm after 0.5 s
 IL-E-1,Wheel 1: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"

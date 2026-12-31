@@ -2,7 +2,7 @@
 HOLD: decks whose plan is being changed. Their sheets are not drawn again; the pages of the last full set stay in the file."""
 import json, os, sys
 import basis as B
-LIKE = ((('battery', 'switch', 'transformer', 'electric'), 'Electrical room'), (('server', 'computer', 'telecom'), 'Computer room'), (('crop', 'grow', 'hydroponic'), 'Hydroponics'), (('garden',), 'Winter garden'), (('warehouse', 'store', 'depot', 'storage'), 'Deep store'),
+LIKE = ((('first aid',), 'Quarantine room'), (('suit store',), 'Stores'), (('battery', 'switch', 'transformer', 'electric'), 'Electrical room'), (('server', 'computer', 'telecom'), 'Computer room'), (('crop', 'grow', 'hydroponic'), 'Hydroponics'), (('garden',), 'Winter garden'), (('warehouse', 'store', 'depot', 'storage'), 'Deep store'),
         (('wash', 'toilet', 'shower'), 'Washroom'), (('water', 'chiller', 'plant', 'pump', 'machine'), 'Plant room'), (('muster', 'hall', 'assembly', 'lounge'), 'Lounge'), (('cabin',), 'Crew cabin'), (('office', 'control'), 'Office'))      # first match wins
 UNKNOWN = {}
 class Types(dict):
@@ -10,6 +10,9 @@ class Types(dict):
         t = next((t for w, t in LIKE if any(v in k.lower() for v in w) and t in s), 'Workshop'); UNKNOWN[k] = t
         print(f'WARNING room type "{k}" is not in basis.TYPES: values of "{t}" used', file=sys.stderr); s[k] = dict(s[t]); return s[k]
 if not isinstance(B.TYPES, Types): B.TYPES = Types(B.TYPES)
+for k_, v_ in (('First aid', 'Quarantine room'), ('Suit store', 'Stores')):          # until set A puts them into basis.TYPES
+    if dict.get(B.TYPES, k_) is None: B.TYPES[k_] = dict(B.TYPES[v_], fixtures=dict(B.TYPES[v_]['fixtures']))
+B.TYPES['Winter garden']['fixtures'].setdefault('FD', 1)          # beds are watered with a hose: the floor needs a drain
 HOLD = ()      # deck numbers; () = draw everything
 def held(no, extra=()): n = no.split('-')[1][:3]; return no in extra or (n[0] == '1' and int(n) % 50 in HOLD)
 def run(K, d, name, jobs, extra=(), procs=2):

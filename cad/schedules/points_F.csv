@@ -89,6 +89,18 @@ FACP-13,fault,network,,
 FACP-13,zone clear,network,,for lifts and doors
 FACP-13,common alarm,DI,,hardwired
 FACP-13,battery,AI,V,
+FACP-17,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-17,smoke mode of the deck,network,,starts M-707 step 2
+FACP-17,fault,network,,
+FACP-17,zone clear,network,,for lifts and doors
+FACP-17,common alarm,DI,,hardwired
+FACP-17,battery,AI,V,
+FACP-21,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-21,smoke mode of the deck,network,,starts M-707 step 2
+FACP-21,fault,network,,
+FACP-21,zone clear,network,,for lifts and doors
+FACP-21,common alarm,DI,,hardwired
+FACP-21,battery,AI,V,
 FACP-23,alarm by zone,network,,BACnet; also hardwired common alarm
 FACP-23,smoke mode of the deck,network,,starts M-707 step 2
 FACP-23,fault,network,,
@@ -101,6 +113,12 @@ FACP-24,fault,network,,
 FACP-24,zone clear,network,,for lifts and doors
 FACP-24,common alarm,DI,,hardwired
 FACP-24,battery,AI,V,
+FACP-32,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-32,smoke mode of the deck,network,,starts M-707 step 2
+FACP-32,fault,network,,
+FACP-32,zone clear,network,,for lifts and doors
+FACP-32,common alarm,DI,,hardwired
+FACP-32,battery,AI,V,
 FACP-35,alarm by zone,network,,BACnet; also hardwired common alarm
 FACP-35,smoke mode of the deck,network,,starts M-707 step 2
 FACP-35,fault,network,,
@@ -485,6 +503,12 @@ ZV-14-1,shut (key),DO,,over the fire alarm panel
 ZV-15-1,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-15-1,valve not open,DI,,over the fire alarm panel
 ZV-15-1,shut (key),DO,,over the fire alarm panel
+ZV-17-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-17-1,valve not open,DI,,over the fire alarm panel
+ZV-17-1,shut (key),DO,,over the fire alarm panel
+ZV-21-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-21-1,valve not open,DI,,over the fire alarm panel
+ZV-21-1,shut (key),DO,,over the fire alarm panel
 ZV-22-1,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-22-1,valve not open,DI,,over the fire alarm panel
 ZV-22-1,shut (key),DO,,over the fire alarm panel
@@ -515,6 +539,9 @@ ZV-29-5,shut (key),DO,,over the fire alarm panel
 ZV-30-1,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-30-1,valve not open,DI,,over the fire alarm panel
 ZV-30-1,shut (key),DO,,over the fire alarm panel
+ZV-32-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-32-1,valve not open,DI,,over the fire alarm panel
+ZV-32-1,shut (key),DO,,over the fire alarm panel
 ZV-35R-1,"flow, both ways",AI,L/min,over the fire alarm panel
 ZV-35R-1,valve not open,DI,,over the fire alarm panel
 ZV-35R-1,shut (key),DO,,over the fire alarm panel
@@ -989,6 +1016,669 @@ ZM-01BF01,flow,DI,,water mist
 ZM-01BF01,valve not open,DI,,water mist
 ZM-36HC01,flow,DI,,water mist
 ZM-36HC01,valve not open,DI,,water mist
+RV-1,spray valve open,DO,,"both heat sensors of refuge R1, or the handle inside it"
+RV-1,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-1,water flows,DI,,flow switch
+RV-2,spray valve open,DO,,"both heat sensors of refuge R2, or the handle inside it"
+RV-2,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-2,water flows,DI,,flow switch
+RV-3,spray valve open,DO,,"both heat sensors of refuge R3, or the handle inside it"
+RV-3,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-3,water flows,DI,,flow switch
+RV-4,spray valve open,DO,,"both heat sensors of refuge R4, or the handle inside it"
+RV-4,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-4,water flows,DI,,flow switch
+RV-5,spray valve open,DO,,"both heat sensors of refuge R5, or the handle inside it"
+RV-5,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-5,water flows,DI,,flow switch
+RV-6,spray valve open,DO,,"both heat sensors of refuge R6, or the handle inside it"
+RV-6,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-6,water flows,DI,,flow switch
+RV-7,spray valve open,DO,,"both heat sensors of refuge R7, or the handle inside it"
+RV-7,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-7,water flows,DI,,flow switch
+RV-8,spray valve open,DO,,"both heat sensors of refuge R8, or the handle inside it"
+RV-8,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-8,water flows,DI,,flow switch
+RV-9,spray valve open,DO,,"both heat sensors of refuge R9, or the handle inside it"
+RV-9,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-9,water flows,DI,,flow switch
+RV-11,spray valve open,DO,,"both heat sensors of refuge R11, or the handle inside it"
+RV-11,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-11,water flows,DI,,flow switch
+RV-12,spray valve open,DO,,"both heat sensors of refuge R12, or the handle inside it"
+RV-12,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-12,water flows,DI,,flow switch
+RV-13,spray valve open,DO,,"both heat sensors of refuge R13, or the handle inside it"
+RV-13,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-13,water flows,DI,,flow switch
+RV-14,spray valve open,DO,,"both heat sensors of refuge R14, or the handle inside it"
+RV-14,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-14,water flows,DI,,flow switch
+RV-15,spray valve open,DO,,"both heat sensors of refuge R15, or the handle inside it"
+RV-15,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-15,water flows,DI,,flow switch
+RV-16,spray valve open,DO,,"both heat sensors of refuge R16, or the handle inside it"
+RV-16,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-16,water flows,DI,,flow switch
+RV-17,spray valve open,DO,,"both heat sensors of refuge R17, or the handle inside it"
+RV-17,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-17,water flows,DI,,flow switch
+RV-18,spray valve open,DO,,"both heat sensors of refuge R18, or the handle inside it"
+RV-18,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-18,water flows,DI,,flow switch
+RV-19,spray valve open,DO,,"both heat sensors of refuge R19, or the handle inside it"
+RV-19,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-19,water flows,DI,,flow switch
+RV-20,spray valve open,DO,,"both heat sensors of refuge R20, or the handle inside it"
+RV-20,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-20,water flows,DI,,flow switch
+RV-21,spray valve open,DO,,"both heat sensors of refuge R21, or the handle inside it"
+RV-21,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-21,water flows,DI,,flow switch
+RV-22,spray valve open,DO,,"both heat sensors of refuge R22, or the handle inside it"
+RV-22,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-22,water flows,DI,,flow switch
+RV-23,spray valve open,DO,,"both heat sensors of refuge R23, or the handle inside it"
+RV-23,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-23,water flows,DI,,flow switch
+RV-24,spray valve open,DO,,"both heat sensors of refuge R24, or the handle inside it"
+RV-24,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-24,water flows,DI,,flow switch
+RV-25,spray valve open,DO,,"both heat sensors of refuge R25, or the handle inside it"
+RV-25,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-25,water flows,DI,,flow switch
+RV-26,spray valve open,DO,,"both heat sensors of refuge R26, or the handle inside it"
+RV-26,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-26,water flows,DI,,flow switch
+RV-27,spray valve open,DO,,"both heat sensors of refuge R27, or the handle inside it"
+RV-27,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-27,water flows,DI,,flow switch
+RV-28,spray valve open,DO,,"both heat sensors of refuge R28, or the handle inside it"
+RV-28,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-28,water flows,DI,,flow switch
+RV-29,spray valve open,DO,,"both heat sensors of refuge R29, or the handle inside it"
+RV-29,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-29,water flows,DI,,flow switch
+RV-30,spray valve open,DO,,"both heat sensors of refuge R30, or the handle inside it"
+RV-30,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-30,water flows,DI,,flow switch
+RV-31,spray valve open,DO,,"both heat sensors of refuge R31, or the handle inside it"
+RV-31,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-31,water flows,DI,,flow switch
+RV-32,spray valve open,DO,,"both heat sensors of refuge R32, or the handle inside it"
+RV-32,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-32,water flows,DI,,flow switch
+RV-33,spray valve open,DO,,"both heat sensors of refuge R33, or the handle inside it"
+RV-33,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-33,water flows,DI,,flow switch
+RV-34,spray valve open,DO,,"both heat sensors of refuge R34, or the handle inside it"
+RV-34,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-34,water flows,DI,,flow switch
+RV-35,spray valve open,DO,,"both heat sensors of refuge R35, or the handle inside it"
+RV-35,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-35,water flows,DI,,flow switch
+RV-38,spray valve open,DO,,"both heat sensors of refuge R38, or the handle inside it"
+RV-38,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-38,water flows,DI,,flow switch
+RV-39,spray valve open,DO,,"both heat sensors of refuge R39, or the handle inside it"
+RV-39,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-39,water flows,DI,,flow switch
+RV-40,spray valve open,DO,,"both heat sensors of refuge R40, or the handle inside it"
+RV-40,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-40,water flows,DI,,flow switch
+RV-41,spray valve open,DO,,"both heat sensors of refuge R41, or the handle inside it"
+RV-41,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-41,water flows,DI,,flow switch
+RV-42,spray valve open,DO,,"both heat sensors of refuge R42, or the handle inside it"
+RV-42,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-42,water flows,DI,,flow switch
+RV-43,spray valve open,DO,,"both heat sensors of refuge R43, or the handle inside it"
+RV-43,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-43,water flows,DI,,flow switch
+RV-44,spray valve open,DO,,"both heat sensors of refuge R44, or the handle inside it"
+RV-44,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-44,water flows,DI,,flow switch
+RV-45,spray valve open,DO,,"both heat sensors of refuge R45, or the handle inside it"
+RV-45,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-45,water flows,DI,,flow switch
+RV-46,spray valve open,DO,,"both heat sensors of refuge R46, or the handle inside it"
+RV-46,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-46,water flows,DI,,flow switch
+RV-47,spray valve open,DO,,"both heat sensors of refuge R47, or the handle inside it"
+RV-47,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-47,water flows,DI,,flow switch
+RV-48,spray valve open,DO,,"both heat sensors of refuge R48, or the handle inside it"
+RV-48,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-48,water flows,DI,,flow switch
+RV-49,spray valve open,DO,,"both heat sensors of refuge R49, or the handle inside it"
+RV-49,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-49,water flows,DI,,flow switch
+RV-50,spray valve open,DO,,"both heat sensors of refuge R50, or the handle inside it"
+RV-50,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-50,water flows,DI,,flow switch
+RV-51,spray valve open,DO,,"both heat sensors of refuge R51, or the handle inside it"
+RV-51,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-51,water flows,DI,,flow switch
+RV-52,spray valve open,DO,,"both heat sensors of refuge R52, or the handle inside it"
+RV-52,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-52,water flows,DI,,flow switch
+RV-53,spray valve open,DO,,"both heat sensors of refuge R53, or the handle inside it"
+RV-53,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-53,water flows,DI,,flow switch
+RV-54,spray valve open,DO,,"both heat sensors of refuge R54, or the handle inside it"
+RV-54,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-54,water flows,DI,,flow switch
+RV-55,spray valve open,DO,,"both heat sensors of refuge R55, or the handle inside it"
+RV-55,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-55,water flows,DI,,flow switch
+RV-56,spray valve open,DO,,"both heat sensors of refuge R56, or the handle inside it"
+RV-56,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-56,water flows,DI,,flow switch
+RV-57,spray valve open,DO,,"both heat sensors of refuge R57, or the handle inside it"
+RV-57,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-57,water flows,DI,,flow switch
+RV-58,spray valve open,DO,,"both heat sensors of refuge R58, or the handle inside it"
+RV-58,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-58,water flows,DI,,flow switch
+RV-59,spray valve open,DO,,"both heat sensors of refuge R59, or the handle inside it"
+RV-59,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-59,water flows,DI,,flow switch
+RV-60,spray valve open,DO,,"both heat sensors of refuge R60, or the handle inside it"
+RV-60,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-60,water flows,DI,,flow switch
+RV-61,spray valve open,DO,,"both heat sensors of refuge R61, or the handle inside it"
+RV-61,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-61,water flows,DI,,flow switch
+RV-62,spray valve open,DO,,"both heat sensors of refuge R62, or the handle inside it"
+RV-62,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-62,water flows,DI,,flow switch
+RV-63,spray valve open,DO,,"both heat sensors of refuge R63, or the handle inside it"
+RV-63,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-63,water flows,DI,,flow switch
+RV-64,spray valve open,DO,,"both heat sensors of refuge R64, or the handle inside it"
+RV-64,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-64,water flows,DI,,flow switch
+RV-65,spray valve open,DO,,"both heat sensors of refuge R65, or the handle inside it"
+RV-65,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-65,water flows,DI,,flow switch
+RV-66,spray valve open,DO,,"both heat sensors of refuge R66, or the handle inside it"
+RV-66,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-66,water flows,DI,,flow switch
+RV-67,spray valve open,DO,,"both heat sensors of refuge R67, or the handle inside it"
+RV-67,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-67,water flows,DI,,flow switch
+RV-68,spray valve open,DO,,"both heat sensors of refuge R68, or the handle inside it"
+RV-68,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-68,water flows,DI,,flow switch
+RV-69,spray valve open,DO,,"both heat sensors of refuge R69, or the handle inside it"
+RV-69,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-69,water flows,DI,,flow switch
+RV-70,spray valve open,DO,,"both heat sensors of refuge R70, or the handle inside it"
+RV-70,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-70,water flows,DI,,flow switch
+RV-71,spray valve open,DO,,"both heat sensors of refuge R71, or the handle inside it"
+RV-71,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-71,water flows,DI,,flow switch
+RV-72,spray valve open,DO,,"both heat sensors of refuge R72, or the handle inside it"
+RV-72,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-72,water flows,DI,,flow switch
+RV-73,spray valve open,DO,,"both heat sensors of refuge R73, or the handle inside it"
+RV-73,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-73,water flows,DI,,flow switch
+RV-74,spray valve open,DO,,"both heat sensors of refuge R74, or the handle inside it"
+RV-74,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-74,water flows,DI,,flow switch
+RV-75,spray valve open,DO,,"both heat sensors of refuge R75, or the handle inside it"
+RV-75,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-75,water flows,DI,,flow switch
+RV-76,spray valve open,DO,,"both heat sensors of refuge R76, or the handle inside it"
+RV-76,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-76,water flows,DI,,flow switch
+RV-77,spray valve open,DO,,"both heat sensors of refuge R77, or the handle inside it"
+RV-77,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-77,water flows,DI,,flow switch
+RV-78,spray valve open,DO,,"both heat sensors of refuge R78, or the handle inside it"
+RV-78,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-78,water flows,DI,,flow switch
+RV-79,spray valve open,DO,,"both heat sensors of refuge R79, or the handle inside it"
+RV-79,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-79,water flows,DI,,flow switch
+RV-80,spray valve open,DO,,"both heat sensors of refuge R80, or the handle inside it"
+RV-80,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-80,water flows,DI,,flow switch
+RV-81,spray valve open,DO,,"both heat sensors of refuge R81, or the handle inside it"
+RV-81,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-81,water flows,DI,,flow switch
+RV-82,spray valve open,DO,,"both heat sensors of refuge R82, or the handle inside it"
+RV-82,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-82,water flows,DI,,flow switch
+RV-83,spray valve open,DO,,"both heat sensors of refuge R83, or the handle inside it"
+RV-83,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-83,water flows,DI,,flow switch
+RV-84,spray valve open,DO,,"both heat sensors of refuge R84, or the handle inside it"
+RV-84,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-84,water flows,DI,,flow switch
+RV-85,spray valve open,DO,,"both heat sensors of refuge R85, or the handle inside it"
+RV-85,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-85,water flows,DI,,flow switch
+RV-86,spray valve open,DO,,"both heat sensors of refuge R86, or the handle inside it"
+RV-86,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-86,water flows,DI,,flow switch
+RV-87,spray valve open,DO,,"both heat sensors of refuge R87, or the handle inside it"
+RV-87,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-87,water flows,DI,,flow switch
+RV-88,spray valve open,DO,,"both heat sensors of refuge R88, or the handle inside it"
+RV-88,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-88,water flows,DI,,flow switch
+RV-89,spray valve open,DO,,"both heat sensors of refuge R89, or the handle inside it"
+RV-89,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-89,water flows,DI,,flow switch
+RV-90,spray valve open,DO,,"both heat sensors of refuge R90, or the handle inside it"
+RV-90,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-90,water flows,DI,,flow switch
+RV-91,spray valve open,DO,,"both heat sensors of refuge R91, or the handle inside it"
+RV-91,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-91,water flows,DI,,flow switch
+RV-92,spray valve open,DO,,"both heat sensors of refuge R92, or the handle inside it"
+RV-92,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-92,water flows,DI,,flow switch
+RV-93,spray valve open,DO,,"both heat sensors of refuge R93, or the handle inside it"
+RV-93,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-93,water flows,DI,,flow switch
+RV-94,spray valve open,DO,,"both heat sensors of refuge R94, or the handle inside it"
+RV-94,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-94,water flows,DI,,flow switch
+RV-95,spray valve open,DO,,"both heat sensors of refuge R95, or the handle inside it"
+RV-95,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-95,water flows,DI,,flow switch
+RV-96,spray valve open,DO,,"both heat sensors of refuge R96, or the handle inside it"
+RV-96,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-96,water flows,DI,,flow switch
+RV-97,spray valve open,DO,,"both heat sensors of refuge R97, or the handle inside it"
+RV-97,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-97,water flows,DI,,flow switch
+RV-98,spray valve open,DO,,"both heat sensors of refuge R98, or the handle inside it"
+RV-98,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-98,water flows,DI,,flow switch
+RV-99,spray valve open,DO,,"both heat sensors of refuge R99, or the handle inside it"
+RV-99,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-99,water flows,DI,,flow switch
+RV-100,spray valve open,DO,,"both heat sensors of refuge R100, or the handle inside it"
+RV-100,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-100,water flows,DI,,flow switch
+RV-101,spray valve open,DO,,"both heat sensors of refuge R101, or the handle inside it"
+RV-101,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-101,water flows,DI,,flow switch
+RV-102,spray valve open,DO,,"both heat sensors of refuge R102, or the handle inside it"
+RV-102,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-102,water flows,DI,,flow switch
+RV-103,spray valve open,DO,,"both heat sensors of refuge R103, or the handle inside it"
+RV-103,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-103,water flows,DI,,flow switch
+RV-104,spray valve open,DO,,"both heat sensors of refuge R104, or the handle inside it"
+RV-104,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-104,water flows,DI,,flow switch
+RV-105,spray valve open,DO,,"both heat sensors of refuge R105, or the handle inside it"
+RV-105,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-105,water flows,DI,,flow switch
+RV-106,spray valve open,DO,,"both heat sensors of refuge R106, or the handle inside it"
+RV-106,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-106,water flows,DI,,flow switch
+RV-107,spray valve open,DO,,"both heat sensors of refuge R107, or the handle inside it"
+RV-107,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-107,water flows,DI,,flow switch
+RV-108,spray valve open,DO,,"both heat sensors of refuge R108, or the handle inside it"
+RV-108,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-108,water flows,DI,,flow switch
+RV-109,spray valve open,DO,,"both heat sensors of refuge R109, or the handle inside it"
+RV-109,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-109,water flows,DI,,flow switch
+RV-110,spray valve open,DO,,"both heat sensors of refuge R110, or the handle inside it"
+RV-110,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-110,water flows,DI,,flow switch
+RV-111,spray valve open,DO,,"both heat sensors of refuge R111, or the handle inside it"
+RV-111,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-111,water flows,DI,,flow switch
+RV-112,spray valve open,DO,,"both heat sensors of refuge R112, or the handle inside it"
+RV-112,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-112,water flows,DI,,flow switch
+RV-113,spray valve open,DO,,"both heat sensors of refuge R113, or the handle inside it"
+RV-113,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-113,water flows,DI,,flow switch
+RV-114,spray valve open,DO,,"both heat sensors of refuge R114, or the handle inside it"
+RV-114,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-114,water flows,DI,,flow switch
+RV-115,spray valve open,DO,,"both heat sensors of refuge R115, or the handle inside it"
+RV-115,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-115,water flows,DI,,flow switch
+RV-116,spray valve open,DO,,"both heat sensors of refuge R116, or the handle inside it"
+RV-116,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-116,water flows,DI,,flow switch
+RV-117,spray valve open,DO,,"both heat sensors of refuge R117, or the handle inside it"
+RV-117,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-117,water flows,DI,,flow switch
+RV-118,spray valve open,DO,,"both heat sensors of refuge R118, or the handle inside it"
+RV-118,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-118,water flows,DI,,flow switch
+RV-119,spray valve open,DO,,"both heat sensors of refuge R119, or the handle inside it"
+RV-119,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-119,water flows,DI,,flow switch
+RV-120,spray valve open,DO,,"both heat sensors of refuge R120, or the handle inside it"
+RV-120,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-120,water flows,DI,,flow switch
+RV-121,spray valve open,DO,,"both heat sensors of refuge R121, or the handle inside it"
+RV-121,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-121,water flows,DI,,flow switch
+RV-124,spray valve open,DO,,"both heat sensors of refuge R124, or the handle inside it"
+RV-124,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-124,water flows,DI,,flow switch
+RV-132,spray valve open,DO,,"both heat sensors of refuge R132, or the handle inside it"
+RV-132,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-132,water flows,DI,,flow switch
+RV-133,spray valve open,DO,,"both heat sensors of refuge R133, or the handle inside it"
+RV-133,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-133,water flows,DI,,flow switch
+RV-134,spray valve open,DO,,"both heat sensors of refuge R134, or the handle inside it"
+RV-134,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-134,water flows,DI,,flow switch
+RV-135,spray valve open,DO,,"both heat sensors of refuge R135, or the handle inside it"
+RV-135,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-135,water flows,DI,,flow switch
+RV-136,spray valve open,DO,,"both heat sensors of refuge R136, or the handle inside it"
+RV-136,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-136,water flows,DI,,flow switch
+RV-137,spray valve open,DO,,"both heat sensors of refuge R137, or the handle inside it"
+RV-137,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-137,water flows,DI,,flow switch
+RV-138,spray valve open,DO,,"both heat sensors of refuge R138, or the handle inside it"
+RV-138,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-138,water flows,DI,,flow switch
+RV-139,spray valve open,DO,,"both heat sensors of refuge R139, or the handle inside it"
+RV-139,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-139,water flows,DI,,flow switch
+RV-140,spray valve open,DO,,"both heat sensors of refuge R140, or the handle inside it"
+RV-140,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-140,water flows,DI,,flow switch
+RV-141,spray valve open,DO,,"both heat sensors of refuge R141, or the handle inside it"
+RV-141,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-141,water flows,DI,,flow switch
+RV-143,spray valve open,DO,,"both heat sensors of refuge R143, or the handle inside it"
+RV-143,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-143,water flows,DI,,flow switch
+RV-144,spray valve open,DO,,"both heat sensors of refuge R144, or the handle inside it"
+RV-144,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-144,water flows,DI,,flow switch
+RV-145,spray valve open,DO,,"both heat sensors of refuge R145, or the handle inside it"
+RV-145,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-145,water flows,DI,,flow switch
+RV-146,spray valve open,DO,,"both heat sensors of refuge R146, or the handle inside it"
+RV-146,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-146,water flows,DI,,flow switch
+RV-147,spray valve open,DO,,"both heat sensors of refuge R147, or the handle inside it"
+RV-147,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-147,water flows,DI,,flow switch
+RV-142,spray valve open,DO,,"both heat sensors of refuge R142, or the handle inside it"
+RV-142,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-142,water flows,DI,,flow switch
+WF-26-SPB1A,water valve open,DO,,with the fan
+WF-26-SPB1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-26-SPB1B,water valve open,DO,,with the fan
+WF-26-SPB1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-26-SPB2A,water valve open,DO,,with the fan
+WF-26-SPB2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-26-SPB2B,water valve open,DO,,with the fan
+WF-26-SPB2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC1A,water valve open,DO,,with the fan
+WF-32-NAC1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC1B,water valve open,DO,,with the fan
+WF-32-NAC1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC2A,water valve open,DO,,with the fan
+WF-32-NAC2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC2B,water valve open,DO,,with the fan
+WF-32-NAC2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK1A,water valve open,DO,,with the fan
+WF-22-TNK1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK1B,water valve open,DO,,with the fan
+WF-22-TNK1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK2A,water valve open,DO,,with the fan
+WF-22-TNK2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK2B,water valve open,DO,,with the fan
+WF-22-TNK2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT1A,water valve open,DO,,with the fan
+WF-15-PLT1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT1B,water valve open,DO,,with the fan
+WF-15-PLT1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT2A,water valve open,DO,,with the fan
+WF-15-PLT2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT2B,water valve open,DO,,with the fan
+WF-15-PLT2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-HLD1A,water valve open,DO,,with the fan
+WF-23-HLD1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-HLD1B,water valve open,DO,,with the fan
+WF-23-HLD1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH1A,water valve open,DO,,with the fan
+WF-23-ENH1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH1B,water valve open,DO,,with the fan
+WF-23-ENH1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH2A,water valve open,DO,,with the fan
+WF-23-ENH2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH2B,water valve open,DO,,with the fan
+WF-23-ENH2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH1A,water valve open,DO,,with the fan
+WF-29-VEH1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH1B,water valve open,DO,,with the fan
+WF-29-VEH1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH2A,water valve open,DO,,with the fan
+WF-29-VEH2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH2B,water valve open,DO,,with the fan
+WF-29-VEH2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-FAB1A,water valve open,DO,,with the fan
+WF-23-FAB1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-FAB1B,water valve open,DO,,with the fan
+WF-23-FAB1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-FST1A,water valve open,DO,,with the fan
+WF-29-FST1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-FST1B,water valve open,DO,,with the fan
+WF-29-FST1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTA,water valve open,DO,,with the fan
+WF-29-CSTA,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTB,water valve open,DO,,with the fan
+WF-29-CSTB,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTC,water valve open,DO,,with the fan
+WF-29-CSTC,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTD,water valve open,DO,,with the fan
+WF-29-CSTD,level in the filter low,DI,,"fan runs on, alarm"
+FV-22-S001,order,DO,,"open, shut; stays where it is without power"
+FV-22-S001,open and shut,DI,,not where it should be: trouble signal
+FV-22-S002,order,DO,,"open, shut; stays where it is without power"
+FV-22-S002,open and shut,DI,,not where it should be: trouble signal
+FV-22-S003,order,DO,,"open, shut; stays where it is without power"
+FV-22-S003,open and shut,DI,,not where it should be: trouble signal
+FV-22-S004,order,DO,,"open, shut; stays where it is without power"
+FV-22-S004,open and shut,DI,,not where it should be: trouble signal
+FV-22-S005,order,DO,,"open, shut; stays where it is without power"
+FV-22-S005,open and shut,DI,,not where it should be: trouble signal
+FV-22-S006,order,DO,,"open, shut; stays where it is without power"
+FV-22-S006,open and shut,DI,,not where it should be: trouble signal
+FV-22-S007,order,DO,,"open, shut; stays where it is without power"
+FV-22-S007,open and shut,DI,,not where it should be: trouble signal
+FV-22-S008,order,DO,,"open, shut; stays where it is without power"
+FV-22-S008,open and shut,DI,,not where it should be: trouble signal
+FV-22-S009,order,DO,,"open, shut; stays where it is without power"
+FV-22-S009,open and shut,DI,,not where it should be: trouble signal
+FV-22-S010,order,DO,,"open, shut; stays where it is without power"
+FV-22-S010,open and shut,DI,,not where it should be: trouble signal
+FV-22-S011,order,DO,,"open, shut; stays where it is without power"
+FV-22-S011,open and shut,DI,,not where it should be: trouble signal
+FV-22-S012,order,DO,,"open, shut; stays where it is without power"
+FV-22-S012,open and shut,DI,,not where it should be: trouble signal
+FV-22-S013,order,DO,,"open, shut; stays where it is without power"
+FV-22-S013,open and shut,DI,,not where it should be: trouble signal
+FV-22-S014,order,DO,,"open, shut; stays where it is without power"
+FV-22-S014,open and shut,DI,,not where it should be: trouble signal
+FV-22-S015,order,DO,,"open, shut; stays where it is without power"
+FV-22-S015,open and shut,DI,,not where it should be: trouble signal
+FV-22-S016,order,DO,,"open, shut; stays where it is without power"
+FV-22-S016,open and shut,DI,,not where it should be: trouble signal
+FV-22-S017,order,DO,,"open, shut; stays where it is without power"
+FV-22-S017,open and shut,DI,,not where it should be: trouble signal
+FV-22-S018,order,DO,,"open, shut; stays where it is without power"
+FV-22-S018,open and shut,DI,,not where it should be: trouble signal
+FV-22-S019,order,DO,,"open, shut; stays where it is without power"
+FV-22-S019,open and shut,DI,,not where it should be: trouble signal
+FV-22-S020,order,DO,,"open, shut; stays where it is without power"
+FV-22-S020,open and shut,DI,,not where it should be: trouble signal
+FV-22-S021,order,DO,,"open, shut; stays where it is without power"
+FV-22-S021,open and shut,DI,,not where it should be: trouble signal
+FV-22-S022,order,DO,,"open, shut; stays where it is without power"
+FV-22-S022,open and shut,DI,,not where it should be: trouble signal
+FV-22-S023,order,DO,,"open, shut; stays where it is without power"
+FV-22-S023,open and shut,DI,,not where it should be: trouble signal
+FV-22-S024,order,DO,,"open, shut; stays where it is without power"
+FV-22-S024,open and shut,DI,,not where it should be: trouble signal
+FV-22-S025,order,DO,,"open, shut; stays where it is without power"
+FV-22-S025,open and shut,DI,,not where it should be: trouble signal
+FV-22-S026,order,DO,,"open, shut; stays where it is without power"
+FV-22-S026,open and shut,DI,,not where it should be: trouble signal
+FV-22-S027,order,DO,,"open, shut; stays where it is without power"
+FV-22-S027,open and shut,DI,,not where it should be: trouble signal
+FV-22-S028,order,DO,,"open, shut; stays where it is without power"
+FV-22-S028,open and shut,DI,,not where it should be: trouble signal
+FV-22-S029,order,DO,,"open, shut; stays where it is without power"
+FV-22-S029,open and shut,DI,,not where it should be: trouble signal
+FV-22-S030,order,DO,,"open, shut; stays where it is without power"
+FV-22-S030,open and shut,DI,,not where it should be: trouble signal
+FV-22-S031,order,DO,,"open, shut; stays where it is without power"
+FV-22-S031,open and shut,DI,,not where it should be: trouble signal
+FV-22-S032,order,DO,,"open, shut; stays where it is without power"
+FV-22-S032,open and shut,DI,,not where it should be: trouble signal
+FV-22-S033,order,DO,,"open, shut; stays where it is without power"
+FV-22-S033,open and shut,DI,,not where it should be: trouble signal
+FV-22-S034,order,DO,,"open, shut; stays where it is without power"
+FV-22-S034,open and shut,DI,,not where it should be: trouble signal
+FV-22-S035,order,DO,,"open, shut; stays where it is without power"
+FV-22-S035,open and shut,DI,,not where it should be: trouble signal
+FV-22-S036,order,DO,,"open, shut; stays where it is without power"
+FV-22-S036,open and shut,DI,,not where it should be: trouble signal
+FV-22-S037,order,DO,,"open, shut; stays where it is without power"
+FV-22-S037,open and shut,DI,,not where it should be: trouble signal
+FV-22-S038,order,DO,,"open, shut; stays where it is without power"
+FV-22-S038,open and shut,DI,,not where it should be: trouble signal
+FV-22-S039,order,DO,,"open, shut; stays where it is without power"
+FV-22-S039,open and shut,DI,,not where it should be: trouble signal
+FV-22-S040,order,DO,,"open, shut; stays where it is without power"
+FV-22-S040,open and shut,DI,,not where it should be: trouble signal
+FV-22-S041,order,DO,,"open, shut; stays where it is without power"
+FV-22-S041,open and shut,DI,,not where it should be: trouble signal
+FV-22-P001,order,DO,,"open, shut; stays where it is without power"
+FV-22-P001,open and shut,DI,,not where it should be: trouble signal
+FV-22-M001,order,DO,,"open, shut; stays where it is without power"
+FV-22-M001,open and shut,DI,,not where it should be: trouble signal
+FV-22-P002,order,DO,,"open, shut; stays where it is without power"
+FV-22-P002,open and shut,DI,,not where it should be: trouble signal
+FV-22-P003,order,DO,,"open, shut; stays where it is without power"
+FV-22-P003,open and shut,DI,,not where it should be: trouble signal
+FV-22-P004,order,DO,,"open, shut; stays where it is without power"
+FV-22-P004,open and shut,DI,,not where it should be: trouble signal
+FV-22-P005,order,DO,,"open, shut; stays where it is without power"
+FV-22-P005,open and shut,DI,,not where it should be: trouble signal
+FV-22-M002,order,DO,,"open, shut; stays where it is without power"
+FV-22-M002,open and shut,DI,,not where it should be: trouble signal
+FV-22-P006,order,DO,,"open, shut; stays where it is without power"
+FV-22-P006,open and shut,DI,,not where it should be: trouble signal
+FV-22-P007,order,DO,,"open, shut; stays where it is without power"
+FV-22-P007,open and shut,DI,,not where it should be: trouble signal
+FV-22-P008,order,DO,,"open, shut; stays where it is without power"
+FV-22-P008,open and shut,DI,,not where it should be: trouble signal
+FV-22-P009,order,DO,,"open, shut; stays where it is without power"
+FV-22-P009,open and shut,DI,,not where it should be: trouble signal
+FV-22-P010,order,DO,,"open, shut; stays where it is without power"
+FV-22-P010,open and shut,DI,,not where it should be: trouble signal
+FV-22-P011,order,DO,,"open, shut; stays where it is without power"
+FV-22-P011,open and shut,DI,,not where it should be: trouble signal
+FV-22-M003,order,DO,,"open, shut; stays where it is without power"
+FV-22-M003,open and shut,DI,,not where it should be: trouble signal
+FV-22-P012,order,DO,,"open, shut; stays where it is without power"
+FV-22-P012,open and shut,DI,,not where it should be: trouble signal
+FV-22-P013,order,DO,,"open, shut; stays where it is without power"
+FV-22-P013,open and shut,DI,,not where it should be: trouble signal
+FV-22-P014,order,DO,,"open, shut; stays where it is without power"
+FV-22-P014,open and shut,DI,,not where it should be: trouble signal
+FV-22-M004,order,DO,,"open, shut; stays where it is without power"
+FV-22-M004,open and shut,DI,,not where it should be: trouble signal
+FV-22-P015,order,DO,,"open, shut; stays where it is without power"
+FV-22-P015,open and shut,DI,,not where it should be: trouble signal
+FV-22-P016,order,DO,,"open, shut; stays where it is without power"
+FV-22-P016,open and shut,DI,,not where it should be: trouble signal
+FV-22-P017,order,DO,,"open, shut; stays where it is without power"
+FV-22-P017,open and shut,DI,,not where it should be: trouble signal
+FV-22-P018,order,DO,,"open, shut; stays where it is without power"
+FV-22-P018,open and shut,DI,,not where it should be: trouble signal
+FV-22-M005,order,DO,,"open, shut; stays where it is without power"
+FV-22-M005,open and shut,DI,,not where it should be: trouble signal
+FV-22-P019,order,DO,,"open, shut; stays where it is without power"
+FV-22-P019,open and shut,DI,,not where it should be: trouble signal
+FV-22-P020,order,DO,,"open, shut; stays where it is without power"
+FV-22-P020,open and shut,DI,,not where it should be: trouble signal
+FV-22-P021,order,DO,,"open, shut; stays where it is without power"
+FV-22-P021,open and shut,DI,,not where it should be: trouble signal
+FV-22-P022,order,DO,,"open, shut; stays where it is without power"
+FV-22-P022,open and shut,DI,,not where it should be: trouble signal
+FV-22-P023,order,DO,,"open, shut; stays where it is without power"
+FV-22-P023,open and shut,DI,,not where it should be: trouble signal
+FV-22-P024,order,DO,,"open, shut; stays where it is without power"
+FV-22-P024,open and shut,DI,,not where it should be: trouble signal
+FV-22-P025,order,DO,,"open, shut; stays where it is without power"
+FV-22-P025,open and shut,DI,,not where it should be: trouble signal
+FV-22-P026,order,DO,,"open, shut; stays where it is without power"
+FV-22-P026,open and shut,DI,,not where it should be: trouble signal
+FV-22-P027,order,DO,,"open, shut; stays where it is without power"
+FV-22-P027,open and shut,DI,,not where it should be: trouble signal
+FV-22-P028,order,DO,,"open, shut; stays where it is without power"
+FV-22-P028,open and shut,DI,,not where it should be: trouble signal
+FV-22-P029,order,DO,,"open, shut; stays where it is without power"
+FV-22-P029,open and shut,DI,,not where it should be: trouble signal
+FV-22-P030,order,DO,,"open, shut; stays where it is without power"
+FV-22-P030,open and shut,DI,,not where it should be: trouble signal
+FV-22-M006,order,DO,,"open, shut; stays where it is without power"
+FV-22-M006,open and shut,DI,,not where it should be: trouble signal
+FV-22-P031,order,DO,,"open, shut; stays where it is without power"
+FV-22-P031,open and shut,DI,,not where it should be: trouble signal
+FV-22-P032,order,DO,,"open, shut; stays where it is without power"
+FV-22-P032,open and shut,DI,,not where it should be: trouble signal
+FV-22-P033,order,DO,,"open, shut; stays where it is without power"
+FV-22-P033,open and shut,DI,,not where it should be: trouble signal
+FV-22-P034,order,DO,,"open, shut; stays where it is without power"
+FV-22-P034,open and shut,DI,,not where it should be: trouble signal
+FV-22-P035,order,DO,,"open, shut; stays where it is without power"
+FV-22-P035,open and shut,DI,,not where it should be: trouble signal
+FV-22-P036,order,DO,,"open, shut; stays where it is without power"
+FV-22-P036,open and shut,DI,,not where it should be: trouble signal
+FV-22-P037,order,DO,,"open, shut; stays where it is without power"
+FV-22-P037,open and shut,DI,,not where it should be: trouble signal
+FV-22-P038,order,DO,,"open, shut; stays where it is without power"
+FV-22-P038,open and shut,DI,,not where it should be: trouble signal
+FV-22-P039,order,DO,,"open, shut; stays where it is without power"
+FV-22-P039,open and shut,DI,,not where it should be: trouble signal
+FV-22-P040,order,DO,,"open, shut; stays where it is without power"
+FV-22-P040,open and shut,DI,,not where it should be: trouble signal
+FV-22-P041,order,DO,,"open, shut; stays where it is without power"
+FV-22-P041,open and shut,DI,,not where it should be: trouble signal
+FV-22-M007,order,DO,,"open, shut; stays where it is without power"
+FV-22-M007,open and shut,DI,,not where it should be: trouble signal
+FP-22-1,suction valve not open,DI,,trouble signal
+FP-22-1,suction pressure,AI,kPa,
+FP-22-2,suction valve not open,DI,,trouble signal
+FP-22-2,suction pressure,AI,kPa,
+FP-22-3,suction valve not open,DI,,trouble signal
+FP-22-3,suction pressure,AI,kPa,
+FP-22-4,suction valve not open,DI,,trouble signal
+FP-22-4,suction pressure,AI,kPa,
+PT-22-S,pressure in the hall fire main,AI,bar,under 5.5: jockey pump runs; under 4.5: next fire pump starts
+PT-22-P,pressure in the hall fire main,AI,bar,under 5.5: jockey pump runs; under 4.5: next fire pump starts
+FQ-22-S,flow in the test line,AI,L/min,
+FQ-22-P,flow in the test line,AI,L/min,
 GA-06-1,"hydrogen in HXU-17-S, sensor 1",AI,%,FA-PRP-2-035; the three of a unit vote as neighbours; copy to HXU-17-S AT-1.1
 GA-06-1,"hydrogen in HXU-17-S, sensor 2",AI,%,FA-PRP-2-036; the three of a unit vote as neighbours; copy to HXU-17-S AT-1.2
 GA-06-1,"hydrogen in HXU-17-S, sensor 3",AI,%,FA-PRP-2-037; the three of a unit vote as neighbours; copy to HXU-17-S AT-1.3
@@ -1014,21 +1704,9 @@ GA-06-2,fault,DI,,the detector counts as tripped
 DV-32-1,open,DO,,over the fire alarm panel
 DV-32-1,water flows,DI,,over the fire alarm panel
 DV-32-1,valve not open,DI,,over the fire alarm panel
-DV-32-2,open,DO,,over the fire alarm panel
-DV-32-2,water flows,DI,,over the fire alarm panel
-DV-32-2,valve not open,DI,,over the fire alarm panel
-DV-32-3,open,DO,,over the fire alarm panel
-DV-32-3,water flows,DI,,over the fire alarm panel
-DV-32-3,valve not open,DI,,over the fire alarm panel
 DV-32-4,open,DO,,over the fire alarm panel
 DV-32-4,water flows,DI,,over the fire alarm panel
 DV-32-4,valve not open,DI,,over the fire alarm panel
-DV-32-5,open,DO,,over the fire alarm panel
-DV-32-5,water flows,DI,,over the fire alarm panel
-DV-32-5,valve not open,DI,,over the fire alarm panel
-DV-32-6,open,DO,,over the fire alarm panel
-DV-32-6,water flows,DI,,over the fire alarm panel
-DV-32-6,valve not open,DI,,over the fire alarm panel
 DV-30-1,open,DO,,over the fire alarm panel
 DV-30-1,water flows,DI,,over the fire alarm panel
 DV-30-1,valve not open,DI,,over the fire alarm panel
@@ -1120,6 +1798,10 @@ GA-06-3,oxygen at FA-JMP-1-061,AI,%,at the helium cold boxes and compressors
 GA-06-3,oxygen at FA-JMP-1-062,AI,%,at the helium cold boxes and compressors
 GA-06-3,oxygen at FA-JMP-1-063,AI,%,switch room: nitrogen takes the air away
 GA-06-3,oxygen at FA-JMP-1-064,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-JMP-1-065,AI,%,"at the foot of the bottles of helium and xenon, set M: heavier than air"
+GA-06-3,oxygen at FA-JMP-1-066,AI,%,"at the foot of the bottles of helium and xenon, set M: heavier than air"
+GA-06-3,oxygen at FA-JMP-1-067,AI,%,beside the pit: helium with xenon gathers low
+GA-06-3,oxygen at FA-JMP-1-068,AI,%,beside the pit: helium with xenon gathers low
 GA-06-3,oxygen at FA-ENS-1-021,AI,%,at 1.5 m: helium or nitrogen takes the air away
 GA-06-3,oxygen at FA-ENS-1-022,AI,%,at 1.5 m: helium or nitrogen takes the air away
 GA-06-3,oxygen at FA-ENS-1-023,AI,%,at 1.5 m: helium or nitrogen takes the air away
@@ -1219,3 +1901,41 @@ GR-B1,"oxygen at the bottles, side B",AI,%,horn and lamp under 19.5 %
 GR-A1,"leak between the plates of the sodium shaft, starboard",DI,,behind the shield tank
 GR-B1,"leak between the plates of the sodium shaft, port",DI,,behind the shield tank
 GA-06-3,oxygen at the floor hatch of the reactor hall,AI,%,argon sinks to the cistern; horn and lamp under 19.5 %
+PT-35-1,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-2,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-3,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-4,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-5,pressure in the cistern,AI,kPa,"two of three over 115: all ways shut, alarm"
+PT-35-6,pressure in the cistern,AI,kPa,"two of three over 115: all ways shut, alarm"
+PT-35-7,pressure in the cistern,AI,kPa,"two of three over 115: all ways shut, alarm"
+XV-35-14,shut,DI,,
+RF-35,"cover at the hull gone, wire broken, 1 to 4",DI,,
+FACP-06R,"FAX-PL-1: fire in the reactor hall, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-1: fire in the reactor hall, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-2: fire in the heat exchanger hall forward, starboard, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-2: fire in the heat exchanger hall forward, starboard, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-3: fire in the heat exchanger hall forward, port, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-3: fire in the heat exchanger hall forward, port, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-4: fire in the heat exchanger hall aft, starboard, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-4: fire in the heat exchanger hall aft, starboard, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-5: fire in the heat exchanger hall aft, port, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-5: fire in the heat exchanger hall aft, port, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-6: fire in the battery room 06RC09, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-6: fire in the battery room 06RC09, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-7: fire in the battery room 06RC08, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-7: fire in the battery room 06RC08, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,FAX-PL-1: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-2: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-3: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-4: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-5: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-6: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-7: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-FP-1: start order of a fire pump,DO,,"hard wire to set C, C-740: supply and return fans stop while the ship hangs on one fuel cell unit; smoke fans stay"
+FACP-06R,FAX-FP-2: start order of a fire pump,DO,,"hard wire to set E, E-720: supply and return fans stop while the ship hangs on one fuel cell unit; smoke fans stay"
+PA-25-1,open,DO,,"second step of a sampling unit, two flame detectors, or the handle"
+PA-25-1,position,DI,,
+PA-25-1,air in the empty pipes,AI,bar,falls: a head or a pipe is open
+PA-25-2,open,DO,,"second step of a sampling unit, two flame detectors, or the handle"
+PA-25-2,position,DI,,
+PA-25-2,air in the empty pipes,AI,bar,falls: a head or a pipe is open

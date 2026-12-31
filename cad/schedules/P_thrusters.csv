@@ -1,0 +1,51 @@
+﻿what,name,x,y,z,direction of the gas x,y,z,thrust kN,size,state
+bell,BSU up1,30.187,464.0,17.161,0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSU up2,30.187,460.0,17.161,0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSU out,32.961,462.0,14.187,0.94,0.0,0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSU fwd,30.644,467.945,15.044,0.324,0.889,0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSL up1,30.187,464.0,-17.161,0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSL up2,30.187,460.0,-17.161,0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSL out,32.961,462.0,-14.187,0.94,0.0,-0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BSL fwd,30.644,467.945,-15.044,0.324,0.889,-0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPU up1,-30.187,464.0,17.161,-0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPU up2,-30.187,460.0,17.161,-0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPU out,-32.961,462.0,14.187,-0.94,0.0,0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPU fwd,-30.644,467.945,15.044,-0.324,0.889,0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPL up1,-30.187,464.0,-17.161,-0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPL up2,-30.187,460.0,-17.161,-0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPL out,-32.961,462.0,-14.187,-0.94,0.0,-0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,BPL fwd,-30.644,467.945,-15.044,-0.324,0.889,-0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSU up1,86.487,-440.0,40.561,0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSU up2,86.487,-444.0,40.561,0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSU out,89.261,-442.0,37.587,0.94,0.0,0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSU fwd,86.944,-436.055,38.444,0.324,0.889,0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSU aft,86.944,-447.945,38.444,0.324,-0.889,0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSL up1,86.487,-440.0,-41.661,0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSL up2,86.487,-444.0,-41.661,0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSL out,89.261,-442.0,-38.687,0.94,0.0,-0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSL fwd,86.944,-436.055,-39.544,0.324,0.889,-0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SSL aft,86.944,-447.945,-39.544,0.324,-0.889,-0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPU up1,-86.487,-440.0,40.561,-0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPU up2,-86.487,-444.0,40.561,-0.342,0.0,0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPU out,-89.261,-442.0,37.587,-0.94,0.0,0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPU fwd,-86.944,-436.055,38.444,-0.324,0.889,0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPU aft,-86.944,-447.945,38.444,-0.324,-0.889,0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPL up1,-86.487,-440.0,-41.661,-0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPL up2,-86.487,-444.0,-41.661,-0.342,0.0,-0.94,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPL out,-89.261,-442.0,-38.687,-0.94,0.0,-0.342,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPL fwd,-86.944,-436.055,-39.544,-0.324,0.889,-0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+bell,SPL aft,-86.944,-447.945,-39.544,-0.324,-0.889,-0.324,15.0,"mouth 2.30 m, 0.1 m behind the point",in the 3D model
+hand valve,"pod BSU, both gases, bell aft",29.0,462.0,13.4,,,,,,locked shut
+hand valve,"pod BSL, both gases, bell aft",29.0,462.0,-13.4,,,,,,locked shut
+hand valve,"pod BPU, both gases, bell aft",-29.0,462.0,13.4,,,,,,locked shut
+hand valve,"pod BPL, both gases, bell aft",-29.0,462.0,-13.4,,,,,,locked shut
+pump,JPO-32-S1,35.6,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
+pump,JPO-32-S2,34.2,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
+pump,JPH-32-S1,55.0,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
+pump,JPH-32-S2,56.4,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
+hole,every hole: P_thruster_holes.csv,,,,,,,,,for set S
+pump,JPO-32-P1,-35.6,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
+pump,JPO-32-P2,-34.2,-280.6,-35.2,,,,,0.6 x 0.6 x 1.0,8 kW
+pump,JPH-32-P1,-55.0,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
+pump,JPH-32-P2,-56.4,-246.3,-35.2,,,,,0.6 x 0.6 x 1.0,18 kW
+hole,every hole: P_thruster_holes.csv,,,,,,,,,for set S

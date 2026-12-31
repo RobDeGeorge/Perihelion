@@ -1,0 +1,19 @@
+tag,what,range,does
+LMX-26-S,"Exchanger of the lead pump motors, starboard: flow, water in and out","L/s, degC",Alarm at 48 degC; no water: pumps of the lead run down
+LMX-26-P,"Exchanger of the lead pump motors, port: flow, water in and out","L/s, degC",Alarm at 48 degC; no water: pumps of the lead run down
+AQ-26-S1,"Oxygen, argon and xenon over the floor of the motor room, starboard",%,"Under 19.5 % oxygen or 1 % argon or xenon: alarm, supply stays on, return shuts, nobody goes in"
+AQ-26-S2,"Oxygen, argon and xenon over the floor of the motor room, starboard",%,"Under 19.5 % oxygen or 1 % argon or xenon: alarm, supply stays on, return shuts, nobody goes in"
+AQ-26-P1,"Oxygen, argon and xenon over the floor of the motor room, port",%,"Under 19.5 % oxygen or 1 % argon or xenon: alarm, supply stays on, return shuts, nobody goes in"
+AQ-26-P2,"Oxygen, argon and xenon over the floor of the motor room, port",%,"Under 19.5 % oxygen or 1 % argon or xenon: alarm, supply stays on, return shuts, nobody goes in"
+AH-29-S1,"Hydrogen under the hall floor, starboard, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-S2,"Hydrogen under the hall floor, starboard, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-S3,"Hydrogen under the hall floor, starboard, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-S4,"Hydrogen under the hall floor, starboard, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-P1,"Hydrogen under the hall floor, port, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-P2,"Hydrogen under the hall floor, port, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-P3,"Hydrogen under the hall floor, port, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AH-29-P4,"Hydrogen under the hall floor, port, highest point",% of the lower limit,"10: alarm; 25: LH-31 shuts and empties, nobody in; both spaces have it"
+AP-29-S,"Argon, xenon, lead dust and heat at the drains, starboard","%, mg/m3, degC",Alarm; supply and return shut
+AP-29-P,"Argon, xenon, lead dust and heat at the drains, port","%, mg/m3, degC",Alarm; supply and return shut
+TT-15-LM,Shield tank before a burn,degC,Over 30: no permit for a burn
+IL-LM-1,Length of a burn,days,"Alarm at 28, end at 30"

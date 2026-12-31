@@ -40,7 +40,7 @@ D-03-34,03RP03 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-03-35,03RP04 Observation room,1.10,2.15,45 min,W2,SD1,P,HW2
 D-03-36,03RP05 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-03-37,03RP06 Observation room,1.10,2.15,45 min,W2,SD1,P,HW2
-D-03-38,03RS01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-03-38,03RS01 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-03-39,03RS02 Observation room,1.10,2.15,45 min,W2,SD1,P,HW2
 D-03-40,03RS03 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-03-41,03RS04 Observation room,1.10,2.15,45 min,W2,SD1,P,HW2
@@ -307,20 +307,20 @@ D-06-35,06RK10 Long store,1.10,2.15,45 min,W2,SD1,P2,HW3
 D-06-36,06RP01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-37,06RP02 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-38,06RP03 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-39,06RP04 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-39,06RP04 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-06-40,06RP05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-41,06RP06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-42,06RP07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-43,06RP08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-42,06RP07 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
+D-06-43,06RP08 Suit store,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-44,06RP09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-45,06RS01 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-46,06RS02 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-47,06RS03 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-48,06RS04 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-48,06RS04 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-06-49,06RS05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-50,06RS06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-51,06RS07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
-D-06-52,06RS08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-51,06RS07 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
+D-06-52,06RS08 First aid,1.10,2.15,45 min,W2,SD1,P,HW2
 D-06-53,06RS09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-06-54,06RV04 Aft riser,1.10,2.15,90 min,W3,SD1,C,HW4
 D-06-55,06TA01 Office,1.10,2.15,45 min,W2,SD1,P,HW2
@@ -357,11 +357,11 @@ D-06-85,06TK02 Corner lounge,1.10,2.15,45 min,W2,SD1,P,HW2
 D-06-86,06TK03 Corner lounge,1.10,2.15,45 min,W2,SD1,P,HW2
 D-06-87,06TK04 Corner lounge,1.10,2.15,45 min,W2,SD1,P,HW2
 D-06-88,06TP01 Office,1.10,2.15,45 min,W2,SD1,P,HW2
-D-06-89,06TP02 Briefing room,1.10,2.15,45 min,W2,SD1,P,HW2
+D-06-89,06TP02 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-06-90,06TP03 Computer room,1.10,2.15,90 min,W3,SD1,S,HW4
 D-06-91,06TP04 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-06-92,06TS01 Office,1.10,2.15,45 min,W2,SD1,P,HW2
-D-06-93,06TS02 Briefing room,1.10,2.15,45 min,W2,SD1,P,HW2
+D-06-93,06TS02 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-06-94,06TS03 Computer room,1.10,2.15,90 min,W3,SD1,S,HW4
 D-06-95,06TS04 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-06-96,06TV01 Wet riser,1.10,2.15,90 min,W3,SD1,S2,HW4
@@ -377,6 +377,9 @@ D-06-105,Lift 1 aft,1.30,2.15,90 min,W3,LD1,-,HW6
 D-06-106,Lift 2 aft,1.30,2.15,90 min,W3,LD1,-,HW6
 D-06-107,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-06-108,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-06-109,06RC08 Plant room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-110,06RC21 Plant room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-06-111,Stairs T,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-07-01,07TA01 Officer cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-07-02,07TA02 Officer cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-07-03,07TA03 Office,1.10,2.15,45 min,W2,SD1,P,HW2
@@ -427,6 +430,7 @@ D-07-47,Stairs B,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-07-48,Stairs C,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-07-49,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-07-50,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-07-51,Stairs T,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-08-01,08TA01 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-08-02,08TA02 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-08-03,08TA03 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
@@ -491,6 +495,7 @@ D-08-61,Stairs B,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-08-62,Stairs C,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-08-63,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-08-64,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-08-65,Stairs T,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-09-01,09TA01 Hydroponics,1.10,2.15,45 min,W2,SD1,P,HW3
 D-09-02,09TA02 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-09-03,09TC01 Storm shelter,1.10,2.15,45 min,W4,SD1,S,HW9
@@ -549,6 +554,7 @@ D-09-55,Stairs B,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-09-56,Stairs C,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-09-57,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-09-58,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-09-59,Stairs T,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-10-01,10TA01 Medbay,1.10,2.15,45 min,W2,SD1,P,HW2
 D-10-02,10TA02 Laboratory,1.10,2.15,45 min,W2,SD1,P,HW2
 D-10-03,10TA03 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
@@ -629,6 +635,8 @@ D-10-77,Stairs B,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-10-78,Stairs C,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-10-79,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-10-80,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-10-81,10TC47 Pump room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-10-82,Stairs T,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-11-01,11TA01 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-11-02,11TA02 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
 D-11-03,11TA03 Crew cabin,1.10,2.15,45 min,W2,SD1,P,HW1
@@ -913,6 +921,7 @@ D-13-97,Stairs B,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-13-98,Stairs C,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-13-99,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-13-100,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-13-101,13TK15 Winter garden,1.10,2.15,45 min,W2,SD1,P,HW2
 D-14-01,Stairs Q,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-14-02,Stairs A,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-14-03,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
@@ -1135,8 +1144,8 @@ D-23-201,Docking port starboard,1.60,2.15,none,H1,PH1,-,HW8
 D-23-202,Docking port port,1.60,2.15,none,H1,PH1,-,HW8
 D-23-203,Engine one,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-204,Engine two,1.60,2.40,45 min,W2,HG1,-,HW11
-D-23-205,Reactor hall,1.60,2.40,none,W2,OP1,-,
-D-23-206,Reactor hall,1.60,2.40,none,W2,OP1,-,
+D-23-205,Reactor hall,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-206,Reactor hall,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-207,Cargo bay 1,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-208,Cargo bay 1,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-209,Cargo bay 2,1.60,2.40,45 min,W2,HG1,-,HW11
@@ -1149,20 +1158,31 @@ D-23-215,Cargo bay 5,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-216,Cargo bay 5,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-217,Cargo bay 6,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-218,Cargo bay 6,1.60,2.40,45 min,W2,HG1,-,HW11
-D-23-219,Fabrication,1.60,2.40,none,W2,OP1,-,
-D-23-220,Fabrication,1.60,2.40,none,W2,OP1,-,
-D-23-221,Garden,1.60,2.40,none,W2,OP1,-,
-D-23-222,Garden,1.60,2.40,none,W2,OP1,-,
-D-23-223,Garden,1.60,2.40,none,W2,OP1,-,
-D-23-224,Garden,1.60,2.40,none,W2,OP1,-,
-D-23-225,Cargo hold,1.60,2.40,none,W2,OP1,-,
-D-23-226,Cargo hold,1.60,2.40,none,W2,OP1,-,
-D-23-227,Listening bay,1.60,2.40,none,W2,OP1,-,
-D-23-228,Observatory,1.60,2.40,none,W2,OP1,-,
+D-23-219,Fabrication,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-220,Fabrication,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-221,Garden,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-222,Garden,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-223,Garden,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-224,Garden,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-225,Cargo hold,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-226,Cargo hold,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-227,Listening bay,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-228,Observatory,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-229,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
 D-23-230,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
-D-23-231,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
-D-23-232,Jump drive,1.60,2.40,45 min,W2,HG1,-,HW11
+D-23-231,Jump drive,1.60,2.40,45 min,W2,HG1,"1 leaf, aft",HW11
+D-23-232,Jump drive,1.60,2.40,45 min,W2,HG1,"1 leaf, aft",HW11
+D-23-233,23EN05 Repair shop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-234,23EN06 Repair shop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-235,23EN108 Repair shop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-236,23EN109 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-237,23EN114 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-238,23EN115 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-239,23EN116 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-240,23EN15 Warehouse,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-241,23EN16 Warehouse,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-242,23EN96 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-23-243,23EN97 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-01,24EK01 Lookout,1.10,2.15,45 min,W2,SD1,P,HW2
 D-24-02,24EK02 Lookout,1.10,2.15,45 min,W2,SD1,P,HW2
 D-24-03,24EK03 Small store,1.10,2.15,45 min,W2,SD1,P2,HW3
@@ -1358,25 +1378,25 @@ D-24-192,24EN98 Harvest room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-193,24EN99 Harvest room,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-194,24EP01 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-195,24EP02 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-196,24EP03 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-196,24EP03 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-197,24EP04 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-198,24EP05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-198,24EP05 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-199,24EP06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-200,24EP07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-201,24EP08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-201,24EP08 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-202,24EP09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-203,24EP10 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-203,24EP10 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-204,24EP11 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-24-205,24ES01 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-206,24ES02 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-207,24ES03 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-207,24ES03 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-208,24ES04 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-209,24ES05 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-209,24ES05 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-210,24ES06 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
 D-24-211,24ES07 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-212,24ES08 Workshop,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-212,24ES08 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-213,24ES09 Stores,1.10,2.15,45 min,W2,SD1,P,HW3
-D-24-214,24ES10 Machinery room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-214,24ES10 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-24-215,24ES11 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-24-216,24EV01 Wet riser,1.10,2.15,90 min,W3,SD1,S2,HW4
 D-24-217,24EV02 Power riser,0.80,2.15,90 min,W3,SD2,C,HW4
@@ -1399,6 +1419,16 @@ D-24-233,Stairs HS,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-24-234,Stairs HP,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-24-235,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-24-236,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
+D-24-237,24EN05 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-238,24EN06 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-239,24EN131 Chiller room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-240,24EN133 Water plant,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-241,24EN136 Recycling plant,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-242,24EN137 Recycling plant,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-243,24EN138 Chiller room,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-244,24EN15 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-245,24EN16 Parts store,1.10,2.15,45 min,W2,SD1,P,HW3
+D-24-246,24EN47 Crop hall,1.10,2.15,45 min,W2,SD1,P,HW3
 D-25-01,Stairs KS,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-25-02,Stairs KP,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-25-03,Stairs HS,1.10,2.15,90 min,W3,SS1,S2,HW5
@@ -1412,8 +1442,8 @@ D-29-06,Stairs KP,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-29-07,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-29-08,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-29-09,Fore stores,1.60,2.40,45 min,W2,HG1,-,HW11
-D-29-10,Ground vehicles,1.60,2.40,none,W2,OP1,-,
-D-29-11,Fighter spares,1.60,2.40,none,W2,OP1,-,
+D-29-10,Ground vehicles,1.60,2.40,45 min,W2,HG1,-,HW11
+D-29-11,Fighter spares,1.60,2.40,45 min,W2,HG1,-,HW11
 D-29-12,Vehicle hold,1.60,2.40,45 min,W2,HG1,-,HW11
 D-29-13,Vehicle hold,1.60,2.40,45 min,W2,HG1,-,HW11
 D-29-14,Cold store,1.60,2.40,45 min,W2,HG1,-,HW11
@@ -1464,7 +1494,7 @@ D-36-01,36HA01 Lounge,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-02,36HA02 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-03,36HA03 Lounge,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-04,36HA04 Office,1.10,2.15,45 min,W2,SD1,P,HW2
-D-36-05,36HF01 Lounge,1.10,2.15,45 min,W2,SD1,P,HW2
+D-36-05,36HF01 Escape pods,1.10,2.15,45 min,W2,SD1,P,HW9
 D-36-06,36HF02 Briefing room,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-07,36HF03 Office,1.10,2.15,45 min,W2,SD1,P,HW2
 D-36-08,36HM01 Washroom,1.10,2.15,45 min,W2,SD1,P,HW7
@@ -1481,12 +1511,12 @@ D-36-18,Stairs A,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-36-19,Stairs D,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-36-20,Lift 1 fore,1.30,2.15,90 min,W3,LD1,-,HW6
 D-36-21,Lift 2 fore,1.30,2.15,90 min,W3,LD1,-,HW6
-D-36-22,Flight control,1.60,2.40,none,W2,OP1,-,
-D-36-23,Flight control,1.60,2.40,none,W2,OP1,-,
+D-36-22,Flight control,1.60,2.40,45 min,W2,HG1,-,HW11
+D-36-23,Flight control,1.60,2.40,45 min,W2,HG1,-,HW11
 D-38-01,Stairs F,1.10,2.15,90 min,W3,SS1,S2,HW5
 D-38-02,"Bay A, outer opening",9.00,6.00,none,PB1,OP2,-,
-D-38-03,Corridor to bay A,1.60,2.40,none,PB1,PD1,-,HW10
-D-38-04,Corridor to bay B,1.60,2.40,none,PB1,PD1,-,HW10
+D-38-03,Corridor to bay A,1.60,2.40,none,PB1,HG1,-,HW11
+D-38-04,Corridor to bay B,1.60,2.40,none,PB1,HG1,-,HW11
 D-38-05,"Bay B, outer opening",9.00,6.00,none,PB1,OP2,-,
 D-38-06,Ready room to bay A,1.60,2.40,none,PB1,PD1,-,HW10
 D-38-07,Ready room to bay B,1.60,2.40,none,PB1,PD1,-,HW10
@@ -1496,19 +1526,40 @@ D-38-10,Hangar workshop to bay A,6.00,4.20,none,PB1,PD2,-,HW10
 D-38-11,Hangar workshop to bay B,6.00,4.20,none,PB1,PD2,-,HW10
 D-38-12,"Bay A, outer opening",9.00,6.00,none,PB1,OP2,-,
 D-38-13,"Bay B, outer opening",9.00,6.00,none,PB1,OP2,-,
-D-38-14,Corridor to bay A,1.60,2.40,none,PB1,PD1,-,HW10
-D-38-15,Corridor to bay B,1.60,2.40,none,PB1,PD1,-,HW10
+D-38-14,Corridor to bay A,1.60,2.40,none,PB1,HG1,-,HW11
+D-38-15,Corridor to bay B,1.60,2.40,none,PB1,HG1,-,HW11
+D-38-16,Stairs A,1.08,2.15,90 min,W3,HG3,-,HW11
+D-38-17,Stairs D,1.08,2.15,90 min,W3,HG3,-,HW11
+D-38-18,Lobby of stairs A to the Ready room,1.60,2.40,none,W2,OP1,-,
+D-38-19,Passage of stairs D to the Hangar workshop,1.08,2.40,none,W2,HG3,-,HW11
+PD-23-R1,23EN40 to 23EN32,1.10,2.15,45 min,PB1,RD1,-,HW10
+PD-23-R2,23EN46 to 23EN33,1.10,2.15,45 min,PB1,RD1,-,HW10
+PD-24-R1,24EN40 to 24EN32,1.10,2.15,45 min,PB1,RD1,-,HW10
+PD-24-R2,24EN48 to 24EN33,1.10,2.15,45 min,PB1,RD1,-,HW10
+RO-23-1,23EN97 to 23EN98,1.10,2.15,-,W1,RO1,-,-
+RO-13-1,13TK15 to 13TK13,1.10,2.15,-,W1,RO1,-,-
 HD-13-1,"Shield tank, tunnel",1.83,2.44,45 min,W2,HG1,-,HW11
 HD-17-1,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-17-2,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
+HD-17-4,"Lock, propellant hall to oxygen room",1.83,2.44,90 min,W3,HG1,-,HW11
+HD-17-5,"Lock, propellant hall to oxygen room",1.83,2.44,90 min,W3,HG1,-,HW11
 HD-23-1,Nacelle drive,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-10,Reactor hall,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-11,Reactor hall,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-12,Reactor hall,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-13,Reactor hall,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-23-2,Nacelle drive,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-23-3,Propellant hall,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-23-4,Propellant hall,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-23-5,Across the main corridor,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-23-6,Across the main corridor,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-7,"Main corridor, count line",1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-8,Reactor hall,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-23-9,Reactor hall,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-26-1,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-26-2,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-26-3,Way through the pylon to the ship,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-26-4,Way through the pylon to the ship,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-29-1,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
 HD-29-2,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
 HD-29-3,Vehicle hold,3.18,3.60,45 min,W2,HG2,-,HW11
@@ -1517,8 +1568,11 @@ HD-32-1,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-32-2,Oxygen room,1.83,2.44,90 min,W3,HG1,-,HW11
 HD-32-3,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-32-4,Energy store,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-32-6,"Lock, propellant hall to oxygen room",1.83,2.44,90 min,W3,HG1,-,HW11
+HD-32-7,"Lock, propellant hall to oxygen room",1.83,2.44,90 min,W3,HG1,-,HW11
 HD-35-1,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11
 HD-35-2,Coolant cistern,1.83,2.44,45 min,W2,HG1,-,HW11
+HD-38-1,"Passage of stairs D, middle",1.83,2.44,45 min,W2,HG1,-,HW11
 HD-17-3,Lock to stairs P,1.10,2.10,90 min,W3,LK1,-,HW13
 HD-21-1,Lock to stairs P,1.10,2.10,90 min,W3,LK1,-,HW13
 HD-32-5,Lock to stairs P,1.10,2.10,90 min,W3,LK1,-,HW13

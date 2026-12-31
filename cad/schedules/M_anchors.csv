@@ -1,0 +1,75 @@
+mark,pipe,place,x,y,z,fx kN,fy kN,fz kN,note
+NA-A1-H1,NAL-A1 hot,frame in the cell wall,24.30,-341.05,-28.85,57,0,0,at work
+NA-A1-H2,NAL-A1 hot,bracket on the side wall,35.00,-350.55,-24.95,0,57,0,at work
+NA-A1-H3,NAL-A1 hot,"double wall, between",35.00,-367.88,-24.95,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-H4,NAL-A1 hot,foot of the riser,35.00,-385.20,-24.95,0,-57,-57,at work
+NA-A1-H5,NAL-A1 hot,"riser, z -5",35.00,-385.20,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-H6,NAL-A1 hot,"riser, z 17",35.00,-385.20,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-H7,NAL-A1 hot,"riser, z 40",35.00,-385.20,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-H8,NAL-A1 hot,shoulder of the hull,35.00,-385.20,63.60,0,0,57,at work
+NA-A1-H9,NAL-A1 hot,wall of the pump housing,3.50,-382.90,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-C1,NAL-A1 cold,frame in the cell wall,24.30,-339.45,-28.85,57,0,0,at work
+NA-A1-C2,NAL-A1 cold,bracket on the side wall,35.00,-349.40,-25.75,0,57,0,at work
+NA-A1-C3,NAL-A1 cold,"double wall, between",35.00,-367.70,-25.75,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-C4,NAL-A1 cold,foot of the riser,35.00,-386.00,-25.75,0,-57,-57,at work
+NA-A1-C5,NAL-A1 cold,"riser, z -5",35.00,-386.00,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-C6,NAL-A1 cold,"riser, z 17",35.00,-386.00,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-C7,NAL-A1 cold,"riser, z 40",35.00,-386.00,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A1-C8,NAL-A1 cold,shoulder of the hull,35.00,-386.00,63.60,0,0,57,at work
+NA-A1-C9,NAL-A1 cold,wall of the pump housing,3.50,-383.65,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-H1,NAL-B1 hot,frame in the cell wall,-24.30,-346.95,-28.85,-57,0,0,at work
+NA-B1-H2,NAL-B1 hot,bracket on the side wall,-36.00,-349.40,-24.95,0,57,0,at work
+NA-B1-H3,NAL-B1 hot,"double wall, between",-36.00,-367.30,-24.95,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-H4,NAL-B1 hot,foot of the riser,-36.00,-385.20,-24.95,0,-57,-57,at work
+NA-B1-H5,NAL-B1 hot,"riser, z -5",-36.00,-385.20,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-H6,NAL-B1 hot,"riser, z 17",-36.00,-385.20,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-H7,NAL-B1 hot,"riser, z 40",-36.00,-385.20,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-H8,NAL-B1 hot,shoulder of the hull,-36.00,-385.20,63.60,0,0,57,at work
+NA-B1-H9,NAL-B1 hot,wall of the pump housing,-3.50,-381.90,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-C1,NAL-B1 cold,frame in the cell wall,-24.30,-348.55,-28.85,-57,0,0,at work
+NA-B1-C2,NAL-B1 cold,bracket on the side wall,-36.00,-350.55,-25.75,0,57,0,at work
+NA-B1-C3,NAL-B1 cold,"double wall, between",-36.00,-368.27,-25.75,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-C4,NAL-B1 cold,foot of the riser,-36.00,-386.00,-25.75,0,-57,-57,at work
+NA-B1-C5,NAL-B1 cold,"riser, z -5",-36.00,-386.00,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-C6,NAL-B1 cold,"riser, z 17",-36.00,-386.00,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-C7,NAL-B1 cold,"riser, z 40",-36.00,-386.00,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B1-C8,NAL-B1 cold,shoulder of the hull,-36.00,-386.00,63.60,0,0,57,at work
+NA-B1-C9,NAL-B1 cold,wall of the pump housing,-3.50,-381.15,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H1,NAL-A2 hot,frame in the cell wall,-2.95,-319.70,-28.85,0,57,0,at work
+NA-A2-H2,NAL-A2 hot,bracket on the side wall,36.00,-309.60,-24.95,0,57,0,at work
+NA-A2-H3,NAL-A2 hot,"double wall, between",36.00,-328.50,-24.95,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H4,NAL-A2 hot,"double wall, between",36.00,-347.40,-24.95,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H5,NAL-A2 hot,"double wall, between",36.00,-366.30,-24.95,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H6,NAL-A2 hot,foot of the riser,36.00,-385.20,-24.95,0,-57,-57,at work
+NA-A2-H7,NAL-A2 hot,"riser, z -5",36.00,-385.20,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H8,NAL-A2 hot,"riser, z 17",36.00,-385.20,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H9,NAL-A2 hot,"riser, z 40",36.00,-385.20,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-H10,NAL-A2 hot,shoulder of the hull,36.00,-385.20,63.60,0,0,57,at work
+NA-A2-H11,NAL-A2 hot,wall of the pump housing,3.50,-381.90,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C1,NAL-A2 cold,frame in the cell wall,-4.55,-319.70,-28.85,0,57,0,at work
+NA-A2-C2,NAL-A2 cold,bracket on the side wall,36.00,-308.80,-25.75,0,57,0,at work
+NA-A2-C3,NAL-A2 cold,"double wall, between",36.00,-328.10,-25.75,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C4,NAL-A2 cold,"double wall, between",36.00,-347.40,-25.75,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C5,NAL-A2 cold,"double wall, between",36.00,-366.70,-25.75,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C6,NAL-A2 cold,foot of the riser,36.00,-386.00,-25.75,0,-57,-57,at work
+NA-A2-C7,NAL-A2 cold,"riser, z -5",36.00,-386.00,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C8,NAL-A2 cold,"riser, z 17",36.00,-386.00,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C9,NAL-A2 cold,"riser, z 40",36.00,-386.00,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-A2-C10,NAL-A2 cold,shoulder of the hull,36.00,-386.00,63.60,0,0,57,at work
+NA-A2-C11,NAL-A2 cold,wall of the pump housing,3.50,-381.15,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-H1,NAL-B2 hot,frame in the cell wall,2.95,-368.30,-28.85,0,-57,0,at work
+NA-B2-H2,NAL-B2 hot,bracket on the side wall,-35.00,-378.40,-24.95,0,57,0,at work
+NA-B2-H3,NAL-B2 hot,foot of the riser,-35.00,-385.20,-24.95,0,-57,-57,at work
+NA-B2-H4,NAL-B2 hot,"riser, z -5",-35.00,-385.20,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-H5,NAL-B2 hot,"riser, z 17",-35.00,-385.20,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-H6,NAL-B2 hot,"riser, z 40",-35.00,-385.20,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-H7,NAL-B2 hot,shoulder of the hull,-35.00,-385.20,63.60,0,0,57,at work
+NA-B2-H8,NAL-B2 hot,wall of the pump housing,-3.50,-382.90,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-C1,NAL-B2 cold,frame in the cell wall,4.55,-368.30,-28.85,0,-57,0,at work
+NA-B2-C2,NAL-B2 cold,bracket on the side wall,-35.00,-379.20,-25.75,0,57,0,at work
+NA-B2-C3,NAL-B2 cold,foot of the riser,-35.00,-386.00,-25.75,0,-57,-57,at work
+NA-B2-C4,NAL-B2 cold,"riser, z -5",-35.00,-386.00,-5.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-C5,NAL-B2 cold,"riser, z 17",-35.00,-386.00,17.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-C6,NAL-B2 cold,"riser, z 40",-35.00,-386.00,40.00,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut
+NA-B2-C7,NAL-B2 cold,shoulder of the hull,-35.00,-386.00,63.60,0,0,57,at work
+NA-B2-C8,NAL-B2 cold,wall of the pump housing,-3.50,-383.65,84.66,0,0,0,pushes from both sides cancel at work; 57 along the pipe either way if one side is cold or cut

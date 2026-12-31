@@ -1,11 +1,11 @@
 area,deck,free floor m2,normal lamps,emergency lamps,lux average,lux least,emergency average,emergency least,signs,floor that sees a sign within 30 m %
-"Propellant hall, floor",32,2441,61,35,128,10,32.2,2.6,12,100.0
-"Propellant hall, lower walkway",23,879,34,19,144,10,37.3,3.5,11,100.0
-"Port hall, lower walkway and empty tank",23,988,36,14,135,26,25.4,1.2,13,100.0
-"Propellant hall, upper walkway",17,885,36,18,148,18,35.0,3.7,9,100.0
-"Oxygen room, upper, floor",21,1507,38,29,121,14,25.5,4.8,8,100.0
-"Oxygen room, upper, gallery",17,562,24,13,121,21,19.3,2.0,7,100.0
-"Oxygen room, lower",32,1297,73,54,147,17,30.9,4.8,38,100.0
+"Propellant hall, floor",32,2441,41,38,101,10,34.2,2.6,14,100.0
+"Propellant hall, lower walkway",23,879,31,19,138,22,36.4,2.3,12,100.0
+"Port hall, lower walkway and empty tank",23,988,36,15,136,22,28.0,1.4,13,100.0
+"Propellant hall, upper walkway",17,885,30,19,135,20,36.7,2.1,9,100.0
+"Oxygen room, upper, floor",21,1514,41,28,125,12,24.7,3.1,9,100.0
+"Oxygen room, upper, gallery",17,562,24,13,121,10,19.3,2.0,7,100.0
+"Oxygen room, lower",32,1293,61,57,137,14,33.9,4.8,31,100.0
 "Shield tank, tunnel and end room",13,299,115,44,111,10,36.2,1.6,3,100.0
 "Shield tank, dome",13,186,7,2,102,16,23.2,1.4,3,100.0
-"Cistern, planks",35,1158,68,50,52,7,17.2,1.3,26,100.0
+"Cistern, floor",35,9126,99,116,57,4,24.3,1.1,42,100.0

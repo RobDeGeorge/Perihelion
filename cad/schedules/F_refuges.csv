@@ -27,7 +27,7 @@ R25,Engine halls,-28,8,48,40,FA-ENG-1-039,FE-R25
 R26,Engine halls,+0,8,48,40,FA-ENG-1-041,FE-R26
 R27,Engine halls,-28,8,48,40,FA-ENG-1-043,FE-R27
 R28,Engine halls,+0,8,48,40,FA-ENG-1-045,FE-R28
-R29,Reactor hall,-32,8,48,40,FA-RCT-1-035,FE-R29
+R29,Reactor hall,-32,4,24,20,FA-RCT-1-035,FE-R29
 R30,Reactor hall,-32,8,48,40,FA-RCT-1-037,FE-R30
 R31,Reactor hall,-32,8,48,40,FA-RCT-1-039,FE-R31
 R32,Reactor hall,-32,8,48,40,FA-RCT-1-041,FE-R32
@@ -120,7 +120,7 @@ R118,Propellant halls,+0,4,24,20,FA-PRP-2-027,FE-R118
 R119,Propellant halls,+0,4,24,20,FA-PRP-2-029,FE-R119
 R120,Propellant halls,+24,4,24,20,FA-PRP-2-031,FE-R120
 R121,Propellant halls,+24,4,24,20,FA-PRP-2-033,FE-R121
-R124,Upper oxygen room,+24,4,24,20,FA-OXU-1-047,FE-R124
+R124,Upper oxygen room,+24,8,48,40,FA-OXU-1-047,FE-R124
 R126,Shield tank tunnel,+39,4,24,20,FA-SHD-1-010,FE-R126
 R127,Cistern,-48,4,24,20,FA-CST-1-037,FE-R127
 R128,Cistern,-48,4,24,20,FA-CST-1-039,FE-R128
@@ -137,3 +137,9 @@ R138,"Energy hall, starboard",-12,4,24,20,FA-ENS-1-014,FE-R138
 R139,"Energy hall, port",-36,4,24,20,FA-ENP-1-010,FE-R139
 R140,"Energy hall, port",-24,4,24,20,FA-ENP-1-012,FE-R140
 R141,"Energy hall, port",-12,4,24,20,FA-ENP-1-014,FE-R141
+R143,Engine halls,-28,4,24,20,FA-ENG-1-047,FE-R143
+R144,Engine halls,-28,4,24,20,FA-ENG-1-049,FE-R144
+R145,Nacelle drives,-4,4,24,20,FA-NAC-2-007,FE-R145
+R146,Nacelle drives,-4,4,24,20,FA-NAC-2-009,FE-R146
+R147,Fabrication hall,+4,8,48,40,FA-FAB-1-019,FE-R147
+R142,Reactor hall,-32,4,24,20,FA-RCT-1-053,FE-R142
