@@ -47,6 +47,7 @@ def frame(bay, joints=None):
         n = k[0]; i = node(P[0])
         if n.startswith(('blower', 'opening')): fix |= {(i, d) for d in range(6)}
         elif n.startswith('both blowers') and 'up to' not in n: fix |= {(node(p), d) for p in (P[0], P[-1]) for d in range(6)}
+        elif n.startswith('main from'): pass                                             # goes on from a stub of the set
         elif n.startswith('riser'):                                                     # tied to exchanger 1: sideways at two heights, carried at the lower one
             m = moves(bay, 'exchanger 1', P[0])
             for z in (-8., 8.):
@@ -67,7 +68,7 @@ def spots(k, P):
     R = sect(k[2])['R']; run = 0.; Lg = []
     for i, (a, b) in enumerate(zip(P, P[1:])): l = np.linalg.norm(b-a); ca = min(R, .45*l) if i > 0 else .25; cb = min(R, .45*l) if i < len(P)-2 else .45; f = l-ca-cb; f >= JL+.1 and Lg.append((run+ca, f)); run += l
     if not Lg: return []
-    if k[2] == 'DN350':                                                                 # a tall leg takes the sideways movement in a joint at each of its ends
+    if k[2] in RT.MAINS:                                                                 # a tall leg takes the sideways movement in a joint at each of its ends
         run = 0.; best = None
         for i, (a, b) in enumerate(zip(P, P[1:])):
             l = np.linalg.norm(b-a)
@@ -79,15 +80,41 @@ def spots(k, P):
         for c in (a+f/2-JL/2, a+.05, a+f-JL-.05):
             if all(abs(c-v) > JL+.6 for v in o): o.append(c); break
     return o
+def spots2(k, P):
+    """the other way to place joints: a line grows most along the direction it mostly runs in, so one joint at each end of the longest piece that stands across that direction (it swings like a link); a third in the middle of the longest piece of all"""
+    R = sect(k[2])['R']; run = 0.; Lg = []; tot = np.zeros(3)
+    for i, (a, b) in enumerate(zip(P, P[1:])): l = np.linalg.norm(b-a); ca = min(R, .45*l) if i > 0 else .25; cb = min(R, .45*l) if i < len(P)-2 else .45; Lg.append((l-ca-cb, run+ca, int(np.argmax(np.abs(b-a))))); tot += np.abs(b-a); run += l
+    ax = int(np.argmax(tot)); A = sorted((v for v in Lg if v[2] != ax and v[0] > 2*JL+.5), reverse=True) or sorted((v for v in Lg if v[0] > 2*JL+.5), reverse=True)
+    if not A: return []
+    f, a, _ = A[0]; o = [a+.05, a+f-JL-.05]; B = sorted((v for v in Lg if v[:2] != A[0][:2] and v[0] > JL+.3), reverse=True)
+    return o+([B[0][1]+B[0][0]/2-JL/2] if B else [])
 def design(bay, log=print):
-    """joints added line by line until every line bears the movement"""
-    L = lines(bay); C = {k[0]: spots(k, P) for k, P in L.items() if not k[0].startswith('riser')}; J = {}
-    for rnd in range(6):
-        R = solve(bay, J); bad = [(r['s'], k) for k, r in R.items() if r['s'] > SA or r['ang'] > ANG]; log(f'   {bay}, round {rnd}: {sum(map(len, J.values()))} joints, {len(bad)} lines over {SA:.0f} MPa, worst {max(r["s"] for r in R.values()):.0f}')
-        add = [k for _, k in bad if len(J.get(k[0], [])) < len(C.get(k[0], []))]
-        if not bad or not add:                                                          # a riser that is still over: joints into the lines that pull at it hardest
-            break
-        for k in add: J.setdefault(k[0], []).append(C[k[0]][len(J[k[0]])])
+    """joints added line by line until every line bears the movement; where the first way of placing them does not do it, the other way"""
+    L = lines(bay); C = {k[0]: spots(k, P) for k, P in L.items() if not k[0].startswith('riser')}; C2 = {k[0]: spots2(k, P) for k, P in L.items() if not k[0].startswith('riser')}; J = {}; other = set()
+    for rnd in range(9):
+        R = solve(bay, J); bad = [k for k, r in R.items() if (r['s'] > SA or r['ang'] > ANG) and not k[0].startswith('riser')]; log(f'   {bay}, round {rnd}: {sum(map(len, J.values()))} joints, {len(bad)} lines over {SA:.0f} MPa or {ANG:.0f} degrees, worst {max(r["s"] for r in R.values()):.0f} MPa')
+        if not bad: break
+        moved_ = False
+        for k in bad:
+            n = k[0]; cur = C2 if n in other else C
+            if n not in other and (R[k]['ang'] > ANG or len(J.get(n, [])) >= len(C[n])) and len(C2[n]) >= 2: other.add(n); J[n] = list(C2[n][:2]); moved_ = True
+            elif len(J.get(n, [])) < len(cur[n]): J.setdefault(n, []).append(cur[n][len(J[n])]); moved_ = True
+        if not moved_: break
+    for k in [k for k, r in R.items() if (r['s'] > SA or r['ang'] > ANG) and not k[0].startswith('riser')]:      # still not: try every pair of places on that line and keep the best
+        P = L[k]; Rb = sect(k[2])['R']; run = 0.; c = []
+        for i, (a, b) in enumerate(zip(P, P[1:])):
+            l = np.linalg.norm(b-a); ca = min(Rb, .45*l) if i > 0 else .25; cb = min(Rb, .45*l) if i < len(P)-2 else .45; f = l-ca-cb
+            if f > JL+.3: c.append(run+ca+f/2-JL/2)
+            if f > 2*JL+1.: c += [run+ca+.05, run+ca+f-JL-.05]
+            run += l
+        best = None
+        for i in range(len(c)):
+            for j in range(i):
+                if abs(c[i]-c[j]) < JL+.6: continue
+                r = solve(bay, {**J, k[0]: [c[j], c[i]]})[k]; v = max(r['s']/SA, r['ang']/ANG)
+                if best is None or v < best[0]: best = (v, [c[j], c[i]])
+        if best: J[k[0]] = best[1]; log(f'   {bay}: {k[0]}: best pair of joints out of {len(c)} places: {best[0]:.2f} of what is allowed')
+        R = solve(bay, J)
     return J, R
 if __name__ == '__main__':
     W = []

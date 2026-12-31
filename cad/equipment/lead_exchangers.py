@@ -105,16 +105,21 @@ def build(bay):
     chan(bay, L, add, cx, cy, zbot, ZSB); return L
 def grown(x, y, ends):
     g = CH.GAP; b = RV[3]; return revolve([(x, y, u) if False else (x+a*b+(g if a else 0), y, u) for a, u in ((0, ends[0]-.35*b-g), (.5, ends[0]-.30*b-g), (.85, ends[0]-.14*b-g), (1, ends[0]-g/2), (1, ends[1]+g/2), (.85, ends[1]+.14*b+g), (.5, ends[1]+.30*b+g), (0, ends[1]+.35*b+g))], (x, y, 0), (0, 0, 1))
+WIDE = ('hot pipe', 'hot pipe, second', 'exchanger 1, upper part', 'exchanger 2, upper part')      # connections DN200
 def chan(bay, L, add, cx, cy, zbot, ZSB):
     """gas along the steel: channels, headers, ways out through the insulation"""
     q = BAYS[bay]; g = q['gas']; xm = (q['v'][0][0]+q['v'][1][0])/2; sp = q['v'][1][0]-xm; r = RP[3]; H = r+CH.HC; GO = []; up = (0, 0, 1.)
-    def header(nm, path, tee=None, out=None, role='in'):
-        s = net(path, CH.HR-CH.HT, CH.HR, tee); GO.extend(CH.groove(path, CH.HR+.004, tee)); p, d, e = out; a, b = CH.E3(p, d, CH.HR-.004), CH.E3(p, d, e); w = tube(a, b, CH.HR, CH.HT); add(f'gas along the steel, {nm}, header DN125 {role}', compound(s), T9, (.90, .45, .15) if role == 'out' else (.20, .50, .75)); add(f'gas along the steel, {nm}, way {role} through the wall', cut(w, *net(path, 0, CH.HR+.0002, tee)), T9, (.90, .45, .15) if role == 'out' else (.20, .50, .75)); GO.append(cyl(p, b, CH.HR+.004)); STUB.append((bay, f'Gas for the steel, {nm}, {role}', *[round(v, 3) for v in b], 'DN125, 4 MPa, '+('660 K' if role == 'in' else '710 K')))
+    def header(nm, path, tee=None, out=None, role='in', more=()):
+        """header DN125 on the channels and its ways out through the insulation; more: further ways on the same header, (name, (point, direction, length))"""
+        s = net(path, CH.HR-CH.HT, CH.HR, tee); GO.extend(CH.groove(path, CH.HR+.004, tee)); col = (.90, .45, .15) if role == 'out' else (.20, .50, .75); add(f'gas along the steel, {nm}, header DN125 {role}', compound(s), T9, col)
+        for n2, (p, d, e) in ((nm, out), *more):
+            wide = n2 in WIDE; hr, ht = (.10955, .008) if wide else (CH.HR, CH.HT); a, b = CH.E3(p, d, CH.HR-.004), CH.E3(p, d, e); w = tube(a, b, hr, ht)      # DN200 where much gas goes: it sits on the header as a saddle, the hole in the header is a slot (for the maker)
+            add(f'gas along the steel, {n2}, way {role} through the wall', cut(w, *net(path, 0, CH.HR+.0002, tee)), T9, col); GO.append(cyl(p, b, hr+.004)); STUB.append((bay, f'Gas for the steel, {n2}, {role}', *[round(v, 3) for v in b], ('DN200' if wide else 'DN125')+', 4 MPa, '+('660 K' if role == 'in' else '710 K')))
     def pipes(nm, path, tee, start, stop, tops, bots, ot, ob): add(f'gas along the steel, {nm}, channels', CH.join(CH.legs(path, r, start, stop, tee)), T9, (.85, .60, .30)); header(nm, tops, tee and tee[0], ot, 'in'); header(nm, bots, tee and tee[0], ob, 'out')
     hp = q['hot'][::-1]; sg = 1. if hp[1][1] > hp[2][1] else -1.; off = [(0, sg*H, 0), (0, sg*H, H)]+[(0, 0, H)]*(len(hp)-2); st = RV[3]+.16; tee = ((sp, sp), st)
     cutv = lambda l: (l-RV[3]-.20,)*2
     T1 = [tuple(a+b for a, b in zip(p, o)) for p, o in zip(hp, off)]; T2 = [tuple(a-b for a, b in zip(p, o)) for p, o in zip(hp, off)]; m1 = ((hp[2][0]+hp[3][0])/2, hp[2][1], ZH); up_ = lambda p, k: (p[0], p[1], p[2]+k*H); t2 = (cutv(sp), st)
-    add('gas along the steel, hot pipe, channels', CH.join(CH.legs(hp, r, 0, 0, tee)), T9, (.85, .60, .30)); header('hot pipe', T1, cutv(sp), (up_(m1, 1), (0, 0, 1.), RP[5]+.15-H), 'in'); header('hot pipe', T2, cutv(sp), (up_(m1, -1), (0, 0, -1.), RP[5]+.15-H), 'out')
+    add('gas along the steel, hot pipe, channels', CH.join(CH.legs(hp, r, 0, 0, tee)), T9, (.85, .60, .30)); v2 = lambda k: ((hp[0][0], hp[0][1]+k*sg*H, 8.75), (0., k*sg, 0.), RP[5]+.15-H); header('hot pipe', T1, cutv(sp), (up_(m1, 1), (0, 0, 1.), RP[5]+.15-H), 'in', [('hot pipe, second', v2(1))]); header('hot pipe', T2, cutv(sp), (up_(m1, -1), (0, 0, -1.), RP[5]+.15-H), 'out', [('hot pipe, second', v2(-1))])      # two ways in and two out: with one, 7 kg/s in a header DN125 cost 14 kPa (lead_gas_pressure.py)
     cp_ = q['cold']; dy = 1. if cp_[-2][1] > cy else -1.; e = (cx, cy+dy*(RC[3]+.20), ZN0); c1 = [*cp_[:-1], e]; m2 = ((cp_[1][0]+cp_[2][0])/2, cp_[1][1], ZN0)
     add('gas along the steel, cold pipe to the column, channels', CH.join(CH.legs(cp_, r, 0, RC[3]+.16, tee)), T9, (.85, .60, .30)); [header('cold pipe to the column', [up_(p, k) for p in c1], cutv(sp), (up_(m2, k), (0, 0, float(k)), RP[5]+.15-H), w) for k, w in ((1, 'in'), (-1, 'out'))]
     bk = [(cx, cy, ZC), (39., cy, ZC)]; add('gas along the steel, cold pipe to the reactor, channels', CH.join(CH.legs(bk, r, RC[3]+.16, 0.)), T9, (.85, .60, .30)); [header('cold pipe to the reactor', [up_((cx-RC[3]-.20, cy, ZC), k), up_(bk[1], k)], None, (up_((cx-4., cy, ZC), k), (0, 0, float(k)), RP[5]+.15-H), w) for k, w in ((1, 'in'), (-1, 'out'))]
