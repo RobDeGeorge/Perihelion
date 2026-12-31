@@ -1,0 +1,27 @@
+sleeve,cable,crosses,x,y,z,seal
+SL-A1-1,SSTG-A1,Wall of the cell,24.3,-347.9,-28.8,"gas-tight, 48 kPa, 2 h"
+SL-A1-2,SSTG-A1,"Gallery floor, deck 23, forward",9.9,-304.2,0.0,"2 h, collar 0.10 high"
+SL-A1-3,SSTG-A1,Forward wall of the hall,8.22,-304.0,4.8,"2 h, gas-tight"
+SL-A1-4,SSTG-A1,"Floor of deck 7, shaft",8.22,-304.2,64.0,2 h
+SL-A1-5,SSTG-A1,"Floor of deck 6, room 06RC09",8.22,-304.2,68.0,2 h
+SL-A2-1,SSTG-A2,Wall of the cell,3.9,-319.7,-28.8,"gas-tight, 48 kPa, 2 h"
+SL-A2-2,SSTG-A2,"Gallery floor, deck 23, forward",9.6,-304.2,0.0,"2 h, collar 0.10 high"
+SL-A2-3,SSTG-A2,Forward wall of the hall,8.46,-304.0,4.5,"2 h, gas-tight"
+SL-A2-4,SSTG-A2,"Floor of deck 7, shaft",8.46,-304.2,64.0,2 h
+SL-A2-5,SSTG-A2,"Floor of deck 6, room 06RC09",8.46,-304.2,68.0,2 h
+SL-B1-1,SSTG-B1,Wall of the cell,-24.3,-340.1,-28.8,"gas-tight, 48 kPa, 2 h"
+SL-B1-2,SSTG-B1,"Gallery floor, deck 23, forward",-9.6,-304.2,0.0,"2 h, collar 0.10 high"
+SL-B1-3,SSTG-B1,Forward wall of the hall,-8.0,-304.0,4.5,"2 h, gas-tight"
+SL-B1-4,SSTG-B1,Inner bulkhead,-8.0,-279.0,4.5,"2 h, gas-tight"
+SL-B1-5,SSTG-B1,Wall of the aft riser,-6.3,-272.2,4.5,2 h
+SL-B1-6,SSTG-B1,"Floors of decks 7 and 6, aft riser",-6.18,-272.2,68.0,2 h
+SL-B1-7,SSTG-B1,"Walls of 06RC05, two",-6.7,-276.1,71.15,2 h
+SL-B1-8,SSTG-B1,Wall of 06RC08,-6.7,-290.6,71.15,2 h
+SL-B2-1,SSTG-B2,Wall of the cell,-3.9,-368.3,-28.8,"gas-tight, 48 kPa, 2 h"
+SL-B2-2,SSTG-B2,"Gallery floor, deck 23, forward",-9.9,-304.2,0.0,"2 h, collar 0.10 high"
+SL-B2-3,SSTG-B2,Forward wall of the hall,-8.3,-304.0,4.8,"2 h, gas-tight"
+SL-B2-4,SSTG-B2,Inner bulkhead,-8.3,-279.0,4.8,"2 h, gas-tight"
+SL-B2-5,SSTG-B2,Wall of the aft riser,-6.3,-272.5,4.8,2 h
+SL-B2-6,SSTG-B2,"Floors of decks 7 and 6, aft riser",-6.18,-272.5,68.0,2 h
+SL-B2-7,SSTG-B2,"Walls of 06RC05, two",-6.42,-276.1,71.15,2 h
+SL-B2-8,SSTG-B2,Wall of 06RC08,-6.42,-290.6,71.15,2 h

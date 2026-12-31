@@ -1,0 +1,668 @@
+tag,what,hall,x,y,z,size x,size y,size z
+SBP-15-1,spray and hose booster,Upper engine plant,2.6,-390.0,32.0,0.9,1.6,1.2
+SBP-15-2,spray and hose booster,Upper engine plant,-2.6,-390.0,32.0,0.9,1.6,1.2
+EHB-30-1,spray booster,Engine hall S,9.2,-391.0,-28.0,1.2,0.6,0.8
+DV-30-1,deluge valve DN 150,Engine hall S,10.5,-390.4,-25.5,0.6,0.6,0.8
+EHB-30-2,spray booster,Engine hall P,-9.2,-391.0,-28.0,1.2,0.6,0.8
+DV-30-2,deluge valve DN 150,Engine hall P,-10.5,-390.4,-25.5,0.6,0.6,0.8
+DV-15-1,deluge valve,Upper engine plant,-2.6,-390.0,33.9,0.6,0.6,0.8
+DV-15-2,deluge valve,Upper engine plant,-1.3,-390.0,33.9,0.6,0.6,0.8
+DV-35-1,"deluge valve DN 150, over the plant it serves",Engine hall P,-10.5,-390.4,-27.7,0.6,0.6,0.8
+DV-35-2,"deluge valve DN 150, over the plant it serves",Engine hall P,-10.5,-389.2,-27.7,0.6,0.6,0.8
+DV-32-1,deluge valve DN 100,Propellant hall S,46.0,-277.3,-35.1,0.6,0.6,0.8
+DV-32-4,deluge valve DN 100,Propellant hall P,-46.0,-277.3,-35.1,0.6,0.6,0.8
+PA-23-J,pre-action valve of the cab,Jump drive,9.0,-259.6,9.2,0.6,0.6,0.8
+DPC-36-1,"air compressor, dry pipes",36HV01,-6.3,197.0,-52.0,0.6,0.8,0.7
+DPC-36-2,"air compressor, dry pipes, standby",36HV01,-6.3,198.3,-52.0,0.6,0.8,0.7
+GR-A1,release panel of the argon and valve on the pipe,Reactor hall,32.2,-354.0,-32.0,0.6,0.3,2.0
+GR-A2,release panel of the argon and valve on the pipe,Reactor hall,11.35,-305.8,-32.0,0.6,0.3,2.0
+GR-B1,release panel of the argon and valve on the pipe,Reactor hall,-32.2,-334.0,-32.0,0.6,0.3,2.0
+GR-B2,release panel of the argon and valve on the pipe,Reactor hall,-11.35,-382.2,-32.0,0.6,0.3,2.0
+Cell A1,generator cell,Reactor hall,21.23,-344.0,-32.0,6.150000000000002,14.600000000000023,6.739999999999998
+Cell A2,generator cell,Reactor hall,0.0,-322.77,-32.0,14.6,6.150000000000034,6.739999999999998
+Cell B1,generator cell,Reactor hall,-21.23,-344.0,-32.0,6.150000000000002,14.600000000000023,6.739999999999998
+Cell B2,generator cell,Reactor hall,0.0,-365.23,-32.0,14.6,6.150000000000034,6.739999999999998
+WF-26-SPB1A,wet smoke filter at SXF-26-SPB1A,Spine cargo bays,2.2,-168.4,8.0,2.0,2.0,1.8
+WF-26-SPB1B,wet smoke filter at SXF-26-SPB1B,Spine cargo bays,5.4,126.4,8.0,2.0,2.0,1.8
+WF-26-SPB2A,wet smoke filter at SXF-26-SPB2A,Spine cargo bays,-2.2,-168.4,8.0,2.0,2.0,1.8
+WF-26-SPB2B,wet smoke filter at SXF-26-SPB2B,Spine cargo bays,-5.4,126.4,8.0,2.0,2.0,1.8
+WF-32-NAC1A,wet smoke filter at SXF-32-NAC1A,Nacelle drives,159.0,-424.4,-2.2,2.0,2.0,1.8
+WF-32-NAC1B,wet smoke filter at SXF-32-NAC1B,Nacelle drives,159.0,-156.6,-2.2,2.0,2.0,1.8
+WF-32-NAC2A,wet smoke filter at SXF-32-NAC2A,Nacelle drives,-159.0,-424.4,-2.2,2.0,2.0,1.8
+WF-32-NAC2B,wet smoke filter at SXF-32-NAC2B,Nacelle drives,-159.0,-156.6,-2.2,2.0,2.0,1.8
+WF-22-TNK1A,wet smoke filter at SXF-22-TNK1A,Tank galleries,52.4,177.97,15.5,1.1,1.1,1.8
+WF-22-TNK1B,wet smoke filter at SXF-22-TNK1B,Tank galleries,52.4,186.99,15.5,1.1,1.1,1.8
+WF-22-TNK2A,wet smoke filter at SXF-22-TNK2A,Tank galleries,-52.4,177.97,15.5,1.1,1.1,1.8
+WF-22-TNK2B,wet smoke filter at SXF-22-TNK2B,Tank galleries,-52.4,186.99,15.5,1.1,1.1,1.8
+WF-15-PLT1A,wet smoke filter at SXF-15-PLT1A,Upper engine plant,14.0,-422.4,49.3,2.0,2.0,1.8
+WF-15-PLT1B,wet smoke filter at SXF-15-PLT1B,Upper engine plant,-14.0,-422.4,49.3,2.0,2.0,1.8
+WF-15-PLT2A,wet smoke filter at SXF-15-PLT2A,Lower engine plant,14.0,-422.4,-34.7,2.0,2.0,1.8
+WF-15-PLT2B,wet smoke filter at SXF-15-PLT2B,Lower engine plant,-14.0,-422.4,-34.7,2.0,2.0,1.8
+WF-23-HLD1A,wet smoke filter at SXF-23-HLD1A,Main cargo hold,-40.74,267.7,16.0,2.0,2.0,1.8
+WF-23-HLD1B,wet smoke filter at SXF-23-HLD1B,Main cargo hold,40.74,358.3,16.0,2.0,2.0,1.8
+WF-23-ENH1A,wet smoke filter at SXF-23-ENH1A,Engine halls,54.3,-423.3,24.0,2.0,2.0,1.8
+WF-23-ENH1B,wet smoke filter at SXF-23-ENH1B,Engine halls,9.3,-389.7,24.0,2.0,2.0,1.8
+WF-23-ENH2A,wet smoke filter at SXF-23-ENH2A,Engine halls,-54.3,-423.3,24.0,2.0,2.0,1.8
+WF-23-ENH2B,wet smoke filter at SXF-23-ENH2B,Engine halls,-9.3,-389.7,24.0,2.0,2.0,1.8
+WF-29-VEH1A,wet smoke filter at SXF-29-VEH1A,Vehicle hold,22.3,177.7,-12.0,2.0,2.0,1.8
+WF-29-VEH1B,wet smoke filter at SXF-29-VEH1B,Vehicle hold,52.3,260.3,-12.0,2.0,2.0,1.8
+WF-29-VEH2A,wet smoke filter at SXF-29-VEH2A,Vehicle hold,-22.3,177.7,-12.0,2.0,2.0,1.8
+WF-29-VEH2B,wet smoke filter at SXF-29-VEH2B,Vehicle hold,-52.3,260.3,-12.0,2.0,2.0,1.8
+WF-23-FAB1A,wet smoke filter at SXF-23-FAB1A,Fabrication hall,-45.2,169.0,20.0,2.0,2.0,1.8
+WF-23-FAB1B,wet smoke filter at SXF-23-FAB1B,Fabrication hall,45.2,169.0,20.0,2.0,2.0,1.8
+WF-29-FST1A,wet smoke filter at SXF-29-FST1A,Fore stores,-44.2,164.0,-12.0,2.0,2.0,1.8
+WF-29-FST1B,wet smoke filter at SXF-29-FST1B,Fore stores,44.2,164.0,-12.0,2.0,2.0,1.8
+WF-29-CSTA,wet smoke filter at SXF-29-CSTA,Cold store,-19.2,324.3,-12.0,2.0,2.0,1.8
+WF-29-CSTB,wet smoke filter at SXF-29-CSTB,Cold store,19.2,324.3,-12.0,2.0,2.0,1.8
+WF-29-CSTC,wet smoke filter at SXF-29-CSTC,Cold store,-19.4,267.7,-12.0,2.0,2.0,1.8
+WF-29-CSTD,wet smoke filter at SXF-29-CSTD,Cold store,19.4,267.7,-12.0,2.0,2.0,1.8
+WFD-26-SPB1A,"open end of the drain of wet filter WF-26-SPB1A, 0.15 m over the floor of the hall, F-236",Spine cargo bays,2.2,-168.4,-12.0,0.2,0.2,0.3
+WFD-26-SPB1B,"open end of the drain of wet filter WF-26-SPB1B, 0.15 m over the floor of the hall, F-236",Spine cargo bays,5.4,126.4,-12.0,0.2,0.2,0.3
+WFD-26-SPB2A,"open end of the drain of wet filter WF-26-SPB2A, 0.15 m over the floor of the hall, F-236",Spine cargo bays,-2.2,-168.4,-12.0,0.2,0.2,0.3
+WFD-26-SPB2B,"open end of the drain of wet filter WF-26-SPB2B, 0.15 m over the floor of the hall, F-236",Spine cargo bays,-5.4,126.4,-12.0,0.2,0.2,0.3
+WFD-32-NAC1A,"open end of the drain of wet filter WF-32-NAC1A, 0.15 m over the floor of the hall, F-236",Nacelle drives,159.0,-424.4,-36.0,0.2,0.2,0.3
+WFD-32-NAC1B,"open end of the drain of wet filter WF-32-NAC1B, 0.15 m over the floor of the hall, F-236",Nacelle drives,159.0,-156.6,-36.0,0.2,0.2,0.3
+WFD-32-NAC2A,"open end of the drain of wet filter WF-32-NAC2A, 0.15 m over the floor of the hall, F-236",Nacelle drives,-159.0,-424.4,-36.0,0.2,0.2,0.3
+WFD-32-NAC2B,"open end of the drain of wet filter WF-32-NAC2B, 0.15 m over the floor of the hall, F-236",Nacelle drives,-159.0,-156.6,-36.0,0.2,0.2,0.3
+WFD-22-TNK1A,"open end of the drain of wet filter WF-22-TNK1A, 0.15 m over the floor of the hall, F-236",Tank galleries,52.4,177.97,4.0,0.2,0.2,0.3
+WFD-22-TNK1B,"open end of the drain of wet filter WF-22-TNK1B, 0.15 m over the floor of the hall, F-236",Tank galleries,52.4,186.99,4.0,0.2,0.2,0.3
+WFD-22-TNK2A,"open end of the drain of wet filter WF-22-TNK2A, 0.15 m over the floor of the hall, F-236",Tank galleries,-52.4,177.97,4.0,0.2,0.2,0.3
+WFD-22-TNK2B,"open end of the drain of wet filter WF-22-TNK2B, 0.15 m over the floor of the hall, F-236",Tank galleries,-52.4,186.99,4.0,0.2,0.2,0.3
+WFD-15-PLT1A,"open end of the drain of wet filter WF-15-PLT1A, 0.15 m over the floor of the hall, F-236",Upper engine plant,14.0,-422.4,32.0,0.2,0.2,0.3
+WFD-15-PLT1B,"open end of the drain of wet filter WF-15-PLT1B, 0.15 m over the floor of the hall, F-236",Upper engine plant,-14.0,-422.4,32.0,0.2,0.2,0.3
+WFD-15-PLT2A,"open end of the drain of wet filter WF-15-PLT2A, 0.15 m over the floor of the hall, F-236",Lower engine plant,14.0,-422.4,-48.0,0.2,0.2,0.3
+WFD-15-PLT2B,"open end of the drain of wet filter WF-15-PLT2B, 0.15 m over the floor of the hall, F-236",Lower engine plant,-14.0,-422.4,-48.0,0.2,0.2,0.3
+WFD-23-HLD1A,"open end of the drain of wet filter WF-23-HLD1A, 0.15 m over the floor of the hall, F-236",Main cargo hold,-40.54,267.7,4.0,0.2,0.2,0.3
+WFD-23-HLD1B,"open end of the drain of wet filter WF-23-HLD1B, 0.15 m over the floor of the hall, F-236",Main cargo hold,40.54,358.3,4.0,0.2,0.2,0.3
+WFD-23-ENH1A,"open end of the drain of wet filter WF-23-ENH1A, 0.15 m over the floor of the hall, F-236",Engine halls,54.3,-423.3,-28.0,0.2,0.2,0.3
+WFD-23-ENH1B,"open end of the drain of wet filter WF-23-ENH1B, 0.15 m over the floor of the hall, F-236",Engine halls,9.3,-389.7,-28.0,0.2,0.2,0.3
+WFD-23-ENH2A,"open end of the drain of wet filter WF-23-ENH2A, 0.15 m over the floor of the hall, F-236",Engine halls,-54.3,-423.3,-28.0,0.2,0.2,0.3
+WFD-23-ENH2B,"open end of the drain of wet filter WF-23-ENH2B, 0.15 m over the floor of the hall, F-236",Engine halls,-9.3,-389.7,-28.0,0.2,0.2,0.3
+WFD-29-VEH1A,"open end of the drain of wet filter WF-29-VEH1A, 0.15 m over the floor of the hall, F-236",Vehicle hold,22.3,177.7,-24.0,0.2,0.2,0.3
+WFD-29-VEH1B,"open end of the drain of wet filter WF-29-VEH1B, 0.15 m over the floor of the hall, F-236",Vehicle hold,52.3,260.3,-24.0,0.2,0.2,0.3
+WFD-29-VEH2A,"open end of the drain of wet filter WF-29-VEH2A, 0.15 m over the floor of the hall, F-236",Vehicle hold,-22.3,177.7,-24.0,0.2,0.2,0.3
+WFD-29-VEH2B,"open end of the drain of wet filter WF-29-VEH2B, 0.15 m over the floor of the hall, F-236",Vehicle hold,-52.3,260.3,-24.0,0.2,0.2,0.3
+WFD-23-FAB1A,"open end of the drain of wet filter WF-23-FAB1A, 0.15 m over the floor of the hall, F-236",Fabrication hall,-45.2,169.0,4.0,0.2,0.2,0.3
+WFD-23-FAB1B,"open end of the drain of wet filter WF-23-FAB1B, 0.15 m over the floor of the hall, F-236",Fabrication hall,45.2,169.0,4.0,0.2,0.2,0.3
+WFD-29-FST1A,"open end of the drain of wet filter WF-29-FST1A, 0.15 m over the floor of the hall, F-236",Fore stores,-44.2,164.0,-24.0,0.2,0.2,0.3
+WFD-29-FST1B,"open end of the drain of wet filter WF-29-FST1B, 0.15 m over the floor of the hall, F-236",Fore stores,44.2,164.0,-24.0,0.2,0.2,0.3
+WFD-29-CSTA,"open end of the drain of wet filter WF-29-CSTA, 0.15 m over the floor of the hall, F-236",Cold store,-19.2,324.3,-24.0,0.2,0.2,0.3
+WFD-29-CSTB,"open end of the drain of wet filter WF-29-CSTB, 0.15 m over the floor of the hall, F-236",Cold store,19.2,324.3,-24.0,0.2,0.2,0.3
+WFD-29-CSTC,"open end of the drain of wet filter WF-29-CSTC, 0.15 m over the floor of the hall, F-236",Cold store,-19.4,267.7,-24.0,0.2,0.2,0.3
+WFD-29-CSTD,"open end of the drain of wet filter WF-29-CSTD, 0.15 m over the floor of the hall, F-236",Cold store,19.4,267.7,-24.0,0.2,0.2,0.3
+DAV-29-S,"dry valves of the five zones DA-29 of the cold store at the foot of the down, F-204; size assumed",Cold store,49.0,260.0,-22.5,0.6,2.4,1.5
+DAV-29-P,"dry valves of the five zones DA-29 of the cold store at the foot of the down, F-204; size assumed",Cold store,-49.0,260.0,-22.5,0.6,2.4,1.5
+RN-1-1,spray nozzle over refuge R1,Main cargo hold,45.4,288.45,6.75,0.2,0.2,0.2
+RN-1-2,spray nozzle over refuge R1,Main cargo hold,45.4,291.55,6.75,0.2,0.2,0.2
+RN-2-1,spray nozzle over refuge R2,Main cargo hold,45.4,344.8,6.75,0.2,0.2,0.2
+RN-2-2,spray nozzle over refuge R2,Main cargo hold,45.4,347.9,6.75,0.2,0.2,0.2
+RN-3-1,spray nozzle over refuge R3,Main cargo hold,-45.4,291.55,6.75,0.2,0.2,0.2
+RN-3-2,spray nozzle over refuge R3,Main cargo hold,-45.4,288.45,6.75,0.2,0.2,0.2
+RN-4-1,spray nozzle over refuge R4,Main cargo hold,-45.4,347.9,6.75,0.2,0.2,0.2
+RN-4-2,spray nozzle over refuge R4,Main cargo hold,-45.4,344.8,6.75,0.2,0.2,0.2
+RN-5-1,spray nozzle over refuge R5,Main cargo hold,2.8,359.4,6.75,0.2,0.2,0.2
+RN-5-2,spray nozzle over refuge R5,Main cargo hold,-0.3,359.4,6.75,0.2,0.2,0.2
+RN-6-1,spray nozzle over refuge R6,Main cargo hold,8.55,314.75,-0.85,0.2,0.2,0.2
+RN-6-2,spray nozzle over refuge R6,Main cargo hold,8.55,313.05,-0.85,0.2,0.2,0.2
+RN-7-1,spray nozzle over refuge R7,Main cargo hold,-6.75,313.05,-0.85,0.2,0.2,0.2
+RN-7-2,spray nozzle over refuge R7,Main cargo hold,-6.75,314.75,-0.85,0.2,0.2,0.2
+RN-8-1,spray nozzle over refuge R8,Fabrication hall,46.4,155.95,6.75,0.2,0.2,0.2
+RN-8-2,spray nozzle over refuge R8,Fabrication hall,46.4,159.05,6.75,0.2,0.2,0.2
+RN-9-1,spray nozzle over refuge R9,Fabrication hall,-46.4,159.05,6.75,0.2,0.2,0.2
+RN-9-2,spray nozzle over refuge R9,Fabrication hall,-46.4,155.95,6.75,0.2,0.2,0.2
+RN-11-1,spray nozzle over refuge R11,Cold store,41.4,287.45,-21.25,0.2,0.2,0.2
+RN-11-2,spray nozzle over refuge R11,Cold store,41.4,290.55,-21.25,0.2,0.2,0.2
+RN-12-1,spray nozzle over refuge R12,Cold store,-41.4,290.55,-21.25,0.2,0.2,0.2
+RN-12-2,spray nozzle over refuge R12,Cold store,-41.4,287.45,-21.25,0.2,0.2,0.2
+RN-13-1,spray nozzle over refuge R13,Cold store,49.4,268.65,-21.25,0.2,0.2,0.2
+RN-13-2,spray nozzle over refuge R13,Cold store,49.4,271.75,-21.25,0.2,0.2,0.2
+RN-14-1,spray nozzle over refuge R14,Cold store,-49.4,273.75,-21.25,0.2,0.2,0.2
+RN-14-2,spray nozzle over refuge R14,Cold store,-49.4,270.65,-21.25,0.2,0.2,0.2
+RN-15-1,spray nozzle over refuge R15,Cold store,-23.45,325.4,-21.25,0.2,0.2,0.2
+RN-15-2,spray nozzle over refuge R15,Cold store,-26.55,325.4,-21.25,0.2,0.2,0.2
+RN-16-1,spray nozzle over refuge R16,Cold store,26.55,325.4,-21.25,0.2,0.2,0.2
+RN-16-2,spray nozzle over refuge R16,Cold store,23.45,325.4,-21.25,0.2,0.2,0.2
+RN-17-1,spray nozzle over refuge R17,Vehicle hold,69.4,251.45,-21.25,0.2,0.2,0.2
+RN-17-2,spray nozzle over refuge R17,Vehicle hold,69.4,254.55,-21.25,0.2,0.2,0.2
+RN-18-1,spray nozzle over refuge R18,Vehicle hold,69.4,178.15,-13.25,0.2,0.2,0.2
+RN-18-2,spray nozzle over refuge R18,Vehicle hold,69.4,181.25,-13.25,0.2,0.2,0.2
+RN-19-1,spray nozzle over refuge R19,Vehicle hold,7.6,254.55,-21.25,0.2,0.2,0.2
+RN-19-2,spray nozzle over refuge R19,Vehicle hold,7.6,251.45,-21.25,0.2,0.2,0.2
+RN-20-1,spray nozzle over refuge R20,Vehicle hold,-69.4,254.55,-21.25,0.2,0.2,0.2
+RN-20-2,spray nozzle over refuge R20,Vehicle hold,-69.4,251.45,-21.25,0.2,0.2,0.2
+RN-21-1,spray nozzle over refuge R21,Vehicle hold,-69.4,181.25,-13.25,0.2,0.2,0.2
+RN-21-2,spray nozzle over refuge R21,Vehicle hold,-69.4,178.15,-13.25,0.2,0.2,0.2
+RN-22-1,spray nozzle over refuge R22,Vehicle hold,-7.6,251.45,-21.25,0.2,0.2,0.2
+RN-22-2,spray nozzle over refuge R22,Vehicle hold,-7.6,254.55,-21.25,0.2,0.2,0.2
+RN-23-1,spray nozzle over refuge R23,Fore stores,45.4,157.85,-15.75,0.2,0.2,0.2
+RN-23-2,spray nozzle over refuge R23,Fore stores,45.4,160.95,-15.75,0.2,0.2,0.2
+RN-24-1,spray nozzle over refuge R24,Fore stores,-45.4,160.95,-21.25,0.2,0.2,0.2
+RN-24-2,spray nozzle over refuge R24,Fore stores,-45.4,157.85,-21.25,0.2,0.2,0.2
+RN-25-1,spray nozzle over refuge R25,Engine halls,77.4,-410.05,-25.25,0.2,0.2,0.2
+RN-25-2,spray nozzle over refuge R25,Engine halls,77.4,-406.95,-25.25,0.2,0.2,0.2
+RN-26-1,spray nozzle over refuge R26,Engine halls,62.9,-388.6,2.75,0.2,0.2,0.2
+RN-26-2,spray nozzle over refuge R26,Engine halls,59.8,-388.6,2.75,0.2,0.2,0.2
+RN-27-1,spray nozzle over refuge R27,Engine halls,-77.4,-406.95,-25.25,0.2,0.2,0.2
+RN-27-2,spray nozzle over refuge R27,Engine halls,-77.4,-410.05,-25.25,0.2,0.2,0.2
+RN-28-1,spray nozzle over refuge R28,Engine halls,-59.8,-388.6,2.75,0.2,0.2,0.2
+RN-28-2,spray nozzle over refuge R28,Engine halls,-62.9,-388.6,2.75,0.2,0.2,0.2
+RN-29-1,spray nozzle over refuge R29,Reactor hall,32.85,-330.35,-28.85,0.2,0.2,0.2
+RN-29-2,spray nozzle over refuge R29,Reactor hall,32.85,-328.65,-28.85,0.2,0.2,0.2
+RN-30-1,spray nozzle over refuge R30,Reactor hall,-33.4,-334.45,-29.25,0.2,0.2,0.2
+RN-30-2,spray nozzle over refuge R30,Reactor hall,-33.4,-337.55,-29.25,0.2,0.2,0.2
+RN-31-1,spray nozzle over refuge R31,Reactor hall,-29.75,-383.4,-29.25,0.2,0.2,0.2
+RN-31-2,spray nozzle over refuge R31,Reactor hall,-26.65,-383.4,-29.25,0.2,0.2,0.2
+RN-32-1,spray nozzle over refuge R32,Reactor hall,25.65,-383.4,-29.25,0.2,0.2,0.2
+RN-32-2,spray nozzle over refuge R32,Reactor hall,28.75,-383.4,-29.25,0.2,0.2,0.2
+RN-33-1,spray nozzle over refuge R33,Reactor hall,0.2,-383.4,2.75,0.2,0.2,0.2
+RN-33-2,spray nozzle over refuge R33,Reactor hall,3.3,-383.4,2.75,0.2,0.2,0.2
+RN-34-1,spray nozzle over refuge R34,Reactor hall,4.35,-304.6,-29.25,0.2,0.2,0.2
+RN-34-2,spray nozzle over refuge R34,Reactor hall,1.25,-304.6,-29.25,0.2,0.2,0.2
+RN-35-1,spray nozzle over refuge R35,Reactor hall,3.55,-304.6,2.75,0.2,0.2,0.2
+RN-35-2,spray nozzle over refuge R35,Reactor hall,0.45,-304.6,2.75,0.2,0.2,0.2
+RN-38-1,spray nozzle over refuge R38,Heat exchanger halls,42.45,-383.4,-21.25,0.2,0.2,0.2
+RN-38-2,spray nozzle over refuge R38,Heat exchanger halls,45.55,-383.4,-21.25,0.2,0.2,0.2
+RN-39-1,spray nozzle over refuge R39,Heat exchanger halls,78.65,-383.4,2.75,0.2,0.2,0.2
+RN-39-2,spray nozzle over refuge R39,Heat exchanger halls,81.75,-383.4,2.75,0.2,0.2,0.2
+RN-40-1,spray nozzle over refuge R40,Heat exchanger halls,37.95,-383.4,2.75,0.2,0.2,0.2
+RN-40-2,spray nozzle over refuge R40,Heat exchanger halls,41.05,-383.4,2.75,0.2,0.2,0.2
+RN-41-1,spray nozzle over refuge R41,Heat exchanger halls,76.45,-383.4,-21.25,0.2,0.2,0.2
+RN-41-2,spray nozzle over refuge R41,Heat exchanger halls,79.55,-383.4,-21.25,0.2,0.2,0.2
+RN-42-1,spray nozzle over refuge R42,Heat exchanger halls,61.25,-304.6,-21.25,0.2,0.2,0.2
+RN-42-2,spray nozzle over refuge R42,Heat exchanger halls,58.15,-304.6,-21.25,0.2,0.2,0.2
+RN-43-1,spray nozzle over refuge R43,Heat exchanger halls,68.05,-304.6,2.75,0.2,0.2,0.2
+RN-43-2,spray nozzle over refuge R43,Heat exchanger halls,64.95,-304.6,2.75,0.2,0.2,0.2
+RN-44-1,spray nozzle over refuge R44,Heat exchanger halls,42.55,-304.6,2.75,0.2,0.2,0.2
+RN-44-2,spray nozzle over refuge R44,Heat exchanger halls,39.45,-304.6,2.75,0.2,0.2,0.2
+RN-45-1,spray nozzle over refuge R45,Heat exchanger halls,79.55,-304.6,-21.25,0.2,0.2,0.2
+RN-45-2,spray nozzle over refuge R45,Heat exchanger halls,76.45,-304.6,-21.25,0.2,0.2,0.2
+RN-46-1,spray nozzle over refuge R46,Heat exchanger halls,-45.55,-383.4,-21.25,0.2,0.2,0.2
+RN-46-2,spray nozzle over refuge R46,Heat exchanger halls,-42.45,-383.4,-21.25,0.2,0.2,0.2
+RN-47-1,spray nozzle over refuge R47,Heat exchanger halls,-81.75,-383.4,2.75,0.2,0.2,0.2
+RN-47-2,spray nozzle over refuge R47,Heat exchanger halls,-78.65,-383.4,2.75,0.2,0.2,0.2
+RN-48-1,spray nozzle over refuge R48,Heat exchanger halls,-41.05,-383.4,2.75,0.2,0.2,0.2
+RN-48-2,spray nozzle over refuge R48,Heat exchanger halls,-37.95,-383.4,2.75,0.2,0.2,0.2
+RN-49-1,spray nozzle over refuge R49,Heat exchanger halls,-79.55,-383.4,-21.25,0.2,0.2,0.2
+RN-49-2,spray nozzle over refuge R49,Heat exchanger halls,-76.45,-383.4,-21.25,0.2,0.2,0.2
+RN-50-1,spray nozzle over refuge R50,Heat exchanger halls,-58.15,-304.6,-21.25,0.2,0.2,0.2
+RN-50-2,spray nozzle over refuge R50,Heat exchanger halls,-61.25,-304.6,-21.25,0.2,0.2,0.2
+RN-51-1,spray nozzle over refuge R51,Heat exchanger halls,-64.95,-304.6,2.75,0.2,0.2,0.2
+RN-51-2,spray nozzle over refuge R51,Heat exchanger halls,-68.05,-304.6,2.75,0.2,0.2,0.2
+RN-52-1,spray nozzle over refuge R52,Heat exchanger halls,-39.45,-304.6,2.75,0.2,0.2,0.2
+RN-52-2,spray nozzle over refuge R52,Heat exchanger halls,-42.55,-304.6,2.75,0.2,0.2,0.2
+RN-53-1,spray nozzle over refuge R53,Heat exchanger halls,-76.45,-304.6,-21.25,0.2,0.2,0.2
+RN-53-2,spray nozzle over refuge R53,Heat exchanger halls,-79.55,-304.6,-21.25,0.2,0.2,0.2
+RN-54-1,spray nozzle over refuge R54,Upper engine plant,43.4,-396.15,41.75,0.2,0.2,0.2
+RN-54-2,spray nozzle over refuge R54,Upper engine plant,43.4,-393.05,41.75,0.2,0.2,0.2
+RN-55-1,spray nozzle over refuge R55,Upper engine plant,-43.4,-393.05,41.75,0.2,0.2,0.2
+RN-55-2,spray nozzle over refuge R55,Upper engine plant,-43.4,-396.15,41.75,0.2,0.2,0.2
+RN-56-1,spray nozzle over refuge R56,Lower engine plant,43.4,-396.15,-39.25,0.2,0.2,0.2
+RN-56-2,spray nozzle over refuge R56,Lower engine plant,43.4,-393.05,-39.25,0.2,0.2,0.2
+RN-57-1,spray nozzle over refuge R57,Lower engine plant,-43.4,-393.05,-39.25,0.2,0.2,0.2
+RN-57-2,spray nozzle over refuge R57,Lower engine plant,-43.4,-396.15,-39.25,0.2,0.2,0.2
+RN-58-1,spray nozzle over refuge R58,Spine cargo bays,3.3,-130.45,-9.25,0.2,0.2,0.2
+RN-58-2,spray nozzle over refuge R58,Spine cargo bays,3.3,-133.55,-9.25,0.2,0.2,0.2
+RN-59-1,spray nozzle over refuge R59,Spine cargo bays,3.3,-30.45,-9.25,0.2,0.2,0.2
+RN-59-2,spray nozzle over refuge R59,Spine cargo bays,3.3,-33.55,-9.25,0.2,0.2,0.2
+RN-60-1,spray nozzle over refuge R60,Spine cargo bays,3.3,19.55,-9.25,0.2,0.2,0.2
+RN-60-2,spray nozzle over refuge R60,Spine cargo bays,3.3,16.45,-9.25,0.2,0.2,0.2
+RN-61-1,spray nozzle over refuge R61,Spine cargo bays,3.3,119.55,-9.25,0.2,0.2,0.2
+RN-61-2,spray nozzle over refuge R61,Spine cargo bays,3.3,116.45,-9.25,0.2,0.2,0.2
+RN-62-1,spray nozzle over refuge R62,Spine cargo bays,-3.3,-133.55,-9.25,0.2,0.2,0.2
+RN-62-2,spray nozzle over refuge R62,Spine cargo bays,-3.3,-130.45,-9.25,0.2,0.2,0.2
+RN-63-1,spray nozzle over refuge R63,Spine cargo bays,-3.3,-33.55,-9.25,0.2,0.2,0.2
+RN-63-2,spray nozzle over refuge R63,Spine cargo bays,-3.3,-30.45,-9.25,0.2,0.2,0.2
+RN-64-1,spray nozzle over refuge R64,Spine cargo bays,-3.3,16.45,-9.25,0.2,0.2,0.2
+RN-64-2,spray nozzle over refuge R64,Spine cargo bays,-3.3,19.55,-9.25,0.2,0.2,0.2
+RN-65-1,spray nozzle over refuge R65,Spine cargo bays,-3.3,116.45,-9.25,0.2,0.2,0.2
+RN-65-2,spray nozzle over refuge R65,Spine cargo bays,-3.3,119.55,-9.25,0.2,0.2,0.2
+RN-66-1,spray nozzle over refuge R66,Spine cargo bays,21.25,-139.85,3.15,0.2,0.2,0.2
+RN-66-2,spray nozzle over refuge R66,Spine cargo bays,21.25,-138.15,3.15,0.2,0.2,0.2
+RN-67-1,spray nozzle over refuge R67,Spine cargo bays,21.25,-80.05,3.15,0.2,0.2,0.2
+RN-67-2,spray nozzle over refuge R67,Spine cargo bays,21.25,-78.35,3.15,0.2,0.2,0.2
+RN-68-1,spray nozzle over refuge R68,Spine cargo bays,21.25,9.15,3.15,0.2,0.2,0.2
+RN-68-2,spray nozzle over refuge R68,Spine cargo bays,21.25,10.85,3.15,0.2,0.2,0.2
+RN-69-1,spray nozzle over refuge R69,Spine cargo bays,21.25,71.25,3.15,0.2,0.2,0.2
+RN-69-2,spray nozzle over refuge R69,Spine cargo bays,21.25,72.95,3.15,0.2,0.2,0.2
+RN-70-1,spray nozzle over refuge R70,Spine cargo bays,-21.25,-138.15,3.15,0.2,0.2,0.2
+RN-70-2,spray nozzle over refuge R70,Spine cargo bays,-21.25,-139.85,3.15,0.2,0.2,0.2
+RN-71-1,spray nozzle over refuge R71,Spine cargo bays,-21.25,-78.35,3.15,0.2,0.2,0.2
+RN-71-2,spray nozzle over refuge R71,Spine cargo bays,-21.25,-80.05,3.15,0.2,0.2,0.2
+RN-72-1,spray nozzle over refuge R72,Spine cargo bays,-21.25,10.85,3.15,0.2,0.2,0.2
+RN-72-2,spray nozzle over refuge R72,Spine cargo bays,-21.25,9.15,3.15,0.2,0.2,0.2
+RN-73-1,spray nozzle over refuge R73,Spine cargo bays,-21.25,72.95,3.15,0.2,0.2,0.2
+RN-73-2,spray nozzle over refuge R73,Spine cargo bays,-21.25,71.25,3.15,0.2,0.2,0.2
+RN-74-1,spray nozzle over refuge R74,Nacelle drives,143.15,-413.15,-8.85,0.2,0.2,0.2
+RN-74-2,spray nozzle over refuge R74,Nacelle drives,143.15,-414.85,-8.85,0.2,0.2,0.2
+RN-75-1,spray nozzle over refuge R75,Nacelle drives,143.15,-338.15,-8.85,0.2,0.2,0.2
+RN-75-2,spray nozzle over refuge R75,Nacelle drives,143.15,-339.85,-8.85,0.2,0.2,0.2
+RN-76-1,spray nozzle over refuge R76,Nacelle drives,143.15,-263.15,-8.85,0.2,0.2,0.2
+RN-76-2,spray nozzle over refuge R76,Nacelle drives,143.15,-264.85,-8.85,0.2,0.2,0.2
+RN-77-1,spray nozzle over refuge R77,Nacelle drives,143.15,-188.15,-8.85,0.2,0.2,0.2
+RN-77-2,spray nozzle over refuge R77,Nacelle drives,143.15,-189.85,-8.85,0.2,0.2,0.2
+RN-78-1,spray nozzle over refuge R78,Nacelle drives,188.85,-389.85,-8.85,0.2,0.2,0.2
+RN-78-2,spray nozzle over refuge R78,Nacelle drives,188.85,-388.15,-8.85,0.2,0.2,0.2
+RN-79-1,spray nozzle over refuge R79,Nacelle drives,188.85,-314.85,-8.85,0.2,0.2,0.2
+RN-79-2,spray nozzle over refuge R79,Nacelle drives,188.85,-313.15,-8.85,0.2,0.2,0.2
+RN-80-1,spray nozzle over refuge R80,Nacelle drives,188.85,-239.85,-8.85,0.2,0.2,0.2
+RN-80-2,spray nozzle over refuge R80,Nacelle drives,188.85,-238.15,-8.85,0.2,0.2,0.2
+RN-81-1,spray nozzle over refuge R81,Nacelle drives,188.85,-164.85,-8.85,0.2,0.2,0.2
+RN-81-2,spray nozzle over refuge R81,Nacelle drives,188.85,-163.15,-8.85,0.2,0.2,0.2
+RN-82-1,spray nozzle over refuge R82,Nacelle drives,147.95,-388.15,-32.85,0.2,0.2,0.2
+RN-82-2,spray nozzle over refuge R82,Nacelle drives,147.95,-389.85,-32.85,0.2,0.2,0.2
+RN-83-1,spray nozzle over refuge R83,Nacelle drives,184.05,-339.85,-32.85,0.2,0.2,0.2
+RN-83-2,spray nozzle over refuge R83,Nacelle drives,184.05,-338.15,-32.85,0.2,0.2,0.2
+RN-84-1,spray nozzle over refuge R84,Nacelle drives,147.95,-263.15,-32.85,0.2,0.2,0.2
+RN-84-2,spray nozzle over refuge R84,Nacelle drives,147.95,-264.85,-32.85,0.2,0.2,0.2
+RN-85-1,spray nozzle over refuge R85,Nacelle drives,184.05,-189.85,-32.85,0.2,0.2,0.2
+RN-85-2,spray nozzle over refuge R85,Nacelle drives,184.05,-188.15,-32.85,0.2,0.2,0.2
+RN-86-1,spray nozzle over refuge R86,Nacelle drives,-143.15,-414.85,-8.85,0.2,0.2,0.2
+RN-86-2,spray nozzle over refuge R86,Nacelle drives,-143.15,-413.15,-8.85,0.2,0.2,0.2
+RN-87-1,spray nozzle over refuge R87,Nacelle drives,-143.15,-339.85,-8.85,0.2,0.2,0.2
+RN-87-2,spray nozzle over refuge R87,Nacelle drives,-143.15,-338.15,-8.85,0.2,0.2,0.2
+RN-88-1,spray nozzle over refuge R88,Nacelle drives,-143.15,-264.85,-8.85,0.2,0.2,0.2
+RN-88-2,spray nozzle over refuge R88,Nacelle drives,-143.15,-263.15,-8.85,0.2,0.2,0.2
+RN-89-1,spray nozzle over refuge R89,Nacelle drives,-143.15,-189.85,-8.85,0.2,0.2,0.2
+RN-89-2,spray nozzle over refuge R89,Nacelle drives,-143.15,-188.15,-8.85,0.2,0.2,0.2
+RN-90-1,spray nozzle over refuge R90,Nacelle drives,-188.85,-388.15,-8.85,0.2,0.2,0.2
+RN-90-2,spray nozzle over refuge R90,Nacelle drives,-188.85,-389.85,-8.85,0.2,0.2,0.2
+RN-91-1,spray nozzle over refuge R91,Nacelle drives,-188.85,-313.15,-8.85,0.2,0.2,0.2
+RN-91-2,spray nozzle over refuge R91,Nacelle drives,-188.85,-314.85,-8.85,0.2,0.2,0.2
+RN-92-1,spray nozzle over refuge R92,Nacelle drives,-188.85,-238.15,-8.85,0.2,0.2,0.2
+RN-92-2,spray nozzle over refuge R92,Nacelle drives,-188.85,-239.85,-8.85,0.2,0.2,0.2
+RN-93-1,spray nozzle over refuge R93,Nacelle drives,-188.85,-163.15,-8.85,0.2,0.2,0.2
+RN-93-2,spray nozzle over refuge R93,Nacelle drives,-188.85,-164.85,-8.85,0.2,0.2,0.2
+RN-94-1,spray nozzle over refuge R94,Nacelle drives,-147.95,-389.85,-32.85,0.2,0.2,0.2
+RN-94-2,spray nozzle over refuge R94,Nacelle drives,-147.95,-388.15,-32.85,0.2,0.2,0.2
+RN-95-1,spray nozzle over refuge R95,Nacelle drives,-184.05,-338.15,-32.85,0.2,0.2,0.2
+RN-95-2,spray nozzle over refuge R95,Nacelle drives,-184.05,-339.85,-32.85,0.2,0.2,0.2
+RN-96-1,spray nozzle over refuge R96,Nacelle drives,-147.95,-264.85,-32.85,0.2,0.2,0.2
+RN-96-2,spray nozzle over refuge R96,Nacelle drives,-147.95,-263.15,-32.85,0.2,0.2,0.2
+RN-97-1,spray nozzle over refuge R97,Nacelle drives,-184.05,-188.15,-32.85,0.2,0.2,0.2
+RN-97-2,spray nozzle over refuge R97,Nacelle drives,-184.05,-189.85,-32.85,0.2,0.2,0.2
+RN-98-1,spray nozzle over refuge R98,Water tanks,50.6,216.05,6.75,0.2,0.2,0.2
+RN-98-2,spray nozzle over refuge R98,Water tanks,50.6,212.95,6.75,0.2,0.2,0.2
+RN-99-1,spray nozzle over refuge R99,Water tanks,50.6,245.55,17.75,0.2,0.2,0.2
+RN-99-2,spray nozzle over refuge R99,Water tanks,50.6,242.45,17.75,0.2,0.2,0.2
+RN-100-1,spray nozzle over refuge R100,Water tanks,-50.6,212.95,6.75,0.2,0.2,0.2
+RN-100-2,spray nozzle over refuge R100,Water tanks,-50.6,216.05,6.75,0.2,0.2,0.2
+RN-101-1,spray nozzle over refuge R101,Water tanks,-50.6,242.45,17.75,0.2,0.2,0.2
+RN-101-2,spray nozzle over refuge R101,Water tanks,-50.6,245.55,17.75,0.2,0.2,0.2
+RN-102-1,spray nozzle over refuge R102,Garden,6.75,260.35,6.75,0.2,0.2,0.2
+RN-102-2,spray nozzle over refuge R102,Garden,6.75,257.25,6.75,0.2,0.2,0.2
+RN-103-1,spray nozzle over refuge R103,Garden,-29.05,236.95,3.15,0.2,0.2,0.2
+RN-103-2,spray nozzle over refuge R103,Garden,-32.15,236.95,3.15,0.2,0.2,0.2
+RN-104-1,spray nozzle over refuge R104,Sensor bays,30.05,455.3,-4.85,0.2,0.2,0.2
+RN-104-2,spray nozzle over refuge R104,Sensor bays,30.05,458.4,-4.85,0.2,0.2,0.2
+RN-105-1,spray nozzle over refuge R105,Sensor bays,-30.05,458.4,-4.85,0.2,0.2,0.2
+RN-105-2,spray nozzle over refuge R105,Sensor bays,-30.05,455.3,-4.85,0.2,0.2,0.2
+RN-106-1,spray nozzle over refuge R106,Sensor bays,28.25,396.05,3.15,0.2,0.2,0.2
+RN-106-2,spray nozzle over refuge R106,Sensor bays,29.95,396.05,3.15,0.2,0.2,0.2
+RN-107-1,spray nozzle over refuge R107,Sensor bays,28.25,396.05,-4.85,0.2,0.2,0.2
+RN-107-2,spray nozzle over refuge R107,Sensor bays,29.95,396.05,-4.85,0.2,0.2,0.2
+RN-108-1,spray nozzle over refuge R108,Sensor bays,-29.95,396.05,3.15,0.2,0.2,0.2
+RN-108-2,spray nozzle over refuge R108,Sensor bays,-28.25,396.05,3.15,0.2,0.2,0.2
+RN-109-1,spray nozzle over refuge R109,Sensor bays,-29.95,396.05,-4.85,0.2,0.2,0.2
+RN-109-2,spray nozzle over refuge R109,Sensor bays,-28.25,396.05,-4.85,0.2,0.2,0.2
+RN-110-1,spray nozzle over refuge R110,Propellant halls,50.65,-266.85,-32.85,0.2,0.2,0.2
+RN-110-2,spray nozzle over refuge R110,Propellant halls,50.65,-265.15,-32.85,0.2,0.2,0.2
+RN-111-1,spray nozzle over refuge R111,Propellant halls,61.43,-232.16,-32.85,0.2,0.2,0.2
+RN-111-2,spray nozzle over refuge R111,Propellant halls,60.38,-230.82,-32.85,0.2,0.2,0.2
+RN-112-1,spray nozzle over refuge R112,Propellant halls,43.35,-285.55,3.15,0.2,0.2,0.2
+RN-112-2,spray nozzle over refuge R112,Propellant halls,43.35,-287.25,3.15,0.2,0.2,0.2
+RN-113-1,spray nozzle over refuge R113,Propellant halls,43.35,-242.15,3.15,0.2,0.2,0.2
+RN-113-2,spray nozzle over refuge R113,Propellant halls,43.35,-243.85,3.15,0.2,0.2,0.2
+RN-114-1,spray nozzle over refuge R114,Propellant halls,43.35,-285.55,27.15,0.2,0.2,0.2
+RN-114-2,spray nozzle over refuge R114,Propellant halls,43.35,-287.25,27.15,0.2,0.2,0.2
+RN-115-1,spray nozzle over refuge R115,Propellant halls,43.35,-242.15,27.15,0.2,0.2,0.2
+RN-115-2,spray nozzle over refuge R115,Propellant halls,43.35,-243.85,27.15,0.2,0.2,0.2
+RN-116-1,spray nozzle over refuge R116,Propellant halls,-50.65,-265.15,-32.85,0.2,0.2,0.2
+RN-116-2,spray nozzle over refuge R116,Propellant halls,-50.65,-266.85,-32.85,0.2,0.2,0.2
+RN-117-1,spray nozzle over refuge R117,Propellant halls,-60.38,-230.82,-32.85,0.2,0.2,0.2
+RN-117-2,spray nozzle over refuge R117,Propellant halls,-61.43,-232.16,-32.85,0.2,0.2,0.2
+RN-118-1,spray nozzle over refuge R118,Propellant halls,-43.35,-287.25,3.15,0.2,0.2,0.2
+RN-118-2,spray nozzle over refuge R118,Propellant halls,-43.35,-285.55,3.15,0.2,0.2,0.2
+RN-119-1,spray nozzle over refuge R119,Propellant halls,-43.35,-243.85,3.15,0.2,0.2,0.2
+RN-119-2,spray nozzle over refuge R119,Propellant halls,-43.35,-242.15,3.15,0.2,0.2,0.2
+RN-120-1,spray nozzle over refuge R120,Propellant halls,-43.35,-287.25,27.15,0.2,0.2,0.2
+RN-120-2,spray nozzle over refuge R120,Propellant halls,-43.35,-285.55,27.15,0.2,0.2,0.2
+RN-121-1,spray nozzle over refuge R121,Propellant halls,-43.35,-243.85,27.15,0.2,0.2,0.2
+RN-121-2,spray nozzle over refuge R121,Propellant halls,-43.35,-242.15,27.15,0.2,0.2,0.2
+RN-124-1,spray nozzle over refuge R124,Upper oxygen room,-9.95,-299.4,26.75,0.2,0.2,0.2
+RN-124-2,spray nozzle over refuge R124,Upper oxygen room,-6.85,-299.4,26.75,0.2,0.2,0.2
+RN-132-1,spray nozzle over refuge R132,Jump drive hall,37.4,-212.55,2.75,0.2,0.2,0.2
+RN-132-2,spray nozzle over refuge R132,Jump drive hall,37.4,-209.45,2.75,0.2,0.2,0.2
+RN-133-1,spray nozzle over refuge R133,Jump drive hall,-37.4,-230.45,2.75,0.2,0.2,0.2
+RN-133-2,spray nozzle over refuge R133,Jump drive hall,-37.4,-233.55,2.75,0.2,0.2,0.2
+RN-134-1,spray nozzle over refuge R134,Jump drive hall,37.4,-244.55,-33.25,0.2,0.2,0.2
+RN-134-2,spray nozzle over refuge R134,Jump drive hall,37.4,-241.45,-33.25,0.2,0.2,0.2
+RN-135-1,spray nozzle over refuge R135,Jump drive hall,-37.4,-208.45,-33.25,0.2,0.2,0.2
+RN-135-2,spray nozzle over refuge R135,Jump drive hall,-37.4,-211.55,-33.25,0.2,0.2,0.2
+RN-136-1,spray nozzle over refuge R136,"Energy store, starboard",160.85,-100.6,-33.25,0.2,0.2,0.2
+RN-136-2,spray nozzle over refuge R136,"Energy store, starboard",159.15,-100.6,-33.25,0.2,0.2,0.2
+RN-137-1,spray nozzle over refuge R137,"Energy store, starboard",160.85,-100.6,-21.25,0.2,0.2,0.2
+RN-137-2,spray nozzle over refuge R137,"Energy store, starboard",159.15,-100.6,-21.25,0.2,0.2,0.2
+RN-138-1,spray nozzle over refuge R138,"Energy store, starboard",160.85,-100.6,-9.25,0.2,0.2,0.2
+RN-138-2,spray nozzle over refuge R138,"Energy store, starboard",159.15,-100.6,-9.25,0.2,0.2,0.2
+RN-139-1,spray nozzle over refuge R139,"Energy store, port",-159.15,-100.6,-33.25,0.2,0.2,0.2
+RN-139-2,spray nozzle over refuge R139,"Energy store, port",-160.85,-100.6,-33.25,0.2,0.2,0.2
+RN-140-1,spray nozzle over refuge R140,"Energy store, port",-159.15,-100.6,-21.25,0.2,0.2,0.2
+RN-140-2,spray nozzle over refuge R140,"Energy store, port",-160.85,-100.6,-21.25,0.2,0.2,0.2
+RN-141-1,spray nozzle over refuge R141,"Energy store, port",-159.15,-100.6,-9.25,0.2,0.2,0.2
+RN-141-2,spray nozzle over refuge R141,"Energy store, port",-160.85,-100.6,-9.25,0.2,0.2,0.2
+RN-143-1,spray nozzle over refuge R143,Engine halls,7.55,-402.55,-24.85,0.2,0.2,0.2
+RN-143-2,spray nozzle over refuge R143,Engine halls,7.55,-404.25,-24.85,0.2,0.2,0.2
+RN-144-1,spray nozzle over refuge R144,Engine halls,-7.55,-404.25,-24.85,0.2,0.2,0.2
+RN-144-2,spray nozzle over refuge R144,Engine halls,-7.55,-402.55,-24.85,0.2,0.2,0.2
+RN-145-1,spray nozzle over refuge R145,Way to the nacelle,101.25,-377.15,-0.85,0.2,0.2,0.2
+RN-145-2,spray nozzle over refuge R145,Way to the nacelle,102.95,-377.15,-0.85,0.2,0.2,0.2
+RN-146-1,spray nozzle over refuge R146,Way to the nacelle,-102.95,-377.15,-0.85,0.2,0.2,0.2
+RN-146-2,spray nozzle over refuge R146,Way to the nacelle,-101.25,-377.15,-0.85,0.2,0.2,0.2
+RN-147-1,spray nozzle over refuge R147,Fabrication hall,-12.45,160.65,7.15,0.2,0.2,0.2
+RN-147-2,spray nozzle over refuge R147,Fabrication hall,-15.55,160.65,7.15,0.2,0.2,0.2
+RN-142-1,spray nozzle over refuge R142,Reactor hall,-32.85,-357.65,-28.85,0.2,0.2,0.2
+RN-142-2,spray nozzle over refuge R142,Reactor hall,-32.85,-359.35,-28.85,0.2,0.2,0.2
+SN-30-1-1,"spray nozzle, thruster",,46.59,-398.0,5.67,0.1,0.1,0.1
+SN-30-1-2,"spray nozzle, thruster",,46.04,-398.0,8.52,0.1,0.1,0.1
+SN-30-1-3,"spray nozzle, thruster",,44.72,-398.0,11.11,0.1,0.1,0.1
+SN-30-1-4,"spray nozzle, thruster",,42.7,-398.0,13.19,0.1,0.1,0.1
+SN-30-1-5,"spray nozzle, thruster",,40.21,-398.0,14.66,0.1,0.1,0.1
+SN-30-1-6,"spray nozzle, thruster",,37.44,-398.0,15.42,0.1,0.1,0.1
+SN-30-1-7,"spray nozzle, thruster",,34.56,-398.0,15.42,0.1,0.1,0.1
+SN-30-1-8,"spray nozzle, thruster",,31.79,-398.0,14.66,0.1,0.1,0.1
+SN-30-1-9,"spray nozzle, thruster",,29.3,-398.0,13.19,0.1,0.1,0.1
+SN-30-1-10,"spray nozzle, thruster",,27.28,-398.0,11.11,0.1,0.1,0.1
+SN-30-1-11,"spray nozzle, thruster",,25.96,-398.0,8.52,0.1,0.1,0.1
+SN-30-1-12,"spray nozzle, thruster",,25.41,-398.0,5.67,0.1,0.1,0.1
+SN-30-1-13,"spray nozzle, thruster",,25.64,-398.0,2.79,0.1,0.1,0.1
+SN-30-1-14,"spray nozzle, thruster",,26.62,-398.0,0.09,0.1,0.1,0.1
+SN-30-1-15,"spray nozzle, thruster",,28.27,-398.0,-2.27,0.1,0.1,0.1
+SN-30-1-16,"spray nozzle, thruster",,30.49,-398.0,-4.1,0.1,0.1,0.1
+SN-30-1-17,"spray nozzle, thruster",,33.12,-398.0,-5.29,0.1,0.1,0.1
+SN-30-2-18,"spray nozzle, thruster",,-46.59,-398.0,5.67,0.1,0.1,0.1
+SN-30-2-19,"spray nozzle, thruster",,-46.04,-398.0,8.52,0.1,0.1,0.1
+SN-30-2-20,"spray nozzle, thruster",,-44.72,-398.0,11.11,0.1,0.1,0.1
+SN-30-2-21,"spray nozzle, thruster",,-42.7,-398.0,13.19,0.1,0.1,0.1
+SN-30-2-22,"spray nozzle, thruster",,-40.21,-398.0,14.66,0.1,0.1,0.1
+SN-30-2-23,"spray nozzle, thruster",,-37.44,-398.0,15.42,0.1,0.1,0.1
+SN-30-2-24,"spray nozzle, thruster",,-34.56,-398.0,15.42,0.1,0.1,0.1
+SN-30-2-25,"spray nozzle, thruster",,-31.79,-398.0,14.66,0.1,0.1,0.1
+SN-30-2-26,"spray nozzle, thruster",,-29.3,-398.0,13.19,0.1,0.1,0.1
+SN-30-2-27,"spray nozzle, thruster",,-27.28,-398.0,11.11,0.1,0.1,0.1
+SN-30-2-28,"spray nozzle, thruster",,-25.96,-398.0,8.52,0.1,0.1,0.1
+SN-30-2-29,"spray nozzle, thruster",,-25.41,-398.0,5.67,0.1,0.1,0.1
+SN-30-2-30,"spray nozzle, thruster",,-25.64,-398.0,2.79,0.1,0.1,0.1
+SN-30-2-31,"spray nozzle, thruster",,-26.62,-398.0,0.09,0.1,0.1,0.1
+SN-30-2-32,"spray nozzle, thruster",,-28.27,-398.0,-2.27,0.1,0.1,0.1
+SN-30-2-33,"spray nozzle, thruster",,-30.49,-398.0,-4.1,0.1,0.1,0.1
+SN-30-2-34,"spray nozzle, thruster",,-33.12,-398.0,-5.29,0.1,0.1,0.1
+SN-15-1-35,"spray nozzle, legs of both ball tanks",,23.0,-398.7,42.35,0.1,0.1,0.1
+SN-15-1-36,"spray nozzle, legs of both ball tanks",,20.3,-399.39,42.35,0.1,0.1,0.1
+SN-15-1-37,"spray nozzle, legs of both ball tanks",,18.1,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-38,"spray nozzle, legs of both ball tanks",,16.92,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-39,"spray nozzle, legs of both ball tanks",,16.92,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-40,"spray nozzle, legs of both ball tanks",,18.1,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-41,"spray nozzle, legs of both ball tanks",,20.3,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-42,"spray nozzle, legs of both ball tanks",,23.0,-411.3,42.35,0.1,0.1,0.1
+SN-15-1-43,"spray nozzle, legs of both ball tanks",,25.7,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-44,"spray nozzle, legs of both ball tanks",,27.9,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-45,"spray nozzle, legs of both ball tanks",,29.08,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-46,"spray nozzle, legs of both ball tanks",,29.08,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-47,"spray nozzle, legs of both ball tanks",,27.9,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-48,"spray nozzle, legs of both ball tanks",,25.7,-399.39,42.35,0.1,0.1,0.1
+SN-15-1-49,"spray nozzle, legs of both ball tanks",,-23.0,-398.7,42.35,0.1,0.1,0.1
+SN-15-1-50,"spray nozzle, legs of both ball tanks",,-25.7,-399.39,42.35,0.1,0.1,0.1
+SN-15-1-51,"spray nozzle, legs of both ball tanks",,-27.9,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-52,"spray nozzle, legs of both ball tanks",,-29.08,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-53,"spray nozzle, legs of both ball tanks",,-29.08,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-54,"spray nozzle, legs of both ball tanks",,-27.9,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-55,"spray nozzle, legs of both ball tanks",,-25.7,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-56,"spray nozzle, legs of both ball tanks",,-23.0,-411.3,42.35,0.1,0.1,0.1
+SN-15-1-57,"spray nozzle, legs of both ball tanks",,-20.3,-410.61,42.35,0.1,0.1,0.1
+SN-15-1-58,"spray nozzle, legs of both ball tanks",,-18.1,-408.9,42.35,0.1,0.1,0.1
+SN-15-1-59,"spray nozzle, legs of both ball tanks",,-16.92,-406.39,42.35,0.1,0.1,0.1
+SN-15-1-60,"spray nozzle, legs of both ball tanks",,-16.92,-403.61,42.35,0.1,0.1,0.1
+SN-15-1-61,"spray nozzle, legs of both ball tanks",,-18.1,-401.1,42.35,0.1,0.1,0.1
+SN-15-1-62,"spray nozzle, legs of both ball tanks",,-20.3,-399.39,42.35,0.1,0.1,0.1
+SN-15-2-63,"spray nozzle, pump, upper plant",,0.0,-399.0,42.65,0.1,0.1,0.1
+SN-15-2-64,"spray nozzle, pump, upper plant",,0.0,-400.0,42.65,0.1,0.1,0.1
+SN-15-2-65,"spray nozzle, pump, upper plant",,0.0,-401.0,42.65,0.1,0.1,0.1
+SN-15-2-66,"spray nozzle, pump, upper plant",,0.0,-402.0,42.65,0.1,0.1,0.1
+SN-15-2-67,"spray nozzle, pump, upper plant",,0.0,-403.0,42.65,0.1,0.1,0.1
+SN-15-2-68,"spray nozzle, pump, upper plant",,0.0,-404.0,42.65,0.1,0.1,0.1
+SN-15-2-69,"spray nozzle, pump, upper plant",,0.0,-405.0,42.65,0.1,0.1,0.1
+SN-15-2-70,"spray nozzle, pump, upper plant",,0.0,-406.0,42.65,0.1,0.1,0.1
+SN-15-2-71,"spray nozzle, pump, upper plant",,0.0,-407.0,42.65,0.1,0.1,0.1
+SN-15-2-72,"spray nozzle, pump, upper plant",,0.0,-408.0,42.65,0.1,0.1,0.1
+SN-15-2-73,"spray nozzle, pump, upper plant",,0.0,-409.0,42.65,0.1,0.1,0.1
+SN-15-2-74,"spray nozzle, pump, upper plant",,0.0,-410.0,42.65,0.1,0.1,0.1
+SN-15-2-75,"spray nozzle, pump, upper plant",,0.0,-411.0,42.65,0.1,0.1,0.1
+SN-15-2-76,"spray nozzle, pump, upper plant",,0.0,-412.0,42.65,0.1,0.1,0.1
+SN-15-2-77,"spray nozzle, pump, upper plant",,0.0,-413.0,42.65,0.1,0.1,0.1
+SN-15-2-78,"spray nozzle, pump, upper plant",,0.0,-414.0,42.65,0.1,0.1,0.1
+SN-15-2-79,"spray nozzle, pump, upper plant",,0.0,-415.0,42.65,0.1,0.1,0.1
+SN-35-1-80,"spray nozzle, pump, lower plant",,-17.0,-399.0,-33.35,0.1,0.1,0.1
+SN-35-1-81,"spray nozzle, pump, lower plant",,-17.0,-401.0,-33.35,0.1,0.1,0.1
+SN-35-1-82,"spray nozzle, pump, lower plant",,-17.0,-403.0,-33.35,0.1,0.1,0.1
+SN-35-1-83,"spray nozzle, pump, lower plant",,-17.0,-405.0,-33.35,0.1,0.1,0.1
+SN-35-1-84,"spray nozzle, pump, lower plant",,-17.0,-407.0,-33.35,0.1,0.1,0.1
+SN-35-1-85,"spray nozzle, pump, lower plant",,-17.0,-409.0,-33.35,0.1,0.1,0.1
+SN-35-1-86,"spray nozzle, pump, lower plant",,-17.0,-411.0,-33.35,0.1,0.1,0.1
+SN-35-1-87,"spray nozzle, pump, lower plant",,-17.0,-413.0,-33.35,0.1,0.1,0.1
+SN-35-2-88,"spray nozzle, pump, lower plant",,17.0,-399.0,-33.75,0.1,0.1,0.1
+SN-35-2-89,"spray nozzle, pump, lower plant",,17.0,-401.0,-33.75,0.1,0.1,0.1
+SN-35-2-90,"spray nozzle, pump, lower plant",,17.0,-403.0,-33.75,0.1,0.1,0.1
+SN-35-2-91,"spray nozzle, pump, lower plant",,17.0,-405.0,-33.75,0.1,0.1,0.1
+SN-35-2-92,"spray nozzle, pump, lower plant",,17.0,-407.0,-33.75,0.1,0.1,0.1
+SN-35-2-93,"spray nozzle, pump, lower plant",,17.0,-409.0,-33.75,0.1,0.1,0.1
+SN-35-2-94,"spray nozzle, pump, lower plant",,17.0,-411.0,-33.75,0.1,0.1,0.1
+SN-35-2-95,"spray nozzle, pump, lower plant",,17.0,-413.0,-33.75,0.1,0.1,0.1
+SN-32-1-96,"spray nozzle, legs of the tank",,68.53,-286.97,-31.34,0.1,0.1,0.1
+SN-32-1-97,"spray nozzle, legs of the tank",,69.38,-285.77,-31.34,0.1,0.1,0.1
+SN-32-1-98,"spray nozzle, legs of the tank",,69.95,-284.4,-31.34,0.1,0.1,0.1
+SN-32-1-99,"spray nozzle, legs of the tank",,70.3,-282.97,-31.34,0.1,0.1,0.1
+SN-32-1-100,"spray nozzle, legs of the tank",,70.49,-281.5,-31.34,0.1,0.1,0.1
+SN-32-1-101,"spray nozzle, legs of the tank",,70.3,-280.03,-31.34,0.1,0.1,0.1
+SN-32-1-102,"spray nozzle, legs of the tank",,69.95,-278.6,-31.34,0.1,0.1,0.1
+SN-32-1-103,"spray nozzle, legs of the tank",,69.38,-277.23,-31.34,0.1,0.1,0.1
+SN-32-1-104,"spray nozzle, legs of the tank",,68.53,-276.03,-31.34,0.1,0.1,0.1
+SN-32-1-105,"spray nozzle, legs of the tank",,67.56,-274.92,-31.34,0.1,0.1,0.1
+SN-32-1-106,"spray nozzle, legs of the tank",,66.39,-274.02,-31.34,0.1,0.1,0.1
+SN-32-1-107,"spray nozzle, legs of the tank",,65.08,-273.34,-31.34,0.1,0.1,0.1
+SN-32-1-108,"spray nozzle, legs of the tank",,63.7,-272.8,-31.34,0.1,0.1,0.1
+SN-32-1-109,"spray nozzle, legs of the tank",,62.23,-272.61,-31.34,0.1,0.1,0.1
+SN-32-1-110,"spray nozzle, legs of the tank",,60.77,-272.61,-31.34,0.1,0.1,0.1
+SN-32-1-111,"spray nozzle, legs of the tank",,59.3,-272.8,-31.34,0.1,0.1,0.1
+SN-32-1-112,"spray nozzle, legs of the tank",,57.92,-273.34,-31.34,0.1,0.1,0.1
+SN-32-1-113,"spray nozzle, legs of the tank",,56.61,-274.02,-31.34,0.1,0.1,0.1
+SN-32-1-114,"spray nozzle, legs of the tank",,55.44,-274.92,-31.34,0.1,0.1,0.1
+SN-32-4-115,"spray nozzle, legs of the tank",,-68.53,-286.97,-31.34,0.1,0.1,0.1
+SN-32-4-116,"spray nozzle, legs of the tank",,-69.38,-285.77,-31.34,0.1,0.1,0.1
+SN-32-4-117,"spray nozzle, legs of the tank",,-69.95,-284.4,-31.34,0.1,0.1,0.1
+SN-32-4-118,"spray nozzle, legs of the tank",,-70.3,-282.97,-31.34,0.1,0.1,0.1
+SN-32-4-119,"spray nozzle, legs of the tank",,-70.49,-281.5,-31.34,0.1,0.1,0.1
+SN-32-4-120,"spray nozzle, legs of the tank",,-70.3,-280.03,-31.34,0.1,0.1,0.1
+SN-32-4-121,"spray nozzle, legs of the tank",,-69.95,-278.6,-31.34,0.1,0.1,0.1
+SN-32-4-122,"spray nozzle, legs of the tank",,-69.38,-277.23,-31.34,0.1,0.1,0.1
+SN-32-4-123,"spray nozzle, legs of the tank",,-68.53,-276.03,-31.34,0.1,0.1,0.1
+SN-32-4-124,"spray nozzle, legs of the tank",,-67.56,-274.92,-31.34,0.1,0.1,0.1
+SN-32-4-125,"spray nozzle, legs of the tank",,-66.39,-274.02,-31.34,0.1,0.1,0.1
+SN-32-4-126,"spray nozzle, legs of the tank",,-65.08,-273.34,-31.34,0.1,0.1,0.1
+SN-32-4-127,"spray nozzle, legs of the tank",,-63.7,-272.8,-31.34,0.1,0.1,0.1
+SN-32-4-128,"spray nozzle, legs of the tank",,-62.23,-272.61,-31.34,0.1,0.1,0.1
+SN-32-4-129,"spray nozzle, legs of the tank",,-60.77,-272.61,-31.34,0.1,0.1,0.1
+SN-32-4-130,"spray nozzle, legs of the tank",,-59.3,-272.8,-31.34,0.1,0.1,0.1
+SN-32-4-131,"spray nozzle, legs of the tank",,-57.92,-273.34,-31.34,0.1,0.1,0.1
+SN-32-4-132,"spray nozzle, legs of the tank",,-56.61,-274.02,-31.34,0.1,0.1,0.1
+SN-32-4-133,"spray nozzle, legs of the tank",,-55.44,-274.92,-31.34,0.1,0.1,0.1
+AGC-03TS01-1,gas cylinder 1 of AG-03TS01,03TS01,12.88,200.57,80.0,0.61,0.61,1.75
+AGC-03TP01-1,gas cylinder 1 of AG-03TP01,03TP01,-12.6,202.32,80.0,0.61,0.61,1.75
+AGC-03TC01-1,gas cylinder 1 of AG-03TC01,03TC01,6.28,187.81,80.0,0.41,0.41,1.6
+AGC-03TC02-1,gas cylinder 1 of AG-03TC02,03TC02,-6.34,187.81,80.0,0.41,0.41,1.6
+AGC-03TC03-1,gas cylinder 1 of AG-03TC03,03TC03,1.12,203.39,80.0,0.61,0.61,1.75
+AGC-03TC05-1,gas cylinder 1 of AG-03TC05,03TC05,1.09,219.39,80.0,0.31,0.31,1.15
+AGC-03TC06-1,gas cylinder 1 of AG-03TC06,03TC06,6.49,214.47,80.0,0.26,0.26,1.05
+AGC-03TV02-1,gas cylinder 1 of AG-03TV02,03TV02,-4.33,218.4,80.0,0.23,0.23,0.75
+AGC-03TV03-1,gas cylinder 1 of AG-03TV03,03TV03,-2.73,218.4,80.0,0.23,0.23,0.75
+AGC-03RC01-1,gas cylinder 1 of AG-03RC01,03RC01,9.23,-271.64,80.0,0.41,0.41,1.25
+AGC-03RC02-1,gas cylinder 1 of AG-03RC02,03RC02,-9.28,-271.67,80.0,0.31,0.31,1.15
+AGC-04TC05-1,gas cylinder 1 of AG-04TC05,04TC05,-7.45,217.99,76.0,0.26,0.26,1.05
+AGC-04TC06-1,gas cylinder 1 of AG-04TC06,04TC06,-8.19,213.34,76.0,0.26,0.26,1.05
+AGC-04TV02-1,gas cylinder 1 of AG-04TV02,04TV02,-4.33,218.4,76.0,0.23,0.23,0.75
+AGC-04TV03-1,gas cylinder 1 of AG-04TV03,04TV03,-2.73,218.4,76.0,0.23,0.23,0.75
+AGC-04RC01-1,gas cylinder 1 of AG-04RC01,04RC01,1.06,-266.14,76.0,0.41,0.41,1.6
+AGC-04RC02-1,gas cylinder 1 of AG-04RC02,04RC02,8.43,-269.86,76.0,0.41,0.41,1.25
+AGC-05RS01-1,gas cylinder 1 of AG-05RS01,05RS01,20.48,-410.91,72.0,0.61,0.61,1.75
+AGC-05RS01-2,gas cylinder 2 of AG-05RS01,05RS01,20.51,-411.58,72.0,0.61,0.61,1.75
+AGC-05RS02-1,gas cylinder 1 of AG-05RS02,05RS02,19.69,-389.93,72.0,0.61,0.61,1.75
+AGC-05RS04-1,gas cylinder 1 of AG-05RS04,05RS04,17.76,-338.96,72.0,0.61,0.61,1.75
+AGC-05RS04-2,gas cylinder 2 of AG-05RS04,05RS04,17.78,-339.63,72.0,0.61,0.61,1.75
+AGC-05RS05-1,gas cylinder 1 of AG-05RS05,05RS05,16.96,-317.98,72.0,0.61,0.61,1.75
+AGC-05RP01-1,gas cylinder 1 of AG-05RP01,05RP01,-20.62,-414.54,72.0,0.61,0.61,1.75
+AGC-05RP01-2,gas cylinder 2 of AG-05RP01,05RP01,-20.59,-413.87,72.0,0.61,0.61,1.75
+AGC-05RP02-1,gas cylinder 1 of AG-05RP02,05RP02,-19.6,-387.56,72.0,0.61,0.61,1.75
+AGC-05RP04-1,gas cylinder 1 of AG-05RP04,05RP04,-17.89,-342.59,72.0,0.61,0.61,1.75
+AGC-05RP04-2,gas cylinder 2 of AG-05RP04,05RP04,-17.87,-341.92,72.0,0.61,0.61,1.75
+AGC-05RP05-1,gas cylinder 1 of AG-05RP05,05RP05,-16.87,-315.61,72.0,0.61,0.61,1.75
+AGC-05TC01-1,gas cylinder 1 of AG-05TC01,05TC01,9.19,186.6,72.0,0.41,0.41,1.6
+AGC-05TC02-1,gas cylinder 1 of AG-05TC02,05TC02,-9.25,186.6,72.0,0.41,0.41,1.6
+AGC-05TC05-1,gas cylinder 1 of AG-05TC05,05TC05,-9.22,214.86,72.0,0.41,0.41,1.25
+AGC-05TC06-1,gas cylinder 1 of AG-05TC06,05TC06,1.16,219.42,72.0,0.26,0.26,1.05
+AGC-05TV02-1,gas cylinder 1 of AG-05TV02,05TV02,-4.33,218.4,72.0,0.23,0.23,0.75
+AGC-05TV03-1,gas cylinder 1 of AG-05TV03,05TV03,-2.73,218.4,72.0,0.23,0.23,0.75
+AGC-05RC01-1,gas cylinder 1 of AG-05RC01,05RC01,8.93,-269.86,72.0,0.41,0.41,1.25
+AGC-05RC02-1,gas cylinder 1 of AG-05RC02,05RC02,-11.45,-273.83,72.0,0.41,0.41,1.25
+AGC-06TS03-1,gas cylinder 1 of AG-06TS03,06TS03,15.99,225.42,68.0,0.61,0.61,1.75
+AGC-06TP03-1,gas cylinder 1 of AG-06TP03,06TP03,-15.98,225.5,68.0,0.61,0.61,1.75
+AGC-06TC03-1,gas cylinder 1 of AG-06TC03,06TC03,7.93,199.5,68.0,0.41,0.41,1.6
+AGC-06TC04-1,gas cylinder 1 of AG-06TC04,06TC04,5.27,203.39,68.0,0.61,0.61,1.75
+AGC-06TC05-1,gas cylinder 1 of AG-06TC05,06TC05,-7.56,203.39,68.0,0.61,0.61,1.75
+AGC-06TC06-1,gas cylinder 1 of AG-06TC06,06TC06,1.99,228.78,68.0,0.61,0.61,1.75
+AGC-06TC07-1,gas cylinder 1 of AG-06TC07,06TC07,1.9,238.29,68.0,0.41,0.41,1.6
+AGC-06TC08-1,gas cylinder 1 of AG-06TC08,06TC08,-7.52,223.19,68.0,0.61,0.61,1.75
+AGC-06TC09-1,gas cylinder 1 of AG-06TC09,06TC09,-1.9,235.87,68.0,0.41,0.41,1.6
+AGC-06TC11-1,gas cylinder 1 of AG-06TC11,06TC11,-15.36,206.53,68.0,0.41,0.41,1.25
+AGC-06TC12-1,gas cylinder 1 of AG-06TC12,06TC12,-5.06,212.67,68.0,0.26,0.26,1.05
+AGC-06TV02-1,gas cylinder 1 of AG-06TV02,06TV02,-4.33,218.4,68.0,0.23,0.23,0.75
+AGC-06TV03-1,gas cylinder 1 of AG-06TV03,06TV03,-1.77,218.35,68.0,0.23,0.23,0.75
+AGC-06RC01-1,gas cylinder 1 of AG-06RC01,06RC01,7.23,-269.86,68.0,0.41,0.41,1.6
+AGC-06RC02-1,gas cylinder 1 of AG-06RC02,06RC02,-12.43,-271.63,68.0,0.41,0.41,1.25
+AGC-07TC03-1,gas cylinder 1 of AG-07TC03,07TC03,-0.7,179.91,64.0,0.61,0.61,1.75
+AGC-07TC07-1,gas cylinder 1 of AG-07TC07,07TC07,8.54,219.31,64.0,0.41,0.41,1.6
+AGC-07TC09-1,gas cylinder 1 of AG-07TC09,07TC09,-8.37,219.31,64.0,0.41,0.41,1.6
+AGC-07TC16-1,gas cylinder 1 of AG-07TC16,07TC16,-8.24,256.53,64.0,0.31,0.31,1.15
+AGC-07TC17-1,gas cylinder 1 of AG-07TC17,07TC17,7.89,258.55,64.0,0.31,0.31,1.15
+AGC-07TV02-1,gas cylinder 1 of AG-07TV02,07TV02,-4.33,218.4,64.0,0.23,0.23,0.75
+AGC-07TV03-1,gas cylinder 1 of AG-07TV03,07TV03,-1.77,218.35,64.0,0.23,0.23,0.75
+AGC-07TV04-1,gas cylinder 1 of AG-07TV04,07TV04,-4.33,258.8,64.0,0.23,0.23,0.75
+AGC-07TV05-1,gas cylinder 1 of AG-07TV05,07TV05,-1.77,258.65,64.0,0.23,0.23,0.75
+AGC-08TC03-1,gas cylinder 1 of AG-08TC03,08TC03,2.54,179.61,60.0,0.61,0.61,1.75
+AGC-08TC07-1,gas cylinder 1 of AG-08TC07,08TC07,10.63,219.31,60.0,0.41,0.41,1.6
+AGC-08TC09-1,gas cylinder 1 of AG-08TC09,08TC09,-8.37,219.31,60.0,0.41,0.41,1.6
+AGC-08TC16-1,gas cylinder 1 of AG-08TC16,08TC16,-14.87,226.55,60.0,0.41,0.41,1.25
+AGC-08TC17-1,gas cylinder 1 of AG-08TC17,08TC17,-16.45,216.98,60.0,0.31,0.31,1.15
+AGC-08TC19-1,gas cylinder 1 of AG-08TC19,08TC19,-1.78,252.39,60.0,0.26,0.26,1.05
+AGC-08TV02-1,gas cylinder 1 of AG-08TV02,08TV02,-4.33,218.4,60.0,0.23,0.23,0.75
+AGC-08TV03-1,gas cylinder 1 of AG-08TV03,08TV03,-1.77,218.35,60.0,0.23,0.23,0.75
+AGC-08TV04-1,gas cylinder 1 of AG-08TV04,08TV04,-4.33,258.69,60.0,0.23,0.23,0.75
+AGC-08TV05-1,gas cylinder 1 of AG-08TV05,08TV05,-1.77,258.65,60.0,0.23,0.23,0.75
+AGC-09TC05-1,gas cylinder 1 of AG-09TC05,09TC05,-11.18,199.41,56.0,0.61,0.61,1.75
+AGC-09TC07-1,gas cylinder 1 of AG-09TC07,09TC07,10.64,219.31,56.0,0.41,0.41,1.6
+AGC-09TC09-1,gas cylinder 1 of AG-09TC09,09TC09,-8.37,219.31,56.0,0.41,0.41,1.6
+AGC-09TC16-1,gas cylinder 1 of AG-09TC16,09TC16,-17.89,214.96,56.0,0.41,0.41,1.25
+AGC-09TC17-1,gas cylinder 1 of AG-09TC17,09TC17,-18.84,208.63,56.0,0.41,0.41,1.25
+AGC-09TC19-1,gas cylinder 1 of AG-09TC19,09TC19,-11.24,259.18,56.0,0.41,0.41,1.25
+AGC-09TV02-1,gas cylinder 1 of AG-09TV02,09TV02,-4.33,218.4,56.0,0.23,0.23,0.75
+AGC-09TV03-1,gas cylinder 1 of AG-09TV03,09TV03,-1.77,218.35,56.0,0.23,0.23,0.75
+AGC-09TV04-1,gas cylinder 1 of AG-09TV04,09TV04,-4.33,258.69,56.0,0.23,0.23,0.75
+AGC-09TV05-1,gas cylinder 1 of AG-09TV05,09TV05,-1.77,258.65,56.0,0.23,0.23,0.75
+AGC-10TC18-1,gas cylinder 1 of AG-10TC18,10TC18,-1.81,210.06,52.0,0.31,0.31,1.15
+AGC-10TC19-1,gas cylinder 1 of AG-10TC19,10TC19,1.81,212.09,52.0,0.31,0.31,1.15
+AGC-10TC21-1,gas cylinder 1 of AG-10TC21,10TC21,14.89,254.72,52.0,0.41,0.41,1.25
+AGC-10TV02-1,gas cylinder 1 of AG-10TV02,10TV02,-4.33,218.4,52.0,0.23,0.23,0.75
+AGC-10TV03-1,gas cylinder 1 of AG-10TV03,10TV03,-1.77,218.35,52.0,0.23,0.23,0.75
+AGC-10TV04-1,gas cylinder 1 of AG-10TV04,10TV04,-4.33,258.69,52.0,0.23,0.23,0.75
+AGC-10TV05-1,gas cylinder 1 of AG-10TV05,10TV05,-1.77,258.65,52.0,0.23,0.23,0.75
+AGC-11TC14-1,gas cylinder 1 of AG-11TC14,11TC14,-8.27,259.5,48.0,0.61,0.61,1.75
+AGC-11TC16-1,gas cylinder 1 of AG-11TC16,11TC16,1.99,283.46,48.0,0.61,0.61,1.75
+AGC-11TC18-1,gas cylinder 1 of AG-11TC18,11TC18,-1.99,266.77,48.0,0.61,0.61,1.75
+AGC-11TC21-1,gas cylinder 1 of AG-11TC21,11TC21,-1.81,210.06,48.0,0.31,0.31,1.15
+AGC-11TC22-1,gas cylinder 1 of AG-11TC22,11TC22,1.81,212.09,48.0,0.31,0.31,1.15
+AGC-11TC24-1,gas cylinder 1 of AG-11TC24,11TC24,-1.81,251.37,48.0,0.31,0.31,1.15
+AGC-11TV02-1,gas cylinder 1 of AG-11TV02,11TV02,-4.33,218.4,48.0,0.23,0.23,0.75
+AGC-11TV03-1,gas cylinder 1 of AG-11TV03,11TV03,-1.77,218.35,48.0,0.23,0.23,0.75
+AGC-11TV04-1,gas cylinder 1 of AG-11TV04,11TV04,-4.33,258.69,48.0,0.23,0.23,0.75
+AGC-11TV05-1,gas cylinder 1 of AG-11TV05,11TV05,-1.77,258.65,48.0,0.23,0.23,0.75
+AGC-12TC11-1,gas cylinder 1 of AG-12TC11,12TC11,-8.27,259.5,44.0,0.61,0.61,1.75
+AGC-12TC14-1,gas cylinder 1 of AG-12TC14,12TC14,10.71,259.61,44.0,0.41,0.41,1.6
+AGC-12TC16-1,gas cylinder 1 of AG-12TC16,12TC16,1.99,281.25,44.0,0.61,0.61,1.75
+AGC-12TC18-1,gas cylinder 1 of AG-12TC18,12TC18,-1.99,281.17,44.0,0.61,0.61,1.75
+AGC-12TC21-1,gas cylinder 1 of AG-12TC21,12TC21,-1.81,210.06,44.0,0.31,0.31,1.15
+AGC-12TC22-1,gas cylinder 1 of AG-12TC22,12TC22,1.81,212.09,44.0,0.31,0.31,1.15
+AGC-12TC24-1,gas cylinder 1 of AG-12TC24,12TC24,-1.81,251.37,44.0,0.31,0.31,1.15
+AGC-12TV02-1,gas cylinder 1 of AG-12TV02,12TV02,-4.33,218.4,44.0,0.23,0.23,0.75
+AGC-12TV03-1,gas cylinder 1 of AG-12TV03,12TV03,-1.77,218.35,44.0,0.23,0.23,0.75
+AGC-12TV04-1,gas cylinder 1 of AG-12TV04,12TV04,-4.33,258.69,44.0,0.23,0.23,0.75
+AGC-12TV05-1,gas cylinder 1 of AG-12TV05,12TV05,-1.77,258.65,44.0,0.23,0.23,0.75
+AGC-13TC11-1,gas cylinder 1 of AG-13TC11,13TC11,17.56,223.19,40.0,0.61,0.61,1.75
+AGC-13TC12-1,gas cylinder 1 of AG-13TC12,13TC12,8.62,259.61,40.0,0.41,0.41,1.6
+AGC-13TC15-1,gas cylinder 1 of AG-13TC15,13TC15,-8.27,259.5,40.0,0.61,0.61,1.75
+AGC-13TC22-1,gas cylinder 1 of AG-13TC22,13TC22,-1.81,210.06,40.0,0.31,0.31,1.15
+AGC-13TC23-1,gas cylinder 1 of AG-13TC23,13TC23,1.81,212.09,40.0,0.31,0.31,1.15
+AGC-13TC25-1,gas cylinder 1 of AG-13TC25,13TC25,-1.81,251.37,40.0,0.31,0.31,1.15
+AGC-13TV02-1,gas cylinder 1 of AG-13TV02,13TV02,-4.33,218.4,40.0,0.23,0.23,0.75
+AGC-13TV03-1,gas cylinder 1 of AG-13TV03,13TV03,-1.77,218.35,40.0,0.23,0.23,0.75
+AGC-13TV04-1,gas cylinder 1 of AG-13TV04,13TV04,-4.33,258.69,40.0,0.23,0.23,0.75
+AGC-13TV05-1,gas cylinder 1 of AG-13TV05,13TV05,-1.77,258.65,40.0,0.23,0.23,0.75
+AGC-23EV02-1,gas cylinder 1 of AG-23EV02,23EV02,-4.33,218.4,0.0,0.23,0.23,0.75
+AGC-23EV03-1,gas cylinder 1 of AG-23EV03,23EV03,-1.77,218.35,0.0,0.23,0.23,0.75
+AGC-23EV04-1,gas cylinder 1 of AG-23EV04,23EV04,-4.33,258.69,0.0,0.23,0.23,0.75
+AGC-23EV05-1,gas cylinder 1 of AG-23EV05,23EV05,-2.73,258.39,0.0,0.23,0.23,0.75
+AGC-23EM02-1,gas cylinder 1 of AG-23EM02,23EM02,1.85,275.63,0.0,0.41,0.41,1.9
+AGC-23EM03-1,gas cylinder 1 of AG-23EM03,23EM03,9.47,268.95,0.0,0.41,0.41,1.9
+AGC-23EN35-1,gas cylinder 1 of AG-23EN35,23EN35,66.14,277.52,0.0,0.61,0.61,1.75
+AGC-23EN36-1,gas cylinder 1 of AG-23EN36,23EN36,-66.14,277.54,0.0,0.61,0.61,1.75
+AGC-23EN76-1,gas cylinder 1 of AG-23EN76,23EN76,61.87,203.25,0.0,0.41,0.41,1.6
+AGC-23EN77-1,gas cylinder 1 of AG-23EN77,23EN77,66.25,210.52,0.0,0.41,0.41,1.9
+AGC-23EN80-1,gas cylinder 1 of AG-23EN80,23EN80,-66.25,212.69,0.0,0.41,0.41,1.9
+AGC-23EN81-1,gas cylinder 1 of AG-23EN81,23EN81,-59.68,203.25,0.0,0.41,0.41,1.6
+AGC-24EV02-1,gas cylinder 1 of AG-24EV02,24EV02,-4.33,218.4,-4.0,0.23,0.23,0.75
+AGC-24EV03-1,gas cylinder 1 of AG-24EV03,24EV03,-1.77,216.35,-4.0,0.23,0.23,0.75
+AGC-24EV04-1,gas cylinder 1 of AG-24EV04,24EV04,-4.33,238.4,-4.0,0.23,0.23,0.75
+AGC-24EV05-1,gas cylinder 1 of AG-24EV05,24EV05,-1.77,238.75,-4.0,0.23,0.23,0.75
+AGC-24EV06-1,gas cylinder 1 of AG-24EV06,24EV06,-4.33,258.69,-4.0,0.23,0.23,0.75
+AGC-24EV07-1,gas cylinder 1 of AG-24EV07,24EV07,-1.77,256.65,-4.0,0.23,0.23,0.75
+AGC-24EM05-1,gas cylinder 1 of AG-24EM05,24EM05,-1.85,251.06,-4.0,0.41,0.41,1.6
+AGC-24EM06-1,gas cylinder 1 of AG-24EM06,24EM06,1.85,251.04,-4.0,0.41,0.41,1.6
+AGC-24EN39-1,gas cylinder 1 of AG-24EN39,24EN39,66.25,270.22,-4.0,0.41,0.41,1.9
+AGC-24EN49-1,gas cylinder 1 of AG-24EN49,24EN49,-66.25,272.28,-4.0,0.41,0.41,1.9
+AGC-24EN52-1,gas cylinder 1 of AG-24EN52,24EN52,61.87,263.36,-4.0,0.41,0.41,1.6
+AGC-24EN54-1,gas cylinder 1 of AG-24EN54,24EN54,-59.68,263.36,-4.0,0.41,0.41,1.6
+AGC-24EN91-1,gas cylinder 1 of AG-24EN91,24EN91,61.87,203.25,-4.0,0.41,0.41,1.6
+AGC-24EN92-1,gas cylinder 1 of AG-24EN92,24EN92,66.25,210.52,-4.0,0.41,0.41,1.9
+AGC-24EN103-1,gas cylinder 1 of AG-24EN103,24EN103,-66.25,212.69,-4.0,0.41,0.41,1.9
+AGC-24EN104-1,gas cylinder 1 of AG-24EN104,24EN104,-59.68,203.25,-4.0,0.41,0.41,1.6
+AGC-24EN111-1,gas cylinder 1 of AG-24EN111,24EN111,31.96,191.53,-4.0,0.61,0.61,1.75
+AGC-24EN111-2,gas cylinder 2 of AG-24EN111,24EN111,31.96,192.21,-4.0,0.61,0.61,1.75
+AGC-24EN119-1,gas cylinder 1 of AG-24EN119,24EN119,-31.96,189.17,-4.0,0.61,0.61,1.75
+AGC-24EN119-2,gas cylinder 2 of AG-24EN119,24EN119,-31.96,188.5,-4.0,0.61,0.61,1.75
+AGC-24EN124-1,gas cylinder 1 of AG-24EN124,24EN124,83.93,172.93,-4.0,0.41,0.41,1.25
+AGC-24EN127-1,gas cylinder 1 of AG-24EN127,24EN127,-85.55,174.35,-4.0,0.41,0.41,1.25
+AGC-24EN128-1,gas cylinder 1 of AG-24EN128,24EN128,70.06,168.44,-4.0,0.61,0.61,1.75
+AGC-24EN130-1,gas cylinder 1 of AG-24EN130,24EN130,47.91,161.95,-4.0,0.61,0.61,1.75
+AGC-24EN130-2,gas cylinder 2 of AG-24EN130,24EN130,47.24,161.95,-4.0,0.61,0.61,1.75
+AGC-24EN139-1,gas cylinder 1 of AG-24EN139,24EN139,-50.18,161.95,-4.0,0.61,0.61,1.75
+AGC-24EN139-2,gas cylinder 2 of AG-24EN139,24EN139,-50.85,161.95,-4.0,0.61,0.61,1.75
+AGC-24EN141-1,gas cylinder 1 of AG-24EN141,24EN141,-70.06,166.01,-4.0,0.61,0.61,1.75
+AGC-35HV02-1,gas cylinder 1 of AG-35HV02,35HV02,-4.33,238.4,-48.0,0.23,0.23,0.75
+AGC-35HV03-1,gas cylinder 1 of AG-35HV03,35HV03,-1.77,238.75,-48.0,0.23,0.23,0.75
+AGC-35HM07-1,gas cylinder 1 of AG-35HM07,35HM07,-1.85,244.56,-48.0,0.41,0.41,1.25
+AGC-35HM08-1,gas cylinder 1 of AG-35HM08,35HM08,1.85,244.54,-48.0,0.41,0.41,1.25
+AGC-35HM10-1,gas cylinder 1 of AG-35HM10,35HM10,4.29,186.72,-48.0,0.31,0.31,1.15
+AGC-35HM11-1,gas cylinder 1 of AG-35HM11,35HM11,4.29,193.62,-48.0,0.31,0.31,1.15
+AGC-36HV02-1,gas cylinder 1 of AG-36HV02,36HV02,-4.33,238.4,-52.0,0.23,0.23,0.75
+AGC-36HV03-1,gas cylinder 1 of AG-36HV03,36HV03,-2.73,238.4,-52.0,0.23,0.23,0.75
+AGC-36HM02-1,gas cylinder 1 of AG-36HM02,36HM02,0.87,243.06,-52.0,0.41,0.41,1.25
+AGC-36HM03-1,gas cylinder 1 of AG-36HM03,36HM03,4.25,234.06,-52.0,0.41,0.41,1.25
+AGC-36HM05-1,gas cylinder 1 of AG-36HM05,36HM05,4.29,186.72,-52.0,0.31,0.31,1.15
+AGC-36HM06-1,gas cylinder 1 of AG-36HM06,36HM06,4.29,193.62,-52.0,0.31,0.31,1.15

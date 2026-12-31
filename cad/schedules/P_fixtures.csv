@@ -1,0 +1,13 @@
+tag,name,note
+WC,vacuum toilet,"Vacuum toilet, 1.2 L a flush, valve in the pan"
+LAV,wash basin,"Basin with sensor tap 5 L/min, mixing valve 41 degC"
+SH,shower,"Shower 8 L/min, thermostatic mixer 41 degC"
+SK,sink,Sink with single lever mixer
+GT,grease trap,Grease separator before the vacuum valve
+DW,dishwasher,"Rack dishwasher, 82 degC rinse by its own booster heater"
+DF,drinking fountain,Drinking fountain with chiller and UV lamp
+EW,emergency eyewash and shower,"Eyewash and shower, 76 L/min for 15 min, tepid (ANSI Z358.1)"
+HB,hose tap,Hose tap with vacuum breaker
+FD,floor drain,"Trapped floor drain body 90 deep, level switch opens the vacuum valve"
+WM,washing machine,"Washer 18 kg, heats its own water above 60 degC"
+MS,mop sink,Mop sink with back-flow preventer

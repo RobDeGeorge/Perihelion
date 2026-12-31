@@ -1,0 +1,544 @@
+tag,point,kind,unit,note
+TR-03,Inside temperature,AI,degC,alarm at 32
+TR-03,Door open,BI,,alarm after 5 min
+TR-03,Power supply fault,BI,,from the switches
+TR-03,Water on the floor,BI,,
+TR-03,"Loop fault, public address",BI,,
+TR-03,Rack power,AI,kW,
+TR-03R,Inside temperature,AI,degC,alarm at 32
+TR-03R,Door open,BI,,alarm after 5 min
+TR-03R,Power supply fault,BI,,from the switches
+TR-03R,Water on the floor,BI,,
+TR-03R,"Loop fault, public address",BI,,
+TR-03R,Rack power,AI,kW,
+ZC-03R-1,Inside temperature,AI,degC,alarm at 32
+ZC-03R-1,Door open,BI,,alarm after 5 min
+ZC-03R-1,Power supply fault,BI,,from the switches
+ZC-03R-C1,Inside temperature,AI,degC,alarm at 32
+ZC-03R-C1,Door open,BI,,alarm after 5 min
+ZC-03R-C1,Power supply fault,BI,,from the switches
+TR-04,Inside temperature,AI,degC,alarm at 32
+TR-04,Door open,BI,,alarm after 5 min
+TR-04,Power supply fault,BI,,from the switches
+TR-04,Water on the floor,BI,,
+TR-04,"Loop fault, public address",BI,,
+TR-04,Rack power,AI,kW,
+TR-04R,Inside temperature,AI,degC,alarm at 32
+TR-04R,Door open,BI,,alarm after 5 min
+TR-04R,Power supply fault,BI,,from the switches
+TR-04R,Water on the floor,BI,,
+TR-04R,"Loop fault, public address",BI,,
+TR-04R,Rack power,AI,kW,
+ZC-04R-1,Inside temperature,AI,degC,alarm at 32
+ZC-04R-1,Door open,BI,,alarm after 5 min
+ZC-04R-1,Power supply fault,BI,,from the switches
+ZC-04R-2,Inside temperature,AI,degC,alarm at 32
+ZC-04R-2,Door open,BI,,alarm after 5 min
+ZC-04R-2,Power supply fault,BI,,from the switches
+ZC-04R-3,Inside temperature,AI,degC,alarm at 32
+ZC-04R-3,Door open,BI,,alarm after 5 min
+ZC-04R-3,Power supply fault,BI,,from the switches
+TR-05,Inside temperature,AI,degC,alarm at 32
+TR-05,Door open,BI,,alarm after 5 min
+TR-05,Power supply fault,BI,,from the switches
+TR-05,Water on the floor,BI,,
+TR-05,"Loop fault, public address",BI,,
+TR-05,Rack power,AI,kW,
+ZC-05-1,Inside temperature,AI,degC,alarm at 32
+ZC-05-1,Door open,BI,,alarm after 5 min
+ZC-05-1,Power supply fault,BI,,from the switches
+TR-05R,Inside temperature,AI,degC,alarm at 32
+TR-05R,Door open,BI,,alarm after 5 min
+TR-05R,Power supply fault,BI,,from the switches
+TR-05R,Water on the floor,BI,,
+TR-05R,"Loop fault, public address",BI,,
+TR-05R,Rack power,AI,kW,
+ZC-05R-1,Inside temperature,AI,degC,alarm at 32
+ZC-05R-1,Door open,BI,,alarm after 5 min
+ZC-05R-1,Power supply fault,BI,,from the switches
+ZC-05R-2,Inside temperature,AI,degC,alarm at 32
+ZC-05R-2,Door open,BI,,alarm after 5 min
+ZC-05R-2,Power supply fault,BI,,from the switches
+ZC-05R-3,Inside temperature,AI,degC,alarm at 32
+ZC-05R-3,Door open,BI,,alarm after 5 min
+ZC-05R-3,Power supply fault,BI,,from the switches
+ZC-05R-4,Inside temperature,AI,degC,alarm at 32
+ZC-05R-4,Door open,BI,,alarm after 5 min
+ZC-05R-4,Power supply fault,BI,,from the switches
+TR-06,Inside temperature,AI,degC,alarm at 32
+TR-06,Door open,BI,,alarm after 5 min
+TR-06,Power supply fault,BI,,from the switches
+TR-06,Water on the floor,BI,,
+TR-06,"Loop fault, public address",BI,,
+TR-06,Rack power,AI,kW,
+ZC-06-1,Inside temperature,AI,degC,alarm at 32
+ZC-06-1,Door open,BI,,alarm after 5 min
+ZC-06-1,Power supply fault,BI,,from the switches
+ZC-06-2,Inside temperature,AI,degC,alarm at 32
+ZC-06-2,Door open,BI,,alarm after 5 min
+ZC-06-2,Power supply fault,BI,,from the switches
+TR-06R,Inside temperature,AI,degC,alarm at 32
+TR-06R,Door open,BI,,alarm after 5 min
+TR-06R,Power supply fault,BI,,from the switches
+TR-06R,Water on the floor,BI,,
+TR-06R,"Loop fault, public address",BI,,
+TR-06R,Rack power,AI,kW,
+ZC-06R-1,Inside temperature,AI,degC,alarm at 32
+ZC-06R-1,Door open,BI,,alarm after 5 min
+ZC-06R-1,Power supply fault,BI,,from the switches
+ZC-06R-2,Inside temperature,AI,degC,alarm at 32
+ZC-06R-2,Door open,BI,,alarm after 5 min
+ZC-06R-2,Power supply fault,BI,,from the switches
+ZC-06R-3,Inside temperature,AI,degC,alarm at 32
+ZC-06R-3,Door open,BI,,alarm after 5 min
+ZC-06R-3,Power supply fault,BI,,from the switches
+ZC-06R-4,Inside temperature,AI,degC,alarm at 32
+ZC-06R-4,Door open,BI,,alarm after 5 min
+ZC-06R-4,Power supply fault,BI,,from the switches
+TR-07,Inside temperature,AI,degC,alarm at 32
+TR-07,Door open,BI,,alarm after 5 min
+TR-07,Power supply fault,BI,,from the switches
+TR-07,Water on the floor,BI,,
+TR-07,"Loop fault, public address",BI,,
+TR-07,Rack power,AI,kW,
+ZC-07-1,Inside temperature,AI,degC,alarm at 32
+ZC-07-1,Door open,BI,,alarm after 5 min
+ZC-07-1,Power supply fault,BI,,from the switches
+ZC-07-2,Inside temperature,AI,degC,alarm at 32
+ZC-07-2,Door open,BI,,alarm after 5 min
+ZC-07-2,Power supply fault,BI,,from the switches
+ZC-07R-C1,Inside temperature,AI,degC,alarm at 32
+ZC-07R-C1,Door open,BI,,alarm after 5 min
+ZC-07R-C1,Power supply fault,BI,,from the switches
+ZC-07R-C2,Inside temperature,AI,degC,alarm at 32
+ZC-07R-C2,Door open,BI,,alarm after 5 min
+ZC-07R-C2,Power supply fault,BI,,from the switches
+TR-08,Inside temperature,AI,degC,alarm at 32
+TR-08,Door open,BI,,alarm after 5 min
+TR-08,Power supply fault,BI,,from the switches
+TR-08,Water on the floor,BI,,
+TR-08,"Loop fault, public address",BI,,
+TR-08,Rack power,AI,kW,
+ZC-08-1,Inside temperature,AI,degC,alarm at 32
+ZC-08-1,Door open,BI,,alarm after 5 min
+ZC-08-1,Power supply fault,BI,,from the switches
+TR-09,Inside temperature,AI,degC,alarm at 32
+TR-09,Door open,BI,,alarm after 5 min
+TR-09,Power supply fault,BI,,from the switches
+TR-09,Water on the floor,BI,,
+TR-09,"Loop fault, public address",BI,,
+TR-09,Rack power,AI,kW,
+ZC-09-1,Inside temperature,AI,degC,alarm at 32
+ZC-09-1,Door open,BI,,alarm after 5 min
+ZC-09-1,Power supply fault,BI,,from the switches
+ZC-09-2,Inside temperature,AI,degC,alarm at 32
+ZC-09-2,Door open,BI,,alarm after 5 min
+ZC-09-2,Power supply fault,BI,,from the switches
+ZC-09-3,Inside temperature,AI,degC,alarm at 32
+ZC-09-3,Door open,BI,,alarm after 5 min
+ZC-09-3,Power supply fault,BI,,from the switches
+TR-10,Inside temperature,AI,degC,alarm at 32
+TR-10,Door open,BI,,alarm after 5 min
+TR-10,Power supply fault,BI,,from the switches
+TR-10,Water on the floor,BI,,
+TR-10,"Loop fault, public address",BI,,
+TR-10,Rack power,AI,kW,
+ZC-10-1,Inside temperature,AI,degC,alarm at 32
+ZC-10-1,Door open,BI,,alarm after 5 min
+ZC-10-1,Power supply fault,BI,,from the switches
+ZC-10-C1,Inside temperature,AI,degC,alarm at 32
+ZC-10-C1,Door open,BI,,alarm after 5 min
+ZC-10-C1,Power supply fault,BI,,from the switches
+TR-11,Inside temperature,AI,degC,alarm at 32
+TR-11,Door open,BI,,alarm after 5 min
+TR-11,Power supply fault,BI,,from the switches
+TR-11,Water on the floor,BI,,
+TR-11,"Loop fault, public address",BI,,
+TR-11,Rack power,AI,kW,
+ZC-11-1,Inside temperature,AI,degC,alarm at 32
+ZC-11-1,Door open,BI,,alarm after 5 min
+ZC-11-1,Power supply fault,BI,,from the switches
+ZC-11-2,Inside temperature,AI,degC,alarm at 32
+ZC-11-2,Door open,BI,,alarm after 5 min
+ZC-11-2,Power supply fault,BI,,from the switches
+ZC-11-3,Inside temperature,AI,degC,alarm at 32
+ZC-11-3,Door open,BI,,alarm after 5 min
+ZC-11-3,Power supply fault,BI,,from the switches
+TR-12,Inside temperature,AI,degC,alarm at 32
+TR-12,Door open,BI,,alarm after 5 min
+TR-12,Power supply fault,BI,,from the switches
+TR-12,Water on the floor,BI,,
+TR-12,"Loop fault, public address",BI,,
+TR-12,Rack power,AI,kW,
+ZC-12-1,Inside temperature,AI,degC,alarm at 32
+ZC-12-1,Door open,BI,,alarm after 5 min
+ZC-12-1,Power supply fault,BI,,from the switches
+ZC-12-2,Inside temperature,AI,degC,alarm at 32
+ZC-12-2,Door open,BI,,alarm after 5 min
+ZC-12-2,Power supply fault,BI,,from the switches
+TR-13,Inside temperature,AI,degC,alarm at 32
+TR-13,Door open,BI,,alarm after 5 min
+TR-13,Power supply fault,BI,,from the switches
+TR-13,Water on the floor,BI,,
+TR-13,"Loop fault, public address",BI,,
+TR-13,Rack power,AI,kW,
+ZC-13-1,Inside temperature,AI,degC,alarm at 32
+ZC-13-1,Door open,BI,,alarm after 5 min
+ZC-13-1,Power supply fault,BI,,from the switches
+ZC-13-2,Inside temperature,AI,degC,alarm at 32
+ZC-13-2,Door open,BI,,alarm after 5 min
+ZC-13-2,Power supply fault,BI,,from the switches
+ZC-14-C1,Inside temperature,AI,degC,alarm at 32
+ZC-14-C1,Door open,BI,,alarm after 5 min
+ZC-14-C1,Power supply fault,BI,,from the switches
+ZC-15R-C1,Inside temperature,AI,degC,alarm at 32
+ZC-15R-C1,Door open,BI,,alarm after 5 min
+ZC-15R-C1,Power supply fault,BI,,from the switches
+ZC-22-C1,Inside temperature,AI,degC,alarm at 32
+ZC-22-C1,Door open,BI,,alarm after 5 min
+ZC-22-C1,Power supply fault,BI,,from the switches
+TR-23,Inside temperature,AI,degC,alarm at 32
+TR-23,Door open,BI,,alarm after 5 min
+TR-23,Power supply fault,BI,,from the switches
+TR-23,Water on the floor,BI,,
+TR-23,"Loop fault, public address",BI,,
+TR-23,Rack power,AI,kW,
+TR-23F,Inside temperature,AI,degC,alarm at 32
+TR-23F,Door open,BI,,alarm after 5 min
+TR-23F,Power supply fault,BI,,from the switches
+TR-23F,Water on the floor,BI,,
+TR-23F,"Loop fault, public address",BI,,
+TR-23F,Rack power,AI,kW,
+TR-23G,Inside temperature,AI,degC,alarm at 32
+TR-23G,Door open,BI,,alarm after 5 min
+TR-23G,Power supply fault,BI,,from the switches
+TR-23G,Water on the floor,BI,,
+TR-23G,"Loop fault, public address",BI,,
+TR-23G,Rack power,AI,kW,
+ZC-23-1,Inside temperature,AI,degC,alarm at 32
+ZC-23-1,Door open,BI,,alarm after 5 min
+ZC-23-1,Power supply fault,BI,,from the switches
+ZC-23-2,Inside temperature,AI,degC,alarm at 32
+ZC-23-2,Door open,BI,,alarm after 5 min
+ZC-23-2,Power supply fault,BI,,from the switches
+ZC-23-3,Inside temperature,AI,degC,alarm at 32
+ZC-23-3,Door open,BI,,alarm after 5 min
+ZC-23-3,Power supply fault,BI,,from the switches
+ZC-23-4,Inside temperature,AI,degC,alarm at 32
+ZC-23-4,Door open,BI,,alarm after 5 min
+ZC-23-4,Power supply fault,BI,,from the switches
+ZC-23-5,Inside temperature,AI,degC,alarm at 32
+ZC-23-5,Door open,BI,,alarm after 5 min
+ZC-23-5,Power supply fault,BI,,from the switches
+ZC-23-6,Inside temperature,AI,degC,alarm at 32
+ZC-23-6,Door open,BI,,alarm after 5 min
+ZC-23-6,Power supply fault,BI,,from the switches
+ZC-23-7,Inside temperature,AI,degC,alarm at 32
+ZC-23-7,Door open,BI,,alarm after 5 min
+ZC-23-7,Power supply fault,BI,,from the switches
+ZC-23-8,Inside temperature,AI,degC,alarm at 32
+ZC-23-8,Door open,BI,,alarm after 5 min
+ZC-23-8,Power supply fault,BI,,from the switches
+ZC-23-9,Inside temperature,AI,degC,alarm at 32
+ZC-23-9,Door open,BI,,alarm after 5 min
+ZC-23-9,Power supply fault,BI,,from the switches
+ZC-23-10,Inside temperature,AI,degC,alarm at 32
+ZC-23-10,Door open,BI,,alarm after 5 min
+ZC-23-10,Power supply fault,BI,,from the switches
+ZC-23-11,Inside temperature,AI,degC,alarm at 32
+ZC-23-11,Door open,BI,,alarm after 5 min
+ZC-23-11,Power supply fault,BI,,from the switches
+ZC-23-C1,Inside temperature,AI,degC,alarm at 32
+ZC-23-C1,Door open,BI,,alarm after 5 min
+ZC-23-C1,Power supply fault,BI,,from the switches
+ZC-23-S1,Inside temperature,AI,degC,alarm at 32
+ZC-23-S1,Door open,BI,,alarm after 5 min
+ZC-23-S1,Power supply fault,BI,,from the switches
+ZC-23-S2,Inside temperature,AI,degC,alarm at 32
+ZC-23-S2,Door open,BI,,alarm after 5 min
+ZC-23-S2,Power supply fault,BI,,from the switches
+ZC-23-S3,Inside temperature,AI,degC,alarm at 32
+ZC-23-S3,Door open,BI,,alarm after 5 min
+ZC-23-S3,Power supply fault,BI,,from the switches
+ZC-23-S4,Inside temperature,AI,degC,alarm at 32
+ZC-23-S4,Door open,BI,,alarm after 5 min
+ZC-23-S4,Power supply fault,BI,,from the switches
+ZC-23S-C1,Inside temperature,AI,degC,alarm at 32
+ZC-23S-C1,Door open,BI,,alarm after 5 min
+ZC-23S-C1,Power supply fault,BI,,from the switches
+TR-24,Inside temperature,AI,degC,alarm at 32
+TR-24,Door open,BI,,alarm after 5 min
+TR-24,Power supply fault,BI,,from the switches
+TR-24,Water on the floor,BI,,
+TR-24,"Loop fault, public address",BI,,
+TR-24,Rack power,AI,kW,
+TR-24D,Inside temperature,AI,degC,alarm at 32
+TR-24D,Door open,BI,,alarm after 5 min
+TR-24D,Power supply fault,BI,,from the switches
+TR-24D,Water on the floor,BI,,
+TR-24D,"Loop fault, public address",BI,,
+TR-24D,Rack power,AI,kW,
+TR-24E,Inside temperature,AI,degC,alarm at 32
+TR-24E,Door open,BI,,alarm after 5 min
+TR-24E,Power supply fault,BI,,from the switches
+TR-24E,Water on the floor,BI,,
+TR-24E,"Loop fault, public address",BI,,
+TR-24E,Rack power,AI,kW,
+TR-24F,Inside temperature,AI,degC,alarm at 32
+TR-24F,Door open,BI,,alarm after 5 min
+TR-24F,Power supply fault,BI,,from the switches
+TR-24F,Water on the floor,BI,,
+TR-24F,"Loop fault, public address",BI,,
+TR-24F,Rack power,AI,kW,
+TR-24G,Inside temperature,AI,degC,alarm at 32
+TR-24G,Door open,BI,,alarm after 5 min
+TR-24G,Power supply fault,BI,,from the switches
+TR-24G,Water on the floor,BI,,
+TR-24G,"Loop fault, public address",BI,,
+TR-24G,Rack power,AI,kW,
+ZC-24-1,Inside temperature,AI,degC,alarm at 32
+ZC-24-1,Door open,BI,,alarm after 5 min
+ZC-24-1,Power supply fault,BI,,from the switches
+ZC-24-2,Inside temperature,AI,degC,alarm at 32
+ZC-24-2,Door open,BI,,alarm after 5 min
+ZC-24-2,Power supply fault,BI,,from the switches
+ZC-24-3,Inside temperature,AI,degC,alarm at 32
+ZC-24-3,Door open,BI,,alarm after 5 min
+ZC-24-3,Power supply fault,BI,,from the switches
+ZC-24-4,Inside temperature,AI,degC,alarm at 32
+ZC-24-4,Door open,BI,,alarm after 5 min
+ZC-24-4,Power supply fault,BI,,from the switches
+ZC-24-C1,Inside temperature,AI,degC,alarm at 32
+ZC-24-C1,Door open,BI,,alarm after 5 min
+ZC-24-C1,Power supply fault,BI,,from the switches
+ZC-24-C2,Inside temperature,AI,degC,alarm at 32
+ZC-24-C2,Door open,BI,,alarm after 5 min
+ZC-24-C2,Power supply fault,BI,,from the switches
+ZC-24-C3,Inside temperature,AI,degC,alarm at 32
+ZC-24-C3,Door open,BI,,alarm after 5 min
+ZC-24-C3,Power supply fault,BI,,from the switches
+ZC-24-5,Inside temperature,AI,degC,alarm at 32
+ZC-24-5,Door open,BI,,alarm after 5 min
+ZC-24-5,Power supply fault,BI,,from the switches
+ZC-25-C1,Inside temperature,AI,degC,alarm at 32
+ZC-25-C1,Door open,BI,,alarm after 5 min
+ZC-25-C1,Power supply fault,BI,,from the switches
+ZC-25-C2,Inside temperature,AI,degC,alarm at 32
+ZC-25-C2,Door open,BI,,alarm after 5 min
+ZC-25-C2,Power supply fault,BI,,from the switches
+ZC-29-C1,Inside temperature,AI,degC,alarm at 32
+ZC-29-C1,Door open,BI,,alarm after 5 min
+ZC-29-C1,Power supply fault,BI,,from the switches
+ZC-29-C2,Inside temperature,AI,degC,alarm at 32
+ZC-29-C2,Door open,BI,,alarm after 5 min
+ZC-29-C2,Power supply fault,BI,,from the switches
+ZC-30S-C1,Inside temperature,AI,degC,alarm at 32
+ZC-30S-C1,Door open,BI,,alarm after 5 min
+ZC-30S-C1,Power supply fault,BI,,from the switches
+TR-35,Inside temperature,AI,degC,alarm at 32
+TR-35,Door open,BI,,alarm after 5 min
+TR-35,Power supply fault,BI,,from the switches
+TR-35,Water on the floor,BI,,
+TR-35,"Loop fault, public address",BI,,
+TR-35,Rack power,AI,kW,
+TR-35T,Inside temperature,AI,degC,alarm at 32
+TR-35T,Door open,BI,,alarm after 5 min
+TR-35T,Power supply fault,BI,,from the switches
+TR-35T,Water on the floor,BI,,
+TR-35T,"Loop fault, public address",BI,,
+TR-35T,Rack power,AI,kW,
+ZC-35S-C1,Inside temperature,AI,degC,alarm at 32
+ZC-35S-C1,Door open,BI,,alarm after 5 min
+ZC-35S-C1,Power supply fault,BI,,from the switches
+TR-36,Inside temperature,AI,degC,alarm at 32
+TR-36,Door open,BI,,alarm after 5 min
+TR-36,Power supply fault,BI,,from the switches
+TR-36,Water on the floor,BI,,
+TR-36,"Loop fault, public address",BI,,
+TR-36,Rack power,AI,kW,
+TR-36T,Inside temperature,AI,degC,alarm at 32
+TR-36T,Door open,BI,,alarm after 5 min
+TR-36T,Power supply fault,BI,,from the switches
+TR-36T,Water on the floor,BI,,
+TR-36T,"Loop fault, public address",BI,,
+TR-36T,Rack power,AI,kW,
+ZC-38-1,Inside temperature,AI,degC,alarm at 32
+ZC-38-1,Door open,BI,,alarm after 5 min
+ZC-38-1,Power supply fault,BI,,from the switches
+ZC-38-C1,Inside temperature,AI,degC,alarm at 32
+ZC-38-C1,Door open,BI,,alarm after 5 min
+ZC-38-C1,Power supply fault,BI,,from the switches
+ZC-GDN,Inside temperature,AI,degC,alarm at 32
+ZC-GDN,Door open,BI,,alarm after 5 min
+ZC-GDN,Power supply fault,BI,,from the switches
+ZC-HLD,Inside temperature,AI,degC,alarm at 32
+ZC-HLD,Door open,BI,,alarm after 5 min
+ZC-HLD,Power supply fault,BI,,from the switches
+ZC-FAB,Inside temperature,AI,degC,alarm at 32
+ZC-FAB,Door open,BI,,alarm after 5 min
+ZC-FAB,Power supply fault,BI,,from the switches
+ZC-ENG-S,Inside temperature,AI,degC,alarm at 32
+ZC-ENG-S,Door open,BI,,alarm after 5 min
+ZC-ENG-S,Power supply fault,BI,,from the switches
+ZC-ENG-P,Inside temperature,AI,degC,alarm at 32
+ZC-ENG-P,Door open,BI,,alarm after 5 min
+ZC-ENG-P,Power supply fault,BI,,from the switches
+ZC-PLU,Inside temperature,AI,degC,alarm at 32
+ZC-PLU,Door open,BI,,alarm after 5 min
+ZC-PLU,Power supply fault,BI,,from the switches
+ZC-PLL,Inside temperature,AI,degC,alarm at 32
+ZC-PLL,Door open,BI,,alarm after 5 min
+ZC-PLL,Power supply fault,BI,,from the switches
+ZC-NAC-S1,Inside temperature,AI,degC,alarm at 32
+ZC-NAC-S1,Door open,BI,,alarm after 5 min
+ZC-NAC-S1,Power supply fault,BI,,from the switches
+ZC-NAC-S2,Inside temperature,AI,degC,alarm at 32
+ZC-NAC-S2,Door open,BI,,alarm after 5 min
+ZC-NAC-S2,Power supply fault,BI,,from the switches
+ZC-NAC-P1,Inside temperature,AI,degC,alarm at 32
+ZC-NAC-P1,Door open,BI,,alarm after 5 min
+ZC-NAC-P1,Power supply fault,BI,,from the switches
+ZC-NAC-P2,Inside temperature,AI,degC,alarm at 32
+ZC-NAC-P2,Door open,BI,,alarm after 5 min
+ZC-NAC-P2,Power supply fault,BI,,from the switches
+ZC-SPB-S1,Inside temperature,AI,degC,alarm at 32
+ZC-SPB-S1,Door open,BI,,alarm after 5 min
+ZC-SPB-S1,Power supply fault,BI,,from the switches
+ZC-SPB-S2,Inside temperature,AI,degC,alarm at 32
+ZC-SPB-S2,Door open,BI,,alarm after 5 min
+ZC-SPB-S2,Power supply fault,BI,,from the switches
+ZC-SPB-P1,Inside temperature,AI,degC,alarm at 32
+ZC-SPB-P1,Door open,BI,,alarm after 5 min
+ZC-SPB-P1,Power supply fault,BI,,from the switches
+ZC-SPB-P2,Inside temperature,AI,degC,alarm at 32
+ZC-SPB-P2,Door open,BI,,alarm after 5 min
+ZC-SPB-P2,Power supply fault,BI,,from the switches
+ZC-PRS,Inside temperature,AI,degC,alarm at 32
+ZC-PRS,Door open,BI,,alarm after 5 min
+ZC-PRS,Power supply fault,BI,,from the switches
+ZC-PRP,Inside temperature,AI,degC,alarm at 32
+ZC-PRP,Door open,BI,,alarm after 5 min
+ZC-PRP,Power supply fault,BI,,from the switches
+ZC-OXY,Inside temperature,AI,degC,alarm at 32
+ZC-OXY,Door open,BI,,alarm after 5 min
+ZC-OXY,Power supply fault,BI,,from the switches
+ZC-SHT,Inside temperature,AI,degC,alarm at 32
+ZC-SHT,Door open,BI,,alarm after 5 min
+ZC-SHT,Power supply fault,BI,,from the switches
+ZC-CIS,Inside temperature,AI,degC,alarm at 32
+ZC-CIS,Door open,BI,,alarm after 5 min
+ZC-CIS,Power supply fault,BI,,from the switches
+ZC-VEH1,Inside temperature,AI,degC,alarm at 32
+ZC-VEH1,Door open,BI,,alarm after 5 min
+ZC-VEH1,Power supply fault,BI,,from the switches
+ZC-VEH2,Inside temperature,AI,degC,alarm at 32
+ZC-VEH2,Door open,BI,,alarm after 5 min
+ZC-VEH2,Power supply fault,BI,,from the switches
+ZC-VEH3,Inside temperature,AI,degC,alarm at 32
+ZC-VEH3,Door open,BI,,alarm after 5 min
+ZC-VEH3,Power supply fault,BI,,from the switches
+ZC-VEH4,Inside temperature,AI,degC,alarm at 32
+ZC-VEH4,Door open,BI,,alarm after 5 min
+ZC-VEH4,Power supply fault,BI,,from the switches
+ZC-CLD1,Inside temperature,AI,degC,alarm at 32
+ZC-CLD1,Door open,BI,,alarm after 5 min
+ZC-CLD1,Power supply fault,BI,,from the switches
+ZC-CLD2,Inside temperature,AI,degC,alarm at 32
+ZC-CLD2,Door open,BI,,alarm after 5 min
+ZC-CLD2,Power supply fault,BI,,from the switches
+ZC-SDV,Inside temperature,AI,degC,alarm at 32
+ZC-SDV,Door open,BI,,alarm after 5 min
+ZC-SDV,Power supply fault,BI,,from the switches
+ZC-FST,Inside temperature,AI,degC,alarm at 32
+ZC-FST,Door open,BI,,alarm after 5 min
+ZC-FST,Power supply fault,BI,,from the switches
+ZC-HX1H,Inside temperature,AI,degC,alarm at 32
+ZC-HX1H,Door open,BI,,alarm after 5 min
+ZC-HX1H,Power supply fault,BI,,from the switches
+ZC-HX1C,Inside temperature,AI,degC,alarm at 32
+ZC-HX1C,Door open,BI,,alarm after 5 min
+ZC-HX1C,Power supply fault,BI,,from the switches
+ZC-HX2H,Inside temperature,AI,degC,alarm at 32
+ZC-HX2H,Door open,BI,,alarm after 5 min
+ZC-HX2H,Power supply fault,BI,,from the switches
+ZC-HX2C,Inside temperature,AI,degC,alarm at 32
+ZC-HX2C,Door open,BI,,alarm after 5 min
+ZC-HX2C,Power supply fault,BI,,from the switches
+GR-PRS-1,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRS-2,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRS-3,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRS-4,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRP-1,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-PRP-2,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-PRP-3,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-PRP-4,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-OXU-1,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-2,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-3,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-4,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXL-1,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+GR-OXL-2,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+GR-SHD-1,Gas alarm repeater: healthy,network,,Shield tank tunnel: shows the level and the words of GA-06-2
+GR-SHD-2,Gas alarm repeater: healthy,network,,Shield tank tunnel: shows the level and the words of GA-06-2
+GR-CST-1,Gas alarm repeater: healthy,network,,Cistern: shows the level and the words of GA-06-2
+GR-CST-2,Gas alarm repeater: healthy,network,,Cistern: shows the level and the words of GA-06-2
+GR-JMP-1,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-2,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-3,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-4,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-5,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-6,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-7,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-8,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-JMP-9,Gas alarm repeater: healthy,network,,Jump drive hall: shows the level and the words of the oxygen detectors of set F
+GR-ENS-1,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENS-2,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENS-3,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENS-4,Gas alarm repeater: healthy,network,,"Energy hall, starboard: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-1,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-2,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-3,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-ENP-4,Gas alarm repeater: healthy,network,,"Energy hall, port: shows the level and the words of the oxygen detectors of set F"
+GR-RCF-1,Gas alarm repeater: healthy,network,,"Reactor hall, floor: shows the level and the words of the panels GR and IL-NA of the four cells"
+GR-RCF-2,Gas alarm repeater: healthy,network,,"Reactor hall, floor: shows the level and the words of the panels GR and IL-NA of the four cells"
+GR-PRS-5,Gas alarm repeater: healthy,network,,"Propellant hall, starboard: shows the level and the words of GA-06-1"
+GR-PRP-5,Gas alarm repeater: healthy,network,,"Propellant hall, port: shows the level and the words of GA-06-1"
+GR-OXU-5,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXU-6,Gas alarm repeater: healthy,network,,"Oxygen room, upper: shows the level and the words of GA-06-2"
+GR-OXL-3,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+GR-OXL-4,Gas alarm repeater: healthy,network,,"Oxygen room, lower: shows the level and the words of GA-06-2"
+RR-PRS,Radio repeater: fault,BI,,"Heat exchanger hall starboard, at the door of the propellant hall"
+RR-PRP,Radio repeater: fault,BI,,"Heat exchanger hall port, at the door of the propellant hall"
+RR-OXY,Radio repeater: fault,BI,,"Reactor hall, forward wall"
+RR-SHT,Radio repeater: fault,BI,,"Upper engine plant, at the door of the tunnel"
+RR-CIS,Radio repeater: fault,BI,,"Lower engine plant, at a door of the cistern"
+PC-D-23-229,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-229,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-229,Counters differ or fault,BI,,no permit to charge
+PC-D-23-230,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-230,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-230,Counters differ or fault,BI,,no permit to charge
+PC-D-23-231,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-231,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-231,Counters differ or fault,BI,,no permit to charge
+PC-D-23-232,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-D-23-232,"People inside, counter 2",network,,compared with counter 1
+PC-D-23-232,Counters differ or fault,BI,,no permit to charge
+PC-HD-23-5,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-23-5,"People inside, counter 2",network,,compared with counter 1
+PC-HD-23-5,Counters differ or fault,BI,,no permit to charge
+PC-HD-23-6,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-23-6,"People inside, counter 2",network,,compared with counter 1
+PC-HD-23-6,Counters differ or fault,BI,,no permit to charge
+PC-HD-26-1,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-26-1,"People inside, counter 2",network,,compared with counter 1
+PC-HD-26-1,Counters differ or fault,BI,,no permit to charge
+PC-HD-26-2,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-26-2,"People inside, counter 2",network,,compared with counter 1
+PC-HD-26-2,Counters differ or fault,BI,,no permit to charge
+PC-HD-32-3,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-32-3,"People inside, counter 2",network,,compared with counter 1
+PC-HD-32-3,Counters differ or fault,BI,,no permit to charge
+PC-HD-32-4,"People inside, counter 1",AI,,hard wire to IL-J-1
+PC-HD-32-4,"People inside, counter 2",network,,compared with counter 1
+PC-HD-32-4,Counters differ or fault,BI,,no permit to charge

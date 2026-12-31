@@ -1,0 +1,156 @@
+Door,Deck,x,y,Clear width m,Bulkhead,Status
+PD-23-2,23,0.0,-154.0,1.6,,proposed
+PD-23-3,23,0.0,-44.0,1.6,,proposed
+PD-23-4,23,0.0,56.0,1.6,,proposed
+PD-23-5,23,-99.51,202.85,1.6,PB1,in the 3D model
+PD-23-6,23,-68.1,202.85,1.6,PB1,in the 3D model
+PD-23-7,23,-30.0,202.85,1.6,PB1,in the 3D model
+PD-23-8,23,0,202.85,1.6,PB1,in the 3D model
+PD-23-9,23,30.0,202.85,1.6,PB1,in the 3D model
+PD-23-10,23,68.1,202.85,1.6,PB1,in the 3D model
+PD-23-11,23,99.51,202.85,1.6,PB1,in the 3D model
+PD-23-12,23,-66.65,221.2,1.6,PB4P,in the 3D model
+PD-23-13,23,66.65,221.2,1.6,PB4S,in the 3D model
+PD-23-14,23,-66.65,267.1,1.6,PB4P,in the 3D model
+PD-23-15,23,66.65,267.1,1.6,PB4S,in the 3D model
+PD-23-16,23,-81.71,280.85,1.6,PB2,in the 3D model
+PD-23-17,23,-68.1,280.85,1.6,PB2,in the 3D model
+PD-23-18,23,0,280.85,1.6,PB2,in the 3D model
+PD-23-19,23,68.1,280.85,1.6,PB2,in the 3D model
+PD-23-20,23,81.71,280.85,1.6,PB2,in the 3D model
+PD-23-21,23,-66.65,305.3,1.6,PB4P,in the 3D model
+PD-23-22,23,66.65,305.3,1.6,PB4S,in the 3D model
+PD-23-23,23,-67.42,321.65,1.6,PB4P,in the 3D model
+PD-23-24,23,67.42,321.65,1.6,PB4S,in the 3D model
+PD-23-25,23,-58.62,346.27,1.6,PB3,in the 3D model
+PD-23-26,23,58.62,346.27,1.6,PB3,in the 3D model
+PD-23-27,23,0,346.55,1.6,PB3,in the 3D model
+PD-24-1,24,-99.51,202.85,1.6,PB1,in the 3D model
+PD-24-2,24,-68.1,202.85,1.6,PB1,in the 3D model
+PD-24-3,24,-30.0,202.85,1.6,PB1,in the 3D model
+PD-24-4,24,0,202.85,1.6,PB1,in the 3D model
+PD-24-5,24,30.0,202.85,1.6,PB1,in the 3D model
+PD-24-6,24,68.1,202.85,1.6,PB1,in the 3D model
+PD-24-7,24,99.51,202.85,1.6,PB1,in the 3D model
+PD-24-8,24,-66.65,221.2,1.6,PB4P,in the 3D model
+PD-24-9,24,66.65,221.2,1.6,PB4S,in the 3D model
+PD-24-10,24,-66.65,261.5,1.6,PB4P,in the 3D model
+PD-24-11,24,66.65,261.5,1.6,PB4S,in the 3D model
+PD-24-12,24,-81.71,280.85,1.6,PB2,in the 3D model
+PD-24-13,24,-68.1,280.85,1.6,PB2,in the 3D model
+PD-24-14,24,0,280.85,1.6,PB2,in the 3D model
+PD-24-15,24,68.1,280.85,1.6,PB2,in the 3D model
+PD-24-16,24,81.71,280.85,1.6,PB2,in the 3D model
+PD-24-17,24,-66.65,305.3,1.6,PB4P,in the 3D model
+PD-24-18,24,66.65,305.3,1.6,PB4S,in the 3D model
+PD-24-19,24,-67.42,321.65,1.6,PB4P,in the 3D model
+PD-24-20,24,67.42,321.65,1.6,PB4S,in the 3D model
+PD-24-21,24,-58.62,346.27,1.6,PB3,in the 3D model
+PD-24-22,24,58.62,346.27,1.6,PB3,in the 3D model
+PD-24-23,24,0,346.55,1.6,PB3,in the 3D model
+PD-13-1,13,-19.06,170.18,1.6,,proposed
+PD-13-2,13,16.0,170.18,1.6,,proposed
+PD-13-3,13,-30.94,198.82,1.6,,proposed
+PD-13-4,13,30.94,198.82,1.6,,proposed
+PD-13-5,13,-4.53,201.4,1.6,,proposed
+PD-13-6,13,-1.71,221.2,1.6,,proposed
+PD-13-7,13,-26.59,223.92,1.6,,proposed
+PD-13-8,13,0.0,225.29,1.6,,proposed
+PD-13-9,13,25.91,227.83,1.6,,proposed
+PD-13-10,13,-1.71,261.5,1.6,,proposed
+PD-13-11,13,-19.3,265.98,1.6,,proposed
+PD-13-12,13,0.0,265.59,1.6,,proposed
+PD-13-13,13,19.38,265.52,1.6,,proposed
+PD-13-14,13,0.0,293.21,1.6,,proposed
+PD-12-1,12,-20.37,170.69,1.6,,proposed
+PD-12-2,12,15.57,170.69,1.6,,proposed
+PD-12-3,12,-29.99,198.89,1.6,,proposed
+PD-12-4,12,29.99,198.88,1.6,,proposed
+PD-12-5,12,4.07,201.4,1.6,,proposed
+PD-12-6,12,5.7,221.2,1.6,,proposed
+PD-12-7,12,0.0,225.29,1.6,,proposed
+PD-12-8,12,-25.0,226.24,1.6,,proposed
+PD-12-9,12,21.35,246.22,1.6,,proposed
+PD-12-10,12,0.0,259.34,1.6,,proposed
+PD-12-11,12,-1.71,261.5,1.6,,proposed
+PD-12-12,12,-3.1,293.01,1.6,,proposed
+PD-11-1,11,-19.94,171.21,1.6,,proposed
+PD-11-2,11,16.57,171.21,1.6,,proposed
+PD-11-3,11,-29.0,199.26,1.6,,proposed
+PD-11-4,11,29.0,199.26,1.6,,proposed
+PD-11-5,11,3.92,201.4,1.6,,proposed
+PD-11-6,11,6.0,221.2,1.6,,proposed
+PD-11-7,11,-24.46,223.14,1.6,,proposed
+PD-11-8,11,0.0,225.29,1.6,,proposed
+PD-11-9,11,21.43,239.08,1.6,,proposed
+PD-11-10,11,0.0,259.34,1.6,,proposed
+PD-11-11,11,-1.71,261.5,1.6,,proposed
+PD-11-12,11,-4.14,288.73,1.6,,proposed
+PD-10-1,10,-27.87,198.8,1.6,,proposed
+PD-10-2,10,27.78,199.25,1.6,,proposed
+PD-10-3,10,3.92,201.4,1.6,,proposed
+PD-10-4,10,6.06,221.2,1.6,,proposed
+PD-10-5,10,-22.91,223.8,1.6,,proposed
+PD-10-6,10,0.0,225.29,1.6,,proposed
+PD-10-7,10,21.32,231.84,1.6,,proposed
+PD-10-8,10,0.0,259.34,1.6,,proposed
+PD-10-9,10,-1.71,261.5,1.6,,proposed
+PD-10-10,10,-3.01,284.44,1.6,,proposed
+PD-09-1,9,-22.25,198.43,1.6,,proposed
+PD-09-2,9,22.26,198.43,1.6,,proposed
+PD-09-3,9,0.0,225.29,1.6,,proposed
+PD-09-4,9,-18.16,225.68,1.6,,proposed
+PD-09-5,9,17.26,231.64,1.6,,proposed
+PD-09-6,9,0.0,266.52,1.6,,proposed
+PD-08-1,8,21.14,199.18,1.6,,proposed
+PD-08-2,8,-21.04,199.82,1.6,,proposed
+PD-08-3,8,-17.11,224.35,1.6,,proposed
+PD-08-4,8,0.0,225.29,1.6,,proposed
+PD-08-5,8,17.03,224.8,1.6,,proposed
+PD-08-6,8,0.0,264.03,1.6,,proposed
+PD-07-1,7,-20.6,194.92,1.6,,proposed
+PD-07-2,7,20.6,194.92,1.6,,proposed
+PD-07-3,7,0.0,225.78,1.6,,proposed
+PD-07-4,7,-14.85,228.57,1.6,,proposed
+PD-07-5,7,14.86,228.53,1.6,,proposed
+PD-07-6,7,0.0,259.81,1.6,,proposed
+PD-06-1,6,-20.14,-418.29,1.6,,proposed
+PD-06-2,6,19.7,-407.46,1.6,,proposed
+PD-06-3,6,-17.53,-352.77,1.6,,proposed
+PD-06-4,6,17.53,-352.77,1.6,,proposed
+PD-06-5,6,15.04,-290.34,1.6,,proposed
+PD-06-6,6,-14.64,-280.54,1.6,,proposed
+PD-06-7,6,-18.65,198.9,1.6,,proposed
+PD-06-8,6,18.65,198.9,1.6,,proposed
+PD-06-11,6,0.0,224.4,1.6,,proposed
+PD-06-12,6,-4.03,256.55,1.6,,proposed
+PD-05-1,5,0.06,-420.0,1.6,,proposed
+PD-05-2,5,-17.2,-376.74,1.6,,proposed
+PD-05-3,5,17.2,-376.74,1.6,,proposed
+PD-05-4,5,15.12,-321.6,1.6,,proposed
+PD-05-5,5,-14.48,-304.74,1.6,,proposed
+PD-05-6,5,13.52,-279.62,1.6,,proposed
+PD-05-7,5,-12.65,204.4,1.6,,proposed
+PD-05-8,5,12.34,206.45,1.6,,proposed
+PD-04-1,4,0.29,-420.0,1.6,,proposed
+PD-04-2,4,-16.08,-380.88,1.6,,proposed
+PD-04-3,4,16.08,-380.88,1.6,,proposed
+PD-04-4,4,14.02,-323.3,1.6,,proposed
+PD-04-5,4,-13.77,-316.1,1.6,,proposed
+PD-04-6,4,12.21,-272.55,1.6,,proposed
+PD-03-1,3,-8.93,-420.0,1.6,,proposed
+PD-03-2,3,15.12,-392.2,1.6,,proposed
+PD-03-3,3,-14.2,-364.84,1.6,,proposed
+PD-03-4,3,13.28,-337.01,1.6,,proposed
+PD-03-5,3,-12.35,-309.41,1.6,,proposed
+PD-03-6,3,11.24,-276.35,1.6,,proposed
+PD-35-1,35,6.1,185.53,1.6,,proposed
+PD-35-2,35,0.0,248.08,1.6,,proposed
+PD-06-9,6,-14.25,222.83,1.6,,"given up: no place at the crossing. Zones 6-7, 6-8 and 6-10 join: 1,953 m2, 6,641 m3, limit 2,000 m2"
+PD-06-10,6,14.25,222.83,1.6,,"given up: no place at the crossing. Zones 6-7, 6-8 and 6-10 join: 1,953 m2, 6,641 m3, limit 2,000 m2"
+D-06-94,6,15.31,224.28,1.1,,"proposed: door of room 06TS03 becomes a pressure door, the room leaves the joined zone"
+D-06-90,6,-15.31,224.28,1.1,,"proposed: door of room 06TP03 becomes a pressure door, the room leaves the joined zone"
+D-06-62,6,1.3,227.6,1.1,,"proposed: door of room 06TC06 becomes a pressure door, the room leaves the joined zone"
+D-06-64,6,-6.34,222.5,1.1,,"proposed: door of room 06TC08 becomes a pressure door, the room leaves the joined zone"
+D-06-77,6,14.16,216.1,1.1,,"proposed: door of room 06TC21 becomes a pressure door, the room leaves the joined zone"
+D-06-66,6,-14.16,216.1,1.1,,"proposed: door of room 06TC10 becomes a pressure door, the room leaves the joined zone"

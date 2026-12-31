@@ -1,0 +1,164 @@
+Closet,Room,Type,Wide,Its place
+EC-03R-1,03RC05,Air handling room,1.90,free
+EC-03R-2,03RC08,Plant room,1.90,free
+EC-03R-3,03RP05,Machinery room,1.90,"furniture, 3D"
+EC-03RD-1,03RC07,Air handling room,1.90,free
+EC-03RD-C1,03RC19,Plant room,2.30,free
+EC-03RD-2,03RP02,Observation room,1.90,"furniture, 3D"
+EC-04R-1,04RC05,Air handling room,1.90,free
+EC-04R-2,04RC04,Washroom,1.90,free
+EC-04R-3,04RC11,Plant room,1.90,free
+EC-04R-4,04RC08,Plant room,1.90,free
+EC-04RD-1,04RC07,Air handling room,1.90,free
+EC-04RD-2,04RS01,Crew cabin,1.90,"a partition and furniture, 3D"
+EC-04RD-3,04RC18,Plant room,1.90,free
+EC-04RD-4,04RP04,Crew cabin,1.90,"furniture, 3D"
+EC-05R-1,05RC05,Air handling room,1.90,free
+EC-05R-2,05RC04,Washroom,1.90,free
+EC-05R-C1,05RC10,Plant room,2.30,free
+EC-05R-C2,05RP05,Computer room,2.30,"furniture, 3D"
+EC-05R-3,05RS06,Machinery room,1.90,"furniture, 3D"
+EC-05R-U1,05RC14,Plant room,1.90,free
+EC-05R-U2,05RC11,Plant room,1.90,free
+EC-05RD-1,05RC07,Air handling room,1.90,free
+EC-05RD-C1,05RP02,Computer room,2.30,"furniture, 3D"
+EC-05RD-C2,05RS02,Computer room,2.30,"furniture, 3D"
+EC-05RD-2,05RC21,Plant room,1.90,free
+EC-05RD-U1,05RC20,Plant room,1.90,free
+EC-05RD-U2,05RC13,Plant room,1.90,free
+EC-06-1,06TC21,Study,1.90,free
+EC-06-C1,06TS03,Computer room,2.30,"furniture, 3D"
+EC-06-U1,06TC20,Quiet room,1.90,free
+EC-06-U2,06TC10,Air handling room,1.90,free
+EC-06R-1,06RC05,Air handling room,1.90,free
+EC-06R-2,06RC10,Plant room,1.90,free
+EC-06R-3,06RS05,Workshop,1.90,"furniture, 3D"
+EC-06R-C1,06RC06,Washroom,2.30,free
+EC-06R-4,06RP08,Suit store,1.90,"furniture, 3D"
+EC-06R-5,06RP06,Stores,1.90,"furniture, 3D"
+EC-06R-U1,06RC08,Plant room,1.90,free
+EC-06R-U2,06RC09,Plant room,1.90,free
+EC-06RD-1,06RC07,Air handling room,1.90,free
+EC-06RD-2,06RC19,Plant room,1.90,free
+EC-06RD-3,06RS02,Workshop,1.90,"furniture, 3D"
+EC-06RD-4,06RP02,Workshop,1.90,"furniture, 3D"
+EC-06RD-C1,06RC21,Plant room,2.30,free
+EC-06RD-5,06RP03,Stores,1.90,"furniture, 3D"
+EC-06RD-6,06RS03,Stores,1.90,"furniture, 3D"
+EC-06RD-U1,06RC14,Plant room,1.90,free
+EC-06RD-U2,06RC17,Plant room,1.90,free
+EC-07-1,07TC14,Air handling room,1.90,free
+EC-07-2,07TC04,Laundry,1.90,"furniture, 3D"
+EC-07-3,07TC20,Small store,1.90,free
+EC-07-C1,07TC12,Air plant,2.30,"furniture, 3D"
+EC-07-4,07TK01,Winter garden,1.90,free
+EC-07-U1,07TS01,Officer cabin,1.90,"a partition and furniture, 3D"
+EC-08-1,08TC06,Air plant,1.90,"furniture, 3D"
+EC-08-2,08TC15,Air handling room,1.90,free
+EC-08-3,08TA03,Crew cabin,1.90,"a partition and furniture, 3D"
+EC-08-C1,08TC08,Air plant,2.30,"furniture, 3D"
+EC-08-4,08TP07,Crew cabin,1.90,"a partition and furniture, 3D"
+EC-08-U1,08TC21,Washroom,1.90,free
+EC-09-1,09TC15,Air handling room,1.90,free
+EC-09-2,09TK03,Corner lounge,1.90,free
+EC-09-3,09TC24,Small store,1.90,free
+EC-09-C1,09TC06,Air plant,2.30,"furniture, 3D"
+EC-09-C2,09TC11,Air plant,2.30,"furniture, 3D"
+EC-09-4,09TA02,Office,1.90,"furniture, 3D"
+EC-09-5,09TF01,Office,1.90,"furniture, 3D"
+EC-09-U1,09TC21,Washroom,1.90,free
+EC-10-1,10TC30,Study,1.90,free
+EC-10-2,10TC44,Small store,1.90,free
+EC-10-3,10TK04,Winter garden,1.90,free
+EC-10-C1,10TC23,Washroom,2.30,free
+EC-10-C2,10TC25,Small store,2.30,free
+EC-10-C3,10TC11,Laundry,2.30,"furniture, 3D"
+EC-10-4,10TC06,Deep store,1.90,"furniture, 3D"
+EC-10-U1,10TC26,Small store,1.90,free
+EC-11-1,11TP02,Crew cabin,1.90,"a partition and furniture, 3D"
+EC-11-2,11TC20,Air handling room,1.90,free
+EC-11-3,11TC19,Air handling room,1.90,free
+EC-11-4,11TC51,Small store,1.90,free
+EC-11-5,11TA05,Stores,1.90,"furniture, 3D"
+EC-11-C1,11TC15,Air plant,2.30,"furniture, 3D"
+EC-11-6,11TS08,Crew cabin,1.90,"furniture, 3D"
+EC-11-7,11TC32,Locker room,1.90,free
+EC-11-U1,11TS05,Stores,1.90,"furniture, 3D"
+EC-12-1,12TK06,Corner lounge,1.90,free
+EC-12-2,12TC20,Air handling room,1.90,free
+EC-12-3,12TC19,Air handling room,1.90,free
+EC-12-4,12TC40,Small store,1.90,free
+EC-12-5,12TC56,Small store,1.90,free
+EC-12-C1,12TC07,Deep store,2.30,"furniture, 3D"
+EC-12-6,12TK03,Long store,1.90,free
+EC-12-7,12TC26,Washroom,1.90,free
+EC-12-U1,12TC31,Locker room,1.90,free
+EC-13-1,13TA01,Stores,1.90,"furniture, 3D"
+EC-13-2,13TC20,Air handling room,1.90,free
+EC-13-3,13TC21,Air handling room,1.90,free
+EC-13-4,13TA04,Workshop,1.90,"furniture, 3D"
+EC-13-5,13TP02,Stores,1.90,"furniture, 3D"
+EC-13-6,13TS02,Stores,1.90,"furniture, 3D"
+EC-13-C1,13TA02,Workshop,2.30,"furniture, 3D"
+EC-13-C2,13TK07,Plant room,2.30,free
+EC-13-7,13TC13,Deep store,1.90,"furniture, 3D"
+EC-13-U1,13TK03,Long store,1.90,free
+EC-23D-1,23EN39,Air handling room,1.90,free
+EC-23D-2,23EN58,Repair shop,1.90,free
+EC-23D-3,23EN52,Air handling room,1.90,free
+EC-23D-U1,23EN31,Warehouse,1.90,free
+EC-23D-U2,23EN40,Parts store,1.90,free
+EC-23E-1,23EN47,Air handling room,1.90,free
+EC-23E-2,23EN63,Repair shop,1.90,free
+EC-23E-3,23EN55,Air handling room,1.90,free
+EC-23E-U1,23EN34,Warehouse,1.90,free
+EC-23F-1,23EN106,Air handling room,1.90,free
+EC-23F-2,23ES04,Stores,1.90,"furniture, 3D"
+EC-23F-3,23EN109,Parts store,1.90,free
+EC-23F-4,23EN90,Training room,1.90,free
+EC-23F-5,23EN85,Music room,1.90,free
+EC-23F-6,23EN72,Washroom,1.90,free
+EC-23F-C1,23ES03,EVA prep,2.30,"furniture, 3D"
+EC-23F-7,23ES01,EVA prep,1.90,"furniture, 3D"
+EC-23F-8,23EN74,Club room,1.90,free
+EC-23F-U1,23EN101,Parts store,1.90,free
+EC-23F-U2,23EN91,Training room,1.90,free
+EC-23G-1,23EN94,Training room,1.90,free
+EC-23G-2,23EN117,Air handling room,1.90,free
+EC-23G-3,23EP04,Stores,1.90,"furniture, 3D"
+EC-23G-4,23EN73,Washroom,1.90,free
+EC-23G-5,23EN96,Parts store,1.90,free
+EC-23G-6,23EN98,Parts store,1.90,free
+EC-23G-C1,23EN103,Washroom,2.30,free
+EC-23G-7,23EN95,Training room,1.90,free
+EC-23G-8,23EP01,EVA prep,1.90,"furniture, 3D"
+EC-23G-U1,23EN104,Parts store,1.90,free
+EC-23G-U2,23EN82,Club room,1.90,free
+EC-24-1,24EM01,Air handling room,1.90,free
+EC-24-2,24EN97,Harvest room,1.90,free
+EC-24-C1,24EM03,Washroom,2.30,free
+EC-24-C2,24EM02,Air handling room,2.30,free
+EC-24-3,24EN98,Harvest room,1.90,free
+EC-24D-1,24EP04,Stores,1.90,"furniture, 3D"
+EC-24D-C1,24EN33,Warehouse,2.30,free
+EC-24D-C2,24EK06,Long store,2.30,free
+EC-24D-2,24EK08,Long store,1.90,free
+EC-24D-U1,24EN30,Warehouse,1.90,free
+EC-24D-U2,24EP06,Stores,1.90,"furniture, 3D"
+EC-24F-1,24EN129,Air handling room,1.90,free
+EC-24F-2,24EN96,Harvest room,1.90,free
+EC-24F-3,24EN108,Water plant,1.90,free
+EC-24F-4,24ES01,Workshop,1.90,"furniture, 3D"
+EC-24F-5,24EN87,Washroom,1.90,free
+EC-24F-C1,24EN116,Recycling plant,2.30,free
+EC-24F-C2,24EN113,Water plant,2.30,free
+EC-24F-6,24EN125,Washroom,1.90,free
+EC-24F-U1,24EN107,Water plant,1.90,free
+EC-24F-U2,24EN112,Water plant,1.90,free
+EC-24G-1,24EN140,Air handling room,1.90,free
+EC-24G-2,24EN99,Harvest room,1.90,free
+EC-24G-3,24EN121,Chiller room,1.90,free
+EC-24G-C1,24EN122,Water plant,2.30,free
+EC-24G-4,24EN126,Washroom,1.90,free
+EC-24G-5,24EN117,Recycling plant,1.90,free
+EC-24G-U1,24EN123,Water plant,1.90,free

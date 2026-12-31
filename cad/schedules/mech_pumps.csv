@@ -1,0 +1,88 @@
+Tag,What,Room,L/s,Head kPa,Input kW,Motor kW,Side,State
+PCHP-24-1,Primary chilled water pump,24EN109,61.7,95,8.6,11.0,A,duty
+CWP-24-1,Condenser water pump,24EN109,71.7,165,17.4,22.0,A,duty
+PCHP-24-2,Primary chilled water pump,24EN120,61.7,95,8.6,11.0,B,duty
+CWP-24-2,Condenser water pump,24EN120,71.7,165,17.4,22.0,B,duty
+PCHP-24-3,Primary chilled water pump,24EN131,61.7,95,8.6,11.0,A,duty
+CWP-24-3,Condenser water pump,24EN131,71.7,165,17.4,22.0,A,duty
+PCHP-24-4,Primary chilled water pump,24EN121,61.7,95,8.6,11.0,B,duty
+CWP-24-4,Condenser water pump,24EN121,71.7,165,17.4,22.0,B,duty
+PCHP-24-5,Primary chilled water pump,24EN110,61.7,95,8.6,11.0,A,duty
+CWP-24-5,Condenser water pump,24EN110,71.7,165,17.4,22.0,A,duty
+PCHP-24-6,Primary chilled water pump,24EN138,61.7,95,8.6,11.0,B,standby
+CWP-24-6,Condenser water pump,24EN138,71.7,165,17.4,22.0,B,standby
+SCHP-24-1,Secondary chilled water pump,24EN109,61.7,270,24.5,30.0,A,duty
+SCHP-24-2,Secondary chilled water pump,24EN120,61.7,270,24.5,30.0,B,duty
+SCHP-24-3,Secondary chilled water pump,24EN131,61.7,270,24.5,30.0,A,duty
+SCHP-24-4,Secondary chilled water pump,24EN121,61.7,270,24.5,30.0,B,duty
+SCHP-24-5,Secondary chilled water pump,24EN110,61.7,270,24.5,30.0,A,duty
+SCHP-24-6,Secondary chilled water pump,24EN138,61.7,270,24.5,30.0,B,standby
+HHWP-13-1,Heating water pump,13TC06,33.2,460,22.4,30.0,A,duty
+HHWP-13-2,Heating water pump,13TC06,33.2,460,22.4,30.0,B,standby
+NH3P-F-1,"Ammonia loop pump, outside the pressure hull",outside,268.8,185,73.1,90.0,A,duty
+NH3P-F-2,"Ammonia loop pump, outside the pressure hull",outside,268.8,185,73.1,90.0,B,duty
+NH3P-F-3,"Ammonia loop pump, outside the pressure hull",outside,268.8,185,73.1,90.0,A,standby
+FWP-24-1,"Condenser water pump, fabrication hall",24EN138,37.5,165,9.1,11.0,A,duty
+FWP-24-2,"Condenser water pump, fabrication hall",24EN138,37.5,165,9.1,11.0,B,standby
+PCHP-03-1,Primary chilled water pump,03RC08,39.8,95,5.6,7.5,A,duty
+CWP-03-1,Condenser water pump,03RC08,46.2,190,12.9,15.0,A,duty
+PCHP-04-2,Primary chilled water pump,04RC08,39.8,95,5.6,7.5,B,duty
+CWP-04-2,Condenser water pump,04RC08,46.2,190,12.9,15.0,B,duty
+PCHP-05-3,Primary chilled water pump,05RC08,39.8,95,5.6,7.5,A,duty
+CWP-05-3,Condenser water pump,05RC08,46.2,190,12.9,15.0,A,duty
+PCHP-06-4,Primary chilled water pump,06RC10,39.8,95,5.6,7.5,B,standby
+CWP-06-4,Condenser water pump,06RC10,46.2,190,12.9,15.0,B,standby
+SCHP-03-1,Secondary chilled water pump,03RC08,39.8,265,15.5,18.5,A,duty
+SCHP-04-2,Secondary chilled water pump,04RC08,39.8,265,15.5,18.5,B,duty
+SCHP-05-3,Secondary chilled water pump,05RC08,39.8,265,15.5,18.5,A,duty
+SCHP-06-4,Secondary chilled water pump,06RC10,39.8,265,15.5,18.5,B,standby
+HHWP-03-1,Heating water pump,03RC08,8.0,335,3.9,5.5,A,duty
+HHWP-04-2,Heating water pump,04RC08,8.0,335,3.9,5.5,B,standby
+NH3P-A-1,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,A,duty
+NH3P-A-2,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,A,standby
+NH3P-A-3,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,B,duty
+NH3P-A-4,"Ammonia loop pump, outside the pressure hull",outside,181.0,150,39.9,45.0,B,standby
+BCWP-23-1,Condenser water pump to the heat exchanger hall,-,73.8,210,22.8,30.0,A,standby
+BCWP-23-2,Condenser water pump to the heat exchanger hall,-,73.8,210,22.8,30.0,B,standby
+BSWP-23-1,Shield water pump of the second way out,-,40.1,95,5.6,7.5,B,standby
+BSWP-23-2,Shield water pump of the second way out,-,40.1,95,5.6,7.5,B,standby
+NCHP-32-1,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,A,duty
+NCHP-32-2,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,B,standby
+NCHP-32-3,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,A,duty
+NCHP-32-4,Chilled water pump of the nacelle units,-,5.5,320,2.6,3.0,B,standby
+NCWP-32-1,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,A,duty
+NCWP-32-2,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,B,standby
+NCWP-32-3,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,A,duty
+NCWP-32-4,Condenser water pump of the nacelle chillers,-,6.5,120,1.1,1.5,B,standby
+FCP-24-1A,Fuel cell cooling pump,24EP07,61.4,190,17.2,22.0,A,emergency
+FCP-24-1B,Fuel cell cooling pump,24EP07,61.4,190,17.2,22.0,A,standby
+FCP-24-2A,Fuel cell cooling pump,24ES07,61.4,190,17.2,22.0,B,emergency
+FCP-24-2B,Fuel cell cooling pump,24ES07,61.4,190,17.2,22.0,B,standby
+NH3P-E-1A,Ammonia pump of the fuel cell loop,outside,84.2,190,23.5,30.0,A,emergency
+NH3P-E-1B,Ammonia pump of the fuel cell loop,outside,84.2,190,23.5,30.0,A,standby
+NH3P-E-2A,Ammonia pump of the fuel cell loop,outside,84.2,190,23.5,30.0,B,emergency
+NH3P-E-2B,Ammonia pump of the fuel cell loop,outside,84.2,190,23.5,30.0,B,standby
+GOP-23-A1-A,Oil pump of SSTG-A1,-,14.0,230,4.7,5.5,A,duty
+GOP-23-A1-B,Oil pump of SSTG-A1,-,14.0,230,4.7,5.5,B,standby
+GOP-23-B1-A,Oil pump of SSTG-B1,-,14.0,230,4.7,5.5,B,duty
+GOP-23-B1-B,Oil pump of SSTG-B1,-,14.0,230,4.7,5.5,A,standby
+GOP-23-A2-A,Oil pump of SSTG-A2,-,14.0,230,4.7,5.5,A,duty
+GOP-23-A2-B,Oil pump of SSTG-A2,-,14.0,230,4.7,5.5,B,standby
+GOP-23-B2-A,Oil pump of SSTG-B2,-,14.0,230,4.7,5.5,B,duty
+GOP-23-B2-B,Oil pump of SSTG-B2,-,14.0,230,4.7,5.5,A,standby
+GCP-23-A1-A,"Condenser water pump, oil cooler of SSTG-A1",-,8.3,120,1.5,2.2,A,duty
+GCP-23-A1-B,"Condenser water pump, oil cooler of SSTG-A1",-,8.3,120,1.5,2.2,B,standby
+GCP-23-B1-A,"Condenser water pump, oil cooler of SSTG-B1",-,8.3,120,1.5,2.2,B,duty
+GCP-23-B1-B,"Condenser water pump, oil cooler of SSTG-B1",-,8.3,120,1.5,2.2,A,standby
+GCP-23-A2-A,"Condenser water pump, oil cooler of SSTG-A2",-,8.3,120,1.5,2.2,A,duty
+GCP-23-A2-B,"Condenser water pump, oil cooler of SSTG-A2",-,8.3,120,1.5,2.2,B,standby
+GCP-23-B2-A,"Condenser water pump, oil cooler of SSTG-B2",-,8.3,120,1.5,2.2,B,duty
+GCP-23-B2-B,"Condenser water pump, oil cooler of SSTG-B2",-,8.3,120,1.5,2.2,A,standby
+CCP-23-A1-A,"Cold oil pump, air of cell A1",-,6.8,255,2.5,3.0,A,duty
+CCP-23-A1-B,"Cold oil pump, air of cell A1",-,6.8,255,2.5,3.0,B,standby
+CCP-23-B1-A,"Cold oil pump, air of cell B1",-,6.8,255,2.5,3.0,B,duty
+CCP-23-B1-B,"Cold oil pump, air of cell B1",-,6.8,255,2.5,3.0,A,standby
+CCP-23-A2-A,"Cold oil pump, air of cell A2",-,6.8,255,2.5,3.0,A,duty
+CCP-23-A2-B,"Cold oil pump, air of cell A2",-,6.8,255,2.5,3.0,B,standby
+CCP-23-B2-A,"Cold oil pump, air of cell B2",-,6.8,255,2.5,3.0,B,duty
+CCP-23-B2-B,"Cold oil pump, air of cell B2",-,6.8,255,2.5,3.0,A,standby

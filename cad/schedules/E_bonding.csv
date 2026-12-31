@@ -1,0 +1,13 @@
+part,number,place,bond,wire,ohm at most
+Hydrogen tanks HT-32-1 to 6,6,"at the legs, two sides",two straps each to the hull,4/0 bare copper,0.1
+"Oxygen tanks OT-21, OT-32",12,at the legs or cradles,two straps each to the hull,4/0 bare copper,0.1
+Outer jacket to inner pipe,each joint,at the bayonets and valves,strap over each flange,6 AWG braid,1
+Pipes at a wall,each pass,both sides of the wall,clamp to the ring,2 AWG,1
+"Fill coupling, hydrogen",2,"hull, x 87, z -32","bond plug, proved before the valve opens",2/0 flexible,1
+"Fill coupling, oxygen",1,"hull, under the lower room","bond plug, proved before the valve opens",2/0 flexible,1
+Vents and dumps overboard,each,at the hull,clamp to the hull at the outlet,2/0,0.1
+"Walkways, stairs, rails",each 15 m,halls and rooms,strap to the ring,6 AWG,1
+"Cold boxes, compressors, pumps",each,at the foot,strap to the ring,2 AWG,1
+Ducts and dampers,each joint,exhaust and supply,jumper over the soft joint,6 AWG braid,1
+Floor of the halls,whole,coating,conductive floor to the ring,-,"1,000,000"
+Door leaves,each leaf,hall doors,flexible braid,6 AWG braid,1

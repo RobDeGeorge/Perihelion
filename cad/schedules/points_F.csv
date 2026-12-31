@@ -1,0 +1,1941 @@
+tag,point,kind,unit,note
+FACP-03,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-03,smoke mode of the deck,network,,starts M-707 step 2
+FACP-03,fault,network,,
+FACP-03,zone clear,network,,for lifts and doors
+FACP-03,common alarm,DI,,hardwired
+FACP-03,battery,AI,V,
+FACP-03R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-03R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-03R,fault,network,,
+FACP-03R,zone clear,network,,for lifts and doors
+FACP-03R,common alarm,DI,,hardwired
+FACP-03R,battery,AI,V,
+FACP-04,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-04,smoke mode of the deck,network,,starts M-707 step 2
+FACP-04,fault,network,,
+FACP-04,zone clear,network,,for lifts and doors
+FACP-04,common alarm,DI,,hardwired
+FACP-04,battery,AI,V,
+FACP-04R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-04R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-04R,fault,network,,
+FACP-04R,zone clear,network,,for lifts and doors
+FACP-04R,common alarm,DI,,hardwired
+FACP-04R,battery,AI,V,
+FACP-05,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-05,smoke mode of the deck,network,,starts M-707 step 2
+FACP-05,fault,network,,
+FACP-05,zone clear,network,,for lifts and doors
+FACP-05,common alarm,DI,,hardwired
+FACP-05,battery,AI,V,
+FACP-05R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-05R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-05R,fault,network,,
+FACP-05R,zone clear,network,,for lifts and doors
+FACP-05R,common alarm,DI,,hardwired
+FACP-05R,battery,AI,V,
+FACP-06,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-06,smoke mode of the deck,network,,starts M-707 step 2
+FACP-06,fault,network,,
+FACP-06,zone clear,network,,for lifts and doors
+FACP-06,common alarm,DI,,hardwired
+FACP-06,battery,AI,V,
+FACP-06R,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-06R,smoke mode of the deck,network,,starts M-707 step 2
+FACP-06R,fault,network,,
+FACP-06R,zone clear,network,,for lifts and doors
+FACP-06R,common alarm,DI,,hardwired
+FACP-06R,battery,AI,V,
+FACP-07,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-07,smoke mode of the deck,network,,starts M-707 step 2
+FACP-07,fault,network,,
+FACP-07,zone clear,network,,for lifts and doors
+FACP-07,common alarm,DI,,hardwired
+FACP-07,battery,AI,V,
+FACP-08,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-08,smoke mode of the deck,network,,starts M-707 step 2
+FACP-08,fault,network,,
+FACP-08,zone clear,network,,for lifts and doors
+FACP-08,common alarm,DI,,hardwired
+FACP-08,battery,AI,V,
+FACP-09,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-09,smoke mode of the deck,network,,starts M-707 step 2
+FACP-09,fault,network,,
+FACP-09,zone clear,network,,for lifts and doors
+FACP-09,common alarm,DI,,hardwired
+FACP-09,battery,AI,V,
+FACP-10,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-10,smoke mode of the deck,network,,starts M-707 step 2
+FACP-10,fault,network,,
+FACP-10,zone clear,network,,for lifts and doors
+FACP-10,common alarm,DI,,hardwired
+FACP-10,battery,AI,V,
+FACP-11,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-11,smoke mode of the deck,network,,starts M-707 step 2
+FACP-11,fault,network,,
+FACP-11,zone clear,network,,for lifts and doors
+FACP-11,common alarm,DI,,hardwired
+FACP-11,battery,AI,V,
+FACP-12,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-12,smoke mode of the deck,network,,starts M-707 step 2
+FACP-12,fault,network,,
+FACP-12,zone clear,network,,for lifts and doors
+FACP-12,common alarm,DI,,hardwired
+FACP-12,battery,AI,V,
+FACP-13,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-13,smoke mode of the deck,network,,starts M-707 step 2
+FACP-13,fault,network,,
+FACP-13,zone clear,network,,for lifts and doors
+FACP-13,common alarm,DI,,hardwired
+FACP-13,battery,AI,V,
+FACP-17,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-17,smoke mode of the deck,network,,starts M-707 step 2
+FACP-17,fault,network,,
+FACP-17,zone clear,network,,for lifts and doors
+FACP-17,common alarm,DI,,hardwired
+FACP-17,battery,AI,V,
+FACP-21,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-21,smoke mode of the deck,network,,starts M-707 step 2
+FACP-21,fault,network,,
+FACP-21,zone clear,network,,for lifts and doors
+FACP-21,common alarm,DI,,hardwired
+FACP-21,battery,AI,V,
+FACP-23,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-23,smoke mode of the deck,network,,starts M-707 step 2
+FACP-23,fault,network,,
+FACP-23,zone clear,network,,for lifts and doors
+FACP-23,common alarm,DI,,hardwired
+FACP-23,battery,AI,V,
+FACP-24,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-24,smoke mode of the deck,network,,starts M-707 step 2
+FACP-24,fault,network,,
+FACP-24,zone clear,network,,for lifts and doors
+FACP-24,common alarm,DI,,hardwired
+FACP-24,battery,AI,V,
+FACP-32,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-32,smoke mode of the deck,network,,starts M-707 step 2
+FACP-32,fault,network,,
+FACP-32,zone clear,network,,for lifts and doors
+FACP-32,common alarm,DI,,hardwired
+FACP-32,battery,AI,V,
+FACP-35,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-35,smoke mode of the deck,network,,starts M-707 step 2
+FACP-35,fault,network,,
+FACP-35,zone clear,network,,for lifts and doors
+FACP-35,common alarm,DI,,hardwired
+FACP-35,battery,AI,V,
+FACP-36,alarm by zone,network,,BACnet; also hardwired common alarm
+FACP-36,smoke mode of the deck,network,,starts M-707 step 2
+FACP-36,fault,network,,
+FACP-36,zone clear,network,,for lifts and doors
+FACP-36,common alarm,DI,,hardwired
+FACP-36,battery,AI,V,
+ZV-01-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-01-1,valve not open,DI,,over the fire alarm panel
+ZV-01-1,shut (key),DO,,over the fire alarm panel
+ZV-03-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03-1,valve not open,DI,,over the fire alarm panel
+ZV-03-1,shut (key),DO,,over the fire alarm panel
+ZV-03R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-1,valve not open,DI,,over the fire alarm panel
+ZV-03R-1,shut (key),DO,,over the fire alarm panel
+ZV-03R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-2,valve not open,DI,,over the fire alarm panel
+ZV-03R-2,shut (key),DO,,over the fire alarm panel
+ZV-03R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-3,valve not open,DI,,over the fire alarm panel
+ZV-03R-3,shut (key),DO,,over the fire alarm panel
+ZV-03R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-03R-4,valve not open,DI,,over the fire alarm panel
+ZV-03R-4,shut (key),DO,,over the fire alarm panel
+ZV-04-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04-1,valve not open,DI,,over the fire alarm panel
+ZV-04-1,shut (key),DO,,over the fire alarm panel
+ZV-04R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-1,valve not open,DI,,over the fire alarm panel
+ZV-04R-1,shut (key),DO,,over the fire alarm panel
+ZV-04R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-2,valve not open,DI,,over the fire alarm panel
+ZV-04R-2,shut (key),DO,,over the fire alarm panel
+ZV-04R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-3,valve not open,DI,,over the fire alarm panel
+ZV-04R-3,shut (key),DO,,over the fire alarm panel
+ZV-04R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-04R-4,valve not open,DI,,over the fire alarm panel
+ZV-04R-4,shut (key),DO,,over the fire alarm panel
+ZV-05-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05-1,valve not open,DI,,over the fire alarm panel
+ZV-05-1,shut (key),DO,,over the fire alarm panel
+ZV-05R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-1,valve not open,DI,,over the fire alarm panel
+ZV-05R-1,shut (key),DO,,over the fire alarm panel
+ZV-05R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-2,valve not open,DI,,over the fire alarm panel
+ZV-05R-2,shut (key),DO,,over the fire alarm panel
+ZV-05R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-3,valve not open,DI,,over the fire alarm panel
+ZV-05R-3,shut (key),DO,,over the fire alarm panel
+ZV-05R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-05R-4,valve not open,DI,,over the fire alarm panel
+ZV-05R-4,shut (key),DO,,over the fire alarm panel
+ZV-06-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06-1,valve not open,DI,,over the fire alarm panel
+ZV-06-1,shut (key),DO,,over the fire alarm panel
+ZV-06R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-1,valve not open,DI,,over the fire alarm panel
+ZV-06R-1,shut (key),DO,,over the fire alarm panel
+ZV-06R-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-2,valve not open,DI,,over the fire alarm panel
+ZV-06R-2,shut (key),DO,,over the fire alarm panel
+ZV-06R-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-3,valve not open,DI,,over the fire alarm panel
+ZV-06R-3,shut (key),DO,,over the fire alarm panel
+ZV-06R-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-06R-4,valve not open,DI,,over the fire alarm panel
+ZV-06R-4,shut (key),DO,,over the fire alarm panel
+ZV-07-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-07-1,valve not open,DI,,over the fire alarm panel
+ZV-07-1,shut (key),DO,,over the fire alarm panel
+ZV-08-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-08-1,valve not open,DI,,over the fire alarm panel
+ZV-08-1,shut (key),DO,,over the fire alarm panel
+ZV-09-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-09-1,valve not open,DI,,over the fire alarm panel
+ZV-09-1,shut (key),DO,,over the fire alarm panel
+ZV-10-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-1,valve not open,DI,,over the fire alarm panel
+ZV-10-1,shut (key),DO,,over the fire alarm panel
+ZV-10-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-2,valve not open,DI,,over the fire alarm panel
+ZV-10-2,shut (key),DO,,over the fire alarm panel
+ZV-10-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-3,valve not open,DI,,over the fire alarm panel
+ZV-10-3,shut (key),DO,,over the fire alarm panel
+ZV-10-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-4,valve not open,DI,,over the fire alarm panel
+ZV-10-4,shut (key),DO,,over the fire alarm panel
+ZV-10-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-5,valve not open,DI,,over the fire alarm panel
+ZV-10-5,shut (key),DO,,over the fire alarm panel
+ZV-10-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-10-6,valve not open,DI,,over the fire alarm panel
+ZV-10-6,shut (key),DO,,over the fire alarm panel
+ZV-11-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-1,valve not open,DI,,over the fire alarm panel
+ZV-11-1,shut (key),DO,,over the fire alarm panel
+ZV-11-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-2,valve not open,DI,,over the fire alarm panel
+ZV-11-2,shut (key),DO,,over the fire alarm panel
+ZV-11-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-3,valve not open,DI,,over the fire alarm panel
+ZV-11-3,shut (key),DO,,over the fire alarm panel
+ZV-11-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-4,valve not open,DI,,over the fire alarm panel
+ZV-11-4,shut (key),DO,,over the fire alarm panel
+ZV-11-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-5,valve not open,DI,,over the fire alarm panel
+ZV-11-5,shut (key),DO,,over the fire alarm panel
+ZV-11-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-11-6,valve not open,DI,,over the fire alarm panel
+ZV-11-6,shut (key),DO,,over the fire alarm panel
+ZV-12-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-1,valve not open,DI,,over the fire alarm panel
+ZV-12-1,shut (key),DO,,over the fire alarm panel
+ZV-12-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-2,valve not open,DI,,over the fire alarm panel
+ZV-12-2,shut (key),DO,,over the fire alarm panel
+ZV-12-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-3,valve not open,DI,,over the fire alarm panel
+ZV-12-3,shut (key),DO,,over the fire alarm panel
+ZV-12-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-4,valve not open,DI,,over the fire alarm panel
+ZV-12-4,shut (key),DO,,over the fire alarm panel
+ZV-12-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-5,valve not open,DI,,over the fire alarm panel
+ZV-12-5,shut (key),DO,,over the fire alarm panel
+ZV-12-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-12-6,valve not open,DI,,over the fire alarm panel
+ZV-12-6,shut (key),DO,,over the fire alarm panel
+ZV-13-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-1,valve not open,DI,,over the fire alarm panel
+ZV-13-1,shut (key),DO,,over the fire alarm panel
+ZV-13-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-2,valve not open,DI,,over the fire alarm panel
+ZV-13-2,shut (key),DO,,over the fire alarm panel
+ZV-13-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-3,valve not open,DI,,over the fire alarm panel
+ZV-13-3,shut (key),DO,,over the fire alarm panel
+ZV-13-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-4,valve not open,DI,,over the fire alarm panel
+ZV-13-4,shut (key),DO,,over the fire alarm panel
+ZV-13-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-5,valve not open,DI,,over the fire alarm panel
+ZV-13-5,shut (key),DO,,over the fire alarm panel
+ZV-13-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-13-6,valve not open,DI,,over the fire alarm panel
+ZV-13-6,shut (key),DO,,over the fire alarm panel
+ZV-23-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-1,valve not open,DI,,over the fire alarm panel
+ZV-23-1,shut (key),DO,,over the fire alarm panel
+ZV-23-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-2,valve not open,DI,,over the fire alarm panel
+ZV-23-2,shut (key),DO,,over the fire alarm panel
+ZV-23-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-3,valve not open,DI,,over the fire alarm panel
+ZV-23-3,shut (key),DO,,over the fire alarm panel
+ZV-23-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-4,valve not open,DI,,over the fire alarm panel
+ZV-23-4,shut (key),DO,,over the fire alarm panel
+ZV-23-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-5,valve not open,DI,,over the fire alarm panel
+ZV-23-5,shut (key),DO,,over the fire alarm panel
+ZV-23-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-6,valve not open,DI,,over the fire alarm panel
+ZV-23-6,shut (key),DO,,over the fire alarm panel
+ZV-23-7,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-7,valve not open,DI,,over the fire alarm panel
+ZV-23-7,shut (key),DO,,over the fire alarm panel
+ZV-23-8,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-8,valve not open,DI,,over the fire alarm panel
+ZV-23-8,shut (key),DO,,over the fire alarm panel
+ZV-23-9,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-9,valve not open,DI,,over the fire alarm panel
+ZV-23-9,shut (key),DO,,over the fire alarm panel
+ZV-23-10,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-10,valve not open,DI,,over the fire alarm panel
+ZV-23-10,shut (key),DO,,over the fire alarm panel
+ZV-23-11,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-11,valve not open,DI,,over the fire alarm panel
+ZV-23-11,shut (key),DO,,over the fire alarm panel
+ZV-23-12,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-12,valve not open,DI,,over the fire alarm panel
+ZV-23-12,shut (key),DO,,over the fire alarm panel
+ZV-23-13,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-13,valve not open,DI,,over the fire alarm panel
+ZV-23-13,shut (key),DO,,over the fire alarm panel
+ZV-23-14,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-14,valve not open,DI,,over the fire alarm panel
+ZV-23-14,shut (key),DO,,over the fire alarm panel
+ZV-23-15,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-15,valve not open,DI,,over the fire alarm panel
+ZV-23-15,shut (key),DO,,over the fire alarm panel
+ZV-23-16,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-16,valve not open,DI,,over the fire alarm panel
+ZV-23-16,shut (key),DO,,over the fire alarm panel
+ZV-23-17,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-17,valve not open,DI,,over the fire alarm panel
+ZV-23-17,shut (key),DO,,over the fire alarm panel
+ZV-23-18,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-18,valve not open,DI,,over the fire alarm panel
+ZV-23-18,shut (key),DO,,over the fire alarm panel
+ZV-23-19,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-19,valve not open,DI,,over the fire alarm panel
+ZV-23-19,shut (key),DO,,over the fire alarm panel
+ZV-23-20,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-20,valve not open,DI,,over the fire alarm panel
+ZV-23-20,shut (key),DO,,over the fire alarm panel
+ZV-23-21,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-21,valve not open,DI,,over the fire alarm panel
+ZV-23-21,shut (key),DO,,over the fire alarm panel
+ZV-23-22,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-22,valve not open,DI,,over the fire alarm panel
+ZV-23-22,shut (key),DO,,over the fire alarm panel
+ZV-23-23,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-23,valve not open,DI,,over the fire alarm panel
+ZV-23-23,shut (key),DO,,over the fire alarm panel
+ZV-23-24,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-24,valve not open,DI,,over the fire alarm panel
+ZV-23-24,shut (key),DO,,over the fire alarm panel
+ZV-23-25,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-25,valve not open,DI,,over the fire alarm panel
+ZV-23-25,shut (key),DO,,over the fire alarm panel
+ZV-23-26,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-26,valve not open,DI,,over the fire alarm panel
+ZV-23-26,shut (key),DO,,over the fire alarm panel
+ZV-23-27,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-27,valve not open,DI,,over the fire alarm panel
+ZV-23-27,shut (key),DO,,over the fire alarm panel
+ZV-23-28,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-28,valve not open,DI,,over the fire alarm panel
+ZV-23-28,shut (key),DO,,over the fire alarm panel
+ZV-23-29,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-29,valve not open,DI,,over the fire alarm panel
+ZV-23-29,shut (key),DO,,over the fire alarm panel
+ZV-23-30,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23-30,valve not open,DI,,over the fire alarm panel
+ZV-23-30,shut (key),DO,,over the fire alarm panel
+ZV-24-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-1,valve not open,DI,,over the fire alarm panel
+ZV-24-1,shut (key),DO,,over the fire alarm panel
+ZV-24-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-2,valve not open,DI,,over the fire alarm panel
+ZV-24-2,shut (key),DO,,over the fire alarm panel
+ZV-24-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-3,valve not open,DI,,over the fire alarm panel
+ZV-24-3,shut (key),DO,,over the fire alarm panel
+ZV-24-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-4,valve not open,DI,,over the fire alarm panel
+ZV-24-4,shut (key),DO,,over the fire alarm panel
+ZV-24-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-5,valve not open,DI,,over the fire alarm panel
+ZV-24-5,shut (key),DO,,over the fire alarm panel
+ZV-24-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-6,valve not open,DI,,over the fire alarm panel
+ZV-24-6,shut (key),DO,,over the fire alarm panel
+ZV-24-7,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-7,valve not open,DI,,over the fire alarm panel
+ZV-24-7,shut (key),DO,,over the fire alarm panel
+ZV-24-8,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-8,valve not open,DI,,over the fire alarm panel
+ZV-24-8,shut (key),DO,,over the fire alarm panel
+ZV-24-9,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-9,valve not open,DI,,over the fire alarm panel
+ZV-24-9,shut (key),DO,,over the fire alarm panel
+ZV-24-10,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-10,valve not open,DI,,over the fire alarm panel
+ZV-24-10,shut (key),DO,,over the fire alarm panel
+ZV-24-11,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-11,valve not open,DI,,over the fire alarm panel
+ZV-24-11,shut (key),DO,,over the fire alarm panel
+ZV-24-12,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-12,valve not open,DI,,over the fire alarm panel
+ZV-24-12,shut (key),DO,,over the fire alarm panel
+ZV-24-13,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-13,valve not open,DI,,over the fire alarm panel
+ZV-24-13,shut (key),DO,,over the fire alarm panel
+ZV-24-14,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-14,valve not open,DI,,over the fire alarm panel
+ZV-24-14,shut (key),DO,,over the fire alarm panel
+ZV-24-15,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-15,valve not open,DI,,over the fire alarm panel
+ZV-24-15,shut (key),DO,,over the fire alarm panel
+ZV-24-16,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-16,valve not open,DI,,over the fire alarm panel
+ZV-24-16,shut (key),DO,,over the fire alarm panel
+ZV-24-17,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-17,valve not open,DI,,over the fire alarm panel
+ZV-24-17,shut (key),DO,,over the fire alarm panel
+ZV-24-18,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-18,valve not open,DI,,over the fire alarm panel
+ZV-24-18,shut (key),DO,,over the fire alarm panel
+ZV-24-19,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-19,valve not open,DI,,over the fire alarm panel
+ZV-24-19,shut (key),DO,,over the fire alarm panel
+ZV-24-20,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-20,valve not open,DI,,over the fire alarm panel
+ZV-24-20,shut (key),DO,,over the fire alarm panel
+ZV-24-21,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-21,valve not open,DI,,over the fire alarm panel
+ZV-24-21,shut (key),DO,,over the fire alarm panel
+ZV-24-22,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-22,valve not open,DI,,over the fire alarm panel
+ZV-24-22,shut (key),DO,,over the fire alarm panel
+ZV-24-23,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-23,valve not open,DI,,over the fire alarm panel
+ZV-24-23,shut (key),DO,,over the fire alarm panel
+ZV-24-24,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-24,valve not open,DI,,over the fire alarm panel
+ZV-24-24,shut (key),DO,,over the fire alarm panel
+ZV-24-25,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-25,valve not open,DI,,over the fire alarm panel
+ZV-24-25,shut (key),DO,,over the fire alarm panel
+ZV-24-26,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-26,valve not open,DI,,over the fire alarm panel
+ZV-24-26,shut (key),DO,,over the fire alarm panel
+ZV-24-27,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-27,valve not open,DI,,over the fire alarm panel
+ZV-24-27,shut (key),DO,,over the fire alarm panel
+ZV-24-28,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-28,valve not open,DI,,over the fire alarm panel
+ZV-24-28,shut (key),DO,,over the fire alarm panel
+ZV-24-29,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-29,valve not open,DI,,over the fire alarm panel
+ZV-24-29,shut (key),DO,,over the fire alarm panel
+ZV-24-30,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-30,valve not open,DI,,over the fire alarm panel
+ZV-24-30,shut (key),DO,,over the fire alarm panel
+ZV-24-31,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-31,valve not open,DI,,over the fire alarm panel
+ZV-24-31,shut (key),DO,,over the fire alarm panel
+ZV-24-32,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-24-32,valve not open,DI,,over the fire alarm panel
+ZV-24-32,shut (key),DO,,over the fire alarm panel
+ZV-35-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-35-1,valve not open,DI,,over the fire alarm panel
+ZV-35-1,shut (key),DO,,over the fire alarm panel
+ZV-36-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-36-1,valve not open,DI,,over the fire alarm panel
+ZV-36-1,shut (key),DO,,over the fire alarm panel
+ZV-38-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-1,valve not open,DI,,over the fire alarm panel
+ZV-38-1,shut (key),DO,,over the fire alarm panel
+ZV-38-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-2,valve not open,DI,,over the fire alarm panel
+ZV-38-2,shut (key),DO,,over the fire alarm panel
+ZV-38-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-3,valve not open,DI,,over the fire alarm panel
+ZV-38-3,shut (key),DO,,over the fire alarm panel
+ZV-38-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-4,valve not open,DI,,over the fire alarm panel
+ZV-38-4,shut (key),DO,,over the fire alarm panel
+ZV-38-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-5,valve not open,DI,,over the fire alarm panel
+ZV-38-5,shut (key),DO,,over the fire alarm panel
+ZV-38-6,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-6,valve not open,DI,,over the fire alarm panel
+ZV-38-6,shut (key),DO,,over the fire alarm panel
+ZV-38-7,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-7,valve not open,DI,,over the fire alarm panel
+ZV-38-7,shut (key),DO,,over the fire alarm panel
+ZV-38-8,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-8,valve not open,DI,,over the fire alarm panel
+ZV-38-8,shut (key),DO,,over the fire alarm panel
+ZV-38-9,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-38-9,valve not open,DI,,over the fire alarm panel
+ZV-38-9,shut (key),DO,,over the fire alarm panel
+ZV-07R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-07R-1,valve not open,DI,,over the fire alarm panel
+ZV-07R-1,shut (key),DO,,over the fire alarm panel
+ZV-14-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-14-1,valve not open,DI,,over the fire alarm panel
+ZV-14-1,shut (key),DO,,over the fire alarm panel
+ZV-15-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-15-1,valve not open,DI,,over the fire alarm panel
+ZV-15-1,shut (key),DO,,over the fire alarm panel
+ZV-17-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-17-1,valve not open,DI,,over the fire alarm panel
+ZV-17-1,shut (key),DO,,over the fire alarm panel
+ZV-21-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-21-1,valve not open,DI,,over the fire alarm panel
+ZV-21-1,shut (key),DO,,over the fire alarm panel
+ZV-22-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-22-1,valve not open,DI,,over the fire alarm panel
+ZV-22-1,shut (key),DO,,over the fire alarm panel
+ZV-23R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-23R-1,valve not open,DI,,over the fire alarm panel
+ZV-23R-1,shut (key),DO,,over the fire alarm panel
+ZV-25-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-25-1,valve not open,DI,,over the fire alarm panel
+ZV-25-1,shut (key),DO,,over the fire alarm panel
+ZV-25-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-25-2,valve not open,DI,,over the fire alarm panel
+ZV-25-2,shut (key),DO,,over the fire alarm panel
+ZV-29-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-1,valve not open,DI,,over the fire alarm panel
+ZV-29-1,shut (key),DO,,over the fire alarm panel
+ZV-29-2,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-2,valve not open,DI,,over the fire alarm panel
+ZV-29-2,shut (key),DO,,over the fire alarm panel
+ZV-29-3,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-3,valve not open,DI,,over the fire alarm panel
+ZV-29-3,shut (key),DO,,over the fire alarm panel
+ZV-29-4,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-4,valve not open,DI,,over the fire alarm panel
+ZV-29-4,shut (key),DO,,over the fire alarm panel
+ZV-29-5,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-29-5,valve not open,DI,,over the fire alarm panel
+ZV-29-5,shut (key),DO,,over the fire alarm panel
+ZV-30-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-30-1,valve not open,DI,,over the fire alarm panel
+ZV-30-1,shut (key),DO,,over the fire alarm panel
+ZV-32-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-32-1,valve not open,DI,,over the fire alarm panel
+ZV-32-1,shut (key),DO,,over the fire alarm panel
+ZV-35R-1,"flow, both ways",AI,L/min,over the fire alarm panel
+ZV-35R-1,valve not open,DI,,over the fire alarm panel
+ZV-35R-1,shut (key),DO,,over the fire alarm panel
+ZR-23EN27,valve not open,DI,,over the fire alarm panel
+ZR-23EN27,shut (key),DO,,over the fire alarm panel
+ZR-23EN28,valve not open,DI,,over the fire alarm panel
+ZR-23EN28,shut (key),DO,,over the fire alarm panel
+ZR-23EN29,valve not open,DI,,over the fire alarm panel
+ZR-23EN29,shut (key),DO,,over the fire alarm panel
+ZR-23EN30,valve not open,DI,,over the fire alarm panel
+ZR-23EN30,shut (key),DO,,over the fire alarm panel
+ZR-23EN32,valve not open,DI,,over the fire alarm panel
+ZR-23EN32,shut (key),DO,,over the fire alarm panel
+ZR-23EN33,valve not open,DI,,over the fire alarm panel
+ZR-23EN33,shut (key),DO,,over the fire alarm panel
+ZR-23EN60,valve not open,DI,,over the fire alarm panel
+ZR-23EN60,shut (key),DO,,over the fire alarm panel
+ZR-23EN61,valve not open,DI,,over the fire alarm panel
+ZR-23EN61,shut (key),DO,,over the fire alarm panel
+ZR-23EN66,valve not open,DI,,over the fire alarm panel
+ZR-23EN66,shut (key),DO,,over the fire alarm panel
+ZR-23EN69,valve not open,DI,,over the fire alarm panel
+ZR-23EN69,shut (key),DO,,over the fire alarm panel
+ZR-23EN74,valve not open,DI,,over the fire alarm panel
+ZR-23EN74,shut (key),DO,,over the fire alarm panel
+ZR-23EN78,valve not open,DI,,over the fire alarm panel
+ZR-23EN78,shut (key),DO,,over the fire alarm panel
+ZR-23EN79,valve not open,DI,,over the fire alarm panel
+ZR-23EN79,shut (key),DO,,over the fire alarm panel
+ZR-23EN83,valve not open,DI,,over the fire alarm panel
+ZR-23EN83,shut (key),DO,,over the fire alarm panel
+ZR-24EN27,valve not open,DI,,over the fire alarm panel
+ZR-24EN27,shut (key),DO,,over the fire alarm panel
+ZR-24EN28,valve not open,DI,,over the fire alarm panel
+ZR-24EN28,shut (key),DO,,over the fire alarm panel
+ZR-24EN29,valve not open,DI,,over the fire alarm panel
+ZR-24EN29,shut (key),DO,,over the fire alarm panel
+ZR-24EN30,valve not open,DI,,over the fire alarm panel
+ZR-24EN30,shut (key),DO,,over the fire alarm panel
+ZR-24EN32,valve not open,DI,,over the fire alarm panel
+ZR-24EN32,shut (key),DO,,over the fire alarm panel
+ZR-24EN33,valve not open,DI,,over the fire alarm panel
+ZR-24EN33,shut (key),DO,,over the fire alarm panel
+ZR-24EN35,valve not open,DI,,over the fire alarm panel
+ZR-24EN35,shut (key),DO,,over the fire alarm panel
+ZR-24EN36,valve not open,DI,,over the fire alarm panel
+ZR-24EN36,shut (key),DO,,over the fire alarm panel
+ZR-24EN59,valve not open,DI,,over the fire alarm panel
+ZR-24EN59,shut (key),DO,,over the fire alarm panel
+ZR-24EN68,valve not open,DI,,over the fire alarm panel
+ZR-24EN68,shut (key),DO,,over the fire alarm panel
+ZR-24EN75,valve not open,DI,,over the fire alarm panel
+ZR-24EN75,shut (key),DO,,over the fire alarm panel
+ZR-24EN84,valve not open,DI,,over the fire alarm panel
+ZR-24EN84,shut (key),DO,,over the fire alarm panel
+ZR-24EN89,valve not open,DI,,over the fire alarm panel
+ZR-24EN89,shut (key),DO,,over the fire alarm panel
+ZR-24EN93,valve not open,DI,,over the fire alarm panel
+ZR-24EN93,shut (key),DO,,over the fire alarm panel
+ZR-24EN96,valve not open,DI,,over the fire alarm panel
+ZR-24EN96,shut (key),DO,,over the fire alarm panel
+ZR-24EN99,valve not open,DI,,over the fire alarm panel
+ZR-24EN99,shut (key),DO,,over the fire alarm panel
+ZR-24EN102,valve not open,DI,,over the fire alarm panel
+ZR-24EN102,shut (key),DO,,over the fire alarm panel
+ZR-24EN106,valve not open,DI,,over the fire alarm panel
+ZR-24EN106,shut (key),DO,,over the fire alarm panel
+FP-12-1,run,DI,,from the controller
+FP-12-1,power lost,DI,,from the controller
+FP-12-1,phase wrong,DI,,from the controller
+FP-12-1,pressure,AI,bar,
+FP-12-2,run,DI,,from the controller
+FP-12-2,power lost,DI,,from the controller
+FP-12-2,phase wrong,DI,,from the controller
+FP-12-2,pressure,AI,bar,
+JP-12-1,run,DI,,from the controller
+JP-12-1,power lost,DI,,from the controller
+JP-12-1,phase wrong,DI,,from the controller
+JP-12-1,pressure,AI,bar,
+MP-12-1A,run,DI,,from the controller
+MP-12-1A,power lost,DI,,from the controller
+MP-12-1A,phase wrong,DI,,from the controller
+MP-12-1A,pressure,AI,bar,
+MP-12-1B,run,DI,,from the controller
+MP-12-1B,power lost,DI,,from the controller
+MP-12-1B,phase wrong,DI,,from the controller
+MP-12-1B,pressure,AI,bar,
+FP-03-1,run,DI,,from the controller
+FP-03-1,power lost,DI,,from the controller
+FP-03-1,phase wrong,DI,,from the controller
+FP-03-1,pressure,AI,bar,
+FP-03-2,run,DI,,from the controller
+FP-03-2,power lost,DI,,from the controller
+FP-03-2,phase wrong,DI,,from the controller
+FP-03-2,pressure,AI,bar,
+JP-03-1,run,DI,,from the controller
+JP-03-1,power lost,DI,,from the controller
+JP-03-1,phase wrong,DI,,from the controller
+JP-03-1,pressure,AI,bar,
+T-12-03,fire tank level,AI,m,alarm 100 mm under full
+T-12-04,fire tank level,AI,m,alarm 100 mm under full
+T-11-03,fire tank level,AI,m,alarm 100 mm under full
+T-11-04,fire tank level,AI,m,alarm 100 mm under full
+T-10-03,fire tank level,AI,m,alarm 100 mm under full
+T-10-04,fire tank level,AI,m,alarm 100 mm under full
+T-10-10,fire tank level,AI,m,alarm 100 mm under full
+XV-12-1,shut,DO,,hardwired from LS-12
+XV-12-1,position,DI,,
+XV-12-2,shut,DO,,hardwired from LS-12
+XV-12-2,position,DI,,
+XV-12-3,shut,DO,,hardwired from LS-12
+XV-12-3,position,DI,,
+XV-12-4,shut,DO,,hardwired from LS-12
+XV-12-4,position,DI,,
+LS-12-1,level 100 mm over full,DI,,alarm; shuts the XV of 12TC03
+LS-12-2,level 100 mm over full,DI,,alarm; shuts the XV of 12TC04
+FV-03A,open,DO,,hardwired: FP-03-1 or FP-03-2 runs; the same signal starts FP-12-1
+FV-03A,position,DI,,
+FT-03-1,fire tank level,AI,m,
+FT-03-2,fire tank level,AI,m,
+AG-03TS01,gas released,DI,,
+AG-03TS01,cylinder pressure low,DI,,
+AG-03TP01,gas released,DI,,
+AG-03TP01,cylinder pressure low,DI,,
+AG-03TC01,gas released,DI,,
+AG-03TC01,cylinder pressure low,DI,,
+AG-03TC02,gas released,DI,,
+AG-03TC02,cylinder pressure low,DI,,
+AG-03TC03,gas released,DI,,
+AG-03TC03,cylinder pressure low,DI,,
+AG-03TC05,gas released,DI,,
+AG-03TC05,cylinder pressure low,DI,,
+AG-03TC06,gas released,DI,,
+AG-03TC06,cylinder pressure low,DI,,
+AG-03TV02,gas released,DI,,
+AG-03TV02,cylinder pressure low,DI,,
+AG-03TV03,gas released,DI,,
+AG-03TV03,cylinder pressure low,DI,,
+AG-03RC01,gas released,DI,,
+AG-03RC01,cylinder pressure low,DI,,
+AG-03RC02,gas released,DI,,
+AG-03RC02,cylinder pressure low,DI,,
+AG-04TC05,gas released,DI,,
+AG-04TC05,cylinder pressure low,DI,,
+AG-04TC06,gas released,DI,,
+AG-04TC06,cylinder pressure low,DI,,
+AG-04TV02,gas released,DI,,
+AG-04TV02,cylinder pressure low,DI,,
+AG-04TV03,gas released,DI,,
+AG-04TV03,cylinder pressure low,DI,,
+AG-04RC01,gas released,DI,,
+AG-04RC01,cylinder pressure low,DI,,
+AG-04RC02,gas released,DI,,
+AG-04RC02,cylinder pressure low,DI,,
+AG-05RS01,gas released,DI,,
+AG-05RS01,cylinder pressure low,DI,,
+AG-05RS02,gas released,DI,,
+AG-05RS02,cylinder pressure low,DI,,
+AG-05RS04,gas released,DI,,
+AG-05RS04,cylinder pressure low,DI,,
+AG-05RS05,gas released,DI,,
+AG-05RS05,cylinder pressure low,DI,,
+AG-05RP01,gas released,DI,,
+AG-05RP01,cylinder pressure low,DI,,
+AG-05RP02,gas released,DI,,
+AG-05RP02,cylinder pressure low,DI,,
+AG-05RP04,gas released,DI,,
+AG-05RP04,cylinder pressure low,DI,,
+AG-05RP05,gas released,DI,,
+AG-05RP05,cylinder pressure low,DI,,
+AG-05TC01,gas released,DI,,
+AG-05TC01,cylinder pressure low,DI,,
+AG-05TC02,gas released,DI,,
+AG-05TC02,cylinder pressure low,DI,,
+AG-05TC05,gas released,DI,,
+AG-05TC05,cylinder pressure low,DI,,
+AG-05TC06,gas released,DI,,
+AG-05TC06,cylinder pressure low,DI,,
+AG-05TV02,gas released,DI,,
+AG-05TV02,cylinder pressure low,DI,,
+AG-05TV03,gas released,DI,,
+AG-05TV03,cylinder pressure low,DI,,
+AG-05RC01,gas released,DI,,
+AG-05RC01,cylinder pressure low,DI,,
+AG-05RC02,gas released,DI,,
+AG-05RC02,cylinder pressure low,DI,,
+AG-06TS03,gas released,DI,,
+AG-06TS03,cylinder pressure low,DI,,
+AG-06TP03,gas released,DI,,
+AG-06TP03,cylinder pressure low,DI,,
+AG-06TC03,gas released,DI,,
+AG-06TC03,cylinder pressure low,DI,,
+AG-06TC04,gas released,DI,,
+AG-06TC04,cylinder pressure low,DI,,
+AG-06TC05,gas released,DI,,
+AG-06TC05,cylinder pressure low,DI,,
+AG-06TC06,gas released,DI,,
+AG-06TC06,cylinder pressure low,DI,,
+AG-06TC07,gas released,DI,,
+AG-06TC07,cylinder pressure low,DI,,
+AG-06TC08,gas released,DI,,
+AG-06TC08,cylinder pressure low,DI,,
+AG-06TC09,gas released,DI,,
+AG-06TC09,cylinder pressure low,DI,,
+AG-06TC11,gas released,DI,,
+AG-06TC11,cylinder pressure low,DI,,
+AG-06TC12,gas released,DI,,
+AG-06TC12,cylinder pressure low,DI,,
+AG-06TV02,gas released,DI,,
+AG-06TV02,cylinder pressure low,DI,,
+AG-06TV03,gas released,DI,,
+AG-06TV03,cylinder pressure low,DI,,
+AG-06RC01,gas released,DI,,
+AG-06RC01,cylinder pressure low,DI,,
+AG-06RC02,gas released,DI,,
+AG-06RC02,cylinder pressure low,DI,,
+AG-07TC03,gas released,DI,,
+AG-07TC03,cylinder pressure low,DI,,
+AG-07TC07,gas released,DI,,
+AG-07TC07,cylinder pressure low,DI,,
+AG-07TC09,gas released,DI,,
+AG-07TC09,cylinder pressure low,DI,,
+AG-07TC16,gas released,DI,,
+AG-07TC16,cylinder pressure low,DI,,
+AG-07TC17,gas released,DI,,
+AG-07TC17,cylinder pressure low,DI,,
+AG-07TV02,gas released,DI,,
+AG-07TV02,cylinder pressure low,DI,,
+AG-07TV03,gas released,DI,,
+AG-07TV03,cylinder pressure low,DI,,
+AG-07TV04,gas released,DI,,
+AG-07TV04,cylinder pressure low,DI,,
+AG-07TV05,gas released,DI,,
+AG-07TV05,cylinder pressure low,DI,,
+AG-08TC03,gas released,DI,,
+AG-08TC03,cylinder pressure low,DI,,
+AG-08TC07,gas released,DI,,
+AG-08TC07,cylinder pressure low,DI,,
+AG-08TC09,gas released,DI,,
+AG-08TC09,cylinder pressure low,DI,,
+AG-08TC16,gas released,DI,,
+AG-08TC16,cylinder pressure low,DI,,
+AG-08TC17,gas released,DI,,
+AG-08TC17,cylinder pressure low,DI,,
+AG-08TC19,gas released,DI,,
+AG-08TC19,cylinder pressure low,DI,,
+AG-08TV02,gas released,DI,,
+AG-08TV02,cylinder pressure low,DI,,
+AG-08TV03,gas released,DI,,
+AG-08TV03,cylinder pressure low,DI,,
+AG-08TV04,gas released,DI,,
+AG-08TV04,cylinder pressure low,DI,,
+AG-08TV05,gas released,DI,,
+AG-08TV05,cylinder pressure low,DI,,
+AG-09TC05,gas released,DI,,
+AG-09TC05,cylinder pressure low,DI,,
+AG-09TC07,gas released,DI,,
+AG-09TC07,cylinder pressure low,DI,,
+AG-09TC09,gas released,DI,,
+AG-09TC09,cylinder pressure low,DI,,
+AG-09TC16,gas released,DI,,
+AG-09TC16,cylinder pressure low,DI,,
+AG-09TC17,gas released,DI,,
+AG-09TC17,cylinder pressure low,DI,,
+AG-09TC19,gas released,DI,,
+AG-09TC19,cylinder pressure low,DI,,
+AG-09TV02,gas released,DI,,
+AG-09TV02,cylinder pressure low,DI,,
+AG-09TV03,gas released,DI,,
+AG-09TV03,cylinder pressure low,DI,,
+AG-09TV04,gas released,DI,,
+AG-09TV04,cylinder pressure low,DI,,
+AG-09TV05,gas released,DI,,
+AG-09TV05,cylinder pressure low,DI,,
+AG-10TC18,gas released,DI,,
+AG-10TC18,cylinder pressure low,DI,,
+AG-10TC19,gas released,DI,,
+AG-10TC19,cylinder pressure low,DI,,
+AG-10TC21,gas released,DI,,
+AG-10TC21,cylinder pressure low,DI,,
+AG-10TV02,gas released,DI,,
+AG-10TV02,cylinder pressure low,DI,,
+AG-10TV03,gas released,DI,,
+AG-10TV03,cylinder pressure low,DI,,
+AG-10TV04,gas released,DI,,
+AG-10TV04,cylinder pressure low,DI,,
+AG-10TV05,gas released,DI,,
+AG-10TV05,cylinder pressure low,DI,,
+AG-11TC14,gas released,DI,,
+AG-11TC14,cylinder pressure low,DI,,
+AG-11TC16,gas released,DI,,
+AG-11TC16,cylinder pressure low,DI,,
+AG-11TC18,gas released,DI,,
+AG-11TC18,cylinder pressure low,DI,,
+AG-11TC21,gas released,DI,,
+AG-11TC21,cylinder pressure low,DI,,
+AG-11TC22,gas released,DI,,
+AG-11TC22,cylinder pressure low,DI,,
+AG-11TC24,gas released,DI,,
+AG-11TC24,cylinder pressure low,DI,,
+AG-11TV02,gas released,DI,,
+AG-11TV02,cylinder pressure low,DI,,
+AG-11TV03,gas released,DI,,
+AG-11TV03,cylinder pressure low,DI,,
+AG-11TV04,gas released,DI,,
+AG-11TV04,cylinder pressure low,DI,,
+AG-11TV05,gas released,DI,,
+AG-11TV05,cylinder pressure low,DI,,
+AG-12TC11,gas released,DI,,
+AG-12TC11,cylinder pressure low,DI,,
+AG-12TC14,gas released,DI,,
+AG-12TC14,cylinder pressure low,DI,,
+AG-12TC16,gas released,DI,,
+AG-12TC16,cylinder pressure low,DI,,
+AG-12TC18,gas released,DI,,
+AG-12TC18,cylinder pressure low,DI,,
+AG-12TC21,gas released,DI,,
+AG-12TC21,cylinder pressure low,DI,,
+AG-12TC22,gas released,DI,,
+AG-12TC22,cylinder pressure low,DI,,
+AG-12TC24,gas released,DI,,
+AG-12TC24,cylinder pressure low,DI,,
+AG-12TV02,gas released,DI,,
+AG-12TV02,cylinder pressure low,DI,,
+AG-12TV03,gas released,DI,,
+AG-12TV03,cylinder pressure low,DI,,
+AG-12TV04,gas released,DI,,
+AG-12TV04,cylinder pressure low,DI,,
+AG-12TV05,gas released,DI,,
+AG-12TV05,cylinder pressure low,DI,,
+AG-13TC11,gas released,DI,,
+AG-13TC11,cylinder pressure low,DI,,
+AG-13TC12,gas released,DI,,
+AG-13TC12,cylinder pressure low,DI,,
+AG-13TC15,gas released,DI,,
+AG-13TC15,cylinder pressure low,DI,,
+AG-13TC22,gas released,DI,,
+AG-13TC22,cylinder pressure low,DI,,
+AG-13TC23,gas released,DI,,
+AG-13TC23,cylinder pressure low,DI,,
+AG-13TC25,gas released,DI,,
+AG-13TC25,cylinder pressure low,DI,,
+AG-13TV02,gas released,DI,,
+AG-13TV02,cylinder pressure low,DI,,
+AG-13TV03,gas released,DI,,
+AG-13TV03,cylinder pressure low,DI,,
+AG-13TV04,gas released,DI,,
+AG-13TV04,cylinder pressure low,DI,,
+AG-13TV05,gas released,DI,,
+AG-13TV05,cylinder pressure low,DI,,
+AG-23EV02,gas released,DI,,
+AG-23EV02,cylinder pressure low,DI,,
+AG-23EV03,gas released,DI,,
+AG-23EV03,cylinder pressure low,DI,,
+AG-23EV04,gas released,DI,,
+AG-23EV04,cylinder pressure low,DI,,
+AG-23EV05,gas released,DI,,
+AG-23EV05,cylinder pressure low,DI,,
+AG-23EM02,gas released,DI,,
+AG-23EM02,cylinder pressure low,DI,,
+AG-23EM03,gas released,DI,,
+AG-23EM03,cylinder pressure low,DI,,
+AG-23EN35,gas released,DI,,
+AG-23EN35,cylinder pressure low,DI,,
+AG-23EN36,gas released,DI,,
+AG-23EN36,cylinder pressure low,DI,,
+AG-23EN76,gas released,DI,,
+AG-23EN76,cylinder pressure low,DI,,
+AG-23EN77,gas released,DI,,
+AG-23EN77,cylinder pressure low,DI,,
+AG-23EN80,gas released,DI,,
+AG-23EN80,cylinder pressure low,DI,,
+AG-23EN81,gas released,DI,,
+AG-23EN81,cylinder pressure low,DI,,
+AG-24EV02,gas released,DI,,
+AG-24EV02,cylinder pressure low,DI,,
+AG-24EV03,gas released,DI,,
+AG-24EV03,cylinder pressure low,DI,,
+AG-24EV04,gas released,DI,,
+AG-24EV04,cylinder pressure low,DI,,
+AG-24EV05,gas released,DI,,
+AG-24EV05,cylinder pressure low,DI,,
+AG-24EV06,gas released,DI,,
+AG-24EV06,cylinder pressure low,DI,,
+AG-24EV07,gas released,DI,,
+AG-24EV07,cylinder pressure low,DI,,
+AG-24EM05,gas released,DI,,
+AG-24EM05,cylinder pressure low,DI,,
+AG-24EM06,gas released,DI,,
+AG-24EM06,cylinder pressure low,DI,,
+AG-24EN39,gas released,DI,,
+AG-24EN39,cylinder pressure low,DI,,
+AG-24EN49,gas released,DI,,
+AG-24EN49,cylinder pressure low,DI,,
+AG-24EN52,gas released,DI,,
+AG-24EN52,cylinder pressure low,DI,,
+AG-24EN54,gas released,DI,,
+AG-24EN54,cylinder pressure low,DI,,
+AG-24EN91,gas released,DI,,
+AG-24EN91,cylinder pressure low,DI,,
+AG-24EN92,gas released,DI,,
+AG-24EN92,cylinder pressure low,DI,,
+AG-24EN103,gas released,DI,,
+AG-24EN103,cylinder pressure low,DI,,
+AG-24EN104,gas released,DI,,
+AG-24EN104,cylinder pressure low,DI,,
+AG-24EN111,gas released,DI,,
+AG-24EN111,cylinder pressure low,DI,,
+AG-24EN119,gas released,DI,,
+AG-24EN119,cylinder pressure low,DI,,
+AG-24EN124,gas released,DI,,
+AG-24EN124,cylinder pressure low,DI,,
+AG-24EN127,gas released,DI,,
+AG-24EN127,cylinder pressure low,DI,,
+AG-24EN128,gas released,DI,,
+AG-24EN128,cylinder pressure low,DI,,
+AG-24EN130,gas released,DI,,
+AG-24EN130,cylinder pressure low,DI,,
+AG-24EN139,gas released,DI,,
+AG-24EN139,cylinder pressure low,DI,,
+AG-24EN141,gas released,DI,,
+AG-24EN141,cylinder pressure low,DI,,
+AG-35HV02,gas released,DI,,
+AG-35HV02,cylinder pressure low,DI,,
+AG-35HV03,gas released,DI,,
+AG-35HV03,cylinder pressure low,DI,,
+AG-35HM07,gas released,DI,,
+AG-35HM07,cylinder pressure low,DI,,
+AG-35HM08,gas released,DI,,
+AG-35HM08,cylinder pressure low,DI,,
+AG-35HM10,gas released,DI,,
+AG-35HM10,cylinder pressure low,DI,,
+AG-35HM11,gas released,DI,,
+AG-35HM11,cylinder pressure low,DI,,
+AG-36HV02,gas released,DI,,
+AG-36HV02,cylinder pressure low,DI,,
+AG-36HV03,gas released,DI,,
+AG-36HV03,cylinder pressure low,DI,,
+AG-36HM02,gas released,DI,,
+AG-36HM02,cylinder pressure low,DI,,
+AG-36HM03,gas released,DI,,
+AG-36HM03,cylinder pressure low,DI,,
+AG-36HM05,gas released,DI,,
+AG-36HM05,cylinder pressure low,DI,,
+AG-36HM06,gas released,DI,,
+AG-36HM06,cylinder pressure low,DI,,
+FM-23-1,open,network,,
+FM-23-1,aim,network,,
+FM-23-1,fault,network,,
+FM-23-2,open,network,,
+FM-23-2,aim,network,,
+FM-23-2,fault,network,,
+FM-23-3,open,network,,
+FM-23-3,aim,network,,
+FM-23-3,fault,network,,
+FM-23-4,open,network,,
+FM-23-4,aim,network,,
+FM-23-4,fault,network,,
+FM-23-5,open,network,,
+FM-23-5,aim,network,,
+FM-23-5,fault,network,,
+FM-23-6,open,network,,
+FM-23-6,aim,network,,
+FM-23-6,fault,network,,
+FM-23-7,open,network,,
+FM-23-7,aim,network,,
+FM-23-7,fault,network,,
+FM-23-8,open,network,,
+FM-23-8,aim,network,,
+FM-23-8,fault,network,,
+ZM-01BF01,flow,DI,,water mist
+ZM-01BF01,valve not open,DI,,water mist
+ZM-36HC01,flow,DI,,water mist
+ZM-36HC01,valve not open,DI,,water mist
+RV-1,spray valve open,DO,,"both heat sensors of refuge R1, or the handle inside it"
+RV-1,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-1,water flows,DI,,flow switch
+RV-2,spray valve open,DO,,"both heat sensors of refuge R2, or the handle inside it"
+RV-2,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-2,water flows,DI,,flow switch
+RV-3,spray valve open,DO,,"both heat sensors of refuge R3, or the handle inside it"
+RV-3,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-3,water flows,DI,,flow switch
+RV-4,spray valve open,DO,,"both heat sensors of refuge R4, or the handle inside it"
+RV-4,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-4,water flows,DI,,flow switch
+RV-5,spray valve open,DO,,"both heat sensors of refuge R5, or the handle inside it"
+RV-5,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-5,water flows,DI,,flow switch
+RV-6,spray valve open,DO,,"both heat sensors of refuge R6, or the handle inside it"
+RV-6,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-6,water flows,DI,,flow switch
+RV-7,spray valve open,DO,,"both heat sensors of refuge R7, or the handle inside it"
+RV-7,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-7,water flows,DI,,flow switch
+RV-8,spray valve open,DO,,"both heat sensors of refuge R8, or the handle inside it"
+RV-8,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-8,water flows,DI,,flow switch
+RV-9,spray valve open,DO,,"both heat sensors of refuge R9, or the handle inside it"
+RV-9,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-9,water flows,DI,,flow switch
+RV-11,spray valve open,DO,,"both heat sensors of refuge R11, or the handle inside it"
+RV-11,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-11,water flows,DI,,flow switch
+RV-12,spray valve open,DO,,"both heat sensors of refuge R12, or the handle inside it"
+RV-12,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-12,water flows,DI,,flow switch
+RV-13,spray valve open,DO,,"both heat sensors of refuge R13, or the handle inside it"
+RV-13,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-13,water flows,DI,,flow switch
+RV-14,spray valve open,DO,,"both heat sensors of refuge R14, or the handle inside it"
+RV-14,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-14,water flows,DI,,flow switch
+RV-15,spray valve open,DO,,"both heat sensors of refuge R15, or the handle inside it"
+RV-15,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-15,water flows,DI,,flow switch
+RV-16,spray valve open,DO,,"both heat sensors of refuge R16, or the handle inside it"
+RV-16,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-16,water flows,DI,,flow switch
+RV-17,spray valve open,DO,,"both heat sensors of refuge R17, or the handle inside it"
+RV-17,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-17,water flows,DI,,flow switch
+RV-18,spray valve open,DO,,"both heat sensors of refuge R18, or the handle inside it"
+RV-18,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-18,water flows,DI,,flow switch
+RV-19,spray valve open,DO,,"both heat sensors of refuge R19, or the handle inside it"
+RV-19,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-19,water flows,DI,,flow switch
+RV-20,spray valve open,DO,,"both heat sensors of refuge R20, or the handle inside it"
+RV-20,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-20,water flows,DI,,flow switch
+RV-21,spray valve open,DO,,"both heat sensors of refuge R21, or the handle inside it"
+RV-21,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-21,water flows,DI,,flow switch
+RV-22,spray valve open,DO,,"both heat sensors of refuge R22, or the handle inside it"
+RV-22,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-22,water flows,DI,,flow switch
+RV-23,spray valve open,DO,,"both heat sensors of refuge R23, or the handle inside it"
+RV-23,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-23,water flows,DI,,flow switch
+RV-24,spray valve open,DO,,"both heat sensors of refuge R24, or the handle inside it"
+RV-24,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-24,water flows,DI,,flow switch
+RV-25,spray valve open,DO,,"both heat sensors of refuge R25, or the handle inside it"
+RV-25,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-25,water flows,DI,,flow switch
+RV-26,spray valve open,DO,,"both heat sensors of refuge R26, or the handle inside it"
+RV-26,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-26,water flows,DI,,flow switch
+RV-27,spray valve open,DO,,"both heat sensors of refuge R27, or the handle inside it"
+RV-27,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-27,water flows,DI,,flow switch
+RV-28,spray valve open,DO,,"both heat sensors of refuge R28, or the handle inside it"
+RV-28,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-28,water flows,DI,,flow switch
+RV-29,spray valve open,DO,,"both heat sensors of refuge R29, or the handle inside it"
+RV-29,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-29,water flows,DI,,flow switch
+RV-30,spray valve open,DO,,"both heat sensors of refuge R30, or the handle inside it"
+RV-30,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-30,water flows,DI,,flow switch
+RV-31,spray valve open,DO,,"both heat sensors of refuge R31, or the handle inside it"
+RV-31,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-31,water flows,DI,,flow switch
+RV-32,spray valve open,DO,,"both heat sensors of refuge R32, or the handle inside it"
+RV-32,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-32,water flows,DI,,flow switch
+RV-33,spray valve open,DO,,"both heat sensors of refuge R33, or the handle inside it"
+RV-33,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-33,water flows,DI,,flow switch
+RV-34,spray valve open,DO,,"both heat sensors of refuge R34, or the handle inside it"
+RV-34,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-34,water flows,DI,,flow switch
+RV-35,spray valve open,DO,,"both heat sensors of refuge R35, or the handle inside it"
+RV-35,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-35,water flows,DI,,flow switch
+RV-38,spray valve open,DO,,"both heat sensors of refuge R38, or the handle inside it"
+RV-38,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-38,water flows,DI,,flow switch
+RV-39,spray valve open,DO,,"both heat sensors of refuge R39, or the handle inside it"
+RV-39,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-39,water flows,DI,,flow switch
+RV-40,spray valve open,DO,,"both heat sensors of refuge R40, or the handle inside it"
+RV-40,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-40,water flows,DI,,flow switch
+RV-41,spray valve open,DO,,"both heat sensors of refuge R41, or the handle inside it"
+RV-41,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-41,water flows,DI,,flow switch
+RV-42,spray valve open,DO,,"both heat sensors of refuge R42, or the handle inside it"
+RV-42,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-42,water flows,DI,,flow switch
+RV-43,spray valve open,DO,,"both heat sensors of refuge R43, or the handle inside it"
+RV-43,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-43,water flows,DI,,flow switch
+RV-44,spray valve open,DO,,"both heat sensors of refuge R44, or the handle inside it"
+RV-44,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-44,water flows,DI,,flow switch
+RV-45,spray valve open,DO,,"both heat sensors of refuge R45, or the handle inside it"
+RV-45,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-45,water flows,DI,,flow switch
+RV-46,spray valve open,DO,,"both heat sensors of refuge R46, or the handle inside it"
+RV-46,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-46,water flows,DI,,flow switch
+RV-47,spray valve open,DO,,"both heat sensors of refuge R47, or the handle inside it"
+RV-47,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-47,water flows,DI,,flow switch
+RV-48,spray valve open,DO,,"both heat sensors of refuge R48, or the handle inside it"
+RV-48,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-48,water flows,DI,,flow switch
+RV-49,spray valve open,DO,,"both heat sensors of refuge R49, or the handle inside it"
+RV-49,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-49,water flows,DI,,flow switch
+RV-50,spray valve open,DO,,"both heat sensors of refuge R50, or the handle inside it"
+RV-50,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-50,water flows,DI,,flow switch
+RV-51,spray valve open,DO,,"both heat sensors of refuge R51, or the handle inside it"
+RV-51,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-51,water flows,DI,,flow switch
+RV-52,spray valve open,DO,,"both heat sensors of refuge R52, or the handle inside it"
+RV-52,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-52,water flows,DI,,flow switch
+RV-53,spray valve open,DO,,"both heat sensors of refuge R53, or the handle inside it"
+RV-53,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-53,water flows,DI,,flow switch
+RV-54,spray valve open,DO,,"both heat sensors of refuge R54, or the handle inside it"
+RV-54,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-54,water flows,DI,,flow switch
+RV-55,spray valve open,DO,,"both heat sensors of refuge R55, or the handle inside it"
+RV-55,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-55,water flows,DI,,flow switch
+RV-56,spray valve open,DO,,"both heat sensors of refuge R56, or the handle inside it"
+RV-56,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-56,water flows,DI,,flow switch
+RV-57,spray valve open,DO,,"both heat sensors of refuge R57, or the handle inside it"
+RV-57,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-57,water flows,DI,,flow switch
+RV-58,spray valve open,DO,,"both heat sensors of refuge R58, or the handle inside it"
+RV-58,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-58,water flows,DI,,flow switch
+RV-59,spray valve open,DO,,"both heat sensors of refuge R59, or the handle inside it"
+RV-59,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-59,water flows,DI,,flow switch
+RV-60,spray valve open,DO,,"both heat sensors of refuge R60, or the handle inside it"
+RV-60,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-60,water flows,DI,,flow switch
+RV-61,spray valve open,DO,,"both heat sensors of refuge R61, or the handle inside it"
+RV-61,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-61,water flows,DI,,flow switch
+RV-62,spray valve open,DO,,"both heat sensors of refuge R62, or the handle inside it"
+RV-62,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-62,water flows,DI,,flow switch
+RV-63,spray valve open,DO,,"both heat sensors of refuge R63, or the handle inside it"
+RV-63,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-63,water flows,DI,,flow switch
+RV-64,spray valve open,DO,,"both heat sensors of refuge R64, or the handle inside it"
+RV-64,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-64,water flows,DI,,flow switch
+RV-65,spray valve open,DO,,"both heat sensors of refuge R65, or the handle inside it"
+RV-65,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-65,water flows,DI,,flow switch
+RV-66,spray valve open,DO,,"both heat sensors of refuge R66, or the handle inside it"
+RV-66,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-66,water flows,DI,,flow switch
+RV-67,spray valve open,DO,,"both heat sensors of refuge R67, or the handle inside it"
+RV-67,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-67,water flows,DI,,flow switch
+RV-68,spray valve open,DO,,"both heat sensors of refuge R68, or the handle inside it"
+RV-68,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-68,water flows,DI,,flow switch
+RV-69,spray valve open,DO,,"both heat sensors of refuge R69, or the handle inside it"
+RV-69,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-69,water flows,DI,,flow switch
+RV-70,spray valve open,DO,,"both heat sensors of refuge R70, or the handle inside it"
+RV-70,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-70,water flows,DI,,flow switch
+RV-71,spray valve open,DO,,"both heat sensors of refuge R71, or the handle inside it"
+RV-71,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-71,water flows,DI,,flow switch
+RV-72,spray valve open,DO,,"both heat sensors of refuge R72, or the handle inside it"
+RV-72,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-72,water flows,DI,,flow switch
+RV-73,spray valve open,DO,,"both heat sensors of refuge R73, or the handle inside it"
+RV-73,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-73,water flows,DI,,flow switch
+RV-74,spray valve open,DO,,"both heat sensors of refuge R74, or the handle inside it"
+RV-74,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-74,water flows,DI,,flow switch
+RV-75,spray valve open,DO,,"both heat sensors of refuge R75, or the handle inside it"
+RV-75,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-75,water flows,DI,,flow switch
+RV-76,spray valve open,DO,,"both heat sensors of refuge R76, or the handle inside it"
+RV-76,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-76,water flows,DI,,flow switch
+RV-77,spray valve open,DO,,"both heat sensors of refuge R77, or the handle inside it"
+RV-77,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-77,water flows,DI,,flow switch
+RV-78,spray valve open,DO,,"both heat sensors of refuge R78, or the handle inside it"
+RV-78,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-78,water flows,DI,,flow switch
+RV-79,spray valve open,DO,,"both heat sensors of refuge R79, or the handle inside it"
+RV-79,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-79,water flows,DI,,flow switch
+RV-80,spray valve open,DO,,"both heat sensors of refuge R80, or the handle inside it"
+RV-80,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-80,water flows,DI,,flow switch
+RV-81,spray valve open,DO,,"both heat sensors of refuge R81, or the handle inside it"
+RV-81,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-81,water flows,DI,,flow switch
+RV-82,spray valve open,DO,,"both heat sensors of refuge R82, or the handle inside it"
+RV-82,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-82,water flows,DI,,flow switch
+RV-83,spray valve open,DO,,"both heat sensors of refuge R83, or the handle inside it"
+RV-83,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-83,water flows,DI,,flow switch
+RV-84,spray valve open,DO,,"both heat sensors of refuge R84, or the handle inside it"
+RV-84,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-84,water flows,DI,,flow switch
+RV-85,spray valve open,DO,,"both heat sensors of refuge R85, or the handle inside it"
+RV-85,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-85,water flows,DI,,flow switch
+RV-86,spray valve open,DO,,"both heat sensors of refuge R86, or the handle inside it"
+RV-86,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-86,water flows,DI,,flow switch
+RV-87,spray valve open,DO,,"both heat sensors of refuge R87, or the handle inside it"
+RV-87,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-87,water flows,DI,,flow switch
+RV-88,spray valve open,DO,,"both heat sensors of refuge R88, or the handle inside it"
+RV-88,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-88,water flows,DI,,flow switch
+RV-89,spray valve open,DO,,"both heat sensors of refuge R89, or the handle inside it"
+RV-89,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-89,water flows,DI,,flow switch
+RV-90,spray valve open,DO,,"both heat sensors of refuge R90, or the handle inside it"
+RV-90,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-90,water flows,DI,,flow switch
+RV-91,spray valve open,DO,,"both heat sensors of refuge R91, or the handle inside it"
+RV-91,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-91,water flows,DI,,flow switch
+RV-92,spray valve open,DO,,"both heat sensors of refuge R92, or the handle inside it"
+RV-92,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-92,water flows,DI,,flow switch
+RV-93,spray valve open,DO,,"both heat sensors of refuge R93, or the handle inside it"
+RV-93,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-93,water flows,DI,,flow switch
+RV-94,spray valve open,DO,,"both heat sensors of refuge R94, or the handle inside it"
+RV-94,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-94,water flows,DI,,flow switch
+RV-95,spray valve open,DO,,"both heat sensors of refuge R95, or the handle inside it"
+RV-95,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-95,water flows,DI,,flow switch
+RV-96,spray valve open,DO,,"both heat sensors of refuge R96, or the handle inside it"
+RV-96,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-96,water flows,DI,,flow switch
+RV-97,spray valve open,DO,,"both heat sensors of refuge R97, or the handle inside it"
+RV-97,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-97,water flows,DI,,flow switch
+RV-98,spray valve open,DO,,"both heat sensors of refuge R98, or the handle inside it"
+RV-98,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-98,water flows,DI,,flow switch
+RV-99,spray valve open,DO,,"both heat sensors of refuge R99, or the handle inside it"
+RV-99,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-99,water flows,DI,,flow switch
+RV-100,spray valve open,DO,,"both heat sensors of refuge R100, or the handle inside it"
+RV-100,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-100,water flows,DI,,flow switch
+RV-101,spray valve open,DO,,"both heat sensors of refuge R101, or the handle inside it"
+RV-101,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-101,water flows,DI,,flow switch
+RV-102,spray valve open,DO,,"both heat sensors of refuge R102, or the handle inside it"
+RV-102,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-102,water flows,DI,,flow switch
+RV-103,spray valve open,DO,,"both heat sensors of refuge R103, or the handle inside it"
+RV-103,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-103,water flows,DI,,flow switch
+RV-104,spray valve open,DO,,"both heat sensors of refuge R104, or the handle inside it"
+RV-104,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-104,water flows,DI,,flow switch
+RV-105,spray valve open,DO,,"both heat sensors of refuge R105, or the handle inside it"
+RV-105,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-105,water flows,DI,,flow switch
+RV-106,spray valve open,DO,,"both heat sensors of refuge R106, or the handle inside it"
+RV-106,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-106,water flows,DI,,flow switch
+RV-107,spray valve open,DO,,"both heat sensors of refuge R107, or the handle inside it"
+RV-107,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-107,water flows,DI,,flow switch
+RV-108,spray valve open,DO,,"both heat sensors of refuge R108, or the handle inside it"
+RV-108,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-108,water flows,DI,,flow switch
+RV-109,spray valve open,DO,,"both heat sensors of refuge R109, or the handle inside it"
+RV-109,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-109,water flows,DI,,flow switch
+RV-110,spray valve open,DO,,"both heat sensors of refuge R110, or the handle inside it"
+RV-110,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-110,water flows,DI,,flow switch
+RV-111,spray valve open,DO,,"both heat sensors of refuge R111, or the handle inside it"
+RV-111,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-111,water flows,DI,,flow switch
+RV-112,spray valve open,DO,,"both heat sensors of refuge R112, or the handle inside it"
+RV-112,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-112,water flows,DI,,flow switch
+RV-113,spray valve open,DO,,"both heat sensors of refuge R113, or the handle inside it"
+RV-113,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-113,water flows,DI,,flow switch
+RV-114,spray valve open,DO,,"both heat sensors of refuge R114, or the handle inside it"
+RV-114,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-114,water flows,DI,,flow switch
+RV-115,spray valve open,DO,,"both heat sensors of refuge R115, or the handle inside it"
+RV-115,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-115,water flows,DI,,flow switch
+RV-116,spray valve open,DO,,"both heat sensors of refuge R116, or the handle inside it"
+RV-116,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-116,water flows,DI,,flow switch
+RV-117,spray valve open,DO,,"both heat sensors of refuge R117, or the handle inside it"
+RV-117,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-117,water flows,DI,,flow switch
+RV-118,spray valve open,DO,,"both heat sensors of refuge R118, or the handle inside it"
+RV-118,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-118,water flows,DI,,flow switch
+RV-119,spray valve open,DO,,"both heat sensors of refuge R119, or the handle inside it"
+RV-119,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-119,water flows,DI,,flow switch
+RV-120,spray valve open,DO,,"both heat sensors of refuge R120, or the handle inside it"
+RV-120,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-120,water flows,DI,,flow switch
+RV-121,spray valve open,DO,,"both heat sensors of refuge R121, or the handle inside it"
+RV-121,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-121,water flows,DI,,flow switch
+RV-124,spray valve open,DO,,"both heat sensors of refuge R124, or the handle inside it"
+RV-124,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-124,water flows,DI,,flow switch
+RV-132,spray valve open,DO,,"both heat sensors of refuge R132, or the handle inside it"
+RV-132,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-132,water flows,DI,,flow switch
+RV-133,spray valve open,DO,,"both heat sensors of refuge R133, or the handle inside it"
+RV-133,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-133,water flows,DI,,flow switch
+RV-134,spray valve open,DO,,"both heat sensors of refuge R134, or the handle inside it"
+RV-134,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-134,water flows,DI,,flow switch
+RV-135,spray valve open,DO,,"both heat sensors of refuge R135, or the handle inside it"
+RV-135,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-135,water flows,DI,,flow switch
+RV-136,spray valve open,DO,,"both heat sensors of refuge R136, or the handle inside it"
+RV-136,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-136,water flows,DI,,flow switch
+RV-137,spray valve open,DO,,"both heat sensors of refuge R137, or the handle inside it"
+RV-137,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-137,water flows,DI,,flow switch
+RV-138,spray valve open,DO,,"both heat sensors of refuge R138, or the handle inside it"
+RV-138,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-138,water flows,DI,,flow switch
+RV-139,spray valve open,DO,,"both heat sensors of refuge R139, or the handle inside it"
+RV-139,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-139,water flows,DI,,flow switch
+RV-140,spray valve open,DO,,"both heat sensors of refuge R140, or the handle inside it"
+RV-140,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-140,water flows,DI,,flow switch
+RV-141,spray valve open,DO,,"both heat sensors of refuge R141, or the handle inside it"
+RV-141,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-141,water flows,DI,,flow switch
+RV-143,spray valve open,DO,,"both heat sensors of refuge R143, or the handle inside it"
+RV-143,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-143,water flows,DI,,flow switch
+RV-144,spray valve open,DO,,"both heat sensors of refuge R144, or the handle inside it"
+RV-144,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-144,water flows,DI,,flow switch
+RV-145,spray valve open,DO,,"both heat sensors of refuge R145, or the handle inside it"
+RV-145,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-145,water flows,DI,,flow switch
+RV-146,spray valve open,DO,,"both heat sensors of refuge R146, or the handle inside it"
+RV-146,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-146,water flows,DI,,flow switch
+RV-147,spray valve open,DO,,"both heat sensors of refuge R147, or the handle inside it"
+RV-147,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-147,water flows,DI,,flow switch
+RV-142,spray valve open,DO,,"both heat sensors of refuge R142, or the handle inside it"
+RV-142,heat sensors 1 and 2 on front and roof,DI,,"close at 68 degC, open at 50 degC"
+RV-142,water flows,DI,,flow switch
+WF-26-SPB1A,water valve open,DO,,with the fan
+WF-26-SPB1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-26-SPB1B,water valve open,DO,,with the fan
+WF-26-SPB1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-26-SPB2A,water valve open,DO,,with the fan
+WF-26-SPB2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-26-SPB2B,water valve open,DO,,with the fan
+WF-26-SPB2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC1A,water valve open,DO,,with the fan
+WF-32-NAC1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC1B,water valve open,DO,,with the fan
+WF-32-NAC1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC2A,water valve open,DO,,with the fan
+WF-32-NAC2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-32-NAC2B,water valve open,DO,,with the fan
+WF-32-NAC2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK1A,water valve open,DO,,with the fan
+WF-22-TNK1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK1B,water valve open,DO,,with the fan
+WF-22-TNK1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK2A,water valve open,DO,,with the fan
+WF-22-TNK2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-22-TNK2B,water valve open,DO,,with the fan
+WF-22-TNK2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT1A,water valve open,DO,,with the fan
+WF-15-PLT1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT1B,water valve open,DO,,with the fan
+WF-15-PLT1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT2A,water valve open,DO,,with the fan
+WF-15-PLT2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-15-PLT2B,water valve open,DO,,with the fan
+WF-15-PLT2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-HLD1A,water valve open,DO,,with the fan
+WF-23-HLD1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-HLD1B,water valve open,DO,,with the fan
+WF-23-HLD1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH1A,water valve open,DO,,with the fan
+WF-23-ENH1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH1B,water valve open,DO,,with the fan
+WF-23-ENH1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH2A,water valve open,DO,,with the fan
+WF-23-ENH2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-ENH2B,water valve open,DO,,with the fan
+WF-23-ENH2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH1A,water valve open,DO,,with the fan
+WF-29-VEH1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH1B,water valve open,DO,,with the fan
+WF-29-VEH1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH2A,water valve open,DO,,with the fan
+WF-29-VEH2A,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-VEH2B,water valve open,DO,,with the fan
+WF-29-VEH2B,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-FAB1A,water valve open,DO,,with the fan
+WF-23-FAB1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-23-FAB1B,water valve open,DO,,with the fan
+WF-23-FAB1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-FST1A,water valve open,DO,,with the fan
+WF-29-FST1A,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-FST1B,water valve open,DO,,with the fan
+WF-29-FST1B,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTA,water valve open,DO,,with the fan
+WF-29-CSTA,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTB,water valve open,DO,,with the fan
+WF-29-CSTB,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTC,water valve open,DO,,with the fan
+WF-29-CSTC,level in the filter low,DI,,"fan runs on, alarm"
+WF-29-CSTD,water valve open,DO,,with the fan
+WF-29-CSTD,level in the filter low,DI,,"fan runs on, alarm"
+FV-22-S001,order,DO,,"open, shut; stays where it is without power"
+FV-22-S001,open and shut,DI,,not where it should be: trouble signal
+FV-22-S002,order,DO,,"open, shut; stays where it is without power"
+FV-22-S002,open and shut,DI,,not where it should be: trouble signal
+FV-22-S003,order,DO,,"open, shut; stays where it is without power"
+FV-22-S003,open and shut,DI,,not where it should be: trouble signal
+FV-22-S004,order,DO,,"open, shut; stays where it is without power"
+FV-22-S004,open and shut,DI,,not where it should be: trouble signal
+FV-22-S005,order,DO,,"open, shut; stays where it is without power"
+FV-22-S005,open and shut,DI,,not where it should be: trouble signal
+FV-22-S006,order,DO,,"open, shut; stays where it is without power"
+FV-22-S006,open and shut,DI,,not where it should be: trouble signal
+FV-22-S007,order,DO,,"open, shut; stays where it is without power"
+FV-22-S007,open and shut,DI,,not where it should be: trouble signal
+FV-22-S008,order,DO,,"open, shut; stays where it is without power"
+FV-22-S008,open and shut,DI,,not where it should be: trouble signal
+FV-22-S009,order,DO,,"open, shut; stays where it is without power"
+FV-22-S009,open and shut,DI,,not where it should be: trouble signal
+FV-22-S010,order,DO,,"open, shut; stays where it is without power"
+FV-22-S010,open and shut,DI,,not where it should be: trouble signal
+FV-22-S011,order,DO,,"open, shut; stays where it is without power"
+FV-22-S011,open and shut,DI,,not where it should be: trouble signal
+FV-22-S012,order,DO,,"open, shut; stays where it is without power"
+FV-22-S012,open and shut,DI,,not where it should be: trouble signal
+FV-22-S013,order,DO,,"open, shut; stays where it is without power"
+FV-22-S013,open and shut,DI,,not where it should be: trouble signal
+FV-22-S014,order,DO,,"open, shut; stays where it is without power"
+FV-22-S014,open and shut,DI,,not where it should be: trouble signal
+FV-22-S015,order,DO,,"open, shut; stays where it is without power"
+FV-22-S015,open and shut,DI,,not where it should be: trouble signal
+FV-22-S016,order,DO,,"open, shut; stays where it is without power"
+FV-22-S016,open and shut,DI,,not where it should be: trouble signal
+FV-22-S017,order,DO,,"open, shut; stays where it is without power"
+FV-22-S017,open and shut,DI,,not where it should be: trouble signal
+FV-22-S018,order,DO,,"open, shut; stays where it is without power"
+FV-22-S018,open and shut,DI,,not where it should be: trouble signal
+FV-22-S019,order,DO,,"open, shut; stays where it is without power"
+FV-22-S019,open and shut,DI,,not where it should be: trouble signal
+FV-22-S020,order,DO,,"open, shut; stays where it is without power"
+FV-22-S020,open and shut,DI,,not where it should be: trouble signal
+FV-22-S021,order,DO,,"open, shut; stays where it is without power"
+FV-22-S021,open and shut,DI,,not where it should be: trouble signal
+FV-22-S022,order,DO,,"open, shut; stays where it is without power"
+FV-22-S022,open and shut,DI,,not where it should be: trouble signal
+FV-22-S023,order,DO,,"open, shut; stays where it is without power"
+FV-22-S023,open and shut,DI,,not where it should be: trouble signal
+FV-22-S024,order,DO,,"open, shut; stays where it is without power"
+FV-22-S024,open and shut,DI,,not where it should be: trouble signal
+FV-22-S025,order,DO,,"open, shut; stays where it is without power"
+FV-22-S025,open and shut,DI,,not where it should be: trouble signal
+FV-22-S026,order,DO,,"open, shut; stays where it is without power"
+FV-22-S026,open and shut,DI,,not where it should be: trouble signal
+FV-22-S027,order,DO,,"open, shut; stays where it is without power"
+FV-22-S027,open and shut,DI,,not where it should be: trouble signal
+FV-22-S028,order,DO,,"open, shut; stays where it is without power"
+FV-22-S028,open and shut,DI,,not where it should be: trouble signal
+FV-22-S029,order,DO,,"open, shut; stays where it is without power"
+FV-22-S029,open and shut,DI,,not where it should be: trouble signal
+FV-22-S030,order,DO,,"open, shut; stays where it is without power"
+FV-22-S030,open and shut,DI,,not where it should be: trouble signal
+FV-22-S031,order,DO,,"open, shut; stays where it is without power"
+FV-22-S031,open and shut,DI,,not where it should be: trouble signal
+FV-22-S032,order,DO,,"open, shut; stays where it is without power"
+FV-22-S032,open and shut,DI,,not where it should be: trouble signal
+FV-22-S033,order,DO,,"open, shut; stays where it is without power"
+FV-22-S033,open and shut,DI,,not where it should be: trouble signal
+FV-22-S034,order,DO,,"open, shut; stays where it is without power"
+FV-22-S034,open and shut,DI,,not where it should be: trouble signal
+FV-22-S035,order,DO,,"open, shut; stays where it is without power"
+FV-22-S035,open and shut,DI,,not where it should be: trouble signal
+FV-22-S036,order,DO,,"open, shut; stays where it is without power"
+FV-22-S036,open and shut,DI,,not where it should be: trouble signal
+FV-22-S037,order,DO,,"open, shut; stays where it is without power"
+FV-22-S037,open and shut,DI,,not where it should be: trouble signal
+FV-22-S038,order,DO,,"open, shut; stays where it is without power"
+FV-22-S038,open and shut,DI,,not where it should be: trouble signal
+FV-22-S039,order,DO,,"open, shut; stays where it is without power"
+FV-22-S039,open and shut,DI,,not where it should be: trouble signal
+FV-22-S040,order,DO,,"open, shut; stays where it is without power"
+FV-22-S040,open and shut,DI,,not where it should be: trouble signal
+FV-22-S041,order,DO,,"open, shut; stays where it is without power"
+FV-22-S041,open and shut,DI,,not where it should be: trouble signal
+FV-22-P001,order,DO,,"open, shut; stays where it is without power"
+FV-22-P001,open and shut,DI,,not where it should be: trouble signal
+FV-22-M001,order,DO,,"open, shut; stays where it is without power"
+FV-22-M001,open and shut,DI,,not where it should be: trouble signal
+FV-22-P002,order,DO,,"open, shut; stays where it is without power"
+FV-22-P002,open and shut,DI,,not where it should be: trouble signal
+FV-22-P003,order,DO,,"open, shut; stays where it is without power"
+FV-22-P003,open and shut,DI,,not where it should be: trouble signal
+FV-22-P004,order,DO,,"open, shut; stays where it is without power"
+FV-22-P004,open and shut,DI,,not where it should be: trouble signal
+FV-22-P005,order,DO,,"open, shut; stays where it is without power"
+FV-22-P005,open and shut,DI,,not where it should be: trouble signal
+FV-22-M002,order,DO,,"open, shut; stays where it is without power"
+FV-22-M002,open and shut,DI,,not where it should be: trouble signal
+FV-22-P006,order,DO,,"open, shut; stays where it is without power"
+FV-22-P006,open and shut,DI,,not where it should be: trouble signal
+FV-22-P007,order,DO,,"open, shut; stays where it is without power"
+FV-22-P007,open and shut,DI,,not where it should be: trouble signal
+FV-22-P008,order,DO,,"open, shut; stays where it is without power"
+FV-22-P008,open and shut,DI,,not where it should be: trouble signal
+FV-22-P009,order,DO,,"open, shut; stays where it is without power"
+FV-22-P009,open and shut,DI,,not where it should be: trouble signal
+FV-22-P010,order,DO,,"open, shut; stays where it is without power"
+FV-22-P010,open and shut,DI,,not where it should be: trouble signal
+FV-22-P011,order,DO,,"open, shut; stays where it is without power"
+FV-22-P011,open and shut,DI,,not where it should be: trouble signal
+FV-22-M003,order,DO,,"open, shut; stays where it is without power"
+FV-22-M003,open and shut,DI,,not where it should be: trouble signal
+FV-22-P012,order,DO,,"open, shut; stays where it is without power"
+FV-22-P012,open and shut,DI,,not where it should be: trouble signal
+FV-22-P013,order,DO,,"open, shut; stays where it is without power"
+FV-22-P013,open and shut,DI,,not where it should be: trouble signal
+FV-22-P014,order,DO,,"open, shut; stays where it is without power"
+FV-22-P014,open and shut,DI,,not where it should be: trouble signal
+FV-22-M004,order,DO,,"open, shut; stays where it is without power"
+FV-22-M004,open and shut,DI,,not where it should be: trouble signal
+FV-22-P015,order,DO,,"open, shut; stays where it is without power"
+FV-22-P015,open and shut,DI,,not where it should be: trouble signal
+FV-22-P016,order,DO,,"open, shut; stays where it is without power"
+FV-22-P016,open and shut,DI,,not where it should be: trouble signal
+FV-22-P017,order,DO,,"open, shut; stays where it is without power"
+FV-22-P017,open and shut,DI,,not where it should be: trouble signal
+FV-22-P018,order,DO,,"open, shut; stays where it is without power"
+FV-22-P018,open and shut,DI,,not where it should be: trouble signal
+FV-22-M005,order,DO,,"open, shut; stays where it is without power"
+FV-22-M005,open and shut,DI,,not where it should be: trouble signal
+FV-22-P019,order,DO,,"open, shut; stays where it is without power"
+FV-22-P019,open and shut,DI,,not where it should be: trouble signal
+FV-22-P020,order,DO,,"open, shut; stays where it is without power"
+FV-22-P020,open and shut,DI,,not where it should be: trouble signal
+FV-22-P021,order,DO,,"open, shut; stays where it is without power"
+FV-22-P021,open and shut,DI,,not where it should be: trouble signal
+FV-22-P022,order,DO,,"open, shut; stays where it is without power"
+FV-22-P022,open and shut,DI,,not where it should be: trouble signal
+FV-22-P023,order,DO,,"open, shut; stays where it is without power"
+FV-22-P023,open and shut,DI,,not where it should be: trouble signal
+FV-22-P024,order,DO,,"open, shut; stays where it is without power"
+FV-22-P024,open and shut,DI,,not where it should be: trouble signal
+FV-22-P025,order,DO,,"open, shut; stays where it is without power"
+FV-22-P025,open and shut,DI,,not where it should be: trouble signal
+FV-22-P026,order,DO,,"open, shut; stays where it is without power"
+FV-22-P026,open and shut,DI,,not where it should be: trouble signal
+FV-22-P027,order,DO,,"open, shut; stays where it is without power"
+FV-22-P027,open and shut,DI,,not where it should be: trouble signal
+FV-22-P028,order,DO,,"open, shut; stays where it is without power"
+FV-22-P028,open and shut,DI,,not where it should be: trouble signal
+FV-22-P029,order,DO,,"open, shut; stays where it is without power"
+FV-22-P029,open and shut,DI,,not where it should be: trouble signal
+FV-22-P030,order,DO,,"open, shut; stays where it is without power"
+FV-22-P030,open and shut,DI,,not where it should be: trouble signal
+FV-22-M006,order,DO,,"open, shut; stays where it is without power"
+FV-22-M006,open and shut,DI,,not where it should be: trouble signal
+FV-22-P031,order,DO,,"open, shut; stays where it is without power"
+FV-22-P031,open and shut,DI,,not where it should be: trouble signal
+FV-22-P032,order,DO,,"open, shut; stays where it is without power"
+FV-22-P032,open and shut,DI,,not where it should be: trouble signal
+FV-22-P033,order,DO,,"open, shut; stays where it is without power"
+FV-22-P033,open and shut,DI,,not where it should be: trouble signal
+FV-22-P034,order,DO,,"open, shut; stays where it is without power"
+FV-22-P034,open and shut,DI,,not where it should be: trouble signal
+FV-22-P035,order,DO,,"open, shut; stays where it is without power"
+FV-22-P035,open and shut,DI,,not where it should be: trouble signal
+FV-22-P036,order,DO,,"open, shut; stays where it is without power"
+FV-22-P036,open and shut,DI,,not where it should be: trouble signal
+FV-22-P037,order,DO,,"open, shut; stays where it is without power"
+FV-22-P037,open and shut,DI,,not where it should be: trouble signal
+FV-22-P038,order,DO,,"open, shut; stays where it is without power"
+FV-22-P038,open and shut,DI,,not where it should be: trouble signal
+FV-22-P039,order,DO,,"open, shut; stays where it is without power"
+FV-22-P039,open and shut,DI,,not where it should be: trouble signal
+FV-22-P040,order,DO,,"open, shut; stays where it is without power"
+FV-22-P040,open and shut,DI,,not where it should be: trouble signal
+FV-22-P041,order,DO,,"open, shut; stays where it is without power"
+FV-22-P041,open and shut,DI,,not where it should be: trouble signal
+FV-22-M007,order,DO,,"open, shut; stays where it is without power"
+FV-22-M007,open and shut,DI,,not where it should be: trouble signal
+FP-22-1,suction valve not open,DI,,trouble signal
+FP-22-1,suction pressure,AI,kPa,
+FP-22-2,suction valve not open,DI,,trouble signal
+FP-22-2,suction pressure,AI,kPa,
+FP-22-3,suction valve not open,DI,,trouble signal
+FP-22-3,suction pressure,AI,kPa,
+FP-22-4,suction valve not open,DI,,trouble signal
+FP-22-4,suction pressure,AI,kPa,
+PT-22-S,pressure in the hall fire main,AI,bar,under 5.5: jockey pump runs; under 4.5: next fire pump starts
+PT-22-P,pressure in the hall fire main,AI,bar,under 5.5: jockey pump runs; under 4.5: next fire pump starts
+FQ-22-S,flow in the test line,AI,L/min,
+FQ-22-P,flow in the test line,AI,L/min,
+GA-06-1,"hydrogen in HXU-17-S, sensor 1",AI,%,FA-PRP-2-035; the three of a unit vote as neighbours; copy to HXU-17-S AT-1.1
+GA-06-1,"hydrogen in HXU-17-S, sensor 2",AI,%,FA-PRP-2-036; the three of a unit vote as neighbours; copy to HXU-17-S AT-1.2
+GA-06-1,"hydrogen in HXU-17-S, sensor 3",AI,%,FA-PRP-2-037; the three of a unit vote as neighbours; copy to HXU-17-S AT-1.3
+GA-06-1,"hydrogen in HXU-17-P, sensor 1",AI,%,FA-PRP-2-038; the three of a unit vote as neighbours; copy to HXU-17-P AT-1.1
+GA-06-1,"hydrogen in HXU-17-P, sensor 2",AI,%,FA-PRP-2-039; the three of a unit vote as neighbours; copy to HXU-17-P AT-1.2
+GA-06-1,"hydrogen in HXU-17-P, sensor 3",AI,%,FA-PRP-2-040; the three of a unit vote as neighbours; copy to HXU-17-P AT-1.3
+GA-06-2,"oxygen in OXU-21, sensor 1",AI,%,FA-OXU-1-049; the three of a unit vote as neighbours; copy to OXU-21 AT-1.1
+GA-06-2,"oxygen in OXU-21, sensor 2",AI,%,FA-OXU-1-050; the three of a unit vote as neighbours; copy to OXU-21 AT-1.2
+GA-06-2,"oxygen in OXU-21, sensor 3",AI,%,FA-OXU-1-051; the three of a unit vote as neighbours; copy to OXU-21 AT-1.3
+GA-06-2,"oxygen in OXL-32, sensor 1",AI,%,FA-OXL-1-044; the three of a unit vote as neighbours; copy to OXL-32 AT-1.1
+GA-06-2,"oxygen in OXL-32, sensor 2",AI,%,FA-OXL-1-045; the three of a unit vote as neighbours; copy to OXL-32 AT-1.2
+GA-06-2,"oxygen in OXL-32, sensor 3",AI,%,FA-OXL-1-046; the three of a unit vote as neighbours; copy to OXL-32 AT-1.3
+GA-06-1,notice,DI,,0.1 % at one detector
+GA-06-1,first step,DI,,"0.4 % at one detector, or 1.0 % at one alone: alarm, exhaust full"
+GA-06-1,0.4 % for 5 min,DI,,"at two of three: hall valves shut, by hard wire to CP-32"
+GA-06-1,second step,DI,,"1.0 % at two of three: valves shut in 5 s, power off in 1 s, by hard wire to CP-32"
+GA-06-1,fault,DI,,the detector counts as tripped
+GA-06-2,first step,DI,,"23.5 % at one detector: alarm, exhaust full, exchange with deck 23 shut"
+GA-06-2,low oxygen,DI,,19.5 % at one detector: alarm
+GA-06-2,second step,DI,,"23.5 % at two of three: valves shut in 5 s, header to the vent, power off, by hard wire to CP-32"
+GA-06-2,free to enter,DI,,every detector under 23.5 % for 15 min
+GA-06-2,fault,DI,,the detector counts as tripped
+DV-32-1,open,DO,,over the fire alarm panel
+DV-32-1,water flows,DI,,over the fire alarm panel
+DV-32-1,valve not open,DI,,over the fire alarm panel
+DV-32-4,open,DO,,over the fire alarm panel
+DV-32-4,water flows,DI,,over the fire alarm panel
+DV-32-4,valve not open,DI,,over the fire alarm panel
+DV-30-1,open,DO,,over the fire alarm panel
+DV-30-1,water flows,DI,,over the fire alarm panel
+DV-30-1,valve not open,DI,,over the fire alarm panel
+DV-30-2,open,DO,,over the fire alarm panel
+DV-30-2,water flows,DI,,over the fire alarm panel
+DV-30-2,valve not open,DI,,over the fire alarm panel
+DV-15-1,open,DO,,over the fire alarm panel
+DV-15-1,water flows,DI,,over the fire alarm panel
+DV-15-1,valve not open,DI,,over the fire alarm panel
+DV-15-2,open,DO,,over the fire alarm panel
+DV-15-2,water flows,DI,,over the fire alarm panel
+DV-15-2,valve not open,DI,,over the fire alarm panel
+DV-35-1,open,DO,,over the fire alarm panel
+DV-35-1,water flows,DI,,over the fire alarm panel
+DV-35-1,valve not open,DI,,over the fire alarm panel
+DV-35-2,open,DO,,over the fire alarm panel
+DV-35-2,water flows,DI,,over the fire alarm panel
+DV-35-2,valve not open,DI,,over the fire alarm panel
+EHB-30-1,running,DI,,
+EHB-30-1,fault,DI,,
+EHB-30-1,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+EHB-30-2,running,DI,,
+EHB-30-2,fault,DI,,
+EHB-30-2,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+SBP-15-1,running,DI,,
+SBP-15-1,fault,DI,,
+SBP-15-1,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+SBP-15-2,running,DI,,
+SBP-15-2,fault,DI,,
+SBP-15-2,pressure behind the pump low,DI,,"starts the pump, by hard wire"
+PA-23-J,open,DO,,pre-action valve of the control cab
+PA-23-J,open and shut,DI,,pre-action valve of the control cab
+KS-23-J,open,DO,,key switch that frees the hoses
+KS-23-J,open and shut,DI,,key switch that frees the hoses
+GR-32-J-S,gas released,DI,,"switch room, jump hall, starboard"
+GR-32-J-S,"gas blocked, door open",DI,,"switch room, jump hall, starboard"
+GR-32-J-S,pressure of the bottles,AI,bar,"switch room, jump hall, starboard"
+GR-32-J-S,stop charging,DO,,"switch room, jump hall, starboard"
+GR-32-J-P,gas released,DI,,"switch room, jump hall, port"
+GR-32-J-P,"gas blocked, door open",DI,,"switch room, jump hall, port"
+GR-32-J-P,pressure of the bottles,AI,bar,"switch room, jump hall, port"
+GR-32-J-P,stop charging,DO,,"switch room, jump hall, port"
+GR-32-ES,gas released,DI,,"switch room, energy hall, starboard"
+GR-32-ES,"gas blocked, door open",DI,,"switch room, energy hall, starboard"
+GR-32-ES,pressure of the bottles,AI,bar,"switch room, energy hall, starboard"
+GR-32-ES,stop charging,DO,,"switch room, energy hall, starboard"
+GR-32-EP,gas released,DI,,"switch room, energy hall, port"
+GR-32-EP,"gas blocked, door open",DI,,"switch room, energy hall, port"
+GR-32-EP,pressure of the bottles,AI,bar,"switch room, energy hall, port"
+GR-32-EP,stop charging,DO,,"switch room, energy hall, port"
+N2-32-S,oxygen 1,AI,%,"gap of the round lead, starboard"
+N2-32-S,oxygen 2,AI,%,"gap of the round lead, starboard"
+N2-32-S,oxygen 3,AI,%,"gap of the round lead, starboard"
+N2-32-S,pressure,AI,kPa,"gap of the round lead, starboard"
+N2-32-S,"stop charging, by hard wire",DO,,"gap of the round lead, starboard"
+N2-32-P,oxygen 1,AI,%,"gap of the round lead, port"
+N2-32-P,oxygen 2,AI,%,"gap of the round lead, port"
+N2-32-P,oxygen 3,AI,%,"gap of the round lead, port"
+N2-32-P,pressure,AI,kPa,"gap of the round lead, port"
+N2-32-P,"stop charging, by hard wire",DO,,"gap of the round lead, port"
+N2-32-JS,oxygen 1,AI,%,"duct of the bars, jump hall starboard"
+N2-32-JS,oxygen 2,AI,%,"duct of the bars, jump hall starboard"
+N2-32-JS,oxygen 3,AI,%,"duct of the bars, jump hall starboard"
+N2-32-JS,pressure,AI,kPa,"duct of the bars, jump hall starboard"
+N2-32-JS,"stop charging, by hard wire",DO,,"duct of the bars, jump hall starboard"
+N2-32-JP,oxygen 1,AI,%,"duct of the bars, jump hall port"
+N2-32-JP,oxygen 2,AI,%,"duct of the bars, jump hall port"
+N2-32-JP,oxygen 3,AI,%,"duct of the bars, jump hall port"
+N2-32-JP,pressure,AI,kPa,"duct of the bars, jump hall port"
+N2-32-JP,"stop charging, by hard wire",DO,,"duct of the bars, jump hall port"
+N2-32-ES,oxygen 1,AI,%,"duct of the bars, energy hall starboard"
+N2-32-ES,oxygen 2,AI,%,"duct of the bars, energy hall starboard"
+N2-32-ES,oxygen 3,AI,%,"duct of the bars, energy hall starboard"
+N2-32-ES,pressure,AI,kPa,"duct of the bars, energy hall starboard"
+N2-32-ES,"stop charging, by hard wire",DO,,"duct of the bars, energy hall starboard"
+N2-32-EP,oxygen 1,AI,%,"duct of the bars, energy hall port"
+N2-32-EP,oxygen 2,AI,%,"duct of the bars, energy hall port"
+N2-32-EP,oxygen 3,AI,%,"duct of the bars, energy hall port"
+N2-32-EP,pressure,AI,kPa,"duct of the bars, energy hall port"
+N2-32-EP,"stop charging, by hard wire",DO,,"duct of the bars, energy hall port"
+GA-06-3,oxygen at FA-JMP-1-054,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-055,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-056,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-057,AI,%,at 1.5 m on the gallery: helium takes the air away
+GA-06-3,oxygen at FA-JMP-1-058,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-JMP-1-059,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-JMP-1-060,AI,%,in the control cab
+GA-06-3,oxygen at FA-JMP-1-061,AI,%,at the helium cold boxes and compressors
+GA-06-3,oxygen at FA-JMP-1-062,AI,%,at the helium cold boxes and compressors
+GA-06-3,oxygen at FA-JMP-1-063,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-JMP-1-064,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-JMP-1-065,AI,%,"at the foot of the bottles of helium and xenon, set M: heavier than air"
+GA-06-3,oxygen at FA-JMP-1-066,AI,%,"at the foot of the bottles of helium and xenon, set M: heavier than air"
+GA-06-3,oxygen at FA-JMP-1-067,AI,%,beside the pit: helium with xenon gathers low
+GA-06-3,oxygen at FA-JMP-1-068,AI,%,beside the pit: helium with xenon gathers low
+GA-06-3,oxygen at FA-ENS-1-021,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-022,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-023,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENS-1-024,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-ENS-1-025,AI,%,switch room: nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-021,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-022,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-023,AI,%,at 1.5 m: helium or nitrogen takes the air away
+GA-06-3,oxygen at FA-ENP-1-024,AI,%,under the roof: helium gathers here
+GA-06-3,oxygen at FA-ENP-1-025,AI,%,switch room: nitrogen takes the air away
+GA-06-3,jump drive hall: under 20.2 % at one,DI,,notice
+GA-06-3,jump drive hall: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
+GA-06-3,jump drive hall: under 18 % at two,DO,,breathing set only
+GA-06-3,jump drive hall: sensor faulty,DI,,
+GA-06-3,energy hall starboard: under 20.2 % at one,DI,,notice
+GA-06-3,energy hall starboard: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
+GA-06-3,energy hall starboard: under 18 % at two,DO,,breathing set only
+GA-06-3,energy hall starboard: sensor faulty,DI,,
+GA-06-3,energy hall port: under 20.2 % at one,DI,,notice
+GA-06-3,energy hall port: under 19.5 % at one,DO,,"horn, lamps, voice; permit to charge lost, by hard wire"
+GA-06-3,energy hall port: under 18 % at two,DO,,breathing set only
+GA-06-3,energy hall port: sensor faulty,DI,,
+GR-A1,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-A1,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-A1,wire on the floor,DI,,sodium closes the circuit
+GR-A1,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-A1,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-A1,heat,DI,,two detectors
+GR-A1,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-A1,door 1 shut,DI,,argon only with both doors shut
+GR-A1,door 2 shut,DI,,argon only with both doors shut
+GR-A1,hold button,DI,,"inside, beside each door"
+GR-A1,argon released,DI,,
+GR-A1,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-A1,"oxygen 2, 1.5 m",AI,%,
+GR-A1,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-A1,outlet valves open,DI,,
+GR-A1,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-A1,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-A2,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-A2,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-A2,wire on the floor,DI,,sodium closes the circuit
+GR-A2,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-A2,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-A2,heat,DI,,two detectors
+GR-A2,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-A2,door 1 shut,DI,,argon only with both doors shut
+GR-A2,door 2 shut,DI,,argon only with both doors shut
+GR-A2,hold button,DI,,"inside, beside each door"
+GR-A2,argon released,DI,,
+GR-A2,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-A2,"oxygen 2, 1.5 m",AI,%,
+GR-A2,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-A2,outlet valves open,DI,,
+GR-A2,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-A2,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-B1,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-B1,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-B1,wire on the floor,DI,,sodium closes the circuit
+GR-B1,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-B1,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-B1,heat,DI,,two detectors
+GR-B1,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-B1,door 1 shut,DI,,argon only with both doors shut
+GR-B1,door 2 shut,DI,,argon only with both doors shut
+GR-B1,hold button,DI,,"inside, beside each door"
+GR-B1,argon released,DI,,
+GR-B1,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-B1,"oxygen 2, 1.5 m",AI,%,
+GR-B1,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-B1,outlet valves open,DI,,
+GR-B1,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-B1,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-B2,sodium smoke 1,AI,%,sampling unit over the sodium cooler
+GR-B2,sodium smoke 2,AI,%,sampling unit on the generator side
+GR-B2,wire on the floor,DI,,sodium closes the circuit
+GR-B2,nitrogen in the jacket,AI,kPa,from set M: falls when a jacket leaks
+GR-B2,pressure of the cell,AI,kPa,a burst duct shows here first
+GR-B2,heat,DI,,two detectors
+GR-B2,sodium alarm,DO,,"hard wire: this set trips, its sodium pump stops, valves at the cell and at the roof shut in 5 s, air of the cell shut"
+GR-B2,door 1 shut,DI,,argon only with both doors shut
+GR-B2,door 2 shut,DI,,argon only with both doors shut
+GR-B2,hold button,DI,,"inside, beside each door"
+GR-B2,argon released,DI,,
+GR-B2,"oxygen 1, 0.3 m over the floor",AI,%,
+GR-B2,"oxygen 2, 1.5 m",AI,%,
+GR-B2,outlet valves,DO,,"two in series, hold the cell 20 to 50 Pa over the hall; own gauge of 0 to 200 Pa"
+GR-B2,outlet valves open,DI,,
+GR-B2,safe to enter,DO,,"lamp at the doors: oxygen over 19.5 %, no smoke, under 115 degC"
+GR-B2,sodium in the catch tank,DI,,"tank NCT of set M: sodium outside the cell, clear the hall"
+GR-A1,"pressure of the main bottles, side A",AI,bar,
+GR-A1,"pressure of the reserve, side A",AI,bar,
+GR-A1,"oxygen at the bottles, side A",AI,%,horn and lamp under 19.5 %
+GR-B1,"pressure of the main bottles, side B",AI,bar,
+GR-B1,"pressure of the reserve, side B",AI,bar,
+GR-B1,"oxygen at the bottles, side B",AI,%,horn and lamp under 19.5 %
+GR-A1,"leak between the plates of the sodium shaft, starboard",DI,,behind the shield tank
+GR-B1,"leak between the plates of the sodium shaft, port",DI,,behind the shield tank
+GA-06-3,oxygen at the floor hatch of the reactor hall,AI,%,argon sinks to the cistern; horn and lamp under 19.5 %
+PT-35-1,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-2,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-3,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-4,pressure between the discs,AI,kPa,"over 10: a disc leaks, or air got in"
+PT-35-5,pressure in the cistern,AI,kPa,"two of three over 115: all ways shut, alarm"
+PT-35-6,pressure in the cistern,AI,kPa,"two of three over 115: all ways shut, alarm"
+PT-35-7,pressure in the cistern,AI,kPa,"two of three over 115: all ways shut, alarm"
+XV-35-14,shut,DI,,
+RF-35,"cover at the hull gone, wire broken, 1 to 4",DI,,
+FACP-06R,"FAX-PL-1: fire in the reactor hall, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-1: fire in the reactor hall, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-2: fire in the heat exchanger hall forward, starboard, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-2: fire in the heat exchanger hall forward, starboard, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-3: fire in the heat exchanger hall forward, port, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-3: fire in the heat exchanger hall forward, port, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-4: fire in the heat exchanger hall aft, starboard, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-4: fire in the heat exchanger hall aft, starboard, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-5: fire in the heat exchanger hall aft, port, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-5: fire in the heat exchanger hall aft, port, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-6: fire in the battery room 06RC09, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-6: fire in the battery room 06RC09, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-7: fire in the battery room 06RC08, contact 1",DO,,hard wire to IL-PL-U: closes when two detectors of the room see fire; open on a fault
+FACP-06R,"FAX-PL-7: fire in the battery room 06RC08, contact 2",DO,,hard wire to IL-PL-L: closes when two detectors of the room see fire; open on a fault
+FACP-06R,FAX-PL-1: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-2: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-3: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-4: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-5: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-6: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-PL-7: fault of a contact or its wire,DI,,fire command panel and set C
+FACP-06R,FAX-FP-1: start order of a fire pump,DO,,"hard wire to set C, C-740: supply and return fans stop while the ship hangs on one fuel cell unit; smoke fans stay"
+FACP-06R,FAX-FP-2: start order of a fire pump,DO,,"hard wire to set E, E-720: supply and return fans stop while the ship hangs on one fuel cell unit; smoke fans stay"
+PA-25-1,open,DO,,"second step of a sampling unit, two flame detectors, or the handle"
+PA-25-1,position,DI,,
+PA-25-1,air in the empty pipes,AI,bar,falls: a head or a pipe is open
+PA-25-2,open,DO,,"second step of a sampling unit, two flame detectors, or the handle"
+PA-25-2,position,DI,,
+PA-25-2,air in the empty pipes,AI,bar,falls: a head or a pipe is open

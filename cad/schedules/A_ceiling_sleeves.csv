@@ -1,0 +1,60 @@
+Deck,Place,x,y,"Pipes, mm",Set,What
+3,corridor,-13.42,-311.00,218,M,CHB-03-1
+3,corridor,-12.72,-309.00,218,M,CHB-03-1
+3,03RC08,-6.97,-306.00,269,M,CWA-06-4
+3,03RC08,-6.17,-306.00,269,M,CWA-06-4
+3,03RC09,8.88,-306.00,2 x 269,M,CWA-05-3
+3,03RC09,10.25,-306.00,2 x 269,M,CWA-04-2
+3,03RC08,-10.00,-305.25,2 x 269,M,CWA-03-1
+3,corridor,-0.00,-268.00,2 x 30,E,"DV-NAV-06-2, DV-OLT-03-B/2"
+3,03TC02,-5.00,191.00,30,E,DV-OLT-03-A/2
+3,03TC08,7.00,196.00,30,E,DV-OLT-03-A/1
+3,corridor,5.40,200.78,114,F,SP-01 corridor
+3,corridor,-9.00,201.00,30,E,DV-OLT-03-B/1
+22,corridor,-49.07,200.78,2 x 92,M,CHW TNK
+22,corridor,49.35,201.97,2 x 92,M,CHW TNK
+23,corridor,8.30,-276.30,30,E,DV-HD-32-5
+23,corridor,8.30,-273.00,30,E,DV-D-32-02
+23,corridor,1.20,-263.20,30,E,DV-HD-23-5
+23,corridor,-1.17,-140.00,60,F,RW-R70
+23,corridor,-1.17,-139.00,60,F,RW-R66
+23,corridor,-1.17,-80.20,60,F,RW-R71
+23,corridor,-1.17,-79.20,60,F,RW-R67
+23,corridor,-1.17,9.00,60,F,RW-R72
+23,corridor,-1.17,10.00,60,F,RW-R68
+23,corridor,-1.17,71.10,60,F,RW-R73
+23,corridor,-1.17,72.10,60,F,RW-R69
+23,corridor,45.20,158.81,48,F,WF-23-FAB1B water
+23,corridor,-14.00,160.65,73,F,RW-R147
+23,23EN116,-45.20,170.00,48,F,WF-23-FAB1A water
+23,23EN91,9.20,191.00,30,E,DV-D-22-04
+23,23EN93,-8.90,191.00,30,E,DV-D-22-05
+23,corridor,-53.00,200.25,60,P,DW-22-2 drain to the vacuum main of deck 23
+23,corridor,53.00,200.25,60,P,DW-22-1 drain to the vacuum main of deck 23
+23,corridor,-54.70,200.29,60,P,DW-22-2 outlet to the main of deck 23
+23,corridor,-53.60,200.29,60,P,DW-22-2 fill from the main of deck 23
+23,corridor,53.60,200.29,60,P,DW-22-1 fill from the main of deck 23
+23,corridor,54.70,200.29,60,P,DW-22-1 outlet to the main of deck 23
+23,corridor,-50.00,201.40,30,E,DV-D-22-07
+23,corridor,50.00,201.40,30,E,DV-D-22-06
+23,23EN78,50.60,214.50,48,F,RW-R98
+23,23EN79,-50.60,214.50,48,F,RW-R100
+23,corridor,-49.60,220.03,48,F,RW-R101
+23,corridor,3.50,260.33,73,F,RW-R102
+23,corridor,-40.74,267.70,48,F,WF-23-HLD1A water
+23,23EN32,45.40,290.00,48,F,RW-R1
+23,23EN33,-45.40,290.00,48,F,RW-R3
+23,23EN12,40.74,358.30,48,F,WF-23-HLD1B water
+23,corridor,1.25,359.40,48,F,RW-R5
+24,corridor,-30.60,236.95,73,F,RW-R103
+35,35HV01,-7.00,197.08,168,F,SP-38 main of bay B
+35,35HV01,-7.00,197.98,168,F,SP-38 main of bay A
+38,corridor,-4.80,182.54,73,F,SP-38 aft corridor
+38,38HC01,-4.87,195.48,2 x 134,P,"GC riser, GR riser"
+38,38HC01,-4.74,196.07,114,P,GH riser
+38,38HC01,-6.07,196.07,3 x 76,P,"CA riser, CD riser, SD riser"
+38,38HC01,-5.94,199.35,3 x 139,M,riser fwd
+38,38HC01,-5.09,199.35,110,M,riser fwd
+38,38HC01,0.85,200.22,60,F,SP-38 hoses of bay A
+38,corridor,3.20,245.68,30,E,DV-HD-38-1
+38,corridor,-7.20,248.82,73,F,SP-38 forward corridor

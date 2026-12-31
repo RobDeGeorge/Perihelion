@@ -1,0 +1,96 @@
+alarm,system,class,horn,bridge,voice,lamp at door,by itself,first thing to do
+"Field plates fail, dump runs",PLD,P1,x,x,x,,Lead is dumped by itself,Look at panel XPL. False? Turn the hold key
+"Dump valve cools, hours left",LED,P1,x,x,,,The other heater of the valve works alone,Repair. Under 12 h: dump while it still runs
+"Plates lost, turn not begun by day 10",SHH,P1,x,x,,,Clock runs since the plates were lost,Begin the flat turn before day 12
+Thrusters: jet does not burn,THR,P1,x,x,,,"Both valves shut, the twin pod takes over",Test the igniter
+Reserve of the fuel cells not locked,RSV,P1,x,x,,,Oxygen pumps of the engines stop at the lock level,Who has the keys?
+Leak in the jacket of a fuel cell feed,FED,P1,x,x,,,Nothing shuts by itself,"Other unit takes over, then shut by hand"
+Exchanger shells without gas flow,LXB,P1,x,x,,,"Emergency blower of the bay starts, then the second",Both dead: 4 h to get one running
+Pin of a damper has sheared,LED,P1,x,x,,,Reactor start is locked,"Look at the foot, new pin"
+Start battery of a fuel cell not ready,FCS,P1,x,,,,Tie to the other battery by key,Repair within 24 h
+Columns of the cistern without nitrogen,NCC,P1,x,x,,,"Second fan starts, clock of 50 h runs",Repair within 50 h after a dump
+Oxygen in the slot behind screen SC1,SLT,P1,x,x,,,"At 4 %: XV-32-31, 32, XV-35-6, 7 shut, drain opens",Look for the leak at the bellows of LO-31 and GO-35
+Crane not locked while a coil segment hangs,IL-CR,P1,x,x,x,,"Hoist stops, brakes hold","Clear the hall, lock the crane, then go on"
+Damper of a lead vessel still locked while it cools,IL-DP,P1,x,x,,,Valve in the piston lets oil pass over 30 MPa,"Open it by hand at the cylinder, keep the lead hot"
+Field plates of the cistern: battery not ready,FPB,P1,x,x,,,Reactor cannot start,"Repair. If the reactor runs: planned stop within 24 h, proposed"
+Oxygen low at a hatch of the space under the cistern,NSP,P1,x,x,x,,Horn and lamp at the hatch,Leave; nobody goes in without a breathing set
+Floor FL7 over 80 °C,FL7,P1,x,x,,,No hall beside it can be emptied of air,Keep air in the halls until it is under 80
+Lead dumped: engines locked for ten days,IL-LD,P1,x,x,x,,"Engines shut, LO-31 emptied, ten days of small push only",Plan the path of the ship; nobody near the cistern
+Steel under the cistern over 120 °C,IL-LD,P1,x,x,,,None,Is LO-31 empty? Look at the other thermometers
+Somebody in the cistern when its doors have to lock,CLK,P1,x,x,x,,"Doors stay free, reactor start locked, voice ""leave now""","Call them out, count, search"
+Burn of 28 days reached,IL-ME,P2,,x,,,None. At 30 days the engines are brought down,Plan the end of the burn
+"Shell of a lead exchanger, pump or pipe too hot",LEAD,P1,x,x,x,,"Reactor stops, two of three",Read which place; keep out of the hall
+Aft radiators: loop loses ammonia,RAS,P1,x,x,,,"Cross line shuts in 5 s, sections without pressure in 2 s",Read which section; helium machines and jump drive down first
+Outside line to the fuel cells: trip,OFL,P1,x,x,,,"Valves at both ends shut, pump stops",Is the unit needed? The other side carries on alone
+"Lead leaks, freezes, or a dump valve opens",LEAD,P1,x,x,x,x,"None, except the order to dump; the other row holds the lead",Look at the other row first; do not switch any supply
+"Oxygen under 19.5 % at the argon banks, R41, R49, reactor hall",LEAD,P1,x,x,x,x,Horn and red lamp at the place,"Out by the way you came. In a refuge: stay, read the display at the door"
+Lead in the air over 0.05 mg/m3,LEAD,P1,x,x,x,,Extract with filter to full speed,"Masks on, leave the place"
+One half of the shield tank under 53.5 m,SHT,P1,x,x,x,x,No permit to start; stop of the reactor proposed,Look which half; close its drain; fill it
+Water under or beside the shield tank,SHT,P1,x,x,,x,Tunnel cleared if the ring leaks,Go to the length that is shown
+Flow of a reactor cooling loop lost,RCL,P1,x,x,,,Pumps start from the battery of the group,Read all eight flows; never stop a pump
+Crane of the reactor hall leaves its place,IL-R,P1,x,x,x,,"Crane switch open, brakes on",Lock it by hand
+Blade of a generator cell not in its place,BLD,P1,x,x,x,x,"Set stops, or argon held back",Use the crank from outside
+Sodium burst disc open or cushion low,SLO,P1,x,x,x,x,"Set and pump stop, valves shut; CHW-03 and HHW-03 on deck 3 shut",Clear the hall
+Oxygen pump OP-32 tripped,OP-32,P1,x,x,,,"Its side shuts, the other nine follow at once",Read the first cause; no reset from the bridge
+Iris of a bell leaves its stop,IL-ME,P1,x,x,,,Engines of the bell and of the one across shut,No start until the pin is seen
+Opening of the reactor hall free with people inside,RHV,P1,x,x,x,x,Pins are driven in; loops stop,Everybody out by the nearest door
+Motor valve of the fire main not in its place,FV-22,P1,x,x,,,None: water comes from the other side,Turn it by hand
+One person alone in the upper oxygen room or shield tunnel,QC,P1,x,x,x,x,Lamp at the door red,Speak to the person; send a second one
+"People in a refuge, or bad air in it",REF,P1,x,x,x,,"Oxygen flows, fan runs from the battery",Call them by telephone; clear the way to the door
+Escape pod not ready or seal leaks,POD,P1,x,x,,x,None,Send its people to another room
+Airlock: opens or loses pressure,ALK,P1,x,x,x,,"The other door stays locked, pump stops",Shut it. Fill the lock by hand if somebody is inside
+Pressure door blocked,HDR,P1,x,x,,,All other doors of both parts beside it shut,Look at the camera. Clear the door
+Hangar field weak,HNG,P1,x,x,x,,"Horn, leaves shut, inner doors shut","Mask on, leave the bay"
+Leaves of the mouth not shut,HNG,P1,x,x,x,,"Inner doors shut, field stays on its battery",Leave the bay. Then shut the leaves by hand
+"Ship at the collar, order to push",DCK,P1,x,x,,,"Push, turn and charge are locked",Let the ship go first
+Window shutter open in a hull alarm,WSH,P1,x,x,,,Doors of the zone shut,Shut it by hand if the room still has air
+Emergency stop at a pad,PAD,P1,x,x,,,Power and fuel of the pad off,"Look, then reset at the pad"
+Alarm of a patient monitor,PCL,P1,x,x,,,none,Nurse goes to the bed
+Low oxygen in a hall of the jump drive: 19.5 %,set F,P1,x,x,x,x,No way in; permit to charge lost; fans full,Leave the hall; nobody goes in without a breathing set
+Somebody counted while the permit is asked,JIL,P1,x,x,x,x,"No permit to charge, IL-J-1",Search all four zones again
+Cooling water of the jump drive lost while charging,JCW,P1,,x,,,"Charge stops, by hard wire",Do not start again before the cause is found
+Vacuum of a wheel bay lost,EVB,P1,,x,,x,IL-E brakes the wheel,Nobody enters the hall
+Coil or lead over 25 K,JHC,P1,,x,,,Permit lost; maker's chain opens the lead,Watch the helium vent; no new start
+Shield tank over 24 degC,SHT,P2,,,,,No permit to charge,Stop the second way out if the ammonia loop is ready
+Hydrogen over 0.4 % in a propellant hall,HXU,P1,x,x,x,x,Exhaust full. After 5 min at two of three: valves of the hall shut,Leave the hall; look for the leak with the cameras
+"Safety controller has tripped: gas, dump, flood, cistern",SAF,P1,x,x,x,x,"Chains of C-723, by hard wire",Read the first cause; nobody goes in
+Oxygen room over 23.5 or under 19.5 %,"OXU, OXL",P1,x,x,x,x,"Fans full, exchange with deck 23 shut",Leave the room; no flame for 30 min
+Liquid oxygen on the floor,"OXU, OXL",P1,x,x,x,x,"Tank valves shut, fans off, dump open if not locked",Nobody goes in; no water; tell flight control
+Both doors of a lock open,LCK,P1,x,,,x,None,Shut one door
+Air short of oxygen at a helium machine,HCL,P1,x,,,x,Compressors of the loop off,Leave the bay; go in with breathing sets only
+Tunnel door not shut after the flood signal,TUN,P1,x,x,x,x,Pump runs,Shut it by hand from the plant side
+Too many people in the tunnel,TUN,P2,x,,,x,None,Call the guide
+"Dump valve leaves its stop, permit out",CIS,P1,x,x,x,x,"Power of the cistern off, pumps stop",Everybody out; count the tags
+Entry fans of the cistern under 80 %,CIS,P1,x,,x,x,None,Everybody out
+Oxygen under 19.5 or over 23.1 kPa,PZ,P1,x,x,x,,Oxygen feed shut (high) or fully open (low),Leave the zone or put masks on; look at the feed valve
+Loss of pressure,PZ,P1,x,x,x,x,"Safety chain: doors, BID, FSD shut, fans off","Leave the zone, close doors"
+"Fire, second stage",SZ,P1,x,x,x,x,"Smoke matrix, stair fans",Follow the fire plan
+CO2 over 0.5 % in the cold store,CZ,P2,x,,,,Extract fan on,Look for the leak with a portable meter
+CO2 over 1.5 % in the cold store,CZ,P1,x,x,,x,"Racks stop, liquid valves shut, extract fan runs on",Stay out; go in with breathing sets only
+Person locked in the cold store or seed vault,CZ,P1,x,x,,x,Cooler fans of the zone stop,Go to the door at once
+"Gas over 1.0 % in a battery or fuel cell room, or no extract",H2X,P1,x,x,x,x,"Battery off line or hydrogen valve shut, both fans on",Stay out until under 0.4 % for 10 min
+Bulkhead damper not shut after the order,BHD,P1,x,x,,,"Pressure doors shut, air unit off",Shut the second damper by hand
+Crop hall over 32 degC or both units off,RC,P2,x,,,,Lamps of the hall off,Look at the units
+Hydrogen over 0.4 %,"OGA, SAB",P1,x,x,x,x,"Package off, hydrogen shut, exhaust 100 %","Leave the room, measure from outside"
+Refrigerant over 200 ppm,CH,P1,x,,x,x,Purge fan on. Over 300 ppm chiller off by hard wire,Do not enter without mask
+Ammonia to the exchangers under -5 degC,RAD,P1,x,,,,Ammonia valves shut by hard wire,Open the bypass by hand; look at the panels
+Cooling of a fuel cell lost,FCL,P1,x,x,,,"Pump B, then fuel cell off",Shed load to one unit
+Ammonia pressure falls,RAD,P1,x,,,x,"All panel valves shut, search",Watch the search; plan an outside repair
+Smoke mode not proved,SZ,P1,x,x,,,None,Order by hand at the fire command panel
+Relief valve open,PZ,P1,x,x,,,Feeds shut,Find the feed that is open
+CO2 in the supply over 600 ppm,DOAS,P2,x,,,,Bed change,Look at bed and vacuum main
+Supply fan fault,DOAS,P2,x,,,,Other fans speed up,Change the fan
+Isolation damper not open,DOAS,P2,x,,,,Unit does not start,Look at air supply and end switch
+Chilled water over 8 degC,CHW,P2,x,,,,Next module starts,Look at the module
+"Leak in plant, riser, void","CH, DV",P2,x,,,,Module off or deck valves shut,Go there with the leak map
+Cold aisle over 27 degC,CRAH,P2,x,,,,Standby unit at full speed,Call telecom
+Oxygen or nitrogen store low,GAS,P2,x,x,,,None,Start the third oxygen maker
+Room temperature 3 K off,RC,P4,,,,,None,Look at the room page
+CO2 in a room over 1000 ppm,RC,P3,,,,,Flow to Vmax,Too many people?
+Drain pan full,RC,P3,,,,,Unit off,Look at the float pump
+Room pressure wrong,RC,P3,,,,,None,Door open? Look at the flows
+Fire damper not open,RC,P3,,,,,None,Look at the drive
+Filter loaded,DOAS,P4,,,,,None,Change within a week
+Flow controller under 70 %,RC,P4,,,,,None,Look at the damper
+Communication lost,all,P3,,,,,Controller goes on alone,Look at the trunk
+Panel on one feed only,CP,P2,x,,,,Change-over,Look at feed A or B

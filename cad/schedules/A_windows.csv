@@ -1,0 +1,371 @@
+Deck,Room,Type,Side,Windows,Glass m²,Glass % of floor
+3,03TS01,Operations room,starboard,11,13.4,9
+3,03TS02,Stores,starboard,1,1.2,2
+3,03TP01,Operations room,port,11,13.4,9
+3,03TP02,Stores,port,1,1.2,2
+3,03TA01,Office,aft,5,6.1,7
+3,03RS01,Escape pods,starboard,4,4.9,4
+3,03RS02,Observation room,starboard,15,18.2,11
+3,03RS03,Machinery room,starboard,3,3.6,3
+3,03RS04,Observation room,starboard,17,20.7,12
+3,03RS05,Machinery room,starboard,3,3.6,3
+3,03RS06,Observation room,starboard,17,20.7,12
+3,03RF01,Office,forward,5,6.1,7
+3,03RP01,Machinery room,port,3,3.6,3
+3,03RP02,Observation room,port,15,18.2,11
+3,03RP03,Machinery room,port,3,3.6,3
+3,03RP04,Observation room,port,17,20.7,12
+3,03RP05,Machinery room,port,3,3.6,3
+3,03RP06,Observation room,port,17,20.7,12
+3,03TK01,Corner lounge,corner,7,8.5,8
+3,03TK03,Corner lounge,corner,7,8.5,10
+3,03TK04,Corner lounge,corner,11,13.4,12
+3,03TK05,Corner lounge,corner,8,9.7,11
+3,03RK01,Corner lounge,corner,5,6.1,10
+3,03RK02,Corner lounge,corner,8,9.7,11
+4,04TS01,Observation room,starboard,17,20.7,12
+4,04TS02,Stores,starboard,1,1.2,2
+4,04TP01,Observation room,port,17,20.7,12
+4,04TP02,Stores,port,1,1.2,2
+4,04TA01,Office,aft,5,6.1,7
+4,04TA02,Stores,aft,1,1.2,2
+4,04RS01,Crew cabin,starboard,4,4.9,9
+4,04RS02,Crew cabin,starboard,4,4.9,9
+4,04RS03,Office,starboard,5,6.1,7
+4,04RS04,Crew cabin,starboard,4,4.9,9
+4,04RS05,Crew cabin,starboard,4,4.9,9
+4,04RS06,Office,starboard,5,6.1,7
+4,04RS07,Crew cabin,starboard,4,4.9,9
+4,04RS08,Crew cabin,starboard,4,4.9,9
+4,04RS09,Office,starboard,5,6.1,7
+4,04RS10,Crew cabin,starboard,4,4.9,9
+4,04RS11,Crew cabin,starboard,4,4.9,9
+4,04RS12,Office,starboard,5,6.1,7
+4,04RS13,Crew cabin,starboard,4,4.9,9
+4,04RS14,Crew cabin,starboard,4,4.9,9
+4,04RS15,Stores,starboard,1,1.2,2
+4,04RF01,Crew cabin,forward,4,4.9,9
+4,04RF02,Crew cabin,forward,4,4.9,9
+4,04RP01,Crew cabin,port,4,4.9,9
+4,04RP02,Crew cabin,port,4,4.9,9
+4,04RP03,Office,port,5,6.1,7
+4,04RP04,Crew cabin,port,4,4.9,9
+4,04RP05,Crew cabin,port,4,4.9,9
+4,04RP06,Office,port,5,6.1,7
+4,04RP07,Crew cabin,port,4,4.9,9
+4,04RP08,Crew cabin,port,4,4.9,9
+4,04RP09,Office,port,5,6.1,7
+4,04RP10,Crew cabin,port,4,4.9,9
+4,04RP11,Crew cabin,port,4,4.9,9
+4,04RP12,Office,port,5,6.1,7
+4,04RP13,Crew cabin,port,4,4.9,9
+4,04RP14,Crew cabin,port,4,4.9,9
+4,04RP15,Stores,port,1,1.2,2
+4,04TK01,Winter garden,corner,9,10.9,10
+4,04TK03,Winter garden,corner,9,10.9,12
+4,04TK04,Winter garden,corner,7,8.5,11
+4,04TK05,Winter garden,corner,7,8.5,11
+4,04RK01,Winter garden,corner,8,9.7,19
+4,04RK02,Winter garden,corner,11,13.4,17
+4,04RK03,Winter garden,corner,4,4.9,6
+4,04RK08,Winter garden,corner,4,4.9,6
+5,05TS01,Senior cabin,starboard,9,10.9,10
+5,05TS02,Officer cabin,starboard,6,7.3,9
+5,05TS03,Office,starboard,5,6.1,7
+5,05TP01,Senior cabin,port,9,10.9,10
+5,05TP02,Officer cabin,port,6,7.3,9
+5,05TP03,Office,port,5,6.1,7
+5,05TA01,Senior cabin,aft,9,10.9,10
+5,05RS01,Reactor control,starboard,14,17.0,10
+5,05RS02,Computer room,starboard,2,2.4,2
+5,05RS03,Machinery room,starboard,3,3.6,3
+5,05RS04,Reactor control,starboard,14,17.0,10
+5,05RS05,Computer room,starboard,2,2.4,2
+5,05RS06,Machinery room,starboard,3,3.6,3
+5,05RS07,Office,starboard,5,6.1,7
+5,05RS08,Stores,starboard,1,1.2,2
+5,05RF01,Office,forward,5,6.1,7
+5,05RF02,Stores,forward,1,1.2,2
+5,05RP01,Reactor control,port,14,17.0,10
+5,05RP02,Computer room,port,2,2.4,2
+5,05RP03,Machinery room,port,3,3.6,3
+5,05RP04,Reactor control,port,14,17.0,10
+5,05RP05,Computer room,port,2,2.4,2
+5,05RP06,Machinery room,port,3,3.6,3
+5,05RP07,Office,port,5,6.1,7
+5,05RP08,Stores,port,1,1.2,2
+5,05TK01,Reading room,corner,8,9.7,10
+5,05TK02,Long store,corner,1,1.2,3
+5,05TK03,Reading room,corner,4,4.9,4
+5,05TK04,Reading room,corner,7,8.5,10
+5,05TK05,Reading room,corner,10,12.2,13
+5,05TK06,Reading room,corner,7,8.5,13
+5,05RK01,Reading room,corner,4,4.9,9
+5,05RK02,Reading room,corner,4,4.9,9
+6,06TS01,Office,starboard,5,6.1,7
+6,06TS02,Escape pods,starboard,4,4.9,4
+6,06TS03,Computer room,starboard,2,2.4,2
+6,06TS04,Office,starboard,5,6.1,7
+6,06TF01,Stores,forward,1,1.2,2
+6,06TP01,Office,port,5,6.1,7
+6,06TP02,Escape pods,port,4,4.9,4
+6,06TP03,Computer room,port,2,2.4,2
+6,06TP04,Office,port,5,6.1,7
+6,06TA01,Office,aft,5,6.1,7
+6,06TA02,Briefing room,aft,8,9.7,9
+6,06RS01,Machinery room,starboard,3,3.6,3
+6,06RS02,Workshop,starboard,6,7.3,5
+6,06RS03,Stores,starboard,1,1.2,2
+6,06RS04,Escape pods,starboard,4,4.9,4
+6,06RS05,Workshop,starboard,6,7.3,5
+6,06RS06,Stores,starboard,1,1.2,2
+6,06RS07,Escape pods,starboard,4,4.9,4
+6,06RS08,First aid,starboard,6,7.3,5
+6,06RS09,Stores,starboard,1,1.2,2
+6,06RF01,Machinery room,forward,3,3.6,3
+6,06RP01,Machinery room,port,3,3.6,3
+6,06RP02,Workshop,port,6,7.3,5
+6,06RP03,Stores,port,1,1.2,2
+6,06RP04,Escape pods,port,4,4.9,4
+6,06RP05,Workshop,port,6,7.3,5
+6,06RP06,Stores,port,1,1.2,2
+6,06RP07,Escape pods,port,4,4.9,4
+6,06RP08,Suit store,port,6,7.3,5
+6,06RP09,Stores,port,1,1.2,2
+6,06TK01,Corner lounge,corner,9,10.9,12
+6,06TK02,Corner lounge,corner,9,10.9,12
+6,06TK03,Corner lounge,corner,10,12.2,11
+6,06TK04,Corner lounge,corner,7,8.5,11
+6,06RK01,Corner lounge,corner,3,3.6,8
+6,06RK02,Corner lounge,corner,6,7.3,10
+7,07TS01,Officer cabin,starboard,6,7.3,9
+7,07TS02,Officer cabin,starboard,6,7.3,9
+7,07TS03,Gym,starboard,10,12.2,9
+7,07TS04,Officer cabin,starboard,6,7.3,9
+7,07TF01,Stores,forward,1,1.2,2
+7,07TP01,Officer cabin,port,6,7.3,9
+7,07TP02,Officer cabin,port,6,7.3,9
+7,07TP03,Gym,port,10,12.2,9
+7,07TP04,Officer cabin,port,6,7.3,9
+7,07TA01,Officer cabin,aft,6,7.3,9
+7,07TA02,Officer cabin,aft,6,7.3,9
+7,07TA03,Office,aft,5,6.1,7
+7,07TK01,Winter garden,corner,9,10.9,9
+7,07TK02,Winter garden,corner,9,10.9,9
+7,07TK03,Winter garden,corner,6,7.3,10
+7,07TK04,Winter garden,corner,6,7.3,10
+8,08TS01,Crew cabin,starboard,4,4.9,9
+8,08TS02,Crew cabin,starboard,4,4.9,9
+8,08TS03,Crew cabin,starboard,4,4.9,9
+8,08TS04,Crew cabin,starboard,4,4.9,9
+8,08TS05,Lounge,starboard,13,15.8,11
+8,08TS06,Crew cabin,starboard,4,4.9,9
+8,08TS07,Crew cabin,starboard,4,4.9,9
+8,08TF01,Crew cabin,forward,4,4.9,9
+8,08TP01,Crew cabin,port,4,4.9,9
+8,08TP02,Crew cabin,port,4,4.9,9
+8,08TP03,Crew cabin,port,4,4.9,9
+8,08TP04,Crew cabin,port,4,4.9,9
+8,08TP05,Lounge,port,13,15.8,11
+8,08TP06,Crew cabin,port,4,4.9,9
+8,08TP07,Crew cabin,port,4,4.9,9
+8,08TA01,Crew cabin,aft,4,4.9,9
+8,08TA02,Crew cabin,aft,4,4.9,9
+8,08TA03,Crew cabin,aft,4,4.9,9
+8,08TA04,Crew cabin,aft,4,4.9,9
+8,08TK01,Reading room,corner,11,13.4,15
+8,08TK02,Reading room,corner,11,13.4,15
+8,08TK03,Reading room,corner,12,14.6,16
+8,08TK04,Reading room,corner,9,10.9,17
+9,09TS01,Hydroponics,starboard,16,19.4,11
+9,09TS02,Laboratory,starboard,7,8.5,7
+9,09TS03,Office,starboard,5,6.1,7
+9,09TS04,Office,starboard,5,6.1,7
+9,09TS05,Stores,starboard,1,1.2,2
+9,09TF01,Office,forward,5,6.1,7
+9,09TP01,Hydroponics,port,16,19.4,11
+9,09TP02,Laboratory,port,7,8.5,7
+9,09TP03,Office,port,5,6.1,7
+9,09TP04,Office,port,5,6.1,7
+9,09TP05,Stores,port,1,1.2,2
+9,09TA01,Hydroponics,aft,16,19.4,11
+9,09TA02,Office,aft,5,6.1,7
+9,09TK01,Corner lounge,corner,9,10.9,13
+9,09TK02,Corner lounge,corner,9,10.9,13
+9,09TK03,Corner lounge,corner,8,9.7,13
+9,09TK04,Corner lounge,corner,8,9.7,13
+10,10TS01,Medbay,starboard,8,9.7,7
+10,10TS02,Laboratory,starboard,7,8.5,8
+10,10TS03,Crew cabin,starboard,4,4.9,9
+10,10TS04,Crew cabin,starboard,4,4.9,9
+10,10TS05,Stores,starboard,1,1.2,2
+10,10TS06,Medbay,starboard,8,9.7,7
+10,10TS07,Stores,starboard,1,1.2,2
+10,10TF01,Office,forward,5,6.1,7
+10,10TP01,Medbay,port,8,9.7,7
+10,10TP02,Laboratory,port,7,8.5,8
+10,10TP03,Crew cabin,port,4,4.9,9
+10,10TP04,Crew cabin,port,4,4.9,9
+10,10TP05,Stores,port,1,1.2,2
+10,10TP06,Medbay,port,8,9.7,7
+10,10TP07,Stores,port,1,1.2,2
+10,10TA01,Medbay,aft,8,9.7,7
+10,10TA02,Laboratory,aft,7,8.5,8
+10,10TA03,Crew cabin,aft,4,4.9,9
+10,10TA04,Crew cabin,aft,4,4.9,9
+10,10TK01,Winter garden,corner,9,10.9,13
+10,10TK02,Winter garden,corner,9,10.9,13
+10,10TK03,Winter garden,corner,7,8.5,13
+10,10TK04,Winter garden,corner,7,8.5,13
+11,11TS01,Crew cabin,starboard,4,4.9,9
+11,11TS02,Crew cabin,starboard,4,4.9,9
+11,11TS03,Crew cabin,starboard,4,4.9,9
+11,11TS04,Crew cabin,starboard,4,4.9,9
+11,11TS05,Stores,starboard,1,1.2,2
+11,11TS06,Crew cabin,starboard,4,4.9,9
+11,11TS07,Crew cabin,starboard,4,4.9,9
+11,11TS08,Crew cabin,starboard,4,4.9,9
+11,11TS09,Crew cabin,starboard,4,4.9,9
+11,11TS10,Stores,starboard,1,1.2,2
+11,11TS11,Crew cabin,starboard,4,4.9,9
+11,11TF01,Crew cabin,forward,4,4.9,9
+11,11TP01,Crew cabin,port,4,4.9,9
+11,11TP02,Crew cabin,port,4,4.9,9
+11,11TP03,Crew cabin,port,4,4.9,9
+11,11TP04,Crew cabin,port,4,4.9,9
+11,11TP05,Stores,port,1,1.2,2
+11,11TP06,Crew cabin,port,4,4.9,9
+11,11TP07,Crew cabin,port,4,4.9,9
+11,11TP08,Crew cabin,port,4,4.9,9
+11,11TP09,Crew cabin,port,4,4.9,9
+11,11TP10,Stores,port,1,1.2,2
+11,11TP11,Crew cabin,port,4,4.9,9
+11,11TA01,Crew cabin,aft,4,4.9,9
+11,11TA02,Crew cabin,aft,4,4.9,9
+11,11TA03,Crew cabin,aft,4,4.9,9
+11,11TA04,Crew cabin,aft,4,4.9,9
+11,11TA05,Stores,aft,1,1.2,2
+11,11TA06,Crew cabin,aft,4,4.9,9
+11,11TK01,Reading room,corner,8,9.7,14
+11,11TK02,Reading room,corner,9,10.9,9
+11,11TK03,Reading room,corner,3,3.6,5
+11,11TK04,Reading room,corner,10,12.2,13
+11,11TK05,Reading room,corner,7,8.5,12
+12,12TS01,Mess hall,starboard,19,23.1,12
+12,12TS02,Lounge,starboard,13,15.8,11
+12,12TS03,Stores,starboard,1,1.2,2
+12,12TS04,Mess hall,starboard,19,23.1,12
+12,12TF01,Office,forward,5,6.1,7
+12,12TP01,Mess hall,port,19,23.1,12
+12,12TP02,Lounge,port,13,15.8,11
+12,12TP03,Stores,port,1,1.2,2
+12,12TP04,Mess hall,port,19,23.1,12
+12,12TA01,Mess hall,aft,19,23.1,12
+12,12TA02,Galley,aft,3,3.6,4
+12,12TA03,Office,aft,5,6.1,7
+12,12TK01,Corner lounge,corner,8,9.7,13
+12,12TK02,Corner lounge,corner,11,13.4,13
+12,12TK05,Corner lounge,corner,9,10.9,12
+12,12TK06,Corner lounge,corner,6,7.3,12
+13,13TS01,Stores,starboard,1,1.2,2
+13,13TS02,Stores,starboard,1,1.2,2
+13,13TF01,Stores,forward,1,1.2,2
+13,13TF02,Stores,forward,1,1.2,2
+13,13TP01,Stores,port,1,1.2,2
+13,13TP02,Stores,port,1,1.2,2
+13,13TA01,Stores,aft,1,1.2,2
+13,13TA02,Workshop,aft,6,7.3,5
+13,13TA03,Stores,aft,1,1.2,2
+13,13TA04,Workshop,aft,6,7.3,5
+13,13TK01,Winter garden,corner,9,10.9,14
+13,13TK02,Winter garden,corner,9,10.9,14
+13,13TK15,Winter garden,corner,7,8.5,7
+13,13TK16,Winter garden,corner,7,8.5,7
+23,23ES01,EVA prep,starboard,2,2.4,2
+23,23ES02,Escape pods,starboard,4,4.9,4
+23,23ES03,EVA prep,starboard,3,3.6,3
+23,23ES04,Stores,starboard,1,1.2,2
+23,23ES05,EVA prep,starboard,4,4.9,4
+23,23ES06,Escape pods,starboard,3,3.6,3
+23,23ES07,Crew cabin,starboard,3,3.6,7
+23,23ES08,Crew cabin,starboard,4,4.9,9
+23,23ES09,EVA prep,starboard,4,4.9,4
+23,23ES10,Escape pods,starboard,3,3.6,3
+23,23ES11,Crew cabin,starboard,3,3.6,7
+23,23ES12,Crew cabin,starboard,4,4.9,9
+23,23ES13,Stores,starboard,1,1.2,2
+23,23EP01,EVA prep,port,2,2.4,2
+23,23EP02,Escape pods,port,4,4.9,4
+23,23EP03,EVA prep,port,3,3.6,3
+23,23EP04,Stores,port,1,1.2,2
+23,23EP05,EVA prep,port,4,4.9,4
+23,23EP06,Escape pods,port,3,3.6,3
+23,23EP07,Crew cabin,port,3,3.6,7
+23,23EP08,Crew cabin,port,4,4.9,9
+23,23EP09,EVA prep,port,4,4.9,4
+23,23EP10,Escape pods,port,3,3.6,3
+23,23EP11,Crew cabin,port,3,3.6,7
+23,23EP12,Crew cabin,port,4,4.9,9
+23,23EP13,Stores,port,1,1.2,2
+23,23EK01,Lookout,corner,2,2.4,7
+23,23EK02,Lookout,corner,2,2.4,7
+23,23EK03,Reading room,corner,5,6.1,7
+23,23EK04,Reading room,corner,5,6.1,7
+23,23EK07,Reading room,corner,5,6.1,6
+23,23EK08,Reading room,corner,5,6.1,6
+23,23EK09,Lookout,corner,2,2.4,9
+23,23EK10,Lookout,corner,2,2.4,9
+24,24ES01,Workshop,starboard,4,4.9,3
+24,24ES02,Stores,starboard,1,1.2,2
+24,24ES03,Escape pods,starboard,3,3.6,3
+24,24ES04,Stores,starboard,1,1.2,2
+24,24ES05,Escape pods,starboard,3,3.6,3
+24,24ES06,Stores,starboard,1,1.2,2
+24,24ES07,Machinery room,starboard,1,1.2,1
+24,24ES08,Escape pods,starboard,3,3.6,3
+24,24ES09,Stores,starboard,1,1.2,2
+24,24ES10,Escape pods,starboard,1,1.2,1
+24,24ES11,Office,starboard,3,3.6,4
+24,24EP01,Workshop,port,4,4.9,3
+24,24EP02,Stores,port,1,1.2,2
+24,24EP03,Escape pods,port,3,3.6,3
+24,24EP04,Stores,port,1,1.2,2
+24,24EP05,Escape pods,port,3,3.6,3
+24,24EP06,Stores,port,1,1.2,2
+24,24EP07,Machinery room,port,1,1.2,1
+24,24EP08,Escape pods,port,3,3.6,3
+24,24EP09,Stores,port,1,1.2,2
+24,24EP10,Escape pods,port,1,1.2,1
+24,24EP11,Office,port,3,3.6,4
+24,24EK01,Lookout,corner,2,2.4,7
+24,24EK02,Lookout,corner,2,2.4,7
+24,24EK03,Small store,corner,1,1.2,7
+24,24EK04,Small store,corner,1,1.2,7
+24,24EK07,Long store,corner,1,1.2,2
+24,24EK08,Long store,corner,1,1.2,2
+24,24EK09,Corner lounge,corner,5,6.1,5
+24,24EK10,Corner lounge,corner,5,6.1,5
+24,24EK11,Corner lounge,corner,3,3.6,6
+24,24EK12,Corner lounge,corner,3,3.6,6
+35,35HA01,Pilot cabin,aft,4,4.9,9
+35,35HA02,Pilot cabin,aft,4,4.9,9
+35,35HA03,Pilot cabin,aft,4,4.9,9
+35,35HA04,Stores,aft,1,1.2,2
+35,35HA05,Pilot cabin,aft,4,4.9,9
+35,35HA06,Pilot cabin,aft,4,4.9,9
+35,35HA07,Pilot cabin,aft,4,4.9,9
+35,35HA08,Stores,aft,1,1.2,2
+35,35HF01,Pilot cabin,forward,4,4.9,9
+35,35HF02,Pilot cabin,forward,4,4.9,9
+35,35HF03,Pilot cabin,forward,4,4.9,9
+35,35HF04,Stores,forward,1,1.2,2
+35,35HF05,Pilot cabin,forward,4,4.9,9
+35,35HF06,Pilot cabin,forward,4,4.9,9
+35,35HF07,Pilot cabin,forward,4,4.9,9
+36,36HA01,Lounge,aft,13,15.8,11
+36,36HA02,Office,aft,5,6.1,7
+36,36HA03,Lounge,aft,13,15.8,11
+36,36HA04,Office,aft,5,6.1,7
+36,36HF01,Escape pods,forward,4,4.9,4
+36,36HF02,Briefing room,forward,8,9.7,9
+36,36HF03,Office,forward,5,6.1,7

@@ -1,0 +1,13 @@
+load,tags,at 1.0 % hydrogen,from
+Normal lights,"PRH-32-LN1, LN2",off,HB-06R
+"Sockets, welding outlets","PRH-32-SO1, SO2",off,HB-06R
+Feed pump motors,LP-32-1 to 6,off,HB-06R
+Sump pumps,"SU-32-3, 4",off,HB-06R
+Tank cooling of that hall,"HHC-29, HWP-29",off,"TX-HC-A, B"
+Exhaust fans,"HXF-17-S, P","stay, all three","LM-06R-A, B"
+Lock fans,"LKF-17, LKF-32",stay,"LM-06R-A, B"
+Emergency lights and signs,PRH-32-LE1 to 4,stay,"LS-06R-A, B"
+"Gas alarm panel, sensors",GA-06-1,"stay, on UPS",DU-06R
+Deluge valves,DV-32-1 to 6,"stay, on UPS",DU-06R
+Valve panels in the heat halls,"CP-32-1, 2","stay, on UPS",DU-06R
+"Telephones, horns, strobes",sets T and F,stay,their own batteries

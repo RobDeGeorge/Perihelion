@@ -1,0 +1,41 @@
+tag,what,range,does
+TT-CC5-S1,"Column CC5 at x 35, y -379: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S2,"Column CC5 at x 35, y -369: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S3,"Column CC5 at x 35, y -359: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S4,"Column CC5 at x 35, y -349: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S5,"Column CC5 at x 35, y -339: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S6,"Column CC5 at x 35, y -329: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S7,"Column CC5 at x 35, y -319: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-S8,"Column CC5 at x 35, y -309: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P1,"Column CC5 at x -35, y -379: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P2,"Column CC5 at x -35, y -369: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P3,"Column CC5 at x -35, y -359: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P4,"Column CC5 at x -35, y -349: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P5,"Column CC5 at x -35, y -339: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P6,"Column CC5 at x -35, y -329: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P7,"Column CC5 at x -35, y -319: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC5-P8,"Column CC5 at x -35, y -309: heat of its steel at half height, two; flow in its pipe","0-400 degC, 0-1 kg/s","Over 150 degC or under 0.4 kg/s: alarm, second fan starts"
+TT-CC4-P1,"Columns CC4, group P1: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P2,"Columns CC4, group P2: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P3,"Columns CC4, group P3: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P4,"Columns CC4, group P4: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P5,"Columns CC4, group P5: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P6,"Columns CC4, group P6: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P7,"Columns CC4, group P7: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-P8,"Columns CC4, group P8: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S1,"Columns CC4, group S1: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S2,"Columns CC4, group S2: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S3,"Columns CC4, group S3: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S4,"Columns CC4, group S4: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S5,"Columns CC4, group S5: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S6,"Columns CC4, group S6: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S7,"Columns CC4, group S7: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+TT-CC4-S8,"Columns CC4, group S8: steel of one column, flow to the group","0-400 degC, 0-1 kg/s",Over 250 degC or under 0.3 kg/s: alarm
+AT-N2-1,"Oxygen, hatch starboard",0-25 %,Under 19.5 at a hatch: nobody goes in. In the nitrogen over 2: alarm. In the slot over 5: oxygen pipe leaks
+AT-N2-2,"Oxygen, hatch port",0-25 %,Under 19.5 at a hatch: nobody goes in. In the nitrogen over 2: alarm. In the slot over 5: oxygen pipe leaks
+AT-N2-3,"Oxygen, space, stern",0-25 %,Under 19.5 at a hatch: nobody goes in. In the nitrogen over 2: alarm. In the slot over 5: oxygen pipe leaks
+AT-N2-4,"Oxygen, space, bow",0-25 %,Under 19.5 at a hatch: nobody goes in. In the nitrogen over 2: alarm. In the slot over 5: oxygen pipe leaks
+AT-N2-5,"Oxygen, slot of SC1, starboard",0-25 %,Under 19.5 at a hatch: nobody goes in. In the nitrogen over 2: alarm. In the slot over 5: oxygen pipe leaks
+AT-N2-6,"Oxygen, slot of SC1, port",0-25 %,Under 19.5 at a hatch: nobody goes in. In the nitrogen over 2: alarm. In the slot over 5: oxygen pipe leaks
+"PT-N2-1, 2",Pressure of the nitrogen,0-150 kPa,Under 98 kPa: bottles open. Over 111: outlets of set P/F open
+"TT-NGX-1, 2",Shield tank at the heater,0-100 degC,Under 18: heater shuts; over 20: may open

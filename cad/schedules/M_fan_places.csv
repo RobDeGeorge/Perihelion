@@ -1,0 +1,25 @@
+tag,what,stands in,x,y,z underside,size x,size y,size z,connection,who brings it
+HXF-17-S1,Roof exhaust fan of a propellant hall,fan cell 1 of unit HXU-17-S,72.83,-262.00,24.20,0.87,1.40,2.60,exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS,M
+HXF-17-S2,Roof exhaust fan of a propellant hall,fan cell 2 of unit HXU-17-S,73.70,-262.00,24.20,0.87,1.40,2.60,exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS,M
+HXF-17-S3,Roof exhaust fan of a propellant hall,fan cell 3 of unit HXU-17-S,74.57,-262.00,24.20,0.87,1.40,2.60,exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS,M
+HXF-17-P1,Roof exhaust fan of a propellant hall,fan cell 1 of unit HXU-17-P,-72.83,-262.00,24.20,0.87,1.40,2.60,exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS,M
+HXF-17-P2,Roof exhaust fan of a propellant hall,fan cell 2 of unit HXU-17-P,-73.70,-262.00,24.20,0.87,1.40,2.60,exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS,M
+HXF-17-P3,Roof exhaust fan of a propellant hall,fan cell 3 of unit HXU-17-P,-74.57,-262.00,24.20,0.87,1.40,2.60,exhaust main HXR on top of the unit; air back through the unit to the supply duct HXS,M
+OXF-21-U1,Floor exhaust fan of an oxygen room,fan cell 1 of unit OXU-21,-20.05,-297.00,8.10,0.62,1.20,2.20,exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS,M
+OXF-21-U2,Floor exhaust fan of an oxygen room,fan cell 2 of unit OXU-21,-19.43,-297.00,8.10,0.62,1.20,2.20,exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS,M
+OXF-21-U3,Floor exhaust fan of an oxygen room,fan cell 3 of unit OXU-21,-18.81,-297.00,8.10,0.62,1.20,2.20,exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS,M
+OXF-32-L1,Floor exhaust fan of an oxygen room,fan cell 1 of unit OXL-32,20.55,-298.60,-35.90,0.62,1.20,2.20,exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS,M
+OXF-32-L2,Floor exhaust fan of an oxygen room,fan cell 2 of unit OXL-32,21.17,-298.60,-35.90,0.62,1.20,2.20,exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS,M
+OXF-32-L3,Floor exhaust fan of an oxygen room,fan cell 3 of unit OXL-32,21.79,-298.60,-35.90,0.62,1.20,2.20,exhaust main OXR from the floor at the unit; air back through the unit to the supply duct OXS,M
+LKF-17-S,Fan of a lock,"heat exchanger hall, on the wall to the halls",40.50,-304.85,22.60,0.40,0.50,0.40,"pipe LKS, 200 round, through the wall to the lock",M
+LKF-17-P,Fan of a lock,"heat exchanger hall, on the wall to the halls",-40.50,-304.85,22.60,0.40,0.50,0.40,"pipe LKS, 200 round, through the wall to the lock",M
+LKF-32-S,Fan of a lock,"heat exchanger hall, on the wall to the halls",40.50,-304.85,-19.70,0.40,0.50,0.40,"pipe LKS, 200 round, through the wall to the lock",M
+LKF-32-P,Fan of a lock,"heat exchanger hall, on the wall to the halls",-40.50,-304.85,-19.70,0.40,0.50,0.40,"pipe LKS, 200 round, through the wall to the lock",M
+CVF-35-1,"Entry fan of the cistern, supply","lower engine plant, under the roof by the cistern wall",22.50,-392.60,-37.60,1.00,1.20,1.00,"supply duct CVS, 900 round, through the wall",M
+CVF-35-2,"Entry fan of the cistern, supply","lower engine plant, under the roof by the cistern wall",24.30,-392.60,-37.60,1.00,1.20,1.00,"supply duct CVS, 900 round, through the wall",M
+CVF-35-3,"Entry fan of the cistern, exhaust","lower engine plant, under the roof by the cistern wall",-24.30,-392.60,-37.60,1.00,1.20,1.00,"exhaust duct CVE, 900 round, through the wall",M
+CVF-35-4,"Entry fan of the cistern, exhaust","lower engine plant, under the roof by the cistern wall",-22.50,-392.60,-37.60,1.00,1.20,1.00,"exhaust duct CVE, 900 round, through the wall",M
+SXF-23-HEH1A,Smoke fan with wet filter WF-23-HEH1A,"Heat exchanger hall, starboard",70.30,-382.30,21.90,1.60,1.60,1.60,"water of the wet filter, flange at z 21.20; drain of the wet filter, flange at z 20.00",F
+SXF-23-HEH1B,Smoke fan with wet filter WF-23-HEH1B,"Heat exchanger hall, starboard",50.80,-305.70,21.90,1.60,1.60,1.60,"water of the wet filter, flange at z 21.20; drain of the wet filter, flange at z 20.00",F
+SXF-23-HEH2A,Smoke fan with wet filter WF-23-HEH2A,"Heat exchanger hall, port",-70.30,-382.30,21.90,1.60,1.60,1.60,"water of the wet filter, flange at z 21.20; drain of the wet filter, flange at z 20.00",F
+SXF-23-HEH2B,Smoke fan with wet filter WF-23-HEH2B,"Heat exchanger hall, port",-50.80,-305.70,21.90,1.60,1.60,1.60,"water of the wet filter, flange at z 21.20; drain of the wet filter, flange at z 20.00",F

@@ -1,0 +1,11 @@
+door,zone,x,y,z,counter 1,counter 2,"mT, steel ring","mT, all the energy"
+D-23-229,Jump drive hall,2.7,-257.0,0.0,"PC-1 D-23-229, light curtains","PC-2 D-23-229, camera",96.2,123.5
+D-23-230,Jump drive hall,-2.7,-257.0,0.0,"PC-1 D-23-230, light curtains","PC-2 D-23-230, camera",96.2,123.5
+D-23-231,Jump drive hall,2.7,-195.0,0.0,"PC-1 D-23-231, light curtains","PC-2 D-23-231, camera",96.2,123.5
+D-23-232,Jump drive hall,-2.7,-195.0,0.0,"PC-1 D-23-232, light curtains","PC-2 D-23-232, camera",96.2,123.5
+HD-23-5,Corridor between the gates,0.0,-259.7,0.0,"PC-1 HD-23-5, light curtains","PC-2 HD-23-5, camera",77.7,99.7
+HD-23-6,Corridor between the gates,0.0,-191.6,0.0,"PC-1 HD-23-6, light curtains","PC-2 HD-23-6, camera",73.4,94.2
+HD-26-1,"Energy hall, starboard",148.0,-153.0,-12.0,"PC-1 HD-26-1, light curtains","PC-2 HD-26-1, camera",0.1,0.1
+HD-26-2,"Energy hall, port",-148.0,-153.0,-12.0,"PC-1 HD-26-2, light curtains","PC-2 HD-26-2, camera",0.1,0.1
+HD-32-3,"Energy hall, starboard",155.0,-153.0,-36.0,"PC-1 HD-32-3, light curtains","PC-2 HD-32-3, camera",0.0,0.1
+HD-32-4,"Energy hall, port",-155.0,-153.0,-36.0,"PC-1 HD-32-4, light curtains","PC-2 HD-32-4, camera",0.0,0.1

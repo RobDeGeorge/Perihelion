@@ -1,0 +1,99 @@
+tag,what,line,DN,moved by,without power
+XV-49-HMS1,"Rear group M, starboard, valve 1, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-HMS2,"Rear group M, starboard, valve 2, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-OMS1,"Rear group M, starboard, valve 1, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-OMS2,"Rear group M, starboard, valve 2, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-HLS1,"Rear group L, starboard, valve 1, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-HLS2,"Rear group L, starboard, valve 2, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-OLS1,"Rear group L, starboard, valve 1, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-OLS2,"Rear group L, starboard, valve 2, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-HUS1,"Rear group U, starboard, valve 1, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-HUS2,"Rear group U, starboard, valve 2, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OUS1,"Rear group U, starboard, valve 1, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-OUS2,"Rear group U, starboard, valve 2, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-HMP1,"Rear group M, port, valve 1, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-HMP2,"Rear group M, port, valve 2, y -458",liquid hydrogen,500,"nitrogen, spring",shuts
+XV-49-OMP1,"Rear group M, port, valve 1, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-OMP2,"Rear group M, port, valve 2, y -458",liquid oxygen,400,"nitrogen, spring",shuts
+XV-49-HLP1,"Rear group L, port, valve 1, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-HLP2,"Rear group L, port, valve 2, y -458",liquid hydrogen,300,"nitrogen, spring",shuts
+XV-49-OLP1,"Rear group L, port, valve 1, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-OLP2,"Rear group L, port, valve 2, y -458",liquid oxygen,250,"nitrogen, spring",shuts
+XV-49-HUP1,"Rear group U, port, valve 1, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-HUP2,"Rear group U, port, valve 2, y -458",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OUP1,"Rear group U, port, valve 1, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-OUP2,"Rear group U, port, valve 2, y -458",liquid oxygen,200,"nitrogen, spring",shuts
+XV-49-HM1-1,"Rear engine M1-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-1,"Rear engine M1-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-2,"Rear engine M1-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-2,"Rear engine M1-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-3,"Rear engine M1-3, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-3,"Rear engine M1-3, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-4,"Rear engine M1-4, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-4,"Rear engine M1-4, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-5,"Rear engine M1-5, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-5,"Rear engine M1-5, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM1-6,"Rear engine M1-6, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM1-6,"Rear engine M1-6, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-1,"Rear engine M2-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-1,"Rear engine M2-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-2,"Rear engine M2-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-2,"Rear engine M2-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-3,"Rear engine M2-3, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-3,"Rear engine M2-3, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-4,"Rear engine M2-4, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-4,"Rear engine M2-4, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-5,"Rear engine M2-5, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-5,"Rear engine M2-5, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HM2-6,"Rear engine M2-6, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OM2-6,"Rear engine M2-6, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL1-1,"Rear engine L1-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL1-1,"Rear engine L1-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL1-2,"Rear engine L1-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL1-2,"Rear engine L1-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL2-1,"Rear engine L2-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL2-1,"Rear engine L2-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HL2-2,"Rear engine L2-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OL2-2,"Rear engine L2-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HU1-1,"Rear engine U1-1, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OU1-1,"Rear engine U1-1, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-HU1-2,"Rear engine U1-2, branch",liquid hydrogen,200,"nitrogen, spring",shuts
+XV-49-OU1-2,"Rear engine U1-2, branch",liquid oxygen,150,"nitrogen, spring",shuts
+XV-49-G1,"Hydrogen gas to the reducers, starboard","hydrogen, warm gas",50,"nitrogen, spring",shuts
+XV-49-G2,"Hydrogen gas to the reducers, port","hydrogen, warm gas",50,"nitrogen, spring",shuts
+XV-49-TM1-1,"Rear engine M1-1, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM1-2,"Rear engine M1-2, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM1-3,"Rear engine M1-3, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM1-4,"Rear engine M1-4, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM1-5,"Rear engine M1-5, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM1-6,"Rear engine M1-6, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM2-1,"Rear engine M2-1, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM2-2,"Rear engine M2-2, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM2-3,"Rear engine M2-3, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM2-4,"Rear engine M2-4, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM2-5,"Rear engine M2-5, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-49-TM2-6,"Rear engine M2-6, tap of the drive gas","hydrogen, warm gas",25,"nitrogen, spring",shuts
+XV-32-84,"Helium for the start of LP-32, starboard",helium,25,"nitrogen, spring",shuts
+XV-32-85,"Helium for the start of LP-32, port",helium,25,"nitrogen, spring",shuts
+PV-32-11,Surplus gas of HT-32-1 to the vent,hydrogen vent,80,pressure,works
+PV-32-12,Surplus gas of HT-32-2 to the vent,hydrogen vent,80,pressure,works
+PV-32-13,Surplus gas of HT-32-3 to the vent,hydrogen vent,80,pressure,works
+PV-32-14,Surplus gas of HT-32-4 to the vent,hydrogen vent,80,pressure,works
+PV-32-15,Surplus gas of HT-32-5 to the vent,hydrogen vent,80,pressure,works
+PV-32-16,Surplus gas of HT-32-6 to the vent,hydrogen vent,80,pressure,works
+BD-49-M1-1,"Burst disc on the tap of rear engine M1-1, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M1-2,"Burst disc on the tap of rear engine M1-2, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M1-3,"Burst disc on the tap of rear engine M1-3, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M1-4,"Burst disc on the tap of rear engine M1-4, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M1-5,"Burst disc on the tap of rear engine M1-5, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M1-6,"Burst disc on the tap of rear engine M1-6, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M2-1,"Burst disc on the tap of rear engine M2-1, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M2-2,"Burst disc on the tap of rear engine M2-2, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M2-3,"Burst disc on the tap of rear engine M2-3, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M2-4,"Burst disc on the tap of rear engine M2-4, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M2-5,"Burst disc on the tap of rear engine M2-5, 8.5 MPa",hydrogen vent,50,pressure,works
+BD-49-M2-6,"Burst disc on the tap of rear engine M2-6, 8.5 MPa",hydrogen vent,50,pressure,works
+XV-32-86,"Seal gas of OP-32-1, beside a hand valve and a reducer",helium,20,spring,opens
+XV-32-87,"Seal gas of OP-32-2, beside a hand valve and a reducer",helium,20,spring,opens
+HV-32-41D,"Drain of the seal of OP-32-1, locked open; shut only for work on the pump",oxygen vent,25,hand,stays
+HV-32-42D,"Drain of the seal of OP-32-2, locked open; shut only for work on the pump",oxygen vent,25,hand,stays

@@ -1,0 +1,83 @@
+mark,box,decks,axis,at,from,to,open_share,doors,mm
+WB2,"vehicle hold, starboard",24,x,54.90,176.0,259.9,0.08,,35
+WB2,"vehicle hold, starboard",24,x,31.45,176.0,259.9,0.14,D-24-45 D-24-72 D-24-134 D-24-160 D-24-187,35
+WB2,"vehicle hold, starboard",24,x,19.50,176.0,259.9,0.08,,35
+WB2,"vehicle hold, starboard",24,x,43.20,176.0,259.9,0.08,,35
+WB2,"vehicle hold, starboard",24,x,66.65,176.0,259.9,0.13,D-24-42 D-24-131 D-24-157 D-24-184,35
+WB2,"vehicle hold, starboard",24,x,10.55,176.0,219.6,0.07,,35
+WB2,"vehicle hold, starboard",24,x,28.55,176.0,259.9,0.14,D-24-47 D-24-73 D-24-136 D-24-162 D-24-189,35
+WB2,"vehicle hold, starboard",24,x,11.75,241.9,255.3,0.00,,35
+WB2,"vehicle hold, starboard",24,x,11.75,222.8,233.3,0.00,,35
+WB4,"vehicle hold, starboard",24,y,241.80,7.0,66.5,0.05,,60
+WB4,"vehicle hold, starboard",24,y,222.65,7.0,66.5,0.15,D-24-158 D-24-159 D-24-161 D-24-163 D-24-164,60
+WB4,"vehicle hold, starboard",24,y,202.85,7.0,66.5,0.13,D-24-183 D-24-185 D-24-188 D-24-190,60
+WB2,"vehicle hold, starboard",24,y,180.75,7.0,66.5,0.05,,35
+WB4,"vehicle hold, starboard",24,y,219.75,7.0,66.5,0.09,D-24-177 D-24-186,60
+WB4,"vehicle hold, starboard",24,y,199.95,7.8,66.5,0.11,D-24-44 D-24-46 D-24-48,60
+WB2,"vehicle hold, starboard",24,y,260.05,7.0,66.5,0.16,D-24-125 D-24-132 D-24-133 D-24-135 D-24-137 D-24-138,35
+WB2,"vehicle hold, starboard",24,y,208.40,55.0,66.5,0.00,,35
+WB2,"vehicle hold, port",24,x,-19.50,176.0,259.9,0.08,,35
+WB2,"vehicle hold, port",24,x,-31.45,176.0,259.9,0.15,D-24-30 D-24-54 D-24-79 D-24-142 D-24-143 D-24-168,35
+WB2,"vehicle hold, port",24,x,-54.90,176.0,259.9,0.08,,35
+WB2,"vehicle hold, port",24,x,-43.20,176.0,259.9,0.08,,35
+WB2,"vehicle hold, port",24,x,-66.65,176.0,259.9,0.13,D-24-34 D-24-58 D-24-145 D-24-171,35
+WB2,"vehicle hold, port",24,x,-10.55,176.0,219.6,0.07,,35
+WB2,"vehicle hold, port",24,x,-28.55,176.0,259.9,0.14,D-24-29 D-24-53 D-24-78 D-24-140 D-24-166,35
+WB2,"vehicle hold, port",24,x,-11.75,241.9,255.3,0.00,,35
+WB2,"vehicle hold, port",24,x,-11.75,222.8,233.3,0.00,,35
+WB4,"vehicle hold, port",24,y,241.80,-66.5,-7.0,0.05,,60
+WB4,"vehicle hold, port",24,y,222.65,-66.5,-7.0,0.15,D-24-165 D-24-167 D-24-169 D-24-170 D-24-172,60
+WB4,"vehicle hold, port",24,y,202.85,-66.5,-7.0,0.11,D-24-32 D-24-35 D-24-193,60
+WB2,"vehicle hold, port",24,y,180.75,-66.5,-7.0,0.05,,35
+WB4,"vehicle hold, port",24,y,219.75,-66.5,-7.0,0.11,D-24-31 D-24-33 D-24-178,60
+WB4,"vehicle hold, port",24,y,199.95,-66.5,-7.0,0.11,D-24-52 D-24-55 D-24-57,60
+WB2,"vehicle hold, port",24,y,260.05,-66.5,-7.0,0.15,D-24-126 D-24-139 D-24-141 D-24-144 D-24-146,35
+WB2,"vehicle hold, port",24,y,208.40,-66.5,-55.0,0.00,,35
+WB2,cold store,23 and 24,x,15.65,268.7,280.4,0.00,,35
+WB2,cold store,23 and 24,x,1.50,268.7,280.4,0.09,D-23-12 D-24-113,35
+WB2,cold store,23 and 24,x,-19.50,268.7,280.4,0.00,,35
+WB2,cold store,23 and 24,x,30.35,268.7,280.4,0.00,,35
+WB2,cold store,23 and 24,x,-30.00,268.7,280.4,0.00,,35
+WB2,cold store,23 and 24,x,-1.45,268.7,280.4,0.09,D-23-11 D-24-114,35
+WB2,cold store,23 and 24,y,280.55,-42.0,15.5,0.06,,35
+WB2,cold store,23 and 24,y,280.55,30.5,42.0,0.00,,35
+WB3,cold store,23,x,-41.65,281.1,288.9,0.00,,50
+WB3,cold store,23,x,-41.65,301.6,325.4,0.00,,50
+WB3,cold store,23,x,-11.75,279.0,280.4,0.00,,50
+WB3,cold store,23,x,-4.00,281.0,326.0,0.04,D-23-226,50
+WB3,cold store,23,x,-1.50,268.7,281.0,0.09,D-23-11,50
+WB3,cold store,23,x,1.50,268.7,281.0,0.09,D-23-12,50
+WB3,cold store,23,x,4.00,281.0,326.0,0.04,D-23-225,50
+WB3,cold store,23,x,7.59,273.9,280.4,0.00,,50
+WB3,cold store,23,x,41.65,281.1,288.9,0.00,,50
+WB3,cold store,23,x,41.65,301.6,325.4,0.00,,50
+WB3,cold store,23,y,280.55,-42.0,-32.5,0.00,,50
+WB3,cold store,23,y,280.55,-12.0,12.0,0.00,,50
+WB3,cold store,23,y,280.55,32.5,42.0,0.00,,50
+WB3,cold store,24,x,-41.65,281.1,288.9,0.00,,50
+WB3,cold store,24,x,-41.65,301.6,325.4,0.00,,50
+WB3,cold store,24,x,-10.55,276.4,280.4,0.00,,50
+WB3,cold store,24,x,-4.00,281.0,326.0,0.00,,50
+WB3,cold store,24,x,-1.50,266.0,281.0,0.07,D-24-114,50
+WB3,cold store,24,x,1.50,266.0,281.0,0.07,D-24-113,50
+WB3,cold store,24,x,4.00,281.0,326.0,0.00,,50
+WB3,cold store,24,x,10.55,276.4,280.4,0.00,,50
+WB3,cold store,24,x,41.65,281.1,288.9,0.00,,50
+WB3,cold store,24,x,41.65,301.6,325.4,0.00,,50
+WB3,cold store,24,y,280.55,-42.0,-32.5,0.00,,50
+WB3,cold store,24,y,280.55,-12.0,12.0,0.00,,50
+WB3,cold store,24,y,280.55,32.5,42.0,0.00,,50
+WB3,"cold store, under the wells",25,y,281.00,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,281.00,-4.0,-40.5,0.02,crawl hole at x -22.25,50
+WB3,"cold store, under the wells",25,y,288.12,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,288.12,-4.0,-40.5,0.02,crawl hole at x -22.25,50
+WB3,"cold store, under the wells",25,y,295.25,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,295.25,-4.0,-40.5,0.02,crawl hole at x -22.25,50
+WB3,"cold store, under the wells",25,y,302.38,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,302.38,-4.0,-40.5,0.02,crawl hole at x -22.25,50
+WB3,"cold store, under the wells",25,y,309.50,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,309.50,-4.0,-40.5,0.02,crawl hole at x -22.25,50
+WB3,"cold store, under the wells",25,y,317.50,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,317.50,-4.0,-40.5,0.02,crawl hole at x -22.25,50
+WB3,"cold store, under the wells",25,y,321.75,4.0,40.5,0.02,crawl hole at x 22.25,50
+WB3,"cold store, under the wells",25,y,321.75,-4.0,-40.5,0.02,crawl hole at x -22.25,50

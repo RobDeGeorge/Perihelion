@@ -1,0 +1,4 @@
+from h,to h,kW,state,what is off,t hydrogen
+0.0,1.0,8124,"All that is essential, two chillers wait","Class 4 is off, chillers CH-24-2 and CH-24-3 wait for a generator set. The crew starts a set again",0.44
+1.0,24.0,6863,Chillers down,"Steps 2 and 3: kitchens, laundries, three of four chillers",8.62
+24.0,72.0,3374,"Life safety, critical, fans",Step 4 but for fans and heating water. No fire pump runs,8.84

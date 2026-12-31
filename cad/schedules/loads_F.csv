@@ -1,0 +1,162 @@
+tag,name,room,deck,kw,volts,phases,essential,side,motor
+WFP-SPB1A,"Pump of the wet smoke filter at SXF-26-SPB1A, runs with the fan",,26,7.5,480,3,life safety,A,yes
+WFP-SPB1B,"Pump of the wet smoke filter at SXF-26-SPB1B, runs with the fan",,26,7.5,480,3,life safety,B,yes
+WFP-SPB2A,"Pump of the wet smoke filter at SXF-26-SPB2A, runs with the fan",,26,7.5,480,3,life safety,A,yes
+WFP-SPB2B,"Pump of the wet smoke filter at SXF-26-SPB2B, runs with the fan",,26,7.5,480,3,life safety,B,yes
+WFP-NAC1A,"Pump of the wet smoke filter at SXF-32-NAC1A, runs with the fan",,32,7.5,480,3,life safety,A,yes
+WFP-NAC1B,"Pump of the wet smoke filter at SXF-32-NAC1B, runs with the fan",,32,7.5,480,3,life safety,B,yes
+WFP-NAC2A,"Pump of the wet smoke filter at SXF-32-NAC2A, runs with the fan",,32,7.5,480,3,life safety,A,yes
+WFP-NAC2B,"Pump of the wet smoke filter at SXF-32-NAC2B, runs with the fan",,32,7.5,480,3,life safety,B,yes
+WFP-TNK1A,"Pump of the wet smoke filter at SXF-22-TNK1A, runs with the fan",,22,2.2,480,3,life safety,A,yes
+WFP-TNK1B,"Pump of the wet smoke filter at SXF-22-TNK1B, runs with the fan",,22,2.2,480,3,life safety,B,yes
+WFP-TNK2A,"Pump of the wet smoke filter at SXF-22-TNK2A, runs with the fan",,22,2.2,480,3,life safety,A,yes
+WFP-TNK2B,"Pump of the wet smoke filter at SXF-22-TNK2B, runs with the fan",,22,2.2,480,3,life safety,B,yes
+WFP-PLT1A,"Pump of the wet smoke filter at SXF-15-PLT1A, runs with the fan",,15,7.5,480,3,life safety,A,yes
+WFP-PLT1B,"Pump of the wet smoke filter at SXF-15-PLT1B, runs with the fan",,15,7.5,480,3,life safety,B,yes
+WFP-PLT2A,"Pump of the wet smoke filter at SXF-15-PLT2A, runs with the fan",,15,7.5,480,3,life safety,A,yes
+WFP-PLT2B,"Pump of the wet smoke filter at SXF-15-PLT2B, runs with the fan",,15,7.5,480,3,life safety,B,yes
+WFP-HLD1A,"Pump of the wet smoke filter at SXF-23-HLD1A, runs with the fan",,23,7.5,480,3,life safety,A,yes
+WFP-HLD1B,"Pump of the wet smoke filter at SXF-23-HLD1B, runs with the fan",,23,7.5,480,3,life safety,B,yes
+WFP-ENH1A,"Pump of the wet smoke filter at SXF-23-ENH1A, runs with the fan",,23,7.5,480,3,life safety,A,yes
+WFP-ENH1B,"Pump of the wet smoke filter at SXF-23-ENH1B, runs with the fan",,23,7.5,480,3,life safety,B,yes
+WFP-ENH2A,"Pump of the wet smoke filter at SXF-23-ENH2A, runs with the fan",,23,7.5,480,3,life safety,A,yes
+WFP-ENH2B,"Pump of the wet smoke filter at SXF-23-ENH2B, runs with the fan",,23,7.5,480,3,life safety,B,yes
+WFP-VEH1A,"Pump of the wet smoke filter at SXF-29-VEH1A, runs with the fan",,29,7.5,480,3,life safety,A,yes
+WFP-VEH1B,"Pump of the wet smoke filter at SXF-29-VEH1B, runs with the fan",,29,7.5,480,3,life safety,B,yes
+WFP-VEH2A,"Pump of the wet smoke filter at SXF-29-VEH2A, runs with the fan",,29,7.5,480,3,life safety,A,yes
+WFP-VEH2B,"Pump of the wet smoke filter at SXF-29-VEH2B, runs with the fan",,29,7.5,480,3,life safety,B,yes
+WFP-FAB1A,"Pump of the wet smoke filter at SXF-23-FAB1A, runs with the fan",,23,7.5,480,3,life safety,A,yes
+WFP-FAB1B,"Pump of the wet smoke filter at SXF-23-FAB1B, runs with the fan",,23,7.5,480,3,life safety,B,yes
+WFP-FST1A,"Pump of the wet smoke filter at SXF-29-FST1A, runs with the fan",,29,7.5,480,3,life safety,A,yes
+WFP-FST1B,"Pump of the wet smoke filter at SXF-29-FST1B, runs with the fan",,29,7.5,480,3,life safety,B,yes
+WFP-CSTA,"Pump of the wet smoke filter at SXF-29-CSTA, runs with the fan",,29,7.5,480,3,life safety,A,yes
+WFP-CSTB,"Pump of the wet smoke filter at SXF-29-CSTB, runs with the fan",,29,7.5,480,3,life safety,B,yes
+WFP-CSTC,"Pump of the wet smoke filter at SXF-29-CSTC, runs with the fan",,29,7.5,480,3,life safety,C,yes
+WFP-CSTD,"Pump of the wet smoke filter at SXF-29-CSTD, runs with the fan",,29,7.5,480,3,life safety,D,yes
+PA-25-1,"Water valve of the sensor bay, starboard",23,23,0.1,120,1,life safety,A,no
+PA-25-2,"Water valve of the sensor bay, port",23,23,0.1,120,1,life safety,B,no
+FV-22-S001,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,A,yes
+FV-22-S002,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,A,yes
+FV-22-S003,"Motor valve DN 300, hall fire main: to the spine",,22,1.1,480,3,life safety,A,yes
+FV-22-S004,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,A,yes
+FV-22-S005,"Motor valve DN 300, hall fire main: tie, spine",,22,1.1,480,3,life safety,A,yes
+FV-22-S006,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,A,yes
+FV-22-S007,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,A,yes
+FV-22-S008,"Motor valve DN 300, hall fire main: to the spine",,22,1.1,480,3,life safety,A,yes
+FV-22-S009,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,A,yes
+FV-22-S010,"Motor valve DN 200, hall fire main: fabrication hall, side",,22,0.75,480,3,life safety,A,yes
+FV-22-S011,"Motor valve DN 250, hall fire main: tie, fabrication hall",,22,0.75,480,3,life safety,A,yes
+FV-22-S012,"Motor valve DN 300, hall fire main: down",,29,1.1,480,3,life safety,A,yes
+FV-22-S013,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,A,yes
+FV-22-S014,"Motor valve DN 250, hall fire main: tie, fore stores",,29,0.75,480,3,life safety,A,yes
+FV-22-S015,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S016,"Motor valve DN 300, hall fire main: down",,22,1.1,480,3,life safety,A,yes
+FV-22-S017,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,A,yes
+FV-22-S018,"Motor valve DN 200, hall fire main: fabrication hall, side",,22,0.75,480,3,life safety,A,yes
+FV-22-S019,"Motor valve DN 200, hall fire main: discharge FP-22-1",,22,0.75,480,3,life safety,A,yes
+FV-22-S020,"Motor valve DN 300, hall fire main: collector",,22,1.1,480,3,life safety,A,yes
+FV-22-S021,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,A,yes
+FV-22-S022,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,A,yes
+FV-22-S023,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S024,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S025,"Motor valve DN 200, hall fire main: discharge FP-22-2",,22,0.75,480,3,life safety,A,yes
+FV-22-S026,"Motor valve DN 300, hall fire main: collector",,22,1.1,480,3,life safety,A,yes
+FV-22-S027,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,A,yes
+FV-22-S028,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,A,yes
+FV-22-S029,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S030,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S031,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,A,yes
+FV-22-S032,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,A,yes
+FV-22-S033,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,A,yes
+FV-22-S034,"Motor valve DN 150, hall fire main: cold store",,29,0.75,480,3,life safety,A,yes
+FV-22-S035,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S036,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,A,yes
+FV-22-S037,"Motor valve DN 250, hall fire main: cargo hold, aft",,22,0.75,480,3,life safety,A,yes
+FV-22-S038,"Motor valve DN 250, hall fire main: cargo hold, aft",,22,0.75,480,3,life safety,A,yes
+FV-22-S039,"Motor valve DN 250, hall fire main: cargo hold, aft",,22,0.75,480,3,life safety,A,yes
+FV-22-S040,"Motor valve DN 250, hall fire main: cargo hold, forward",,22,0.75,480,3,life safety,A,yes
+FV-22-S041,"Motor valve DN 250, hall fire main: tie, cargo hold",,22,0.75,480,3,life safety,A,yes
+FV-22-P001,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,B,yes
+FV-22-M001,"Motor valve DN 300, hall fire main: tie, aft end of the spine",,22,1.1,480,3,life safety,A,yes
+FV-22-P002,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,B,yes
+FV-22-P003,"Motor valve DN 300, hall fire main: to the spine",,22,1.1,480,3,life safety,B,yes
+FV-22-P004,"Motor valve DN 300, hall fire main: spine cargo bay",,22,1.1,480,3,life safety,B,yes
+FV-22-P005,"Motor valve DN 300, hall fire main: tie, spine",,22,1.1,480,3,life safety,B,yes
+FV-22-M002,"Motor valve DN 300, hall fire main: tie, spine",,22,1.1,480,3,life safety,A,yes
+FV-22-P006,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,B,yes
+FV-22-P007,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,B,yes
+FV-22-P008,"Motor valve DN 300, hall fire main: to the spine",,22,1.1,480,3,life safety,B,yes
+FV-22-P009,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,B,yes
+FV-22-P010,"Motor valve DN 200, hall fire main: fabrication hall, side",,22,0.75,480,3,life safety,B,yes
+FV-22-P011,"Motor valve DN 250, hall fire main: tie, fabrication hall",,22,0.75,480,3,life safety,B,yes
+FV-22-M003,"Motor valve DN 250, hall fire main: tie, fabrication hall",,22,0.75,480,3,life safety,A,yes
+FV-22-P012,"Motor valve DN 300, hall fire main: down",,29,1.1,480,3,life safety,B,yes
+FV-22-P013,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,B,yes
+FV-22-P014,"Motor valve DN 250, hall fire main: tie, fore stores",,29,0.75,480,3,life safety,B,yes
+FV-22-M004,"Motor valve DN 250, hall fire main: tie, fore stores",,29,0.75,480,3,life safety,A,yes
+FV-22-P015,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-P016,"Motor valve DN 300, hall fire main: down",,22,1.1,480,3,life safety,B,yes
+FV-22-P017,"Motor valve DN 250, hall fire main: fabrication hall",,22,0.75,480,3,life safety,B,yes
+FV-22-P018,"Motor valve DN 200, hall fire main: fabrication hall, side",,22,0.75,480,3,life safety,B,yes
+FV-22-M005,"Motor valve DN 200, hall fire main: tie, fabrication hall, forward",,22,0.75,480,3,life safety,A,yes
+FV-22-P019,"Motor valve DN 200, hall fire main: discharge FP-22-3",,22,0.75,480,3,life safety,B,yes
+FV-22-P020,"Motor valve DN 300, hall fire main: collector",,22,1.1,480,3,life safety,B,yes
+FV-22-P021,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,B,yes
+FV-22-P022,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,B,yes
+FV-22-P023,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-P024,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-P025,"Motor valve DN 200, hall fire main: discharge FP-22-4",,22,0.75,480,3,life safety,B,yes
+FV-22-P026,"Motor valve DN 300, hall fire main: collector",,22,1.1,480,3,life safety,B,yes
+FV-22-P027,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,B,yes
+FV-22-P028,"Motor valve DN 300, hall fire main: to the main",,22,1.1,480,3,life safety,B,yes
+FV-22-P029,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-P030,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-M006,"Motor valve DN 250, hall fire main: tie, vehicle hold",,29,0.75,480,3,life safety,A,yes
+FV-22-P031,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,B,yes
+FV-22-P032,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,B,yes
+FV-22-P033,"Motor valve DN 250, hall fire main: vehicle hold",,29,0.75,480,3,life safety,B,yes
+FV-22-P034,"Motor valve DN 150, hall fire main: cold store",,29,0.75,480,3,life safety,B,yes
+FV-22-P035,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-P036,"Motor valve DN 300, hall fire main: main",,22,1.1,480,3,life safety,B,yes
+FV-22-P037,"Motor valve DN 250, hall fire main: cargo hold, aft",,22,0.75,480,3,life safety,B,yes
+FV-22-P038,"Motor valve DN 250, hall fire main: cargo hold, aft",,22,0.75,480,3,life safety,B,yes
+FV-22-P039,"Motor valve DN 250, hall fire main: cargo hold, aft",,22,0.75,480,3,life safety,B,yes
+FV-22-P040,"Motor valve DN 250, hall fire main: cargo hold, forward",,22,0.75,480,3,life safety,B,yes
+FV-22-P041,"Motor valve DN 250, hall fire main: tie, cargo hold",,22,0.75,480,3,life safety,B,yes
+FV-22-M007,"Motor valve DN 250, hall fire main: tie, cargo hold",,22,0.75,480,3,life safety,A,yes
+GR-A1,"Release panel argon and sodium alarm, generator cell A1",,32,0.3,120,1,life safety,A,no
+GR-A2,"Release panel argon and sodium alarm, generator cell A2",,32,0.3,120,1,life safety,A,no
+GR-B1,"Release panel argon and sodium alarm, generator cell B1",,32,0.3,120,1,life safety,B,no
+GR-B2,"Release panel argon and sodium alarm, generator cell B2",,32,0.3,120,1,life safety,B,no
+DPS-32-J,Supply 24 V with battery: detectors of the jump drive hall and nitrogen of the ducts,,32,0.65,120,1,life safety,A,no
+DPS-32-ES,"Supply 24 V with battery: detectors of the energy hall, starboard",,32,0.15000000000000002,120,1,life safety,A,no
+DPS-32-EP,"Supply 24 V with battery: detectors of the energy hall, port",,32,0.15000000000000002,120,1,life safety,B,no
+DPS-23-OA,"Supply 24 V with battery: oxygen detectors of both oxygen rooms, side A; one is enough for all",,23,0.25,120,1,life safety,A,no
+DPS-23-OB,"Supply 24 V with battery: oxygen detectors of both oxygen rooms, side B; one is enough for all",,23,0.25,120,1,life safety,B,no
+DPS-32-SW,Supply 24 V with battery: detectors and nitrogen valves of the four switch rooms,,32,0.2,120,1,life safety,B,no
+PA-23-J,"Pre-action valve, control cab of the jump drive hall",,23,0.1,120,1,life safety,B,no
+GA-06-1,"Gas alarm panel, hydrogen",,6,0.5,120,1,life safety,A+B,no
+GA-06-2,"Gas alarm panel, oxygen",,6,0.5,120,1,life safety,A+B,no
+GA-06-3,"Gas alarm panel, low oxygen in halls V14 to V16",,6,0.5,120,1,life safety,A+B,no
+DV-32-1,"Deluge valve, propellant hall, tank HT-32-1",,32,0.1,120,1,life safety,A+B,no
+DV-32-4,"Deluge valve, propellant hall, tank HT-32-4",,32,0.1,120,1,life safety,A+B,no
+DV-30-1,"Deluge valve, engine hall starboard: thruster and hydrogen valve",,30,0.1,120,1,life safety,A+B,no
+DV-30-2,"Deluge valve, engine hall port: thruster and hydrogen valve",,30,0.1,120,1,life safety,A+B,no
+DV-15-1,"Deluge valve, upper plant: legs of both tanks",,15,0.1,120,1,life safety,A+B,no
+DV-15-2,"Deluge valve, upper plant: pump",,15,0.1,120,1,life safety,A+B,no
+DV-35-1,"Deluge valve, lower plant: pump port",,35,0.1,120,1,life safety,A+B,no
+DV-35-2,"Deluge valve, lower plant: pump starboard",,35,0.1,120,1,life safety,A+B,no
+EHB-30-1,"Spray booster, engine hall starboard (concept), no spark; gravity through a bypass if it fails",,30,3,480,3,life safety,A,yes
+EHB-30-2,"Spray booster, engine hall port (concept), no spark; gravity through a bypass if it fails",,30,3,480,3,life safety,B,yes
+SBP-15-1,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark",,15,55,480,3,life safety,B,yes
+SBP-15-2,"Spray and hose booster, upper engine plant and deck 17 (concept), no spark (standby)",,15,55,480,3,life safety,A,yes
+FP-12-1,"Fire pump, tower",12TC03,12,132,480,3,life safety,A,yes
+FP-12-2,"Fire pump, tower (standby)",12TC03,12,132,480,3,life safety,B,yes
+JP-12-1,"Jockey pump, tower",12TC03,12,2.2,480,3,life safety,A,yes
+MP-12-1A,Water mist pump,12TC03,12,75,480,3,life safety,A,yes
+MP-12-1B,Water mist pump (standby),12TC03,12,75,480,3,life safety,B,yes
+FP-03-1,"Fire pump, reactor housing",03RC03,3,110,480,3,life safety,A,yes
+FP-03-2,"Fire pump, reactor housing (standby)",03RC03,3,110,480,3,life safety,B,yes
+JP-03-1,"Jockey pump, reactor housing",03RC03,3,2.2,480,3,life safety,A,yes
+DPC-36-1,"Air compressor, dry pipes of the hangar",36HV01,36,0.75,480,3,life safety,A,yes
+DPC-36-2,"Air compressor, dry pipes of the hangar (standby)",36HV01,36,0.75,480,3,life safety,B,yes

@@ -1,0 +1,964 @@
+tag,point,kind,unit,note
+MSG-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+MSG-A,Breakers open or closed,network,,
+MSG-A,Relay trip,DI,,alarm
+MSG-A,Arc flash relay trip,DI,,alarm
+MSG-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+MSG-B,Breakers open or closed,network,,
+MSG-B,Relay trip,DI,,alarm
+MSG-B,Arc flash relay trip,DI,,alarm
+TSG-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+TSG-A,Breakers open or closed,network,,
+TSG-A,Relay trip,DI,,alarm
+TSG-A,Arc flash relay trip,DI,,alarm
+TSG-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+TSG-B,Breakers open or closed,network,,
+TSG-B,Relay trip,DI,,alarm
+TSG-B,Arc flash relay trip,DI,,alarm
+USS-U-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-U-A,Breakers open or closed,network,,
+USS-U-A,Relay trip,DI,,alarm
+USS-U-A,Arc flash relay trip,DI,,alarm
+USS-U-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-U-B,Breakers open or closed,network,,
+USS-U-B,Relay trip,DI,,alarm
+USS-U-B,Arc flash relay trip,DI,,alarm
+USS-L-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-L-A,Breakers open or closed,network,,
+USS-L-A,Relay trip,DI,,alarm
+USS-L-A,Arc flash relay trip,DI,,alarm
+USS-L-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-L-B,Breakers open or closed,network,,
+USS-L-B,Relay trip,DI,,alarm
+USS-L-B,Arc flash relay trip,DI,,alarm
+USS-M-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-M-A,Breakers open or closed,network,,
+USS-M-A,Relay trip,DI,,alarm
+USS-M-A,Arc flash relay trip,DI,,alarm
+USS-M-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-M-B,Breakers open or closed,network,,
+USS-M-B,Relay trip,DI,,alarm
+USS-M-B,Arc flash relay trip,DI,,alarm
+USS-C-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-C-A,Breakers open or closed,network,,
+USS-C-A,Relay trip,DI,,alarm
+USS-C-A,Arc flash relay trip,DI,,alarm
+USS-C-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-C-B,Breakers open or closed,network,,
+USS-C-B,Relay trip,DI,,alarm
+USS-C-B,Arc flash relay trip,DI,,alarm
+USS-R-A,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-R-A,Breakers open or closed,network,,
+USS-R-A,Relay trip,DI,,alarm
+USS-R-A,Arc flash relay trip,DI,,alarm
+USS-R-B,"Volts, amps, kW, kWh of each breaker (meter)",network,,Modbus TCP
+USS-R-B,Breakers open or closed,network,,
+USS-R-B,Relay trip,DI,,alarm
+USS-R-B,Arc flash relay trip,DI,,alarm
+TX-U-A,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-U-B,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-L-A,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-L-B,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-M-A,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-M-B,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-C-A,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-C-B,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-R-A,Winding temperature,AI,degC,"alarm 130, trip 150"
+TX-R-B,Winding temperature,AI,degC,"alarm 130, trip 150"
+SSTG-A1,"kW, kvar, volts, frequency",network,,
+SSTG-A1,Bearing and winding temperature,network,degC,
+SSTG-A1,Start and stop,network,,from the power management system only
+SSTG-A2,"kW, kvar, volts, frequency",network,,
+SSTG-A2,Bearing and winding temperature,network,degC,
+SSTG-A2,Start and stop,network,,from the power management system only
+SSTG-B1,"kW, kvar, volts, frequency",network,,
+SSTG-B1,Bearing and winding temperature,network,degC,
+SSTG-B1,Start and stop,network,,from the power management system only
+SSTG-B2,"kW, kvar, volts, frequency",network,,
+SSTG-B2,Bearing and winding temperature,network,degC,
+SSTG-B2,Start and stop,network,,from the power management system only
+EPU-A,Ready,DI,,alarm if not
+EPU-A,kW,AI,kW,
+EPU-A,"Hydrogen in the room, 4 sensors",AI,% LEL,"alarm 10, isolate 25"
+EPU-A,Oxygen in the room,AI,%,alarm 23
+EPU-A,Valves XV-H2 and XV-O2,DO,,close without power; hardwired
+EPU-B,Ready,DI,,alarm if not
+EPU-B,kW,AI,kW,
+EPU-B,"Hydrogen in the room, 4 sensors",AI,% LEL,"alarm 10, isolate 25"
+EPU-B,Oxygen in the room,AI,%,alarm 23
+EPU-B,Valves XV-H2 and XV-O2,DO,,close without power; hardwired
+UPS-U-A,On battery,DI,,alarm
+UPS-U-A,Minutes left,network,min,
+UPS-U-A,Fault,DI,,alarm
+UPS-U-A,Battery room gas,AI,% LEL,alarm 10
+UPS-U-B,On battery,DI,,alarm
+UPS-U-B,Minutes left,network,min,
+UPS-U-B,Fault,DI,,alarm
+UPS-U-B,Battery room gas,AI,% LEL,alarm 10
+UPS-L-A,On battery,DI,,alarm
+UPS-L-A,Minutes left,network,min,
+UPS-L-A,Fault,DI,,alarm
+UPS-L-A,Battery room gas,AI,% LEL,alarm 10
+UPS-L-B,On battery,DI,,alarm
+UPS-L-B,Minutes left,network,min,
+UPS-L-B,Fault,DI,,alarm
+UPS-L-B,Battery room gas,AI,% LEL,alarm 10
+UPS-M-A,On battery,DI,,alarm
+UPS-M-A,Minutes left,network,min,
+UPS-M-A,Fault,DI,,alarm
+UPS-M-A,Battery room gas,AI,% LEL,alarm 10
+UPS-M-B,On battery,DI,,alarm
+UPS-M-B,Minutes left,network,min,
+UPS-M-B,Fault,DI,,alarm
+UPS-M-B,Battery room gas,AI,% LEL,alarm 10
+UPS-R-A,On battery,DI,,alarm
+UPS-R-A,Minutes left,network,min,
+UPS-R-A,Fault,DI,,alarm
+UPS-R-A,Battery room gas,AI,% LEL,alarm 10
+UPS-R-B,On battery,DI,,alarm
+UPS-R-B,Minutes left,network,min,
+UPS-R-B,Fault,DI,,alarm
+UPS-R-B,Battery room gas,AI,% LEL,alarm 10
+HB-03-A,kW and kWh,network,kW,Modbus TCP
+HB-03-A,"Main, tie and shed contactor state",DI,,
+HB-03-A,Shed class 4,DO,,from the power management system
+HB-03-B,kW and kWh,network,kW,Modbus TCP
+HB-03-B,"Main, tie and shed contactor state",DI,,
+HB-03-B,Shed class 4,DO,,from the power management system
+CB-03,Transfer switch position,DI,,
+CB-03,Other supply available,DI,,alarm if not
+LM-03-A,Transfer switch position,DI,,
+LM-03-A,Other supply available,DI,,alarm if not
+LM-03-B,Transfer switch position,DI,,
+LM-03-B,Other supply available,DI,,alarm if not
+HB-03R-A,kW and kWh,network,kW,Modbus TCP
+HB-03R-A,"Main, tie and shed contactor state",DI,,
+HB-03R-A,Shed class 4,DO,,from the power management system
+HB-03R-B,kW and kWh,network,kW,Modbus TCP
+HB-03R-B,"Main, tie and shed contactor state",DI,,
+HB-03R-B,Shed class 4,DO,,from the power management system
+CB-03R,Transfer switch position,DI,,
+CB-03R,Other supply available,DI,,alarm if not
+LM-03R-A,Transfer switch position,DI,,
+LM-03R-A,Other supply available,DI,,alarm if not
+LM-03R-B,Transfer switch position,DI,,
+LM-03R-B,Other supply available,DI,,alarm if not
+HB-03RD-A,kW and kWh,network,kW,Modbus TCP
+HB-03RD-A,"Main, tie and shed contactor state",DI,,
+HB-03RD-A,Shed class 4,DO,,from the power management system
+HB-03RD-B,kW and kWh,network,kW,Modbus TCP
+HB-03RD-B,"Main, tie and shed contactor state",DI,,
+HB-03RD-B,Shed class 4,DO,,from the power management system
+CB-03RD,Transfer switch position,DI,,
+CB-03RD,Other supply available,DI,,alarm if not
+LM-03RD-A,Transfer switch position,DI,,
+LM-03RD-A,Other supply available,DI,,alarm if not
+HB-04-A,kW and kWh,network,kW,Modbus TCP
+HB-04-A,"Main, tie and shed contactor state",DI,,
+HB-04-A,Shed class 4,DO,,from the power management system
+HB-04-B,kW and kWh,network,kW,Modbus TCP
+HB-04-B,"Main, tie and shed contactor state",DI,,
+HB-04-B,Shed class 4,DO,,from the power management system
+CB-04,Transfer switch position,DI,,
+CB-04,Other supply available,DI,,alarm if not
+LM-04-A,Transfer switch position,DI,,
+LM-04-A,Other supply available,DI,,alarm if not
+LM-04-B,Transfer switch position,DI,,
+LM-04-B,Other supply available,DI,,alarm if not
+HB-04R-A,kW and kWh,network,kW,Modbus TCP
+HB-04R-A,"Main, tie and shed contactor state",DI,,
+HB-04R-A,Shed class 4,DO,,from the power management system
+HB-04R-B,kW and kWh,network,kW,Modbus TCP
+HB-04R-B,"Main, tie and shed contactor state",DI,,
+HB-04R-B,Shed class 4,DO,,from the power management system
+CB-04R,Transfer switch position,DI,,
+CB-04R,Other supply available,DI,,alarm if not
+LM-04R-A,Transfer switch position,DI,,
+LM-04R-A,Other supply available,DI,,alarm if not
+LM-04R-B,Transfer switch position,DI,,
+LM-04R-B,Other supply available,DI,,alarm if not
+HB-04RD-A,kW and kWh,network,kW,Modbus TCP
+HB-04RD-A,"Main, tie and shed contactor state",DI,,
+HB-04RD-A,Shed class 4,DO,,from the power management system
+HB-04RD-B,kW and kWh,network,kW,Modbus TCP
+HB-04RD-B,"Main, tie and shed contactor state",DI,,
+HB-04RD-B,Shed class 4,DO,,from the power management system
+CB-04RD,Transfer switch position,DI,,
+CB-04RD,Other supply available,DI,,alarm if not
+LM-04RD-A,Transfer switch position,DI,,
+LM-04RD-A,Other supply available,DI,,alarm if not
+LM-04RD-B,Transfer switch position,DI,,
+LM-04RD-B,Other supply available,DI,,alarm if not
+HB-05-A,kW and kWh,network,kW,Modbus TCP
+HB-05-A,"Main, tie and shed contactor state",DI,,
+HB-05-A,Shed class 4,DO,,from the power management system
+HB-05-B,kW and kWh,network,kW,Modbus TCP
+HB-05-B,"Main, tie and shed contactor state",DI,,
+HB-05-B,Shed class 4,DO,,from the power management system
+CB-05,Transfer switch position,DI,,
+CB-05,Other supply available,DI,,alarm if not
+LM-05-A,Transfer switch position,DI,,
+LM-05-A,Other supply available,DI,,alarm if not
+LM-05-B,Transfer switch position,DI,,
+LM-05-B,Other supply available,DI,,alarm if not
+HB-05R-A,kW and kWh,network,kW,Modbus TCP
+HB-05R-A,"Main, tie and shed contactor state",DI,,
+HB-05R-A,Shed class 4,DO,,from the power management system
+HB-05R-B,kW and kWh,network,kW,Modbus TCP
+HB-05R-B,"Main, tie and shed contactor state",DI,,
+HB-05R-B,Shed class 4,DO,,from the power management system
+CB-05R,Transfer switch position,DI,,
+CB-05R,Other supply available,DI,,alarm if not
+LM-05R-A,Transfer switch position,DI,,
+LM-05R-A,Other supply available,DI,,alarm if not
+LM-05R-B,Transfer switch position,DI,,
+LM-05R-B,Other supply available,DI,,alarm if not
+HB-05RD-A,kW and kWh,network,kW,Modbus TCP
+HB-05RD-A,"Main, tie and shed contactor state",DI,,
+HB-05RD-A,Shed class 4,DO,,from the power management system
+HB-05RD-B,kW and kWh,network,kW,Modbus TCP
+HB-05RD-B,"Main, tie and shed contactor state",DI,,
+HB-05RD-B,Shed class 4,DO,,from the power management system
+CB-05RD,Transfer switch position,DI,,
+CB-05RD,Other supply available,DI,,alarm if not
+LM-05RD-A,Transfer switch position,DI,,
+LM-05RD-A,Other supply available,DI,,alarm if not
+LM-05RD-B,Transfer switch position,DI,,
+LM-05RD-B,Other supply available,DI,,alarm if not
+HB-06-A,kW and kWh,network,kW,Modbus TCP
+HB-06-A,"Main, tie and shed contactor state",DI,,
+HB-06-A,Shed class 4,DO,,from the power management system
+HB-06-B,kW and kWh,network,kW,Modbus TCP
+HB-06-B,"Main, tie and shed contactor state",DI,,
+HB-06-B,Shed class 4,DO,,from the power management system
+CB-06,Transfer switch position,DI,,
+CB-06,Other supply available,DI,,alarm if not
+LM-06-A,Transfer switch position,DI,,
+LM-06-A,Other supply available,DI,,alarm if not
+LM-06-B,Transfer switch position,DI,,
+LM-06-B,Other supply available,DI,,alarm if not
+HB-06R-A,kW and kWh,network,kW,Modbus TCP
+HB-06R-A,"Main, tie and shed contactor state",DI,,
+HB-06R-A,Shed class 4,DO,,from the power management system
+HB-06R-B,kW and kWh,network,kW,Modbus TCP
+HB-06R-B,"Main, tie and shed contactor state",DI,,
+HB-06R-B,Shed class 4,DO,,from the power management system
+CB-06R,Transfer switch position,DI,,
+CB-06R,Other supply available,DI,,alarm if not
+LM-06R-A,Transfer switch position,DI,,
+LM-06R-A,Other supply available,DI,,alarm if not
+LM-06R-B,Transfer switch position,DI,,
+LM-06R-B,Other supply available,DI,,alarm if not
+LMV-06R-A,Transfer switch position,DI,,
+LMV-06R-A,Other supply available,DI,,alarm if not
+LMV-06R-B,Transfer switch position,DI,,
+LMV-06R-B,Other supply available,DI,,alarm if not
+HB-06RD-A,kW and kWh,network,kW,Modbus TCP
+HB-06RD-A,"Main, tie and shed contactor state",DI,,
+HB-06RD-A,Shed class 4,DO,,from the power management system
+HB-06RD-B,kW and kWh,network,kW,Modbus TCP
+HB-06RD-B,"Main, tie and shed contactor state",DI,,
+HB-06RD-B,Shed class 4,DO,,from the power management system
+CB-06RD,Transfer switch position,DI,,
+CB-06RD,Other supply available,DI,,alarm if not
+LM-06RD-A,Transfer switch position,DI,,
+LM-06RD-A,Other supply available,DI,,alarm if not
+LM-06RD-B,Transfer switch position,DI,,
+LM-06RD-B,Other supply available,DI,,alarm if not
+HB-07-A,kW and kWh,network,kW,Modbus TCP
+HB-07-A,"Main, tie and shed contactor state",DI,,
+HB-07-A,Shed class 4,DO,,from the power management system
+HB-07-B,kW and kWh,network,kW,Modbus TCP
+HB-07-B,"Main, tie and shed contactor state",DI,,
+HB-07-B,Shed class 4,DO,,from the power management system
+CB-07,Transfer switch position,DI,,
+CB-07,Other supply available,DI,,alarm if not
+LM-07-A,Transfer switch position,DI,,
+LM-07-A,Other supply available,DI,,alarm if not
+LM-07-B,Transfer switch position,DI,,
+LM-07-B,Other supply available,DI,,alarm if not
+HB-08-A,kW and kWh,network,kW,Modbus TCP
+HB-08-A,"Main, tie and shed contactor state",DI,,
+HB-08-A,Shed class 4,DO,,from the power management system
+HB-08-B,kW and kWh,network,kW,Modbus TCP
+HB-08-B,"Main, tie and shed contactor state",DI,,
+HB-08-B,Shed class 4,DO,,from the power management system
+CB-08,Transfer switch position,DI,,
+CB-08,Other supply available,DI,,alarm if not
+LM-08-A,Transfer switch position,DI,,
+LM-08-A,Other supply available,DI,,alarm if not
+LM-08-B,Transfer switch position,DI,,
+LM-08-B,Other supply available,DI,,alarm if not
+HB-09-A,kW and kWh,network,kW,Modbus TCP
+HB-09-A,"Main, tie and shed contactor state",DI,,
+HB-09-A,Shed class 4,DO,,from the power management system
+HB-09-B,kW and kWh,network,kW,Modbus TCP
+HB-09-B,"Main, tie and shed contactor state",DI,,
+HB-09-B,Shed class 4,DO,,from the power management system
+CB-09,Transfer switch position,DI,,
+CB-09,Other supply available,DI,,alarm if not
+LM-09-A,Transfer switch position,DI,,
+LM-09-A,Other supply available,DI,,alarm if not
+LM-09-B,Transfer switch position,DI,,
+LM-09-B,Other supply available,DI,,alarm if not
+HB-10-A,kW and kWh,network,kW,Modbus TCP
+HB-10-A,"Main, tie and shed contactor state",DI,,
+HB-10-A,Shed class 4,DO,,from the power management system
+HB-10-B,kW and kWh,network,kW,Modbus TCP
+HB-10-B,"Main, tie and shed contactor state",DI,,
+HB-10-B,Shed class 4,DO,,from the power management system
+CB-10,Transfer switch position,DI,,
+CB-10,Other supply available,DI,,alarm if not
+LM-10-A,Transfer switch position,DI,,
+LM-10-A,Other supply available,DI,,alarm if not
+LM-10-B,Transfer switch position,DI,,
+LM-10-B,Other supply available,DI,,alarm if not
+HB-11-A,kW and kWh,network,kW,Modbus TCP
+HB-11-A,"Main, tie and shed contactor state",DI,,
+HB-11-A,Shed class 4,DO,,from the power management system
+HB-11-B,kW and kWh,network,kW,Modbus TCP
+HB-11-B,"Main, tie and shed contactor state",DI,,
+HB-11-B,Shed class 4,DO,,from the power management system
+CB-11,Transfer switch position,DI,,
+CB-11,Other supply available,DI,,alarm if not
+LM-11-A,Transfer switch position,DI,,
+LM-11-A,Other supply available,DI,,alarm if not
+LM-11-B,Transfer switch position,DI,,
+LM-11-B,Other supply available,DI,,alarm if not
+HB-12-A,kW and kWh,network,kW,Modbus TCP
+HB-12-A,"Main, tie and shed contactor state",DI,,
+HB-12-A,Shed class 4,DO,,from the power management system
+HB-12-B,kW and kWh,network,kW,Modbus TCP
+HB-12-B,"Main, tie and shed contactor state",DI,,
+HB-12-B,Shed class 4,DO,,from the power management system
+CB-12,Transfer switch position,DI,,
+CB-12,Other supply available,DI,,alarm if not
+LM-12-A,Transfer switch position,DI,,
+LM-12-A,Other supply available,DI,,alarm if not
+LM-12-B,Transfer switch position,DI,,
+LM-12-B,Other supply available,DI,,alarm if not
+HB-13-A,kW and kWh,network,kW,Modbus TCP
+HB-13-A,"Main, tie and shed contactor state",DI,,
+HB-13-A,Shed class 4,DO,,from the power management system
+HB-13-B,kW and kWh,network,kW,Modbus TCP
+HB-13-B,"Main, tie and shed contactor state",DI,,
+HB-13-B,Shed class 4,DO,,from the power management system
+CB-13,Transfer switch position,DI,,
+CB-13,Other supply available,DI,,alarm if not
+LM-13-A,Transfer switch position,DI,,
+LM-13-A,Other supply available,DI,,alarm if not
+LM-13-B,Transfer switch position,DI,,
+LM-13-B,Other supply available,DI,,alarm if not
+HB-23-A,kW and kWh,network,kW,Modbus TCP
+HB-23-A,"Main, tie and shed contactor state",DI,,
+HB-23-A,Shed class 4,DO,,from the power management system
+HB-23-B,kW and kWh,network,kW,Modbus TCP
+HB-23-B,"Main, tie and shed contactor state",DI,,
+HB-23-B,Shed class 4,DO,,from the power management system
+CB-23,Transfer switch position,DI,,
+CB-23,Other supply available,DI,,alarm if not
+LM-23-A,Transfer switch position,DI,,
+LM-23-A,Other supply available,DI,,alarm if not
+LM-23-B,Transfer switch position,DI,,
+LM-23-B,Other supply available,DI,,alarm if not
+HB-23D-A,kW and kWh,network,kW,Modbus TCP
+HB-23D-A,"Main, tie and shed contactor state",DI,,
+HB-23D-A,Shed class 4,DO,,from the power management system
+HB-23D-B,kW and kWh,network,kW,Modbus TCP
+HB-23D-B,"Main, tie and shed contactor state",DI,,
+HB-23D-B,Shed class 4,DO,,from the power management system
+CB-23D,Transfer switch position,DI,,
+CB-23D,Other supply available,DI,,alarm if not
+LM-23D-A,Transfer switch position,DI,,
+LM-23D-A,Other supply available,DI,,alarm if not
+LM-23D-B,Transfer switch position,DI,,
+LM-23D-B,Other supply available,DI,,alarm if not
+HB-23E-A,kW and kWh,network,kW,Modbus TCP
+HB-23E-A,"Main, tie and shed contactor state",DI,,
+HB-23E-A,Shed class 4,DO,,from the power management system
+HB-23E-B,kW and kWh,network,kW,Modbus TCP
+HB-23E-B,"Main, tie and shed contactor state",DI,,
+HB-23E-B,Shed class 4,DO,,from the power management system
+CB-23E,Transfer switch position,DI,,
+CB-23E,Other supply available,DI,,alarm if not
+LM-23E-A,Transfer switch position,DI,,
+LM-23E-A,Other supply available,DI,,alarm if not
+LM-23E-B,Transfer switch position,DI,,
+LM-23E-B,Other supply available,DI,,alarm if not
+HB-23F-A,kW and kWh,network,kW,Modbus TCP
+HB-23F-A,"Main, tie and shed contactor state",DI,,
+HB-23F-A,Shed class 4,DO,,from the power management system
+HB-23F-B,kW and kWh,network,kW,Modbus TCP
+HB-23F-B,"Main, tie and shed contactor state",DI,,
+HB-23F-B,Shed class 4,DO,,from the power management system
+CB-23F,Transfer switch position,DI,,
+CB-23F,Other supply available,DI,,alarm if not
+LM-23F-A,Transfer switch position,DI,,
+LM-23F-A,Other supply available,DI,,alarm if not
+LM-23F-B,Transfer switch position,DI,,
+LM-23F-B,Other supply available,DI,,alarm if not
+HB-23G-A,kW and kWh,network,kW,Modbus TCP
+HB-23G-A,"Main, tie and shed contactor state",DI,,
+HB-23G-A,Shed class 4,DO,,from the power management system
+HB-23G-B,kW and kWh,network,kW,Modbus TCP
+HB-23G-B,"Main, tie and shed contactor state",DI,,
+HB-23G-B,Shed class 4,DO,,from the power management system
+CB-23G,Transfer switch position,DI,,
+CB-23G,Other supply available,DI,,alarm if not
+LM-23G-A,Transfer switch position,DI,,
+LM-23G-A,Other supply available,DI,,alarm if not
+LM-23G-B,Transfer switch position,DI,,
+LM-23G-B,Other supply available,DI,,alarm if not
+HB-23H-A,kW and kWh,network,kW,Modbus TCP
+HB-23H-A,"Main, tie and shed contactor state",DI,,
+HB-23H-A,Shed class 4,DO,,from the power management system
+HB-23H-B,kW and kWh,network,kW,Modbus TCP
+HB-23H-B,"Main, tie and shed contactor state",DI,,
+HB-23H-B,Shed class 4,DO,,from the power management system
+CB-23H,Transfer switch position,DI,,
+CB-23H,Other supply available,DI,,alarm if not
+LM-23H-A,Transfer switch position,DI,,
+LM-23H-A,Other supply available,DI,,alarm if not
+LM-23H-B,Transfer switch position,DI,,
+LM-23H-B,Other supply available,DI,,alarm if not
+HB-23J-A,kW and kWh,network,kW,Modbus TCP
+HB-23J-A,"Main, tie and shed contactor state",DI,,
+HB-23J-A,Shed class 4,DO,,from the power management system
+HB-23J-B,kW and kWh,network,kW,Modbus TCP
+HB-23J-B,"Main, tie and shed contactor state",DI,,
+HB-23J-B,Shed class 4,DO,,from the power management system
+CB-23J,Transfer switch position,DI,,
+CB-23J,Other supply available,DI,,alarm if not
+LM-23J-A,Transfer switch position,DI,,
+LM-23J-A,Other supply available,DI,,alarm if not
+LM-23J-B,Transfer switch position,DI,,
+LM-23J-B,Other supply available,DI,,alarm if not
+HB-24-A,kW and kWh,network,kW,Modbus TCP
+HB-24-A,"Main, tie and shed contactor state",DI,,
+HB-24-A,Shed class 4,DO,,from the power management system
+HB-24-B,kW and kWh,network,kW,Modbus TCP
+HB-24-B,"Main, tie and shed contactor state",DI,,
+HB-24-B,Shed class 4,DO,,from the power management system
+CB-24,Transfer switch position,DI,,
+CB-24,Other supply available,DI,,alarm if not
+LM-24-A,Transfer switch position,DI,,
+LM-24-A,Other supply available,DI,,alarm if not
+LM-24-B,Transfer switch position,DI,,
+LM-24-B,Other supply available,DI,,alarm if not
+HB-24D-A,kW and kWh,network,kW,Modbus TCP
+HB-24D-A,"Main, tie and shed contactor state",DI,,
+HB-24D-A,Shed class 4,DO,,from the power management system
+HB-24D-B,kW and kWh,network,kW,Modbus TCP
+HB-24D-B,"Main, tie and shed contactor state",DI,,
+HB-24D-B,Shed class 4,DO,,from the power management system
+CB-24D,Transfer switch position,DI,,
+CB-24D,Other supply available,DI,,alarm if not
+HB-24E-A,kW and kWh,network,kW,Modbus TCP
+HB-24E-A,"Main, tie and shed contactor state",DI,,
+HB-24E-A,Shed class 4,DO,,from the power management system
+HB-24E-B,kW and kWh,network,kW,Modbus TCP
+HB-24E-B,"Main, tie and shed contactor state",DI,,
+HB-24E-B,Shed class 4,DO,,from the power management system
+CB-24E,Transfer switch position,DI,,
+CB-24E,Other supply available,DI,,alarm if not
+HB-24F-A,kW and kWh,network,kW,Modbus TCP
+HB-24F-A,"Main, tie and shed contactor state",DI,,
+HB-24F-A,Shed class 4,DO,,from the power management system
+HB-24F-B,kW and kWh,network,kW,Modbus TCP
+HB-24F-B,"Main, tie and shed contactor state",DI,,
+HB-24F-B,Shed class 4,DO,,from the power management system
+CB-24F,Transfer switch position,DI,,
+CB-24F,Other supply available,DI,,alarm if not
+LM-24F-A,Transfer switch position,DI,,
+LM-24F-A,Other supply available,DI,,alarm if not
+LM-24F-B,Transfer switch position,DI,,
+LM-24F-B,Other supply available,DI,,alarm if not
+HB-24G-A,kW and kWh,network,kW,Modbus TCP
+HB-24G-A,"Main, tie and shed contactor state",DI,,
+HB-24G-A,Shed class 4,DO,,from the power management system
+HB-24G-B,kW and kWh,network,kW,Modbus TCP
+HB-24G-B,"Main, tie and shed contactor state",DI,,
+HB-24G-B,Shed class 4,DO,,from the power management system
+CB-24G,Transfer switch position,DI,,
+CB-24G,Other supply available,DI,,alarm if not
+LM-24G-A,Transfer switch position,DI,,
+LM-24G-A,Other supply available,DI,,alarm if not
+LM-24G-B,Transfer switch position,DI,,
+LM-24G-B,Other supply available,DI,,alarm if not
+HB-24H-A,kW and kWh,network,kW,Modbus TCP
+HB-24H-A,"Main, tie and shed contactor state",DI,,
+HB-24H-A,Shed class 4,DO,,from the power management system
+HB-24H-B,kW and kWh,network,kW,Modbus TCP
+HB-24H-B,"Main, tie and shed contactor state",DI,,
+HB-24H-B,Shed class 4,DO,,from the power management system
+CB-24H,Transfer switch position,DI,,
+CB-24H,Other supply available,DI,,alarm if not
+LM-24H-A,Transfer switch position,DI,,
+LM-24H-A,Other supply available,DI,,alarm if not
+LM-24H-B,Transfer switch position,DI,,
+LM-24H-B,Other supply available,DI,,alarm if not
+HB-24J-A,kW and kWh,network,kW,Modbus TCP
+HB-24J-A,"Main, tie and shed contactor state",DI,,
+HB-24J-A,Shed class 4,DO,,from the power management system
+HB-24J-B,kW and kWh,network,kW,Modbus TCP
+HB-24J-B,"Main, tie and shed contactor state",DI,,
+HB-24J-B,Shed class 4,DO,,from the power management system
+CB-24J,Transfer switch position,DI,,
+CB-24J,Other supply available,DI,,alarm if not
+LM-24J-A,Transfer switch position,DI,,
+LM-24J-A,Other supply available,DI,,alarm if not
+LM-24J-B,Transfer switch position,DI,,
+LM-24J-B,Other supply available,DI,,alarm if not
+HB-35-A,kW and kWh,network,kW,Modbus TCP
+HB-35-A,"Main, tie and shed contactor state",DI,,
+HB-35-A,Shed class 4,DO,,from the power management system
+HB-35-B,kW and kWh,network,kW,Modbus TCP
+HB-35-B,"Main, tie and shed contactor state",DI,,
+HB-35-B,Shed class 4,DO,,from the power management system
+CB-35,Transfer switch position,DI,,
+CB-35,Other supply available,DI,,alarm if not
+LM-35-A,Transfer switch position,DI,,
+LM-35-A,Other supply available,DI,,alarm if not
+LM-35-B,Transfer switch position,DI,,
+LM-35-B,Other supply available,DI,,alarm if not
+HB-36-A,kW and kWh,network,kW,Modbus TCP
+HB-36-A,"Main, tie and shed contactor state",DI,,
+HB-36-A,Shed class 4,DO,,from the power management system
+HB-36-B,kW and kWh,network,kW,Modbus TCP
+HB-36-B,"Main, tie and shed contactor state",DI,,
+HB-36-B,Shed class 4,DO,,from the power management system
+CB-36,Transfer switch position,DI,,
+CB-36,Other supply available,DI,,alarm if not
+LM-36-A,Transfer switch position,DI,,
+LM-36-A,Other supply available,DI,,alarm if not
+LM-36-B,Transfer switch position,DI,,
+LM-36-B,Other supply available,DI,,alarm if not
+HB-38-A,kW and kWh,network,kW,Modbus TCP
+HB-38-A,"Main, tie and shed contactor state",DI,,
+HB-38-A,Shed class 4,DO,,from the power management system
+HB-38-B,kW and kWh,network,kW,Modbus TCP
+HB-38-B,"Main, tie and shed contactor state",DI,,
+HB-38-B,Shed class 4,DO,,from the power management system
+CB-38,Transfer switch position,DI,,
+CB-38,Other supply available,DI,,alarm if not
+LM-38-A,Transfer switch position,DI,,
+LM-38-A,Other supply available,DI,,alarm if not
+LM-38-B,Transfer switch position,DI,,
+LM-38-B,Other supply available,DI,,alarm if not
+AX-24-A,Transfer switch position,DI,,
+AX-24-A,Other supply available,DI,,alarm if not
+AX-24-B,Transfer switch position,DI,,
+AX-24-B,Other supply available,DI,,alarm if not
+CB-03RD-C1,Transfer switch position,DI,,
+CB-03RD-C1,Other supply available,DI,,alarm if not
+CB-05R-C1,Transfer switch position,DI,,
+CB-05R-C1,Other supply available,DI,,alarm if not
+CB-05R-C2,Transfer switch position,DI,,
+CB-05R-C2,Other supply available,DI,,alarm if not
+CB-05RD-C1,Transfer switch position,DI,,
+CB-05RD-C1,Other supply available,DI,,alarm if not
+CB-05RD-C2,Transfer switch position,DI,,
+CB-05RD-C2,Other supply available,DI,,alarm if not
+CB-06-C1,Transfer switch position,DI,,
+CB-06-C1,Other supply available,DI,,alarm if not
+CB-06R-C1,Transfer switch position,DI,,
+CB-06R-C1,Other supply available,DI,,alarm if not
+CB-06RD-C1,Transfer switch position,DI,,
+CB-06RD-C1,Other supply available,DI,,alarm if not
+CB-07-C1,Transfer switch position,DI,,
+CB-07-C1,Other supply available,DI,,alarm if not
+CB-08-C1,Transfer switch position,DI,,
+CB-08-C1,Other supply available,DI,,alarm if not
+CB-09-C1,Transfer switch position,DI,,
+CB-09-C1,Other supply available,DI,,alarm if not
+CB-09-C2,Transfer switch position,DI,,
+CB-09-C2,Other supply available,DI,,alarm if not
+CB-10-C1,Transfer switch position,DI,,
+CB-10-C1,Other supply available,DI,,alarm if not
+CB-10-C2,Transfer switch position,DI,,
+CB-10-C2,Other supply available,DI,,alarm if not
+CB-10-C3,Transfer switch position,DI,,
+CB-10-C3,Other supply available,DI,,alarm if not
+CB-11-C1,Transfer switch position,DI,,
+CB-11-C1,Other supply available,DI,,alarm if not
+CB-12-C1,Transfer switch position,DI,,
+CB-12-C1,Other supply available,DI,,alarm if not
+CB-13-C1,Transfer switch position,DI,,
+CB-13-C1,Other supply available,DI,,alarm if not
+CB-13-C2,Transfer switch position,DI,,
+CB-13-C2,Other supply available,DI,,alarm if not
+CB-23F-C1,Transfer switch position,DI,,
+CB-23F-C1,Other supply available,DI,,alarm if not
+CB-23G-C1,Transfer switch position,DI,,
+CB-23G-C1,Other supply available,DI,,alarm if not
+CB-24-C1,Transfer switch position,DI,,
+CB-24-C1,Other supply available,DI,,alarm if not
+CB-24-C2,Transfer switch position,DI,,
+CB-24-C2,Other supply available,DI,,alarm if not
+CB-24D-C1,Transfer switch position,DI,,
+CB-24D-C1,Other supply available,DI,,alarm if not
+CB-24D-C2,Transfer switch position,DI,,
+CB-24D-C2,Other supply available,DI,,alarm if not
+CB-24F-C1,Transfer switch position,DI,,
+CB-24F-C1,Other supply available,DI,,alarm if not
+CB-24F-C2,Transfer switch position,DI,,
+CB-24F-C2,Other supply available,DI,,alarm if not
+CB-24G-C1,Transfer switch position,DI,,
+CB-24G-C1,Other supply available,DI,,alarm if not
+GL-24EN63,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN63,kW and kWh,network,kW,
+GL-24EN64,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN64,kW and kWh,network,kW,
+GL-24EN71,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN71,kW and kWh,network,kW,
+GL-24EN72,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN72,kW and kWh,network,kW,
+GL-24EN79,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN79,kW and kWh,network,kW,
+GL-24EN80,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN80,kW and kWh,network,kW,
+GL-24EN47,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN47,kW and kWh,network,kW,
+GL-24EN48,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN48,kW and kWh,network,kW,
+GL-24EN65,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN65,kW and kWh,network,kW,
+GL-24EN66,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN66,kW and kWh,network,kW,
+GL-24EN67,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN67,kW and kWh,network,kW,
+GL-24EN68,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN68,kW and kWh,network,kW,
+GL-24EN69,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN69,kW and kWh,network,kW,
+GL-24EN70,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN70,kW and kWh,network,kW,
+GL-24EN81,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN81,kW and kWh,network,kW,
+GL-24EN82,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN82,kW and kWh,network,kW,
+GL-24EN84,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN84,kW and kWh,network,kW,
+GL-24EN85,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN85,kW and kWh,network,kW,
+GL-24EN86,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN86,kW and kWh,network,kW,
+GL-24EN40,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN40,kW and kWh,network,kW,
+GL-24EN41,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN41,kW and kWh,network,kW,
+GL-24EN57,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN57,kW and kWh,network,kW,
+GL-24EN58,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN58,kW and kWh,network,kW,
+GL-24EN59,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN59,kW and kWh,network,kW,
+GL-24EN60,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN60,kW and kWh,network,kW,
+GL-24EN61,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN61,kW and kWh,network,kW,
+GL-24EN62,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN62,kW and kWh,network,kW,
+GL-24EN73,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN73,kW and kWh,network,kW,
+GL-24EN74,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN74,kW and kWh,network,kW,
+GL-24EN75,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN75,kW and kWh,network,kW,
+GL-24EN76,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN76,kW and kWh,network,kW,
+GL-24EN77,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN77,kW and kWh,network,kW,
+GL-24EN78,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN78,kW and kWh,network,kW,
+GL-24EN89,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN89,kW and kWh,network,kW,
+GL-24EN90,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN90,kW and kWh,network,kW,
+GL-24EN93,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN93,kW and kWh,network,kW,
+GL-24EN94,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN94,kW and kWh,network,kW,
+GL-24EN83,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN83,kW and kWh,network,kW,
+GL-24EN101,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN101,kW and kWh,network,kW,
+GL-24EN102,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN102,kW and kWh,network,kW,
+GL-24EN105,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN105,kW and kWh,network,kW,
+GL-24EN106,"Lights on, off and shed",DO,,time program; shed by the power management system
+GL-24EN106,kW and kWh,network,kW,
+LCP-23,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-24,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-13,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-12,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-11,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-10,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-09,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-08,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-07,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-06,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-05,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-04,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-03,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-35,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-36,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-01,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-38,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-29,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-22,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-25,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-15,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-30,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-17,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-21,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-32,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+LCP-14,Lighting control: scenes and faults of the deck,network,,BACnet/SC
+52-HC-A,"Tank cooling, starboard and oxygen: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-HC-A,"Tank cooling, starboard and oxygen: request to run",DI,,from the operator or the plant controls
+52-HC-A,"Tank cooling, starboard and oxygen: free to close",DO,,given to one of the groups at a time; no signal means open
+52-HC-B,"Tank cooling, port: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-HC-B,"Tank cooling, port: request to run",DI,,from the operator or the plant controls
+52-HC-B,"Tank cooling, port: free to close",DO,,given to one of the groups at a time; no signal means open
+52-AF,Arc furnace FAB-23-AF1: breaker closed,DI,,two contacts: hard-wired to the interlock and to the power management
+52-AF,Arc furnace FAB-23-AF1: request to run,DI,,from the operator or the plant controls
+52-AF,Arc furnace FAB-23-AF1: free to close,DO,,given to one of the groups at a time; no signal means open
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: request to run",DI,,from the operator or the plant controls
+52-HP,"Pumps that empty a hangar bay HPD-38-1, 3.6 h a bay: free to close",DO,,given to one of the groups at a time; no signal means open
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715: request to run",DI,,from the operator or the plant controls
+52-OP-A,"Oxygen pump OP-32-1, 1,700 kW: E-715: free to close",DO,,given to one of the groups at a time; no signal means open
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715: breaker closed",DI,,two contacts: hard-wired to the interlock and to the power management
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715: request to run",DI,,from the operator or the plant controls
+52-OP-B,"Oxygen pump OP-32-2, 1,700 kW: E-715: free to close",DO,,given to one of the groups at a time; no signal means open
+IL-23-1,"Interlock of tank cooling, arc furnace, hangar pumps and oxygen pumps: healthy",DI,,"relays in TSG-B and in both cooling switches, two wires on two ways; a broken wire opens the cooling breakers"
+IL-23-1,Interlock: which group has the turn,network,,"cooling, furnace, hangar pumps, oxygen pumps or none"
+LMV-29,Vehicle charging: sum of all chargers,network,kW,"load manager, limit 40 % of the connected load"
+LMV-29,Vehicle charging: limit,network,%,"40 % in normal operation, 0 in step 0"
+LMV-29,Vehicle charging: shed,DO,,"step 0, opens VEH-29-CH1 and CH2 if the manager does not obey in 2 s"
+EPO-32-S,"Propellant hall, starboard: power off",DI,,"hard-wired from GA-06-1 at 1.0 % hydrogen, two of three sensors, and from the push buttons"
+EPO-32-S,"Propellant hall, starboard: all named breakers open",DI,,proof of the trip within 1 s
+PTW-32-S,"Propellant hall, starboard: sockets live",DI,,permit key turned and hydrogen under 0.4 %
+EPO-32-P,"Propellant hall, port: power off",DI,,"hard-wired from GA-06-1 at 1.0 % hydrogen, two of three sensors, and from the push buttons"
+EPO-32-P,"Propellant hall, port: all named breakers open",DI,,proof of the trip within 1 s
+PTW-32-P,"Propellant hall, port: sockets live",DI,,permit key turned and hydrogen under 0.4 %
+EPO-21-O,"Oxygen room, upper: normal lights and pump motors off",DO,,"at 23.5 % oxygen, two of three, from GA-06-2"
+EPO-32-O,"Oxygen room, lower: normal lights and pump motors off",DO,,"at 23.5 % oxygen, two of three, from GA-06-2"
+PTW-35,Cistern: permit key turned,DI,,lights and fans live
+PTW-35,Cistern: power off,DO,,"normal lights, tools and fans, as soon as a dump valve of the reactor leaves its shut stop; emergency lights stay until the key is out"
+BM-32-S,"Bond at the fill coupling, starboard",AI,ohm,over 10 ohm: XV-32-15 and 17 stay shut
+BM-32-P,"Bond at the fill coupling, port",AI,ohm,over 10 ohm: XV-32-16 and 18 stay shut
+BM-32-O,"Bond at the fill coupling, oxygen",AI,ohm,over 10 ohm: XV-32-33 and 34 stay shut
+52-OP-A,OP-32-1: breaker on MSG-A closed,DI,,two contacts: interlock IL-23-1 and power management
+52-OP-A,OP-32-1: free to close,DO,,"only with four sets on, tie closed, furnace, tank cooling and hangar pumps open"
+VSD-OP-32-1,OP-32-1: speed asked,network,%,"from the engine controls, limited by the power management"
+VSD-OP-32-1,"OP-32-1: kW, speed, fault",network,,
+VSD-OP-32-1,OP-32-1: safe stop,BI,,"hard wire of the trips, E-715"
+VSD-OP-32-1,OP-32-1: runs,BI,,to the start permit of the engines of its side
+52-OP-B,OP-32-2: breaker on MSG-B closed,DI,,two contacts: interlock IL-23-1 and power management
+52-OP-B,OP-32-2: free to close,DO,,"only with four sets on, tie closed, furnace, tank cooling and hangar pumps open"
+VSD-OP-32-2,OP-32-2: speed asked,network,%,"from the engine controls, limited by the power management"
+VSD-OP-32-2,"OP-32-2: kW, speed, fault",network,,
+VSD-OP-32-2,OP-32-2: safe stop,BI,,"hard wire of the trips, E-715"
+VSD-OP-32-2,OP-32-2: runs,BI,,to the start permit of the engines of its side
+SHP-29-1,Heat pump of the shield tank may run,DO,,"only while arc furnace, hangar pumps and oxygen pumps stand: IL-23-1, and four sets on or three with the sets under 85 %"
+PMS-F,Only fuel cells run: steps 2 and 3 go off in,network,min,"by itself 60 min after the last set, own clock and contacts at both units; P1 10 min before; a person at the panel can hold it for 60 min, once; not while the blowers of the lead exchangers run fast"
+PMS-F,Step 4 goes off in,network,h,"by order, or by itself after 72 h; P1 10 min before; a person at the panel can hold it for 24 h *, once"
+PMS-F,Only fuel cells run: chillers CH-24-2 and CH-24-3 locked out,DO,,"by wire from the breakers of both units, class 3 comes back in groups of 150 kW without them; free again with the first generator set"
+PMS-1,ONE fuel cell unit alone carries the ship,DI,,by wire from the breakers of both units
+PMS-1,"One unit alone and a fire: supply and return fans, lifts F2 and A2, compressor AC-13-2, sockets and lights of the machine rooms, sockets of risers and electrical rooms, cold rooms, hot water sets and heating water off",DO,,"PMS-1 and FAX-FP-2 in one line of relays, for 1 h; blowers by bay, rule on C-740; not with two units or with a generator set"
+PMS-1,"One unit alone, no fire: supply and return fans 90 %, compressor AC-13-2 off",DO,,"supply and return alike; a fan unit goes back to full over 1,000 ppm in its return air; AC-13-2 starts under 600 kPa"
+PMS-P,Push permit,DO,,"four sets on, tie closed, load under 85 % without the pumps"
+PMS-P,Push limit,network,%,step P of the shedding
+PMS-P,A generator set lost during a push,BI,,by wire from the four generator breakers: steps 0 and 1 and chiller CH-24-4 in 0.3 s
+PMS-P,Safe stop of the push: wire failed and under 58.5 Hz,DO,,second way only; both pumps alike
+CLK-CROP,"Crop lamps: groups 1, 2, 3 on",BI,,"contacts of the feeders GL on four substations; two groups on hold the third one open, by wire"
+CLK-CROP,Crop lamps: order of the groups,DO,,"from the clock of set C, 16 h on and 8 h off"
+RCB-N,Reactor cooling group N: battery charge,network,%,under 90 %: no start of the reactor
+RCB-N,Reactor cooling group N: ready,BI,,"battery, fuel cell, all drives and cables tested: start permit of the reactor, by wire"
+FCR-N,"Fuel cell 25 kW of group N: ready, runs",BI,,
+FCR-N,"Hydrogen in room 06RP06, 3 sensors",AI,% LEL,"alarm 10, valves shut 25"
+RCP-N,"Loop pumps N1 to 4 and stirrers: run, speed, amps",network,,start by themselves when the reactor has stopped and there is no gravity or a loop flows under 5 kg/s
+RCB-S,Reactor cooling group S: battery charge,network,%,under 90 %: no start of the reactor
+RCB-S,Reactor cooling group S: ready,BI,,"battery, fuel cell, all drives and cables tested: start permit of the reactor, by wire"
+FCR-S,"Fuel cell 25 kW of group S: ready, runs",BI,,
+FCR-S,"Hydrogen in room 06RS03, 3 sensors",AI,% LEL,"alarm 10, valves shut 25"
+RCP-S,"Loop pumps S1 to 4 and stirrers: run, speed, amps",network,,start by themselves when the reactor has stopped and there is no gravity or a loop flows under 5 kg/s
+FACP-03,"FACP-03: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-03R,"FACP-03R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-04,"FACP-04: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-04R,"FACP-04R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-05,"FACP-05: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-05R,"FACP-05R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-06,"FACP-06: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-06R,"FACP-06R: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-07,"FACP-07: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-08,"FACP-08: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-09,"FACP-09: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-10,"FACP-10: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-11,"FACP-11: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-12,"FACP-12: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-13,"FACP-13: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-23,"FACP-23: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-24,"FACP-24: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-35,"FACP-35: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-36,"FACP-36: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-17,"FACP-17: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-21,"FACP-21: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+FACP-32,"FACP-32: supply A alive, supply B alive, panel runs on B",BI,,"three contacts of the change-over at the panel; P2 when one supply is lost, P1 when both are; tested every month *"
+LMV-06R-A,"Valve board LMV-06R-A: supply A alive, supply B alive",BI,,valves FV-22 of the hall fire mains and refill valves; P2 when one supply is lost
+LMV-06R-B,"Valve board LMV-06R-B: supply A alive, supply B alive",BI,,valves FV-22 of the hall fire mains and refill valves; P2 when one supply is lost
+IL-NA-1,Cell A1: smoke detector 1 and 2,BI,,from GR-A1
+IL-NA-1,"Cell A1: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-1,Cell A1: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-1,"Trip of set SSTG-A1: pump SNP-A1 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-1,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-1,"Argon: 30 s run, released, held",BI,,from GR-A1
+IL-NA-1,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-1,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-1,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
+IL-NA-1,Trips of the other cells,none,,a cell trips only on its own signals
+DL-A1-1,"Door 1 of cell A1: locked, shut",BI,,cam switches
+DL-A1-1,Door 1 of cell A1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A1-1,Door 1 of cell A1: opened by the bar,BI,,trips the set
+DL-A1-2,"Door 2 of cell A1: locked, shut",BI,,cam switches
+DL-A1-2,Door 2 of cell A1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A1-2,Door 2 of cell A1: opened by the bar,BI,,trips the set
+PTW-A1,Permit to work beside cell A1,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-NA-2,Cell B1: smoke detector 1 and 2,BI,,from GR-B1
+IL-NA-2,"Cell B1: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-2,Cell B1: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-2,"Trip of set SSTG-B1: pump SNP-B1 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-2,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-2,"Argon: 30 s run, released, held",BI,,from GR-B1
+IL-NA-2,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-2,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-2,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
+IL-NA-2,Trips of the other cells,none,,a cell trips only on its own signals
+DL-B1-1,"Door 1 of cell B1: locked, shut",BI,,cam switches
+DL-B1-1,Door 1 of cell B1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B1-1,Door 1 of cell B1: opened by the bar,BI,,trips the set
+DL-B1-2,"Door 2 of cell B1: locked, shut",BI,,cam switches
+DL-B1-2,Door 2 of cell B1: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B1-2,Door 2 of cell B1: opened by the bar,BI,,trips the set
+PTW-B1,Permit to work beside cell B1,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-NA-3,Cell A2: smoke detector 1 and 2,BI,,from GR-A2
+IL-NA-3,"Cell A2: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-3,Cell A2: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-3,"Trip of set SSTG-A2: pump SNP-A2 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-3,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-3,"Argon: 30 s run, released, held",BI,,from GR-A2
+IL-NA-3,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-3,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-3,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
+IL-NA-3,Trips of the other cells,none,,a cell trips only on its own signals
+DL-A2-1,"Door 1 of cell A2: locked, shut",BI,,cam switches
+DL-A2-1,Door 1 of cell A2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A2-1,Door 1 of cell A2: opened by the bar,BI,,trips the set
+DL-A2-2,"Door 2 of cell A2: locked, shut",BI,,cam switches
+DL-A2-2,Door 2 of cell A2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-A2-2,Door 2 of cell A2: opened by the bar,BI,,trips the set
+PTW-A2,Permit to work beside cell A2,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-NA-4,Cell B2: smoke detector 1 and 2,BI,,from GR-B2
+IL-NA-4,"Cell B2: nitrogen of the jacket, three sensors",AI,kPa,two of three low: trip
+IL-NA-4,Cell B2: pressure in the cell,AI,kPa,over 5 kPa: trip
+IL-NA-4,"Trip of set SSTG-B2: pump SNP-B2 stops, sodium valves shut",BI,,"hard wire, no power needed to shut"
+IL-NA-4,Sodium valves at the cell and at the roof shut,BI,,"within 5 s, else alarm"
+IL-NA-4,"Argon: 30 s run, released, held",BI,,from GR-B2
+IL-NA-4,"Speed under 265 turns a minute, two of three",BI,,frees the doors
+IL-NA-4,"Blades, first row, 25 in each of 5 bays: all 125 open, all shut",BI,,"two channels, switches in line for each bay; one blade missing blocks the start"
+IL-NA-4,"Blades, second row, 12 in each of 9 sections: all 108 open, all shut",BI,,the same; argon after either row is shut
+IL-NA-4,Trips of the other cells,none,,a cell trips only on its own signals
+DL-B2-1,"Door 1 of cell B2: locked, shut",BI,,cam switches
+DL-B2-1,Door 1 of cell B2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B2-1,Door 1 of cell B2: opened by the bar,BI,,trips the set
+DL-B2-2,"Door 2 of cell B2: locked, shut",BI,,cam switches
+DL-B2-2,Door 2 of cell B2: free to open,DO,,no signal means locked from outside; the bar inside always opens
+DL-B2-2,Door 2 of cell B2: opened by the bar,BI,,trips the set
+PTW-B2,Permit to work beside cell B2,BI,,key at the panel GR; without it an alarm when a camera sees somebody within 3 m
+IL-BS-1,"BSWP-23-1, 2 free to start: ammonia pumps NH3P-A off",BI,,"hard wire between the starters, both ways"
+IL-BS-1,"BSWP-23-1, 2 run",BI,,
+IL-J-1,"10 doors and gates shut and bolted, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"All 10 keys are in the key box KX-J, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"People count is zero in every zone, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Search buttons pressed in order, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"No emergency button pressed, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Refuges R132 to R141 empty, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Cold: lead and ring under 25 K, vacuum good, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"No fire alarm, oxygen over 19.5 %, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Quench heaters ready, both sides, E-199F, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,"Shield tank not over 24 °C, C-738, channels 1 and 2",BI,,hard wire; the controls set only shows it
+IL-J-1,Permit to charge,BI,,hard wire
+IL-J-1,Channels differ,BI,,alarm after 0.5 s
+IL-E-1,Wheel 1: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 2: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 3: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 4: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 5: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 6: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 7: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Wheel 8: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-1,Doors free,BI,,
+IL-E-2,Wheel 1: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 2: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 3: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 4: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 5: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 6: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 7: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Wheel 8: speed,AI,turns/min,"three sensors, two of three; doors locked over 265"
+IL-E-2,Doors free,BI,,
+SR-ES,Switch shut,BI,,
+SR-ES,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-ES,Main contact free to open,BI,,IL-S
+SR-ES,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-ES,Earth switch shut,BI,,
+SR-ES,"End of the lead, temperature",AI,K,alarm over 25
+SR-ES,"Resistor, temperature",AI,degC,
+SR-ES,Battery of LCP-J low,BI,,
+SR-EP,Switch shut,BI,,
+SR-EP,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-EP,Main contact free to open,BI,,IL-S
+SR-EP,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-EP,Earth switch shut,BI,,
+SR-EP,"End of the lead, temperature",AI,K,alarm over 25
+SR-EP,"Resistor, temperature",AI,degC,
+SR-EP,Battery of LCP-J low,BI,,
+SR-JS,Switch shut,BI,,
+SR-JS,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-JS,Main contact free to open,BI,,IL-S
+SR-JS,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-JS,Earth switch shut,BI,,
+SR-JS,"End of the lead, temperature",AI,K,alarm over 25
+SR-JS,"Resistor, temperature",AI,degC,
+SR-JS,Battery of LCP-J low,BI,,
+SR-JP,Switch shut,BI,,
+SR-JP,Bypass shut,BI,,hard wire to IL-S: DS is locked until it is
+SR-JP,Main contact free to open,BI,,IL-S
+SR-JP,Earth switch free to shut: bypass shut,BI,,IL-S
+SR-JP,Earth switch shut,BI,,
+SR-JP,"End of the lead, temperature",AI,K,alarm over 25
+SR-JP,"Resistor, temperature",AI,degC,
+SR-JP,Battery of LCP-J low,BI,,
+HD-23-5,Loss of pressure: shut the gate,BO,,hard wire; the gate does the work of the old pressure door PD-23-1
+HD-23-5,Shut for a jump,BI,,"hard wire, IL-J-1"
+HD-23-5,Gate shut,BI,,two cam switches
+HD-23-5,Pressure on both sides equal,BI,,motor free only then
+HD-23-6,Loss of pressure: shut the gate,BO,,hard wire; the gate does the work of the old pressure door PD-23-1
+HD-23-6,Shut for a jump,BI,,"hard wire, IL-J-1"
+HD-23-6,Gate shut,BI,,two cam switches
+HD-23-6,Pressure on both sides equal,BI,,motor free only then
+TX-JD,Load,AI,kW,
+TX-JD,Winding temperature,AI,degC,
+JDS-1,"Main breaker, kW and kWh",network,kW,
+JDP-JMP,"Main breaker, kW and kWh",network,kW,
+JDP-ENS,"Main breaker, kW and kWh",network,kW,
+JDP-ENP,"Main breaker, kW and kWh",network,kW,
+JDP-HXS,"Main breaker, kW and kWh",network,kW,
+JDP-HXP,"Main breaker, kW and kWh",network,kW,
+AX-S,Converter from the wheels: fault,BI,,
+AX-P,Converter from the wheels: fault,BI,,
+BAT-S,Battery low,BI,,
+BAT-P,Battery low,BI,,

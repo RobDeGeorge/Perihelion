@@ -1,0 +1,7 @@
+tag,what,hall,x,y,z,size x,size y,size z
+FP2-32-S,"Hydrogen pump of the line to fuel cell A, on a bracket at the manifold LH-32",Propellant hall,44.3,-214.0,-30.65,0.8,0.6,0.9
+FPO-32-S,"Oxygen pump of the line to fuel cell A, under the header LO-32",Lower oxygen room,30.0,-279.0,-36.05,0.8,0.6,0.9
+EVF-24-S,"Evaporator for hydrogen and oxygen of fuel cell A, under the hull",Outside,75.3,300.6,-16.7,1.6,1.2,1.8
+FP2-32-P,"Hydrogen pump of the line to fuel cell B, on a bracket at the manifold LH-32",Propellant hall,-44.3,-214.0,-30.65,0.8,0.6,0.9
+FPO-32-P,"Oxygen pump of the line to fuel cell B, under the header LO-32",Lower oxygen room,-29.0,-279.0,-36.05,0.8,0.6,0.9
+EVF-24-P,"Evaporator for hydrogen and oxygen of fuel cell B, under the hull",Outside,-75.3,300.6,-16.7,1.6,1.2,1.8

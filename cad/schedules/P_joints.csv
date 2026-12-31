@@ -1,0 +1,167 @@
+tag,set,system,deck,x,y,z,outside mm,sleeve mm,length m
+SP-03 joint to FP,F,sprinkler,3,-7.1,199.95,82.917,114,160,4.78
+HW-03 joint to HH,P,domestic hot water,3,-6.14,199.95,83.093,102,150,5.3
+CW-03 joint to HC,P,domestic cold water,3,-6.481,199.95,82.774,68,110,5.08
+HWR-03 joint to HR,P,hot water return,3,-5.73,199.95,83.026,58,100,5.32
+VD-03 joint to VS,P,vacuum drain,3,-6.95,199.95,82.792,54,100,4.29
+CD-03 joint to CD,P,condensate,3,-6.08,199.95,82.776,33,80,4.71
+CA-03 joint to CA,P,compressed air,3,-5.82,199.95,82.789,15,60,4.6
+HW-04 joint to HH,P,domestic hot water,4,-6.14,199.95,79.096,114,160,5.31
+SP-04 joint to FP,F,sprinkler,4,-7.1,199.95,78.917,114,160,4.78
+CW-04 joint to HC,P,domestic cold water,4,-6.541,199.95,79.088,80,120,5.21
+VD-04 joint to VS,P,vacuum drain,4,-6.95,199.95,78.793,76,120,4.29
+HWR-04 joint to HR,P,hot water return,4,-5.73,199.95,79.084,58,100,5.32
+CD-04 joint to CD,P,condensate,4,-6.08,199.95,78.772,33,80,4.73
+CA-04 joint to CA,P,compressed air,4,-5.82,199.95,79.028,15,60,4.41
+O2-04 joint to O2,P,oxygen,4,-5.62,199.95,79.048,15,60,4.48
+N2-04 joint to N2,P,nitrogen,4,-5.399,199.95,79.007,15,60,4.5
+HW-05 joint to HH,P,domestic hot water,5,-6.56,199.95,75.156,114,160,6.16
+SP-05 joint to FP,F,sprinkler,5,-7.1,199.95,74.917,114,160,4.78
+CW-05 joint to HC,P,domestic cold water,5,-6.783,199.95,75.088,80,120,5.68
+VD-05 joint to VS,P,vacuum drain,5,-6.95,199.95,74.793,76,120,4.29
+HWR-05 joint to HR,P,hot water return,5,-5.73,199.95,75.084,58,100,5.32
+CD-05 joint to CD,P,condensate,5,-6.08,199.95,75.04,40,80,4.38
+CA-05 joint to CA,P,compressed air,5,-5.82,199.95,75.019,15,60,4.41
+O2-05 joint to O2,P,oxygen,5,-5.62,199.95,75.048,15,60,4.48
+N2-05 joint to N2,P,nitrogen,5,-5.399,199.95,75.048,15,60,4.56
+HW-06 joint to HH,P,domestic hot water,6,-6.565,199.95,71.457,114,160,6.72
+SP-06 joint to FP,F,sprinkler,6,-7.1,199.95,70.917,114,160,4.78
+CW-06 joint to HC,P,domestic cold water,6,-6.541,199.95,71.034,80,120,5.17
+VD-06 joint to VS,P,vacuum drain,6,-6.95,199.95,70.793,76,120,4.29
+HWR-06 joint to HR,P,hot water return,6,-5.73,199.95,71.132,58,100,5.53
+CD-06 joint to CD,P,condensate,6,-6.08,199.95,71.093,40,80,4.49
+CA-06 joint to CA,P,compressed air,6,-5.76,199.95,71.047,15,60,4.51
+HW-07 joint to HH,P,domestic hot water,7,-6.56,199.95,67.454,114,160,6.58
+SP-07 joint to FP,F,sprinkler,7,-7.1,199.95,66.957,114,160,4.78
+CW-07 joint to HC,P,domestic cold water,7,-6.541,199.95,67.15,80,120,5.28
+VD-07 joint to VS,P,vacuum drain,7,-6.95,199.95,66.793,76,120,4.29
+HWR-07 joint to HR,P,hot water return,7,-5.73,199.95,67.139,62,110,5.42
+CD-07 joint to CD,P,condensate,7,-6.08,199.95,67.138,40,80,4.5
+CA-07 joint to CA,P,compressed air,7,-5.76,199.95,67.047,15,60,4.17
+O2-07 joint to O2,P,oxygen,7,-5.62,199.95,67.105,15,60,4.28
+N2-07 joint to N2,P,nitrogen,7,-5.399,199.95,67.13,15,60,4.63
+HW-08 joint to LH,P,domestic hot water,8,-5.3,199.95,63.454,114,160,6.63
+SP-08 joint to FP,F,sprinkler,8,-7.1,199.95,62.957,114,160,4.78
+CW-08 joint to LC,P,domestic cold water,8,-5.715,199.95,63.117,80,120,5.34
+VD-08 joint to VS,P,vacuum drain,8,-6.95,199.95,62.793,76,120,4.29
+HWR-08 joint to LR,P,hot water return,8,-4.96,199.95,63.139,62,110,5.48
+CD-08 joint to CD,P,condensate,8,-6.14,199.95,63.138,40,80,4.56
+CA-08 joint to CA,P,compressed air,8,-5.76,199.95,63.047,15,60,4.17
+O2-08 joint to O2,P,oxygen,8,-5.62,199.95,63.105,15,60,4.52
+N2-08 joint to N2,P,nitrogen,8,-5.399,199.95,63.131,15,60,4.63
+HW-09 joint to LH,P,domestic hot water,9,-5.3,199.95,59.454,114,160,6.16
+SP-09 joint to FP,F,sprinkler,9,-7.1,199.95,58.917,114,160,4.78
+CW-09 joint to LC,P,domestic cold water,9,-5.338,199.95,59.108,102,150,5.33
+VD-09 joint to VS,P,vacuum drain,9,-6.95,199.95,58.793,76,120,4.28
+HWR-09 joint to LR,P,hot water return,9,-4.96,199.95,59.428,62,110,5.63
+CD-09 joint to CD,P,condensate,9,-6.14,199.95,59.123,40,80,4.58
+CA-09 joint to CA,P,compressed air,9,-5.76,199.95,59.047,15,60,4.28
+O2-09 joint to O2,P,oxygen,9,-5.62,199.95,59.105,15,60,4.49
+N2-09 joint to N2,P,nitrogen,9,-5.399,199.95,59.394,15,60,5.04
+HW-10 joint to LH,P,domestic hot water,10,-4.933,199.95,55.454,114,160,6.64
+SP-10 joint to FP,F,sprinkler,10,-7.1,199.95,54.957,114,160,4.78
+CW-10 joint to LC,P,domestic cold water,10,-5.345,199.95,55.462,102,150,6.15
+VD-10 joint to VS,P,vacuum drain,10,-6.95,199.95,54.793,76,120,4.28
+HWR-10 joint to LR,P,hot water return,10,-4.78,199.95,55.425,68,110,5.81
+CD-10 joint to CD,P,condensate,10,-6.14,199.95,55.035,40,80,4.14
+CA-10 joint to CA,P,compressed air,10,-5.702,199.95,55.394,15,60,5.09
+O2-10 joint to O2,P,oxygen,10,-5.62,199.95,55.394,15,60,4.58
+N2-10 joint to N2,P,nitrogen,10,-5.227,199.95,55.376,15,60,5.17
+HW-11 joint to LH,P,domestic hot water,11,-4.884,199.95,51.454,114,160,6.7
+SP-11 joint to FP,F,sprinkler,11,-7.1,199.95,50.917,114,160,4.78
+CW-11 joint to LC,P,domestic cold water,11,-7.095,199.95,51.451,102,150,7.23
+VD-11 joint to VS,P,vacuum drain,11,-6.95,199.95,50.794,89,130,4.29
+HWR-11 joint to LR,P,hot water return,11,-4.72,199.95,51.422,68,110,5.98
+CD-11 joint to CD,P,condensate,11,-6.14,199.95,51.381,40,80,4.95
+CA-11 joint to CA,P,compressed air,11,-5.72,199.95,51.047,15,60,4.36
+O2-11 joint to O2,P,oxygen,11,-5.67,199.95,51.058,15,60,4.34
+N2-11 joint to N2,P,nitrogen,11,-5.339,199.95,51.058,15,60,4.56
+HW-12 joint to LH,P,domestic hot water,12,-4.884,199.95,47.454,114,160,6.69
+SP-12 joint to FP,F,sprinkler,12,-7.1,199.95,46.957,114,160,4.78
+CW-12 joint to LC,P,domestic cold water,12,-5.71,199.95,47.058,80,120,5.15
+VD-12 joint to VS,P,vacuum drain,12,-6.95,199.95,46.793,76,120,4.29
+HWR-12 joint to LR,P,hot water return,12,-4.72,199.95,47.425,68,110,5.88
+CD-12 joint to CD,P,condensate,12,-6.14,199.95,47.035,40,80,4.52
+CA-12 joint to CA,P,compressed air,12,-5.639,199.95,47.047,15,60,4.72
+HW-13 joint to LH,P,domestic hot water,13,-4.884,199.95,43.454,114,160,6.81
+SP-13 joint to FP,F,sprinkler,13,-7.1,199.95,42.957,114,160,4.78
+CW-13 joint to LC,P,domestic cold water,13,-5.338,199.95,43.457,102,150,6.65
+VD-13 joint to VS,P,vacuum drain,13,-6.95,199.95,42.793,76,120,4.28
+CA-13 joint to CA,P,compressed air,13,-5.699,199.95,42.76,76,120,4.85
+HWR-13 joint to LR,P,hot water return,13,-4.72,199.95,43.425,68,110,5.59
+PW-13 joint to PF,P,product water,13,-5.26,199.95,43.544,42,90,5.18
+CD-13 joint to CD,P,condensate,13,-6.14,199.95,43.093,40,80,4.55
+O2-13 joint to O2,P,oxygen,13,-5.678,199.95,43.393,15,60,4.95
+N2-13 joint to N2,P,nitrogen,13,-5.339,199.95,43.047,15,60,4.19
+SP-23 joint to FP,F,sprinkler,23,-6.798,199.95,2.964,140,180,4.85
+HW-23 joint to GH,P,domestic hot water,23,-4.74,199.95,3.449,136,180,6.34
+CW-23 joint to GC,P,domestic cold water,23,-4.74,199.95,3.639,102,150,6.91
+HWR-23 joint to GR,P,hot water return,23,-4.9,199.95,3.461,82,130,6.28
+VD-23 joint to VS,P,vacuum drain,23,-6.95,199.95,2.793,76,120,4.31
+CA-23 joint to CA,P,compressed air,23,-5.699,199.95,3.418,42,90,4.84
+CD-23 joint to CD,P,condensate,23,-5.73,199.95,3.02,40,80,4.43
+IR-23 joint to IR,P,irrigation water,23,-4.919,199.95,3.384,35,80,4.75
+O2-23 joint to O2,P,oxygen,23,-5.673,199.95,3.501,15,60,5.08
+N2-23 joint to N2,P,nitrogen,23,-5.339,199.95,3.394,15,60,4.93
+SP-24 joint to FP,F,sprinkler,24,-6.802,199.95,-1.036,168,210,4.85
+HW-24 joint to GH,P,domestic hot water,24,-5.91,199.95,-1.243,114,160,5.8
+VD-24 joint to VS,P,vacuum drain,24,-6.95,199.95,-1.205,108,150,4.31
+CW-24 joint to GC,P,domestic cold water,24,-4.925,199.95,-0.541,102,150,9.99
+HWR-24 joint to GR,P,hot water return,24,-4.899,199.95,-0.41,75,120,6.09
+CD-24 joint to CD,P,condensate,24,-6.14,199.95,-0.394,53,100,5.42
+PW-24 joint to PF,P,product water,24,-5.26,199.95,-0.582,42,90,4.99
+CA-24 joint to CA,P,compressed air,24,-5.7,199.95,-0.616,28,70,5.04
+IR-24 joint to IR,P,irrigation water,24,-5.663,199.95,-0.499,28,70,5.88
+HW-35 joint to GH,P,domestic hot water,35,-4.74,199.95,-44.546,114,160,6.04
+SP-35 joint to FP,F,sprinkler,35,-6.726,199.95,-45.083,114,160,4.97
+CW-35 joint to GC,P,domestic cold water,35,-4.863,199.95,-44.913,80,120,6.32
+VD-35 joint to VS,P,vacuum drain,35,-6.56,199.95,-45.207,76,120,5.0
+HWR-35 joint to GR,P,hot water return,35,-4.96,199.95,-45.22,62,110,5.44
+CD-35 joint to CD,P,condensate,35,-6.08,199.95,-44.965,40,80,4.65
+CA-35 joint to CA,P,compressed air,35,-5.82,199.95,-44.955,15,60,4.41
+SP-36 joint to FP,F,sprinkler,36,-6.726,199.95,-49.083,114,160,4.96
+HW-36 joint to GH,P,domestic hot water,36,-4.74,199.95,-48.907,102,150,4.56
+CW-36 joint to GC,P,domestic cold water,36,-4.619,199.95,-49.226,68,110,5.11
+HWR-36 joint to GR,P,hot water return,36,-4.96,199.95,-49.231,58,100,5.23
+VD-36 joint to VS,P,vacuum drain,36,-6.56,199.95,-49.208,54,100,5.11
+CD-36 joint to CD,P,condensate,36,-6.08,199.95,-48.965,33,80,4.74
+CA-36 joint to CA,P,compressed air,36,-5.82,199.95,-48.941,15,60,4.6
+HW-38 joint to GH,P,domestic hot water,38,no wall,,,102,150,3.8
+CW-38 joint to GC,P,domestic cold water,38,-4.922,199.95,-57.22,80,120,7.28
+HWR-38 joint to GR,P,hot water return,38,no wall,,,55,100,4.13
+CA-38 joint to CA,P,compressed air,38,no wall,,,42,90,2.7
+CD-38 joint to CD,P,condensate,38,-6.08,199.95,-56.976,33,80,5.38
+SP-03 joint to FP aft,F,sprinkler,3,-6.191,-269.45,82.957,114,160,4.33
+HW-03 joint to AH,P,domestic hot water,3,-5.9,-269.45,83.457,102,150,6.76
+VD-03 joint to AV,P,vacuum drain,3,-5.339,-269.45,82.855,76,120,4.83
+CW-03 joint to AC,P,domestic cold water,3,-5.277,-269.45,83.071,68,110,5.84
+HWR-03 joint to AR,P,hot water return,3,-5.63,-269.45,83.43,58,100,5.93
+CD-03 joint to AD,P,condensate,3,-4.99,-269.45,83.04,40,80,4.44
+CA-03 joint to AA,P,compressed air,3,-4.549,-269.45,82.751,22,70,5.36
+HW-04 joint to AH,P,domestic hot water,4,-6.2,-269.45,79.454,114,160,6.45
+SP-04 joint to FP aft,F,sprinkler,4,-6.191,-269.45,78.957,114,160,4.33
+CW-04 joint to AC,P,domestic cold water,4,-5.755,-269.45,79.65,80,120,5.94
+VD-04 joint to AV,P,vacuum drain,4,-5.279,-269.45,78.793,76,120,4.95
+HWR-04 joint to AR,P,hot water return,4,-4.976,-269.45,79.43,58,100,6.12
+CD-04 joint to AD,P,condensate,4,-5.763,-269.45,79.079,40,80,5.13
+CA-04 joint to AA,P,compressed air,4,-4.79,-269.45,79.39,22,70,5.42
+SP-05 joint to FP aft,F,sprinkler,5,-6.191,-269.45,74.917,114,160,4.33
+HW-05 joint to AH,P,domestic hot water,5,-6.2,-269.45,75.459,102,150,6.21
+CW-05 joint to AC,P,domestic cold water,5,-5.279,-269.45,74.78,80,120,5.85
+VD-05 joint to AV,P,vacuum drain,5,-4.916,-269.45,74.793,76,120,5.31
+HWR-05 joint to AR,P,hot water return,5,-5.752,-269.45,75.028,55,100,4.78
+CD-05 joint to AD,P,condensate,5,-4.989,-269.45,75.063,40,80,4.48
+CA-05 joint to AA,P,compressed air,5,-4.79,-269.45,74.772,22,70,5.06
+HW-06 joint to AH,P,domestic hot water,6,-5.283,-269.45,71.448,136,180,6.17
+SP-06 joint to FP aft,F,sprinkler,6,-6.191,-269.45,70.917,114,160,4.33
+CW-06 joint to AC,P,domestic cold water,6,-6.172,-269.45,71.451,102,150,6.57
+VD-06 joint to AV,P,vacuum drain,6,-5.283,-269.45,70.794,89,130,4.95
+HWR-06 joint to AR,P,hot water return,6,-5.752,-269.45,70.777,75,120,5.34
+SD-06 joint to AS,P,"soil, pumped",6,-4.941,-269.45,71.092,42,90,4.95
+CD-06 joint to AD,P,condensate,6,-4.991,-269.45,71.035,40,80,4.17
+CA-06 joint to AA,P,compressed air,6,-4.79,-269.45,71.092,28,70,4.86
+CF-06 joint to AF,P,cold feed to the reactor housing,6,-5.21,-269.45,71.09,22,70,5.03
+SP-23 joint to FP aft,F,sprinkler,23,-5.95,-269.45,2.944,168,210,4.09
+SD-23 joint to AS,P,"soil, pumped",23,-5.0,-269.45,3.123,42,90,5.0
+CA-23 joint to AA,P,compressed air,23,-4.73,-269.45,2.761,42,90,5.05
+CF-23 joint to AF,P,cold feed to the reactor housing,23,-5.21,-269.45,3.118,22,70,5.1

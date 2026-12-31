@@ -1,0 +1,11 @@
+tag,name,kW,kW in service,transformer,class,shed in step
+HHC-29-S1,"Helium compressor, hydrogen tanks V10",472.105,370.5,TX-HC-A,4,0
+HHC-29-S2,"Helium compressor, hydrogen tanks V10",472.105,370.5,TX-HC-A,4,0
+HWP-29-S,"Cooling water pump of the helium compressors, V10",7.649,6.9,TX-HC-A,4,0
+OHC-29-U,"Helium compressor, oxygen tanks V12",54.633,37.0,TX-HC-A,4,0
+OWP-29-U,"Cooling water pump of the helium compressors, V12",0.476,0.4,TX-HC-A,4,0
+OHC-29-L,"Helium compressor, oxygen tanks V13",136.583,98.0,TX-HC-A,4,0
+OWP-29-L,"Cooling water pump of the helium compressors, V13",1.189,1.1,TX-HC-A,4,0
+HHC-29-P1,"Helium compressor, hydrogen tanks V11",472.105,297.0,TX-HC-B,4,0
+HHC-29-P2,"Helium compressor, hydrogen tanks V11",472.105,297.0,TX-HC-B,4,0
+HWP-29-P,"Cooling water pump of the helium compressors, V11",7.649,6.9,TX-HC-B,4,0
