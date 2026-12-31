@@ -61,7 +61,7 @@ def machine():
     for d in (-1, 1): L.append(Part(f'Cage arm {"aft" if d < 0 else "fore"}', compound(arm(d)), 'steel S690QL', [rot(O, AX, pi/8).Multiplied(t) for t in spin(8, 8)]))
     return L
 # ---- saddles and arms to the walls, plates of S-141
-ARM_Z = 12.; AP = RC+.56; L0 = 5.6; HW, AJ, ROWS, SY = .95, .42, (-1.7, 0, 1.7), 2.3; GROW = 500e6/165e9*R2; PJ, HJ, JH, STROKE = .27, .36, 1.0, .30      # saddles and arms hold the outer coil, the links hold the ring; half length of a shoe, places of its jacks; growth of the outer coil at full charge; jacks: piston and housing radius, height at rest, stroke
+ARM_Z = 12.; AP = RC+.56; L0 = 5.6; HW, AJ, ROWS, SY = .95, .42, (-1.7, 0, 1.7), 2.3; GROW = 500e6/165e9*R2; GN, ACC = 1.10*9.81, .5; TR = .55; PJ, HJ, JH, STROKE = .285, .375, 1.0, .30      # saddles and arms hold the outer coil, the links hold the ring; half length of a shoe, places of its jacks; growth of the outer coil at full charge; jacks: piston and housing radius, height at rest, stroke
 QS = [1.5*ST, 2.5*ST]; XC = [(R2+AP2)*math.sin(q) for q in QS]; ZT = [Z-(R2+AP2+.02)*math.cos(q)-.62*math.sin(q)-.35 for q in QS]; ZB = [z-.06-JH for z in ZT]; OFF = [GROW*math.sin(q)/2 for q in QS]; SX = sum(XC+OFF)/2      # the two clamps over a saddle: middle, underside of the shoe, top of the saddle, half the way of the slide
 JACKS = [(k, XC[k]+OFF[k]+a, y+b) for k in (0, 1) for a in (-AJ, AJ) for y in ROWS for b in (0,)]
 def solids(s):
@@ -80,9 +80,19 @@ def carry(R=R2, AP=AP2):
         body.append(box((xs+.0, Y+yy-.8+t, f), (xs+t, Y+yy+.8-t, ZB[0]-t)))
     L += [Part('Saddle, foot', boxed((SX-7, Y-4.2, F), (SX+7, Y+4.2, f), .06, (10, 7), 2), S6, two), Part('Saddle, three boxes', compound(body), S6, two)]
     for k in (0, 1):
-        x, z = XC[k], ZT[k]; o = cut(box((x-HW, Y-SY, z), (x+HW, Y+SY, z+2.3)), whole); w = 2*SY/12
+        x, z = XC[k], ZT[k]; o = cut(box((x-HW, Y-SY, z), (x+HW, Y+SY, z+1.6)), whole); w = 2*SY/12
         for n in range(12): o = cut(o, cut(box((x-HW+.05, Y-SY+w*n+.02, z+.12), (x+HW-.05, Y-SY+w*(n+1)-.02, z+2.4)), more))
         big = lambda s: max(solids(s), key=vol); cl = revolve(octagon(AP+.02+1.6, 0, R), O, AX); o = common(o, cl); L.append(Part(f'Shoe {k+1} under a clamp', big(o), S6, two)); L.append(Part(f'Slide plate {k+1}', box((x-HW, Y-SY, z-.06), (x+HW, Y+SY, z)), 'PTFE on steel', two, (.80, .80, .72)))
+    # stops along the ship beside the shoes; ties against lifting, from the foot to the clamps, with a pull cylinder that follows the growth
+    for k in (0, 1):
+        q = QS[k]; xr, zr = (R+TR)*math.sin(q), Z-(R+TR)*math.cos(q); xa_, xb_ = xr+.25, XC[k]+.90; st, lg, cy, rd = [], [], [], []
+        for e in (-1, 1):
+            bx = lambda x0, x1, y0, y1, z0, z1: box((x0, Y+min(e*y0, e*y1), z0), (x1, Y+max(e*y0, e*y1), z1)); zt = ZT[k]+.35
+            st += [cut(bx(xa_, xb_, 2.32, 2.68, ZB[k]+.10, zt), bx(xa_+.06, xb_-.06, 2.38, 2.62, ZB[k]+.16, zt-.06)), bx(xa_, xb_, 2.50, 2.68, ZB[k]-1., ZB[k]+.10)]
+            lg.append(cut(cut(bx(xr-.13, xr+.13, 1.80, 2.92, zr-.2, zr+.2), bx(xr-.05, xr+.05, 2.60, 3.0, zr-.3, zr+.3)), cyl((xr-.2, Y+e*2.76, zr), (xr+.2, Y+e*2.76, zr), .051)))
+            cy.append(cut(cyl((xr, Y+e*2.76, f), (xr, Y+e*2.76, f+.90), .20), fuse(cyl((xr, Y+e*2.76, f+.06), (xr, Y+e*2.76, f+.82), .161), cyl((xr, Y+e*2.76, f+.8), (xr, Y+e*2.76, f+1), .046))))
+            rd += [cut(fuse(cyl((xr, Y+e*2.76, f+.45), (xr, Y+e*2.76, zr-.05), .045), cyl((xr, Y+e*2.76, f+.45), (xr, Y+e*2.76, f+.57), .160), cyl((xr-.045, Y+e*2.76, zr), (xr+.045, Y+e*2.76, zr), .11)), cyl((xr-.2, Y+e*2.76, zr), (xr+.2, Y+e*2.76, zr), .051)), cyl((xr-.14, Y+e*2.76, zr), (xr+.14, Y+e*2.76, zr), .05)]
+        L += [Part(f'Stop {k+1} along the ship', compound(st), S6, two, (.80, .45, .15)), Part(f'Tie {k+1}, lug on the clamp', cut(compound(lg), revolve(octagon(AP+.001, 0, R), O, AX)), S6, two), Part(f'Tie {k+1}, pull cylinder', compound(cy), S6, two, (.30, .45, .60)), Part(f'Tie {k+1}, rod and pin', compound(rd), S6, two, (.85, .25, .20))]
     at = [move((x, Y+y, ZB[k]+.10)) for k, x, y in JACKS]; at = at+[mirror.Multiplied(m) for m in at]; h = JH-.10
     L.append(Part('Jack, housing', cut(cyl((0, 0, 0), (0, 0, h-.12), HJ), cyl((0, 0, .10), (0, 0, h), PJ+.001)), S6, at, (.30, .45, .60))); L.append(Part('Jack, piston', cyl((0, 0, .10+STROKE), (0, 0, h), PJ), S6, at, (.70, .74, .78)))
     x = lambda z: math.sqrt((R+AP+.02)**2-z*z); four = [m.Multiplied(q) for m in two for q in (gp_Trsf(), rot(O, (1, 0, 0), pi))]; xa = x(ARM_Z+.35)+.5
@@ -111,12 +121,15 @@ if __name__ == '__main__':
     g = gap(clamps, by('Shoe between')[0].all()); check('arm shoes reach the clamps', f'gap {g*1e3:.0f} mm', .001 < g < .03); inner = compound([p.all() for p in by('Clamp')+by('Bands')]); g = gap(inner, compound([p.all() for p in C])); check('ring clear of saddles and arms', f'{g:.2f} m', g > .3)
     g = gap(inner, clamps); check('ring and outer coil apart', f'{g:.2f} m between the clamps', g > 1.5); g = min(gap(p.all(), clamps) for p in E); check('cranes pass the outer coil', f'{g:.2f} m', g > .3)
     g = min(gap(p.all(), by('Clamp')[0].all()) for p in E); check('cranes pass the ring', f'{g:.2f} m', g > .3)
-    MO = mr+md+mb; W = MO*9.81/2/1e3; nj = 4*len(ROWS); NJ = W*1.35*1.25/nj; pj = NJ/(pi*PJ**2); sn = [math.sin(q) for q in QS]; cs = [math.cos(q) for q in QS]; print(f'   a saddle carries {W:.0f} MN; friction of the slides {.05*W:.1f} MN at 5 %')
+    MO = mr+md+mb; W = MO*GN/2/1e3; nj = 4*len(ROWS); NJ = W*1.35*1.25/nj; pj = NJ/(pi*PJ**2); sn = [math.sin(q) for q in QS]; cs = [math.cos(q) for q in QS]; print(f'   a saddle carries {W:.0f} MN at 1.10 g; friction of the slides {.05*W:.1f} MN at 5 %')
     check(f'jacks, {nj} to a saddle, joined', f'{NJ:.1f} MN each with 1.35 and 1.25, {pj:.0f} MPa oil, wall {pj*PJ/(HJ-PJ):.0f} MPa', pj < 50 and pj*PJ/(HJ-PJ) < 300); cr = NJ/(4*HJ*.04); check('plates of the box under a jack', f'{cr:.0f} MPa', cr < 300)
     print(f'   the outer coil grows by up to {GROW*1e3:.0f} mm in radius at full charge, {2*pi*GROW/N*1e3:.0f} mm in a segment'); check('joints of the outer coil', '30 mm open', 2*pi*GROW/N < .029); check('stroke of the jacks', f'{GROW*cs[0]*1e3:.0f} of {STROKE*1e3:.0f} mm', GROW*cs[0] < STROKE)
     for k in (0, 1): e = PJ+AJ+OFF[k]; check(f'shoe {k+1} slides {GROW*sn[k]*1e3:.0f} mm and stays over its pistons', f'{(HW-e)*1e3:.0f} mm to spare', e < HW)
     HA = 1.35*MO*.5; ph = HA/2/(pi*.20**2)/1e3; check('jacks in the arms, 0.5 m/s2 across', f'{HA/2:,.0f} kN, {ph:.0f} MPa', ph < 50)
-    NL = 1.35*(mr+mb)*9.81/12/1e3; k1 = 1/(2*LL/(80e9*LW*.06)+(2*LL)**3/(12*206e9*.06*LW**3/12))/1e9; b = LW/9-.008; check('links hold the coils in one plane', f'{24*k1:.0f} MN/mm without pins and lugs, needed more than {FO["k"]:.2f}', 24*k1 > 10*FO['k'])
+    FA = 1.35*MO*ACC/1e3; FS = FA/4; h = ZT[0]+.15-ZB[0]-.10; b_ = min(XC[k]+.90-(R2+TR)*math.sin(QS[k])-.25 for k in (0, 1)); WS = (b_*.36**3-(b_-.12)*.24**3)/12/.18
+    check('stops along the ship, 0.5 m/s2', f'{FA:.1f} MN in all, {FS:.1f} each, {FS*h/WS:.0f} MPa at their foot', FS*h/WS < 300); FT = FA*1.0/8; check('ties against lifting', f'{FT:.2f} MN each, rod {FT/(pi*.045**2):.0f} MPa, oil {FT/(pi*(.16**2-.045**2)):.0f} MPa, pin {FT/2/(pi*.05**2):.0f} in shear, lug {FT*.82/(.16*.4**2/6):.0f}', FT/(pi*.045**2) < 450 and FT*.82/(.16*.4**2/6) < 450); check('cylinders follow the coil', f'{GROW*cs[0]*1e3:.0f} of 390 mm down', GROW*cs[0] < .35)
+    g = min(gap(by(f'Stop {k+1}')[0].all(), by(f'Shoe {k+1} under')[0].all()) for k in (0, 1)); check('stops beside the shoes', f'gap {g*1e3:.0f} mm', .005 < g < .03); T_ = compound([p.all() for p in by('Tie 1')+by('Tie 2') if 'lug' not in p.name]); g = min(gap(T_, p.all()) for p in by('Outer coil, bands')+by('Outer coil, clamp')+by('Shoe')+by('Stop')); check('rods clear of coil, shoes and stops', f'{g:.2f} m', g > .02)
+    NL = 1.35*(mr+mb)*GN/12/1e3; k1 = 1/(2*LL/(80e9*LW*.06)+(2*LL)**3/(12*206e9*.06*LW**3/12))/1e9; b = LW/9-.008; check('links hold the coils in one plane', f'{24*k1:.0f} MN/mm without pins and lugs, needed more than {FO["k"]:.2f}', 24*k1 > 10*FO['k'])
     check('links carry the ring', f'{NL:.1f} MN in the most loaded: strut {NL/(LW*.06):.0f} MPa, necks {NL/(5*b*.20):.0f}, pin {NL/8/(pi*.1**2):.0f} in shear, lugs {NL*.83/(4*b*.52**2/6):.0f} in bending, limit 627', NL*.83/(4*b*.52**2/6) < 627 and NL/(LW*.06) < 627); rel = GROW-FO['F1']/RO.FIB1/165e3*R; print(f'   the coils move {rel*1e3:.0f} mm apart in radius; the struts turn by {math.degrees(rel/2/LL):.1f} degrees')
     from generators import overlaps; from OCP.gp import gp_Trsf as _T; one = lambda p: Part(p.name, p.shape, p.rho if isinstance(p.rho, str) else 'steel S690QL', p.at[:max(1, len(p.at)//2)]); o_ = overlaps([one(p) for p in C]); [print('     ', *q) for q in o_]; check('no two parts of the saddles and arms in the same place', len(o_), not o_)
     K_ = [Part(p.name, p.shape, 'steel S690QL', p.at[:1]) for p in by('Link')]+[Part(p.name, p.shape, 'steel S690QL', p.at) for p in by('Clamp')+by('Outer coil, clamp')]; o_ = overlaps(K_); [print('     ', *q) for q in o_]; check('links clear of each other and the clamps', len(o_), not o_)
