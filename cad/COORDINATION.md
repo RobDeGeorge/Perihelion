@@ -366,3 +366,5 @@ Cheaper way (M), with the Captain since 31 December, not decided: 275 of the 336
 **Refuges:** 75 for 8, 68 for 4, 872 places (A-608).
 
 **Captain, 31 December, 10:17.** Cooling after a quench: standby compressor JHC-32-3 plus one cold box, about 85 days, 209 kW, only with the main turbines on; the place for a full second set stays free on the sheet. E-199F with four circuits and eight switches accepted; a jump is blocked unless both sides report ready; seven of eight switches must do (they do: two in series, one is enough). Refuges: the sheet states the hours for full occupation, whatever they are; if they are shorter than the time to fetch people, that decides. Limits, as numbers at the doors: reactor hall 64 and only when shut down, energy store 8, upper oxygen room and shield tunnel never alone, count at the door; fabrication hall gets one more cabin for 8; garden 16 places only if set A shows the time to a corridor with one of four openings shut.
+
+**Hoist of OP-32 (S-157):** bracket HB1 at x +-24.6, y -300 to -294.4, underside z -29.2, 13 t. Ducts CVS, CVE of the cistern get dampers that shut by themselves at 115 kPa (M).

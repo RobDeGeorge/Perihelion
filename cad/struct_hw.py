@@ -37,6 +37,9 @@ say('The garden shows no rib. On port and starboard the wall stands between gard
 say('Not on this sheet, since they have steel already: reactor hall to heat exchangers (double wall, S-132), oxygen rooms to jump hall (S-143), the walls at the pylon spar (S-147), the wall behind the jump hall. Spine bays and sensor bays: S-159.')
 say('Doors and gates go through both plates in a tunnel with walls of 25 mm between two webs: free width up to 2.9 m without cutting a web. A wider gate cuts webs and gets a frame of 50 mm. Things that hang on these walls, cranes and galleries, sit on the webs, every 3.0 m.')
 say('Pipes and ducts may cross these walls between two webs. Risers that already stand in the space may stay, between two webs, through round holes with a ring in the webs they meet, up to 0.6 m; larger ones need a place of their own. The sodium risers have a shaft of their own in EW1, x 33 to 38, S-161.')
+FB_ = 13*9.81*1.1*1.35*1.25; LB_, HH_, BB_, TB_, TW_ = 4.8, 700., 300., 20., 16.; ZB_ = BB_*TB_*HH_+2*TW_*HH_**2/6; IB_ = ZB_*HH_/2; DB_ = 13*9.81*1.1e3*(LB_*1e3)**3/3/210e3/IB_
+check('Bracket HB1, hoist of an oxygen pump', f'13 t, {LB_} m from wall OW2, box 700 x 300', FB_*LB_*1e6/ZB_, FH, 'MPa'); check('Bracket HB1, foot in the wall', f'pull {FB_*LB_/HH_*1e3:,.0f} kN on a plate of 300 x 20', FB_*LB_/HH_*1e6/(BB_*TB_), FH, 'MPa'); check('Bracket HB1, sag at the pump', 'span / 250', DB_, LB_*4, 'mm')
+say('Hoist of the oxygen pumps OP-32: one bracket HB1 over each, at x ±24.6, y -300 to -294.4, underside z -29.2, box 700 x 300 (flanges 20, webs 16), S690QL. It grows out of wall OW2, where a web and two ribs behind it take the pull. A trolley for 13 t runs under it: up, back to the wall, down on a cart. Under -20 °C steel S690QL1; no oil or grease at the trolley, because of the oxygen.')
 say(f'Together {AT:,.0f} m² and about {round(WT, -2):,.0f} t.')
 MYH = CHECKS[N0:]; bad = [c for c in MYH if c[2] > c[3]]
 if __name__ == '__main__':
