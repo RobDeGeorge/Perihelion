@@ -1,0 +1,209 @@
+connection,x,y,z,size,medium,kg/s,note
+"Strip 1, top starboard, in",45.700,-172.500,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, top starboard, out",46.500,-172.500,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, top port, in",-45.700,-172.500,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, top port, out",-46.500,-172.500,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, under starboard, in",45.700,-172.500,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, under starboard, out",46.500,-172.500,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, under port, in",-45.700,-172.500,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 1, under port, out",-46.500,-172.500,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, top starboard, in",45.700,-165.225,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, top starboard, out",46.500,-165.225,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, top port, in",-45.700,-165.225,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, top port, out",-46.500,-165.225,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, under starboard, in",45.700,-165.225,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, under starboard, out",46.500,-165.225,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, under port, in",-45.700,-165.225,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 2, under port, out",-46.500,-165.225,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, top starboard, in",45.700,-157.950,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, top starboard, out",46.500,-157.950,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, top port, in",-45.700,-157.950,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, top port, out",-46.500,-157.950,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, under starboard, in",45.700,-157.950,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, under starboard, out",46.500,-157.950,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, under port, in",-45.700,-157.950,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 3, under port, out",-46.500,-157.950,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, top starboard, in",45.700,-150.675,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, top starboard, out",46.500,-150.675,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, top port, in",-45.700,-150.675,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, top port, out",-46.500,-150.675,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, under starboard, in",45.700,-150.675,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, under starboard, out",46.500,-150.675,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, under port, in",-45.700,-150.675,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 4, under port, out",-46.500,-150.675,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, top starboard, in",45.700,-143.400,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, top starboard, out",46.500,-143.400,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, top port, in",-45.700,-143.400,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, top port, out",-46.500,-143.400,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, under starboard, in",45.700,-143.400,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, under starboard, out",46.500,-143.400,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, under port, in",-45.700,-143.400,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 5, under port, out",-46.500,-143.400,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, top starboard, in",45.700,-136.125,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, top starboard, out",46.500,-136.125,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, top port, in",-45.700,-136.125,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, top port, out",-46.500,-136.125,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, under starboard, in",45.700,-136.125,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, under starboard, out",46.500,-136.125,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, under port, in",-45.700,-136.125,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 6, under port, out",-46.500,-136.125,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, top starboard, in",45.700,-128.850,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, top starboard, out",46.500,-128.850,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, top port, in",-45.700,-128.850,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, top port, out",-46.500,-128.850,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, under starboard, in",45.700,-128.850,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, under starboard, out",46.500,-128.850,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, under port, in",-45.700,-128.850,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 7, under port, out",-46.500,-128.850,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, top starboard, in",45.700,-121.575,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, top starboard, out",46.500,-121.575,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, top port, in",-45.700,-121.575,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, top port, out",-46.500,-121.575,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, under starboard, in",45.700,-121.575,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, under starboard, out",46.500,-121.575,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, under port, in",-45.700,-121.575,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 8, under port, out",-46.500,-121.575,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, top starboard, in",45.700,-114.300,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, top starboard, out",46.500,-114.300,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, top port, in",-45.700,-114.300,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, top port, out",-46.500,-114.300,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, under starboard, in",45.700,-114.300,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, under starboard, out",46.500,-114.300,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, under port, in",-45.700,-114.300,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 9, under port, out",-46.500,-114.300,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, top starboard, in",45.700,-107.025,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, top starboard, out",46.500,-107.025,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, top port, in",-45.700,-107.025,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, top port, out",-46.500,-107.025,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, under starboard, in",45.700,-107.025,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, under starboard, out",46.500,-107.025,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, under port, in",-45.700,-107.025,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 10, under port, out",-46.500,-107.025,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, top starboard, in",45.700,-99.750,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, top starboard, out",46.500,-99.750,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, top port, in",-45.700,-99.750,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, top port, out",-46.500,-99.750,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, under starboard, in",45.700,-99.750,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, under starboard, out",46.500,-99.750,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, under port, in",-45.700,-99.750,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 11, under port, out",-46.500,-99.750,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, top starboard, in",45.700,-92.475,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, top starboard, out",46.500,-92.475,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, top port, in",-45.700,-92.475,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, top port, out",-46.500,-92.475,35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, under starboard, in",45.700,-92.475,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, under starboard, out",46.500,-92.475,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, under port, in",-45.700,-92.475,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Strip 12, under port, out",-46.500,-92.475,-35.110,DN 50,ammonia,1.30,on the header; a valve that shuts by itself in each
+"Holder at y -173.0, on the rail",44.000,-173.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -173.0, on the ring frame",82.700,-173.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -173.0, on the rail",44.000,-173.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -173.0, on the ring frame",82.700,-173.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -173.0, on the rail",-44.000,-173.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -173.0, on the ring frame",-82.700,-173.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -173.0, on the rail",-44.000,-173.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -173.0, on the ring frame",-82.700,-173.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -161.5, on the rail",44.000,-161.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -161.5, on the longeron, slides",82.700,-161.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -161.5, on the rail",44.000,-161.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -161.5, on the longeron, slides",82.700,-161.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -161.5, on the rail",-44.000,-161.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -161.5, on the longeron, slides",-82.700,-161.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -161.5, on the rail",-44.000,-161.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -161.5, on the longeron, slides",-82.700,-161.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -150.0, on the rail",44.000,-150.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -150.0, on the longeron, slides",82.700,-150.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -150.0, on the rail",44.000,-150.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -150.0, on the longeron, slides",82.700,-150.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -150.0, on the rail",-44.000,-150.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -150.0, on the longeron, slides",-82.700,-150.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -150.0, on the rail",-44.000,-150.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -150.0, on the longeron, slides",-82.700,-150.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -138.5, on the rail",44.000,-138.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -138.5, on the longeron, slides",82.700,-138.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -138.5, on the rail",44.000,-138.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -138.5, on the longeron, slides",82.700,-138.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -138.5, on the rail",-44.000,-138.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -138.5, on the longeron, slides",-82.700,-138.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -138.5, on the rail",-44.000,-138.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -138.5, on the longeron, slides",-82.700,-138.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -127.0, on the rail",44.000,-127.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -127.0, on the longeron, slides",82.700,-127.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -127.0, on the rail",44.000,-127.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -127.0, on the longeron, slides",82.700,-127.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -127.0, on the rail",-44.000,-127.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -127.0, on the longeron, slides",-82.700,-127.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -127.0, on the rail",-44.000,-127.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -127.0, on the longeron, slides",-82.700,-127.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -115.5, on the rail",44.000,-115.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -115.5, on the longeron, slides",82.700,-115.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -115.5, on the rail",44.000,-115.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -115.5, on the longeron, slides",82.700,-115.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -115.5, on the rail",-44.000,-115.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -115.5, on the longeron, slides",-82.700,-115.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -115.5, on the rail",-44.000,-115.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -115.5, on the longeron, slides",-82.700,-115.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -104.0, on the rail",44.000,-104.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -104.0, on the longeron, slides",82.700,-104.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -104.0, on the rail",44.000,-104.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -104.0, on the longeron, slides",82.700,-104.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -104.0, on the rail",-44.000,-104.000,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -104.0, on the longeron, slides",-82.700,-104.000,35.300,4 x M30,steel,,69 kN down
+"Holder at y -104.0, on the rail",-44.000,-104.000,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -104.0, on the longeron, slides",-82.700,-104.000,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -92.5, on the rail",44.000,-92.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -92.5, on the longeron, slides",82.700,-92.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -92.5, on the rail",44.000,-92.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -92.5, on the longeron, slides",82.700,-92.500,-35.300,4 x M30,steel,,69 kN down
+"Holder at y -92.5, on the rail",-44.000,-92.500,35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -92.5, on the longeron, slides",-82.700,-92.500,35.300,4 x M30,steel,,69 kN down
+"Holder at y -92.5, on the rail",-44.000,-92.500,-35.000,8 x M30,steel,,"100 kN down, with factor 1.35"
+"Holder at y -92.5, on the longeron, slides",-82.700,-92.500,-35.300,4 x M30,steel,,69 kN down
+"Belly panel 1 starboard, in",14.350,-259.100,-53.047,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 1 starboard, out",14.600,-260.900,-53.418,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 1 starboard, fixed post",25.500,-260.000,-53.350,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 1 port, in",-14.350,-259.100,-53.047,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 1 port, out",-14.600,-260.900,-53.418,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 1 port, fixed post",-25.500,-260.000,-53.350,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 2 starboard, in",14.350,-251.100,-52.683,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 2 starboard, out",14.600,-252.900,-52.818,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 2 starboard, fixed post",25.500,-252.000,-52.750,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 2 port, in",-14.350,-251.100,-52.683,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 2 port, out",-14.600,-252.900,-52.818,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 2 port, fixed post",-25.500,-252.000,-52.750,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 3 starboard, in",14.350,-243.100,-50.551,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 3 starboard, out",14.600,-244.900,-51.091,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 3 starboard, fixed post",25.500,-244.000,-50.821,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 3 port, in",-14.350,-243.100,-50.551,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 3 port, out",-14.600,-244.900,-51.091,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 3 port, fixed post",-25.500,-244.000,-50.821,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 4 starboard, in",14.350,-235.100,-48.151,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 4 starboard, out",14.600,-236.900,-48.691,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 4 starboard, fixed post",25.500,-236.000,-48.421,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 4 port, in",-14.350,-235.100,-48.151,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 4 port, out",-14.600,-236.900,-48.691,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 4 port, fixed post",-25.500,-236.000,-48.421,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 5 starboard, in",14.350,-227.100,-45.751,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 5 starboard, out",14.600,-228.900,-46.291,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 5 starboard, fixed post",25.500,-228.000,-46.021,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 5 port, in",-14.350,-227.100,-45.751,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 5 port, out",-14.600,-228.900,-46.291,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 5 port, fixed post",-25.500,-228.000,-46.021,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 6 starboard, in",14.350,-219.100,-43.351,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 6 starboard, out",14.600,-220.900,-43.891,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 6 starboard, fixed post",25.500,-220.000,-43.621,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 6 port, in",-14.350,-219.100,-43.351,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 6 port, out",-14.600,-220.900,-43.891,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 6 port, fixed post",-25.500,-220.000,-43.621,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 7 starboard, in",14.350,-211.100,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 7 starboard, out",14.600,-212.900,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 7 starboard, fixed post",25.500,-212.000,-43.600,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 7 port, in",-14.350,-211.100,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 7 port, out",-14.600,-212.900,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 7 port, fixed post",-25.500,-212.000,-43.600,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 8 starboard, in",14.350,-203.100,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 8 starboard, out",14.600,-204.900,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 8 starboard, fixed post",25.500,-204.000,-43.600,4 x M24,steel,,"20 kN across, 9 kN down"
+"Belly panel 8 port, in",-14.350,-203.100,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 8 port, out",-14.600,-204.900,-43.600,DN 65,ammonia,2.78,"hole of 200 in the hull, hose inside the hull; a valve that shuts by itself in each"
+"Belly panel 8 port, fixed post",-25.500,-204.000,-43.600,4 x M24,steel,,"20 kN across, 9 kN down"

@@ -1,0 +1,25 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"strip, outer skin 1.5, white",48,aluminium 6061,2700.0,0.167,0.45,21.7,0.000,-132.487,0.000
+"strip, inner skin 1.5",48,aluminium 6061,2700.0,0.167,0.45,21.7,0.000,-132.487,0.000
+"strip, honeycomb",48,"honeycomb, aluminium",30.0,25.855,0.78,37.2,0.000,-132.487,0.000
+"strip, edge frame",48,aluminium 6061,2700.0,0.050,0.13,6.5,0.000,-132.487,0.000
+"strip, loops of pipe",48,"pipe filled with ammonia, strip",1307.0703125,0.114,0.15,7.1,0.000,-132.487,0.000
+"strip, manifold in",48,aluminium 6061,2700.0,0.031,0.08,4.1,0.000,-132.487,0.000
+"strip, manifold out",48,aluminium 6061,2700.0,0.031,0.08,4.1,0.000,-132.487,0.000
+beam along the ship 150 x 250 x 7,4,white coated steel S690QL,7850.0,0.912,7.16,28.7,0.000,-132.750,-0.000
+holder 300 x 760 x 10,4,white coated steel S690QL,7850.0,6.231,48.92,195.7,0.000,-132.750,-0.000
+seats and end plates,4,steel S690QL,7850.0,1.477,11.59,46.4,0.000,-132.750,-0.000
+"feet of the strips: inner beam fixed, outer beam slides",4,steel S690QL,7850.0,0.069,0.54,2.2,0.000,-132.750,-0.000
+"hoses DN50 under the headers, stainless with braid",48,"ammonia pipe, stainless",7900.0,0.012,0.10,4.6,0.000,-132.487,-0.000
+"belly panel, outer skin 1.5, white",16,aluminium 6061,2700.0,0.358,0.97,15.5,0.000,-232.000,-48.310
+"belly panel, inner skin 1.5",16,aluminium 6061,2700.0,0.358,0.97,15.5,0.000,-232.023,-48.175
+"belly panel, honeycomb",16,"honeycomb, aluminium",30.0,31.764,0.95,15.2,0.000,-232.012,-48.242
+"belly panel, edge frame",16,aluminium 6061,2700.0,0.053,0.14,2.3,0.000,-232.011,-48.243
+"belly panel, loops of pipe",16,"pipe filled with ammonia, belly panel",1203.7119113573406,0.347,0.42,6.7,0.000,-232.002,-48.300
+"belly panel, manifold in",16,aluminium 6061,2700.0,0.034,0.09,1.5,0.000,-232.030,-48.130
+"belly panel, manifold out",16,aluminium 6061,2700.0,0.034,0.09,1.5,0.000,-232.030,-48.130
+rod 30 mm with ball ends,1,"rod, steel S690QL",7850.0,0.091,0.72,0.7,0.029,-224.809,-45.933
+"fixed post, middle of the panel",1,steel S690QL,7850.0,0.042,0.33,0.3,-0.000,-232.730,-48.124
+"guide post, lets the panel grow outwards",1,steel S690QL,7850.0,0.042,0.33,0.3,0.000,-232.730,-48.124
+pipes DN65 from the manifolds into the hull,1,"ammonia pipe, stainless",7900.0,0.061,0.48,0.5,0.000,-233.626,-48.204
+TOTAL,,,,,,439.9,0.000,-146.220,-6.578
