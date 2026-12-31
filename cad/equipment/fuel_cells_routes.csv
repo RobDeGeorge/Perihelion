@@ -1,0 +1,5 @@
+unit,pipe of mine,set,run,system,gap m
+EPU-A,"Hydrogen, 5 bar",P,HG-24-S to the fuel cells,hydrogen gas,0.000
+EPU-A,"Oxygen, 5 bar",P,OG-24-S to the fuel cells,oxygen gas,0.000
+EPU-B,"Hydrogen, 5 bar",P,HG-24-P to the fuel cells,hydrogen gas,0.000
+EPU-B,"Oxygen, 5 bar",P,OG-24-P to the fuel cells,oxygen gas,0.000

@@ -1,7 +1,7 @@
 """Walkable corridors, lifts and stairs, one GLB per section, all sharing the ship's origin. Reads layout.json from build_ship.py.
 Writes corridors_<section>.glb, corridors_<section>_collider.glb and interiors.json.   usage: python build_corridors.py <texdir> <outdir> 0"""
 from interior_kit import *
-import corridors as K, json, glob
+import corridors as K, json, glob, halls
 from mathutils.geometry import tessellate_polygon
 DECKS = json.load(open(f'{OUT}/layout.json')); PLAN = json.load(open(f'{OUT}/deck_plan.json'))
 H, DOOR_H = K.H, 2.15
@@ -108,7 +108,7 @@ for d in DECKS:
             u = 11.                                # pressure frames every 22 m
             while u < L-4:
                 q = a+t*u; near = min([(V(e['p'])-q).length for e in d['doors']+d.get('windows', [])]+[(x-q).length for x in p]+[9.])
-                if near > w/2+1.2 and not junction(q, n, w, poly):
+                if near > w/2+1.2 and not junction(q, n, w, poly) and not (z == 0 and abs(q.x) < 1 and abs(q.y-halls.COUNT) < 4):
                     o = TWO(q, z)
                     for k_ in (-1, 1): obox(s, o+N_*k_*(w/2-.17), T, N_, up, .16, .19, H, HULL, OCH, .0); obox(s, o+N_*k_*(w/2-.385), T, N_, up, .10, .03, H, PAINT, BLK)
                     side_ = 1 if len(s.f) % 2 else -1; display(s, ('life', 'log', 'reactor', 'comms', 'radar', 'planet')[round(q.x*7+q.y*3) % 6], o+N_*side_*(w/2-.415)+up*1.58, T*side_, up, .22, .22, 4, .014); keys(s, o+N_*side_*(w/2-.415)+up*1.27, T*side_, up, .15, .12, 3, 3, .3)      # wall terminal
@@ -123,6 +123,34 @@ for d in DECKS:
         if poly.boundary.distance(K.Point(-4.35, y)) < .02 and poly.boundary.distance(K.Point(-3.4, y)) < .02: o = V((-4.35, y-.10, z+1.62)); box(s, (-4.35, y-.045, z+1.62), (2.1, .09, .62), PAINT, GREY); text(s, f'DECK {round((92-z)/4)}', .42, o, (1, 0, 0), (0, 0, 1), PAINT, DARK); z in K.NAMES and text(s, K.NAMES[z].upper(), .13, o-V((0, 0, .85)), (1, 0, 0), (0, 0, 1), PAINT, BLK)
     cur.vis.append(s); cur.col.append(c)
 
+# ================================================================== THE COUNT: gate HD-23-7 across the main corridor, leaves in build_gates.py. Nobody may be aft of it during a jump
+s, c = proto('CountGate'), proto('CountGate_Collision'); y0, UP_ = halls.COUNT, V((0, 0, 1)); DRED, NAVY, WOOD = (.6, .05, .03), (.05, .09, .16), (.46, .28, .13)
+for e in (-1, 1):
+    box(s, (e*1.56, y0, 1.23), (1.12, .34, 2.46), HULL, YEL); box(c, (e*1.56, y0, 1.23), (1.12, .34, 2.46)); box(s, (e*1.01, y0, 1.23), (.03, .36, 2.46), HULL, GUN)
+    for k in (-1, 1):                                                                      # k: 1 the bow side, -1 the side where nobody may be left
+        T = V((-k, 0, 0)); o = V((e*1.56, y0+k*.176, 0))
+        for w_, zz, q, cc in ((('RED LIGHT:', 1.80, .12, DRED), ('GO TO THE BOW', 1.60, .10, BLK), ('AND BE COUNTED', 1.45, .10, BLK)) if k < 0 else (('RED LIGHT:', 1.80, .12, DRED), ('STAY ON THIS', 1.60, .10, BLK), ('SIDE.  YOU ARE A', 1.45, .10, BLK), ('NUMBER NOW', 1.30, .10, BLK))): text(s, w_, q, o+UP_*zz, T, UP_, PAINT, cc)
+box(s, (0, y0, (2.46+H)/2), (4.2, .34, H-2.46), HULL, YEL)
+for k in (-1, 1):
+    box(s, (0, y0+k*.18, 2.53), (2.0, .03, .13), PAINT, NAVY); text(s, 'THE COUNT' if k > 0 else 'WAY TO THE COUNT', .10, (0, y0+k*.197, 2.53), (-k, 0, 0), UP_, PAINT, WHT)
+    for e in (-1, 1): cyl(s, (e*1.56, y0+k*.17, 2.10), (e*1.56, y0+k*.29, 2.10), .10, .08, 12, RED); cyl(s, (e*1.56, y0+k*.17, 2.10), (e*1.56, y0+k*.19, 2.10), .13, None, 12, MECH, GUN)
+box(s, (1.13, y0-.19, 1.12), (.16, .04, .30), PAINT, DRED); box(s, (1.13, y0-.24, 1.12), (.04, .06, .22), MECH, STEEL); text(s, 'BY HAND, ANY TIME', .042, (1.13, y0-.213, 1.33), (1, 0, 0), UP_, PAINT, BLK)      # handle on the aft side: nobody is ever locked in with the ring
+for y, dx in ((y0-2.4, 0), (y0+1.2, 0)):                                                   # line on the floor
+    for i in range(8): box(s, (-1.47+.42*i, y, .012), (.30, .14, .008), PAINT, (YEL, BLK)[i % 2])
+yd = y0+3.1; box(s, (-1.78, yd, .90), (.56, 1.9, .05), PAINT, WOOD); box(s, (-1.80, yd, .44), (.48, 1.8, .88), PAINT, NAVY); box(c, (-1.78, yd, .46), (.56, 1.9, .92)); text(s, 'COUNTING TEAM', .15, (-1.552, yd, .56), (0, 1, 0), UP_, PAINT, YEL); text(s, 'NO, YOU COUNT ONCE', .07, (-1.552, yd, .36), (0, 1, 0), UP_, PAINT, WHT)
+display(s, 'allship', (-2.05, yd-.42, 1.32), (0, 1, 0), UP_, .74, .44); display(s, 'life', (-2.05, yd+.42, 1.32), (0, 1, 0), UP_, .74, .44); keys(s, (-1.72, yd-.42, .928), (0, 1, 0), (-1, 0, 0), .5, .2, 8, 3, .4)
+cyl(s, (-1.68, yd+.30, .925), (-1.68, yd+.30, .985), .055, .05, 14, MECH, STEEL); cyl(s, (-1.68, yd+.30, .985), (-1.68, yd+.30, 1.02), .012, None, 6, MECH, STEEL); box(s, (-1.66, yd+.68, .93), (.24, .32, .012), PAINT, WHT); text(s, 'IIII IIII IIII II', .035, (-1.66, yd+.68, .938), (0, 1, 0), (-1, 0, 0), PAINT, BLK)      # clicker, and the backup system
+cyl(s, (-1.12, yd-.2, 0), (-1.12, yd-.2, .62), .035, None, 8, MECH, STEEL); cyl(s, (-1.12, yd-.2, .62), (-1.12, yd-.2, .68), .18, None, 16, PAINT, DRED); cyl(s, (-1.12, yd-.2, 0), (-1.12, yd-.2, .03), .20, None, 16, MECH, GUN); cyl(c, (-1.12, yd-.2, 0), (-1.12, yd-.2, .68), .19, None, 8)
+box(s, (2.06, yd, 1.46), (.05, 1.9, .82), PAINT, NAVY)                                     # board on the other wall
+for w_, zz, q, cc in (('ABOARD              384', 1.74, .105, WHT), ('COUNTED            383', 1.57, .105, WHT), ('MISSING        1,  DAVE', 1.40, .105, YEL), ('CHECK THE GONDOLA FIRST', 1.18, .075, WHT)): text(s, w_, q, (2.032, yd, zz), (0, -1, 0), UP_, PAINT, cc)
+for y in halls.SPINE['slots']:                                                             # the twelve doors of the cargo bays aft and fore: the same red light beside each
+    for k in (-1, 1): box(s, (k*1.86, y+1.45, 2.26), (.18, .50, .24), PAINT, NAVY); cyl(s, (k*1.77, y+1.56, 2.26), (k*1.69, y+1.56, 2.26), .07, .055, 10, RED); text(s, 'JUMP', .07, (k*1.766, y+1.36, 2.30), (0, -k, 0), UP_, PAINT, WHT); text(s, 'STAY OUT', .05, (k*1.766, y+1.36, 2.21), (0, -k, 0), UP_, PAINT, YEL)
+SECT['spine'].vis.append(s); SECT['spine'].col.append(c)
+s, c = proto('HangarDoor'), proto('HangarDoor_Collision'); x0, y0, z0 = K.CORES['Low']['stair'], 245.675, -60.      # pressure door across the passage from the workshop to the forward corridor
+for e in (-1, 1): box(s, (x0+e*1.1225, y0, z0+H/2), (.355, .35, H), HULL, YEL); box(c, (x0+e*1.12, y0, z0+1.23), (.35, .35, 2.46))
+box(s, (x0, y0, z0+(2.46+H)/2), (1.89, .35, H-2.46), HULL, YEL); [text(s, t, .10, (x0, y0+k*.18, z0+2.49), (-k, 0, 0), UP_, PAINT, BLK) for k, t in ((1, 'STAIRS D.  THE QUICK WAY OUT'), (-1, 'BAYS A AND B.  THE LOUD WAY OUT'))]
+SECT['hangar'].vis.append(s); SECT['hangar'].col.append(c)
+
 # ================================================================== STAIRS AND LIFTS
 car = proto('LiftCar'); q = 1.0
 box(car, (0, -1.08, -.09), (2.06, 2.06, .18), FLOOR, WARM); box(car, (0, -1.08, 2.45), (2.06, 2.06, .1), HULL, STEEL); box(car, (0, -2.08, 1.2), (2.06, .08, 2.4), HULL, WARM)
@@ -131,7 +159,7 @@ for x in (-1, 1):
 box(car, (0, -1.08, 2.385), (1.3, 1.3, .03), BAY); display(car, 'decks', (.955, -.62, 1.55), (0, -1, 0), (0, 0, 1), .42, .42); keys(car, (.955, -.62, 1.17), (0, -1, 0), (0, 0, 1), .30, .22, 5, 3, .6); display(car, 'ship', (-.955, -1.1, 1.6), (0, 1, 0), (0, 0, 1), .92, .46); box(car, (0, -.09, 2.27), (1.1, .06, .26), HULL, STEEL)
 for x in (-.35, .35): box(car, (x, -2.035, 1.25), (.5, .02, 1.7), PAINT, shade(BLUE, 1.3))
 for name, (x0, y0, x1, y1), z0, z1 in K.core_boxes():
-    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = K.CORES[cn]['stops']; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else {'House1': 'core_house', 'House2': 'core_house', 'Down': 'core_house', 'Court': 'core_fore'}.get(cn, 'core_'+cn.lower())]; s, c = proto(name), proto(name+'_Collision'); turned = V(((x0+x1)/2, (y0+y1)/2, 0)); turned = M.Translation(turned) @ M.Rotation(math.radians(K.CORES[cn].get('turn', 0)), 4, 'Z') @ M.Translation(-turned); s.mat(turned); c.mat(turned); top = z1+2.75; xc = (x0+x1)/2
+    kind, cn = name.split('_', 1); cn = cn.rsplit('_', 1)[0] if kind == 'Lift' else cn; stops = [q for q in K.CORES[cn]['stops'] if q >= z0]; cur = SECT['hangar' if cn == 'Hangar' else 'equator' if cn[-2:] in ('_S', '_P') else {'House1': 'core_house', 'House2': 'core_house', 'Down': 'core_house', 'Court': 'core_fore'}.get(cn, 'core_'+cn.lower())]; s, c = proto(name), proto(name+'_Collision'); turned = V(((x0+x1)/2, (y0+y1)/2, 0)); turned = M.Translation(turned) @ M.Rotation(math.radians(K.CORES[cn].get('turn', 0)), 4, 'Z') @ M.Translation(-turned); s.mat(turned); c.mat(turned); top = z1+2.75; xc = (x0+x1)/2
     cur.pts += [V((x0, y0, z0)), V((x1, y1, top))]; w = 1.1 if kind == 'Stairs' else 1.3; lv = list(range(z0, z1+1, 4))
     def face(pts, mat=HULL, cc=OFF, solid=True):
         s.face(pts, mat, cc)

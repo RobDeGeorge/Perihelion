@@ -5,7 +5,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [web/**, cad/**, bevy_demo/assets/ships/**, .github/workflows/website.yml]
+    paths: [web/**, cad/**, '!cad/**/*.md', bevy_demo/assets/ships/**, .github/workflows/website.yml]
   workflow_dispatch:
 
 permissions:

@@ -6,6 +6,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
+import { pack, show, sync } from './pack.js';
 
 const $ = id => document.getElementById(id), V3 = (...a) => new T.Vector3(...a), clamp = T.MathUtils.clamp;
 const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,9 +14,14 @@ const small = matchMedia('(max-width: 760px), (max-height: 520px) and (pointer: 
 const view = $('view'), over = $('over'), pen = over.getContext('2d');
 
 // ---- picture
-const R = new T.WebGLRenderer({ canvas: view, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
+// Lamps that are off or out of reach cost nothing: skip their share of the surface shader
+T.ShaderChunk.lights_fragment_begin = T.ShaderChunk.lights_fragment_begin.replaceAll('RE_Direct( directLight,', 'if ( directLight.color != vec3( 0.0 ) ) RE_Direct( directLight,');
+// A reversed depth buffer is as fine as a logarithmic one, but lets the graphics card skip what is hidden. Browsers without it get the logarithmic one
+const reversed = !!document.createElement('canvas').getContext('webgl2')?.getExtension('EXT_clip_control');
+const R = new T.WebGLRenderer({ canvas: view, antialias: false, reversedDepthBuffer: reversed, logarithmicDepthBuffer: !reversed, powerPreference: 'high-performance' });
+R.debug.checkShaderErrors = false;      // the check makes the page wait for every shader; set it to true when changing one
 R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
-const S = new T.Scene(); S.background = new T.Color('#04060a');
+const S = new T.Scene(); S.background = new T.Color('#04060a'); S.matrixWorldAutoUpdate = false;      // nearly everything stands still; what moves updates its own place
 const cam = new T.PerspectiveCamera(62, 1, .05, 40000); cam.rotation.order = 'YXZ';
 const sun = new T.DirectionalLight('#fff0dc', 4), fill = new T.DirectionalLight('#6f95ff', .7), aft = new T.DirectionalLight('#8fb6ff', 1.4), sky = new T.HemisphereLight('#a9b8cf', '#2a2c33', 1.1);
 sun.position.set(.6, .75, -.35); fill.position.set(-.7, -.35, .5); aft.position.set(.35, .5, 1); S.add(sun, fill, aft, sky);
@@ -26,20 +32,26 @@ const LAMPS = touch ? 5 : 10, lamps = Array.from({ length: LAMPS }, () => { cons
   const s = new T.Points(g, new T.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: 'varying float b;void main(){b=fract(position.x*917.);gl_Position=(projectionMatrix*vec4(mat3(viewMatrix)*position*100.,1.)).xyzw;gl_PointSize=b>.93?2.:1.;}', fragmentShader: 'varying float b;void main(){gl_FragColor=vec4(vec3(.62,.68,.78)*(.12+.88*b*b*b),1.);}' }));
   s.frustumCulled = false; s.renderOrder = -10; s.raycast = () => {}; S.add(s);
 }
-const E = new EffectComposer(R, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: touch ? 0 : 4 })), bloom = new UnrealBloomPass(new T.Vector2(1, 1), .2, .5, 1.1);
-E.addPass(new RenderPass(S, cam)); E.addPass(bloom); E.addPass(new OutputPass()); bloom.enabled = !touch;
-let W = 1, H = 1, ratio = Math.min(devicePixelRatio, touch ? 1.5 : 1.75);
-function size() { W = view.clientWidth; H = view.clientHeight; R.setPixelRatio(ratio); R.setSize(W, H, false); E.setPixelRatio(ratio); E.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); const d = Math.min(devicePixelRatio, 2); const o = view.getBoundingClientRect(); $('aim').style.left = `${o.left + W / 2}px`; $('aim').style.top = `${o.top + H / 2}px`; over.width = W * d; over.height = H * d; pen.setTransform(d, 0, 0, d, 0, 0); }
+const E = new EffectComposer(R, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: touch ? 0 : 4, depthTexture: reversed ? new T.DepthTexture(1, 1, T.FloatType) : null })), bloom = new UnrealBloomPass(new T.Vector2(1, 1), .2, .5, 1.1);
+
+// The cutting planes count for the ship alone: the passes after it would need all their shaders again for every cut
+let cuts = []; const uncut = [], cutting = (f, by = cuts) => { R.clippingPlanes = by; try { return f(); } finally { R.clippingPlanes = uncut; } };
+const shipPass = new RenderPass(S, cam), draw = shipPass.render; shipPass.render = (...a) => cutting(() => draw.apply(shipPass, a)); E.addPass(shipPass); E.addPass(bloom); E.addPass(new OutputPass()); bloom.enabled = !touch;
+// The picture is drawn only when something in it changes: `stir` asks for a while of drawing
+let awake = 0; const stir = (ms = 300) => { awake = Math.max(awake, performance.now() + ms); };
+let W = 1, H = 1, quality = 1, ratio = 1; const MOST = touch ? 1.6e6 : 4.2e6;      // pixels drawn at most, however big and fine the screen is
+function size() { W = view.clientWidth; H = view.clientHeight; ratio = Math.min(devicePixelRatio, touch ? 1.5 : 1.75, Math.sqrt(MOST / Math.max(1, W * H))) * quality; R.setPixelRatio(ratio); R.setSize(W, H, false); E.setPixelRatio(ratio); E.setSize(W, H); stir(); cam.aspect = W / H; cam.updateProjectionMatrix(); const d = Math.min(devicePixelRatio, 2); const o = view.getBoundingClientRect(); $('aim').style.left = `${o.left + W / 2}px`; $('aim').style.top = `${o.top + H / 2}px`; over.width = W * d; over.height = H * d; pen.setTransform(d, 0, 0, d, 0, 0); }
 new ResizeObserver(size).observe(view); size();
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--foot', `${Math.ceil(e.borderBoxSize[0].blockSize)}px`)).observe(document.querySelector('.block'));
 
 // ---- models: gzipped .glb files whose pictures are shared between them
-const pictures = new Map(), TL = new T.TextureLoader();
+const pictures = new Map(), TL = new T.ImageBitmapLoader().setOptions({ premultiplyAlpha: 'none', colorSpaceConversion: 'none' });      // unpacks pictures off the main thread
+if (!touch) MeshoptDecoder.useWorkers(2);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).register(parser => ({
   name: 'shared_pictures',
   loadTexture(i) {
     const uri = parser.json.images[parser.json.textures[i].source ?? 0].uri;
-    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${uri}`).then(t => { t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
+    if (!pictures.has(uri)) pictures.set(uri, TL.loadAsync(`ships/${uri}`).then(i => { const t = new T.Texture(i); t.needsUpdate = true; t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }));
     return pictures.get(uri);
   },
 }));
@@ -53,7 +65,17 @@ async function fetchModel(name) {
     return (await loader.parseAsync(b, 'ships/')).scene;
   } finally { loading--; status(loading ? `Loading ${loading} models` : null); }
 }
-const drop = o => o.traverse(m => { m.geometry?.dispose(); if (m.material) m.material.dispose(); });
+const drop = o => o.traverse(m => { if (m.isBatchedMesh) m.dispose(); else m.geometry?.dispose(); if (m.material) m.material.dispose(); });
+/** Builds the shaders and sends the pictures of a model before it is shown, so that flying does not stop for it */
+let preparing = 0, warmed = false;
+async function ready(o) {
+  preparing++; try {
+  R.setRenderTarget(E.readBuffer); const built = cutting(() => R.compileAsync(o, cam, S)); warmed = false; R.setRenderTarget(null); await built;
+  const maps = new Set(); o.traverse(m => { for (const v of Object.values(m.material ?? {})) if (v?.isTexture) maps.add(v); });
+  let since = performance.now(); for (const t of maps) if (!sent.has(t)) { sent.add(t); R.initTexture(t); if (performance.now() - since > 8) { await new Promise(r => setTimeout(r)); since = performance.now(); } } return o;
+  } finally { preparing--; }
+}
+const sent = new WeakSet();
 
 const ship = await fetch('ship.json').then(r => r.json()).catch(e => { $('what').textContent = 'The ship plan did not load. Reload the page to try again.'; throw e; });
 const byId = new Map(ship.rooms.map(r => [r.id, r]));
@@ -74,12 +96,12 @@ const planes = [new T.Plane(), new T.Plane()]; let box = new T.Box3(V3(-196, -73
 // ---- hull
 let hull; const ghost = new T.MeshBasicMaterial({ color: '#86b7dc', transparent: true, opacity: .032, depthWrite: false, side: T.DoubleSide });
 function dress() {
-  if (!hull) return; hull.visible = st.hull !== 'off';
-  hull.traverse(m => { if (m.name === 'HangarDressing') m.visible = !halls.hangar_in?.node; if (!m.isMesh) return; m.userData.own ??= m.material; m.material = st.hull === 'ghost' ? ghost : m.userData.own; m.userData.own.side = st.cut === 'none' ? T.FrontSide : T.DoubleSide; });
+  if (!hull) return; hull.visible = st.hull !== 'off'; stir(); const dressing = hull.userData.tree.getObjectByName('HangarDressing'); if (dressing) show(dressing, !halls.hangar_in?.node);
+  hull.traverse(m => { if (!m.isMesh) return; m.userData.own ??= m.material; m.material = st.hull === 'ghost' ? ghost : m.userData.own; m.userData.own.side = st.cut === 'none' ? T.FrontSide : T.DoubleSide; });
 }
 // Every room with windows has its own glass in the full hull model: `Pane_<room id>`. Once the room behind it is there, the glass goes and you look straight in.
-const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id)?.shell]?.node, glaze = () => { for (const [id, o] of panes) o.visible = !present(id); };
-async function setHull(name) { const h = await fetchModel(name); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); h.updateMatrixWorld(true); const b = new T.Box3().setFromObject(h); if (!b.isEmpty()) box = b; panes.clear(); h.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
+const panes = new Map(), present = id => standing.has(id) || !!halls[byId.get(id)?.shell]?.node, glaze = () => { for (const [id, o] of panes) if (show(o, !present(id))) stir(); };
+async function setHull(name) { const t = await fetchModel(name), b = new T.Box3().setFromObject(t), h = await pack(t, !hull); if (hull) await ready(h); if (hull) { S.remove(hull); drop(hull); } hull = h; S.add(h); if (!b.isEmpty()) box = b; panes.clear(); t.traverse(o => { const m = /^Pane_(\w+)$/.exec(o.name); if (m) panes.set(m[1], o); }); glaze(); dress(); document.body.dataset.ready = name; }
 
 // ---- corridors, hangar, and the rooms that take the shape of the hull (built in place, many to a file)
 const halls = Object.fromEntries(ship.sections.map(s => [s.name, { file: s.file, box: new T.Box3(V3(...s.min), V3(...s.max)), lights: s.lights }]));
@@ -89,16 +111,22 @@ halls.gates = { file: 'interior_gates', box: new T.Box3(V3(-90, -50, -480), V3(9
 const doors = [], turning = new Set(), WARM = [1, .9, .77], SOCKET = { Night: [100, 45, [.55, .7, 1]], Store: [330, 48, WARM], Water: [300, 48, [.35, .85, .95]], Cold: [340, 55, [.78, .9, 1]], Hot: [260, 26, [1, .4, .12]], Bay: [900, 60, WARM], Hall: [1100, 85, WARM], Sun: [950, 95, [1, .95, .85]], Core: [650, 80, [.16, .45, 1]] };   // brightness and reach by lamp name, as in bevy_demo/src/hangar.rs
 /** Parts that turn or sway, read from their names: Spin_<axis>_<rate>_<name>, Swing_<axis>_<rate>_<reach>_<name>, Slide_ the same with the reach in cm. A part's own pieces repeat its name with a number after it */
 function movers(root) {
-  const list = []; root.traverse(o => { const m = /^(Spin|Swing|Slide)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !(/^S(pin|wing|lide)_/.test(o.parent?.name ?? '') && o.name.startsWith(o.parent.name))) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone(), from: m[1] === 'Slide' && o.position.clone() }); }); return list;
+  const list = []; root.updateMatrixWorld(true); root.traverse(o => { const m = /^(Spin|Swing|Slide)_([XYZ])_(-?\d+)_(?:(\d+)_)?/.exec(o.name); if (m && !(/^S(pin|wing|lide)_/.test(o.parent?.name ?? '') && o.name.startsWith(o.parent.name))) list.push({ o, swing: m[1] === 'Swing', axis: V3(+(m[2] === 'X'), +(m[2] === 'Y'), +(m[2] === 'Z')), rate: m[3] / 10, reach: (m[4] ?? 0) / 100, rest: o.quaternion.clone(), from: m[1] === 'Slide' && o.position.clone(), ball: new T.Box3().setFromObject(o).getBoundingSphere(new T.Sphere()) }); });
+  for (const m of list) m.ball.radius += m.reach; return list;
 }
 async function loadHall(k) {
   const h = halls[k]; h.busy = true;
   try {
-    h.node = await fetchModel(h.file); S.add(h.node); h.node.updateMatrixWorld(true);
-    h.node.traverse(o => { if ((o.userData.room || h.fittings) && o.userData.slide) doors.push({ o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
-    if (h.shell) h.node.traverse(o => { if (o.isMesh) o.frustumCulled = true; }); h.node.userData.moving = movers(h.node); if (h.node.userData.moving.length) turning.add(h.node);
+    const t = await fetchModel(h.file), moving = movers(t); h.fixed ??= h.lights; h.lights = [...h.fixed];
+    const node = await ready(await pack(t)); h.node = node; S.add(node); stir();
+    t.traverse(o => { if ((o.userData.room || h.fittings) && o.userData.slide) doors.push({ hall: h, o, shut: o.position.clone(), at: o.getWorldPosition(V3()), slide: o.userData.slide, room: o.userData.room, open: 0 }); if (o.name.startsWith('Socket_Light_')) h.lights.push([...o.getWorldPosition(V3()), ...(SOCKET[o.name.split('_')[2]] ?? [45, 18, WARM])]); });
+    node.userData.moving = moving; if (moving.length) turning.add(node);
     if (k === 'hangar_in') dress();
   } catch (e) { console.warn(e); h.retry = performance.now() + 8000; } h.busy = false;
+}
+function leaveHall(k) {
+  const h = halls[k]; S.remove(h.node); turning.delete(h.node); drop(h.node); h.node = null; h.lights = h.fixed; stir();
+  for (let i = doors.length; i--;) if (doors[i].hall === h) doors.splice(i, 1); if (k === 'hangar_in') dress();
 }
 
 // ---- rooms: one model per type, a copy in each place near the camera
@@ -106,7 +134,7 @@ const kinds = new Map(), standing = new Map(); let fetching = 0;
 function kind(type) {
   let k = kinds.get(type); if (k) { k.used = performance.now(); return k; }
   k = { used: performance.now(), retry: 0 }; kinds.set(type, k); fetching++;
-  fetchModel(ship.templates[type].file).then(n => { k.node = n; }, e => { console.warn(e); setTimeout(() => kinds.delete(type), 8000); }).finally(() => fetching--); return k;
+  fetchModel(ship.templates[type].file).then(ready).then(n => { k.node = n; }, e => { console.warn(e); setTimeout(() => kinds.delete(type), 8000); }).finally(() => fetching--); return k;
 }
 function stand(r) {
   const t = ship.templates[r.model], n = kinds.get(r.model).node.clone(true), gone = []; n.position.set(...r.at); n.rotation.y = r.yaw;
@@ -114,17 +142,25 @@ function stand(r) {
     const v = t.variants.indexOf(o.name), s = /^Shutter_(\d+)$/.exec(o.name); if (v >= 0 && v !== r.variant % t.variants.length || s && !r.shut.includes(+s[1])) gone.push(o);
     if (o.name === 'DoorPanel') o.position.x = r.slide;
   });
-  for (const o of gone) o.removeFromParent(); const moving = movers(n); n.userData.moving = moving; S.add(n); standing.set(r.id, n); if (moving.length) turning.add(n); n.updateMatrixWorld(true);
+  for (const o of gone) o.removeFromParent(); const moving = movers(n); n.userData.moving = moving; S.add(n); standing.set(r.id, n); if (moving.length) turning.add(n); n.updateMatrixWorld(true); stir();
 }
-function unstand(id) { const n = standing.get(id); S.remove(n); turning.delete(n); standing.delete(id); }
+function unstand(id) { const n = standing.get(id); S.remove(n); turning.delete(n); standing.delete(id); stir(); }
 
-const look = V3(), focus = V3(), tmp = V3(); let wantFull = false, fullHull = false;
+const sight = new T.Frustum(), tmpM = new T.Matrix4(), look = V3(), focus = V3(), tmp = V3(); let wantFull = false, fullHull = false;
 function stream() {
   const p = cam.position; cam.getWorldDirection(look); let outside = !indoors && !open(), near = outside ? 75 : 42, most = outside ? touch ? 8 : 22 : touch ? 5 : 12, deck = null; focus.copy(p);
   if (st.cut === 'deck') { // what matters is the spot on the deck you are looking at
     deck = DECKS[st.at.deck]; const y = floorOf(deck); if (p.y > y + 3 && look.y < -.05) focus.addScaledVector(look, Math.min(400, (p.y - y) / -look.y)); focus.y = y; near = 75; most = touch ? 8 : 26;
   } else if (open()) { near = 70; most = touch ? 6 : 20; }
-  for (const [k, h] of Object.entries(halls)) if (!h.node && !h.busy && !(h.retry > performance.now()) && loading < 4 && (deck ? h.box.min.y < floorOf(deck) + 3 && h.box.max.y > floorOf(deck) - 1 : open() || h.box.distanceToPoint(p) < 60)) loadHall(k);
+  // What is wholly on the side cut away is neither loaded nor drawn. The rest comes in the order you see it: what the cut goes through, or what is near and in view, then the far ends.
+  // On a whole ship, sections left far behind go again, or a long flight would fill the memory
+  const due = [], opened = open(); if (opened) sight.setFromProjectionMatrix(tmpM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
+  for (const [k, h] of Object.entries(halls)) {
+    const b = h.box, far = b.distanceToPoint(p), called = deck ? b.min.y < floorOf(deck) + 3 && b.max.y > floorOf(deck) - 1 : st.cut === 'long' ? b.min.x < st.at.long + 3 : st.cut === 'cross' ? b.max.z > st.at.cross - 3 : opened || far < 60;
+    if (h.node) { if (!called && !opened && far > 130) leaveHall(k); else { const on = called || !opened; if (h.node.visible !== on) { h.node.visible = on; stir(); } } }
+    else if (called && !h.busy && !(h.retry > performance.now())) due.push([st.cut === 'long' ? Math.max(0, st.at.long - b.max.x) : st.cut === 'cross' ? Math.max(0, b.min.z - st.at.cross) : far + (opened && !sight.intersectsBox(b) ? 1000 : 0), k]);
+  }
+  due.sort((a, b) => a[0] - b[0]); for (const [, k] of due) if (loading < 4) loadHall(k);
   const flat = r => { tmp.copy(focus).sub(r.mid); if (!deck) tmp.y *= 3; return tmp.length() - r.reach; };
   const cutaway = r => st.cut === 'long' && r.mid.x - r.reach > st.at.long || st.cut === 'cross' && r.mid.z + r.reach < st.at.cross;
   const want = ship.rooms.filter(r => r.at && (!deck || r.deck === deck) && (!outside || r.win) && !cutaway(r)).map(r => [flat(r), r]).filter(([d]) => d < near).sort((a, b) => a[0] - b[0]).slice(0, most), ids = new Set(want.map(q => q[1].id));
@@ -158,9 +194,15 @@ const plan = new T.Group(); plan.visible = false; S.add(plan);
 function applyCut() {
   const a = st.at, input = $('cutat'), n = $('cutname'); $('cutrow').hidden = st.cut === 'none'; let on = [];
   if (st.cut === 'deck') { const d = DECKS[a.deck], y = floorOf(d); planes[0].set(V3(0, -1, 0), y + 2.45); planes[1].set(V3(0, 1, 0), -(y - (d === 1 ? 1.7 : .5))); on = planes; Object.assign(input, { min: 0, max: DECKS.length - 1, step: 1, value: a.deck }); n.textContent = `Deck ${d}${ship.decks[d] ? `, ${ship.decks[d]}` : ''}`; }
-  if (st.cut === 'long') { planes[0].set(V3(-1, 0, 0), a.long); on = [planes[0]]; Object.assign(input, { min: Math.floor(box.min.x), max: Math.ceil(box.max.x), step: .5, value: a.long }); n.textContent = `${Math.abs(a.long).toFixed(1)} m ${a.long > 0 ? 'starboard' : a.long < 0 ? 'port' : 'centre line'}`; }
-  if (st.cut === 'cross') { planes[0].set(V3(0, 0, 1), -a.cross); on = [planes[0]]; Object.assign(input, { min: Math.floor(box.min.z), max: Math.ceil(box.max.z), step: .5, value: a.cross }); n.textContent = `${Math.abs(a.cross).toFixed(1)} m ${a.cross < 0 ? 'towards the bow' : 'towards the stern'}`; }
-  R.clippingPlanes = on; plan.visible = open(); dress();
+  if (st.cut === 'long') { planes[0].set(V3(-1, 0, 0), a.long); on = [planes[0], planes[0]]; Object.assign(input, { min: Math.floor(box.min.x), max: Math.ceil(box.max.x), step: .5, value: a.long }); n.textContent = `${Math.abs(a.long).toFixed(1)} m ${a.long > 0 ? 'starboard' : a.long < 0 ? 'port' : 'centre line'}`; }
+  if (st.cut === 'cross') { planes[0].set(V3(0, 0, 1), -a.cross); on = [planes[0], planes[0]]; Object.assign(input, { min: Math.floor(box.min.z), max: Math.ceil(box.max.z), step: .5, value: a.cross }); n.textContent = `${Math.abs(a.cross).toFixed(1)} m ${a.cross < 0 ? 'towards the bow' : 'towards the stern'}`; }
+  // always two planes: another number would rebuild every shader
+  cuts = on; plan.visible = open(); dress();
+}
+/** Builds the shaders of the other state, cut or whole, ahead of time in a quiet moment, so that the change does not make you wait */
+function warm() {
+  warmed = true; const own = new Set(), side = on => { for (const m of own) m.side = on ? T.DoubleSide : T.FrontSide; }, cut = st.cut !== 'none'; hull.traverse(m => { if (m.userData.own) own.add(m.userData.own); });
+  side(!cut); R.setRenderTarget(E.readBuffer); try { cutting(() => R.compile(S, cam), cut ? uncut : [planes[0], planes[1]]); } finally { R.setRenderTarget(null); side(cut); }
 }
 function setCut(c, move = true) {
   st.cut = c; press('cut', c); applyCut(); if (!move) return;
@@ -234,12 +276,12 @@ function light() {
   if (!here || hall) { hall = inHall(p); if (hall) for (const [x, y, z, k = 9, far = 15, c = WARM] of hall.lights) spots.push([V3(x, y, z), k, far, c]); }
   indoors = !!(here || hall); flood = open(); const work = flood && !(indoors && st.cut === 'none');
   spots.sort((a, b) => a[0].distanceToSquared(p) - b[0].distanceToSquared(p));
-  lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); } });
+  lamps.forEach((l, i) => { const s = !work && spots[i]; l.intensity = s ? s[1] : 0; if (s) { l.position.copy(s[0]); l.distance = s[2]; l.color.setRGB(...s[3], T.LinearSRGBColorSpace); l.updateMatrixWorld(); } });
   sun.intensity = work ? 1.1 : indoors ? 0 : 4; fill.intensity = work ? .5 : indoors ? 0 : .7; aft.intensity = work || indoors ? 0 : 1.4; sky.intensity = work ? 4 : indoors ? 1.5 : 1.1;
 }
 
 // ---- overlay: dimensions, measurements and room names, drawn like a drawing's dimension lines
-const marks = []; let half = null, noteText = '', noteTill = 0; const note = t => { noteText = t; noteTill = performance.now() + 1400; };
+const marks = []; let half = null, noteText = '', noteTill = 0; const note = t => { noteText = t; noteTill = performance.now() + 1400; stir(1500); };
 const toView = p => p.clone().applyMatrix4(cam.matrixWorldInverse), toScreen = v => { const q = v.clone().applyMatrix4(cam.projectionMatrix); return [(q.x + 1) * W / 2, (1 - q.y) * H / 2]; };
 function line(a, b, text, c = '#fff') {
   let p = toView(a), q = toView(b); const n = -.06; if (p.z > n && q.z > n) return; if (p.z > n) p.lerp(q, (p.z - n) / (p.z - q.z)); else if (q.z > n) q.lerp(p, (q.z - n) / (q.z - p.z));
@@ -270,7 +312,7 @@ function overlay() {
   }
   if (open()) { // names of the big spaces, nearest first
     const y = floorOf(DECKS[st.at.deck]), used = []; pen.font = '12px B612, sans-serif'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
-    for (const [q, m] of ship.spaces.filter(q => st.cut !== 'deck' || q.y <= y && q.top > y).map(q => [q, q.mid.clone().setY(st.cut === 'deck' ? y : (q.y + q.top) / 2)]).filter(([, m]) => R.clippingPlanes.every(p => p.distanceToPoint(m) > -.6)).sort((a, b) => a[1].distanceToSquared(cam.position) - b[1].distanceToSquared(cam.position))) {
+    for (const [q, m] of ship.spaces.filter(q => st.cut !== 'deck' || q.y <= y && q.top > y).map(q => [q, q.mid.clone().setY(st.cut === 'deck' ? y : (q.y + q.top) / 2)]).filter(([, m]) => cuts.every(p => p.distanceToPoint(m) > -.6)).sort((a, b) => a[1].distanceToSquared(cam.position) - b[1].distanceToSquared(cam.position))) {
       const v = toView(m); if (v.z > -1) continue; const [x, u] = toScreen(v), w = pen.measureText(q.name).width / 2 + 5; if (x < 0 || x > W || u < 0 || u > H || used.some(k => Math.abs(k[0] - x) < k[2] + w && Math.abs(k[1] - u) < 20)) continue;
       used.push([x, u, w]); pen.fillStyle = q.built ? '#cdeed6' : '#f7dcae'; pen.fillRect(x - w, u - 9, w * 2, 18); pen.fillStyle = '#25303b'; pen.fillText(q.name, x, u + 1);
     }
@@ -283,11 +325,11 @@ const ray = new T.Raycaster(); ray.near = .05;
 function mark(x, y) {
   ray.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), cam); const seen = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
   const things = [...Object.values(halls).map(h => h.node), ...standing.values(), plan, st.hull === 'solid' ? hull : null].filter(Boolean);
-  const hit = ray.intersectObjects(things, true).find(h => seen(h.object) && R.clippingPlanes.every(p => p.distanceToPoint(h.point) >= 0)); if (!hit) return note('Nothing there to measure');
+  S.updateMatrixWorld(); const hit = ray.intersectObjects(things, true).find(h => seen(h.object) && cuts.every(p => p.distanceToPoint(h.point) >= 0)); if (!hit) return note('Nothing there to measure');
   // snap to a corner of the surface if one is within 14 pixels
-  const p = hit.point.clone(); let best = 14; if (hit.face) for (const i of [hit.face.a, hit.face.b, hit.face.c]) { const v = V3().fromBufferAttribute(hit.object.geometry.attributes.position, i).applyMatrix4(hit.object.matrixWorld), s = toScreen(toView(v)), d = Math.hypot(s[0] - x, s[1] - y); if (d < best) { best = d; p.copy(v); } }
+  const p = hit.point.clone(); let best = 14; const place = hit.batchId === undefined ? hit.object.matrixWorld : hit.object.getMatrixAt(hit.batchId, new T.Matrix4()); if (hit.face) for (const i of [hit.face.a, hit.face.b, hit.face.c]) { const v = V3().fromBufferAttribute(hit.object.geometry.attributes.position, i).applyMatrix4(place), s = toScreen(toView(v)), d = Math.hypot(s[0] - x, s[1] - y); if (d < best) { best = d; p.copy(v); } }
   if (!half) { half = p; note(touch ? 'Now tap the second point' : 'Now click the second point'); return; } marks.push([half, p]); const d = p.clone().sub(half); half = null; $('clear').hidden = false;
-  note(`${m2(d.length())}   across ${Math.abs(d.x).toFixed(2)}   up ${Math.abs(d.y).toFixed(2)}   along ${Math.abs(d.z).toFixed(2)}`); noteTill += 5000;
+  note(`${m2(d.length())}   across ${Math.abs(d.x).toFixed(2)}   up ${Math.abs(d.y).toFixed(2)}   along ${Math.abs(d.z).toFixed(2)}`); noteTill += 5000; stir(6500);
 }
 
 // ---- steel and services as straight lengths, from the drawings
@@ -310,10 +352,10 @@ async function layer(k) {
   g.userData.sys = sys; return g;
 }
 async function showLayer(k, on) {
-  $('layers').querySelector(`[value=${k}]`)?.setAttribute('aria-pressed', on); if (!on) return void (layers.has(k) && (layers.get(k).visible = false));
+  $('layers').querySelector(`[value=${k}]`)?.setAttribute('aria-pressed', on); stir(); if (!on) return void (layers.has(k) && (layers.get(k).visible = false));
   if (!open()) { st.hull = 'ghost'; press('hull', 'ghost'); applyCut(); }      // behind a solid hull there would be nothing to see
-  if (!layers.has(k)) try { const g = await layer(k); if (layers.has(k)) return; layers.set(k, g); S.add(g); } catch { note(`${LAYERS[k][0]} did not load`); return void $('layers').querySelector(`[value=${k}]`)?.setAttribute('aria-pressed', false); }
-  layers.get(k).visible = $('layers').querySelector(`[value=${k}]`).getAttribute('aria-pressed') === 'true';
+  if (!layers.has(k)) try { const g = await layer(k); if (layers.has(k)) return; g.updateMatrixWorld(true); layers.set(k, g); S.add(g); } catch { note(`${LAYERS[k][0]} did not load`); return void $('layers').querySelector(`[value=${k}]`)?.setAttribute('aria-pressed', false); }
+  layers.get(k).visible = $('layers').querySelector(`[value=${k}]`).getAttribute('aria-pressed') === 'true'; stir();
 }
 fetch('layers/index.json').then(r => r.json()).then(q => { for (const k of Object.keys(LAYERS).filter(k => q[k])) { const b = document.createElement('button'), i = document.createElement('i'); b.value = k; b.setAttribute('aria-pressed', false); i.style.setProperty('--c', LAYERS[k][1]); b.append(i, LAYERS[k][0]); $('layers').append(b); } $('layerset').hidden = !$('layers').children.length; }).catch(() => {});
 $('layers').onclick = e => { const b = e.target.closest('button'); if (b) showLayer(b.value, b.getAttribute('aria-pressed') !== 'true'); };
@@ -361,8 +403,8 @@ function readout() {
 function address() { const p = cam.position, n = v => +v.toFixed(2), q = [`at=${[p.x, p.y, p.z, yaw, pitch].map(n)}`]; if (st.hull !== 'solid') q.push(`hull=${st.hull}`); if (st.cut !== 'none') q.push(`cut=${st.cut},${st.cut === 'deck' ? DECKS[st.at.deck] : st.at[st.cut]}`); return `#${q.join('&')}`; }
 function arrive() {
   const q = new URLSearchParams(location.hash.slice(1)), at = q.get('at')?.split(',').map(Number), [c, v] = (q.get('cut') ?? (q.has('deck') ? `deck,${q.get('deck')}` : '')).split(',');
-  if (['ghost', 'off'].includes(q.get('hull'))) { st.hull = q.get('hull'); press('hull', st.hull); }
-  if (['deck', 'long', 'cross'].includes(c) && Number.isFinite(+v)) { if (c === 'deck') { const i = DECKS.indexOf(+v); if (i >= 0) st.at.deck = i; } else st.at[c] = +v; setCut(c, !at); } else applyCut();
+  st.hull = ['ghost', 'off'].includes(q.get('hull')) ? q.get('hull') : 'solid'; press('hull', st.hull);      // what the address does not name is back to normal
+  if (['deck', 'long', 'cross'].includes(c) && Number.isFinite(+v)) { if (c === 'deck') { const i = DECKS.indexOf(+v); if (i >= 0) st.at.deck = i; } else st.at[c] = +v; setCut(c, !at); } else setCut('none', false);
   if (at?.length === 5 && at.every(Number.isFinite)) { cam.position.set(at[0], at[1], at[2]); [, , , yaw, pitch] = at; } else if (byId.has(q.get('room'))) enter(byId.get(q.get('room'))); else if (!c) home();
   return location.hash.length > 1;
 }
@@ -370,17 +412,31 @@ addEventListener('hashchange', arrive);
 
 // ---- every frame
 const linked = arrive(); let seen = false; try { seen = !!localStorage.getItem('perihelion-help'); } catch { /* private window */ } if (!linked && !seen) help();
-let then = performance.now(), tick = 0, slow = 0, frames = 0;
+for (const t of ['pointerdown', 'pointerup', 'click', 'keydown', 'keyup', 'wheel', 'input']) addEventListener(t, () => stir(), { capture: true, passive: true });
+document.fonts?.ready.then(() => stir()); S.updateMatrixWorld(true);
+let then = performance.now(), tick = 0, slow = 0, frames = 0, drawn = 0, busyTill = 0, cost = 0; const was = new T.Matrix4(), active = [];
+/** Fans, cranes and the like turn only while they are on screen and near enough to see it */
+function pickMovers() {
+  active.length = 0; if (still) return; sight.setFromProjectionMatrix(tmpM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
+  for (const n of turning) if (n.visible) for (const m of n.userData.moving) if (m.ball.center.distanceTo(cam.position) < 40 + m.ball.radius * 30 && sight.intersectsSphere(m.ball)) active.push(m);
+}
 function frame(now) {
   const raw = (now - then) / 1e3, dt = Math.min(.05, raw); then = now; fly(dt); cam.updateMatrixWorld(true);
-  if (now > tick) { tick = now + 200; stream(); light(); readout(); measureCovers(); }
-  for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < (d.room ? 10 : 16) && (!d.room || present(d.room)), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); } }
-  if (!still) for (const n of turning) for (const m of n.userData.moving) if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531));
-  E.render(); overlay();
-  // drop picture quality step by step if this computer cannot keep up
-  if (!document.hidden && raw < 1) { slow += raw; if (++frames === 90) { if (slow / 90 > .034) { if (ratio > 1) { ratio = Math.max(1, ratio - .35); size(); } else if (bloom.enabled) bloom.enabled = false; else if (ratio > .7) { ratio = .7; size(); } } frames = slow = 0; } }
+  if (!was.equals(cam.matrixWorld)) { was.copy(cam.matrixWorld); stir(); }
+  if (now > tick) { tick = now + 200; stream(); light(); readout(); pickMovers(); if (st.dims || marks.length) measureCovers(); }
+  for (const d of doors) { const near = cam.position.distanceToSquared(d.at) < (d.room ? 10 : 16) && (!d.room || present(d.room)), o = clamp(d.open + (near ? 2.4 : -1.6) * dt, 0, 1); if (o !== d.open) { d.open = o; d.o.position.copy(d.shut).add(tmp.set(d.slide * o * o * (3 - 2 * o), 0, 0).applyQuaternion(d.o.quaternion)); sync(d.o); stir(); } }
+  const stirred = now < awake, work = loading + fetching + preparing > 0;
+  if (!warmed && !work && !stirred && hull && now > busyTill + 1000 && now - moved > 1500) warm();
+  if (now - drawn < raw * 1500) cost = raw * 1e3;      // how long a picture takes here
+  if (work && cost > 40 && now - moved > 400 && now - drawn < Math.min(2500, cost * 3)) return;      // a slow computer that shows a still view gives its time to loading
+  if (!stirred && !(active.length && now - drawn > 30)) { slow = frames = 0; return; }      // machines alone turn at 30 pictures a second
+  for (const m of active) { if (m.from) m.o.position.copy(m.from).addScaledVector(m.axis, m.reach * Math.sin(now / 1e3 * m.rate)); else m.o.quaternion.copy(m.rest).multiply(q0.setFromAxisAngle(m.axis, m.swing ? m.reach * Math.sin(now / 1e3 * m.rate) : now / 1e3 * m.rate % 6.28318531)); sync(m.o); }
+  drawn = now; E.render(); overlay();
+  // drop picture quality step by step if this computer cannot keep up; pauses while models load do not count
+  if (work) busyTill = now + 1000;
+  if (!document.hidden && stirred && raw < 1 && now > busyTill) { slow += raw; if (++frames === 45) { if (slow / 45 > .026) { if (quality > .8) { quality = .75; size(); } else if (bloom.enabled) bloom.enabled = false; else if (quality > .6) { quality = .55; size(); } } frames = slow = 0; } }
 }
 const q0 = new T.Quaternion(); R.setAnimationLoop(frame);
-window.perihelion = { panes, present, get hull() { return hull; }, cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching, get here() { return here; }, get marks() { return marks; }, get zone() { return zone; } };   // for the console and check.mjs
+window.perihelion = { panes, present, get hull() { return hull; }, cam, st, standing, halls, kinds, ship, R, busy: () => loading + fetching + preparing + Object.values(halls).filter(h => h.busy).length, get here() { return here; }, get marks() { return marks; }, get zone() { return zone; } };   // for the console and check.mjs
 // something to look at quickly, then the full hull
 setHull('perihelion_lod2').then(() => touch ? setHull('perihelion_lod1').then(() => { wantFull = true; }) : setHull('perihelion_lod0')).catch(e => { console.error(e); status('The hull did not load. Reload the page to try again.'); });

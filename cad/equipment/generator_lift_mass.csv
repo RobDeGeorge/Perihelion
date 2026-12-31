@@ -1,0 +1,16 @@
+part,count,material,kg/m3,m3 each,t each,t total,cog x,cog y,cog z
+"Frame, girder HEB 500",2,steel S355,7850.0,0.292,2.29,4.6,7.865,3.015,8.850
+"Frame, inner leg",2,steel S355,7850.0,0.046,0.36,0.7,7.865,-3.120,6.400
+"Frame, inner head beam 250 x 250 x 12.5",1,steel S355,7850.0,0.040,0.31,0.3,7.865,-3.120,8.475
+"Frame, inner end carriage",1,steel S355,7850.0,0.040,0.31,0.3,7.865,-3.120,4.325
+"Frame, inner wheel 320",2,"steel, forged",7850.0,0.007,0.06,0.1,7.865,-3.120,4.050
+"Frame, outer leg",2,steel S355,7850.0,0.089,0.70,1.4,7.865,9.150,4.590
+"Frame, outer head beam 250 x 250 x 12.5",1,steel S355,7850.0,0.040,0.31,0.3,7.865,9.150,8.475
+"Frame, outer end carriage",1,steel S355,7850.0,0.040,0.31,0.3,7.865,9.150,0.705
+"Frame, outer wheel 320",2,"steel, forged",7850.0,0.007,0.06,0.1,7.865,9.150,0.430
+"Hoist 30 t on a trolley, take from a maker",1,hoist,1200.0,2.078,2.49,2.5,7.865,-0.000,9.558
+Hook with four ropes,1,"steel, forged",7850.0,0.040,0.31,0.3,7.865,-0.000,8.369
+"Inner rail, HEB 200 with bar 50 x 40",1,steel S355,7850.0,0.139,1.09,1.1,3.400,-3.120,3.785
+"Bracket of the inner rail, on every post",17,steel S355,7850.0,0.002,0.01,0.2,3.073,-3.007,3.526
+"Outer rail on the floor, HEB 200 with bar and plate 600 x 40",1,steel S355,7850.0,0.429,3.37,3.4,2.800,9.150,0.061
+TOTAL,,,,,,15.7,6.392,3.534,5.776

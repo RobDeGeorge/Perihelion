@@ -3,7 +3,7 @@ Room space as in mach.py. Setting A has the cactus, B does not."""
 import mach
 from mach import *
 NAVY, WOOD = (.05, .09, .16), (.38, .24, .12)
-ROOMS = {'06RS07': 0, '06RP07': 0, '06RS04': 1, '06RP04': 1}                                # room: setting
+ROOMS = {}                                               # room: setting. None now: the four rooms on deck 6 became escape pod rooms (SWAP in deckplan.py)
 WINX = mach.WINX; COLOUR = mach.COLOUR; VARIANTS = 'AB'; SPIN = []
 GX, GY = 8.44, 1.0
 def plate(s, o, r, w, h, lines, c=YEL):

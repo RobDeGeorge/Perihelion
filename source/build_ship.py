@@ -51,13 +51,17 @@ cyl(cmd, (0, 412, 0), (0, 413.2, 0), 5.4, 4.8, 24, STRIP, OFF); cyl(cmd, (0, 413
 for a in range(4):
     c, sn = math.cos(a*math.pi/2+.785), math.sin(a*math.pi/2+.785); cyl(cmd, (c*9, 395, sn*9), (c*3, 436, sn*3), .5, .3, 6, HULL, GREY)
 # trench structures at the equator
+RIBS = []
 def bay_rib(x, y, sx):
-    """ribs beside an escape pod room stand square to the wall, slim, in the gaps between the pods"""
-    for o, e, n, z, slots in deckplan.BAYS:
-        u = (V((sx*x, y, 0))-o).dot(e)
-        if abs(u) < 10.6 and (V((sx*x, y, 0))-o).length < 11:
-            u = min(slots, key=lambda q: abs(q-u)); w = .34 if abs(u) in (6.2, 5.35) else .62; old = cmd.M; c = o+e*u; cmd.mat(M(((e.x, n.x, 0, c.x), (e.y, n.y, 0, c.y), (0, 0, 1, 0), (0, 0, 0, 1)))); box(cmd, (0, 1.2, 0), (w, 3.0, 7.5), HULL, GREY); [box(cmd, (0, 2.72, q), (w+.12, .10, .5), HULL, RUST) for q in (.4, 1.6, 2.8)]; cmd.mat(old); return True
-    return False
+    """a rib of the trench near escape pods or an airlock, on either deck: it stands square to the wall, slim, at the nearest place that is clear of pods, locks and windows"""
+    p = V((sx*x, y, 0)); near = [b for b in deckplan.BAYS if (V((*b[0].xy, 0))-p).length < 11.5]
+    if not near: return False
+    o, e, n, _, _ = min(near, key=lambda b: (V((*b[0].xy, 0))-p).length); o = V((*o.xy, 0)); U = lambda q: (V((q.x, q.y, 0))-o).dot(e); mine = lambda q: abs((V((q.x, q.y, 0))-o).dot(n)) < 3
+    stop = [(U(c), 1.47) for c, d in deckplan.PODS if abs(c.z) < 5 and c.x*sx > 0 and mine(c)]+[(U(q[0]+q[1]*k), 1.95) for q in near for k in q[4]]+[(U(q), .80) for r in deckplan.ROOMS if r['area'] == 'Equator gallery' for q in r['wins'] if q.x*sx > 0 and mine(q)]+[(U(q), 2.4) for q in RIBS if q.x*sx > 0 and mine(q)]
+    u0 = U(p); u = next((u for k in range(100) for u in (u0+k*.05, u0-k*.05) if all(abs(u-a) >= r-1e-6 for a, r in stop)), None)
+    if u is None: print('RIB left out at', [round(q) for q in p]); return True
+    c = o+e*u; RIBS.append(c); w = .34 if any(abs(u-a) < 1.75 and r == 1.47 for a, r in stop) else .62; old = cmd.M
+    cmd.mat(M(((e.x, n.x, 0, c.x), (e.y, n.y, 0, c.y), (0, 0, 1, 0), (0, 0, 0, 1)))); box(cmd, (0, 1.2, -DIG/2), (w, 3.0, 7.5+DIG), HULL, GREY); [box(cmd, (0, 2.72, q), (w+.12, .10, .5), HULL, RUST) for q in (.4, 1.6, 2.8)]; cmd.mat(old); return True
 if LOD < 2:
     for sx in (1, -1):
         cmd.mat(M.Diagonal((sx, 1, 1, 1)))
@@ -65,8 +69,10 @@ if LOD < 2:
             L = int((y1-y0)/9)
             for i in range(L):
                 t = (i+.5)/L; y = lerp(y0, y1, t); x = lerp(a[4][0], b[4][0], t)
-                if not bay_rib(x, y, sx): box(cmd, (x+1.9, y, 0), (4.4, 1.2, 7.6), HULL, GREY)
+                if not bay_rib(x, y, sx): box(cmd, (x+1.9, y, -DIG/2), (4.4, 1.2, 7.6+DIG), HULL, GREY)
     cmd.mat(M())
+
+if RIBS: print('RIBS beside pods and locks, x y:', [(round(c.x, 1), round(c.y, 1)) for c in RIBS if c.x > 0], 'port alike:', len(RIBS))
 
 # ------------------------------------------------------------------ SUPERSTRUCTURE + BRIDGE
 sup = Sec('Bridge'); ENV = []                       # outlines of the blocks with rooms in them: (area, bottom corners, top corners)
@@ -80,7 +86,7 @@ def tier(s, y0, y1, wr, wf, z0, z1, inset=5, front=14, col=OFF, kind='W', roof=T
             # port walls run in reverse so both sides of the ship match
             side = 'SSSFPPPA'[i]; ang = lambda q: (lambda a, b, c: math.degrees((V(b)-V(a)).xy.angle((V(c)-V(b)).xy)))(A[(q-1) % 8], A[q % 8], A[(q+1) % 8])
             if i == 0: feet.stand(s, [[A[k], A[(k+1) % 8], B[(k+1) % 8], B[k]] for k in range(8)], [cmd, s] if z0 < 30 else [s], .8 if z0 < 30 else .4)
-            window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 65 and (q.x-36)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
+            window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 67 and (q.x-38.5)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
         else: plate(s, p, col, 9, .5)
     if roof:
         s.face(B, HULL, shade(col, .8))
@@ -106,19 +112,25 @@ for i in range(8):
 sup.face(r3, HULL, PALE); plate(sup, [(-16, 194, 98), (16, 194, 98), (11, 220, 98), (-11, 220, 98)], PALE, 8, .6, .5)
 # mast cluster (off-centre, workmanlike)
 mast = flight.mast
-DISHES = []
-def dish(s, o, d, r, col=PALE):
-    DISHES.append([list(o), r])
-    o, d = V(o), V(d).normalized(); rot = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); old = s.M; s.mat(old @ M.Translation(o) @ rot)
+DISHES = []; PIVOT = .42
+def dish(s, foot, z, d, r, m, m1, col=PALE):
+    """mast from foot, radius m there and m1 at the top, with a flange on the skin, a turning table and a fork. The bowl turns about a pivot PIVOT*r behind its vertex, straight over the mast; z = height of the vertex in the pose d it is drawn in"""
+    d = V(d).normalized(); up = V((0, 0, math.copysign(1, z-foot[2]))); p = V((foot[0], foot[1], z-d.z*PIVOT*r)); top = p-up*.25*r; o = p+d*PIVOT*r; DISHES.append([list(p), r])
+    cyl(s, foot, top-up*.08*r, m, m1, 16, HULL, OFF); LOD or cyl(s, foot, V(foot)+up*.06, m+.22, None, 24, HULL, GREY); cyl(s, top-up*.08*r, top, .24*r, None, 16, MECH, GUN)
+    if LOD < 2:                              # fork: two cheeks on the table, a shaft between them at the pivot
+        f = V((d.x, d.y, 0)).normalized(); a = f.cross(V((0, 0, 1))); obox(s, top+up*.03*r, a, f, up, .27*r, .12*r, .03*r, HULL, GREY)
+        for k in (-1, 1): obox(s, top+a*k*.24*r+up*.16*r, a, f, up, .03*r, .08*r, .16*r, HULL, GREY)
+        cyl(s, p-a*.29*r, p+a*.29*r, .05*r, None, 10, MECH, GUN)
+    rot = d.to_track_quat('Z', 'Y').to_matrix().to_4x4(); old = s.M; s.mat(old @ M.Translation(o) @ rot)
     n = 20 >> LOD if LOD < 2 else 8; rings = [(0.02, 0), (.4, .07), (.75, .24), (1, .44)]
     for back in (0, 1):
         pts = [((math.cos(2*math.pi*i/n)*k*r), (math.sin(2*math.pi*i/n)*k*r), (z-.03*back)*r) for k, z in rings for i in range(n)]
         F = [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(3) for i in range(n)]
         s.shared(pts, F if back else [f[::-1] for f in F], HULL, GREY if back else col)
-    cyl(s, (0, 0, 0), (0, 0, r*.55), r*.03, None, 5, HULL, GREY); cyl(s, (0, 0, -r*.5), (0, 0, 0), r*.12, None, 8, MECH, GUN); box(s, (0, 0, r*.57), (r*.12,)*3, MECH, GUN); s.mat(old)
+    cyl(s, (0, 0, 0), (0, 0, r*.55), r*.03, None, 5, HULL, GREY); cyl(s, (0, 0, -r*PIVOT), (0, 0, 0), r*.12, None, 8, MECH, GUN); box(s, (0, 0, r*.57), (r*.12,)*3, MECH, GUN); s.mat(old)
 mast(sup, 7, 196, 97.5, 34, 1.2); mast(sup, -9, 201, 97.5, 20, .8); mast(sup, -5, 191, 97.5, 26, .7)
-dish(sup, (-26, 176, 80), (-.5, -.4, .8), 7); cyl(sup, (-26, 176, 71), (-26, 176, 78), 1.4, None, 8)
-dish(sup, (36, 176, 65), (.8, -.3, .6), 9); cyl(sup, (36, 176, 55), (36, 176, 62), 1.8, None, 8)
+dish(sup, (-27.5, 176, 71), 86, (-.5, -.4, .8), 7, 1.4, 1.4)      # both stand clear of the tower, so that they can turn: limits in cad/equipment/dishes_limits.csv
+dish(sup, (38.5, 176, 55), 71, (.8, -.3, .6), 9, 1.8, 1.8)
 
 # ------------------------------------------------------------------ SPINE + CARGO
 sp = Sec('Spine')
@@ -142,7 +154,7 @@ for sx in (1, -1):                                # longerons & braces
             for z0, z1 in ((0, 37), (0, -37)): cyl(sp, (sx*84.2, y-22, z0), (sx*84.2, y+22, z1), .7, None, 6, HULL, GREY, False)
 for x, r, c in ((-7, 1.8, GUN), (-2.5, 1.2, RUST), (4, 2.4, PALE), (9, 1, GUN)): cyl(sp, (x, -190, 26.5+r), (x, 142, 26.5+r), r, None, 10, HULL, c)
 for x, r, c in ((-6, 2.2, GUN), (6, 2.2, GUN)): cyl(sp, (x, -190, -27-r), (x, 142, -27-r), r, None, 10, HULL, c)
-dish(sp, (0, -208, -74), (0, .3, -1), 9); cyl(sp, (0, -208, -36), (0, -208, -69), 1.6, 1.1, 10, HULL, OFF)      # sees the half of the sky that the ship hides from the two above
+dish(sp, (0, -208, -43), -74, (0, .3, -1), 9, 1.494, 1.1)      # sees the half of the sky that the ship hides from the two above
 flight.spine_radiators(sp, [-173, -123, -73, -23, 27, 77, 127])
 cg = Sec('CargoModules'); CR = random.Random(5); CC = [PALE, OFF, PALE, OFF, shade(OFF, .8), OFF, PALE, shade(OFF, .8)]
 for sx in (1, -1):
@@ -181,7 +193,7 @@ for (ya, yb) in ((y0, y0+14), (y1-14, y1)):                       # end blocks
     for sx in (1, -1):                       # rim of the block that stays visible past the interior's end wall
         q = [(sx*(hw(yi)-k-1.4), yi, zb), (sx*(hw(yi)-k), yi, zb), (sx*hw(yi), yi, zt), (sx*(hw(yi)-1.4), yi, zt)]; hg.face(q if (ya == y0) == (sx < 0) else q[::-1], HULL, OFF)
     for sx in (1, -1): box(hd, (sx*(hw(yi)-5), yi+(.4 if ya == y0 else -.4), -49), (1.2, .6, 19), BAY)
-feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, -1, .3)
+feet.stand(hg, [[(x0, a_, zt+10), (x1, b_, zt+10), (x1, b_, zt-10), (x0, a_, zt-10)] for (x0, a_), (x1, b_) in (((hw(y0), y0), (-hw(y0), y0)), ((-hw(y0), y0), (-hw(y1), y1)), ((-hw(y1), y1), (hw(y1), y1)), ((hw(y1), y1), (hw(y0), y0)))], [cmd], 0, feet.DOWN, .3)
 ya, yb = y0+14, y1-14; a, b = hw(ya)-9, hw(yb)-9
 for (a_, x0), (b_, x1) in (((y0+6, hw(y0)-9), (ya, a)), ((ya, a), (yb, b)), ((yb, b), (y1-8, hw(y1)-9))): plate(hg, [(-x0, a_, zb), (-x1, b_, zb), (x1, b_, zb), (x0, a_, zb)], OFF, 14, paint=lambda p, c: OCH if abs(p.y-218) < 8 else c)
 hd.face([(-a, ya, zb+5), (a, ya, zb+5), (b, yb, zb+5), (-b, yb, zb+5)], HULL, GREY)
@@ -207,7 +219,7 @@ loft(en, es, 'PPPFMFPPP', OFF, 19, band)
 for y in (-430, -350, -275):                                        # structural bands
     t = 0 if y < -330 else (y+330)/80; w, tt, bb = 101-9*t, 65-7.5*t, 59-6.5*t; loft(en, [(y-4, eng(w, tt, bb, 3)), (y+4, eng(w, tt, bb, 3))], 'PPPPPPPPP', GREY, 14, None, (HULL, HULL))
 oct9 = [(0, 43), (38.7, 43), (43, 38.7), (43, -38.7), (38.7, -43), (0, -43)]        # thrust collar: takes the push of the engines into the spine, and closes the hull over the front corners of the jump drive hall (x 38, z -36 to 40), which is wider than the hull here
-loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL))
+loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL)); feet.HOLES.append(((0, -208, -43), 1.75, [en], feet.DOWN))      # the mast of the dish below stands on the skin, not on the panels
 VX, VY = halls.JUMP['vent']; cyl(en, (VX, VY, 57.9), (VX, VY, 60.2), .2, None, 12, HULL, (.80, .50, .05)); cyl(en, (VX, VY, 58.4), (VX, VY, 58.9), .5, None, 12, HULL, GREY); cyl(en, (VX-1.1, VY, 60.1), (VX+1.1, VY, 60.1), .2, None, 12, HULL, (.80, .50, .05))      # helium vent of the jump ring: blows both ways at once, so it does not push the ship
 for X_, Y_ in halls.GEN_OUT: q = 1 if X_ > 0 else -1; cyl(en, (X_-q*.9, Y_, 71.2), (X_, Y_, 71.2), .11, None, 12, HULL, (.80, .50, .05)); cyl(en, (X_-q*.32, Y_, 71.2), (X_-q*.18, Y_, 71.2), .30, None, 12, HULL, GREY); cyl(en, (X_, Y_-.45, 71.2), (X_, Y_+.45, 71.2), .11, None, 12, HULL, (.80, .50, .05))      # overpressure outlets of the generator rooms
 # dorsal reactor housing + radiators
@@ -283,6 +295,9 @@ def nacelle(name, sx):
         q = lambda x, a, b, z, t, d: [V((x, a+d, z)), V((x, lerp(a, b, .3)+d, z+t)), V((x, lerp(a, b, .8)+d, z+t)), V((x, b+d, z)), V((x, lerp(a, b, .8)+d, z-t)), V((x, lerp(a, b, .3)+d, z-t))]
         A, Bq = q(xa, ya, yb, za, ta, 0), q(xb, ya+8, yb-6, zb, tb, sh)
         for i in range(6): j = (i+1) % 6; plate(s, [A[i], Bq[i], Bq[j], A[j]], OFF if i != 1 else PALE, 13, .7, .2)
+        two = lambda w: 2*max(1, round(w/9.6)); order = (0, 5, 4, 3, 2, 1); out_ = [feet.STAR, feet.PORT][::sx]
+        feet.stand(s, [[A[(i+1) % 6], A[i], Bq[i], Bq[(i+1) % 6]] for i in order], [en], 1.7, out_[0], bays=two, border=False)      # in the recess of the hull: a collar over the ends of the pipes
+        feet.stand(s, [[Bq[i], Bq[(i+1) % 6], A[(i+1) % 6], A[i]] for i in range(6)], [s], .8, out_[1], bays=two)
         for t in (.33, .66):
             C = [a.lerp(b, t) for a, b in zip(A, Bq)]
             for i in range(6): cyl(s, C[i], C[(i+1) % 6], 1.1, None, 6, HULL, GREY)
@@ -369,16 +384,18 @@ bridge_outline = [(-20.15, 203.3), (20.15, 203.3), (17.05, 230.25), (10.1, 239.5
 ROOMS.append(dict(id='01BF01', type='Bridge', area='Bridge', deck=1, floor=88, side='forward', width=40.2, depth=36.2, height=3.7, fp=[V((*q, 88)) for q in bridge_outline], wins=[V((0, 241, 90))], status='modelled'))
 for sx in (-1, 1): hollow_tier(*[[(sx*x, y, z) for x, y in ((3.5, 213.4), (11.7, 213.4), (11.7, 230.6), (3.5, 230.6))] for z in (86.6, 88.4)], 0.)      # the bridge's sunken crew pits (bridge.py)
 for n, t, z, (x0, x1, y0, y1), hh in (('38HS01', 'Hangar bay A', -60, (8, 41.6, 186, 248), 18), ('38HP01', 'Hangar bay B', -60, (-41.6, -8, 186, 248), 18), ('38HC01', 'Ready room', -60, (-7.6, 7.6, 188.5, 211.5), 3.6), ('38HC02', 'Drive-through', -60, (-7.6, 7.6, 212, 222), 6.4), ('38HC03', 'Hangar workshop', -60, (-7.6, 7.6, 222.5, 245.5), 5.4), ('36HC01', 'Flight control', -52, (-7.6, 7.6, 203.4, 230.6), 3.5)):
-    ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], wins=[], status='modelled'))
+    taper = .1*(y1-y0) if t.startswith('Hangar bay') else 0.      # the open side of the bays follows the hull, which gets narrower towards the bow: edge() in build_hangar.py
+    ROOMS.append(dict(id=n, type=t, area='Hangar', deck=deck_no(z), floor=z, side={'S': 'starboard', 'P': 'port', 'C': 'centre'}[n[3]], width=round(y1-y0, 1), depth=round(x1-x0, 1), height=hh, fp=[V((x, y, z)) for x, y in ((x0, y0), (x1, y0), (x1-taper*(x1 > 8), y1), (x0+taper*(x0 < -8), y1))], wins=[], status='modelled'))
 def env(area, z):
     """clear space inside the hull skin, floor to ceiling, on one deck of one block"""
     from shapely.geometry import Polygon
     if area == 'E': q = [(x, y) for x, (y, _) in zip(TRX, st)]; return Polygon(q+[(-x, y) for x, y in q[::-1]]).buffer(-SKIN, join_style=2)
     A, B = next((a, b) for k, a, b in ENV if k == area and a[0][2]-.1 <= z < b[0][2]-.1); at = lambda h: Polygon([V(a).lerp(V(b), (h-a[2])/(b[2]-a[2])).xy for a, b in zip(A, B)]); return at(z).intersection(at(z+3.4)).buffer(-SKIN, join_style=2)
+for r in ROOMS: r['id'] in ('38HC01', '38HC03') and r.update(cut=[(.9, 194.95, 4.1, 202.6)] if r['id'] == '38HC01' else [(1.6, 234.75, 4.8, 245.5)])      # shafts of stairs A and D, with the lobby and the passage in front of them
 PLAN = corridors.layout(ROOMS, [(x, y) for x, (y, _) in zip(TRX, st)], env, deckplan.shaped_windows); deckplan.draw_walls()
 if not HULLONLY: deckplan.finish(OUT, PLAN)
 if LOD == 0 and not HULLONLY: json.dump({k: [[[round(c, 3) for c in p] for p in q] for q in v] for k, v in deckplan.GLASS_AT.items()}, open(f'{OUT}/windows.json', 'w'))
-if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(q), IRIS[n][0]] for n, q in SOCK if n in IRIS], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
+if LOD == 0 and not HULLONLY: json.dump(dict(jets=[[list(a), list(b)] for a, b in flight.JETS], engines=[[n, list(q), IRIS[n][0]] for n, q in SOCK if n in IRIS], docks=[list(q) for n, q in SOCK if n.startswith('Dock')], dishes=DISHES, pods=[[list(a), list(b)] for a, b in deckplan.PODS]), open(f'{OUT}/outside.json', 'w'))      # for check_outside.py
 if REN == 'plan': sys.stdout.flush(); os._exit(0)      # `python build_ship.py tex out 0 plan`: only the deck plan
 for lo_, hi_ in corridors.volumes(PLAN): hollow_tier(lo_, hi_, 0.)
 import halls

@@ -97,7 +97,7 @@ def saddle(ax, q):
     b(SADX-6.2, F, SADX+6.2, F+1, '#aab4bb'); b(SADX-4.8, F+1, xs, ZS[0]-1.06, '#cfd6db'); b(xs, F+1, SADX+4.8, ZS[1]-1.06, '#cfd6db')
     for a, x, zs, so in zip(QS, X_, ZS, SO): t = lambda u: ZR+(u*math.sin(a)-(RR+AP))/math.cos(a); [b(x+so+e-.29, zs-.96, x+so+e+.29, zs-.06, '#7fb0cc') for e in (-.3, .3)]; draw(ax, Polygon([(q*(x-.62), zs-.06), (q*(x+.62), zs-.06), (q*(x+.62), t(x+.62)), (q*(x-.62), t(x-.62))]), '#cbb6d6', INK, .15, 3.6)
     for e in (1, -1): z = ZR+e*10; rs = RR+AP+.02; xa = math.sqrt(rs**2-10.35**2)+.5; b(math.sqrt(rs**2-100), z-.55, xa, z+.55, '#cbb6d6'); b(xa, z-.52, xa+1.5, z+.52, '#cbb6d6'); b(xa+1.4, z-.35, HX-.7, z+.35, '#cfd6db'); b(HX-.7, z-1.7, HX, z+1.7, '#cbb6d6')
-SADX = float(re.search(r'AP, SX, ARM = RC\+\.56, ([\d.]+),', src('jump_drive'))[1])
+SADX = J['saddle']
 def jump_plan(ax, T, z, sc_=None):
     draw(ax, T2(HALL.buffer(.6, join_style=2)), P.BWALL['W2'], 'none', 0, 1); [draw(ax, T2(box(min(q*HX, q*(HX+SPW)), YA, max(q*HX, q*(HX+SPW)), YB)), '#e9dccb', '#8a6a48', .2, 1.1) for q in (1, -1)]; draw(ax, T2(HALL), FLOORC if z == F else OPENC, INK, .3, 1.3)
     if z == 0.: [draw(ax, T2(g), GALC, INK, .15, 2) for g in polys(TK.level('jump', 0.).intersection(HALL).difference(TUBE)) if g.area > 1]

@@ -14,11 +14,11 @@ SPINE_W = 4.2
 LOBBY = 201.4                   # y of the fore lift lobby on every deck
 AFT_LOBBY = -268.               # y of the aft lift lobby
 STAIR_W, STAIR_L, LIFT = 2.6, 4.55, 2.2
-CORES = {                       # x of stair and lifts, y of the lobby wall they open onto, floors served
-    'Fore': dict(stair=2.5, lifts=(-.6, -3.1), y=LOBBY-HW, stops=[88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 36, 4, 0, -4, -24, -48, -52], label='STAIRS A'),
+CORES = {                       # x of stair and lifts, y of the lobby wall they open onto, floors served, the lowest floor of the lifts where it is not that of the stairs
+    'Fore': dict(stair=2.5, lifts=(-.6, -3.1), lift_low=-52, y=LOBBY-HW, stops=[88, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 36, 4, 0, -4, -24, -48, -52, -60], label='STAIRS A'),
     'Mid': dict(stair=3.2, lifts=(), y=219.9, stops=[80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 0, -4], label='STAIRS B'),      # second and third ways out of the tower
     'Bow': dict(stair=3.2, lifts=(), y=260.2, stops=[64, 60, 56, 52, 48, 44, 40, 0, -4], label='STAIRS C'),
-    'Low': dict(stair=3.2, lifts=(), y=239.9, stops=[-4, -48, -52], label='STAIRS D'),      # second way out of the hangar decks
+    'Low': dict(stair=3.2, lifts=(), y=239.9, stops=[-4, -48, -52, -60], label='STAIRS D'),      # second way out of the hangar decks; on deck 38 stairs A end in a lobby in the ready room, stairs D in a passage through the workshop
     **{f'{n}_{s}': dict(stair=x*k, lifts=(), y=y, stops=[0, -4]+low, label=f'STAIRS {l}{s}') for n, l, x, y, low in (('Side', 'E', 71.1, 219.9, [-24]), ('Well', 'G', 65.1, 304., []), ('Prow', 'H', 45., 361.7, [-8]), ('Stern', 'J', 71.1, 178., [])) for s, k in (('S', 1), ('P', -1))},      # between decks 23 and 24, so that nobody walks more than 60 m
     **{f'Store_{s}': dict(stair=31.*k, lifts=(), y=333.2, stops=[-8, -24], label=f'STAIRS K{s}') for s, k in (('S', 1), ('P', -1))},      # out of the cold store, up to the escape gallery and on to stairs H
     'Engine': dict(stair=1.6, lifts=(), y=-421.3, stops=[80, 76, 72, 68, 64, 32, 0, -28, -48], label='STAIRS L'),      # out of the engine halls and the aft end of the reactor decks
@@ -49,7 +49,7 @@ def layout(rooms, trench=None, env=None, windows=None):
     def shaped(i, kind, area, z, side, f): p = Polygon(f); b = p.minimum_rotated_rectangle.exterior.coords; w_, d_ = sorted((math.dist(b[0], b[1]), math.dist(b[1], b[2])))[::-1]; return dict(id=i, type=kind, area=area, deck=round((92-z)/4), floor=z, side=side, width=round(w_, 2), depth=round(d_, 2), height=3.4, fp=[V((*q, z)) for q in f], wins=[], shaped=True, status='to model')
     def corners(area, name, z, d, clip=None):
         """rooms round the corners of the hull, between the straight rooms"""
-        e = env(area, z); e = e.intersection(clip) if clip is not None else e; hall = shape(d); loop = Polygon(hall.exterior); mine = [Polygon([q.xy for q in r['fp']]) for r in rooms if r['floor'] == z and r['id'][2] == area and r['side'] != 'core']
+        e = env(area, z); e = e.intersection(clip) if clip is not None else e; hall = shape(d); loop = Polygon(hall.exterior); mine = [Polygon([q.xy for q in r.get('claim', r['fp'])]) for r in rooms if r['floor'] == z and r['id'][2] == area and r['side'] != 'core']
         got, left = shaping.ring(e, loop, hall, mine); d['shafts'] = d.get('shafts', [])+left; got.sort(key=lambda p: (-round(p.centroid.y/6), -p.centroid.x))
         for k, p in enumerate(got):
             r = shaped(f'{round((92-z)/4):02d}{area}K{k+1:02d}', '', name, z, 'corner', shaping.footprint(p, hall)); r['type'] = shaping.corner(z, p, windows(r) > 1); rooms.append(r)
@@ -179,7 +179,8 @@ def layout(rooms, trench=None, env=None, windows=None):
             doors.append(dict(p=(6.1, LOBBY+HW), kind='open', w=1.6, label='FLIGHT CONTROL')); deck('hangar', z, [fwd, ([(6.1, 231.3), (6.1, yf)], W, False), ([(-5.2, CORES['Low']['y']+HW), (6.1, CORES['Low']['y']+HW)], W, False)], core('Low', z)+[dict(p=(6.1, 231.3), kind='open', w=1.6, label='FLIGHT CONTROL')])
         deck('hangar', z, paths, doors); riser_rooms(z, 'H', False)
     deck('hangar', -60, [([(-21.3, 183.8), (21.3, 183.8)], W, False)]+[([(sx*20, 183.8), (sx*20, 185.7)], W, False) for sx in (1, -1)], core('Hangar', -60)+[dict(p=(sx*20, 185.7), kind='open', w=1.6, label='BAY '+('A' if sx > 0 else 'B')) for sx in (1, -1)])
-    deck('hangar', -60, [([(-19.3, 249.9), (19.3, 249.9)], 2.4, False)], [dict(p=(sx*18, 248.7), kind='open', w=1.6, label='BAY '+('A' if sx > 0 else 'B')) for sx in (1, -1)])
+    x, y = CORES['Low']['stair'], CORES['Low']['y']; deck('hangar', -60, [([(-19.3, 249.9), (19.3, 249.9)], 2.4, False), ([(x, y), (x, 249.9)], W, False)], core('Low', -60)+[dict(p=(x-HW, 242.5), kind='open', w=1.1, label='WORKSHOP')]+[dict(p=(sx*18, 248.7), kind='open', w=1.6, label='BAY '+('A' if sx > 0 else 'B')) for sx in (1, -1)])
+    x, y = CORES['Fore']['stair'], CORES['Fore']['y']; deck('hangar', -60, [([(x, y), (x, y+2.2)], W, False)], core('Fore', -60)[:1]+[dict(p=(x, y+2.2), kind='open', w=1.6, label='READY ROOM')])
     for d in D:
         d['poly'] = poly = shape(d)
         # one door per room, as near the middle of its inner wall as the corridor allows
@@ -224,7 +225,7 @@ def core_boxes():
     for n, c in CORES.items():
         y = c['y']+WALL+STAIR_L if c.get('turn') else c['y']-WALL; z0, z1 = min(c['stops']), max(c['stops'])
         yield f'Stairs_{n}', (c['stair']-STAIR_W/2, y-STAIR_L, c['stair']+STAIR_W/2, y), z0, z1
-        for k, x in enumerate(c['lifts']): yield f'Lift_{n}_{k+1}', (x-LIFT/2, y-LIFT, x+LIFT/2, y), z0, z1
+        for k, x in enumerate(c['lifts']): yield f'Lift_{n}_{k+1}', (x-LIFT/2, y-LIFT, x+LIFT/2, y), c.get('lift_low', z0), z1      # the lifts end one deck above the hangar
 
 def volumes(D):
     """convex spaces the hull must leave empty: (corners at the bottom, corners at the top)"""
@@ -239,16 +240,17 @@ def volumes(D):
     for _, (x0, y0, x1, y1), z0, z1 in core_boxes():
         q = ((x0-.2, y0-.2), (x1+.2, y0-.2), (x1+.2, y1+.2), (x0-.2, y1+.2)); yield [(*k, z0-.6) for k in q], [(*k, z1+3.3) for k in q]
 
+def cut(r): return unary_union([sbox(*b) for b in r.get('cut', [])])      # what stairs and passages take out of the middle of a room
 def check(D, rooms):
     """-> list of problems: corridors through rooms or shafts, rooms without a door"""
     bad = [f"{r['id']} {r['type']} has no door" for r in rooms if r['area'] != 'Hangar' and 'door' not in r]
     for d in D:
         if d['poly'].geom_type != 'Polygon': bad.append(f"{d['section']} {d['floor']} is in {len(d['poly'].geoms)} pieces")
         for r in rooms:
-            if r['floor'] == d['floor'] and (a := Polygon([q.xy for q in r['fp']]).intersection(d['poly']).area) > .01: bad.append(f"{r['id']} overlaps the {d['section']} corridor by {a:.2f} m2")
+            if r['floor'] == d['floor'] and (a := Polygon([q.xy for q in r['fp']]).difference(cut(r)).intersection(d['poly']).area) > .01: bad.append(f"{r['id']} overlaps the {d['section']} corridor by {a:.2f} m2")
         for n, b, z0, z1 in core_boxes():
             if z0-.5 <= d['floor'] <= z1+.5 and (a := sbox(*b).intersection(d['poly']).area) > .01: bad.append(f"{n} overlaps the {d['section']} {d['floor']} corridor by {a:.2f} m2")
     for n, b, z0, z1 in core_boxes():
         for r in rooms:
-            if z0-.5 <= r['floor'] <= z1+.5 and (a := Polygon([q.xy for q in r['fp']]).intersection(sbox(*b)).area) > .01: bad.append(f"{n} overlaps {r['id']} by {a:.2f} m2")
+            if z0-.5 <= r['floor'] <= z1+.5 and (a := Polygon([q.xy for q in r['fp']]).difference(cut(r)).intersection(sbox(*b)).area) > .01: bad.append(f"{n} overlaps {r['id']} by {a:.2f} m2")
     return bad
