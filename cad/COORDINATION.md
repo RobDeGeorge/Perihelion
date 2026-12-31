@@ -144,3 +144,10 @@ Decided by the owner on 31 December: hot gas (helium and xenon) instead of steam
 - Heat: 37.3 MW with sodium 662 to 442 K. To spare 11 % in full sun on one face, 18 % edge-on. If the white ages from 20 to 30 % of the sun, about 7 % are left. Not included: heat from other hot parts of the ship beyond the view factor of 83.5 %, which was measured for 42 m and must be measured again.
 - Masts, first check at 1.0 m/s2 across with a factor of 1.5 and 60 to 100 kg/m2 (assumed, sodium included): 26 m free above the stays, 45 to 75 MPa, top moves 50 to 80 mm, 135 to 225 kN across at the stays. Weight 90 to 155 t a mast bay; what the feet stand on in the housing roof: S checks.
 
+# ROUND 5: jump ring with more carbon fibre
+Decided by the owner on 31 December: "More carbon fibre", all 2.32 TJ stay in the ring. Fibre at 500 MPa: 7,424 t (was 2,475), stretch 0.30 %, 83 mm in radius. Open: superconductor that bears 0.30 %, field outside (second winding), 60 or 120 s.
+- **Correction (lead).** S-141, set E and the open points say the 7,400 t are "of the 9,000 t of the ring". That is wrong. The fibre comes on top of winding, case, cooling and clamps. With the section of the CAD set (winding pack 1,661 t in the middle, unchanged) the ring grows from 4.0 to about 6.4 m across its section (RC 2.00 to 3.18 m) and from 8,700 to about 16,400 t if case, copper and clamps grow with it; with hoops and cage about 17,000 t instead of 9,600 t.
+- Fits the hall by size: outer edge of the clamps 31.2 m from the middle (hall 38 m to the side; z -29.8 to 32.6 of -36 to 40), inner edge 23.8 m, outside the largest hoop with its magnets (22.6 m) by 1.2 m. The arms of the cage have to be made anew.
+- To be made anew for 17,000 t: saddles (140 MN each, was 79; the boxes carry it easily), jacks (85 MPa of oil with today's size, so nearly twice the piston area), arms to the walls (11.4 MN, was 6.5), crane (a segment weighs 680 t, was 360), and what carries the saddles under the floor at -36, open before and now nearly twice as heavy.
+- Nobody draws this before the owner has seen the size and the mass and the 3D CAD set has the solids. Round 4 goes first.
+
