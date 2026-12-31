@@ -221,6 +221,9 @@ In this order. 1 to 3 first, all else after.
 - No jump with more people on board than there are pod seats forward of the gate (Captain).
 - Practice run with count, without charge, before the first jump and after every change of crew.
 
+**Second coil is in the ship model** (main 5dd663c; halls.JUMP: outer, cut, saddle). Way beside the coil about 1.5 m, headroom under it 1.46 m at x 0 and over 2.1 m from x 7 to the saddle: the way under the coil at x 0 is no escape way (A, F). Sheets A-298, A-298B, F and T of the hall follow the model after round 4.
+**Rooms over 60 m from a stair: 74** (source/check_routes.py): deck 24 22, 23 15, 6 10, 8 6, 9 5, 7 5, 38 4, 13 3, 3 2, 11 2; farthest 38HP01 and 38HS01 168 m. For round 9.
+
 **Escape pods. Decided by the Captain: 384 seats forward, 96 aft, 480 in all.** Ten more rooms with four pods of six: 24ES03, 24ES05, 24ES08 and the same on port (pod axis 1.9 m over the floor), 06RS02, 06RS08, 06RP02, 06RP08. With the six of today 288 seats forward and 96 aft. Lead: during a jump everybody is forward, so 384 are needed there: four more rooms, places from the exterior session. Until then a jump with everybody on board leaves 92 people without a seat.
 Never more than 96 people aft at once (about 100 expected: 20 cabins and the watch); the gate HD-23-7 counts and warns at 90. Proposed by the lead, waits for the Captain.
 **Hangar bays A and B** follow the hull now (branch claude/hangar-bays, bc71a9a): draw from the footprint, not from its bounding box (arch_holes.py, line 56).
