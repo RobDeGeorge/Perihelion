@@ -62,6 +62,8 @@ def pane(s, c, p, t, n, z, q):
     for d, e in ((.02, 1), (-.02, -1)): f = [o+T*x+N_*d+up*y for x, y in ((-w/2, a), (w/2, a), (w/2, b), (-w/2, b))]; s.face(f if (f[1]-f[0]).cross(f[2]-f[0]).dot(N_)*e > 0 else f[::-1], GLASS, OFF)
     obox(s, o+up*a, T, N_, up, .05, .05, b-a, PAINT, OCH)
     g = [o-T*(w/2+.16)+N_*.34, o+T*(w/2+.16)+N_*.34, o+T*(w/2+.16)+N_*.34+up*2.7, o-T*(w/2+.16)+N_*.34+up*2.7]; c.face(g if (g[1]-g[0]).cross(g[2]-g[0]).dot(N_) > 0 else g[::-1])
+import notices
+TURNING = {'23ES02': '23ES06', '23EP02': '23EP06'}      # pods that do not leave free while the bow goes to the other side (A-840), and the nearest pod room that may be used
 def doorway(s, c, p, t, n, z, q):
     """hatch frame that runs from the corridor face through the wall behind it"""
     w, dep, kind = q['w'], q.get('depth', .3), q['kind']; T, N_ = TWO(t, 0), TWO(n, 0); up = V((0, 0, 1)); o = TWO(p, z); shut = kind in ('room', 'sealed') and q.get('room') not in OPEN; col_ = YEL if kind in ('stair', 'lift') else OCH if kind == 'open' else GUN
@@ -77,6 +79,7 @@ def doorway(s, c, p, t, n, z, q):
     name = q['label']; big = kind in ('stair', 'lift', 'open')
     if q.get('room') and q['room'] != '01BF01': text(s, q['room'], .15, f+up*2.47, right, up, PAINT, WHT); text(s, name, min(.13, 1.15/max(1, len(name))*1.45), f+up*2.28, right, up, PAINT, WHT)
     else: text(s, name, min(.2, (w+.1)/len(name)*1.45), f+up*2.375, right, up, PAINT, BLK if big else WHT)
+    if q.get('room') in TURNING: to = TURNING[q['room']]; notices.turning(s, o-right*(w/2+.16+.36)+N_*.012+up*1.66, right, to, right.y < 0)      # towards the bow
     b = o+T*(w/2+.08)+N_*.34+up*1.35; obox(s, b, up, T, N_, .11, .045, .02, RED if shut else GREEN, OFF)
     if shut or kind == 'room':                  # doors to unbuilt rooms are solid; the others slide aside (rooms.rs)
         if shut: c.face([o-T*(w/2+.16), o+T*(w/2+.16), o+T*(w/2+.16)+up*2.7, o-T*(w/2+.16)+up*2.7][::-1])
