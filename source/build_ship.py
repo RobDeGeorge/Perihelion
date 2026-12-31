@@ -86,7 +86,7 @@ def tier(s, y0, y1, wr, wf, z0, z1, inset=5, front=14, col=OFF, kind='W', roof=T
             # port walls run in reverse so both sides of the ship match
             side = 'SSSFPPPA'[i]; ang = lambda q: (lambda a, b, c: math.degrees((V(b)-V(a)).xy.angle((V(c)-V(b)).xy)))(A[(q-1) % 8], A[q % 8], A[(q+1) % 8])
             if i == 0: feet.stand(s, [[A[k], A[(k+1) % 8], B[(k+1) % 8], B[k]] for k in range(8)], [cmd, s] if z0 < 30 else [s], .8 if z0 < 30 else .4)
-            window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 65 and (q.x-36)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
+            window_wall(s, p, 'T', side, i in (4, 5, 6), (ang(i), ang(i+1)), lambda q: q.z < hull_top(q.x, q.y)+1.7 or (55 < q.z < 67 and (q.x-38.5)**2+(q.y-176)**2 < 14), col)      # not behind the rising hull, nor behind the big dish's mast
         else: plate(s, p, col, 9, .5)
     if roof:
         s.face(B, HULL, shade(col, .8))
@@ -113,10 +113,10 @@ sup.face(r3, HULL, PALE); plate(sup, [(-16, 194, 98), (16, 194, 98), (11, 220, 9
 # mast cluster (off-centre, workmanlike)
 mast = flight.mast
 DISHES = []; PIVOT = .42
-def dish(s, foot, z, d, r, m, col=PALE):
-    """mast from foot, radius m, with a turning table and a fork. The bowl turns about a pivot PIVOT*r behind its vertex, straight over the mast; z = height of the vertex in the pose d it is drawn in"""
+def dish(s, foot, z, d, r, m, m1, col=PALE):
+    """mast from foot, radius m there and m1 at the top, with a flange on the skin, a turning table and a fork. The bowl turns about a pivot PIVOT*r behind its vertex, straight over the mast; z = height of the vertex in the pose d it is drawn in"""
     d = V(d).normalized(); up = V((0, 0, math.copysign(1, z-foot[2]))); p = V((foot[0], foot[1], z-d.z*PIVOT*r)); top = p-up*.25*r; o = p+d*PIVOT*r; DISHES.append([list(p), r])
-    cyl(s, foot, top-up*.08*r, m, m*.85, 12, HULL, OFF); cyl(s, top-up*.08*r, top, .24*r, None, 16, MECH, GUN)
+    cyl(s, foot, top-up*.08*r, m, m1, 16, HULL, OFF); LOD or cyl(s, foot, V(foot)+up*.06, m+.22, None, 24, HULL, GREY); cyl(s, top-up*.08*r, top, .24*r, None, 16, MECH, GUN)
     if LOD < 2:                              # fork: two cheeks on the table, a shaft between them at the pivot
         f = V((d.x, d.y, 0)).normalized(); a = f.cross(V((0, 0, 1))); obox(s, top+up*.03*r, a, f, up, .27*r, .12*r, .03*r, HULL, GREY)
         for k in (-1, 1): obox(s, top+a*k*.24*r+up*.16*r, a, f, up, .03*r, .08*r, .16*r, HULL, GREY)
@@ -129,8 +129,8 @@ def dish(s, foot, z, d, r, m, col=PALE):
         s.shared(pts, F if back else [f[::-1] for f in F], HULL, GREY if back else col)
     cyl(s, (0, 0, 0), (0, 0, r*.55), r*.03, None, 5, HULL, GREY); cyl(s, (0, 0, -r*PIVOT), (0, 0, 0), r*.12, None, 8, MECH, GUN); box(s, (0, 0, r*.57), (r*.12,)*3, MECH, GUN); s.mat(old)
 mast(sup, 7, 196, 97.5, 34, 1.2); mast(sup, -9, 201, 97.5, 20, .8); mast(sup, -5, 191, 97.5, 26, .7)
-dish(sup, (-27.5, 176, 71), 86, (-.5, -.4, .8), 7, 1.4)      # both stand clear of the tower, so that they can turn: limits in cad/equipment/dishes_limits.csv
-dish(sup, (38.5, 176, 55), 69, (.8, -.3, .6), 9, 1.8)
+dish(sup, (-27.5, 176, 71), 86, (-.5, -.4, .8), 7, 1.4, 1.4)      # both stand clear of the tower, so that they can turn: limits in cad/equipment/dishes_limits.csv
+dish(sup, (38.5, 176, 55), 71, (.8, -.3, .6), 9, 1.8, 1.8)
 
 # ------------------------------------------------------------------ SPINE + CARGO
 sp = Sec('Spine')
@@ -154,7 +154,7 @@ for sx in (1, -1):                                # longerons & braces
             for z0, z1 in ((0, 37), (0, -37)): cyl(sp, (sx*84.2, y-22, z0), (sx*84.2, y+22, z1), .7, None, 6, HULL, GREY, False)
 for x, r, c in ((-7, 1.8, GUN), (-2.5, 1.2, RUST), (4, 2.4, PALE), (9, 1, GUN)): cyl(sp, (x, -190, 26.5+r), (x, 142, 26.5+r), r, None, 10, HULL, c)
 for x, r, c in ((-6, 2.2, GUN), (6, 2.2, GUN)): cyl(sp, (x, -190, -27-r), (x, 142, -27-r), r, None, 10, HULL, c)
-dish(sp, (0, -208, -36), -74, (0, .3, -1), 9, 1.6)      # sees the half of the sky that the ship hides from the two above
+dish(sp, (0, -208, -43), -74, (0, .3, -1), 9, 1.494, 1.1)      # sees the half of the sky that the ship hides from the two above
 flight.spine_radiators(sp, [-173, -123, -73, -23, 27, 77, 127])
 cg = Sec('CargoModules'); CR = random.Random(5); CC = [PALE, OFF, PALE, OFF, shade(OFF, .8), OFF, PALE, shade(OFF, .8)]
 for sx in (1, -1):
@@ -219,7 +219,7 @@ loft(en, es, 'PPPFMFPPP', OFF, 19, band)
 for y in (-430, -350, -275):                                        # structural bands
     t = 0 if y < -330 else (y+330)/80; w, tt, bb = 101-9*t, 65-7.5*t, 59-6.5*t; loft(en, [(y-4, eng(w, tt, bb, 3)), (y+4, eng(w, tt, bb, 3))], 'PPPPPPPPP', GREY, 14, None, (HULL, HULL))
 oct9 = [(0, 43), (38.7, 43), (43, 38.7), (43, -38.7), (38.7, -43), (0, -43)]        # thrust collar: takes the push of the engines into the spine, and closes the hull over the front corners of the jump drive hall (x 38, z -36 to 40), which is wider than the hull here
-loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL))
+loft(en, [(-213, oct9), (-187, oct9)], 'PPPPP', OFF, 9, None, (None, HULL)); feet.HOLES.append(((0, -208, -43), 1.75, [en], feet.DOWN))      # the mast of the dish below stands on the skin, not on the panels
 VX, VY = halls.JUMP['vent']; cyl(en, (VX, VY, 57.9), (VX, VY, 60.2), .2, None, 12, HULL, (.80, .50, .05)); cyl(en, (VX, VY, 58.4), (VX, VY, 58.9), .5, None, 12, HULL, GREY); cyl(en, (VX-1.1, VY, 60.1), (VX+1.1, VY, 60.1), .2, None, 12, HULL, (.80, .50, .05))      # helium vent of the jump ring: blows both ways at once, so it does not push the ship
 for X_, Y_ in halls.GEN_OUT: q = 1 if X_ > 0 else -1; cyl(en, (X_-q*.9, Y_, 71.2), (X_, Y_, 71.2), .11, None, 12, HULL, (.80, .50, .05)); cyl(en, (X_-q*.32, Y_, 71.2), (X_-q*.18, Y_, 71.2), .30, None, 12, HULL, GREY); cyl(en, (X_, Y_-.45, 71.2), (X_, Y_+.45, 71.2), .11, None, 12, HULL, (.80, .50, .05))      # overpressure outlets of the generator rooms
 # dorsal reactor housing + radiators

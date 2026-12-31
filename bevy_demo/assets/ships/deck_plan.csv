@@ -413,7 +413,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 08TF01,Crew cabin,Command tower,8,60,forward,9.3,6.0,4,modelled
 08TK01,Reading room,Command tower,8,60,corner,19.17,8.0,11,shell
 08TK02,Reading room,Command tower,8,60,corner,19.17,8.0,11,shell
-08TK03,Reading room,Command tower,8,60,corner,16.42,9.04,10,shell
+08TK03,Reading room,Command tower,8,60,corner,16.42,9.04,12,shell
 08TK04,Reading room,Command tower,8,60,corner,14.38,7.18,9,shell
 08TP01,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
 08TP02,Crew cabin,Command tower,8,60,port,9.3,6.0,4,modelled
@@ -470,7 +470,7 @@ id,type,area,deck,floor_y,side,width_m,depth_m,windows,status
 09TF01,Office,Command tower,9,56,forward,14.1,6.0,5,modelled
 09TK01,Corner lounge,Command tower,9,56,corner,18.64,6.88,9,shell
 09TK02,Corner lounge,Command tower,9,56,corner,18.64,6.88,9,shell
-09TK03,Corner lounge,Command tower,9,56,corner,15.16,7.86,7,shell
+09TK03,Corner lounge,Command tower,9,56,corner,15.16,7.86,8,shell
 09TK04,Corner lounge,Command tower,9,56,corner,15.16,7.86,8,shell
 09TP01,Hydroponics,Command tower,9,56,port,28.5,6.0,16,modelled
 09TP02,Laboratory,Command tower,9,56,port,18.9,6.0,7,modelled
