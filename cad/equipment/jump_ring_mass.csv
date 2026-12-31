@@ -63,9 +63,9 @@ Wall plate of an arm,4,steel S690QL,7850.0,2.298,18.04,72.1,0.000,-226.000,1.400
 "Crane, two girders",2,steel S690QL,7850.0,56.503,443.55,887.1,0.000,-226.000,34.500
 "Crane, end trucks",2,steel S690QL,7850.0,1.577,12.38,24.8,0.000,-226.000,36.060
 Rail under the ceiling,9,steel S690QL,7850.0,4.592,36.05,324.4,-0.000,-226.000,39.948
-"Carriage for a segment, two beams",1,steel S690QL,7850.0,2.008,15.76,15.8,4.500,-203.000,38.950
-"Carriage for a segment, trucks",1,steel S690QL,7850.0,0.885,6.95,6.9,4.500,-203.000,39.345
-"Carriage for a segment, wheels",1,steel S690QL,7850.0,0.212,1.66,1.7,4.500,-203.000,39.750
+"Carriage for a segment, two beams",1,steel S690QL,7850.0,2.008,15.76,15.8,4.500,-212.000,38.950
+"Carriage for a segment, trucks",1,steel S690QL,7850.0,0.885,6.95,6.9,4.500,-212.000,39.345
+"Carriage for a segment, wheels",1,steel S690QL,7850.0,0.212,1.66,1.7,4.500,-212.000,39.750
 "Cold ring line, jacket",24,steel 304L,7900.0,0.030,0.24,5.8,-0.000,-227.530,1.400
 "Cold ring line, bellows",24,steel 304L,7900.0,0.009,0.07,1.7,-0.000,-227.530,1.400
 "Cold ring line, inner pipes",24,steel 304L,7900.0,0.019,0.15,3.6,-0.000,-227.530,1.400
@@ -104,4 +104,4 @@ Cold branches to the segments of the ring,1,steel 304L,7900.0,0.028,0.22,0.2,-0.
 "Lead, inner conductors",1,copper,8960.0,0.155,1.39,1.4,0.000,-226.000,-29.425
 "Lead, outer conductors",1,copper,8960.0,0.248,2.22,2.2,-0.000,-226.000,-29.425
 "Lead, insulation",1,glass fibre G10,1900.0,0.998,1.90,1.9,-0.000,-226.000,-29.425
-TOTAL,,,,,,18941.9,0.026,-225.973,2.132
+TOTAL,,,,,,18941.9,0.026,-225.985,2.132
