@@ -1,0 +1,54 @@
+"""Step 30, sheet S-155: roofs and floors of the big halls that had none yet. Two plates with webs, sized by the pressure of cabin air on one side.   run: python struct_roof.py"""
+import math, numpy as np, struct_big as B, struct_floor as C, struct_calc as Q
+from struct_big import head, say, check, CHECKS, LINES
+from struct_calc import E, FH, PD
+N0 = len(CHECKS); H = B._H; g, h, f, e, x, p, o, l, s, n = H.GARDEN, H.HOLD, H.FAB, H.ENGINE, H.HEAT, H.PROP, H.OXY, H.PLANT, H.SPINE, H.SENSOR
+#       mark, name, x0, x1, y0, y1, face of the hall z, +1 roof or -1 floor, depth m, how many
+PARTS = [('GR1', 'Garden, roof', -g['hx'], g['hx'], g['y0'], g['y1'], g['z1'], 1, 3.5, 1),
+         ('HR1', 'Main cargo hold, roof', -h['hx'], h['hx'], h['y0'], h['y1'], h['z1'], 1, 4.5, 1),
+         ('AR2', 'Fabrication hall, roof', -f['hx'], f['hx'], f['y0'], f['y1'], f['z1'], 1, 2.4, 1),
+         ('ER1', 'Engine halls, roof = floor of the upper plant', e['x0'], e['x1'], e['y0'], e['y1'], e['z1'], 1, 4.0, 2), ('EF1', 'Engine halls, floor = roof of the lower plant', e['x0'], e['x1'], e['y0'], e['y1'], e['z0'], -1, 4.0, 2),
+         ('XR1', 'Heat exchanger halls, fore, roof', x['x0'], x['x1'], *x['fore'], x['z1'], 1, 2.4, 2), ('XF1', 'Heat exchanger halls, fore, floor', x['x0'], x['x1'], *x['fore'], x['z0'], -1, 2.4, 2),
+         ('XR2', 'Heat exchanger halls, aft, roof', x['x0'], x['x1'], *x['aft'], x['z1'], 1, 2.0, 2), ('XF2', 'Heat exchanger halls, aft, floor', x['x0'], x['x1'], *x['aft'], x['z0'], -1, 2.0, 2),
+         ('PR1', 'Hydrogen halls, roof', p['x0'], 80.5, p['outer'][1][1], p['outer'][-1][1], p['top'], 1, 2.4, 2), ('OR1', 'Upper oxygen room, roof', -o['hx'], o['hx'], o['y0'], o['y1'], o['up'][1], 1, 1.8, 1), ('OR2', 'Lower oxygen room, roof', -o['hx'], o['hx'], o['y0'], o['y1'], o['low'][1], 1, 1.8, 1),
+         ('LR1', 'Upper engine plant, roof', -l['hx'], l['hx'], l['y0'], l['y1'], l['up'][1], 1, 2.4, 1),
+         ('SR1', 'Spine cargo bays, roof and floor', s['x0'], s['x1'], s['y0'], s['y1'], s['z1'], 1, 1.2, 4), ('NR1', 'Sensor bays, roof and floor', n['xi'][0], n['xo'][0], n['y0'], n['y1'], n['z1'][0], 1, 1.2, 4)]
+SP, RIB = 3., 600.; OUT = []
+for m, nm, x0, x1, y0, y1, z, up, d, k in PARTS:
+    LA, LB = x1-x0, y1-y0; r = C.plate(LA, LB, [], PD, 41, 41); M = max(float(np.sqrt(a*a-a*b+b*b).max()) for a, b in [r[:2]]); V = float(r[2].max())
+    for t in (12., 14., 16., 20., 25., 30., 35., 40., 50.):
+        cap = min(FH, 4*math.pi**2*E/12/.91*(t/RIB)**2/1.1); sg = M/d/t*1e3; loc = PD*RIB**2/12/(t*t/6); u = max(sg/cap, math.sqrt(sg*sg+loc*loc)/FH)
+        if u <= .8: break
+    for tw in (8., 10., 12., 14., 16., 20., 25., 30.):
+        vc = min(FH/math.sqrt(3), 5.34*math.pi**2*E/12/.91*(tw/1000.)**2/1.1); tau = V*SP/(d*tw)*1e3
+        if tau/vc <= .8: break
+    W_ = k*LA*LB*(2*t+tw*d*2/SP)*7.85/1e3*1.2; OUT.append(dict(m=m, n=nm, x0=x0, x1=x1, y0=y0, y1=y1, z=z, up=up, d=d, k=k, t=t, tw=tw, u=u, v=tau/vc, W=W_, M=M, V=V)); check(f'{m} {nm}', f'{LA:.0f} x {LB:.0f} m, {d:.1f} deep, plates {t:.0f}, webs {tw:.0f}, {M:.0f} MNm/m', max(u, tau/vc)*100, 100., '%')
+# floors that stand on decks with rooms (garden 0, hold and fabrication hall +4): no height for two plates, so beams held by the walls of the deck below
+LOW = [('GF1', 'Garden, floor', 0., 2*g['hx']*(g['y1']-g['y0'])), ('HF1', 'Main cargo hold, floor', 4., 2*h['hx']*(h['y1']-h['y0'])), ('AF1', 'Fabrication hall, floor', 4., 2*f['hx']*(f['y1']-f['y0']))]; SL, LS = .8, 6.
+def low():
+    h_, tw, bf, tf, tp = 400., 12., 220., 22., 12.; bp = SL*1e3; a = [(bp*tp, tp/2), (h_*tw, tp+h_/2), (bf*tf, tp+h_+tf/2)]; A = sum(q for q, _ in a); c = sum(q*y for q, y in a)/A; I = bp*tp**3/12+tw*h_**3/12+bf*tf**3/12+sum(q*(y-c)**2 for q, y in a); q = PD*SL
+    return dict(t=tp, h=h_, tw=tw, bf=bf, tf=tf, s=q*LS*LS/10*1e9/(I/max(c, tp+h_+tf-c)), v=.6*q*LS/(h_*tw)*1e6, loc=PD*266.7**2/12/(tp*tp/6), W=(tp+(h_*tw+bf*tf)/bp)*7.85/1e3*1.12, hold=PD*LS*1e3)
+LO = low(); check('Beams PF1 in floors over decks with rooms', f'air on one side, {LS:.0f} m, every {SL:.1f} m', LO['s'], FH/1.1, 'MPa'); check('Beams PF1', 'shear', LO['v'], FH/math.sqrt(3), 'MPa'); check('Walls of the deck below', f'held down with {LO["hold"]:.0f} kN/m, plate 8', LO['hold']/8., Q.FD, 'MPa'); WL = [LO['W']*q[3] for q in LOW]
+WT = sum(q['W'] for q in OUT)+sum(WL)
+head('30  Roofs and floors of the big halls (S-155)')
+say('The big halls had walls and a hull round them, but no steel over and under them on any sheet. The weight on a floor stays between the floor and its field plates. What sizes them is cabin air: if a hall loses its air, or the space beside it does, 152 kPa with the factor push on the whole surface, from either side.')
+say(f'All are built alike: two plates with webs every {SP:.0f} m both ways and ribs every {RIB/1e3:.1f} m between, so that a surface has no columns and people can crawl inside to look at the welds. The hull is far enough away everywhere except over the forward corners of the cargo hold, the sensor bays and the bow end of the hydrogen halls: there the depth goes down with the hull.')
+say('Between the engine halls and the engine plants there are 4.0 m. One piece fills them: roof of one hall and floor of the other. Between the two engine halls it runs on, port to starboard, under the plant.')
+say(f'The floors of garden, cargo hold and fabrication hall lie on decks with rooms and pipes: no height for two plates. There, beams PF1, 400 deep, every {SL:.1f} m, S690QL, take the place of the deck beams. The walls below, at most {LS:.0f} m apart, hold them down. Rooms that are wider need a girder: open.')
+say(f'Together about {round(WT, -2):,.0f} t. Whether a part of this stands in the first estimate of the mass (hull and decks by area) has to be settled in the mass list.')
+say('Not checked: holes in these surfaces (wells and freight lift of the hold, stairs, ducts), hard points of cranes, walls (S-157) together with roofs as one frame. Edges are taken as hinges, which is on the safe side in the middle.')
+MYR = CHECKS[N0:]; bad = [c for c in MYR if c[2] > c[3]]
+if __name__ == '__main__':
+    import json, collections, os
+    print('\n'.join(LINES[next(i for i, q in enumerate(LINES) if l_ in q):]) if (l_ := '#30') else ''); [print(f'{a:46s} {b:60s} {d:5.0f}', '<<<' if d > c else '') for a, b, d, c, u in MYR]; [print(q['m'], round(q['W'])) for q in OUT]
+    for q in OUT:
+        z0, z1 = sorted((q['z'], q['z']+q['up']*q['d'])); c = collections.Counter()
+        for L in 'MPFET':
+            for r in json.load(open(f'routes/{L}.json')):
+                for a, b in zip(r['pts'], r['pts'][1:]):
+                    lo, hi = min(a[2], b[2]), max(a[2], b[2])
+                    if hi < z0+.1 or lo > z1-.1: continue
+                    for k in ((1, -1) if q['k'] > 1 else (1,)):
+                        X0, X1 = sorted((k*q['x0'], k*q['x1']))
+                        if max(a[0], b[0]) > X0 and min(a[0], b[0]) < X1 and max(a[1], b[1]) > q['y0'] and min(a[1], b[1]) < q['y1']: c[L+(' across' if hi-lo > .5*q['d'] else ' lies inside')] += 1; break
+        print(q['m'], q['n'], dict(c))
